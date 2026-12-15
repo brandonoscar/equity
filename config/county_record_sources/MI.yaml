@@ -1,7 +1,7 @@
 state: MI
 checked_on: '2026-12-10'
 note: 'Michigan deeds, mortgages, discharges, lis pendens and other real property instruments are recorded by the Register of Deeds of each of the 83 counties (often combined with the County Clerk in small counties); there is no statewide recording index, and county online systems vary by vendor (Fidlar Tapestry/Laredo/AVA/DirectSearch, GovOS-Kofile PublicSearch/CountyFusion, Tyler self-service, county landweb, Cott RECORDhub, Doxpop). A money judgment becomes a lien on real property only when a notice of judgment lien is recorded with the Register of Deeds of the county where the property lies (MCL 600.2801 et seq.), so recorded judgment liens are in the same county indexes as deeds. Civil cases are in the circuit courts (claims over $25,000) and district courts ($25,000 or less, including small claims); courts on the state Judicial Information Systems (JIS) are searchable in MiCOURT Case Search, while non-JIS courts (Wayne, Kent, Macomb, Ingham, Washtenaw and Oakland circuit courts, among
-  others) run their own public searches. Many county entries below come from aggregator listings because county pages could not be fetched or did not state fees; each note says what was confirmed. No county free bulk recording data was found; the only free bulk deed-type source is the City of Detroit assessor sales feed (Wayne). Vendor terms on automated access were not reviewed. Blocked to automated fetching on 2026-12-10: michigan.gov Treasury Register of Deeds directory (403), allegancounty.org (403), kentcountymi.gov/accesskent.com (403), kalcounty.gov (403), geneseecountymi-web.tylerhost.net (403), midlandcountymi.gov (bot-verification page).'
+  others) run their own public searches. Many county entries below come from aggregator listings because county pages could not be fetched or did not state fees; each note says what was confirmed. No county free bulk recording data was found; the only free bulk deed-type sources are assessor sales feeds: the City of Detroit feed (Wayne) and the Ottawa County arm''s-length sales layer (Ottawa). Vendor terms on automated access were not reviewed. Blocked to automated fetching on 2026-12-10: michigan.gov Treasury Register of Deeds directory (403), allegancounty.org (403), kentcountymi.gov/accesskent.com (403), kalcounty.gov (403), geneseecountymi-web.tylerhost.net (403), midlandcountymi.gov (bot-verification page).'
 statewide:
   judgments:
     name: Michigan Courts - MiCOURT Case Search (JIS trial courts)
@@ -861,10 +861,10 @@ counties:
   '26139':
     name: Ottawa County
     deeds:
-      name: Ottawa County Register of Deeds - Online Deeds Search
-      url: https://miottawa.org/clerk/rod/
-      access: free_search
-      note: 'County: Register of Deeds document information can be searched at no charge; documents purchased online for immediate viewing at $1.00/page plus a technology fee; certified copies mailed. No bulk download found.'
+      name: Ottawa County Real Estate Sales & Assessment Data (Arms Length Sales, ArcGIS)
+      url: https://www.arcgis.com/home/item.html?id=d0d8cad4b70f40119c8f8773c8c5400b
+      access: free_bulk
+      note: 'FREE BULK, ARM''S-LENGTH SALES ONLY (ArcGIS FeatureServer, no login; config/deeds/mi.ottawa.arms_length_sales.yaml, 85,174 rows with sale dates 2004-05-03 to 2026-12-01 on 2026-12-15): one row per parcel per sale with grantor, grantee, sale date, price, instrument (WD, LC, QC, ...) and the Register of Deeds liber-page or document number, on the mi.ottawa.parcels FinalPIN. Compiled by the County from Property Transfer Affidavits, deeds and assessing rolls; every row is coded arm''s length, so non-market transfers (quitclaims to relatives or an owner''s company) and mortgages are not in it. Open-data licence allows commercial reuse with attribution. The source of record is the Register of Deeds (https://miottawa.org/clerk/rod/): document information searchable at no charge, documents $1.00/page plus a technology fee online, certified copies mailed; no bulk download found.'
     mortgages:
       name: Ottawa County Register of Deeds - Online Deeds Search
       url: https://miottawa.org/clerk/rod/

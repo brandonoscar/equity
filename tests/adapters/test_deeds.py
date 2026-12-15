@@ -533,3 +533,52 @@ def test_geauga_transfer_reports_are_one_partition_per_linked_workbook() -> None
     links = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")
     assert links == ["39055-01-000050", "39055-11-256900"]
     assert {"owner_contact_name", "location_address"} <= set(geauga.pii_fields)
+
+
+def test_ottawa_arms_length_sales_link_to_the_ottawa_parcel_layer_ids() -> None:
+    """mi.ottawa.arms_length_sales: each row is an instrument on 26139-<FinalPIN>, the id
+    mi.ottawa.parcels writes for the same FinalPIN; grantor and grantee are the parties, the
+    Register of Deeds reference (liber-page or document number, as published) is the
+    instrument number, the price the consideration; LC is a LAND_CONTRACT, and a row printed
+    twice is one instrument."""
+    parcels = _deeds("mi.ottawa.parcels")
+    raw = (FIXTURES / "mi.ottawa.parcels" / "limit-25_sample-1.json").read_bytes()
+    layer_ids = {r.row["parcel_uid"] for r in parcels().normalize(
+        Fetched(parcels.source_id, "x", AT, 200, raw, "")) if r.table == "parcel"}  # fmt: skip
+    pins = [a["FinalPIN"] for a in json.loads(raw)["attributes"][:3]]
+    sales = _deeds("mi.ottawa.arms_length_sales")
+    blank = {f"otherparcelsinsale_{n}": "" for n in range(5)}
+    old = {"OBJECTID": 1, "FinalPIN": pins[0], "saledate": 1083556800000,  # 2004-05-03 EDT
+           "saleprice": 141500, "instr": "WD", "liberpage": "4512-246",
+           "terms": "03-ARM'S LENGTH", "OriginalTerms": "ARMS LENGTH",
+           "grantor": "TESTOWNER SELLER A", "grantee": "TESTOWNER BUYER A & TESTOWNER B",
+           "iscondo": "FALSE", "otherparcelsinsaleflag": 0, **blank}  # fmt: skip
+    rows = [
+        old,
+        {**old, "OBJECTID": 2},  # the layer prints some rows twice
+        {**old, "OBJECTID": 3, "FinalPIN": pins[1], "saledate": 1735794000000,  # 2025-01-02 EST
+         "saleprice": 0, "instr": "LC", "liberpage": "2025-0000304",
+         "grantor": "TESTOWNER SELLER C", "grantee": "TESTOWNER BUYER C LLC"},
+        {**old, "OBJECTID": 4, "FinalPIN": pins[2], "saledate": 1750996800000,  # 2025-06-27 EDT
+         "saleprice": 50000, "instr": "OTH", "liberpage": "UR",
+         "grantor": "TESTOWNER SELLER D", "grantee": "TESTOWNER BUYER D"},
+    ]  # fmt: skip
+    out = _facts(sales, rows)
+    insts = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["recorded_on"])
+    # a 0 price is no price; the reference is kept as published, placeholder words included
+    assert [(i["recorded_on"], i["doc_type"], i["doc_type_raw"], i["instrument_number"],
+             i["book"], i["page"], str(i["consideration"])) for i in insts] == [
+        (date(2004, 5, 3), "DEED", "WD", "4512-246", None, None, "141500"),
+        (date(2025, 1, 2), "LAND_CONTRACT", "LC", "2025-0000304", None, None, "None"),
+        (date(2025, 6, 27), "OTHER", "OTH", "UR", None, None, "50000"),
+    ]  # fmt: skip
+    links = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert links == {f"26139-{p}" for p in pins}
+    assert links <= layer_ids
+    names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+    roles = sorted((r["role"], names[r["party_id"]]) for t, r in out if t == "instrument_party")
+    assert roles == [("grantee", "TESTOWNER BUYER A & TESTOWNER B"),
+                     ("grantee", "TESTOWNER BUYER C LLC"), ("grantee", "TESTOWNER BUYER D"),
+                     ("grantor", "TESTOWNER SELLER A"), ("grantor", "TESTOWNER SELLER C"),
+                     ("grantor", "TESTOWNER SELLER D")]  # fmt: skip
+    assert set(sales.pii_fields) == {"grantor", "grantee"}

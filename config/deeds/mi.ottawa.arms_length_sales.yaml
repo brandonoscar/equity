@@ -1,0 +1,60 @@
+source_id: mi.ottawa.arms_length_sales
+state: MI
+county_fips: "26139"
+# Ottawa County MI "Ottawa County Real Estate Sales & Assessment Data" (layer 'Ottawa County
+# Arms Length Sales', ArcGIS Online org of Ottawa County Geospatial Insights & Solutions, the
+# county that publishes mi.ottawa.parcels; 85,174 rows on 2026-12-15, sale dates 2004-05-03 to
+# 2026-12-01): one row per parcel per sale, compiled from Property Transfer Affidavits (Form
+# L-4025), deeds and the assessing rolls, with grantor (seller), grantee (buyer), sale date,
+# price, instrument code and the Register of Deeds reference. Every row's terms is "03-ARM'S
+# LENGTH": the layer holds only sales the assessors coded arm's length, so quitclaims to
+# relatives or to the owner's own company and other non-market transfers are NOT in it.
+# Loaded as instruments (grantor = seller, grantee = buyer) on 26139-<FinalPIN>, the
+# mi.ottawa.parcels key (same FinalPIN field, same '70-14-17-409-003' form; 30 of 30 sampled
+# sale PINs, 2004 and 2026 rows alike, were found in the parcel layer on 2026-12-15).
+# liberpage is the Register of Deeds reference as published: liber-page ('4512-246') for the
+# older sales, the document number ('2026-0016459') from about Dec 2004 on (69,026 rows), and
+# a word for about 170 rows with no recorded deed ('TA', 'PTA ONLY', 'UR', 'URLC',
+# 'UNRECORDED', 'DEED ONLY'; 6 blank). It is loaded as instrument_number, as published, and
+# not split into book / page: the field mixes the two forms and the adapter has no per-field
+# split for an arcgis source. saleID is null on every row; 83 (FinalPIN, saledate, liberpage)
+# keys are printed twice with every field equal (OBJECTID aside), read as one instrument.
+# A multi-parcel sale is one row per parcel, each carrying the sale's price and listing the
+# other parcels (otherparcelsinsale_0..4, flag set on 797 rows); each row is its own instrument.
+# instr (most frequent first): WD 82,219, LC 1,896, OTH 535, MLC 258, QC 170, CD 41, PTA 39,
+# AFF 10, SD 6. LC (land contract) and MLC (memorandum of land contract) are LAND_CONTRACT,
+# AFF AFFIDAVIT, OTH OTHER, the rest DEED. TODO(Brandon): confirm the codes (nothing in the
+# layer defines them; CD and SD read as court / corrective and sheriff's deeds, PTA as a
+# transfer known only from the affidavit, loaded as DEED as mi.detroit.property_sales does).
+# Grantor / grantee are 35-character text, cut off when longer; several people print as
+# 'SURNAME FIRST M -FIRST2 M', with '&' or '/' between surnames: read whole, not split.
+api: arcgis
+layer_url: https://services2.arcgis.com/ixRLoNIl4gmM9jgg/arcgis/rest/services/Ottawa_County_Arms_Length_Sales/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, FinalPIN, saledate, saleprice, instr, liberpage, terms, OriginalTerms,
+         grantor, grantee, iscondo, otherparcelsinsaleflag, otherparcelsinsale_0,
+         otherparcelsinsale_1, otherparcelsinsale_2, otherparcelsinsale_3, otherparcelsinsale_4]
+date_field: saledate     # esriFieldTypeDate at local midnight (04:00 / 05:00 UTC): DATE windows work
+partition: year
+first_year: 2004
+uid: [FinalPIN, saledate, liberpage]
+doc_type:
+  field: instr
+  map: {LC: LAND_CONTRACT, MLC: LAND_CONTRACT, AFF: AFFIDAVIT, OTH: OTHER}
+  default: DEED
+doc_type_raw: {field: instr}
+consideration: saleprice
+instrument_number: liberpage
+parties:
+  - role: grantor
+    name: grantor
+  - role: grantee
+    name: grantee
+parcel: {kind: pin, field: FinalPIN, county_fips: "26139"}   # = mi.ottawa.parcels parcel_id (FinalPIN)
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d0d8cad4b70f40119c8f8773c8c5400b
+  summary: "Ottawa County Geospatial Insights & Solutions (ArcGIS Online org OttawaCountyMI) item 'Ottawa County Real Estate Sales & Assessment Data', public FeatureServer, no login, token or fee; item modified 2026-12-09. licenseInfo (read 2026-12-15), 'Ottawa County GIS Open Data Portal - Terms of Use': a worldwide, royalty-free, non-exclusive, perpetual license to access, download, copy, modify, publish, distribute and build derivative products or applications, commercial applications included, unless a dataset's own metadata says otherwise (this item's does not). Conditions: redistributed data or products built on it must credit 'Data provided by Ottawa County, Michigan (Geospatial Insights & Solutions)', say when the data was altered, filtered or combined and the date it was retrieved, and not imply County endorsement or present outputs as official surveys, permits or legal determinations; the data is informational only (not a survey, title opinion or regulatory determination; verify recorded instruments with the Register of Deeds); partner-contributed portions follow their own terms; no scripts or high-frequency polling that degrade the REST service or bypass security (the County suggests the Hub download for bulk use); no warranty, no liability. No resale, mailing-list or non-commercial clause. services2.arcgis.com/robots.txt answers 403 'Invalid URL' (RFC 9309: unavailable, no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  use_restrictions: [attribution_required]
