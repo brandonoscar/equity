@@ -63,6 +63,9 @@ search:
   path: search/SearchTypeRecordDate?Length=6
   fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
   results_marker: RsltsGrid
+  # A day with no documents (Sundays, holidays; 2016-12-11 and 12-25 read 2026-12-15) comes back
+  # as the search form with the date filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
 grid:
   path: Search/GridResults?Length=6
   fields: {page: "{page}", size: "{size}", orderBy: InstrumentNumber-asc, groupBy: "",

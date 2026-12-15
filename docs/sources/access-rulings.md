@@ -47,3 +47,12 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   Digital Archives).
 - **Writing for permission or buying bulk data** where terms ban robots but offer a paid or written
   route (Indiana statewide judgments, Erie County NY table index from early 2027).
+
+## Rechecked since the sweep
+
+- **Bergen County NJ BrowserView** (`bclrs.co.bergen.nj.us/BrowserView/`): not built. Its
+  `api/search/clientinfo` read 2026-12-15 has `useRecaptchaV3: 1`, `enableServerRecaptcha: 1`
+  and `maxSearchCountBeforeExpired: 5` (a reCAPTCHA v3 check after five searches); the sweep saw
+  reCAPTCHA off on 2026-12-11. robots.txt is 404. The generic BrowserView adapter
+  (`src/equity/adapters/newvision_browserview.py`) raises on these flags, so a Bergen config
+  would refuse every run until the county turns them off.
