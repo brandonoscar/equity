@@ -361,10 +361,10 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
 | `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written for counties whose land-record filings the judgment's source loads; elsewhere yes only where a recorded judgment names the judgment's case by case number and the case has that one judgment (`instrument_case`), otherwise unknown, no row |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
-| `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
-| `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
-| `days_to_surplus_deadline` | sale | number | surplus claim deadline minus as-of date |
-| `winning_bid_minus_debt` | sale | number | winning bid minus the amount of the lien or judgment foreclosed |
+| `surplus_minus_junior_liens` | sale (× instrument) | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien: liens on the sale's parcel (`lien_status`) recorded after the enforced lien and on or before the sale, not released by a release recorded on or before it (a lien whose releases are not loaded counts); only where the sale names the enforced lien, its parcel and its date, and every junior lien states an amount; related: the enforced lien |
+| `junior_liens_without_surplus_claim` | sale (× instrument) | number | count of liens junior to the foreclosed lien (as above) on which no printed surplus claim rests (`surplus_claim.basis_uid`); only for sales whose list prints claims (a `surplus_claim` row from the same source) |
+| `days_to_surplus_deadline` | sale | number | surplus claim deadline minus as-of date; only a deadline the source prints (`deadline_basis = document`), never one from a rule set |
+| `winning_bid_minus_debt` | sale (× instrument) | number | winning bid minus the amount of the lien or judgment foreclosed (its `lien_status` amount, else the instrument's principal); related: the enforced lien |
 
 ### People and companies
 | Fact | Subject | Value | Definition |
@@ -486,6 +486,6 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Review queue by value | review-only matches (`likely`), largest parcel value first, then lien amount (`review_by_value`; `min_value` a setting) |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
-| Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
+| Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline` ≥ `min_days_left` (setting, 1), with `surplus_minus_junior_liens` (`surplus_with_junior_of_record`) |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |
