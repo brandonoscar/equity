@@ -165,7 +165,9 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   `gate eligible` or `gate blocked: <reasons>` and `DECEASED FLAG`, `--show` lists the
   gated rows and death records, and leads carry `gate_eligible`, `gate_blocks`,
   `deceased_flag` and `death_date`. Death lists run per county run (`IL-COOK`), not per
-  state, so they load only where a state folder holds `death_flags.parquet`.
+  state, so they load only where a state folder holds `death_flags.parquet`. Each claim's
+  assignments of record (`claim_assignment.parquet`, `equity.matching.holders`) load as
+  `m_claim_assignment`, read by the collect grade's holder check.
 - **Name flags.** Each printed name gets `name_flag`: `placeholder` (no real word: Ohio's
   statewide `39005 | <parcel id>`), `withheld`, `continued` (`... (CONT'D #1 OF #4)`),
   `government` (cities, counties, treasurers: usually the creditor) or `one_word`. Flagged
@@ -194,6 +196,18 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   snapshots. `--parcel <id> --as-of 2024-06-30` adds who owned it then: snapshot owners in
   force on that date and the grantees of the last deed recorded by then. Before the first
   snapshot and the first deed the answer is empty, not a guess.
+- **Chain of title.** `compact` stores each parcel's deed chain per source
+  (`ownership_periods`: each deed's grantees hold from its recording date to the next deed's)
+  and its facts (`chain_facts`: grantor not the prior grantee, a grantor conveying again
+  without reacquiring, co-owners changed, owner unknown, no deed loaded), both from the
+  index's own deeds (`equity.chain_of_title`; definitions in docs/definitions.md "Chain of
+  title"), with the deed subtype the recorder's code table names (`deed_subtypes`, refilled
+  from `config/recorders/` by `compact` and `pull`) and the tenancy the grantee string prints.
+  `--parcel` shows them as `chain` (periods, open holders, sole-owner windows, facts) and,
+  with `--as-of`, `as_of.chain_owners`; the title report adds who the chain vests the parcel
+  in on each lien's recording date. `compact --only ownership_periods` (or `chain_facts`)
+  rebuilds one. `uv run python -m equity.chain_of_title lake` writes the periods to the lake
+  as `ownership_period` rows of each recorder source.
 - **Net equity.** Where the county has recorder data in the index, `parcel_equity` (stored
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
@@ -281,7 +295,7 @@ read; unknown means the fact is not collected yet, never that it is fine.
 | standing | default judgment or judgment entered, or a recorded lien with no release | satisfied, vacated, dismissed, closed for bankruptcy | case status says neither |
 | enforce_window | before the last day to enforce | past it | no confirmed state rule |
 | lien_recorded | a recorded judgment lien names the debtor | its lien period ended | a court case with no recorded lien linked |
-| holder | | | always (assignments are not collected) |
+| holder | a loaded assignment of record names who holds it now (its latest assignee: `m_claim_assignment`) | | no assignment loaded (the creditor of record may have sold it in a record not loaded), or the latest one names no assignee |
 | senior_debt | equity behind the lien > 0 | equity <= 0 | the county's mortgages are not loaded |
 | title | the debtor is the only owner of record | | co-owners (tenancy by the entireties possible) |
 | homestead | no exemption on the roll | exemption in an unlimited-homestead state | exemption elsewhere, or not on the roll |

@@ -460,6 +460,87 @@ def test_collect_grade_money_judgments_only() -> None:
     assert money(**fjc, nature_of_suit="190") == "pass"  # other contract
 
 
+def _assignments(run: Path, rows: list[tuple[Any, ...]]) -> None:
+    """A matcher run's claim_assignment.parquet (equity.matching.holders.compute)."""
+    import duckdb
+
+    run.mkdir(parents=True)
+    c = duckdb.connect()
+    c.execute(
+        "CREATE TABLE a (uid VARCHAR, assigned_on DATE, basis VARCHAR, origin VARCHAR, "
+        "from_uid VARCHAR, assignors VARCHAR[], assignees VARCHAR[], case_uid VARCHAR)"
+    )
+    c.executemany("INSERT INTO a VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    c.execute(f"COPY a TO '{(run / 'claim_assignment.parquet').as_posix()}' (FORMAT PARQUET)")
+
+
+def _holder(row: dict[str, Any]) -> dict[str, str]:
+    return next(c for c in row["collect_checks"] if c["check"] == "holder")
+
+
+def test_holder_of_record_from_the_run(tmp_path: Path) -> None:
+    """A run's assignments of record load as m_claim_assignment: the latest assignment naming
+    its assignee passes the holder check; one naming nobody, or none loaded, is unknown."""
+    write_sources(tmp_path / "lake", WORLD)
+    _assignments(tmp_path / "derived" / "oh", [
+        ("i1", date(2024, 9, 1), "recorded", "instrument_ref", "x1",
+         ["TESTOWNER CREDIT LLC"], ["TESTFUND ONE LLC"], None),
+        ("i1", date(2025, 2, 1), "recorded", "instrument_ref", "x2",
+         ["TESTFUND ONE LLC"], ["TESTFUND TWO LLC"], None),
+        ("i3", date(2025, 3, 1), "docket", "judgment_event", None, None, None, None),
+        ("i4", date(2025, 3, 1), "recorded", "instrument_ref", "x3", None,
+         ["TESTFUND ONE LLC"], None)])  # fmt: skip
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert _holder(rows[f"{LIENS}:i1"]) == {
+        "check": "holder", "status": "pass",
+        "fact": "holder of record TESTFUND TWO LLC: 2025-02-01 TESTFUND ONE LLC to "
+                "TESTFUND TWO LLC (recorded, x2)"}  # fmt: skip
+    assert "holder" not in rows[f"{LIENS}:i1"]["collect_missing"]
+    assert _holder(rows[f"{LIENS}:i3"])["fact"] == (
+        "assigned, assignee not named: 2025-03-01 assignor not named to assignee not named "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{LIENS}:i4"])["status"] == "pass"
+    assert _holder(rows[f"{LIENS}:i6"]) == {
+        "check": "holder", "status": "unknown",
+        "fact": "no assignment of record loaded (the creditor of record may have sold it in "
+                "a record not loaded)"}  # fmt: skip
+
+
+def test_holder_of_record_of_a_court_case(tmp_path: Path) -> None:
+    """A court case's row (judgment_ref <source>:<case_uid>) finds its judgments'
+    assignments by case; another state's run does not count."""
+    from equity.court_judgments import store_court_judgments
+
+    write_sources(tmp_path / "lake", COURT)
+    row = ("j1", date(2025, 1, 5), "docket", "judgment_event", None, None,
+           ["TESTHOLDER TRUST"], "c1")  # fmt: skip
+    _assignments(tmp_path / "derived" / "fl", [row])
+    _assignments(tmp_path / "derived" / "ga", [("j2", *row[1:7], "c2")])
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    rows = {r["judgment_ref"]: r for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert _holder(rows[f"{CIV}:c1"])["fact"] == (
+        "holder of record TESTHOLDER TRUST: 2025-01-05 assignor not named to TESTHOLDER TRUST "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{CIV}:c2"])["status"] == "unknown"  # its run is another state's
+
+
+def test_holder_check_before_assignments_were_loaded() -> None:
+    """An index with no m_claim_assignment table says assignments were not collected."""
+    import duckdb
+
+    from equity.collect_grade import add_collect_grade
+
+    con = duckdb.connect()
+    [r] = add_collect_grade(con, [{"judgment_ref": f"{LIENS}:i1", "state": "OH",
+                                   "grade": "A", "doc_type": "JUDGMENT_LIEN"}])  # fmt: skip
+    assert _holder(r)["fact"] == "assignments of judgment not collected"
+
+
 def test_claim_package(tmp_path: Path) -> None:
     """One judgment's claim package: the eight questions, the recorded assignment naming the
     holder the record shows, the other judgments against the same debtor record, every ref

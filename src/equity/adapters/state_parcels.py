@@ -18,6 +18,11 @@ Config keys (see config/states/README.md):
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
            or {present: field} ('Y' when the field holds any code, else unknown: an exemption
            code column that is blank for everyone who has none)
+           or {positive: field} ('Y' when the amount is above 0, else unknown: an exemption
+           only some owner-occupants can get, so a 0 says nothing about occupancy)
+           or {lookup: [fields], codes: {code: value}} (the publisher's code table: a listed
+           code in any of the fields gives its value; an unlisted or blank code gives nothing,
+           and listed codes that disagree across the fields give nothing)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
@@ -73,6 +78,8 @@ import yaml
 from equity.adapters.arcgis import ArcGISQuery, fetch_all, get_json
 from equity.adapters.arcgis_adapter import ArcGISCountyAdapter
 from equity.adapters.base import Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.building import PARCEL_COLUMNS as BUILDING_COLUMNS
+from equity.adapters.building import parcel_facts
 from equity.adapters.http import PoliteClient
 from equity.adapters.parcel_location import (
     LOCATION_MODES,
@@ -98,7 +105,8 @@ CANONICAL = (
     "total_value", "assessed_value", "tax_year", "deed_book", "deed_page", "deed_ref",
     "deed_number", "deed_date", "deed_type", "situs_line1", "situs_full", "situs_city",
     "situs_state", "situs_zip", "owner_type", "homestead", "land_use_code", "land_use_desc",
-    "zoning", "lat", "lon", "point",
+    "zoning", "lat", "lon", "point", "year_built", "effective_year_built", "living_sqft",
+    "building_count", "residential_units", "land_sqft", "census_block",
 )  # fmt: skip
 VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
@@ -304,6 +312,10 @@ class StateConfig:
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
                   if isinstance(v, dict) and "present" in v}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
+        names |= {str(v["positive"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "positive" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
         for i in range(self.layer_count):
@@ -363,6 +375,9 @@ def load_config(path: Path) -> StateConfig:
             raise StateConfigError(f"{path.name}: fields.deed_ref needs deed_ref_pattern")
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
+    for canonical, spec in data["fields"].items():
+        if isinstance(spec, dict) and "lookup" in spec:
+            _check_lookup(path.name, canonical, spec)
     deed_types = _deed_types(path.name, data)
     _check_location(path.name, data)
     _check_deed_date(path.name, data["fields"].get("deed_date"))
@@ -478,6 +493,29 @@ def _text(value: Any) -> str | None:
         return None
     s = " ".join(str(value).split())
     return None if s.upper() in _NULLS else s
+
+
+_WHOLE = re.compile(r"^(-?\d+)\.0+$")
+
+
+def _code(value: Any) -> str | None:
+    """A code as text, case-folded, so 4185, '4185' and 4185.0 (a numeric column) match."""
+    text = _text(value)
+    if text is None:
+        return None
+    m = _WHOLE.match(text)
+    return (m.group(1) if m else text).upper()
+
+
+def _check_lookup(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
+    fields, codes = spec.get("lookup"), spec.get("codes")
+    if not (isinstance(fields, list) and fields and all(isinstance(f, str) for f in fields)):
+        raise StateConfigError(f"{name}: fields.{canonical}.lookup must list source fields")
+    if not (isinstance(codes, dict) and codes and all(isinstance(v, str) for v in codes.values())):
+        raise StateConfigError(f"{name}: fields.{canonical}.codes must map codes to text values")
+    keys = [_code(k) for k in codes]
+    if None in keys or len(set(keys)) != len(keys):
+        raise StateConfigError(f"{name}: fields.{canonical}.codes has a blank or repeated code")
 
 
 def _money(value: Any) -> str | None:
@@ -755,6 +793,19 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # An exemption code column (e.g. Pierce's senior exemption 'SA'): any code means
             # yes; a blank means only that no code is on file, so it stays unknown.
             return "Y" if _text(attrs.get(str(spec["present"]))) else None
+        if isinstance(spec, dict) and "positive" in spec:
+            # An exemption amount that only some owner-occupants qualify for (Ohio's homestead
+            # exemption: 65 or older, disabled, surviving spouse): above 0 is a yes, while 0
+            # says nothing about whether the owner lives there.
+            amount = _money(attrs.get(str(spec["positive"])))
+            return "Y" if amount is not None and float(amount) > 0 else None
+        if isinstance(spec, dict) and "lookup" in spec:
+            # The publisher's code table (NY's STAR exemption codes in ten exemption columns,
+            # Maryland's owner-occupancy code): only listed codes say anything.
+            table = {_code(k): v for k, v in spec["codes"].items()}
+            found = {table[c] for f in spec["lookup"]
+                     if (c := _code(attrs.get(str(f)))) is not None and c in table}  # fmt: skip
+            return found.pop() if len(found) == 1 else None
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
@@ -801,7 +852,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             yield ctx.fact("parcel", parcel_uid=uid, parid_raw=local_id, situs_address_id=situs_id,
                            land_use_code=_text(self._get(a, "land_use_code")),
                            land_use_desc=_text(self._get(a, "land_use_desc")),
-                           zoning=_text(self._get(a, "zoning")))  # fmt: skip
+                           zoning=_text(self._get(a, "zoning")),
+                           **self._building(a, observed))  # fmt: skip
             loc = self._location(a, shape, [s for _, s in groups[local_id]])
             if loc is not None:
                 yield ctx.fact("parcel_geometry", parcel_uid=uid, valid_from=observed,
@@ -842,6 +894,18 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                                    valid_from=start,
                                    homestead=parse_homestead(self._get(a, "homestead")),
                                    **values)  # fmt: skip
+
+    def _building(self, a: Mapping[str, Any], observed: date) -> dict[str, Any]:
+        """Building and land facts (equity.adapters.building) from the mapped fields. A year
+        built is checked against the roll's tax year, or the retrieval year without one."""
+        year_raw = _text(self._get(a, "tax_year"))
+        year = (
+            int(year_raw.split(".")[0]) if year_raw and year_raw.split(".")[0].isdigit() else None
+        )
+        return parcel_facts(
+            roll_year=year or observed.year,
+            **{f"{c}_raw": self._get(a, c) for c in BUILDING_COLUMNS},
+        )
 
     def features(
         self, fetched: Fetched
