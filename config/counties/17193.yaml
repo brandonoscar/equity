@@ -1,0 +1,53 @@
+source_id: il.white.parcels
+state: IL
+# White County (IL) parcels: hosted feature layer 'Staging' (layer 0 of Parcels_WhiteIL2) in the
+# ArcGIS Online org of Sidwell, the county's GIS vendor (item e91d601ea93b4b3494866b7d3b0a39ea,
+# snippet 'Last automated update' 2026-12-15, a Sidwell sync log in the description), shown as
+# 'Parcel' in the web map (f59de41d) of the Sidwell experience (f893acf6) that the
+# whitecounty-il.gov 'GIS ONLINE MAPPING' page links. Data last edited 2026-12-15;
+# date_of_sale runs into 2026 (251 sales dated 2026). 20,937 rows on 2026-12-15,
+# Primary_Owner filled on 20,671: owner, owner mailing address, site address and property
+# class (Sidwell schema like il.hancock.parcels).
+# The layer is named 'Staging' and the experience's search widgets point at an older, now empty
+# service (Parcels_WhiteIL): the URL may change when Sidwell republishes; point layer_url at
+# the layer the experience's web map shows as 'Parcel'.
+# PIN (the 10-digit tax-system number) is on every owner row and repeats (20,392 distinct on
+# 20,671; split and multipart shapes): the lowest OBJECTID row wins. Only owner rows are read
+# (the filter), so no parcel loses its owner to a nameless shape (263 nameless shapes carry a
+# PIN). alternate_parcel_number / ALTPin are the older township numbers (letters + digits,
+# equal to PIN on 1 row) and are not the key.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_WhiteIL2/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "193"}
+filter: "Primary_Owner IS NOT NULL AND Primary_Owner <> '' AND Primary_Owner <> ' '"
+fields:
+  parcel_id: PIN
+  # Primary_Owner is the owner of record, the whole owner line; 83 owner rows carry a care-of
+  # or ATTN part inside it, kept as published (no other owner field on those rows).
+  owner1: Primary_Owner
+  # Secondary_Owner (filled on 3,372 owner rows) is not mapped as owner2: it equals
+  # Mail_To_Name (the tax-bill addressee) on 873 of them (859 with the whole mail-to address
+  # block) and 16 are care-of lines, so it mixes second owners with the mail-to party.
+  # Mail_To_Name / Mail_To_Address_* (differs from Primary_Owner on 4,779 owner rows) are never
+  # owners and are not mapped.
+  # Primary_Owner_Address_1 / _2 / _City_State_Zip are the primary owner's own address ('CITY
+  # ST ZIP' on 19,463 of the 19,510 owner rows that have one); Address_1 holds a care-of or
+  # ATTN line on 96 rows, kept as published (Address_2 is filled on 723).
+  mail_line1: Primary_Owner_Address_1
+  mail_line2: Primary_Owner_Address_2
+  mail_city_state_zip: Primary_Owner_City_State_Zip
+  # site_address is the street line (filled on 8,318 owner rows; 7,555 start with a house
+  # number, none with a '0' house number; the rest carry only the road name).
+  # Site_City_State_Zip ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: Property_Class   # Illinois property class without leading zeros: 21, 40, 30, 11, 90 ...
+value_basis: "No values are mapped: the layer splits the assessment into farm_land, farm_building, non_farm_land and non_farm_building with no total and has no tax-year or assessment-year field; assessed_last is a timestamp text ('11/30/2026 1:40:19 PM' on owner rows), not a roll year, so no assessment facts are emitted. tax_billed (tax amount), tax_code, tax_status and the exemption flags (hel_flag ...) are not mapped. Deed fields are not mapped: date_of_sale (7,118 owner rows; 317 in 2024, 372 in 2025, 251 in 2026) is a sale date written as text 'MM/DD/YYYY h:mm:ss AM' (not a recording date, and not a form the adapter's deed_date reads), and Document (14,104 owner rows) / document_no2 have no readable date beside them. Legal_Description, lot_dimension, township, City and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e91d601ea93b4b3494866b7d3b0a39ea
+  summary: "White County, Illinois parcels hosted on ArcGIS Online by Sidwell, the county's GIS vendor (hosted feature service Parcels_WhiteIL2, item e91d601ea93b4b3494866b7d3b0a39ea, 'Last automated update' 2026-12-15), public, query only, free, no login, token or fee. The whitecounty-il.gov 'GIS ONLINE MAPPING' page links the Sidwell experience (f893acf6) whose web map (f59de41d) uses this layer. No licenseInfo, accessInformation or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the experience item carries only Esri's Apache-2.0 template text and no county terms, data-sale, redistribution or bulk-use wording was found (research notes county_check30.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); whitecounty-il.gov/robots.txt allows these pages (research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

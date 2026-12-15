@@ -1,0 +1,55 @@
+source_id: il.warren.parcels
+state: IL
+# Warren County (IL) parcels: hosted feature layer 'Parcels_TaxRoll' (layer 30 of
+# Parcels_TaxRoll, a parcel-fabric layer joined to the Devnet tax roll) in the county's ArcGIS
+# Online org (urlKey warrenco-094, item 6037ae56a4fe4b2991fd5f4c86200f90), kept current by
+# the county's GIS vendor Sidwell (snippet 'Last automated update' 2026-11-03) and used by the
+# web map (d0cccabd) of the Sidwell Portico experience (4ac7cef3) that the county Supervisor of
+# Assessments page links as 'Maps'. Data last edited 2026-11-03; Sale_Date runs to December
+# 2025. 14,136 rows on 2026-12-15, Owner_Name_1 filled on 12,964: owner, owner mailing address,
+# site address and property class (Devnet schema like il.woodford.parcels).
+# The same page also links an older viewer whose layer (parcels/0) stops at tax year 2023: it
+# is stale and not used.
+# Name (aliased 'PIN', the 10-digit tax-system number) is on every owner row and repeats
+# (12,803 distinct on 12,964; split and multipart shapes): the lowest OBJECTID row wins.
+# Parcel_Number is the same number with the leading zero dropped on 9,562 owner rows, so it is
+# not the key. Only current owner rows are read (the filter; no owner row is a retired fabric
+# parcel on 2026-12-15).
+layer_url: https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/Parcels_TaxRoll/FeatureServer/30
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "187"}
+filter: "Owner_Name_1 IS NOT NULL AND Owner_Name_1 <> '' AND Owner_Name_1 <> ' ' AND RetiredByRecord IS NULL"
+fields:
+  parcel_id: Name
+  # Owner_Name_1 is the owner of record, the whole owner line; 59 owner rows carry a care-of or
+  # ATTN part inside it, kept as published (no other owner field on those rows).
+  owner1: Owner_Name_1
+  # Owner_Name_2 is filled on 6 owner rows: 5 equal Billing_Name and 2 are care-of lines, so
+  # it is not mapped as owner2. Billing_Name / Billing_* are the taxpayer (Billing_Name differs
+  # from Owner_Name_1 on 969 owner rows) and Grantee is the buyer named with the last sale:
+  # never owners, not mapped.
+  # Address / Address_2 are the owner's mailing lines (Address on 12,958 owner rows, 1,200 of
+  # them a care-of or ATTN line, kept as published; Address_2 on 5,219).
+  mail_line1: Address
+  mail_line2: Address_2
+  # City_State runs the city and state together with no space ('CITYST'; no owner row
+  # has a space or comma before a 2-letter state), so it is not mapped and the mailing address
+  # has no city or state. Zip_Code is numeric: a 9-digit ZIP+4 on 10,463 owner rows and 5
+  # digits on 2,441 (the first five digits are the ZIP); 36 are ZIP+4 with the leading zero
+  # lost and 18 short ZIPs (no ZIP), kept as published.
+  mail_zip: Zip_Code
+  # Site_Address_1 is the street line (filled on 12,954 owner rows; 7,152 start with a house
+  # number, none with a '0' house number; the rest carry only the road name). Site_Address_2
+  # has no canonical slot and is not split.
+  situs_line1: Site_Address_1
+  situs_state: {const: IL}
+  land_use_code: Property_Class   # Illinois property class: 40, 21, 11, 30, 90, 60 ...
+value_basis: "No values are mapped: Non_Farm_Land, Non_Farm_Building, Farm_Homesite, Farm_Land, Farm_Dwelling, Farm_Building and Mineral split the assessment with no total, and the layer names no tax or assessment year (HIE_Year is the home-improvement exemption year), so no assessment facts are emitted. Deed fields are not mapped: Document_Number (2,082 owner rows, 'YYYYR-NNNN' shapes) sits beside Sale_Date (2,083), a sale date stored as a number M(M)DDYY with the leading zero lost (1,603 five-digit values for January-September, 480 six-digit), which the adapter's mmddyy reader (six-digit text) would read only for October-December sales, so the reference cannot be dated consistently. Land_Use_Code is blank on every owner row. Net_Sale_Price, Tax_Code, the exemption fields and flags, Legal_Description_1-4, Township_* and the acreage fields are not mapped; created_user / last_edited_user are never fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6037ae56a4fe4b2991fd5f4c86200f90
+  summary: "Warren County, Illinois ArcGIS Online organization (urlKey warrenco-094), hosted feature service Parcels_TaxRoll kept current by Sidwell, the county's GIS vendor (item 6037ae56a4fe4b2991fd5f4c86200f90, 'Last automated update' 2026-11-03), public, query and extract, free, no login, token or fee. The county Supervisor of Assessments page (warrencountyil.gov) links the Sidwell Portico experience (4ac7cef3) whose web map (d0cccabd) uses this layer. No licenseInfo, accessInformation or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the Portico disclaimer is as-is / no-warranty only, and the office sells only paper property record cards and maps by invoice, with no GIS data sale, redistribution or bulk-use wording (research notes county_check30.md). No /llms.txt on portico.sidwellco.com (404). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); portico.sidwellco.com/robots.txt 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

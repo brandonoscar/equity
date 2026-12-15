@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 2,
+   "PIN": "1927400002",
+   "Primary_Owner": "TESTOWNER 5B4A07",
+   "Primary_Owner_Address_1": "",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "  ",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "2327100001",
+   "Primary_Owner": "TESTOWNER 532A51 LLC",
+   "Primary_Owner_Address_1": "917 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "SELMER TN 38375",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "1925400002",
+   "Primary_Owner": "TESTOWNER A06E6F LLC",
+   "Primary_Owner_Address_1": "",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "  ",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "2430200001",
+   "Primary_Owner": "TESTOWNER F665F3 LLC",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "415 TEST ST",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "1926300001",
+   "Primary_Owner": "TESTOWNER 5B4A07",
+   "Primary_Owner_Address_1": "",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "  ",
+   "Property_Class": 11,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "2321400001",
+   "Primary_Owner": "TESTOWNER BEA0C7 LLC",
+   "Primary_Owner_Address_1": "294 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "EVANSVILLE IN 47720",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "1925400001",
+   "Primary_Owner": "TESTOWNER BED005 LLC",
+   "Primary_Owner_Address_1": "6730 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "VICTORIA TX 779041103",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "2322300001",
+   "Primary_Owner": "TESTOWNER BEA0C7 LLC",
+   "Primary_Owner_Address_1": "294 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "EVANSVILLE IN 47720",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "1929400003",
+   "Primary_Owner": "TESTOWNER 90C730",
+   "Primary_Owner_Address_1": "2699 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "CARMI IL 62821",
+   "Property_Class": 40,
+   "site_address": "222 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "1721406003",
+   "Primary_Owner": "TESTOWNER 140B28",
+   "Primary_Owner_Address_1": "9058 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "NORRIS CITY IL 62869",
+   "Property_Class": 30,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "2323400004",
+   "Primary_Owner": "TESTOWNER 8C11A0",
+   "Primary_Owner_Address_1": "4530 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "MOUNT VERNON IN 47620",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "2323400005",
+   "Primary_Owner": "TESTOWNER 0C99B4 LLC",
+   "Primary_Owner_Address_1": "6511 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "2323400002",
+   "Primary_Owner": "TESTOWNER F665F3 LLC",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "415 TEST ST",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "2420300001",
+   "Primary_Owner": "TESTOWNER F665F3 LLC",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "415 TEST ST",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "2419300001",
+   "Primary_Owner": "TESTOWNER E8E0D9",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "2419400001",
+   "Primary_Owner": "TESTOWNER F665F3 LLC",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "415 TEST ST",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "2322100001",
+   "Primary_Owner": "TESTOWNER BEA0C7 LLC",
+   "Primary_Owner_Address_1": "294 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "EVANSVILLE IN 47720",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "2420100002",
+   "Primary_Owner": "TESTOWNER F665F3 LLC",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "415 TEST ST",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "2323200002",
+   "Primary_Owner": "TESTOWNER 8C11A0",
+   "Primary_Owner_Address_1": "4530 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "MOUNT VERNON IN 47620",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "2323200003",
+   "Primary_Owner": "TESTOWNER 0C99B4 LLC",
+   "Primary_Owner_Address_1": "6511 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "2419100004",
+   "Primary_Owner": "TESTOWNER E8E0D9",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "2324200003",
+   "Primary_Owner": "TESTOWNER E8E0D9",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "2419100002",
+   "Primary_Owner": "TESTOWNER E8E0D9",
+   "Primary_Owner_Address_1": "148 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "STURGIS KY 42459",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "2321100001",
+   "Primary_Owner": "TESTOWNER 0FC56C",
+   "Primary_Owner_Address_1": "1559 TEST ST",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "MOUNT VERNON IN 47620",
+   "Property_Class": 21,
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 26,
+   "PIN": "2321100002",
+   "Primary_Owner": "TESTOWNER 5B4A07",
+   "Primary_Owner_Address_1": "",
+   "Primary_Owner_Address_2": "",
+   "Primary_Owner_City_State_Zip": "  ",
+   "Property_Class": 21,
+   "site_address": ""
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_WhiteIL2/FeatureServer/0",
+ "where": "(Primary_Owner IS NOT NULL AND Primary_Owner <> '' AND Primary_Owner <> ' ') AND (1=1)"
+}

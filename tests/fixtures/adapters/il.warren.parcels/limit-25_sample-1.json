@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Address": "6467 TEST ST",
+   "Address_2": "",
+   "Name": "0110023200",
+   "OBJECTID": 1,
+   "Owner_Name_1": "TESTOWNER F72447",
+   "Property_Class": 40,
+   "Site_Address_1": "4754 TEST ST",
+   "Zip_Code": 614559320
+  },
+  {
+   "Address": "5529 TEST ST",
+   "Address_2": "2786 TEST ST",
+   "Name": "0110036000",
+   "OBJECTID": 2,
+   "Owner_Name_1": "TESTOWNER 8BF694",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614109600
+  },
+  {
+   "Address": "2085 TEST ST",
+   "Address_2": "",
+   "Name": "0110040900",
+   "OBJECTID": 3,
+   "Owner_Name_1": "TESTOWNER 36BBE5",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614018641
+  },
+  {
+   "Address": "3376 TEST ST",
+   "Address_2": "",
+   "Name": "1102700310",
+   "OBJECTID": 4,
+   "Owner_Name_1": "TESTOWNER 050907",
+   "Property_Class": 40,
+   "Site_Address_1": "977 TEST ST",
+   "Zip_Code": 614739278
+  },
+  {
+   "Address": "6934 TEST ST",
+   "Address_2": "1425 TEST ST",
+   "Name": "0110023100",
+   "OBJECTID": 5,
+   "Owner_Name_1": "TESTOWNER 867856",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614018729
+  },
+  {
+   "Address": "1737 TEST ST",
+   "Address_2": "730 TEST ST",
+   "Name": "0102301000",
+   "OBJECTID": 6,
+   "Owner_Name_1": "TESTOWNER CB4548",
+   "Property_Class": 11,
+   "Site_Address_1": "8418 TEST ST",
+   "Zip_Code": 614159051
+  },
+  {
+   "Address": "9075 TEST ST",
+   "Address_2": "",
+   "Name": "0110037200",
+   "OBJECTID": 7,
+   "Owner_Name_1": "TESTOWNER 928A50",
+   "Property_Class": 40,
+   "Site_Address_1": "2145 TEST ST",
+   "Zip_Code": 61415
+  },
+  {
+   "Address": "8959 TEST ST",
+   "Address_2": "",
+   "Name": "1102700300",
+   "OBJECTID": 8,
+   "Owner_Name_1": "TESTOWNER 822C5B",
+   "Property_Class": 21,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 62656
+  },
+  {
+   "Address": "7369 TEST ST",
+   "Address_2": "3800 TEST ST",
+   "Name": "0110041200",
+   "OBJECTID": 9,
+   "Owner_Name_1": "TESTOWNER ED97C3",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 615711385
+  },
+  {
+   "Address": "6983 TEST ST",
+   "Address_2": "7502 TEST ST",
+   "Name": "0110040800",
+   "OBJECTID": 10,
+   "Owner_Name_1": "TESTOWNER 509B05",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614359757
+  },
+  {
+   "Address": "6934 TEST ST",
+   "Address_2": "1425 TEST ST",
+   "Name": "0110023000",
+   "OBJECTID": 11,
+   "Owner_Name_1": "TESTOWNER 867856",
+   "Property_Class": 40,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614018729
+  },
+  {
+   "Address": "9075 TEST ST",
+   "Address_2": "",
+   "Name": "0110037300",
+   "OBJECTID": 12,
+   "Owner_Name_1": "TESTOWNER 928A50",
+   "Property_Class": 40,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 61415
+  },
+  {
+   "Address": "220 TEST ST",
+   "Address_2": "5339 TEST ST",
+   "Name": "0602100700",
+   "OBJECTID": 13,
+   "Owner_Name_1": "TESTOWNER 6A4AA1",
+   "Property_Class": 90,
+   "Site_Address_1": "2814 TEST ST",
+   "Zip_Code": 61473
+  },
+  {
+   "Address": "3719 TEST ST",
+   "Address_2": "",
+   "Name": "1102700200",
+   "OBJECTID": 14,
+   "Owner_Name_1": "TESTOWNER 88B90D",
+   "Property_Class": 11,
+   "Site_Address_1": "2722 TEST ST",
+   "Zip_Code": 614739115
+  },
+  {
+   "Address": "6469 TEST ST",
+   "Address_2": "",
+   "Name": "0110035900",
+   "OBJECTID": 15,
+   "Owner_Name_1": "TESTOWNER 560B80",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614159059
+  },
+  {
+   "Address": "1512 TEST ST",
+   "Address_2": "3272 TEST ST",
+   "Name": "0110040700",
+   "OBJECTID": 16,
+   "Owner_Name_1": "TESTOWNER 8036EC",
+   "Property_Class": 40,
+   "Site_Address_1": "7336 TEST ST",
+   "Zip_Code": 527227331
+  },
+  {
+   "Address": "5032 TEST ST",
+   "Address_2": "7253 TEST ST",
+   "Name": "0110037400",
+   "OBJECTID": 17,
+   "Owner_Name_1": "TESTOWNER C9034C",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 612541217
+  },
+  {
+   "Address": "2986 TEST ST",
+   "Address_2": "",
+   "Name": "0102000400",
+   "OBJECTID": 18,
+   "Owner_Name_1": "TESTOWNER E429D7",
+   "Property_Class": 40,
+   "Site_Address_1": "2252 TEST ST",
+   "Zip_Code": 614159016
+  },
+  {
+   "Address": "2536 TEST ST",
+   "Address_2": "172 TEST ST",
+   "Name": "0110041300",
+   "OBJECTID": 19,
+   "Owner_Name_1": "TESTOWNER 809909",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614101020
+  },
+  {
+   "Address": "1512 TEST ST",
+   "Address_2": "3272 TEST ST",
+   "Name": "0110040600",
+   "OBJECTID": 20,
+   "Owner_Name_1": "TESTOWNER 8036EC",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 527227331
+  },
+  {
+   "Address": "6395 TEST ST",
+   "Address_2": "5874 TEST ST",
+   "Name": "0110043500",
+   "OBJECTID": 21,
+   "Owner_Name_1": "TESTOWNER 90BAC9",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614553116
+  },
+  {
+   "Address": "8620 TEST ST",
+   "Address_2": "7253 TEST ST",
+   "Name": "0110037500",
+   "OBJECTID": 22,
+   "Owner_Name_1": "TESTOWNER 88E2D0",
+   "Property_Class": 40,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 612541217
+  },
+  {
+   "Address": "1114 TEST ST",
+   "Address_2": "",
+   "Name": "0110037700",
+   "OBJECTID": 23,
+   "Owner_Name_1": "TESTOWNER 1A4476",
+   "Property_Class": 30,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 614159059
+  },
+  {
+   "Address": "1114 TEST ST",
+   "Address_2": "",
+   "Name": "0110037600",
+   "OBJECTID": 24,
+   "Owner_Name_1": "TESTOWNER E6F693",
+   "Property_Class": 40,
+   "Site_Address_1": "1111 TEST ST",
+   "Zip_Code": 614159059
+  },
+  {
+   "Address": "7650 TEST ST",
+   "Address_2": "7473 TEST ST",
+   "Name": "0150000200",
+   "OBJECTID": 25,
+   "Owner_Name_1": "TESTOWNER F2E02C",
+   "Property_Class": 21,
+   "Site_Address_1": "8235 TEST ST",
+   "Zip_Code": 346382834
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/Parcels_TaxRoll/FeatureServer/30",
+ "where": "(Owner_Name_1 IS NOT NULL AND Owner_Name_1 <> '' AND Owner_Name_1 <> ' ' AND RetiredByRecord IS NULL) AND (1=1)"
+}
