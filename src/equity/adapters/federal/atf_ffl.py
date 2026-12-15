@@ -27,6 +27,9 @@ project's client with an Akamai 403 "Access Denied" on 2026-11-25. The adapter d
 around it and is not registered: save the month's list from the page by hand to
 data/manual/us.atf.ffl/ (any of .txt, .csv, .xlsx; a zip of them too) or pass path=<file>.
 U.S. government data, free, no login.
+
+Skipped by the buyer: their answers (Bonus, "Skip") list ATF FFL among datasets not to load,
+so it stays unregistered even if the site lets the client in; the code is kept, not run.
 """
 
 from __future__ import annotations

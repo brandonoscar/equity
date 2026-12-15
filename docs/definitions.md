@@ -58,7 +58,9 @@ as the source config says (`oh.clermont.delinquent_utility_assessments`: certifi
 duplicate). Neither kind carries a priority or a deadline; those wait on the owner.
 
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
-`child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
+`child_support_warrant` and `medical_lien` (a lien for unpaid medical care; no source carries
+it yet). A medical lien counts as a lien ahead on its parcel and is never a lead signal (the
+buyer's answers Q34). Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
 and the search tooling's filters keep them out of searches (docs/search.md "Restricted debt
 kinds").
