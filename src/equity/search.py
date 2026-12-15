@@ -924,8 +924,8 @@ def show_parcel(
 def _parcel_extras(
     con: duckdb.DuckDBPyConnection, uids: set[str]
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Per parcel: tax delinquency listings, links to other parcels (splits, merges, condo
-    units), land and building values, and owner types."""
+    """Per parcel: tax delinquency listings, tax-sale stages, links to other parcels (splits,
+    merges, condo units), land and building values, and owner types."""
     if not uids:
         return {}
     q = {
@@ -941,6 +941,9 @@ def _parcel_extras(
         "owner_types": "SELECT parcel_uid, source_id, source_id || ':' || party_id AS ref, "
                        "owner_type FROM owner_types WHERE parcel_uid IN {u}",
     }  # fmt: skip
+    if _has(con, "tax_sale_events"):  # indexes built before it lack the table
+        q["tax_sale_events"] = ("SELECT * FROM tax_sale_events WHERE parcel_uid IN {u} "
+                                "ORDER BY event_date DESC, source_id, status_raw")  # fmt: skip
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for key, sql in q.items():
         by: dict[str, list[dict[str, Any]]] = {}

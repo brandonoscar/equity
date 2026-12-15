@@ -40,6 +40,9 @@ parties:
   - {role: creditor, const: District of Columbia Office of Tax and Revenue, person_names: false}
 parcel: {kind: pin, field: ssl, county_fips: "11001", rewrite: {pattern: '^([0-9]{4})-([A-Z]*) -([0-9A-Z]{4})$', replace: '\1\2\3'}}
 extra_pii: [premise, street, premise_address]
+# Stages: offered at the tax lien sale, dated the list's printed as-of date, with the taxes owed.
+tax_sale_events:
+  - {stage: offered, date: list_date, amount: taxes_owed}
 terms:
   url: https://otr.cfo.dc.gov/page/real-property-tax-lien-sale-and-resources
   summary: "DC OCFO Office of Tax and Revenue tax lien sale list, a free PDF published for bidders (and advertised under D.C. Code 47-1340) on otr.cfo.dc.gov, no login, CAPTCHA or fee; no license or reuse restriction stated on the page. otr.cfo.dc.gov/robots.txt disallows only Drupal core paths."

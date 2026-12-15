@@ -316,6 +316,37 @@ means the institution is exempt from reporting the field.
 | `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
 | `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
 
+### Tax-sale stages (`tax_sale_event`; V0006)
+
+What a tax-sale list loaded as a lien source (`tax_sale_events` in its `config/liens/` file,
+`equity.adapters.tax_sale_events`) prints about where a parcel stands in the tax-sale process.
+One row per stage the list prints, per parcel, per distinct date, tax year, certificate and
+printed status of the list's row (`record_key`). Nothing is computed: no date from a year, no
+deadline from a statute, no balance from interest rules.
+
+| Column | Definition |
+|---|---|
+| `status_raw` | the stage, then `: ` and the list's own status text when it prints one (`certificate_sale: REDEEMED`, `offered: 90 Day Notice`, `adjudicated: AJ`). Stages: `delinquent` (on a delinquent tax list or defaulted roll), `certified` (certified delinquent), `certificate_sale` (a tax lien certificate sold to a bidder, or the list's sale result), `struck_off` (no bid: the certificate or parcel struck off to the county or state), `deed_application` (a tax deed applied for), `deed_sale` (the parcel sold at a tax deed or forfeited land sale), `deed_issued` (a tax deed issued, to a buyer or the state), `redeemed`, `forfeited` (forfeited to the county, state or treasurer), `adjudicated` (adjudicated to a Louisiana parish or city), `offered` (on the list for an upcoming lien, deed or land sale) |
+| `event` | `listed_delinquent`, `certified_to_auditor`, `sold`, `deed_issued`, `redeemed` when the list prints the stage's own date; `status_reported` when it prints none (the row is dated the list's own date, or the day it was read: the list, as of that date, shows the parcel at that stage; `delinquent` keeps `listed_delinquent`) and for stages with no event value of their own (`struck_off`, `deed_application`, `forfeited`, `adjudicated`, `offered`) |
+| `event_date` | the stage's date as printed; a bare year is not a date, so a list printing only a sale year writes no dated sale. Never after the day the list was read |
+| `amount` | the amount the list prints with the stage, as printed: owed or redeemable (`delinquent`, `forfeited`, `offered`, `struck_off` face amount), paid by the buyer (`certificate_sale`), paid to redeem (`redeemed`). Los Angeles County's defaulted roll: `Redemption_Amount`, the amount to redeem as the roll computes it for its `Compute_MonthYear` |
+| `tax_year` | the tax year the list prints for the stage |
+| `certificate_no` | the certificate, sale or bid number the list prints |
+
+No loaded list prints a redemption deadline per row. A migration would give `tax_sale_event`
+the event values `forfeited`, `adjudicated`, `offered`, `struck_off` and columns
+`redemption_deadline` (as printed), `redemption_amount` and `amount_as_of`, so these can move
+out of `status_raw` and `amount`.
+
+### Tax balance history (`data/derived/tax_balances/`, `equity.tax_balances`)
+
+The amount each delinquent-tax or tax-lien listing (debt kind `tax_delinquency` or
+`tax_lien`) showed in each dated snapshot of its source: `amount` is `principal_amount` as
+printed on that snapshot date; `previous_amount` the source's snapshot just before, when the
+listing was on it; `amount_change` the difference of the two printed amounts. `on_list` is
+false on the first snapshot a listing is missing from after being on the one before; nothing
+says why it dropped. Balances between snapshots are not estimated.
+
 ### Document types added in V0051
 
 What a recorded document is, as the recorder's index or the source names it. The type says

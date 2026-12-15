@@ -175,6 +175,9 @@ Config keys:
                       the row's amount, surplus_status held, the first lot named); sale_type is
                       one of VOCABULARIES[forced_sale.sale_type], holder of
                       [forced_sale.surplus_holder]
+  tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
+                      when}]: the tax-sale stages the list prints, as tax_sale_event rows on
+                      the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
@@ -265,6 +268,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
+from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -388,6 +392,12 @@ def load_lien_config(path: Path) -> LienConfig:
         or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
     ):
         raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
+    if "tax_sale_events" in data:
+        try:
+            tax_sale_events.check(data["tax_sale_events"], data.get("year_dates") or (),
+                                  data.get("listed_on"))  # fmt: skip
+        except ValueError as e:
+            raise LienConfigError(f"{path.name}: {e}") from e
     return LienConfig(data)
 
 
@@ -1658,6 +1668,12 @@ class LienAdapter(Adapter):
                                method="index_parcel_id",
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
             yield from self._facts(ctx, uid, rows)
+            if cfg.get("tax_sale_events"):
+                read_on = fetched.retrieved_at.date()
+                listed = _date(str(cfg.get("list_date") or "")) or read_on
+                yield from tax_sale_events.events(
+                    ctx, cfg["tax_sale_events"], rows, [p for p, _c in lots if p], listed,
+                    read_on, _date, _amount)  # fmt: skip
             yield from self._parties(ctx, uid, rows)
             surplus = cfg.get("surplus")
             if surplus is not None:

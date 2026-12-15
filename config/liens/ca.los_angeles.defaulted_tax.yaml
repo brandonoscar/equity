@@ -28,6 +28,14 @@ amount: Redemption_Amount
 released_on: Redemption_Date        # MM/DD/YYYY text
 parties: []
 parcel: {kind: pin, field: Group_Number, county_fips: "06037"}   # = ca.losangeles.parcels AIN
+# Stages (equity.adapters.tax_sale_events): each defaulted period still open on the roll as read
+# (tax year = Defaulted_Year; amount = Redemption_Amount, the amount to redeem as the roll
+# computes it for Compute_MonthYear), and the redemption on its printed Redemption_Date. The
+# roll prints no redemption deadline.
+tax_sale_events:
+  - {stage: delinquent, date: listed, tax_year: Defaulted_Year, amount: Redemption_Amount,
+     when: {Redemption_Date: ""}}
+  - {stage: redeemed, date: Redemption_Date, tax_year: Defaulted_Year}
 terms:
   url: https://www.arcgis.com/home/item.html?id=aeb753fe8c894e93836463b61c6d80e5
   summary: "Los Angeles County Treasurer and Tax Collector 'TTC Secured Defaulted Property Taxes' (County of Los Angeles ArcGIS Online org), free, no login. No licenseInfo on the item (read 2026-11-25); the county's eGIS Hub terms of use apply to its open data. Internal use, not redistributed. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."

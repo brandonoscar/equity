@@ -136,9 +136,19 @@ FACT_TABLES: dict[str, FactTable] = {
             not_after_retrieval=("observed_on",),
             unhashed=("observed_on",),
         ),
+        # One lien (record_key) can print several stages, tax years and certificates for a
+        # parcel on one day; the stage leads status_raw (equity.adapters.tax_sale_events).
         FactTable(
             "tax_sale_event",
-            ("parcel_uid", "event", "event_date"),
+            (
+                "record_key",
+                "parcel_uid",
+                "event",
+                "event_date",
+                "tax_year",
+                "certificate_no",
+                "status_raw",
+            ),
             event_date="event_date",
             not_after_retrieval=("event_date",),
         ),
