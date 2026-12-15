@@ -91,3 +91,96 @@ def test_the_contact_log_only_appends(tmp_path: Path, monkeypatch: pytest.Monkey
     with pytest.raises(ValueError, match="claim and a channel"):
         lead_export.add_contact("", "phone", "", path=log)
     assert lead_export.main(["export", "--run", "XX", "--derived", str(tmp_path)]) == 1
+
+
+def test_intake_writes_every_claim_in_the_template_columns(
+    lake: Path,  # noqa: F811
+    tmp_path: Path,
+    config: None,  # noqa: F811
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    _run(lake, tmp_path / "zz")
+    for name in ("open_claims", "more_than_one_home"):
+        spec = searches.load(Path(__file__).parents[1] / f"config/searches/{name}.yaml")
+        searches.run_search(spec, "zz", tmp_path)
+    out = tmp_path / "intake.csv"
+    kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
+    assert lead_export.intake("ZZ", out, **kw) == 4  # type: ignore[arg-type]
+    with out.open() as f:
+        header = next(csv.reader(f))
+    assert header == [c["header"] for c in lead_export.load_template()]
+    rows = {r["Record ID"]: r for r in _rows(out)}
+    assert list(rows) == ["j1", "i1", "i3", "i2"]  # largest first; released ones kept
+    j1, i1, i2, i3 = rows["j1"], rows["i1"], rows["i2"], rows["i3"]
+    # A court judgment: entry date, creditor of record, people, parcels, homestead.
+    assert (j1["Judgment entry date"], j1["Original creditor"], j1["Debtor name"]) == (
+        "2020-06-01", "BIG LENDER INC", "JOHN A SMITH")  # fmt: skip
+    assert (j1["Debtor type"], j1["Number of parcels linked"], j1["Homestead claimed"]) == (
+        "Individual", "3", "Yes")  # fmt: skip
+    assert (
+        j1["Other judgments against debtor"] == "OLD BANK 1000.0 2020-01-01 no release found [i1]"
+    )
+    # j1 is the one that was paid: its debtor paid no other claim; i1's debtor paid j1.
+    assert (j1["Debtor paid another judgment"], i1["Debtor paid another judgment"]) == ("", "Yes")
+    assert j1["Lead flags"].split("; ") == ["more_than_one_home", "release_found"]
+    assert j1["Satisfaction status"] == ""  # a court release may be a vacatur: flag only
+    assert i1["Lead flags"].split("; ") == ["more_than_one_home", "open_claims"]
+    assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
+                                  "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
+    assert (i2["Satisfaction status"], i2["Debtor type"]) == ("Satisfied", "Business entity")
+    assert (i3["Number of parcels linked"], i3["Real property linked"]) == ("0", "")
+    # Never collected here: left blank, not guessed.
+    for col in ("Current holder of record", "Debtor bankruptcy", "Clock status", "Priority"):
+        assert {r[col] for r in rows.values()} == {""}
+    assert lead_export.intake("ZZ", out, min_amount=1000, header=False, **kw) == 2  # type: ignore[arg-type]
+    with out.open() as f:
+        assert [r[0] for r in csv.reader(f)] == ["j1", "i1"]
+    assert lead_export.main(["intake", "--run", "ZZ", "--derived", str(tmp_path),
+                             "--lake", str(lake), "--out", str(out)]) == 0  # fmt: skip
+    assert json.loads(capsys.readouterr().out)["rows"] == 4
+    assert lead_export.main(["intake", "--run", "XX", "--derived", str(tmp_path)]) == 1
+
+
+def test_the_intake_template_has_the_buyers_119_columns() -> None:
+    cols = lead_export.load_template()
+    assert len(cols) == 119
+    assert (cols[0]["header"], cols[-1]["header"]) == ("Record ID", "Notes")
+    used = {c["field"] for c in cols if c.get("field")}
+    assert used == set(lead_export.INTAKE_FIELDS)  # every field is placed, none is spare
+
+
+@pytest.mark.parametrize(
+    ("columns", "error"),
+    [
+        ([], "non-empty list"),
+        ([{"header": "A"}, {"header": "A"}], "repeated"),
+        ([{"header": "A", "field": "nope"}], "unknown field"),
+        ([{"header": "A", "values": {"x": "X"}}], "values must map"),
+        ([{"header": "A", "field": "state", "values": {"x": 1}}], "values must map"),
+        ([{"header": "A", "colour": "red"}], "takes only"),
+        ([{"field": "state"}], "no header"),
+    ],
+)
+def test_template_errors(tmp_path: Path, columns: list[dict[str, object]], error: str) -> None:
+    path = tmp_path / "t.yaml"
+    path.write_text(json.dumps({"columns": columns}))
+    with pytest.raises(ValueError, match=error):
+        lead_export.load_template(path)
+
+
+def test_cells_take_only_the_templates_listed_values() -> None:
+    yes = {"true": "Yes"}
+    assert [lead_export._cell(v, yes) for v in (True, False, None)] == ["Yes", "", ""]
+    levels = {"federal_district": "Federal district court"}
+    assert lead_export._cell("federal_district", levels) == "Federal district court"
+    assert lead_export._cell("district", levels) == ""  # state-dependent: not mapped
+    assert [lead_export._cell(v, None) for v in ("x", 3, [], "")] == ["x", 3, "", ""]
+
+
+def test_creditor_class_is_government_by_kind_or_by_every_name() -> None:
+    public = r"^(CITY|COUNTY|STATE) OF\b"
+    assert lead_export.creditor_class("tax_lien", [], {"tax_lien"}, public) == "government"
+    assert lead_export.creditor_class(None, ["CITY OF X", "COUNTY OF X"], set(), public) == (
+        "government")  # fmt: skip
+    assert lead_export.creditor_class(None, ["CITY OF X", "ACME LLC"], set(), public) is None
+    assert lead_export.creditor_class(None, [], set(), public) is None
