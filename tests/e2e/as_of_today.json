@@ -1,0 +1,972 @@
+{
+ "claim_package": {
+  "as_of": "TODAY",
+  "judgment_ref": "fl.testcounty.or:i1",
+  "package_version": "1",
+  "questions": {
+   "1_owned": {
+    "amount": 25000.0,
+    "amount_note": "the amount the source states as owed at its last extract",
+    "case": null,
+    "dated": "2022-03-01",
+    "debt_kind": null,
+    "doc_type": "JUDGMENT_LIEN",
+    "doc_type_raw": "JUDGMENT_LIEN",
+    "judgment_ref": "fl.testcounty.or:i1",
+    "judgment_terms": []
+   },
+   "2_who_enforces": {
+    "assignments": [
+     {
+      "assignees": [
+       "TESTOWNER BUYER LLC"
+      ],
+      "assignors": [
+       "TESTOWNER CREDIT LLC"
+      ],
+      "recorded_on": "2025-01-10",
+      "ref": "fl.testcounty.or:a1"
+     }
+    ],
+    "attorneys": [],
+    "creditor_parties": [
+     {
+      "name": "TESTOWNER CREDIT LLC",
+      "ref": "fl.testcounty.or:c1",
+      "role": "creditor"
+     }
+    ],
+    "creditor_type": "unknown",
+    "creditors_of_record": [
+     "TESTOWNER CREDIT LLC"
+    ],
+    "note": "the holder of record in the loaded records; the last recorded assignee, if any, is the holder the record shows"
+   },
+   "3_against_whom": {
+    "debtor_name": "TESTOWNER ALPHA SMITH",
+    "debtor_ref": "fl.testcounty.or:d1",
+    "identity_grade": "A",
+    "identity_rule": "lien_names_parcel",
+    "name_records_in_state": 4,
+    "obligors": [
+     {
+      "name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "role": "debtor"
+     }
+    ],
+    "owner_refs": [
+     "fl.testcounty.parcels:o1"
+    ]
+   },
+   "4_what_defeats": {
+    "bankruptcy": {
+     "matcher": null,
+     "same_name_bankruptcies": 0
+    },
+    "deceased_flag": false,
+    "deeds_after_debt": 0,
+    "gate_blocks": null,
+    "gate_eligible": null,
+    "homestead": {
+     "any_parcel": false,
+     "on_parcel": null,
+     "owner_occupied_any": true,
+     "state_exemption_proposed": {
+      "cap_usd": null,
+      "declaration_required": false,
+      "homestead_vs_judgment_creditor": "No $ cap",
+      "kind": "unlimited",
+      "statute": "Fla. Const. art. X \u00a7 4; F.S. 222.05",
+      "tenancy_by_entirety": "Shield (Beal Bank 2001; Loumpos 2025)",
+      "verified": false
+     }
+    },
+    "last_deed_on": null,
+    "releases_or_satisfactions": [],
+    "satisfied_on": null,
+    "vacated_on": null
+   },
+   "5_evidence": [
+    "12017-0001",
+    "fl.testcounty.excess_funds:x1",
+    "fl.testcounty.excess_funds:x2",
+    "fl.testcounty.or:a1",
+    "fl.testcounty.or:c1",
+    "fl.testcounty.or:d1",
+    "fl.testcounty.or:i1",
+    "fl.testcounty.or:i9",
+    "fl.testcounty.or:lp1",
+    "fl.testcounty.or:lp2",
+    "fl.testcounty.or:m1",
+    "fl.testcounty.or:m2",
+    "fl.testcounty.or:m3",
+    "fl.testcounty.parcels:o1"
+   ],
+   "6_first_step": [
+    "homestead exemption is proposed research, not verified",
+    "action gate (licensing, identifiers) not run",
+    "bankruptcy check by the matcher not run (same-name count only)",
+    "payment or vacatur after the source's last extract (re-pull before acting)",
+    "the documents themselves (images) are not in the index: pull the judgment, any assignment and the abstract before acting"
+   ],
+   "7_net": {
+    "collect_grade": {
+     "checks": [
+      {
+       "check": "identity",
+       "fact": "grade A lien_names_parcel",
+       "status": "pass"
+      },
+      {
+       "check": "money_judgment",
+       "fact": "fl.testcounty.or: no debt kind in config/debt_kinds.yaml",
+       "status": "unknown"
+      },
+      {
+       "check": "amount",
+       "fact": "25,000.00 (source)",
+       "status": "pass"
+      },
+      {
+       "check": "standing",
+       "fact": "recorded JUDGMENT_LIEN, no release found",
+       "status": "pass"
+      },
+      {
+       "check": "enforce_window",
+       "fact": "enforce until 2042-03-01",
+       "status": "pass"
+      },
+      {
+       "check": "lien_recorded",
+       "fact": "JUDGMENT_LIEN 2022-03-01",
+       "status": "pass"
+      },
+      {
+       "check": "holder",
+       "fact": "no assignment of record loaded (the creditor of record may have sold it in a record not loaded)",
+       "status": "unknown"
+      },
+      {
+       "check": "senior_debt",
+       "fact": "equity behind the lien 200,000",
+       "status": "pass"
+      },
+      {
+       "check": "title",
+       "fact": "the debtor is the only owner of record",
+       "status": "pass"
+      },
+      {
+       "check": "homestead",
+       "fact": "homestead not on the roll",
+       "status": "unknown"
+      },
+      {
+       "check": "transfers",
+       "fact": "no deed after the debt",
+       "status": "pass"
+      },
+      {
+       "check": "bankruptcy",
+       "fact": "no bankruptcy record with this name",
+       "status": "pass"
+      },
+      {
+       "check": "deceased",
+       "fact": "no death record matched",
+       "status": "pass"
+      },
+      {
+       "check": "licensing",
+       "fact": "licensing not set (config/action_gate.yaml)",
+       "status": "unknown"
+      }
+     ],
+     "grade": "C",
+     "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
+     "parcel_uid": "12017-0001",
+     "rubric": "draft"
+    },
+    "money": [
+     {
+      "equity_behind_lien": 200000.0,
+      "mortgages_recorded": true,
+      "parcel_uid": "12017-0001",
+      "parcel_value": 200000.0,
+      "recoverable": 25000.0,
+      "senior_items": [],
+      "senior_known": 0.0,
+      "senior_unknown": 0,
+      "value_basis": "appraised",
+      "value_tax_year": 2025
+     }
+    ],
+    "property": [
+     {
+      "county": "Citrus County",
+      "land_use": null,
+      "owners": [
+       {
+        "name": "TESTOWNER ALPHA SMITH",
+        "observed_on": "2024-01-01",
+        "owner_type": null,
+        "ref": "fl.testcounty.parcels:o1",
+        "same_name_key_as_debtor": true
+       }
+      ],
+      "parcel_uid": "12017-0001",
+      "situs": "1 ELM TEST ST, TESTVILLE, 34450",
+      "tax_delinquency": [
+       {
+        "certificate_no": "C-1",
+        "observed_on": "2025-10-01",
+        "parcel_uid": "12017-0001",
+        "source_id": "fl.testcounty.parcels",
+        "status_raw": "DELINQUENT",
+        "times_listed": 1
+       }
+      ],
+      "values": [
+       {
+        "appraised_total": 200000.0,
+        "assessed_value": null,
+        "homestead": null,
+        "source_id": "fl.testcounty.parcels",
+        "tax_year": 2025
+       }
+      ]
+     }
+    ]
+   },
+   "8_alternatives": {
+    "asset_rollup": {
+     "basis": "same name_key in the state as an obligor (lead, not identity)",
+     "note": "each parcel and each deed is counted once across obligors; values are the latest loaded (appraised, else assessed), not adjusted",
+     "obligors_not_searched": [],
+     "owned": [
+      {
+       "equity_est": 170000.0,
+       "obligors": [
+        "fl.testcounty.or:d1"
+       ],
+       "owner_refs": [
+        "fl.testcounty.parcels:o1"
+       ],
+       "parcel_uid": "12017-0001",
+       "tax_year": 2025,
+       "value": 200000.0,
+       "value_basis": "appraised"
+      }
+     ],
+     "owned_count": 1,
+     "owned_equity_known": 170000.0,
+     "owned_equity_unknown": 0,
+     "owned_value_known": 200000.0,
+     "owned_without_value": 0,
+     "transferred_after_judgment": []
+    },
+    "business_roles": [],
+    "other_judgments_same_debtor_record": [],
+    "owned_parcels_by_name": 1
+   }
+  }
+ },
+ "stack": {
+  "encumbrances": [
+   {
+    "amount": 80000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)",
+     "TESTOWNER LENDER BANK (lender)"
+    ],
+    "recorded_on": "2016-05-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 40000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2019-07-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 3000.0,
+    "assignments": [],
+    "doc_type": "MECHANICS_LIEN",
+    "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
+    "instrument_uid": "i9",
+    "parties": [],
+    "recorded_on": "2020-02-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2021-01-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 25000.0,
+    "assignments": [
+     {
+      "assignees": [
+       "TESTOWNER BUYER LLC"
+      ],
+      "assignors": [
+       "TESTOWNER CREDIT LLC"
+      ],
+      "instrument_uid": "a1",
+      "recorded_on": "2025-01-10"
+     }
+    ],
+    "doc_type": "JUDGMENT_LIEN",
+    "doc_type_raw": "JUDGMENT_LIEN",
+    "instrument_uid": "i1",
+    "parties": [
+     "TESTOWNER CREDIT LLC (creditor)",
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2022-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2023-10-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 30000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m3",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2025-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   }
+  ],
+  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one",
+  "owner_share": 1.0,
+  "owner_share_basis": "equal_split_assumed",
+  "owners_of_record": 1,
+  "parcel_uid": "12017-0001",
+  "positions": [
+   {
+    "amount": 25000.0,
+    "amount_ahead_known": 0,
+    "amount_ahead_unknown": [
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "JUDGMENT_LIEN",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "i1",
+    "rank": 2,
+    "recorded_on": "2022-03-01",
+    "same_day": [],
+    "senior": []
+   },
+   {
+    "amount": null,
+    "amount_ahead_known": 25000.0,
+    "amount_ahead_unknown": [
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "LIS_PENDENS",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "lp1",
+    "rank": 3,
+    "recorded_on": "2023-10-01",
+    "same_day": [],
+    "senior": [
+     "i1"
+    ]
+   },
+   {
+    "amount": 30000.0,
+    "amount_ahead_known": 25000.0,
+    "amount_ahead_unknown": [
+     "lp1",
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "MORTGAGE",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "m3",
+    "rank": 4,
+    "recorded_on": "2025-03-01",
+    "same_day": [],
+    "senior": [
+     "i1",
+     "lp1"
+    ]
+   }
+  ],
+  "tax_delinquencies": [
+   {
+    "certificate_no": "C-1",
+    "observed_on": "2025-10-01",
+    "source_id": "fl.testcounty.parcels",
+    "status_raw": "DELINQUENT",
+    "times_listed": 1
+   }
+  ],
+  "value": 200000.0,
+  "value_tax_year": 2025
+ },
+ "stack_lien": {
+  "encumbrances": [
+   {
+    "amount": 80000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)",
+     "TESTOWNER LENDER BANK (lender)"
+    ],
+    "recorded_on": "2016-05-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 40000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2019-07-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 3000.0,
+    "assignments": [],
+    "doc_type": "MECHANICS_LIEN",
+    "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
+    "instrument_uid": "i9",
+    "parties": [],
+    "recorded_on": "2020-02-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2021-01-01",
+    "released": true,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 25000.0,
+    "assignments": [
+     {
+      "assignees": [
+       "TESTOWNER BUYER LLC"
+      ],
+      "assignors": [
+       "TESTOWNER CREDIT LLC"
+      ],
+      "instrument_uid": "a1",
+      "recorded_on": "2025-01-10"
+     }
+    ],
+    "doc_type": "JUDGMENT_LIEN",
+    "doc_type_raw": "JUDGMENT_LIEN",
+    "instrument_uid": "i1",
+    "parties": [
+     "TESTOWNER CREDIT LLC (creditor)",
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2022-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2023-10-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   },
+   {
+    "amount": 30000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m3",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2025-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or"
+   }
+  ],
+  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one",
+  "owner_share": 1.0,
+  "owner_share_basis": "equal_split_assumed",
+  "owners_of_record": 1,
+  "parcel_uid": "12017-0001",
+  "position": {
+   "equity_behind_lien": null,
+   "equity_share_behind_lien": null,
+   "junior": [
+    "lp1",
+    "m3"
+   ],
+   "junior_mortgages_after_lien": [
+    "m3"
+   ],
+   "lien": "i1",
+   "rank": 2,
+   "recorded_on": "2022-03-01",
+   "same_day_as_lien": [],
+   "senior": [],
+   "senior_amount_known": 0,
+   "senior_amount_unknown": [
+    "fl.testcounty.parcels:C-1"
+   ]
+  },
+  "positions": [
+   {
+    "amount": 25000.0,
+    "amount_ahead_known": 0,
+    "amount_ahead_unknown": [
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "JUDGMENT_LIEN",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "i1",
+    "rank": 2,
+    "recorded_on": "2022-03-01",
+    "same_day": [],
+    "senior": []
+   },
+   {
+    "amount": null,
+    "amount_ahead_known": 25000.0,
+    "amount_ahead_unknown": [
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "LIS_PENDENS",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "lp1",
+    "rank": 3,
+    "recorded_on": "2023-10-01",
+    "same_day": [],
+    "senior": [
+     "i1"
+    ]
+   },
+   {
+    "amount": 30000.0,
+    "amount_ahead_known": 25000.0,
+    "amount_ahead_unknown": [
+     "lp1",
+     "fl.testcounty.parcels:C-1"
+    ],
+    "doc_type": "MORTGAGE",
+    "equity_behind": null,
+    "equity_share_behind": null,
+    "instrument_uid": "m3",
+    "rank": 4,
+    "recorded_on": "2025-03-01",
+    "same_day": [],
+    "senior": [
+     "i1",
+     "lp1"
+    ]
+   }
+  ],
+  "tax_delinquencies": [
+   {
+    "certificate_no": "C-1",
+    "observed_on": "2025-10-01",
+    "source_id": "fl.testcounty.parcels",
+    "status_raw": "DELINQUENT",
+    "times_listed": 1
+   }
+  ],
+  "value": 200000.0,
+  "value_tax_year": 2025
+ },
+ "title_markdown": "# Title report: 12017-0001\n\nAs of TODAY. Records in the index only; see Gaps.\n\n## Parcel\n\n| Source | Situs | Value | Tax year | Homestead |\n|---|---|---|---|---|\n| fl.testcounty.parcels | 1 ELM TEST ST TESTVILLE | $200,000 appraised | 2025 | None |\n\n## Vesting\n\n- TESTOWNER ALPHA SMITH (`fl.testcounty.parcels:o1`, observed 2024-01-01)\n- Last deed by TODAY: `d1` (2015-04-01) to TESTOWNER ALPHA SMITH\n- By the deed chain on TODAY: TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) from 2015-04-01 to no later deed loaded, by `fl.testcounty.or:d1`\n\nSole-owner windows (one grantee name on the deed):\n\n- TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) from 2015-04-01 to no later deed loaded, by `fl.testcounty.or:d1`\n\n## Chain of title\n\n| Recorded | Deed | Subtype | Grantors | Grantees | Price |\n|---|---|---|---|---|---|\n| 2015-04-01 | `fl.testcounty.or:d1` DEED |  | TESTOWNER OMEGA SELLER | TESTOWNER ALPHA SMITH | $120,000 |\n\n## Encumbrances\n\n| Recorded | Document | Type | Amount | Release | Assignments | Vested in (deed chain) |\n|---|---|---|---|---|---|---|\n| 2016-05-01 | `fl.testcounty.or:m1` | MORTGAGE | $80,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2019-07-01 | `fl.testcounty.or:m2` | MORTGAGE | $40,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2020-02-01 | `fl.testcounty.or:i9` | MECHANICS_LIEN | $3,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2021-01-01 | `fl.testcounty.or:lp2` | LIS_PENDENS |  | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2022-03-01 | `fl.testcounty.or:i1` | JUDGMENT_LIEN | $25,000 | none found | a1 to TESTOWNER BUYER LLC | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2023-10-01 | `fl.testcounty.or:lp1` | LIS_PENDENS |  | none found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2025-03-01 | `fl.testcounty.or:m3` | MORTGAGE | $30,000 | none found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n\n## Judgments against holders' names (leads)\n\n| Holder | Judgment | Dated | Period of holding |\n|---|---|---|---|\n| TESTOWNER ALPHA SMITH | `fl.testcounty.or:i1` | 2022-03-01 | during |\n| TESTOWNER ALPHA SMITH | `fl.testcounty.or:i1` | 2022-03-01 | holding dates unknown |\n\n## Tax delinquency\n\n- fl.testcounty.parcels: C-1 DELINQUENT (observed 2025-10-01)\n\n## Gaps\n\n- documents recorded after each source's last load, and in sources not loaded, are not in this report\n",
+ "title_report": {
+  "as_of": "TODAY",
+  "chain": [
+   {
+    "consideration": 120000.0,
+    "deed_subtype": null,
+    "doc_type_raw": "DEED",
+    "grantees": [
+     "TESTOWNER ALPHA SMITH"
+    ],
+    "grantors": [
+     "TESTOWNER OMEGA SELLER"
+    ],
+    "held_from": "2015-04-01",
+    "held_to": null,
+    "instrument_uid": "d1",
+    "recorded_on": "2015-04-01",
+    "ref": "fl.testcounty.or:d1",
+    "source_id": "fl.testcounty.or"
+   }
+  ],
+  "chain_facts": [],
+  "encumbrances": [
+   {
+    "amount": 80000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)",
+     "TESTOWNER LENDER BANK (lender)"
+    ],
+    "recorded_on": "2016-05-01",
+    "released": true,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": 40000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2019-07-01",
+    "released": true,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": 3000.0,
+    "assignments": [],
+    "doc_type": "MECHANICS_LIEN",
+    "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
+    "instrument_uid": "i9",
+    "parties": [],
+    "recorded_on": "2020-02-01",
+    "released": true,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp2",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2021-01-01",
+    "released": true,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": 25000.0,
+    "assignments": [
+     {
+      "assignees": [
+       "TESTOWNER BUYER LLC"
+      ],
+      "assignors": [
+       "TESTOWNER CREDIT LLC"
+      ],
+      "instrument_uid": "a1",
+      "recorded_on": "2025-01-10"
+     }
+    ],
+    "doc_type": "JUDGMENT_LIEN",
+    "doc_type_raw": "JUDGMENT_LIEN",
+    "instrument_uid": "i1",
+    "parties": [
+     "TESTOWNER CREDIT LLC (creditor)",
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2022-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": null,
+    "assignments": [],
+    "doc_type": "LIS_PENDENS",
+    "doc_type_raw": "LIS_PENDENS",
+    "instrument_uid": "lp1",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (debtor)"
+    ],
+    "recorded_on": "2023-10-01",
+    "released": false,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   },
+   {
+    "amount": 30000.0,
+    "assignments": [],
+    "doc_type": "MORTGAGE",
+    "doc_type_raw": "MORTGAGE",
+    "instrument_uid": "m3",
+    "parties": [
+     "TESTOWNER ALPHA SMITH (borrower)"
+    ],
+    "recorded_on": "2025-03-01",
+    "released": false,
+    "source_id": "fl.testcounty.or",
+    "vesting_at_recording": [
+     {
+      "closed_by": null,
+      "deed_subtype": null,
+      "opened_by": "fl.testcounty.or:d1",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.or:d1",
+      "tenancy": null,
+      "valid_from": "2015-04-01",
+      "valid_to": null
+     }
+    ]
+   }
+  ],
+  "gaps": [
+   "documents recorded after each source's last load, and in sources not loaded, are not in this report"
+  ],
+  "judgments_by_holder": [
+   {
+    "basis": "same name_key in the state (lead, not identity)",
+    "dated": "2022-03-01",
+    "holder": "TESTOWNER ALPHA SMITH",
+    "judgment_ref": "fl.testcounty.or:i1",
+    "period": "during",
+    "via": "fl.testcounty.or:d1"
+   },
+   {
+    "basis": "same name_key in the state (lead, not identity)",
+    "dated": "2022-03-01",
+    "holder": "TESTOWNER ALPHA SMITH",
+    "judgment_ref": "fl.testcounty.or:i1",
+    "period": "holding dates unknown",
+    "via": "fl.testcounty.parcels:o1"
+   }
+  ],
+  "parcel": [
+   {
+    "appraised_total": 200000.0,
+    "assessed_value": null,
+    "homestead": null,
+    "land_use_desc": null,
+    "parid_raw": "0001",
+    "situs_city": "TESTVILLE",
+    "situs_line1": "1 ELM TEST ST",
+    "situs_zip": "34450",
+    "source_id": "fl.testcounty.parcels",
+    "tax_year": 2025
+   }
+  ],
+  "parcel_uid": "12017-0001",
+  "tax_delinquency": [
+   {
+    "certificate_no": "C-1",
+    "observed_on": "2025-10-01",
+    "parcel_uid": "12017-0001",
+    "source_id": "fl.testcounty.parcels",
+    "status_raw": "DELINQUENT",
+    "times_listed": 1
+   }
+  ],
+  "vesting": {
+   "chain_on_as_of": [
+    {
+     "closed_by": null,
+     "deed_subtype": null,
+     "opened_by": "fl.testcounty.or:d1",
+     "raw_name": "TESTOWNER ALPHA SMITH",
+     "ref": "fl.testcounty.or:d1",
+     "tenancy": null,
+     "valid_from": "2015-04-01",
+     "valid_to": null
+    }
+   ],
+   "chain_open": [
+    {
+     "closed_by": null,
+     "deed_subtype": null,
+     "opened_by": "fl.testcounty.or:d1",
+     "raw_name": "TESTOWNER ALPHA SMITH",
+     "ref": "fl.testcounty.or:d1",
+     "tenancy": null,
+     "valid_from": "2015-04-01",
+     "valid_to": null
+    }
+   ],
+   "on_as_of": {
+    "last_deed": {
+     "consideration": 120000.0,
+     "grantees": [
+      "TESTOWNER ALPHA SMITH"
+     ],
+     "instrument_uid": "d1",
+     "recorded_on": "2015-04-01"
+    },
+    "snapshot_owners": [
+     {
+      "observed_on": "2024-01-01",
+      "raw_name": "TESTOWNER ALPHA SMITH",
+      "ref": "fl.testcounty.parcels:o1",
+      "superseded_at": null
+     }
+    ]
+   },
+   "owners_of_record": [
+    {
+     "observed_on": "2024-01-01",
+     "parcel_uid": "12017-0001",
+     "raw_name": "TESTOWNER ALPHA SMITH",
+     "ref": "fl.testcounty.parcels:o1",
+     "source_id": "fl.testcounty.parcels"
+    }
+   ],
+   "sole_owner_windows": [
+    {
+     "closed_by": null,
+     "deed_subtype": null,
+     "opened_by": "fl.testcounty.or:d1",
+     "parties": [
+      "fl.testcounty.or:d1"
+     ],
+     "raw_name": "TESTOWNER ALPHA SMITH",
+     "ref": "fl.testcounty.or:d1",
+     "tenancy": null,
+     "valid_from": "2015-04-01",
+     "valid_to": null
+    }
+   ]
+  }
+ }
+}

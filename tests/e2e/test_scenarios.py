@@ -115,8 +115,9 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         if len(rows) != 1:
             return [f"lead {x['name']} {x['state']}: {len(rows)} rows, want 1"]
         return _check_fields(f"lead {x['name']}", rows[0], x.get("fields", {}))
-    if kind == "stack":
-        s = forensic.priority_stack(con, x["parcel"], x.get("lien"))
+    if kind == "stack":  # with as_of: the stack on that date (recording dates)
+        on = date.fromisoformat(str(x["as_of"])) if x.get("as_of") else None
+        s = forensic.priority_stack(con, x["parcel"], x.get("lien"), on)
         out = []
         if "order" in x:
             order = [d["instrument_uid"] for d in s["encumbrances"]]
