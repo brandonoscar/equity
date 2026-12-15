@@ -35,3 +35,37 @@ entry_kinds:
 # A dollar amount, as written. Amounts are quoted from the text of entries and documents of
 # kind judgment, each with where it was read; none is chosen, summed or inferred.
 amount_pattern: '\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?\d+(?:\.\d{2})?'
+
+# The holder of record a docket names (equity.intake_docket.holder): the filer of the latest
+# entry whose text states that the judgment was assigned or the judgment creditor substituted
+# (`statement`, and not `not_statement`), among the entries a docket party filed. CM/ECF names
+# the filer in the entry's text ("NOTICE by <party> ...", "... Document filed by <party>",
+# "... by Creditor <party>"); a party counts as the filer when its name follows "by" (with one of
+# its own types, or one of `filer_types`, between them), matched exactly once case, spaces and
+# punctuation are set aside. The filer is the holder only when the docket gives it one of
+# `filer_types`: an original plaintiff filing a notice that it sold the judgment does not
+# name its buyer as a docket party, so the holder stays blank. Entries no docket party filed
+# (orders, clerk's notes) are passed over.
+# Party types seen on three dockets with a notice of assignment of judgment (2026-12-15): the
+# assignee typed "Miscellaneous Party" (N.D. Ind.) and "Creditor" (E.D. Pa.); in the third
+# (S.D.N.Y.) the original petitioner filed the notice. No docket of the three typed a party
+# "Assignee".
+# TODO(Brandon): confirm the filer types, in particular the generic "Miscellaneous Party" and
+# "Interested Party", which a court also gives garnishees' banks and intervenors (counted only
+# when the party itself filed the assignment entry).
+holder:
+  statement: '\bassignment\b[^.;]{0,40}\bjudge?ment\b|\bjudge?ment\b[^.;]{0,30}\bassigned\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
+  not_statement: '\b(?:objection|opposition|response|reply|deny|denied|denying|strike|striking|stricken|withdraw\w*|vacat\w*)\b'
+  filer_types:
+    - Assignee
+    - Creditor
+    - Judgment Creditor
+    - Successor
+    - Successor in Interest
+    - Substitute Plaintiff
+    - Substituted Plaintiff
+    - Miscellaneous Party
+    - Interested Party
+    - Intervenor
+    - Intervenor Plaintiff
+    - Movant

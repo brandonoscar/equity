@@ -279,6 +279,8 @@ INTAKE_FIELDS: dict[str, str] = {
     "the document or record that says so (equity.matching.holders)",
     "assignment_count": "how many assignments of record (statements of one assignment merged)",
     "holder_of_record": "the assignees of the latest assignment of record, when it names them; "
+    "for a statistics-file row with a pulled docket, the filer of the latest docket entry "
+    "stating an assignment, when the docket types it as a holder (equity.intake_docket.holder); "
     "blank when no assignment is loaded (the creditor may have sold it in a record not loaded)",
     "creditor_class": "government: the source's creditors are all government "
     "(config/debt_kinds.yaml) or every creditor name matches the public "
