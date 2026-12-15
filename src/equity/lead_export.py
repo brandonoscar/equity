@@ -33,7 +33,9 @@ Lines are never edited or removed by this tool.
 (config/intake_template.yaml: the template's 119 columns in its order, its dropdown values),
 one row per claim, released ones included and shown as such (the template keeps every
 judgment and flags it). A column is filled only from a run table; every other column is left
-blank, never guessed (INTAKE_FIELDS says how each filled column is read).
+blank, never guessed (INTAKE_FIELDS says how each filled column is read). Liens ahead of each
+claim and the equity behind it are worked out per claim (equity.matching.liens_ahead), beside
+the debtor-wide equity_est that `export` keeps.
     uv run python -m equity.lead_export intake --run NY [--min-amount 30000] [--no-header]
 
 Output names people: it goes under data/derived/ (git-ignored) and nowhere else.
@@ -53,9 +55,9 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity.matching import holders
+from equity.matching import holders, liens_ahead
 from equity.matching.derived_facts import obligor_classes
-from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
+from equity.matching.resolve import DERIVED, LAKE, STATES, _view, kind_attributes
 
 CONTACT_LOG = DERIVED / "contact_log.jsonl"
 TEMPLATE = Path(__file__).resolve().parents[2] / "config" / "intake_template.yaml"
@@ -65,13 +67,14 @@ ADDR_COLS = {"address_id": "VARCHAR", "line1": "VARCHAR", "city": "VARCHAR",
 # Optional run tables and the empty shape each takes when a run lacks it.
 OPTIONAL = {
     "matches": "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid, "
-               "NULL::VARCHAR AS decision WHERE false",
+               "NULL::VARCHAR AS decision, NULL::VARCHAR AS debtor_party_id WHERE false",
     "derived_fact": "SELECT NULL::VARCHAR AS subject_id, NULL::VARCHAR AS fact, "
                     "NULL::BOOLEAN AS value_bool, NULL::VARCHAR AS related_id, "
                     "NULL::VARCHAR AS value_text, NULL::DOUBLE AS value_num WHERE false",
     "people": "SELECT NULL::VARCHAR AS person_id, NULL::VARCHAR AS name WHERE false",
     "debtor_summary": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::DOUBLE AS parcel_value, "
                       "NULL::DOUBLE AS equity_est WHERE false",
+    **liens_ahead.EMPTY,
 }  # fmt: skip
 
 EXPORT_SQL = """
@@ -259,8 +262,14 @@ INTAKE_FIELDS: dict[str, str] = {
     "parcels_matched": "how many auto-matched parcels",
     "homestead": "true when derived fact homestead_exemption_parcels is above 0 for one of "
     "the claim's people",
-    "equity_est": "the debtor's gross equity estimate (debtor_summary.equity_est)",
-    "equity_basis": "how equity_est is worked out",
+    "liens_ahead": "each open lien dated on or before the claim on one of its auto-matched "
+    "parcels, oldest first: date, type, holder, stated amount, parcels, the reasons it looks "
+    "unperfected, ref (equity.matching.liens_ahead: the run's open claims and open mortgages)",
+    "equity_behind": "the claim's parcels' values less every lien ahead at its stated amount, "
+    "in recorded order; blank with no value, or where mortgages were not checked "
+    "(equity.matching.liens_ahead)",
+    "equity_basis": "each parcel's value with its source, basis and tax year, the liens "
+    "subtracted, and the second estimate with the liens that look unperfected removed",
     "other_claims": "the run's other claims naming one of the same people: creditor, amount, "
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
@@ -271,11 +280,6 @@ INTAKE_FIELDS: dict[str, str] = {
     "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
     "creditor's registry status, contacts logged, derived facts",
 }
-EQUITY_BASIS = (
-    "all of the debtor's matched parcels: value as each source gives it (latest appraisal or "
-    "assessment), less open recorded mortgages at their recorded amounts; other liens ahead "
-    "are not subtracted"
-)
 _COLUMN_KEYS = {"header", "field", "values"}
 
 
@@ -368,9 +372,11 @@ def _split(text: Any) -> list[str]:
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
+    mortgage_sources: list[str] | None = None,
 ) -> list[dict[str, Any]]:  # fmt: skip
     """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
-    With `lake`, the claims' assignments are read from their sources' stored rows."""
+    With `lake`, the claims' assignments are read from their sources' stored rows, and the
+    lenders of the mortgages ahead from `mortgage_sources`."""
     cols, data = _query(con, sql_summary, "", False, min_amount, county)
     claims = _claims(con)
     attrs, restricted = kind_attributes()
@@ -382,6 +388,10 @@ def intake_rows(
     if lake is not None and sources:
         holders.build(con, lake, sources, "intake_assignment")
         assigned = holders.by_claim(con, "intake_assignment")
+    liens_ahead.build(con, assigned=set(assigned))
+    if lake is not None and mortgage_sources:
+        liens_ahead.lenders(con, lake, mortgage_sources)
+    ahead = liens_ahead.by_claim(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
@@ -422,7 +432,7 @@ def intake_rows(
             for o in others)  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
-        eq = rec["equity_est"]
+        la = ahead.get(uid) or {"liens": [], "values": []}
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
@@ -459,8 +469,9 @@ def intake_rows(
             "parcels": rec["parcels"],
             "parcels_matched": rec["parcels_matched"],
             "homestead": True if homestead & set(people) else None,
-            "equity_est": round(float(eq), 2) if eq is not None else None,
-            "equity_basis": EQUITY_BASIS if eq is not None else None,
+            "liens_ahead": "; ".join(liens_ahead.describe(x) for x in la["liens"]),
+            "equity_behind": la.get("equity_recorded"),
+            "equity_basis": liens_ahead.basis(la) if rec["parcels_matched"] else None,
             "other_claims": other_text,
             "paid_another": True if any(claims[o]["released"] for o in others) else None,
             "claim_class": "commercial" if "commercial_judgments" in hits else None,
@@ -473,13 +484,17 @@ def intake_rows(
 def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
-           template: Path = TEMPLATE, header: bool = True) -> int:  # fmt: skip
+           template: Path = TEMPLATE, header: bool = True,
+           mortgage_sources: list[str] | None = None) -> int:  # fmt: skip
     """Write the run's claims in the intake template's columns to `out` as CSV; returns the
-    row count."""
+    row count. Lenders are read from `mortgage_sources` (default: the run's state's recorder
+    sources in resolve.STATES)."""
     cols = load_template(template)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
-    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
+    if mortgage_sources is None:
+        mortgage_sources = list(STATES.get(run.upper(), {}).get("mortgages", []))
+    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake, mortgage_sources)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)

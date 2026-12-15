@@ -143,10 +143,14 @@ columns:
   - {header: Number of parcels linked, field: parcels_matched}
   - {header: Title held as entirety or survivorship}
   - {header: Homestead claimed, field: homestead, values: {"true": "Yes"}}
-  - {header: Liens ahead}
+  # Liens ahead and the equity behind the claim (equity.matching.liens_ahead): the run's open
+  # claims and open mortgages dated on or before it on its parcels, at their stated amounts; the
+  # basis also gives the estimate with the liens that look unperfected removed. The expired-lien
+  # columns wait on the owner's state periods.
+  - {header: Liens ahead, field: liens_ahead}
   - {header: Expired but never released lien ahead}
   - {header: Expired lien details}
-  - {header: Estimated equity, field: equity_est}
+  - {header: Estimated equity, field: equity_behind}
   - {header: Equity estimate basis, field: equity_basis}
   - {header: LLCs and entities linked}
   - {header: Entity property}

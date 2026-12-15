@@ -115,7 +115,7 @@ def test_intake_writes_every_claim_in_the_template_columns(
         {"instrument_uid": "a9", "party_id": "c8", "role": "assignee"}])  # fmt: skip
     out = tmp_path / "intake.csv"
     kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
-    assert lead_export.intake("ZZ", out, **kw) == 4  # type: ignore[arg-type]
+    assert lead_export.intake("ZZ", out, mortgage_sources=["zz.recorder"], **kw) == 4  # type: ignore[arg-type]
     with out.open() as f:
         header = next(csv.reader(f))
     assert header == [c["header"] for c in lead_export.load_template()]
@@ -143,6 +143,20 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert (i1["Current holder of record"], i1["Number of assignments"]) == ("TESTBUYER LLC", "1")
     assert i1["Assignments of record"] == "2021-02-01 OLD BANK to TESTBUYER LLC (recorded, a9)"
     assert j1["Satisfaction status"] == ""  # a court release may be a vacatur: flag only
+    # Liens ahead of j1 (2020-06-01) on its parcels, oldest first: the mortgage (lender
+    # inactive) and i1 (its creditor is inactive too, but i1 was assigned: no reason).
+    assert j1["Liens ahead"] == (
+        "2018-01-01 mortgage OLD BANK 100000.00 on 36061-2 (looks unperfected: "
+        "lender_not_active) [M0]; 2020-01-01 claim OLD BANK 1000.00 on 36047-3, 36061-1, "
+        "36061-2 [i1]")  # fmt: skip
+    # 36047 has no recorder index loaded: mortgages not checked there, so no estimate.
+    assert (j1["Estimated equity"], i2["Liens ahead"]) == ("", "")
+    assert j1["Equity estimate basis"] == (
+        "value 36061-1 1.00 appraised 2026 source not named; 36061-2 1.00 appraised 2025 "
+        "source not named; mortgages not checked in every county of the debtor's parcels "
+        "(no recorder index loaded): no estimate")  # fmt: skip
+    assert (i2["Equity estimate basis"], i3["Equity estimate basis"]) == (
+        "no parcel value loaded: no estimate", "")  # fmt: skip
     assert i1["Lead flags"].split("; ") == ["assignment_found", "more_than_one_home", "open_claims"]
     assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
                                   "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
