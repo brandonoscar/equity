@@ -127,7 +127,13 @@ def test_intake_writes_every_claim_in_the_template_columns(
         header = next(csv.reader(f))
     assert header == [c["header"] for c in lead_export.load_template()]
     rows = {r["Record ID"]: r for r in _rows(out)}
-    assert list(rows) == ["j1", "i1", "i3", "i2"]  # largest first; released ones kept
+    # Buy-box order (flags met, then amount): i1 is the only open claim with property;
+    # released ones are kept, below it. Priority is the rank; the notes say which flags.
+    assert list(rows) == ["i1", "i2", "j1", "i3"]
+    assert [rows[k]["Priority"] for k in rows] == ["1", "2", "3", "4"]
+    assert rows["i1"]["Notes"].startswith(
+        "buy box 4 of 8: record_backed, property_linked, no_bankruptcy_name, no_release_found; "
+    )
     j1, i1, i2, i3 = rows["j1"], rows["i1"], rows["i2"], rows["i3"]
     # A court judgment: entry date, creditor of record, people, parcels, homestead.
     assert (j1["Judgment entry date"], j1["Original creditor"], j1["Debtor name"]) == (
@@ -151,18 +157,19 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert i1["Assignments of record"] == "2021-02-01 OLD BANK to TESTBUYER LLC (recorded, a9)"
     assert j1["Satisfaction status"] == ""  # a court release may be a vacatur: flag only
     assert i1["Lead flags"].split("; ") == ["assignment_found", "more_than_one_home", "open_claims"]
-    assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
+    i1_refs = i1["Notes"].split("; ", 1)[1]  # after the buy-box flags
+    assert i1_refs.startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
                                   "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
     assert (i2["Satisfaction status"], i2["Debtor type"]) == ("Satisfied", "Business entity")
     assert i1["Amount source"] == "as the source states it"
     assert (i3["Number of parcels linked"], i3["Real property linked"]) == ("0", "")
     # Never collected here: left blank, not guessed.
     assert {i2["Current holder of record"], i3["Number of assignments"]} == {""}
-    for col in ("Current holder status", "Debtor bankruptcy", "Clock status", "Priority"):
+    for col in ("Current holder status", "Debtor bankruptcy", "Clock status"):
         assert {r[col] for r in rows.values()} == {""}
     assert lead_export.intake("ZZ", out, min_amount=1000, header=False, **kw) == 2  # type: ignore[arg-type]
     with out.open() as f:
-        assert [r[0] for r in csv.reader(f)] == ["j1", "i1"]
+        assert [r[0] for r in csv.reader(f)] == ["i1", "j1"]  # buy-box order
     assert lead_export.main(["intake", "--run", "ZZ", "--derived", str(tmp_path),
                              "--lake", str(lake), "--out", str(out)]) == 0  # fmt: skip
     assert json.loads(capsys.readouterr().out)["rows"] == 4

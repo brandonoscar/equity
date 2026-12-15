@@ -19,8 +19,8 @@ columns:
   - {header: Record ID, field: claim_uid}
   - {header: Date pulled}
   - {header: Data source, field: source_id}
-  - {header: Link to docket or record}
-  - {header: Documents pulled}
+  - {header: Link to docket or record, field: docket_url}
+  - {header: Documents pulled, field: documents_pulled}
   - {header: Index and document disagree}
   - {header: Disagreement details}
   # Case and court
@@ -40,7 +40,7 @@ columns:
       small_claims: Small claims
   - {header: Case number}
   - {header: Case type, field: case_type}
-  - {header: Case filing date}
+  - {header: Case filing date, field: case_filed_on}
   - {header: Judgment entry date, field: entry_date}
   - header: How judgment was entered
     field: entry_method
@@ -112,7 +112,7 @@ columns:
   - {header: Payments or credits of record}
   # Status, renewals and clocks
   - {header: Satisfaction status, field: satisfaction, values: {satisfied: Satisfied}}
-  - {header: Satisfaction date}
+  - {header: Satisfaction date, field: satisfaction_date}
   - {header: Renewals or revivals in court}
   - {header: Last renewal or revival date}
   - {header: Next judgment renewal deadline}
@@ -120,9 +120,9 @@ columns:
   - {header: Lien recordings}
   - {header: First lien recording date, field: first_lien_date}
   - {header: Next lien renewal deadline}
-  - {header: Execution status}
-  - {header: Last enforcement activity date}
-  - {header: Last docket entry date}
+  - {header: Execution status, field: execution_status}
+  - {header: Last enforcement activity date, field: last_enforcement_on}
+  - {header: Last docket entry date, field: last_docket_entry_on}
   - {header: Clock status}
   - {header: Possible tolling events}
   # Bankruptcy
@@ -162,7 +162,7 @@ columns:
   - {header: Commercial or consumer, field: claim_class, values: {commercial: Commercial, consumer: Consumer}}
   - {header: Lead flags, field: lead_flags}
   - {header: Why the holder may sell}
-  - {header: Priority}
+  - {header: Priority, field: priority}
   - {header: Review status}
   - {header: Assigned to}
   - {header: Notes, field: notes}

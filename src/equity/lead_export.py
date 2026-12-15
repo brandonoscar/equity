@@ -64,7 +64,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import intake_screen
+from equity import buy_box, intake_docket, intake_screen
 from equity.matching import holders
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
@@ -293,9 +293,23 @@ INTAKE_FIELDS: dict[str, str] = {
     "of its debtor parties or one of its matched parcels; release_found; assignment_found; "
     "the intake screens' flags (needs_docket, name_cut, consumer_creditor) and, on a kept "
     "row, the screen reasons it was kept despite",
-    "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
-    "creditor's registry status, contacts logged, derived facts",
+    "notes": "the buy-box flags the row meets, then refs to re-derive the row: source and "
+    "claim id, people, debtor parties, the creditor's registry status, contacts logged, "
+    "derived facts, and the docket read for a statistics-file row",
+    "docket_url": "a statistics-file row's docket on CourtListener (equity.intake_docket)",
+    "case_filed_on": "the docket's filing date, where its docket was pulled",
+    "documents_pulled": "which docket entries CourtListener holds (it rarely holds all)",
+    "satisfaction_date": "the date of a docket entry whose text says satisfaction",
+    "execution_status": "docket entries whose text says writ, garnishment, registration in "
+    "another court or post-judgment discovery",
+    "last_enforcement_on": "the latest of those entries' dates",
+    "last_docket_entry_on": "CourtListener's date of the docket's last filing",
+    "priority": "1-based rank by the buy box (config/buy_box.yaml: flags met, then amount, "
+    "then oldest); a rank, never a reason to drop a row",
 }
+DOCKET_FIELDS = ("docket_url", "case_filed_on", "documents_pulled", "satisfaction_date",
+                 "execution_status", "last_enforcement_on", "last_docket_entry_on",
+                 "priority")  # fmt: skip
 EQUITY_BASIS = (
     "all of the debtor's matched parcels: value as each source gives it (latest appraisal or "
     "assessment), less open recorded mortgages at their recorded amounts; other liens ahead "
@@ -518,19 +532,40 @@ def intake_rows(
             "claim_class": "commercial" if "commercial_judgments" in hits else None,
             "lead_flags": "; ".join(sorted(hits)),
             "notes": "; ".join(notes),
+            **dict.fromkeys(DOCKET_FIELDS),
         })  # fmt: skip
     return rows
 
 
 def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
                   solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
+                  dockets: dict[str, dict[str, Any]] | None = None,
                   ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
     """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
     carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
-    Every row's amount, amount source, flags and class follow the screen's verdict."""
+    Every row's amount, amount source, flags and class follow the screen's verdict.
+
+    A statistics-file row whose pulled docket (`dockets`, equity.intake_docket) holds a
+    judgment entry is filled from the docket and is no longer statistics_only; its docket's
+    defendants are screened in place of the file's cut names. `fjc_figure` keeps the file's
+    figure, which ranks the docket queue."""
     kept, out = [], []
     for r in rows:
+        stats = r["source_id"] in screens.statistics_sources
+        r["fjc_figure"] = r["amount"] if stats else None
+        facts = intake_docket.facts_for(r, dockets) if stats and dockets else None
+        backed = intake_docket.has_judgment(facts)
+        if facts is not None and backed:
+            r["amount"] = None  # the file's figure is not the award
+            intake_docket.merge(r, facts)
+        docket_amount = (r["amount"], r.get("amount_source"))
         v = intake_screen.screen(r, screens, solvent)
+        if backed:
+            v.reasons[:] = [x for x in v.reasons if x != "statistics_only"]
+            v.flags[:] = [x for x in v.flags if x not in ("needs_docket", "name_cut")]
+            v.amount, v.amount_source = docket_amount
+        elif facts is not None:
+            v.notes.append(f"docket pulled ({facts.get('status')}): no judgment entry held")
         r["amount"], r["amount_source"] = v.amount, v.amount_source
         if "consumer_creditor" in v.flags and r["claim_class"] is None:
             r["claim_class"] = "consumer"
@@ -565,33 +600,51 @@ def excluded_path(out: Path) -> Path:
     return out.with_name(f"{out.stem}_excluded{out.suffix}")
 
 
+def queue_path(out: Path) -> Path:
+    """Where intake writes the statistics-file rows whose dockets to pull, in pull order."""
+    return out.with_name(f"{out.stem}_docket_queue{out.suffix}")
+
+
 def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
            template: Path = TEMPLATE, header: bool = True,
            screens: Path = intake_screen.CONFIG, keep: frozenset[str] = frozenset(),
+           dockets: Path = intake_docket.DOCKETS, box: Path = buy_box.CONFIG,
            report: dict[str, Any] | None = None) -> int:  # fmt: skip
     """Write the run's claims in the intake template's columns to `out` as CSV, after the
-    intake screens; the rows they take out go to excluded_path(out) with the reason first.
-    Returns the main sheet's row count; `report` (if given) gets the counts per reason and
-    the screen registries the lake lacked."""
+    intake screens, in buy-box order; the rows they take out go to excluded_path(out) with
+    the reason first. Rows out only for being statistics-file rows go, in buy-box order by
+    the file's figure, to queue_path(out) for `equity.docket_pull pull --intake`. Returns the
+    main sheet's row count; `report` (if given) gets the counts per reason, the docket-backed
+    and queued counts and the screen registries the lake lacked."""
     cols = load_template(template)
     sc = intake_screen.load(screens)
+    bb = buy_box.load(box)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
     solvent = intake_screen.solvent_names(lake, sc)
-    kept, dropped = apply_screens(rows, sc, solvent, keep)
+    kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets))
+    stats = frozenset(sc.statistics_sources)
+    kept = buy_box.rank(kept, bb, stats)
+    for r in kept:
+        r["notes"] = "; ".join(x for x in (f"buy box {r['buy_box']}", r["notes"]) if x)
+    queue = buy_box.rank([r for r in dropped if r["excluded_because"] == "statistics_only"],
+                         bb, stats, amount=lambda r: r.get("fjc_figure"))  # fmt: skip
     _write_intake(out, cols, kept, header)
     _write_intake(excluded_path(out), cols, dropped, header, ("Excluded because",
                                                              "excluded_because"))  # fmt: skip
+    _write_intake(queue_path(out), cols, queue, header, ("Pull order", "priority"))
     if report is not None:
         counts: dict[str, int] = {}
         for r in dropped:
             for x in _split(r["excluded_because"]):
                 counts[x] = counts.get(x, 0) + 1
+        backed = sum("docket_pulled" in _split(r["lead_flags"]) for r in kept)
         report.update(excluded=len(dropped), reasons=counts, not_checked=solvent.missing,
-                      out_excluded=excluded_path(out).as_posix())  # fmt: skip
+                      out_excluded=excluded_path(out).as_posix(), docket_backed=backed,
+                      docket_queue=len(queue), out_queue=queue_path(out).as_posix())  # fmt: skip
     return len(kept)
 
 
@@ -618,6 +671,8 @@ def main(argv: list[str] | None = None) -> int:
     it.add_argument("--template", type=Path, default=TEMPLATE)
     it.add_argument("--keep", action="append", default=[], choices=intake_screen.REASONS,
                     help="keep this screen reason's rows in the main sheet, flagged")  # fmt: skip
+    it.add_argument("--dockets", type=Path, default=intake_docket.DOCKETS,
+                    help="equity.docket_pull's output folder")  # fmt: skip
     it.add_argument("--derived", type=Path, default=DERIVED)
     it.add_argument("--lake", type=Path, default=LAKE)
     lg = sub.add_parser("log", help="the private contact log")
@@ -645,7 +700,8 @@ def main(argv: list[str] | None = None) -> int:
             n = intake(args.run, out, derived=args.derived, lake=args.lake,
                        min_amount=args.min_amount, county=args.county, registry=args.registry,
                        template=args.template, header=not args.no_header,
-                       keep=frozenset(args.keep), report=report)  # fmt: skip
+                       keep=frozenset(args.keep), dockets=args.dockets,
+                       report=report)  # fmt: skip
         except (FileNotFoundError, ValueError) as e:
             print(e, file=sys.stderr)
             return 1
