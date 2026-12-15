@@ -178,6 +178,13 @@ CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARC
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
     judgment_uid VARCHAR, principal DECIMAL(14,2), interest DECIMAL(14,2),
     costs DECIMAL(14,2), rate DECIMAL(9,6), lien_instrument_uid VARCHAR);
+-- Every court judgment by its own uid (judgments has one row per judgment but no uid), and
+-- every party a court source prints as owing one (judgment_obligor: role and liability as
+-- printed, docs/definitions.md). A judgment's amount is on the judgment, counted once.
+CREATE TABLE IF NOT EXISTS judgment_ids (source_id VARCHAR, case_uid VARCHAR,
+    judgment_uid VARCHAR, entered_on DATE, principal DECIMAL(14,2), judgment_type VARCHAR);
+CREATE TABLE IF NOT EXISTS judgment_obligors (source_id VARCHAR, judgment_uid VARCHAR,
+    party_id VARCHAR, role VARCHAR, liability VARCHAR, liable_amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
     parcel_uid VARCHAR, owner_type VARCHAR);
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
@@ -226,6 +233,72 @@ SELECT cp.source_id, cp.party_id, cp.source_id || ':' || cp.party_id AS ref, n.r
        j.entered_on AS judgment_on, j.principal AS judgment_principal
 FROM case_parties cp JOIN cases c USING (source_id, case_uid)
 JOIN names n USING (source_id, party_id) LEFT JOIN judgments j USING (source_id, case_uid);
+-- Each party a court judgment is owed by (judgment_obligors), with its role and liability as
+-- the source prints them, the judgment's case, date and amount, and the case's creditors
+-- (role creditor, else plaintiff). Filter on party_id, name_key or case_uid.
+CREATE OR REPLACE VIEW v_judgment_obligors AS
+SELECT o.source_id, o.judgment_uid, j.case_uid, o.party_id,
+       o.source_id || ':' || o.party_id AS ref, n.raw_name, n.name_key, o.role, o.liability,
+       o.liable_amount, j.entered_on, j.principal, j.judgment_type,
+       (SELECT count(DISTINCT x.party_id) FROM judgment_obligors x
+         WHERE x.source_id = o.source_id AND x.judgment_uid = o.judgment_uid) AS obligors
+FROM judgment_obligors o
+LEFT JOIN judgment_ids j ON j.source_id = o.source_id AND j.judgment_uid = o.judgment_uid
+LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id;
+-- Several judgments of one creditor against one debtor, by name key (a saved search, not a
+-- conclusion: same name key is a lead, not proof of one person or one creditor). One row per
+-- (debtor name key, creditor name key, state): each court judgment counted once however many
+-- of its obligors or creditors share the keys. The debtors are a judgment's obligors
+-- (judgment_obligors), else, for a source that writes none, its case's debtor parties, or its
+-- defendants when the case names no debtor or creditor and the judgment's type runs against
+-- them (default, money, deficiency, consent: the matcher's rule); the creditors are the case's
+-- creditor parties, else its plaintiffs. total_amount sums the judgments that state an
+-- amount; two judgments of one case (e.g. a judgment and its amended judgment) can be one
+-- debt, so judgments lists each with its case to read. Filter on debtor_key or
+-- creditor_key, and judgment_count >= 2 for repeats.
+CREATE OR REPLACE VIEW v_creditor_debtor_judgments AS
+WITH jd AS (
+    SELECT source_id, case_uid, judgment_uid, entered_on, principal, judgment_type
+    FROM judgment_ids
+), has_obl AS (
+    SELECT DISTINCT source_id, judgment_uid FROM judgment_obligors
+), case_roles AS (
+    SELECT source_id, case_uid, bool_or(role IN ('debtor', 'creditor')) AS named
+    FROM case_parties GROUP BY ALL
+), deb AS (
+    SELECT o.source_id, o.judgment_uid, o.party_id FROM judgment_obligors o
+    UNION
+    SELECT jd.source_id, jd.judgment_uid, cp.party_id
+    FROM jd JOIN case_parties cp USING (source_id, case_uid)
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE NOT EXISTS (SELECT 1 FROM has_obl h WHERE h.source_id = jd.source_id
+                      AND h.judgment_uid = jd.judgment_uid)
+      AND (cp.role = 'debtor'
+           OR (cp.role = 'defendant' AND NOT cr.named
+               AND jd.judgment_type IN ('default', 'money', 'deficiency', 'consent')))
+), cred AS (
+    SELECT cp.source_id, cp.case_uid, cp.party_id FROM case_parties cp
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE cp.role = 'creditor' OR (cp.role = 'plaintiff' AND NOT cr.named)
+), pairs AS (
+    SELECT DISTINCT dn.name_key AS debtor_key, cn.name_key AS creditor_key, s.state,
+           jd.source_id, jd.judgment_uid, jd.case_uid, jd.entered_on, jd.principal
+    FROM jd JOIN deb d USING (source_id, judgment_uid)
+    JOIN cred c ON c.source_id = jd.source_id AND c.case_uid = jd.case_uid
+    JOIN names dn ON dn.source_id = d.source_id AND dn.party_id = d.party_id
+    JOIN names cn ON cn.source_id = c.source_id AND cn.party_id = c.party_id
+    JOIN sources s ON s.source_id = jd.source_id
+    WHERE dn.name_key <> '' AND cn.name_key <> ''
+)
+SELECT debtor_key, creditor_key, state, count(*) AS judgment_count,
+       count(DISTINCT source_id || ':' || case_uid) AS case_count,
+       sum(principal) AS total_amount,
+       count(*) FILTER (WHERE principal IS NULL) AS judgments_without_amount,
+       min(entered_on) AS first_entered, max(entered_on) AS last_entered,
+       list({'judgment_ref': source_id || ':' || judgment_uid,
+             'case_ref': source_id || ':' || case_uid, 'entered_on': entered_on,
+             'amount': principal} ORDER BY entered_on, judgment_uid) AS judgments
+FROM pairs GROUP BY debtor_key, creditor_key, state;
 -- One row per name and state: a name on a debt (lien, judgment, lis pendens...) that also
 -- owns parcels in the same state, with the debts and parcels behind it. Each side is
 -- aggregated before the join, so a common name cannot multiply rows. Name-only: these are
@@ -576,7 +649,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"), ("role_last_seen", "sos_id"))  # fmt: skip
+             ("tax_sale_events", "parcel_uid"), ("role_last_seen", "sos_id"),
+             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1033,6 +1107,10 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                          "value_text", "source_field"), ()),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
+    "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
+                     "principal", "judgment_type"), ()),
+    "judgment_obligors": ("judgment_obligor", ("source_id", "judgment_uid", "party_id", "role",
+                          "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
     "role_last_seen": ("business_role", ("source_id", "sos_id", "party_id", "role", "valid_to"),

@@ -253,6 +253,8 @@ only that table, and never re-indexes the core tables.
 | `bankruptcies` | federal bankruptcy court feeds: chapter, petition, discharge, dismissal, conversion | `--show` cases |
 | `bankruptcy_events` | a bankruptcy case's dated events: petition, dismissal, discharge, conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the CM/ECF entry prints them (`docs/definitions.md`, "Bankruptcy events") | `bankruptcy_facts` (filing date) |
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
+| `judgment_ids` | every court judgment by its own uid: case, date, principal, type (`judgments` has no uid) | the obligor views |
+| `judgment_obligors` | every party a court source prints as owing a judgment (`judgment_obligor`): role and liability as printed (`docs/definitions.md`) | `--show` cases (`obligors`), `court_judgments.obligors`, `v_judgment_obligors`, `v_creditor_debtor_judgments` |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
 | `tax_sale_events` | a parcel's tax-sale stages as a tax-sale list prints them (delinquent, certificate sold or struck off, forfeited, adjudicated, offered, deed, redeemed), dated as printed or as of the list's date; `status_raw` starts with the stage (`docs/definitions.md`) | `--parcel` |
@@ -300,7 +302,15 @@ judicial cases), one row per parcel of an owner with the debtor's exact name key
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
 the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
+first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
+`partial_satisfaction_text` instead: the judgment stands against the others and stays on the
+list. `obligors` lists every party the source prints as owing the case's judgments
+(`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
+debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
+a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
+prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
 dropped (the buyer's answers Q4, Q10, Q14): rows past the last day to enforce, in
@@ -459,6 +469,8 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_owner_parcels` | owner → parcel → latest value and situs |
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
+| `v_judgment_obligors` | each obligor of a court judgment (`judgment_obligors`): ref, name, name key, role, liability, the judgment's case, date, amount and type, and how many obligors it has. Filter on `party_id`, `name_key` or `case_uid` |
+| `v_creditor_debtor_judgments` | several judgments of one creditor against one debtor: one row per debtor name key, creditor name key and state, with `judgment_count`, `case_count`, `total_amount` (judgments that state one), `judgments_without_amount`, first and last dates and the judgments (judgment and case refs, date, amount). Each judgment counts once per pair however many of its obligors or creditors share the keys. Debtors are the judgment's obligors, else (a source that writes none) the case's debtors, or its defendants on a default, money, deficiency or consent judgment in a case that names no debtor or creditor; creditors are the case's creditors, else its plaintiffs. Same name key is a lead, not proof of one person; two judgments of one case (a judgment and its amended judgment) can be one debt, so read the list. Filter on `debtor_key` or `creditor_key`; `judgment_count >= 2` for repeats |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
@@ -474,6 +486,11 @@ SELECT debtor_name, debts, debt_amount, doc_types, parcels, parcel_value,
 FROM v_debtor_owner_candidates
 WHERE state = 'OH' AND parcel_value >= 100000 AND parcels <= 5
 ORDER BY debt_amount DESC NULLS LAST LIMIT 50;
+
+-- Every judgment one creditor holds against one debtor name, each counted once
+SELECT creditor_key, state, judgment_count, case_count, total_amount, judgments
+FROM v_creditor_debtor_judgments
+WHERE debtor_key = name_key('Smith, John A') AND judgment_count >= 2;
 
 -- Everything one name owns, across every source
 SELECT * FROM v_owner_parcels WHERE ref IN (

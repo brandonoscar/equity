@@ -33,6 +33,7 @@ from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
 from equity.adapters.federal.courtlistener_bankruptcy import CourtListenerBankruptcyDockets
 from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
+from equity.adapters.federal.courtlistener_registrations import CourtListenerJudgmentRegistrations
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
@@ -255,6 +256,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FJCDirectCivilJudgments,
     CourtListenerDockets,
     CourtListenerBankruptcyDockets,
+    CourtListenerJudgmentRegistrations,
     EPAJudicialCases,
     EPAAdministrativeOrders,
     HudFhaReo,
