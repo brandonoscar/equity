@@ -593,3 +593,36 @@ def test_service_rules(texts: list[str], want: tuple[Any, ...]) -> None:
     # entries dated after the judgment are not read; no rules, nothing read
     assert service_facts(rules, [(day, t) for t in texts], date(2025, 12, 31)) == (None,) * 3
     assert service_facts(None, [(day, t) for t in texts], day) == (None,) * 3
+
+
+def test_every_primary_defendant_owes_a_judgment_that_runs_against_the_defendants() -> None:
+    def party(desc: str, last: str, first: str = "", kind: str = "PRIMARY") -> dict[str, str]:
+        return {"UniformCaseNumber": UCN, "Description": desc, "PartyType": kind,
+                "LastName": last, "FirstName": first}  # fmt: skip
+
+    parties = [party("Plaintiff", "TESTCREDIT LLC"), party("Defendant", "TESTOWNER", "ANN"),
+               party("Defendant", "TESTOWNER", "BOB"), party("Respondent", "TESTOWNER CO"),
+               party("Defendant", "TESTOWNER", "ANNIE", kind="AKA"),
+               party("Garnishee", "TESTBANK")]  # fmt: skip
+    dockets = [
+        _docket("2026-06-02", "DEFAULT FINAL JUDGMENT E - RECORDED"),
+        _docket("2026-08-03", "SATISFACTION OF JUDGMENT AS TO TESTOWNER ONLY"),
+    ]
+    out = _norm(_fetched([CASE], parties, dockets))
+    (j,) = _of(out, "judgment")
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    obligors = _of(out, "judgment_obligor")
+    assert sorted(names[o["party_id"]] for o in obligors) == [
+        "ANN TESTOWNER",
+        "BOB TESTOWNER",
+        "TESTOWNER CO",
+    ]  # the AKA is another name: no row
+    assert {(o["judgment_uid"], o["role"], o["liability"], o["liable_amount"])
+            for o in obligors} == {(j["judgment_uid"], "principal", "unknown", None)}  # fmt: skip
+    # one defendant released: the judgment stands; the event names no party
+    (event,) = _of(out, "judgment_event")
+    assert (event["event"], event["event_date"]) == ("partial_satisfaction", date(2026, 8, 3))
+    # a final judgment that does not say it awards money names no obligor
+    out = _norm(_fetched([CASE], parties, [_docket("2026-06-02", "FINAL JUDGMENT E - RECORDED")]))
+    assert [j["judgment_type"] for j in _of(out, "judgment")] == ["other"]
+    assert _of(out, "judgment_obligor") == []

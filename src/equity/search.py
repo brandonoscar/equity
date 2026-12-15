@@ -40,7 +40,7 @@ import json
 import re
 import sys
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -700,6 +700,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         WHERE cp.source_id = ? AND cp.party_id = ?
         ORDER BY c.filed_on DESC NULLS LAST, c.case_uid
     """, [source_id, party_id])  # fmt: skip
+    add_case_obligors(con, source_id, e.cases)
     e.businesses = _rows(con, """
         SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title
         FROM business_roles r JOIN businesses b USING (source_id, sos_id)
@@ -728,6 +729,32 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
            *(f"{source_id}:{d['instrument_uid']}" for d in e.documents)}  # fmt: skip
     e.bankruptcy_facts = facts_for(con, ids) or []
     return e
+
+
+def add_case_obligors(con: duckdb.DuckDBPyConnection, source_id: str,
+                      cases: list[dict[str, Any]]) -> None:  # fmt: skip
+    """Each case row's obligors: every party the source prints as owing one of the case's
+    judgments (judgment_obligors), with role and liability as printed and the judgment it
+    owes; empty when the source writes none (an index built before them has neither)."""
+    for c in cases:
+        c["obligors"] = []
+    uids = {c["case_uid"] for c in cases}
+    if not uids or not (_has(con, "judgment_obligors") and _has(con, "judgment_ids")):
+        return
+    rows = _rows(con, f"""
+        SELECT j.case_uid, o.source_id || ':' || o.party_id AS ref, n.raw_name AS name,
+               o.role, o.liability, o.liable_amount,
+               o.source_id || ':' || o.judgment_uid AS judgment_ref
+        FROM judgment_ids j
+        JOIN judgment_obligors o ON o.source_id = j.source_id AND o.judgment_uid = j.judgment_uid
+        LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
+        WHERE j.source_id = ? AND j.case_uid IN {_in(uids)}
+        ORDER BY j.case_uid, judgment_ref, name, ref""", [source_id])  # noqa: S608  # fmt: skip
+    by_case: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_case[r.pop("case_uid")].append(r)
+    for c in cases:
+        c["obligors"] = by_case.get(c["case_uid"], [])
 
 
 CREDITOR_SIDE = ("creditor", "lender", "assignee", "plaintiff")
@@ -1458,6 +1485,16 @@ def _not_live(r: dict[str, Any]) -> bool:
     return bool(status) and re.search(rubric()["dismissed_status"], status, re.I) is not None
 
 
+def obligor_text(o: Mapping[str, Any]) -> str:
+    """'ANN DOE (principal, liability unknown, released 2026-08-03) src:id' for one obligor."""
+    bits = [str(o.get("role") or "role not recorded")]
+    if o.get("liability"):
+        bits.append(f"liability {o['liability']}")
+    if o.get("released_on"):
+        bits.append(f"released {o['released_on']}")
+    return f"{o.get('name')} ({', '.join(bits)}) {o.get('ref')}"
+
+
 def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None = None) -> None:
     if totals is not None:
         print(
@@ -1485,6 +1522,11 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
                 f"{' / '.join(str(r[k]) for k in ('case_type', 'nature_of_suit') if r.get(k))}"
                 f"; {r.get('case_status') or ''}); amount from {r.get('amount_basis')}"
             )
+        if r.get("obligors"):
+            print("     owed by " + "; ".join(obligor_text(o) for o in r["obligors"]))
+        if r.get("partial_satisfied_on"):
+            print(f"     partly satisfied {r['partial_satisfied_on']}: "
+                  f"{r.get('partial_satisfaction_text') or ''}")  # fmt: skip
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
             f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "
