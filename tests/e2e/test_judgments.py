@@ -560,6 +560,12 @@ def test_claim_package(tmp_path: Path) -> None:
         {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
     ]
     liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    # the debtor deeds 39001-0001 away after the judgment (2025-03-01): m1 ($50,000) is open
+    # then, m2 is recorded later, the 2025 appraisal is $200,000
+    liens["instrument"].append({"instrument_uid": "k9", "doc_type": "DEED",
+                                "recorded_on": "2025-03-01", "consideration": 10})  # fmt: skip
+    liens["instrument_party"].append({"instrument_uid": "k9", "party_id": "d1", "role": "grantor"})
+    liens["instrument_parcel"].append({"instrument_uid": "k9", "parcel_uid": "39001-0001"})
     write_sources(tmp_path / "lake", world)
     con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
     p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
@@ -586,9 +592,23 @@ def test_claim_package(tmp_path: Path) -> None:
     assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
     assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
     assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    roll = q["8_alternatives"]["asset_rollup"]
+    assert [x["parcel_uid"] for x in roll["owned"]] == ["39001-0001", "39003-0001"]
+    assert roll["owned"][0]["obligors"] == [f"{LIENS}:d1"]
+    assert roll["owned_value_known"] == 300000
+    (t,) = roll["transferred_after_judgment"]
+    assert (t["deed"], t["parcel_uid"], t["days_after_judgment"]) == (
+        f"{LIENS}:k9",
+        "39001-0001",
+        411,
+    )
+    assert t["value_at_transfer"]["value"] == 200000
+    assert [m["ref"] for m in t["open_mortgages_at_transfer"]["mortgages"]] == [f"{LIENS}:m1"]
+    assert t["equity_at_transfer"] == 150000
     md = cp.write(p, tmp_path / "out")
     text = md.read_text()
     assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert "equity at transfer $150,000" in text
     assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
     assert cp.package(con, f"{LIENS}:nope") is None
 
