@@ -28,7 +28,6 @@ Sources are the registered sources that feed a rule; states are their two-letter
 ## Gaps
 
 - `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
-- `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
 ## 1. Money judgments (`money_judgments`)
 
@@ -112,7 +111,7 @@ A parcel whose assessment was reduced on appeal, that has an open tax certiorari
 | `assessment_reduction_granted` | source_records | ok | `il.cook.assessor_appeals`, `il.cook.bor_appeal_decisions`, `ny.nyc.tax_commission_actions`, `oh.clermont.bor_appeals` | IL, NY, OH |
 | `tax_certiorari_petition_open` | source_records | ok | `ny.nyc.article7_petitions` | NY |
 | `property_tax_refund_issued` | source_records | ok | `ny.nyc.dof_property_tax_refunds` | NY |
-| `assessed_above_town_ratio` | assessment_ratio | parameter not set: min_gap_points | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
+| `assessed_above_town_ratio` | assessment_ratio | ok | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
 
 Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax Commission, Cook Board of Review and Assessor, Clermont Board of Revision) usually means a refund or credit when the bill was already paid, but no source says whether one was issued or is still owed. An open Article 7 petition is a pending claim that may fail. A NYC DOF refund row is a refund already paid out (its amount): a sign the lot was overpaid, not money still owed. The Cook Assessor and Clermont appeal lists and the NYC refund list name the parcel but no owner (the hit has no name), and the Cook Board of Review appellant is not always the owner: the owner of record is the roll's, shown by --parcel. Whether a refund is owed (and for which years) is a legal question the records do not answer.
 

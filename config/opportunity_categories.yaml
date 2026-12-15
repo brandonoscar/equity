@@ -193,7 +193,7 @@ categories:
       - rule: assessed_above_town_ratio
         kind: assessment_ratio
         params:
-          min_gap_points: null  # TODO(Brandon): percentage points above the town's ratio that count as over-assessed
+          min_gap_points: 10  # Brandon, 2026-12-15: percentage points above the town's ratio that count as over-assessed
         feeds: [ny.orpts.residential_assessment_ratios, ny.orpts.equalization_rates, ct.opm.equalized_grand_list]
     note: >-
       Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax
