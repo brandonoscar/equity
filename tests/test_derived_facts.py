@@ -1256,6 +1256,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
         "unmatched_releases": 0,  # R1 is matched to M1
+        "surplus_with_junior_of_record": 0,  # no forced sale in this lake
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
@@ -1974,6 +1975,52 @@ def test_releases_matched_to_no_lien(lake: Path, tmp_path: Path, config: None) -
         duckdb.connect().execute(f"SELECT release_uid, cites, cited_uid FROM '{found}'").fetchall()
     )
     assert got == [("R3", "cites_unloaded", "GONE")]
+
+
+def test_a_forced_sales_surplus_deadline_bid_and_junior_liens(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # s1 enforces M0 (2018) on 36061-2 and was held 2021-04-01: M1 (released only after the
+    # sale) and M2 are junior; M3 was recorded after the sale. The list prints a claim on s1
+    # resting on M1. s2 names no enforced lien, and its deadline comes from a rule set.
+    _write(lake / "zz.debts" / "forced_sale" / "1.parquet", [
+        {"sale_uid": "s1", "source_id": "zz.debts", "sale_type": "mortgage_judicial",
+         "parcel_uid": "36061-2", "foreclosed_uid": "M0", "status": "held",
+         "held_on": "2021-04-01", "winning_bid": 300000.0, "surplus_amount": 250000.0,
+         "surplus_claim_deadline": "2021-07-01", "deadline_basis": "document"},
+        {"sale_uid": "s2", "source_id": "zz.debts", "sale_type": "tax_deed",
+         "parcel_uid": "36061-2", "status": "held", "held_on": "2021-04-01",
+         "surplus_amount": 900.0, "surplus_claim_deadline": "2021-07-01",
+         "deadline_basis": "rule_set"}])  # fmt: skip
+    _write(lake / "zz.debts" / "surplus_claim" / "1.parquet", [
+        {"sale_uid": "s1", "source_id": "zz.debts", "claimant_party_id": "p1",
+         "filed_on": "2021-05-01", "basis_uid": "M1", "result": "pending"}])  # fmt: skip
+    out = tmp_path / "derived" / "zz"
+    _run(lake, out)
+    sale = {f for f in _facts(out) if f[1] == "sale"}
+    path = (out / "derived_fact.parquet").as_posix()
+    got = duckdb.connect().execute(f"SELECT any_value(as_of) FROM '{path}'").fetchone()
+    assert got is not None
+    as_of = got[0]
+    rel = ("instrument", "M0")
+    assert sale == {
+        F("days_to_surplus_deadline", ("sale", "s1"), None, "days_to_surplus_deadline.document",
+          num=-_days("2021-07-01", as_of), cites=("s1",)),
+        F("winning_bid_minus_debt", ("sale", "s1"), rel, "winning_bid_minus_debt",
+          num=200000.0, cites=("s1", "M0")),
+        F("surplus_minus_junior_liens", ("sale", "s1"), rel, "surplus_minus_junior_liens",
+          num=50000.0, cites=("s1", "M0", "M1", "M2")),
+        F("junior_liens_without_surplus_claim", ("sale", "s1"), rel,
+          "junior_liens_without_surplus_claim", num=1.0, cites=("s1", "M0", "M1", "M2")),
+    }  # fmt: skip
+
+    # The saved search lists s1 while its printed deadline is far enough off (as_of, the
+    # latest recording in the run, is the day before it).
+    def found(days: int) -> int:
+        spec = {**_search("surplus_with_junior_of_record"), "params": {"min_days_left": days}}
+        return int(searches.run_search(spec, "ZZ", tmp_path / "derived")["rows"])
+
+    assert (found(1), found(2)) == (1, 0)
 
 
 def test_a_mortgage_recorded_the_same_day_as_the_deed_to_its_borrower(
