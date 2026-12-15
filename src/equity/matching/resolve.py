@@ -2712,7 +2712,9 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
 # officials, 990 officers, Form D related persons, insiders, adviser owners, mine controllers,
-# FCC licensees, lobbying registrants). Every run reads them, plus its own state's license
+# FCC licensees, lobbying registrants), and the owners of registered assets (USPTO trademark
+# owners, patent and trademark assignees: a mark or patent is property a creditor can reach).
+# Every run reads them, plus its own state's license
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
@@ -2721,7 +2723,8 @@ NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur"
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
-                       "us.senate.lda_registrants"]  # fmt: skip
+                       "us.senate.lda_registrants", "us.uspto.patent_assignments",
+                       "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
 
 
 def run_state(state: str) -> str:

@@ -49,6 +49,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -74,8 +75,24 @@ OPTIONAL = {
     "people": "SELECT NULL::VARCHAR AS person_id, NULL::VARCHAR AS name WHERE false",
     "debtor_summary": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::DOUBLE AS parcel_value, "
                       "NULL::DOUBLE AS equity_est WHERE false",
+    "debtor_companies": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::VARCHAR AS sos_id, "
+                        "NULL::VARCHAR AS business_name, NULL::VARCHAR AS rule_id, "
+                        "NULL::VARCHAR AS decision, NULL::BOOLEAN AS ambiguous WHERE false",
+    "debtor_company_parcels": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::VARCHAR AS sos_id, "
+                              "NULL::VARCHAR AS business_name, NULL::VARCHAR AS decision, "
+                              "NULL::VARCHAR AS parcel_uid, NULL::VARCHAR AS owner_name, "
+                              "NULL::DOUBLE AS parcel_value WHERE false",
     **liens_ahead.EMPTY,
 }  # fmt: skip
+# Registry entities that are assets in themselves, by the id prefix their source gives them:
+# a motor carrier registration (FMCSA census) and USPTO marks and patents. Every other linked
+# registry entity is listed under entities.
+ASSET_IDS = {
+    "USDOT:": "motor carrier (FMCSA)",
+    "USPTO-TM:": "trademark owner (USPTO)",
+    "USPTO-TA:": "trademark assignee (USPTO)",
+    "USPTO-PA:": "patent assignee (USPTO)",
+}
 
 EXPORT_SQL = """
 WITH c AS (
@@ -270,6 +287,14 @@ INTAKE_FIELDS: dict[str, str] = {
     "(equity.matching.liens_ahead)",
     "equity_basis": "each parcel's value with its source, basis and tax year, the liens "
     "subtracted, and the second estimate with the liens that look unperfected removed",
+    "entities": "registry entities an auto rule links to one of the claim's debtor parties "
+    "(debtor_companies: the debtor's own organization, or a company the debtor is an officer "
+    "of at the same address): name, id and rule; asset registries are under other_assets",
+    "entity_property": "parcels those entities own (debtor_company_parcels): parcel, owner "
+    "name, the entity, and the parcel's value where loaded",
+    "other_assets": "linked entities from asset registries (ASSET_IDS: FMCSA motor carrier "
+    "registrations, USPTO trademark owners and patent and trademark assignees): kind, name, "
+    "id and rule. Aircraft and documented vessels are not loaded",
     "other_claims": "the run's other claims naming one of the same people: creditor, amount, "
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
@@ -369,6 +394,35 @@ def _split(text: Any) -> list[str]:
     return [x for x in str(text or "").split("; ") if x]
 
 
+def _companies(con: duckdb.DuckDBPyConnection) -> defaultdict[str, dict[str, list[str]]]:
+    """debtor party -> {entities, assets, property}: its auto-linked registry entities
+    (asset registries apart, by ASSET_IDS) and the parcels they own, each as text."""
+    out: defaultdict[str, dict[str, list[str]]] = defaultdict(
+        lambda: {"entities": [], "assets": [], "property": []})  # fmt: skip
+
+    rows = con.execute("""
+        SELECT DISTINCT debtor_party_id, sos_id, business_name, rule_id,
+               coalesce(ambiguous, false) FROM debtor_companies
+        WHERE decision = 'auto' ORDER BY ALL""").fetchall()  # fmt: skip
+    for party, sos_id, name, rule, ambiguous in rows:
+        kind = next((k for p, k in ASSET_IDS.items() if str(sos_id).startswith(p)), None)
+        text = (
+            f"{name} [{sos_id}] ({rule}{', name shared by several entities' if ambiguous else ''})"
+        )
+        if kind:
+            out[party]["assets"].append(f"{kind}: {text}")
+        else:
+            out[party]["entities"].append(text)
+    rows = con.execute("""
+        SELECT DISTINCT debtor_party_id, parcel_uid, owner_name, business_name, sos_id,
+               parcel_value FROM debtor_company_parcels
+        WHERE decision = 'auto' AND parcel_uid IS NOT NULL ORDER BY ALL""").fetchall()  # fmt: skip
+    for party, parcel, owner, name, sos_id, value in rows:
+        worth = f"value {float(value):.2f}" if value is not None else "no value loaded"
+        out[party]["property"].append(f"{parcel} {owner} via {name} [{sos_id}] {worth}")
+    return out
+
+
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
@@ -392,6 +446,7 @@ def intake_rows(
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
+    companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
@@ -472,6 +527,9 @@ def intake_rows(
             "liens_ahead": "; ".join(liens_ahead.describe(x) for x in la["liens"]),
             "equity_behind": la.get("equity_recorded"),
             "equity_basis": liens_ahead.basis(la) if rec["parcels_matched"] else None,
+            "entities": "; ".join(e for p in parties for e in companies[p]["entities"]),
+            "entity_property": "; ".join(e for p in parties for e in companies[p]["property"]),
+            "other_assets": "; ".join(e for p in parties for e in companies[p]["assets"]),
             "other_claims": other_text,
             "paid_another": True if any(claims[o]["released"] for o in others) else None,
             "claim_class": "commercial" if "commercial_judgments" in hits else None,

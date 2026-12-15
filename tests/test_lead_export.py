@@ -7,6 +7,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import duckdb
 import pytest
 
 from equity import lead_export
@@ -157,6 +158,14 @@ def test_intake_writes_every_claim_in_the_template_columns(
         "(no recorder index loaded): no estimate")  # fmt: skip
     assert (i2["Equity estimate basis"], i3["Equity estimate basis"]) == (
         "no parcel value loaded: no estimate", "")  # fmt: skip
+    # Registry entities linked to the debtor, and the parcels they own.
+    assert (j1["LLCs and entities linked"], j1["Entity property"]) == (
+        "Smith Holdings, LLC [B9] (person_officer_address)",
+        "36061-5 SMITH HOLDINGS LLC via Smith Holdings, LLC [B9] value 1.00")  # fmt: skip
+    assert (i2["LLCs and entities linked"], i2["Entity property"]) == (
+        "Acme Holdings, LLC [A1] (org_name_registry)",
+        "36061-4 ACME HOLDINGS L.L.C. via Acme Holdings, LLC [A1] no value loaded")  # fmt: skip
+    assert {r["Other assets"] for r in rows.values()} == {""}
     assert i1["Lead flags"].split("; ") == ["assignment_found", "more_than_one_home", "open_claims"]
     assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
                                   "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
@@ -218,3 +227,24 @@ def test_creditor_class_is_government_by_kind_or_by_every_name() -> None:
         "government")  # fmt: skip
     assert lead_export.creditor_class(None, ["CITY OF X", "ACME LLC"], set(), public) is None
     assert lead_export.creditor_class(None, [], set(), public) is None
+
+
+def test_asset_registries_are_listed_apart_from_other_entities() -> None:
+    con = duckdb.connect()
+    con.execute("CREATE TABLE debtor_companies AS SELECT * FROM (VALUES "
+                "('d1', 'USDOT:77', 'TESTHAUL LLC', 'org_name_registry', 'auto', false), "
+                "('d1', 'USPTO-TM:9:10-1', 'TESTHAUL LLC', 'org_name_registry', 'auto', false), "
+                "('d1', 'S1', 'TESTHAUL LLC', 'org_name_registry', 'auto', true), "
+                "('d1', 'S2', 'TESTOTHER LLC', 'person_officer_zip', 'review', false)) "
+                "t(debtor_party_id, sos_id, business_name, rule_id, decision, ambiguous)"
+                )  # fmt: skip
+    con.execute(f"CREATE VIEW debtor_company_parcels AS "
+                f"{lead_export.OPTIONAL['debtor_company_parcels']}")  # fmt: skip
+    links = lead_export._companies(con)
+    assert links["d1"]["assets"] == [
+        "motor carrier (FMCSA): TESTHAUL LLC [USDOT:77] (org_name_registry)",
+        "trademark owner (USPTO): TESTHAUL LLC [USPTO-TM:9:10-1] (org_name_registry)"]  # fmt: skip
+    # A review link is not listed; a name several entities share says so.
+    assert links["d1"]["entities"] == [
+        "TESTHAUL LLC [S1] (org_name_registry, name shared by several entities)"]  # fmt: skip
+    assert links["nobody"] == {"entities": [], "assets": [], "property": []}

@@ -152,14 +152,18 @@ columns:
   - {header: Expired lien details}
   - {header: Estimated equity, field: equity_behind}
   - {header: Equity estimate basis, field: equity_basis}
-  - {header: LLCs and entities linked}
-  - {header: Entity property}
+  # Registry entities an auto rule links to the debtor, and their parcels (debtor_companies,
+  # debtor_company_parcels). Asset registries (FMCSA carriers, USPTO marks and patents) go
+  # under Other assets; aircraft and documented vessels are not loaded (both registries'
+  # downloads refuse this project's network).
+  - {header: LLCs and entities linked, field: entities}
+  - {header: Entity property, field: entity_property}
   - {header: Transfer alert}
   - {header: Transfer details}
   - {header: Other judgments against debtor, field: other_claims}
   - {header: Debtor paid another judgment, field: paid_another, values: {"true": "Yes"}}
   - {header: Other liens and filings}
-  - {header: Other assets}
+  - {header: Other assets, field: other_assets}
   - {header: Business activity signals}
   - {header: Divorce or co-owner death}
   # Buyer review
