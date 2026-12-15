@@ -59,6 +59,7 @@ from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
 from equity.adapters.federal.irs_eo import IRSExemptOrgs
 from equity.adapters.federal.lsc_evictions import LscEvictions
+from equity.adapters.federal.mf_loans import MF_LOAN_ADAPTERS
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
@@ -276,6 +277,7 @@ _ALL: tuple[type[Adapter], ...] = (
     SBAPPPChargeOffs,
     SBAPPPLoans,
     SBA7a504Loans,
+    *MF_LOAN_ADAPTERS,  # HUD FHA / 202 and USDA 514/515 / 538 multifamily loan files
     USASpendingRecipients,
     IRSExemptOrgs,
     IRS990Officers,

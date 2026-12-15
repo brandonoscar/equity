@@ -167,6 +167,14 @@ rules:
   - match: [us.hud.fmr, us.hud.safmr, us.lsc.evictions]
     every_hours: 720
     mode: rebuild
+  # Federal multifamily loan files (docs/sources/federal-mf-loans.md): HUD's FHA BF90 and
+  # property-address files are replaced monthly after month-end closing, the 202 list monthly,
+  # the USDA RD files every few months (their names carry the date; a rebuild reads the latest
+  # file the page links). Checked monthly.
+  - match: [us.hud.fha_mf_active_loans, us.hud.fha_mf_terminated_loans,
+            us.hud.sec202_direct_loans, us.usda.mfh_514_515_loans, us.usda.mfh_538_loans]
+    every_hours: 720
+    mode: rebuild
   # Environmental sites (docs/sources/environment-designations.md): the ECHO Exporter is
   # rebuilt weekly by EPA; the NPL, NPL boundary and brownfield layers change a few times a
   # month; checked weekly. NWI (per county, slow) and the fixed 2018 QOZ list, the 2020-2010
