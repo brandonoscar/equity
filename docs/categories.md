@@ -7,7 +7,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
 | 1 | `money_judgments` Money judgments | yes | 54 | 13 | 3 | — |
-| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | parameter not set | 40 | 11 | 1 | — |
+| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 40 | 11 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 192 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
@@ -27,7 +27,6 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 ## Gaps
 
-- `dormant_mortgages` (parameter not set): "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 - `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
 - `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
@@ -49,7 +48,7 @@ A recorded mortgage or deed of trust with no recorded release, older than the ow
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `open_mortgage_older_than` | open_mortgage_age | parameter not set: min_years | `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index`, `fl.wakulla.recorder_index`, `il.cook.recorder_foreclosures_2011` and 28 more | CA, DE, FL, IL, MS, NY, OH, PA, SC, TX, UT |
+| `open_mortgage_older_than` | open_mortgage_age | ok | `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index`, `fl.wakulla.recorder_index`, `il.cook.recorder_foreclosures_2011` and 28 more | CA, DE, FL, IL, MS, NY, OH, PA, SC, TX, UT |
 
 "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 

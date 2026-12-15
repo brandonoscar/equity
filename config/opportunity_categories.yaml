@@ -76,7 +76,7 @@ categories:
       - rule: open_mortgage_older_than
         kind: open_mortgage_age
         params:
-          min_years: null  # TODO(Brandon): years since recording that make an unreleased mortgage dormant
+          min_years: 12  # Brandon, 2026-12-15: years since recording that make an unreleased mortgage dormant
         feeds_doc_types: [MORTGAGE, DEED_OF_TRUST]
     note: >-
       "Paid but never released" cannot be read from the records: no payoff data is loaded. The
