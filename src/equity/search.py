@@ -133,6 +133,9 @@ class Entity:
     bankruptcy_facts: list[dict[str, Any]] = field(default_factory=list)
     # What the printed name states about a trust (trust_rows): its name, revocability, date.
     trust_facts: list[dict[str, Any]] = field(default_factory=list)
+    # Stored docket events (equity.docket_events) of its cases: clock, enforcement (writs,
+    # returns, garnishment outcomes), vacate and appeal entries, as the docket prints them.
+    docket_events: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -786,6 +789,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     ids = {ref, *(c["case_uid"] for c in e.cases),
            *(f"{source_id}:{d['instrument_uid']}" for d in e.documents)}  # fmt: skip
     e.bankruptcy_facts = facts_for(con, ids) or []
+    from equity.docket_events import events_for
+
+    e.docket_events = events_for(con, [c["case_uid"] for c in e.cases]) or []
     return e
 
 

@@ -76,7 +76,7 @@ categories:
       - rule: open_mortgage_older_than
         kind: open_mortgage_age
         params:
-          min_years: null  # TODO(Brandon): years since recording that make an unreleased mortgage dormant
+          min_years: 12  # Brandon, 2026-12-15: years since recording that make an unreleased mortgage dormant
         feeds_doc_types: [MORTGAGE, DEED_OF_TRUST]
     note: >-
       "Paid but never released" cannot be read from the records: no payoff data is loaded. The
@@ -196,7 +196,7 @@ categories:
         # the town's published ratio); no value is converted, adjusted or shown adjusted (the
         # buyer's answers Q16). Stays off until the owner sets the gap.
         params:
-          min_gap_points: null  # TODO(Brandon): percentage points above the town's ratio that count as over-assessed
+          min_gap_points: 10  # Brandon, 2026-12-15: percentage points above the town's ratio that count as over-assessed
         feeds: [ny.orpts.residential_assessment_ratios, ny.orpts.equalization_rates, ct.opm.equalized_grand_list]
     note: >-
       Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax
