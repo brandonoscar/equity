@@ -1,0 +1,18 @@
+# The review queue worked in order of what is at stake (docs/definitions.md "Searches"): every
+# review-only match (match level likely), largest parcel value first, then the largest lien
+# amount, then the debtor's name. Nothing is accepted or rejected here: a reviewer's answer goes
+# in the match decision log. min_value is a setting.
+name: review_by_value
+description: Review-only matches, largest parcel value first
+requires: [review_queue]
+params:
+  min_value: 0
+sql: |
+  SELECT dense_rank() OVER (ORDER BY q.parcel_value DESC NULLS LAST) AS value_rank,
+         q.parcel_value, q.principal_amount, q.category, q.rule_id, q.debtor_party_id,
+         q.debtor_name, q.owner_party_id, q.owner_name, q.parcel_uid, q.instrument_uid,
+         q.source_id, q.recorded_on, q.owners_with_name_in_zip
+  FROM review_queue q
+  WHERE coalesce(q.parcel_value, 0) >= $min_value
+  ORDER BY q.parcel_value DESC NULLS LAST, q.principal_amount DESC NULLS LAST,
+           q.debtor_name, q.debtor_party_id, q.owner_party_id, q.parcel_uid

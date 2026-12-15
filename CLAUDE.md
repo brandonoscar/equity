@@ -18,7 +18,7 @@ say so.
    - CLI (fast, explained hits): `uv run python -m equity.search "NAME" --state OH`,
      `--show <ref>`, `--parcel <id>`, `--network <ref>`, `--address "..." --zip 12345`
    - Tools through the `equity-tools` MCP server: `search`, `show`, `parcel`, `grade`,
-     `network`, `leads`, `facts`, `address` (same JSON as the CLI, read-only).
+     `network`, `leads`, `facts`, `address`, `category` (same JSON as the CLI, read-only).
    - SQL through the `equity-search` MCP server (read-only DuckDB). Small, keyed queries
      only: filter on `name_key = name_key('...')`, `party_id`, `parcel_uid`, `state`. The
      stored table `debtor_owner_candidates` is fast; the `v_*` views recompute and can time
@@ -33,9 +33,12 @@ say so.
      suffixes (JR vs SR), the creditor itself (cities, treasurers, the state).
    Same name or same address in `--network` is a lead, never proof. Get the grade from the
    code, not by eye: `uv run python -m equity.search --grade <debtor_ref> <owner_ref>`.
-3. **Equity is gross until netted:** parcel value (say whether appraised or assessed, and
-   the tax year), minus recorded mortgages still open, minus homestead protection. Flag
-   transfers after the debt date (`src/equity/matching/transfers.py` lists the badges).
+3. **Equity is gross until netted:** parcel value as the source gives it (say whether
+   appraised or assessed, and the tax year; never adjusted by an index or a ratio), minus
+   recorded mortgages still open. A homestead is flagged, never subtracted: what it protects
+   is the buyer's call (answers Q17, Q29). Flag transfers after the debt date
+   (`src/equity/matching/transfers.py` lists the badges). Leads are never dropped for being
+   expired, bankrupt, assigned or on a homestead: they are shown with the flag.
 4. **Cite every fact** by ref (`source_id:party_id`, `parcel_uid`, `instrument_uid`) so it
    can be re-derived.
 
@@ -60,15 +63,21 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Look up / dossier on <name or ref>" | skill `debtor-dossier` |
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
+| "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
+| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited (writes `data/derived/claim_packages/`) |
 | "Write SQL for ..." | skill `ontology-sql` |
 | "Build / refresh / share the index" | skill `search-index-ops` |
 | "Score / rank <lead> for recovery" | `uv run python -m equity.facts <lead_id>` (fact sheet), then skill `score-rubric` |
 | "Score the top N leads in <state>" | saved workflow `score-people` (blind second scorer, private ledger) |
 | "Watch <name / record / parcel>" / "what's new?" | add it to `config/private/watchlist.yaml`; `uv run python -m equity.watch` (also runs after every build) |
 | "Trace assets / hidden property / fraudulent transfer / forensic dossier on <debtor>" | skill `forensic-trace`; saved workflow `asset-trace` for a full dossier |
+| "Find <category> opportunities (surplus funds, tax deeds, unclaimed property, zombie seconds...)" | `uv run python -m equity.search --category <id> --state XX` (`--categories` lists the 18; coverage in `docs/categories.md`) |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Work this lead / deal board / what's next on deals?" | `uv run python -m equity.deals` (`new`, `set --source`, `check`, `advance`, `board`, `next`, `pacer` pull list, `drop`/`reopen`, `liens --from-index`/`lien`/`equity` computed net equity, `packet` go/no-go page; docs/deals.md, stages in `config/deal_stages.yaml`) |
 | "Which counties do we have deeds / mortgages / judgments for?" | `uv run python -m equity.county_records` (index counts per county; sources researched per state in `config/county_record_sources/`; docs/county-records.md) |
+| "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
+| "Log what we paid / spent / collected on a claim" | `uv run python -m equity.deal_ledger add --claim <uid> --kind paid --amount 4500`; `... summary [--run <STATE>]` (private, append-only `data/derived/deal_ledger.jsonl`; a mistake is a `--kind void --of <id>` entry) |
+| "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |
@@ -78,7 +87,10 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 Three sessions share this repo: **data** (sources, lake builds), **cross-linking** (the
 matcher, entity links) and **search** (this tooling). Use separate branches; the lake bucket
 is shared. Get the index with `uv run python -m equity.search_index pull` instead of
-rebuilding it.
+rebuilding it, and only when the task needs it (search, leads, dossiers, scoring): each pull
+downloads about 34 GB of billed bucket egress. Source, adapter, schema and test work does not
+need it. A second pull of the same export downloads nothing; on a machine that keeps its disk,
+add `--cache data/search_index_parts` so later exports download only the parts that changed.
 
 ## Checks
 

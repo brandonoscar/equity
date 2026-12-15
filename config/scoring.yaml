@@ -3,7 +3,7 @@
 # scorer writes the factors only and reports which parameters are missing; it never
 # substitutes a default. Weights multiply the factor in its own unit (dollars, counts, years,
 # 0/1 flags); tiers are minimum scores, highest first.
-# Bankruptcy is never scored or filtered (Trey, 2026-12-01): scores.parquet still carries
+# Bankruptcy is never scored or filtered (the buyer, 2026-12-01): scores.parquet still carries
 # bankruptcy_open and bankruptcy_discharged as facts to show, with no weight here.
 schema_version: 1
 factors:

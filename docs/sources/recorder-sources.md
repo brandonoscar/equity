@@ -65,7 +65,7 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 | HI | None. Bureau of Conveyances access is paid. A Maui "Sales" ArcGIS layer exists but its fields were not checked. | (sales) | Maui | Unverified |
 | ID | None found (ND) | n/a | n/a | No |
 | IL | **IDOR PTAX-203** (statewide); **Cook Assessor Parcel Sales**; Cook Recorder 2011 to 2015 mortgages | Deeds: G/G, consideration, assumed mortgage; Cook mortgages 2011 to 2015 | Statewide since 2013; Cook since 1999 | **Yes** |
-| IN | STATS Indiana Sales Disclosure Form database | Sales: buyer, seller, price; mortgage Y/N (loan amount unverified) | Statewide | Yes (fields partly unverified) |
+| IN | STATS Indiana Sales Disclosure Form database (loaded: `in.dlgf.sales_disclosures`) | Sales: buyer, seller, price; buyer-loan, mortgage-loan and seller-financed flags (Y/N only, no loan amount; checked 2026-12-15) | Statewide | Yes |
 | IA | None statewide found | n/a | n/a | No |
 | KS | None found (sale prices largely confidential) | n/a | n/a | No |
 | KY | None. Jefferson PVA sales reports are paid. | n/a | n/a | No |
@@ -251,8 +251,9 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 - **Sales Disclosure Form database** (DLGF and IBRC).
   - URL: https://www.stats.indiana.edu/topic/sdf.asp
   - Contents: parcel, address, seller, buyer, sale price and other form fields. Phone numbers and
-    emails are withheld. The form asks about mortgage financing and loan amount; whether the
-    public file carries the loan amount is **unverified**.
+    emails are withheld. The public file has no loan amount: `E6_Seller_Financed`,
+    `E7_Buyer_Loan` and `E8_Mortgage_Loan` are Y/N flags only (2026 file, 124,618 forms,
+    checked 2026-12-15). Already loaded as `in.dlgf.sales_disclosures`.
   - Prior years statewide; the current year is partial and updated weekly (Fridays).
   - Zipped tab-delimited files (2021 on) or pipe-delimited files (older).
   - Search only. Host `www.stats.indiana.edu` was blocked in this session.
@@ -388,7 +389,7 @@ Ranked by value for mortgage balances, then by coverage, then by effort.
 | 6 | Detroit, Adams CO and Douglas CO sales layers | G/G and price with book/page or reception number; ArcGIS REST | `services2.arcgis.com`, `services3.arcgis.com`, `services.arcgis.com` (reachable now) |
 | 7 | Allegheny WPRDC sales | Price, deed book/page, instrument type (no names) | `data.wprdc.org` (reachable now) |
 | 8 | Norfolk VA sales `qva7-tzrf` | G/G, consideration, document number, daily | `data.norfolk.gov` |
-| 9 | Indiana SDF (STATS Indiana) | Statewide buyer/seller/price; check for a loan amount field | `www.stats.indiana.edu` |
+| 9 | Indiana SDF (STATS Indiana) | Statewide buyer/seller/price; loaded; no loan amount (Y/N flags only) | `www.stats.indiana.edu` (reachable 2026-12-15) |
 | 10 | Vermont weekly PTT | Statewide buyer/seller/price | `tax.vermont.gov` + the data host it links to (unverified) |
 | 11 | Broward daily index extract (if free) | Recorded mortgages, satisfactions, lis pendens, liens daily, like Hillsborough | `www.broward.org` |
 | 12 | Wake NC data file; King WA sales extract; WI RETR | County or state sales with names (each needs a field check) | `www.wake.gov`, `info.kingcounty.gov`, `revenue.wi.gov` |
@@ -411,3 +412,66 @@ Hostnames confirmed blocked in this session: `opendata.maryland.gov`,
 - **ArcGIS Hub**: `https://hub.arcgis.com/api/v3/search?q=<term>`, then each layer's `?f=json`
   for its fields.
 - **CKAN (WPRDC)**: `/api/3/action/package_show` and `datastore_search`.
+
+## Mortgage and release coverage, priority counties (2026-12-05)
+
+Mortgages and releases were loaded for 7 counties (Cook, the five NYC boroughs,
+Philadelphia), plus the Florida OR indexes (Hillsborough, Hernando, Putnam). Everywhere else
+`lien_status` says `releases_not_loaded`. Status of the four counties with the most judgments
+waiting:
+
+| County | Free route | Status | Paid or request route |
+|---|---|---|---|
+| Harris TX | County Clerk real property index search (`www.cclerk.hctx.net/Applications/WebSearch/RP.aspx`): no login or CAPTCHA for the index; FAQ: "There is no cost to search the index"; robots.txt disallows only `/Forms/` | **Built**: `tx.harris.clerk.rp` (deeds of trust, mortgages, releases, partial releases, assignments, modifications, extensions, subordinations, abstracts of judgment, lis pendens, federal tax liens, deeds), from 2026-11-01; move `start` back to extend (about a day of fetching per year) | Bulk FTP, daily, purchased monthly; price on request (datasales@cco.hctx.net) |
+| Wayne MI (Detroit) | None. Register of Deeds search (`wayne.mi.publicsearch.us`) is behind a Cloudflare challenge, free search is name-only, and robots.txt disallows AI crawlers | Blocked | Pay-as-you-go $6 / 15 min (registered); commercial subscription $150 setup; bulk or FOIA by request (RODFinance@waynecountymi.gov) |
+| Miami-Dade FL | None. The Official Records app loads Cloudflare Turnstile | Blocked | Commercial Data Services daily OR file, $110 a month (a year: $1,320). Has original CFN (links a satisfaction to its mortgage), folio and intangible tax (÷ 0.002 = mortgage amount) |
+| Citrus FL | None. LandmarkWeb terms: "under no circumstances will you use this information to enable high volume, automated, electronic processes"; the free bulk export (`fl.citrus.civil`) has court cases only | Blocked by terms | Florida Chapter 119 public-records request for an OR index export at duplication cost |
+
+What the Harris index gives and lacks: file number, file date, instrument type, film
+volume/page, page count, grantor/grantee/trustee names and legal parts (subdivision, section,
+lot, block, unit, abstract, tract). No amounts (Texas does not disclose consideration and the
+index has no loan amount) and no addresses. A release's "Related Docs" link needs a postback per
+row and is not fetched, so releases match their deed of trust by borrower name and lot
+(`mortgage_status`), not by citation. The search shows 200 rows at most and an anonymous
+session cannot page, so each day and type is split by the grantor's first one or two
+characters; a search still at 200 is written as a `search_at_result_cap` data issue.
+
+### Phase 2: free sources to build next
+
+| Source | What it has | Open question |
+|---|---|---|
+| Maricopa AZ Recorder API (`publicapi.recorder.maricopa.gov`) | Anonymous JSON: documents by code and date (424 deeds of trust on 2026-12-01), names, codes, dates, pages | Terms unverified (recorder.maricopa.gov 403 here); names carry no grantor/grantee role; no amount, no parcel |
+| Broward FL daily OR index (SFTP with published public credentials) | Previous day's records, pipe-delimited | Published credentials count as a login under the Sunbiz precedent: owner decision |
+| Allegheny PA "Real Estate Data CD or FTP" | $50 (contents unverified) | Paid, small |
+| King WA recorder (Landmark search), WA Digital Archives index | Grantor, grantee, recording number, legal | Search only; terms to check |
+| HCAD deed file (Harris) | Possibly clerk file numbers per parcel (unverified) | Would tie Harris instruments to parcels |
+
+### Buyer's states with no mortgage source (2026-12-15)
+
+LA, IN, MI, GA, AL and NC have no recorded-mortgage source, so their intake rows leave liens
+ahead and equity behind blank ("mortgages not checked"). No free recorder index that needs no
+login, allows robots and answers this network was found in any of them. Each route below needs
+an owner decision (phase 2 or 3). Details and links: `research_notes/Nationwide recorder and
+judgment sweep/southeast.md` and `midwest.md`.
+
+| State | Best route found | Why not built |
+|---|---|---|
+| GA | GSCCCA statewide index (all 159 counties; deeds, security deeds, liens since 2004) | Paid ($14.95 to $29.95 a month) and its terms forbid robots and compiling, even for subscribers |
+| NC | Guilford Register of Deeds (BIS) "UnTemped Index" page `rdlxweb.guilfordcountync.gov/nontemp.php` | robots.txt allows only `/index.html`, and the page shows no rows (raw template, checked 2026-12-15). Mecklenburg and Durham disallow robots; Forsyth is name search only; Cumberland and Buncombe unverified; NCAOC extracts are paid and carry federal tax liens only |
+| AL | Mobile County Probate land records index (free) | Needs an account; Jefferson needs a subscription or account; Alacourt is paid per search |
+| LA | eClerks LA statewide portal (free) | Needs an account; East Baton Rouge ($65 for 30 days), Caddo ($50 a month) and Jefferson ($50 a month) are paid |
+| MI | Oakland Register of Deeds "Super Index" (free search) | reCAPTCHA in the app; Wayne is paid and disallows ClaudeBot; Macomb advanced search is paid; Kent returned 403 |
+| IN | Recorder bulk data by contract (IC 36-2-7-10.1, about $0.10 a page) | Paid, and no commercial transfer to third parties; Lake is a paid account; the Marion search was not found; the statewide sales disclosures (loaded) have no loan amount |
+
+### Paid options (indicative)
+
+| Option | Price |
+|---|---|
+| Miami-Dade CDS daily OR file | $110 / month; API $0.20 per call; images $420 / month |
+| Lake FL OR FTP | $75 setup plus $275 a year (sources conflict) |
+| Palm Beach FL EDIS | $600 a year (unverified) |
+| Pima AZ | Images $500 a year; historical $8,000 |
+| Harris, Tarrant, Dallas, Wayne bulk | Quote only |
+| ATTOM API (national) | From $500 / month |
+| PropertyRadar | $99-119 / month |
+| DataTree (First American), CoreLogic | Quote only (unverified) |

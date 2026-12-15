@@ -1,0 +1,168 @@
+{
+ "dataset": "7qhq-wwsg",
+ "label": "2026-10",
+ "part": {
+  "month": "2026-10"
+ },
+ "portal": "https://data.brla.gov",
+ "rows": [
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8001",
+   "department": "OFFICE OF THE MAYOR-PRESIDENT",
+   "line_item_amount": "132.7",
+   "object_desc": "FOOD - HUMAN CONSUMPTION",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER CABF5D LLC",
+   "vendor_zip": "70809"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8012",
+   "department": "JUVENILE COURT",
+   "line_item_amount": "2220",
+   "object_desc": "OTHER CONTRACTUAL SERVICES",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER B5A300",
+   "vendor_zip": "70807"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8031",
+   "department": "MAINTENANCE",
+   "line_item_amount": "4818",
+   "object_desc": "LANDSCAPING SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800007805",
+   "vendor_name": "TESTOWNER E5A951 INC",
+   "vendor_zip": "70806"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8002",
+   "department": "ENVIRONMENTAL SERVICES",
+   "line_item_amount": "110.15",
+   "object_desc": "ELECTRICITY & GAS",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER D9F16B",
+   "vendor_zip": "70739-4964"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8025",
+   "department": "TRANSPORTATION AND DRAINAGE",
+   "line_item_amount": "1447.16",
+   "object_desc": "OTHER PROFESSIONAL SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800007529",
+   "vendor_name": "TESTOWNER FC03E6",
+   "vendor_zip": "70734"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8033",
+   "department": "JUVENILE SERVICES",
+   "line_item_amount": "3000",
+   "object_desc": "OTHER PROFESSIONAL SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800007504",
+   "vendor_name": "TESTOWNER 8D103D",
+   "vendor_zip": "70815"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8012",
+   "department": "JUVENILE COURT",
+   "line_item_amount": "102.6",
+   "object_desc": "OTHER CONTRACTUAL SERVICES",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER B5A300",
+   "vendor_zip": "70807"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8038",
+   "department": "METROPOLITAN COUNCIL",
+   "line_item_amount": "1666",
+   "object_desc": "OTHER CONTRACTUAL SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800007506",
+   "vendor_name": "TESTOWNER 613C97",
+   "vendor_zip": "80202"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8004",
+   "department": "TRANSPORTATION AND DRAINAGE",
+   "line_item_amount": "23548.44",
+   "object_desc": "OTHER PROFESSIONAL SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800004661",
+   "vendor_name": "TESTOWNER A2705D CORP",
+   "vendor_zip": "70810"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8012",
+   "department": "JUVENILE COURT",
+   "line_item_amount": "100",
+   "object_desc": "COMMUNICATIONS",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER B5A300",
+   "vendor_zip": "70807"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8016",
+   "department": "ENVIRONMENTAL SERVICES",
+   "line_item_amount": "1673.75",
+   "object_desc": "OTHER CONTRACTUAL SERVICES",
+   "payment_status": "Cleared",
+   "source_document": "800006708",
+   "vendor_name": "TESTOWNER A04C7B LLC",
+   "vendor_zip": "70810"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8006",
+   "department": "DISTRICT ATTORNEY",
+   "line_item_amount": "3457.52",
+   "object_desc": "SOCIAL SECURITY/MEDICARE",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER 7DA2D3",
+   "vendor_zip": "70802"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8016",
+   "department": "ENVIRONMENTAL SERVICES",
+   "line_item_amount": "23800.51",
+   "object_desc": "IOTB & INFRASTRUCTURE",
+   "payment_status": "Cleared",
+   "source_document": "800006708",
+   "vendor_name": "TESTOWNER A04C7B LLC",
+   "vendor_zip": "70810"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8035",
+   "department": "METROPOLITAN COUNCIL",
+   "line_item_amount": "2000",
+   "object_desc": "COUNCIL'S SPECIAL EXPENSE",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER F7E9B7 LLC",
+   "vendor_zip": "70809"
+  },
+  {
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "8012",
+   "department": "JUVENILE COURT",
+   "line_item_amount": "816",
+   "object_desc": "WORKERS' COMPENSATION POLICIES",
+   "payment_status": "Cleared",
+   "vendor_name": "TESTOWNER B5A300",
+   "vendor_zip": "70807"
+  }
+ ],
+ "where": "check_date >= '2026-10-01T00:00:00' AND check_date < '2026-11-01T00:00:00'"
+}

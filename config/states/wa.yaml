@@ -4,6 +4,7 @@ source_id: wa.statewide.parcels
 state: WA
 layer_url: https://services.arcgis.com/jsIt88o09Q0r1j8h/ArcGIS/rest/services/Current_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

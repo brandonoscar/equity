@@ -26,6 +26,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
@@ -37,8 +38,21 @@ LOCAL_ZONING = Path(__file__).resolve().parents[2] / "config" / "zoning" / "loca
 # prefix; us.* federal court feeds name their district (us.flmb -> FL).
 INSTRUMENT_SOURCES = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
                       "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
-                      "il.cook.recorder_",
-                      "md.sdat.", "in.dlgf.sales_disclosures")  # fmt: skip
+                      "il.cook.recorder_", "ut.utah.recorder_index", "md.sdat.",
+                      "in.dlgf.sales_disclosures", "tx.harris.clerk.rp", "ky.fayette.recorder_",
+                      "nj.union.recorder_index", "tx.aransas.recorder_index",
+                      "tx.burnet.recorder_index", "tx.calhoun.recorder_index",
+                      "tx.carson.recorder_index", "tx.colorado.recorder_index",
+                      "tx.dallam.recorder_index", "tx.delta.recorder_index",
+                      "tx.donley.recorder_index", "tx.mclennan.recorder_index",
+                      "tx.somervell.recorder_index", "tx.taylor.recorder_index",
+                      "tx.williamson.recorder_index", "de.sussex.recorder_index",
+                      "fl.indian_river.recorder_index", "fl.martin.recorder_index",
+                      "fl.wakulla.recorder_index", "ny.erie.clerk_index",
+                      "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
+                      "oh.hamilton.recorder_index", "sc.horry.recorder_index",
+                      "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
+                      "fl.duval.recorder_index")  # fmt: skip
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (
@@ -48,6 +62,7 @@ FIELD_FLAGS = (
     ("homestead", ("homestead",)),
     ("land use", ("land_use_code", "land_use_desc")),
     ("zoning", ("zoning",)),
+    ("building", ("year_built", "living_sqft", "residential_units", "building_count")),
 )
 
 
@@ -91,6 +106,8 @@ def build(
         by_state[_state_of(sid)].append(sid)
     paths = config_paths() + sorted((CONFIG_DIR / "bulk").glob("*.yaml"))
     configs = {c.source_id: c for c in (load_config(p) for p in paths)}
+    # Open-data parcel tables (Socrata, CKAN) use the same field vocabulary.
+    configs |= {c.source_id: c for c in (load_api_config(p).base for p in api_config_paths())}
     county_total: dict[str, int] = defaultdict(int)
     for c in counties():
         county_total[c.state] += 1

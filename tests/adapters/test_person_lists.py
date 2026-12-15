@@ -404,6 +404,9 @@ def test_every_fixture_normalizes() -> None:
             out = rows_of(cls(), fetched(cls.source_id, f.read_bytes()))
             assert out["source_record"] and out["party"], f.name
             with_addr = sum(1 for p in out["party"] if p["address_id"])
+            if not any(p.address for p in cls.config.parties):  # a names-only list (Austin)
+                assert with_addr == 0, f.name
+                continue
             assert with_addr >= 0.75 * len(out["party"]), f.name  # a few rows print none
 
 

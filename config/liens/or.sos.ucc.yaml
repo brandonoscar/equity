@@ -20,6 +20,7 @@ select: [lien_type, original_file_number, file_number, file_type, filing_date, l
          party_type, entity_type, entity, mail_addr_1, mail_addr_2, city_descr, st_cd_txt,
          zip_code_txt, cntry_cd_txt]
 date_field: filing_date
+lapse_date: lapse_date
 single_partition: true
 append_polls: true
 uid: file_number

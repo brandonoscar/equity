@@ -4,6 +4,7 @@ state: IA
 # (parcel polygons with attributes; data last edited 2026-11-04). Layer 0 is the label-point twin.
 layer_url: https://services5.arcgis.com/ya62ECiavqTkK0wv/arcgis/rest/services/ParcelFabricPublished_gdb/FeatureServer/15
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "013"}

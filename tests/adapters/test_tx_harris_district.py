@@ -184,3 +184,18 @@ def test_files_fetch_health() -> None:
     assert not down.health().ok and "HTTP 503" in down.health().detail
     assert a.source_row()["cost_model"] == "free" and a.single_store
     assert by_source_id(a.source_id) is HarrisDistrictCivilJudgments
+
+
+def test_a_judgment_has_its_entry_method_in_a_district_court() -> None:
+    out = _norm([
+        BASE,
+        {**BASE, "casenbr": "6", "judgment": "final judgment signed for plaintiff  (non-jury)"},
+        {**BASE, "casenbr": "7", "judgment": "JUDGMENT SIGNED FOR PLAINTIFF ON JURY VERDICT"},
+    ])  # fmt: skip
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {
+        judgments[d["judgment_uid"]].rsplit(":", 1)[1]: d for d in _of(out, "judgment_detail")
+    }
+    assert {k: d["entry_method"] for k, d in detail.items()} == {
+        "202456660": "default", "6": "unknown", "7": "trial"}  # fmt: skip
+    assert {d["court_level"] for d in detail.values()} == {"district"}

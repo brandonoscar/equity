@@ -16,6 +16,7 @@ min_interval_s: 1.0           # robots.txt Crawl-delay: 1
 county: {constant: "113"}
 fields:
   parcel_id: accountid        # Dallas CAD 17-character account number, e.g. '00000455263000000'
+  point: the_geom            # Socrata point column (GeoJSON): the table's point per tax account
   owner1: owner1
   owner2: owner2
   mail_line1: ownaddr1

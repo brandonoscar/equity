@@ -1,0 +1,39 @@
+source_id: nc.greensboro.code_compliance_cases
+state: NC
+county_fips: "37081"   # Guilford County
+# City of Greensboro "Code Compliance - All Cases" (MapServer OpenGateCity/OpenData_CC_DS/1,
+# 98,696 cases entered 2011-02 to 2024-06 on 2026-12-11; the table has had no new case since
+# 2024-06): vehicle, trash, housing, nuisance and zoning cases with the case number, type,
+# status, entry and close dates, close reason, the Guilford real estate id (REID, not the
+# PIN the NC parcel layer keys on) and the owner of record with mailing address. Each case is
+# an OTHER instrument naming the owner (role owner) and the cited building (by address), in
+# no match run. OwnerName prints co-owners separated by '; '. Case notes, inspector and
+# council member fields are not read.
+api: arcgis
+layer_url: https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenData_CC_DS/MapServer/1
+order_by: [ID]
+select: [ID, CaseNumber, CaseType, CaseTypeCode, CaseStatus, Origin, CloseReason, EntryDate,
+         CloseDate, REID, FullAddress, City, OwnerName, OwnerMailAddr, OwnerMailAddr2,
+         OwnerMailCity, OwnerMailState, OwnerMailZip, DepartmentName]
+date_field: EntryDate
+partition: year
+first_year: 2011
+uid: CaseNumber
+doc_type: OTHER
+doc_type_raw: {field: CaseType}
+parties:
+  - role: owner
+    name: OwnerName
+    split: "; "
+    address: {line1: [OwnerMailAddr, OwnerMailAddr2], city: OwnerMailCity, state: OwnerMailState,
+              zip: OwnerMailZip}
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: FullAddress, city_const: GREENSBORO, state_const: NC}
+extra_pii: [FullAddress]
+terms:
+  url: https://gis.greensboro-nc.gov/arcgis/rest/services/OpenGateCity/OpenData_CC_DS/MapServer
+  summary: "City of Greensboro GIS (ArcGIS Server MapServer OpenGateCity/OpenData_CC_DS, the city's open data layers), public, free, no login; no license or terms published on the service (read 2026-12-11). gis.greensboro-nc.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

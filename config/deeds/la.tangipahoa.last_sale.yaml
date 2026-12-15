@@ -1,0 +1,35 @@
+source_id: la.tangipahoa.last_sale
+state: LA
+county_fips: "22105"
+# Tangipahoa Parish LA parcel layer (the layer la.tangipahoa.parcels reads; 75,443 rows, 75,329
+# with transfer_date on 2026-12-10): each parcel's latest sale as the layer carries it.
+# conv_book / conv_folio / instru_no are the conveyance book, folio and instrument number;
+# instr_type (SALE, DONATION, ACQUIRED BY SPLIT PARCEL, ...) is kept as doc_type_raw.
+# purchase_price 999999999 (2,745 rows on 2026-12-10, on donations among others) is a
+# placeholder, not a price: rewritten to blank, so those transfers have no consideration.
+# TODO(Brandon): instr_type values other than SALE are transfers, loaded as DEED. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 22105-<ASSESSMENT_NO>: the la.tangipahoa.parcels
+# key.
+api: arcgis
+layer_url: https://tangis.tangipahoa.org/server/rest/services/Cadastral/TaxParcelAssessment_A/MapServer/0
+where: "ASSESSMENT_NO > 0"
+order_by: [OBJECTID]
+select: [OBJECTID, ASSESSMENT_NO, transfer_date, purchase_price, conv_book, conv_folio, instru_no, instr_type]
+date_field: transfer_date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+rewrite:   # 999999999 is a placeholder, not a price
+  purchase_price: {pattern: "^999999999(\\.0+)?$", replace: ""}
+uid: [ASSESSMENT_NO, transfer_date]
+doc_type: DEED
+doc_type_raw: {field: instr_type}
+consideration: purchase_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ASSESSMENT_NO, county_fips: "22105"}   # = la.tangipahoa.parcels parcel_id
+terms:
+  url: https://tangis.tangipahoa.org/server/rest/services/Cadastral/TaxParcelAssessment_A/MapServer
+  summary: "Tangipahoa Parish GIS (TanGIS) public ArcGIS Server MapServer, no login, token or fee; iteminfo: 'Tax Parcel Assessment is a polygon feature class displaying the legal boundaries of tax parcels and the assessment information within Tangipahoa Parish.' No licenseInfo or use-constraint text on the service (read 2026-11-25). tangis.tangipahoa.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

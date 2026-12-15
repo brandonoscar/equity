@@ -11,7 +11,7 @@ county_fips: "10"
 # real property in the county) before treating these as liens.
 api: pdf
 url: https://revenuefiles.delaware.gov/2026/Business_List_Oct_2026.pdf
-link_from: {page: "https://revenue.delaware.gov/delawares-delinquent-taxpayers/", pattern: 'Business_List_[A-Za-z]+_[0-9]{4}\.pdf$'}
+link_from: {page: "https://revenue.delaware.gov/delawares-delinquent-taxpayers/", pattern: '(?:Business|BUS)_List_[A-Za-z0-9_]+_[0-9]{4}\.pdf$'}
 header: Taxpayer Name
 as_of: {field: balance_as_of, after: "Balance as of"}
 date_field: balance_as_of

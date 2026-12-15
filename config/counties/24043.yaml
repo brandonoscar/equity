@@ -5,6 +5,7 @@ state: MD
 # md.statewide.parcels has no owner names; the key below is the same SDAT account id.
 layer_url: https://services2.arcgis.com/uxxyl33jRTSmjre5/arcgis/rest/services/WASHCMD_AA_view/FeatureServer/42
 order_by: ESRI_OID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "043"}

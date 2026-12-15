@@ -7,6 +7,7 @@ state: LA
 # blank on sampled rows; Address_Number and Street_Name are space-padded (whitespace is collapsed).
 layer_url: https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer/317
 order_by: OBJECTID_12
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "005"}

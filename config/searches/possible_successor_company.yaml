@@ -1,0 +1,16 @@
+# The buyer's successor-company check (docs/definitions.md "Searches"): a company formed after
+# a debt by the people who run the debtor's own company (same name and address), or by the
+# person debtor. A debtor that moves its business into a new company may be moving the assets
+# that would pay the debt; whether the new company is a successor is for the reader.
+name: possible_successor_company
+description: Companies formed after a debt by the debtor or by the people who run the debtor company
+requires: [derived_fact]
+params: {}
+sql: |
+  SELECT subject_kind AS debt_kind, subject_id AS debt_uid, related_id AS new_company_sos_id,
+         replace(rule_id, 'derived_facts.company_formed_after_debt.', '') AS how,
+         CAST(value_num AS INTEGER) AS days_after_debt,
+         CAST(citations[3] AS VARCHAR) AS via, as_of
+  FROM derived_fact
+  WHERE fact = 'company_formed_after_debt'
+  ORDER BY value_num, subject_id, related_id

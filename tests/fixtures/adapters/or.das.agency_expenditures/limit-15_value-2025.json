@@ -1,0 +1,146 @@
+{
+ "dataset": "y9g9-xsxs",
+ "label": "V-2025",
+ "part": {
+  "value": "2025"
+ },
+ "portal": "https://data.oregon.gov",
+ "rows": [
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "CLASS/UNCLASS SALARY & PER DIEM",
+   "expend_class_1": "REGULAR EMPLOYEES",
+   "expense": "2615.05",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 7C8A84",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "CLASS/UNCLASS SALARY & PER DIEM",
+   "expend_class_1": "REGULAR EMPLOYEES",
+   "expense": "15781.11",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER A02963",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "CLASS/UNCLASS SALARY & PER DIEM",
+   "expend_class_1": "REGULAR EMPLOYEES",
+   "expense": "831.29",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 080DB0",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "CLASS/UNCLASS SALARY & PER DIEM",
+   "expend_class_1": "REGULAR EMPLOYEES",
+   "expense": "36515.49",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 64B4CB",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "CLASS/UNCLASS SALARY & PER DIEM",
+   "expend_class_1": "REGULAR EMPLOYEES",
+   "expense": "3512.12",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER B3C9A2",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "OVERTIME PAYMENTS",
+   "expend_class_1": "OVERTIME PAYMENTS",
+   "expense": "6208.7",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 57ABF6",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "OVERTIME PAYMENTS",
+   "expend_class_1": "ON DUTY - CALL BACK - OVERTIME",
+   "expense": "3.72",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 080DB0",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "SHIFT DIFFERENTIAL",
+   "expend_class_1": "SHIFT DIFFERENTIAL",
+   "expense": "106.5",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 57ABF6",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "ALL OTHER DIFFERENTIAL",
+   "expend_class_1": "O/CLASS, LEADWORK, SP QUAL",
+   "expense": "604.98",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 64B4CB",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PUBLIC EMPLOYEES RETIREMENT CONTRIBUTION",
+   "expense": "255.5",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 1D72F7",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PUBLIC EMPLOYEES RETIREMENT CONTRIBUTION",
+   "expense": "151.96",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 080DB0",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PUBLIC EMPLOYEES RETIREMENT CONTRIBUTION",
+   "expense": "5575.86",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 64B4CB",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PENSION EXPENSE - GASB 68",
+   "expense": "2465806.78",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER E9D87F",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PENSION EXPENSE - GASB 68",
+   "expense": "10788.48",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER 6BF892",
+   "vendor_st": "OR"
+  },
+  {
+   "agency_1": "HUMAN SERVICES, DEPT OF",
+   "budget_class_1": "PUBLIC EMPLOYES' RETIREMENT SYSTEM",
+   "expend_class_1": "PERS CONTRIBUTION - RHIA",
+   "expense": "266.4",
+   "fiscal_year": "2025",
+   "vendor": "TESTOWNER E9D87F",
+   "vendor_st": "OR"
+  }
+ ],
+ "where": "fiscal_year = 2025"
+}

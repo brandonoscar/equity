@@ -1,0 +1,27 @@
+source_id: or.josephine.last_sale
+state: OR
+county_fips: "41033"
+# Josephine County OR parcel layer (the layer or.josephine.parcels reads; 41,768 rows, 30,160
+# with SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it. DEED_TYPE
+# (WD, ...) is kept as doc_type_raw, SALE_TYPE in the source record. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 41033-<ACCOUNT>: the or.josephine.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0
+order_by: [FID]
+select: [FID, ACCOUNT, SALE_DATE, SALE_PRICE, SALE_TYPE, DEED_TYPE]
+date_field: SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [ACCOUNT, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: DEED_TYPE}
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ACCOUNT, county_fips: "41033"}   # = or.josephine.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ec349df7ebfc4d73b6db2da315481c16
+  summary: "Josephine County (OR) ArcGIS Online item 'JoCo_Taxlot' (owner RNoyes_JoCo, the county org that also publishes its parks layers); public hosted feature service, no login, token or fee. accessInformation and licenseInfo are empty (read 2026-11-25); no resale, redistribution or mailing-list clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). The layer was last edited 2025-04-09: a stale snapshot."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

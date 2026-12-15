@@ -1,0 +1,27 @@
+source_id: ny.nyc.fdny_vacate_list
+state: NY
+county_fips: "36061"
+# NYC Fire Department "Building Vacate List" (data.cityofnewyork.us n5xc-7jfa, 357 orders on
+# 2026-12-11): buildings FDNY ordered vacated, with the vacate date, status (rescinded or not),
+# occupancy, last compliance inspection, BIN and BBL. OTHER instruments on the BBL, in no
+# match run.
+portal: https://data.cityofnewyork.us
+dataset: n5xc-7jfa
+order_by: [bin, vac_date]
+select: [description, vac_date, bor, aka_address, bin, bbl, lst_compl_insp_date,
+         status_change_date, ocpcy_desc]
+date_field: vac_date
+single_partition: true
+uid: [bin, vac_date]
+doc_type: OTHER
+doc_type_raw: FDNY vacate order
+parties:
+  - {role: creditor, const: "FIRE DEPARTMENT OF THE CITY OF NEW YORK", person_names: false}
+parcel: {kind: nyc_bbl10, field: bbl}
+extra_pii: [aka_address]
+terms:
+  url: https://data.cityofnewyork.us/d/n5xc-7jfa
+  summary: "NYC Open Data (Socrata), FDNY, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-11). data.cityofnewyork.us/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

@@ -1,0 +1,57 @@
+# Commercial money judgments (buyer's deal box: commercial judgments of $30K and up; consumer
+# ones only when very large). "Commercial" is an opinion, so it lives here, never as a stored
+# label (V0026 dropped judgment_detail.claim_class on purpose; docs/definitions.md "Searches").
+# The facts it reads are raw, as each court source prints them: the debtor party's kind (a
+# business name or a person), the court level, the case type and the nature of suit (FJC codes
+# for federal courts, the clerk's own words for state courts). Every test is a setting:
+#   business_debtor        a debtor party is an organization (party_kind 'org')
+#   commercial_case_text   case type or nature of suit matches commercial_text_regex
+#   commercial_nos         federal nature-of-suit code in commercial_nos (FJC contract codes)
+#   consumer_case_text     case type or nature of suit matches consumer_text_regex
+#   excluded_court_level   court level in exclude_court_levels
+# A row is kept when the debtor is a business, or the case reads as commercial and not as a
+# consumer case in an excluded court; or, when large_consumer_min is set, when the amount
+# reaches it whatever the case type (null keeps that test off). Each test's result is a column,
+# so the reason a row is in the list can be read off it.
+name: commercial_judgments
+description: Open court judgments that read as commercial (business debtor or commercial case), largest first
+requires: [claims, matches]
+params:
+  min_amount: 30000
+  commercial_text_regex: "CONTRACT|INDEBTEDNESS|SWORN ACCOUNT|FOREIGN JUDGMENT|COMMERCIAL|PROMISSORY|GUARANT|OPEN ACCOUNT"
+  consumer_text_regex: "CONSUMER|DTPA|SMALL CLAIMS|EVICTION|TENANT|PERSONAL INJURY PROTECTION|^SC |STUDENT"
+  commercial_nos: ["110", "120", "130", "140", "150", "160", "190", "195", "196"]
+  exclude_court_levels: [small_claims, justice]
+  large_consumer_min: null
+sql: |
+  WITH lots AS (
+      SELECT instrument_uid AS claim_uid, count(DISTINCT parcel_uid) AS parcels_matched
+      FROM matches WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+      GROUP BY instrument_uid
+  ), t AS (
+      SELECT c.*,
+             upper(concat_ws(' | ', c.case_type, c.nature_of_suit)) AS case_text,
+             list_contains(coalesce(c.debtor_party_kinds, []), 'org') AS business_debtor
+      FROM claims c
+      WHERE c.claim_kind = 'judgment' AND c.is_claim AND NOT c.released
+        AND coalesce(c.amount, 0) >= $min_amount
+  ), f AS (
+      SELECT t.*,
+             regexp_matches(case_text, $commercial_text_regex) AS commercial_case_text,
+             coalesce(list_contains($commercial_nos, t.nature_of_suit), false) AS commercial_nos,
+             regexp_matches(case_text, $consumer_text_regex) AS consumer_case_text,
+             coalesce(list_contains($exclude_court_levels, t.court_level), false)
+                 AS excluded_court_level
+      FROM t
+  )
+  SELECT f.claim_uid, f.source_id, CAST(f.amount AS DOUBLE) AS amount, f.claim_on,
+         f.court_level, f.case_type, f.nature_of_suit, f.debtor_party_kinds,
+         f.business_debtor, f.commercial_case_text, f.commercial_nos, f.consumer_case_text,
+         f.excluded_court_level, f.creditor_has_org, f.person_ids, f.debtor_party_ids,
+         f.creditor_names, coalesce(l.parcels_matched, 0) AS parcels_matched
+  FROM f LEFT JOIN lots l USING (claim_uid)
+  WHERE f.business_debtor
+     OR ((f.commercial_case_text OR f.commercial_nos)
+         AND NOT f.consumer_case_text AND NOT f.excluded_court_level)
+     OR f.amount >= $large_consumer_min
+  ORDER BY f.amount DESC NULLS LAST, f.claim_on NULLS LAST, f.claim_uid

@@ -229,6 +229,12 @@ def test_push_dir_uploads_a_folder_under_a_checked_prefix(
     for bad in ("../x", "derived/../aa", "Derived/x", "/derived", ""):
         with pytest.raises(ValueError, match="prefix"):
             push_dir(make_store(bucket), out, bad)
+    # A file over the storage limit is reported, not sent (storage answers 400 to it).
+    monkeypatch.setattr("equity.lake_sync.MAX_BYTES", 5)
+    (out / "sub" / "snapshot.parquet").write_bytes(b"far too big")
+    big: list[str] = []
+    assert push_dir(make_store(FakeBucket()), out, "derived/tx-travis", big) == 2
+    assert big == ["derived/tx-travis/sub/snapshot.parquet"]
     real_init = Store.__init__
 
     def init(self, *a, **kw) -> None:  # type: ignore[no-untyped-def]
@@ -268,6 +274,18 @@ def test_state_bundle_carries_the_last_refresh(tmp_path: Path) -> None:
     fresh = tmp_path / "b" / "lake"
     pull_state(make_store(bucket), fresh)
     assert (fresh / "aa.parcels" / "_refreshed.json").exists()
+
+
+def test_state_bundle_carries_the_change_markers(tmp_path: Path) -> None:
+    """equity.change_gate compares a due source with its last build's edit markers, so the
+    markers travel with the state to the next machine."""
+    bucket = FakeBucket()
+    lake = lake_with(tmp_path / "a")
+    (lake / "aa.parcels" / "_change_marker.json").write_text('{"markers": {"u": "1"}}')
+    push(make_store(bucket), lake)
+    fresh = tmp_path / "b" / "lake"
+    pull_state(make_store(bucket), fresh)
+    assert (fresh / "aa.parcels" / "_change_marker.json").read_text() == '{"markers": {"u": "1"}}'
 
 
 def test_pull_snapshots_downloads_daily_counts_and_listing_copies(tmp_path: Path) -> None:

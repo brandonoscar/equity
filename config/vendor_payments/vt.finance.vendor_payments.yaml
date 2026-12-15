@@ -1,0 +1,29 @@
+# Vermont Department of Finance and Management, "Vermont Vendor Payments" (data.vermont.gov
+# 786x-sbp3, ~2.6M rows, quarters ending 2009-09-30 to date; updated quarterly). One row per
+# vendor, department, account and quarter: vendor number, name, city and state, amount.
+# Names individuals as payees: likely (no payee-type column; not sampled: the portal reset
+# the sampling query on 2026-12-09).
+source_id: vt.finance.vendor_payments
+state: VT
+jurisdiction: "50"
+portal: https://data.vermont.gov
+dataset: 786x-sbp3
+id_prefix: "VT-FIN:"
+payee:
+  name: vendor
+  id: vno
+  address: {city: city, state: state}
+amount: amt
+date: qtrending
+partition: {by: value, field: qtrending}
+keep: [govtunit, unitno, account, fund_description]
+pii_fields: [vendor]
+terms:
+  url: https://data.vermont.gov/d/786x-sbp3
+  summary: >-
+    Open Data Commons Open Database License (ODbL, dataset license field, read 2026-12-09):
+    attribute the State of Vermont; share-alike applies to a redistributed database.
+    Vermont open data portal (Socrata); free, no login. robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

@@ -23,7 +23,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -192,11 +194,13 @@ def run(
     log: Any = print,
     con: duckdb.DuckDBPyConnection | None = None,
     deals_dir: Path | None = None,
+    env: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]] | None:
     """Check a watchlist file if there is one, plus the debtor and parcel of every open deal
     in `deals_dir` (equity.deals), and write the alerts file; None when there is nothing to
     watch. Pass `con` to reuse an open connection (build does: one process may not open the
-    file twice)."""
+    file twice). When something changed and EQUITY_NOTIFY_URL is set (in `env`, default the
+    process environment), a counts-only alert is pushed (equity.notify)."""
     entries = load(watchlist) if watchlist.exists() else []
     if deals_dir is not None:
         from equity.deals import watch_entries
@@ -221,6 +225,11 @@ def run(
     log_action("watch_alerts", path, len(results), 0, False, "internal_review")
     changed = sum(bool(r["new"] or r["gone"]) for r in results)
     log(f"watchlist: {len(results)} entries, {changed} with changes -> {path}")
+    from equity import notify  # counts per changed entry only (EQUITY_NOTIFY_URL, if set)
+
+    event = notify.watch_event(results, now)
+    if event is not None:
+        notify.deliver(event, os.environ if env is None else env, log=log)
     return results
 
 

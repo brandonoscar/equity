@@ -8,6 +8,7 @@ state: IA
 # name stays the same between republishes.
 layer_url: https://services.arcgis.com/kd1jFI4TM5bZHeP8/arcgis/rest/services/Woodbury_County_IA_Parcel_Data_Feature/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "193"}
@@ -28,6 +29,7 @@ fields:
   deed_page: deed_image
   land_use_code: land_class    # 'R'
   zoning: ZONING
+  land_sqft: land_sq_ft
 extra_pii: [deedhldr_name2, contr_buyer_name1, contr_buyer_name2, contr_buyer_addr1, contr_buyer_addr2]
 value_basis: "The layer has no assessed value fields (only sale_price, con_tax / net_tax and the sales ratio); no values or tax_year are mapped and no assessment facts are emitted. contr_buyer_* (contract buyer, filled on 962 rows) is not mapped as an owner."
 terms:

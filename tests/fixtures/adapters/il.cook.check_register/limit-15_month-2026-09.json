@@ -1,0 +1,131 @@
+{
+ "dataset": "4h27-5s9x",
+ "label": "2026-09",
+ "part": {
+  "month": "2026-09"
+ },
+ "portal": "https://datacatalog.cookcountyil.gov",
+ "rows": [
+  {
+   "check_amount": "417.67",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46961",
+   "invoices_paid": "1076046, 31900425",
+   "vendor_name": "TESTOWNER 94F2C1 INC",
+   "vendor_number": "735346"
+  },
+  {
+   "check_amount": "3778.19",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46962",
+   "invoices_paid": "15408714",
+   "vendor_name": "TESTOWNER 94F2C1 INC",
+   "vendor_number": "735346"
+  },
+  {
+   "check_amount": "2233.2",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46963",
+   "invoices_paid": "31934568",
+   "vendor_name": "TESTOWNER 94F2C1 INC",
+   "vendor_number": "735346"
+  },
+  {
+   "check_amount": "1106.31",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46964",
+   "invoices_paid": "15345238",
+   "vendor_name": "TESTOWNER 94F2C1 INC",
+   "vendor_number": "735346"
+  },
+  {
+   "check_amount": "241.1",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46965",
+   "invoices_paid": "9679214406",
+   "vendor_name": "TESTOWNER 3FBE03 LLC",
+   "vendor_number": "83596"
+  },
+  {
+   "check_amount": "8134",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46966",
+   "invoices_paid": "9679250595",
+   "vendor_name": "TESTOWNER 3FBE03 LLC",
+   "vendor_number": "83596"
+  },
+  {
+   "check_amount": "2260.8",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46967",
+   "invoices_paid": "9679207060",
+   "vendor_name": "TESTOWNER 3FBE03 LLC",
+   "vendor_number": "83596"
+  },
+  {
+   "check_amount": "1516.32",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46968",
+   "invoices_paid": "9679222841",
+   "vendor_name": "TESTOWNER 3FBE03 LLC",
+   "vendor_number": "83596"
+  },
+  {
+   "check_amount": "9250",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46969",
+   "invoices_paid": "9679190819",
+   "vendor_name": "TESTOWNER 3FBE03 LLC",
+   "vendor_number": "83596"
+  },
+  {
+   "check_amount": "63.42",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46970",
+   "invoices_paid": "34055859808-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  },
+  {
+   "check_amount": "2261.52",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46971",
+   "invoices_paid": "S6660580582623108-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  },
+  {
+   "check_amount": "63.42",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46972",
+   "invoices_paid": "34314617908-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  },
+  {
+   "check_amount": "221.97",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46973",
+   "invoices_paid": "30714582408-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  },
+  {
+   "check_amount": "131.6",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46974",
+   "invoices_paid": "31845834808-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  },
+  {
+   "check_amount": "169.12",
+   "check_date": "2026-09-01T00:00:00.000",
+   "check_number": "46975",
+   "invoices_paid": "30195423508-26",
+   "vendor_name": "TESTOWNER 5519AC LLC",
+   "vendor_number": "20544698"
+  }
+ ],
+ "where": "check_date >= '2026-09-01T00:00:00' AND check_date < '2026-10-01T00:00:00'"
+}

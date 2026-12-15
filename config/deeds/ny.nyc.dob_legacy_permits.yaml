@@ -25,6 +25,10 @@ first_year: 1989
 uid: permit_si_no
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: permit_status
+  work_class: work_type
 parties:
   - role: owner
     name: [owner_s_first_name, owner_s_last_name]

@@ -1,0 +1,18 @@
+# The buyer's "unmatched instruments" list (docs/definitions.md "Searches"): debts and liens
+# that no matching rule tied to a parcel, largest first, oldest first, for a person to look
+# up by hand or for a later run to recheck. Nothing is dropped for being unmatched.
+name: unmatched_instruments
+description: Debts tied to no parcel after every matching rule
+requires: [derived_fact]
+params: {}
+sql: |
+  WITH u AS (
+      SELECT subject_id AS instrument_uid FROM derived_fact
+      WHERE fact = 'instrument_unmatched' AND value_bool
+  ), age AS (
+      SELECT subject_id AS instrument_uid, max(value_num) AS lien_age_days FROM derived_fact
+      WHERE fact = 'lien_age_days' GROUP BY subject_id
+  )
+  SELECT u.instrument_uid, a.lien_age_days
+  FROM u LEFT JOIN age a USING (instrument_uid)
+  ORDER BY a.lien_age_days DESC NULLS LAST, u.instrument_uid

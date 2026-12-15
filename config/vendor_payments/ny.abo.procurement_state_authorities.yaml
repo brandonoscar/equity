@@ -1,0 +1,31 @@
+# New York Authorities Budget Office, "Procurement Report for State Authorities" (data.ny.gov
+# ehig-g5x3, ~276K rows, fiscal years ending 2017-03-31 to 2024-12-31; updated yearly). One
+# row per contract a state public authority reported for a fiscal year: the vendor's full
+# street address, the contract amount, the amount spent that year and to date, and the
+# current or outstanding balance (the closest of these sources to a receivable).
+# Names individuals as payees: possibly (sole-proprietor contractors, consultants); there is
+# no payee-type column. 970 of 3,000 sampled distinct vendor names are not classified as
+# organizations (2026-12-09). Rows marked exempt_from_publishing are kept as published.
+source_id: ny.abo.procurement_state_authorities
+state: NY
+jurisdiction: "36"
+portal: https://data.ny.gov
+dataset: ehig-g5x3
+id_prefix: "NY-ABO-SA:"
+payee:
+  name: vendor_name
+  title: CONTRACTOR
+  address: {street: [vendor_address_1, vendor_address_2], city: vendor_city, state: vendor_state, zip: vendor_postal_code}
+amount: current_or_outstanding_balance
+date: fiscal_year_end_date
+partition: {by: value, field: fiscal_year_end_date}
+keep: [authority_name, procurement_description, type_of_procurement, award_process, award_date, begin_date, renewal_date, end_date, contract_amount, amount_expended_for_fiscal_year, amount_expended_to_date, status, transaction_number, vendor_country, exempt_from_publishing]
+pii_fields: [vendor_name, vendor_address_1, vendor_address_2]
+terms:
+  url: https://data.ny.gov/d/ehig-g5x3
+  summary: >-
+    New York State open data portal (Socrata), published by the Authorities Budget Office
+    under Public Authorities Law 2879; public, free, no login; no license on the dataset
+    (read 2026-12-09). robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

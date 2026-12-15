@@ -56,6 +56,14 @@ judgment_types:
   Summary Disposition: money
   Awarded: money
 costs_only_counts: true
+# "Judgment Text" -> judgment_detail.entry_method (court level: justice). A text not listed
+# (Final Judgment, Awarded: the text does not say how) is unknown; when one judgment's texts
+# disagree, unknown.
+entry_methods:
+  Default Judgment: default
+  Agreed Judgment: agreed
+  Summary Judgment: summary
+  Summary Disposition: summary
 terms:
   url: https://jpwebsite.harriscountytx.gov/PublicExtracts/search.jsp
   summary: "Harris County JP Public Data Extract Service: a public download form for civil and criminal case extracts (TXT/CSV/XML) with a published file layout. No login, no CAPTCHA, free; no terms of use are posted on the service. robots.txt carries only Cloudflare content signals (comments) and no Disallow rules."

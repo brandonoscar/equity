@@ -1,7 +1,8 @@
 """Government-published lists that name people with an address: state unclaimed-property owner
 files, city uncashed-check lists, rental and building registries. One YAML per list in
 config/person_lists/<st>.<publisher>.<name>.yaml; one adapter class per file, generated at
-import.
+import. A few lists print names only (Austin's unclaimed property): their parties have no
+address, so a name match is a grade C lead at best.
 
 These are the locate sources for states whose voter files may not be used commercially. Each
 row becomes, with existing tables only:

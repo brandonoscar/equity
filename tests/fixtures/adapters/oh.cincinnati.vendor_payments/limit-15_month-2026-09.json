@@ -1,0 +1,131 @@
+{
+ "dataset": "qrj9-83t8",
+ "label": "2026-09",
+ "part": {
+  "month": "2026-09"
+ },
+ "portal": "https://data.cincinnati-oh.gov",
+ "rows": [
+  {
+   "amount": "799.52",
+   "check_no": "202609290211759",
+   "dept_desc": "Recreation Maintenance",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004154",
+   "vendor_name": "TESTOWNER 15E1F2 CO"
+  },
+  {
+   "amount": "210.4",
+   "check_no": "202609290211759",
+   "dept_desc": "Recreation Maintenance",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004154",
+   "vendor_name": "TESTOWNER 15E1F2 CO"
+  },
+  {
+   "amount": "76.48",
+   "check_no": "202609290211760",
+   "dept_desc": "Div Of Aviation",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004155",
+   "vendor_name": "TESTOWNER 15E1F2 CO"
+  },
+  {
+   "amount": "9.12",
+   "check_no": "202609290211760",
+   "dept_desc": "Division of Traffic Services",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004155",
+   "vendor_name": "TESTOWNER 15E1F2 CO"
+  },
+  {
+   "amount": "164.14",
+   "check_no": "202609290211761",
+   "dept_desc": "School & Adolescent Health",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "56",
+   "check_no": "202609290211761",
+   "dept_desc": "Primary Health Care - H.C.",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "79.21",
+   "check_no": "202609290211761",
+   "dept_desc": "Primary Health Care - H.C.",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "200.85",
+   "check_no": "202609290211761",
+   "dept_desc": "Primary Health Care - H.C.",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "176.79",
+   "check_no": "202609290211761",
+   "dept_desc": "School & Adolescent Health",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "343.21",
+   "check_no": "202609290211761",
+   "dept_desc": "School & Adolescent Health",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004156",
+   "vendor_name": "TESTOWNER 9FE1EF INC"
+  },
+  {
+   "amount": "916.68",
+   "check_no": "202609290211804",
+   "dept_desc": "Parks, Operations & Facility Mgmt",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004199",
+   "vendor_name": "TESTOWNER D5943C LLC"
+  },
+  {
+   "amount": "7000",
+   "check_no": "202609290211804",
+   "dept_desc": "Parks, Adm & Program Services",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004199",
+   "vendor_name": "TESTOWNER D5943C LLC"
+  },
+  {
+   "amount": "1150",
+   "check_no": "202609290211805",
+   "dept_desc": "Department Of Water Works",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004200",
+   "vendor_name": "TESTOWNER BB5748 INC"
+  },
+  {
+   "amount": "2750",
+   "check_no": "202609290211805",
+   "dept_desc": "Department Of Water Works",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004200",
+   "vendor_name": "TESTOWNER BB5748 INC"
+  },
+  {
+   "amount": "2700",
+   "check_no": "202609290211805",
+   "dept_desc": "Department Of Water Works",
+   "record_date": "2026-09-30T00:00:00.000",
+   "trans_id": "EFT134EFT2027004200",
+   "vendor_name": "TESTOWNER BB5748 INC"
+  }
+ ],
+ "where": "record_date >= '2026-09-01T00:00:00' AND record_date < '2026-10-01T00:00:00'"
+}

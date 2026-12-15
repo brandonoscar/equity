@@ -114,6 +114,31 @@ def test_skips_criminal_and_garbage_and_dedupes_cases() -> None:
     assert "Someone" not in str(out)
 
 
+EVENTS = """<?xml version="1.0"?><rss><channel><title>x</title>
+<item><title>1:26-bk-00009 Doe, Pat</title><pubDate>Sun, 15 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Voluntary Petition (Chapter 13)] ( 1 )
+</description></item>
+<item><title>1:26-bk-00009 Doe, Pat</title><pubDate>Mon, 16 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Motion to Dismiss Case] ( 9 )</description></item>
+<item><title>1:26-bk-00009 Doe, Pat</title><pubDate>Tue, 17 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Order Converting Case to Chapter 7] ( 12 )
+</description></item>
+<item><title>1:26-bk-00010 Roe, Lee</title><pubDate>Wed, 18 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 7 [Order of Discharge] ( 30 )</description></item>
+<item><title>1:26-bk-00011 Poe, Kim</title><pubDate>Wed, 18 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 7 [Order Dismissing Case] ( 8 )</description></item>
+</channel></rss>"""
+
+
+def test_bankruptcy_events_from_docket_entries() -> None:
+    out = rows(NDWVBankruptcyRSS, EVENTS.encode())
+    got = [(r["case_uid"][-5:], r["event"], r["event_date"].day, r["chapter_to"])
+           for t, r in out if t == "bankruptcy_event"]  # fmt: skip
+    # A motion to dismiss is not an order: no event.
+    assert got == [("00009", "petition", 15, None), ("00009", "converted", 17, "7"),
+                   ("00010", "discharged", 18, None), ("00011", "dismissed", 18, None)]  # fmt: skip
+
+
 def test_rss_without_channel() -> None:
     with pytest.raises(ValueError, match="no channel"):
         rows(NDWVBankruptcyRSS, b"<rss></rss>")

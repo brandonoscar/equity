@@ -12,6 +12,7 @@ state: NV
 # SPRV...), not a city name, so it is not mapped.
 layer_url: https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/CLV_PARCELS_POLY/FeatureServer/7
 order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "003"}

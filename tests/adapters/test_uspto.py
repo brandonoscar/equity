@@ -1,4 +1,4 @@
-"""USPTO trademark owners and patent assignments (equity.adapters.federal.uspto)."""
+"""USPTO trademark owners, patent and trademark assignments (equity.adapters.federal.uspto)."""
 
 from __future__ import annotations
 
@@ -10,11 +10,16 @@ from pathlib import Path
 import pytest
 
 from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.federal.bulk_zip import DownloadClient
 from equity.adapters.federal.uspto import (
+    ODP_FILES,
+    RouteRefused,
     USPTOPatentAssignments,
+    USPTOTrademarkAssignments,
     USPTOTrademarkOwners,
     patent_assignments,
     split_last_first,
+    trademark_assignments,
     trademark_cases,
 )
 from equity.adapters.rows import canonical_json
@@ -141,25 +146,144 @@ def test_patent_assignments(tmp_path: Path) -> None:
     assert split_last_first("FIRST BANK, N.A.") == {}
 
 
-def test_fetch_reads_the_drop_folder_with_limit(
+TA = b"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE trademark-assignments SYSTEM "trademark-assignments-v0-4.dtd">
+<trademark-assignments><action-key-code>DA</action-key-code>
+<transaction-date><date>20251124</date></transaction-date><assignment-information>
+<assignment-entry><assignment><reel-no>9447</reel-no><frame-no>371</frame-no>
+  <last-update-date><date>20251124</date></last-update-date><purge-indicator>N</purge-indicator>
+  <date-recorded><date>20251120</date></date-recorded><page-count>4</page-count>
+  <correspondent><person-or-organization-name>LAW OFFICE LLP</person-or-organization-name>
+  </correspondent><conveyance-text>ASSIGNS THE ENTIRE INTEREST</conveyance-text></assignment>
+ <assignors><assignor><person-or-organization-name>OLD MARKS LLC</person-or-organization-name>
+   <execution-date><date>20251101</date></execution-date>
+   <legal-entity-text>LIMITED LIABILITY COMPANY</legal-entity-text></assignor></assignors>
+ <assignees><assignee><person-or-organization-name>NEW BRANDS INC.</person-or-organization-name>
+   <address-1>1 MAIN ST</address-1><address-2>STE 2</address-2><city>COLUMBUS</city>
+   <state>OH</state><country-name>UNITED STATES</country-name><postcode>43215</postcode>
+   <legal-entity-text>CORPORATION</legal-entity-text></assignee></assignees>
+ <properties><property><serial-no>99000001</serial-no><registration-no>7000001</registration-no>
+  <trademark-law-treaty-property><tlt-mark-name>WIDGETRY</tlt-mark-name>
+  </trademark-law-treaty-property></property></properties></assignment-entry>
+<assignment-entry><assignment><reel-no>9447</reel-no><frame-no>400</frame-no>
+  <date-recorded>20251120</date-recorded><conveyance-text>SECURITY INTEREST</conveyance-text>
+  </assignment>
+ <assignors><assignor><person-or-organization-name>DOE, JOHN</person-or-organization-name>
+   <legal-entity-text>INDIVIDUAL</legal-entity-text></assignor></assignors>
+ <assignees><assignee><person-or-organization-name>FIRST BANK</person-or-organization-name>
+   <city>BOSTON</city><state>MA</state><postcode>02110</postcode>
+   <legal-entity-text>NATIONAL BANKING ASSOCIATION</legal-entity-text></assignee></assignees>
+ <properties><property><serial-no>99000002</serial-no></property></properties>
+</assignment-entry>
+<assignment-entry><assignment><reel-no>1</reel-no><frame-no>1</frame-no>
+  <purge-indicator>Y</purge-indicator></assignment></assignment-entry>
+</assignment-information></trademark-assignments>"""
+
+
+def test_trademark_assignments(tmp_path: Path) -> None:
+    src = _zip(tmp_path / "asb251124.zip", "asb251124.xml", TA)
+    recs = trademark_assignments(src)
+    assert len(recs) == 3 and len(trademark_assignments(src, 1)) == 1
+    first = recs[0]
+    assert (first["date_recorded"], first["properties"][0]) == ("20251120", {
+        "serial_no": "99000001", "registration_no": "7000001", "mark": "WIDGETRY"})  # fmt: skip
+    assert first["assignors"][0]["execution_date"] == "20251101"
+    assert recs[1]["date_recorded"] == "20251120"  # a date given as plain text
+    out = _rows(USPTOTrademarkAssignments, recs)
+    biz = {r["sos_id"]: r for t, r in out if t == "business"}
+    assert set(biz) == {"USPTO-TA:009447-0371:1", "USPTO-TA:009447-0400:1"}  # purged: skipped
+    assert biz["USPTO-TA:009447-0371:1"]["valid_from"] == date(2025, 11, 20)
+    assert biz["USPTO-TA:009447-0371:1"]["jurisdiction"] == "39"
+    roles = [r for t, r in out if t == "business_role"]
+    # The entire interest ties the assignor to its assignee; a security interest ties nobody.
+    assert {(r["sos_id"], r["title"]) for r in roles} == {
+        ("USPTO-TA:009447-0371:1", "trademark assignor")}  # fmt: skip
+    people = {r["raw_name"]: r for t, r in out if t == "party"}
+    doe = people["DOE, JOHN"]
+    assert (doe["party_kind"], doe["first_name"], doe["last_name"]) == ("person", "JOHN", "DOE")
+    assert "1 MAIN ST STE 2" in {r["line1"] for t, r in out if t == "address"}
+    assert [r["record_key"] for t, r in out if t == "source_record"][:1] == ["TA:009447-0371"]
+
+
+class FakeODP:
+    """The portal: /ui/ answers JSON with a signed link; the link serves the zip, or the
+    portal's HTML page for a file that does not exist."""
+
+    def __init__(self, files: dict[str, bytes], ui_html: bool = False) -> None:
+        self.files, self.ui_html, self.calls = files, ui_html, []  # type: list[str]
+
+    def transport(self, url: str, headers: object, timeout: float) -> tuple[int, bytes, str]:
+        self.calls.append(url)
+        if url.endswith("/robots.txt") or self.ui_html:
+            return 200, b"<!doctype html><html></html>", "text/html"
+        name = url.rsplit("/", 1)[-1]
+        loc = f"https://data.uspto.gov/files/X/{name}?Expires=1&Signature=s"
+        return 200, json.dumps({"Location": loc}).encode(), "application/json"
+
+    def stream(self, url: str, headers: object, timeout: float, dest: Path) -> tuple[int, str]:
+        self.calls.append(url)
+        name = url.split("?", 1)[0].rsplit("/", 1)[-1]
+        if name in self.files:
+            dest.write_bytes(self.files[name])
+            return 200, "application/zip"
+        dest.write_bytes(b"<!doctype html>" + b" " * 12000)
+        return 200, "text/html"
+
+
+def _adapter(fake: FakeODP, today: date) -> USPTOTrademarkAssignments:
+    client = DownloadClient(min_interval_s=0.0, transport=fake.transport, stream=fake.stream,
+                            sleep=lambda s: None)  # fmt: skip
+    return USPTOTrademarkAssignments(client=client, today=lambda: today)
+
+
+def test_odp_route_downloads_by_date_and_skips_missing_days(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("equity.adapters.federal.uspto.MANUAL_DIR", tmp_path)
-    adapter = USPTOTrademarkOwners()
-    with pytest.raises(RuntimeError, match="save the daily zips"):
-        list(adapter.partitions())
-    assert adapter.health().ok is False
-    drop = tmp_path / USPTOTrademarkOwners.source_id
-    drop.mkdir()
-    _zip(drop / "apc251124.zip", "apc251124.xml", TM)
-    (drop / "notes.txt").write_text("not a data file")
-    assert list(adapter.partitions()) == [{"file": "apc251124.zip"}]
-    fetched = adapter.fetch(FetchRequest({"file": "apc251124.zip", "limit": "1"}))
-    body = json.loads(fetched.content)
-    assert len(body["records"]) == 1 and fetched.request.endswith("#file=apc251124.zip")
-    path = adapter.fetch(FetchRequest({"path": str(drop / "apc251124.zip")}))
-    assert len(json.loads(path.content)["records"]) == 2
-    assert adapter.health().ok and adapter.source_row()["access_method"] == "manual"
+    monkeypatch.setattr("equity.adapters.federal.uspto.MANUAL_DIR", tmp_path / "manual")
+    monkeypatch.setattr("equity.adapters.federal.uspto.WORK_DIR", tmp_path / "work")
+    zipped = _zip(tmp_path / "z.zip", "asb251124.xml", TA).read_bytes()
+    fake = FakeODP({"asb251124.zip": zipped})
+    adapter = _adapter(fake, date(2025, 11, 26))
+    parts = list(adapter.partitions())
+    assert len(parts) == adapter.backfill_days and parts[-1] == {"file": "asb251125.zip"}
+    body = json.loads(adapter.fetch(FetchRequest({"file": "asb251124.zip", "limit": "2"})).content)
+    assert (body["files"], len(body["records"])) == (["asb251124.zip"], 2)
+    assert any(c.startswith(ODP_FILES + "/TRTDXFAG/asb251124.zip") for c in fake.calls)
+    missing = adapter.fetch(FetchRequest({"file": "asb251125.zip"}))
+    assert missing.http_status == 404
+    assert json.loads(missing.content)["missing"] == ["asb251125.zip"]
+    assert not (tmp_path / "work" / adapter.source_id / "asb251125.zip").exists()
+    n = len(fake.calls)
+    polled = adapter.fetch(FetchRequest({"poll": "2025-11-26T06:00:00+00:00"}))
+    poll = json.loads(polled.content)
+    assert poll["files"] == ["asb251124.zip"] and len(poll["missing"]) == adapter.poll_days - 1
+    assert not any("asb251124" in c for c in fake.calls[n:])  # the cached zip is reused
+    health = adapter.health()
+    assert health.ok and health.rows == 3
+    with pytest.raises(ValueError, match="daily file name"):
+        adapter.fetch(FetchRequest({"file": "../etc/passwd"}))
+
+
+def test_odp_route_refused_fails_cleanly(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("equity.adapters.federal.uspto.MANUAL_DIR", tmp_path / "manual")
+    monkeypatch.setattr("equity.adapters.federal.uspto.WORK_DIR", tmp_path / "work")
+    adapter = _adapter(FakeODP({}, ui_html=True), date(2025, 11, 26))
+    with pytest.raises(RouteRefused, match="not the JSON file link"):
+        adapter.fetch(FetchRequest({"file": "asb251124.zip"}))
+    health = adapter.health()
+    assert not health.ok and "not the JSON file link" in health.detail
+    # A file saved by hand is still read, without the network.
+    drop = tmp_path / "manual" / adapter.source_id
+    drop.mkdir(parents=True)
+    _zip(drop / "asb251124.zip", "asb251124.xml", TA)
+    assert {"file": "asb251124.zip"} in list(adapter.partitions())
+    body = json.loads(adapter.fetch(FetchRequest({"file": "asb251124.zip"})).content)
+    assert len(body["records"]) == 3
+    path = adapter.fetch(FetchRequest({"path": str(drop / "asb251124.zip"), "limit": "1"}))
+    assert len(json.loads(path.content)["records"]) == 1
+    row = adapter.source_row()
+    assert row["access_method"] == "bulk" and "2026-12-09" in row["terms_summary"]
+    assert "not designed or intended" in row["terms_summary"]
 
 
 def test_pii_fields_are_scrubbed() -> None:
@@ -177,3 +301,8 @@ def test_pii_fields_are_scrubbed() -> None:
     assert pa["records"][0]["assignees"][0]["name"].startswith("TESTOWNER")
     assert pa["records"][0]["assignees"][0]["name"].endswith(" INC")  # entity suffix kept
     assert pa["records"][0]["assignees"][0]["address_1"].endswith(" TEST ST")
+    ta = json.loads(USPTOTrademarkAssignments.scrub_fixture(canonical_json({"records": [{
+        "assignors": [{"name": "DOE, JOHN"}],
+        "assignees": [{"name": "ACME LLC", "address_1": "1 MAIN ST"}]}]})))  # fmt: skip
+    assert ta["records"][0]["assignors"][0]["name"].startswith("TESTOWNER")
+    assert ta["records"][0]["assignees"][0]["address_1"].endswith(" TEST ST")

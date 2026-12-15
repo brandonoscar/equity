@@ -8,6 +8,7 @@ state: AK
 # are not mapped.
 layer_url: https://maps.matsugov.us/map/rest/services/OpenData/Cadastral_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 25000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "170"}

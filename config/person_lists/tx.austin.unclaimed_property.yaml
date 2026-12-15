@@ -1,0 +1,29 @@
+# City of Austin, Tex., "Unclaimed Property" (datahub.austintexas.gov h3i4-5e5v, 47,822 rows on
+# 2026-12-09): property the City holds as presumed abandoned under Texas Property Code ch. 76
+# (uncashed checks, deposits and refunds), published so owners can claim. Names only: the
+# owner's last and first name, no address, no amount, no date and no row id. Businesses print in
+# `last`. A name with nothing else is a grade C lead at best (CLAUDE.md): never proof that the
+# owner is a given debtor, and the list does not say what or how much is held.
+source_id: tx.austin.unclaimed_property
+state: TX
+jurisdiction: "48453"
+kind: tax  # nearest source kind: a municipal treasury list (no unclaimed-property kind)
+record_type: unclaimed_property
+api: socrata
+portal: https://datahub.austintexas.gov
+dataset: h3i4-5e5v
+key_prefix: "ATX-UP:"  # no row id published: the key is a hash of the row
+parties:
+  - role: owner
+    parts: {first: first, last: last}
+terms:
+  url: https://datahub.austintexas.gov/d/h3i4-5e5v
+  summary: >-
+    City of Austin open data portal (Socrata), free, no login; dataset license Public Domain.
+    datahub.austintexas.gov/robots.txt allows /resource/ (Crawl-delay: 1). Texas requires a
+    private-investigator license for anyone who locates owners of unclaimed property for a fee
+    (Tex. Occ. Code ch. 1702): do not use for paid owner-recovery solicitation. Internal
+    locate/link use only.
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

@@ -1,0 +1,122 @@
+{
+ "dataset": "s4vu-giwb",
+ "label": "Y2025",
+ "part": {
+  "year": "2025"
+ },
+ "portal": "https://data.cityofchicago.org",
+ "rows": [
+  {
+   "amount": "45111.74",
+   "check_date": "01/17/2025",
+   "contract_number": "176643",
+   "department_name": "CHICAGO DEPARTMENT OF TRANSPORTATION",
+   "vendor_name": "TESTOWNER B1015E LLC",
+   "voucher_number": "PV84248442063"
+  },
+  {
+   "amount": "7914.54",
+   "check_date": "04/01/2025",
+   "contract_number": "116619",
+   "department_name": "CHICAGO DEPARTMENT OF PUBLIC HEALTH",
+   "vendor_name": "TESTOWNER 6A517A",
+   "voucher_number": "CVIP254100435"
+  },
+  {
+   "amount": "365.48",
+   "check_date": "06/30/2025",
+   "contract_number": "204694",
+   "vendor_name": "TESTOWNER BAC664 LLC",
+   "voucher_number": "PVCI25CI101966"
+  },
+  {
+   "amount": "455440.42",
+   "check_date": "09/19/2025",
+   "contract_number": "316167",
+   "vendor_name": "TESTOWNER 468FA3",
+   "voucher_number": "CVIP255009320"
+  },
+  {
+   "amount": "6592",
+   "check_date": "06/02/2025",
+   "contract_number": "167490",
+   "department_name": "DEPT OF GENERAL SERVICES",
+   "vendor_name": "TESTOWNER DAE1A4 INC",
+   "voucher_number": "PVCI25CI101626"
+  },
+  {
+   "amount": "177.99",
+   "check_date": "10/10/2025",
+   "contract_number": "DV",
+   "vendor_name": "TESTOWNER E07377",
+   "voucher_number": "PV27252768278"
+  },
+  {
+   "amount": "1200",
+   "check_date": "03/20/2025",
+   "contract_number": "DV",
+   "vendor_name": "TESTOWNER 211805",
+   "voucher_number": "PV81258100470"
+  },
+  {
+   "amount": "87987.34",
+   "check_date": "09/11/2025",
+   "contract_number": "309341",
+   "department_name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+   "vendor_name": "TESTOWNER 1E7F39",
+   "voucher_number": "CVIP255008787"
+  },
+  {
+   "amount": "580",
+   "check_date": "11/13/2025",
+   "contract_number": "DV",
+   "vendor_name": "TESTOWNER 4717B6",
+   "voucher_number": "PV41254198453"
+  },
+  {
+   "amount": "1275",
+   "check_date": "03/18/2025",
+   "contract_number": "DV",
+   "vendor_name": "TESTOWNER 9980B1",
+   "voucher_number": "PV33253300515"
+  },
+  {
+   "amount": "267543.65",
+   "check_date": "02/03/2025",
+   "contract_number": "113952",
+   "department_name": "DEPARTMENT OF FAMILY AND SUPPORT SERVICES",
+   "vendor_name": "TESTOWNER BC5478",
+   "voucher_number": "CVIP245018132"
+  },
+  {
+   "amount": "17167.05",
+   "check_date": "12/26/2025",
+   "contract_number": "117688",
+   "department_name": "DEPT OF INNOVATION & TECHNOLOGY",
+   "vendor_name": "TESTOWNER BF0256",
+   "voucher_number": "PVCI25CI404679"
+  },
+  {
+   "amount": "975.78",
+   "check_date": "11/04/2025",
+   "contract_number": "266279",
+   "vendor_name": "TESTOWNER 629375",
+   "voucher_number": "CVIP255011401"
+  },
+  {
+   "amount": "29986.5",
+   "check_date": "07/29/2025",
+   "contract_number": "DV",
+   "vendor_name": "TESTOWNER 64F022 LTD",
+   "voucher_number": "PV31253170828"
+  },
+  {
+   "amount": "62500",
+   "check_date": "02/05/2025",
+   "contract_number": "256005",
+   "vendor_name": "TESTOWNER 0DE27D INC",
+   "voucher_number": "PVCI24CI304887"
+  }
+ ],
+ "where": "check_date like '%2025'"
+}

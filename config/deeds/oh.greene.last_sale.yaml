@@ -1,0 +1,27 @@
+source_id: oh.greene.last_sale
+state: OH
+county_fips: "39057"
+# Greene County OH parcel layer (the layer oh.greene.parcels reads; 77,955 rows, 77,825 with
+# Sale_Date on 2026-12-10): each parcel's latest sale as the layer carries it. No deed
+# reference; Valid_Sale (0/1) is kept as doc_type_raw. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank
+# = none), linked to 39057-<Parcel_Id>: the oh.greene.parcels key.
+api: arcgis
+layer_url: https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Id, Sale_Date, Sale_Price, Valid_Sale]
+date_field: Sale_Date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Id, Sale_Date]
+doc_type: DEED
+doc_type_raw: {field: Valid_Sale}
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_Id, county_fips: "39057"}   # = oh.greene.parcels parcel_id
+terms:
+  url: https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer
+  summary: "Greene County (Ohio) GIS 'Open Data' MapServer ('Greene County Open Data Service. Created for exploring and downloading Greene County GIS data.'), copyright 'Greene County GIS', no login, token or fee. No license or use-restriction text on the service or layer (read 2026-11-24). gis.greenecountyohio.gov/robots.txt answers HTTP 200 with an HTML error page that contains no robots rules (parsed: allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

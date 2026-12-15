@@ -2,6 +2,8 @@
  "attributes": [
   {
    "AIN": "2004001003",
+   "CENTER_LAT": 34.22022464,
+   "CENTER_LON": -118.62068107,
    "OBJECTID": 1,
    "PropertyLocation": "TESTOWNER 847673",
    "RollYear": "2026",
@@ -15,6 +17,8 @@
   },
   {
    "AIN": "2004001004",
+   "CENTER_LAT": 34.22004395,
+   "CENTER_LON": -118.62068057,
    "OBJECTID": 2,
    "PropertyLocation": "TESTOWNER 6AFB87",
    "RollYear": "2026",
@@ -28,6 +32,8 @@
   },
   {
    "AIN": "2004001005",
+   "CENTER_LAT": 34.21986246,
+   "CENTER_LON": -118.62068794,
    "OBJECTID": 3,
    "PropertyLocation": "TESTOWNER 2C0FF6",
    "RollYear": "2026",
@@ -41,6 +47,8 @@
   },
   {
    "AIN": "2004001008",
+   "CENTER_LAT": 34.22033857,
+   "CENTER_LON": -118.62271778,
    "OBJECTID": 4,
    "PropertyLocation": "TESTOWNER 848C9F",
    "RollYear": "2026",
@@ -54,6 +62,8 @@
   },
   {
    "AIN": "2004001009",
+   "CENTER_LAT": 34.22032748,
+   "CENTER_LON": -118.62306189,
    "OBJECTID": 5,
    "PropertyLocation": "TESTOWNER F526AD",
    "RollYear": "2026",
@@ -67,6 +77,8 @@
   },
   {
    "AIN": "2004001010",
+   "CENTER_LAT": 34.22013201,
+   "CENTER_LON": -118.62316458,
    "OBJECTID": 6,
    "PropertyLocation": "TESTOWNER 27D64C",
    "RollYear": "2026",
@@ -80,6 +92,8 @@
   },
   {
    "AIN": "2004001011",
+   "CENTER_LAT": 34.21986263,
+   "CENTER_LON": -118.62315142,
    "OBJECTID": 7,
    "PropertyLocation": "TESTOWNER 4FD7C3",
    "RollYear": "2026",
@@ -93,6 +107,8 @@
   },
   {
    "AIN": "2004001012",
+   "CENTER_LAT": 34.21968795,
+   "CENTER_LON": -118.62298112,
    "OBJECTID": 8,
    "PropertyLocation": "TESTOWNER 67999E",
    "RollYear": "2026",
@@ -106,6 +122,8 @@
   },
   {
    "AIN": "2004001013",
+   "CENTER_LAT": 34.21971031,
+   "CENTER_LON": -118.62261518,
    "OBJECTID": 9,
    "PropertyLocation": "TESTOWNER E829EC",
    "RollYear": "2026",
@@ -119,6 +137,8 @@
   },
   {
    "AIN": "2004001014",
+   "CENTER_LAT": 34.21970857,
+   "CENTER_LON": -118.62231278,
    "OBJECTID": 10,
    "PropertyLocation": "TESTOWNER 7A745E",
    "RollYear": "2026",
@@ -132,6 +152,8 @@
   },
   {
    "AIN": "2004001015",
+   "CENTER_LAT": 34.21994098,
+   "CENTER_LON": -118.622294,
    "OBJECTID": 11,
    "PropertyLocation": "TESTOWNER 097C32",
    "RollYear": "2026",
@@ -145,6 +167,8 @@
   },
   {
    "AIN": "2004001016",
+   "CENTER_LAT": 34.22014638,
+   "CENTER_LON": -118.62217877,
    "OBJECTID": 12,
    "PropertyLocation": "TESTOWNER 717963",
    "RollYear": "2026",
@@ -158,6 +182,8 @@
   },
   {
    "AIN": "2004001017",
+   "CENTER_LAT": 34.22038396,
+   "CENTER_LON": -118.622155,
    "OBJECTID": 13,
    "PropertyLocation": "TESTOWNER 132D17",
    "RollYear": "2026",
@@ -171,6 +197,8 @@
   },
   {
    "AIN": "2004020028",
+   "CENTER_LAT": 34.22687289,
+   "CENTER_LON": -118.61200201,
    "OBJECTID": 14,
    "PropertyLocation": "TESTOWNER B518AF",
    "RollYear": "2026",
@@ -184,6 +212,8 @@
   },
   {
    "AIN": "2005009027",
+   "CENTER_LAT": 34.22097004,
+   "CENTER_LON": -118.63053623,
    "OBJECTID": 15,
    "PropertyLocation": "TESTOWNER 80E2F3",
    "RollYear": "2026",
@@ -197,6 +227,8 @@
   },
   {
    "AIN": "2004001018",
+   "CENTER_LAT": 34.22039084,
+   "CENTER_LON": -118.62173615,
    "OBJECTID": 16,
    "PropertyLocation": "TESTOWNER EBB438",
    "RollYear": "2026",
@@ -210,6 +242,8 @@
   },
   {
    "AIN": "2004001019",
+   "CENTER_LAT": 34.22015539,
+   "CENTER_LON": -118.62176131,
    "OBJECTID": 17,
    "PropertyLocation": "TESTOWNER 2B1CFD",
    "RollYear": "2026",
@@ -223,6 +257,8 @@
   },
   {
    "AIN": "2004001022",
+   "CENTER_LAT": 34.21969891,
+   "CENTER_LON": -118.62151859,
    "OBJECTID": 18,
    "PropertyLocation": "TESTOWNER 08CACF",
    "RollYear": "2026",
@@ -236,6 +272,8 @@
   },
   {
    "AIN": "2004001025",
+   "CENTER_LAT": 34.2201561,
+   "CENTER_LON": -118.62113349,
    "OBJECTID": 19,
    "PropertyLocation": "TESTOWNER 53FE2E",
    "RollYear": "2026",
@@ -249,6 +287,8 @@
   },
   {
    "AIN": "2004001026",
+   "CENTER_LAT": 34.22039841,
+   "CENTER_LON": -118.62113501,
    "OBJECTID": 20,
    "PropertyLocation": "TESTOWNER EBC0AC",
    "RollYear": "2026",
@@ -262,6 +302,8 @@
   },
   {
    "AIN": "2004001027",
+   "CENTER_LAT": 34.22042035,
+   "CENTER_LON": -118.62068262,
    "OBJECTID": 21,
    "PropertyLocation": "TESTOWNER D3EFB8",
    "RollYear": "2026",
@@ -275,6 +317,8 @@
   },
   {
    "AIN": "2004001028",
+   "CENTER_LAT": 34.21966581,
+   "CENTER_LON": -118.62067661,
    "OBJECTID": 22,
    "PropertyLocation": "TESTOWNER 691289",
    "RollYear": "2026",
@@ -288,6 +332,8 @@
   },
   {
    "AIN": "2004001029",
+   "CENTER_LAT": 34.21970067,
+   "CENTER_LON": -118.62116934,
    "OBJECTID": 23,
    "PropertyLocation": "TESTOWNER 98BA01",
    "RollYear": "2026",
@@ -301,6 +347,8 @@
   },
   {
    "AIN": "2004001030",
+   "CENTER_LAT": 34.21991221,
+   "CENTER_LON": -118.62112434,
    "OBJECTID": 24,
    "PropertyLocation": "TESTOWNER 686786",
    "RollYear": "2026",
@@ -314,6 +362,8 @@
   },
   {
    "AIN": "2004001031",
+   "CENTER_LAT": 34.2199111,
+   "CENTER_LON": -118.62185996,
    "OBJECTID": 25,
    "PropertyLocation": "TESTOWNER 1E53CC",
    "RollYear": "2026",

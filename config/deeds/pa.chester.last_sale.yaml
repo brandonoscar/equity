@@ -1,0 +1,29 @@
+source_id: pa.chester.last_sale
+state: PA
+county_fips: "42029"
+# Chester County PA parcel layer (the layer pa.chester.parcels reads; 194,771 rows, 194,771
+# with DEED_REC_D on 2026-12-10): each parcel's latest sale as the layer carries it. DEED_REC_D
+# is the deed's recording date as ISO text ('2018-03-08T05:00:00Z'), LAST_SALE_ the last sale
+# price (whole dollars), BOOK / PAGE the deed book and page. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 or
+# blank = none), linked to 42029-<UPI>: the pa.chester.parcels key.
+api: arcgis
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, UPI, DEED_REC_D, LAST_SALE_, BOOK, PAGE]
+date_field: DEED_REC_D
+date_is_text: true   # ISO text: year windows compare strings
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [UPI, DEED_REC_D]
+doc_type: DEED
+doc_type_raw: Chester County PA assessor last sale
+consideration: LAST_SALE_
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: UPI, county_fips: "42029"}   # = pa.chester.parcels parcel_id
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11
+  summary: "Chester County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 194,770 polygons on 2026-11-16. Service iteminfo has empty licenseInfo and accessInformation; the per-dataset PASDA metadata page (www.pasda.psu.edu) could not be read from this environment. No commercial-use or mailing-list restriction found. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-11-16
+  robots_checked_on: 2026-11-16
+  cost_model: free

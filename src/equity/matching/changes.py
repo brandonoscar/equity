@@ -1,6 +1,7 @@
 """New since last run: what changed in a state's lead list and sale watch.
 
-Each run saves today's commercial_leads.parquet and sale_watch.parquet (whichever exist) under
+Each run saves today's commercial_leads.parquet, sale_watch.parquet and claims.parquet (whichever
+exist) under
 data/derived/<state>/history/<YYYY-MM-DD>/ (a same-day rerun replaces that day), then compares
 them with the latest earlier day:
 
@@ -8,6 +9,10 @@ them with the latest earlier day:
   open_amount_up     an owner whose open amount went up (before -> after)
   new_parcel         an owner listed both times with a parcel not listed before
   new_sale_event     a sale-list or foreclosure event on a matched parcel not seen before
+  no_longer_listed   an entry of a compiled list (a snapshot such as a delinquent-tax or
+                     top-100 list: claims.legal_form 'compiled_list') on the last run that is
+                     gone from today's while today's run still reads that list: paid, settled
+                     or dropped, the list does not say which
 
 The first run has nothing to compare and reports `first_run`. Nothing is matched here.
 
@@ -34,8 +39,8 @@ import duckdb
 from equity.matching.resolve import DERIVED
 from equity.suppression import export_csv
 
-TRACKED = ("commercial_leads.parquet", "sale_watch.parquet")
-KINDS = ("new_owner", "open_amount_up", "new_parcel", "new_sale_event")
+TRACKED = ("commercial_leads.parquet", "sale_watch.parquet", "claims.parquet")
+KINDS = ("new_owner", "open_amount_up", "new_parcel", "new_sale_event", "no_longer_listed")
 
 
 def snapshot(out: Path, on: date) -> Path:
@@ -65,8 +70,19 @@ def _empty_sales(con: duckdb.DuckDBPyConnection, name: str) -> None:
                 "example_debtor_name VARCHAR)")  # fmt: skip
 
 
+def _empty_claims(con: duckdb.DuckDBPyConnection, name: str) -> None:
+    con.execute(f"CREATE TABLE {name} (claim_uid VARCHAR, source_id VARCHAR, "
+                "legal_form VARCHAR, amount DOUBLE)")  # fmt: skip
+
+
 def _load(con: duckdb.DuckDBPyConnection, day: Path, tag: str) -> None:
     leads, sales = day / "commercial_leads.parquet", day / "sale_watch.parquet"
+    claims = day / "claims.parquet"
+    if claims.exists():
+        con.execute(f"CREATE TABLE claims_{tag} AS SELECT claim_uid, source_id, legal_form, "  # noqa: S608
+                    f"CAST(amount AS DOUBLE) AS amount FROM '{claims.as_posix()}'")  # fmt: skip
+    else:
+        _empty_claims(con, f"claims_{tag}")
     if leads.exists():
         con.execute(f"CREATE TABLE leads_{tag} AS SELECT owner_name, parcels, open_amount "  # noqa: S608
                     f"FROM '{leads.as_posix()}'")  # fmt: skip
@@ -98,14 +114,20 @@ SELECT 'new_sale_event', c.example_debtor_name, c.parcel_uid, NULL, NULL,
        VARCHAR), '')
 FROM sales_cur c WHERE NOT EXISTS (
     SELECT 1 FROM sales_prev p WHERE p.source_id = c.source_id
-    AND p.listing_key = c.listing_key AND p.parcel_uid = c.parcel_uid);
+    AND p.listing_key = c.listing_key AND p.parcel_uid = c.parcel_uid)
+UNION ALL
+SELECT 'no_longer_listed', p.claim_uid, NULL, p.amount, NULL, p.source_id
+FROM claims_prev p
+WHERE p.legal_form = 'compiled_list'
+  AND p.source_id IN (SELECT source_id FROM claims_cur)
+  AND p.claim_uid NOT IN (SELECT claim_uid FROM claims_cur);
 """
 
 
 def diff(derived: Path, state: str, on: date | None = None) -> dict[str, Any]:
     out = derived / state.lower()
     if not any((out / n).exists() for n in TRACKED):
-        raise FileNotFoundError(f"{state}: no commercial_leads or sale_watch to track")
+        raise FileNotFoundError(f"{state}: no commercial_leads, sale_watch or claims to track")
     today = snapshot(out, on or datetime.now(UTC).date())
     earlier = [d for d in _days(out) if d.name < today.name]
     summary: dict[str, Any] = {"state": state.upper(), "today": today.name,
@@ -117,6 +139,7 @@ def diff(derived: Path, state: str, on: date | None = None) -> dict[str, Any]:
     else:
         _empty_leads(con, "leads_prev")
         _empty_sales(con, "sales_prev")
+        _empty_claims(con, "claims_prev")
     con.execute(DIFF_SQL)
     if not earlier:  # nothing to compare: everything would look new
         con.execute("DELETE FROM changes")

@@ -37,6 +37,15 @@ amount_unit: 1000
 # and the raw 9999 stays in the stored source row.
 # TODO(Brandon): confirm NULL (unknown amount, at least $9,999,000) is how these should read.
 amount_floor_code: "9999"
+# disposition (DISP in the FJC file) -> judgment_detail.entry_method. Codes as CourtListener's
+# cl/recap/models.py lists them (read 2026-12-07; fjc.gov's robots.txt disallows the codebook's
+# folder): 'Judgment on' 4 default, 5 consent, 6 motion before trial, 7 jury verdict,
+# 8 directed verdict, 9 court trial, 15 award of arbitrator, 16 stayed pending bankruptcy,
+# 17 other, 18 statistical closing, 19/20 appeal affirmed/denied (magistrate judge). A motion
+# before trial is not always a summary judgment, so 6 is 'other'; codes not listed are
+# 'unknown'.
+entry_methods: {"4": default, "5": consent, "6": other, "7": trial, "8": trial, "9": trial,
+                "15": arbitration_award, "17": other}
 # county_of_residence is a county FIPS code (leading zero dropped: 6037 = 06037). A code is
 # used as the record's jurisdiction only when its first two digits (after zero-padding) are a
 # state FIPS code; 88888, 99999, 0 and the like (unknown, foreign) fall back to the district.

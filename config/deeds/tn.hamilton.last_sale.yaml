@@ -1,0 +1,30 @@
+source_id: tn.hamilton.last_sale
+state: TN
+county_fips: "47065"
+# Hamilton County TN parcel layer (the layer tn.hamilton.parcels reads; 170,316 rows, 170,316
+# with SALE1DATE on 2026-12-10): each parcel's latest sale as the layer carries it. The layer
+# keeps four sales per parcel (SALE1-4); SALE1 is the latest (sampled 2026-12-10) and is the
+# one read: SALE1CONSD the consideration, SALE1BOOK / SALE1PAGE the deed book and page. Some
+# rows have no GISLINK and give no lot. No seller or buyer is published. One DEED instrument
+# per parcel and sale date, no parties, the price as consideration (0 or blank = none), linked
+# to 47065-<GISLINK>: the tn.hamilton.parcels key.
+api: arcgis
+layer_url: https://gis.hamiltontn.gov/server/rest/services/Parcels/MapServer/0
+where: "OWNERNAME1 <> 'Update in Progress'"
+order_by: [OBJECTID]
+select: [OBJECTID, GISLINK, SALE1DATE, SALE1CONSD, SALE1BOOK, SALE1PAGE]
+date_field: SALE1DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [GISLINK, SALE1DATE]
+doc_type: DEED
+doc_type_raw: Hamilton County TN assessor last sale
+consideration: SALE1CONSD
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GISLINK, county_fips: "47065"}   # = tn.hamilton.parcels parcel_id
+terms:
+  url: https://gis.hamiltontn.gov/server/rest/services/Parcels/MapServer
+  summary: "Hamilton County, Tennessee GIS public MapServer 'Parcels' on gis.hamiltontn.gov (records link to assessor.hamiltontn.gov), no login, token or fee. No licence, copyright, resale, redistribution or mailing-list text on the service or layer (read 2026-11-24). gis.hamiltontn.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

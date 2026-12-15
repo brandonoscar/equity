@@ -1,5 +1,5 @@
 """The search tools as an MCP server (stdio), so a Claude session calls search, show, parcel,
-grade, network, leads and facts as tools instead of running the CLI or writing SQL.
+grade, network, leads, facts and category as tools instead of running the CLI or writing SQL.
 
     uv run python -m equity.mcp_server        # .mcp.json starts it as "equity-tools"
 
@@ -65,18 +65,20 @@ TOOLS: list[dict[str, Any]] = [
      "Grade A by default. Each row has its collect grade (A-F, DRAFT) and checklist: pass, "
      "fail or unknown per check (amount, standing, enforce window, lien recorded, holder, "
      "senior debt, title, homestead, transfers, bankruptcy, deceased, licensing) with the "
-     "fact it read; F (a failed check: dismissed, satisfied, expired, ...) is left out "
-     "unless collect_grades includes it. One row per judgment (its best parcel, "
-     "parcels_matched). DRAFT screens (config/judgment_screens.yaml) set aside national "
-     "defendants (judgments against the name in many courts), stale judgments in states with "
-     "no confirmed rule and government debtors; include_screened keeps them, with the "
-     "reasons in `screened`.",
+     "fact it read. Leads are flagged, never dropped: expired, bankrupt, assigned, homestead "
+     "and other failed checks (grade F) are kept; only rows that are not a live money "
+     "judgment (satisfied or vacated unless include_satisfied, dismissed, not a money "
+     "judgment) are left out. hide_expired and collect_grades narrow it on request. One row "
+     "per judgment (its best parcel, parcels_matched). DRAFT screens "
+     "(config/judgment_screens.yaml) set aside national defendants (judgments against the "
+     "name in many courts), stale judgments in states with no confirmed rule and government "
+     "debtors; include_screened keeps them, with the reasons in `screened`.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
          "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
-         "include_expired": {"type": "boolean"}, "include_screened": {"type": "boolean"},
+         "hide_expired": {"type": "boolean"}, "include_screened": {"type": "boolean"},
          "collect_grades": {"type": "array", "items": _STR}, "limit": _INT}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
@@ -93,7 +95,9 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["address"], "properties": {
          "address": _STR, "zip": _STR, "city": _STR, "limit": _INT}}},
     {"name": "lien_stack", "description": "Every encumbrance on a parcel by recording date, "
-     "released or open; with lien (an instrument_uid), its rank, what is senior and junior, "
+     "released or open; each open one's rank, amount ahead and equity behind it "
+     "(delinquent property tax ahead at an unknown amount, owner share an equal split "
+     "assumed); with lien (an instrument_uid), its rank, what is senior and junior, "
      "and the equity behind it net of only senior debt.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
          "parcel": _STR, "lien": _STR}}},
@@ -110,6 +114,14 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "household", "description": "Leads around the debtor's address: other owners "
      "mailed there, parcels there, the same name owning in other states with the same ZIP.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {"ref": _STR}}},
+    {"name": "category", "description": "Records in one opportunity category "
+     "(config/opportunity_categories.yaml: money_judgments, dormant_mortgages, tax_deeds, "
+     "surplus_funds, unclaimed_property, ...), each with the selector rule that put it there "
+     "and its refs (source_id:party_id, parcel_uid, instrument_uid, case_uid); up to limit "
+     "per rule. Rules whose owner parameter is unset are listed under skipped. Without "
+     "category: the list of categories.",
+     "inputSchema": {"type": "object", "properties": {
+         "category": _STR, "state": _STR, "name": _STR, "limit": _INT}}},
     {"name": "creditor_portfolios", "description": "Creditors holding open judgments "
      "against graded (A/B) leads with equity in a state: portfolio-purchase prospects.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -171,8 +183,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                min(int(a.get("limit") or 25), 200),
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
-                               bool(a.get("include_expired")),
-                               collect_grades=a.get("collect_grades") or "ABCD",
+                               bool(a.get("hide_expired")),
+                               collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"),
                                include_screened=bool(a.get("include_screened")))  # fmt: skip
         if name == "judgment":
@@ -195,6 +207,13 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return fx.timeline(con, str(a["ref"]))
         if name == "household":
             return fx.household(con, str(a["ref"]))
+        if name == "category":
+            from equity import opportunities as opp
+
+            if not a.get("category"):
+                return opp.list_categories()
+            return opp.category_rows(con, str(a["category"]), a.get("state"), a.get("name"),
+                                     min(int(a.get("limit") or 25), 500))  # fmt: skip
         if name == "creditor_portfolios":
             return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3))
         raise ValueError(f"unknown tool {name!r}")

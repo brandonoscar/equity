@@ -1,0 +1,38 @@
+source_id: md.baltimore_city.sheriff_evictions
+state: MD
+county_fips: "24510"
+# Baltimore City Sheriff's Office "Baltimore City Sheriff Evictions Public View" (ArcGIS
+# Online for Maryland, item 41f4fccacef641648b7afe1114d790c3; 40,911 rows on 2026-12-11,
+# warrants received 2022-08-03 to 2024-10-21; not updated since): warrants of restitution
+# from the District Court of Maryland that the Sheriff received for execution, with the
+# court case number, the court's document type (FTP - Failure to Pay, THO - Tenant
+# Holdover, WD - Wrongful Detainer, BOL - Breach of Lease), the date the court issued the
+# warrant, the Sheriff's intake date and status (Received, Scheduled, Executed, Cancelled -
+# Paid, Expired, Stay, ...), the premises (the tenant's address) and, on 2,900 rows, the
+# landlord or petitioner. No tenant names are published. One COURT_ORDER instrument per
+# warrant (case number and issue date; 98 rows with no issue date are skipped), debt kind
+# eviction, in no match run: the landlord is the creditor, the premises go in
+# legal_desc_raw and an address row, and the Sheriff's status is compliance_status.
+api: arcgis
+layer_url: https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Baltimore_City_Sheriff_Evictions_Public_View/FeatureServer/0
+order_by: [objectid]
+select: [objectid, intake_date, court_doc_type, case_number, court_issued_date, tenant_address,
+         secondary_address, district_number, landlordpetitioner_name, status]
+date_field: court_issued_date
+partition: year
+first_year: 2022
+uid: [case_number, court_issued_date]
+doc_type: COURT_ORDER
+doc_type_raw: {field: court_doc_type}
+facts: {compliance_status: status}
+address_split: {field: tenant_address, prefix: prem_, form: street_city_state}
+property_address: {line1: prem_line1, city: prem_city, state: prem_state, zip: prem_zip}
+extra_pii: [tenant_address, secondary_address]   # the premises: pseudonymized in fixtures
+parties:
+  - {role: creditor, name: landlordpetitioner_name}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=41f4fccacef641648b7afe1114d790c3
+  summary: "Public ArcGIS Online hosted layer 'Baltimore City Sheriff Evictions Public View' (ArcGIS Online for Maryland org; snippet 'Evictions for the Baltimore City Sheriffs Office'), free, no login, token or fee. No licenseInfo or use restriction on the item (read 2026-12-11). services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

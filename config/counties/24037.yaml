@@ -7,6 +7,7 @@ state: MD
 # the key below is the same SDAT account id.
 layer_url: https://gis.stmaryscountymd.gov/server/rest/services/Public/Primary/MapServer/0
 order_by: SDE.IT_Parcels.OBJECTID_1
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 10000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "037"}

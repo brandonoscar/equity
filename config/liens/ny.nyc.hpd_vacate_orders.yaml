@@ -1,0 +1,30 @@
+source_id: ny.nyc.hpd_vacate_orders
+state: NY
+county_fips: "36061"
+# NYC HPD "Order to Repair/Vacate Orders" (data.cityofnewyork.us tb8q-a3ar, 9,073 orders on
+# 2026-12-11): vacate orders HPD issued (entire building or partial), with the order number,
+# primary reason (fire damage, illegal occupancy...), effective and rescind dates, units
+# vacated, the HPD building and registration ids and the BBL. OTHER instruments on the BBL,
+# in no match run. A rescind date ends the order; it is not a lien release.
+portal: https://data.cityofnewyork.us
+dataset: tb8q-a3ar
+order_by: [vacate_order_number]
+select: [building_id, registration_id, boro_short_name, house_number, street_name,
+         vacate_order_number, primary_vacate_reason, vacate_type, vacate_effective_date,
+         actual_rescind_date, number_of_vacated_units, bbl]
+date_field: vacate_effective_date
+partition: year
+first_year: 1980
+uid: vacate_order_number
+doc_type: OTHER
+doc_type_raw: {field: primary_vacate_reason}
+parties:
+  - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
+parcel: {kind: nyc_bbl10, field: bbl}
+extra_pii: [house_number, street_name]
+terms:
+  url: https://data.cityofnewyork.us/d/tb8q-a3ar
+  summary: "NYC Open Data (Socrata), HPD, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-11). data.cityofnewyork.us/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

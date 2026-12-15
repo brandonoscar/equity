@@ -12,6 +12,7 @@ state: KS
 # server answered count, object-id range, statistics and paged queries on 2026-12-02.
 layer_url: https://gismaps.wichita.gov/ageweb/rest/services/COWGIS/Property_and_Location/MapServer/4
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "173"}

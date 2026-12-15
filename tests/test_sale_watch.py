@@ -147,7 +147,7 @@ def test_changes_between_runs(tmp_path: Path) -> None:
     second = changes.diff(derived, "zz", date(2026, 11, 2))
     assert second["compared_with"] == "2026-11-01" and "first_run" not in second
     assert second["changes"] == {"new_owner": 1, "open_amount_up": 1, "new_parcel": 1,
-                                 "new_sale_event": 1}  # fmt: skip
+                                 "new_sale_event": 1, "no_longer_listed": 0}  # fmt: skip
     rows = duckdb.connect().execute(
         f"SELECT change, subject, parcel_uid, before, after FROM "
         f"'{(out / 'changes.parquet').as_posix()}'").fetchall()  # fmt: skip
@@ -158,6 +158,32 @@ def test_changes_between_runs(tmp_path: Path) -> None:
     assert json.loads((out / "changes_summary.json").read_text()) == second
     again = changes.diff(derived, "zz", date(2026, 11, 2))  # same day: compared with Nov 1
     assert again["compared_with"] == "2026-11-01"
+
+
+CLAIMS = {"claim_uid": V, "source_id": V, "legal_form": V, "amount": "DOUBLE"}
+
+
+def test_a_compiled_list_entry_that_drops_off_is_no_longer_listed(tmp_path: Path) -> None:
+    out = tmp_path / "derived" / "xx"
+    _write(
+        out / "claims.parquet",
+        CLAIMS,
+        [
+            ("t1", "xx.top100", "compiled_list", 9.0),
+            ("t2", "xx.top100", "compiled_list", 8.0),
+            ("g1", "xx.gone", "compiled_list", 7.0),
+            ("j1", "xx.court", "court_judgment", 6.0),
+        ],
+    )
+    changes.diff(tmp_path / "derived", "xx", date(2026, 1, 1))
+    # t2 is off the list; xx.gone is not read today (nothing can be said); j1 is not a list.
+    _write(out / "claims.parquet", CLAIMS, [("t1", "xx.top100", "compiled_list", 9.0)])
+    got = changes.diff(tmp_path / "derived", "xx", date(2026, 1, 2))
+    assert got["changes"]["no_longer_listed"] == 1
+    rows = duckdb.connect().execute(
+        f"SELECT change, subject, before, detail FROM "
+        f"'{(out / 'changes.parquet').as_posix()}'").fetchall()  # fmt: skip
+    assert rows == [("no_longer_listed", "t2", 8.0, "xx.top100")]
 
 
 def test_changes_with_one_tracked_file_and_errors(
@@ -174,7 +200,7 @@ def test_changes_with_one_tracked_file_and_errors(
                                         "event_date": "DATE", "status": V,
                                         "example_debtor_name": V}, [])  # fmt: skip
     assert changes.diff(tmp_path / "derived", "yy", date(2026, 1, 3))["changes"]["new_owner"] == 0
-    with pytest.raises(FileNotFoundError, match="no commercial"):
+    with pytest.raises(FileNotFoundError, match="no commercial_leads, sale_watch or claims"):
         changes.diff(tmp_path / "derived", "none")
     assert changes.main(["--state", "yy", "--derived", str(tmp_path / "derived")]) == 0
     assert json.loads(capsys.readouterr().out)["state"] == "YY"

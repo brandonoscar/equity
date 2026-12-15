@@ -1,0 +1,36 @@
+source_id: ny.nyc.article7_petitions
+state: NY
+county_fips: "36061"
+# NYC "Open Article 7 Petitions" (data.cityofnewyork.us aht6-vxai, 393,620 rows on
+# 2026-12-09, petition years 1971-2026): open tax certiorari proceedings (RPTL Article 7) in
+# State Supreme Court challenging a lot's assessment, with the borough/block/lot, the petition
+# year, the court index number (one index number can cover several lots), the petitioner as
+# named (usually the owner, sometimes a net lessee) and the attorney (the attorney's name is not
+# selected; only the attorney's id is read). One OTHER instrument per lot, petition year and
+# index number, dated January 1 of the petition year; the petitioner is a party of role owner.
+# A LEAD, NOT PROOF OF A REFUND OWED: a petition is a pending claim. Only a settlement or
+# judgment reducing the assessment produces a refund, and the data does not say which petitions
+# will or did succeed. In no match run.
+portal: https://data.cityofnewyork.us
+dataset: aht6-vxai
+order_by: [":id"]
+select: [borough_code, block_number, lot_number, condominium_high_lot_number, petition_year,
+         petition_index_number, petitioner_name, attorney_identifier, notice_of_issuance_code]
+year_dates: [petition_year]
+year_number: true
+date_field: petition_year
+partition: year
+first_year: 1971
+uid: [borough_code, block_number, lot_number, petition_year, petition_index_number]
+doc_type: OTHER
+doc_type_raw: NYC Article 7 tax certiorari petition (open)
+parties:
+  - role: owner
+    name: petitioner_name
+parcel: {kind: nyc_bbl, borough: borough_code, block: block_number, lot: lot_number}
+terms:
+  url: https://data.cityofnewyork.us/d/aht6-vxai
+  summary: "NYC Open Data (Socrata), free, no login; NYC Open Data terms of use (no license field on the dataset). robots.txt (Crawl-delay 1) allows /resource/."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

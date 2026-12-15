@@ -5,6 +5,7 @@ state: VA
 # up to 2026-11-19): owner, owner mailing address, property address, property class.
 layer_url: https://mapviewer.lynchburgva.gov/ArcGIS/rest/services/OpenData/ODPDynamic/MapServer/41
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 50000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "680"}

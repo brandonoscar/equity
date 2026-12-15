@@ -2,6 +2,7 @@ source_id: mn.statewide.parcels
 state: MN
 layer_url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/0
 order_by: objectid
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

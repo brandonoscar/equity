@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Code_Case_Violations/FeatureServer/0",
+ "rows": [
+  {
+   "APN": null,
+   "Address": null,
+   "Closed": null,
+   "CodeCaseNumber": "V202300001",
+   "OBJECTID": 1174,
+   "Opened": 1672704000000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "210-08-021",
+   "Address": null,
+   "Closed": 1727913600000,
+   "CodeCaseNumber": "V202300004",
+   "OBJECTID": 1175,
+   "Opened": 1672704000000,
+   "Status": "Closed - Resolved",
+   "Type": null
+  },
+  {
+   "APN": "220-62-096",
+   "Address": "3682 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300017",
+   "OBJECTID": 1176,
+   "Opened": 1672790400000,
+   "Status": "Violation Recorded",
+   "Type": null
+  },
+  {
+   "APN": "200-33-733",
+   "Address": "5203 TEST ST",
+   "Closed": 1726012800000,
+   "CodeCaseNumber": "V202300030",
+   "OBJECTID": 1177,
+   "Opened": 1672963200000,
+   "Status": "Closed - Resolved",
+   "Type": null
+  },
+  {
+   "APN": "220-70-174",
+   "Address": "8120 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300031",
+   "OBJECTID": 1178,
+   "Opened": 1673222400000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "220-70-544",
+   "Address": "8168 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300033",
+   "OBJECTID": 1179,
+   "Opened": 1673222400000,
+   "Status": "Violation Recorded",
+   "Type": null
+  },
+  {
+   "APN": "502-36-004P",
+   "Address": "7634 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300040",
+   "OBJECTID": 1180,
+   "Opened": 1673222400000,
+   "Status": "Violation Recorded",
+   "Type": null
+  },
+  {
+   "APN": "211-71-046F",
+   "Address": "159 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300069",
+   "OBJECTID": 1181,
+   "Opened": 1673568000000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "203-36-008J",
+   "Address": "3244 TEST ST",
+   "Closed": 1719705600000,
+   "CodeCaseNumber": "V202300071",
+   "OBJECTID": 1182,
+   "Opened": 1673568000000,
+   "Status": "Closed - Resolved",
+   "Type": null
+  },
+  {
+   "APN": "300-15-004U",
+   "Address": "4597 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300076",
+   "OBJECTID": 1183,
+   "Opened": 1673913600000,
+   "Status": "Admin Remedy",
+   "Type": null
+  },
+  {
+   "APN": "400-52-917",
+   "Address": "984 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300088",
+   "OBJECTID": 1184,
+   "Opened": 1673913600000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "211-45-326",
+   "Address": "7517 TEST ST",
+   "Closed": 1723334400000,
+   "CodeCaseNumber": "V202300095",
+   "OBJECTID": 1185,
+   "Opened": 1673913600000,
+   "Status": "Closed - Resolved",
+   "Type": null
+  },
+  {
+   "APN": "219-42-050B",
+   "Address": "7731 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300096",
+   "OBJECTID": 1186,
+   "Opened": 1673913600000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "211-52-109C",
+   "Address": "3174 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300102",
+   "OBJECTID": 1187,
+   "Opened": 1674000000000,
+   "Status": "Notified",
+   "Type": null
+  },
+  {
+   "APN": "300-10-057F",
+   "Address": "664 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300111",
+   "OBJECTID": 1188,
+   "Opened": 1674086400000,
+   "Status": "Legal Action",
+   "Type": null
+  },
+  {
+   "APN": "220-20-019F",
+   "Address": "304 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300125",
+   "OBJECTID": 1189,
+   "Opened": 1674172800000,
+   "Status": "Violation Recorded",
+   "Type": null
+  },
+  {
+   "APN": "211-74-011",
+   "Address": "6841 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300145",
+   "OBJECTID": 1190,
+   "Opened": 1674432000000,
+   "Status": "Legal Action",
+   "Type": "Business in Residential Area"
+  },
+  {
+   "APN": "503-52-410C",
+   "Address": "4817 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300146",
+   "OBJECTID": 1191,
+   "Opened": 1674518400000,
+   "Status": "Legal Action",
+   "Type": null
+  },
+  {
+   "APN": "303-54-004P",
+   "Address": "1265 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300162",
+   "OBJECTID": 1192,
+   "Opened": 1674691200000,
+   "Status": "Legal Action",
+   "Type": null
+  },
+  {
+   "APN": "501-13-063",
+   "Address": "7774 TEST ST",
+   "Closed": null,
+   "CodeCaseNumber": "V202300176",
+   "OBJECTID": 1193,
+   "Opened": 1675036800000,
+   "Status": "Notified",
+   "Type": null
+  }
+ ],
+ "where": "Opened >= DATE '2023-01-01' AND Opened < DATE '2024-01-01'"
+}

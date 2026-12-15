@@ -18,6 +18,8 @@ uid: case_number
 doc_type: OTHER
 doc_type_raw: Mohave County trustee sale excess proceeds
 amount: current_balance
+# Each row is also a forced_sale (trustee's sale, excess deposited with the Treasurer).
+surplus: {sale_type: trustee_power_of_sale, holder: county}
 parties:
   - {role: other, const: Mohave County Treasurer}
   - {role: borrower, name: trustor, split: [" AND ", " & "]}

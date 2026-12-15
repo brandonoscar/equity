@@ -2,6 +2,7 @@ source_id: mi.macomb.parcels
 state: MI
 layer_url: https://services6.arcgis.com/K0qS4r8AEJxrE8em/arcgis/rest/services/Macomb_County_Parcel_Data/FeatureServer/10
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "099"}

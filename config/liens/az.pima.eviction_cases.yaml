@@ -1,0 +1,29 @@
+source_id: az.pima.eviction_cases
+state: AZ
+county_fips: "04019"
+# Pima County GIS "Pima_County_Eviction_Cases_2020_thru_08_14_25" (ArcGIS Online item
+# b6fd01744cc6442ea01dbb1573254dab, layer 1; 47,283 cases on 2026-12-11, filed 2020-05-20 to
+# 2025-08-14): Pima County justice court eviction cases with the case number, complaint
+# (NON PAYMENT, NONCOMPLIANCE - MATERIAL, IRREPARABLE BREACH, NONCOMPLIANCE - HEALTH AND
+# SAFETY), filing date, the premises address, city, ZIP and census tract. No party names or
+# outcomes. A one-time extract (not updated after 2025-08-14). One OTHER instrument per case
+# (debt kind eviction, in no match run); the premises go in legal_desc_raw and an address
+# row.
+api: arcgis
+layer_url: https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Pima_County_Eviction_Cases_2020_thru_08_14_25/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, Case_Numbe, Complaint, Date_Filed, State, City, ZIP, Raw_Addres, Tract]
+date_field: Date_Filed
+partition: year
+first_year: 2020
+uid: Case_Numbe
+doc_type: OTHER
+doc_type_raw: {field: Complaint}
+property_address: {line1: Raw_Addres, city: City, state: State, zip: ZIP}
+parties: []
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b6fd01744cc6442ea01dbb1573254dab
+  summary: "Pima County GIS public ArcGIS Online hosted layer, free, no login, token or fee. No licenseInfo or use restriction on the item (read 2026-12-11). services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

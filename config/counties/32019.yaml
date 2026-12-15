@@ -9,6 +9,7 @@ state: NV
 # mail_city_state_zip and is not mapped; PZIP is the mailing ZIP.
 layer_url: https://gis.lyon-county.org/server/rest/services/Landbase/Parcels/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "019"}

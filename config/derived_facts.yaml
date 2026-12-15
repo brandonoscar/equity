@@ -28,3 +28,13 @@ deed_name_order:
   # ACRIS prints most person names "LAST, FIRST" (22.2M of 38.9M party rows have a comma,
   # 14.9M are organizations); names without a comma come in both orders (2026-12-02 sample).
   ny.nyc.acris.real: comma_only
+
+# Obligor class of an organization debtor from words in its name, for obligor_class: each
+# class is a regular expression searched in the name in upper case; the first class that
+# matches, in this order, is the debtor's. A public body, a house of worship or a charity is
+# usually collected from differently (immunities, exempt property); the class says only what
+# the name says. A name that matches none has no row. Persons are never classed.
+obligor_class:
+  public: '^(CITY|TOWN|VILLAGE|COUNTY|STATE|BOROUGH|TOWNSHIP|PEOPLE) OF\b|\b(SCHOOL DISTRICT|BOARD OF EDUCATION|HOUSING AUTHORITY|TRANSIT AUTHORITY|DEPARTMENT OF|UNITED STATES OF AMERICA)\b'
+  religious: '\b(CHURCH|MINISTRIES|MINISTRY|TEMPLE|SYNAGOGUE|MOSQUE|MASJID|CONGREGATION|DIOCESE|ARCHDIOCESE|PARISH|TABERNACLE|YESHIVA)\b'
+  nonprofit: '\b(FOUNDATION|CHARITIES|CHARITABLE|NOT FOR PROFIT|NOT-FOR-PROFIT|NONPROFIT|NON-PROFIT)\b'

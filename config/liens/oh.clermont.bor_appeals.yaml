@@ -1,0 +1,35 @@
+source_id: oh.clermont.bor_appeals
+state: OH
+county_fips: "39025"
+# Clermont County Auditor "Appeals" (internal.opendata.clermontauditor.org w729-m8j6, 8,205
+# rows filed 2015-01 to 2026-03 on 2026-12-09): Board of Revision and informal value appeals,
+# with the parcel id, tax year, case number (informal reviews have none), the reason, the
+# filing and resolution dates, the resolution, the auditor's notice value, the taxpayer's
+# claimed value and the value in dispute. Only the 3,399 appeals resolved 'Decrease Value' are
+# read (`where`; settlements, CAUV reinstatements, increases, withdrawals and dismissals are
+# left out). One OTHER instrument per parcel, tax year, case and filing date, dated by the
+# resolution date (3 rows with none are skipped), no parties (none are published: the owner is
+# the roll's, oh.clermont.parcels). Values are market values, not money, so no amount is loaded.
+# A LEAD, NOT PROOF OF A REFUND OWED: a value decreased after taxes were paid is credited or
+# refunded, but the data does not say whether a refund was issued or is still owed.
+# In no match run.
+portal: https://internal.opendata.clermontauditor.org
+dataset: w729-m8j6
+where: "resact = 'Decrease Value'"
+order_by: [parid, ":id"]
+select: [parid, taxyr, caseno, hrreas, appdate, resdate, resact, valdisp, valcase, hrstatus,
+         property_type, class, cityname, hearing_type, noticval, txpyval, township,
+         school_district]
+date_field: resdate
+partition: none
+uid: [parid, taxyr, caseno, appdate]
+doc_type: OTHER
+doc_type_raw: {field: hearing_type}
+parties: []
+parcel: {kind: pin, field: parid, county_fips: "39025"}   # = oh.clermont.parcels parid
+terms:
+  url: https://internal.opendata.clermontauditor.org/d/w729-m8j6
+  summary: "Clermont County, OH Auditor open data (Socrata), free, no login; license Public Domain. robots.txt allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

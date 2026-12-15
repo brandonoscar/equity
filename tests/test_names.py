@@ -2,9 +2,17 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
-from equity.matching.names import debtor_name_variants, owner_name_variants, tenancy_tag
+from equity.matching.names import (
+    debtor_name_variants,
+    owner_name_variants,
+    stated_share,
+    tenancy_tag,
+    vesting_form,
+)
 
 CASES = [
     ("SMITH JOHN A & JANE B", [("SMITH JOHN A", "joint"), ("SMITH JANE B", "joint")]),
@@ -112,3 +120,23 @@ def test_an_estate_names_its_deceased() -> None:
     # A life estate is a tenancy; REAL ESTATE is a business word.
     assert owner_name_variants("SMITH JOHN L/E") == []
     assert owner_name_variants("SMITH REAL ESTATE") == []
+
+
+@pytest.mark.parametrize(
+    ("raw", "form", "share"),
+    [
+        ("SMITH JOHN & JANE TEN ENT", "entireties", None),
+        ("SMITH JOHN 1/2 INT", "unknown", Decimal("50.0000")),
+        ("UND 1/3 SMITH JOHN", "unknown", Decimal("33.3333")),
+        ("SMITH JOHN 25%", "unknown", Decimal("25")),
+        ("JOHN SMITH TRUST DTD 01/02/2003", "trust", None),  # a date is no share
+        ("SMITH REAL ESTATE LLC", "company", None),
+        ("ESTATE OF JOHN SMITH", "estate", None),
+        ("JOHN SMITH L/E", "life_estate", None),
+        ("JOHN SMITH", "unknown", None),  # one printed name is not proof of sole title
+        ("SMITH JOHN 200%", "unknown", None),
+    ],
+)
+def test_vesting_form_and_stated_share(raw: str, form: str, share: Decimal | None) -> None:
+    assert vesting_form(raw) == form
+    assert stated_share(raw) == share

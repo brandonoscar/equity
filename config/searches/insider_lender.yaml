@@ -1,0 +1,19 @@
+# The buyer's "insider lienholder" screen (docs/definitions.md "Searches"): a recorded mortgage
+# on a debtor's matched parcel whose lender is the debtor itself or a company the debtor is
+# linked to, and no release of it was matched. A senior lien held by an insider may be
+# challengeable; that is for the reader, not this search.
+name: insider_lender
+description: Unreleased mortgages on a debtor's parcel held by the debtor or its company
+requires: [lien_status, derived_fact]
+params: {}
+sql: |
+  WITH ins AS (
+      SELECT subject_id AS lien_uid, related_id AS debtor_party_id, value_text AS how
+      FROM derived_fact
+      WHERE fact = 'lender_related_to_debtor' AND subject_kind = 'instrument'
+  )
+  SELECT l.lien_uid, l.parcel_uid, l.status, CAST(l.amount AS DOUBLE) AS amount,
+         l.amount_basis, i.debtor_party_id, i.how, l.as_of
+  FROM lien_status l JOIN ins i USING (lien_uid)
+  WHERE l.status <> 'release_matched' AND NOT l.restricted
+  ORDER BY l.amount DESC NULLS LAST, l.lien_uid, l.parcel_uid, i.debtor_party_id

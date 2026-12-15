@@ -1,0 +1,23 @@
+# A debt recorded before its debtor's bankruptcy petition, not released, on a parcel the debtor
+# is auto-matched to, where the case's docket shows a discharge (bankruptcy_flags status; the
+# petition is tied by name only, decision review). A discharge ends personal liability, not a
+# lien already recorded on the debtor's land, so the lien on the parcel is the lead; which
+# liens survive is the owner's legal call, not this search's.
+name: prepetition_lien_after_discharge
+description: Open liens recorded before a discharged petition, on parcels the debtor owns
+requires: [derived_fact, claims, matches, bankruptcy_flags]
+params:
+  status: discharged
+  min_days_before: 1
+sql: |
+  SELECT DISTINCT f.subject_id AS debt_uid, f.related_id AS case_uid, m.parcel_uid,
+         f.value_num AS days_before_petition, b.filed_on AS petition_on, b.chapter, b.status,
+         CAST(c.amount AS DOUBLE) AS amount, c.claim_on, c.creditor_names, c.person_ids
+  FROM derived_fact f
+  JOIN claims c ON c.claim_uid = f.subject_id
+  JOIN bankruptcy_flags b ON b.case_uid = f.related_id
+  JOIN matches m ON m.instrument_uid = f.subject_id AND m.debtor_party_id = b.debtor_party_id
+  WHERE f.fact = 'lien_recorded_days_before_petition' AND f.value_num >= $min_days_before
+    AND b.status = $status AND NOT c.released
+    AND m.decision = 'auto' AND m.parcel_uid IS NOT NULL
+  ORDER BY amount DESC NULLS LAST, debt_uid, parcel_uid

@@ -8,7 +8,7 @@ and how it is worked out. The rule for what may be stored (owner decision, 2026-
    definition to the same rows would get. Each row names its rule, version and the rows it
    used. No opinion words ("good", "suspicious", "nominal", "insider", "lead", "expired").
 3. **Searches:** thresholds, rankings and screens (a $30K minimum, "nominal" consideration,
-   Trey's ordering) are saved searches over 1 and 2. They are never stored as data.
+   the buyer's ordering) are saved searches over 1 and 2. They are never stored as data.
 
 Test for a stored category: two people reading its definition would always assign the same
 value. If they could disagree, store the inputs and let a search decide.
@@ -19,13 +19,16 @@ stored. The dates and the cited statute are, so a search can compare them.
 ## Categories
 
 ### Debt kinds (`config/debt_kinds.yaml`)
-Each source has one kind; each kind has three attributes:
+Each source has one kind; each kind has three attributes. Claim totals (`people.open_claim_count`,
+`open_claim_amount`) leave out the pointer and signal forms `compiled_list`, `loan_record` and
+`court_case` (counted in `open_signal_count`); `open_amount` still adds every unreleased debt.
 | Attribute | Values | Meaning |
 |---|---|---|
 | `legal_form` | `court_judgment` | a money judgment entered by a court |
 | | `administrative_finding` | liability found by an administrative hearing body |
 | | `administrative_order` | an agency order assessing a penalty or debt |
-| | `tax_warrant` | a state tax (or child-support) warrant docketed with a judgment's effect |
+| | `tax_warrant` | a state tax warrant docketed with a judgment's effect |
+| | `child_support_warrant` | a state warrant for past-due child support (restricted) |
 | | `recorded_lien` | a lien recorded in land records or a lien registry |
 | | `recorded_mortgage` | a mortgage or deed of trust |
 | | `municipal_charge` | a city charge on a property, not stated to be recorded as a lien |
@@ -35,9 +38,19 @@ Each source has one kind; each kind has three attributes:
 | `creditor` | `private` / `government` / `any` | who the source's creditors are: only private parties, only government bodies, or either (then read the creditor party) |
 | `attaches_to` | `person` / `property` / `both` | whether the debt is stated against a person, a parcel, or either |
 
-`restricted_kinds`: kinds in a privacy category (child support, medical). Shown on a parcel's
-lien list only; never in exports, letters or searches across people (the search tooling's
-filters: docs/search.md "Restricted debt kinds").
+Debt kind `eviction` (legal form `court_case`, attaches to the property): a landlord-tenant
+eviction record, either a case filing, a notice filed with a rent board, a warrant or writ of
+possession, or an executed eviction; the source config and `doc_type_raw` say which. It is
+property context (which parcels have landlord-tenant cases, when, who brought them), never a
+claim against the tenant: eviction sources store no tenant names and read no match run except
+NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
+decision (FCRA; CLAUDE.md "Scoring").
+
+`restricted_kinds`: kinds in a privacy category (child support, medical); now
+`child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
+searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
+and the search tooling's filters keep them out of searches (docs/search.md "Restricted debt
+kinds").
 
 ### Lien status (`lien_status.status`)
 | Value | Definition |
@@ -45,6 +58,12 @@ filters: docs/search.md "Restricted debt kinds").
 | `release_matched` | a recorded release is matched to the lien by a written rule (`mortgage_status`: it cites the lien, or names its borrower on the same lot) |
 | `no_release_found` | no release matched, and releases are loaded for the lien's county for its whole life (`record_coverage`; interim rule in `matching/lien_status.py`) |
 | `releases_not_loaded` | no release matched, and releases are not loaded for that county and period, so nothing can be said |
+
+Rows: each recorded mortgage per lot it names, and (version 3) each claim whose legal form is
+`court_judgment` per parcel its debtor is auto-matched to. For a judgment, `release_matched`
+means the claim is released or a statement of release is stored for it (`claim_events`), and
+`no_release_found` means its source states a release of some claim on or before this one's
+date (coverage by source, not county); otherwise `releases_not_loaded`.
 
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
@@ -58,18 +77,264 @@ life under the cited, owner-approved state rule. Empty when no rule is loaded.
 | `possible` | same normalized name only |
 | `rejected` | a person or rule decided the records are different parties |
 Each decision stores which fields agreed (`evidence`) and who or what decided.
+A run writes one decision per match (`equity.matching.decisions`): a rule's `auto` is `confirmed`, its `review` is `likely`; no rule writes `possible` or `rejected`. `match_decision_log.parquet` keeps every run's decisions append-only: a rule decision a later run no longer makes gets `superseded_at`, and a person's decision is never superseded by a rule.
 
 ### Other stored categories
 | Column | Definition |
 |---|---|
-| `title_vesting.tenancy_form` | the form of ownership the deed or roll states: `entireties`, `joint_survivorship`, `in_common`, `community`, `community_survivorship`, `life_estate`, `remainder`, `trust`, `company`, `estate`, `sole`; `spouses` when it says the owners are married (H/W, ET UX) without naming a form; `unknown` when it states nothing |
-| `title_vesting.share_stated` | the deed states the owner's share; `share_pct` is empty otherwise (never an assumed equal split) |
+| `title_vesting.tenancy_form` | the form of ownership the deed or roll states: `entireties`, `joint_survivorship`, `in_common`, `community`, `community_survivorship`, `life_estate`, `remainder`, `trust`, `company`, `estate`, `sole`; `spouses` when it says the owners are married (H/W, ET UX) without naming a form; `unknown` when it states nothing. From a roll's owner string (ingest.title_vesting) one plain name is `unknown`, never `sole`, and `valid_from` is the roll's date |
+| `title_vesting.share_stated` | the deed or owner string states the owner's share ("1/2 INT", "UND 1/3", "25%"); `share_pct` is empty otherwise (never an assumed equal split) |
+| `debtor_summary.equity_share_est` | `equity_est` times `stated_share_pct`: the share every parcel the debtor is matched to states for the matched owner (latest roll); empty when any parcel states none or the shares differ (never an assumed split) |
 | `instrument_terms.amount_basis` | `actual`: the amount is printed in the record; `estimated`: computed from printed numbers, method in `amount_method`; `unknown`: no amount printed |
+| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge); on eviction sources (debt kind `eviction`) `hearing_status` is the court case status, `hearing_result` the judgment-for party or the disposition, and `compliance_status` the Sheriff's status of the warrant or writ (Received, Executed, Cancelled - Paid, Served...), each as published. On sales files and transfer declarations (V0043): `sale_qualified` (the source's own qualified, arm's-length or valid indicator: Q/U, Yes/No, T/F), `sale_validity` (the source's sale validity or qualification code or text, e.g. 'H-UNQUALIFIED - FORCED SALE', 'LOVE AND AFFECTION SALE'), `parcels_in_sale` (number of parcels the source says the sale conveyed), `multi_parcel_sale` (the source's Y/N flag), `outstanding_mortgage` (Illinois PTAX-203 line 15: dollars of mortgage the property stays subject to, as declared; stored only above 0.00), and `related_party_sale`, `court_ordered_sale`, `sale_in_lieu_of_foreclosure` (PTAX-203 boxes 10b, 10d, 10e; stored only when checked, so no row means unchecked). None says a sale was or was not at arm's length, only what the source said; codes are each source's own and are not mapped to one scale. On building permits, rental licences and short-term rental registrations (V0047): `permit_status` (the permit's, licence's or registration's status: issued, finaled, expired, active...), `work_class` (the source's class or type of work: new, alteration, roof, HVAC...), `square_feet`, `dwelling_units`, `units_added` and `units_removed` (numbers as the source gives them for the work or the registration; `source_field` names the column, e.g. a total, added or project square footage). A 0 the source prints is stored as 0; a blank writes no row. Status and work words are each source's own, not mapped to one list |
+| `instrument.legal_desc_raw` (eviction sources) | the premises the case or notice is about, as printed (`property_address` in the source config: street, city, state and ZIP joined); a block-level address ('700 Block Of ...') is kept as text only, with no address row. The tenant living there is never stored |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
+| `judgment_detail.service_method`, `served_on`, `defendant_appeared` | as the docket shows them, read only where a court config sets the rules (Citrus County FL, `service` in `config/courts_state/fl.citrus.civil.yaml`) and only for a case with one defendant, from entries dated on or before the judgment: `served_on` the first return of service marked served; `service_method` `posting` when that return says posted, `unknown` when it names no method, `publication` when there is no served return and a proof of publication is docketed; `defendant_appeared` true on the defendant's answer, false on a clerk's default with no answer, empty otherwise. Empty never means not served or did not appear |
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |
 | `claim_holder.holder_type` | as the record shows the holder: `original_creditor` (the plaintiff), `bankruptcy_trustee`, `receiver`, `estate`, `trust`, `government`, `bank` (a registry or FDIC record says so), `individual` / `business` (party kind); `debt_buyer` and `law_firm` only from a published registry or license list; otherwise `unknown` |
 | `forced_sale.status`, `surplus_status`, `surplus_claim.result` | as the sale record or court order states them |
+| `parcel_geometry.location_method` | where the parcel's point (`lon`, `lat`, WGS84, 7 decimals) came from: `server_centroid` = the point the source's ArcGIS layer returns for `returnCentroid`; `ring_centroid` = the area-weighted centroid of the parcel's polygon rings, computed by the adapter (holes subtract; for a concave or multi-part parcel it can lie off the parcel); `source_point` = a point the source publishes (a point layer, a point column, or latitude/longitude columns), whatever the publisher made it mark. `geom_wkb` holds the polygon only where a config keeps it (docs/sources/parcel-geometry.md) |
+| `building_footprint.subtype`, `class` | as the footprint publisher gives them (Overture: `residential`, `commercial`, `outbuilding`...; `house`, `garage`, `church`...); empty when not given |
+| `building_footprint.datasets`, `height_dataset` | the datasets the publisher names for the footprint and for its height (`OpenStreetMap`, `Microsoft ML Buildings`, ...); the height's is the one named for `/properties/height`, else the footprint's |
+| `building_footprint.footprint_m2`, `centroid_lon/lat` | computed from the published polygon: area on the WGS84 ellipsoid (local tangent-plane projection at the polygon's mid-latitude, shoelace, holes subtracted), area-weighted centroid; `county_fips` is the TIGERweb county containing the centroid |
+| `flood_hazard_area.*` | one polygon of FEMA's National Flood Hazard Layer `S_FLD_HAZ_AR`, attributes as FEMA gives them (docs/sources/flood-zones.md). `fld_zone` is FEMA's flood zone code (`A`, `AE`, `AH`, `AO`, `AR`, `A99`, `V`, `VE`, `X`, `D`, `OPEN WATER`, `AREA NOT INCLUDED`...); `zone_subty` its subtype (`FLOODWAY`, `0.2 PCT ANNUAL CHANCE FLOOD HAZARD`, `AREA OF MINIMAL FLOOD HAZARD`, `AREA WITH REDUCED FLOOD RISK DUE TO LEVEE`...); `sfha_tf` FEMA's own flag that the area is in the Special Flood Hazard Area (`T`) or not (`F`); `static_bfe` the base flood elevation printed for the area, in `len_unit` above `v_datum`; `depth` and `velocity` FEMA's depth (zone AO) and velocity; `ar_revert`, `ar_subtrv`, `bfe_revert`, `dep_revert` the zone an AR area reverts to; `study_typ` the study type; `source_cit` FEMA's citation key. Numbers FEMA marks null (-9999, -8888) are empty. `area_uid` = package DFIRM id + `FLD_AR_ID` (a duplicate or missing id adds `-r<record>`). `package_file` / `package_date` = the package file and the date in its name (FEMA's update date of the package). `geom_rings` = the shapefile's rings as `[[[lon, lat], ...], ...]`, 6 decimals, in `coord_datum` (`NAD83` or `WGS84`, from the package's .prj; a projected layer is not loaded), with `vertex_count` and its bounding box. Nothing is reclassified: there is no "risk" column |
+| `flood_map_panel.*` | one FIRM panel of the same package (`S_FIRM_PAN`): `firm_pan` the panel number as printed (e.g. `05005C0075E`), `panel_typ` as given, `eff_date` the panel's effective date and `pre_date` its preliminary date (FEMA's 9999-09-09 and 8888-08-08 are empty), geometry as in `flood_hazard_area` |
+| `flood_zone_point.*` | derived (rule `flood_zone.point_in_polygon` v1, `equity.flood_zones`): the `flood_hazard_area` polygon containing a point, by the even-odd rule over all of the polygon's rings (holes subtract; an edge counts when one end is above the point's latitude and the other is not, so a point on a boundary falls one way every time). The point is a parcel's `parcel_geometry` point (`subject_kind = parcel`, `point_method` = its `location_method`) or a building's centroid (`subject_kind = building`, `point_method = building_centroid`), compared as stored with no datum shift (NAD83 and WGS84 differ by about 1-2 m in the conterminous US). One row per containing polygon; `in_hazard_area = false` (zone columns empty) when the point is inside the bounding box of at least one loaded package (`packages_searched`) but in none of its polygons, i.e. FEMA's digital map has no polygon there; no row when no loaded package's box covers the point (not checked). `fld_zone`, `zone_subty`, `sfha_tf`, `static_bfe`, `v_datum`, `depth`, `len_unit`, `dfirm_id`, `package_file`, `package_date` are copies of the cited area (`area_row_id`); `firm_pan` / `panel_eff_date` of the `flood_map_panel` containing the point (`panel_row_id`; when several do, the one from the zone's package, then the lowest `panel_uid`) |
+
+### Area-level facts (`area_fact`, `area_boundary`, `point_in_area`; V0039)
+Statistics a publisher states for a whole area, copied as published; nothing here describes a
+person. No ratio, index, adjustment or score is stored: a rate (renters per unit, filings per
+renter household, percent below poverty) is a search dividing two stored measures. Sources and
+coverage: `docs/sources/area-facts.md`.
+
+| Column | Definition |
+|---|---|
+| `geo_type`, `geoid` | the area, by the publisher's code: `state` (2-digit FIPS), `county` (5-digit FIPS), `tract` (11-digit census tract GEOID: state, county, tract), `zcta` (5-digit ZIP Code Tabulation Area, the Census Bureau's area approximation of a ZIP code), `zip` (a 5-digit USPS ZIP code as HUD lists it), `hud_fmr_area` (HUD's 16-character FMR area code, e.g. `METRO10420M10420`, `NCNTY39163N39163`; a non-metropolitan county's code embeds its county FIPS) |
+| `parent_geoid` | the area a row is published under when the publisher lists the same geoid under several (a Small Area FMR ZIP under each FMR area it is listed in: `hud_fmr_area` code); empty otherwise |
+| `value`, `moe` | the estimate and its margin of error as published (ACS margins are 90 percent); empty when the publisher prints a code instead (`value_code`, `moe_code`). A count, dollar amount or year is never negative, so a negative number in an ACS Summary File cell is a code |
+| `value_code`, `moe_code` | the ACS code printed in place of a number, as the Census Bureau defines it: `-666666666` the estimate could not be computed (too few sample observations, or for a median, the median of an open-ended distribution's interval); `-999999999` too few sample cases to display; `-888888888` not applicable or not available; `-222222222` the margin could not be computed (too few sample observations); `-333333333` the median falls in the lowest or upper interval of an open-ended distribution (no margin); `-555555555` the estimate is controlled (no sampling margin). With `-333333333` the `value` is the interval bound the Summary File prints (e.g. `2000001` for a median home value of $2,000,000 or more, `9999` for less than $10,000; `3501` for a median gross rent of $3,500 or more), stored as given |
+| `unit` | `count`, `usd` (dollars), `usd_per_month`, `usd_per_year`, `year` (a calendar year), `flag` (1 = the publisher lists the area under the measure, 0 = it lists the area but not under it; a `flag` value is always 0 or 1) |
+| `period_start`, `period_end` | the period the statistic describes: an ACS 5-year span (`acs5_2024` = 2020-01-01 to 2024-12-31), a federal fiscal year (FY2026 = 2025-10-01 to 2026-09-30), a calendar month (LSC) |
+| `vintage`, `dataset`, `publisher_variable` | the release (`acs5_2024`, `fy2026`, `lsc_<tracker update date>`), the dataset (`acs5`, `hud_fmr`, `hud_safmr`, `lsc_eviction_tracker`) and the publisher's own variable (`B25064_001`, `FMR_2BDR`, `SAFMR_2BR`, `filings_count`) |
+| `area_boundary.*` | a published polygon of an area: `tract` from Census TIGER/Line (full resolution, NAD83; `land_m2` / `water_m2` = TIGER `ALAND` / `AWATER`, `intpt_lon` / `intpt_lat` = TIGER's internal point, a point the Bureau places inside the tract), `hud_fmr_area` as HUD's ArcGIS layer serves it (WGS84). `geom_rings` = `[[[lon, lat], ...], ...]`, 6 decimals, with `vertex_count` and bounding box; `vintage` `tiger2024` / `fy2026` |
+| `point_in_area.*` | derived (rule `area.point_in_polygon` v1, `equity.area_points`): the `area_boundary` polygon of each `geo_type` and vintage containing a parcel's `parcel_geometry` point, by the even-odd rule of `flood_zone_point` (holes subtract; half-open edges, so a point on a shared boundary falls one way every time), coordinates compared as stored with no datum shift. One row per containing polygon (`boundary_row_id`, `geoid`); `geoid` empty when the point lies inside the extent (bounding box) of the polygons read for the county (`boundaries_loaded` of them) but in none of them; no row when it lies outside that extent. `point_method` is the parcel point's `location_method` |
+
+**ACS 5-year measures** (U.S. Census Bureau, table-based Summary File; the cell named, its
+universe, and the Bureau's definition, in brief):
+| Measure | Cell | Definition |
+|---|---|---|
+| `population` | B01003_001 | Total population: people whose usual residence (ACS: current residence) is in the area |
+| `median_household_income` | B19013_001 | Median household income in the past 12 months, in the final year's inflation-adjusted dollars (`usd_per_year`): income of the householder and all other people 15 and over in the household, related or not |
+| `median_gross_rent` | B25064_001 | Median gross rent of renter-occupied units paying cash rent: contract rent plus the estimated average monthly cost of utilities (electricity, gas, water and sewer) and fuels, where the renter pays them |
+| `median_home_value` | B25077_001 | Median value of owner-occupied housing units: the respondent's estimate of what the property (house and lot, mobile home and lot, or condominium unit) would sell for |
+| `median_year_built` | B25035_001 | Median year structure built, all housing units |
+| `housing_units` | B25002_001 | Housing units (occupied or vacant) |
+| `occupied_units` | B25002_002 | Occupied housing units: units where someone usually lives (or is only temporarily absent) at the time of interview |
+| `vacant_units` | B25002_003 | Vacant housing units: no one living in the unit at the time of interview, unless its occupants are only temporarily absent |
+| `owner_occupied_units` | B25003_002 | Owner-occupied units: the owner or co-owner lives in the unit, even if it is mortgaged or not fully paid for |
+| `renter_occupied_units` | B25003_003 | Renter-occupied units: every occupied unit that is not owner occupied, rented for cash or occupied without payment of rent |
+| `vacant_for_rent` | B25004_002 | Vacant: for rent |
+| `vacant_rented_not_occupied` | B25004_003 | Vacant: rented, not occupied |
+| `vacant_for_sale` | B25004_004 | Vacant: for sale only |
+| `vacant_sold_not_occupied` | B25004_005 | Vacant: sold, not occupied |
+| `vacant_seasonal` | B25004_006 | Vacant: for seasonal, recreational, or occasional use |
+| `vacant_migrant_workers` | B25004_007 | Vacant: for migrant workers |
+| `vacant_other` | B25004_008 | Other vacant (none of the above: e.g. awaiting repairs, foreclosure, personal or family reasons, abandoned) |
+| `poverty_status_determined` | B17001_001 | Population for whom poverty status is determined (excludes people in institutional group quarters, college dormitories, military barracks, and unrelated children under 15) |
+| `below_poverty_level` | B17001_002 | Of those, people whose family's (or own) income in the past 12 months is below the poverty threshold for their family size and composition |
+
+**Opportunity Zone measures** (V0040, `us.cdfi.qoz_2018`: the CDFI Fund's list of designated
+Qualified Opportunity Zones, `designated-qozs.12.14.18.xlsx`, `dataset cdfi_qoz_2018`,
+`vintage qoz_2018`; `geo_type tract`, 2010-vintage tract GEOIDs as published; three rows per
+listed tract; a tract not on the list has no row, which is not a stored 0):
+| Measure | Source column | Definition |
+|---|---|---|
+| `qoz_designated` | Census Tract Number | `1` (`flag`): the tract is on the list of census tracts designated as Qualified Opportunity Zones under IRC section 1400Z-1. `period_start` = `period_end` = the date of the IRS notice that published the designation: 2018-07-09 (Notice 2018-48, Internal Revenue Bulletin 2018-28; 8,762 tracts) or 2019-07-15 (Notice 2019-42, IRB 2019-29; tracts `72119130102` and `72137122002`, Puerto Rico) |
+| `qoz_contiguous_tract` | Tract Type | `1` when the list's Tract Type is `Non-LIC Contiguous` (designated under section 1400Z-1(e) as a tract contiguous to a low-income community), `0` when it is `Low-Income Community` (section 1400Z-1(c)(1), the section 45D(e) new markets definition) |
+| `qoz_eligibility_acs_end_year` | ACS Data Source | the last year of the ACS 5-year estimates the CDFI Fund used for the tract's eligibility (`2015` for `2011-2015`, `2016` for `2012-2016`; `unit year`) |
+| `qoz_rural_tract` | Rural QOZ | 2027 list only (`us.treasury.qoz_2027`, vintage `qoz_2027`): `1` when Treasury's workbook says `Rural`, `0` when `Non-Rural`; no row for any other text. The 2027 list's `qoz_designated` rows carry `period_start` = `period_end` = 2027-01-01, the date Treasury states the designations take effect; its tracts are 2020 census tracts |
+
+The 2018 designations use **2010 census tracts**. The 2020 census redrew tracts, so a 2010
+GEOID may not exist in 2020 files or may cover a different area. The official crosswalk is the
+Census Bureau's 2020-to-2010 tract relationship file (`tract_relationship`, below), which
+states shared land and water area and nothing else; no 2020-tract designation is inferred
+from it. A parcel's 2010 tract comes from `point_in_area` over `area_boundary` rows of vintage
+`tiger2010` (`us.census.tiger_tracts_2010`, TIGER/Line 2010 `tl_2010_<state>_tract10`).
+
+**HUD and LSC measures:**
+| Measure | Source | Definition |
+|---|---|---|
+| `fmr_0br`, `fmr_1br`, `fmr_2br`, `fmr_3br`, `fmr_4br` | HUD FMR (`FMR_0BDR` ... `FMR_4BDR`) | Fair Market Rent for a unit with 0 (efficiency) to 4 bedrooms in the FMR area, for the fiscal year: HUD's estimate of the 40th percentile gross rent (shelter rent plus all tenant-paid utilities except telephone, cable or satellite television and internet) of standard-quality rental units (24 CFR 888.113), `usd_per_month` |
+| `safmr_0br`, `safmr_1br`, `safmr_2br`, `safmr_3br`, `safmr_4br` | HUD Small Area FMR (`SAFMR_0BR` ... `SAFMR_4BR`) | the same, calculated by HUD for a ZIP code within a metropolitan FMR area (`geo_type zip`, `parent_geoid` the FMR area), `usd_per_month` |
+| `eviction_filings` | LSC Eviction Tracker (`filings_count`) | residential eviction cases filed in the county's courts in the month, as LSC's Civil Court Data Initiative counts them from court records; a filing is a case filed, not an eviction carried out or a judgment |
+
+### Tract relationships (`tract_relationship`; V0040)
+The Census Bureau's 2020 Census Tract to 2010 Census Tract Relationship File
+(`tab20_tract20_tract10_natl.txt`, `us.census.tract_rel_2020`), one row per pair of a 2020 tract
+and a 2010 tract that share land or water, copied as published. It states areas only; no share,
+weight or allocation is computed or stored.
+
+| Column | Definition |
+|---|---|
+| `tract_2020`, `tract_2010` | the 11-digit tract GEOIDs (`GEOID_TRACT_20`, `GEOID_TRACT_10`) |
+| `name_2020`, `name_2010` | the tracts' names as published (`NAMELSAD_TRACT_20`, `NAMELSAD_TRACT_10`, e.g. `Census Tract 201`) |
+| `arealand_2020`, `areawater_2020`, `arealand_2010`, `areawater_2010` | each whole tract's land and water area in square meters (`AREALAND_TRACT_20` ...) |
+| `arealand_part`, `areawater_part` | the land and water area, in square meters, that the two tracts share (`AREALAND_PART`, `AREAWATER_PART`); 0 when they touch only on water or only on land |
+| `relationship_vintage` | `rel2020` |
+
+### Environmental sites and designations (`env_site`, `env_site_boundary`, `wetland_area`, `point_in_env_area`; V0040)
+Facts EPA and the U.S. Fish and Wildlife Service publish about places: what a site or facility
+is, where, its status and dates, and the counts EPA states. Nothing is reclassified, weighted
+or turned into a risk label; no buffer or "near" distance is stored. A distance from a parcel to
+a site is a search computing it from the stored coordinates (in meters). Sources, coverage
+and sizes: `docs/sources/environment-designations.md`.
+
+**`env_site`**: one row per site or facility per program.
+| Column | Definition |
+|---|---|
+| `program` | which EPA list the row is from: `superfund_npl` (the Superfund National Priorities List, sites proposed, final and deleted, `us.epa.npl_sites`), `brownfield_acres` (brownfield properties in EPA's ACRES grant-tracking system as published in the Cleanups in My Community Sites layer, `us.epa.cimc_brownfields`), `echo_facility` (facilities in EPA's ECHO Exporter, `us.epa.echo.facilities`) |
+| `program_site_id`, `site_uid` | the program's id (NPL: the 12-character EPA site id; brownfields: `BF_PROPERTY_ID`; ECHO: the FRS registry id, or for a row with none, its first program id as `<column>:<id>`, e.g. `NPDES_IDS:HI0000000`); `site_uid` = `program:program_site_id` |
+| `registry_id` | EPA's Facility Registry Service id as published (brownfields, ECHO); the FRS id links program records for the same place, so two rows with one `registry_id` are one facility as EPA links it |
+| `epa_id` | the 12-character EPA (SEMS/CERCLIS) site id (NPL) |
+| `site_name` | the name as published (NPL `Site_Name`, brownfields `PRIMARY_NAME`, ECHO `FAC_NAME`); facilities and sites, not people |
+| `street`, `city`, `state_code`, `zip5` | the location address as published (`state_code` the USPS code; NPL publishes the full state name, mapped to its code; `zip5` the first five digits) |
+| `county_fips`, `county_name` | the 5-digit county FIPS (ECHO: `FAC_FIPS_CODE`; NPL and brownfields: the published county name matched to the Census county list for the state, empty when it does not match one exactly) and the county name as published |
+| `lon`, `lat`, `coord_datum` | the published point in decimal degrees (NPL `Longitude`/`Latitude`, brownfields `LONGITUDE`/`LATITUDE`, ECHO `FAC_LONG`/`FAC_LAT`: NAD83 per ECHO's column guide); a 0,0 or out-of-range pair is empty |
+| `coord_method`, `coord_reference_point`, `coord_accuracy_m` | ECHO's description of how the point was determined (`FAC_COLLECTION_METHOD`), what it marks (`FAC_REFERENCE_POINT`, e.g. a plant entrance or the center of a facility) and EPA's estimate of its accuracy in meters (`FAC_ACCURACY_METERS`) |
+| `status` | the program's status as published: NPL `Status` (`NPL Site`, `Proposed NPL Site`, `Deleted NPL Site`); ECHO `FAC_COMPLIANCE_STATUS` (below); empty for brownfields |
+| `npl_hrs_score` | the site's Hazard Ranking System score as published (`Site_Score`; EPA proposes a site with a score of 28.50 or more, 40 CFR 300 App. A) |
+| `npl_proposed_on`, `npl_listed_on`, `npl_construction_completed_on`, `npl_noid_on`, `npl_deleted_on` | the dates EPA publishes for the site: proposed to the NPL (Federal Register), listed final, construction completion, Notice of Intent to Delete, deleted from the NPL |
+| `npl_partial_deletion` | `Yes` when EPA lists the site as having had part of it deleted from the NPL, else `No` (EPA's link markup removed) |
+| `bf_property_name` | the property name in ACRES (`BF_PROPERTY_NAME`) |
+| `bf_assess_ind`, `bf_cleanup_ind`, `bf_rlf_ind` | `Y` when EPA's layer marks that a brownfield assessment, a cleanup, or a Revolving Loan Fund cleanup was funded at the property; empty otherwise (as published; empty is not a stated "no") |
+| `bf_ic_code` | institutional controls at the property as published: `Y` in place, `N` none, `U` unknown |
+| `bf_ready_for_reuse_ind` | `Y` when ACRES reports the property ready for anticipated use, `N` otherwise, as published |
+| `cimc_refreshed_on` | the layer's own data refresh date (`DATA_REFRESH_DT`) |
+| `echo_active_flag`, `echo_major_flag`, `echo_federal_flag` | ECHO's Y/N flags: an associated CAA, CWA, RCRA or SDWA permit is active (`FAC_ACTIVE_FLAG`); the facility is designated major under a program (`FAC_MAJOR_FLAG`); it is a federal facility (`FAC_FEDERAL_FLG`) |
+| `echo_programs`, `echo_program_ids` | the programs ECHO flags for the facility (`CAA` air, `CWA` NPDES water permits, `SDWA` drinking water, `RCRA` hazardous waste, `TRI` Toxics Release Inventory, `GHG` greenhouse gas reporting; from the `*_FLAG` columns) and the program ids published, each as `<column>:<id>` (e.g. `NPDES_IDS:OH0000000`) |
+| `inspection_count`, `last_inspection_on` | inspections and compliance evaluations under CAA, CWA and RCRA in the last five years (20 completed quarters plus the current one), and the date of the most recent one (`FAC_INSPECTION_COUNT`, `FAC_DATE_LAST_INSPECTION`) |
+| `informal_action_count`, `last_informal_action_on` | informal enforcement actions and notices of violation in the last five years, and the most recent one's date (`FAC_INFORMAL_COUNT`, `FAC_DATE_LAST_INFORMAL_ACTION`) |
+| `formal_action_count`, `last_formal_action_on` | formal enforcement actions addressing the facility in ICIS-Air, ICIS-NPDES, SDWIS and RCRAInfo, and the most recent one's effective date (`FAC_FORMAL_ACTION_COUNT`, `FAC_DATE_LAST_FORMAL_ACTION`; ECHO counts the last five years) |
+| `penalty_count`, `total_penalties_usd`, `last_penalty_on`, `last_penalty_usd` | penalties assessed in the last five years, their total in dollars, and the most recent penalty's date and amount, as ECHO counts them (`FAC_PENALTY_COUNT`, `FAC_TOTAL_PENALTIES`, `FAC_DATE_LAST_PENALTY`, `FAC_LAST_PENALTY_AMT`; ECHO's column guide says which program systems each includes) |
+| `qtrs_with_nc` | of the last 12 calendar quarters, how many the facility was in noncompliance, significant noncompliance or high-priority-violation status in any program (`FAC_QTRS_WITH_NC`) |
+| `programs_with_snc` | how many of CAA, CWA, SDWA and RCRA have the facility in serious violation status (`FAC_PROGRAMS_WITH_SNC`) |
+| `compliance_status` | ECHO's overall compliance status as published (`FAC_COMPLIANCE_STATUS`: `No Violation Identified`, `Violation Identified`, `Violation`, `Significant Violation`, `Inactive`, `Unknown`, or empty when ECHO has no current status) |
+| `snc_flag` | ECHO's Y/N flag (`FAC_SNC_FLG`): a CAA high priority violator, CWA significant noncomplier, RCRA significant noncomplier or SDWA serious violator in the most recent data |
+| `fec_case_ids`, `fec_case_count`, `fec_last_case_on`, `fec_total_penalties_usd` | federal enforcement cases in EPA's ICIS for the facility: every case number listed (`FEC_CASE_IDS`), and the number, latest date and total assessed penalties of those in the last five years (`FEC_NUMBER_OF_CASES`, `FEC_LAST_CASE_DATE`, `FEC_TOTAL_PENALTIES`). The judicial cases themselves are `us.epa.echo.judicial_cases` |
+| `naics_codes`, `sic_codes` | the industry codes ECHO lists for the facility |
+
+**`env_site_boundary`**: one row per published Superfund site polygon (`us.epa.npl_boundaries`,
+EPA's National NPL Superfund Site Boundaries layer); a site can have several (the whole site,
+an operable unit, the extent of contamination...). `boundary_uid` = `EPA_ID:OBJECTID`;
+`site_uid` = `superfund_npl:<EPA id>` (joins `env_site`). `feature_class`, `feature_type`
+(e.g. `Comprehensive Site Area`, `Current Ground Boundary`, `Extent of Contamination`, `OU
+Boundary Aggregation`), `feature_name` and `feature_source` (who drew it) are EPA's
+`SITE_FEATURE_*` columns; `npl_status_code` EPA's NPL status code as given (`F` final, `D`
+deleted, `P` proposed, `N` not on the NPL, and other codes EPA uses); `federal_facility_code`
+EPA's Y/N federal facility determination; `last_changed_on` and `created_on` the polygon's
+change and creation dates; `gis_area` and `gis_area_units` the area EPA states, in its units.
+`geom_rings` = `[[[lon, lat], ...], ...]` in WGS84 as the service returns it with 6 decimals,
+with `vertex_count` and bounding box (`xmin`, `ymin`, `xmax`, `ymax`). EPA's contact name,
+telephone and email columns are not loaded.
+
+**`wetland_area`**: one row per USFWS National Wetlands Inventory polygon (`us.fws.nwi`, the
+Wetlands MapServer layer). `wetland_uid` = the layer's GlobalID (upper case, no braces);
+`attribute` = the Cowardin classification code as published (e.g. `PFO1A`: system `P`
+palustrine, class `FO` forested, subclass `1`, water regime `A`; FWS's code table decodes it);
+`wetland_type` = FWS's grouping as published (`Freshwater Emergent Wetland`, `Freshwater
+Forested/Shrub Wetland`, `Freshwater Pond`, `Estuarine and Marine Wetland`, `Estuarine and
+Marine Deepwater`, `Lake`, `Riverine`, `Other`); `qaqc_code` and `acres` as published;
+`fetch_county_fips` = the county whose bounding box the polygon was fetched for (a polygon
+in several counties' boxes can be fetched for each; readers keep one row per `wetland_uid`). Geometry as in
+`env_site_boundary`. An NWI polygon is a mapped wetland or deepwater habitat from imagery;
+FWS states it is not a jurisdictional (regulatory) wetland determination.
+
+**`point_in_env_area`** (derived, rule `env.point_in_polygon` v1, `equity.env_points`): the
+`env_site_boundary` polygon (`layer` `npl_site_boundary`) and the `wetland_area` polygon
+(`layer` `nwi_wetland`) containing each parcel's `parcel_geometry` point, by the even-odd rule
+of `flood_zone_point` (holes subtract; half-open edges), coordinates compared as stored with
+no datum shift. One row per containing polygon (`feature_uid`, `feature_row_id`,
+`feature_source_id`; `site_uid` for NPL, `attribute` and `wetland_type` for NWI, copied from
+it); one row with `feature_uid` empty when the point lies inside the extent of the polygons
+read for the county (`features_loaded` of them) but in none; no row when it lies outside
+that extent (not checked). `point_method` is the parcel point's `location_method`. No
+distance, buffer or nearness is computed.
+
+### Oil and gas wells (`oil_gas_well`, `parcel_well_distance`; V0041)
+Wells as each state regulator (and the USGS orphaned well database) publishes them, one row per
+record of one layer; nothing is inferred about a well or a parcel. A well's type and status are
+the publisher's own words (they differ by state; `status_code` keeps the code beside the text).
+No near / far, risk or nuisance label is stored: a search chooses its own distance. Sources,
+coverage and what is not loaded: `docs/sources/wells-minerals.md`.
+
+| Column | Definition |
+|---|---|
+| `well_uid` | `publisher_layer` + `:` + the publisher's own key for the record (API number, permit number, KGS or USGS record id, per `config/wells/<source>.yaml` `uid`); a second record under one key in one fetch gets `#<object id>` |
+| `publisher_layer` | the config's name for the layer or list the row comes from (`conventional`, `unconventional`, `orphan_wells`, `dowdb_2026`, ...) |
+| `state`, `county_fips`, `county_name` | the well's state (postal code; for the USGS rows, the state the row names); the county's 5-digit FIPS code read from the published county name, a county code, or the API number's county digits (Texas, Montana: API county codes are FIPS county codes), empty when it cannot be read; `county_name` as published |
+| `api_raw`, `api10` | the identifier the publisher prints, and the 10-digit API well number in it (2-digit state code of API Bulletin D12A, 3-digit county, 5-digit sequence; directional and event suffixes dropped). Read as: the first 10 digits of a 10-14 digit number; an 8-digit county-and-sequence number prefixed with the state code where the config says the publisher drops it (PA, TX); an integer that lost its leading zero padded back to 14 digits (USGS). Empty when the result's state code is not the well's state's, or the USGS row's identifier is a state permit or reference number (`primary_identifier_type` other than `API`) |
+| `permit_number`, `well_name`, `well_number`, `lease_name`, `field_name` | as published; well and lease names are often a landowner's or lessor's name (pseudonymized in fixtures) |
+| `operator_name`, `operator_id` | the operator (or, where the publisher keeps only that, the original operator) and the publisher's operator number, as published |
+| `well_type`, `well_type_code` | the publisher's well type text and code (oil, gas, injection, dry hole, storage, ... in that state's words) |
+| `status`, `status_code`, `status_date` | the publisher's status text and code (active, plugged, inactive, permitted location, orphan, ... in that state's words) and the date the publisher gives for it (USGS: `StatusDate` in its notes, printed for few rows) |
+| `orphan_list` | `orphaned`: the publisher lists the well on its orphan list or as orphaned (a layer that is only orphan wells, or the exact status values in the config's `orphan_values`: PA `DEP Orphan List`, OH `Orphan Well - Ready` / `Orphan Well - Pending`, OK `OR`, every USGS row and every Texas RRC 'Orphan Wells' row). `abandoned`: the publisher's status says abandoned in the state's orphan sense (PA `DEP Abandoned List`, `Abandoned`: an unplugged well with no responsible operator found). Empty otherwise, including plugged-and-abandoned wells, whose status is kept in `status` |
+| `orphan_program_status` | Ohio's Orphan Well Program status for the well as ODNR publishes it (e.g. `Referred`), empty elsewhere |
+| `permit_date`, `spud_date`, `completion_date`, `plug_date` | dates as published (permit issued, drilling began, completed, plugged; Utah `plug_date` = DOGM's abandonment date); the placeholder dates a config names (`null_dates`, e.g. PA `1800-01-01`) are stored empty |
+| `last_production_date`, `last_production_year` | the last date or year the publisher reports production for the well (Ohio: `Last_Nonzero_Production_Year`, the last year with non-zero reported oil or gas) |
+| `cum_oil_bbl`, `cum_gas_mcf`, `cum_water_bbl` | cumulative production as the publisher totals it (barrels of oil, thousand cubic feet of gas, barrels of water; Utah) |
+| `total_depth_ft` | total (drilled) depth in feet as published |
+| `well_config`, `unconventional` | well configuration as published (vertical, horizontal, directional, or its code), and Pennsylvania's unconventional-well indicator (a well in a shale formation completed with hydraulic fracturing, 58 Pa.C.S. 3203) |
+| `mineral_lease_type` | the kind of mineral lease the publisher says the well is on, as published (Utah `LeaseType`: Federal, Indian, State, Fee) |
+| `mineral_owner_type`, `federal_mineral_rights`, `surface_owner_type` | ownership USGS attached to orphaned wells, as published: the kind of subsurface (mineral) owner (`federal`, `state`, `fee`, `private`; empty for most rows), the federal mineral rights held (`all`, `none`, ...), and the surface managing agency or `undetermined`; Utah `SurfaceOwner` (Federal, State, Fee, Indian) likewise. Kinds only: no owner is named |
+| `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
+| `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
+
+### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0050)
+Loan records as the FFIEC HMDA Data Browser publishes them (originated loans, loan-term columns
+only; `docs/sources/hmda.md` lists what is never loaded). The file names no borrower and no
+property. Codes are the publisher's, as published: the meanings below are the FFIEC's
+(https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields); 1111
+means the institution is exempt from reporting the field.
+
+| Column | Definition |
+|---|---|
+| `loan_uid` | `activity_year:county_fips:` + the first 16 hex characters of the SHA-256 of the row's loaded columns as published; `:2`, `:3`, ... added when identical rows repeat in one file |
+| `activity_year` | the year of the action taken (for an origination, the closing year) |
+| `lei`, `respondent_name` | the reporting institution's Legal Entity Identifier, and its name for that LEI and year from the Data Browser's filers list (empty when the list does not name the LEI) |
+| `state`, `county_fips`, `census_tract`, `tract_vintage` | the property's state, county and 11-digit census tract as published (tract empty when published NA); `tract_vintage` `2010` for activity years 2018-2021, `2020` from 2022, as the FFIEC geocodes them |
+| `action_taken` | 1 = loan originated (the only value loaded) |
+| `purchaser_type` | 0 not sold in the year, 1 Fannie Mae, 2 Ginnie Mae, 3 Freddie Mac, 4 Farmer Mac, 5 private securitizer, 6 commercial or savings bank, 71 credit union / mortgage company / finance company, 72 life insurance company, 8 affiliate, 9 other |
+| `loan_type` | 1 conventional, 2 FHA, 3 VA, 4 USDA RHS or FSA |
+| `loan_purpose` | 1 home purchase, 2 home improvement, 31 refinancing, 32 cash-out refinancing, 4 other, 5 not applicable |
+| `lien_status` | 1 first lien, 2 subordinate lien |
+| `reverse_mortgage`, `open_end_line_of_credit`, `business_or_commercial_purpose`, `negative_amortization`, `interest_only_payment`, `balloon_payment`, `other_nonamortizing_features` | 1 yes, 2 no (1111 exempt) |
+| `hoepa_status` | 1 high-cost mortgage, 2 not high-cost, 3 not applicable |
+| `construction_method`, `occupancy_type`, `total_units` | 1 site-built, 2 manufactured; 1 principal residence, 2 second residence, 3 investment property; units as published (`1`-`4`, `5-24`, ... `>149`) |
+| `manufactured_home_secured_property_type`, `manufactured_home_land_property_interest` | the FFIEC codes (1 home and land, 2 home only, 3 not applicable; 1 direct ownership, 2 indirect, 3 paid leasehold, 4 unpaid leasehold, 5 not applicable) |
+| `derived_loan_product_type`, `derived_dwelling_category` | the Data Browser's own labels from loan type and lien, and from construction and units (e.g. `Conventional:First Lien`, `Single Family (1-4 Units):Site-Built`) |
+| `loan_amount` | as published: the midpoint of the $10,000 interval holding the amount (a $487,500 loan is published 485000) |
+| `interest_rate`, `rate_spread`, `loan_to_value_ratio`, `loan_term`, `intro_rate_period`, `prepayment_penalty_term`, `property_value` | as published (percent; percentage points over the average prime offer rate; percent; months; months; months; dollars, the midpoint of its $10,000 interval); empty where the file says NA or Exempt |
+| `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
+| `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
+
+### Document types added in V0051
+
+What a recorded document is, as the recorder's index or the source names it. The type says
+nothing about whether the default is real, the sale went ahead or the easement burdens a given
+parcel. Each recorder code mapped to one of these is listed in its `config/recorders/` file;
+codes that only might be one (a release, amendment or correction of an easement, a bare `RE`)
+stay `OTHER`.
+
+| `doc_type` | Definition |
+|---|---|
+| `NOTICE_OF_DEFAULT` | a recorded notice that a deed of trust, mortgage or land contract is in default: a California or Nevada notice of default (breach and election to sell), a Utah notice of default, a Texas notice of default or of cancellation of a contract for deed |
+| `NOTICE_OF_SALE` | a recorded or posted notice of a trustee's or substitute trustee's sale under a power of sale (notice of trustee's sale, notice of foreclosure sale) |
+| `ASSIGNMENT_OF_RENTS` | an assignment of leases and/or rents given as security for a loan |
+| `EASEMENT` | a grant of an easement or right of way |
+
+These are not in `config/doc_types.yaml` `notice_doc_types`, so they are not encumbrances in
+the temporal views: a notice is rarely released of record and would read as open forever.
 
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
@@ -90,12 +355,13 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
 | `lien_age_days` | lien | number | as-of date minus the lien's recording (or entry) date |
+| `lis_pendens_age_days` | lis pendens | number | as-of date minus the lis pendens' recording date (released or not; case activity is not loaded) |
 | `days_past_maturity` | mortgage | number | as-of date minus the maturity date printed on the mortgage |
 | `lien_recorded_during_debtor_ownership` | lien × parcel | yes/no | the lien's recording date falls inside an ownership period of a debtor on the parcel (deed history) |
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |
 | `release_after_deed_out` | lien × parcel | yes/no | a release of the lien was recorded after that deed |
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
-| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, abstract, certificate or transcript recorded in the parcel's county |
+| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written for counties whose land-record filings the judgment's source loads; elsewhere yes only where a recorded judgment names the judgment's case by case number and the case has that one judgment (`instrument_case`), otherwise unknown, no row |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
 | `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
 | `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
@@ -108,15 +374,60 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
-| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded |
-| `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, with a satisfaction recorded |
+| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
+| `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, satisfied, released or vacated by the docket or a recorded document |
+| `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
+| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself), `debtor_address` (the lender's address of record is the debtor's, street and ZIP) or `debtor_company` (a company the debtor is linked to at confirmed level) |
+| `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
+| `mortgage_later_instrument` | instrument × instrument | text | the ref type of a document recorded against a mortgage that does not close it: `partial_release`, `assigns`, `modifies`, `extends`, `subordinates`, `corrects`, `re_records`, `substitutes_trustee` |
+| `same_lender_mortgage_days_from_release` | instrument × instrument | number | for a released mortgage: the later mortgage on one of its lots from a lender with the same name key, the one nearest the release; its recording date minus the release's (negative when recorded first) |
+| `company_formed_after_debt` | debt × business | number | days from a debt to the formation of a registry entity run (member, manager, officer, director) by the person debtor (auto rule) or by a person who runs the debtor's own company at the same address; rule suffix `debtor_officer` / `shared_officer` |
+| `debtor_address_at_company_parcel` | party × parcel | yes | the debtor's own address is the situs address of a parcel one of the debtor's companies (auto rule) owns |
+| `homestead_exemption_on_parcel` | parcel | yes/no | the latest assessment year with a homestead value says homestead, for a parcel linked to a person at confirmed level |
+| `owner_mailing_address_is_situs` | parcel | yes/no | a roll owner listed for the parcel has the parcel's own situs street line and ZIP as mailing address (no when none of its owners with a mailing address does), for a parcel linked to a person at confirmed level; it says where the tax bill goes, not who lives there |
+| `parcel_census_tract` | parcel | text | the 2020 census tract (11-digit GEOID) the U.S. Census Bureau geocoder places the parcel's situs address in (`equity.geocode`, vintage Current_Current), for a parcel linked to a person at confirmed level; only when the parcel has one situs address, the geocoder matched it, and the matched county is the parcel's own county; cites the parcel and the address |
+| `nearest_power_plant_km` | parcel → facility | number | great-circle kilometres (mean Earth radius 6371.0088 km) from that geocoded point to the nearest EIA-860 power plant (`facility`, `power_plant`) within 100 km, rounded to metres; no row when none is that close; ties go to the lower facility_uid |
+| `parcel_tract_in_qoz_2027` | parcel | yes/no | yes when the parcel's `parcel_census_tract` GEOID is on the U.S. Treasury list of Qualified Opportunity Zones designated for 2027 (`area_fact` `qoz_designated`, vintage `qoz_2027`; 2020 tracts, effective 2027-01-01 per Treasury); no when it is not; no rows at all when the lake holds no copy of the list. It says the tract is listed, not that any investment qualifies |
+| `grantee_resold_days_after` | instrument × instrument | number | for a deed a debtor granted: days to the first later deed of the same parcel in which one of its grantees is a grantor |
+| `company_control_people` | business | number | distinct people (name key of two or more words) a registry lists as member, manager, officer or director of a debtor's company (auto rule); 1 is a single-person company as far as the registry shows |
+| `obligor_class` | party | text | `public`, `religious` or `nonprofit`: the first class in `config/derived_facts.yaml` `obligor_class` whose pattern is in a non-person debtor's name |
+| `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
-| `holder_registry_status` | claim holder | text | the holder company's registry status (active, dissolved, revoked) on the as-of date |
+| `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
+| `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
+| `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
+| `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
+| `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
+| `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
+| `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
+| `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
+| `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
+| `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
+| `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
+| `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0052) |
+
+### Recorded judgment ↔ court case (`instrument_case`; V0042)
+
+| Column | Definition |
+|---|---|
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
+
+### Parcel facts (search index `parcel_facts`)
+Stored by `compact` for every parcel in the index (view `v_parcel_facts`), shown by `--parcel`
+as `parcel_facts`. Each is recomputed from the index's own rows; none is a label: "absentee
+owner" or "long tenure" are saved searches over them.
+| Fact | Value | Definition |
+|---|---|---|
+| `owner_mailing_is_situs` | yes/no | yes when an owner of record (any source) has an address with the same street key and ZIP as one of the parcel's situs addresses; no when owner addresses and a situs are known and none is the same; empty when either is missing |
+| `owner_mailing_in_state` | yes/no | yes when an owner's address is in the state of the parcel's source; no when owner addresses with a state are known and none is; empty otherwise |
+| `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
+| `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
@@ -137,23 +448,51 @@ each computation in full). Points the one-line definitions above leave open:
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
 - **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
-- **Not computed yet**, for want of data: `judgment_recorded_in_parcel_county`,
-  `parcel_acquired_days_after_judgment_recorded`, `counties_with_judgment_recorded`
-  (judgment filings by county are not loaded), the four sale and surplus facts (no forced
-  sales or surplus claims loaded), `holder_registry_status` (no claim holders loaded) and
-  `index_document_mismatch` (no document images).
+- `parcel_acquired_days_after_judgment_recorded` needs a deed source and a judgment recording
+  in the same county (judgment_lien_filing); the Florida indexes that record Citrus judgments
+  carry no parcel id, so those runs give no rows.
+- **Not computed yet**, for want of data: the four sale and surplus facts (no forced
+  sales or surplus claims loaded) and `index_document_mismatch` (no document images).
+- **Not defined yet:** per-parcel building facts (building count, total and largest footprint,
+  height). They need parcel polygons to join `building_footprint` centroids to, and no adapter
+  loads `parcel_geometry` (docs/sources/building-footprints.md).
 
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
 SELECT over a run's tables), run by `equity.rules.searches` into
-`data/derived/<run>/searches/<name>.parquet`. Examples of Trey's screens, written as searches:
+`data/derived/<run>/searches/<name>.parquet`. Examples of the buyer's screens, written as searches:
 | Screen | Search |
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |
 | Lien that may have survived a sale | `lien_recorded_during_debtor_ownership` and `deed_out_days_after_lien > 0` and not `release_after_deed_out` |
-| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel |
+| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | More than one home | `residential_parcels_owned > 1` |
+| Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
+| Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
+| Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
+| Unmatched releases | `release_matches_no_lien = true`, by what each cites (`unmatched_releases`) |
+| Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
+| Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
+| Debts owed to the debtor | `debtor_named_as_creditor` rows with the record's amount and release, and the debtor's own unpaid claims first (`debtor_holds_receivable`; `include_released`, `min_own_open_amount` settings). `--show` lists the same for any party as `held_as_creditor` (creditor, lender, assignee or plaintiff on a document or case under the same name key) |
+| Insider secured party | UCC financing statements whose secured party, compared as sorted name words, is a company the filing's debtor is linked to (`debtor_companies`, `decisions` a setting, auto) or a person in that company's registry roles (`ucc_secured_party_related`). A deed by a company after its registry dissolution date is not built: no registry source loads a status date |
+| Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
+| Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
+| Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |
+| Transferred, then sold on | `grantee_resold_days_after` on a deed to a tied grantee (`transfer_then_resale`) |
+| Claim-per-row lead list | unpaid claims in `claims.parquet` (`is_claim`, not `released`), largest balance then oldest (`open_claims`; `min_amount` a setting) |
+| One creditor's claims summed | unpaid claims grouped by the creditor of record's name as written (`claims_by_creditor`; `min_total` a setting) |
+| Paid one, still owes | a debtor with `min_paid` or more released or satisfied claims and `min_open` or more unpaid ones (`paid_once_still_owes`; thresholds settings, signals left out) |
+| Dismissed bankruptcy, open claims | unpaid claims of a debtor whose name matches a bankruptcy case in `statuses` (setting: `dismissed`), with the petition date and whether the claim predates it (`bankruptcy_dismissed_open_claims`; the match is name-only, every row a lead) |
+| Creditors per debtor | distinct creditors of record (names as written) on a debtor's unpaid claims, `min_creditors` or more (`creditors_per_debtor`) |
+| Unmatched, largest first | the unmatched list with amount and kind, largest first (`unmatched_by_amount`; `min_amount` a setting) |
+| Split or limited title | auto-matched debtor parcels whose `owner_tenancy` is in `tenancy_forms` (setting: life estate, tenancy in common) (`split_title_debtor_parcels`) |
+| Commercial judgment | unpaid court judgment of `min_amount` or more (setting, $30K) whose debtor is a business (`debtor_party_kinds` has `org`), or whose `case_type` / `nature_of_suit` as the court prints them match `commercial_text_regex` or `commercial_nos` (FJC contract codes 110-196) and not `consumer_text_regex`, outside `exclude_court_levels` (small claims, justice); optionally any judgment of `large_consumer_min` or more. Each test is its own column (`commercial_judgments`; every list and pattern a setting, no stored label) |
+| Default judgment on owned land | unpaid court judgment with `entry_method = default` (from `judgment_detail`) and an auto-matched parcel, largest first, with `defendant_represented` (`default_judgments_on_owned_land`; `min_amount` a setting) |
+| Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; a continuation the source does not load can have moved the date; `min_days_past_lapse` a setting) |
+| Review queue by value | review-only matches (`likely`), largest parcel value first, then lien amount (`review_by_value`; `min_value` a setting) |
+| One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
-| Lead minimum | claim amount ≥ $30,000 (a search setting, not stored) |
+| Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
+| Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

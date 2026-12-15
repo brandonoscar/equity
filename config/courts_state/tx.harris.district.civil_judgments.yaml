@@ -50,6 +50,18 @@ judgment_types:
   FINAL JUDGMENT SIGNED FOR PLAINTIFF (NON-JURY): money
   JUDGMENT SIGNED FOR PLAINTIFF ON JURY VERDICT: money
   JUDGMENT FOR PLAINTIFF BY DIRECTED VERDICT/N.O.V.: money
+# judgment text -> judgment_detail.entry_method (court level: district). A text not listed is
+# unknown.
+# TODO(Brandon): "FINAL JUDGMENT SIGNED FOR PLAINTIFF (NON-JURY)" is left unknown: non-jury
+# may mean a bench trial, but the text does not say a trial was held.
+entry_methods:
+  DEFAULT JUDGMENT SIGNED: default
+  EXPEDITED DEFAULT JDGMT SGND: default
+  Default Judgment: default
+  AGREED JUDGMENT, ORDER SIGNED: agreed
+  FINAL SUMMARY JUDGMENT SIGNED: summary
+  JUDGMENT SIGNED FOR PLAINTIFF ON JURY VERDICT: trial
+  JUDGMENT FOR PLAINTIFF BY DIRECTED VERDICT/N.O.V.: trial
 terms:
   url: https://www.hcdistrictclerk.com/Common/e-services/PublicDatasets.aspx
   summary: "Harris County District Clerk Public Datasets: tab-delimited extracts 'made available at no cost' (Civil OVERVIEW.pdf, 2014-03-26). Downloaded anonymously through the page's own Download button (an ASP.NET form post); no login, no account, no CAPTCHA, no fee. No terms of use are posted. robots.txt disallows only /edocs/public/ case search pages and *.axd, not the datasets page."

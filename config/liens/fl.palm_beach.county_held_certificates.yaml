@@ -1,0 +1,32 @@
+source_id: fl.palm_beach.county_held_certificates
+state: FL
+county_fips: "12099"   # Palm Beach County
+# Palm Beach County Tax Collector "Tax Certificates" page: the list of current county-held
+# certificates (struck to the county at the sale because no bidder took them, s. 197.432 F.S.)
+# as a spreadsheet replaced with each update (County_Certs_PBCTax-12.2.26.xlsx: 831
+# certificates). Each row: PIN, sale date and year, certificate number, tax year, bill number,
+# face amount, interest rate, total due and legal description. No owner is printed: the PIN
+# without its dashes is fl.statewide.parcels PARCEL_ID (CO_NO 60), so the owner is the parcel's
+# (parcel_on_lien). A tax certificate is a first lien on the parcel for the unpaid tax
+# (s. 197.102), so TAX_LIEN_STATE, dated January 1 of the tax year. Debt kind: tax_lien.
+api: xlsx
+url: https://www.pbctax.gov/services/property-tax/tax-certificates
+link_from:
+  page: https://www.pbctax.gov/services/property-tax/tax-certificates
+  pattern: 'County_Certs_PBCTax[^"/]*\.xlsx$'
+year_dates: [tax_year]
+date_field: tax_year
+uid: [sale_year, certificate_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Palm Beach County tax certificate held by the county (unsold at the tax certificate sale)
+amount: face_amount
+positive_amount: true
+parties:
+  - {role: creditor, const: Palm Beach County (county-held tax certificate), person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "12099", strip: "-"}   # = fl.statewide.parcels PARCEL_ID
+terms:
+  url: https://www.pbctax.gov/services/property-tax/tax-certificates
+  summary: "Palm Beach County Tax Collector Tax Certificates page, the county-held certificate list as a free spreadsheet, no login; no license or use restriction stated. pbctax.gov/robots.txt disallows only /wp-json/ and REST routes."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

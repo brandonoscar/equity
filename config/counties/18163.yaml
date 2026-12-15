@@ -5,6 +5,7 @@ state: IN
 # assessed values. The statewide IGIO layer (config/states/in.yaml) has no owner names.
 layer_url: https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 5000          # maxRecordCount 80000; robots.txt Crawl-delay 60 (honored by PoliteClient)
 min_interval_s: 1.0
 county: {constant: "163"}

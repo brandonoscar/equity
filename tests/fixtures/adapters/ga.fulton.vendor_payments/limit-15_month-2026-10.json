@@ -1,0 +1,176 @@
+{
+ "dataset": "mxhc-krcg",
+ "label": "2026-10",
+ "part": {
+  "month": "2026-10"
+ },
+ "portal": "https://data.fultoncountyga.gov",
+ "rows": [
+  {
+   "amount": "123.28",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "Commission District 4",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "2000",
+   "check_no": "202610290035408",
+   "check_status": "Disbursed",
+   "department_name": "Commission District 6",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PRC,106,10292600000000000238",
+   "payment_type": "Electronic",
+   "vendor_code": "TESTOWNER 483DBD",
+   "vendor_legal_name": "TESTOWNER 8DD194 LTD"
+  },
+  {
+   "amount": "76.5",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "Commission District 6",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "41.59",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "At Large",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "45",
+   "check_no": "591378",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PRM,110,MTCH1028260000009368",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER E0DA71",
+   "vendor_legal_name": "TESTOWNER 43A1B2"
+  },
+  {
+   "amount": "150",
+   "check_no": "591290",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,110,AMA0376",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER 3F3B9B",
+   "vendor_legal_name": "TESTOWNER CBB87F"
+  },
+  {
+   "amount": "150",
+   "check_no": "591344",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,110,AMA0377",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER C6BE0F",
+   "vendor_legal_name": "TESTOWNER EAB7CF"
+  },
+  {
+   "amount": "2000",
+   "check_no": "591301",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,110,AMA0374",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER ED0D1C",
+   "vendor_legal_name": "TESTOWNER 4DAD06"
+  },
+  {
+   "amount": "150",
+   "check_no": "591304",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,110,AMA0375",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER D97C9E",
+   "vendor_legal_name": "TESTOWNER 9B2B2C"
+  },
+  {
+   "amount": "49.04",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "County Comm Clerk",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "49.04",
+   "check_no": "591292",
+   "check_status": "Disbursed",
+   "department_name": "County Manager",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067485",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "582.53",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "County Manager",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "47.52",
+   "check_no": "591298",
+   "check_status": "Disbursed",
+   "department_name": "County Manager",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28277244",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "446.73",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "County Manager",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  },
+  {
+   "amount": "49.04",
+   "check_no": "591293",
+   "check_status": "Disbursed",
+   "department_name": "Office of the County Auditor",
+   "disb_date": "2026-10-30T00:00:00.000",
+   "payment_document": "PVX,220,28067538-01",
+   "payment_type": "Paper",
+   "vendor_code": "TESTOWNER AC6EF0",
+   "vendor_legal_name": "TESTOWNER 83A539"
+  }
+ ],
+ "where": "disb_date >= '2026-10-01T00:00:00' AND disb_date < '2026-11-01T00:00:00'"
+}

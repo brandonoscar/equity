@@ -1,0 +1,15 @@
+# The buyer's "property where the judgment isn't recorded" screen (docs/definitions.md
+# "Searches"): a court judgment matched (auto) to a debtor's parcel in a county where the
+# judgment's court source loads land-record filings and none records this judgment. Counties
+# whose filings are not loaded give no row (unknown, not "not recorded").
+name: judgment_not_recorded_where_owned
+description: Judgments not recorded in the county of a parcel the debtor owns
+requires: [derived_fact, claims]
+params: {}
+sql: |
+  SELECT f.subject_id AS judgment_uid, f.related_id AS parcel_uid,
+         left(f.related_id, 5) AS county_fips, CAST(c.amount AS DOUBLE) AS amount,
+         c.claim_on, c.released, c.creditor_names, c.person_ids
+  FROM derived_fact f JOIN claims c ON c.claim_uid = f.subject_id
+  WHERE f.fact = 'judgment_recorded_in_parcel_county' AND NOT f.value_bool
+  ORDER BY c.released, c.amount DESC NULLS LAST, f.subject_id, f.related_id

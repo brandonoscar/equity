@@ -19,6 +19,11 @@ judgment_codes:
   DFJ: default
   CFJ: consent
   FJD: deficiency
+# judgment_detail for each judgment: the court level the case number's court code names
+# ('25-CA-012120': CA circuit civil, CC county civil, SC small claims; a code not listed gives
+# no row) and the entry method its judgment_type states (a type not listed is unknown).
+court_levels: {CA: circuit, CC: county, SC: small_claims}
+entry_methods: {default: default, consent: consent}
 garnishment_events:
   Date_Writ_of_Garnishment_filed: WRIT OF GARNISHMENT FILED
   Date_Writ_of_Garnishment_Issued: WRIT OF GARNISHMENT ISSUED

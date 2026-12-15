@@ -8,6 +8,7 @@ import io
 import json
 import re
 import zipfile
+from collections import Counter
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -23,7 +24,10 @@ from equity.adapters.fl.citrus_civil import (
     ExportClient,
     case_uid,
     default_client,
+    event_rules,
     iso_date,
+    judgment_amount,
+    judgment_event_of,
     judgment_type,
     load_config,
     months,
@@ -146,6 +150,128 @@ def test_normalize_case_parties_judgments() -> None:
     assert j["entered_on"] == date(2026, 10, 14) and j["judgment_type"] == "default"
     assert j["principal"] is None and j["judgment_uid"].startswith(uid + ":2026-10-14:default:")
     assert len(_of(out, "docket_entry")) == 2
+    # The judgment entry prints its Official Records reference: a recorded filing in the
+    # county's land records (the kind is a config setting).
+    (f,) = _of(out, "judgment_lien_filing")
+    assert (f["judgment_uid"], f["county_fips"], f["venue"], f["filing_kind"], f["filed_on"],
+            f["index_reference"]) == (j["judgment_uid"], "12017", "land_records",
+                                      "certified_copy", date(2026, 10, 14),
+                                      "OR 3725/1856 instrument 2026069564")  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("text", "event", "clock"),
+    [
+        ("SATISFACTION OF JUDGMENT", "satisfied", None),
+        ("SATISFACTION OF DEFAULT FINAL JUDGMENT", "satisfied", None),
+        ("COPY OF RECORDED SATISFACTION OF FINAL JUDGMENT", "satisfied", None),
+        ("SATISFACTION OF JUDGMENT E - RECORDED (OR.3725.1856. / 2026069564)", "satisfied", None),
+        ("NOTICE OF FILING SATISFACTION OF JUDGMENT", "satisfied", None),
+        ("SATISFACTION OF JUDGMENT AS TO TESTOWNER TESTOWNER ONLY", "partial_satisfaction", None),
+        ("PARTIAL SATISFACTION OF FINAL SUMMARY JUDGMENT", "partial_satisfaction", None),
+        ("ASSIGNMENT OF JUDGMENT", "assigned", None),
+        ("ASSIGNMENT OF JUDGMENT AND BID", "assigned", None),
+        ("AFFIDAVIT AND ASSIGNMENT OF JUDGMENT", "assigned", None),
+        ("NOTICE OF ASSIGNMENT JUDGMENT AND CREDIT BID", "assigned", None),
+        ("ORDER VACATING DEFAULT FINAL JUDGMENT E - RECORDED (OR.1.2. / 3)", "vacated", None),
+        ("ORDER TO VACATE AND SET ASIDE DEFAULT FINAL JUDGMENT", "vacated", None),
+        ("ORDER GRANTING PLAINTIFFS MOTION TO VACATE FINAL JUDGMENT", "vacated", None),
+        ("ORDER GRANTING MOTION TO RENEW FINAL JUDGMENT", "renewed", "renewal_granted"),
+        ("RENEWAL JUDGMENT", "renewed", "renewal_granted"),
+        ("ORDER OF REVIVAL OF JUDGMENT", "revived", "revived"),
+        ("COMPLAINT TO RENEW FINAL JUDGMENT", None, "renewal_motion_filed"),
+        ("MOTION TO REVIVE JUDGMENT", None, "revival_motion_filed"),
+        # Left unmapped: the garnishee's judgment, motions, orders that do not grant, bids.
+        ("SATISFACTION OF FINAL JUDGMENT OF GARNISHMENT", None, None),
+        ("SATISFACTION OF WRIT OF EXECUTION", None, None),
+        ("ORDER VACATING FINAL JUDGMENT OF GARNISHMENT", None, None),
+        ("MOTION TO VACATE FINAL JUDGMENT", None, None),
+        ("ORDER DENYING MOTION TO VACATE FINAL JUDGMENT", None, None),
+        ("ORDER ON PLAINTIFFS MOTION TO VACATE DISMISSAL", None, None),
+        ("ORDER VACATING AND SETTING ASIDE ORDER OF DISMISSAL", None, None),
+        ("ASSIGNMENT OF BID", None, None),
+        ("PLAINTIFFS MOTION TO COMPEL SATISFACTION OF JUDGMENT", None, None),
+        ("PLAINTIFF'S ATTORNEY: DOE, ANN ESQ ASSIGNED", None, None),
+        ("RENEWED MOTION FOR SUMMARY FINAL JUDGMENT OF FORECLOSURE", None, None),
+        ("ORDER GRANTING RENEWED MOTION FOR SUMMARY JUDGMENT", None, None),
+        ("FINAL JUDGMENT E - RECORDED", None, None),
+    ],
+)
+def test_judgment_event_rules(text: str, event: str | None, clock: str | None) -> None:
+    rule = judgment_event_of(load_config(), text)
+    got = (None, None) if rule is None else (rule.event, rule.clock)
+    assert got == (event, clock)
+    # An event entry is never read as a new judgment.
+    if rule is not None:
+        assert judgment_type(load_config(), text + " E - RECORDED") is None
+
+
+def test_event_rules_reject_unknown_vocabulary() -> None:
+    with pytest.raises(ValueError, match="bad judgment_events rule"):
+        event_rules([{"pattern": "X", "event": "paid"}])
+    with pytest.raises(ValueError, match="bad judgment_events rule"):
+        event_rules([{"pattern": "X", "clock": "renewed"}])
+    with pytest.raises(ValueError, match="bad judgment_events rule"):
+        event_rules([{"pattern": "X"}])
+
+
+def _docket(day: str, text: str, ucn: str = UCN) -> dict[str, str]:
+    return {"UniformCaseNumber": ucn, "DocketDate": f" {day} 00:00:00", "dockettext": text}
+
+
+def test_events_attach_to_the_cases_only_judgment() -> None:
+    dockets = [
+        _docket("2016-06-02", "DEFAULT FINAL JUDGMENT E - RECORDED (OR.2762.1064. / 2016025858)"),
+        _docket("2018-01-11", "ASSIGNMENT OF JUDGMENT"),
+        _docket("2019-03-04", "ORDER GRANTING MOTION TO RENEW FINAL JUDGMENT"),
+        _docket("2021-02-02", "SATISFACTION OF JUDGMENT"),
+        _docket("2021-02-02", "SATISFACTION OF JUDGMENT"),  # repeated line: one event
+        _docket("2021-03-01", "SATISFACTION OF FINAL JUDGMENT OF GARNISHMENT"),
+    ]
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    (j,) = _of(out, "judgment")
+    events = sorted((e["event"], e["event_date"], e["judgment_uid"])
+                    for e in _of(out, "judgment_event"))  # fmt: skip
+    assert events == [("assigned", date(2018, 1, 11), j["judgment_uid"]),
+                      ("renewed", date(2019, 3, 4), j["judgment_uid"]),
+                      ("satisfied", date(2021, 2, 2), j["judgment_uid"])]  # fmt: skip
+    (clock,) = _of(out, "clock_event")
+    assert (clock["event"], clock["event_date"]) == ("renewal_granted", date(2019, 3, 4))
+    assert clock["judgment_uid"] == j["judgment_uid"] and not _of(out, "data_issue")
+
+
+def test_events_with_no_single_judgment_are_not_guessed() -> None:
+    # Two judgments before the satisfaction: which one it satisfies is not stated. A vacatur
+    # in a case with no judgment has nothing to attach to. Each case lists its entries in one
+    # data_issue.
+    dockets = [
+        _docket("2016-06-02", "DEFAULT FINAL JUDGMENT E - RECORDED (OR.1.2. / 3)"),
+        _docket("2016-07-02", "FINAL DEFICIENCY JUDGMENT E - RECORDED (OR.1.3. / 4)"),
+        _docket("2017-01-05", "SATISFACTION OF JUDGMENT"),
+        _docket("2016-01-05", "ORDER VACATING DEFAULT FINAL JUDGMENT", "X9"),
+    ]
+    other = {**CASE, "UniformCaseNumber": "X9", "Disposition": "DISPOSED BY JUDGE"}
+    out = _norm(_fetched([CASE, other], [], dockets))
+    assert len(_of(out, "judgment")) == 2 and not _of(out, "judgment_event")
+    issues = {i["detail"]["case_uid"]: i for i in _of(out, "data_issue")}
+    assert set(issues) == {"fl.citrus:" + UCN, "fl.citrus:X9"}
+    (entry,) = issues["fl.citrus:" + UCN]["detail"]["entries"]
+    assert entry == {"date": "2017-01-05", "text": "SATISFACTION OF JUDGMENT",
+                     "judgments_before": "2"}  # fmt: skip
+    assert issues["fl.citrus:X9"]["issue_code"] == "judgment_event_unattached"
+
+
+def test_events_fixture_counts() -> None:
+    """The recorded sample of real dockets (2012, 2018 and 2024 dispositions, scrubbed)."""
+    path = FIX / "from-2012-01-01_picked-judgment-events_to-2024-12-31.json"
+    f = Fetched(CitrusCivil.source_id, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC), 200,
+                path.read_bytes(), "application/json")  # fmt: skip
+    out = _norm(f)
+    assert Counter(e["event"] for e in _of(out, "judgment_event")) == {
+        "satisfied": 5, "assigned": 3, "vacated": 2, "partial_satisfaction": 1}  # fmt: skip
+    assert len(_of(out, "judgment")) == 10 and not _of(out, "clock_event")
+    (issue,) = _of(out, "data_issue")
+    assert issue["detail"]["entries"][0]["judgments_before"] == "0"
 
 
 def test_disposition_fallback_and_open_cases() -> None:
@@ -182,8 +308,9 @@ def _zip(dob: bool = True) -> bytes:
         party_rows.append({"UniformCaseNumber": UCN, "Description": "Attorney",
                            "LastName": "LAWYER", "BarNumber": "1"})  # fmt: skip
         z.writestr("export_Party.csv", _csv(party_rows))
-        z.writestr("export_Docket.csv", _csv([*DOCKETS, {"UniformCaseNumber": UCN,
-                   "DocketDate": " 2026-01-01 00:00:00", "dockettext": "ANSWER"}]))  # fmt: skip
+        z.writestr("export_Docket.csv", _csv([*DOCKETS, *({"UniformCaseNumber": UCN,
+                   "DocketDate": " 2026-01-01 00:00:00", "dockettext": x}
+                   for x in ("NOTICE OF HEARING", "ANSWER"))]))  # fmt: skip
     return buf.getvalue()
 
 
@@ -193,7 +320,9 @@ def test_unpack_drops_sensitive_columns_attorneys_and_other_docket_rows() -> Non
     assert all(not {"DOB", "Race", "DLNo", "BarNumber"} & set(p) for p in data["parties"])
     assert all(p["Description"] != "Attorney" for p in data["parties"])
     assert len(data["parties"]) == len(PARTIES)
-    assert [d["dockettext"] for d in data["dockets"]].count("ANSWER") == 0
+    texts = [d["dockettext"] for d in data["dockets"]]
+    assert "NOTICE OF HEARING" not in texts  # nothing about a judgment or its service
+    assert texts.count("ANSWER") == 1  # kept: the service rules read it
     empty = io.BytesIO()
     zipfile.ZipFile(empty, "w").close()
     assert unpack_export(empty.getvalue(), load_config().docket_keep) == {
@@ -343,3 +472,124 @@ def test_scrub_fixture() -> None:
     assert data["dockets"][0]["dockettext"] == (
         "FINAL JUDGMENT AGAINST TESTOWNER TESTOWNER E - RECORDED (OR.1.2. / 3)"
     )
+
+
+def test_judgment_amount_comes_only_from_a_stated_judgment_amount() -> None:
+    receipt = ("DEPOSIT IN MORTGAGE FORECLOSURE ACCOUNT PROPERTY REDEEMED JUDGMENT AMOUNT "
+               "$147,385.87 INTEREST $2180.05 REGISTRY FEES $2,250.99 PAID")  # fmt: skip
+    assert str(judgment_amount([receipt])) == "147385.87"
+    assert str(judgment_amount(["JUDGMENT AMOUNT $217,708 INTEREST $5,669.91"])) == "217708"
+    assert judgment_amount(["FINAL JUDGMENT E - RECORDED (OR.3174.1264. / 2021040165)"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $1.00", "JUDGMENT AMOUNT $2.00"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $74.098.03"]) is None  # misprinted: not read
+    assert judgment_amount(["PAID $7,797.18", "AFFIDAVIT OF AMOUNTS DUE AND OWING"]) is None
+    dockets = [*DOCKETS, {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-20 00:00:00",
+                          "dockettext": receipt}]  # fmt: skip
+    (j,) = _of(_norm(_fetched([CASE], PARTIES, dockets)), "judgment")
+    assert str(j["principal"]) == "147385.87"
+    two = [
+        *dockets,
+        {
+            "UniformCaseNumber": UCN,
+            "DocketDate": " 2026-10-21 00:00:00",
+            "dockettext": "FINAL JUDGMENT OF FORECLOSURE E - RECORDED (OR.1.2. / 3)",
+        },
+    ]
+    js = _of(_norm(_fetched([CASE], PARTIES, two)), "judgment")
+    assert len(js) == 2 and all(j["principal"] is None for j in js)  # which one: unknown
+
+
+def test_docket_entries_after_a_judgment_are_its_clock_events() -> None:
+    from equity.adapters.fl.citrus_civil import clock_event
+
+    cfg = load_config()
+    assert clock_event(cfg, "SUGGESTION OF BANKRUPTCY") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "Notice of Filing Bankruptcy") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "ORDER GRANTING RELIEF FROM AUTOMATIC STAY") == "stay_lifted"
+    assert clock_event(cfg, "NOTICE OF APPEAL") == "appeal_filed"
+    assert clock_event(cfg, "ORDER STAYING EXECUTION") == "enforcement_stayed"
+    # A request is not an event, nor is an order that refuses one.
+    assert clock_event(cfg, "MOTION FOR STAY OF EXECUTION") is None
+    assert clock_event(cfg, "ORDER DENYING RELIEF FROM STAY") is None
+    assert clock_event(cfg, "DEFAULT FINAL JUDGMENT E - RECORDED") is None
+    dockets = [*DOCKETS,
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-09-15 00:00:00",
+                "dockettext": "SUGGESTION OF BANKRUPTCY"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-30 00:00:00",
+                "dockettext": "NOTICE OF APPEAL"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-11-02 00:00:00",
+                "dockettext": "MOTION FOR STAY OF EXECUTION"}]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    (j,) = _of(out, "judgment")
+    events = [(e["judgment_uid"], e["event"], e["event_date"], e["note"])
+              for e in _of(out, "clock_event")]  # fmt: skip
+    # The bankruptcy notice came before the judgment (a stay of the suit, not of the
+    # judgment): only the appeal notice is the judgment's clock event.
+    assert events == [(j["judgment_uid"], "appeal_filed", date(2026, 10, 30), "NOTICE OF APPEAL")]
+
+
+def test_a_judgment_has_its_court_level_and_entry_method() -> None:
+    circuit = {**CASE, "UniformCaseNumber": "X4", "CourtType": "CA"}
+    other = {**CASE, "UniformCaseNumber": "X5", "CourtType": "PR"}
+    out = _norm(_fetched([CASE, circuit, other], [], []))
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {judgments[d["judgment_uid"]]: d for d in _of(out, "judgment_detail")}
+    # the default disposition reads as a default; a court type not listed gives no row
+    assert {k: (d["court_level"], d["entry_method"]) for k, d in detail.items()} == {
+        "fl.citrus:" + UCN: ("county", "default"),
+        "fl.citrus:X4": ("circuit", "default"),
+    }
+    assert len(judgments) == 3
+
+
+def test_service_and_appearance_from_the_docket() -> None:
+    """A one-defendant case: served on the first RETURN OF SERVICE-SERVED (posted), answered
+    before the judgment; entries after the judgment do not count."""
+    dockets = [_docket(" 2026-03-20 00:00:00", "RETURN OF SERVICE-UNSERVED"),
+               _docket(" 2026-04-02 00:00:00", "RETURN OF SERVICE-SERVED - POSTED"),
+               _docket(" 2026-05-01 00:00:00", "RETURN OF SERVICE-SERVED"),
+               _docket(" 2026-05-10 00:00:00", "DEFENDANT'S ANSWER AND AFFIRMATIVE DEFENSES"),
+               *DOCKETS[:2]]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    [d] = _of(out, "judgment_detail")
+    assert (d["service_method"], d["served_on"], d["defendant_appeared"]) == (
+        "posting",
+        date(2026, 4, 2),
+        True,
+    )
+    # the same docket with two defendants: the docket does not say which one
+    two = [
+        *PARTIES,
+        {
+            "UniformCaseNumber": UCN,
+            "Description": "Defendant",
+            "PartyType": "PRIMARY",
+            "LastName": "ROE",
+            "FirstName": "TESTOWNER",
+        },
+    ]
+    [d2] = _of(_norm(_fetched([CASE], two, dockets)), "judgment_detail")
+    assert (d2["service_method"], d2["served_on"], d2["defendant_appeared"]) == (None,) * 3
+
+
+@pytest.mark.parametrize(("texts", "want"), [
+    ([], (None, None, None)),
+    (["RETURN OF SERVICE-SERVED", "RETURN OF SERVICE-SERVED (POSTED)"], ("unknown", 1, None)),
+    (["RETURN OF SERVICE-SERVED (POSTED)"], ("posting", 1, None)),
+    (["PROOF OF PUBLICATION", "MOTION FOR DEFAULT/DEFAULT - ENTERED"],
+     ("publication", None, False)),
+    (["MOTION FOR DEFAULT/DEFAULT NOT ENTERED"], (None, None, None)),
+    (["MOTION FOR DEFAULT/DEFAULT - ENTERED", "ANSWER"], (None, None, True)),
+    (["PLAINTIFFS ANSWER TO COUNTERCLAIM", "ANSWER TO COUNTERCLAIM"], (None, None, None)),
+    (["CERTIFICATE OF SALE/PROOF OF PUBLICATION"], (None, None, None)),
+])  # fmt: skip
+def test_service_rules(texts: list[str], want: tuple[Any, ...]) -> None:
+    from equity.adapters.fl.citrus_civil import service_facts
+
+    day = date(2026, 1, 1)
+    rules = load_config().service
+    method, served, appeared = service_facts(rules, [(day, t) for t in texts], day)
+    assert (method, 1 if served == day else served, appeared) == want
+    # entries dated after the judgment are not read; no rules, nothing read
+    assert service_facts(rules, [(day, t) for t in texts], date(2025, 12, 31)) == (None,) * 3
+    assert service_facts(None, [(day, t) for t in texts], day) == (None,) * 3

@@ -1,0 +1,29 @@
+# Montgomery County (MD), "County Spending" (data.montgomerycountymd.gov vpf9-6irq, ~3.36M
+# rows, 2013-04 to date; updated monthly). One row per invoice line paid: vendor name, id and
+# ZIP, payment date, amount, department, contract and PO numbers. Placeholders skipped:
+# P-CARD PURCHASES (JP MORGAN CHASE) and the 'MCG <dept> - MISC REFUNDS' one-time payees.
+# Names individuals as payees: likely (no payee-type column; most sampled distinct vendor
+# names are not classified as organizations, 2026-12-09).
+source_id: md.montgomery.county_spending
+state: MD
+jurisdiction: "24031"
+portal: https://data.montgomerycountymd.gov
+dataset: vpf9-6irq
+id_prefix: "MONT-PAY:"
+payee:
+  name: vendor
+  id: vendor_id
+  address: {zip: vendor_zip}
+amount: amount
+date: payment_date
+partition: {by: month, field: payment_date}
+keep: [department, contract_num, po_num, payment_id, payment_status]
+skip_pattern: "^P-CARD PURCHASES|- MISC REFUNDS$"
+pii_fields: [vendor]
+terms:
+  url: https://data.montgomerycountymd.gov/d/vpf9-6irq
+  summary: >-
+    Montgomery County open data portal (Socrata); public, free, no login; no license on the
+    dataset (read 2026-12-09). robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

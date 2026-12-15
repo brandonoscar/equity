@@ -1,0 +1,161 @@
+{
+ "dataset": "8c6z-qnmj",
+ "label": "2026-10",
+ "part": {
+  "month": "2026-10"
+ },
+ "portal": "https://datahub.austintexas.gov",
+ "rows": [
+  {
+   "amount": "150",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Communications & Technology Management",
+   "lgl_nm": "TESTOWNER 21DA41 CO",
+   "obj_nm": "Services-IT Installations",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949801",
+   "vend_cust_cd": "V00000984539"
+  },
+  {
+   "amount": "4264.74",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Austin Energy",
+   "lgl_nm": "TESTOWNER DA3BED LLC",
+   "obj_nm": "Computer Hardware",
+   "rfed_doc_cd": "PRC",
+   "rfed_doc_id": "MAX159928",
+   "vend_cust_cd": "CDW7127170"
+  },
+  {
+   "amount": "2875",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Fleet Services",
+   "lgl_nm": "TESTOWNER F86AD7 LLC",
+   "obj_nm": "Maintenance-vehicles",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949874",
+   "vend_cust_cd": "VS0000015678"
+  },
+  {
+   "amount": "14280",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Communications & Technology Management",
+   "lgl_nm": "TESTOWNER 03643E INC",
+   "obj_nm": "Services-IT staffing",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949805",
+   "vend_cust_cd": "TEX8311381"
+  },
+  {
+   "amount": "1708",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Fleet Services",
+   "lgl_nm": "TESTOWNER F86AD7 LLC",
+   "obj_nm": "Maintenance-vehicles",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949874",
+   "vend_cust_cd": "VS0000015678"
+  },
+  {
+   "amount": "19.86",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Communications & Technology Management",
+   "lgl_nm": "TESTOWNER 21DA41 CO",
+   "obj_nm": "Services-IT Installations",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949801",
+   "vend_cust_cd": "V00000984539"
+  },
+  {
+   "amount": "5612.68",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Public Works",
+   "lgl_nm": "TESTOWNER 407374 INC",
+   "obj_nm": "Asphalt",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949827",
+   "vend_cust_cd": "ERG8309949"
+  },
+  {
+   "amount": "321.88",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Communications & Technology Management",
+   "lgl_nm": "TESTOWNER 21DA41 CO",
+   "obj_nm": "Services-IT Installations",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949801",
+   "vend_cust_cd": "V00000984539"
+  },
+  {
+   "amount": "10080",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Public Works",
+   "lgl_nm": "TESTOWNER A727A3 LLC",
+   "obj_nm": "Asphalt",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949830",
+   "vend_cust_cd": "V00000929983"
+  },
+  {
+   "amount": "830.8",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Fleet Services",
+   "lgl_nm": "TESTOWNER A843D0 LTD",
+   "obj_nm": "Inventory purchases",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949875",
+   "vend_cust_cd": "VS0000034096"
+  },
+  {
+   "amount": "6761.08",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Austin Water",
+   "lgl_nm": "TESTOWNER F07954",
+   "obj_nm": "Services - Contracutal HVAC",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949928",
+   "vend_cust_cd": "V00001006075"
+  },
+  {
+   "amount": "1660",
+   "chk_eft_iss_dt": "2026-10-02T00:00:00.000Z",
+   "dept_nm": "Austin Public Library",
+   "lgl_nm": "TESTOWNER C96ABB INC",
+   "obj_nm": "Services-Prepared Food and Catering",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26100100128",
+   "vend_cust_cd": "V00000967632"
+  },
+  {
+   "amount": "2543.76",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Public Works",
+   "lgl_nm": "TESTOWNER 407374 INC",
+   "obj_nm": "Asphalt",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949827",
+   "vend_cust_cd": "ERG8309949"
+  },
+  {
+   "amount": "2059.3",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Fleet Services",
+   "lgl_nm": "TESTOWNER C93305 LTD",
+   "obj_nm": "Maintenance-vehicles",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949957",
+   "vend_cust_cd": "LEI8303618"
+  },
+  {
+   "amount": "17545.57",
+   "chk_eft_iss_dt": "2026-10-01T00:00:00.000Z",
+   "dept_nm": "Fleet Services",
+   "lgl_nm": "TESTOWNER 558171 LLC",
+   "obj_nm": "Maintenance-other equipment",
+   "rfed_doc_cd": "PRM",
+   "rfed_doc_id": "26092949869",
+   "vend_cust_cd": "V00001005527"
+  }
+ ],
+ "where": "chk_eft_iss_dt >= '2026-10-01T00:00:00' AND chk_eft_iss_dt < '2026-11-01T00:00:00'"
+}

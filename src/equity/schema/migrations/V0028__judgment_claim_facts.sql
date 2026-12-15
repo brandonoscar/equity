@@ -1,0 +1,28 @@
+-- Two per-person derived facts: judgments_assigned and judgments_renewed (equity.matching.
+-- derived_facts, from equity.matching.claim_events): of the court judgments naming the person,
+-- how many a record says were assigned to a new holder, or renewed or revived.
+
+-- DuckDB cannot alter a CHECK constraint: rebuild derived_fact with the wider fact list.
+CREATE TABLE derived_fact_v28 (
+    row_id       VARCHAR PRIMARY KEY,
+    run_id       VARCHAR NOT NULL CHECK (run_id <> ''),
+    rule_id      VARCHAR NOT NULL CHECK (rule_id <> ''),
+    rule_version VARCHAR NOT NULL CHECK (rule_version <> ''),
+    subject_kind VARCHAR NOT NULL CHECK (subject_kind IN ('party', 'entity', 'parcel', 'instrument', 'judgment', 'case', 'sale', 'business', 'claim_holder')),
+    subject_id   VARCHAR NOT NULL CHECK (subject_id <> ''),
+    related_kind VARCHAR CHECK (related_kind IS NULL OR related_kind IN ('party', 'entity', 'parcel', 'instrument', 'judgment', 'case', 'sale', 'business')),
+    related_id   VARCHAR,
+    fact         VARCHAR NOT NULL CHECK (fact IN ('deed_days_after_suit_filed', 'deed_days_after_judgment', 'deed_consideration', 'grantee_shares_mailing_address', 'grantee_shares_surname', 'grantor_holds_grantee_registry_role', 'grantee_company_age_days', 'grantor_still_mailing_address', 'lien_age_days', 'days_past_maturity', 'lien_recorded_during_debtor_ownership', 'deed_out_days_after_lien', 'release_after_deed_out', 'new_mortgage_after_deed_out', 'judgment_recorded_in_parcel_county', 'parcel_acquired_days_after_judgment_recorded', 'surplus_minus_junior_liens', 'junior_liens_without_surplus_claim', 'days_to_surplus_deadline', 'winning_bid_minus_debt', 'residential_parcels_owned', 'homestead_exemption_parcels', 'counties_with_parcels', 'counties_with_judgment_recorded', 'judgments_against', 'judgments_satisfied', 'judgments_assigned', 'judgments_renewed', 'days_since_last_satisfaction', 'co_owner_on_same_judgment', 'owner_sources_disagree', 'name_frequency_in_state', 'holder_registry_status', 'index_document_mismatch', 'instrument_unmatched')),
+    value_num    DOUBLE,
+    value_bool   BOOLEAN,
+    value_date   DATE,
+    value_text   VARCHAR,
+    as_of        DATE NOT NULL,
+    citations    JSON NOT NULL CHECK (json_array_length(citations) >= 1),
+    CHECK ((related_kind IS NULL) = (related_id IS NULL)),
+    CHECK ((value_num IS NOT NULL)::INT + (value_bool IS NOT NULL)::INT
+           + (value_date IS NOT NULL)::INT + (value_text IS NOT NULL)::INT = 1)
+);
+INSERT INTO derived_fact_v28 SELECT * FROM derived_fact;
+DROP TABLE derived_fact;
+ALTER TABLE derived_fact_v28 RENAME TO derived_fact;

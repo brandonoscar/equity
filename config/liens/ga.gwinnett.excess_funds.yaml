@@ -44,6 +44,8 @@ uid: [parcel_number, sale_month]
 doc_type: OTHER
 doc_type_raw: Gwinnett County tax sale excess funds
 amount: excess_funds
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
 parties:
   - role: other
     name: owner

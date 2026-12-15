@@ -1,0 +1,32 @@
+source_id: nd.dmr.wells
+state: ND
+title: All_Wells map service (NDIC Department of Mineral Resources), layer 0
+publisher: North Dakota Industrial Commission, Department of Mineral Resources, Oil and Gas Division
+# 44,152 wells on 2026-12-11, keyed by NDIC file number. Production by well is a paid NDIC
+# subscription and is not read.
+layers:
+  - {key: wells, url: "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/All_Wells/MapServer/0"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: fileno
+fields:
+  api: api_no
+  permit_number: fileno
+  well_name: well_name
+  operator_name: operator
+  well_type: well_type
+  status: status
+  spud_date: spud_date
+  field_name: field_name
+  total_depth_ft: td
+county: {name: County}
+pii: [well_name]
+operator_fields: [operator]
+terms:
+  url: https://gis.dmr.nd.gov/dmrpublicservices/rest/services
+  summary: "NDIC Department of Mineral Resources public map services (dmrpublicservices), no login, free; the service states no licence or use restriction. gis.dmr.nd.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

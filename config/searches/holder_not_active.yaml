@@ -1,0 +1,17 @@
+# Unpaid claims whose creditor of record is no longer active in its registry (docs/definitions.md
+# "Searches"): fact holder_registry_status other than active (inactive, dissolved, revoked, a
+# failed bank). Who holds the claim now is a question for the record: an assignment may not
+# be loaded.
+name: holder_not_active
+description: Unpaid claims whose creditor of record is not active in its registry
+requires: [derived_fact, claims]
+params:
+  min_amount: 0
+sql: |
+  SELECT c.claim_uid, c.claim_kind, c.source_id, CAST(c.amount AS DOUBLE) AS amount, c.claim_on,
+         f.related_id AS registry_id, f.value_text AS registry_status, c.creditor_names,
+         c.person_ids
+  FROM derived_fact f JOIN claims c ON c.claim_uid = f.subject_id
+  WHERE f.fact = 'holder_registry_status' AND f.value_text <> 'active'
+    AND c.is_claim AND NOT c.released AND coalesce(c.amount, 0) >= $min_amount
+  ORDER BY c.amount DESC NULLS LAST, c.claim_on, c.claim_uid, f.related_id

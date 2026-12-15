@@ -1,0 +1,231 @@
+{
+ "layer": "https://services6.arcgis.com/JuJ3otBHQoYlrmJI/arcgis/rest/services/parcels_cama/FeatureServer/0",
+ "rows": [
+  {
+   "Conveyance_Number": "399",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 17,
+   "Parcel_Number": "01-00019-000",
+   "Sales_Amount": 525000,
+   "Sales_Count": 2,
+   "Sales_Date": 1753228800000
+  },
+  {
+   "Conveyance_Number": "177",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 24,
+   "Parcel_Number": "01-00029-006",
+   "Sales_Amount": 200000,
+   "Sales_Count": 4,
+   "Sales_Date": 1744761600000
+  },
+  {
+   "Conveyance_Number": "177",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 26,
+   "Parcel_Number": "01-00029-004",
+   "Sales_Amount": 200000,
+   "Sales_Count": 4,
+   "Sales_Date": 1744761600000
+  },
+  {
+   "Conveyance_Number": "177",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 33,
+   "Parcel_Number": "01-00029-001",
+   "Sales_Amount": 200000,
+   "Sales_Count": 4,
+   "Sales_Date": 1744761600000
+  },
+  {
+   "Conveyance_Number": "566",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 49,
+   "Parcel_Number": "01-00035-008",
+   "Sales_Amount": 1250000,
+   "Sales_Count": 2,
+   "Sales_Date": 1759190400000
+  },
+  {
+   "Conveyance_Number": "177",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 56,
+   "Parcel_Number": "01-00029-003",
+   "Sales_Amount": 200000,
+   "Sales_Count": 4,
+   "Sales_Date": 1744761600000
+  },
+  {
+   "Conveyance_Number": "370",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 113,
+   "Parcel_Number": "01-00082-000",
+   "Sales_Amount": 440000,
+   "Sales_Count": 2,
+   "Sales_Date": 1752537600000
+  },
+  {
+   "Conveyance_Number": "92",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 136,
+   "Parcel_Number": "01-00093-000",
+   "Sales_Amount": 411013,
+   "Sales_Count": 1,
+   "Sales_Date": 1740096000000
+  },
+  {
+   "Conveyance_Number": "399",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 155,
+   "Parcel_Number": "01-00018-000",
+   "Sales_Amount": 525000,
+   "Sales_Count": 2,
+   "Sales_Date": 1753228800000
+  },
+  {
+   "Conveyance_Number": "622E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 182,
+   "Parcel_Number": "01-00138-004",
+   "Sales_Amount": 0,
+   "Sales_Count": 2,
+   "Sales_Date": 1763510400000
+  },
+  {
+   "Conveyance_Number": "99",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 191,
+   "Parcel_Number": "01-00097-000",
+   "Sales_Amount": 450000,
+   "Sales_Count": 2,
+   "Sales_Date": 1740441600000
+  },
+  {
+   "Conveyance_Number": "622E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 227,
+   "Parcel_Number": "01-00138-005",
+   "Sales_Amount": 0,
+   "Sales_Count": 2,
+   "Sales_Date": 1763510400000
+  },
+  {
+   "Conveyance_Number": "505",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 275,
+   "Parcel_Number": "01-00145-008",
+   "Sales_Amount": 900000,
+   "Sales_Count": 3,
+   "Sales_Date": 1757289600000
+  },
+  {
+   "Conveyance_Number": "571E",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 281,
+   "Parcel_Number": "01-00253-003",
+   "Sales_Amount": 0,
+   "Sales_Count": 4,
+   "Sales_Date": 1761177600000
+  },
+  {
+   "Conveyance_Number": "571E",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 282,
+   "Parcel_Number": "01-00253-004",
+   "Sales_Amount": 0,
+   "Sales_Count": 4,
+   "Sales_Date": 1761177600000
+  },
+  {
+   "Conveyance_Number": "620",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 319,
+   "Parcel_Number": "01-00256-000",
+   "Sales_Amount": 230000,
+   "Sales_Count": 4,
+   "Sales_Date": 1760918400000
+  },
+  {
+   "Conveyance_Number": "489E",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 377,
+   "Parcel_Number": "01-00121-000",
+   "Sales_Amount": 0,
+   "Sales_Count": 2,
+   "Sales_Date": 1757462400000
+  },
+  {
+   "Conveyance_Number": "332",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 389,
+   "Parcel_Number": "01-00113-000",
+   "Sales_Amount": 420000,
+   "Sales_Count": 4,
+   "Sales_Date": 1750982400000
+  },
+  {
+   "Conveyance_Number": "623",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 396,
+   "Parcel_Number": "01-00301-001",
+   "Sales_Amount": 350000,
+   "Sales_Count": 3,
+   "Sales_Date": 1761004800000
+  },
+  {
+   "Conveyance_Number": "587E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 481,
+   "Parcel_Number": "01-00330-004",
+   "Sales_Amount": 0,
+   "Sales_Count": 6,
+   "Sales_Date": 1762128000000
+  },
+  {
+   "Conveyance_Number": "521E",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 490,
+   "Parcel_Number": "01-00345-001",
+   "Sales_Amount": 0,
+   "Sales_Count": 3,
+   "Sales_Date": 1759190400000
+  },
+  {
+   "Conveyance_Number": "16E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 509,
+   "Parcel_Number": "01-00379-005",
+   "Sales_Amount": 0,
+   "Sales_Count": 5,
+   "Sales_Date": 1736467200000
+  },
+  {
+   "Conveyance_Number": "16E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 510,
+   "Parcel_Number": "01-00379-008",
+   "Sales_Amount": 0,
+   "Sales_Count": 5,
+   "Sales_Date": 1736467200000
+  },
+  {
+   "Conveyance_Number": "708",
+   "Is_Valid_Sale": "Y",
+   "OBJECTID": 551,
+   "Parcel_Number": "01-00414-001",
+   "Sales_Amount": 380000,
+   "Sales_Count": 2,
+   "Sales_Date": 1763942400000
+  },
+  {
+   "Conveyance_Number": "268E",
+   "Is_Valid_Sale": "N",
+   "OBJECTID": 558,
+   "Parcel_Number": "01-00276-003",
+   "Sales_Amount": 0,
+   "Sales_Count": 2,
+   "Sales_Date": 1747267200000
+  }
+ ],
+ "where": "Sales_Date >= DATE '2025-01-01' AND Sales_Date < DATE '2026-01-01'"
+}

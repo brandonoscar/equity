@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.gtcountymi.gov/arcgis/rest/services/Public_Services/Tax_Parcel_Public/MapServer/0",
+ "rows": [
+  {
+   "Last_Sale_Date": 1761868800000,
+   "Last_Sale_Liber_page": "2025R-14293",
+   "Last_Sale_Price": 290000.0,
+   "OBJECTID": 601689,
+   "PARCELID": "41-070-064-00"
+  },
+  {
+   "Last_Sale_Date": 1759449600000,
+   "Last_Sale_Liber_page": "2025R-12878",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601718,
+   "PARCELID": "09-014-016-04"
+  },
+  {
+   "Last_Sale_Date": 1757894400000,
+   "Last_Sale_Liber_page": "0",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601751,
+   "PARCELID": "01-685-005-00"
+  },
+  {
+   "Last_Sale_Date": 1758499200000,
+   "Last_Sale_Liber_page": "2025R-13450",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601772,
+   "PARCELID": "05-413-031-00"
+  },
+  {
+   "Last_Sale_Date": 1754611200000,
+   "Last_Sale_Liber_page": "2025R-10072",
+   "Last_Sale_Price": 339000.0,
+   "OBJECTID": 601825,
+   "PARCELID": "03-519-007-00"
+  },
+  {
+   "Last_Sale_Date": 1757548800000,
+   "Last_Sale_Liber_page": "0",
+   "Last_Sale_Price": 675000.0,
+   "OBJECTID": 601829,
+   "PARCELID": "41-080-021-00"
+  },
+  {
+   "Last_Sale_Date": 1754870400000,
+   "Last_Sale_Liber_page": "2025R-10968",
+   "Last_Sale_Price": 695000.0,
+   "OBJECTID": 601862,
+   "PARCELID": "03-780-125-00"
+  },
+  {
+   "Last_Sale_Date": 1746662400000,
+   "Last_Sale_Liber_page": "2025R-06118",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601878,
+   "PARCELID": "03-496-022-00"
+  },
+  {
+   "Last_Sale_Date": 1766707200000,
+   "Last_Sale_Liber_page": "2026R-04305",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601881,
+   "PARCELID": "03-112-066-00"
+  },
+  {
+   "Last_Sale_Date": 1758153600000,
+   "Last_Sale_Liber_page": "2025R-13293",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601886,
+   "PARCELID": "02-009-031-26"
+  },
+  {
+   "Last_Sale_Date": 1745280000000,
+   "Last_Sale_Liber_page": "2025R-06627",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601902,
+   "PARCELID": "03-207-042-00"
+  },
+  {
+   "Last_Sale_Date": 1738108800000,
+   "Last_Sale_Liber_page": "2025R-01149",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601907,
+   "PARCELID": "03-227-028-21"
+  },
+  {
+   "Last_Sale_Date": 1744761600000,
+   "Last_Sale_Liber_page": "2025R-04643",
+   "Last_Sale_Price": 360000.0,
+   "OBJECTID": 601910,
+   "PARCELID": "02-020-014-45"
+  },
+  {
+   "Last_Sale_Date": 1752624000000,
+   "Last_Sale_Liber_page": "2025R-09060",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601916,
+   "PARCELID": "03-660-033-00"
+  },
+  {
+   "Last_Sale_Date": 1763424000000,
+   "Last_Sale_Liber_page": "2025R-15267",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 601928,
+   "PARCELID": "08-343-025-00"
+  },
+  {
+   "Last_Sale_Date": 1745193600000,
+   "Last_Sale_Liber_page": "2025R-05738",
+   "Last_Sale_Price": 760000.0,
+   "OBJECTID": 602061,
+   "PARCELID": "03-630-254-00"
+  },
+  {
+   "Last_Sale_Date": 1755561600000,
+   "Last_Sale_Liber_page": "0",
+   "Last_Sale_Price": 350000.0,
+   "OBJECTID": 602065,
+   "PARCELID": "04-060-105-01"
+  },
+  {
+   "Last_Sale_Date": 1759190400000,
+   "Last_Sale_Liber_page": "2025R-12672",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 602068,
+   "PARCELID": "09-005-013-03"
+  },
+  {
+   "Last_Sale_Date": 1763510400000,
+   "Last_Sale_Liber_page": "2025R-15605",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 602094,
+   "PARCELID": "03-104-004-00"
+  },
+  {
+   "Last_Sale_Date": 1738886400000,
+   "Last_Sale_Liber_page": "2025R-01741",
+   "Last_Sale_Price": 43000.0,
+   "OBJECTID": 602180,
+   "PARCELID": "08-343-019-00"
+  },
+  {
+   "Last_Sale_Date": 1751673600000,
+   "Last_Sale_Liber_page": "2025R-08521",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 602204,
+   "PARCELID": "08-195-038-00"
+  },
+  {
+   "Last_Sale_Date": 1748563200000,
+   "Last_Sale_Liber_page": "2025R-07013",
+   "Last_Sale_Price": 590000.0,
+   "OBJECTID": 602224,
+   "PARCELID": "51-866-017-00"
+  },
+  {
+   "Last_Sale_Date": 1755561600000,
+   "Last_Sale_Liber_page": "2025R-10936",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 602265,
+   "PARCELID": "05-215-022-00"
+  },
+  {
+   "Last_Sale_Date": 1735776000000,
+   "Last_Sale_Liber_page": "2025R-00406",
+   "Last_Sale_Price": 899000.0,
+   "OBJECTID": 602267,
+   "PARCELID": "08-180-005-00"
+  },
+  {
+   "Last_Sale_Date": 1749254400000,
+   "Last_Sale_Liber_page": "2025R-08084",
+   "Last_Sale_Price": 0.0,
+   "OBJECTID": 602303,
+   "PARCELID": "05-153-106-00"
+  }
+ ],
+ "where": "Last_Sale_Date >= DATE '2025-01-01' AND Last_Sale_Date < DATE '2026-01-01'"
+}

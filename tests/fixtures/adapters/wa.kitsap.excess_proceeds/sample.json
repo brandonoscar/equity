@@ -1,0 +1,214 @@
+{
+ "rows": [
+  {
+   "assessed_value": "$64,530.00",
+   "excess_proceeds": "$200.00",
+   "parcel_number": "022302-1-061-2009",
+   "sale_date": "2026-01-27",
+   "sales_price": "5452.81",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$200.00",
+   "surplus_paid": "",
+   "taxes": "5252.81"
+  },
+  {
+   "assessed_value": "$35,330.00",
+   "excess_proceeds": "$1,000.00",
+   "parcel_number": "022302-1-062-2008",
+   "sale_date": "2026-01-27",
+   "sales_price": "4797.55",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$1,000.00",
+   "surplus_paid": "",
+   "taxes": "3797.55"
+  },
+  {
+   "assessed_value": "$19,660.00",
+   "excess_proceeds": "$7,100.00",
+   "parcel_number": "122401-1-108-2002",
+   "sale_date": "2026-01-27",
+   "sales_price": "10122.47",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$7,100.00",
+   "surplus_paid": "",
+   "taxes": "3022.47"
+  },
+  {
+   "assessed_value": "$15,040.00",
+   "excess_proceeds": "$15,100.00",
+   "parcel_number": "222401-2-100-2006",
+   "sale_date": "2026-01-27",
+   "sales_price": "17846.2",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$15,100.00",
+   "surplus_paid": "",
+   "taxes": "2746.2"
+  },
+  {
+   "assessed_value": "$168,230.00",
+   "excess_proceeds": "$30,100.00",
+   "parcel_number": "072401-4-032-2004",
+   "sale_date": "2026-01-13",
+   "sales_price": "40702.56",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$30,100.00",
+   "surplus_paid": "",
+   "taxes": "10602.56"
+  },
+  {
+   "assessed_value": "$184,140.00",
+   "excess_proceeds": "$95,100.00",
+   "parcel_number": "142401-2-148-2000",
+   "sale_date": "2026-01-13",
+   "sales_price": "104879.08",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$95,100.00",
+   "surplus_paid": "",
+   "taxes": "9779.08"
+  },
+  {
+   "assessed_value": "$83,280.00",
+   "excess_proceeds": "$8,500.00",
+   "parcel_number": "3783-007-039-0007",
+   "sale_date": "2026-01-13",
+   "sales_price": "14847.71",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$8,500.00",
+   "surplus_paid": "",
+   "taxes": "6347.71"
+  },
+  {
+   "assessed_value": "$186,900.00",
+   "excess_proceeds": "$20,100.00",
+   "parcel_number": "4386-023-004-0301",
+   "sale_date": "2026-01-13",
+   "sales_price": "29837.3",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$20,100.00",
+   "surplus_paid": "",
+   "taxes": "9737.3"
+  },
+  {
+   "assessed_value": "$130,460.00",
+   "excess_proceeds": "$18,100.00",
+   "parcel_number": "4649-005-002-0105",
+   "sale_date": "2026-01-13",
+   "sales_price": "25867.25",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$18,100.00",
+   "surplus_paid": "",
+   "taxes": "7767.25"
+  },
+  {
+   "assessed_value": "$4,140.00",
+   "excess_proceeds": "$2,100.00",
+   "parcel_number": "4650-018-005-0002",
+   "sale_date": "2026-01-13",
+   "sales_price": "4481.8",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$2,100.00",
+   "surplus_paid": "",
+   "taxes": "2381.8"
+  },
+  {
+   "assessed_value": "$89,070.00",
+   "excess_proceeds": "$39,665.40",
+   "parcel_number": "222302-3-005-2000",
+   "sale_date": "2025-01-28",
+   "sales_price": "$46,103.00",
+   "status": "",
+   "surplus_balance": "$39,665.40",
+   "surplus_paid": "",
+   "taxes": "$6,437.60"
+  },
+  {
+   "assessed_value": "$98,000.00",
+   "excess_proceeds": "$67,748.28",
+   "parcel_number": "282401-4-019-2006",
+   "sale_date": "2025-01-28",
+   "sales_price": "$73,577.00",
+   "status": "",
+   "surplus_balance": "$67,748.28",
+   "surplus_paid": "",
+   "taxes": "$5,828.72"
+  },
+  {
+   "assessed_value": "$35,270.00",
+   "excess_proceeds": "$17,763.74",
+   "parcel_number": "292602-1-054-2004",
+   "sale_date": "2025-01-28",
+   "sales_price": "$21,666.00",
+   "status": "",
+   "surplus_balance": "$17,763.74",
+   "surplus_paid": "",
+   "taxes": "$3,902.26"
+  },
+  {
+   "assessed_value": "$75,710.00",
+   "excess_proceeds": "$67,431.41",
+   "parcel_number": "3784-001-005-0009",
+   "sale_date": "2025-01-28",
+   "sales_price": "$73,100.00",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$67,431.41",
+   "surplus_paid": "",
+   "taxes": "$5,668.59"
+  },
+  {
+   "assessed_value": "$8,540.00",
+   "excess_proceeds": "$23,135.83",
+   "parcel_number": "342601-1-015-2006",
+   "sale_date": "2024-02-13",
+   "sales_price": "$25,100.00",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$23,135.83",
+   "surplus_paid": "",
+   "taxes": "$1,964.17"
+  },
+  {
+   "assessed_value": "$23,080.00",
+   "excess_proceeds": "$16,085.47",
+   "parcel_number": "4062-004-006-0003",
+   "sale_date": "2024-01-30",
+   "sales_price": "$18,702.00",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$16,085.47",
+   "surplus_paid": "",
+   "taxes": "$2,616.53"
+  },
+  {
+   "assessed_value": "$50,020.00",
+   "excess_proceeds": "$16,003.67",
+   "parcel_number": "4436-000-075-0006",
+   "sale_date": "2024-01-30",
+   "sales_price": "$70,200.00",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$16,003.67",
+   "surplus_paid": "",
+   "taxes": "$54,196.33"
+  },
+  {
+   "assessed_value": "$65,170.00",
+   "excess_proceeds": "$19,838.37",
+   "parcel_number": "4581-009-001-0009",
+   "sale_date": "2024-01-30",
+   "sales_price": "$24,100.00",
+   "status": "",
+   "surplus_balance": "$19,838.37",
+   "surplus_paid": "",
+   "taxes": "$4,261.63"
+  },
+  {
+   "assessed_value": "$4,760.00",
+   "excess_proceeds": "$5,159.87",
+   "parcel_number": "4581-037-005-0006",
+   "sale_date": "2024-01-30",
+   "sales_price": "$7,000.00",
+   "status": "APPLICATION SENT",
+   "surplus_balance": "$5,159.87",
+   "surplus_paid": "",
+   "taxes": "$1,840.13"
+  }
+ ],
+ "url": "https://www.kitsap.gov/treasurer/Documents/Surplus_List.pdf"
+}

@@ -2,6 +2,7 @@ source_id: sc.greenville.parcels
 state: SC
 layer_url: https://www.gcgis.org/arcgis3/rest/services/GreenvilleNJ/Tax_Parcel_Search_and_Select/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "045"}

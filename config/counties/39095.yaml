@@ -6,6 +6,7 @@ state: OH
 # Ohio's statewide layer (config/states/oh.yaml) is not installed and has no owner names.
 layer_url: https://services3.arcgis.com/T8dczfwPixv79EgZ/arcgis/rest/services/Parcels_General_Land_Use_Classification_view/FeatureServer/0
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "095"}

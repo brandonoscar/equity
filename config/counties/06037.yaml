@@ -18,6 +18,8 @@ fields:
   situs_city: SitusCity
   situs_zip: SitusZIP5
   parcel_id: AIN           # 10-digit Assessor Identification Number
+  lat: CENTER_LAT  # decimal degrees: the parcel point the source publishes
+  lon: CENTER_LON
   land_value: Roll_LandValue
   bldg_value: Roll_ImpValue
   total_value: Roll_totLandImp

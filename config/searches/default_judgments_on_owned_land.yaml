@@ -1,0 +1,25 @@
+# Unpaid default judgments against a debtor an auto match links to a parcel: a judgment
+# entered by default is the one most often moved to be vacated, so these are worth checking
+# first (service, appearance). Only courts whose source loads how a judgment was entered give
+# rows (judgment_detail; today the two FJC federal civil sources, Citrus
+# and Hillsborough civil, Harris JP and district). defendant_represented false
+# means a defendant filed pro se, true that the record names the debtor's attorney (Harris
+# JP); unknown is neither.
+name: default_judgments_on_owned_land
+description: Unpaid default judgments against debtors matched to a parcel
+requires: [claims, matches]
+params:
+  min_amount: 0
+sql: |
+  WITH lots AS (
+      SELECT instrument_uid AS claim_uid, count(DISTINCT parcel_uid) AS parcels_matched
+      FROM matches WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+      GROUP BY instrument_uid
+  )
+  SELECT c.claim_uid AS judgment_uid, c.source_id, CAST(c.amount AS DOUBLE) AS amount,
+         c.claim_on, l.parcels_matched, c.defendant_represented, c.creditor_names,
+         c.person_ids
+  FROM claims c JOIN lots l USING (claim_uid)
+  WHERE c.claim_kind = 'judgment' AND c.entry_method = 'default' AND NOT c.released
+    AND coalesce(c.amount, 0) >= $min_amount
+  ORDER BY c.amount DESC NULLS LAST, c.claim_on NULLS LAST, c.claim_uid

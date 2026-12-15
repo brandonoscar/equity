@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from equity.adapters.acclaim import all_acclaim_adapters
+from equity.adapters.ak.courts_civil_filed import AlaskaGeneralCivilFiled
 from equity.adapters.al_dor_transcripts import AlabamaStateHeldTaxLand
 from equity.adapters.ar.cosl_unsold import ArkansasUnsoldTaxParcels
 from equity.adapters.assessment_ratios import (
@@ -25,6 +27,7 @@ from equity.adapters.death_records import (
     CookUnclaimedPersons,
 )
 from equity.adapters.deeds import all_deed_adapters
+from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
@@ -34,21 +37,35 @@ from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
 from equity.adapters.federal.epa_echo import EPAJudicialCases
+from equity.adapters.federal.epa_sites import (
+    EchoFacilities,
+    EpaCimcBrownfields,
+    EpaNplBoundaries,
+    EpaNplSites,
+)
 from equity.adapters.federal.fcc_uls import FCC_ULS_ADAPTERS
 from equity.adapters.federal.fda import FDADrugEstablishments
 from equity.adapters.federal.fdic import FDICInstitutions, FDICLocations
 from equity.adapters.federal.federal_register import FederalRegisterLoanSales, FederalRegisterRealty
+from equity.adapters.federal.fema_nfhl import FemaNfhl
 from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
+from equity.adapters.federal.fws_nwi import FwsNwi
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
+from equity.adapters.federal.hmda_lar import HmdaLar
+from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
 from equity.adapters.federal.irs_eo import IRSExemptOrgs
+from equity.adapters.federal.lsc_evictions import LscEvictions
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
+from equity.adapters.federal.overture_buildings import OvertureBuildings
+from equity.adapters.federal.qoz_2018 import Qoz2018
+from equity.adapters.federal.qoz_2027 import Qoz2027
 from equity.adapters.federal.sba_chargeoffs import SBAChargeOffs
 from equity.adapters.federal.sba_loans import SBA7a504Loans, SBAPPPLoans
 from equity.adapters.federal.sba_ppp import SBAPPPChargeOffs
@@ -56,6 +73,8 @@ from equity.adapters.federal.sec_edgar import SECFormD, SECInsiders
 from equity.adapters.federal.sec_iapd import SECInvestmentAdvisers
 from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
+from equity.adapters.federal.tiger_tracts import TigerTracts, TigerTracts2010
+from equity.adapters.federal.tract_rel import TractRelationship2020
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
 from equity.adapters.fl.dor_rolls import FL_DOR_ROLLS
@@ -76,19 +95,28 @@ from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
+from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.ky.fayette_index import FayetteRecorderIndex
+from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
+from equity.adapters.landmarkweb import landmarkweb_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
+from equity.adapters.newvision_browserview import browserview_adapters
+from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
+from equity.adapters.nj_sr1a import NewJerseySR1A
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
+from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
@@ -112,6 +140,7 @@ from equity.adapters.tx.denton_taxroll import (
     DentonTaxRollDelinquent,
 )
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
+from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
@@ -124,8 +153,13 @@ from equity.adapters.tx.tarrant_taxroll import (
 )
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
+from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
+from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
@@ -144,6 +178,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_csv_parcel_adapters(),
     *all_zoning_adapters(),
     *all_lien_adapters(),
+    *all_well_adapters(),
     *all_deed_adapters(),
     LocalZoningAdapter,
     NJMunicipalCodeLinks,
@@ -164,6 +199,7 @@ _ALL: tuple[type[Adapter], ...] = (
     AcrisPersonalProperty,
     PhiladelphiaRTT,
     IndianaSalesDisclosures,
+    NewJerseySR1A,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,
@@ -199,7 +235,19 @@ _ALL: tuple[type[Adapter], ...] = (
     CitrusCivil,
     HernandoOfficialRecords,
     HernandoCivilFilings,
+    AlaskaGeneralCivilFiled,
     PutnamOfficialRecords,
+    UtahRecorderIndex,
+    FayetteDailyNotebook,
+    FayetteRecorderIndex,
+    UnionRecorderIndex,
+    *all_tyler_selfservice_adapters(),  # Texas county clerk indexes on Tyler Self-Service
+    *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
+    # Vendor-platform recorder indexes: one config per county in config/recorders/
+    *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
+    *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
+    # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
+    *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
@@ -211,6 +259,23 @@ _ALL: tuple[type[Adapter], ...] = (
     FederalRegisterLoanSales,
     FhfaHpiZip5,
     FhfaHpiTract,
+    OvertureBuildings,
+    FemaNfhl,
+    CensusAcs5,
+    HudFmr,
+    HudSafmr,
+    LscEvictions,
+    HmdaLar,
+    TigerTracts,
+    TigerTracts2010,
+    TractRelationship2020,
+    Qoz2018,
+    Qoz2027,
+    EpaNplSites,
+    EpaNplBoundaries,
+    EpaCimcBrownfields,
+    EchoFacilities,
+    FwsNwi,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
@@ -219,7 +284,7 @@ _ALL: tuple[type[Adapter], ...] = (
     IRSExemptOrgs,
     IRS990Officers,
     SECFormD,
-    SECInsiders,  # USPTO trademark/patent adapters join once hand-saved fixtures exist
+    SECInsiders,  # USPTO adapters (federal/uspto.py) join once a recorded fixture exists
     SECInvestmentAdvisers,
     CMSNPPES,
     CMSOpenPayments,
@@ -245,16 +310,21 @@ _ALL: tuple[type[Adapter], ...] = (
     PrinceGeorgesProperty,
     NYNameHistory,
     HarrisJPCivilJudgments,
+    HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
+    HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,
     TarrantConstable3Writs,
     FortBendConstableSales,
     PolkSheriffWrits,
+    # Court calendars: Vermont probate estate hearings (a rolling window, snapshotted daily)
+    VermontProbateCalendars,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),
+    *all_vendor_payment_adapters(),
     # NDWV keeps its original source ids; config/courts.yaml adds every other court.
     *[c for c in court_adapters() if c.court_id not in ("wvnd", "wvnb")],
 )

@@ -29,23 +29,38 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
                           state and federal tax liens, but the debt kinds do not yet say
                           which tax lien a list holds, so they stay here)
   debt_date_unknown       a limit exists but the debt has no entry or recording date
-  expired                 entry or recording date + the limit is before as_of (renewals are
-                          not tracked, so a renewed judgment also shows here)
-  released                a terminator was seen: a docket satisfaction (judgment_event
-                          'satisfied') or a recorded release (an instrument citing it with
-                          ref 'releases', or a doc type marked satisfied); release_basis
-                          records which
+  expired                 entry or recording date + the limit is before as_of, and no renewal
+                          or revival was seen; or one was seen and its date + the state's
+                          confirmed renewal_years (config/sol.yaml, renewable: true) is also
+                          before as_of
+  renewal_seen            the limit has passed but a renewal or revival was seen, and the
+                          state has no confirmed renewal length, or the renewal has no date:
+                          whether it is still alive cannot be told (no length is assumed)
+  released                a terminator was seen: the docket says satisfied or vacated
+                          (judgment_event, a court judgment_lien_filing) or a recorded release
+                          (an instrument_ref 'releases', a recorded document whose index cites
+                          it, config/claim_citations.yaml, a land-records judgment_lien_filing,
+                          or a doc type marked satisfied); release_basis records which
+                          (equity.matching.claim_events reads them all)
   release_unknown         no terminator seen, and the source is not known to publish them,
                           so "not released" cannot be told from "release not loaded".
                           Covered: lists of current amounts owed (CURRENT_KINDS: a paid
                           delinquency drops off the list) and TERMINATOR_SOURCES (recorder
                           indexes that carry every satisfaction)
+  assigned                the claim was assigned to a new holder (judgment_event 'assigned',
+                          an assignment judgment_lien_filing, an instrument_ref 'assigns' or a
+                          recorded assignment citing it): it was already sold, and whoever
+                          holds it now is not the creditor of record; assigned_basis records
+                          docket or recorded
   equity_unknown          the debtor's equity was not estimated (mortgages not checked)
   homestead_unknown       the parcel's roll carries no homestead flag
-  homestead_blocks_lien   the state's confirmed rule: a judgment lien does not attach to a
-                          homestead, or the homestead exemption has no dollar cap
-  exemption_unconfirmed   a homestead parcel in a state whose exemption is not confirmed
-  no_equity               equity after the confirmed homestead exemption is zero or less
+  homestead_on_parcel     the parcel's roll carries a homestead exemption. What it protects
+                          is the buyer's call (answers Q17, Q29): no protected amount is
+                          computed and nothing is subtracted from equity
+  homestead_blocks_lien   in its place, when the state's confirmed rule (config/sol.yaml)
+                          says a judgment lien does not attach to a homestead
+  no_equity               the equity estimate (value minus open recorded mortgages, before
+                          any homestead exemption) is zero or less
   death_not_checked       no death list covers the run (equity.matching.deaths.COVERAGE)
   deceased_flag           the debtor's name is on a death list (death_flags.parquet)
   suppression_not_checked no protected-person list was applied
@@ -58,10 +73,10 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   licensing_unknown       config licensing for the state is null (an owner decision)
   licensing_required      licensing says a licence is required and not held
 
-Inputs are fixed files: config/action_gate.yaml (owner decisions, null until filled),
-config/sol.yaml (judgment limits and homestead_blocks_lien, confirmed values only) and
-config/exemptions_proposed.yaml (only states marked verified: true). The proposal files'
-unverified values are never used.
+Inputs are fixed files: config/action_gate.yaml (owner decisions, null until filled) and
+config/sol.yaml (judgment limits and homestead_blocks_lien, confirmed values only). Exemption
+amounts (config/exemptions_proposed.yaml) are never read: the gate flags a homestead, it never
+nets one out. The proposal files' unverified values are never used.
 
     uv run python -m equity.matching.gate --state NY [--as-of 2026-12-01]
 
@@ -137,9 +152,9 @@ TERMINATOR_SOURCES = frozenset({"ny.nyc.acris.real", "ny.nyc.acris.personal"})
 BLOCKS = (
     "not_auto", "one_identifier", "never_verified", "freshness_rule_missing", "stale",
     "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged", "bankruptcy_closed",
-    "expiry_rule_missing", "debt_date_unknown", "expired", "released", "release_unknown",
-    "equity_unknown",
-    "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
+    "expiry_rule_missing", "debt_date_unknown", "expired", "renewal_seen", "released",
+    "release_unknown", "assigned", "equity_unknown",
+    "homestead_unknown", "homestead_on_parcel", "homestead_blocks_lien", "no_equity",
     "death_not_checked", "deceased_flag", "suppression_not_checked", "protected_person",
     "use_restricted", "licensing_unknown", "licensing_required",
 )  # fmt: skip
@@ -154,9 +169,8 @@ class Rules:
     licensing: str | None
     judgment_years: int | None
     homestead_blocks_lien: bool | None
-    exemption_kind: str | None  # capped / unlimited / none, from a verified entry only
-    exemption_cap_usd: float | None
     freshness_check: bool = True  # action_gate.yaml freshness.check
+    renewal_years: int | None = None  # sol.yaml, confirmed and renewable: true only
 
 
 @dataclass(frozen=True)
@@ -181,6 +195,9 @@ class Candidate:
     tags: tuple[str, ...] = ()  # use tags of the sources behind the row
     release_basis: str | None = None  # 'docket' or 'recorded': the terminator seen
     terminators_covered: bool = False  # the source publishes releases / drops paid debts
+    renewed: bool = False  # a renewal or revival was seen (dated or not)
+    renewed_on: dt.date | None = None  # the latest dated renewal or revival
+    assigned_basis: str | None = None  # 'docket' or 'recorded': an assignment seen
     extra_identifiers: tuple[str, ...] = field(default=())
 
 
@@ -234,27 +251,25 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
     elif c.debt_date is None:
         out.append("debt_date_unknown")
     elif _add_years(c.debt_date, years) < as_of:
-        out.append("expired")
+        if not c.renewed and c.renewed_on is None:
+            out.append("expired")
+        elif r.renewal_years is None or c.renewed_on is None:
+            out.append("renewal_seen")
+        elif _add_years(c.renewed_on, r.renewal_years) < as_of:
+            out.append("expired")
     if c.release_basis is not None:
         out.append("released")
     elif not c.terminators_covered and c.debt_kind not in CURRENT_KINDS:
         out.append("release_unknown")
-    net: float | None = c.equity_est
+    if c.assigned_basis is not None:
+        out.append("assigned")
     if c.equity_est is None:
         out.append("equity_unknown")
     if c.homestead is None:
         out.append("homestead_unknown")
-        net = None
-    elif c.homestead:
-        if r.homestead_blocks_lien or r.exemption_kind == "unlimited":
-            out.append("homestead_blocks_lien")
-            net = None
-        elif r.exemption_kind == "capped" and r.exemption_cap_usd is not None:
-            net = None if net is None else net - r.exemption_cap_usd
-        elif r.exemption_kind != "none":
-            out.append("exemption_unconfirmed")
-            net = None
-    if net is not None and net <= 0:
+    elif c.homestead:  # the state's confirmed rule names it more precisely when there is one
+        out.append("homestead_blocks_lien" if r.homestead_blocks_lien else "homestead_on_parcel")
+    if c.equity_est is not None and c.equity_est <= 0:  # never net of a homestead (Q29)
         out.append("no_equity")
     if not c.death_checked:
         out.append("death_not_checked")
@@ -274,12 +289,10 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
 
 
 def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
-    """The confirmed inputs for a two-letter state, from the three config files."""
+    """The confirmed inputs for a two-letter state, from the two config files."""
     st = state.upper()
     gate = yaml.safe_load((config_dir / "action_gate.yaml").read_text())
     sol = yaml.safe_load((config_dir / "sol.yaml").read_text())["states"].get(st) or {}
-    ex = yaml.safe_load((config_dir / "exemptions_proposed.yaml").read_text())["states"]
-    ex_st = ex.get(st) or {}
     lic = (gate.get("licensing") or {}).get(st)
     if lic is not None and lic not in LICENSING:
         raise ValueError(f"action_gate.yaml: licensing for {st} must be one of {sorted(LICENSING)}")
@@ -296,16 +309,16 @@ def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
     # A judgment limit counts only with its citation and confirmer (as tests/test_config.py
     # requires of sol.yaml).
     confirmed = bool(sol.get("statute") and sol.get("confirmed_by"))
-    verified = ex_st.get("verified") is True
     return Rules(
         min_identifiers=min_ids,
         max_age_days=age,
         licensing=lic,
         judgment_years=sol.get("judgment_enforceable_years") if confirmed else None,
         homestead_blocks_lien=sol.get("homestead_blocks_lien") if confirmed else None,
-        exemption_kind=ex_st.get("kind") if verified else None,
-        exemption_cap_usd=ex_st.get("cap_usd") if verified else None,
         freshness_check=check,
+        renewal_years=(
+            sol.get("renewal_years") if confirmed and sol.get("renewable") is True else None
+        ),
     )
 
 
@@ -373,19 +386,21 @@ def candidates(
                                     "recorded_on"),
                          _debt_part(lake, debt_sources, "judgment", "judgment_uid",
                                     "entered_on")) if p]  # fmt: skip
-    _view(con, "g_event", lake, debt_sources, "judgment_event")
-    _view(con, "g_ref", lake, debt_sources, "instrument_ref")
-    _view(con, "g_inst", lake, debt_sources, "instrument")
+    from equity.matching import claim_events
+
+    claim_events.build(con, lake, debt_sources, "g_claim")
     con.execute("""
         CREATE TEMP TABLE g_term AS
-        SELECT uid, CASE WHEN bool_or(basis = 'docket') THEN 'docket' ELSE 'recorded' END
-               AS basis
-        FROM (SELECT judgment_uid AS uid, 'docket' AS basis FROM g_event
-              WHERE event = 'satisfied'
-              UNION ALL SELECT to_uid, 'recorded' FROM g_ref WHERE ref_type = 'releases'
-              UNION ALL SELECT instrument_uid, 'recorded' FROM g_inst
-              WHERE coalesce(doc_type_raw, '') LIKE '%(satisfied)')
-        GROUP BY uid
+        SELECT uid,
+               CASE WHEN bool_or(basis = 'docket') FILTER (WHERE kind = 'released')
+                    THEN 'docket'
+                    WHEN bool_or(kind = 'released') THEN 'recorded' END AS basis,
+               CASE WHEN bool_or(basis = 'docket') FILTER (WHERE kind = 'assigned')
+                    THEN 'docket'
+                    WHEN bool_or(kind = 'assigned') THEN 'recorded' END AS assigned,
+               bool_or(kind = 'renewed') AS renewed,
+               max(event_on) FILTER (WHERE kind = 'renewed') AS renewed_on
+        FROM g_claim GROUP BY uid
     """)
     if parts:
         con.execute(DEBT_SQL.format(parts=" UNION ALL ".join(parts)))
@@ -430,7 +445,8 @@ def candidates(
     rows = con.execute("""
         SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, m.rule_ids, m.decision,
                m.corroborated_by, d.source_id, d.debt_date, d.retrieved_at, e.equity_est,
-               h.homestead, b.st, e.debtor_name, o.srcs, t.basis
+               h.homestead, b.st, e.debtor_name, o.srcs, t.basis, t.assigned, t.renewed,
+               t.renewed_on
         FROM g_m m LEFT JOIN g_debt d ON d.uid = m.instrument_uid
         LEFT JOIN g_term t ON t.uid = m.instrument_uid
         LEFT JOIN g_osrc o USING (parcel_uid)
@@ -441,7 +457,7 @@ def candidates(
     """).fetchall()
     out = []
     for (debtor, inst, parcel, rules, decision, corr, sid, day, seen, equity, home,
-         st, name, osrcs, basis) in rows:  # fmt: skip
+         st, name, osrcs, basis, assigned, renewed, renewed_on) in rows:  # fmt: skip
         row_tags = set(tags_for(sid, tags)) if sid else set()
         for o in osrcs or ():
             row_tags |= tags_for(o, tags)
@@ -465,6 +481,9 @@ def candidates(
                     deceased=debtor in dead,
                     release_basis=basis,
                     terminators_covered=sid in TERMINATOR_SOURCES,
+                    renewed=bool(renewed),
+                    renewed_on=renewed_on,
+                    assigned_basis=assigned,
                     suppression_checked=suppression is not None,
                     protected=bool(listed & name_keys(name)),
                     tags=tuple(sorted(row_tags)),
@@ -492,17 +511,18 @@ def build(state: str, as_of: dt.date, derived_root: Path | None = None,
     con = duckdb.connect()
     con.execute("CREATE TEMP TABLE action_gate (debtor_party_id VARCHAR, instrument_uid "
                 "VARCHAR, parcel_uid VARCHAR, rule_ids VARCHAR[], decision VARCHAR, source_id "
-                "VARCHAR, release_basis VARCHAR, identifiers VARCHAR[], tags VARCHAR[], "
-                "blocks VARCHAR[], eligible BOOLEAN, as_of DATE)")  # fmt: skip
+                "VARCHAR, release_basis VARCHAR, assigned_basis VARCHAR, renewed_on DATE, "
+                "identifiers VARCHAR[], tags VARCHAR[], blocks VARCHAR[], eligible BOOLEAN, "
+                "as_of DATE)")  # fmt: skip
     checked = []
     for keys, cand in rows:
         blocks = check(cand, rules, as_of)
         checked.append(blocks)
-        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [keys["debtor_party_id"], keys["instrument_uid"], keys["parcel_uid"],
                      keys["rule_ids"], keys["decision"], keys["source_id"], cand.release_basis,
-                     sorted(identifiers(cand)), list(cand.tags), list(blocks), not blocks,
-                     as_of])  # fmt: skip
+                     cand.assigned_basis, cand.renewed_on, sorted(identifiers(cand)),
+                     list(cand.tags), list(blocks), not blocks, as_of])  # fmt: skip
     derived.mkdir(parents=True, exist_ok=True)
     con.execute(f"COPY action_gate TO '{(derived / 'action_gate.parquet').as_posix()}' "
                 "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip

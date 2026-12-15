@@ -1,0 +1,12 @@
+# The buyer's "owner records disagree" screen (docs/definitions.md "Searches"): a matched parcel
+# whose owner layers (for example the county roll and a statewide layer) give different owner
+# names. Both are kept; which one is right is for the reader to check against the deeds.
+name: owner_sources_disagree
+description: Matched parcels whose owner sources name different owners
+requires: [derived_fact]
+params: {}
+sql: |
+  SELECT subject_id AS parcel_uid, CAST(citations AS VARCHAR) AS citations, as_of
+  FROM derived_fact
+  WHERE fact = 'owner_sources_disagree' AND value_bool
+  ORDER BY subject_id

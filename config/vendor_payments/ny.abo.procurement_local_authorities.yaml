@@ -1,0 +1,31 @@
+# New York Authorities Budget Office, "Procurement Report for Local Authorities" (data.ny.gov
+# 8w5p-k45m, ~65K rows, fiscal years ending 2017-02-28 to 2024-12-31; updated yearly). One
+# row per contract a local public authority (IDAs, housing, parking, water authorities)
+# reported for a fiscal year, with the vendor's street address, contract amount and amount
+# spent that year (published as text). 167 rows have no vendor name and are skipped.
+# Names individuals as payees: possibly (sole-proprietor contractors); there is no
+# payee-type column. 1,146 of 3,000 sampled distinct vendor names are not classified as
+# organizations (2026-12-09).
+source_id: ny.abo.procurement_local_authorities
+state: NY
+jurisdiction: "36"
+portal: https://data.ny.gov
+dataset: 8w5p-k45m
+id_prefix: "NY-ABO-LA:"
+payee:
+  name: vendor_name
+  title: CONTRACTOR
+  address: {street: [vendor_address_1, vendor_address_2], city: vendor_city, state: vendor_state, zip: vendor_postal_code}
+amount: contract_amount
+date: fiscal_year_end_date
+partition: {by: value, field: fiscal_year_end_date}
+keep: [authority_name, procurement_description, type_of_procurement, award_process, award_date, end_date, amount_expended_for_fiscal_year, vendor_country]
+pii_fields: [vendor_name, vendor_address_1, vendor_address_2]
+terms:
+  url: https://data.ny.gov/d/8w5p-k45m
+  summary: >-
+    New York State open data portal (Socrata), published by the Authorities Budget Office
+    under Public Authorities Law 2879; public, free, no login; no license on the dataset
+    (read 2026-12-09). robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

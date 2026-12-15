@@ -17,6 +17,7 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    text_date,
     ymd_date,
 )
 from equity.adapters.liens import LienConfigError
@@ -58,11 +59,35 @@ def test_date_formats() -> None:
     assert mdy_date("2012-07-02") is None and mdy_date(None) is None
 
 
+def test_read_whole_text_dates() -> None:
+    """Baltimore City's MMDDYYYY, York County PA's DD-MON-YYYY and Livingston Parish's SQL
+    Server text; impossible dates and other forms are no date."""
+    assert text_date("05222023", "mmddyyyy") == "2023-05-22"
+    assert text_date("00000000", "mmddyyyy") is None and text_date("2023-05-22", "mmddyyyy") is None
+    assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
+    assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
+    assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
+    assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
+    assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
+
+
+def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "mmddyyyy"}, partition="oid", rewrite={},
+        parcel={"kind": "pin", "field": "span", "county_fips": "24510"})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "05222023", "span": "0001 001", "price": 250000},
+            {"doc": "D2", "rec": "", "span": "0001 002", "price": 1}]  # fmt: skip
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]  # D2 has no date
+    assert inst["recorded_on"] == date(2023, 5, 22)
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
         ({"date_format": {"rec": "dmy"}}, "date_format"),
-        ({"date_format": {"rec": "mdy"}}, "mdy date windows"),
+        ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
+        ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
         ({"year_windows": True}, "year_windows needs api csv"),
     ],
@@ -82,6 +107,9 @@ def test_windows_query_the_raw_date(tmp_path: Path) -> None:
         tmp_path, api="socrata", portal="https://p.test", dataset="abcd-1234",
         date_format={"rec": "mdy"})))  # fmt: skip
     assert mdy().where(window) == "(rec LIKE '%/2015 %' OR rec LIKE '%/2015')"
+    # An ArcGIS layer's M/D/YYYY text field is windowed the same way (co.statewide.last_sale).
+    arcgis_mdy = deed_adapter_for(load_deed_config(_cfg(tmp_path, date_format={"rec": "mdy"})))
+    assert arcgis_mdy().where(window) == "(rec LIKE '%/2015 %' OR rec LIKE '%/2015')"
     plain = deed_adapter_for(load_deed_config(_cfg(tmp_path, date_format={})))
     assert plain().where(window) == "rec >= DATE '2015-01-01' AND rec < DATE '2016-01-01'"
 
@@ -135,6 +163,41 @@ def _walk(obj: object, fields: tuple[str, ...], keep: frozenset[str] = frozenset
     if isinstance(obj, list):
         return [b for v in obj for b in _walk(v, fields, keep)]
     return []
+
+
+def test_oid_partitions_window_the_layer_by_object_id(tmp_path: Path) -> None:
+    from collections.abc import Mapping
+
+    from equity.adapters.http import PoliteClient
+
+    stats = json.dumps({"features": [{"attributes": {"LO": 3, "HI": 4500}}]}).encode()
+    seen: list[str] = []
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        seen.append(url)
+        return (404, b"", "") if url.endswith("robots.txt") else (200, stats, "")
+
+    client = PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, partition="oid", oid_window=2000, order_by=["OBJECTID"])))  # fmt: skip
+    parts = list(cls(client).partitions())
+    assert parts == [{"oid_min": "3", "oid_max": "2003"}, {"oid_min": "2003", "oid_max": "4003"},
+                     {"oid_min": "4003", "oid_max": "6003"}]  # fmt: skip
+    assert "outStatistics" in seen[-1]
+    assert cls().where(parts[0]) == "OBJECTID >= 3 AND OBJECTID < 2003"
+
+
+def test_county_from_reads_the_county_as_the_parcel_layer_does(tmp_path: Path) -> None:
+    """co.statewide.parcels maps countyFips '37' and '037' alike to Eagle (08037); a code the
+    layer does not map gives no lot."""
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, state="CO", county_from="co.statewide.parcels", date_format={},
+        rewrite={}, parcel={"kind": "pin", "field": "span"})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "2025-01-07", "span": "P1", "countyFips": "37", "price": 5},
+            {"doc": "D2", "rec": "2025-01-08", "span": "P2", "countyFips": "037"},
+            {"doc": "D3", "rec": "2025-01-09", "span": "P3", "countyFips": "999"}]  # fmt: skip
+    lots = sorted(r["parcel_uid"] for t, r in _facts(cls, rows) if t == "instrument_parcel")
+    assert lots == ["08037-P1", "08037-P2"]
 
 
 def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
@@ -318,62 +381,6 @@ def test_king_sales_read_in_year_windows_from_one_download() -> None:
     assert links[old["instrument_uid"]] == "53033-0123450010"
     assert insts["3-000000-0000"]["instrument_uid"] not in links  # all zeros: no parcel
     assert links[insts["4-543210-0020"]["instrument_uid"]] == "53033-5432100020"
-
-
-def test_ma_last_sales_link_to_the_statewide_parcel_ids() -> None:
-    """ma.statewide.last_sales: one DEED per parcel id and last sale (LS_DATE yyyymmdd text,
-    LS_PRICE, LS_BOOK/LS_PAGE), no parties, on exactly the parcel_uid ma.statewide.parcels
-    writes for the same layer row ('<county from TOWN_ID>-<TOWN_ID>-<PROP_ID>')."""
-    deeds = _deeds("ma.statewide.last_sales")
-    assert deeds.pii_fields == ()  # no names or addresses are read
-    rows: list[dict[str, Any]] = [
-        {"OBJECTID": 7, "TOWN_ID": 35, "PROP_ID": "0100001000", "LOC_ID": "L1",
-         "LS_DATE": "20211203", "LS_PRICE": 250000, "LS_BOOK": "14374", "LS_PAGE": "15"},
-        {"OBJECTID": 3, "TOWN_ID": 35, "PROP_ID": "0100001000", "LOC_ID": "L2",
-         "LS_DATE": "20211203", "LS_PRICE": 250000, "LS_BOOK": "14374", "LS_PAGE": "15"},
-        {"OBJECTID": 9, "TOWN_ID": 20, "PROP_ID": "005 017", "LOC_ID": "L3",
-         "LS_DATE": "19500101", "LS_PRICE": 0, "LS_BOOK": "NONE", "LS_PAGE": "0"},
-        {"OBJECTID": 11, "TOWN_ID": 309, "PROP_ID": "10_0_5", "LOC_ID": "L4",
-         "LS_DATE": "20210729", "LS_PRICE": 1, "LS_BOOK": "CTF", "LS_PAGE": "4RL"},
-        {"OBJECTID": 12, "TOWN_ID": 309, "PROP_ID": "10_0_6", "LOC_ID": "L5",
-         "LS_DATE": None, "LS_PRICE": None, "LS_BOOK": None, "LS_PAGE": None},
-        {"OBJECTID": 13, "TOWN_ID": 309, "PROP_ID": None, "LOC_ID": "L6",
-         "LS_DATE": "20210101", "LS_PRICE": 5, "LS_BOOK": "2", "LS_PAGE": "2"},
-    ]  # fmt: skip
-    out = _facts(deeds, rows)
-    insts = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["recorded_on"])
-    got = [(i["recorded_on"], i["book_type"], i["book"], i["page"], i["consideration"],
-            i["doc_type"]) for i in insts]  # fmt: skip
-    assert got == [
-        (date(1950, 1, 1), None, None, None, None, "DEED"),  # 'NONE' book, price 0: no ref
-        (date(2021, 1, 1), "DEED", "2", "2", 5, "DEED"),  # no PROP_ID: no parcel
-        (date(2021, 7, 29), "DEED", "CTF", "4RL", 1, "DEED"),  # kept as published
-        (date(2021, 12, 3), "DEED", "14374", "15", 250000, "DEED"),  # two rows, one deed
-    ]  # no LS_DATE: no deed
-    assert not [r for t, r in out if t in ("instrument_party", "party")]
-    links = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
-    assert links == {"25025-35-0100001000", "25001-20-005017", "25015-309-10_0_5"}
-
-    # The same rows through the parcel adapter give the same parcel_uids.
-    parcels = _deeds("ma.statewide.parcels")
-    body = json.dumps({"layer": "x", "where": "1=1", "attributes": rows}).encode()
-    fetched = Fetched(parcels.source_id, "fixture://ma", AT, 200, body, "application/json")
-    uids = {r.row["parcel_uid"] for r in parcels().normalize(fetched) if r.table == "parcel"}
-    assert links < uids and uids - links == {"25015-309-10_0_6"}  # its sale has no date
-
-
-def test_ma_last_sales_towns_map_to_the_parcel_layer_counties() -> None:
-    """county_aliases (TOWN_ID -> county name) must give every town the county FIPS that
-    config/states/ma.yaml's code_map gives it, or the deeds would miss their parcels."""
-    from equity.adapters.liens import _county_by_name
-    from equity.config import CONFIG_DIR
-    from equity.geo import norm_county_name
-
-    code_map = yaml.safe_load((CONFIG_DIR / "states" / "ma.yaml").read_text())["county"]
-    aliases = _deeds("ma.statewide.last_sales").config["county_aliases"]
-    by_name = _county_by_name("MA")
-    got = {str(k): by_name[norm_county_name(str(v))] for k, v in aliases.items()}
-    assert got == {str(k): "25" + str(v) for k, v in code_map["code_map"].items()}
 
 
 ISSG = ("oh.brown.auditor_transfers", "oh.carroll.auditor_transfers",

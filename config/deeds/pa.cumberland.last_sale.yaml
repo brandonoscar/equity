@@ -1,0 +1,27 @@
+source_id: pa.cumberland.last_sale
+state: PA
+county_fips: "42041"
+# Cumberland County PA parcel layer (the layer pa.cumberland.parcels reads; 104,605 rows,
+# 100,222 with SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# DB_PG is the Recorder's instrument number ('202624704') or book/page. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 42041-<PID>: the pa.cumberland.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PID, SALEDATE, SALEPRICE, DB_PG]
+date_field: SALEDATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Cumberland County PA assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "42041"}   # = pa.cumberland.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6ce565f2f9c04cfaab1e63dc6663ff15
+  summary: "Cumberland County (PA) ArcGIS org (urlKey CCPA, item owner gis_ccpa) item 'Tax Parcels', public hosted feature service, no login, token or fee; data last edited 2026-11-21. licenseInfo (read 2026-11-24): 'Cumberland County provides these GIS maps and data on its web site as a public information service ... intended for informational purposes only', no warranty, no liability; no resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

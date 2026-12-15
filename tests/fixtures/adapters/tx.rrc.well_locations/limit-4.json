@@ -1,0 +1,64 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API": "421",
+    "GIS_SYMBOL_DESCRIPTION": "Permitted Location",
+    "GIS_WELL_NUMBER": "1",
+    "OBJECTID": 1,
+    "SYMNUM": 2,
+    "UNIQID": 114
+   },
+   "geometry": {
+    "x": -102.1222355,
+    "y": 36.4530014
+   }
+  },
+  {
+   "attributes": {
+    "API": "421",
+    "GIS_SYMBOL_DESCRIPTION": "Dry Hole",
+    "GIS_WELL_NUMBER": "1",
+    "OBJECTID": 2,
+    "SYMNUM": 3,
+    "UNIQID": 115
+   },
+   "geometry": {
+    "x": -102.0764823,
+    "y": 36.4520508
+   }
+  },
+  {
+   "attributes": {
+    "API": "42130441",
+    "GIS_SYMBOL_DESCRIPTION": "Dry Hole",
+    "GIS_WELL_NUMBER": "4501",
+    "OBJECTID": 3,
+    "SYMNUM": 3,
+    "UNIQID": 116
+   },
+   "geometry": {
+    "x": -102.1060934,
+    "y": 36.4497351
+   }
+  },
+  {
+   "attributes": {
+    "API": "42180006",
+    "GIS_SYMBOL_DESCRIPTION": "Gas Well",
+    "GIS_WELL_NUMBER": "1",
+    "OBJECTID": 4,
+    "SYMNUM": 5,
+    "UNIQID": 117
+   },
+   "geometry": {
+    "x": -102.1055127,
+    "y": 36.4493444
+   }
+  }
+ ],
+ "layer": "well_locations",
+ "layer_srid": 4326,
+ "layer_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1",
+ "where": "1=1"
+}

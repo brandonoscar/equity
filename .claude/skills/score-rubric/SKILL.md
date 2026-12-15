@@ -27,8 +27,9 @@ fact sheet. Never invent a number, a band or a fact; when a fact is missing, use
    bankruptcy (`hold`), enforcement expired (`score_zero`). A gate that fires ends the score.
 2. **Factors.** For each factor, pick exactly one band, quote the fact that put it there with
    its ref (`parcel_uid`, `instrument_uid`, `source_id:party_id`), and give the points. Use
-   the arithmetic the rubric states (for reachable equity: net equity known minus a homestead
-   exemption on homestead parcels, over `factors.open_amount`); show the numbers.
+   the arithmetic the rubric states (for reachable equity: net equity known over
+   `factors.open_amount`, with no homestead exemption subtracted; name a homestead parcel as
+   a red flag); show the numbers.
 3. **Deductions.** Apply each that the facts support, with its ref; respect the caps.
 4. **Total, tier, confidence.** Sum (floor 0), the tier by `tiers`, the confidence by the
    rubric's rule. List the sheet's `gaps` that lowered confidence.

@@ -1,0 +1,23 @@
+# The buyer's "tenancy by the entirety or survivorship" screen (docs/definitions.md "Searches"):
+# a court judgment auto-matched to a parcel whose owner string says it is held with a spouse
+# or jointly (entireties, spouses, joint with survivorship, community property), where not every
+# owner is a debtor on the judgment. Whether the judgment can reach the debtor's interest
+# depends on the state and the form of title; that is for the reader, not this search.
+name: one_owner_owes_on_shared_title
+description: Judgments against one owner of a parcel held with a spouse or jointly
+requires: [derived_fact]
+params: {}
+sql: |
+  WITH t AS (
+      SELECT DISTINCT subject_id AS parcel_uid, value_text AS tenancy
+      FROM derived_fact
+      WHERE fact = 'owner_tenancy'
+        AND value_text IN ('entireties', 'spouses', 'joint_survivorship', 'community')
+  ), c AS (
+      SELECT subject_id AS parcel_uid, related_kind AS debt_kind, related_id AS debt_uid
+      FROM derived_fact
+      WHERE fact = 'co_owner_on_same_judgment' AND NOT value_bool
+  )
+  SELECT c.parcel_uid, t.tenancy, c.debt_kind, c.debt_uid
+  FROM c JOIN t USING (parcel_uid)
+  ORDER BY c.parcel_uid, t.tenancy, c.debt_uid

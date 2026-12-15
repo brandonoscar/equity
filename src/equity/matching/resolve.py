@@ -140,11 +140,17 @@ alias with its org name. Matches record debtor_name_variant ('alias', 'joint' or
 Output (Parquet under data/derived/<state>/, which is git-ignored: it names people):
   matches.parquet   debtor party, its instrument, owner party, parcel, rule, decision, keys
   debtor_summary.parquet   per matched debtor: liens, open amount, parcels, total parcel value,
-                    and with recorder sources open mortgages and equity_est (see .equity)
+                    and with recorder sources open mortgages and equity_est (see .equity);
+                    the owner's stated share and equity_share_est (see SHARE_SQL)
   people.parquet    one row per debtor person or business (parties merged across liens and
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
+  claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
+                    signal, date, amount, released, debtor parties and people, and the
+                    creditor of record (see CREDITOR_SQL; assignments not read); for court
+                    judgments, the court level, case type and nature of suit as printed and
+                    the debtor parties' kinds (raw inputs of the commercial_judgments search)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -152,7 +158,24 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   derived_fact.parquet     numbers, dates and yes/no values about the run's debts, deeds,
                     parcels and people, each with its rule and citations (see .derived_facts;
                     saved searches over them: equity.rules.searches)
+  value_estimates.parquet  every appraised and assessed value of each auto-matched parcel, by
+                    source and tax year, and with deed sources each stated sale price of a
+                    one-lot deed (basis 'sale', by deed year), the latest per source marked; per
+                    parcel, the latest appraisals' source count, low, high and average
+                    (parcel_value, used in totals, stays the latest appraisal or assessment)
+  ucc_filings.parquet  each UCC financing statement (FIXTURE_FILING) of the run's lien
+                    sources, debt or not: filing and lapse dates as the filing office states
+                    them, whether the lapse date is before the run's as_of, debtor and secured
+                    party names, people where the debtor is one (see UCC_SQL)
+  claim_assignment.parquet  each claim's assignments of record: the statement, its date,
+                    basis and document, assignors and assignees as the record names them, and
+                    a judgment claim's case (see .holders); the search index's holder check
+  coverage.parquet  what the run's sources hold, per source, county and record type: first
+                    and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
+  match_decision.parquet   each match as a decision: auto -> confirmed, review -> likely,
+                    with its evidence and rule; match_decision_log.parquet keeps every run's
+                    decisions, append-only (see .decisions)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
 and a summary with counts only, printed and written to summary.json.
@@ -192,6 +215,17 @@ def memory_limit() -> str | None:
 DEBT_KINDS = CONFIG_DIR / "debt_kinds.yaml"
 
 
+def restricted_filter() -> str:
+    """SQL keeping debts of a restricted kind (config/debt_kinds.yaml restricted_kinds: child
+    support, medical) out of a people run: they never reach matches, people, searches or
+    exports. They stay in the lake for a parcel's own lien list."""
+    _attrs, restricted = kind_attributes()
+    sources = sorted(s for s, k in debt_kinds().items() if k in restricted)
+    if not sources:
+        return ""
+    return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -206,6 +240,9 @@ def debt_kinds() -> dict[str, str]:
 LEGAL_FORMS = ("court_judgment", "administrative_finding", "administrative_order", "tax_warrant",
                "recorded_lien", "recorded_mortgage", "municipal_charge", "compiled_list",
                "court_case", "loan_record")  # fmt: skip
+# Legal forms that are pointers or signals, not claims: kept on the debtor's profile, never in
+# claim totals (open_claim_count / open_claim_amount).
+SIGNAL_FORMS = ("compiled_list", "loan_record", "court_case")
 CREDITORS = ("private", "government", "any")
 ATTACHES_TO = ("person", "property", "both")
 
@@ -296,13 +333,18 @@ COLUMNS: dict[str, dict[str, str]] = {
     "owner_snapshot": {"parcel_uid": V, "party_id": V},
     "parcel": {"parcel_uid": V, "situs_address_id": V},
     "case_party": {"case_uid": V, "party_id": V, "role": V},
-    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
+    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V,
+                   "case_type": V, "nature_of_suit": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
+    "judgment_detail": {"judgment_uid": V, "entry_method": V, "court_level": V,
+                        "defendant_represented": "BOOLEAN", "service_method": V,
+                        "served_on": "DATE", "defendant_appeared": "BOOLEAN"},
+    "claim_holder": {"claim_uid": V, "holder_party_id": V, "attorney_party_id": V},
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
     "parcel_assessment": {"parcel_uid": V, "tax_year": "INTEGER", "appraised_total": "DOUBLE",
-                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN"},
+                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN", "source_id": V},
 }  # fmt: skip
 
 
@@ -399,7 +441,7 @@ def connect(
     if limit:
         con.execute(f"SET memory_limit = '{limit}'")
     # Only these instrument types count as debts (e.g. liens but not UCC financing statements).
-    doc_filter = doc_type_filter(debtor_doc_types)
+    doc_filter = doc_type_filter(debtor_doc_types) + restricted_filter()
     stop = ", ".join(f"'{w}'" for w in STOP)
     con.execute(f"""
         CREATE MACRO name_key(n) AS array_to_string(list_sort(list_distinct(list_filter(
@@ -497,7 +539,9 @@ def connect(
         con.execute(LOTS_SQL)
         # A lien that names a parcel but no debtor (Allegheny tax liens, foreclosures) is owed
         # by whoever owns that parcel: one stand-in debtor per parcel, "owner-of:<parcel_uid>".
-        con.execute("""
+        # debtor_doc_types limits these too: a recorder index's deeds and trust deeds name a
+        # parcel and no debtor, and are not debts.
+        con.execute(f"""
             INSERT INTO debtors
             SELECT DISTINCT 'owner-of:' || l.parcel_uid, NULL, 'unknown', NULL,
                    i.instrument_uid, i.source_id, i.doc_type, i.recorded_on,
@@ -509,8 +553,8 @@ def connect(
             FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
             WHERE i.doc_type <> 'RELEASE' AND NOT EXISTS (
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
-                  AND ip.role = 'debtor');
-        """)
+                  AND ip.role = 'debtor') {doc_filter};
+        """)  # noqa: S608 - doc types come from STATES (repo config), quoted
     _debtor_name_variants(con)
     return con
 
@@ -542,8 +586,8 @@ WITH named AS (
     JOIN ro_lot l ON l.instrument_uid = ip.instrument_uid
     JOIN roll_lot rl ON rl.k = parcel_key(l.parcel_uid)
     WHERE (ip.role = 'owner' OR (ip.role = 'grantee' AND i.doc_type = 'DEED')
-           -- a mortgage's borrower owned the lot when it was recorded
-           OR (ip.role = 'borrower' AND i.doc_type = 'MORTGAGE'))
+           -- a mortgage's (trust deed's) borrower owned the lot when it was recorded
+           OR (ip.role = 'borrower' AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')))
       AND i.recorded_on IS NOT NULL
       AND rl.parcel_uid NOT IN (SELECT parcel_uid FROM o_snap)
 ), latest AS (
@@ -699,6 +743,9 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
     _view(con, "c_event", lake, sources, "judgment_event")
+    _view(con, "c_jd", lake, sources, "judgment_detail")
+    _view(con, "c_holder", lake, sources, "claim_holder")
+    _view(con, "c_case_raw", lake, sources, "court_case")
     con.execute("""
         INSERT INTO debtors
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
@@ -929,12 +976,129 @@ SELECT j.person_id, mode(j.raw_name) AS name,
        sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS' THEN j.amount END)
            AS open_amount,
        count(*) FILTER (WHERE j.doc_type = 'LIS_PENDENS') AS foreclosure_filings,
+       -- Claims only: compiled lists, loan records and court-case filings are pointers or
+       -- signals and never count toward debt totals (docs/definitions.md "Debt kinds").
+       count(*) FILTER (WHERE j.doc_type <> 'LIS_PENDENS' AND NOT j.released
+                        AND coalesce(f.legal_form, '') NOT IN ({signal_forms}))
+           AS open_claim_count,
+       sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS'
+                     AND coalesce(f.legal_form, '') NOT IN ({signal_forms})
+                THEN j.amount END) AS open_claim_amount,
+       count(*) FILTER (WHERE NOT j.released AND f.legal_form IN ({signal_forms}))
+           AS open_signal_count,
        list_sort(list_distinct(list(j.source_id))) AS sources,
        list_sort(list_distinct(list(coalesce(k.kind, 'unlabeled')))) AS debt_kinds,
        (SELECT count(*) FROM lots l WHERE l.person_id = j.person_id) AS parcels,
        (SELECT sum(v.value) FROM lots l JOIN parcel_value v ON v.parcel_uid = l.parcel_uid
         WHERE l.person_id = j.person_id) AS parcel_value
-FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id GROUP BY j.person_id;
+FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id
+LEFT JOIN debt_form f ON f.source_id = j.source_id GROUP BY j.person_id;
+"""
+# One row per debt of the run (lis pendens excepted, as in the people totals): what it is, its
+# date and amount, whether a release or satisfaction was found, whether it is a claim or only a
+# signal (compiled list, loan record, court-case filing), and the people it names.
+CLAIMS_SQL = """
+CREATE TEMP TABLE claims AS
+SELECT d.instrument_uid AS claim_uid,
+       CASE WHEN bool_or(d.doc_type = 'COURT_JUDGMENT') THEN 'judgment' ELSE 'instrument' END
+           AS claim_kind,
+       min(d.source_id) AS source_id, any_value(k.kind) AS debt_kind,
+       any_value(f.legal_form) AS legal_form,
+       coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
+       min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
+       bool_or(d.released) AS released,
+       list(DISTINCT d.party_id ORDER BY d.party_id)
+           FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
+       list(DISTINCT po.person_id ORDER BY po.person_id)
+           FILTER (WHERE po.person_id IS NOT NULL) AS person_ids,
+       any_value(cc.creditor_party_ids) AS creditor_party_ids,
+       any_value(cc.creditor_names) AS creditor_names,
+       any_value(jd.entry_method) AS entry_method,
+       any_value(jd.defendant_represented) AS defendant_represented,
+       any_value(jd.court_level) AS court_level,
+       any_value(jd.service_method) AS service_method, any_value(jd.served_on) AS served_on,
+       any_value(jd.defendant_appeared) AS defendant_appeared,
+       any_value(cs.case_type) AS case_type, any_value(cs.nature_of_suit) AS nature_of_suit,
+       list(DISTINCT coalesce(d.party_kind, 'unknown') ORDER BY coalesce(d.party_kind, 'unknown'))
+           FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_kinds,
+       any_value(cc.creditor_has_org) AS creditor_has_org,
+       any_value(ca.attorney_names) AS attorney_names
+FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
+LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
+LEFT JOIN claim_case cs ON cs.claim_uid = d.instrument_uid
+LEFT JOIN claim_attorney ca ON ca.claim_uid = d.instrument_uid
+LEFT JOIN debt_form f ON f.source_id = d.source_id
+LEFT JOIN person_of po ON po.party_id = d.party_id
+LEFT JOIN (SELECT claim_uid, list(DISTINCT party_id ORDER BY party_id) AS creditor_party_ids,
+                  list(DISTINCT raw_name ORDER BY raw_name)
+                      FILTER (WHERE raw_name IS NOT NULL) AS creditor_names,
+                  bool_or(org IS NOT NULL) AS creditor_has_org
+           FROM claim_creditor GROUP BY claim_uid) cc ON cc.claim_uid = d.instrument_uid
+WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
+GROUP BY d.instrument_uid;
+"""
+# The creditor of record on each debt: the parties a recorded lien names as creditor; for a
+# court judgment, the case's creditors, or, in a court that records only plaintiff and
+# defendant, the plaintiffs of a judgment that runs against the defendant by its type (the
+# same rule that makes the defendants its debtors). Assignments are not read here.
+CREDITOR_SQL = """
+CREATE OR REPLACE TEMP TABLE claim_creditor AS
+SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name,
+       nullif(p.org_name_norm, '') AS org
+FROM d_ip ip LEFT JOIN d_party p ON p.party_id = ip.party_id
+WHERE ip.role = 'creditor'
+  AND ip.instrument_uid IN (SELECT instrument_uid FROM debtors);
+"""
+COURT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT j.judgment_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
+FROM c_judg j
+JOIN c_cp cp ON cp.case_uid = j.case_uid
+ AND (cp.role = 'creditor'
+      OR (cp.role = 'plaintiff'
+          AND j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
+          AND NOT EXISTS (SELECT 1 FROM c_cp x WHERE x.case_uid = j.case_uid
+                          AND x.role IN ('debtor', 'creditor'))))
+JOIN c_party p ON p.party_id = cp.party_id
+WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
+"""
+# How a court judgment was entered (default, consent, trial ...), whether the defendant had
+# a lawyer, and how and when the defendant was served and whether they appeared, where the
+# court source loads judgment_detail. A service method is kept only when every row of the
+# judgment states the same one; the service date is the earliest stated.
+CLAIM_DETAIL_SQL = """
+INSERT INTO claim_detail
+SELECT judgment_uid, min(entry_method), bool_and(defendant_represented), min(court_level),
+       CASE WHEN count(DISTINCT service_method) = 1 THEN min(service_method) END,
+       min(served_on), bool_and(defendant_appeared)
+FROM c_jd
+WHERE judgment_uid IN (SELECT instrument_uid FROM debtors)
+GROUP BY judgment_uid;
+"""
+# A court judgment's case type and nature of suit as the court source prints them (raw: the
+# commercial / consumer split is a saved search over these, never a stored label).
+CLAIM_CASE_SQL = """
+INSERT INTO claim_case
+SELECT j.judgment_uid, min(c.case_type), min(c.nature_of_suit)
+FROM c_judg j JOIN c_case_raw c ON c.case_uid = j.case_uid AND c.source_id = j.source_id
+WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors)
+GROUP BY j.judgment_uid;
+"""
+# The creditor's attorney of record on a court judgment, where the court source names one
+# (claim_holder.attorney_party_id).
+CLAIM_ATTORNEY_SQL = """
+INSERT INTO claim_attorney
+SELECT h.claim_uid, list(DISTINCT p.raw_name ORDER BY p.raw_name)
+FROM c_holder h JOIN c_party p ON p.party_id = h.attorney_party_id
+WHERE h.claim_uid IN (SELECT instrument_uid FROM debtors) AND p.raw_name IS NOT NULL
+GROUP BY h.claim_uid;
+"""
+WRIT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
+FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
+WHERE cp.role IN ('creditor', 'plaintiff')
+  AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
 """
 PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
@@ -1509,6 +1673,31 @@ def match(
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
+        CREATE TEMP TABLE value_estimates AS
+        WITH lots AS (
+            SELECT DISTINCT parcel_uid FROM matches
+            WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+        ), v AS (
+            SELECT parcel_uid, source_id, tax_year, 'appraised' AS basis, appraised_total AS value
+            FROM o_assess WHERE appraised_total IS NOT NULL
+            UNION ALL
+            SELECT parcel_uid, source_id, tax_year, 'assessed', assessed_value
+            FROM o_assess WHERE assessed_value IS NOT NULL
+        ), d AS (
+            SELECT DISTINCT v.* FROM v JOIN lots USING (parcel_uid)
+        ), latest AS (
+            SELECT *, tax_year = max(tax_year) OVER (PARTITION BY parcel_uid, source_id, basis)
+                       AS latest
+            FROM d
+        )
+        SELECT l.*,
+               count(DISTINCT source_id) FILTER (WHERE latest AND basis = 'appraised')
+                   OVER w AS appraised_sources,
+               min(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_min,
+               max(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_max,
+               avg(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_avg
+        FROM latest l
+        WINDOW w AS (PARTITION BY parcel_uid);
         CREATE TEMP TABLE debtor_summary AS
         WITH liens AS (
             SELECT party_id, any_value(raw_name) AS debtor_name,
@@ -1546,7 +1735,37 @@ def match(
     kinds = sorted(debt_kinds().items())
     if kinds:
         con.executemany("INSERT INTO debt_kind VALUES (?, ?)", kinds)
-    con.execute(PEOPLE_SUMMARY_SQL)
+    attrs, _restricted = kind_attributes()
+    con.execute("CREATE OR REPLACE TEMP TABLE debt_form (source_id VARCHAR, legal_form VARCHAR)")
+    forms = sorted((s, attrs[k]["legal_form"]) for s, k in kinds if k in attrs)
+    if forms:
+        con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
+    signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
+    con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
+    con.execute(CREDITOR_SQL)
+    if _table_exists(con, "c_cp"):
+        con.execute(COURT_CREDITOR_SQL)
+    if _table_exists(con, "w_cp"):
+        con.execute(WRIT_CREDITOR_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_detail (claim_uid VARCHAR, entry_method VARCHAR,"
+        " defendant_represented BOOLEAN, court_level VARCHAR, service_method VARCHAR,"
+        " served_on DATE, defendant_appeared BOOLEAN)"
+    )
+    if _table_exists(con, "c_jd"):
+        con.execute(CLAIM_DETAIL_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_case (claim_uid VARCHAR, case_type VARCHAR,"
+        " nature_of_suit VARCHAR)"
+    )
+    if _table_exists(con, "c_case_raw"):
+        con.execute(CLAIM_CASE_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_attorney (claim_uid VARCHAR, attorney_names VARCHAR[])"
+    )
+    if _table_exists(con, "c_holder"):
+        con.execute(CLAIM_ATTORNEY_SQL)
+    con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least
@@ -1650,10 +1869,12 @@ def run(
 ) -> dict[str, object]:
     from equity.matching import (
         bankruptcy,
+        decisions,
         derived_facts,
         entities,
         equity,
         graph,
+        holders,
         lien_status,
         review,
         transfers,
@@ -1664,7 +1885,17 @@ def run(
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
     review.build(con)
-    tables = ["matches", "debtor_summary", "people", "person_of", "review_queue"]
+    decisions.build(con)
+    tables = [
+        "matches",
+        "debtor_summary",
+        "people",
+        "person_of",
+        "claims",
+        "review_queue",
+        "value_estimates",
+    ]
+    tables.extend(decisions.TABLES)
     if registry_sources:
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)
@@ -1674,11 +1905,15 @@ def run(
     if deed_sources:  # after entities: the nominee check reads company_people
         transfers.compute(con, lake, deed_sources)
         tables.extend(transfers.TABLES)
+        limit = transfers.nominal_max()
+        con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
     if mortgage_sources:
         equity.compute(con, lake, mortgage_sources, link_sources or [])
         lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
-        tables.extend(lien_status.TABLES)
+    lien_status.add_judgments(con, lake, sorted(set(debtor_sources) | set(court_sources or [])))
+    tables.extend(lien_status.TABLES)
+    stated_share(con, lake, owner_sources, bool(mortgage_sources))
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -1687,6 +1922,12 @@ def run(
     derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
                           registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    ucc_filings(con, lake, debtor_sources)
+    tables.append("ucc_filings")
+    coverage(con, lake, run_sources, court_sources or [])
+    tables.append("coverage")
+    holders.compute(con, lake, run_sources)  # reads claims
+    tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
@@ -1696,6 +1937,7 @@ def run(
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["review"] = review.summary(con)
+    result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
         result["registries"] = entities.summary(con)
     if bankruptcy_sources:
@@ -1704,11 +1946,151 @@ def run(
         result["transfers"] = transfers.summary(con)
     if mortgage_sources:
         result |= equity.summary(con)
-        result |= lien_status.summary(con)
+    result |= lien_status.summary(con)
     result["derived_facts"] = derived_facts.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result
+
+
+# A deed's stated price as a value of the one auto-matched lot it conveys (a price for
+# several lots is no one lot's value), by deed year: basis 'sale', the latest marked per
+# parcel and source. Prices at or under rules.yaml nominal_consideration_max (once set) are no
+# sale value. The appraisal figures of the parcel's other rows are repeated.
+SALE_VALUE_SQL = """
+INSERT INTO value_estimates BY NAME
+WITH one AS (
+    SELECT instrument_uid, any_value(parcel_uid) AS parcel_uid FROM deed_lot
+    GROUP BY instrument_uid HAVING count(DISTINCT parcel_uid) = 1
+), s AS (
+    SELECT DISTINCT o.parcel_uid, i.source_id, year(i.recorded_on) AS tax_year,
+           'sale' AS basis, i.consideration AS value, i.recorded_on
+    FROM one o JOIN deed_inst i USING (instrument_uid)
+    WHERE i.consideration > {above!r}
+      AND o.parcel_uid IN (SELECT parcel_uid FROM matches
+                           WHERE decision = 'auto' AND parcel_uid IS NOT NULL)
+), a AS (
+    SELECT parcel_uid, any_value(appraised_sources) AS appraised_sources,
+           any_value(appraised_min) AS appraised_min, any_value(appraised_max) AS appraised_max,
+           any_value(appraised_avg) AS appraised_avg
+    FROM value_estimates GROUP BY parcel_uid
+)
+SELECT s.parcel_uid, s.source_id, s.tax_year, s.basis, s.value,
+       s.recorded_on = max(s.recorded_on) OVER (PARTITION BY s.parcel_uid, s.source_id)
+           AS latest,
+       a.appraised_sources, a.appraised_min, a.appraised_max, a.appraised_avg
+FROM s LEFT JOIN a USING (parcel_uid)
+"""
+
+
+# A UCC financing statement's lapse date is the one the filing office publishes on the
+# filing loaded (or.sos.ucc and ct.sots.liens load original filings only, co.sos.ucc the
+# latest transaction): a continuation not loaded can have moved it, so past_lapse_date reads
+# "past the stated lapse date", not "lapsed". The debtor is not tied to a person here unless
+# the run counts the filing as a debt (person_of).
+UCC_COLS = {"instrument_uid": "VARCHAR", "source_id": "VARCHAR", "doc_type": "VARCHAR",
+            "recorded_on": "DATE", "maturity_date": "DATE"}  # fmt: skip
+UCC_SQL = """
+CREATE OR REPLACE TEMP TABLE ucc_filings AS
+WITH f AS (
+    SELECT instrument_uid, any_value(source_id) AS source_id, min(recorded_on) AS filed_on,
+           max(maturity_date) AS lapse_on
+    FROM ucc_inst WHERE doc_type = 'FIXTURE_FILING' {restricted}
+    GROUP BY instrument_uid
+), names AS (
+    SELECT ip.instrument_uid,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'debtor' AND p.raw_name IS NOT NULL) AS debtor_names,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'creditor' AND p.raw_name IS NOT NULL)
+               AS secured_party_names,
+           list(DISTINCT po.person_id ORDER BY po.person_id)
+               FILTER (WHERE ip.role = 'debtor' AND po.person_id IS NOT NULL) AS person_ids
+    FROM d_ip ip JOIN f USING (instrument_uid)
+    LEFT JOIN d_party p ON p.party_id = ip.party_id
+    LEFT JOIN person_of po ON po.party_id = ip.party_id
+    GROUP BY ip.instrument_uid
+)
+SELECT f.instrument_uid AS filing_uid, f.source_id, f.filed_on, f.lapse_on,
+       a.as_of, f.lapse_on < a.as_of AS past_lapse_date,
+       EXISTS (SELECT 1 FROM d_ref r WHERE r.to_uid = f.instrument_uid
+               AND r.ref_type = 'releases') AS released,
+       coalesce(n.debtor_names, []) AS debtor_names,
+       coalesce(n.secured_party_names, []) AS secured_party_names,
+       coalesce(n.person_ids, []) AS person_ids
+FROM f LEFT JOIN names n USING (instrument_uid) CROSS JOIN df_as_of a
+ORDER BY f.source_id, f.filed_on NULLS LAST, f.instrument_uid
+"""
+
+
+def ucc_filings(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """`ucc_filings` (after derived_facts, whose as_of it reads; see UCC_SQL)."""
+    _view(con, "ucc_inst", lake, sources, "instrument", UCC_COLS)
+    restricted = restricted_filter().replace(" i.source_id", " source_id")
+    con.execute(UCC_SQL.format(restricted=restricted))
+
+
+# The share of the title a matched owner holds, where its roll owner string states one
+# (lake title_vesting, latest roll date per parcel and owner): stated_share_pct when every
+# parcel the debtor is matched to states the same share, and equity_share_est = equity_est
+# times that share. Different or missing shares leave both empty: a share is never assumed.
+VESTING_COLS = {"parcel_uid": "VARCHAR", "party_id": "VARCHAR", "share_pct": "DOUBLE",
+                "share_stated": "BOOLEAN", "valid_from": "DATE"}  # fmt: skip
+SHARE_SQL = """
+CREATE OR REPLACE TEMP TABLE debtor_summary AS
+WITH v AS (
+    SELECT parcel_uid, party_id, share_pct FROM o_vesting WHERE share_stated
+    QUALIFY row_number() OVER (PARTITION BY parcel_uid, party_id
+                               ORDER BY valid_from DESC, share_pct) = 1
+), s AS (
+    SELECT m.debtor_party_id, count(*) AS lots, count(v.share_pct) AS stated,
+           min(v.share_pct) AS lo, max(v.share_pct) AS hi
+    FROM (SELECT DISTINCT debtor_party_id, parcel_uid, owner_party_id FROM matches
+          WHERE parcel_uid IS NOT NULL) m
+    LEFT JOIN v ON v.parcel_uid = m.parcel_uid AND v.party_id = m.owner_party_id
+    GROUP BY m.debtor_party_id
+), one AS (
+    SELECT debtor_party_id, lo AS share FROM s WHERE stated = lots AND lo = hi
+)
+SELECT d.*, one.share AS stated_share_pct{equity}
+FROM debtor_summary d LEFT JOIN one USING (debtor_party_id)
+"""
+
+
+def stated_share(
+    con: duckdb.DuckDBPyConnection, lake: Path, owner_sources: list[str], equity: bool
+) -> None:
+    """debtor_summary.stated_share_pct, and with recorder sources equity_share_est
+    (see SHARE_SQL)."""
+    _view(con, "o_vesting", lake, owner_sources, "title_vesting", VESTING_COLS)
+    col = ", d.equity_est * one.share / 100 AS equity_share_est" if equity else ""
+    con.execute(SHARE_SQL.format(equity=col))
+
+
+COVERAGE_SQL = """
+CREATE OR REPLACE TEMP TABLE coverage AS
+SELECT source_id, jurisdiction AS county_fips, record_type, min(on_) AS first_on,
+       max(on_) AS last_on, count(DISTINCT uid) AS records
+FROM (SELECT source_id, jurisdiction, coalesce(doc_type, 'UNKNOWN') AS record_type,
+             recorded_on AS on_, instrument_uid AS uid FROM cov_inst
+      UNION ALL
+      SELECT source_id, jurisdiction, 'COURT_JUDGMENT', entered_on, judgment_uid FROM cov_judg)
+WHERE source_id IS NOT NULL AND on_ IS NOT NULL
+GROUP BY ALL
+ORDER BY source_id, county_fips NULLS LAST, record_type
+"""
+
+
+def coverage(
+    con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], court_sources: list[str]
+) -> None:
+    """`coverage`: what the run's sources hold, per source, county (the record's jurisdiction)
+    and record type (doc type, or COURT_JUDGMENT): first and last dates and distinct records.
+    What was loaded, not whether it is complete: nothing reads it to decide a status
+    (lien_status reads only the lake's record_coverage, which a source must state)."""
+    _view(con, "cov_inst", lake, sources, "instrument")
+    _view(con, "cov_judg", lake, court_sources, "judgment")
+    con.execute(COVERAGE_SQL)
 
 
 # Docket sources with no judgments of their own, only the full party names of dockets a
@@ -1747,12 +2129,15 @@ STATES: dict[str, dict[str, Any]] = {
     # Allegheny's parcel layer has no owner names, but its liens name the parcel (PIN).
     "PA-ALLEGHENY": {"debtors": ["pa.allegheny.sheriff_sales",
                     "pa.allegheny.delinquent_real_estate_taxes",
+                                 "pa.allegheny.conservatorship_filings",
                                  "pa.allegheny.foreclosures", "pa.allegheny.tax_liens",
                                  "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales",
                                  "pa.pittsburgh.pli_violation_citations"],
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
                      "registries": ["pa.dos.business"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS,
+                     # OPA sale transactions since 2012 (prices, no names), keyed by PARID.
+                     "deeds": ["pa.allegheny.property_sales"],
                      "record_owners": ["pa.pittsburgh.pli_permits",
                                        "pa.pittsburgh.condemned_properties"]},
     "CT": {"debtors": ["ct.sots.liens"], "owners": ["ct.statewide.parcels"], "street_town": True,
@@ -1805,22 +2190,29 @@ STATES: dict[str, dict[str, Any]] = {
     "NE-COUNTIES": {"debtors": ["ne.dor.delinquent_real_property", "ne.dor.delinquent_taxpayers"],
                     "courts": FEDERAL_COURTS, "parcel_on_lien": True,
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
-                               "ne.lancaster.parcels", "ne.sarpy.parcels"]},
+                               "ne.lancaster.parcels", "ne.sarpy.parcels"],
+                    # Statewide last sales (prices, no names), keyed as these county rolls are;
+                    # Lancaster's qualified sales 2013-2018.
+                    "deeds": ["ne.statewide.last_sale",
+                              "ne.lancaster.property_sales_2013_2018"]},
     "NE-DOUGLAS": {"debtors": ["ne.douglas.tax_liens", "ne.dor.delinquent_taxpayers"],
                    "owners": ["ne.douglas.parcels", "ne.sarpy.parcels"],
-                   "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+                   "parcel_on_lien": True, "courts": FEDERAL_COURTS,
+                   "deeds": ["ne.statewide.last_sale"]},
     # Colorado: federal tax and statutory (hospital, other) liens from the SOS UCC system;
     # UCC financing statements name debtors too but are not debts owed on a judgment or lien.
     # Lake County's tax lien sale list names the owner and the parcel. Douglas County
     # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
     "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
-                       "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales"],
+                       "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales",
+                       "co.larimer.sheriff_sales"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels", "co.chaffee.parcels"],
            "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales"]},
+                     "co.douglas.property_sales", "co.statewide.last_sale",
+                     "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -1843,13 +2235,18 @@ STATES: dict[str, dict[str, Any]] = {
                   "owners": ["tx.statewide.parcels", "tx.harris.cad_roll"],
                   "parcel_on_lien": True,
                   "courts": ["tx.harris.jp.civil_judgments", "tx.harris.district.civil_judgments",
-                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS]},
+                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS],
+                  # County Clerk real property index: deeds for the transfer facts. Its deeds
+                  # of trust and releases are not tied to parcels yet, so not "mortgages".
+                  "deeds": ["tx.harris.clerk.rp"]},
     # Hillsborough: recorded judgments and liens (Official Records index), civil judgments,
     # and judgment debtors under a writ of garnishment (with their address).
     "FL": {"debtors": ["fl.hillsborough.or", "fl.dor.tax_warrants", "fl.hernando.or",
                        "fl.putnam.or", "fl.broward.tax_certificates", "fl.lee.nuisance_liens",
                        "fl.miami_dade.code_liens", "fl.miami_dade.code_collections",
-                       "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens"],
+                       "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens",
+                       "fl.palm_beach.county_held_certificates",
+                       "fl.sarasota.county_held_certificates"],
            # DOR's NAL roll adds homestead flags, values and mailing line 2 to the statewide
            # layer's owners; NAP (tangible personal property) names business owners.
            "owners": ["fl.statewide.parcels", "fl.dor.nal"],
@@ -1858,7 +2255,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
                       *FEDERAL_COURTS],
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or"],
+           # DOR's sale data file: every sale of the roll year in all 67 counties (prices,
+           # no names), keyed <FIPS5>-<PARCEL_ID> as the NAL roll is.
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -1917,7 +2316,8 @@ STATES: dict[str, dict[str, Any]] = {
            # parcel a placeholder owner, and deed owners fill only parcels with no roll owner.
            "deeds": ["oh.brown.auditor_transfers", "oh.carroll.auditor_transfers",
                      "oh.fayette.auditor_transfers", "oh.geauga.auditor_transfers",
-                     "oh.morgan.auditor_transfers", "oh.shelby.auditor_transfers"],
+                     "oh.morgan.auditor_transfers", "oh.shelby.auditor_transfers",
+                     "oh.clermont.property_sales"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
@@ -1981,15 +2381,24 @@ STATES: dict[str, dict[str, Any]] = {
                       "mn.carver.parcels", "mn.goodhue.parcels", "mn.kandiyohi.parcels",
                       "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
-           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales"]},
+           # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
+           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
+                     "mn.statewide.last_sale", "mn.minneapolis.property_sales",
+                     "mn.minneapolis.property_sales_2002_2016",
+                     "mn.minneapolis.property_sales_2014_2015",
+                     "mn.minneapolis.property_sales_2017"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
-           "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sales"]},
+           "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
-    # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
+    # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark
+    # sheriff's sales name no one: owed by the owner of the APN (or address) they cite.
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
-                    "nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
+                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales"],
+                    "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
+                    # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
+                    "deeds": ["nv.clark.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
     # yet: federal court judgments, the national debt lists (SBA 7(a)/504 and PPP charge-offs)
@@ -2112,7 +2521,8 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
-                      "or.klamath.parcels", "or.umatilla.parcels"]},
+                      "or.klamath.parcels", "or.umatilla.parcels"],
+           "deeds": ["or.jackson.latest_sales"]},
     "SC": {"debtors": ["sc.horry.delinquent_tax_sale", "sc.york.tax_sale",
                        "sc.beaufort.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
@@ -2121,7 +2531,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.horry.parcels", "sc.lancaster.parcels", "sc.lexington.parcels",
                       "sc.spartanburg.parcels", "sc.york.parcels", "sc.beaufort.parcels",
                       "sc.berkeley.parcels", "sc.dorchester.parcels", "sc.pickens.parcels",
-                      "sc.sumter.parcels"]},
+                      "sc.sumter.parcels"],
+           "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
@@ -2132,15 +2543,26 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
            "deeds": ["tn.rutherford.last_sale"]},
-    "UT": {"debtors": ["ut.box_elder.tax_sale"], "courts": FEDERAL_COURTS, "parcel_on_lien": True,
+    # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
+    # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
+    # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
+    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index"],
+           "debtor_doc_types": {"ut.utah.recorder_index": [
+               "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
+               "STATUTORY_LIEN", "HOA_LIEN"]},
+           "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels", "ut.weber.parcels",
-                      "ut.iron.parcels"]},
+                      "ut.iron.parcels"],
+           "deeds": ["ut.utah.recorder_index"], "mortgages": ["ut.utah.recorder_index"]},
     "WA": {"debtors": ["wa.king.tax_foreclosure_parcels", "wa.king.rp_tax_receivables",
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels", "wa.pierce.parcels"],
-           "deeds": ["wa.king.rp_sales"]},
+           # King County sales (recording dates); Grant County qualifying sales by excise
+           # affidavit. wa.benton.sales_history and wa.clark.taxlot_sales are not read: no run
+           # has a Benton or Clark owner layer.
+           "deeds": ["wa.king.rp_sales", "wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
@@ -2156,7 +2578,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.suffolk_city.parcels", "va.virginia_beach_city.parcels",
                                "va.williamsburg_city.parcels", "va.york.parcels",
                                "va.roanoke_county.parcels"],
-                    "deeds": ["va.norfolk.property_transfers"],
+                    # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
+                    "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
+                              "va.lynchburg.last_sale"],
                     "record_owners": ["va.lynchburg.building_permits",
                                       "va.lynchburg.code_violations"]},
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
@@ -2164,7 +2588,7 @@ STATES: dict[str, dict[str, Any]] = {
                                 "oh.allen.sheriff_sales",
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",
-                                "oh.greene.delinquent_taxes",
+                                "oh.greene.delinquent_taxes", "oh.geauga.delinquent_taxes",
                                 "oh.lorain.delinquent_taxes", "oh.lorain.forfeited_land_sale",
                                 "oh.stark.delinquent_taxes", "oh.stark.foreclosures",
                                 "oh.stark.civil_sales", "oh.summit.delinquent_taxes"],
@@ -2177,7 +2601,10 @@ STATES: dict[str, dict[str, Any]] = {
                                "oh.pickaway.parcels", "oh.stark.parcels", "oh.summit.parcels",
                                "oh.tuscarawas.parcels", "oh.wayne.parcels", "oh.delaware.parcels",
                                "oh.union.parcels"],
-                    "deeds": ["oh.cuyahoga.last_transfer"],
+                    "deeds": ["oh.cuyahoga.last_transfer", "oh.cuyahoga.parcel_sales",
+                              "oh.clermont.property_sales", "oh.franklin.transfers_010",
+                              "oh.franklin.transfers_020_277", "oh.franklin.transfers_410_610",
+                              "oh.stark.property_sales"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
     "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
                     "courts": FEDERAL_COURTS,
@@ -2190,7 +2617,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["md.anne_arundel.parcels", "md.baltimore_county.parcels",
                                "md.charles.parcels", "md.montgomery.parcels", "md.st_marys.parcels",
                                "md.washington.parcels", "md.wicomico.parcels"],
-                   "parcel_on_lien": True},
+                   "parcel_on_lien": True,
+                   # SDAT's three latest transfers per account: keyed 24<county>-<acctid>, which
+                   # is the Charles, St. Mary's, Washington and Wicomico layers' key.
+                   "deeds": ["md.sdat.transfers_1", "md.sdat.transfers_2", "md.sdat.transfers_3"]},
     # NJ wage-theft lists name employers; Monmouth's parcel layer names owners (SR-1A is blank).
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,
     # so the national debts and federal courts are what it links.
@@ -2215,7 +2645,9 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.morris.sheriff_sales", "nj.passaic.sheriff_sales",
                        "nj.salem.sheriff_sales", "nj.union.sheriff_sales",
                    "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale"],
-           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS},
+           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS,
+           # Every recorded deed's SR1A (price, transfer fee, lots; names published blank).
+           "deeds": ["nj.treasury.sr1a"]},
     "NJ-MONMOUTH": {"debtors": ["nj.dol.wage_watchlist", "nj.dol.wall"], "courts": FEDERAL_COURTS,
                     "owners": ["nj.monmouth.parcels"]},
     # Prince George's County MD owners (the county's property file; MD's statewide layer has no
@@ -2231,11 +2663,12 @@ STATES: dict[str, dict[str, Any]] = {
                        "de.revenue.top_delinquent_business"],
            "owners": ["de.kent.parcels", "de.newcastle.parcels", "de.sussex.parcels"],
            "courts": FEDERAL_COURTS},
-    # Maricopa: tax liens the annual sale did not sell (State-held), owed by the APN's owner.
+    # Maricopa: tax liens the annual sale did not sell (State-held), owed by the APN's owner;
+    # sheriff's sales (CivilView) name the judgment defendants and the property address.
     "AZ-MARICOPA": {"debtors": ["az.maricopa.delinquent_tax_parcels",
-                    "az.maricopa.unsold_tax_liens"],
+                    "az.maricopa.unsold_tax_liens", "az.maricopa.sheriff_sales"],
                     "owners": ["az.maricopa.parcels"], "parcel_on_lien": True,
-                    "courts": FEDERAL_COURTS},
+                    "courts": FEDERAL_COURTS, "deeds": ["az.maricopa.last_sale"]},
     # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant
     # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
     # The statewide sales disclosures are deeds (transfer badges); every run's deeds also
@@ -2252,8 +2685,46 @@ STATES: dict[str, dict[str, Any]] = {
     # DC: prior-year real property tax owed by the lot's owner (OTR extract, keyed by SSL).
     "DC": {"debtors": ["dc.otr.delinquent_taxes"], "owners": ["dc.statewide.parcels"],
            "parcel_on_lien": True, "registries": ["dc.dlcp.business"], "courts": FEDERAL_COURTS,
+           # OTR's CAMA sale history per lot (prices, no names), keyed by SSL.
+           "deeds": ["dc.otr.property_sales"],
            "record_owners": ["dc.dob.building_permits", "dc.otr.vacant_blighted"]},
 }  # fmt: skip
+
+# The last-sale columns of county parcel layers a run already reads as owners (config/deeds
+# <state>.<county>.last_sale: price, date and deed reference, keyed exactly as the parcel
+# layer keys its parcels), read as that run's deeds. docs/sources/sale-prices.md lists them.
+COUNTY_LAST_SALES: dict[str, list[str]] = {
+    "AL": ["al.morgan.last_sale"],
+    "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale"],
+    "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
+    "IN": ["in.vanderburgh.last_sale"],
+    "KY": ["ky.boone.last_sale"],
+    "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale"],
+    "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
+    "MD-COUNTIES": ["md.montgomery.last_sale"],
+    "MI-COUNTIES": ["mi.grand_traverse.last_sale"],
+    "MI-DETROIT": ["mi.wayne.last_sale"],
+    "NV-WASHOE": ["nv.washoe.last_sale"],
+    "OH": ["oh.mahoning.last_sale"],
+    "OH-COUNTIES": ["oh.fairfield.last_sale", "oh.greene.last_sale", "oh.holmes.last_sale",
+                    "oh.lorain.last_sale", "oh.mahoning.last_sale", "oh.tuscarawas.last_sale"],
+    "OK": ["ok.tulsa.last_sale"],
+    "OR": ["or.josephine.last_sale", "or.klamath.last_sale", "or.multnomah.last_sale",
+           "or.yamhill.last_sale"],
+    "PA": ["pa.berks.last_sale", "pa.chester.last_sale", "pa.cumberland.last_sale",
+           "pa.franklin.last_sale", "pa.montgomery.last_sale", "pa.york.last_sale"],
+    "RI": ["ri.portsmouth.last_sale"],
+    "SC": ["sc.beaufort.last_sale", "sc.berkeley.last_sale", "sc.dorchester.last_sale",
+           "sc.georgetown.last_sale", "sc.greenville.last_sale", "sc.lexington.last_sale"],
+    "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
+    "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
+                    "va.chesterfield.last_sale", "va.fauquier.last_sale",
+                    "va.henrico.last_sale", "va.roanoke_county.last_sale",
+                    "va.spotsylvania.last_sale"],
+    "WA": ["wa.thurston.last_sale"],
+}  # fmt: skip
+for _run, _sales in COUNTY_LAST_SALES.items():
+    STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
@@ -2265,7 +2736,9 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
 # officials, 990 officers, Form D related persons, insiders, adviser owners, mine controllers,
-# FCC licensees, lobbying registrants). Every run reads them, plus its own state's license
+# FCC licensees, lobbying registrants), and the owners of registered assets (USPTO trademark
+# owners, patent and trademark assignees: a mark or patent is property a creditor can reach).
+# Every run reads them, plus its own state's license
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
@@ -2274,7 +2747,8 @@ NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur"
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
-                       "us.senate.lda_registrants"]  # fmt: skip
+                       "us.senate.lda_registrants", "us.uspto.patent_assignments",
+                       "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
 
 
 def run_state(state: str) -> str:

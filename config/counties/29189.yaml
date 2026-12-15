@@ -8,6 +8,7 @@ state: MO
 # STLCOparcels layer is clean but frozen at TAXYR 2020; do not use it.
 layer_url: https://services2.arcgis.com/w657bnjzrjguNyOy/ArcGIS/rest/services/Pardata_Juris/FeatureServer/1
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "189"}

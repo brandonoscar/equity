@@ -1,0 +1,39 @@
+source_id: us.usgs.orphan_wells
+state: US
+state_field: state
+title: United States Documented Orphaned Well Database (DOWDB), layer 0 'US_orphaned_wells_2026'
+publisher: U.S. Geological Survey (Merrill, Varela and Gianoutsos, 2026), from 27 state agencies
+# 130,121 documented unplugged orphaned wells in 28 states on 2026-12-11 (West Virginia 3,789,
+# Pennsylvania 21,262, Ohio 22,759), each as its state agency listed it (data_file_date), with
+# the surface and federal mineral ownership USGS attached. Every row is on an orphan list.
+# primary_identifier is an API number only where primary_identifier_type is 'API' (Kentucky,
+# Indiana and Illinois rows carry state permit or reference numbers); it is stored as an
+# integer, so a leading zero is restored (pad 14). The status date is printed in other_notes.
+layers:
+  - {key: dowdb_2026, url: "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Documented_Unplugged_Orphaned_Oil_and_Gas_Well_Dataset/FeatureServer/0", orphan: orphaned}
+oid_field: OBJECTID
+page_size: 2000
+window: 25000
+min_interval_s: 1.0
+uid: record_key
+api: {pad: 14, type_field: primary_identifier_type, type_value: API}
+fields:
+  api: primary_identifier
+  permit_number: secondary_identifier
+  well_name: well_name
+  well_number: well_number
+  well_type: type
+  status: status
+  mineral_owner_type: subsurface_owner_fed
+  federal_mineral_rights: subsurface_fed_rights
+  surface_owner_type: surface_owner_fed_dept
+regex_fields:
+  status_date: {field: other_notes, pattern: 'StatusDate:\s*(\d{4}-\d{2}-\d{2})'}
+county: {name: county}
+pii: [well_name]
+terms:
+  url: https://doi.org/10.5066/P13FHBYG
+  summary: "USGS data release, United States Documented Orphaned Well Database 2026, public hosted feature service (owner USGS), no login, free. Public domain: 'Map services and data downloaded from the DOWDB are free and in the public domain. There are no restrictions'; USGS asks for the acknowledgment 'Map services and data are available from the United States Documented Orphaned Well Database 2026: U.S. Geological Survey data release provided by the U.S. Geological Survey via https://doi.org/10.5066/P13FHBYG'. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

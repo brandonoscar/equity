@@ -1,0 +1,36 @@
+# Alaska Court System "General Civil Cases Filed" (public.courts.alaska.gov/web/scheduled/docs/
+# gencivfiled.pdf). Read by src/equity/adapters/ak/courts_civil_filed.py.
+#
+# A text-layer PDF (no OCR) regenerated each night with the civil cases filed statewide in the
+# last seven days ('Cases Filed: 12/3/2026 to 12/9/2026', 87 cases on 2026-12-10, 46 of them
+# 'Debt Collection'), listed by court location: case number, case type, file date, and each
+# party's type and name. No addresses. Forcible entry and detainer (eviction) and change of
+# name cases are reported separately and are not loaded (the eviction report, fedfiled.pdf,
+# waits on an owner decision).
+#
+# These are new FILINGS, not judgments: loaded as court_case + case_party only, no debt kind,
+# in no match run. A debt-collection defendant is a lead to check against later judgment
+# records, never a judgment debtor.
+#
+# Case types dropped at fetch time and never stored (data minimization: criminal
+# post-conviction and habeas petitions, jurors' show-cause orders, impound appeals; none is a
+# debt). A case type is dropped when it starts with one of these (the report cuts long types
+# at two lines, e.g. 'Post-Conviction Relief (after felony or misdemeanor').
+# TODO(Brandon): confirm this list (anything else to drop, or keep?).
+skip_case_types:
+  - Juror Order to Show Cause
+  - Post-Conviction Relief
+  - Writ of Habeas Corpus
+  - Vehicle Impoundment/Forfeiture
+# Party Type -> case_party role; other types (Appellant, Appellee, Applicant ...) become 'other'.
+party_roles:
+  Plaintiff: plaintiff
+  Petitioner: plaintiff
+  Defendant: defendant
+  Respondent: defendant
+terms:
+  url: https://public.courts.alaska.gov/web/scheduled/docs/gencivfiled.pdf
+  summary: "Alaska Court System scheduled public report 'General Civil Cases Filed' (a PDF regenerated nightly, Last-Modified Thu, 10 Dec 2026 06:01:58 GMT when read), public, no login, token, CAPTCHA or fee. The report itself carries no terms of use or license text, only 'NOTE: Forcible Entry and Detainer cases and Change of Name cases are reported separately.' Earlier research (research_notes west.md, marked prior) cites Alaska Administrative Rule 37.8(b)(2) as permitting bulk distribution of such court records; not re-read for this config. Internal use only, not redistributed. public.courts.alaska.gov/robots.txt (read 2026-12-10): 'User-agent: * Allow: /app Allow: /web' (its Disallow line is commented out); the report is under /web. The /web/scheduled/ directory itself answers HTTP 403 (no listing); only the report's own address is read."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

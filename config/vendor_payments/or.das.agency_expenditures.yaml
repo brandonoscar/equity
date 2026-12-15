@@ -1,0 +1,27 @@
+# Oregon Department of Administrative Services, "Agency Expenditures - Multi-Year Report"
+# (data.oregon.gov y9g9-xsxs, ~759K rows, fiscal years 2019-2026; updated monthly). One row
+# per agency, budget and expenditure class and vendor for a fiscal year: vendor name, the
+# vendor's state, amount. No date finer than the fiscal year, no street address.
+# Names individuals as payees: likely (no payee-type column; 1,618 of 3,000 sampled distinct
+# vendor names are not classified as organizations, 2026-12-09).
+source_id: or.das.agency_expenditures
+state: OR
+jurisdiction: "41"
+portal: https://data.oregon.gov
+dataset: y9g9-xsxs
+id_prefix: "OR-DAS:"
+payee:
+  name: vendor
+  address: {state: vendor_st}
+amount: expense
+partition: {by: value, field: fiscal_year, numeric: true}
+keep: [agency_1, budget_class_1, expend_class_1]
+pii_fields: [vendor]
+terms:
+  url: https://data.oregon.gov/d/y9g9-xsxs
+  summary: >-
+    Public Domain U.S. Government (dataset license field, read 2026-12-09). Oregon open data
+    portal (Socrata), Department of Administrative Services; free, no login. robots.txt
+    allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

@@ -5,6 +5,7 @@ state: DE
 # the public layer carries only PIN, ACRES, COUNTY and UPDATED: no owner, no values.
 layer_url: https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county:

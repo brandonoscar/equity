@@ -2,6 +2,7 @@ source_id: ga.gwinnett.parcels
 state: GA
 layer_url: https://services3.arcgis.com/RfpmnkSAQleRbndX/arcgis/rest/services/FYT_Owner_Data/FeatureServer/1
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "135"}

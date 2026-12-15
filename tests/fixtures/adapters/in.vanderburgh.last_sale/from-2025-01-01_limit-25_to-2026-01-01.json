@@ -1,0 +1,156 @@
+{
+ "layer": "https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer/0",
+ "rows": [
+  {
+   "LastSaleDate": 1740653307000,
+   "LastSalePrice": 920000,
+   "OBJECTID": 4,
+   "StatePIN": "82-06-23-015-108.029-027"
+  },
+  {
+   "LastSaleDate": 1755854485000,
+   "LastSalePrice": 719000,
+   "OBJECTID": 7,
+   "StatePIN": "82-02-35-009-042.012-030"
+  },
+  {
+   "LastSaleDate": 1751445038000,
+   "LastSalePrice": 281000,
+   "OBJECTID": 37,
+   "StatePIN": "82-04-17-009-115.030-030"
+  },
+  {
+   "LastSaleDate": 1758701970000,
+   "LastSalePrice": 355000,
+   "OBJECTID": 38,
+   "StatePIN": "82-03-33-003-149.024-022"
+  },
+  {
+   "LastSaleDate": 1751272042000,
+   "LastSalePrice": 250000,
+   "OBJECTID": 39,
+   "StatePIN": "82-06-30-020-023.002-029"
+  },
+  {
+   "LastSaleDate": 1758293020000,
+   "LastSalePrice": 90000,
+   "OBJECTID": 59,
+   "StatePIN": "82-06-29-021-056.009-029"
+  },
+  {
+   "LastSaleDate": 1748596736000,
+   "LastSalePrice": 5000,
+   "OBJECTID": 70,
+   "StatePIN": "82-06-17-031-129.017-029"
+  },
+  {
+   "LastSaleDate": 1742813858000,
+   "LastSalePrice": 247253,
+   "OBJECTID": 73,
+   "StatePIN": "82-04-32-002-286.024-019"
+  },
+  {
+   "LastSaleDate": 1749461034000,
+   "LastSalePrice": 125005,
+   "OBJECTID": 74,
+   "StatePIN": "82-06-17-031-047.005-029"
+  },
+  {
+   "LastSaleDate": 1747646464000,
+   "LastSalePrice": 100000,
+   "OBJECTID": 77,
+   "StatePIN": "82-06-17-031-046.013-029"
+  },
+  {
+   "LastSaleDate": 1753099298000,
+   "LastSalePrice": 80000,
+   "OBJECTID": 112,
+   "StatePIN": "82-05-24-029-107.008-029"
+  },
+  {
+   "LastSaleDate": 1754557129000,
+   "LastSalePrice": 64500,
+   "OBJECTID": 117,
+   "StatePIN": "82-06-20-026-066.006-029"
+  },
+  {
+   "LastSaleDate": 1758282398000,
+   "LastSalePrice": 118000,
+   "OBJECTID": 125,
+   "StatePIN": "82-06-20-025-090.022-029"
+  },
+  {
+   "LastSaleDate": 1756208108000,
+   "LastSalePrice": 171000,
+   "OBJECTID": 160,
+   "StatePIN": "82-06-17-031-059.006-029"
+  },
+  {
+   "LastSaleDate": 1755517357000,
+   "LastSalePrice": 230000,
+   "OBJECTID": 176,
+   "StatePIN": "82-06-27-012-025.033-027"
+  },
+  {
+   "LastSaleDate": 1764772066000,
+   "LastSalePrice": 2500000,
+   "OBJECTID": 185,
+   "StatePIN": "82-06-19-027-078.004-029"
+  },
+  {
+   "LastSaleDate": 1765970517000,
+   "LastSalePrice": 600000,
+   "OBJECTID": 198,
+   "StatePIN": "82-06-30-020-019.013-029"
+  },
+  {
+   "LastSaleDate": 1740647329000,
+   "LastSalePrice": 140000,
+   "OBJECTID": 260,
+   "StatePIN": "82-05-27-018-036.006-025"
+  },
+  {
+   "LastSaleDate": 1764054420000,
+   "LastSalePrice": 252900,
+   "OBJECTID": 312,
+   "StatePIN": "82-04-14-009-365.022-030"
+  },
+  {
+   "LastSaleDate": 1755175847000,
+   "LastSalePrice": 263475,
+   "OBJECTID": 358,
+   "StatePIN": "82-04-11-009-368.001-030"
+  },
+  {
+   "LastSaleDate": 1737718654000,
+   "LastSalePrice": 285000,
+   "OBJECTID": 361,
+   "StatePIN": "82-04-11-009-368.015-030"
+  },
+  {
+   "LastSaleDate": 1747037730000,
+   "LastSalePrice": 300000,
+   "OBJECTID": 371,
+   "StatePIN": "82-04-11-009-368.006-030"
+  },
+  {
+   "LastSaleDate": 1766146870000,
+   "LastSalePrice": 348500,
+   "OBJECTID": 401,
+   "StatePIN": "82-04-04-009-367.014-030"
+  },
+  {
+   "LastSaleDate": 1764673548000,
+   "LastSalePrice": 233678,
+   "OBJECTID": 421,
+   "StatePIN": "82-04-04-009-370.019-030"
+  },
+  {
+   "LastSaleDate": 1765788172000,
+   "LastSalePrice": 160000,
+   "OBJECTID": 430,
+   "StatePIN": "82-04-04-009-370.008-030"
+  }
+ ],
+ "where": "LastSaleDate >= DATE '2025-01-01' AND LastSaleDate < DATE '2026-01-01'"
+}

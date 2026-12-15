@@ -1,0 +1,20 @@
+# The buyer's "is the lienholder still around" screen (docs/definitions.md "Searches"): a
+# recorded mortgage on a debtor's matched parcel, no release of it matched, whose lender's name
+# names one registry entity (FDIC institutions included) whose status is not active (inactive,
+# dissolved, revoked, merged ...). Who holds the lien now is for the reader to find out.
+name: lender_not_active
+description: Unreleased mortgages whose lender is listed as no longer active
+requires: [lien_status, derived_fact]
+params: {}
+sql: |
+  WITH st AS (
+      SELECT subject_id AS lien_uid, related_id AS sos_id, value_text AS registry_status
+      FROM derived_fact
+      WHERE fact = 'lender_registry_status' AND subject_kind = 'instrument'
+        AND NOT starts_with(value_text, 'active')
+  )
+  SELECT l.lien_uid, l.parcel_uid, l.status, CAST(l.amount AS DOUBLE) AS amount,
+         l.amount_basis, s.sos_id, s.registry_status, l.as_of
+  FROM lien_status l JOIN st s USING (lien_uid)
+  WHERE l.status <> 'release_matched' AND NOT l.restricted
+  ORDER BY l.amount DESC NULLS LAST, l.lien_uid, l.parcel_uid, s.sos_id

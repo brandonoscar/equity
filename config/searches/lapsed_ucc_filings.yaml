@@ -1,0 +1,29 @@
+# UCC financing statements past the lapse date the filing office states, with no termination
+# loaded (ucc_filings; or.sos.ucc, ct.sots.liens and co.sos.ucc). A financing statement not
+# continued before it lapses stops perfecting the secured party's interest in the debtor's
+# collateral (UCC 9-515), so another creditor may reach it first. "Past the stated lapse
+# date" only: a continuation the source does not load can have moved the date (see
+# resolve.UCC_SQL). open_claims counts the run's unreleased claims against the same people,
+# which is only filled where the run counts the filing's debtor as a debtor (CT).
+name: lapsed_ucc_filings
+description: UCC financing statements past their stated lapse date, not terminated
+requires: [ucc_filings, claims]
+params:
+  min_days_past_lapse: 0
+sql: |
+  WITH f AS (
+      SELECT * FROM ucc_filings
+      WHERE past_lapse_date AND NOT released
+        AND date_diff('day', lapse_on, as_of) > $min_days_past_lapse
+  ), owed AS (
+      SELECT f.filing_uid, count(DISTINCT c.claim_uid) AS open_claims
+      FROM f JOIN claims c ON len(list_intersect(f.person_ids, c.person_ids)) > 0
+      WHERE NOT c.released AND c.claim_uid <> f.filing_uid
+      GROUP BY f.filing_uid
+  )
+  SELECT f.filing_uid, f.source_id, f.filed_on, f.lapse_on,
+         date_diff('day', f.lapse_on, f.as_of) AS days_past_lapse,
+         f.debtor_names, f.secured_party_names, f.person_ids,
+         coalesce(o.open_claims, 0) AS open_claims
+  FROM f LEFT JOIN owed o USING (filing_uid)
+  ORDER BY open_claims DESC, f.lapse_on DESC, f.filing_uid

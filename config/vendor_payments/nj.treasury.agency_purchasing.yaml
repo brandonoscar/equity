@@ -1,0 +1,26 @@
+# New Jersey Department of the Treasury, "YourMoney Agency Purchasing" (data.nj.gov
+# ubnu-tqu7, ~660K rows, fiscal years 2004-2026; updated monthly). One row per agency,
+# commodity sector and vendor for a fiscal year: vendor name, year-to-date amount. No date
+# finer than the fiscal year, no address.
+# Names individuals as payees: possibly (no payee-type column; 1,383 of 3,000 sampled
+# distinct vendor names are not classified as organizations, 2026-12-09).
+source_id: nj.treasury.agency_purchasing
+state: NJ
+jurisdiction: "34"
+portal: https://data.nj.gov
+dataset: ubnu-tqu7
+id_prefix: "NJ-TREAS:"
+payee:
+  name: vendor_name
+amount: ytd_amt
+partition: {by: value, field: fiscal_year, numeric: true}
+keep: [fy_through_date, department_agency_desc, commodity_sector_desc]
+pii_fields: [vendor_name]
+terms:
+  url: https://data.nj.gov/d/ubnu-tqu7
+  summary: >-
+    New Jersey open data portal (Socrata), Department of the Treasury (YourMoney); public,
+    free, no login; no license on the dataset (read 2026-12-09). robots.txt allows
+    /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

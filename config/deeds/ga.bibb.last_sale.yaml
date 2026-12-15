@@ -1,0 +1,28 @@
+source_id: ga.bibb.last_sale
+state: GA
+county_fips: "13021"
+# Bibb County GA parcel layer (the layer ga.bibb.parcels reads; 71,505 rows, 68,347 with
+# SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it. DEEDPAGE holds
+# the deed book and page together (' 9474  166'); SALEPRICE is text. The layer is the county's
+# 2025 CAMA snapshot (ParcelCAMA_Current_2025): its sales run to December 2024. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 13021-<PARCEL_NO_1>: the ga.bibb.parcels key.
+api: arcgis
+layer_url: https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/arcgis/rest/services/ParcelCAMA_Current_2025/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NO_1, SALEDATE, SALEPRICE, DEEDPAGE]
+date_field: SALEDATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCEL_NO_1, SALEDATE]
+doc_type: DEED
+doc_type_raw: Bibb County GA assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NO_1, county_fips: "13021"}   # = ga.bibb.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0b8a3dedb19b4c3085f0868fcd4e0f38
+  summary: "Macon-Bibb County (GA) ArcGIS Online org zPFLSOZ5HzUzzTQb (publishes the county's commission districts, blight and tax-sale layers), item 'ParcelCAMA_Current_2025' ('2025 Parcel CAMA Layer'); public FeatureServer, no login, token or fee. The item's accessInformation and licenseInfo are empty (read 2026-11-25); no use-restriction text found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

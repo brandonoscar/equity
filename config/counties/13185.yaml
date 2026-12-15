@@ -6,6 +6,7 @@ state: GA
 # Assessors' CAMA table: owner name, owner mailing address, last deed book/page.
 layer_url: https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/TaxParcel/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "185"}

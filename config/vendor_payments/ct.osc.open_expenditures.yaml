@@ -1,0 +1,30 @@
+# Connecticut Office of the State Comptroller, "State of CT: Open Expenditures - Ledger
+# Current" (data.ct.gov ajdm-rvz7, ~6.4M payment lines, 2019-07 to date; updated daily).
+# One row per invoice line paid: vendor name and id, payment date, amount, department,
+# contract and PO numbers. No vendor address.
+# Names individuals as payees: yes. vendor_type 'Individual - Sole Proprietor' (~569K rows);
+# redacted payees print as 'Undisclosed' (dropped by the query, and skipped).
+source_id: ct.osc.open_expenditures
+state: CT
+jurisdiction: "09"
+portal: https://data.ct.gov
+dataset: ajdm-rvz7
+id_prefix: "CT-OSC:"
+payee:
+  name: vendor
+  id: vendor_id
+amount: amount
+date: payment_date
+partition: {by: month, field: payment_date}
+where: "vendor != 'Undisclosed'"
+keep: [department, contract_number, purchase_order_number, payment_id, payment_status, vendor_type]
+skip_names: [Undisclosed]
+pii_fields: [vendor]
+terms:
+  url: https://data.ct.gov/d/ajdm-rvz7
+  summary: >-
+    Public Domain (dataset license field, read 2026-12-09). Connecticut open data portal
+    (Socrata), Office of the State Comptroller; free, no login. robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

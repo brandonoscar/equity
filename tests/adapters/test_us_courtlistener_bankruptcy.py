@@ -115,6 +115,13 @@ def test_normalize_merges_copies_of_one_case_and_skips_the_rest() -> None:
     assert cases["mdb:0:25-bk-00010"]["closed_on"] is None  # one copy is not terminated
     assert cases["mdb:0:25-bk-00011"]["closed_on"] is None
     assert cases["mdb:0:25-bk-00012"]["filed_on"] is None
+    events = {(e["case_uid"], e["event"], e["event_date"]) for e in of(got, "bankruptcy_event")}
+    assert events == {
+        ("mdb:0:25-bk-21909", "petition", date(2025, 12, 19)),
+        ("mdb:0:25-bk-21909", "closed", date(2026, 4, 1)),
+        ("mdb:0:25-bk-00010", "petition", date(2025, 12, 19)),
+        ("mdb:0:25-bk-00011", "petition", date(2026, 2, 1)),
+    }
     assert len(of(got, "source_record")) == 6
     by_case = Counter(cp["case_uid"] for cp in of(got, "case_party"))
     # The same name in two copies is one debtor; the alias string is one more (split later).

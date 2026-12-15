@@ -1,0 +1,39 @@
+source_id: oh.geauga.delinquent_taxes
+state: OH
+county_fips: "39055"   # Geauga County (Chardon)
+# Geauga County Auditor real estate site, Delinquent List (the delinquent land list the auditor
+# compiles under ORC 5721.03), exported as CSV by the site's own button: one row per parcel
+# with delinquent real property tax for the tax year: property number, owner, school district,
+# property address and the amount owed (2026-12-02: 868 parcels for tax year 2025, $17.67M).
+# The tax year in the export link changes each year, so the link is found on the list page.
+# Delinquent taxes are a lien on the parcel (ORC 5721.10); no date per row, so the date is the
+# day the list was read. No Geauga owner layer is loaded (the Ohio statewide parcel layer is
+# blocked by its host's robots.txt), so the parcel link waits for one; owners are matched by
+# name. The same platform serves Logan and Guernsey counties, whose exports were empty on
+# 2026-12-02. Debt kind: tax_delinquency.
+api: csv
+url: https://realestate.geauga.oh.gov/DelinquentList/Polsub
+link_from:
+  page: https://realestate.geauga.oh.gov/DelinquentList/Polsub
+  pattern: '/DelinquentList/ExportCsv\?TaxYear=[0-9]{4}$'
+single_partition: true
+listed_on: listed_on
+date_field: listed_on
+uid: property_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Geauga County delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: location_address, state_const: OH}   # the property
+  - {role: creditor, const: Geauga County Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "39055"}
+extra_pii: [location_address]
+terms:
+  url: https://realestate.geauga.oh.gov/DelinquentList/Polsub
+  summary: "Geauga County Auditor real estate site, the published delinquent land list with its own CSV export button, free, no login; no license or use restriction stated. robots.txt disallows /RealEstate, /ManufacturedHome and /Distribution, not /DelinquentList."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

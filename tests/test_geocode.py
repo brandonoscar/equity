@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping
+from datetime import date
 from pathlib import Path
 
 import duckdb
@@ -29,12 +30,21 @@ def test_parse_response() -> None:
         "Match", "Exact", "4600 SILVER HILL RD", "WASHINGTON", "DC", "20233")  # fmt: skip
     assert a1.lon == pytest.approx(-76.928366) and a1.lat == pytest.approx(38.845056)
     assert (a1.tiger_line_id, a1.side) == ("657091557", "L")
+    assert (a1.state_fips, a1.county_fips, a1.tract_geoid, a1.block_geoid) == (
+        "24", "24033", "24033802405", "240338024052004")  # fmt: skip
+    assert got["a2"].tract_geoid is None
     assert got["a2"].match == "No_Match" and got["a2"].line1 is None
     assert got["a3"].match == "Tie" and got["a3"].lon is None
     assert geocode._matched("NO COMMAS") == (None, None, None, None)
     bad = b'"b1","x","Match","Exact","1 A ST, B, CC, 1234X","not,a-point","",""\n,,\n'
     (b1,) = geocode.parse_response(bad)
     assert (b1.zip5, b1.lon, b1.tiger_line_id) == (None, None, None)
+    # A locations-only answer (no geography columns), and a county code without its state.
+    old = b'"c1","x","Match","Exact","1 A ST, B, DC, 20001","-77,38","1","R"\n'
+    assert geocode.parse_response(old)[0].county_fips is None
+    odd = b'"c2","x","Match","Exact","1 A ST, B, DC, 20001","-77,38","1","R","","001","1","1"\n'
+    c2 = geocode.parse_response(odd)[0]
+    assert (c2.state_fips, c2.county_fips, c2.tract_geoid, c2.block_geoid) == (None,) * 4
 
 
 def _lake(tmp_path: Path) -> Path:
@@ -80,15 +90,44 @@ def test_run_writes_parts_and_never_resends(tmp_path: Path) -> None:
                    "by_match": {"Match/Exact": 1, "No_Match": 1, "Tie": 1}}  # fmt: skip
     body = sent[0].decode()
     assert 'name="benchmark"' in body and "Public_AR_Current" in body
+    assert 'name="vintage"' in body and "Current_Current" in body
     assert 'filename="addresses.csv"' in body and "a1,4600 Silver Hill Rd" in body
     part = lake / geocode.SOURCE_DIR / geocode.TABLE / "00000.parquet"
-    rows = duckdb.connect().execute(
-        f"SELECT address_id, match, zip5 FROM '{part.as_posix()}'").fetchall()  # fmt: skip
-    assert rows == [("a1", "Match", "20233"), ("a2", "No_Match", None), ("a3", "Tie", None)]
+    rows = (
+        duckdb.connect()
+        .execute(f"SELECT address_id, match, zip5, tract_geoid, vintage FROM '{part.as_posix()}'")
+        .fetchall()
+    )
+    assert rows == [("a1", "Match", "20233", "24033802405", "Current_Current"),
+                    ("a2", "No_Match", None, None, "Current_Current"),
+                    ("a3", "Tie", None, None, "Current_Current")]  # fmt: skip
     assert geocode.pending(lake, ["zz.debts"], 10) == []
     assert geocode.run(lake, ["zz.debts"], 1, client)["sent"] == 0
     assert len(sent) == 1
     assert geocode.pending(tmp_path / "empty", ["zz.debts"], 10) == []
+
+
+def test_situs_addresses_of_current_parcels_and_leads(tmp_path: Path) -> None:
+    lake = _lake(tmp_path)
+    d = lake / "zz.debts" / "parcel"
+    d.mkdir()
+    con = duckdb.connect()
+    con.execute("CREATE TABLE p (parcel_uid VARCHAR, situs_address_id VARCHAR, "
+                "superseded_at TIMESTAMPTZ)")  # fmt: skip
+    con.executemany("INSERT INTO p VALUES (?, ?, ?)", [
+        ("p1", "a1", None), ("p2", "a3", None),
+        ("p3", "a2", "2026-01-01"),  # superseded: its address is not a current situs
+        ("p4", "a5", None),          # no state or ZIP: never sent
+    ])  # fmt: skip
+    con.execute(f"COPY p TO '{(d / '0.parquet').as_posix()}' (FORMAT parquet)")
+    assert [r[0] for r in geocode.situs_pending(lake, ["zz.debts"], 10)] == ["a1", "a3"]
+    leads = tmp_path / "matches.parquet"
+    con.execute(f"COPY (SELECT 'p2' AS parcel_uid) TO '{leads.as_posix()}' (FORMAT parquet)")
+    assert [r[0] for r in geocode.situs_pending(lake, ["zz.debts"], 10, leads)] == ["a3"]
+    geocode.write_part(lake, [geocode.Geocoded("a3", "Tie", None, *([None] * 8))],
+                       date(2026, 12, 10))  # fmt: skip
+    assert geocode.situs_pending(lake, ["zz.debts"], 10, leads) == []
+    assert geocode.situs_pending(lake, ["zz.none"], 10) == []
 
 
 def test_batch_limits_and_http_errors() -> None:
@@ -122,6 +161,18 @@ def test_main_and_debtor_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     assert json.loads(capsys.readouterr().out) == {"sent": 0}
     assert geocode.main(["--lake", str(tmp_path), "--all-debtors"]) == 0
     assert calls[0] == (tmp_path, ["zz.a"], 2) and len(calls[1][1]) > 10
+    seen: list[tuple[list[str], bool, Path | None]] = []
+
+    def fake_situs(lake: Path, sources: list[str], max_batches: int, situs: bool = False,
+                   leads: Path | None = None) -> dict[str, int]:  # fmt: skip
+        seen.append((list(sources), situs, leads))
+        return {"sent": 0}
+
+    monkeypatch.setattr(geocode, "run", fake_situs)
+    assert geocode.main(["--lake", str(tmp_path), "--situs", "zz.p", "--leads", "m.parquet"]) == 0
+    assert seen == [(["zz.p"], True, Path("m.parquet"))]
+    with pytest.raises(SystemExit):
+        geocode.main(["--sources", "zz.a", "--leads", "m.parquet"])
 
 
 def test_runs_as_a_module(monkeypatch: pytest.MonkeyPatch) -> None:

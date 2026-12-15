@@ -1,0 +1,29 @@
+# City of Baton Rouge / Parish of East Baton Rouge, "Open Checkbook BR" (data.brla.gov
+# 7qhq-wwsg, ~819K rows, 2017-09 to date; updated daily). One row per invoice line paid:
+# vendor name and ZIP, check date and number, amount, department, source document. The
+# 'ONE TIME PAY VENDOR - <purpose>' payees (jurors, witnesses, refunds, P-card) name nobody
+# and are skipped.
+# Names individuals as payees: possibly (no payee-type column; 1,291 of 3,000 sampled
+# distinct vendor names are not classified as organizations, 2026-12-09).
+source_id: la.baton_rouge.open_checkbook
+state: LA
+jurisdiction: "22033"
+portal: https://data.brla.gov
+dataset: 7qhq-wwsg
+id_prefix: "EBR-CHK:"
+payee:
+  name: vendor_name
+  address: {zip: vendor_zip}
+amount: line_item_amount
+date: check_date
+partition: {by: month, field: check_date}
+keep: [department, check_number, source_document, object_desc, payment_status]
+skip_pattern: "^ONE TIME PAY VENDOR"
+pii_fields: [vendor_name]
+terms:
+  url: https://data.brla.gov/d/7qhq-wwsg
+  summary: >-
+    Public Domain (dataset license field, read 2026-12-09). Baton Rouge open data portal
+    (Socrata); free, no login. robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

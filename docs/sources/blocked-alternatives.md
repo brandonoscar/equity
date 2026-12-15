@@ -42,13 +42,15 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Harris County TX Clerk foreclosure notices (FRCL_R.aspx) | None (no open-data or ArcGIS copy found) | not available | Existing `tx.harris.delinquent_taxes`, `tx.harris.tax_judgments` cover the tax side only |
 | Statewide public-notice sites (PNRC, FL 50.0211) | None | not available | Search portals, no bulk file |
 | Detroit DAH blight archive (629,962 tickets) | The current DAH layer on services2.arcgis.com already holds 915,638 tickets back to 2004 | built (`mi.detroit.blight_judgments`) | The opengis.detroitmi.gov archive service now answers 404 "Service not found" |
-| Franklin OH Municipal Court eviction CSVs | Host now reachable (monthly CSVs with tenant and landlord names and addresses) | not available | robots.txt `Disallow: /storage/shared/*` covers the CSVs; not used |
+| Franklin OH Municipal Court eviction CSVs | Host now reachable (monthly CSVs with tenant and landlord names and addresses) | not available | robots.txt `Disallow: /storage/shared/*` covers the CSVs; not used. Re-checked 2026-12-14: 13 monthly CSVs listed, still disallowed |
 | Dallas County JP eviction list | None | not available | The page now answers 404 |
 | MD District Court eviction data (mvqb-b4hf) | Host now reachable (814,426 rows) | not built | No party names: case number, tenant city/ZIP, event dates only |
+| Shelby County TN eviction cases (Data Midsouth, 271,472 cases) | Checked 2026-12-11 | not available | robots.txt disallows `/api/` and `/explore/download` for all agents; not used (docs/sources/evictions.md) |
+| Eviction Lab tracking and tract files | Checked 2026-12-11 | not available | Aggregates only; evictionlab.org answers this project's client with a CloudFront 403 (not worked around) |
 | MI EGLE perfected environmental liens | None | not available | www.michigan.gov answers Akamai 403 |
 | Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397) | not built | 3 liens on the list; wrapped PDF cells; not worth an extractor |
 | WI DNR contamination liens | Not found as a list | not available | |
-| SC DOR top delinquent taxpayers | The list is served by MyDORWAY (mydorway.dor.sc.gov) | proxy-blocked here | dor.sc.gov itself is reachable and says every listed taxpayer has a filed lien; retry from an allowed network |
+| SC DOR top delinquent taxpayers | The list is served by MyDORWAY (mydorway.dor.sc.gov) | bot wall | dor.sc.gov itself is reachable and says every listed taxpayer has a filed lien. Re-checked 2026-12-14 from outside the cloud proxy: F5 bot-defense cookie check with hCaptcha, so not used |
 | NY court landlord-tenant XML (ww2.nycourts.gov) | None | not available | Redirects to www.nycourts.gov, Cloudflare challenge |
 | NJ Lawyers' Fund (LFCP) payouts | None | not available | njcourts.gov serves an Imperva "Pardon Our Interruption" challenge |
 | OH LFCP reimbursements | Page reachable | not built | The reimbursements page carries no per-claim table |
@@ -61,7 +63,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Bankruptcy claims registers (Kroll, Epiq, Stretto) | None | not available | robots / 403 |
 | Bankruptcy RSS disallowed by robots (pamb, mdb, canb, arwb, areb, kyeb, utb, wawb, nmb, wiwb) | None | not available | robots.txt |
 | King County WA sales file EXTR_RPSale.csv | None without the RCW 42.56.070(9) acknowledgement | needs legal read | Unchanged (reports/Legal reads needed.md) |
-| Broward FL official-records FTP; Pasco subscription | None | needs request (subscription) | |
+| Broward FL official-records FTP; Pasco subscription | None | needs request (subscription) | Broward's index-files page (broward.org) answers a Cloudflare managed challenge (2026-12-14), so not used |
 | Other FL clerks' free subscriber files | Hillsborough's publicrec site also publishes a daily "Money in Escrow" (foreclosure sale surplus) PDF and a tax-deed claim workbook | not built | Hillsborough OR, civil and garnishment files are already built; the escrow PDF wraps case captions across lines |
 | IL PTAX additional buyers (dwt7-rycp) and sellers (rzbz-mw8b) | Hosts now reachable (1,274,547 and 1,105,502 names, Public Domain) | built (joined into `il.ptax.transfers`) | New Socrata `enrich` in config/liens: every co-buyer and co-seller becomes a grantee / grantor on the declaration's DEED |
 | IL PTAX Cook/Chicago forms (vbnw-q5s8) | Reachable | not built | Form flags and amounts, no names |
@@ -72,7 +74,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Wake County NC real estate data file | None | not available | services.wake.gov answers 403 |
 | Mechanic's liens as a separate type | None | not available | FL LN code not separable |
 | Building permits: East Baton Rouge 7fq7-8j7r | Socrata, Public Domain | built (`la.ebr.building_permits`) | Owner tied to the site address (no parcel id) |
-| Building permits: Collin County 82ee-gbj5 | None | proxy-blocked here | data.collincountytx.gov TLS connect fails through the proxy |
+| Building permits: Collin County 82ee-gbj5 | None needed | **built** | `tx.collin.cad_building_permits`, 117,576 permits in the lake (built by the GitHub Actions lake job, which this proxy does not limit). The host sits behind Imperva, which refused a TLS handshake from a non-cloud connection on 2026-12-14 |
 | Building permits: Chicago, Austin, Seattle | Socrata portals | built (`il.chicago.building_permits`, `tx.austin.construction_permits`, `wa.seattle.building_permits`) | Chicago PINs are 10-digit block PINs, Austin TCAD ids mixed, so no parcel links |
 | Recorder records-request pilot (FL, NY, TX Tarrant, GA, MD, NC Wake, WV Harrison, IA ICRA, ID Ada, CT, NV, WY, OH, PA; HI BOC) | None | needs request | |
 | Tennessee "Property Boundaries Public Use" owners | Four county owner layers are already loaded (Davidson, Hamilton, Rutherford, Washington) | not available beyond those | Shelby: Cloudflare challenge; Knox (KGIS): 401 login; Williamson and Clarksville GIS proxy-blocked here |
@@ -240,7 +242,7 @@ The owner set the rule on 2026-11-28: nothing paid, PACER included (`config/pace
 | Henrico VA tax parcels | The county's hosted copy is a 735-row 2022 extract. |
 | Kentucky and West Virginia SOS bulk business data | Subscription services for prepaid account holders (paid). |
 | Ohio SOS business reports (free, monthly) | The site answered with a maintenance page (HTTP 403) on 2026-11-28; retry. |
-| South Carolina DOR top delinquent taxpayers | Lists sit in the MyDORWAY web app; the connection was refused from this environment. |
+| South Carolina DOR top delinquent taxpayers | Lists sit in the MyDORWAY web app, behind an F5 bot-defense check and hCaptcha (2026-12-14). Not used. |
 | Wyoming DOR excise delinquent taxpayer list | The page answers 404 (moved). |
 
 ### Owner decisions of 2026-11-28
@@ -252,7 +254,7 @@ The owner approved four held sources (API keys stay on hold):
 | Albany County NY delinquent parcels | **Built:** `ny.albany.delinquent_parcels`, 5,174 parcels, parcel-linked to `ny.statewide.parcels` (SWIS + SBL) and `ny.local_rolls.parcels` (SWIS + print key) in the NY run. Tagged `not_for_collection_or_enforcement` from the item's license. |
 | Indiana tax sale lists | **Built:** `in.hammond.tax_sale_2027` (142 Lake County parcels with owner mailing addresses, parcel-linked to `in.lake.parcels`), tagged `no_commercial_name_address_lists`. The Muncie list is the same sale as `in.delaware.tax_sale`, already loaded. Vanderburgh's 2026 tax sale layer (maps.evansvillegis.com) did not answer from this environment; retry. |
 | Nassau County NY delinquent taxes | **Built:** `ny.nassau.delinquent_general_taxes` (6,592 parcels, $24.1M) and `ny.nassau.delinquent_school_taxes` (5,078 parcels, $47.6M) from the weekly DQ110 PDFs, tax year 2026, in the NY run. Nassau's towns are in `ny.local_rolls.parcels`, but the report's section/block/lot did not match the rolls' print keys in a spot check, so rows match by owner name. |
-| Florida Sunbiz bulk files | Not built yet. The HTTPS portal (sftp.floridados.gov) has `robots.txt: Disallow: /` for all agents, so it is not used. The state's own instructions invite "a secure FTP client of your choice" with the published Public account, which robots.txt does not govern, but port 22 is closed from this environment: it would run from a GitHub Actions runner and needs an SFTP client library added to `pyproject.toml` (CODEOWNERS). |
+| Florida Sunbiz bulk files | Not built yet. The HTTPS portal (sftp.floridados.gov) has `robots.txt: Disallow: /` for all agents, so it is not used. The state's own instructions invite "a secure FTP client of your choice" with the published Public account, which robots.txt does not govern, but port 22 is closed from this environment: it would run from a GitHub Actions runner and needs an SFTP client library added to `pyproject.toml` (CODEOWNERS). Owner decision 2026-12-14: the shared login counts as phase 2; stay phase 1, not built. |
 
 ### No-barrier pass (2026-11-28)
 
@@ -289,6 +291,46 @@ The owner approved four held sources (API keys stay on hold):
 | Alabama Department of Revenue transcripts of tax-delinquent land held by the State | **Built:** `al.dor.state_held_tax_land`: one weekly PDF per DOR county code (68), 15,992 State-held certificates of sale in 40 counties, $7.84M bid at tax sale, sold to the State 1983-2026; parcel-linked to the 16 county layers (exact ids checked live: 12/12 in most counties, 8/12 Mobile), in the AL run. The in-house PDF reader now decodes ASCII85 streams (Oracle Reports). |
 | Jefferson County KY (Louisville) Clerk delinquent property listing | **Built:** `ky.jefferson.delinquent_tax_bills`: the real estate bills eligible for the July 2026 certificate-of-delinquency sale (3,568 bills, tax year 2025, $9.64M), in the KY run. No Jefferson County owner layer is loaded (LOJIC's services answered "maintenance" on 2026-11-28; the PVA's owner data is not offered free), so they meet owners in the Northern Kentucky layers only. The tangible-property .xlsx (367 business accounts, bill number and name in one cell) is not read. |
 | Oklahoma County Treasurer active resale list | The 2026 resale is complete ("See You Next Year"); the list is empty until the next resale. Revisit in May. |
+| Knox County TN Trustee Tax Sale 25 results (trustee.knoxcounty.org) | 4-page PDF of the June 2026 sale: defendants, minimum bid and excess proceeds (about 100 parcels). Knox is outside the TN Comptroller's statewide parcel system and no Knox owner layer is loaded, so it would match no parcel; small. Not loaded for now (excess proceeds are a possible lead type later). |
+| Nashville (Davidson) Clerk and Master delinquent tax sales | The sale lists are published only in the Nashville Ledger; the page gives dates, no list. |
+| Shelby County TN delinquent tax sale list | No list on the Trustee's or Land Bank's sites; notices run in the Memphis Daily News. |
+| Greenville County SC Forfeited Land Commission list, Oconee SC sale list | Greenville's FLC list online is from 2020 (stale); Oconee's sale-list page links no file. |
+| Yellowstone County MT delinquent parcel list (Treasurer, Tax Sales) | The page says the list is posted "at the bottom of this web page" in the assignment season; not posted on 2026-12-02. Revisit in July. |
+| Larimer County CO tax lien sale list | larimer.gov answers a Cloudflare challenge (403): not fetched. |
+| Mississippi Secretary of State tax-forfeited inventory | Search needs an account, and sos.ms.gov answers a bot challenge (403): not usable. |
+| Seminole County FL delinquent real estate tax list | Published only as newspaper notices on a third-party notice site (seminolecountyfl.column.us, a JavaScript app); no file. |
+| Escambia County FL tax certificate sale list | Only the 2023 sale PDF is posted (stale). |
+| Miami-Dade Tax Collector delinquent tangible personal property notice | mdctaxcollector.gov answers a Cloudflare challenge (403): not fetched. |
+| Leon County FL Tax Collector certificate lists (open, county-held, redeemed) | **Robots:** the zipped spreadsheets (4,821 open certificates with owner, holder and face amount on 2026-11-02) are served under /Portals/, which leontaxcollector.net/robots.txt disallows. Not fetched. |
+| LienHub county-held certificate lists (Charlotte, Hillsborough and other FL counties) | lienhub.com answers a Cloudflare challenge (403), robots.txt included: not fetched. |
+| Sarasota County FL county-held tax certificates | **Built:** `fl.sarasota.county_held_certificates` (PDF, 232 certificates 2020-2026, $96.6K face), parcel-linked to `fl.statewide.parcels`, in the FL run. |
+| Palm Beach County FL county-held tax certificates | **Built:** `fl.palm_beach.county_held_certificates` (spreadsheet replaced with each update; 831 certificates on 2026-12-02), parcel-linked to `fl.statewide.parcels` (PIN without dashes), in the FL run. |
+| Geauga County OH delinquent land list (Auditor real estate site, CSV export) | **Built:** `oh.geauga.delinquent_taxes` (868 parcels, tax year 2025, $17.67M), in the OH-COUNTIES run, matched by owner name (no Geauga owner layer loaded). The same vendor site serves Logan and Guernsey (exports empty on 2026-12-02) and Lorain (already loaded from its GIS layer). Geauga also publishes a daily full-county extract (PublicRecordsExtract.zip, 366 MB of XML: owners, appraisal, transfers, payments); a reader for it would add Geauga owners and values. Logan, Guernsey and Lorain answer 404 for that extract. |
+| Lee, Pinellas, St. Lucie FL county-held certificate lists | Lee's list is on LienHub (Cloudflare); Pinellas's tax portal (pinellas.floridatax.us) is a per-account search with no list; St. Lucie's site links no certificate list. |
+| NYS DTF Top 100 delinquent taxpayers (individuals, businesses) | **Built:** `ny.dtf.top100_individuals` and `ny.dtf.top100_businesses` (the same pages, updated July 1, 2026; warrants filed from 2025-07-01 are skipped because `ny.dtf.tax_warrants` already holds them), in the NY run. The HTML reader repeats rowspan cells down and file sources read 'Sep 30, 2021' dates (`text_dates`). |
+| Pike County PA 2026 judicial sale | **Built:** `pa.pike.judicial_sale` (7 parcels; the owner as listed for the sale, with the roll's mailing address on unsold repository parcels), in the PA run. |
+| Allegheny County PA conservatorship filings (WPRDC) | **Built:** `pa.allegheny.conservatorship_filings` (582 Act 135 petitions; only petitioners are named, the owner comes from the parcel), in the PA-ALLEGHENY run. |
+| King County WA Real Property Tax Receivables (dkna-i698) | **Built:** `wa.king.rp_tax_receivables` (receivables still owed, per tax account; see its config for how the account is tied to a parcel and owner). |
+| Carbon County PA judicial sale layer | **Built:** `pa.carbon.judicial_sale` (the county's 'Judicial_Sale_Parcels' layer; its service description says 2019, see the config). |
+| Cincinnati Vacant & Foreclosed Property Registration (w3jp-dfxy) | Address and case status only: no owner name and no parcel id. **Built 2026-12-11** as `oh.cincinnati.vacant_foreclosed_registrations` (OTHER instruments by address, like `oh.cincinnati.code_enforcement`; see "Code violations, vacancy and demolition orders" below). |
+| Pierce County WA Tax Parcels (PCWA_OpenData) | **Built:** `wa.pierce.parcels` (340,482 parcels: values, site and mailing address, senior / disability exemption; no owner or taxpayer names, as Business_Name is the business on site, not the owner), in the WA run. |
+| Arkansas COSL post-sale results (cosl.org/Home/PostSaleResult) | Sold parcels with sale number, date, parcel and bidder, rendered without an HTML table, and no former owner: adds little to `ar.cosl.unsold_tax_parcels`. Not loaded. |
+| Bexar County TX Clerk foreclosure notices (ForeclosuresProd MapServer) | **Built:** `tx.bexar.mortgage_foreclosures` and `tx.bexar.tax_foreclosures` (notices of foreclosure sale by document number and address). |
+| Florida DOR NAL/SDF/NAP tax-roll files (floridarevenue.com PTO Data Portal) | **Built:** `fl.dor.nal`, `fl.dor.sdf` and `fl.dor.nap`, in the FL run. |
+| Hamilton County TN Assessor export (AssessorExportCSV.zip) | Redundant: `tn.hamilton.parcels` already loads owners and mailing addresses from the county GIS. |
+| Alameda County CA Parcels, Clark County WA Taxlots for Public Use | **Built:** `ca.alameda.parcels` and `wa.clark.taxlot_sales` (no owner names in either layer; values, mailing addresses, exemptions and sales). |
+| Cook County Assessor tax-exempt parcels (vgzx-68gb), commercial valuation (csik-bsws) | **Built:** `il.cook.tax_exempt_parcels`. The commercial valuation table has no owner names: not loaded. |
+| Buffalo NY 2026 Final Assessment Roll (data.buffalony.gov 4t8s-9yih) | Redundant: `ny.local_rolls.parcels` already carries every Erie County city and town roll, Buffalo included. |
+| NJ Treasury SR-1A sales files | Grantee names blank (Daniel's Law), as recorded in docs/sources/recorder-sources.md: cannot show a debtor's transfers. Not loaded. |
+| Dallas, Travis, Harris CAD bulk exports (dallascad.org DataProducts, traviscad.org largefiles, hcad.org pdata) | **Built:** `tx.dallas.cad_roll`, `tx.travis.cad_roll` and `tx.harris.cad_roll` (monthly rebuild). |
+| Denton CAD data downloads (dentoncad.com) | The site serves a "Public Portal" shell to plain HTTP (even /robots.txt), so terms and robots cannot be read. Owners already come from `tx.statewide.parcels`. Not loaded. |
+| Missouri DNR asbestos abatement project notifications (data.mo.gov 6kbj-tfd9) | Project notices naming the building owner and contractor; not a debt, licence or ownership record. Not loaded. |
+| Oregon SOS campaign finance penalty notices (data.oregon.gov fku5-vh2b) | Penalties owed by political committees, not people or property owners. Not loaded. |
+| Virginia DPOR regulant lists (dpor.virginia.gov/RegulantLists) | **Built:** `va.dpor.contractors`, `va.dpor.real_estate` and `va.dpor.common_interest` (26 files), and `va.dpor.regulants` (the other 144 current and active board files: appraisers, architects and engineers, cosmetology and more), refreshed every 5 business days. Inactive files left out (no status column). |
+| California DRE licensee list (secure.dre.ca.gov/datafile/CurrList.zip) | **Built:** `ca.dre.licensees` (salespersons, brokers, corporations and officers, updated daily); the licence CSV reader reads a zip member in byte windows of the uncompressed file. |
+| Missouri county clerk liquor licences (data.mo.gov hbmv-rqk9) | **Built:** `mo.atc.county_clerk_licenses`. |
+| Cincinnati business licences (data.cincinnati-oh.gov 7dk3-gngs) | `business_name` is empty on all 35,383 rows: names no licensee. Not loaded. |
+| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | **Built:** `il.chicago.building_violations`, `ny.nyc.hpd_violations`, `mo.kansas_city.npd_violations` and `mo.kansas_city.dangerous_buildings`, `oh.cincinnati.code_enforcement`. Cambridge and Montgomery MD: no owner names and no amounts owed; not loaded. 2026-12-11: Montgomery MD k9nj-z35d **built** as `md.montgomery.housing_code_violations` (address-only OTHER instruments, as Chicago and Cincinnati are); Cambridge and Montgomery MD qdey-wt67 still not loaded. |
 
 ### Sales under writs of execution (2026-12-01)
 
@@ -315,3 +357,125 @@ Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson
 | Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
 | Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
 | Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |
+
+### Judgment amounts and recorder indexes (2026-12-05)
+
+- **Harris County District Clerk civil judgments** (`tx.harris.district.civil_judgments`,
+  25,647 judgments): no free file has an amount. The monthly extracts and the field-code list
+  carry case, parties, judgment date and disposition only. Amounts are in the judgment
+  documents, which need a registered District Clerk account (a login): owner decision.
+- **Citrus County civil** (`fl.citrus.civil`, 25,549 judgments): the bulk export's docket
+  text states an amount on very few cases. `judgment.principal` is now filled only where a
+  docket line says "JUDGMENT AMOUNT $..." and there is exactly one such amount (19 judgments
+  in the current export). The judgments themselves are recorded in Official Records, whose
+  terms forbid automated access; route: a Chapter 119 records request.
+- **Recorder indexes**: Harris County Clerk built (`tx.harris.clerk.rp`); Wayne MI and
+  Miami-Dade are behind Cloudflare challenges and Citrus OR terms forbid automation. Details,
+  phase-2 and paid options: `recorder-sources.md`, "Mortgage and release coverage, priority
+  counties".
+
+### Environmental sites and designations (2026-12-11)
+
+- **EPA hosts closed to scripts by robots.txt:** `semspub.epa.gov` (Superfund site documents)
+  and `enviro.epa.gov` (Envirofacts pages) `Disallow: /`; `geopub.epa.gov` disallows
+  `/arcgis/`. Used instead: EPA's layers on ArcGIS Online (`services.arcgis.com`, no
+  robots restriction) and the ECHO Exporter (`echo.epa.gov/files/echodownloads/`, allowed,
+  Crawl-delay 10). Built: `us.epa.npl_sites`, `us.epa.npl_boundaries`,
+  `us.epa.cimc_brownfields`, `us.epa.echo.facilities`.
+- **ACRES cleanup dates:** not in any current bulk file. The CIMC Sites layer gives only
+  indicators; EPA's `ACRES_cleanups_10_19_21` layer has completion dates but is a 2021
+  snapshot; Envirofacts (`data.epa.gov/efservice`) has no ACRES table. Not loaded.
+- **`tigerweb.geo.census.gov`:** robots.txt answers with a "Request Rejected" page; not used
+  (TIGER/Line files on `www2.census.gov` instead).
+- **NWI state shapefiles:** the shapefile download names return 403 (not published); the
+  state geopackages exist (Albers, 45 MB to 3.3 GB) but need a reprojection step. Built
+  instead: `us.fws.nwi` from the FWS Wetlands MapServer, per county box. Details:
+  `environment-designations.md`.
+
+### Code violations, vacancy and demolition orders (2026-12-11)
+
+City and county open data searched through the Socrata discovery API, ArcGIS Online search and
+CKAN package search, then each candidate read live (row count, date range, fields, robots.txt,
+license). All built sources are generic lien-adapter configs (`config/liens/`, and
+`config/deeds/ny.nyc.dob_violations.yaml` for its YYYYMMDD text dates), each with a pseudonymized
+fixture; none is in a match run except as noted. Inspector names and phones, e-mail
+addresses and free-text notes are left out with `select`.
+
+| source_id | Publisher | Rows on 2026-12-11 |
+|---|---|---|
+| `nc.charlotte.code_enforcement_cases` | Charlotte HNS (ArcGIS) | 427,279 cases 2019-2026, Mecklenburg parcel |
+| `nc.charlotte.demolition_orders` | Charlotte HNS orders to demolish (ArcGIS, append) | 13 |
+| `nc.greensboro.code_compliance_cases` | Greensboro (ArcGIS table) | 98,696 cases 2011 to 2024-06 (no newer rows), owner and mailing address |
+| `nc.durham.code_violations` | Durham NIS open cases (ArcGIS Online, append, listed_on) | 997 |
+| `nc.fayetteville.code_enforcement` | Fayetteville (ArcGIS, rolling 12 months, append) | 14,907 |
+| `az.scottsdale.code_violations` | Scottsdale (ArcGIS) | 18,912 since 2021-09, Maricopa APN |
+| `az.maricopa.code_violations` | Maricopa County unincorporated (ArcGIS Online) | 2,742 (2008 to 2024-11), APN |
+| `ga.dekalb.code_enforcement` | DeKalb County (ArcGIS, Hansen) | 34,677 (2011-2026) |
+| `tn.nashville.property_standards_violations` | Metro Nashville Codes (ArcGIS Online) | 43,101 since 2023-12, owner and parcel |
+| `mi.detroit.completed_demolitions` | Detroit (ArcGIS Online) | 31,959 (2014-2026), parcel |
+| `mi.detroit.demolition_pipeline` | Detroit (ArcGIS Online, append, listed_on) | 30 |
+| `md.baltimore_county.vacant_properties` | Baltimore County PAI vacant registry (ArcGIS) | 631, owner and tax account |
+| `tx.plano.property_standards_violations` | Plano (ArcGIS) | 238,399 since 2000 |
+| `tx.plano.substandard_structure_violations` | Plano (ArcGIS) | 30,273 since 2010 |
+| `al.montgomery.code_violations` | City of Montgomery (ArcGIS) | 95,215 since 2021; 8,612 'Lien Filed' and 4,143 'Lien Released' read as STATUTORY_LIEN (debt kind `code_enforcement_lien`) |
+| `co.el_paso.code_violations` | El Paso County CO (ArcGIS Online; year only) | 6,625 |
+| `ky.louisville.property_maintenance_violations` | Louisville Metro Codes (ArcGIS Online, rolling 30 days, append) | 14,500 violations with citation amounts (debt kind `code_enforcement_charge`) |
+| `tx.fort_worth.code_violations` | Fort Worth (ArcGIS; the Socrata copy spnu-bq4u is gone) | 89,923 since 2014 |
+| `oh.youngstown.code_violations` | Youngstown (ArcGIS Online, append) | 1,760 open, 519 dated, Mahoning parcel |
+| `wi.milwaukee.vacant_buildings` | Milwaukee DNS (CKAN CSV download; CC-BY) | 1,795, tax key |
+| `ny.nyc.hpd_vacate_orders` | NYC HPD (Socrata tb8q-a3ar) | 9,073, BBL |
+| `ny.nyc.hpd_relocation_charges` | NYC HPD Local Law 159 (Socrata 3bkg-usya) | 8,972 building-months with relocation cost (debt kind `code_enforcement_charge`) |
+| `ny.nyc.fdny_vacate_list` | FDNY (Socrata n5xc-7jfa) | 357, BBL |
+| `ny.nyc.hpd_aep_buildings` | NYC HPD AEP (Socrata hcir-3275) | 4,387, BBL |
+| `ny.nyc.dob_violations` | NYC DOB BIS violations (Socrata 3h2n-5cm9) | count timed out; BBL |
+| `la.baton_rouge.condemnations` | Baton Rouge (Socrata uu23-j77y; Public Domain) | 1,168 |
+| `la.nola.code_abatements` | New Orleans (Socrata xv8z-gn8b) | 7,240 |
+| `la.nola.lot_abatement_cases` | New Orleans chapter 66 (Socrata xhih-vxs6) | 23,535 |
+| `tx.austin.code_cases` | Austin (Socrata 6wtj-zbtb; Public Domain) | 82,538 |
+| `tx.austin.repeat_offender_violations` | Austin (Socrata cdze-ufp8) | 3,153 |
+| `md.montgomery.housing_code_violations` | Montgomery County MD DHCA (Socrata k9nj-z35d; Public Domain) | 973,724 items ('No Violations Observed' items skipped) |
+| `mo.kansas_city.demolished_dangerous_buildings` | Kansas City MO (Socrata u8q5-qug6; ODbL) | 1,912 |
+| `oh.cincinnati.vacant_foreclosed_registrations` | Cincinnati (Socrata w3jp-dfxy; Public Domain) | 7,200 |
+
+Not built:
+
+| Candidate | Reason |
+|---|---|
+| Boston ISD Building and Property Violations (data.boston.gov 800a2663...) | The dataset page now answers a Cloudflare Turnstile challenge (403, 'Turnstile verification required'): not fetched. The portal's robots.txt also disallows /api/ and /datastore/. |
+| Reading PA Code Violations (readingpa.data.socrata.com b2kb-9vvv) | robots.txt on the host is `Disallow: /` (all paths, /resource/ included). |
+| Milwaukee vacant buildings on milwaukeemaps.milwaukee.gov (ArcGIS) | robots.txt `Disallow: /`; the same registry is read from the CKAN CSV download instead. |
+| Dallas code violations (Socrata) | Stale: 2018-2019 only. |
+| Fort Worth Code Violations (data.fortworthtexas.gov spnu-bq4u) | Stale or 404; the city's ArcGIS copy is built. |
+| Houston DON code enforcement (CKAN XLSX) | Last updated 2023. |
+| Prince George's County MD code violations (9hyf-46qb) | Stale: last rows 2021. |
+| Gainesville FL code violations (vu9p-a5f7) | Stale: last rows 2023. |
+| Pierce County WA code enforcement (9wmg-abtz), San Mateo County housing violations (g2nt-tbkx) | Quarterly or yearly counts only, no cases. San Mateo's robots.txt is also `Disallow: /`. |
+| Marin County code enforcement (ti2m-gwng) | 520 rows, no dates. |
+| Cambridge MA housing code violations (f8su-kv88) | Kept as decided: small, no owner, amount or parcel. |
+| Fresno, Topeka, Huntington WV code layers | Only enforcement-area polygons, no cases. |
+| Augusta GA demolition list | An address list with no dates. |
+| South Bend demolition orders | Labelled "Historic / Non-Authoritative", 80 rows, last 2025-04. |
+| Wake County "codecases_90days_test" | A test layer. |
+| NYC DOB Safety Violations (855j-jady) | Elevator and device violations, not building condition. |
+| Phoenix, San Antonio, Jacksonville, Atlanta, Denver, Memphis | No open code-case dataset found. |
+
+### Re-checked outside the cloud proxy (2026-12-14)
+
+A probe from a non-cloud connection (GET only, robots.txt first, an honest user agent, no
+logins, forms or retries past a challenge) of the hosts this environment's proxy refuses. The
+lake bundles were read the same day. "Proxy-blocked here" in this file means only this
+environment: the GitHub Actions lake job is not behind it, and every reachable source below was
+already built there.
+
+| Host | Probe result | In the lake |
+|---|---|---|
+| data.pa.gov `xvd7-5r2c` | reachable; about 4.22M rows, one per business and officer; Public Domain | **built** `pa.dos.business`: 2,386,129 businesses, 2,806,945 roles |
+| idh-be.iowa.gov dataset 554 | reachable; one zipped CSV with registered agent name and address (byte ranges ignored) | **built** `ia.sos.business`: 351,617 entities, 350,993 agents |
+| jpwebsite.harriscountytx.gov PublicExtracts | reachable; civil extracts as CSV, TSV or XML by date range (Civil Cases Filed under maintenance) | **built** `tx.harris.jp.judgments` (858,649 instruments), `tx.harris.jp.civil_judgments` (625,981 judgments) |
+| data.collincountytx.gov `82ee-gbj5` | Imperva refused the TLS handshake | **built** `tx.collin.cad_building_permits` (117,576 permits) |
+| fcmcclerk.com evictions | 13 monthly CSVs listed; robots.txt disallows `/storage/shared/*` | not used |
+| broward.org index files | Cloudflare managed challenge (403) | not used |
+| mydorway.dor.sc.gov | F5 bot-defense cookie check, hCaptcha | not used |
+| dos.fl.gov Sunbiz | information pages reachable; downloads need the published shared login | not used (owner: stay phase 1) |
+| api.us.socrata.com catalog | reachable | discovery only |
+| catalog.data.gov | host reachable; `/api/3/action/package_search` now answers 404 | discovery only; the catalog API path has moved |

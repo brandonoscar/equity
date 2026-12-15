@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "amount": "1,708.93",
+   "location_address": "5508 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-006880",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28218&Tax_Year=2025"
+  },
+  {
+   "amount": "4,494.90",
+   "location_address": "8101 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-019024",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28470&Tax_Year=2025"
+  },
+  {
+   "amount": "1,802.54",
+   "location_address": "5508 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-019034",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28486&Tax_Year=2025"
+  },
+  {
+   "amount": "6,536.71",
+   "location_address": "8244 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-019051",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28514&Tax_Year=2025"
+  },
+  {
+   "amount": "1,500.31",
+   "location_address": "8101 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-019052",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28516&Tax_Year=2025"
+  },
+  {
+   "amount": "1,280.16",
+   "location_address": "8244 TEST ST",
+   "owner_name": "TESTOWNER CC0765 INC",
+   "property_number": "03-019086",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=28574&Tax_Year=2025"
+  },
+  {
+   "amount": "4,048.44",
+   "location_address": "2336 TEST ST",
+   "owner_name": "TESTOWNER 77A579",
+   "property_number": "28-006600",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=8785&Tax_Year=2025"
+  },
+  {
+   "amount": "100.62",
+   "location_address": "4391 TEST ST",
+   "owner_name": "TESTOWNER 77A579",
+   "property_number": "28-006700",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=8788&Tax_Year=2025"
+  },
+  {
+   "amount": "54.68",
+   "location_address": "6905 TEST ST",
+   "owner_name": "TESTOWNER E5A189",
+   "property_number": "28-012900",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=8947&Tax_Year=2025"
+  },
+  {
+   "amount": "2.77",
+   "location_address": "8375 TEST ST",
+   "owner_name": "TESTOWNER E5A189",
+   "property_number": "28-022403",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=9211&Tax_Year=2025"
+  },
+  {
+   "amount": "11,197.06",
+   "location_address": "4719 TEST ST",
+   "owner_name": "TESTOWNER 62C832",
+   "property_number": "29-011550",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=9573&Tax_Year=2025"
+  },
+  {
+   "amount": "1,354.51",
+   "location_address": "3595 TEST ST",
+   "owner_name": "TESTOWNER FC560C",
+   "property_number": "29-016500",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=9729&Tax_Year=2025"
+  },
+  {
+   "amount": "6,170.31",
+   "location_address": "4975 TEST ST",
+   "owner_name": "TESTOWNER A530FC",
+   "property_number": "29-039101",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=10349&Tax_Year=2025"
+  },
+  {
+   "amount": "46,592.69",
+   "location_address": "3304 TEST ST",
+   "owner_name": "TESTOWNER FCBF8E",
+   "property_number": "29-043500",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=10472&Tax_Year=2025"
+  },
+  {
+   "amount": "318.38",
+   "location_address": "6053 TEST ST",
+   "owner_name": "TESTOWNER FCBF8E",
+   "property_number": "29-043600",
+   "school_district": "1808 - CHAGRIN FALLS EVSD",
+   "view_property": "https://realestate.geauga.oh.gov/RealEstate/Index?Property_ID=10475&Tax_Year=2025"
+  }
+ ],
+ "url": "https://realestate.geauga.oh.gov/DelinquentList/ExportCsv?TaxYear=2025"
+}

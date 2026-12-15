@@ -1,0 +1,191 @@
+{
+ "dataset": "786x-sbp3",
+ "label": "V-2026-06-30",
+ "part": {
+  "value": "2026-06-30T00:00:00.000"
+ },
+ "portal": "https://data.vermont.gov",
+ "rows": [
+  {
+   "account": "DLC  - Bottle Redemption Exp",
+   "amt": "14.01",
+   "city": "Hinesburg",
+   "fund_description": "Liquor Control Fund",
+   "govtunit": "Department of Liquor & Lottery",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "02320",
+   "vendor": "TESTOWNER 0B3005",
+   "vno": "0000305242"
+  },
+  {
+   "account": "DLC - Agency Commissions",
+   "amt": "25487.11",
+   "city": "Hinesburg",
+   "fund_description": "Liquor Control Fund",
+   "govtunit": "Department of Liquor & Lottery",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "02320",
+   "vendor": "TESTOWNER 0B3005",
+   "vno": "0000305242"
+  },
+  {
+   "account": "DLL Paper Bag Fee Expense",
+   "amt": "0.30",
+   "city": "Hinesburg",
+   "fund_description": "Liquor Control Fund",
+   "govtunit": "Department of Liquor & Lottery",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "02320",
+   "vendor": "TESTOWNER 0B3005",
+   "vno": "0000305242"
+  },
+  {
+   "account": "Registration & Identification",
+   "amt": "127.00",
+   "city": "Johnson",
+   "fund_description": "F&W Fund - Nondedicated",
+   "govtunit": "Fish & Wildlife",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "06120",
+   "vendor": "TESTOWNER 29988A LLC",
+   "vno": "0000412052"
+  },
+  {
+   "account": "Cost of IT Contracts - App Sup",
+   "amt": "28160.00",
+   "city": "Mclean",
+   "fund_description": "Information Technology",
+   "govtunit": "Agency of Digital Services",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VA",
+   "unitno": "01105",
+   "vendor": "TESTOWNER A38B20 INC",
+   "vno": "0000278052"
+  },
+  {
+   "account": "Other Contr and 3rd Pty Serv",
+   "amt": "3981.10",
+   "city": "Mclean",
+   "fund_description": "Federal Revenue Fund",
+   "govtunit": "Vermont Health Access",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VA",
+   "unitno": "03410",
+   "vendor": "TESTOWNER A38B20 INC",
+   "vno": "0000278052"
+  },
+  {
+   "account": "Other Contr and 3rd Pty Serv",
+   "amt": "3874.28",
+   "city": "Mclean",
+   "fund_description": "General Fund",
+   "govtunit": "Vermont Health Access",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VA",
+   "unitno": "03410",
+   "vendor": "TESTOWNER A38B20 INC",
+   "vno": "0000278052"
+  },
+  {
+   "account": "Agency Fund Payments",
+   "amt": "17.00",
+   "city": "CROYDON",
+   "fund_description": "DMV-Unidentified Receipts",
+   "govtunit": "Transportation Agency",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "NH",
+   "unitno": "08100",
+   "vendor": "TESTOWNER 931E26 LLC",
+   "vno": "SINGLE"
+  },
+  {
+   "account": "Cost of Leases",
+   "amt": "329722.32",
+   "city": "South Burlington",
+   "fund_description": "Property Management Fund",
+   "govtunit": "Buildings & Gen Serv-Prop",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "01160",
+   "vendor": "TESTOWNER 832F59 LLC",
+   "vno": "0000358023"
+  },
+  {
+   "account": "Cost of Leases",
+   "amt": "11096.76",
+   "city": "Manchester Center",
+   "fund_description": "Property Management Fund",
+   "govtunit": "Buildings & Gen Serv-Prop",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "01160",
+   "vendor": "TESTOWNER 7BF91A LLC",
+   "vno": "0000401089"
+  },
+  {
+   "account": "Cost of Leases",
+   "amt": "2992.80",
+   "city": "Colchester",
+   "fund_description": "Property Management Fund",
+   "govtunit": "Buildings & Gen Serv-Prop",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "01160",
+   "vendor": "TESTOWNER 7FF69F LLC",
+   "vno": "0000409707"
+  },
+  {
+   "account": "Household, Facility&Lab Suppl",
+   "amt": "3752.64",
+   "city": "Pittsburgh",
+   "fund_description": "General Fund",
+   "govtunit": "Public Safety",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "PA",
+   "unitno": "02140",
+   "vendor": "TESTOWNER 192024 CO",
+   "vno": "0000010258"
+  },
+  {
+   "account": "Road Supplies and Materials",
+   "amt": "472.14",
+   "city": "Pittsburgh",
+   "fund_description": "Correctional Industries Fund",
+   "govtunit": "Offender Work Program",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "PA",
+   "unitno": "03675",
+   "vendor": "TESTOWNER 192024 CO",
+   "vno": "0000010258"
+  },
+  {
+   "account": "Agency Fund Payments",
+   "amt": "-14.00",
+   "city": "COCKEYSVILLE",
+   "fund_description": "DMV-Unidentified Receipts",
+   "govtunit": "Transportation Agency",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "MD",
+   "unitno": "08100",
+   "vendor": "TESTOWNER 7BD649 LLC",
+   "vno": "SINGLE"
+  },
+  {
+   "account": "Travel-Inst-Lodging-Emp",
+   "amt": "1100.00",
+   "city": "Saint Albans City",
+   "fund_description": "Federal Revenue Fund",
+   "govtunit": "Disabilities Aging Ind. Living",
+   "qtrending": "2026-06-30T00:00:00.000",
+   "state": "VT",
+   "unitno": "03460",
+   "vendor": "TESTOWNER 2B9E77",
+   "vno": "0000363819"
+  }
+ ],
+ "where": "qtrending = '2026-06-30T00:00:00.000'"
+}

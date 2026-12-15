@@ -7,6 +7,7 @@ state: IA
 # MailingZipCode = ZIP. ContractOwner1-4 hold contract buyers (equitable owners; 4 fields, not mapped).
 layer_url: https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Land_Records/MapServer/18
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "103"}

@@ -176,3 +176,20 @@ def test_listing_fetch_limit_scrub_and_health() -> None:
     assert not HillsboroughCivilCases(FakeFolder({"": b"nothing"})).health().ok  # type: ignore[arg-type]
     assert not HillsboroughCivilCases(FakeFolder({})).health().ok  # type: ignore[arg-type]
     assert a.source_row()["kind"] == "court"
+
+
+def test_a_judgment_has_the_court_level_of_its_case_number() -> None:
+    base = {"Style": "BANK NA vs DOE, JOHN", "CaseType": "Debt", "Division": "A",
+            "DtFile": "10/01/2026", "Judge": "J", "CauseOfAction": "", "CauseDescription": "",
+            "CaseStatus": "Closed", "JudgmentDate": "10/20/2026"}  # fmt: skip
+    out = _norm(HillsboroughCivilCases, [
+        {**base, "CaseNbr": "26-CC-1", "JudgmentCode": "DJ"},
+        {**base, "CaseNbr": "26-CA-2", "JudgmentCode": "FJ"},
+        {**base, "CaseNbr": "26-SC-3", "JudgmentCode": "CFJ"},
+        {**base, "CaseNbr": "26-DR-4", "JudgmentCode": "DJ"},
+    ])  # fmt: skip
+    detail = {r["judgment_uid"].split(":")[1]: (r["court_level"], r["entry_method"])
+              for tb, r in out if tb == "judgment_detail"}  # fmt: skip
+    # a court code not listed (DR, family) gives no row
+    assert detail == {"26-CC-1": ("county", "default"), "26-CA-2": ("circuit", "unknown"),
+                      "26-SC-3": ("small_claims", "consent")}  # fmt: skip

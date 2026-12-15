@@ -1,0 +1,41 @@
+# Recorded documents that cite, in their own index text, the earlier record they act on: a
+# satisfaction citing the judgment's clerk number, an assignment citing its book and page.
+# Read by src/equity/matching/claim_events.py (the action gate and the derived facts). A
+# citation counts only inside one source (the same county's index), only when the cited
+# record is in the loaded data, and only when the citing document was recorded on or after it.
+#
+# Per source:
+#   field        the instrument column holding the citation text (legal_desc_raw: the index's
+#                legal / description column)
+#   book_page    regex; groups 1 and 2 are the cited book and page (every match counts)
+#   instrument   regex; group 1 is the cited instrument (clerk file) number
+#   ref_types    the citing document's doc_type -> what it does to the cited record
+#                (instrument_ref vocabulary: releases, partial_release, assigns)
+# Numbers are compared without leading zeros.
+#
+# Texts seen (2026-12-07):
+#   fl.hillsborough.or (daily D files 2026-11-19..25, SAT/REL/ASG/PR rows): "CLK# 2022112035",
+#     "CLK #N", "CLK N", "INST N", "INST #N", "OR BK 15904 PG 1963", "OR BKK 17877 PG 1896".
+#     Not used: a case number ("24 CC 012345", 13 SAT rows): it names a court case, not the
+#     recorded judgment, and the civil case files do not carry the recorded instrument.
+#   fl.putnam.or (oriyear.zip, 2026): "OR 1804 PG 1610" (SAT 4,235 party rows, REL 2,624, ASG
+#     1,620, PR 112), "CLERK #201654006278", "CLERK # 202254014328 & 202254015645".
+#     Not used: "SEE INSTRUMENT", "NSC" and legal descriptions (no record cited).
+# Not listed, for want of a citation in the index: fl.hernando.or (the legal column is lot /
+# block / subdivision only), ny.nyc.acris.* (ACRIS cites by document id and its adapter already
+# writes instrument_ref; it holds no money judgments: CPLR 5018 docketing is with the County
+# Clerk), ct.sots.liens (the loaded rows are original filings only; releases and continuations
+# are filtered out at fetch).
+# TODO(Brandon): confirm that a satisfaction citing a judgment lien's book/page or clerk number
+# releases that judgment lien.
+sources:
+  fl.hillsborough.or:
+    field: legal_desc_raw
+    book_page: "\\bOR\\s*BKK?\\s*(\\d+)\\s*PG\\s*(\\d+)"
+    instrument: "\\b(?:CLK|INST)\\s*#?\\s*(\\d{6,})"
+    ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}
+  fl.putnam.or:
+    field: legal_desc_raw
+    book_page: "\\bOR\\s*(\\d+)\\s*PG\\s*(\\d+)"
+    instrument: "(?:\\bCLERK\\s*#?|&)\\s*#?\\s*(\\d{6,})"
+    ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}

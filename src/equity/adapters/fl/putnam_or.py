@@ -14,6 +14,11 @@ Partitions: one per file-date year of the history file (first_history_year on), 
 current-year file. The history zip (~46 MB) is downloaded once per adapter instance and
 cut by year in memory.
 
+Satisfactions, releases and assignments cite what they act on in the legal column ("OR 1804
+PG 1610", "CLERK #201654006278"); the citation is resolved over all loaded years at match
+time (equity.matching.claim_events, config/claim_citations.yaml), not written here as
+instrument_ref.
+
 Source: https://apps.putnam-fl.com/bocc/putsubs/main.php (robots.txt 404: no restrictions;
 checked 2026-11-23).
 """

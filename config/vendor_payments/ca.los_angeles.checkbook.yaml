@@ -1,0 +1,35 @@
+# Los Angeles City Controller, "Checkbook L.A. Data" (controllerdata.lacity.org pggv-e4fn,
+# ~6.6M rows, 2006-05 to date; updated monthly). One row per payment line: vendor name and
+# id, ZIP, supplier city, amount, transaction date, department, PO number. Payees the City
+# withholds print as 'PRIVACY-<department>' (~500K rows) and are dropped by the query.
+# settlement_judgment marks ~19K lines paying a settlement or judgment (SETTLEMENT/JUDGMENT);
+# the flag is added to the payee's role title.
+# Names individuals as payees: yes (settlement and judgment payees, refunds; no payee-type
+# column; 1,680 of 3,000 sampled distinct vendor names are not classified as organizations,
+# 2026-12-09).
+source_id: ca.los_angeles.checkbook
+state: CA
+jurisdiction: "06037"
+portal: https://controllerdata.lacity.org
+dataset: pggv-e4fn
+id_prefix: "LA-CHK:"
+payee:
+  name: vendor_name
+  id: vendor_id
+  address: {city: supplier_city, zip: zip}
+amount: dollar_amount
+date: transaction_date
+partition: {by: month, field: transaction_date}
+where: "vendor_name not like 'PRIVACY-%'"
+keep: [department_name, po_num, transaction_id, expenditure_type, payment_status]
+flags: [settlement_judgment]
+skip_pattern: "^PRIVACY-"
+pii_fields: [vendor_name]
+terms:
+  url: https://controllerdata.lacity.org/d/pggv-e4fn
+  summary: >-
+    Creative Commons Attribution 4.0 International (dataset license field, read 2026-12-09):
+    attribute the Los Angeles City Controller. Socrata portal; free, no login. robots.txt
+    allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

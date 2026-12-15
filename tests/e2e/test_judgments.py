@@ -2,7 +2,8 @@
 judgment of a graded lead, A where it is recorded against the debtor's own parcel, with the
 creditor, senior debt itemized (an earlier mortgage counts, a later one does not), value
 basis and year, equity behind the lien and the recoverable amount; released judgments are
-left out, and a judgment on no parcel keeps the lead's grade with equity unknown."""
+left out, and a judgment on no parcel is graded on its own debtor record (never on another
+record of the same name) with equity unknown."""
 
 from __future__ import annotations
 
@@ -118,6 +119,41 @@ def test_judgment_rows(con: Any) -> None:
     assert search.judgments(con, "OH", min_value=10**9) == []
     assert search.judgments(con, "TX") == []
     assert mcp_server.TOOLS and any(t["name"] == "judgments" for t in mcp_server.TOOLS)
+
+
+OTHER = "oh.othercounty.liens"
+NAME = "TESTOWNER ALPHA SMITH"
+
+
+def test_unlinked_liens_are_graded_on_their_own_record(tmp_path: Path) -> None:
+    """A lead pools every record of a name in the state, so its A (here from d1's lien on the
+    owner's parcel) says nothing about a lien filed against another record of that name: each
+    judgment is graded on its own record's address, ZIP or matcher pair, else C."""
+    far = {"city": "OTHERVILLE", "state": "OH", "zip5": "44999"}
+    world = dict(WORLD)
+    world[OTHER] = {
+        "party": [{"party_id": "d2", "raw_name": NAME, "address_id": "b1"},
+                  {"party_id": "d3", "raw_name": NAME, "address_id": "a1"},
+                  {"party_id": "d4", "raw_name": NAME, "address_id": "b3"}],
+        "instrument": [{"instrument_uid": f"j{n}", "doc_type": "JUDGMENT_LIEN",
+                        "recorded_on": "2024-04-01", "principal_amount": 3000}
+                       for n in (2, 3, 4)],
+        "instrument_party": [{"instrument_uid": f"j{n}", "party_id": f"d{n}", "role": "debtor"}
+                             for n in (2, 3, 4)],
+        "address": [{"address_id": "b1", "line1": "5 FAR TEST ST", **far},
+                    {"address_id": "b3", "line1": "7 OAK TEST ST", **ADDR}],
+    }  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B", "C"))}
+    got = {n: (rows[f"{OTHER}:j{n}"]["grade"], rows[f"{OTHER}:j{n}"]["grade_rule"])
+           for n in (2, 3, 4)}  # fmt: skip
+    assert got[2] == ("C", "name_only_lead_lien_names_parcel")  # nothing ties it to the owner
+    assert got[3][0] == "A"  # the owner's own address (as a matcher pair or by address)
+    assert got[3][1] in ("same_record_matcher_auto", "same_record_name_address")
+    assert got[4] == ("B", "same_record_name_zip")  # another street, the owner's ZIP
+    # the owner's own record keeps its parcel grades
+    assert rows[f"{LIENS}:i1"]["grade"] == "A" and rows[f"{LIENS}:i3"]["grade"] == "A"
 
 
 def test_no_table_says_so(tmp_path: Path) -> None:
@@ -347,12 +383,17 @@ def test_court_judgments(court: Any) -> None:
     assert nobody == [(None, "no_owner_match", None)]
     # the statute dates ride on every row; the court-only filter; the sheet reads it too
     assert "enforce_until" in a and "lien_until" in a
-    # past the last day to enforce (FL: 20 years) a judgment is hidden unless asked for
+    # past the last day to enforce (FL: 20 years) a judgment is still a lead: shown, flagged
+    # (answers Q4, Q10, Q14: flag, never drop); hide_expired leaves it out on request
     late = date(2100, 1, 1)
-    assert not search.judgments(court, "FL", grades=("A",), as_of=late)
-    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True,
-                                 collect_grades="ABCDF")  # fmt: skip
+    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late)
     assert [r["collect_grade"] for r in late_rows] == ["F"]  # past the window: a failed check
+    assert late_rows[0]["enforce_days_left"] < 0
+    assert {c["check"]: c["status"] for c in late_rows[0]["collect_checks"]}[
+        "enforce_window"
+    ] == "fail"
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, hide_expired=True)
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, collect_grades="ABCD")
     only = search.judgments(court, "FL", grades=("A",), kinds=("court_judgment",))
     assert [r["judgment_ref"] for r in only] == [f"{CIV}:c1"]
     from equity import collect
@@ -515,3 +556,150 @@ def test_court_judgment_takes_the_docket_full_name(tmp_path: Path) -> None:
         (f"{FJC}:k1", f"{CL}:n1", "TESTOWNER HOTEL PROPERTIES LLC", "C", "12017-0001"),
         (f"{FJC}:k1", f"{FJC}:f1", "TESTOWNER HOTEL PROPERT", None, None),
     ]
+
+
+def _assignments(run: Path, rows: list[tuple[Any, ...]]) -> None:
+    """A matcher run's claim_assignment.parquet (equity.matching.holders.compute)."""
+    import duckdb
+
+    run.mkdir(parents=True)
+    c = duckdb.connect()
+    c.execute(
+        "CREATE TABLE a (uid VARCHAR, assigned_on DATE, basis VARCHAR, origin VARCHAR, "
+        "from_uid VARCHAR, assignors VARCHAR[], assignees VARCHAR[], case_uid VARCHAR)"
+    )
+    c.executemany("INSERT INTO a VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    c.execute(f"COPY a TO '{(run / 'claim_assignment.parquet').as_posix()}' (FORMAT PARQUET)")
+
+
+def _holder(row: dict[str, Any]) -> dict[str, str]:
+    return next(c for c in row["collect_checks"] if c["check"] == "holder")
+
+
+def test_holder_of_record_from_the_run(tmp_path: Path) -> None:
+    """A run's assignments of record load as m_claim_assignment: the latest assignment naming
+    its assignee passes the holder check; one naming nobody, or none loaded, is unknown."""
+    write_sources(tmp_path / "lake", WORLD)
+    _assignments(tmp_path / "derived" / "oh", [
+        ("i1", date(2024, 9, 1), "recorded", "instrument_ref", "x1",
+         ["TESTOWNER CREDIT LLC"], ["TESTFUND ONE LLC"], None),
+        ("i1", date(2025, 2, 1), "recorded", "instrument_ref", "x2",
+         ["TESTFUND ONE LLC"], ["TESTFUND TWO LLC"], None),
+        ("i3", date(2025, 3, 1), "docket", "judgment_event", None, None, None, None),
+        ("i4", date(2025, 3, 1), "recorded", "instrument_ref", "x3", None,
+         ["TESTFUND ONE LLC"], None)])  # fmt: skip
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert _holder(rows[f"{LIENS}:i1"]) == {
+        "check": "holder", "status": "pass",
+        "fact": "holder of record TESTFUND TWO LLC: 2025-02-01 TESTFUND ONE LLC to "
+                "TESTFUND TWO LLC (recorded, x2)"}  # fmt: skip
+    assert "holder" not in rows[f"{LIENS}:i1"]["collect_missing"]
+    assert _holder(rows[f"{LIENS}:i3"])["fact"] == (
+        "assigned, assignee not named: 2025-03-01 assignor not named to assignee not named "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{LIENS}:i4"])["status"] == "pass"
+    assert _holder(rows[f"{LIENS}:i6"]) == {
+        "check": "holder", "status": "unknown",
+        "fact": "no assignment of record loaded (the creditor of record may have sold it in "
+                "a record not loaded)"}  # fmt: skip
+
+
+def test_holder_of_record_of_a_court_case(tmp_path: Path) -> None:
+    """A court case's row (judgment_ref <source>:<case_uid>) finds its judgments'
+    assignments by case; another state's run does not count."""
+    from equity.court_judgments import store_court_judgments
+
+    write_sources(tmp_path / "lake", COURT)
+    row = ("j1", date(2025, 1, 5), "docket", "judgment_event", None, None,
+           ["TESTHOLDER TRUST"], "c1")  # fmt: skip
+    _assignments(tmp_path / "derived" / "fl", [row])
+    _assignments(tmp_path / "derived" / "ga", [("j2", *row[1:7], "c2")])
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    rows = {r["judgment_ref"]: r for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert _holder(rows[f"{CIV}:c1"])["fact"] == (
+        "holder of record TESTHOLDER TRUST: 2025-01-05 assignor not named to TESTHOLDER TRUST "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{CIV}:c2"])["status"] == "unknown"  # its run is another state's
+
+
+def test_holder_check_before_assignments_were_loaded() -> None:
+    """An index with no m_claim_assignment table says assignments were not collected."""
+    import duckdb
+
+    from equity.collect_grade import add_collect_grade
+
+    con = duckdb.connect()
+    [r] = add_collect_grade(con, [{"judgment_ref": f"{LIENS}:i1", "state": "OH",
+                                   "grade": "A", "doc_type": "JUDGMENT_LIEN"}])  # fmt: skip
+    assert _holder(r)["fact"] == "assignments of judgment not collected"
+
+
+def test_claim_package(tmp_path: Path) -> None:
+    """One judgment's claim package: the eight questions, the recorded assignment naming the
+    holder the record shows, the other judgments against the same debtor record, every ref
+    cited, the gaps named; a court judgment carries its case, parties and docket."""
+    import copy
+
+    from equity import claim_package as cp
+
+    world = copy.deepcopy(WORLD)
+    liens = world[LIENS]
+    liens["party"].append({"party_id": "c2", "raw_name": "TESTOWNER BUYER LLC",
+                           "address_id": "a2"})  # fmt: skip
+    liens["instrument"].append({"instrument_uid": "a9", "doc_type": "ASSIGNMENT",
+                                "recorded_on": "2025-02-01"})  # fmt: skip
+    liens["instrument_party"] += [
+        {"instrument_uid": "a9", "party_id": "c1", "role": "assignor"},
+        {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
+    ]
+    liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
+    assert p is not None
+    q = p["questions"]
+    assert list(q) == ["1_owned", "2_who_enforces", "3_against_whom", "4_what_defeats",
+                       "5_evidence", "6_first_step", "7_net", "8_alternatives"]  # fmt: skip
+    assert (q["1_owned"]["amount"], str(q["1_owned"]["dated"])) == (25000, "2024-01-15")
+    who = q["2_who_enforces"]
+    assert who["creditors_of_record"] == ["TESTOWNER CREDIT LLC"]
+    assert who["assignments"] == [{"ref": f"{LIENS}:a9", "recorded_on": date(2025, 2, 1),
+                                   "assignors": ["TESTOWNER CREDIT LLC"],
+                                   "assignees": ["TESTOWNER BUYER LLC"]}]  # fmt: skip
+    assert q["3_against_whom"]["obligors"] == [
+        {"ref": f"{LIENS}:d1", "role": "debtor", "name": "TESTOWNER ALPHA SMITH"}
+    ]
+    assert q["4_what_defeats"]["releases_or_satisfactions"] == []
+    assert q["7_net"]["money"][0]["recoverable"] == 25000
+    assert q["7_net"]["collect_grade"]["label"].startswith("DRAFT")
+    others = {o["judgment_ref"] for o in q["8_alternatives"]["other_judgments_same_debtor_record"]}
+    assert {f"{LIENS}:i3", f"{LIENS}:i4", f"{LIENS}:i6"} <= others
+    assert f"{LIENS}:i1" not in others
+    ev = set(q["5_evidence"])
+    assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
+    assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
+    assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    md = cp.write(p, tmp_path / "out")
+    text = md.read_text()
+    assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
+    assert cp.package(con, f"{LIENS}:nope") is None
+
+
+def test_claim_package_of_a_court_judgment(court: Any) -> None:
+    from equity import claim_package as cp
+
+    p = cp.package(court, f"{CIV}:c2")
+    assert p is not None
+    q = p["questions"]
+    case = q["1_owned"]["case"]
+    assert case is not None and case["ref"] == f"{CIV}:c2"
+    assert any(p["role"] != "plaintiff" for p in q["3_against_whom"]["obligors"])
+    assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    c5 = cp.package(court, f"{CIV}:c5")
+    assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"

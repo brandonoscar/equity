@@ -1,0 +1,24 @@
+# Documents recorded against an unreleased mortgage that do not close it (docs/definitions.md
+# "Searches"): partial releases (a lot freed, the mortgage still open), assignments,
+# modifications, extensions, subordinations, corrections, re-recordings and substitute
+# trustees. An extension or modification can move the date a mortgage runs to; a subordination
+# changes its place in the stack. Reading what each document says is for the reader.
+name: mortgage_later_documents
+description: Unreleased mortgages with partial releases, assignments, modifications or extensions recorded against them
+requires: [lien_status, derived_fact]
+params: {}
+sql: |
+  WITH later AS (
+      SELECT subject_id AS lien_uid,
+             string_agg(DISTINCT value_text, ' | ' ORDER BY value_text) AS kinds,
+             count(DISTINCT related_id) AS documents,
+             string_agg(DISTINCT related_id, ' | ' ORDER BY related_id) AS document_uids
+      FROM derived_fact
+      WHERE fact = 'mortgage_later_instrument' AND subject_kind = 'instrument'
+      GROUP BY subject_id
+  )
+  SELECT l.lien_uid, l.parcel_uid, l.status, CAST(l.amount AS DOUBLE) AS amount,
+         l.amount_basis, x.kinds, x.documents, x.document_uids, l.as_of
+  FROM lien_status l JOIN later x USING (lien_uid)
+  WHERE l.status <> 'release_matched' AND NOT l.restricted
+  ORDER BY l.amount DESC NULLS LAST, l.lien_uid, l.parcel_uid

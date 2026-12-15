@@ -5,6 +5,7 @@ state: IN
 # IGIO layer (config/states/in.yaml) has no owner names.
 layer_url: https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "097"}

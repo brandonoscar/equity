@@ -1,0 +1,39 @@
+{
+ "note": "SYNTHETIC, not recorded: the Maricopa CivilView listing (countyId=47) showed no sales on 2026-12-10. TESTOWNER rows in the CivilView layout the html api reads (the co.larimer.sheriff_sales fixture's fields). Replace with 'uv run python -m equity.adapters.record az.maricopa.sheriff_sales limit=15' once sales are listed.",
+ "rows": [
+  {
+   "address": "1011 TEST ST",
+   "defendant": "TESTOWNER 1E270B",
+   "plaintiff": "TESTOWNER 09301A NA",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER F57717",
+   "prop_state": "AZ",
+   "prop_zip": "85003",
+   "sales_date": "2027-01-13",
+   "sheriff": "27000101"
+  },
+  {
+   "address": "6686 TEST ST",
+   "defendant": "TESTOWNER C18073",
+   "plaintiff": "TESTOWNER A1913E LLC",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 79CF2D",
+   "prop_state": "AZ",
+   "prop_zip": "85201",
+   "sales_date": "2027-01-20",
+   "sheriff": "27000102"
+  },
+  {
+   "address": "2792 TEST ST",
+   "defendant": "TESTOWNER AF6411 LLC",
+   "plaintiff": "TESTOWNER 4C6C75 INC",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 9F63CF",
+   "prop_state": "AZ",
+   "prop_zip": "85383",
+   "sales_date": "2027-02-03",
+   "sheriff": "27000103"
+  }
+ ],
+ "url": "https://salesweb.civilview.com/Sales/SalesSearch?countyId=47"
+}

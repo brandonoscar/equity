@@ -19,6 +19,8 @@ uv run python -m equity.search_index compact --only addresses # re-sort one tabl
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index pull              # another machine: load the shared index
+                                                       # (skipped if already current; --cache DIR
+                                                       # reuses unchanged parts; ~34 GB billed)
 uv run python -m equity.search_index refresh           # all of it, unattended: pull if missing,
                                                        # build, compact and export when changed
 ```
@@ -163,7 +165,9 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   `gate eligible` or `gate blocked: <reasons>` and `DECEASED FLAG`, `--show` lists the
   gated rows and death records, and leads carry `gate_eligible`, `gate_blocks`,
   `deceased_flag` and `death_date`. Death lists run per county run (`IL-COOK`), not per
-  state, so they load only where a state folder holds `death_flags.parquet`.
+  state, so they load only where a state folder holds `death_flags.parquet`. Each claim's
+  assignments of record (`claim_assignment.parquet`, `equity.matching.holders`) load as
+  `m_claim_assignment`, read by the collect grade's holder check.
 - **Name flags.** Each printed name gets `name_flag`: `placeholder` (no real word: Ohio's
   statewide `39005 | <parcel id>`), `withheld`, `continued` (`... (CONT'D #1 OF #4)`),
   `government` (cities, counties, treasurers: usually the creditor) or `one_word`. Flagged
@@ -218,9 +222,10 @@ only that table, and never re-indexes the core tables.
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
-| `house_prices` | FHFA house price index by ZIP and tract | `--parcel`: `house_price_index` scales the value from its tax year to the latest index year, labelled an estimate |
+| `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; a building permit's or rental registration's status, work class, square feet and units; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
+| `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
-| `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | `--parcel` for NY and CT, matched on the situs town name (`matched_on` says so) |
+| `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
 
 ## Forensic tracing
 
@@ -259,10 +264,47 @@ or C (same name in the state). Each row carries the court, case number, case typ
 the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
 first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
-(`enforce_until`, `lien_until`, days left to each, the statute); rows past the last day to
-enforce, and court judgments with a recorded satisfaction or vacatur, are hidden unless
-`--include-expired` (MCP `include_expired`) or MCP `include_satisfied`. `--as-of DATE` moves
-the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+(`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
+dropped (the buyer's answers Q4, Q10, Q14): rows past the last day to enforce, in
+bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`, MCP
+`hide_expired`, leaves out the expired on request). Court judgments with a recorded
+satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
+moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+
+### Collect grade (A-F, DRAFT)
+
+The identity grade (A, B, C above) says only that the debtor and the owner are the same. Every
+judgment row also carries a **collect grade** (module `equity.collect_grade`): a checklist of
+what must be true before the judgment can be acted on, applied at query time to the row's
+stored facts. Nothing it decides is stored; its settings are in `config/collect_grade.yaml`
+(owner-set, DRAFT until approved). Each check is pass, fail or unknown and names the fact it
+read; unknown means the fact is not collected yet, never that it is fine.
+
+| Check | Pass | Fail | Unknown today when |
+|---|---|---|---|
+| identity | identity grade A | no owner matched | B or C (they cap the grade at C and D) |
+| money_judgment | a court money judgment (debt kind court_judgment), or a recorded judgment from a recorder index | tax suits (Harris tax judgments), tax liens and warrants, administrative fines, code liens, foreclosure, eminent domain, quiet title, eviction (federal suit codes 210 condemnation, 220 foreclosure) | the source has no debt kind, or the case type is not given |
+| amount | amount in the source | | the source gives none (Citrus, Harris) |
+| standing | default judgment or judgment entered, or a recorded lien with no release | satisfied, vacated, dismissed, closed for bankruptcy | case status says neither |
+| enforce_window | before the last day to enforce | past it | no confirmed state rule |
+| lien_recorded | a recorded judgment lien names the debtor | its lien period ended | a court case with no recorded lien linked |
+| holder | a loaded assignment of record names who holds it now (its latest assignee: `m_claim_assignment`) | | no assignment loaded (the creditor of record may have sold it in a record not loaded), or the latest one names no assignee |
+| senior_debt | equity behind the lien > 0 | equity <= 0 | the county's mortgages are not loaded |
+| title | the debtor is the only owner of record | | co-owners (tenancy by the entireties possible) |
+| homestead | no exemption on the roll | exemption in an unlimited-homestead state | exemption elsewhere, or not on the roll |
+| transfers | no deed out after the debt | a deed out after the debt | the county's deeds are not loaded |
+| bankruptcy | no bankruptcy with this name | linked by the matcher | same-name bankruptcy records |
+| deceased | no death record matched | | a death record matched, or not checked |
+| licensing | the action gate allows it | the gate blocks it | licensing not set (`config/action_gate.yaml`) |
+
+Grade: **F** when any check fails; otherwise the worse of the identity cap and the number of
+unknown checks (A none, B up to 2, C up to 5, else D). `--judgments` keeps every grade by
+default, F included, so a failed check is a flag on the lead; it leaves out only rows the
+record says are not a live money judgment (the money_judgment check fails, or the case was
+dismissed). `--collect-grades ABCD` keeps only the grades named. It prints each row's grade,
+its failed checks and what is missing; `--judgment <ref>` prints the whole checklist; the MCP tools
+carry `collect_grade`, `collect_checks` and `collect_missing`. Filling the unknowns is the
+data session's work (official records, assignments, tax certificates, dockets).
 
 ### Screens (DRAFT)
 
@@ -326,6 +368,33 @@ parcel's county, situs, land use, values, owners with their names and whether ea
 name key equals the debtor's, the documents on the parcel, and a closing list of everything
 it could not fill. It states dates and rules, never "collectable" or "expired"; the amount is
 what the source said was owed at its last extract, so re-pull the record before acting.
+
+## Opportunity categories
+
+`uv run python -m equity.search --category <id> [--state XX] [--name "..."] [--limit N] [--json]`
+lists the records in one of the 18 opportunity categories of
+`config/opportunity_categories.yaml` (money judgments, dormant mortgages, deficiency
+judgments, tax liens, tax deeds, surplus funds, unclaimed property, overpaid property taxes,
+mechanic's liens, bankruptcy claims, fraudulent transfers, abandoned property, inherited
+property, mineral rights, revivable liens, charged-off business loans, government
+receivables, patents and trademarks; `--categories` lists them). Module
+`equity.opportunities`. Each category is a list of objective selectors (source ids and debt
+kinds, doc types, judgment types, docket text, bankruptcy cases, gate blocks, death and
+transfer flags, leads columns, parcel land use, owner names and types, delinquency listings,
+assessment ratios); each row names the rule that put it there and carries its refs
+(`ref` = source_id:party_id, `parcel_uid`, `instrument_uid`, `case_uid`), date, amount and
+what the record says. `--limit` applies per rule. A rule whose owner parameter is null (how
+many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
+not run and is listed under `skipped` as "parameter not set". Creditor roles and government
+names are never tagged, and restricted debt kinds never come back.
+
+`--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
+documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
+in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
+`category` tool (no `category`: the list). Which sources feed each category, in how many
+states, and the gaps are in the generated `docs/categories.md`
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+A category tag is a reason to look, never a finding or a score.
 
 ## Docket text search
 
@@ -393,6 +462,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
+| `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 
@@ -416,7 +486,7 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts` and `address`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 

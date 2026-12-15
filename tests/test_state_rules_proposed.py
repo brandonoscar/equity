@@ -1,6 +1,6 @@
-"""The state-rule draft for Trey loads, follows its schema and has no approved rule.
+"""The state-rule draft for the buyer loads, follows its schema and has no approved rule.
 
-Nothing reads config/state_rules_proposed.yaml. A rule leaves the draft only when Trey approves
+Nothing reads config/state_rules_proposed.yaml. A rule leaves the draft only when the buyer approves
 it and Brandon copies it into a confirmed table, so approved_by must stay null here: a set value
 would mean a rule was approved in the wrong place.
 """
@@ -18,8 +18,12 @@ from equity.config import CONFIG_DIR
 DRAFT = CONFIG_DIR / "state_rules_proposed.yaml"
 DOC = Path(__file__).resolve().parents[1] / "docs" / "state_rules_draft.md"
 DRAFT_STATES = {
-    "FL", "OH", "LA", "NY", "NJ", "IN", "MI", "GA", "AL", "TX", "CA", "NC", "SC", "PA", "WV",
+    "AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN",
+    "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ",
+    "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA",
+    "WI", "WV", "WY",
 }  # fmt: skip
+NEW_KEYS = ["federal_judgment_lien", "religious_property_enforcement", "admin_judgment_assignment"]
 REQUIRED = {"value", "cite", "url", "quote", "confidence", "approved_by"}
 OPTIONAL = {"note", "runs_from", "disagreement"}
 LIEN_METHODS = {"D", "R", "C", "E", "X"}
@@ -43,11 +47,19 @@ def test_draft_loads_and_lists_every_rule_for_every_state() -> None:
     assert data["schema_version"] == 1
     assert data["status"] == "draft_for_approval"
     assert set(data["states"]) == DRAFT_STATES
+    assert len(DRAFT_STATES) == 51  # the 50 states and DC
     keys = data["rule_keys"]
+    assert keys[-3:] == NEW_KEYS
     assert len(keys) == len(set(keys))
     for state, block in data["states"].items():
         assert block["name"], state
         assert list(block["rules"]) == keys, state
+
+
+def test_federal_judgment_lien_rule_is_quoted() -> None:
+    rule = load()["federal"]["federal_judgment_lien_28usc1962"]
+    assert rule["cite"] == "28 U.S.C. 1962"
+    assert "shall be a lien on the property located in such State" in rule["quote"]
 
 
 def test_no_rule_is_approved() -> None:
@@ -111,3 +123,12 @@ def test_review_page_has_a_section_per_state() -> None:
     assert "approved_by" in text
     for state, block in load()["states"].items():
         assert f"## {block['name']} ({state})" in text, state
+
+
+def test_review_page_is_generated_from_the_draft(capsys: pytest.CaptureFixture[str]) -> None:
+    from equity import state_rules_page
+
+    assert state_rules_page.main() == 0
+    assert capsys.readouterr().out == DOC.read_text(encoding="utf-8"), (
+        "run: uv run python -m equity.state_rules_page > docs/state_rules_draft.md"
+    )

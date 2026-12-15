@@ -1,0 +1,27 @@
+# Missouri Office of Administration, "2025 State Expenditures" (data.mo.gov fzgp-ixr3, ~108K
+# rows, fiscal year 2025 only; one partition). One row per agency, category, detail and
+# vendor: vendor name and the fiscal year's payment total. No date, no address. A few rows
+# are shifted (a name in fiscal_year); they are kept as published.
+# Names individuals as payees: yes, likely (no payee-type column; 2,137 of 3,000 sampled
+# distinct vendor names are not classified as organizations, 2026-12-09). Placeholders
+# skipped: PROCUREMENT CARD PAYMENT, MISCELLANEOUS VENDOR PAYMENTS, PROTECTED (PUBLIC SAFETY).
+source_id: mo.oa.state_expenditures_2025
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: fzgp-ixr3
+id_prefix: "MO-OA-2025:"
+payee:
+  name: vendor_name
+amount: payments_total
+partition: {by: none}
+keep: [fiscal_year, agency_name, category_description, detail_description]
+skip_names: [PROCUREMENT CARD PAYMENT, MISCELLANEOUS VENDOR PAYMENTS, PROTECTED (PUBLIC SAFETY)]
+pii_fields: [vendor_name]
+terms:
+  url: https://data.mo.gov/d/fzgp-ixr3
+  summary: >-
+    Missouri open data portal (Socrata), Office of Administration; public, free, no login;
+    no license on the dataset (read 2026-12-09). robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

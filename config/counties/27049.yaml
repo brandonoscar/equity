@@ -5,6 +5,7 @@ state: MN
 # 29,049). Goodhue is not in mn.statewide.parcels (no Goodhue rows on 2026-11-25).
 layer_url: https://publicmaps.co.goodhue.mn.us/arcgis/rest/services/GoodhueCounty/ParcelsAGOL/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "049"}

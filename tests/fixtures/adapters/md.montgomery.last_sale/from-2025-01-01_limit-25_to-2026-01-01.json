@@ -1,0 +1,231 @@
+{
+ "layer": "https://mcmaps.org/server11/rest/services/Cached_overlays/property_poly_with_data/MapServer/0",
+ "rows": [
+  {
+   "ACCT": "00918425",
+   "DISTRICT": "11",
+   "FOLIO": "0265",
+   "LIBER": "69952",
+   "OBJECTID": 27,
+   "SALES_PRICE": 627500,
+   "TRANSFER_DATE": 1766120400000
+  },
+  {
+   "ACCT": "00036058",
+   "DISTRICT": "03",
+   "FOLIO": "0192",
+   "LIBER": "69073",
+   "OBJECTID": 43,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1744776000000
+  },
+  {
+   "ACCT": "00036561",
+   "DISTRICT": "03",
+   "FOLIO": "0373",
+   "LIBER": "69095",
+   "OBJECTID": 44,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1745467200000
+  },
+  {
+   "ACCT": "00036856",
+   "DISTRICT": "03",
+   "FOLIO": "0034",
+   "LIBER": "68931",
+   "OBJECTID": 70,
+   "SALES_PRICE": 250000,
+   "TRANSFER_DATE": 1741150800000
+  },
+  {
+   "ACCT": "02854051",
+   "DISTRICT": "03",
+   "FOLIO": "0177",
+   "LIBER": "69601",
+   "OBJECTID": 141,
+   "SALES_PRICE": 965000,
+   "TRANSFER_DATE": 1758168000000
+  },
+  {
+   "ACCT": "02854073",
+   "DISTRICT": "03",
+   "FOLIO": "0077",
+   "LIBER": "69097",
+   "OBJECTID": 142,
+   "SALES_PRICE": 965000,
+   "TRANSFER_DATE": 1745467200000
+  },
+  {
+   "ACCT": "00917556",
+   "DISTRICT": "11",
+   "FOLIO": "0256",
+   "LIBER": "69751",
+   "OBJECTID": 180,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1761537600000
+  },
+  {
+   "ACCT": "00035418",
+   "DISTRICT": "03",
+   "FOLIO": "0057",
+   "LIBER": "69088",
+   "OBJECTID": 219,
+   "SALES_PRICE": 725000,
+   "TRANSFER_DATE": 1745294400000
+  },
+  {
+   "ACCT": "00917306",
+   "DISTRICT": "11",
+   "FOLIO": "0264",
+   "LIBER": "69058",
+   "OBJECTID": 262,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1744603200000
+  },
+  {
+   "ACCT": "00036845",
+   "DISTRICT": "03",
+   "FOLIO": "0034",
+   "LIBER": "68931",
+   "OBJECTID": 276,
+   "SALES_PRICE": 250000,
+   "TRANSFER_DATE": 1741150800000
+  },
+  {
+   "ACCT": "00041000",
+   "DISTRICT": "03",
+   "FOLIO": "0069",
+   "LIBER": "69615",
+   "OBJECTID": 278,
+   "SALES_PRICE": 112500,
+   "TRANSFER_DATE": 1758513600000
+  },
+  {
+   "ACCT": "00040995",
+   "DISTRICT": "03",
+   "FOLIO": "0069",
+   "LIBER": "69615",
+   "OBJECTID": 329,
+   "SALES_PRICE": 112500,
+   "TRANSFER_DATE": 1758513600000
+  },
+  {
+   "ACCT": "00035681",
+   "DISTRICT": "03",
+   "FOLIO": "0327",
+   "LIBER": "69679",
+   "OBJECTID": 331,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1759809600000
+  },
+  {
+   "ACCT": "01892894",
+   "DISTRICT": "03",
+   "FOLIO": "0075",
+   "LIBER": "69894",
+   "OBJECTID": 355,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1764738000000
+  },
+  {
+   "ACCT": "01773608",
+   "DISTRICT": "03",
+   "FOLIO": "0125",
+   "LIBER": "69318",
+   "OBJECTID": 374,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1750737600000
+  },
+  {
+   "ACCT": "00033818",
+   "DISTRICT": "03",
+   "FOLIO": "0250",
+   "LIBER": "69194",
+   "OBJECTID": 406,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1747800000000
+  },
+  {
+   "ACCT": "01517994",
+   "DISTRICT": "03",
+   "FOLIO": "0406",
+   "LIBER": "69645",
+   "OBJECTID": 420,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1759204800000
+  },
+  {
+   "ACCT": "01519003",
+   "DISTRICT": "03",
+   "FOLIO": "0033",
+   "LIBER": "69847",
+   "OBJECTID": 427,
+   "SALES_PRICE": 625000,
+   "TRANSFER_DATE": 1763528400000
+  },
+  {
+   "ACCT": "01519151",
+   "DISTRICT": "03",
+   "FOLIO": "0478",
+   "LIBER": "69684",
+   "OBJECTID": 428,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1759896000000
+  },
+  {
+   "ACCT": "03016035",
+   "DISTRICT": "11",
+   "FOLIO": "0388",
+   "LIBER": "69367",
+   "OBJECTID": 440,
+   "SALES_PRICE": 2038025,
+   "TRANSFER_DATE": 1752033600000
+  },
+  {
+   "ACCT": "02875816",
+   "DISTRICT": "03",
+   "FOLIO": "0488",
+   "LIBER": "68776",
+   "OBJECTID": 447,
+   "SALES_PRICE": 0,
+   "TRANSFER_DATE": 1736398800000
+  },
+  {
+   "ACCT": "02853832",
+   "DISTRICT": "03",
+   "FOLIO": "0136",
+   "LIBER": "69178",
+   "OBJECTID": 474,
+   "SALES_PRICE": 910000,
+   "TRANSFER_DATE": 1747281600000
+  },
+  {
+   "ACCT": "03016057",
+   "DISTRICT": "11",
+   "FOLIO": "0073",
+   "LIBER": "69959",
+   "OBJECTID": 496,
+   "SALES_PRICE": 1736670,
+   "TRANSFER_DATE": 1766379600000
+  },
+  {
+   "ACCT": "03016024",
+   "DISTRICT": "11",
+   "FOLIO": "0367",
+   "LIBER": "68873",
+   "OBJECTID": 497,
+   "SALES_PRICE": 1733715,
+   "TRANSFER_DATE": 1739422800000
+  },
+  {
+   "ACCT": "01518214",
+   "DISTRICT": "03",
+   "FOLIO": "0040",
+   "LIBER": "69745",
+   "OBJECTID": 547,
+   "SALES_PRICE": 675000,
+   "TRANSFER_DATE": 1761192000000
+  }
+ ],
+ "where": "TRANSFER_DATE >= DATE '2025-01-01' AND TRANSFER_DATE < DATE '2026-01-01'"
+}

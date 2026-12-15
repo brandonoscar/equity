@@ -7,7 +7,8 @@ DOC_TYPES: tuple[str, ...] = (
     "SUBORDINATION", "RELEASE", "PARTIAL_RELEASE", "SUBSTITUTE_TRUSTEE", "TRUSTEE_REPORT",
     "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS", "MECHANICS_LIEN",
     "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "FIXTURE_FILING",
-    "LAND_CONTRACT", "LEASE", "POWER_OF_ATTORNEY", "COURT_ORDER", "AFFIDAVIT", "OTHER",
+    "LAND_CONTRACT", "LEASE", "POWER_OF_ATTORNEY", "COURT_ORDER", "AFFIDAVIT",
+    "NOTICE_OF_DEFAULT", "NOTICE_OF_SALE", "ASSIGNMENT_OF_RENTS", "EASEMENT", "OTHER",
 )  # fmt: skip
 
 REF_TYPES: tuple[str, ...] = (
@@ -15,6 +16,47 @@ REF_TYPES: tuple[str, ...] = (
     "substitutes_trustee", "corrects", "re_records", "satisfies_judgment",
 )  # fmt: skip
 
+# judgment_event.event (V0005): a judgment's life as a sequence of events.
+JUDGMENT_EVENTS: tuple[str, ...] = (
+    "docketed", "abstracted", "renewed", "revived", "assigned", "partial_satisfaction",
+    "satisfied", "vacated", "execution_issued",
+)  # fmt: skip
+
+
+# parcel_geometry.location_method (V0037); docs/definitions.md defines each.
+LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")
+
+# flood_zone_point (V0038); docs/definitions.md defines each.
+FLOOD_SUBJECT_KINDS: tuple[str, ...] = ("parcel", "building")
+FLOOD_POINT_METHODS: tuple[str, ...] = (*LOCATION_METHODS, "building_centroid")
+
+# area_fact, area_boundary, point_in_area (V0039); docs/definitions.md defines each.
+AREA_GEO_TYPES: tuple[str, ...] = ("state", "county", "tract", "zcta", "zip", "hud_fmr_area")
+BOUNDARY_GEO_TYPES: tuple[str, ...] = ("tract", "hud_fmr_area")
+AREA_UNITS: tuple[str, ...] = ("count", "usd", "usd_per_month", "usd_per_year", "year", "flag")
+AREA_MEASURES: tuple[str, ...] = (
+    "population", "median_household_income", "median_gross_rent", "median_home_value",
+    "median_year_built", "housing_units", "occupied_units", "vacant_units",
+    "owner_occupied_units", "renter_occupied_units", "vacant_for_rent",
+    "vacant_rented_not_occupied", "vacant_for_sale", "vacant_sold_not_occupied",
+    "vacant_seasonal", "vacant_migrant_workers", "vacant_other", "poverty_status_determined",
+    "below_poverty_level",
+    "fmr_0br", "fmr_1br", "fmr_2br", "fmr_3br", "fmr_4br",
+    "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
+    "eviction_filings",
+    "qoz_designated", "qoz_contiguous_tract", "qoz_eligibility_acs_end_year",
+    "qoz_rural_tract",  # V0055
+)  # fmt: skip
+
+# V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.
+ENV_PROGRAMS: tuple[str, ...] = ("superfund_npl", "brownfield_acres", "echo_facility")
+ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
+# oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
+WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
+WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
+# hmda_loan, mortgage_loan_candidate (V0050); docs/definitions.md defines each.
+HMDA_TRACT_VINTAGES: tuple[str, ...] = ("2010", "2020")
+LOAN_CANDIDATE_TRACT_BASES: tuple[str, ...] = ("tract", "tract_2010_overlap", "county")
 
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
@@ -336,6 +378,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "case",
         "sale",
         "business",
+        "facility",
     ),
     ("derived_fact", "fact"): (
         "deed_days_after_suit_filed",
@@ -347,6 +390,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "grantee_company_age_days",
         "grantor_still_mailing_address",
         "lien_age_days",
+        "lis_pendens_age_days",
         "days_past_maturity",
         "lien_recorded_during_debtor_ownership",
         "deed_out_days_after_lien",
@@ -364,12 +408,99 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "counties_with_judgment_recorded",
         "judgments_against",
         "judgments_satisfied",
+        "judgments_assigned",
+        "judgments_renewed",
         "days_since_last_satisfaction",
         "co_owner_on_same_judgment",
+        "owner_tenancy",
         "owner_sources_disagree",
+        "lender_related_to_debtor",
+        "lender_registry_status",
+        "mortgage_later_instrument",
+        "same_lender_mortgage_days_from_release",
+        "company_formed_after_debt",
+        "debtor_address_at_company_parcel",
+        "homestead_exemption_on_parcel",
+        "grantee_resold_days_after",
+        "company_control_people",
+        "obligor_class",
         "name_frequency_in_state",
         "holder_registry_status",
         "index_document_mismatch",
         "instrument_unmatched",
+        "debtor_named_as_creditor",
+        "debtor_borrower_not_owner",
+        "lender_took_title_days_after",
+        "deed_between_judgment_filings",
+        "lien_recorded_days_before_petition",
+        "deed_days_before_petition",
+        "mers_named",
+        "assignment_names_assignee",
+        "release_party_in_assignment_chain",
+        "lis_pendens_names_prior_holder",
+        "release_matches_no_lien",
+        "mortgage_same_day_as_deed_to_borrower",
+        "owner_mailing_address_is_situs",
+        "parcel_census_tract",
+        "nearest_power_plant_km",
+        "parcel_tract_in_qoz_2027",
     ),
+    # V0029: published status facts about an instrument (NYC OATH judgments first).
+    ("instrument_fact", "fact"): (
+        "hearing_status",
+        "hearing_result",
+        "penalty_imposed",
+        "paid_amount",
+        "compliance_status",
+        "charge_description",
+        # V0048: what a sales file or transfer declaration says about the sale.
+        "sale_qualified",
+        "sale_validity",
+        "parcels_in_sale",
+        "multi_parcel_sale",
+        "outstanding_mortgage",
+        "related_party_sale",
+        "court_ordered_sale",
+        "sale_in_lieu_of_foreclosure",
+        # V0049: what a permit, licence or registration says about the work or the units.
+        "permit_status",
+        "work_class",
+        "square_feet",
+        "dwelling_units",
+        "units_added",
+        "units_removed",
+    ),
+    # V0037: where a parcel's point came from (adapters/parcel_location.py).
+    ("parcel_geometry", "location_method"): LOCATION_METHODS,
+    # V0038: the subject and point of a flood zone assignment (equity.flood_zones).
+    ("flood_zone_point", "subject_kind"): FLOOD_SUBJECT_KINDS,
+    ("flood_zone_point", "point_method"): FLOOD_POINT_METHODS,
+    ("flood_hazard_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("flood_map_panel", "coord_datum"): ("NAD83", "WGS84"),
+    # V0039: area-level facts, boundaries and the area a parcel point lies in.
+    ("area_fact", "geo_type"): AREA_GEO_TYPES,
+    ("area_fact", "measure"): AREA_MEASURES,
+    ("area_fact", "unit"): AREA_UNITS,
+    ("area_boundary", "geo_type"): BOUNDARY_GEO_TYPES,
+    ("area_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_area", "subject_kind"): ("parcel",),
+    ("point_in_area", "point_method"): LOCATION_METHODS,
+    ("point_in_area", "geo_type"): BOUNDARY_GEO_TYPES,
+    # V0040: EPA sites, NPL boundaries, NWI wetlands, and point_in_env_area.
+    ("env_site", "program"): ENV_PROGRAMS,
+    ("env_site", "coord_datum"): ("NAD83", "WGS84"),
+    ("env_site_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("wetland_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_env_area", "subject_kind"): ("parcel",),
+    ("point_in_env_area", "point_method"): LOCATION_METHODS,
+    ("point_in_env_area", "layer"): ENV_LAYERS,
+    # V0041: oil and gas wells and the parcel-to-well distance.
+    ("oil_gas_well", "orphan_list"): WELL_ORPHAN_LISTS,
+    ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,
+    ("parcel_well_distance", "point_method"): LOCATION_METHODS,
+    ("parcel_well_distance", "nearest_listed_list"): WELL_ORPHAN_LISTS,
+    # V0050: HMDA loans and the candidate link from a recorded mortgage.
+    ("hmda_loan", "tract_vintage"): HMDA_TRACT_VINTAGES,
+    ("mortgage_loan_candidate", "doc_type"): ("MORTGAGE", "DEED_OF_TRUST"),
+    ("mortgage_loan_candidate", "tract_basis"): LOAN_CANDIDATE_TRACT_BASES,
 }
