@@ -19,8 +19,8 @@ columns:
   - {header: Record ID, field: claim_uid}
   - {header: Date pulled}
   - {header: Data source, field: source_id}
-  - {header: Link to docket or record, field: docket_url}
-  - {header: Documents pulled, field: documents_pulled}
+  - {header: Link to docket or record}
+  - {header: Documents pulled}
   - {header: Index and document disagree}
   - {header: Disagreement details}
   # Case and court
@@ -40,7 +40,7 @@ columns:
       small_claims: Small claims
   - {header: Case number}
   - {header: Case type, field: case_type}
-  - {header: Case filing date, field: case_filed_on}
+  - {header: Case filing date}
   - {header: Judgment entry date, field: entry_date}
   - header: How judgment was entered
     field: entry_method
@@ -117,13 +117,13 @@ columns:
   - {header: Costs}
   - {header: Attorney fees}
   - {header: Total judgment amount, field: amount}
-  - {header: Amount source, field: amount_source}
+  - {header: Amount source}
   - {header: Post-judgment interest rate (%)}
   - {header: Interest rate basis}
   - {header: Payments or credits of record}
   # Status, renewals and clocks
   - {header: Satisfaction status, field: satisfaction, values: {satisfied: Satisfied}}
-  - {header: Satisfaction date, field: satisfaction_date}
+  - {header: Satisfaction date}
   - {header: Renewals or revivals in court}
   - {header: Last renewal or revival date}
   - {header: Next judgment renewal deadline}
@@ -131,18 +131,18 @@ columns:
   - {header: Lien recordings}
   - {header: First lien recording date, field: first_lien_date}
   - {header: Next lien renewal deadline}
-  - {header: Execution status, field: execution_status}
-  - {header: Last enforcement activity date, field: last_enforcement_on}
-  - {header: Last docket entry date, field: last_docket_entry_on}
+  - {header: Execution status}
+  - {header: Last enforcement activity date}
+  - {header: Last docket entry date}
   - {header: Clock status}
   - {header: Possible tolling events}
   # Bankruptcy
-  - {header: Debtor bankruptcy, field: bankruptcy}
-  - {header: Bankruptcy court and case number, field: bankruptcy_case}
-  - {header: Chapter, field: bankruptcy_chapter}
-  - {header: Petition date, field: bankruptcy_filed}
+  - {header: Debtor bankruptcy}
+  - {header: Bankruptcy court and case number}
+  - {header: Chapter}
+  - {header: Petition date}
   - {header: Conversion}
-  - {header: Bankruptcy outcome, field: bankruptcy_outcome}
+  - {header: Bankruptcy outcome}
   - {header: Outcome date}
   - {header: Automatic stay dates}
   - {header: Lien attached before filing}
@@ -156,9 +156,8 @@ columns:
   - {header: Homestead claimed, field: homestead, values: {"true": "Yes"}}
   # Liens ahead and the equity behind the claim (equity.matching.liens_ahead): the run's open
   # claims and open mortgages dated on or before it on its parcels, at their stated amounts; the
-  # basis also gives the estimate with the liens that look unperfected removed. With --index,
-  # the search index's lien stack per parcel is added to both (equity.intake_liens). The
-  # expired-lien columns wait on the owner's state periods.
+  # basis also gives the estimate with the liens that look unperfected removed. The expired-lien
+  # columns wait on the owner's state periods.
   - {header: Liens ahead, field: liens_ahead}
   - {header: Expired but never released lien ahead}
   - {header: Expired lien details}
@@ -179,10 +178,10 @@ columns:
   - {header: Business activity signals}
   - {header: Divorce or co-owner death}
   # Buyer review
-  - {header: Commercial or consumer, field: claim_class, values: {commercial: Commercial, consumer: Consumer}}
+  - {header: Commercial or consumer, field: claim_class, values: {commercial: Commercial}}
   - {header: Lead flags, field: lead_flags}
   - {header: Why the holder may sell}
-  - {header: Priority, field: priority}
+  - {header: Priority}
   - {header: Review status}
   - {header: Assigned to}
   - {header: Notes, field: notes}

@@ -1,9 +1,0 @@
-# Where the shared search index export lives (equity.search_index export / pull / refresh;
-# equity.r2_store). The lake stays in the Supabase bucket either way.
-#
-# backend: supabase  - the lake bucket, under _search_index/ (billed egress: about 34 GB a pull)
-# backend: r2        - a Cloudflare R2 bucket (no egress fees); needs account_id and bucket,
-#                      and an API token in CLOUDFLARE_API_TOKEN (or a proxy that injects it)
-backend: supabase
-# account_id: <Cloudflare account id>
-# bucket: equity-index

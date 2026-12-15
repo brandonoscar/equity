@@ -75,8 +75,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
 | "Log what we paid / spent / collected on a claim" | `uv run python -m equity.deal_ledger add --claim <uid> --kind paid --amount 4500`; `... summary [--run <STATE>]` (private, append-only `data/derived/deal_ledger.jsonl`; a mistake is a `--kind void --of <id>` entry) |
-| "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected; mega-bank creditors (FDIC, $10B+) are screened from `config/big_creditors.json` (`uv run python -m equity.big_creditors refresh` to rebuild it) |
-| "Pull the dockets for <judgments>" (federal, from the IDB) | `uv run python -m equity.docket_pull pull --ref <record id>` or `--intake <csv>`: CourtListener entries (judgment, satisfaction, assignment, writs), paced at 5/min, 50/h, 125/day; cached under `data/derived/courtlistener/` |
+| "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |
