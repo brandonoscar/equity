@@ -47,7 +47,7 @@ county), so a re-run on the same rows gives the same facts. Citations: source_id
 Where they live: the search index stores `ownership_periods` and `chain_facts` (compact, per
 state chunk; equity.search_index.STORED_VIEWS) and `lake` writes the periods to the lake as
 ownership_period rows (data/lake/<source>/ownership_period/deed_chain.parquet), each carrying
-its opening deed's provenance, and its facts as derived_fact rows (V0057;
+its opening deed's provenance, and its facts as derived_fact rows (V0058;
 data/lake/<source>/derived_fact/deed_chain.parquet) but for parcel_no_deed_loaded, which needs
 the county's parcel roll (index only).
 """
@@ -532,7 +532,7 @@ def fact_run_id(source_id: str, as_of: date | None) -> str:
 
 
 def _fact_rows(con: duckdb.DuckDBPyConnection, source_id: str) -> list[dict[str, Any]]:
-    """derived_fact rows (V0057) of the chain facts of the source's deeds. The lake index holds
+    """derived_fact rows (V0058) of the chain facts of the source's deeds. The lake index holds
     no parcel roll, so parcel_no_deed_loaded, which needs one, has no row here (the search
     index's chain_facts has it)."""
     rows = _rows(con, "SELECT * EXCLUDE (parcel_uid, source_id) FROM chain_facts_for('')")

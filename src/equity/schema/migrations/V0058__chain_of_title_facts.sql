@@ -10,7 +10,7 @@
 -- Each is a fact about the records as loaded: a gap may be a deed the index does not hold.
 
 -- DuckDB cannot alter a CHECK constraint: rebuild derived_fact with the wider fact list.
-CREATE TABLE derived_fact_v0057 (
+CREATE TABLE derived_fact_v0058 (
     row_id       VARCHAR PRIMARY KEY,
     run_id       VARCHAR NOT NULL CHECK (run_id <> ''),
     rule_id      VARCHAR NOT NULL CHECK (rule_id <> ''),
@@ -30,6 +30,6 @@ CREATE TABLE derived_fact_v0057 (
     CHECK ((value_num IS NOT NULL)::INT + (value_bool IS NOT NULL)::INT
            + (value_date IS NOT NULL)::INT + (value_text IS NOT NULL)::INT = 1)
 );
-INSERT INTO derived_fact_v0057 SELECT * FROM derived_fact;
+INSERT INTO derived_fact_v0058 SELECT * FROM derived_fact;
 DROP TABLE derived_fact;
-ALTER TABLE derived_fact_v0057 RENAME TO derived_fact;
+ALTER TABLE derived_fact_v0058 RENAME TO derived_fact;

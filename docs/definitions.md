@@ -456,11 +456,11 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
 | `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0052) |
 
-### Chain of title (search index `chain_facts`, lake `derived_fact`; V0057)
+### Chain of title (search index `chain_facts`, lake `derived_fact`; V0058)
 Rule `chain_of_title.<fact>` v1, in `derived_fact`'s columns (subject, related, value, as_of,
 citations as `source_id:instrument_uid`). Stored in the search index (`chain_facts`) and, by
 `python -m equity.chain_of_title lake`, in the lake as `derived_fact` rows
-(`data/lake/<source>/derived_fact/deed_chain.parquet`, one file per deed source; V0057 adds the
+(`data/lake/<source>/derived_fact/deed_chain.parquet`, one file per deed source; V0058 adds the
 five names). In the lake, run_id is `chain_of_title@1:<as_of>:<first 12 hex of sha256(source_id)>`
 with as_of the source's latest, and row_id the first 32 hex of sha256 of run, rule, fact,
 subject, related record and text value (as the match run's). The lake holds no parcel roll per

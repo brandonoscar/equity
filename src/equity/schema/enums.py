@@ -446,7 +446,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "parcel_census_tract",
         "nearest_power_plant_km",
         "parcel_tract_in_qoz_2027",
-        # V0057: chain of title (equity.chain_of_title)
+        # V0058: chain of title (equity.chain_of_title)
         "deed_grantor_not_prior_grantee",
         "grantor_prior_conveyance_days",
         "deed_co_owners_changed",
