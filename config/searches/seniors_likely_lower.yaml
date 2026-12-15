@@ -1,0 +1,58 @@
+# Senior mortgages whose record shows signs the balance is lower than the amount recorded
+# (docs/definitions.md "Searches"): a mortgage on a parcel a debtor is matched to (matches,
+# decisions a setting), recorded before one of that debtor's unpaid claims (its lien_age_days
+# is larger than the claim's), with no release matched (lien_status status other than
+# release_matched; releases_not_loaded rows stay, with their status shown). Kept when one sign
+# reaches its setting: its age (mortgage_age_days at least min_age_days), or partial
+# releases recorded against it (mortgage_later_instrument partial_release, at least
+# min_partial_releases). days_past_maturity is shown where the mortgage prints a maturity.
+# The signs are columns; no balance is estimated and no sign is weighed against another.
+# Not built: a later same-lender mortgage on the lot of an open mortgage (a refinance with no
+# release recorded). The run states that fact only for released mortgages
+# (same_lender_mortgage_days_from_release), and its tables carry no lender names to compare.
+name: seniors_likely_lower
+description: Open mortgages senior to a debtor's claim with age or partial releases on record
+requires: [lien_status, derived_fact, matches, claims]
+params:
+  decisions: [auto]
+  min_age_days: 3653        # 10 years since recording
+  min_partial_releases: 1
+sql: |
+  WITH age AS (
+      SELECT subject_id AS uid, max(value_num) AS age_days FROM derived_fact
+      WHERE fact = 'lien_age_days' GROUP BY subject_id
+  ), maturity AS (
+      SELECT subject_id AS lien_uid, max(value_num) AS days_past_maturity FROM derived_fact
+      WHERE fact = 'days_past_maturity' AND subject_kind = 'instrument' GROUP BY subject_id
+  ), partial AS (
+      SELECT subject_id AS lien_uid, count(DISTINCT related_id) AS partial_releases,
+             string_agg(DISTINCT related_id, ' | ' ORDER BY related_id) AS partial_release_uids
+      FROM derived_fact
+      WHERE fact = 'mortgage_later_instrument' AND value_text = 'partial_release'
+      GROUP BY subject_id
+  ), junior AS (
+      SELECT DISTINCT m.parcel_uid, m.instrument_uid AS claim_uid, a.age_days
+      FROM matches m JOIN claims c ON c.claim_uid = m.instrument_uid
+      JOIN age a ON a.uid = m.instrument_uid
+      WHERE list_contains($decisions, m.decision) AND c.is_claim AND NOT c.released
+  ), senior AS (
+      SELECT l.lien_uid, l.parcel_uid, l.status, CAST(l.amount AS DOUBLE) AS amount,
+             l.amount_basis, a.age_days AS mortgage_age_days, l.as_of,
+             count(DISTINCT j.claim_uid) AS junior_claims,
+             list(DISTINCT j.claim_uid ORDER BY j.claim_uid) AS junior_claim_uids
+      FROM lien_status l JOIN age a ON a.uid = l.lien_uid
+      JOIN junior j ON j.parcel_uid = l.parcel_uid AND a.age_days > j.age_days
+      WHERE l.lien_kind = 'instrument' AND l.status <> 'release_matched' AND NOT l.restricted
+      GROUP BY ALL
+  )
+  SELECT s.lien_uid, s.parcel_uid, s.status, s.amount, s.amount_basis,
+         CAST(s.mortgage_age_days AS INTEGER) AS mortgage_age_days,
+         round(s.mortgage_age_days / 365.25, 1) AS mortgage_age_years,
+         CAST(m.days_past_maturity AS INTEGER) AS days_past_maturity,
+         coalesce(p.partial_releases, 0) AS partial_releases, p.partial_release_uids,
+         s.junior_claims, s.junior_claim_uids, s.as_of
+  FROM senior s LEFT JOIN maturity m USING (lien_uid) LEFT JOIN partial p USING (lien_uid)
+  WHERE s.mortgage_age_days >= $min_age_days
+     OR coalesce(p.partial_releases, 0) >= $min_partial_releases
+  ORDER BY coalesce(p.partial_releases, 0) DESC, s.mortgage_age_days DESC, s.amount DESC NULLS LAST,
+           s.lien_uid, s.parcel_uid
