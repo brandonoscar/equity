@@ -166,6 +166,35 @@ Checked 2026-12-01 [LIVE]. Built as `us.courtlistener.dockets`
   docket year). Judgments only in the FJC's own file (terminated after the IDB copy stops)
   get names only where that manual file is present when the dockets source is built.
 
+## Federal: registrations of judgments in another district (CourtListener dockets)
+
+Checked 2026-12-15 [LIVE, sample]. Built as `us.courtlistener.judgment_registrations`
+(`src/equity/adapters/federal/courtlistener_registrations.py`, config
+`config/courts_federal/us.courtlistener.judgment_registrations.yaml`; definitions in
+`docs/definitions.md`, "Federal judgment registrations").
+
+- **What marks one:** the docket's `cause` column (the CM/ECF cause the clerk enters):
+  "28:1963 Registration of judgment from another district", "Registration of Foreign
+  Judgment", SDNY's "M 18-302 Registration of Foreign Judgment". Neither `nature_of_suit`
+  (mostly 890 Other Statutory Actions, or blank) nor the case type ('mc', 'mi', some 'cv',
+  D. Colo. 'rj') says it on its own.
+- **Sample:** the first 200 MB (compressed) of `dockets-2026-09-30.csv.bz2`, 2,626,269 rows:
+  168 registrations by cause in 19 district courts (flmd 80, gand 28, nysd 16, flsd 10, dcd 4,
+  njd 4, mdd 4, ded 3, cod 3, nyed 3, ctd 3, wvsd 3, 1 each in txed, ned, ncmd, txnd, utd, alsd,
+  mad). 165 captions are "A v. B" (the original case's parties); **none cites the original
+  court and case number**, so the caption link (rule `registrations.caption_cites_case`) links
+  none of the sample. The bulk export has no docket entries, so the docket text that names
+  the original judgment is not available. `originating_court_information_id` is blank on all
+  of them (it is filled for appeals).
+- **County:** `judgment_lien_filing.county_fips` must be a county and the docket row names
+  none; only D.D.C. (one county-equivalent) has one, so 4 of the 168 sample registrations
+  would give a filing row. The others give a court_case and parties (and a clock_event when
+  linked). A district's office code -> courthouse county table is an open question for
+  Brandon (`court_counties` TODO in the config).
+- **Not caught:** D. Colo. 'rj' dockets with a blank or generic cause (45 in the sample) and
+  C.D. Cal. 'mc' dockets with the generic cause "Civil Miscellaneous Case", whose captions
+  name judgment-recovery companies: no field says they are registrations.
+
 ## Per-state notes
 
 Each free source lists:
