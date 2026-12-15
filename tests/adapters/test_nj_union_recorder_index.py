@@ -169,7 +169,8 @@ def test_config_maps_to_known_vocabularies() -> None:
     cfg = load_config()
     assert cfg.first_day == date(2016, 12, 11)  # owner decision 2026-12-11: 10 years
     assert cfg.terms["owner_decision"].startswith("2026-12-11: owner allowed search-form")
-    assert "TODO(Brandon)" in cfg.terms["summary"]  # the copyright notice is still open
+    assert "2026-12-15: a bare copyright footer is not a bar" in cfg.terms["owner_decision"]
+    assert "TODO(Brandon)" not in cfg.terms["summary"]
     assert len(cfg.types) == 20 and all(code.isdigit() for code in cfg.types)
     for code, spec in cfg.types.items():
         assert set(spec.docs.values()) <= set(DOC_TYPES), code
@@ -513,7 +514,7 @@ def test_fetch_rejects_days_before_the_index() -> None:
 
 def test_partitions_held_until_terms_approved() -> None:
     a = _adapter(FakeSite({}))
-    assert not load_config().terms_approved  # held: the copyright notice is an owner question
+    assert load_config().terms_approved  # owner ruling 2026-12-15: the footer is not a bar
     a.config = dataclasses.replace(a.config, terms_approved=False)
     with pytest.raises(RuntimeError, match="terms_approved is not set"):
         list(a.partitions())

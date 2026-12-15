@@ -143,9 +143,6 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
-    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
-    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
-    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
