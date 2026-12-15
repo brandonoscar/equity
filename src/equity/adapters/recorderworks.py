@@ -16,9 +16,11 @@ ca.san_mateo.recorder_index). No login; the site keeps a session cookie:
 
 A search the server finds too large ("System may timeout due to the large range of
 documents") is split code by code; a single code still too large is recorded as a
-search_too_large issue. The fetched body is the parsed rows (document number, internal doc
-id, recording date, type names, grantors, grantees, the codes of the search that found it)
-and the searches made, as JSON.
+search_too_large issue. A search the server caps ("exceeded 456 records. Only the top 456
+records will be displayed", Orange) is split the same way; a single code still capped keeps
+the rows shown and is recorded as a search_capped issue. The fetched body is the parsed rows
+(document number, internal doc id, recording date, type names, grantors, grantees, the codes
+of the search that found it) and the searches made, as JSON.
 
 A document can carry several types while its result row shows one (a commercial deed of
 trust indexed DEED OF TRUST, ASSIGNMENT, AGREEMENT and FINANCING STATEMENT shows AGREEMENT,
@@ -69,6 +71,9 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
 _TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+# Orange, 2026-12-15: "Your search results have exceeded 456 records. Only the top 456 records
+# will be displayed in your search list." ahead of the first page; the count shown is the cap.
+_CAPPED = re.compile(r"exceeded\s+(\d+)\s+records", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
 _DOCID = re.compile(r'class="EntityTitleDocId"\s+value="(\d+)"|[?&;]docid=(\d+)')
@@ -242,7 +247,10 @@ class RecorderWorks(Adapter):
                     "ItemPeerPage": str(self.config.rows_per_page), "Combined": "true",
                     "ShortDesc": "false", "nameSearchAllCombinations": "false"})  # fmt: skip
 
-    def _page(self, query: Mapping[str, str], page: int) -> tuple[int, list[dict[str, Any]]]:
+    def _page(
+        self, query: Mapping[str, str], page: int
+    ) -> tuple[int, list[dict[str, Any]], int | None]:
+        """(total, rows, cap): cap is the number the server says it shows of a larger search."""
         fields = {**query, "IsNewSearch": "true"} if page == 1 else {"PageNum": str(page),
                                                                       **query}  # fmt: skip
         text = self._post(fields)
@@ -253,37 +261,42 @@ class RecorderWorks(Adapter):
                 raise SearchTooLarge(message)
             raise RuntimeError(f"{self.source_id}: unexpected search answer: {message[:200]}")
         if head.strip() == "ResultCount0:":
-            return 0, []
-        if head.strip():
+            return 0, [], None
+        capped = _CAPPED.search(_text(head)) if head.strip() else None
+        if head.strip() and capped is None:
             raise RuntimeError(f"{self.source_id}: server message: {_text(head)[:200]}")
-        return parse_results(text)
+        total, rows = parse_results(text)
+        return total, rows, None if capped is None else int(capped.group(1))
 
     def search(
         self, day: date, codes: tuple[str, ...], all_pages: bool = True
-    ) -> tuple[int, list[dict[str, Any]], int]:
-        """(total, rows, pages read) of the documents of these codes recorded on `day`."""
+    ) -> tuple[int, list[dict[str, Any]], int, int | None]:
+        """(total, rows, pages read, cap) of the documents of these codes recorded on `day`. A
+        capped search of several codes is split (SearchTooLarge); one code keeps what is shown."""
         cfg = self.config
         stamp = day.strftime("%m/%d/%Y")
         query = {"FromDate": stamp, "ToDate": stamp,
                  "DocumentTypes": "".join(f"{c}," for c in codes),
                  "DocumentNames": "".join(f"{cfg.codes[c].name}," for c in codes),
                  "ERetrievalGroup": "1", "SearchMode": "3"}  # fmt: skip
-        total, rows = self._page(query, 1)
+        total, rows, cap = self._page(query, 1)
+        if cap is not None and len(codes) > 1:
+            raise SearchTooLarge(f"shows only {cap} records")
         pages = math.ceil(total / cfg.rows_per_page) if total else 0
         read = min(pages, 1)
         if all_pages:
             for n in range(2, pages + 1):
-                _, more = self._page(query, n)
+                _, more, _ = self._page(query, n)
                 rows.extend(more)
                 read = n
-        return total, rows, read
+        return total, rows, read, cap
 
     def _search_group(
         self, day: date, codes: tuple[str, ...], all_pages: bool,
         rows: list[dict[str, Any]], searches: list[dict[str, Any]],
     ) -> None:  # fmt: skip
         try:
-            total, got, pages = self.search(day, codes, all_pages)
+            total, got, pages, cap = self.search(day, codes, all_pages)
         except SearchTooLarge:
             if len(codes) > 1:
                 searches.append({"codes": list(codes), "status": "split"})
@@ -292,7 +305,8 @@ class RecorderWorks(Adapter):
                 return
             searches.append({"codes": list(codes), "status": "too_large"})
             return
-        searches.append({"codes": list(codes), "status": "ok", "total": total,
+        status = {"status": "ok"} if cap is None else {"status": "capped", "cap": cap}
+        searches.append({"codes": list(codes), **status, "total": total,
                          "rows": len(got), "pages": pages})  # fmt: skip
         rows.extend({**r, "found_by": list(codes)} for r in got)
 
@@ -346,7 +360,7 @@ class RecorderWorks(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         county = self.config.county_fips
         for s in data["searches"]:
-            short = s["status"] == "too_large" or (
+            short = s["status"] in ("too_large", "capped") or (
                 s["status"] == "ok" and not data.get("partial") and s["rows"] < s["total"]
             )
             if not short:
@@ -354,7 +368,9 @@ class RecorderWorks(Adapter):
             key = f"search-{data['day']}-{','.join(s['codes'])}"
             ctx = RecordContext(fetched, county, key, "search", s)
             yield ctx.source_record()
-            code = "search_too_large" if s["status"] == "too_large" else "search_rows_missing"
+            code = {"too_large": "search_too_large", "capped": "search_capped"}.get(
+                s["status"], "search_rows_missing"
+            )
             yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
                            detail={"day": data["day"], **s})  # fmt: skip
         done: set[str] = set()
@@ -435,7 +451,7 @@ class RecorderWorks(Adapter):
         now = datetime.now(UTC)
         try:
             self.open_session()
-            total, rows, _ = self.search(HEALTH_DAY, self.config.search_groups[0], False)
+            total, rows, _, _ = self.search(HEALTH_DAY, self.config.search_groups[0], False)
         except (RuntimeError, OSError) as exc:
             return HealthReport(self.source_id, False, now, repr(exc))
         ok = total > 0 and bool(rows) and all(r["number"] and r["types"] for r in rows)

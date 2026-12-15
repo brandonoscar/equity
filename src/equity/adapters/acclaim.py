@@ -212,6 +212,26 @@ def _date_fields(template: Mapping[str, str], day: date) -> dict[str, str]:
     return {k: str(v).format(**parts) for k, v in template.items()}
 
 
+_ECHOED_DATE = re.compile(r'value="(\d{1,2})/(\d{1,2})/(\d{4})"')
+
+
+def grid_shown(page: str, marker: str) -> bool:
+    """The results page holds the grid element itself. A day with no documents names the grid
+    only in its scripts ($("#RsltsGrid")), and asking it for rows then fails (HTTP 500 on
+    Horry, Duval and Hamilton; an empty grid on Santa Rosa; seen 2026-12-15)."""
+    return f'id="{marker}"' in page or f"id='{marker}'" in page
+
+
+def empty_day(page: str, day: date) -> bool:
+    """A results page without the grid is an empty day only when it is the search form
+    echoing the date just searched (value="12/11/2016", padded or not); any other page is
+    an error."""
+    for m, d, y in _ECHOED_DATE.findall(page):
+        if (int(y), int(m), int(d)) == (day.year, day.month, day.day):
+            return True
+    return False
+
+
 def config_files(directory: Path | None = None) -> list[Path]:
     """Every county YAML of the platform (config/recorders/*.yaml with platform: acclaim)."""
     import yaml
@@ -603,19 +623,22 @@ class AcclaimRecorderIndex(Adapter):
             raise RuntimeError(f"HTTP {resp.status} from {url}")
         return page
 
-    def _search(self, day: date) -> None:
-        """Submit the form for one day; the results page must hold the grid. A page showing the
-        disclaimer again (the session expired) is accepted once more and the search repeated."""
+    def _search(self, day: date) -> bool:
+        """Submit the form for one day; True when the results page holds the grid, False for
+        a day with no documents. A page showing the disclaimer again (the session expired) is
+        accepted once more and the search repeated."""
         cfg = self.config
         fields = _date_fields(cfg.search_fields, day)
         page = self._checked(self._post(cfg.search_url, fields), f"the search for {day}")
-        if cfg.results_marker in page:
-            return
+        if grid_shown(page, cfg.results_marker):
+            return True
         if cfg.disclaimer_path is not None and cfg.disclaimer_path.lower() in page.lower():
             self._accept_disclaimer()
             page = self._checked(self._post(cfg.search_url, fields), f"the search for {day}")
-            if cfg.results_marker in page:
-                return
+            if grid_shown(page, cfg.results_marker):
+                return True
+        if empty_day(page, day):
+            return False
         raise RuntimeError(f"{self.source_id}: no results grid for {day}")
 
     def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
@@ -627,7 +650,8 @@ class AcclaimRecorderIndex(Adapter):
     def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         """Every grid row of one day, page by page; (Total, rows)."""
         size = self.config.page_size
-        self._search(day)
+        if not self._search(day):
+            return 0, []
         total, rows = self._grid(1, size)
         pages = -(-total // size)
         for page_no in range(2, pages + 1):

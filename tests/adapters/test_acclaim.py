@@ -87,9 +87,10 @@ class FakeAcclaim:
         form: str = FORM,
         expire: int = 0,
         disclaimer_page: str = "<html>accepted</html>",
+        results: str | None = None,
     ) -> None:
         self.cfg, self.rows, self.form, self.expire = cfg, rows, form, expire
-        self.disclaimer_page = disclaimer_page
+        self.disclaimer_page, self.results = disclaimer_page, results
         self.accepted = False
         self.gets: list[str] = []
         self.posts: list[tuple[str, dict[str, str]]] = []
@@ -120,7 +121,8 @@ class FakeAcclaim:
                 link = f'<a href="/AcclaimWeb/{cfg.disclaimer_path}">Disclaimer</a>'
                 return 200, link.encode(), "text/html"
             assert self.accepted
-            return 200, f'<div id="{cfg.results_marker}"></div>'.encode(), "text/html"
+            page = self.results or f'<div id="{cfg.results_marker}"></div>'
+            return 200, page.encode(), "text/html"
         assert url == cfg.grid_url
         size_key = "pageSize" if "pageSize" in fields else "size"
         page_no, size = int(fields["page"]), int(fields[size_key])
@@ -462,6 +464,30 @@ def test_session_expiry_captcha_and_released_through() -> None:
     t = FakeAcclaim(cfg, rows, form="<html>no form here</html>")
     with pytest.raises(RuntimeError, match="no search form"):
         _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+@pytest.mark.parametrize("sid", ["sc.horry.recorder_index", "fl.santa_rosa.recorder_index"])
+def test_empty_day_has_no_grid(sid: str) -> None:
+    """A day with no documents: the page names the grid only in a script and echoes the
+    date; the grid is not asked for (the live sites answer HTTP 500 there)."""
+    cfg = _cfg(sid)
+    empty = f'<input value="12/1/2026" /><script>$("#{cfg.results_marker}")</script>'
+    t = FakeAcclaim(cfg, [], results=empty)
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert (body["total"], body["rows"]) == (0, [])
+    assert cfg.grid_url not in [u for u, _ in t.posts]
+    padded = empty.replace("12/1/2026", "12/01/2026")
+    body = json.loads(
+        _adapter(sid, FakeAcclaim(cfg, [], results=padded))
+        .fetch(FetchRequest({"day": "2026-12-01"}))
+        .content
+    )
+    assert body["total"] == 0
+    other_day = empty.replace("12/1/2026", "12/2/2026")
+    with pytest.raises(RuntimeError, match="no results grid"):
+        _adapter(sid, FakeAcclaim(cfg, [], results=other_day)).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
 
 
 def test_record_time() -> None:

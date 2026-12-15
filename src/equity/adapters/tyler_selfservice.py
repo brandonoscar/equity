@@ -121,6 +121,11 @@ class SearchRefused(RuntimeError):
     """The site refused or changed the search (validation message, threshold, new form)."""
 
 
+class SessionLost(RuntimeError):
+    """HTTP 405 mid-day: the site dropped the session (seen 2026-12-15 on five counties after
+    1 to 64 days; the same day then loads in a fresh session)."""
+
+
 @dataclass(frozen=True)
 class CodeSpec:
     code: str
@@ -518,9 +523,17 @@ class TylerSelfService(Adapter):
         check_challenge(text, where)
         if self.client.threshold_reached():
             raise SearchRefused(f"{where}: the site reports its search threshold reached")
+        if resp.status == 405:
+            raise SessionLost(f"HTTP 405 from {where}")
         if resp.status != 200:
             raise RuntimeError(f"HTTP {resp.status} from {where}")
         return text
+
+    def _new_session(self) -> None:
+        """Drop the cookies; the next search accepts the disclaimer again."""
+        if self.client.session is not None:
+            self.client.session.jar.clear()
+        self._ready = False
 
     def _handshake(self) -> None:
         """Accept the disclaimer and open the search form (once per session)."""
@@ -559,7 +572,18 @@ class TylerSelfService(Adapter):
         raise AssertionError("unreachable")
 
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
+        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type. A day
+        whose session is lost part way (HTTP 405) is read again, whole, in a new session once."""
+        for attempt in (0, 1):
+            try:
+                return self._fetch_day(request)
+            except SessionLost:
+                if attempt:
+                    raise
+                self._new_session()
+        raise AssertionError("unreachable")
+
+    def _fetch_day(self, request: FetchRequest) -> Fetched:
         cfg = self.cfg
         day = date.fromisoformat(request.params["day"])
         pages = self._search(day)

@@ -111,8 +111,12 @@ ROWS = {
 class FakeSite:
     """A RecorderWorks site: landing page, options post, searches with paging."""
 
-    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99) -> None:
+    def __init__(
+        self, landing: str = LANDING, per_page: int = 100, too_large: int = 99,
+        cap: int | None = None,
+    ) -> None:  # fmt: skip
         self.landing = landing
+        self.cap = cap  # a search of more rows shows only this many (Orange)
         self.per_page = per_page
         self.too_large = too_large  # a search of more codes than this is refused
         self.posts: list[dict[str, str]] = []
@@ -138,8 +142,16 @@ class FakeSite:
         if not rows:
             return 200, EMPTY.encode(), "text/html"
         page = int(f.get("PageNum", "1"))
+        head = ""
+        if self.cap is not None and len(rows) > self.cap:
+            rows = rows[: self.cap]
+            if page == 1:
+                head = (
+                    f"CustomeMessage:Your search results have exceeded {self.cap} records. "
+                    f"Only the top {self.cap} records will be displayed in your search list."
+                )
         chunk = rows[(page - 1) * self.per_page : page * self.per_page]
-        return 200, _answer(len(rows), chunk).encode(), "text/html"
+        return 200, (head + _answer(len(rows), chunk)).encode(), "text/html"
 
 
 def _adapter(
@@ -292,6 +304,18 @@ def test_too_large_search_is_split_code_by_code() -> None:
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+
+
+def test_capped_search_is_split_then_kept_and_flagged() -> None:
+    site = FakeSite(cap=1, per_page=1)
+    a, _ = _adapter(site, search_groups=(("AJ", "SX"), ("DT",)))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok", "capped"]
+    assert body["searches"][-1] == {"codes": ["DT"], "status": "capped", "cap": 1, "total": 1,
+                                    "rows": 1, "pages": 1}  # fmt: skip
+    assert [r["found_by"] for r in body["rows"]] == [["AJ"], ["SX"], ["DT"]]
+    issues = _of(_norm(body), "data_issue")
+    assert [i["issue_code"] for i in issues] == ["search_capped"]
 
 
 def test_normalize_roles_and_types() -> None:

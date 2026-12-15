@@ -458,3 +458,13 @@ Not built:
 | Wake County "codecases_90days_test" | A test layer. |
 | NYC DOB Safety Violations (855j-jady) | Elevator and device violations, not building condition. |
 | Phoenix, San Antonio, Jacksonville, Atlanta, Denver, Memphis | No open code-case dataset found. |
+
+### Recorder backfills (2026-12-15)
+
+| Source | Result |
+|---|---|
+| Martin FL (`fl.martin.recorder_index`, LandmarkWeb) | The results grid answered an Akamai block page on the first day. Stopped; not retried or worked around. |
+| DeSoto MS (`ms.desoto.recorder_index`, Acclaim) | robots.txt now disallows `/AcclaimWeb/search/Disclaimer`, the click-through every search needs. Stopped. |
+| Duval FL, Horry SC, Hamilton OH, Santa Rosa FL (Acclaim) | Days with no documents (Sundays, holidays) show the search form without the grid, and asking for rows then answers HTTP 500. Fixed: such a day is read as empty when the page echoes the date searched. |
+| Tyler Self-Service TX (Donley, McLennan, Somervell, Taylor, Williamson) | HTTP 405 after 1 to 64 days: the site drops the session. Fixed: the day is read again, whole, in a new session once. |
+| Orange CA (`ca.orange.recorder_index`, RecorderWorks) | A day's search shows only its first 456 to 581 results ("exceeded 456 records. Only the top 456 records will be displayed"). Groups are split code by code; a single code still capped keeps the rows shown and is flagged `search_capped`, so on busy days Orange's deeds of trust and reconveyances are incomplete. |

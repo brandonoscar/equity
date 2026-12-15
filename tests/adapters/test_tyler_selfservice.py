@@ -4,6 +4,7 @@ Offline: a fake site answers the disclaimer, search and result requests."""
 from __future__ import annotations
 
 import dataclasses
+import http.cookiejar
 import json
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
@@ -24,6 +25,7 @@ from equity.adapters.tyler_selfservice import (
     CodeSpec,
     ConfigError,
     SearchRefused,
+    SessionLost,
     SessionTransport,
     TylerClient,
     TylerSelfService,
@@ -303,6 +305,30 @@ def test_an_expired_session_accepts_the_disclaimer_again() -> None:
     body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
     assert body["rows"] == [] and body["pages"] == 0
     assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def test_a_lost_session_reads_the_day_again_once() -> None:
+    related = "/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST"
+    site = FakeSite({related: [(405, "Method Not Allowed"), (200, RELATED)]})
+    site.jar.set_cookie(_cookie())
+    a, _ = _adapter(site)
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert len(body["rows"]) == 5 and body["rows"][1]["related"]
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+    assert site.requests().count("POST /web/searchPost/DOCSEARCH402S1") == 2
+    assert not list(site.jar)  # the old session's cookies were dropped
+    site = FakeSite({related: (405, "Method Not Allowed")})
+    a, _ = _adapter(site)
+    with pytest.raises(SessionLost, match="HTTP 405"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def _cookie() -> http.cookiejar.Cookie:
+    return http.cookiejar.Cookie(
+        0, "ASP.NET_SessionId", "old", None, False, "example.test", False, False, "/", True,
+        False, None, False, None, None, {},
+    )  # fmt: skip
 
 
 def test_a_refused_disclaimer_raises() -> None:
