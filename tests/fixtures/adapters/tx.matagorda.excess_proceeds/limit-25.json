@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "amount_held": "$280.58",
+   "cause_number": "T16,945",
+   "excess_funds": "$280.58",
+   "notice_mailed": "2017-06-19",
+   "payment_recorded": "2017-06-19",
+   "sale_date": "2017-02-07",
+   "style": "TESTOWNER 6CB7FB"
+  },
+  {
+   "amount_held": "$3,452.66",
+   "cause_number": "T16,777",
+   "excess_funds": "$3,452.66",
+   "notice_mailed": "2017-10-13",
+   "payment_recorded": "2017-10-13",
+   "sale_date": "2017-06-06",
+   "style": "TESTOWNER FA4E73"
+  },
+  {
+   "amount_held": "$775.12",
+   "cause_number": "T16,824",
+   "excess_funds": "$775.12",
+   "notice_mailed": "2018-04-04",
+   "payment_recorded": "2018-04-04",
+   "sale_date": "2018-02-06",
+   "style": "TESTOWNER 9AE538"
+  },
+  {
+   "amount_held": "$8,165.10",
+   "cause_number": "T16,832",
+   "excess_funds": "$8,165.10",
+   "notice_mailed": "2018-06-19",
+   "payment_recorded": "2018-06-19",
+   "sale_date": null,
+   "style": "TESTOWNER 3BCCC7"
+  },
+  {
+   "amount_held": "$2,205.12",
+   "cause_number": "T16,737",
+   "excess_funds": "$2,205.12",
+   "notice_mailed": "2018-10-31",
+   "payment_recorded": "2018-10-31",
+   "sale_date": "2018-08-07",
+   "style": "TESTOWNER FD6988"
+  },
+  {
+   "amount_held": "$1,150.38",
+   "cause_number": "T17,203",
+   "excess_funds": "$1,150.38",
+   "notice_mailed": "2018-10-31",
+   "payment_recorded": "2018-10-31",
+   "sale_date": "2018-08-07",
+   "style": "TESTOWNER 76A9F8"
+  },
+  {
+   "amount_held": "$18,236.00",
+   "cause_number": "T16,899",
+   "excess_funds": "$18,236.00",
+   "notice_mailed": "2018-10-31",
+   "payment_recorded": "2018-10-31",
+   "sale_date": "2018-08-07",
+   "style": "TESTOWNER 0B7D52"
+  },
+  {
+   "amount_held": "$113.12",
+   "cause_number": "T16,991",
+   "excess_funds": "$113.12",
+   "notice_mailed": "2018-10-31",
+   "payment_recorded": "2018-10-31",
+   "sale_date": "2018-08-17",
+   "style": "TESTOWNER 3BB083"
+  },
+  {
+   "amount_held": "$63.47",
+   "cause_number": "T17,007",
+   "excess_funds": "$63.47",
+   "notice_mailed": "2018-10-31",
+   "payment_recorded": "2018-10-31",
+   "sale_date": "2018-08-17",
+   "style": "TESTOWNER 150465"
+  },
+  {
+   "amount_held": "$3,767.49",
+   "cause_number": "T16,939",
+   "excess_funds": "$3,767.49",
+   "notice_mailed": "2019-11-01",
+   "payment_recorded": "2019-04-25",
+   "sale_date": "2019-04-10",
+   "style": "TESTOWNER 49D66B"
+  },
+  {
+   "amount_held": "$80.99",
+   "cause_number": "T17,176",
+   "excess_funds": "$80.99",
+   "notice_mailed": "2020-02-14",
+   "payment_recorded": "2019-04-25",
+   "sale_date": "2019-04-10",
+   "style": "TESTOWNER 7D588B"
+  },
+  {
+   "amount_held": "$10,373.75",
+   "cause_number": "T17,085",
+   "excess_funds": "$10,373.75",
+   "notice_mailed": "2020-02-14",
+   "payment_recorded": "2019-04-25",
+   "sale_date": "2019-04-10",
+   "style": "TESTOWNER 8BC44B"
+  },
+  {
+   "amount_held": "$20,557.96",
+   "cause_number": "T16,970",
+   "excess_funds": "$20,557.96",
+   "notice_mailed": "2020-02-14",
+   "payment_recorded": "2019-04-25",
+   "sale_date": "2019-04-10",
+   "style": "TESTOWNER 50AF31"
+  },
+  {
+   "amount_held": "$10,873.28",
+   "cause_number": "T16,219",
+   "excess_funds": "$10,873.28",
+   "notice_mailed": "2022-04-05",
+   "payment_recorded": "2019-04-25",
+   "sale_date": "2019-04-10",
+   "style": "TESTOWNER CC3D11"
+  },
+  {
+   "amount_held": "$27,457.75",
+   "cause_number": "T16,934",
+   "excess_funds": "$27,457.75",
+   "notice_mailed": "2022-04-05",
+   "payment_recorded": "2020-10-30",
+   "sale_date": "2020-09-08",
+   "style": "TESTOWNER 22B85B"
+  },
+  {
+   "amount_held": "$655.07",
+   "cause_number": "T16,703",
+   "excess_funds": "$655.07",
+   "notice_mailed": "2022-04-05",
+   "payment_recorded": "2020-12-29",
+   "sale_date": "2020-08-26",
+   "style": "TESTOWNER BE8BF0"
+  },
+  {
+   "amount_held": "$7,344.07",
+   "cause_number": "T17,060",
+   "excess_funds": "$7,344.07",
+   "notice_mailed": "2022-04-05",
+   "payment_recorded": "2020-12-29",
+   "sale_date": "2020-08-26",
+   "style": "TESTOWNER 910D7A"
+  },
+  {
+   "amount_held": "$24,490.54",
+   "cause_number": "T17,095",
+   "excess_funds": "$24,490.54",
+   "notice_mailed": "2022-09-26",
+   "payment_recorded": "2020-12-29",
+   "sale_date": "2020-08-26",
+   "style": "TESTOWNER 2D40CB"
+  },
+  {
+   "amount_held": "$2,574.55",
+   "cause_number": "T17,086",
+   "excess_funds": "$2,574.55",
+   "notice_mailed": "2022-09-30",
+   "payment_recorded": "2021-01-21",
+   "sale_date": "2020-09-01",
+   "style": "TESTOWNER B14EF1"
+  },
+  {
+   "amount_held": "$2,133.00",
+   "cause_number": "T15,628",
+   "excess_funds": "$2,133.00",
+   "notice_mailed": "2022-09-30",
+   "payment_recorded": "2021-01-21",
+   "sale_date": "2020-09-01",
+   "style": "TESTOWNER 56BE91"
+  },
+  {
+   "amount_held": "$337.17",
+   "cause_number": "T17,250",
+   "excess_funds": "$337.17",
+   "notice_mailed": "2022-10-04",
+   "payment_recorded": "2021-02-26",
+   "sale_date": "2020-12-01",
+   "style": "TESTOWNER 471F1E"
+  },
+  {
+   "amount_held": "$2,960.72",
+   "cause_number": "T17,231",
+   "excess_funds": "$2,960.72",
+   "notice_mailed": "2022-10-04",
+   "payment_recorded": "2021-03-22",
+   "sale_date": "2021-02-02",
+   "style": "TESTOWNER D00CE0"
+  },
+  {
+   "amount_held": "$13,013.92",
+   "cause_number": "T16,714",
+   "excess_funds": "$14,315.31",
+   "notice_mailed": "2022-09-30",
+   "payment_recorded": "2021-03-22",
+   "sale_date": "2021-02-02",
+   "style": "TESTOWNER F53946"
+  },
+  {
+   "amount_held": "$73,182.51",
+   "cause_number": "T16,605",
+   "excess_funds": "$97,576.67",
+   "notice_mailed": "2022-10-04",
+   "payment_recorded": "2021-06-08",
+   "sale_date": "2021-04-06",
+   "style": "TESTOWNER 5ABA4C"
+  },
+  {
+   "amount_held": "$11,900.29",
+   "cause_number": "T16,643",
+   "excess_funds": "$11,900.29",
+   "notice_mailed": "2022-10-04",
+   "payment_recorded": "2021-06-08",
+   "sale_date": "2021-04-06",
+   "style": "TESTOWNER 20F7A7"
+  }
+ ],
+ "url": "https://www.matagordatx.gov/upload/page/0086/Excess%20Proceeds%20List%20-%20November%202026.pdf"
+}

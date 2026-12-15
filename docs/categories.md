@@ -11,7 +11,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 192 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
-| 6 | `surplus_funds` Surplus funds | yes | 15 | 8 | 1 | — |
+| 6 | `surplus_funds` Surplus funds | yes | 18 | 8 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 16 | 6 | 1 | — |
@@ -90,7 +90,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.pasco.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.worcester.excess_proceeds`, `nv.washoe.excess_proceeds`, `tx.dallas.excess_funds` and 3 more | AZ, CA, FL, GA, MD, NV, TX, WA |
+| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.pasco.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.worcester.excess_proceeds`, `nv.washoe.excess_proceeds`, `tx.dallas.excess_funds` and 6 more | AZ, CA, FL, GA, MD, NV, TX, WA |
 
 Lists published by the holder (county) only; rows often name the parcel, not the former owner. Each list row loads as a forced_sale; the derived facts on it (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what these lists do not print (the enforced lien, the sale date, a claim deadline), so they are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 

@@ -380,6 +380,80 @@ def test_fort_bend_excess_proceeds_fixture_reads_wrapped_blocks() -> None:
     }
 
 
+def test_tom_green_excess_funds_fixture_reads_case_numbers_by_region() -> None:
+    out = _fixture_rows("tx.tom_green.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} >= {"2023-06-19", "2025-03-17"}  # M/D/YY sales
+    assert len({r["instrument_uid"] for r in inst}) == 15  # case + sale date + excess
+    rows = json.loads((FIX / "tx.tom_green.excess_funds" / "limit-15.json").read_text())["rows"]
+    assert rows[0]["case_number"] == "C-20-0109-TAX"  # its runs joined with no space
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "court_registry", "held")
+    }
+
+
+def test_young_excess_proceeds_fixture_reads_the_updated_date() -> None:
+    out = _fixture_rows("tx.young.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert len({r["instrument_uid"] for r in inst}) == 15  # T05312 holds two deposits
+    rows = json.loads((FIX / "tx.young.excess_proceeds" / "limit-15.json").read_text())["rows"]
+    assert {r["updated"] for r in rows} == {"2026-11-02"}  # 'Updated 11/02/2026', split runs
+    assert {r["cause_number"] for r in rows} >= {"T04814", "T05312"}
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
+
+
+def test_matagorda_excess_proceeds_fixture_holds_the_balance_after_withdrawals() -> None:
+    out = _fixture_rows("tx.matagorda.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert len({r["instrument_uid"] for r in inst}) == 25
+    rows = json.loads((FIX / "tx.matagorda.excess_proceeds" / "limit-25.json").read_text())
+    by_cause = {r["cause_number"]: r for r in rows["rows"]}
+    # a partial payout: the amount held is the balance printed under the excess
+    assert (by_cause["T16,714"]["excess_funds"], by_cause["T16,714"]["amount_held"]) == (
+        "$14,315.31", "$13,013.92")  # fmt: skip
+    assert by_cause["T16,832"]["sale_date"] is None  # no sale date printed: dated by payment
+    held = {r["principal_amount"] for r in inst}
+    assert Decimal("13013.92") in held and Decimal("14315.31") not in held
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
+
+
+def test_link_from_pick_latest_takes_the_latest_month(tmp_path: Path) -> None:
+    """A page listing one file per month in no date order (this year's months, then last
+    year's): pick: latest takes the latest 'Month YYYY' in the link, ignoring links without
+    one."""
+    from equity.adapters.liens import month_period
+
+    from .test_liens import _client
+
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
+               parcel=None, county_fips="48321", released_on=None, date_field="d", uid="n",
+               link_from={"page": "https://d.test/clerk", "pick": "latest",
+                          "pattern": r"List - ([A-Z][a-z]+ [0-9]{4})\.csv$"},
+               parties=[{"role": "other", "name": "n"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = (
+        b"<a href='/u/List - January 2026.csv'>a</a><a href='/u/List - November 2026.csv'>"
+        b"b</a><a href='/u/List - December 2025.csv'>c</a><a href='/u/List - May.csv'>d</a>"
+    )
+    assert cls(_client({"d.test/clerk": page})).file_url() == (
+        "https://d.test/u/List%20-%20November%202026.csv"
+    )
+    with pytest.raises(LienConfigError, match="no link"):
+        cls(_client({"d.test/clerk": b"<a href='/u/List - May.csv'>d</a>"})).file_url()
+    assert str(month_period("Nov 2026")) == "2026-11-01" and month_period("May") is None
+
+
 def test_clayton_excess_funds_fixture_reads_short_dates_and_parcels() -> None:
     out = _fixture_rows("ga.clayton.excess_funds")
     inst = [r for t, r in out if t == "instrument"]
