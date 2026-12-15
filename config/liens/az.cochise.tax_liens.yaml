@@ -18,6 +18,10 @@ parties:
   - role: debtor
     name: fullname
 parcel: {kind: pin, field: apn, county_fips: "04003"}
+# Stages: a tax lien certificate outstanding, as the layer shows it when read (purchase total).
+# Only the year it becomes foreclosable is printed, no sale date.
+tax_sale_events:
+  - {stage: certificate_sale, date: listed, amount: purchasetotal}
 terms:
   url: https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Cad_TaxLienParcel/FeatureServer/0
   summary: "Cochise County, AZ tax lien parcels (public ArcGIS Online layer, no login); no license published. Used on the project owner's decision (2026-11-23)."

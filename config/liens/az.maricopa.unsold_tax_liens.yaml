@@ -21,6 +21,10 @@ parties:
   - role: creditor
     const: State of Arizona (Maricopa County Treasurer)
 parcel: {kind: pin, field: APN, county_fips: "04013"}   # same APN as az.maricopa.parcels
+# Stages: offered at the tax lien sale with no bid, the certificate held by the State, as the
+# layer shows it when read.
+tax_sale_events:
+  - {stage: struck_off, date: listed}
 terms:
   url: https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/ParcelLienDelinquent/FeatureServer/1
   summary: "Maricopa County public ArcGIS Online layer, free, no login. No licenseInfo on the layer; delinquent tax liens are public records."
