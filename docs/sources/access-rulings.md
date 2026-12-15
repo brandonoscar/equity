@@ -89,3 +89,11 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   and carries a reCAPTCHA v2 widget; Advanced Case Search redirects to a login (2026-12-15). The
   court's main site (`www.iowacourts.gov`) serves a Cloudflare-managed robots.txt that disallows
   ClaudeBot, anthropic-ai and Claude-Web.
+- **Fort Bend, Kimble, Polk and Washington TX Tyler Self-Service** (`<county>countytx-web.tylerhost.net`,
+  search `DOCSEARCH144S1`): not built. robots.txt is 404, no CAPTCHA, and the disclaimers are
+  indemnity text only, but none holds a usable real-property index (2026-12-15, 5-year
+  recording-date searches, the site's maximum range): Fort Bend holds 52 documents, all
+  recorded 2026-08-20 to 2026-12-04 under placeholder names (a test instance); Kimble holds 2
+  deeds and Polk 2 placeholder documents; Washington holds only assumed names and their
+  withdrawals. Weekday date searches return 0 at all four, while the same flow returns results
+  for Taylor. Their real-property indexes are on some other platform, not yet looked for.
