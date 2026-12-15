@@ -45,6 +45,7 @@ codes:
   "ADPSAFF": {desc: "AFFIDAVIT OF ADVERSE POSSESSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFAIF": {desc: "AFFIDAVIT OF ATTORNEY-IN-FACT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFDT": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFDTD": {desc: "AFFIDAVIT OF DEATH AND HERISHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFHSHP": {desc: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFI": {desc: "AFFIDAVIT OF IDENTITY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFND": {desc: "AFFIDAVIT OF NON-DEVELOPMENT OF OIL & GAS LEASE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -101,7 +102,7 @@ codes:
   "FINALD": {desc: "CERTIFIED COPY FINAL DECREE", doc_type: OTHER, grantors: other, grantees: other}
   "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "GWD": {desc: "GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "HD": {desc: "HOMESTEAD DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "HD": {desc: "HOMESTEAD DESIGNATION", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "HEIR": {desc: "AFFIDAVIT OF HEIRSHIP & MARITAL H", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "INT": {desc: "STIPULATION OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGE": {desc: "ASSIGNMENT JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
@@ -171,5 +172,4 @@ codes:
   "WD": {desc: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WDV": {desc: "WARRANTY DEED WITH VENDORS LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
 exclude_codes:
-  "AFDTD": "AFFIDAVIT OF DEATH AND HERISHIP"
   "DIVORCE": "DIVORCE DECREE"

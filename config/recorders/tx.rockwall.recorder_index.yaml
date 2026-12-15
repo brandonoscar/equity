@@ -70,7 +70,7 @@ codes:
   "BANKD": {desc: "BANKRUPTCY DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "BANKRUPTCY": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
   "BOND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
-  "BONDIN": {desc: "BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "BONDIN": {desc: "BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "BOS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "BPERMIT": {desc: "BEER WINE PERMIT HEARINGS", doc_type: OTHER, grantors: other, grantees: other}
   "BYLAW": {desc: "BY LAWS", doc_type: OTHER, grantors: other, grantees: other}
@@ -99,7 +99,7 @@ codes:
   "CORRAOJ": {desc: "CORRECTION OF ABSTRACT JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORRARTS": {desc: "CORRECTION ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "CORRASGN": {desc: "CORRECTION ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
-  "CORRBOND": {desc: "CORRECTION BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRBOND": {desc: "CORRECTION BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "CORRCOLL": {desc: "CORRECTION COLLATERAL TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "CORRCOS": {desc: "CORRECTION CONTRACT FOR SALE", doc_type: OTHER, grantors: other, grantees: other}
   "CORRD": {desc: "CORRECTION DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
@@ -237,7 +237,7 @@ codes:
   "RESCISSION": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "RESOLUTION": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESTORDER": {desc: "RESTRAINING ORDER", doc_type: OTHER, grantors: other, grantees: other}
-  "RESTRICTIONS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIONS": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RESTRICTIONSREL": {desc: "RESTRICTIONS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "RIDER": {desc: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
   "ROFR": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}

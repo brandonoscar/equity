@@ -258,8 +258,8 @@ codes:
   "RR": {desc: "REL RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "RRE": {desc: "REL R/W EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RRW": {desc: "REL RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
-  "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
-  "RSA": {desc: "RESTRICTION AGR", doc_type: OTHER, grantors: other, grantees: other}
+  "RS": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "RSA": {desc: "RESTRICTION AGR", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RSG": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RST": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
   "RT": {desc: "RESIGN OF TTEE", doc_type: OTHER, grantors: other, grantees: other}

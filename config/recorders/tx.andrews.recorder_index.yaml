@@ -57,7 +57,7 @@ codes:
   "CONT": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CONV": {desc: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "CORR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {desc: "COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "DCHG": {desc: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DE": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -123,7 +123,7 @@ codes:
   "REN": {desc: "RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
   "RES": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REV": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "RFT": {desc: "REL FTL", doc_type: OTHER, grantors: other, grantees: other}
   "RQT": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}

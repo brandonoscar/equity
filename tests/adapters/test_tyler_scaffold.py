@@ -152,6 +152,21 @@ EMPTY = ts.Lexicon({}, {}, frozenset())
         ("WARRANTY DEED W/VL", "DEED", None),
         ("APPOINTMENT OF SUBSTITUTE TRUSTEE", "SUBSTITUTE_TRUSTEE", "substitutes_trustee"),
         ("JUDGMENT, CERTIFIED COPY", "COURT_ORDER", None),
+        # V0057 types, before AFFIDAVIT and DEED take them.
+        ("TRANSFER ON DEATH DEED", "TRANSFER_ON_DEATH_DEED", None),
+        ("BOND TO INDEMNIFY", "LIEN_RELEASE_BOND", None),
+        ("AFFIDAVIT OF HOMESTEAD", "HOMESTEAD_DECLARATION", None),
+        ("HOMESTEAD AFFIDAVIT/DECLARATION/DESIGNATION", "HOMESTEAD_DECLARATION", None),
+        ("AFFIDAVIT OF AFFIXATION", "AFFIDAVIT_OF_AFFIXATION", None),
+        ("DECLARATION OF RESTRICTIVE COVENANTS", "RESTRICTIVE_COVENANT", None),
+        ("DEED RESTRICTIONS", "RESTRICTIVE_COVENANT", None),
+        # ... and not what only acts on one or mentions one.
+        ("REVOCATION OF TRANSFER ON DEATH DEED", "OTHER", None),
+        ("NON-HOMESTEAD AFFIDAVIT", "OTHER", None),
+        ("AFFIDAVIT OF NON-HOMESTEAD", "AFFIDAVIT", None),
+        ("WAIVER OF RESTRICTIVE COVENANTS", "OTHER", None),
+        ("CANCELLATION OF RESTRICTIONS", "OTHER", None),
+        ("AMENDED RESTRICTIONS", "OTHER", None),
         # Precision: a release or assignment of something that is not a security stays OTHER.
         ("RELEASE OF OPTION", "OTHER", None),
         ("RELEASE OF EASEMENT/RIGHT OF WAY", "OTHER", None),
@@ -174,6 +189,14 @@ def test_rules_map_named_instruments_only(desc: str, doc_type: str, ref: str | N
 def test_vital_family_medical_and_military_records_are_excluded(desc: str) -> None:
     m = ts.map_type("X", desc, "TX", EMPTY)
     assert (m.spec, m.how) == (None, "excluded")
+
+
+def test_death_alone_is_not_a_vital_record() -> None:
+    """A transfer on death deed and an affidavit of death and heirship are land records."""
+    tod = ts.map_type("TOD", "TRANSFER ON DEATH DEED", "TX", EMPTY)
+    heirs = ts.map_type("AFDTD", "AFFIDAVIT OF DEATH AND HEIRSHIP", "TX", EMPTY)
+    assert tod.spec is not None and heirs.spec == ts.Spec("AFFIDAVIT")
+    assert ts.map_type("DC", "CERTIFICATE OF DEATH", "TX", EMPTY).how == "excluded"
 
 
 def test_texas_only_mappings_are_neutralized_elsewhere() -> None:

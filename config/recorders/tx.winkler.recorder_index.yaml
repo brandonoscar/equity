@@ -94,7 +94,7 @@ codes:
   "CONDEM": {desc: "CONDEMNATION PROCEEDINGS, CERTIFIED COPY", doc_type: OTHER, grantors: other, grantees: other}
   "CONS": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "COR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CPS": {desc: "SHERIFF'S CERTIFICATE OF PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "CS": {desc: "CONTRACT OF SALE", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
@@ -140,7 +140,7 @@ codes:
   "GUA": {desc: "GUARANTEE", doc_type: OTHER, grantors: other, grantees: other}
   "HISTCONV": {desc: "HISTORICAL CONVERSION", doc_type: OTHER, grantors: other, grantees: other}
   "HL": {desc: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
-  "HOME": {desc: "HOMESTEAD AFFIDAVIT/DECLARATION/DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME": {desc: "HOMESTEAD AFFIDAVIT/DECLARATION/DESIGNATION", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "ID": {desc: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "INC": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
   "IT": {desc: "INHERITANCE TAX", doc_type: OTHER, grantors: other, grantees: other}
@@ -226,7 +226,7 @@ codes:
   "REQ": {desc: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
   "RES": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESG": {desc: "RESIGNATION OR REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REV": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "REVO": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "REW": {desc: "RELEASE OF EASEMENT/RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}

@@ -65,9 +65,12 @@ TERMS_BAN = re.compile(
     r"automat|robot|scrap|data[- ]?min|bulk|mass download|crawl|spider|harvest", re.I
 )
 # Vital, family, medical and military records: dropped before anything is stored. The words
-# are the ones tests/adapters/test_tyler_selfservice.py accepts for exclude_codes.
+# are the ones tests/adapters/test_tyler_selfservice.py accepts for exclude_codes. Death alone
+# is not one: a transfer on death deed or an affidavit of death and heirship is a land record.
 EXCLUDE = re.compile(
-    r"DIVORCE|MARRIAGE|DEATH|BIRTH|ADOPTION|GUARDIAN|MEDICAL|MILITARY|DD ?214", re.I
+    r"DIVORCE|MARRIAGE|DEATH CERT|CERTIFICATE OF DEATH|BIRTH|ADOPTION|GUARDIAN|MEDICAL"
+    r"|MILITARY|DD ?214",
+    re.I,
 )
 # Land-records action groups on the main menu (not marriage, brands, assumed names, licences).
 _RECORDS_GROUP = re.compile(r"record|document|land|deed|official|real property", re.I)
@@ -89,12 +92,40 @@ class Spec:
 
 OTHER = Spec("OTHER")
 
+
+def _names(names: str, not_it: str) -> re.Pattern[str]:
+    """A description that matches names and not not_it, anywhere in it."""
+    return re.compile(rf"^(?!.*(?:{not_it})).*(?:{names})")
+
+
+# The V0057 types, by the words that name the document and not its revocation, release,
+# amendment, correction, termination or waiver, nor a lien, loan or deed that only carries it
+# (tests/adapters/test_v0057_doc_types.py keeps every config to the same words). Shared with
+# the Nebraska scaffolder; first in RULES, before AFFIDAVIT and DEED take them.
+V0057_RULES: tuple[tuple[re.Pattern[str], Spec], ...] = (
+    (_names(r"TRANSFER ON DEATH", r"REVOCATION|\bREV\.? OF\b|REVOKE"),
+     Spec("TRANSFER_ON_DEATH_DEED", "grantor", "grantee")),
+    (_names(r"BOND TO INDEMNIFY|BOND TO REL(EASE)? (ML|MECH|LIEN)|LIEN (SURETY|RELEASE) BOND",
+            r"\bREL(EASE)? OF BOND"),
+     Spec("LIEN_RELEASE_BOND")),
+    (_names(r"(DESIGN\w*|DESIG|DECLARATION|NOTICE|AFFIDAVIT) (OF )?HOMESTEAD"
+            r"|HOMESTEAD (DESIGN|AFFIDAVIT|DECLARATION)|HOMESTEAD/NON-HOMESTEAD",
+            r"LIEN|DEED OF TRUST|D/T|TRUST DEED|RELEASE|^NON[- ]?HOMESTEAD"),
+     Spec("HOMESTEAD_DECLARATION")),
+    (_names(r"AFFIXATION|AFFIX\. AFFID|AFF CONVERSION REAL EST", r"\bREL(EASE)?\b|REVOC"),
+     Spec("AFFIDAVIT_OF_AFFIXATION")),
+    (_names(r"RESTRICT|COVENANT|CONVENANT",
+            r"CORR|RELEASE|\bREL\b|AMEND|\bAMD\b|AMDMNT|PET TO ALTER|^DEED WITH|\bTERM|WAIV"
+            r"|WAVIER|REPEAL|CANCEL|REVO|VARIANCE|NOT TO COMPETE"),
+     Spec("RESTRICTIVE_COVENANT")),
+)  # fmt: skip
+
 # Description patterns for types no reviewed config has seen, first match wins. Precision over
 # recall: a pattern names the instrument it maps (a release OF A DEED OF TRUST, not a release of
 # an easement or an option), and anything else stays OTHER. Roles and refs are the ones the
 # reviewed Texas configs use for the same doc type.
 _SECURITY = r"(DEED OF TRUST|MORTGAGE|LIEN|VENDOR'?S LIEN|(REAL ESTATE )?NOTE AND LIEN|LOAN)"
-RULES: tuple[tuple[re.Pattern[str], Spec], ...] = tuple(
+RULES: tuple[tuple[re.Pattern[str], Spec], ...] = V0057_RULES + tuple(
     (re.compile(p), s)
     for p, s in (
         (r"^PARTIAL RELEASE OF (NOTICE OF )?FED(ERAL)? TAX LIEN$",

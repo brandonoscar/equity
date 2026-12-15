@@ -28,21 +28,23 @@ NEW_TYPES = (
 )  # fmt: skip
 
 # doc_type -> (a label that names the document, a label that names something else about it:
-# its revocation, release, amendment or correction, a deed that only carries it, or a lien,
-# loan or affidavit that only mentions it). Labels matching the first and not the second must
-# map to the doc_type.
+# its revocation, release, amendment, correction, termination or waiver, a deed that only
+# carries it, a lien, loan or affidavit that only mentions it, a non-homestead affidavit or a
+# covenant not to compete). Labels matching the first and not the second must map to the
+# doc_type.
 LABELS: dict[str, tuple[str, str]] = {
-    "TRANSFER_ON_DEATH_DEED": (r"TRANSFER ON DEATH", r"REVOCATION"),
+    "TRANSFER_ON_DEATH_DEED": (r"TRANSFER ON DEATH", r"REVOCATION|\bREV\.? OF\b|REVOKE"),
     "LIEN_RELEASE_BOND": (r"BOND TO INDEMNIFY|BOND TO REL ML|LIEN SURETY BOND", r"$^"),
     "HOMESTEAD_DECLARATION": (
         r"(DESIGN\w*|DECLARATION|NOTICE|AFFIDAVIT) (OF )?HOMESTEAD|HOMESTEAD (DESIGN|AFFIDAVIT)|"
         r"DESIG OF HOMESTEAD|HOMESTEAD/NON-HOMESTEAD",
-        r"LIEN|DEED OF TRUST|D/T|RELEASE",
+        r"LIEN|DEED OF TRUST|D/T|TRUST DEED|RELEASE|^NON[- ]?HOMESTEAD",
     ),
     "AFFIDAVIT_OF_AFFIXATION": (r"AFFIXATION|AFFIX\. AFFID|AFF CONVERSION REAL EST", r"$^"),
     "RESTRICTIVE_COVENANT": (
         r"RESTRICT|COVENANT",
-        r"CORR|RELEASE|AMEND|PET TO ALTER|^DEED WITH",
+        r"CORR|RELEASE|\bREL\b|AMEND|\bAMD\b|AMDMNT|PET TO ALTER|^DEED WITH|\bTERM|WAIV|WAVIER"
+        r"|REPEAL|CANCEL|REVO|VARIANCE|NOT TO COMPETE",
     ),
 }
 
@@ -91,6 +93,8 @@ def test_codes_that_only_might_be_one_stay_as_they_were() -> None:
     assert by_code[("tx.dallam.recorder_index.yaml", "AFFNHOME")] == "AFFIDAVIT"  # non-homestead
     assert by_code[("tx.calhoun.recorder_index.yaml", "IB")] == "OTHER"  # indemnity bond
     assert by_code[("tx.mclennan.recorder_index.yaml", "RELRESTRICT")] == "OTHER"
+    assert by_code[("tx.wood.recorder_index.yaml", "NHAF")] == "OTHER"  # non-homestead
+    assert by_code[("tx.lamar.recorder_index.yaml", "WR")] == "OTHER"  # waiver
     # federal tax lien withdrawals and discharges stay releases (lien_status matches RELEASE)
     assert by_code[("tx.williamson.recorder_index.yaml", "WDLFT")] == "RELEASE"
     assert by_code[("tx.williamson.recorder_index.yaml", "CDP")] == "PARTIAL_RELEASE"

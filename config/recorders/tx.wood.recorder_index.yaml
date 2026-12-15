@@ -45,7 +45,7 @@ codes:
   "ADT": {desc: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "AF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFH": {desc: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AFHS": {desc: "AFFIDAVIT OF HOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFHS": {desc: "AFFIDAVIT OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "AFL": {desc: "AFFIDAVIT OF LIEN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFT": {desc: "AFFIDAVIT OF TRUST", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AG": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -85,7 +85,7 @@ codes:
   "CONDEM": {desc: "CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
   "COR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "CORRRES": {desc: "CORRECTED RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CPS": {desc: "SHERIFF'S CERTIFICATE OF PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "CREST": {desc: "CANCELLATION OF RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
@@ -100,7 +100,7 @@ codes:
   "DECL": {desc: "DECLARATION/DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "DF": {desc: "DEED - FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DG": {desc: "DEED OF GIFT", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DHS": {desc: "DESIGNATION OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "DHS": {desc: "DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DISU": {desc: "DISSOLUTION UNIT", doc_type: OTHER, grantors: other, grantees: other}
   "DM": {desc: "DEED - GAS, OIL, MINERAL", doc_type: OTHER, grantors: grantor, grantees: grantee}
@@ -178,7 +178,7 @@ codes:
   "RES": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESC": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "RESG": {desc: "RESIGNATION/REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REV": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "RFTL": {desc: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "RJL": {desc: "RELEASE OF JUDGMENT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
