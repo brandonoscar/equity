@@ -1,0 +1,40 @@
+source_id: il.jasper.parcels
+state: IL
+# Jasper County (IL) parcels: hosted feature layer 'REACH Parcels' (layer 0 of REACH_Parcels) in
+# the county's ArcGIS Online org (urlKey cojas, item d0dcc2c0cda34b1db4101258035ef424), the
+# data source of the REACH Assessor Map that Bruce Harris & Associates (BHA) runs for the
+# county at jasper-il.bhamaps.com, which the county Supervisor of Assessments page links. Data
+# last edited 2026-10-08; newest date_last_sale 2026-11-25. 19,053 rows on 2026-12-15, every one
+# with owner1_name: owner, site street line and property class.
+# CountyPin (the dashed parcel number with its 2-digit township prefix, '58-06-33-100-006';
+# GIS_PIN is the same on every row) repeats on 4 rows (19,049 distinct; split shapes): the
+# lowest OBJECTID row wins. AlternatePin is the number without the township prefix.
+# Table 2 of the same service (DBO.gis_data: owner2, mailto_*, document_no1/2, date_of_sale)
+# is not related to this layer in the service and the adapter reads one layer, so it is not
+# used.
+layer_url: https://services3.arcgis.com/11E0zsJ2JyIebDzH/arcgis/rest/services/REACH_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "079"}
+filter: "owner1_name IS NOT NULL AND owner1_name <> ''"
+fields:
+  parcel_id: CountyPin
+  owner1: owner1_name    # whole owner line; 139 rows carry a care-of, ATTN or '%' part, kept as published (no other owner field)
+  # OwnerAddress and MailToAddress (the owner's and the tax-bill mailing address) are NOT
+  # mapped: each is one string, '[LINE1], STREET CITY ST ZIP' with no comma between street
+  # and city (an empty first line still leaves the leading ', '), which the adapter cannot
+  # split; the first line holds a care-of or ATTN on 1,712 OwnerAddress rows, and on 198 rows
+  # a second comma would make the one-string parser cut it in the wrong place.
+  # site_address is the street line (filled on 5,110 rows; none starts with a 0 house number).
+  # site_csz (city and ZIP in one string) has no canonical slot and is not split; FullAddress is the two joined.
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class, '0021', '0040', '0011' ... ('7200', '4600' on a few thousand rows)
+value_basis: "farm_land, farm_building, non_farm_land and non_farm_building (assessed values) are present but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: the layer has no document number, book or page; date_last_sale (2,741 rows, 2010-04-01 to 2026-11-25) and gross_sale_price are a sale date and price only. tax_status ('T' taxable, 'E' exempt, 'S'), tax_code, township_name, municipality, unit_school, legal and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d0dcc2c0cda34b1db4101258035ef424
+  summary: "Jasper County, Illinois ArcGIS Online organization (urlKey cojas), hosted feature service REACH_Parcels (item d0dcc2c0cda34b1db4101258035ef424), public, query and extract, free, no login, token or fee; the data source of the BHA REACH Assessor Map jasper-il.bhamaps.com (AGOL experience bf43d6af) that the county Supervisor of Assessments page (jaspercountyillinois.gov) links. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county assessor page (research notes county_check27.md). jaspercountyillinois.gov/llms.txt is a sitemap only (no AI-access terms); jasper-il.bhamaps.com/llms.txt 403. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); jaspercountyillinois.gov/robots.txt (200) allows these pages; jasper-il.bhamaps.com/robots.txt 403 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

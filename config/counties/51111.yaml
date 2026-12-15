@@ -1,0 +1,41 @@
+source_id: va.lunenburg.parcels
+state: VA
+# Lunenburg County (VA) parcels: hosted feature layer 'Tax Parcels' (layer 10 of
+# Lunenburg_WL_P, a Web LoGIStics service) published for the county by its GIS vendor Timmons
+# Group in Timmons Group's ArcGIS Online org (item 71d36869ea4d41d1b2f840c50c8a799a, 'Updated
+# Service on VM for Lunenburg MapInsights Application', tagged MapInsights), used by the
+# MapInsights viewer that the county Commissioner of the Revenue 'GIS Mapping & Online Tax
+# Parcel' page links. Data last edited 2026-11-25; Most_Recent_Sale_Date runs through 2025 (684
+# sales dated 2025, none dated 2026), so owners are as of about early 2026. 16,429 rows on
+# 2026-12-15, Account_Name filled on 15,963: owner, owner mailing address and land-use class.
+# ParcelID (the map number, '001-0A-0-10') repeats (15,907 distinct on the 15,963 owner rows;
+# multipart shapes): the lowest OBJECTID row wins. 461 shapes have a ParcelID but no account
+# and 8 have neither; only owner rows are read (the filter), so no parcel loses its owner to a
+# nameless shape. PRN (the real estate account, 12,373 distinct) covers several map numbers and
+# is not the key; PIN is empty on every row.
+layer_url: https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Lunenburg_WL_P/FeatureServer/10
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "111"}
+filter: "Account_Name IS NOT NULL AND Account_Name <> ''"
+fields:
+  parcel_id: ParcelID    # 3 contain a space, compared with whitespace removed
+  # Account_Name is the account (owner of record) name line, 'LAST FIRST' with a trailing
+  # comma on 3,613 rows, kept as published; 1 row carries a care-of part. Care_Of (2,025 rows)
+  # is a care-of line: never an owner, not mapped.
+  owner1: Account_Name
+  mail_line1: Account_Address    # no row starts with a care-of or ATTN line
+  mail_line2: Account_Address2   # filled on 34 owner rows
+  mail_city: Account_City
+  mail_state: Account_State
+  mail_zip: Account_Zip          # 'NNNNN' or 'NNNNN-NNNN' on 15,041 owner rows
+  land_use_code: State_Class_Code   # Virginia land-use class: '2', '1', '5', '6', '4' ...
+  land_use_desc: State_Class        # 'SINGLE FAMILY RESIDENCE (SUBURBAN)', 'AGRICULTURAL/UNDEVELOPED (20-99 AC)' ...
+value_basis: "No values are mapped: Crt_Total (= Crt_Land + Crt_Main_Structures + Crt_Other_Structures on every owner row) has no tax year that is its own. Assessment_Year reads 2024 on every row, while Crt_* differ from Pre_* (the previous roll) on only 441 owner rows, so the two are consecutive annual rolls, not a 2024 reassessment and the one before it, and sales in the layer run through 2025; 2024 therefore does not reliably date Crt_*. Crt_Land_Use / Pre_Land_Use are land-use (deferral) values, not codes. Deed fields are not mapped: Most_Recent_Instrument ('IN-23-0001250'; Deed holds the same reference on a sampled row) sits beside Most_Recent_Sale_Date, a sale date written 'M/D/YYYY h:mm:ss AM' (not a recording date, and not a date form the adapter reads), and Deed / Will / Plat are 'NONE' where absent. The site address is not mapped: Situs_Full_Address (filled on 8,278 owner rows) starts with the placeholder house number '0' on 83, and a one-string field cannot drop it. Zoning is blank on all but 1 owner row. Most_Recent_Consideration, Most_Recent_Grantor (names, not fetched), Legal_Description1-2, Subdivision, Neighborhood and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=71d36869ea4d41d1b2f840c50c8a799a
+  summary: "Lunenburg County, Virginia parcels published on ArcGIS Online by Timmons Group, the county's GIS vendor (Timmons Group org, hosted feature service Lunenburg_WL_P, item 71d36869ea4d41d1b2f840c50c8a799a, 'Updated Service on VM for Lunenburg MapInsights Application'), public, query only, free, no login, token or fee. The county Commissioner of the Revenue 'GIS Mapping & Online Tax Parcel' page (lunenburgva.gov) links the MapInsights viewer (experience 7a24edde, through a linklock.titanhq.com link wrapper) that uses this layer. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15). The MapInsights disclaimer is warranty and liability only (its splash asks 'Yes, I have read the Disclaimer'; the same template was accepted for va.amherst.parcels and va.appomattox.parcels); no data-sale, redistribution or mailing-list wording found (research notes county_check28.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.lunenburgva.gov/robots.txt redirects to cms5.revize.com/revize/lunenburg/robots.txt, which answers 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "GISPin": "01-31-400-001",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 89FD59",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "8582 TEST ST"
+  },
+  {
+   "GISPin": "01-32-300-005",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 19A02C LTD",
+   "PropertyUse": "Farmland with Buildings",
+   "SiteAddress": "4990 TEST ST"
+  },
+  {
+   "GISPin": "01-32-300-006",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER E529E1",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "1936 TEST ST"
+  },
+  {
+   "GISPin": "01-32-400-006",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER F6A8E6",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "8582 TEST ST"
+  },
+  {
+   "GISPin": "01-32-400-007",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 0585CB",
+   "PropertyUse": "Residential with Dwelling",
+   "SiteAddress": "2534 TEST ST"
+  },
+  {
+   "GISPin": "01-32-400-008",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 01D06A",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "6097 TEST ST"
+  },
+  {
+   "GISPin": "01-33-300-003",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER F6A8E6",
+   "PropertyUse": "Farmland with Buildings",
+   "SiteAddress": "6097 TEST ST"
+  },
+  {
+   "GISPin": "01-33-400-003",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER B44AEC",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "6097 TEST ST"
+  },
+  {
+   "GISPin": "01-33-400-007",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER BE9D7A",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "3390 TEST ST"
+  },
+  {
+   "GISPin": "01-34-300-015",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER BE9D7A",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "3390 TEST ST"
+  },
+  {
+   "GISPin": "01-34-400-004",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER F2690C",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "1610 TEST ST"
+  },
+  {
+   "GISPin": "01-34-400-005",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 4E3853",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "173 TEST ST"
+  },
+  {
+   "GISPin": "01-35-400-004",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 105EB1",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "2943 TEST ST"
+  },
+  {
+   "GISPin": "01-35-400-005",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 0F7B9E",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "2943 TEST ST"
+  },
+  {
+   "GISPin": "01-35-400-006",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER DC5D50",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "2943 TEST ST"
+  },
+  {
+   "GISPin": "01-35-400-007",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 71FF25",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "2943 TEST ST"
+  },
+  {
+   "GISPin": "01-36-300-003",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 643E06",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "8393 TEST ST"
+  },
+  {
+   "GISPin": "01-36-300-004",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 808174",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "935 TEST ST"
+  },
+  {
+   "GISPin": "01-36-400-006",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER B4EABE",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "6552 TEST ST"
+  },
+  {
+   "GISPin": "01-33-300-004",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 9D314F",
+   "PropertyUse": "Residential with Dwelling",
+   "SiteAddress": "505 TEST ST"
+  },
+  {
+   "GISPin": "01-35-300-005",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 13D430",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "173 TEST ST"
+  },
+  {
+   "GISPin": "01-33-400-006",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER AD4603",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "3083 TEST ST"
+  },
+  {
+   "GISPin": "01-34-300-014",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER AD4603",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "3390 TEST ST"
+  },
+  {
+   "GISPin": "01-36-400-007",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 55A514",
+   "PropertyUse": "Exempt",
+   "SiteAddress": "4274 TEST ST"
+  },
+  {
+   "GISPin": "01-33-400-005",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER AD4603",
+   "PropertyUse": "Farmland without Buildings",
+   "SiteAddress": "3390 TEST ST"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/AtoBX9sHdZu4i3gx/arcgis/rest/services/Parcels/FeatureServer/0",
+ "where": "(Owner IS NOT NULL AND Owner <> '') AND (1=1)"
+}

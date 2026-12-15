@@ -1,0 +1,38 @@
+source_id: il.iroquois.parcels
+state: IL
+# Iroquois County (IL) parcels: hosted feature layer 'Parcels' (layer 0 of the Parcels service)
+# in the ArcGIS Online org of the county's Chief County Assessment Office (urlKey
+# CCAO-Iroquois, item 5e97cb022b3149878dfb811302f06a6c, tagged Reach), the data source of the
+# REACH Assessor Map that Bruce Harris & Associates (BHA) runs for the county at
+# iroquois-il.bhamaps.com, which the county Assessment page links as 'GIS Map'. Data last
+# edited 2026-09-03; LastAssessmentDate runs 2026-02-18 to 2026-05-21. 28,244 rows on
+# 2026-12-15, Owner filled on 27,693: owner, site address and property class.
+# ParcelNumber (the dashed parcel number, '06-27-100-002') repeats (27,645 distinct on the
+# 27,693 owner rows; split and multipart shapes): the lowest OBJECTID row wins. 550 rows have
+# a ParcelNumber but no owner and 1 has neither; only owner rows are read (the filter), so no
+# parcel loses its owner to a nameless shape.
+layer_url: https://services6.arcgis.com/6FZQl5a5SiSFMv8P/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "075"}
+filter: "Owner IS NOT NULL AND Owner <> ''"
+fields:
+  parcel_id: ParcelNumber
+  # Owner is the whole owner line ('A & B'); 115 rows carry a care-of, ATTN or '%' part. There
+  # is no other owner field, so it is kept as published. The layer has no mailing address.
+  owner1: Owner
+  # SiteAddress is street, city, state and ZIP in one string with no commas ('NUMBER STREET
+  # CITY IL ZIP' on 14,831 owner rows, 17 without the ZIP), so the adapter keeps it whole as
+  # the street line (as in il.bureau.parcels). It is a single space on 12,841 owner rows (no
+  # address); none starts with a 0 house number.
+  situs_full: SiteAddress
+  situs_state: {const: IL}
+  land_use_code: ClassCode   # Illinois property class, '0040', '0021', '0011', '0030' ...
+value_basis: "FarmLandAssessment, FarmBuildingAssessment, NonFarmLandAssessment and NonFarmBuildingAssessment (assessed values, no total) are present but the layer has no tax-year or assessment-year field: LastAssessmentDate (2026-02-18 to 2026-05-21 on owner rows) is the date a record was last assessed, not a roll year. So no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: the layer has no document number, book or page, and LastSaleDate holds the placeholder 1899-12-30 and dates as late as the year 8023. LastSalePrice, Township, LegalDescription and Acres are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5e97cb022b3149878dfb811302f06a6c
+  summary: "Iroquois County, Illinois Chief County Assessment Office ArcGIS Online organization (urlKey CCAO-Iroquois), hosted feature service Parcels (item 5e97cb022b3149878dfb811302f06a6c), public, query and extract, free, no login, token or fee; the data source of the BHA REACH Assessor Map iroquois-il.bhamaps.com (AGOL experience 8030eb0a) that the county Assessment page (iroquoiscountyil.gov/offices/assessment) links as 'GIS Map'. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county Assessment page (research notes county_check27.md). iroquoiscountyil.gov/llms.txt 404, iroquois-il.bhamaps.com/llms.txt 403. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); iroquoiscountyil.gov/robots.txt 404 (no rules); iroquois-il.bhamaps.com/robots.txt 403 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

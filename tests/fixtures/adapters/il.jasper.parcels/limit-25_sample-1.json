@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "CountyPin": "83-16-21-200-003",
+   "OBJECTID": 1,
+   "class": "0011",
+   "owner1_name": "TESTOWNER 787189",
+   "site_address": "6802 TEST ST"
+  },
+  {
+   "CountyPin": "58-06-33-100-006",
+   "OBJECTID": 2,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 8E2133",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "94-08-36-200-018",
+   "OBJECTID": 3,
+   "class": "0060",
+   "owner1_name": "TESTOWNER 9C2EE2",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "58-06-36-100-005",
+   "OBJECTID": 4,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 958EA8",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "94-08-36-100-008",
+   "OBJECTID": 5,
+   "class": "0040",
+   "owner1_name": "TESTOWNER 49DCBE",
+   "site_address": "8882 TEST ST"
+  },
+  {
+   "CountyPin": "58-06-33-100-005",
+   "OBJECTID": 6,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 1E4570",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "94-08-34-100-001",
+   "OBJECTID": 7,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 04275C",
+   "site_address": "3265 TEST ST"
+  },
+  {
+   "CountyPin": "94-10-28-300-003",
+   "OBJECTID": 8,
+   "class": "0021",
+   "owner1_name": "TESTOWNER E83FA6",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-08-30-400-011",
+   "OBJECTID": 9,
+   "class": "0090",
+   "owner1_name": "TESTOWNER CE6951",
+   "site_address": "1575 TEST ST"
+  },
+  {
+   "CountyPin": "90-07-30-400-004",
+   "OBJECTID": 10,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 0A868A LLC",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "94-10-30-400-005",
+   "OBJECTID": 11,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 979203",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-07-15-200-0038",
+   "OBJECTID": 12,
+   "class": "0021",
+   "owner1_name": "TESTOWNER F841BA",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-07-16-200-013",
+   "OBJECTID": 13,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 7DBD24",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-07-15-100-0118",
+   "OBJECTID": 14,
+   "class": "0021",
+   "owner1_name": "TESTOWNER FA78ED",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-07-18-200-002",
+   "OBJECTID": 15,
+   "class": "0021",
+   "owner1_name": "TESTOWNER EDA56F",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "38-10-16-100-008",
+   "OBJECTID": 16,
+   "class": "0011",
+   "owner1_name": "TESTOWNER CE8531",
+   "site_address": "1776 TEST ST"
+  },
+  {
+   "CountyPin": "90-07-16-200-0098",
+   "OBJECTID": 17,
+   "class": "0011",
+   "owner1_name": "TESTOWNER 8E311B",
+   "site_address": "3519 TEST ST"
+  },
+  {
+   "CountyPin": "58-06-15-200-004",
+   "OBJECTID": 18,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 3F140A",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "38-10-16-100-021",
+   "OBJECTID": 19,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 2FE1F2",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "58-06-17-400-013",
+   "OBJECTID": 20,
+   "class": "0090",
+   "owner1_name": "TESTOWNER 265965",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "38-10-16-200-006",
+   "OBJECTID": 21,
+   "class": "0011",
+   "owner1_name": "TESTOWNER 2FE1F2",
+   "site_address": "4161 TEST ST"
+  },
+  {
+   "CountyPin": "38-10-15-200-008",
+   "OBJECTID": 22,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 90691C",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "90-08-18-200-004",
+   "OBJECTID": 23,
+   "class": "0021",
+   "owner1_name": "TESTOWNER C4B596",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "38-10-15-100-008",
+   "OBJECTID": 24,
+   "class": "0021",
+   "owner1_name": "TESTOWNER AADFCF",
+   "site_address": ""
+  },
+  {
+   "CountyPin": "78-12-33-400-001",
+   "OBJECTID": 25,
+   "class": "0021",
+   "owner1_name": "TESTOWNER 129C46 LLC",
+   "site_address": ""
+  }
+ ],
+ "layer": "https://services3.arcgis.com/11E0zsJ2JyIebDzH/arcgis/rest/services/REACH_Parcels/FeatureServer/0",
+ "where": "(owner1_name IS NOT NULL AND owner1_name <> '') AND (1=1)"
+}

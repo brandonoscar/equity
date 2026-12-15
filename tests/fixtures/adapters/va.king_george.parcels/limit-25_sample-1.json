@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "ADD1": "TESTOWNER 5C8344",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 1,
+   "LNAM": "TESTOWNER A0F9E1",
+   "PARCEL": "33-130E",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER F59DCD",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 2,
+   "LNAM": "TESTOWNER A26669",
+   "PARCEL": "34-5B",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 0BA273",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 3,
+   "LNAM": "TESTOWNER 49D8F8",
+   "PARCEL": "33A-1-21",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 010C55",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 4,
+   "LNAM": "TESTOWNER 8BEB46",
+   "PARCEL": "34-6B",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 11F602",
+   "ADD2": " ",
+   "CITY": "MONTROSS",
+   "FID": 5,
+   "LNAM": "TESTOWNER D0A819",
+   "PARCEL": "33-87E",
+   "STATE": "VA",
+   "ZIP5": 22520
+  },
+  {
+   "ADD1": "TESTOWNER 0EC5AA",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 6,
+   "LNAM": "TESTOWNER 71871B",
+   "PARCEL": "34-3D",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 2F8802",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 7,
+   "LNAM": "TESTOWNER AFD1BA",
+   "PARCEL": "34-6C",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 9FFA4E",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 8,
+   "LNAM": "TESTOWNER C6FECC",
+   "PARCEL": "33-87B",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 091D0D",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 9,
+   "LNAM": "TESTOWNER BE0AE6",
+   "PARCEL": "34-6AB",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER C03959",
+   "ADD2": " ",
+   "CITY": "NEW KENT",
+   "FID": 10,
+   "LNAM": "TESTOWNER CD8D03",
+   "PARCEL": "34B-1-13",
+   "STATE": "VA",
+   "ZIP5": 23124
+  },
+  {
+   "ADD1": "TESTOWNER 17D8EE",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 11,
+   "LNAM": "TESTOWNER 30AF1E",
+   "PARCEL": "34-73C",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 228A6C",
+   "ADD2": " ",
+   "CITY": "WILLIAMSBURG",
+   "FID": 12,
+   "LNAM": "TESTOWNER 59EB6F",
+   "PARCEL": "33-63",
+   "STATE": "VA",
+   "ZIP5": 23185
+  },
+  {
+   "ADD1": "TESTOWNER DE3644",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 13,
+   "LNAM": "TESTOWNER AE757B",
+   "PARCEL": "34-6AC",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER C03959",
+   "ADD2": " ",
+   "CITY": "NEW KENT",
+   "FID": 14,
+   "LNAM": "TESTOWNER CD8D03",
+   "PARCEL": "34B-1-13",
+   "STATE": "VA",
+   "ZIP5": 23124
+  },
+  {
+   "ADD1": "TESTOWNER 40BD49",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 15,
+   "LNAM": "TESTOWNER C2F1A2",
+   "PARCEL": "34-73K",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER B240CB",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 16,
+   "LNAM": "TESTOWNER B18141 LLC",
+   "PARCEL": "33-129",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER A5A9FB",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 17,
+   "LNAM": "TESTOWNER 26E366",
+   "PARCEL": "33-130J",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 4462B2",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 18,
+   "LNAM": "TESTOWNER F0A89C",
+   "PARCEL": "33A-1-41",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 98FCBB",
+   "ADD2": " ",
+   "CITY": "SPOTSYLVANIA",
+   "FID": 19,
+   "LNAM": "TESTOWNER B1B7BB LLC",
+   "PARCEL": "33-2-2E",
+   "STATE": "VA",
+   "ZIP5": 22553
+  },
+  {
+   "ADD1": "TESTOWNER AE1E93",
+   "ADD2": " ",
+   "CITY": "FREDERICKSBG",
+   "FID": 20,
+   "LNAM": "TESTOWNER 9D2EBF CORP",
+   "PARCEL": "35-3-2",
+   "STATE": "VA",
+   "ZIP5": 22405
+  },
+  {
+   "ADD1": "TESTOWNER D2D325",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 21,
+   "LNAM": "TESTOWNER 68A7BD",
+   "PARCEL": "34-3A",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 7264D4",
+   "ADD2": " ",
+   "CITY": "WOODBINE",
+   "FID": 22,
+   "LNAM": "TESTOWNER C690D2 LLC",
+   "PARCEL": "30-2",
+   "STATE": "MD",
+   "ZIP5": 21797
+  },
+  {
+   "ADD1": "TESTOWNER F8E927",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 23,
+   "LNAM": "TESTOWNER D034CE",
+   "PARCEL": "33-16",
+   "STATE": "VA",
+   "ZIP5": 22485
+  },
+  {
+   "ADD1": "TESTOWNER 540300",
+   "ADD2": " ",
+   "CITY": "ANNAPOLIS",
+   "FID": 24,
+   "LNAM": "TESTOWNER 2FEAC5 LP",
+   "PARCEL": "33-50C",
+   "STATE": "MD",
+   "ZIP5": 21401
+  },
+  {
+   "ADD1": "TESTOWNER 529F82",
+   "ADD2": " ",
+   "CITY": "KING GEORGE",
+   "FID": 25,
+   "LNAM": "TESTOWNER 3542E7",
+   "PARCEL": "33A-1-22",
+   "STATE": "VA",
+   "ZIP5": 22485
+  }
+ ],
+ "layer": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/Parcels/FeatureServer/0",
+ "where": "(LNAM IS NOT NULL AND LNAM <> '') AND (1=1)"
+}

@@ -1,0 +1,40 @@
+source_id: il.marshall.parcels
+state: IL
+# Marshall County (IL) parcels: hosted feature layer 'Parcel_MarshallIL_polygons' (layer 0 of
+# Parcel_MarshallIL) in the ArcGIS Online org of The Sidwell Company, the county's GIS vendor
+# (item 652566a2ecec414b869ac9bab18e50c6, tagged 'Marshall IL EPV'; monthly 'automated update'
+# log, latest 2026-12-04), used by the Sidwell Portico parcel viewer that the county Assessor
+# directory page links as 'GIS maps'. 13,244 rows on 2026-12-15, PrimaryName filled on 13,013:
+# owner, property class and zoning. Same schema as il.de_witt.parcels.
+# ParcelNumber (the dashed tax-system number, '06-07-352-009') repeats (12,983 distinct on the
+# 13,013 owner rows; split and multipart shapes): the lowest OBJECTID row wins. 227 polygons
+# have no ParcelNumber and 4 have one but no owner; only owner rows are read (the filter), so
+# no parcel loses its owner to a nameless shape. ParcelNum (the polygon's own number) differs
+# on 5 owner rows and PIN is the same number without dashes; neither is used.
+# PrimaryAddress (the owner's mailing address) is NOT mapped: it is one string with '~'
+# between lines ('STREET~CITY, ST  ZIP' on 12,879 owner rows), which the adapter cannot split
+# (as in il.de_witt.parcels). SiteAddress is NOT mapped either: it is 'STREET~CITY, IL ZIP' on
+# 7,999 of its 8,118 owner rows (130 start with '~', no street), and the one-string parser
+# would keep '~CITY' on the street line.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_MarshallIL/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "123"}
+filter: "PrimaryName IS NOT NULL AND PrimaryName <> ''"
+fields:
+  parcel_id: ParcelNumber
+  owner1: PrimaryName    # whole owner line ('A & B'); no 'C/O', 'ATTN', 'CARE OF' or '%' in it
+  # Illinois property class without leading zeros (40, 21, 11, 30, 60, 90 ...); 4-digit codes
+  # (1330 on 977 owner rows, 1040, 1340) are kept as published.
+  land_use_code: UseCode
+  # 'A', 'R-2', 'R-1', 'C-1', 'I-1', 'I-2'; 'City Zoned' (4,485 owner rows: inside a city,
+  # which zones it) and '<NA>' (5) are kept as published. Zoning_1 is blank on every row.
+  zoning: Zoning
+value_basis: "ValuationSlot1-4 are present but unlabeled, and the layer has no tax-year or assessment-year field (YearBegin is the year a parcel record began, 0 on 11,505 owner rows; YearRetired is 0 on every owner row), so no values or tax_year are mapped and no assessment facts are emitted. The layer has no deed, sale or homestead fields; ExemptAmt* / ExemptNum* (exemption amounts and record numbers) are not mapped since homestead is only written with an assessment. TaxCode (taxing district), LegalDescription, SubdivisionName, TownshipName, AlternateParcelNumber and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=652566a2ecec414b869ac9bab18e50c6
+  summary: "Marshall County, Illinois parcels published on ArcGIS Online by The Sidwell Company, the county's GIS vendor (item 652566a2ecec414b869ac9bab18e50c6, tagged 'Marshall IL EPV', monthly 'automated update' sync log, latest 2026-12-04), public hosted feature service, query and extract, free, no login, token or fee. The county Assessor directory page (marshallcountyillinois.gov/directory/assessor) links, as 'GIS maps', the Sidwell Portico Experience on portico.sidwellco.com (7bc58681f2974e4ba88843b79d30e8e9) whose web map uses this layer. No licenseInfo or accessInformation on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county Assessor or Mapping pages (research notes county_check27.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); marshallcountyillinois.gov/robots.txt (200) allows these pages; portico.sidwellco.com/robots.txt 404. The county Mapping page also links Sidwell's other viewer host portico.mygisonline.com, whose robots.txt disallows ClaudeBot; it is not used."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,48 @@
+source_id: il.jefferson.parcels
+state: IL
+# Jefferson County (IL) parcels: hosted feature layer 'Staging' (layer 0 of
+# Parcel_JeffersonIL2) in the ArcGIS Online org of The Sidwell Company, the county's GIS vendor
+# (item b0786e2497284d4f9b2d9502fc8123e2; 'Last automated update' 2026-11-16, sync log in the
+# description), used by web maps of the Sidwell Portico parcel viewer that the county Assessor
+# page links as GIS/Mapping. 30,908 rows on 2026-12-15, owner1_name filled on 30,236: owner,
+# owner mailing address, site address and property class.
+# THE URL MAY CHANGE: the layer is named 'Staging', the service carries a '2' suffix, and the
+# viewer's search widget still points at the removed Parcel_JeffersonIL service, so Sidwell
+# may rename or replace it again. If the layer answers 404 or loses its fields, find the
+# service the Portico viewer's web maps use now and point layer_url at it.
+# parcel_number (10 digits, equal to PIN on every owner row) is filled on exactly the owner
+# rows and repeats (29,567 distinct on 30,236; split and multipart shapes): the lowest
+# OBJECTID row wins. The 672 polygons without one carry no owner; only owner rows are read
+# (the filter), so no parcel loses its owner to a nameless shape.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_JeffersonIL2/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "081"}
+filter: "owner1_name IS NOT NULL AND owner1_name <> ''"
+fields:
+  parcel_id: parcel_number   # '1335400004'
+  # owner1_name is the whole owner line ('A & B'); 23 rows carry a care-of, ATTN or '%' part,
+  # kept as published (no other owner field on those rows).
+  owner1: owner1_name
+  # owner2_name is filled on 37 owner rows only and 1 of them is a care-of line, so it is not
+  # mapped as owner2. mailto_name / mailto_address* (the tax-bill addressee and its address;
+  # mailto_name differs from owner1_name on 503 rows) are not mapped.
+  # owner1_address1 / owner1_address2 / owner1_csz are owner1's own address ('CITY ST ZIP'),
+  # filled on about 21,300 of the 30,236 owner rows (the rest have no owner address, only the
+  # tax-bill one); owner1_address1 holds a care-of or ATTN line on 180 rows, kept as published.
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz
+  # site_address is the street line (filled on 19,344 owner rows; none starts with a 0 house
+  # number). site_csz ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class without leading zeros: 40, 21, 30, 11 ...
+value_basis: "No values are mapped: the layer splits the assessment into farm_land, farm_building, non_farm_land and non_farm_building with no total and no tax-year or assessment-year field; assessed_last is a timestamp string (2026-06-12 to 2026-11-06), not a roll year, so no assessment facts are emitted. tax_billed (tax amount), tax_code and tax_status are not mapped. Deed fields are not mapped: document_no1 is filled on 6,508 owner rows but only 2,613 of them have a date_of_sale, while 408 sale dates have no number; date_of_sale is a sale date (text, to 2026-10-29), not a recording date, and where both are set for 2025 sales the number's leading year matches on 655 of 688; document_no2 (14 rows) belongs to owner2. So the number and the date do not consistently name the same last deed with a recording date. legal, lot_dimension, township and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b0786e2497284d4f9b2d9502fc8123e2
+  summary: "Jefferson County, Illinois parcels published on ArcGIS Online by The Sidwell Company, the county's GIS vendor (item b0786e2497284d4f9b2d9502fc8123e2, 'Last automated update' 2026-11-16), public hosted feature service, query only, free, no login, token or fee. The county Assessor page (jeffersoncounty.illinois.gov/services/assessor) links, as GIS/Mapping, the Sidwell Portico Experience on portico.sidwellco.com (a8091e27f72e485e8b49b7835af7ea36) whose web maps use this layer. No licenseInfo or accessInformation on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county Assessor page (research notes county_check27.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); jeffersoncounty.illinois.gov/robots.txt redirects to cms2.revize.com/revize/jeffersoncounty/robots.txt, which answers 404 (no rules); portico.sidwellco.com/robots.txt 404. Sidwell's other viewer host portico.mygisonline.com disallows ClaudeBot in robots.txt; it is not used."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

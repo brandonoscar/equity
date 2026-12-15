@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": "0090",
+   "owner1_address1": "3792 TEST ST",
+   "owner1_address2": "4057 TEST ST",
+   "owner1_csz": "Salt Lake City UT 84150    ",
+   "owner1_name": "TESTOWNER 30542F",
+   "parcel_number": "01-35-000-192",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "class": "0030",
+   "owner1_address1": "8969 TEST ST",
+   "owner1_address2": "2127 TEST ST",
+   "owner1_csz": "Nauvoo IL 62354    ",
+   "owner1_name": "TESTOWNER 69D5A1",
+   "parcel_number": "01-35-000-088",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 3,
+   "class": "0030",
+   "owner1_address1": "8274 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Denison TX 75021    ",
+   "owner1_name": "TESTOWNER 2D9102",
+   "parcel_number": "01-25-227-018",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 4,
+   "class": "0060",
+   "owner1_address1": "7681 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Carthage IL 62321    ",
+   "owner1_name": "TESTOWNER 6D6F0A",
+   "parcel_number": "13-21-381-000",
+   "site_address": "988 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "class": "0040",
+   "owner1_address1": "117 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER E46599",
+   "parcel_number": "11-29-467-000",
+   "site_address": "1695 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "class": "0040",
+   "owner1_address1": "6421 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 2BCE3D",
+   "parcel_number": "11-28-027-000",
+   "site_address": "8080 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "class": "0040",
+   "owner1_address1": "5469 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER E5B437",
+   "parcel_number": "11-29-466-000",
+   "site_address": "8084 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "class": "0040",
+   "owner1_address1": "3914 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 8A81C0",
+   "parcel_number": "11-29-465-000",
+   "site_address": "3538 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "class": "0040",
+   "owner1_address1": "6126 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER B046D9",
+   "parcel_number": "11-29-554-000",
+   "site_address": "6052 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "class": "0040",
+   "owner1_address1": "3914 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 4E26C5",
+   "parcel_number": "11-29-480-000",
+   "site_address": "5404 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "class": "0030",
+   "owner1_address1": "3914 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 4E26C5",
+   "parcel_number": "11-29-479-000",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 12,
+   "class": "0030",
+   "owner1_address1": "8561 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER F6826E",
+   "parcel_number": "11-29-248-000",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 13,
+   "class": "0040",
+   "owner1_address1": "5705 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 8DEB2E",
+   "parcel_number": "11-29-478-000",
+   "site_address": "249 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "class": "0040",
+   "owner1_address1": "153 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 0894FC",
+   "parcel_number": "11-29-477-000",
+   "site_address": "2897 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "class": "0021",
+   "owner1_address1": "8432 TEST ST",
+   "owner1_address2": "2437 TEST ST",
+   "owner1_csz": "Laguna Beach CA 92677    ",
+   "owner1_name": "TESTOWNER 5FDF6E LLC",
+   "parcel_number": "11-28-542-000",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 16,
+   "class": "0040",
+   "owner1_address1": "4937 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER D113AD",
+   "parcel_number": "11-29-475-000",
+   "site_address": "6336 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "class": "0030",
+   "owner1_address1": "7230 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Quincy IL 62301",
+   "owner1_name": "TESTOWNER 05C9C3",
+   "parcel_number": "23-26-155-007",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "class": "0030",
+   "owner1_address1": "4247 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "West Point IL 62380",
+   "owner1_name": "TESTOWNER FA10E0",
+   "parcel_number": "23-26-155-008",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "class": "0030",
+   "owner1_address1": "6306 TEST ST",
+   "owner1_address2": "2345 TEST ST",
+   "owner1_csz": "Murfreesboro TN 37128",
+   "owner1_name": "TESTOWNER 331995",
+   "parcel_number": "23-26-155-006",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 20,
+   "class": "0011",
+   "owner1_address1": "8569 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "West Point IL 62380",
+   "owner1_name": "TESTOWNER 8183C5",
+   "parcel_number": "24-07-100-003",
+   "site_address": "5489 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "class": "0021",
+   "owner1_address1": "7436 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Summerfield NC 27358    ",
+   "owner1_name": "TESTOWNER 64BBC7",
+   "parcel_number": "04-22-400-002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 22,
+   "class": "0021",
+   "owner1_address1": "6203 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Dallas City IL 62330",
+   "owner1_name": "TESTOWNER 9AFF3E",
+   "parcel_number": "04-22-400-003",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 23,
+   "class": "0021",
+   "owner1_address1": "513 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Niota IL 62358",
+   "owner1_name": "TESTOWNER 8D3D5C",
+   "parcel_number": "04-22-200-005",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "class": "0040",
+   "owner1_address1": "1166 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER EACDAB",
+   "parcel_number": "11-29-470-000",
+   "site_address": "7809 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "class": "0040",
+   "owner1_address1": "3534 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "Hamilton IL 62341    ",
+   "owner1_name": "TESTOWNER 94D575",
+   "parcel_number": "11-29-471-000",
+   "site_address": "895 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/BN5dINZZvv0oeIev/arcgis/rest/services/Hancock_Parcel/FeatureServer/54",
+ "where": "(owner1_name IS NOT NULL AND owner1_name <> '' AND RetiredByRecord IS NULL) AND (1=1)"
+}

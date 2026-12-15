@@ -1,0 +1,46 @@
+source_id: il.hancock.parcels
+state: IL
+# Hancock County (IL) parcels: 'Parcel' (layer 54 of Hancock_Parcel, a parcel-fabric layer)
+# hosted in the ArcGIS Online org of the Western Illinois University GIS Center
+# (GISC-Outreach), which runs GIS for the county (item 15894bd64f294690bbab15cd95d2f228, tagged
+# Hancock / parcels). The county Supervisor of Assessments page links its viewer directly ('our
+# GIS web maps', experience e3e5fe3b, also listed on WIU's webmaps page). Data last edited
+# 2026-07-09; assessed_last runs to 2026-06-01. 21,182 rows on 2026-12-15, owner1_name filled
+# on 20,542: owner, owner mailing address, site address and property class.
+# The layer keeps retired fabric parcels (RetiredByRecord set on 212 rows, 17 with an owner):
+# only current owner rows are read (the filter). parcel_number (the dashed tax-system number,
+# '01-25-227-018') repeats (20,501 distinct on the 20,542 owner rows; split and multipart
+# shapes): the lowest OBJECTID row wins. 638 polygons have no parcel_number. Name (the fabric
+# parcel name) differs from parcel_number on most rows and is not used.
+layer_url: https://services6.arcgis.com/BN5dINZZvv0oeIev/arcgis/rest/services/Hancock_Parcel/FeatureServer/54
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "067"}
+filter: "owner1_name IS NOT NULL AND owner1_name <> '' AND RetiredByRecord IS NULL"
+fields:
+  parcel_id: parcel_number
+  # owner1_name is the whole owner line ('A & B'); 556 rows carry a care-of, ATTN or '%' part.
+  # There is no other owner field on those rows, so it is kept as published.
+  owner1: owner1_name
+  # owner2_name is filled on 90 owner rows and 3 of them are care-of lines, so it is not mapped
+  # as owner2. mailto_name / mailto_address* (the tax-bill addressee and its address;
+  # mailto_name differs from owner1_name on 1,336 rows) are not mapped.
+  # owner1_address1 / owner1_address2 / owner1_csz are owner1's own address ('CITY ST ZIP',
+  # on 20,535 owner rows); owner1_address1 holds a care-of or ATTN line on 1,272 rows, kept
+  # as published (owner1_address2 is filled on 2,164).
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz
+  # site_address is the street line (filled on 9,482 owner rows; none starts with a 0 house
+  # number). site_csz ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class, '0040', '0021', '0030', '0011' ...
+value_basis: "No values are mapped: the layer splits the assessment into farm_land, farm_building, non_farm_land and non_farm_building with no total and no tax-year or assessment-year field; assessed_last is a date (2026-03-18 to 2026-06-01 on owner rows), not a roll year, so no assessment facts are emitted. tax_billed (tax amount), tax_code, tax_status and the exemption flags (hel_flag ...) are not mapped. Deed fields are not mapped: document_no1 ('2009-0281', the recorder's number) is filled on 17,791 owner rows but date_of_sale is empty on every row, so the number has no date and no deed instrument can be written; document_no2 (57 rows) belongs to owner2. legal / legal_full, lot_dimension, township and the acreage fields are not mapped; created_user / last_edited_user are not fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=15894bd64f294690bbab15cd95d2f228
+  summary: "Hancock County, Illinois parcels hosted on ArcGIS Online by the Western Illinois University GIS Center (GISC-Outreach org), which runs GIS for the county (hosted feature service Hancock_Parcel, item 15894bd64f294690bbab15cd95d2f228), public, query only, free, no login, token or fee. The county Supervisor of Assessments page (hancockcounty-il.gov) links the viewer (experience e3e5fe3b) that uses this layer as 'our GIS web maps'; WIU's GIS Center webmaps page lists the same viewer. The university host (rather than the county or a commercial vendor) was approved by the owner on 2026-12-15 (research notes county_check27.md, entry 17067). No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15); the county page carries only a site copyright line, no data-sale, redistribution or bulk-use wording. No /llms.txt on hancockcounty-il.gov or gis.wiu.edu (404). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); hancockcounty-il.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

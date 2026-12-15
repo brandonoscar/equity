@@ -1,0 +1,52 @@
+source_id: il.hamilton.parcels
+state: IL
+# Hamilton County (IL) parcels: hosted feature layer 'Parcels_Hamilton2_polygons' (layer 0 of
+# Parcels_Hamilton2) in the county's ArcGIS Online org (item 4b4baf6b2d614013abc67e95cbb5bea7,
+# tagged HamiltonIL), kept current by the county's GIS vendor Sidwell (item snippet 'Last
+# automated update' 2026-12-03, sync log in the description) and used by the Sidwell Portico
+# parcel viewer that the county Supervisor of Assessments page links. Data last edited
+# 2026-12-03. 10,519 rows on 2026-12-15, Name1 filled on 10,408: owner, owner mailing address,
+# site address, property class and the 2026 total assessed value.
+# ParcelNumber (the dashed tax-system number, '08-14-300-013') is filled on exactly the 10,408
+# owner rows and repeats (10,194 distinct; split and multipart shapes): the lowest OBJECTID row
+# wins. The 111 polygons without one carry no owner and TaxYear 0; only owner rows are read
+# (the filter), so no parcel loses its owner to a nameless shape. PIN equals ParcelNumber on
+# every owner row; ALTPIN / AlternateParcelNumber are the older township numbering.
+layer_url: https://services3.arcgis.com/49YxBsMNEjT1wN6z/arcgis/rest/services/Parcels_Hamilton2/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "065"}
+filter: "Name1 IS NOT NULL AND Name1 <> ''"
+fields:
+  parcel_id: ParcelNumber
+  owner1: Name1          # whole owner line; no 'C/O', 'ATTN', 'CARE OF' or '%' in it
+  # Name2 (filled on 2,210 owner rows) is a second name line, but 251 of them hold care-of
+  # lines ('C/O', 'ATTN', 'CARE OF', '%'), so it is not mapped as owner2. CareOf (1,109 rows)
+  # is a care-of line: never an owner, not mapped.
+  # MailingAddress1 / MailingCity / MailingState / MailingComnbinedPostalCode [sic] are the
+  # owner's mailing address, filled on every owner row; no MailingAddress1 starts with a
+  # care-of or ATTN line. The postal code is 'NNNNN-NNNN' or 'NNNNN' on 10,372 owner rows (its
+  # first five digits are the ZIP; the other 36 give no ZIP).
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingComnbinedPostalCode
+  # SitusAddress1 is the street line (filled on every owner row; 4,592 start with a house
+  # number, none with 0; the others carry only the road name). SitusComnbinedPostalCode is
+  # filled on 4,594 owner rows. SitusCity is NOT mapped: it is the placeholder 'HAMILTON
+  # COUNTY' on 5,814 owner rows (never with a ZIP), not a city. Address is a composite of the
+  # mailing parts and is not mapped.
+  situs_line1: SitusAddress1
+  situs_state: SitusState
+  situs_zip: SitusComnbinedPostalCode
+  land_use_code: StateCodeClass   # Illinois property class without leading zeros: 21, 40, 11, 30 ...
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear      # 2026 on every owner row (0 only on the 111 nameless polygons)
+value_basis: "TotalAssessedValue = the total assessed value (Illinois assesses at 33.33% of market; farmland and farm buildings by the farm formula) for TaxYear, the assessment year, 2026 on every owner row on 2026-12-15. It equals NonFarmLandAssessedValue + NonFarmImprovAssessedValue + FarmLandAssessedValue + FarmImprovAssessedValue + MineralAssessedValue on every owner row (0 on 426, e.g. exempt parcels); the parts are not mapped. AssessmentLevelCode ('CCAO') is not a land-use code. The layer has no deed, sale, homestead or zoning fields. ShortLegal and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b4baf6b2d614013abc67e95cbb5bea7
+  summary: "Hamilton County, Illinois ArcGIS Online organization (holds only Hamilton items), hosted feature service Parcels_Hamilton2 kept current by Sidwell, the county's GIS vendor (item 4b4baf6b2d614013abc67e95cbb5bea7, 'Last automated update' 2026-12-03), public, query and extract, free, no login, token or fee. The county Supervisor of Assessments page (hamiltoncountyil.gov) links the Sidwell Portico Experience on portico.sidwellco.com (c94b2f914ead42e2949422189a6eecd3) that uses this layer. No licenseInfo or accessInformation on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county assessor page (research notes county_check27.md). No /llms.txt on hamiltoncountyil.gov or portico.sidwellco.com (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.hamiltoncountyil.gov/robots.txt (200) allows these pages; portico.sidwellco.com/robots.txt 404."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

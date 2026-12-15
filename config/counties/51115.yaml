@@ -1,0 +1,47 @@
+source_id: va.mathews.parcels
+state: VA
+# Mathews County (VA) parcels: hosted feature layer 'Parcels' (layer 6 of Mathews_WL_P, a Web
+# LoGIStics service built by Timmons Group) in the county's ArcGIS Online org (urlKey
+# mathewscountygis, item cff75ca5fbae47d6b67c093dd6b33088), used by the MapInsights viewer that
+# the mathewscountyva.gov homepage ('GIS') and Cadastral Maps page link. A SNAPSHOT: data last
+# edited 2026-05-13 (Sale1D runs into 2026, 227 sales), so owners are as of about May 2026.
+# 12,163 rows on 2026-12-15, Owner1 filled on 12,019: owner, owner mailing address, property
+# street line, land description and the current assessment with its date.
+# MapID (the map number, '10-10-A'; 1:1 with LRSN, the CAMA record) repeats (11,352 distinct on
+# the 12,019 owner rows; multipart shapes): the lowest OBJECTID row wins. 142 shapes have a
+# MapID but no owner; only owner rows are read (the filter), so no parcel loses its owner to a
+# nameless shape.
+layer_url: https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "115"}
+filter: "Owner1 IS NOT NULL AND Owner1 <> ''"
+fields:
+  parcel_id: MapID
+  # Owner1 is the first owner line ('LAST, FIRST M.'; 1 row carries a care-of part, kept as
+  # published). Owner2 (filled on 2,439 owner rows) is not mapped as owner2: it continues a
+  # name list that Owner1 leaves open with a trailing '&' (1,582 rows), and it holds bare
+  # qualifiers ('TRUSTEE', 'ETAL', 'ESTATE', 'HEIRS' ... alone on 86 rows, inside the line on
+  # 445), which are not owners. No Owner2 contains a care-of line.
+  owner1: Owner1
+  mail_line1: OwnerAddress1   # 699 rows start with a care-of or ATTN line, kept as published
+  mail_city_state_zip: OwnerAddress2   # 'CITY, ST ZIP' (11,990 of 12,019 owner rows have the ST ZIP ending)
+  # ParcelAddress1 is the street line (filled on 6,419 owner rows; none starts with a 0 house
+  # number).
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_use_desc: LandDes1   # the first land line's type: 'Homesite', 'Waterfront Homesite', 'Woodland' ...
+  # Slot 1 of the layer's five-assessment history is the current one (Assmnt2D-5D are the
+  # earlier dates). TotVal1 = LandVal1 + DwlgVal1 on every owner row (text fields).
+  land_value: LandVal1
+  bldg_value: DwlgVal1
+  total_value: TotVal1
+  tax_year: {year_of: Assmnt1D}
+value_basis: "LandVal1 / DwlgVal1 / TotVal1 = the County land, improvement and total assessed values (Virginia assesses at 100% of fair market value) of the parcel's current assessment, dated by Assmnt1D, its effective date: 2023-01-01 (the general reassessment) on 11,531 owner rows, 2024-01-01 on 90, 2025-01-01 on 167, 2026-01-01 on 89, and mid-year dates (2024-07-01, 2024-09-30, 2025-03-31 ...) on the rest for new or changed improvements; tax_year is that date's year. TotVal1 is '' or '0' on 34 owner rows. TaxTot1 (taxable total) equals TotVal1 on all but 6 owner rows and is not mapped. The 2nd-5th assessments (LandVal2-5 ...) are not mapped. No homestead or zoning field. Deed fields are not mapped: the layer has no deed book, page or instrument number; Sale1D (text MM/DD/YYYY) and Sale1Amt are a sale date and price only. Acres is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cff75ca5fbae47d6b67c093dd6b33088
+  summary: "Mathews County, Virginia ArcGIS Online organization (urlKey mathewscountygis), hosted feature service Mathews_WL_P (item cff75ca5fbae47d6b67c093dd6b33088, tagged 'Web LoGIStics Services', Timmons Group MapInsights), public, query and extract, free, no login, token or fee; the mathewscountyva.gov homepage 'GIS' link and the Cadastral Maps page open the MapInsights viewer (experience fec71d0c) that uses it. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15). The viewer disclaimer is warranty only ('The data contained herein are a matter of public record'; its splash asks 'Yes, I have read the Disclaimer', the template accepted for va.amherst.parcels and va.appomattox.parcels); no data-sale, redistribution or mailing-list wording found (research notes county_check28.md). services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); mathewscountyva.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

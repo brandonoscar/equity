@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": 11,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER E92E49",
+   "parcel_number": "1634300005",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "class": 11,
+   "owner1_address1": "4080 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "SCHELLER IL 62883",
+   "owner1_name": "TESTOWNER ED9C5E",
+   "parcel_number": "1335400004",
+   "site_address": "1044 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 088D1F",
+   "parcel_number": "1636300003",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 4,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 92BFA2",
+   "parcel_number": "1635400005",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "class": 30,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 542333",
+   "parcel_number": "1532300007",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "class": 40,
+   "owner1_address1": "5587 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BELLE RIVE IL 62810",
+   "owner1_name": "TESTOWNER 7FDF06",
+   "parcel_number": "1635300008",
+   "site_address": "2617 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "class": 40,
+   "owner1_address1": "6465 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER F839ED",
+   "parcel_number": "1020100014",
+   "site_address": "8328 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "class": 40,
+   "owner1_address1": "6532 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER DE0AD5",
+   "parcel_number": "1020100005",
+   "site_address": "5822 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER FED7EB",
+   "parcel_number": "1121277002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER FED7EB",
+   "parcel_number": "1121277001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 11,
+   "class": 40,
+   "owner1_address1": "3219 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BONNIE IL 62816",
+   "owner1_name": "TESTOWNER 5E8345",
+   "parcel_number": "1506428020",
+   "site_address": "3099 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "class": 40,
+   "owner1_address1": "4363 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER 7F6DD6",
+   "parcel_number": "1022100017",
+   "site_address": "5883 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "class": 40,
+   "owner1_address1": "7032 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BONNIE IL 62816",
+   "owner1_name": "TESTOWNER 1FFD3C",
+   "parcel_number": "1505302005",
+   "site_address": "887 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "class": 30,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 7F6DD6",
+   "parcel_number": "1022100015",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 15,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER BA5583",
+   "parcel_number": "1121251002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 17,
+   "class": 90,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER A52D53",
+   "parcel_number": "1223200006",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "class": 21,
+   "owner1_address1": "4123 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BLUFORD IL 62814",
+   "owner1_name": "TESTOWNER 8A0AC9",
+   "parcel_number": "1223200019",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "class": 11,
+   "owner1_address1": "7304 TEST ST",
+   "owner1_address2": "2629 TEST ST",
+   "owner1_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER BB32D1",
+   "parcel_number": "1121100003",
+   "site_address": "4184 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "class": 21,
+   "owner1_address1": "7304 TEST ST",
+   "owner1_address2": "2629 TEST ST",
+   "owner1_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER BB32D1",
+   "parcel_number": "1120251002",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 21,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 67D50D",
+   "parcel_number": "1223200025",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 22,
+   "class": 40,
+   "owner1_address1": "8396 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MT VERNON IL 62864",
+   "owner1_name": "TESTOWNER E7B4E7",
+   "parcel_number": "1021200005",
+   "site_address": "1574 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "class": 11,
+   "owner1_address1": "380 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "WALTONVILLE IL 62894",
+   "owner1_name": "TESTOWNER 8A917D",
+   "parcel_number": "0924200013",
+   "site_address": "2520 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 8571F9",
+   "parcel_number": "0919200007",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 25,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 67D50D",
+   "parcel_number": "1223100012",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 26,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER DE6925",
+   "parcel_number": "1223300006",
+   "site_address": ""
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_JeffersonIL2/FeatureServer/0",
+ "where": "(owner1_name IS NOT NULL AND owner1_name <> '') AND (1=1)"
+}
