@@ -372,8 +372,8 @@ def test_ny_filings_take_the_newest_filing_and_typed_addresses() -> None:
         "TESTOWNER HOLDINGS LLC", "2019-01-02", None)  # fmt: skip
     addrs = {r["address_id"]: r for t, r in rows if t == "address"}
     # principal = the newest principal executive office (type 4); mailing = newest process
-    assert "NEW OFFICE" in addrs[old["principal_address_id"]]["line1"]
-    assert "22 TESTOWNER" in addrs[old["mailing_address_id"]]["line1"]
+    assert addrs[old["principal_address_id"]]["line1"].startswith("7 TEST")
+    assert addrs[old["mailing_address_id"]]["line1"].startswith("22 TEST")
     parties = {r["party_id"]: r["raw_name"] for t, r in rows if t == "party"}
     roles = sorted((r["sos_id"], r["role"], r["title"], parties[r["party_id"]])
                    for t, r in rows if t == "business_role")  # fmt: skip

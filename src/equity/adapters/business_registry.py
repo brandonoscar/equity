@@ -347,6 +347,11 @@ class BusinessRegistryAdapter(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=300.0)
 
+    @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Placeholder holder names the config skips ("THE LLC"): they name nobody."""
+        return frozenset(n for rd in cls.config.role_datasets for n in rd.skip_names)
+
     def source_row(self) -> Mapping[str, Any]:
         c = self.config
         restricted = f"RESTRICTED[{','.join(c.use_restrictions)}] " if c.use_restrictions else ""
