@@ -38,7 +38,10 @@ text in every dataset so ranges agree.
            case); `chunk_bytes` windows are then over the member's uncompressed bytes.
            `overflow: {into, sep}` repairs rows with more cells than the header (a tab
            typed inside a name, in a tab-delimited file): the surplus cells are joined back
-           into column `into` with `sep`.
+           into column `into` with `sep`. `complete_rows: true` refuses a whole-file read
+           whose last row has fewer cells than the header: a download cut off mid-row (a
+           server that ends the response after a time limit, as CSLB's did at 150 s) fails
+           the partition instead of loading part of the file.
 
 Every row becomes a dict of text keyed by column name, so the license mapping is the same
 for both. `derived: {column: {join: [columns], sep, when, unless}}` adds columns to each row
@@ -379,6 +382,7 @@ class LicenseConfig:
     zip_member: str | None = None
     overflow_into: str | None = None
     overflow_sep: str = " "
+    complete_rows: bool = False
     derived: Mapping[str, Derived] = field(default_factory=dict)
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
@@ -402,7 +406,7 @@ _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_i
         "record_key", "id_prefix", "terms_url", "terms_summary", "checked_on", "license",
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
         "encoding", "chunk_bytes", "zip_member", "overflow", "derived", "cost_model",
-        "use_restrictions", "robots_checked_on"}  # fmt: skip
+        "use_restrictions", "robots_checked_on", "complete_rows"}  # fmt: skip
 FETCHES = {"socrata": "api", "csv": "bulk"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
 _LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
@@ -467,6 +471,7 @@ def load_license(path: Path) -> LicenseConfig:
         zip_member=str(d["zip_member"]) if d.get("zip_member") else None,
         overflow_into=str(overflow["into"]) if overflow else None,
         overflow_sep=str(overflow.get("sep", " ")) if overflow else " ",
+        complete_rows=bool(d.get("complete_rows", False)),
         derived={str(k): Derived.parse(path.name, str(k), v)
                  for k, v in (d.get("derived") or {}).items()},
         cost_model=str(d.get("cost_model", "free")),
@@ -641,7 +646,9 @@ class LicenseAdapter(Adapter):
             header = list(c.columns) or [h.strip() for h in next(reader, [])]
         rows = []
         into = header.index(c.overflow_into) if c.overflow_into in header else None
+        last: list[str] = header
         for r in reader:
+            last = r
             if into is not None and len(r) > len(header):  # a delimiter typed inside a cell
                 extra = len(r) - len(header)
                 joined = c.overflow_sep.join(v.strip() for v in r[into : into + extra + 1])
@@ -650,6 +657,9 @@ class LicenseAdapter(Adapter):
                 rows.append(dict(zip(header, (v.strip() for v in r), strict=False)))
             if limit and len(rows) >= limit:
                 break
+        if c.complete_rows and not limit and window is None and len(last) < len(header):
+            raise RuntimeError(f"{url}: the file ends mid-row ({len(last)} of {len(header)} "
+                               "cells): the download was cut off")  # fmt: skip
         return rows
 
     def _fetch_file(self, request: FetchRequest) -> Fetched:

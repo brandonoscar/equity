@@ -1,0 +1,51 @@
+# California Contractors State License Board, "Master List of California Licensed Contractors"
+# (Public Data Portal, www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList): the License
+# Master file, CSV, "Updated as of" the day before (12/14/2026 on 2026-12-15). One row per
+# license that is current or expired but renewable (cancelled, revoked and expired
+# non-renewable licenses are left out): license number, business name as licensed
+# (BusinessName: a sole owner's own name LAST FIRST MIDDLE, or the trade name), the entity's
+# current name when the license is held under another name (BUS-NAME-2 with NAME-TP-2
+# "Current Name": the corporation behind a DBA), the full business name (FullBusinessName),
+# mailing address, county, business type (Sole Owner, Corporation, Limited Liability,
+# Partnership, JointVenture), issue, reissue, expiration, inactivation and reactivation dates,
+# primary and secondary status (CLEAR, Contr Bond Susp, Work Comp Susp, Judgement Susp, ...),
+# classifications, workers' compensation insurer, policy and dates, and the contractor,
+# worker and disciplinary bonds (surety, number, dates, amount). All columns stay in the raw
+# record; the business row carries the name, type, status, first issue date and address.
+#
+# Access (2026-12-15): the portal page posts back to itself and answers the "CSV" link with a
+# 302 to DownLoadFile.ashx?fName=MasterLicenseData&type=C, which a plain GET serves with no
+# session (text/csv, attachment). The file has no Content-Length and ignores Range requests.
+# From this project's network both downloads stopped after exactly 150 seconds (73 MB, 229,737
+# complete rows, at ~490 KB/s; and 26.7 MB at ~175 KB/s), mid-row, with HTTP 200 and no error,
+# so `complete_rows` refuses a file that ends mid-row instead of loading part of it. The
+# personnel file (DownLoadFile.ashx?fName=PersonnelData&type=C: license number, personnel
+# name, title, classification, association dates, bonds) stopped the same way; it is not read
+# here (it names the people on each license and needs its own config).
+source_id: ca.cslb.license_master
+state: CA
+jurisdiction: "06"
+fetch: csv
+urls:
+  - https://www.cslb.ca.gov/OnlineServices/DataPortal/DownLoadFile.ashx?fName=MasterLicenseData&type=C
+encoding: latin-1  # ASCII on 2026-12-15; latin-1 reads any byte
+complete_rows: true
+key: LicenseNo
+record_key: [LicenseNo]
+id_prefix: "CA-CSLB:"
+terms_url: https://www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList
+terms_summary: "CSLB Public Data Portal, Master List of California Licensed Contractors: 'There is no charge for this service'; no login, no agreement, no CAPTCHA (2026-12-15: the CSV link's GET answered this client directly). Email addresses are withheld by CSLB (Business & Professions Code section 27). The site's Conditions of Use (www.ca.gov/use) say information on the site is 'in general ... considered in the public domain' and set no reuse limit beyond using the system for its intended purposes. www.cslb.ca.gov/robots.txt answers 404 (RFC 9309: no rules)."
+checked_on: 2026-12-15
+robots_checked_on: 2026-12-15
+license:
+  name: [BusinessName]
+  type: BusinessType
+  status: PrimaryStatus
+  issued_on: IssueDate
+  address: {street: MailingAddress, city: City, state: State, zip: ZIPCode}
+holders:
+  - {role: other, title: LICENSEE, name: [FullBusinessName, BusinessName], address: {street: MailingAddress, city: City, state: State, zip: ZIPCode}}
+  - {role: other, title: CURRENT NAME, with_type: false, name: BUS-NAME-2}
+# Names and the street line, plus the numbers that would undo the pseudonyms in a fixture
+# through CSLB's public license check (license, phone, policy, bond and case numbers).
+pii_fields: [BusinessName, BUS-NAME-2, FullBusinessName, MailingAddress, LicenseNo, BusinessPhone, WCPolicyNumber, CBNumber, WBNumber, DBNumber, DBCaseNo]
