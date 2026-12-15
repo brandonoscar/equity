@@ -196,7 +196,12 @@ def checks(
         out.append(_check("lien_recorded", "pass", f"{r.get('doc_type')} {r.get('recorded_on')}"))
     out.append(_holder(assigned))
     eq = r.get("equity_behind_lien")
-    out.append(_check("senior_debt", "unknown", "the county's mortgages are not loaded")
+    why = "the county's mortgages are not loaded"
+    if eq is None and r.get("mortgages_recorded") and r.get("senior_unknown"):
+        kinds = sorted({str(s.get("kind")) for s in r.get("senior_items") or []
+                        if s.get("amount") is None})  # fmt: skip
+        why = f"{r['senior_unknown']} items ahead with no amount ({', '.join(kinds)})"
+    out.append(_check("senior_debt", "unknown", why)
                if eq is None else _check("senior_debt", "pass" if eq > 0 else "fail",
                                          f"equity behind the lien {eq:,.0f}"))  # fmt: skip
     if not r.get("parcel_uid"):
