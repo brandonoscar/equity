@@ -55,7 +55,7 @@ solvent_sources:
 # not on offer. The list (config/big_creditors.json, equity.big_creditors) is every active
 # FDIC-insured bank at or above this size, with its former names, its holding company and
 # every bank that merged into it, from the FDIC's public API. Assets in thousands of dollars:
-# 10,000,000 is $10 billion, the line federal rules draw for a large bank. Owner to confirm.
+# 10,000,000 is $10 billion, the line federal rules draw for a large bank. Owner confirmed 2026-12-15.
 big_creditors:
   min_assets_thousands: 10000000
 
