@@ -1,0 +1,36 @@
+source_id: pa.forest.parcels
+state: PA
+# Forest County (PA) '10_12_26' hosted feature service on ArcGIS Online, layer 0 (titled
+# '10_12_26 PARCEL LAYER' in the web map 'FOREST COUNTY ONLINE PARCEL VIEWER', in the
+# forestcountygis organization, shown by the 'FOREST COUNTY GIS' Experience
+# 80b00b1bbd6641f09867eb23d8cb6e87 linked from the county home page; data last edited
+# 2026-10-12; 11,314 rows on 2026-12-15, OWNER1 blank on 24): owner and site address.
+# DATE-STAMPED SERVICE: '10_12_26' is the snapshot date (2026-10-12); the one before it was
+# named '6_11_26'. Each refresh is likely to come under a new service name and retire this one:
+# when this URL stops answering, find the current parcel layer through web map
+# 904b74a803c1441690295474a7bd790a and update layer_url.
+# PARCEL ('12-02C-138-00') repeats (11,297 distinct on 11,314 rows; one owner on all but 3
+# parcels): the lowest FID wins. About 24 rows have no geometry (geometry is never requested).
+# The mailing address is not mapped: ADDR1 is a care-of line ('C/O ...', 'ATTN', '%') on 1,144
+# rows, with the street on ADDR2 there (ADDR2 filled on 1,383 rows). No fixed field split holds.
+# ZIP is a number field, so leading zeros are lost.
+# No deed reference is mapped: BOOK / PAGE (3,933 rows) and SALE_DOCNO (instrument numbers that
+# start with the recording year, '20240047'; 2,484 rows) both hold a last-deed reference, and on
+# 242 rows both are filled with no date to tell which is the later one.
+layer_url: https://services8.arcgis.com/3SC5aoxCO7AZDldv/arcgis/rest/services/10_12_26/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "053"}
+fields:
+  parcel_id: PARCEL      # CONTROL_NO ('12-01733', the assessment control number) not mapped
+  owner1: OWNER1         # one field; no 'C/O' text
+  situs_line1: XL_situs  # 'NUMBER STREET' on 8,224 rows; no '0' house numbers; SITUS (a number field) is 0
+  situs_state: {const: PA}
+value_basis: "LAND_VALUE / BLDG_VALUE / TOTAL_VALU (assessed values) are present, but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. No land-use, zoning or homestead fields. The mailing address and the deed reference are not mapped (see the header). LEGAL, ACRES and DIST_NAME (municipality) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f0beaa16e0ef48b1ba624e2d114cb66c
+  summary: "Forest County, Pennsylvania hosted feature service on ArcGIS Online (the county's forestcountygis organization; the 'FOREST COUNTY GIS' Experience is linked from the county home page), public, free, no login, token or fee. No license, description or copyright text on the item or layer, and no data-sale wording on the county Assessment page or in web search (research notes county_check21.md, entry 42053; read 2026-12-14). services8.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed; re-checked 2026-12-15); co.forest.pa.us redirects robots.txt to a Revize file that answers 404 (no rules); www.arcgis.com and experience.arcgis.com have no /llms.txt."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

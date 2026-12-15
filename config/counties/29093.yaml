@@ -1,0 +1,41 @@
+source_id: mo.iron.parcels
+state: MO
+# Iron County (MO) assessment parcels: IronCo_Assessment MapServer layer 0 'Parcel' on the
+# ArcGIS Server of the Southeast Missouri (SEMO) Regional Planning Commission, which hosts it
+# for the County Assessor (service copyright 'Iron County Assessor, SEMO Regional Planning
+# Commission'; description 'Web Mapping service for the Iron County Missouri property tax
+# assessment'; linked from the county assessor's page). 11,604 rows on 2026-12-15, DEEDNAME
+# filled on 11,595: owner, property house number and street, property class and the last
+# recorded deed book and page. A SNAPSHOT of sorts: the newest SALEDATE is 2024-12-09 (601
+# sales dated 2024), so recent transfers may be missing.
+# PIN repeats on 7 rows (11,597 distinct): the lowest OBJECTID_1 row wins. PIN_1 is the same
+# number without punctuation; PID equals PIN on all but 7 rows.
+# The owner mailing address is not in this layer: it is in the related table 19 'parcdata'
+# (joined on GID), which the adapter cannot join, so no mailing address is mapped.
+layer_url: https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Assessment/MapServer/0
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "093"}
+# RECORDING is 'BOOK/PAGE-PAGE' (a page range, 6,759 rows), 'BOOK/PAGE' (711) or, on older
+# sales, 'BOOK-PAGE' (1,564; none dated 2024). Only those three layouts are read back; text
+# ('DEATH CERT' and the like, 236 rows), blanks (2,282) and the 10 values with two dashes and
+# no slash are left empty, not guessed.
+deed_ref_pattern: '^\s*(?P<book>\d+)(?:/|-(?=\d+\s*$))(?P<page>\d+)(?:-\d+)?\s*$'
+fields:
+  parcel_id: PIN         # '01-4.2-19-00-00-000-001.0000'
+  owner1: DEEDNAME       # the deed name ('LAST, FIRST & ...'); no 'C/O', 'ATTN' or 'CARE OF' in it
+  # HOUSENUM (space-padded, filled on 4,462 rows, never '0') and ADDRESS (street name, filled
+  # on 10,253) joined; no situs city or ZIP field.
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_state: {const: MO}
+  land_use_desc: PCLCLASS   # 'Residential', 'Ag Land', 'Exempt', 'Commercial' ...
+  # Written on owner rows only: no deed date is mapped (see value_basis).
+  deed_ref: RECORDING
+value_basis: "The layer has no assessed or appraised value and no tax-year field, so no assessment facts are emitted. SALEDATE (last sale date, 9,376 rows; 40 hold the 1900-01-01 placeholder) is not mapped as a deed date: it is the sale date, not stated to be the recording date of RECORDING, and the book numbers carry no year to check it against; so RECORDING is written only as the owner's deed book and page. DOVCRV is blank on all but 1 row ('0'). SALEAMT, ADJSALEAMO and RATIO (sales-ratio fields), RESOCC / RESSTYLE / RESYEARBLT / RESTLA (residential detail), LEGAL, SUBDIV, MAPNAME and the acreage fields are not mapped."
+terms:
+  url: https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Assessment/MapServer
+  summary: "Public ArcGIS Server MapServer of the Southeast Missouri Regional Planning Commission (maps.semogis.com) hosting the Iron County Assessor's assessment parcels (copyrightText 'Iron County Assessor, SEMO Regional Planning Commission'; description 'Web Mapping service for the Iron County Missouri property tax assessment'), linked from the county assessor's page; free, no login, token or fee. No license, use-constraint, data-sale or redistribution text on the service or layer (read 2026-12-15). maps.semogis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

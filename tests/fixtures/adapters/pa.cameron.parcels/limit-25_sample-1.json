@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "DeedBook": "264",
+   "DeedPage": "272",
+   "FID": 1,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER D7595D",
+   "PIN": "7-49-0-101-000-000",
+   "SitusDesc1": "TESTOWNER DE6A3B",
+   "SitusSt": "TESTOWNER 5F55F1"
+  },
+  {
+   "DeedBook": "234",
+   "DeedPage": "234",
+   "FID": 2,
+   "LandUseCod": "V",
+   "OwnerName1": "TESTOWNER 90E319",
+   "PIN": "2-54-0-377-001-000",
+   "SitusDesc1": " ",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "247",
+   "DeedPage": "492",
+   "FID": 3,
+   "LandUseCod": "C",
+   "OwnerName1": "TESTOWNER 69B513",
+   "PIN": "2-52-0-085-000-000",
+   "SitusDesc1": "TESTOWNER B26F1B",
+   "SitusSt": "TESTOWNER 48F608"
+  },
+  {
+   "DeedBook": "247",
+   "DeedPage": "368",
+   "FID": 4,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 79278A",
+   "PIN": "7-49-0-048-000-000",
+   "SitusDesc1": "TESTOWNER 0EC21D",
+   "SitusSt": "TESTOWNER 1B2F92"
+  },
+  {
+   "DeedBook": "RB160",
+   "DeedPage": "036",
+   "FID": 5,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 2025C2",
+   "PIN": "2-51-0-032-000-000",
+   "SitusDesc1": "TESTOWNER 50CA1D",
+   "SitusSt": "TESTOWNER CCFABD"
+  },
+  {
+   "DeedBook": "RB195",
+   "DeedPage": "213",
+   "FID": 6,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER C7FBD4",
+   "PIN": "7-49-0-075-000-000",
+   "SitusDesc1": "TESTOWNER DE6A3B",
+   "SitusSt": "TESTOWNER 077872"
+  },
+  {
+   "DeedBook": "221",
+   "DeedPage": "114",
+   "FID": 7,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 5F4D92",
+   "PIN": "2-51-0-030-000-000",
+   "SitusDesc1": "TESTOWNER 82305F",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "174",
+   "DeedPage": "304",
+   "FID": 8,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 7719D6",
+   "PIN": "7-49-0-126-000-000",
+   "SitusDesc1": "TESTOWNER 3110F1",
+   "SitusSt": "TESTOWNER 900DF4"
+  },
+  {
+   "DeedBook": "223",
+   "DeedPage": "302",
+   "FID": 9,
+   "LandUseCod": "V",
+   "OwnerName1": "TESTOWNER CDBD88",
+   "PIN": "2-52-0-276-000-000",
+   "SitusDesc1": " ",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "219",
+   "DeedPage": "190",
+   "FID": 10,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 0D5ED7",
+   "PIN": "2-54-0-385-000-000",
+   "SitusDesc1": "TESTOWNER 7590F6",
+   "SitusSt": "TESTOWNER 8AB745"
+  },
+  {
+   "DeedBook": "233",
+   "DeedPage": "429",
+   "FID": 11,
+   "LandUseCod": "V",
+   "OwnerName1": "TESTOWNER 002EB9",
+   "PIN": "5-16-0-001-001-CG-000",
+   "SitusDesc1": " ",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "223",
+   "DeedPage": "302",
+   "FID": 12,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER CDBD88",
+   "PIN": "2-52-0-278-000-000",
+   "SitusDesc1": "TESTOWNER 7C6A3F",
+   "SitusSt": "TESTOWNER BE0FBC"
+  },
+  {
+   "DeedBook": "219",
+   "DeedPage": "794",
+   "FID": 13,
+   "LandUseCod": "C",
+   "OwnerName1": "TESTOWNER 8E3A73",
+   "PIN": "2-51-0-028-000-000",
+   "SitusDesc1": "TESTOWNER 69FEE3",
+   "SitusSt": "TESTOWNER 9CF067"
+  },
+  {
+   "DeedBook": "281",
+   "DeedPage": "289",
+   "FID": 14,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER D15262",
+   "PIN": "2-54-0-377-000-000",
+   "SitusDesc1": "TESTOWNER 11F715",
+   "SitusSt": "TESTOWNER 70C8B4"
+  },
+  {
+   "DeedBook": "271",
+   "DeedPage": "335",
+   "FID": 15,
+   "LandUseCod": "C",
+   "OwnerName1": "TESTOWNER 492CD0 LLC",
+   "PIN": "2-52-0-275-000-000",
+   "SitusDesc1": "TESTOWNER D2DE71",
+   "SitusSt": "TESTOWNER D82B38"
+  },
+  {
+   "DeedBook": "290",
+   "DeedPage": "282",
+   "FID": 16,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 3951A7 LLC",
+   "PIN": "2-52-0-279-000-000",
+   "SitusDesc1": "TESTOWNER 7C6A3F",
+   "SitusSt": "TESTOWNER 81C65D"
+  },
+  {
+   "DeedBook": "RB131",
+   "DeedPage": "501",
+   "FID": 17,
+   "LandUseCod": "C",
+   "OwnerName1": "TESTOWNER B3F735",
+   "PIN": "2-52-0-254-000-000",
+   "SitusDesc1": "TESTOWNER 78D2CD",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "242",
+   "DeedPage": "458",
+   "FID": 18,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 4FECF9",
+   "PIN": "2-54-0-365-000-000",
+   "SitusDesc1": "TESTOWNER 8F1545",
+   "SitusSt": "TESTOWNER 8AB745"
+  },
+  {
+   "DeedBook": "228",
+   "DeedPage": "455",
+   "FID": 19,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 570109",
+   "PIN": "2-54-0-379-000-000",
+   "SitusDesc1": "TESTOWNER 7590F6",
+   "SitusSt": "TESTOWNER B8BA81"
+  },
+  {
+   "DeedBook": "228",
+   "DeedPage": "452",
+   "FID": 20,
+   "LandUseCod": "M",
+   "OwnerName1": "TESTOWNER 570109",
+   "PIN": "2-54-0-378-000-000",
+   "SitusDesc1": " ",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "280",
+   "DeedPage": "314",
+   "FID": 21,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER C869A2",
+   "PIN": "2-52-0-281-000-000",
+   "SitusDesc1": "TESTOWNER 7C6A3F",
+   "SitusSt": "TESTOWNER 76817D"
+  },
+  {
+   "DeedBook": "143",
+   "DeedPage": "721",
+   "FID": 22,
+   "LandUseCod": "S",
+   "OwnerName1": "TESTOWNER 7B8373",
+   "PIN": "5-11-0-004-004-000",
+   "SitusDesc1": "TESTOWNER 2024BD",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "244",
+   "DeedPage": "216",
+   "FID": 23,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER C0A324",
+   "PIN": "2-54-0-380-000-000",
+   "SitusDesc1": "TESTOWNER 7590F6",
+   "SitusSt": "TESTOWNER F802C9"
+  },
+  {
+   "DeedBook": " ",
+   "DeedPage": " ",
+   "FID": 24,
+   "LandUseCod": "E",
+   "OwnerName1": "TESTOWNER C704BF",
+   "PIN": "2-54-0-505-000-EX-000",
+   "SitusDesc1": "TESTOWNER 258003",
+   "SitusSt": " "
+  },
+  {
+   "DeedBook": "RB117",
+   "DeedPage": "330",
+   "FID": 25,
+   "LandUseCod": "R",
+   "OwnerName1": "TESTOWNER 858B15",
+   "PIN": "2-52-0-223-000-000",
+   "SitusDesc1": "TESTOWNER 51C56A",
+   "SitusSt": "TESTOWNER 3A12E8"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer/0",
+ "where": "1=1"
+}

@@ -1,0 +1,41 @@
+source_id: il.fulton.parcels
+state: IL
+# Fulton County (IL) parcels: 'OwnershipAssessment' (layer 76 of the hosted feature service
+# parcels_2026_09_feature) on the county's own ArcGIS Enterprise, used by the web map 'Fulton
+# County Parcel Map ... 2026' of the 'Fulton County Web Map' viewer that fultoncountyil.gov
+# links as 'GIS MAP'. Layer last edited 2026-11-17; created_date runs to 2026-10-07. 28,414
+# rows on 2026-12-15, owner1_name filled on 28,087: owner, owner mailing address and property
+# class. The service name is dated (parcels_2026_09): when the county republishes, point
+# layer_url at the layer the viewer's web map uses.
+# parcel_number (the dashed tax-system number) is filled on exactly the 28,087 owner rows and
+# repeats (27,766 distinct; split and multipart shapes): the lowest objectid row wins. The 327
+# polygons without one carry no owner, class or county and are skipped. pin_no_dash / name are
+# the polygon's own numbers and are not used.
+layer_url: https://gis.fultoncountyil.gov/arcgis/rest/services/Hosted/parcels_2026_09_feature/FeatureServer/76
+order_by: objectid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1
+county: {constant: "057"}
+fields:
+  parcel_id: parcel_number   # '04-03-33-408-001'
+  # owner1_name is the whole owner line ('A & B'); 214 rows contain 'C/O' inside it. There is
+  # no other owner field on those rows, so it is kept as published.
+  owner1: owner1_name
+  # owner2_name (filled on 475 rows) is not mapped as owner2: it equals mailto_name (the
+  # tax-bill addressee) on 435 of them and contains 'C/O' on 41, so it is mostly the mail-to
+  # party, not a second owner. mailto_name / mailto_address* (the tax-bill addressee and its
+  # address; mailto_name differs from owner1_name on 141 rows) are not mapped.
+  # owner1_address1 / owner1_address2 / owner1_csz are owner1's own address ('CITY ST ZIP',
+  # on 28,086 of the 28,087 owner rows); owner1_address1 holds a care-of or ATTN line on 2,343
+  # rows, kept as published.
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz
+  land_use_code: class   # Illinois property class, '0040', '0021', '0030' ...
+value_basis: "No values are mapped: the layer splits the assessment into farm_land, farm_building, non_farm_land and non_farm_building, and tax_bill_parcel_assmt (the assessment on the tax bill) has no tax-year or assessment-year field beside it; assessed_last is a date (2026-02-09 on every row that has it), not a roll year, so no assessment facts are emitted. tax_billed (tax amount) is not mapped. The site address is not mapped: site_address (filled on 17,064 rows) starts with the placeholder house number '0' on 119, and a one-string field cannot drop it. Deed fields are not mapped: document_no1 ('YY-NNNNN', the recorder's number with a two-digit year) is filled on 19,632 rows but 9,888 of them have no date_of_sale, and where both are set (2016-2026) the number's year matches date_of_sale's year on 5,877 of 6,972 rows (84%; 2025: 866 of 932); date_of_sale is a sale date, runs to 2209 on 2 rows, and document_no2 (175 rows) belongs to owner2. So the number and the date are not unambiguously the same last deed. tax_status, tax_code, the exemption flags (hel_flag ...), the district fields, legal and the acreage fields are not mapped."
+terms:
+  url: https://gis.fultoncountyil.gov/arcgis/rest/services/Hosted/parcels_2026_09_feature/FeatureServer
+  summary: "Fulton County, Illinois ArcGIS Enterprise (gis.fultoncountyil.gov, county-run), hosted feature service parcels_2026_09_feature layer 'OwnershipAssessment', public, query only, free, no login, token or fee; the county website's 'GIS MAP' page links the 'Fulton County Web Map' viewer whose web map uses this layer. The layer has no description, copyrightText or license text (read 2026-12-15); the county's Terms & Conditions page is a warranty and liability disclaimer only, and no data-sale, redistribution or mailing-list wording was found on the assessment or maps pages (research notes county_check22.md). No /llms.txt on either host (404). gis.fultoncountyil.gov/robots.txt answers HTTP 404 (no rules); fultoncountyil.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

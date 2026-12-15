@@ -1,0 +1,49 @@
+source_id: pa.cameron.parcels
+state: PA
+# Cameron County (PA) 'Parcels_(September_2025)' hosted feature service on ArcGIS Online, layer 0
+# (item 'Parcels for Cameron County (September, 2025)', the layer behind the 'Cameron County
+# Parcel Viewer' web app 55571b6528bf46f78953775e568c6adc linked from the county Assessment
+# page; created and last edited 2025-09-22; 5,425 rows on 2026-12-15, OwnerName1 blank on 95):
+# owner, site address, land use and the last deed book and page.
+# SNAPSHOT: the September 2025 extract, 15 months old on 2026-12-15. The service name carries
+# the snapshot date (older ones were 'Shape_Sept_9_2022' and 'Cameron_County_Parcels_(May)'),
+# so a refresh will likely come under a new name: find it through the web app above and update
+# layer_url.
+# PIN ('7-49-0-101-000-000') is blank on 7 rows (skipped) and repeats (5,050 distinct on the
+# other 5,418 rows; up to 28 polygon pieces of one parcel, with one owner on all but 4 PINs):
+# the lowest FID wins.
+# OwnerName2 (639 rows) is not mapped: 2 of its values are care-of text, and a care-of line must
+# never become an owner party.
+# The mailing address is not mapped: OwnerAddr1 is a care-of line ('C/O ...', 'ATTN', '%') on
+# 678 rows, with the street on OwnerAddr2 there (OwnerAddr2 filled on 780 rows, OwnerAddr3 on
+# 27). No fixed field split holds.
+# The site address is SitusSt (house number: starts with a digit, never '0') + SitusDesc1
+# (street) on 3,029 rows; on 870 rows SitusSt is blank and SitusDesc1 holds the whole line
+# (821 of them start with a house number). Both read 'NUMBER STREET' once joined. On 9 rows
+# with a SitusSt, SitusDesc1 starts with digits that are not an ordinal street name (kept as
+# published).
+# HouseNo, StreetNo, StreetName and Suffix are blank; HouseNum is not a house number.
+layer_url: https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "023"}
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain non-zero numbers.
+# DeedBook is filled on 5,052 rows; 1,266 carry a letter prefix ('RB160', meaning not documented)
+# and get none. On the 428 rows recorded in 2024-2025 (RecInstYea) the book is 283-290 on all
+# but 3.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PIN         # MapNumbe_1 is a copy; CtrlNo (assessment control number) not mapped
+  owner1: OwnerName1
+  situs_line1: {join: [SitusSt, SitusDesc1]}
+  situs_state: {const: PA}
+  land_use_code: LandUseCod   # 'R', 'S', 'V', 'C', 'E', 'M', 'A', 'I', ... (STEBLandUs, the state code, not mapped)
+  deed_ref: [DeedBook, DeedPage]
+value_basis: "CurLandVal / CurImprVal / CurMinlVal / CurTotlVal (current assessed values), CurPrefLan (Clean and Green preferential land value) and ComnLvlRat (common level ratio) are present, but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. HomeFarmSt (homestead/farmstead status) is not mapped for want of an assessment row. The deed reference is written on owner rows without an instrument: the recording date exists only as separate SaleMo / SaleDa / two-digit Saleyr integers and RecInstYea / RecInstNo (instrument year and number, 0 on 2,159 rows), which the adapter does not read as a date. Grantor, SaleAmt, ValidSale, the billing name and address, the building and mobile-home columns and the special tax codes are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
+  summary: "Cameron County, Pennsylvania hosted feature service on ArcGIS Online (item 'Parcels for Cameron County (September, 2025)'), public, free, no login, token or fee; the county Assessment page links the 'Cameron County Parcel Viewer' web app that shows it. No license, description or copyright text on the item or layer, and no data-sale wording on the county site (research notes county_check21.md, entry 42023; read 2026-12-14). services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed; re-checked 2026-12-15); cameroncountypa.com redirects robots.txt to a Revize file that answers 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

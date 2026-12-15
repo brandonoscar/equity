@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "OWNER1": "TESTOWNER 17CA89",
+   "PARCEL": "12-02C-138-00",
+   "XL_situs": "TESTOWNER 421D00"
+  },
+  {
+   "FID": 2,
+   "OWNER1": " ",
+   "PARCEL": "???",
+   "XL_situs": " "
+  },
+  {
+   "FID": 3,
+   "OWNER1": "TESTOWNER 4A1212",
+   "PARCEL": "11-04C-120-00",
+   "XL_situs": "TESTOWNER B6CE14"
+  },
+  {
+   "FID": 4,
+   "OWNER1": "TESTOWNER 6CBA65",
+   "PARCEL": "11-02C-158-00",
+   "XL_situs": "TESTOWNER 83C156"
+  },
+  {
+   "FID": 5,
+   "OWNER1": "TESTOWNER 2602CA",
+   "PARCEL": "11-04C-121-00",
+   "XL_situs": " "
+  },
+  {
+   "FID": 6,
+   "OWNER1": "TESTOWNER 0EFAE5",
+   "PARCEL": "11-01 -100-00",
+   "XL_situs": " "
+  },
+  {
+   "FID": 7,
+   "OWNER1": "TESTOWNER 380A87",
+   "PARCEL": "12-02C-139-00",
+   "XL_situs": "TESTOWNER 5169D8"
+  },
+  {
+   "FID": 8,
+   "OWNER1": "TESTOWNER 4526A9",
+   "PARCEL": "11-02C-160-00",
+   "XL_situs": "TESTOWNER 8CDF84"
+  },
+  {
+   "FID": 9,
+   "OWNER1": "TESTOWNER A184E4",
+   "PARCEL": "11-01 -101-00",
+   "XL_situs": "TESTOWNER 2D2837"
+  },
+  {
+   "FID": 10,
+   "OWNER1": "TESTOWNER 944989",
+   "PARCEL": "11-04C-122-00",
+   "XL_situs": "TESTOWNER 9D6660"
+  },
+  {
+   "FID": 11,
+   "OWNER1": "TESTOWNER 85E9D2",
+   "PARCEL": "12-02C-140-00",
+   "XL_situs": "TESTOWNER 51E27B"
+  },
+  {
+   "FID": 12,
+   "OWNER1": "TESTOWNER AF73A5 LLC",
+   "PARCEL": "11-01 -102-00",
+   "XL_situs": "TESTOWNER BA7990"
+  },
+  {
+   "FID": 13,
+   "OWNER1": "TESTOWNER CE814B",
+   "PARCEL": "11-04C-123-00",
+   "XL_situs": "TESTOWNER 28AAE8"
+  },
+  {
+   "FID": 14,
+   "OWNER1": "TESTOWNER 426546",
+   "PARCEL": "11-01 -102-01",
+   "XL_situs": "TESTOWNER 14F762"
+  },
+  {
+   "FID": 15,
+   "OWNER1": "TESTOWNER 85E9D2",
+   "PARCEL": "12-02C-141-00",
+   "XL_situs": "TESTOWNER 747321"
+  },
+  {
+   "FID": 16,
+   "OWNER1": "TESTOWNER A87DBF",
+   "PARCEL": "11-02C-161-00",
+   "XL_situs": "TESTOWNER 0DDF73"
+  },
+  {
+   "FID": 17,
+   "OWNER1": "TESTOWNER 267CD9",
+   "PARCEL": "11-04C-125-00",
+   "XL_situs": " "
+  },
+  {
+   "FID": 18,
+   "OWNER1": "TESTOWNER 23E4DC",
+   "PARCEL": "11-01 -102-02",
+   "XL_situs": "TESTOWNER D54460"
+  },
+  {
+   "FID": 19,
+   "OWNER1": "TESTOWNER A55770",
+   "PARCEL": "11-02C-162-00",
+   "XL_situs": "TESTOWNER 7928AE"
+  },
+  {
+   "FID": 20,
+   "OWNER1": "TESTOWNER 17E04B",
+   "PARCEL": "12-02C-142-00",
+   "XL_situs": " "
+  },
+  {
+   "FID": 21,
+   "OWNER1": "TESTOWNER 719AE0",
+   "PARCEL": "11-04C-126-00",
+   "XL_situs": "TESTOWNER CAC50E"
+  },
+  {
+   "FID": 22,
+   "OWNER1": "TESTOWNER 0EFAE5",
+   "PARCEL": "11-01 -103-00",
+   "XL_situs": "TESTOWNER F4F8A5"
+  },
+  {
+   "FID": 23,
+   "OWNER1": "TESTOWNER A55770",
+   "PARCEL": "11-02C-163-00",
+   "XL_situs": "TESTOWNER 35BF63"
+  },
+  {
+   "FID": 24,
+   "OWNER1": "TESTOWNER B6F934",
+   "PARCEL": "12-02C-143-00",
+   "XL_situs": " "
+  },
+  {
+   "FID": 25,
+   "OWNER1": "TESTOWNER 0FD2C0",
+   "PARCEL": "11-01 -104-00",
+   "XL_situs": "TESTOWNER FC2194"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/3SC5aoxCO7AZDldv/arcgis/rest/services/10_12_26/FeatureServer/0",
+ "where": "1=1"
+}

@@ -1,0 +1,35 @@
+source_id: il.de_witt.parcels
+state: IL
+# De Witt County (IL) parcels: hosted feature layer 'Parcel_DeWittIL_polygons' (layer 0 of
+# Parcel_DeWittIL) in the ArcGIS Online org of The Sidwell Company, the county's GIS vendor
+# (item 7fdaa47a1bd34ba299174cba5c03d256; monthly 'automated update' log, latest 2026-12-11),
+# used by the Sidwell Portico parcel viewer that dewittcountyil.gov/community/gis.php links.
+# 11,146 rows on 2026-12-15, PrimaryName filled on 10,830: owner, property class and zoning.
+# ParcelNumber (the dashed tax-system number) is filled on 10,834 rows (every owner row and 4
+# without a name) and repeats (10,547 distinct; split and multipart shapes): the lowest
+# ObjectId row wins. The 312 polygons without one carry no owner and are skipped. pin is the
+# polygon's own number (on every row, 10,840 distinct) and is not used.
+# PrimaryAddress (the owner's mailing address) is NOT mapped: it is one string with '~'
+# between lines ('STREET~CITY, ST  ZIP' on 10,826 rows, a third '~' line on 1,914; 1,732 hold
+# a care-of or ATTN line), which the adapter cannot split (as in il.bureau.parcels).
+# SiteAddress is NOT mapped either: it is 'STREET~CITY, IL ZIP' on 7,797 of its 7,911 rows
+# (184 start with '~', no street), and the one-string parser would keep '~CITY' on the street
+# line.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_DeWittIL/FeatureServer/0
+order_by: ObjectId
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "039"}
+fields:
+  parcel_id: ParcelNumber   # '11-33-400-008'
+  owner1: PrimaryName    # whole owner line ('A & B'); no 'C/O', 'ATTN' or 'CARE OF' in it
+  # Illinois property class without leading zeros (40, 21, 11, 60 ...); 0 on 312 rows.
+  land_use_code: UseCode
+  zoning: Zoning         # 'RD-2', 'A', 'R-2', 'A + RD-1' ...; blank on 3,881 rows
+value_basis: "ValuationSlot1-4 are present but unlabeled, and the layer has no tax-year or assessment-year field (YearBegin is the year a parcel record began, 0 on 9,374 rows; YearRetired is 0 on every row), so no values or tax_year are mapped and no assessment facts are emitted. The layer has no deed, sale or homestead fields; ExemptAmt* / ExemptNum* (exemption amounts and record numbers) are not mapped since homestead is only written with an assessment. TaxCode (taxing district), LegalDescription, SubdivisionName, TownshipName and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7fdaa47a1bd34ba299174cba5c03d256
+  summary: "De Witt County, Illinois parcels published on ArcGIS Online by The Sidwell Company, the county's GIS vendor (item 7fdaa47a1bd34ba299174cba5c03d256, monthly 'automated update' sync log), public hosted feature service, query and extract, free, no login, token or fee. The county GIS page (dewittcountyil.gov/community/gis.php) links the Sidwell Portico Experience on portico.sidwellco.com whose web map uses this layer. No licenseInfo on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county GIS or Supervisor of Assessments pages (research notes county_check22.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); dewittcountyil.gov/robots.txt redirects to cms2.revize.com/revize/dewitt/robots.txt, which answers 404 (no rules); portico.sidwellco.com/robots.txt 404. Sidwell's other viewer host portico.mygisonline.com disallows ClaudeBot in robots.txt; it is not used."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

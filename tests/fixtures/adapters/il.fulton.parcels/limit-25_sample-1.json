@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "class": "0081",
+   "objectid": 1,
+   "owner1_address1": "6488 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 0DDF39",
+   "parcel_number": "04-03-01-300-009"
+  },
+  {
+   "class": "0081",
+   "objectid": 2,
+   "owner1_address1": "7567 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "PEORIA IL 61604    ",
+   "owner1_name": "TESTOWNER E170B1 LLC",
+   "parcel_number": "04-03-01-300-015"
+  },
+  {
+   "class": "0021",
+   "objectid": 3,
+   "owner1_address1": "6488 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 0DDF39",
+   "parcel_number": "04-03-01-300-023"
+  },
+  {
+   "class": "0021",
+   "objectid": 4,
+   "owner1_address1": "6488 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 0DDF39",
+   "parcel_number": "04-03-01-300-027"
+  },
+  {
+   "class": "0040",
+   "objectid": 5,
+   "owner1_address1": "1030 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 292EDC",
+   "parcel_number": "04-03-01-400-014"
+  },
+  {
+   "class": "0030",
+   "objectid": 6,
+   "owner1_address1": "4811 TEST ST",
+   "owner1_address2": "8786 TEST ST",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 5044D0",
+   "parcel_number": "04-03-01-400-006"
+  },
+  {
+   "class": "0021",
+   "objectid": 7,
+   "owner1_address1": "2276 TEST ST",
+   "owner1_address2": "2215 TEST ST",
+   "owner1_csz": "GLASFORD IL 61533    ",
+   "owner1_name": "TESTOWNER 13ADA7 LLC",
+   "parcel_number": "04-03-02-300-008"
+  },
+  {
+   "class": "0040",
+   "objectid": 8,
+   "owner1_address1": "3001 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FAIRVIEW IL 614320000",
+   "owner1_name": "TESTOWNER 357DF8",
+   "parcel_number": "04-03-02-400-006"
+  },
+  {
+   "class": "0021",
+   "objectid": 9,
+   "owner1_address1": "1905 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MORTON IL 61550    ",
+   "owner1_name": "TESTOWNER FF69B0 LLC",
+   "parcel_number": "04-03-02-400-012"
+  },
+  {
+   "class": "0021",
+   "objectid": 10,
+   "owner1_address1": "1905 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MORTON IL 61550    ",
+   "owner1_name": "TESTOWNER FF69B0 LLC",
+   "parcel_number": "04-03-02-400-015"
+  },
+  {
+   "class": "0011",
+   "objectid": 11,
+   "owner1_address1": "8423 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MAQUON IL 614580000",
+   "owner1_name": "TESTOWNER B8576C",
+   "parcel_number": "04-03-03-100-005"
+  },
+  {
+   "class": "0040",
+   "objectid": 12,
+   "owner1_address1": "1135 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FAIRVIEW IL 61432    ",
+   "owner1_name": "TESTOWNER 7AF559",
+   "parcel_number": "04-03-03-200-003"
+  },
+  {
+   "class": "0011",
+   "objectid": 13,
+   "owner1_address1": "4633 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LONDON MILLS IL 61544",
+   "owner1_name": "TESTOWNER 6E02CA",
+   "parcel_number": "04-03-03-300-006"
+  },
+  {
+   "class": "0040",
+   "objectid": 14,
+   "owner1_address1": "7776 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LONDON MILLS IL 615440000",
+   "owner1_name": "TESTOWNER 78F4FC",
+   "parcel_number": "04-03-04-300-005"
+  },
+  {
+   "class": "0011",
+   "objectid": 15,
+   "owner1_address1": "523 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "AVON IL 614150000",
+   "owner1_name": "TESTOWNER A0FDC6",
+   "parcel_number": "04-03-05-200-004"
+  },
+  {
+   "class": "0011",
+   "objectid": 16,
+   "owner1_address1": "1898 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LONDON MILLS IL 61544",
+   "owner1_name": "TESTOWNER 25B201",
+   "parcel_number": "04-03-05-200-001"
+  },
+  {
+   "class": "0011",
+   "objectid": 17,
+   "owner1_address1": "6731 TEST ST",
+   "owner1_address2": "1971 TEST ST",
+   "owner1_csz": "FARMINGTON IL 61531    ",
+   "owner1_name": "TESTOWNER 2B9EBB",
+   "parcel_number": "04-03-06-100-004"
+  },
+  {
+   "class": "0021",
+   "objectid": 18,
+   "owner1_address1": "5020 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LONDON MILLS IL 615440000",
+   "owner1_name": "TESTOWNER F77DB7",
+   "parcel_number": "04-03-06-300-002"
+  },
+  {
+   "class": "0011",
+   "objectid": 19,
+   "owner1_address1": "2048 TEST ST",
+   "owner1_address2": "8963 TEST ST",
+   "owner1_csz": "LONDON MILLS IL 61544    ",
+   "owner1_name": "TESTOWNER 745E53",
+   "parcel_number": "04-03-07-200-002"
+  },
+  {
+   "class": "0021",
+   "objectid": 20,
+   "owner1_address1": "8645 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CANTON IL 61520    ",
+   "owner1_name": "TESTOWNER 9E5310",
+   "parcel_number": "04-03-08-100-001"
+  },
+  {
+   "class": "0021",
+   "objectid": 21,
+   "owner1_address1": "4613 TEST ST",
+   "owner1_address2": "347 TEST ST",
+   "owner1_csz": "SPRINGFIELD IL 62704    ",
+   "owner1_name": "TESTOWNER 24BDE7",
+   "parcel_number": "04-03-08-200-001"
+  },
+  {
+   "class": "0021",
+   "objectid": 22,
+   "owner1_address1": "7738 TEST ST",
+   "owner1_address2": "2779 TEST ST",
+   "owner1_csz": "DURANGO CO 81301    ",
+   "owner1_name": "TESTOWNER B10FDE LLC",
+   "parcel_number": "04-03-08-300-001"
+  },
+  {
+   "class": "0021",
+   "objectid": 23,
+   "owner1_address1": "4291 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FAIRVIEW IL 61432    ",
+   "owner1_name": "TESTOWNER 05F286",
+   "parcel_number": "04-03-09-300-001"
+  },
+  {
+   "class": "0021",
+   "objectid": 24,
+   "owner1_address1": "1547 TEST ST",
+   "owner1_address2": "5091 TEST ST",
+   "owner1_csz": "LONDON MILLS IL 61544",
+   "owner1_name": "TESTOWNER 1F814C",
+   "parcel_number": "04-03-10-100-001"
+  },
+  {
+   "class": "0040",
+   "objectid": 25,
+   "owner1_address1": "2304 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LONDON MILLS IL 61544    ",
+   "owner1_name": "TESTOWNER E6BFEE",
+   "parcel_number": "04-03-10-100-002"
+  }
+ ],
+ "layer": "https://gis.fultoncountyil.gov/arcgis/rest/services/Hosted/parcels_2026_09_feature/FeatureServer/76",
+ "where": "1=1"
+}

@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "5032 TEST ST",
+   "DEEDNAME": "TESTOWNER CE5673",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 1,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.1-20-00-00-000-002.0000",
+   "RECORDING": "392/679"
+  },
+  {
+   "ADDRESS": "5032 TEST ST",
+   "DEEDNAME": "TESTOWNER A611ED",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 2,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.1-20-00-00-000-003.0000",
+   "RECORDING": "553/1635-1637"
+  },
+  {
+   "ADDRESS": "6271 TEST ST",
+   "DEEDNAME": "TESTOWNER 4E22CE",
+   "HOUSENUM": "TESTOWNER C5AB9C",
+   "OBJECTID_1": 3,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-001.0000",
+   "RECORDING": "392-679"
+  },
+  {
+   "ADDRESS": "3244 TEST ST",
+   "DEEDNAME": "TESTOWNER 9C098A",
+   "HOUSENUM": "TESTOWNER 26BDC2",
+   "OBJECTID_1": 4,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-002.0000",
+   "RECORDING": "304-032"
+  },
+  {
+   "ADDRESS": "3244 TEST ST",
+   "DEEDNAME": "TESTOWNER 69F06E",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 5,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-002.0100",
+   "RECORDING": "553/732-733"
+  },
+  {
+   "ADDRESS": "3244 TEST ST",
+   "DEEDNAME": "TESTOWNER 0053FA",
+   "HOUSENUM": "TESTOWNER 1C03C9",
+   "OBJECTID_1": 6,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-002.0200",
+   "RECORDING": "489/174-176"
+  },
+  {
+   "ADDRESS": "1966 TEST ST",
+   "DEEDNAME": "TESTOWNER 0053FA",
+   "HOUSENUM": "TESTOWNER 1C03C9",
+   "OBJECTID_1": 7,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-003.0100",
+   "RECORDING": "512/725-726"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 61850B",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 8,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-004.0000",
+   "RECORDING": " "
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 3B9871",
+   "HOUSENUM": "TESTOWNER F676F7",
+   "OBJECTID_1": 9,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-006.0000",
+   "RECORDING": "506/004-005"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 4F1E7F",
+   "HOUSENUM": "TESTOWNER E2144E",
+   "OBJECTID_1": 10,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-007.0000",
+   "RECORDING": "357/115"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER AAC312",
+   "HOUSENUM": "TESTOWNER 2D0E50",
+   "OBJECTID_1": 11,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-007.0100",
+   "RECORDING": "493/187-189"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 69ED55",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 12,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-007.0200",
+   "RECORDING": "398/798"
+  },
+  {
+   "ADDRESS": "2932 TEST ST",
+   "DEEDNAME": "TESTOWNER 9F30C3",
+   "HOUSENUM": "TESTOWNER FDF81B",
+   "OBJECTID_1": 13,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-007.0300",
+   "RECORDING": "483/078-079"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER E15DF6",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 14,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-008.0000",
+   "RECORDING": "478/703-704"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER E15DF6",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 15,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-009.0000",
+   "RECORDING": "478/703-704"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 332B96",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 16,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-010.0000",
+   "RECORDING": "553/1598-1601"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 332B96",
+   "HOUSENUM": "TESTOWNER 0D4DAB",
+   "OBJECTID_1": 17,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-011.0000",
+   "RECORDING": "398/798"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 060C39",
+   "HOUSENUM": "TESTOWNER 3704B8",
+   "OBJECTID_1": 18,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-012.0000",
+   "RECORDING": "512/731-732"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER 4783DD",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 19,
+   "PCLCLASS": "Ag Dwelling",
+   "PIN": "01-4.2-19-00-00-000-013.0000",
+   "RECORDING": "534/855-856"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER DED87D",
+   "HOUSENUM": "TESTOWNER 8CACD9",
+   "OBJECTID_1": 20,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-014.0000",
+   "RECORDING": "384/479"
+  },
+  {
+   "ADDRESS": "1966 TEST ST",
+   "DEEDNAME": "TESTOWNER EB4E11",
+   "HOUSENUM": "TESTOWNER 2C6512",
+   "OBJECTID_1": 21,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-015.0000",
+   "RECORDING": "392/535"
+  },
+  {
+   "ADDRESS": "1966 TEST ST",
+   "DEEDNAME": "TESTOWNER 27FC39",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 22,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-016.0000",
+   "RECORDING": "529/687-688"
+  },
+  {
+   "ADDRESS": "3244 TEST ST",
+   "DEEDNAME": "TESTOWNER A611ED",
+   "HOUSENUM": "TESTOWNER 98A826",
+   "OBJECTID_1": 23,
+   "PCLCLASS": "Residential",
+   "PIN": "01-4.2-19-00-00-000-017.0000",
+   "RECORDING": "553/1635-1637"
+  },
+  {
+   "ADDRESS": "1691 TEST ST",
+   "DEEDNAME": "TESTOWNER 130D1B",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 24,
+   "PCLCLASS": "Ag Land",
+   "PIN": "01-4.2-19-00-00-000-017.0100",
+   "RECORDING": "409/598-599"
+  },
+  {
+   "ADDRESS": "7178 TEST ST",
+   "DEEDNAME": "TESTOWNER D88C82",
+   "HOUSENUM": " ",
+   "OBJECTID_1": 25,
+   "PCLCLASS": "Exempt",
+   "PIN": "01-5.0-21-00-00-000-001.0000",
+   "RECORDING": "276/768"
+  }
+ ],
+ "layer": "https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Assessment/MapServer/0",
+ "where": "1=1"
+}

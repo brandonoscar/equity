@@ -1,0 +1,58 @@
+source_id: sd.brule.parcels
+state: SD
+# Brule County (Chamberlain) parcels on the Planning & Development District III GIS server, which
+# hosts the county's web viewer (BRULE_COUNTY_WEB_LAYERS MapServer layer 12 'PARCEL'; the county
+# Equalization page links gis.districtiii.org/brule; 8,612 rows on 2026-12-15, TC_OWNER filled
+# on 6,816; A1_YEAR 2026, TC_YEAR 2027, DATE1 runs to 2026, 353 rows dated 2024 or later): owner,
+# owner mailing address, site address, land use, zoning, the 2026 assessed value and the last
+# recorded transfer.
+# TC_OWNER ('LAST\FIRST & FIRST') is filled from a fixed-width roll, and on 196 rows the owner's
+# mailing address ran into it (a PO box or a house number with the street; 63 of them 'PO BOX').
+# Every row whose TC_OWNER holds a digit, 'PO BOX' or 'P O BOX' is left out (196 rows, 2.9% of
+# owned rows), so no address lands in an owner name. (Butte County, on the same server, is not
+# built: there 57% of TC_OWNER values carry the street.)
+# 720 TC_OWNER values end with care-of text ('OWNER & OWNER   C/O NAME'), kept as published.
+# TC_OWNER2 (117 rows) is not mapped: it holds the spill-over of a long owner name's address
+# ('NUMBER STREET  CITY ST'), not a second owner.
+# PARCEL_ID ('30-180-10-0012'; PARCEL is a copy) is blank on 718 rows (skipped) and is a
+# placeholder ('00-000-00-0000', '29-000-00-0000', '0000') on 1,010 rows, none with an owner:
+# those are left out so they do not collapse into one fake parcel. 17 real ids repeat (up to 8
+# rows): the lowest OBJECTID wins.
+# 7,243 rows pass the filter on 2026-12-15, 6,620 with an owner.
+layer_url: https://gis.districtiii.org/server/rest/services/BRULE_COUNTY_WEB_LAYERS/MapServer/12
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1      # gis.districtiii.org/robots.txt answers 404 (no rules, no crawl-delay)
+county: {constant: "015"}
+filter: "(TC_OWNER IS NULL OR NOT (TC_OWNER LIKE '%0%' OR TC_OWNER LIKE '%1%' OR TC_OWNER LIKE '%2%' OR TC_OWNER LIKE '%3%' OR TC_OWNER LIKE '%4%' OR TC_OWNER LIKE '%5%' OR TC_OWNER LIKE '%6%' OR TC_OWNER LIKE '%7%' OR TC_OWNER LIKE '%8%' OR TC_OWNER LIKE '%9%' OR UPPER(TC_OWNER) LIKE '%PO BOX%' OR UPPER(TC_OWNER) LIKE '%P O BOX%')) AND PARCEL_ID NOT LIKE '%-000-00-0000' AND PARCEL_ID <> '0000'"
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain non-zero numbers.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PARCEL_ID
+  owner1: TC_OWNER
+  mail_line1: TC_ADDRESS     # blank on 174 owned rows; one care-of line
+  # TC_CITY_ST is 'CITY ST' (11 owned rows lack the two-letter state and give no city or ZIP);
+  # TC_ZIP is a 5-digit number (blank or short on 9 owned rows).
+  mail_city_state_zip: {join: [TC_CITY_ST, TC_ZIP]}
+  situs_line1: TC_SITE_ADDRESS   # 2,635 rows; no '0' house numbers; 149 are a street name only
+  situs_state: {const: SD}
+  land_use_code: CURRENT_LAND_USE   # 'R/SF', 'A/V', 'C', 'P/SP', ... (blank on most rows)
+  zoning: ZONING                    # city zoning district ('Moderate Density Resident', 'Commercial', ...); blank outside it
+  tax_year: A1_YEAR          # 2026 on 6,800 rows: the newest of the four assessment slots (A2_YEAR is always earlier)
+  assessed_value: A1_TOTAL   # '$13,123' text, all classes of the A1_YEAR assessment
+  # The sales file has eight slots, newest first: DATE2 is never later than DATE1, nor DATE3 than
+  # DATE2, no row has DATE2 without DATE1, and DATE_RS (date of the recent sale) equals DATE1 on
+  # all 3,900 rows that have one. BOOK1 / PAGE1 is that transfer's book and page; DATE1 is a
+  # DateOnly field read as 'YYYY-MM-DD' text. Where BOOK1 is a year ('2025') DATE1 falls in it on
+  # about 94% of rows (119 of 128 for 2025, 171 of 179 for 2020); the rest are dated late in the
+  # year before, so DATE1 reads as the instrument date rather than the filing date.
+  deed_ref: [BOOK1, PAGE1]
+  deed_date: DATE1
+deed_label: "last recorded transfer on the county sales file (BOOK1 / PAGE1, dated by DATE1; TYPE1 code not read)"
+value_basis: "A1_TOTAL is the total assessed (full and true) value of the newest assessment slot, A1_YEAR (2026), mapped as assessed_value with tax_year = A1_YEAR; the 2026 assessment is the base of taxes payable in 2027 (TC_YEAR 2027). TC_VALUE (the treasurer's taxable value, lower than A1_TOTAL on some rows), the per-class A1_CLASS/A1_VALUE columns, the older A2-A4/a5 slots and the T1-T5 tax payment columns are not mapped. TYPE1 (deed type: W, Q, O, T, J, L, C, B, E, F ...) is not documented by the publisher, so it is not mapped and every dated BOOK1 / PAGE1 is written as one instrument labelled with deed_label; 2 DATE1 values later than the fetch date write none. SELLER1-8 / BUYER1-8 (names on the sales), SALE_AMOUNT, TRANSFER_FEE, PROP_LOCATION, the legal description and the building columns are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/BRULE_COUNTY_WEB_LAYERS/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Brule County's web layers; the county Equalization page (www.brulecounty.gov/equalization-1) links the viewer gis.districtiii.org/brule and says the office is responsible for the GIS mapping system (research notes county_check19.md, entry 46015). Free, no login, token or fee. Service description and copyright text are empty; the county page has no sale, fee or redistribution text (read 2026-12-14). gis.districtiii.org/robots.txt answers 404 (no rules; re-checked 2026-12-15) and /llms.txt answers 404; www.brulecounty.gov/robots.txt (Wix) allows us."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

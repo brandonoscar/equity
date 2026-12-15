@@ -1,0 +1,44 @@
+source_id: il.cumberland.parcels
+state: IL
+# Cumberland County (IL) parcels: hosted feature layer 'Parcel_Oct25' (layer 0 of
+# Parcel_CumberlandIL) in the county's ArcGIS Online org ('Cumberland County, IL GIS', urlKey
+# cumberlandcoil, item 3cf1ae0d32bf4d0f9f540b83acb0dc90), built by the county's GIS vendor
+# Sidwell and used by the Sidwell Portico parcel viewer that the cumberlandcoil.gov homepage
+# links. Data last edited 2026-11-20 (item snippet 'automated update', monthly). 11,712 rows on
+# 2026-12-15, owner1_name filled on 11,618: owner, owner mailing address, site address and
+# property class.
+# parcel_number (the tax system's dashed number) is filled on exactly the 11,618 owner rows and
+# repeats on 3 (11,615 distinct; split and multipart shapes): the lowest OBJECTID row wins. The
+# 94 polygons without one carry no owner, class or tax year and are skipped. PIN (the
+# polygon's own number, on every row) differs from parcel_number on 96 rows and is not used.
+layer_url: https://services3.arcgis.com/wLNQBWR5Fy6KPoGg/arcgis/rest/services/Parcel_CumberlandIL/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "035"}
+fields:
+  parcel_id: parcel_number   # '04-30-100-017'
+  owner1: owner1_name    # whole owner line; 2 rows contain 'C/O' or 'ATTN', kept as published
+  # owner2_name is filled on 1 row only (a separate name with its own address; its role is not
+  # stated) and owner3_name on none, so no owner2 is mapped. mailto_name / taxbill_name (the
+  # tax-bill addressee, a different name from owner1_name on 598 rows) and install_*_paid_by
+  # (installment payers) are not mapped.
+  # owner1_address1 / owner1_address2 / owner1_csz are owner1's own address ('CITY ST ZIP');
+  # owner1_address1 holds a care-of or ATTN line on 935 rows (owner1_address2 is filled on
+  # 1,219), kept as published.
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz
+  # site_address is the street line (filled on 5,470 rows; none starts with a 0 house number).
+  # site_csz ('CITY IL ZIP') has no canonical slot and is not split; Site_Address_full and
+  # Address are composites of the same parts and are not mapped.
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class, '0021', '0040', '0011' ...
+value_basis: "No values are mapped: the layer splits the 2026 assessment (current_assessment_year 2026 on every owner row) into farm_land, farm_building, non_farm_land and non_farm_building (py_* are the prior year's) with no total, and a total cannot be built from them in a config. taxbill_year (2025 on every owner row) is the year of the tax bill (tax_billed / taxbill_tax = tax amount, taxbill_rate = rate), not of those values, so it is not mapped either and no assessment facts are emitted. Deed fields are not mapped: document_no1 / document_no2, date_of_sale, date_last_sale and assessed_last are empty on every row, and owner1_document_book / owner1_document_page (162 / 150 rows) have no date. gross_sale_price / net_sale_price, tax_code, tax_status, the exemption flags (hel_flag ...), legal and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3cf1ae0d32bf4d0f9f540b83acb0dc90
+  summary: "Cumberland County, Illinois ArcGIS Online organization ('Cumberland County, IL GIS', urlKey cumberlandcoil), hosted feature service Parcel_CumberlandIL built by Sidwell, the county's GIS vendor (item 3cf1ae0d32bf4d0f9f540b83acb0dc90, snippet 'automated update'), public, query and extract, free, no login, token or fee. The cumberlandcoil.gov homepage links the Sidwell Portico Experience on portico.sidwellco.com whose web map uses this layer. No licenseInfo on the item and no description or copyrightText on the layer (read 2026-12-15); no data-sale, redistribution or bulk-use wording on the county assessor pages (research notes county_check22.md). No /llms.txt on cumberlandcoil.gov or portico.sidwellco.com (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); cumberlandcoil.gov/robots.txt (200) allows these pages; portico.sidwellco.com/robots.txt 404."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

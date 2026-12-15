@@ -1,0 +1,43 @@
+source_id: va.dinwiddie.parcels
+state: VA
+# Dinwiddie County (VA) parcels: 'Parcels' (layer 13 of Dinwiddie_Operational_Layers_view, the
+# read-only view 'Dinwiddie County Operational Layers READ ONLY', item
+# 03ce6d7bdf48408d9cfe1664bf714355, accessInformation 'Dinwiddie County GIS', 'GIS edits are
+# made daily') in the county's ArcGIS Online org, used by the Parcel Viewer experience linked
+# from the www.dinwiddieva.us homepage. Data last edited 2026-12-14; DateSold runs to 2026-12-10
+# (2,327 sales dated 2025-2026). 20,056 rows on 2026-12-15, MLNAM filled on 19,951: owner, owner
+# mailing address, land-use code and zoning (a Vision CAMA export joined to the parcels).
+# PARCEL_ID (the map PIN, '17-47A'; MAP_PIN is the same) is on every owner row (19,977 distinct
+# over the layer): repeats go to the lowest OBJECTID. Only owner rows are read (the filter), so
+# no parcel loses its owner to a nameless shape.
+layer_url: https://services.arcgis.com/pXJ1hE8HkwpsRwne/arcgis/rest/services/Dinwiddie_Operational_Layers_view/FeatureServer/13
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "053"}
+filter: "MLNAM IS NOT NULL AND MLNAM <> ''"
+fields:
+  # MACCT / RecNo / VisionPID25 (account and CAMA record numbers) repeat across PINs and are
+  # not the key; MGISPN and PIN_OWNER are blank on every owner row.
+  parcel_id: PARCEL_ID
+  # MLNAM holds the whole owner name line ('A & B'); 279 rows carry a care-of, ATTN or '%' part,
+  # kept as published. MFNAM is a second name line (filled on 2,537 rows) that mixes second
+  # owners with care-of lines (601 contain 'C/O', 'ATTN', 'CARE OF' or '%'), so it is not
+  # mapped as owner2. MGRNTR (grantor) and MHRNAM are not fetched.
+  owner1: MLNAM
+  mail_line1: MADD1      # 9 rows start with a care-of or ATTN line, kept as published
+  mail_line2: MADD2      # filled on 61 rows
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP5
+  # Virginia land-use class code ('2' single family suburban, '5' / '6' agricultural ...);
+  # MCLASS is the building grade ('GRADE C'), not a land use, and is not mapped.
+  land_use_code: MLUSE
+  zoning: MZONE          # 'A2', 'R1', 'RR', 'B2' ... (blank on about a third of the rows)
+value_basis: "No values are mapped: TotalAppraisedValue (= MTOTLD land + MIMPRV improvements = MTOTPR on 19,876 rows) has no tax year that is its own. METXYR, the only tax-year field, reads 2019 on 19,067 rows (2018-2024 on a few hundred, 0 or blank on 435), while the values are current (TOT_REASSESS_PROP, a newer reassessment, differs from TotalAppraisedValue on about 2,200 rows, and parcels sold in 2026 carry them), so METXYR does not date them; Year_Updat and MCAYR are building-record years. Deed fields are not mapped: MDBOOK is filled on 14,775 owner rows but MDPAGE is 0 on 9,751 of them, MINNO_ (instrument number) is set on 5,019 rows, 5,015 of which also carry MDBOOK, and only 97 of the 2,327 sales dated 2025-2026 have an MDBOOK at all (MINTYR / MINTYP carry the year and a type code such as 'DB' or 'WB' without a number), so book / page / instrument do not consistently name the last deed. DateSold / TRNSF_RECORD_DATE (sale and transfer recording dates; TRNSF_RECORD_DATE runs to 2029 on a typo row) and MSELLP (price) are not mapped. The site address is not mapped: ParcelAddress (filled on 14,410 owner rows) starts with the placeholder house number '0' on 866, and a one-string field cannot drop it; FullParcelAddress is the same with city and ZIP. LandUseAssessment (a land-use deferral value), MASSLU and the building detail fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=03ce6d7bdf48408d9cfe1664bf714355
+  summary: "Dinwiddie County, Virginia ArcGIS Online organization, hosted feature layer view Dinwiddie_Operational_Layers_view (item 03ce6d7bdf48408d9cfe1664bf714355, 'Dinwiddie County Operational Layers READ ONLY', accessInformation 'Dinwiddie County GIS'), public, query and extract, free, no login, token or fee; the www.dinwiddieva.us homepage links the Parcel Viewer experience (experience.arcgis.com dd2408c619134f2dba1cd7a98c292381) that uses it. The item licenseInfo is an informational-use and no-warranty disclaimer ('By using this GIS data, you agree to these terms'); the layer description says it is for 'Property research, planning, mapping, analysis, and public information' with a no-warranty disclaimer, and its copyrightText is 'Dinwiddie GIS' (read 2026-12-15). No redistribution, resale or mailing-list clause found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.dinwiddieva.us/robots.txt (200) allows these pages; no /llms.txt (404)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
