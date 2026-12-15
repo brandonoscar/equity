@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "account_no": "01017071",
+   "case_no": "C-23-CV-24-000063",
+   "deed_acquired": "2024-06-27",
+   "description": "TESTOWNER 7E38AD",
+   "excess_proceeds": "$ 1,437.12",
+   "item_no": "20",
+   "owner_at_sale": "TESTOWNER 8E4119",
+   "tax_sale_date": "2023-05-19"
+  },
+  {
+   "account_no": "04001184",
+   "case_no": "C-23-CV-24-000328",
+   "deed_acquired": "2025-04-09",
+   "description": "TESTOWNER A93DC9",
+   "excess_proceeds": "$ 606.99",
+   "item_no": "12",
+   "owner_at_sale": "TESTOWNER 9208C4",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "05000998",
+   "case_no": "C-23-CV-23-000115",
+   "deed_acquired": "2025-04-30",
+   "description": "TESTOWNER A15075",
+   "excess_proceeds": "$ 46,299.61",
+   "item_no": "58",
+   "owner_at_sale": "TESTOWNER 019E4F",
+   "tax_sale_date": "2021-05-21"
+  },
+  {
+   "account_no": "01020293",
+   "case_no": "C-23-CV-25-000041",
+   "deed_acquired": "2025-06-18",
+   "description": "TESTOWNER 3B6BAE",
+   "excess_proceeds": "$ 1.10",
+   "item_no": "45",
+   "owner_at_sale": "TESTOWNER D735C4 LLC",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "02022710",
+   "case_no": "C-23-CV-25-000030",
+   "deed_acquired": "2025-08-06",
+   "description": "TESTOWNER 9EE638",
+   "excess_proceeds": "$ 32,004.69",
+   "item_no": "54",
+   "owner_at_sale": "TESTOWNER E989CA",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "08007438",
+   "case_no": "C-23-CV-25-000049",
+   "deed_acquired": "2025-08-19",
+   "description": "TESTOWNER 3F1A07",
+   "excess_proceeds": "$ 14,372.75",
+   "item_no": "50",
+   "owner_at_sale": "TESTOWNER C0D410",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "10004942",
+   "case_no": "C-23-CV-25-000067",
+   "deed_acquired": "2025-11-14",
+   "description": "TESTOWNER C327EE",
+   "excess_proceeds": "$ 34,678.91",
+   "item_no": "14",
+   "owner_at_sale": "TESTOWNER E0B325",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "03099075",
+   "case_no": "C-23-CV-25-000072",
+   "deed_acquired": "2025-11-24",
+   "description": "TESTOWNER F4D699",
+   "excess_proceeds": "$ 31,879.75",
+   "item_no": "25",
+   "owner_at_sale": "TESTOWNER 7E2902",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "01025694",
+   "case_no": "C-23-CV-25-000069",
+   "deed_acquired": "2026-01-21",
+   "description": "TESTOWNER 9BDC31",
+   "excess_proceeds": "$ 35,641.47",
+   "item_no": "19",
+   "owner_at_sale": "TESTOWNER 53979A",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "01001116",
+   "case_no": "C-23-CV-25-000095",
+   "deed_acquired": "2026-01-29",
+   "description": "TESTOWNER D6A6C1",
+   "excess_proceeds": "$ 367.81",
+   "item_no": "30",
+   "owner_at_sale": "TESTOWNER C3EBB2",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "03016595",
+   "case_no": "C-23-CV-25-000092",
+   "deed_acquired": "2026-01-29",
+   "description": "TESTOWNER 86F592",
+   "excess_proceeds": "$ 304.68",
+   "item_no": "31",
+   "owner_at_sale": "TESTOWNER FDFC9E",
+   "tax_sale_date": "2024-05-17"
+  },
+  {
+   "account_no": "03072592",
+   "case_no": "C-23-CV-25-000331",
+   "deed_acquired": null,
+   "description": "TESTOWNER AAFB2B",
+   "excess_proceeds": "$ 64,286.97",
+   "item_no": "8",
+   "owner_at_sale": "TESTOWNER C1F9C5",
+   "tax_sale_date": "2025-05-16"
+  },
+  {
+   "account_no": "01003143",
+   "case_no": "C-23-CV-18-000127",
+   "deed_acquired": "2019-01-10",
+   "description": "",
+   "excess_proceeds": "$ 4,201.39",
+   "item_no": "223",
+   "owner_at_sale": "TESTOWNER 5D4B1A",
+   "tax_sale_date": "2016-05-13"
+  },
+  {
+   "account_no": "03152669",
+   "case_no": "C-23-CV18-000073",
+   "deed_acquired": "2018-10-31",
+   "description": "TESTOWNER CF4626",
+   "excess_proceeds": "$ 1,586.48",
+   "item_no": "50",
+   "owner_at_sale": "",
+   "tax_sale_date": "2017-05-19"
+  },
+  {
+   "account_no": "10019079",
+   "case_no": "C-23-CV-19-000254",
+   "deed_acquired": "2020-02-05",
+   "description": "TESTOWNER 3D0FBD",
+   "excess_proceeds": "$ 14,356.94",
+   "item_no": "15",
+   "owner_at_sale": "TESTOWNER DEF5E6",
+   "tax_sale_date": "2018-05-18"
+  }
+ ],
+ "url": "https://worcestermd.gov/sites/default/files/Excess_Proceeds_List_121026.pdf"
+}

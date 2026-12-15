@@ -8,7 +8,7 @@ description: Build, refresh, compact, benchmark, export and pull the equity sear
 | Goal | Command | Notes |
 |---|---|---|
 | Everything, unattended (for a scheduled task) | `uv run python -m equity.search_index refresh` | pulls if there is no local index, builds, loads matcher output and supplements, checks the watchlist, then compacts and exports only if something changed; stops below 3 GB free |
-| Get the shared index (fastest) | `uv run python -m equity.search_index pull` | ~3 min for OH/KY/LA; replaces the local file |
+| Get the shared index (fastest) | `uv run python -m equity.search_index pull` | replaces the local file; downloads about 34 GB of billed egress, so only when the task needs the index. Skips the download when the local file already is the current export (`--force` to override); `--cache data/search_index_parts` on a machine that keeps its disk reuses unchanged parts (about 34 GB more disk) |
 | Index more states | `uv run python -m equity.search_index build --remote --states NY FL --workers 8` | re-indexes only changed sources; ~260 bytes per name of disk |
 | After any build | `uv run python -m equity.search_index compact` | sorts lookup tables (3x faster) and stores `debtor_owner_candidates` |
 | Re-sort or rebuild one table | `uv run python -m equity.search_index compact --only addresses` | `--only word_edits` rebuilds the one-edit word table from `word_sounds` |

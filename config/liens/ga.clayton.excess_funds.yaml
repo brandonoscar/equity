@@ -1,0 +1,39 @@
+source_id: ga.clayton.excess_funds
+state: GA
+county_fips: "13063"   # Clayton County
+# Clayton County Tax Commissioner 'Excess Funds Listing' (PDF, 'JUNE 2026', 110 rows on
+# 2026-12-10): money left over from each tax sale and held for the record owner and other
+# recorded interests (O.C.G.A. 48-4-5), by owner, parcel, excess and sale date (M/D/YY). No
+# doc type holds money owed back to an owner, so each row is OTHER (amount = the excess), as
+# ga.gwinnett.excess_funds; the owner is named with role 'other' (a possible claimant, not a
+# debtor). Parcels ('05214A A016') are ga.clayton.parcels PARCELID. The list's month is not
+# kept (no day in it); the date is the sale date. The Tax Sales page on claytoncountyga.gov
+# links the file relative to itself ('../content/PDF/DQ759GA.pdf'), which does not resolve
+# there (404); the same file is served at a fixed address on the county's publicaccess host,
+# replaced in place.
+api: pdf
+url: https://publicaccess.claytoncountyga.gov/content/PDF/DQ759GA.pdf
+header: CLAYTON COUNTY TAX COMMISSIONER
+pdf_columns:
+  names: [owner, parcel_number, excess_funds, sale_date]
+  cuts: [300, 460, 600]
+  require: {parcel_number: '^[0-9]{5}[A-Z]?\s', excess_funds: '[0-9]\.[0-9]{2}$', sale_date: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{2}$'}
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: OTHER
+doc_type_raw: Clayton County tax sale excess funds
+amount: excess_funds
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Clayton County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "13063"}
+extra_pii: [owner]
+terms:
+  url: https://www.claytoncountyga.gov/government/tax-commissioner/tax-sales
+  summary: "Clayton County GA Tax Commissioner's excess funds listing, a free PDF named on the Tax Sales page of claytoncountyga.gov and served at publicaccess.claytoncountyga.gov, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file (read 2026-12-10). claytoncountyga.gov/robots.txt disallows only one wp-content JSON file; publicaccess.claytoncountyga.gov/robots.txt answers an HTML page, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

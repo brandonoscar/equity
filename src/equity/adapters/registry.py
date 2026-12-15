@@ -54,6 +54,7 @@ from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
 from equity.adapters.federal.fws_nwi import FwsNwi
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
+from equity.adapters.federal.hmda_lar import HmdaLar
 from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
@@ -264,6 +265,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HudFmr,
     HudSafmr,
     LscEvictions,
+    HmdaLar,
     TigerTracts,
     TigerTracts2010,
     TractRelationship2020,

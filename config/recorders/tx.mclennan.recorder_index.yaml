@@ -141,7 +141,7 @@ codes:
   "DEPUTATION": {desc: "DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "EASEMENT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ENCROACHMENT": {desc: "ENCROACHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ESTOPCERT": {desc: "ESTOPPEL CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "ESTRAY": {desc: "NOTICE OF ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
@@ -184,7 +184,7 @@ codes:
   "NOTICEOFLN": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICEPUBLIC": {desc: "NOTICE TO PUBLIC", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICEPURC": {desc: "NOTICE TO PURCHASER", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICETRSALE": {desc: "NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICETRSALE": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTITLE": {desc: "NO TITLE PENALTY", doc_type: OTHER, grantors: other, grantees: other}
   "OATH": {desc: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "OFFICIALBOND": {desc: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}

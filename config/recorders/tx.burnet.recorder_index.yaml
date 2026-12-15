@@ -101,8 +101,8 @@ codes:
   "EAP": {desc: "EMERGENCY ACTION PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "ELC": {desc: "EQUITY LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "ENCROACH": {desc: "ENCROACHMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ESMT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ESMTROW": {desc: "EASEMENT AND R.O.W.", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESMTROW": {desc: "EASEMENT AND R.O.W.", doc_type: EASEMENT, grantors: other, grantees: other}
   "EST": {desc: "ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
   "EXMT": {desc: "EXEMPTION FROM SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
@@ -176,7 +176,7 @@ codes:
   "RFA": {desc: "REQUEST FOR ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
   "ROR": {desc: "RIGHT OF REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "ROS": {desc: "RIGHT OF SURVIVORSHIP", doc_type: OTHER, grantors: other, grantees: other}
-  "ROW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "RQ": {desc: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
   "RSIG": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RSV": {desc: "RESERVATION", doc_type: OTHER, grantors: other, grantees: other}

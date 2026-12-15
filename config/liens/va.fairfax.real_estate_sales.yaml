@@ -21,6 +21,8 @@ uid: [PARID, SALEDT, BOOK, PAGE, PRICE]
 doc_type: DEED
 doc_type_raw: {field: SALEVAL_DESC}
 consideration: PRICE
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: SALEVAL_DESC}
 parties: []   # no names in the table
 parcel: {kind: pin, field: PARID, county_fips: "51059"}
 terms:

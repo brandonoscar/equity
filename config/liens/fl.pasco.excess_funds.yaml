@@ -1,0 +1,41 @@
+source_id: fl.pasco.excess_funds
+state: FL
+county_fips: "12101"   # Pasco County
+# Pasco County Clerk & Comptroller 'Unclaimed Tax Deed Surplus' workbook (xlsx, one tab per
+# month, each tab the whole list as of that month; the 'NOV 26' tab held 84 rows on
+# 2026-12-10): money left over after a tax deed sale, held by the Clerk for lienholders and
+# the former titleholder who claim it (Fla. Stat. 197.582): date received, tax deed
+# application number, original owner, parcel id and balance (the date paid, amount paid and
+# remaining balance columns were empty on every row). The last tab is read (sheet -1), so
+# each month's new tab is picked up. SURPLUS FUNDS: no doc type holds money owed back to an
+# owner, so each row is OTHER (amount = the actual balance); the original owner is named
+# with role 'other' (a possible claimant, not a debtor). The parcel id with its dashes
+# removed is taken as the fl.statewide.parcels PARCEL_ID ('16-25-17-0100-16200-0050' ->
+# '1625170100162000050'); not checked against the roll when added. A new file each month
+# (the date in its name), linked from the Clerk's tax deed reports page.
+api: xlsx
+url: http://app.pascoclerk.com/public_records/tax-deeds/Unclaimed%20Tax%20Deed%20Surplus%2020261130.xlsx
+link_from:
+  page: http://app.pascoclerk.com/appdot-public-statistical-reports-taxdeeds.asp
+  pattern: 'Unclaimed%20Tax%20Deed%20Surplus%20[0-9]{8}\.xlsx'
+sheet: -1
+header_row: 4
+date_field: date_received
+uid: tda
+doc_type: OTHER
+doc_type_raw: Pasco County Clerk unclaimed tax deed surplus
+amount: actual_balance
+positive_amount: true
+# Each row is also a forced_sale (tax deed sale, surplus held by the Clerk).
+surplus: {sale_type: tax_deed, holder: clerk}
+parties:
+  - {role: other, name: original_owner}   # as printed: "A B & C B" shares one surname, so no split
+  - {role: other, const: Pasco County Clerk and Comptroller, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "12101", strip: "-"}
+extra_pii: [original_owner]
+terms:
+  url: https://pascoclerk.com/839/Tax-Deed-Surplus
+  summary: "Pasco County FL Clerk & Comptroller's unclaimed tax deed surplus list, a free xlsx linked ('A list of the Unclaimed Funds Tax Deed Surplus can be found here') from the Tax Deed Surplus page to the Clerk's tax deed reports page on app.pascoclerk.com, no login, CAPTCHA or fee; no license or reuse restriction stated (read 2026-12-10). pascoclerk.com/robots.txt disallows admin, search and event paths only (and all for two named crawlers); app.pascoclerk.com/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

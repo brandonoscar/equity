@@ -20,6 +20,10 @@ first_year: 1925
 uid: [PERMITNUMBER, Strap]   # 35 permit numbers repeat across parcels
 doc_type: OTHER
 doc_type_raw: {field: Permit_Type}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: STATUS
+  work_class: Work_Class
 extra_pii: [Site_Address]
 parties:
   - {role: owner, name: OWNER_NAME}

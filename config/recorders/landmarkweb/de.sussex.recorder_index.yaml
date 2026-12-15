@@ -59,7 +59,7 @@ doc_types:
   FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
   FEDERAL TAX RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
   LIEN-M: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
-  EASEMENT: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  EASEMENT: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
   ASSIGNMENT OF LEASE: {doc_type: OTHER, direct: other, reverse: other}
   MISCELLANEOUS-I: {doc_type: OTHER, direct: other, reverse: other}
   AGREEMENT-D: {doc_type: OTHER, direct: other, reverse: other}

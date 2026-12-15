@@ -125,8 +125,8 @@ codes:
   "584": {name: "NT LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "748": {name: "AMD LIS PENDENS", doc_type: MODIFICATION, grantors: other, grantees: other}
   "384": {name: "REL LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
-  "19": {name: "NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
-  "210": {name: "NT TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "19": {name: "NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "210": {name: "NT TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
 terms:
   url: https://www.ocgov.com/contact/use
   summary: "Orange County Clerk-Recorder RecorderWorks search: free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-11; the adapter raises if one appears). The site has no terms page of its own. County of Orange acceptable use policy (ocgov.com/contact/use): no clause on automated access, robots, scraping or data mining; it prohibits 'Network Disruptions: Any activities that adversely affect the ability of other people or systems to use the County's portal' and says 'information presented on this website ... is considered in the public domain'. The county disclaimer (ocgov.com/contact/disclaimer) disclaims liability: 'IF YOU DO NOT AGREE ... PLEASE DO NOT USE THESE WEB PAGES'. robots.txt: cr.occlerkrecorder.gov/robots.txt is a 404 (no restrictions); ocrecorder.com and ocgov.com robots.txt disallow only Drupal core and admin paths. Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."

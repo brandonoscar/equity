@@ -90,8 +90,8 @@ codes:
   "DOT": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "EL": {desc: "EXTENSION LIEN", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
-  "EM": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ERW": {desc: "EASEMENT & ROW", doc_type: OTHER, grantors: other, grantees: other}
+  "EM": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ERW": {desc: "EASEMENT & ROW", doc_type: EASEMENT, grantors: other, grantees: other}
   "EST": {desc: "ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
   "FN": {desc: "FIELD NOTES", doc_type: OTHER, grantors: other, grantees: other}
   "FS": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -114,7 +114,7 @@ codes:
   "NC": {desc: "NURSES CERTIFICATES", doc_type: OTHER, grantors: other, grantees: other}
   "NO": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOT": {desc: "GOVERNMENT BODY MINUTES", doc_type: OTHER, grantors: other, grantees: other}
-  "NTS": {desc: "NOTICE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NTS": {desc: "NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OGM": {desc: "OIL & GAS LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "OPR": {desc: "OPTOMETRY REGISTER", doc_type: OTHER, grantors: other, grantees: other}
   "OR": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
@@ -135,7 +135,7 @@ codes:
   "RL": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "ROI": {desc: "RECORD OF INSPECTION", doc_type: OTHER, grantors: other, grantees: other}
   "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
-  "RWE": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "RWE": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SI": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "STL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
   "STL2": {desc: "STATE TAX LIEN 2", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}

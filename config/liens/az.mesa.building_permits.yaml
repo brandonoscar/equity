@@ -25,6 +25,12 @@ uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: record_type}
 consideration: total_valuation
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: status
+  work_class: type_of_work
+  square_feet: total_square_feet
+  dwelling_units: number_of_dwelling_units
 extra_pii: [property_address]
 parties:
   - {role: other, name: applicant}

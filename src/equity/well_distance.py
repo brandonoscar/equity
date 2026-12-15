@@ -245,9 +245,9 @@ def link(points: Sequence[Parcel], wells: Sequence[Well], well_source_id: str, f
     return out
 
 
-def write(rows: Sequence[Mapping[str, Any]], out: Path) -> int:
-    """Check the rows against the schema (an in-memory migrated database) and write them as
-    one zstd Parquet file (replacing an earlier run's)."""
+def write(rows: Sequence[Mapping[str, Any]], out: Path, table: str = TABLE) -> int:
+    """Check the rows against the schema of table (an in-memory migrated database) and write
+    them as one zstd Parquet file (replacing an earlier run's)."""
     from equity.schema.bulk import load_bulk
     from equity.schema.clock import system_clock
     from equity.schema.migrate import migrate
@@ -256,13 +256,13 @@ def write(rows: Sequence[Mapping[str, Any]], out: Path) -> int:
     try:
         migrate(con, system_clock)
         if rows:
-            load_bulk(con, TABLE, rows, system_clock)
+            load_bulk(con, table, rows, system_clock)
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".parquet.tmp")
-        con.execute(f"COPY (SELECT * FROM {TABLE} ORDER BY row_id) TO '{tmp.as_posix()}' "  # noqa: S608
+        con.execute(f"COPY (SELECT * FROM {table} ORDER BY row_id) TO '{tmp.as_posix()}' "  # noqa: S608
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
         tmp.replace(out)
-        row = con.execute(f"SELECT count(*) FROM {TABLE}").fetchone()  # noqa: S608
+        row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
     finally:
         con.close()
     return 0 if row is None else int(row[0])
