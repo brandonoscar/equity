@@ -52,6 +52,13 @@ def test_kinds_first_match_wins() -> None:
     assert dp.kind_of(["Motion for post-judgment discovery"], cfg) == "post_judgment_discovery"
     assert dp.kind_of(["WRIT of Garnishment issued"], cfg) == "execution"
     assert dp.kind_of(["Notice of Assignment of Judgment"], cfg) == "assignment"
+    heading = "CLERK'S JUDGMENT re: 39 Order. Post-judgment interest at the statutory rate."
+    assert dp.kind_of([heading], cfg, own=heading) == "judgment"
+    motion = "MOTION for Default Judgment as to TESTOWNER LLC"
+    assert dp.kind_of([motion, "Default Judgment"], cfg, own=motion) == "motion_for_judgment"
+    assert dp.kind_of(["JUDGMENT DEBTOR examination"], cfg, own="JUDGMENT DEBTOR examination") == (
+        "post_judgment_discovery"
+    )
     for judge in (
         "Notice of Assignment to United States Judges (CV-18)",
         "Case assigned to Chief Judge A and Magistrate Judge B. Case Assignment Packet.",

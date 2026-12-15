@@ -68,6 +68,7 @@ class BudgetSpent(RuntimeError):
 class Kind:
     kind: str
     pattern: re.Pattern[str]
+    entry_only: bool = False  # match the entry's own description, not its documents' titles
 
 
 @dataclass(frozen=True)
@@ -88,7 +89,10 @@ def load(path: Path = CONFIG) -> Config:
         per_minute=int(d["limits"]["per_minute"]),
         per_hour=int(d["limits"]["per_hour"]),
         per_day=int(d["limits"]["per_day"]),
-        kinds=tuple(Kind(k["kind"], re.compile(k["pattern"], re.I)) for k in d["entry_kinds"]),
+        kinds=tuple(
+            Kind(k["kind"], re.compile(k["pattern"], re.I), bool(k.get("entry_only")))
+            for k in d["entry_kinds"]
+        ),
         amount=re.compile(d["amount_pattern"]),
     )
 
@@ -242,9 +246,13 @@ def _texts(entry: Mapping[str, Any]) -> list[str]:
     return [t.strip() for t in out if t and t.strip()]
 
 
-def kind_of(texts: Iterable[str], cfg: Config) -> str | None:
+def kind_of(texts: Iterable[str], cfg: Config, own: str | None = None) -> str | None:
+    """The first kind whose pattern matches; `own` is the entry's own description, the only
+    text an entry_only kind reads (texts alone: all of them)."""
+    texts = list(texts)
     for k in cfg.kinds:
-        if any(k.pattern.search(t) for t in texts):
+        read = [own.strip()] if k.entry_only and own is not None else texts
+        if any(k.pattern.search(t) for t in read):
             return k.kind
     return None
 
@@ -328,7 +336,7 @@ def pull_one(client: Client, t: Target, cfg: Config) -> dict[str, Any]:
     events, stated = [], []
     for e in entries:
         texts = _texts(e)
-        kind = kind_of(texts, cfg)
+        kind = kind_of(texts, cfg, own=str(e.get("description") or ""))
         if kind is None:
             continue
         docs = e.get("recap_documents") or []
