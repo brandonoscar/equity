@@ -127,7 +127,7 @@ def targets_from_intake(path: Path, sources: Iterable[str] | None = None) -> lis
 
 @dataclass
 class Budget:
-    """Rolling windows: a minute (always waited out), an hour and a day (stop, or --wait)."""
+    """Rolling windows: a minute (always waited out), an hour (stop, or --wait) and a day (stop)."""
 
     per_minute: int
     per_hour: int
@@ -156,7 +156,7 @@ class Budget:
                 inside = [t for t in recent if t > now - span]
                 if len(inside) >= cap:
                     resume = inside[len(inside) - cap] + span
-                    if not self.wait:
+                    if not self.wait or name == "day":  # --wait never sleeps out a whole day
                         raise BudgetSpent(resume, f"{len(inside)} requests in the last {name}")
                     self.sleep(max(1.0, resume - now))
                     break
@@ -453,7 +453,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=OUT)
     p.add_argument("--refresh", action="store_true", help="re-read the named dockets")
     p.add_argument(
-        "--wait", action="store_true", help="wait out the hourly limit instead of stopping"
+        "--wait",
+        action="store_true",
+        help="wait out the hourly limit instead of stopping (the daily one always stops)",
     )
     sub.add_parser("status", help="requests counted in the last minute and hour")
     args = ap.parse_args(argv)
