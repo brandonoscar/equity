@@ -34,12 +34,14 @@ from equity.adapters.tx.tarrant_constable_writs import (
     writ_blocks,
 )
 from equity.adapters.writ_sales import (
+    WritSale,
     debtor_name,
     flat,
     florida_court,
     parse_address,
     parse_date,
     pseudonymize,
+    sale_rows,
 )
 from equity.matching.resolve import STATES, debt_kinds
 
@@ -390,3 +392,27 @@ def test_contract_on_fixtures(cls: type, empty_db: Any) -> None:
     from tests.test_adapter_contract import ADAPTER_FIXTURES, check_contract
 
     check_contract(cls, sorted((ADAPTER_FIXTURES / cls.source_id).glob("*")), empty_db)
+
+
+def test_each_levied_debtor_owes_the_judgment() -> None:
+    sale = WritSale(case_number="2026-CC-1", court_id="fl.duval.county",
+                    creditor="TESTCREDIT LLC", debtors=("ANN TESTOWNER", "BOB TESTOWNER"),
+                    writ_on=date(2026, 9, 1))  # fmt: skip
+    f = _fetched(DuvalSheriffWritSales, [])
+    out = [
+        (r.table, dict(r.row))
+        for r in sale_rows(f, "12031", "fl.duval.writ", sale, "https://x.test/n1", {}, AT.date())
+    ]
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    (j,) = _of(out, "judgment")
+    obligors = _of(out, "judgment_obligor")
+    assert sorted(names[o["party_id"]] for o in obligors) == ["ANN TESTOWNER", "BOB TESTOWNER"]
+    assert {(o["judgment_uid"], o["role"], o["liability"]) for o in obligors} == {
+        (j["judgment_uid"], "principal", "unknown")}  # fmt: skip
+    for cls in (
+        DuvalSheriffWritSales,
+        PalmBeachSheriffWritSales,
+        TarrantConstable3Writs,
+        FortBendConstableSales,
+    ):
+        assert cls.adapter_version == "2"

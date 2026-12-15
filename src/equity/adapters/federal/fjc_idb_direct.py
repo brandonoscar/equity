@@ -24,6 +24,9 @@ streaming pass writes the kept rows, split by year, to a local extract, and the 
 kept keys (which the CourtListener adapter uses to drop its copies of these records) to a
 keys file beside it; the extract is deleted after the last year.
 
+Obligors (judgment_obligor): the defendant (DEF), the only one the IDB names, as in
+equity.adapters.federal.fjc_idb.
+
 Post-judgment events (judgment_event): none mapped; the IDB stops at termination (see
 equity.adapters.federal.fjc_idb).
 """
@@ -48,14 +51,15 @@ from equity.adapters.federal.fjc_idb import (
     county_fips,
     judgment_detail,
     kept,
+    party_id,
     principal,
     strip_et_al,
 )
 from equity.adapters.federal.fjc_idb import load_config as load_idb_config
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
-from equity.matching.orgs import classify, clean
-from equity.schema.ids import stable_id
+from equity.matching.orgs import classify
 
 CONFIG = "courts_federal/us.fjc.idb.direct.civil_judgments.yaml"
 
@@ -151,7 +155,7 @@ def file_stem(path: Path, member: str) -> str:
 
 class FJCDirectCivilJudgments(Adapter):
     source_id: ClassVar[str] = "us.fjc.idb.direct.civil_judgments"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for the defendant
     access_method: ClassVar[str] = "manual"
     pii_fields: ClassVar[tuple[str, ...]] = ("PLT", "DEF")
     cache_dir: ClassVar[Path] = Path("data") / "work" / "us_fjc_idb_direct"
@@ -324,23 +328,27 @@ class FJCDirectCivilJudgments(Adapter):
             filed_on=filed if filed is not None and filed <= closed else None,
             closed_on=closed, status=None,
         )  # fmt: skip
+        debtors: list[str] = []
         for role, col in (("creditor", "PLT"), ("debtor", "DEF")):
             raw = " ".join((r.get(col) or "").split())
             if raw and raw != "-8":
                 yield from self._party(ctx, uid, role, raw)
+                if role == "debtor":
+                    debtors.append(party_id(self.source_id, uid, role, raw))
         yield ctx.fact(
             "judgment", judgment_uid=f"{uid}:judgment", case_uid=uid, entered_on=closed,
             principal=principal(amount, idb), interest=None, costs=None, rate=None,
             judgment_type="money", lien_instrument_uid=None,
         )  # fmt: skip
+        yield from obligor_rows(ctx, f"{uid}:judgment", debtors)
         yield judgment_detail(ctx, f"{uid}:judgment", r.get("DISP"), r.get("PROSE"), idb)
 
     def _party(self, ctx: RecordContext, uid: str, role: str, raw: str) -> Iterator[NormalizedRow]:
-        name = strip_et_al(raw) or raw
-        nc = classify(name)
-        party_id = stable_id(self.source_id, uid, role, clean(name))
+        nc = classify(strip_et_al(raw) or raw)
         yield ctx.fact(
-            "party", party_id=party_id, raw_name=raw, party_kind=nc.party_kind,
-            org_form=nc.org_form, org_name_norm=nc.org_name_norm, address_id=None,
+            "party", party_id=party_id(self.source_id, uid, role, raw), raw_name=raw,
+            party_kind=nc.party_kind, org_form=nc.org_form, org_name_norm=nc.org_name_norm,
+            address_id=None,
         )  # fmt: skip
-        yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
+        yield ctx.fact("case_party", case_uid=uid,
+                       party_id=party_id(self.source_id, uid, role, raw), role=role)  # fmt: skip

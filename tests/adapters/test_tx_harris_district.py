@@ -199,3 +199,15 @@ def test_a_judgment_has_its_entry_method_in_a_district_court() -> None:
     assert {k: d["entry_method"] for k, d in detail.items()} == {
         "202456660": "default", "6": "unknown", "7": "trial"}  # fmt: skip
     assert {d["court_level"] for d in detail.values()} == {"district"}
+
+
+def test_the_debtor_owes_each_judgment_and_a_lost_case_names_no_obligor() -> None:
+    won = {**BASE, "plaintiff": "TESTCREDIT NA", "defendant": "TESTOWNER, ANN"}
+    agreed = {**won, "judgment_dt": "2025-06-01", "judgment": "AGREED JUDGMENT, ORDER SIGNED"}
+    out = _norm([won, agreed, {**won, "casenbr": "2", "judgment": "ORDER OF NON-SUIT SIGNED"}])
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    js = sorted(j["judgment_uid"] for j in _of(out, "judgment"))
+    obligors = _of(out, "judgment_obligor")
+    assert len(js) == 2 and sorted(o["judgment_uid"] for o in obligors) == js
+    assert {(names[o["party_id"]], o["role"], o["liability"]) for o in obligors} == {
+        ("TESTOWNER, ANN", "principal", "unknown")}  # fmt: skip

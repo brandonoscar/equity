@@ -18,6 +18,8 @@ Each notice becomes, under one source record (provenance: the notice's own URL):
                amount when the notice states it. entered_on is the judgment date when the
                notice prints it, else the writ's issue date, else the levy date, else the
                sale date: the judgment was entered on or before each of these.
+  judgment_obligor each levied debtor (role principal, liability unknown: notices print
+               neither a capacity nor a share); the other defendants are not named debtors
   judgment_event 'execution_issued' on the writ's issue date (or the levy date).
 
 Parsing is regular expressions over the notice text; a notice whose case number, creditor
@@ -36,6 +38,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from equity.adapters.base import Fetched, NormalizedRow
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address
 from equity.matching.orgs import classify, clean
@@ -214,11 +217,14 @@ def sale_rows(fetched: Fetched, county: str, case_prefix: str, sale: WritSale, u
     parties: list[tuple[str, str, Mapping[str, Any] | None]] = [("creditor", sale.creditor, None)]
     parties += [("debtor", d, sale.address) for d in sale.debtors]
     seen: set[tuple[str, str]] = set()
+    debtors: list[str] = []
     for role, name, addr in parties:
         k = (role, clean(name))
         if not k[1] or k in seen:
             continue
         seen.add(k)
+        if role == "debtor":
+            debtors.append(stable_id(fetched.source_id, uid, role, k[1]))
         if addr is not None:
             yield NormalizedRow("address", dict(addr))
         nc = classify(name)
@@ -235,6 +241,7 @@ def sale_rows(fetched: Fetched, county: str, case_prefix: str, sale: WritSale, u
         principal=sale.principal, interest=None, costs=sale.costs, rate=sale.rate,
         judgment_type="money", lien_instrument_uid=None,
     )  # fmt: skip
+    yield from obligor_rows(ctx, judgment_uid, debtors)
     issued = sale.writ_on or sale.levy_on
     if issued is not None and issued <= today:
         yield ctx.fact("judgment_event", judgment_uid=judgment_uid, event="execution_issued",

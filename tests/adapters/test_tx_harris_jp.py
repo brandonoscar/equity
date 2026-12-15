@@ -318,3 +318,19 @@ def test_the_creditor_holds_the_judgment_with_its_attorney() -> None:
     assert names[h["attorney_party_id"]] == "Pat Counsel"  # the winner's attorney
     # the attorney is a party of the record, never a party to the case
     assert h["attorney_party_id"] not in {cp["party_id"] for cp in _of(out, "case_party")}
+
+
+def test_both_debtors_owe_each_judgment_and_an_unclear_winner_names_no_obligor() -> None:
+    two = {**BASE, "Plaintiff Name": "TESTCREDIT LLC", "Judgment In Favor Of": "TESTCREDIT LLC",
+           "Defendant Name": "Ann TESTOWNER", "Second Defendant Name": "Bob TESTOWNER",
+           "Judgment Against": "TESTOWNER, Ann and others"}  # fmt: skip
+    out = _norm([two])
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    (j,) = _of(out, "judgment")
+    obligors = _of(out, "judgment_obligor")
+    assert sorted(names[o["party_id"]] for o in obligors) == ["Ann TESTOWNER", "Bob TESTOWNER"]
+    assert {(o["judgment_uid"], o["role"], o["liability"], o["liable_amount"])
+            for o in obligors} == {(j["judgment_uid"], "principal", "unknown", None)}  # fmt: skip
+    flipped = {**two, "Judgment In Favor Of": "TESTOWNER, Ann", "Judgment Against": "TESTCREDIT",
+               "Judgment Amount": "50.00"}  # fmt: skip
+    assert _of(_norm([two, flipped]), "judgment_obligor") == []
