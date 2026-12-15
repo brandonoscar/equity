@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -89,6 +90,24 @@ def test_screen_drops_a_mega_bank_creditor_and_flags_a_shared_name(tmp_path: Pat
 
 def test_a_missing_list_screens_nothing(tmp_path: Path) -> None:
     assert big_creditors.load(tmp_path / "none.json").match("TESTMEGA BANK") is None
+
+
+def test_the_outside_names_are_kept_beside_the_list(tmp_path: Path) -> None:
+    """Two files, each under the repository's 1 MB limit for a tracked file; a list written
+    before the split (outside inside it) still loads."""
+    listing = big_creditors.build(M, _fetch, today="2026-12-15")
+    path = tmp_path / "big.json"
+    big_creditors.write(listing, path)
+    side = big_creditors.outside_path(path)
+    assert side.name == "big_outside.json"
+    assert "outside" not in json.loads(path.read_text())
+    assert json.loads(side.read_text()) == listing["outside"]
+    split = big_creditors.load(path)
+    old = tmp_path / "old.json"
+    old.write_text(json.dumps(listing))
+    whole = big_creditors.load(old)
+    assert (split.keys, split.outside) == (whole.keys, whole.outside)
+    assert split.outside  # the fixture has names outside the list
 
 
 def test_org_key_reads_ampersand_and_trailing_et_al() -> None:

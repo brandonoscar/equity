@@ -24,7 +24,8 @@ that name cannot be told apart, so it is not screened: the row is kept with the 
 maybe_big_creditor and a note naming the bank.
 A name shared by two listed banks screens as either (both are mega banks) and says so.
 
-    uv run python -m equity.big_creditors refresh     # rewrite config/big_creditors.json
+    uv run python -m equity.big_creditors refresh     # rewrite config/big_creditors.json and
+                                                      # big_creditors_outside.json
 
 The list is committed with its date and threshold so every run screens the same way; refresh
 it when the FDIC's figures move. Matching is by org key (equity.intake_screen.org_key), exact,
@@ -178,10 +179,18 @@ class BigCreditors:
         return None
 
 
+def outside_path(path: Path) -> Path:
+    """Where the names outside the list are kept, beside it (the two files stay under the
+    repository's 1 MB limit for a tracked file, ci/check_repo_hygiene.py)."""
+    return path.with_name(f"{path.stem}_outside{path.suffix}")
+
+
 def load(path: Path = LIST, cut_at: int = 29) -> BigCreditors:
     if not path.exists():
         return BigCreditors(cut_at=cut_at)
     d = json.loads(path.read_text(encoding="utf-8"))
+    if (side := outside_path(path)).exists():
+        d["outside"] = json.loads(side.read_text(encoding="utf-8"))
     owners: dict[str, list[str]] = {}
     shared: dict[str, list[str]] = {}
     for b in d["banks"]:
@@ -203,10 +212,10 @@ def load(path: Path = LIST, cut_at: int = 29) -> BigCreditors:
 def write(listing: dict[str, Any], path: Path = LIST) -> None:
     lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in listing["banks"])
     head = {k: v for k, v in listing.items() if k not in ("banks", "outside")}
-    outside = json.dumps(listing.get("outside") or [], ensure_ascii=False)
-    text = (json.dumps(head, indent=1)[:-2] + ',\n "banks": [\n' + lines + "\n ],\n"
-            f' "outside": {outside}\n}}\n')  # fmt: skip
+    text = json.dumps(head, indent=1)[:-2] + ',\n "banks": [\n' + lines + "\n ]\n}\n"
     path.write_text(text, encoding="utf-8")
+    outside = json.dumps(listing.get("outside") or [], ensure_ascii=False)
+    outside_path(path).write_text(outside.replace('", "', '",\n "') + "\n", encoding="utf-8")
 
 
 def main(argv: Iterable[str] | None = None) -> int:
