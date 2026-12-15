@@ -122,6 +122,8 @@ JUDGMENT LEVY LIEN LIFTED LIFTING MORTGAGE MOTION NOTICE OF ON ONLY OR ORDER PAR
 PLAINTIFFS POSSESSION RECORDED RELIEF REM RENEW RENEWAL RENEWING REPLEVIN RESPONSE REVIVAL
 REVIVE REVIVING SATISFACTION SET SETTING STAY STAYING STIPULATED STIPULATION SUGGESTION SUMMARY
 THE TO UNIFORM VACATE VACATING WITH WRIT
+AFFIRMATIVE COUNTERCLAIM DEFENDANT'S DEFENSES ENTERED NOT POSTED PROOF PUBLICATION RETURN SERVED
+SERVICE UNSERVED
 """
 DOCKET_WORDS = frozenset(_DOCKET_VOCABULARY.split())
 _OR_REF = re.compile(r"\(OR\.(\d+)\.(\d+)\.?\s*/\s*(\d+)\)")
@@ -158,6 +160,20 @@ class CitrusConfig:
     court_levels: Mapping[str, str]
     entry_methods: Mapping[str, str]
     judgment_events: tuple[EventRule, ...] = ()
+    service: ServiceRules | None = None
+
+
+@dataclass(frozen=True)
+class ServiceRules:
+    """The config's `service` rules: which docket entries say the defendant was served (and
+    how), answered, or was defaulted by the clerk (see service_facts)."""
+
+    served: re.Pattern[str]
+    posted: re.Pattern[str]
+    publication: re.Pattern[str]
+    answer: re.Pattern[str]
+    answer_not: re.Pattern[str]
+    default_entered: re.Pattern[str]
 
 
 @dataclass(frozen=True)
@@ -212,6 +228,9 @@ def load_config() -> CitrusConfig:
         court_levels={str(k): str(v) for k, v in d["court_levels"].items()},
         entry_methods={str(k): str(v) for k, v in d["entry_methods"].items()},
         judgment_events=event_rules(d.get("judgment_events") or []),
+        service=ServiceRules(**{k: re.compile(str(v)) for k, v in d["service"].items()})
+        if d.get("service")
+        else None,
     )
 
 
@@ -235,6 +254,40 @@ def event_rules(spec: list[Mapping[str, Any]]) -> tuple[EventRule, ...]:
                              None if event is None else str(event),
                              None if clock is None else str(clock)))  # fmt: skip
     return tuple(out)
+
+
+def service_facts(rules: ServiceRules | None, entries: Iterable[tuple[date, str]],
+                  until: date) -> tuple[str | None, date | None, bool | None]:  # fmt: skip
+    """(service_method, served_on, defendant_appeared) from the docket entries dated on or
+    before `until` (the judgment's entry date), by the config's `service` rules; all None
+    when there are no rules (a case with several defendants is given none)."""
+    if rules is None:
+        return None, None, None
+    before = sorted((on, text.upper()) for on, text in entries if on <= until)
+    served = [(on, text) for on, text in before if rules.served.search(text)]
+    method: str | None = None
+    served_on: date | None = None
+    if served:
+        served_on = served[0][0]
+        first = [text for on, text in served if on == served_on]
+        method = "posting" if all(rules.posted.search(x) for x in first) else "unknown"
+    elif any(rules.publication.search(text) for _, text in before):
+        method = "publication"
+    appeared: bool | None = None
+    if any(rules.answer.search(x) and not rules.answer_not.search(x) for _, x in before):
+        appeared = True
+    elif any(rules.default_entered.search(text) for _, text in before):
+        appeared = False
+    return method, served_on, appeared
+
+
+def defendants(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> int:
+    """Distinct names of the case's PRIMARY party rows whose Description is a defendant role
+    (AKA rows are other names of a party already counted)."""
+    return len({clean(party_name(p)) for p in party_rows
+                if cfg.party_roles.get(p.get("Description", ""), "other") == "defendant"
+                and (p.get("PartyType") or "PRIMARY").upper() == "PRIMARY"
+                and party_name(p)})  # fmt: skip
 
 
 # -- parsing helpers -----------------------------------------------------------------------
@@ -396,7 +449,7 @@ def default_client() -> ExportClient:
 
 class CitrusCivil(Adapter):
     source_id: ClassVar[str] = "fl.citrus.civil"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: service and appearance from the docket
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
 
@@ -584,6 +637,7 @@ class CitrusCivil(Adapter):
             if jtype is not None:
                 found[f"{disposed.isoformat()}:{jtype}:disposition"] = (disposed, jtype, None)
         principal = judgment_amount(text for _, text in entries) if len(found) == 1 else None
+        one_defendant = defendants(cfg, party_rows) == 1
         for key in sorted(found):
             when, jtype, ref = found[key]
             yield ctx.fact(
@@ -596,7 +650,9 @@ class CitrusCivil(Adapter):
                 yield ctx.fact(
                     "judgment_detail", judgment_uid=f"{uid}:{key}",
                     entry_method=cfg.entry_methods.get(jtype, "unknown"), court_level=level,
-                    service_method=None, served_on=None, defendant_appeared=None,
+                    **dict(zip(("service_method", "served_on", "defendant_appeared"),
+                               service_facts(cfg.service if one_defendant else None,
+                                             entries, when), strict=True)),
                     defendant_represented=None, vacate_motion_on=None, vacate_result=None,
                     appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip

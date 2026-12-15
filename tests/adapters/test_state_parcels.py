@@ -14,6 +14,8 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.state_parcels import (
+    COUNTIES_DIR,
+    STATES_DIR,
     StateConfigError,
     adapter_for,
     all_state_adapters,
@@ -180,6 +182,75 @@ def test_present_code_is_a_yes_and_blank_is_unknown(tmp_path: Path) -> None:
                       {"OID": 3, "PID": "3", "CO": "061", "TV": 5, "SR": None}])  # fmt: skip
     flags = [r["homestead"] for t, r in out if t == "parcel_assessment"]
     assert flags == [True, None, None]
+
+
+def test_lookup_maps_listed_codes_and_leaves_the_rest_unknown(tmp_path: Path) -> None:
+    # A published code table over two exemption columns: a listed code in either column gives
+    # its value (text, number or float from a numeric column); unlisted, blank and
+    # disagreeing codes give nothing.
+    fields = {"parcel_id": "PID", "total_value": "TV", "tax_year": {"const": 2026},
+              "homestead": {"lookup": ["E1", "E2"], "codes": {"4185": "Y", "n1": "N"}}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"E1", "E2"} <= set(cls.fields)
+    codes = [("1350", 4185), (4185.0, None), ("N1", " "), ("1350", None), ("4185", "n1"),
+             ("4185", 4185)]  # fmt: skip
+    out = _rows(cls, [{"OID": i, "PID": str(i), "CO": "061", "TV": 5, "E1": e1, "E2": e2}
+                      for i, (e1, e2) in enumerate(codes, 1)])  # fmt: skip
+    flags = [r["homestead"] for t, r in out if t == "parcel_assessment"]
+    assert flags == [True, True, False, None, None, True]
+
+
+@pytest.mark.parametrize(
+    ("spec", "message"),
+    [({"lookup": [], "codes": {"H": "Y"}}, "lookup must list"),
+     ({"lookup": "OOI", "codes": {"H": "Y"}}, "lookup must list"),
+     ({"lookup": ["OOI"], "codes": {}}, "codes must map"),
+     ({"lookup": ["OOI"], "codes": {"H": True}}, "codes must map"),
+     ({"lookup": ["OOI"], "codes": {"h": "Y", "H": "N"}}, "repeated code"),
+     ({"lookup": ["OOI"], "codes": {" ": "Y"}}, "blank")],
+)  # fmt: skip
+def test_lookup_config_errors(tmp_path: Path, spec: dict[str, Any], message: str) -> None:
+    fields = {"parcel_id": "PID", "homestead": spec}
+    with pytest.raises(StateConfigError, match=message):
+        load_config(_cfg(tmp_path, fields=fields))
+
+
+def test_maryland_owner_occupancy_code_is_the_homestead_flag() -> None:
+    # SDAT glossary: H or D = the owner's principal residence, N = not; blank says nothing.
+    cls = adapter_for(load_config(STATES_DIR / "md.yaml"))
+    assert "OOI" in cls.fields
+    base = json.loads((FIX / cls.source_id / "limit-25_sample-1.json").read_text())["attributes"]
+    rows = [{**r, "OOI": c} for r, c in zip(base, ["H", "D", "N", None, "X"], strict=False)]
+    flags = [r["homestead"] for t, r in _rows(cls, rows) if t == "parcel_assessment"]
+    assert flags == [True, True, False, None, None]
+
+
+def test_positive_amount_is_a_yes_and_zero_is_unknown(tmp_path: Path) -> None:
+    # An exemption only some owner-occupants qualify for: 0 or blank says nothing.
+    fields = {"parcel_id": "PID", "total_value": "TV", "tax_year": {"const": 2026},
+              "homestead": {"positive": "HX"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert "HX" in cls.fields
+    amounts = [29000, "1,250.50", 0, "0.00", None, "n/a", -5]
+    out = _rows(cls, [{"OID": i, "PID": str(i), "CO": "061", "TV": 5, "HX": hx}
+                      for i, hx in enumerate(amounts, 1)])  # fmt: skip
+    flags = [r["homestead"] for t, r in out if t == "parcel_assessment"]
+    assert flags == [True, True, None, None, None, None, None]
+
+
+def test_holmes_ohio_homestead_exemption_amount_is_the_homestead_flag() -> None:
+    # ORC 323.152(A) homestead exemption (65 or older, disabled, surviving spouse): above 0 is
+    # a yes; 0 stays unknown because most owner-occupants do not qualify.
+    cls = adapter_for(load_config(COUNTIES_DIR / "39075.yaml"))
+    assert "Homestead_Exempt_100" in cls.fields
+    base = json.loads((FIX / cls.source_id / "limit-25_sample-1.json").read_text())["attributes"]
+    rows = [{**r, "Homestead_Exempt_100": x}
+            for r, x in zip(base, [29000, 58000, 0, None], strict=False)]  # fmt: skip
+    expected = {f"39075-{r['Parcel_Number']}": x for r, x in
+                zip(rows, [True, True, None, None], strict=True)}  # fmt: skip
+    flags = {r["parcel_uid"]: r["homestead"] for t, r in _rows(cls, rows)
+             if t == "parcel_assessment"}  # fmt: skip
+    assert flags == expected
 
 
 # --- every real state config ------------------------------------------------------------
@@ -654,6 +725,25 @@ def test_land_use_and_zoning_reach_the_parcel_rows(tmp_path: Path) -> None:
         parcels["2"]["land_use_desc"],
         parcels["2"]["zoning"],
     ) == (None, None, None)
+
+
+def test_building_facts_reach_the_parcel_rows(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "tax_year": "TY", "year_built": "YB", "living_sqft": "LA",
+              "residential_units": "U", "land_sqft": "LS", "building_count": "BC"}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"}))
+    assert {"YB", "LA", "U"} <= set(cfg.source_fields)
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "TY": "2026", "YB": 1964, "LA": 3734.4, "U": "2", "LS": 8712,
+         "BC": 1},
+        {"OID": 2, "PID": "2", "TY": "2026", "YB": 0, "LA": 0, "U": "1.5", "LS": -5,
+         "BC": None},
+        {"OID": 3, "PID": "3", "TY": "2026", "YB": 2028}])  # fmt: skip
+    parcels = {r["parid_raw"]: r for t, r in out if t == "parcel"}
+    cols = ("year_built", "living_sqft", "residential_units", "land_sqft", "building_count")
+    assert tuple(parcels["1"][c] for c in cols) == (1964, 3734, 2, 8712, 1)
+    assert tuple(parcels["2"][c] for c in cols) == (None, 0, None, None, None)
+    assert parcels["3"]["year_built"] is None  # later than the roll year + 1
+    assert parcels["3"]["census_block"] is None  # not mapped
 
 
 def test_owner_name_parts_in_separate_fields_are_joined(tmp_path: Path) -> None:

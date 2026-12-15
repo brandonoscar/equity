@@ -84,6 +84,10 @@ def test_deeds_after_a_debt_are_flagged_with_nominee_companies(
     assert got["k1"] == ("d1", "p1", True, True, True, "B9", "on_matched_parcel", "auto")
     assert got["k3"] == ("d3", "36001-77", False, False, False, None, "same_county", "review")
     assert "k0" not in got and "k4" not in got
+    # every run writes its claims' assignments of record (none loaded here)
+    n = duckdb.connect().execute(
+        f"SELECT count(*) FROM '{out.as_posix()}/claim_assignment.parquet'").fetchone()  # fmt: skip
+    assert n == (0,)
     t = result["transfers"]
     assert isinstance(t, dict)
     assert (t["deeds"], t["nominee_llc"], t["debtors_with_transfers_auto"]) == (4, 1, 1)

@@ -120,6 +120,3 @@ adds rows, the old ones stay.
 5. **Other eviction aggregates** listed in docs/sources/evictions.md (branch `data/evictions-1`:
    CT weekly by tract, Fulton GA, Texas OCA, Phoenix by tract and ZIP) can load into
    `area_fact` with a measure each, once their licences are read.
-6. **Migration number:** V0039 is also used by unmerged branch `claude/festive-galileo-gs2w7m`
-   (`V0039__tract_designation.sql`, whose V0036-V0038 already collide with main); whichever
-   merges second renumbers.
