@@ -66,3 +66,13 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
 - **Pecos and Upshur TX Tyler Self-Service**: not built. Their disclaimer pages now load
   reCAPTCHA (`recaptcha/api.js`, a `g-recaptcha` widget and `data-sitekey`, read 2026-12-15); the
   sweep listed both among the no-CAPTCHA Tyler hosts.
+- **Rankin County MS DuProcess** (`www2.rankincounty.org/DUPROCESSWEBINQUIRY`): not built. Its
+  robots.txt answered HTTP 500 on 2026-12-15; RFC 9309 treats an unreachable robots.txt as
+  "disallow all", and `PoliteClient` refuses. Recheck before any build.
+- **Sarpy County NE**: the Register of Deeds moved to Tyler Self-Service
+  (`sarpycountyne-web.tylerhost.net/web/`; robots 404; indemnity-only disclaimer; no CAPTCHA on
+  the disclaimer, 2026-12-15), but its anonymous menu is empty ("No menu items are set") and
+  every `search/DOCSEARCH...` address redirects to the home page: search appears to need an
+  account, so it is not built. The old RODLookup (`apps.sarpy.gov/RODLookup/`) still answers
+  but is now titled "Historical" and reads "Indexed Thru: 3/11/2026": a closed archive (Daily
+  Filings postback after a "Continue" click). Building it would load history only.
