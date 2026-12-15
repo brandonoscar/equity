@@ -61,7 +61,13 @@ uv run python -m equity.search --bench 60
 
 `--parcel` shows each source's record of a parcel (situs, latest value, homestead), its
 owners, and every document recorded against it with its parties (`instrument_parcels`:
-deeds, mortgages, liens, lis pendens).
+deeds, mortgages, liens, lis pendens). `value_summary` lists every value the index holds for
+the parcel, each with its basis, source and year: each source's latest `appraised` and
+`assessed` value, and the stated price (`sale_price`) of each deed that conveys this parcel
+alone. Per basis it gives the count, low, high, average and spread (high minus low). Bases are
+never mixed, and no value is adjusted, converted or indexed. `acres` is the acreage each
+geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
+parcel geometry is re-indexed).
 
 `--network` walks a party's links outward, breadth first: parcels and their other owners,
 documents and their other parties, cases, businesses and their officers, parties at the same
