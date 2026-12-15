@@ -105,6 +105,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | CA CSLB full licence file ($235) | CSLB's Public Data Portal offers the License Master, Personnel and Workers' Comp files free ("There is no charge for this service") | needs hand download | An F5 WAF rejects a scripted postback of the portal form; a person can save the CSV and it could load as a delivered file |
 | FL FWC hunting/fishing licence holders | myfwc.com public-record files | built (`fl.fwc.recreational_licenses`, `fl.fwc.commercial_licenses`) | |
 | Surplus-funds PDFs (Gwinnett excess funds, Wise TX, Hillsborough tax deed) | Pages reachable; no machine-readable list linked (Gwinnett and Wise), Hillsborough claim workbook dated 2023 | not built | Per-county extractors still needed |
+| TX district clerk excess proceeds lists, more counties (checked 2026-12-15; Harris, Tarrant, Travis and Bexar checked before) | Tom Green, Young (hosted on newtools.cira.state.tx.us) and Matagorda: free PDFs, robots.txt 404 (no rules) | built (`tx.tom_green.excess_funds`, `tx.young.excess_proceeds`, `tx.matagorda.excess_proceeds`) | Not built: Ector (co.ector.tx.us robots.txt, Cloudflare-managed, disallows ClaudeBot, anthropic-ai and Claude-Web; its lists sit on newtools.cira.state.tx.us page 7861), Wise and Denton (co.wise.tx.us and dentoncounty.gov robots.txt name ClaudeBot and Claude-SearchBot), Hockley (the current 'Excess Proceeds 2026' PDF is a scan with no text layer; the text list is dated 2022) |
 
 ## Other federal sale notices (checked 2026-11-26)
 

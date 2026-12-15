@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_held": "5,469.86",
+   "cause_number": "T04911",
+   "date_deposited": "2016-09-15",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "2,647.48",
+   "cause_number": "T04814",
+   "date_deposited": "2026-01-29",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "1,108.97",
+   "cause_number": "T04837",
+   "date_deposited": "2017-05-09",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "1,986.30",
+   "cause_number": "T05345",
+   "date_deposited": "2022-04-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "6,815.50",
+   "cause_number": "T05399",
+   "date_deposited": "2023-09-22",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "3,611.64",
+   "cause_number": "T03932",
+   "date_deposited": "2024-05-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "398.08",
+   "cause_number": "T05414",
+   "date_deposited": "2024-10-23",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "9,425.77",
+   "cause_number": "T05421",
+   "date_deposited": "2025-03-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "2,086.82",
+   "cause_number": "T05547",
+   "date_deposited": "2025-03-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "2,928.95",
+   "cause_number": "T05312",
+   "date_deposited": "2025-03-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "2,313.97",
+   "cause_number": "T05312",
+   "date_deposited": "2025-09-23",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "6,764.90",
+   "cause_number": "T05456",
+   "date_deposited": "2025-09-23",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "8,095.49",
+   "cause_number": "T05453",
+   "date_deposited": "2025-09-23",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "22,826.27",
+   "cause_number": "T05607",
+   "date_deposited": "2026-08-14",
+   "updated": "2026-11-02"
+  },
+  {
+   "amount_held": "16,340.51",
+   "cause_number": "T05616",
+   "date_deposited": "2026-08-14",
+   "updated": "2026-11-02"
+  }
+ ],
+ "url": "https://newtools.cira.state.tx.us/upload/page/2080/Excess%20Proceeds%20List%20for%20website%2011.02.26.pdf"
+}

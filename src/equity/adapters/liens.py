@@ -102,7 +102,8 @@ Config keys:
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
   us_short_dates      file apis: fields holding M/D/YY dates (a two-digit year), turned into
                       ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
-                      fetch (a list of past sales)
+                      fetch (a list of past sales); a M/D/YYYY date in the same field (a list
+                      that prints four-digit years on its newer rows) is read as printed
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
@@ -220,9 +221,12 @@ Config keys:
                       With `all: true` every matching link is a partition {file: key}, the
                       key being the pattern's first group (e.g. the month or fiscal year in
                       the file name): a source published as one file per period.
-                      pick: last takes the last matching link instead; then: [{pattern,
-                      pick}, ...] follows more hops (a dated folder in a dated folder: each
-                      hop's link is the next page)
+                      pick: last takes the last matching link instead, pick: latest the
+                      link whose key (the pattern's first group, a 'Month YYYY' period such
+                      as 'November 2026') is the latest month, for a page that lists one file
+                      per month in no date order; then: [{pattern, pick}, ...] follows more
+                      hops (a dated folder in a dated folder: each hop's link is the next
+                      page)
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -767,6 +771,23 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return out
 
 
+MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", "august",
+               "september", "october", "november", "december")  # fmt: skip
+
+
+def month_period(text: str) -> date | None:
+    """A 'Month YYYY' period ('November 2026', 'Nov 2026') as the first day of that month,
+    or None when the text is not one."""
+    m = re.fullmatch(r"\s*([A-Za-z]{3,9})\.?\s+([0-9]{4})\s*", text)
+    if not m:
+        return None
+    name = m.group(1).lower()
+    for i, month in enumerate(MONTH_NAMES, start=1):
+        if name in (month, month[:3]):
+            return date(int(m.group(2)), i, 1)
+    return None
+
+
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
@@ -849,17 +870,19 @@ def us_date(value: Any) -> str | None:
     return text_date(m.group(1)) if m else None
 
 
-US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2})")
+US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})")
 
 
 def us_short_date(value: Any, today: date) -> str | None:
     """'02/02/21' -> '2021-02-02': a two-digit year is 20YY, or 19YY when 20YY would be more
-    than a year after `today`; text that is not one such date (or not a real date) -> None."""
+    than a year after `today`; a four-digit year, printed by the same list on newer rows
+    ('09/23/2026'), is taken as printed; text that is not one such date (or not a real date)
+    -> None."""
     m = US_SHORT_DATE.fullmatch((_text(value) or "").strip())
     if not m:
         return None
-    year = 2000 + int(m[3])
-    if year > today.year + 1:
+    year = int(m[3]) if len(m[3]) == 4 else 2000 + int(m[3])
+    if len(m[3]) == 2 and year > today.year + 1:
         year -= 100
     try:
         return date(year, int(m[1]), int(m[2])).isoformat()
@@ -1202,8 +1225,8 @@ class LienAdapter(Adapter):
 
     def file_url(self, key: str | None = None) -> str:
         """The file to download: config url, or the link found on link_from.page (the first,
-        or the last with pick: last; with a key: the link for that key, link_from.all), then
-        each `then` hop's link on the page found before it."""
+        the last with pick: last, the latest month with pick: latest; with a key: the link for
+        that key, link_from.all), then each `then` hop's link on the page found before it."""
         spec = self.config.get("link_from")
         if not spec:
             return str(self.config["url"])
@@ -1212,6 +1235,9 @@ class LienAdapter(Adapter):
             links = self._links_on(url, str(hop["pattern"]))
             if i == 0 and key is not None and spec.get("all") and key != "all":
                 links = [(k, u) for k, u in links if k == key]
+            if hop.get("pick") == "latest":
+                dated = [(d, u) for d, u in ((month_period(k), u) for k, u in links) if d]
+                links = [("", max(dated, key=lambda du: du[0])[1])] if dated else []
             if not links:
                 raise LienConfigError(f"{self.source_id}: no link matching {hop['pattern']!r}")
             url = links[-1][1] if hop.get("pick") == "last" else links[0][1]
