@@ -26,6 +26,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
@@ -105,6 +106,8 @@ def build(
         by_state[_state_of(sid)].append(sid)
     paths = config_paths() + sorted((CONFIG_DIR / "bulk").glob("*.yaml"))
     configs = {c.source_id: c for c in (load_config(p) for p in paths)}
+    # Open-data parcel tables (Socrata, CKAN) use the same field vocabulary.
+    configs |= {c.source_id: c for c in (load_api_config(p).base for p in api_config_paths())}
     county_total: dict[str, int] = defaultdict(int)
     for c in counties():
         county_total[c.state] += 1
