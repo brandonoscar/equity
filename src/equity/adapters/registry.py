@@ -105,6 +105,7 @@ from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
+from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
@@ -312,6 +313,8 @@ _ALL: tuple[type[Adapter], ...] = (
     *FCC_ULS_ADAPTERS,  # FAAAircraftRegistry joins once a hand-saved fixture exists
     PrinceGeorgesProperty,
     NYNameHistory,
+    ColoradoNameChanges,
+    ConnecticutNameChanges,
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,

@@ -1,7 +1,9 @@
 # How often each loaded source is fetched again (equity.refresh). First matching rule wins;
 # `match` and `exclude` are shell patterns on source_id. A source no rule matches is loaded
 # once and never refreshed on a schedule (statewide parcel layers, recorder indexes, business
-# registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
+# registries: big, slow-changing, refreshed by hand; after a hand rebuild of a registry run
+# `python -m equity.registry_history snapshot <id>` then `... lake`, so roles it no longer lists
+# keep their last-seen day). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
 # by re-planning it by hand. ky.fayette.recorder_index (one search POST per recording day) is
