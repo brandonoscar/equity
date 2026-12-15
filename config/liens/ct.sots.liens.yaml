@@ -1,11 +1,22 @@
 source_id: ct.sots.liens
 state: CT
 county_fips: "09"   # statewide filing office; no county or parcel on the record
-# Connecticut Secretary of the State lien and UCC filings: original filings only (amendments,
-# continuations and releases repeat an original). Debtor and secured party with addresses.
+# Connecticut Secretary of the State lien and UCC filings. Original filings (one lien each,
+# debtor and secured party with addresses), and for UCC financing statements (OFS) every later
+# filing on them (amendments): each is its own instrument, linked to the original it names
+# (id_lien_flng_nbr) by its filing type as printed (`amendments` below). Amendments of other
+# lien types (IRS releases, revocations of releases, municipal amendments) are not loaded:
+# the schema has no ref type for a revoked release.
+# Lapse dates: dt_lapse is the lien's current lapse date, printed on every row of a lien
+# (checked 2026-12-15: no OFS original has two dt_lapse values across its rows, and a 2006
+# filing continued four times prints 2031 on its original row), so the original filing's
+# maturity_date already counts the continuations filed before the fetch. Most continuations
+# since 2015 are printed as AMENDMENT, not CONTINUATION, so the filing type does not say
+# which amendments continued the filing. No collateral text is published. The dataset keeps
+# only liens active or less than a year past lapse; a terminated filing leaves it.
 portal: https://data.ct.gov
 dataset: xfev-8smz
-where: "cd_flng_type in ('ORIG FIN STMT', 'JUDGMENT LIEN', 'ATTACHMENT', 'VESSEL LIEN')"
+where: "cd_flng_type in ('ORIG FIN STMT', 'JUDGMENT LIEN', 'ATTACHMENT', 'VESSEL LIEN') OR (tx_lien_descript = 'OFS' AND cd_flng_type <> 'ORIG FIN STMT')"
 order_by: [id_lien_flng_nbr, ":id"]
 date_field: dt_accept
 lapse_date: dt_lapse      # 9999-12-31 on filings with no lapse date (IRS liens here)
@@ -28,6 +39,25 @@ doc_type:
     NOTICE OF ATTAC: COURT_ORDER   # prejudgment attachment
   default: OTHER
 doc_type_raw: {field: tx_lien_descript}
+amendments:
+  field: cd_flng_type
+  originals: [ORIG FIN STMT, JUDGMENT LIEN, ATTACHMENT, VESSEL LIEN]
+  uid: id_ucc_flng_nbr          # the amendment's own filing number
+  original: id_lien_flng_nbr    # the original filing it is filed on
+  map:
+    CONTINUATION: [EXTENSION, extends]
+    AMENDMENT: [MODIFICATION, modifies]       # the UCC3 form: continuation or other change
+    CORRECTION: [MODIFICATION, corrects]
+    OFFICE CORRECT: [MODIFICATION, corrects]
+    AMEND.CORRECTED: [MODIFICATION, corrects]
+    ASSIGNMENT: [ASSIGNMENT, assigns]
+    PRTL ASSIGNMENT: [ASSIGNMENT, assigns]
+    PARTIAL RELEASE: [PARTIAL_RELEASE, partial_release]
+    RELEASE: [RELEASE, releases]
+    TERMINATION: [RELEASE, releases]
+    SUBORDINATION: [SUBORDINATION, subordinates]
+  default: [MODIFICATION, modifies]           # OVERRIDE (one row on 2026-12-15) and others
+  roles: [creditor]             # the secured party the amendment row prints
 parties:
   - role: debtor
     name: [debtor_nm_bus, debtor_nm_pref, debtor_nm_first, debtor_nm_mid, debtor_nm_last, debtor_nm_suff]
@@ -37,6 +67,6 @@ parties:
     address: {line1: [sec_party_ad_str1, sec_party_ad_str2], city: sec_party_ad_city, state: sec_party_ad_state, zip: sec_party_ad_zip}
 terms:
   url: https://data.ct.gov/Business/UCC-Lien-Filings/xfev-8smz
-  summary: "data.ct.gov (Connecticut Open Data, Secretary of the State): public, no login; updated nightly per the state. No amounts published. robots.txt allows /resource/."
-  checked_on: 2026-11-21
+  summary: "data.ct.gov (Connecticut Open Data, Secretary of the State): license Public Domain, public, no login or app token; updated nightly per the state. No amounts or collateral published. robots.txt allows /resource/ (Crawl-delay 1)."
+  checked_on: 2026-12-15
   cost_model: free

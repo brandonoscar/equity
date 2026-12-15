@@ -36,7 +36,7 @@ from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
-from equity.adapters.federal.epa_echo import EPAJudicialCases
+from equity.adapters.federal.epa_echo import EPAAdministrativeOrders, EPAJudicialCases
 from equity.adapters.federal.epa_sites import (
     EchoFacilities,
     EpaCimcBrownfields,
@@ -52,6 +52,7 @@ from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
+from equity.adapters.federal.fmcsa_li import FMCSALicensingInsurance
 from equity.adapters.federal.fws_nwi import FwsNwi
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
 from equity.adapters.federal.hmda_lar import HmdaLar
@@ -254,6 +255,7 @@ _ALL: tuple[type[Adapter], ...] = (
     CourtListenerDockets,
     CourtListenerBankruptcyDockets,
     EPAJudicialCases,
+    EPAAdministrativeOrders,
     HudFhaReo,
     FederalRegisterRealty,
     FederalRegisterLoanSales,
@@ -289,6 +291,7 @@ _ALL: tuple[type[Adapter], ...] = (
     CMSNPPES,
     CMSOpenPayments,
     FMCSACarrierCensus,  # ATFFirearmsLicensees joins once a hand-saved fixture exists
+    FMCSALicensingInsurance,
     DOLWageHourCases,  # reads saved files (the DOL API needs a key); DOLOSHAPenalties too, once
     HHSOIGExclusions,
     SECSubmissions,

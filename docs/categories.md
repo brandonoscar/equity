@@ -27,7 +27,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 ## Gaps
 
-- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
+- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
 - `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
 ## 1. Money judgments (`money_judgments`)
@@ -91,7 +91,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 |---|---|---|---|---|
 | `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.pasco.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.worcester.excess_proceeds`, `nv.washoe.excess_proceeds`, `tx.dallas.excess_funds` and 3 more | AZ, CA, FL, GA, MD, NV, TX, WA |
 
-Lists published by the holder (county) only; rows often name the parcel, not the former owner. Surplus computed from a sale price minus the debt (derived facts surplus_minus_junior_liens, winning_bid_minus_debt) is not computed: forced_sale is not loaded. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
+Lists published by the holder (county) only; rows often name the parcel, not the former owner. Each list row loads as a forced_sale; the derived facts on it (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what these lists do not print (the enforced lien, the sale date, a claim deadline), so they are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 
 ## 7. Unclaimed property (`unclaimed_property`)
 
@@ -223,4 +223,4 @@ A trademark the debtor owns or a patent assigned to or by the debtor.
 |---|---|---|---|---|
 | `uspto_record` | source_records | no source yet | — | — |
 
-Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
+Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).

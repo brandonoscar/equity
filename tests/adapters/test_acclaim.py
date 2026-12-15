@@ -87,8 +87,10 @@ class FakeAcclaim:
         form: str = FORM,
         expire: int = 0,
         disclaimer_page: str = "<html>accepted</html>",
+        search_page: str | None = None,
     ) -> None:
         self.cfg, self.rows, self.form, self.expire = cfg, rows, form, expire
+        self.search_page = search_page
         self.disclaimer_page = disclaimer_page
         self.accepted = False
         self.gets: list[str] = []
@@ -120,6 +122,8 @@ class FakeAcclaim:
                 link = f'<a href="/AcclaimWeb/{cfg.disclaimer_path}">Disclaimer</a>'
                 return 200, link.encode(), "text/html"
             assert self.accepted
+            if self.search_page is not None:
+                return 200, self.search_page.encode(), "text/html"
             return 200, f'<div id="{cfg.results_marker}"></div>'.encode(), "text/html"
         assert url == cfg.grid_url
         size_key = "pageSize" if "pageSize" in fields else "size"
@@ -412,6 +416,29 @@ def test_record_date_day_with_instrument_numbers_and_case_exclusions() -> None:
     cfg_ = _cfg(sid)
     assert cfg_.excluded_case("2026-DP-12") and cfg_.excluded_case("26 MM 1")
     assert not cfg_.excluded_case("2026 CA 000123") and not cfg_.excluded_case(None)
+
+
+def test_a_day_without_documents_echoes_the_search_form() -> None:
+    # Santa Rosa answers an empty day (a Sunday) with the search form, the day filled in.
+    sid = "fl.santa_rosa.recorder_index"
+    cfg = _cfg(sid)
+    assert cfg.empty_day_echoes_form
+
+    def echo(value: str) -> str:
+        return (f'<form action="/AcclaimWeb/{cfg.search_path}" id="schfrm" method="post">'
+                f'<input id="RecordDate" name="RecordDate" type="text" value="{value}" />'
+                "</form>")  # fmt: skip
+
+    t = FakeAcclaim(cfg, [], search_page=echo("12/1/2026"))
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["total"] == 0 and body["rows"] == []
+    assert cfg.grid_url not in [u for u, _ in t.posts]
+    t = FakeAcclaim(cfg, [], search_page=echo("11/30/2026"))
+    with pytest.raises(RuntimeError, match="no results grid"):
+        _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    t = FakeAcclaim(cfg, [], search_page=echo("12/1/2026"))
+    with pytest.raises(RuntimeError, match="no results grid"):
+        _adapter(sid, t, empty_day_echoes_form=False).fetch(FetchRequest({"day": "2026-12-01"}))
 
 
 def test_duval_excludes_criminal_and_family_records() -> None:

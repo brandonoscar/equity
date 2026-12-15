@@ -1,10 +1,16 @@
 # UCC financing statements past the lapse date the filing office states, with no termination
 # loaded (ucc_filings; or.sos.ucc, ct.sots.liens and co.sos.ucc). A financing statement not
 # continued before it lapses stops perfecting the secured party's interest in the debtor's
-# collateral (UCC 9-515), so another creditor may reach it first. "Past the stated lapse
-# date" only: a continuation the source does not load can have moved the date (see
-# resolve.UCC_SQL). open_claims counts the run's unreleased claims against the same people,
-# which is only filled where the run counts the filing's debtor as a debtor (CT).
+# collateral (UCC 9-515), so another creditor may reach it first. The lapse date is the latest
+# one any loaded row of the filing prints (see resolve.UCC_SQL), so a continuation counts once
+# a row printing the moved date is loaded: CT prints the lien's current lapse date on every
+# row (ct.sots.liens, rebuilt weekly); OR's current secured-party list prints it as continued
+# (or.sos.ucc, polled); CO loads the latest transaction. A continuation filed after the last
+# fetch can still have moved it (OR publishes its lists monthly: min_days_past_lapse can
+# allow for that). Terminations count where loaded (CT UCC terminations and releases, CO);
+# OR publishes none, and CT drops a terminated filing from its dataset. open_claims counts
+# the run's unreleased claims against the same people, which is only filled where the run
+# counts the filing's debtor as a debtor (CT).
 name: lapsed_ucc_filings
 description: UCC financing statements past their stated lapse date, not terminated
 requires: [ucc_filings, claims]
