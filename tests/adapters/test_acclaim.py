@@ -105,9 +105,10 @@ class FakeAcclaim:
         expire: int = 0,
         disclaimer_page: str = "<html>accepted</html>",
         results: str | None = None,
+        grid_error: str | None = None,
     ) -> None:
         self.cfg, self.rows, self.form, self.expire = cfg, rows, form, expire
-        self.disclaimer_page, self.results = disclaimer_page, results
+        self.disclaimer_page, self.results, self.grid_error = disclaimer_page, results, grid_error
         self.accepted = False
         self.gets: list[str] = []
         self.posts: list[tuple[str, dict[str, str]]] = []
@@ -141,6 +142,8 @@ class FakeAcclaim:
             page = self.results or f'<div id="{cfg.results_marker}"></div>'
             return 200, page.encode(), "text/html"
         assert url == cfg.grid_url
+        if self.grid_error is not None:
+            return 500, self.grid_error.encode(), "text/html"
         size_key = "pageSize" if "pageSize" in fields else "size"
         page_no, size = int(fields["page"]), int(fields[size_key])
         grid: dict[str, Any] = {cfg.grid_data_key: self.rows[(page_no - 1) * size : page_no * size],
@@ -535,6 +538,28 @@ def test_empty_day_has_no_grid(sid: str) -> None:
     other_day = empty.replace("12/1/2026", "12/2/2026")
     with pytest.raises(RuntimeError, match="no results grid"):
         _adapter(sid, FakeAcclaim(cfg, [], results=other_day)).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
+
+
+def test_a_day_the_county_grid_cannot_build_is_a_recorded_gap() -> None:
+    """fl.duval 2018-08-06: one record's control character breaks the whole day's grid (every
+    page, every size). The day is stored empty with a day_unreadable issue; other 500s stop."""
+    sid = "fl.duval.recorder_index"
+    cfg = _cfg(sid)
+    bad = ("<html><head><title>'\x1e', hexadecimal value 0x1E, is an invalid character. Line "
+           "8152, position 129.</title></head></html>")  # fmt: skip
+    f = _adapter(sid, FakeAcclaim(cfg, [], grid_error=bad)).fetch(
+        FetchRequest({"day": "2026-12-01"})
+    )
+    body = json.loads(f.content)
+    assert body["rows"] == [] and "0x1E" in body["unreadable"]
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)]
+    (issue,) = _of(out, "data_issue")
+    assert issue["issue_code"] == "day_unreadable" and issue["detail"]["day"] == "2026-12-01"
+    assert not _of(out, "instrument")
+    with pytest.raises(RuntimeError, match="HTTP 500"):
+        _adapter(sid, FakeAcclaim(cfg, [], grid_error="<html>Server Error</html>")).fetch(
             FetchRequest({"day": "2026-12-01"})
         )
 

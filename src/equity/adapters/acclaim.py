@@ -85,11 +85,20 @@ _CAPTCHA_ASK = re.compile(
     r"verify\s+(?:that\s+)?you\s+are\s+(?:a\s+)?human",
     re.I,
 )
+# The server cannot build a day's grid at all when one record holds a character XML refuses
+# (fl.duval 2018-08-06: "'\x1e', hexadecimal value 0x1E, is an invalid character"): every page
+# and page size answers the same HTTP 500.
+_BAD_RECORD = re.compile(r"hexadecimal value 0x[0-9A-F]+, is an invalid character[^<]*", re.I)
 _RELEASED = re.compile(r"Released through date:\s*(\d{1,2})/(\d{1,2})/(\d{4})", re.I)
 _TAG = re.compile(r"<[^>]+>")
 # ASP.NET's JSON date (Telerik grids): milliseconds since 1970 UTC, converted from the server's
 # local time; '/Date(1796133997000)/'.
 _MS_DATE = re.compile(r"^/Date\((-?\d+)\)/$")
+
+
+class UnreadableDay(RuntimeError):
+    """The site cannot list a day: its own record data breaks the grid (an HTTP 500 naming an
+    invalid character). The day is stored with no rows and a day_unreadable issue."""
 
 
 class CaptchaRequired(RuntimeError):
@@ -627,6 +636,9 @@ class AcclaimRecorderIndex(Adapter):
         page = resp.content.decode("utf-8", errors="replace")
         if resp.status != 200:
             self._checked(page, f"HTTP {resp.status} from {url}")
+            bad = _BAD_RECORD.search(page)
+            if bad is not None and url == self.config.grid_url:
+                raise UnreadableDay(f"HTTP {resp.status} from {url}: {bad.group(0).strip()}")
             raise RuntimeError(f"HTTP {resp.status} from {url}")
         return page
 
@@ -681,7 +693,11 @@ class AcclaimRecorderIndex(Adapter):
             raise RuntimeError(
                 f"{self.source_id}: {day} is after the released-through date {released}"
             )
-        total, rows = self._day_rows(day)
+        unreadable = None
+        try:
+            total, rows = self._day_rows(day)
+        except UnreadableDay as e:  # the county's own data error: a recorded gap, not a stop
+            unreadable, total, rows = str(e), 0, []
         unique = list({row_id(r): r for r in rows}.values())
         docs = documents(unique, cfg.doc_key)
         kept = [d for d in docs if not self._excluded(d)]
@@ -703,6 +719,8 @@ class AcclaimRecorderIndex(Adapter):
             "excluded": excluded,
             "rows": [r for d in kept for r in d],
         }
+        if unreadable is not None:
+            body["unreadable"] = unreadable
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.form_url}?day={day.isoformat()}",
@@ -768,6 +786,16 @@ class AcclaimRecorderIndex(Adapter):
                 issue_code="day_rows_missing",
                 target_table="instrument",
                 detail={"day": data["day"], "total": data["total"], "missing": data["missing"]},
+            )
+        if data.get("unreadable"):
+            ctx = RecordContext(fetched, self.config.county, f"day-{data['day']}",
+                                "record_date_search", {"day": data["day"]})  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact(
+                "data_issue",
+                issue_code="day_unreadable",
+                target_table="instrument",
+                detail={"day": data["day"], "reason": data["unreadable"]},
             )
         unique = list({row_id(r): r for r in data["rows"]}.values())
         for doc in documents(unique, self.config.doc_key):
