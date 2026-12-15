@@ -45,6 +45,6 @@ def test_an_unstated_amount_blocks_the_net() -> None:
 def test_fill_only_touches_rows_with_linked_parcels() -> None:
     rows = [{"parcels": "39005-P1", "entry_date": "2015-07-20"}, {"parcels": None}]
     assert intake_liens.fill(rows, lambda p: _stack(parcel_uid=p)) == 1
-    assert rows[0]["liens_ahead"] == "39005-P1: 2 ahead, $127,000 stated"
+    assert rows[0]["liens_ahead"] == "search index: 39005-P1: 2 ahead, $127,000 stated"
     assert rows[0]["net_equity"].endswith("= $173,000")
     assert "liens_ahead" not in rows[1]

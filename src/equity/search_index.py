@@ -135,6 +135,11 @@ CREATE TABLE IF NOT EXISTS m_action_gate (state VARCHAR, debtor_party_id VARCHAR
     as_of DATE);
 CREATE TABLE IF NOT EXISTS m_death_flags (state VARCHAR, debtor_party_id VARCHAR,
     death_date DATE, source_id VARCHAR, debt_after_death BOOLEAN);
+-- equity.matching.holders: each claim's assignments of record (a recorded lien's
+-- instrument_uid, or a court judgment's judgment_uid with its case_uid).
+CREATE TABLE IF NOT EXISTS m_claim_assignment (state VARCHAR, uid VARCHAR, assigned_on DATE,
+    basis VARCHAR, origin VARCHAR, from_uid VARCHAR, assignors VARCHAR[], assignees VARCHAR[],
+    case_uid VARCHAR);
 CREATE TABLE IF NOT EXISTS nicknames (word VARCHAR, alt VARCHAR);
 -- Supplements: lake tables (or columns) the core tables leave out, loaded per source by
 -- index_supplements under their own version, so adding one never re-indexes the core.
@@ -1073,7 +1078,8 @@ def index_supplements(
 
 
 MATCHER = ("matches", "debtor_summary", "people", "person_of", "bankruptcy_flags",
-           "transfer_flags", "mortgage_status", "action_gate", "death_flags")  # fmt: skip
+           "transfer_flags", "mortgage_status", "action_gate", "death_flags",
+           "claim_assignment")  # fmt: skip
 
 
 def index_matcher(

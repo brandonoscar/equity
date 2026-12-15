@@ -107,3 +107,21 @@ def test_chain_order_and_ties() -> None:
     assert holders.describe(holders.chain(rows)[0]) == (
         "date not stated assignor not named to assignee not named (recorded, judgment_event)"
     )
+
+
+def test_compute_keeps_the_run_claims_with_their_case(tmp_path: Path) -> None:
+    """The run table: statements of the run's claims only, a judgment's with its case."""
+    lake = _lake(tmp_path)
+    _write(lake / COURT / "judgment" / "0.parquet", [
+        {"judgment_uid": "j3", "case_uid": "k3", "source_id": COURT}])  # fmt: skip
+    con = duckdb.connect()
+    con.execute("CREATE TEMP TABLE claims AS SELECT * FROM (VALUES ('l1'), ('j3')) t(claim_uid)")
+    holders.compute(con, lake, [OR, COURT])
+    got = con.execute("SELECT uid, case_uid, assigned_on, assignees FROM claim_assignment "
+                      "ORDER BY uid, assigned_on").fetchall()  # fmt: skip
+    assert got == [
+        ("j3", "k3", dt.date(2021, 1, 1), ["TESTHOLDER TRUST"]),
+        ("l1", None, dt.date(2020, 2, 1), ["TESTFUND TWO LLC"]),
+        ("l1", None, dt.date(2021, 3, 1), ["TESTCAPITAL THREE LLC"]),
+    ]
+    assert holders.TABLES == ["claim_assignment"]

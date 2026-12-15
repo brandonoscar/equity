@@ -54,10 +54,21 @@ columns:
       arbitration_award: Arbitration award confirmed
       other: Other
       unknown: Unknown
-  - {header: Service method}
-  - {header: Service date}
-  # Only a stated lawyer is read; a defendant without one may still have appeared.
-  - {header: Defendant appeared or had a lawyer, field: defendant_represented, values: {"true": "Yes"}}
+  # Florida's posting (a return of service "SERVED - POSTED") has no value in the template's
+  # list and is left blank.
+  - header: Service method
+    field: service_method
+    values:
+      personal: Personal
+      substitute: Substitute or abode
+      mail: Certified mail
+      publication: Publication
+      waiver: Waived or appeared
+      unknown: Unknown
+  - {header: Service date, field: served_on}
+  # Yes from a stated lawyer or a docketed answer; a defendant with neither may still have
+  # appeared, so No is never written.
+  - {header: Defendant appeared or had a lawyer, field: defendant_appeared, values: {"true": "Yes"}}
   - {header: Motion to vacate filed}
   - {header: Motion to vacate result}
   - {header: Appeal filed}
@@ -143,19 +154,27 @@ columns:
   - {header: Number of parcels linked, field: parcels_matched}
   - {header: Title held as entirety or survivorship}
   - {header: Homestead claimed, field: homestead, values: {"true": "Yes"}}
+  # Liens ahead and the equity behind the claim (equity.matching.liens_ahead): the run's open
+  # claims and open mortgages dated on or before it on its parcels, at their stated amounts; the
+  # basis also gives the estimate with the liens that look unperfected removed. The expired-lien
+  # columns wait on the owner's state periods.
   - {header: Liens ahead, field: liens_ahead}
   - {header: Expired but never released lien ahead}
   - {header: Expired lien details}
-  - {header: Estimated equity, field: equity_est}
+  - {header: Estimated equity, field: equity_behind}
   - {header: Equity estimate basis, field: equity_basis}
-  - {header: LLCs and entities linked}
-  - {header: Entity property}
+  # Registry entities an auto rule links to the debtor, and their parcels (debtor_companies,
+  # debtor_company_parcels). Asset registries (FMCSA carriers, USPTO marks and patents) go
+  # under Other assets; aircraft and documented vessels are not loaded (both registries'
+  # downloads refuse this project's network).
+  - {header: LLCs and entities linked, field: entities}
+  - {header: Entity property, field: entity_property}
   - {header: Transfer alert}
   - {header: Transfer details}
   - {header: Other judgments against debtor, field: other_claims}
   - {header: Debtor paid another judgment, field: paid_another, values: {"true": "Yes"}}
   - {header: Other liens and filings}
-  - {header: Other assets}
+  - {header: Other assets, field: other_assets}
   - {header: Business activity signals}
   - {header: Divorce or co-owner death}
   # Buyer review

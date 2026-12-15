@@ -72,7 +72,8 @@ def describe(rows: Iterable[dict[str, Any]]) -> tuple[str, str]:
 
 
 def fill(rows: list[dict[str, Any]], stack: Stack) -> int:
-    """Fill liens_ahead and net_equity on rows with linked parcels; returns rows filled."""
+    """Add the index's liens ahead to liens_ahead and fill net_equity on rows with linked
+    parcels; returns rows filled."""
     n = 0
     for r in rows:
         parcels = [p for p in str(r.get("parcels") or "").split("; ") if p]
@@ -80,7 +81,11 @@ def fill(rows: list[dict[str, Any]], stack: Stack) -> int:
             continue
         as_of = r.get("entry_date") or r.get("first_lien_date")
         found = [ahead(stack(p), str(as_of) if as_of else None) for p in parcels]
-        r["liens_ahead"], net = describe(found)
+        text, net = describe(found)
+        # After the run's own liens ahead (equity.matching.liens_ahead), never in their place.
+        r["liens_ahead"] = "; ".join(
+            x for x in (r.get("liens_ahead"), f"search index: {text}") if x
+        )
         r["net_equity"] = net or None
         n += 1
     return n

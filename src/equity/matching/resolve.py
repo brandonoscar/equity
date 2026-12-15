@@ -167,6 +167,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, debt or not: filing and lapse dates as the filing office states
                     them, whether the lapse date is before the run's as_of, debtor and secured
                     party names, people where the debtor is one (see UCC_SQL)
+  claim_assignment.parquet  each claim's assignments of record: the statement, its date,
+                    basis and document, assignors and assignees as the record names them, and
+                    a judgment claim's case (see .holders); the search index's holder check
   coverage.parquet  what the run's sources hold, per source, county and record type: first
                     and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
@@ -335,7 +338,8 @@ COLUMNS: dict[str, dict[str, str]] = {
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
     "judgment_detail": {"judgment_uid": V, "entry_method": V, "court_level": V,
-                        "defendant_represented": "BOOLEAN"},
+                        "defendant_represented": "BOOLEAN", "service_method": V,
+                        "served_on": "DATE", "defendant_appeared": "BOOLEAN"},
     "claim_holder": {"claim_uid": V, "holder_party_id": V, "attorney_party_id": V},
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
@@ -1012,6 +1016,8 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(jd.entry_method) AS entry_method,
        any_value(jd.defendant_represented) AS defendant_represented,
        any_value(jd.court_level) AS court_level,
+       any_value(jd.service_method) AS service_method, any_value(jd.served_on) AS served_on,
+       any_value(jd.defendant_appeared) AS defendant_appeared,
        any_value(cs.case_type) AS case_type, any_value(cs.nature_of_suit) AS nature_of_suit,
        list(DISTINCT coalesce(d.party_kind, 'unknown') ORDER BY coalesce(d.party_kind, 'unknown'))
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_kinds,
@@ -1056,11 +1062,15 @@ JOIN c_cp cp ON cp.case_uid = j.case_uid
 JOIN c_party p ON p.party_id = cp.party_id
 WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
 """
-# How a court judgment was entered (default, consent, trial ...) and whether the defendant
-# had a lawyer, where the court source loads judgment_detail.
+# How a court judgment was entered (default, consent, trial ...), whether the defendant had
+# a lawyer, and how and when the defendant was served and whether they appeared, where the
+# court source loads judgment_detail. A service method is kept only when every row of the
+# judgment states the same one; the service date is the earliest stated.
 CLAIM_DETAIL_SQL = """
 INSERT INTO claim_detail
-SELECT judgment_uid, min(entry_method), bool_and(defendant_represented), min(court_level)
+SELECT judgment_uid, min(entry_method), bool_and(defendant_represented), min(court_level),
+       CASE WHEN count(DISTINCT service_method) = 1 THEN min(service_method) END,
+       min(served_on), bool_and(defendant_appeared)
 FROM c_jd
 WHERE judgment_uid IN (SELECT instrument_uid FROM debtors)
 GROUP BY judgment_uid;
@@ -1739,7 +1749,8 @@ def match(
         con.execute(WRIT_CREDITOR_SQL)
     con.execute(
         "CREATE OR REPLACE TEMP TABLE claim_detail (claim_uid VARCHAR, entry_method VARCHAR,"
-        " defendant_represented BOOLEAN, court_level VARCHAR)"
+        " defendant_represented BOOLEAN, court_level VARCHAR, service_method VARCHAR,"
+        " served_on DATE, defendant_appeared BOOLEAN)"
     )
     if _table_exists(con, "c_jd"):
         con.execute(CLAIM_DETAIL_SQL)
@@ -1863,6 +1874,7 @@ def run(
         entities,
         equity,
         graph,
+        holders,
         lien_status,
         review,
         transfers,
@@ -1914,6 +1926,8 @@ def run(
     tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
+    holders.compute(con, lake, run_sources)  # reads claims
+    tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
@@ -2713,7 +2727,9 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized
 # officials, 990 officers, Form D related persons, insiders, adviser owners, mine controllers,
-# FCC licensees, lobbying registrants). Every run reads them, plus its own state's license
+# FCC licensees, lobbying registrants), and the owners of registered assets (USPTO trademark
+# owners, patent and trademark assignees: a mark or patent is property a creditor can reach).
+# Every run reads them, plus its own state's license
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
@@ -2722,7 +2738,8 @@ NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur"
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
-                       "us.senate.lda_registrants"]  # fmt: skip
+                       "us.senate.lda_registrants", "us.uspto.patent_assignments",
+                       "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
 
 
 def run_state(state: str) -> str:

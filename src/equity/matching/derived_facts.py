@@ -85,6 +85,22 @@ Facts and how each is computed (days are calendar days, later date minus earlier
   homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
                              when its latest assessment year with a homestead value says
                              homestead; no row when no year has a value
+  owner_mailing_address_is_situs  per parcel linked to a person that way: yes when a roll
+                             owner listed for it has a mailing address with the parcel's situs
+                             street line and ZIP; no when none of its owners with a mailing
+                             address does; no row without a situs or any owner mailing address
+  parcel_census_tract        per parcel linked to a person that way: the 2020 census tract
+                             (11-digit GEOID) the Census geocoder (equity.geocode) places the
+                             parcel's situs address in; only when the parcel has one situs
+                             address, the geocoder matched it, and the matched county is the
+                             parcel's own county (its id before '-')
+  nearest_power_plant_km     per parcel placed that way: great-circle km from the geocoded
+                             point to the nearest EIA-860 plant (facility, power_plant) within
+                             100 km; no row when none is that close
+  parcel_tract_in_qoz_2027   per parcel with a parcel_census_tract: yes when that tract GEOID is
+                             on Treasury's list of Qualified Opportunity Zones designated for
+                             2027 (area_fact qoz_designated, vintage qoz_2027, 2020 tracts); no
+                             when it is not; no rows when the lake has no copy of the list
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -193,6 +209,11 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name, itself included
   instrument_unmatched       per debt instrument: yes when no instrument_parcel row and no
                              match (any rule, any decision) ties it to a parcel
+  mortgage_same_day_as_deed_to_borrower  per lien_status mortgage and DEED recorded the same
+                             day on one of its lots to a grantee with the name (person
+                             name_key, organization name) of one of its borrowers: yes; the
+                             deed related, citations the mortgage, the deed, the lot. The
+                             record's pattern of a loan that paid for the land; no row otherwise
   release_matches_no_lien    per RELEASE instrument of the run's debt and mortgage sources
                              that is the matched release of no lien_status row and of no debt
                              (instrument_ref releases, claim events): yes, one row per
@@ -254,6 +275,18 @@ ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
 ADDR_COLS = {"address_id": V, "line1": V, "zip5": V}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+SITUS_COLS = {"parcel_uid": V, "situs_address_id": V, "superseded_at": "TIMESTAMPTZ"}
+GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lon": "DOUBLE",
+            "lat": "DOUBLE"}  # fmt: skip
+FAC_COLS = {"facility_uid": V, "facility_kind": V, "latitude": "DOUBLE", "longitude": "DOUBLE",
+            "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+# National inputs read whenever the lake has them: the Census geocoder's answers
+# (equity.geocode), the EIA-860 plants and Treasury's Opportunity Zone list.
+GEOCODER = ("us.census.geocoder", "address_geocode")
+PLANTS = ("us.eia.form860", "facility")
+QOZ = ("us.treasury.qoz_2027", "area_fact")
+QOZ_COLS = {"geo_type": V, "geoid": V, "measure": V, "value": "DOUBLE", "vintage": V,
+            "source_record_id": V, "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
@@ -578,6 +611,88 @@ GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
 # A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
 # the debtor's companies (entities.debtor_company_parcels, auto rule): the debtor may live or
 # work in property held in the company's name.
+# Per parcel linked to a person at confirmed level: whether a roll owner listed for it has the
+# parcel's own situs address as mailing address (same street line and ZIP, resolve.addr).
+OWNER_SITUS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.owner_mailing_address_is_situs' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_mailing_address_is_situs' AS fact,
+       bool_or(mail_key = situs_key) AS value_bool,
+       list_concat([parcel_uid], list(DISTINCT party_id ORDER BY party_id)) AS citations
+FROM owners
+WHERE coalesce(owner_basis, 'roll') = 'roll' AND situs_key IS NOT NULL AND mail_key IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY parcel_uid;
+"""
+
+# Per parcel linked to a person at confirmed level: where the Census geocoder puts its situs
+# address, kept only when the parcel has one situs address and the geocoder's county is the
+# parcel's own (a street with no city or ZIP can match a same-named street elsewhere).
+PLACE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_place AS
+SELECT s.parcel_uid, min(g.address_id) AS address_id, any_value(g.tract_geoid) AS tract,
+       any_value(g.lon) AS lon, any_value(g.lat) AS lat
+FROM (SELECT DISTINCT parcel_uid, situs_address_id FROM df_situs
+      WHERE superseded_at IS NULL AND situs_address_id IS NOT NULL
+        AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)) s
+JOIN (SELECT DISTINCT address_id, match, county_fips, tract_geoid, lon, lat FROM df_geo) g
+  ON g.address_id = s.situs_address_id
+WHERE g.match = 'Match' AND g.county_fips = split_part(s.parcel_uid, '-', 1)
+  AND g.lon IS NOT NULL AND g.lat IS NOT NULL
+  AND s.parcel_uid IN (SELECT parcel_uid FROM df_situs WHERE superseded_at IS NULL
+                       AND situs_address_id IS NOT NULL
+                       GROUP BY parcel_uid HAVING count(DISTINCT situs_address_id) = 1)
+GROUP BY s.parcel_uid
+HAVING count(*) = 1;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_census_tract' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'parcel_census_tract' AS fact, tract AS value_text,
+       [parcel_uid, address_id] AS citations
+FROM df_place WHERE tract IS NOT NULL;
+"""
+
+# Great-circle distance (mean Earth radius 6371.0088 km) from each placed parcel to the nearest
+# current EIA-860 plant within 100 km; ties go to the lower facility_uid.
+NEAREST_PLANT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.nearest_power_plant_km' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'facility' AS related_kind, facility_uid AS related_id,
+       'nearest_power_plant_km' AS fact, round(km, 3) AS value_num,
+       [parcel_uid, address_id, facility_uid] AS citations
+FROM (
+    SELECT p.parcel_uid, p.address_id, f.facility_uid,
+           2 * 6371.0088 * asin(sqrt(
+               pow(sin(radians(f.latitude - p.lat) / 2), 2)
+               + cos(radians(p.lat)) * cos(radians(f.latitude))
+                 * pow(sin(radians(f.longitude - p.lon) / 2), 2))) AS km
+    FROM df_place p
+    JOIN (SELECT DISTINCT facility_uid, latitude, longitude FROM df_fac
+          WHERE superseded_at IS NULL AND facility_kind = 'power_plant'
+            AND latitude IS NOT NULL AND longitude IS NOT NULL) f
+      ON abs(f.latitude - p.lat) <= 1
+     AND abs(f.longitude - p.lon) <= 1 / greatest(cos(radians(p.lat)), 0.1)
+)
+WHERE km <= 100
+QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY km, facility_uid) = 1;
+"""
+
+# Per placed parcel: is its tract on Treasury's 2027 Opportunity Zone list? Run only when the
+# lake holds the list, so an absent list never reads as "no".
+QOZ_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_tract_in_qoz_2027' AS rule_id, 'parcel' AS subject_kind,
+       p.parcel_uid AS subject_id, 'parcel_tract_in_qoz_2027' AS fact,
+       q.geoid IS NOT NULL AS value_bool,
+       CASE WHEN q.geoid IS NULL THEN [p.parcel_uid, p.address_id]
+            ELSE [p.parcel_uid, p.address_id, q.source_record_id] END AS citations
+FROM df_place p
+LEFT JOIN (SELECT geoid, min(source_record_id) AS source_record_id FROM df_qoz
+           WHERE superseded_at IS NULL AND vintage = 'qoz_2027' AND geo_type = 'tract'
+             AND measure = 'qoz_designated' AND value = 1
+           GROUP BY geoid) q ON q.geoid = p.tract
+WHERE p.tract IS NOT NULL;
+"""
+
 COMPANY_SITUS_SQL = """
 INSERT INTO df_rows BY NAME
 SELECT DISTINCT 'derived_facts.debtor_address_at_company_parcel' AS rule_id,
@@ -715,6 +830,33 @@ SELECT 'derived_facts.new_mortgage_after_deed_out.' || f.link AS rule_id,
        f.parcel_uid AS related_id, 'new_mortgage_after_deed_out' AS fact,
        l.lenders AS value_text, [f.debt_uid, f.deed_uid, f.mortgage_uid] AS citations
 FROM first f JOIN lender l ON l.instrument_uid = f.mortgage_uid;
+"""
+
+# A mortgage recorded the same day as a deed on its lot into one of its borrowers: the
+# printed pattern of a purchase-money loan. Names compare like every deed fact (df_who).
+SAME_DAY_DEED_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mort AS (
+    SELECT DISTINCT l.lien_uid, l.parcel_uid, i.recorded_on
+    FROM lien_status l
+    JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1) i
+      ON i.instrument_uid = l.lien_uid
+    WHERE l.legal_form = 'recorded_mortgage' AND i.recorded_on IS NOT NULL
+), borrower AS (
+    SELECT DISTINCT ip.instrument_uid,
+           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'borrower' AND ip.instrument_uid IN (SELECT lien_uid FROM mort)
+)
+SELECT 'derived_facts.mortgage_same_day_as_deed_to_borrower' AS rule_id,
+       'instrument' AS subject_kind, m.lien_uid AS subject_id, 'instrument' AS related_kind,
+       n.deed_uid AS related_id, 'mortgage_same_day_as_deed_to_borrower' AS fact,
+       true AS value_bool, [m.lien_uid, n.deed_uid, m.parcel_uid] AS citations
+FROM mort m JOIN df_deed d ON d.deed_on = m.recorded_on
+JOIN df_deed_name n ON n.deed_uid = d.deed_uid AND n.parcel_uid = m.parcel_uid
+                   AND n.role = 'grantee'
+JOIN borrower b ON b.instrument_uid = m.lien_uid AND b.who = n.who
+QUALIFY row_number() OVER (PARTITION BY m.lien_uid, n.deed_uid ORDER BY m.parcel_uid) = 1;
 """
 
 LIEN_SQL = """
@@ -1619,6 +1761,7 @@ def compute(
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
             con.execute(LENDER_TOOK_TITLE_SQL)
+            con.execute(SAME_DAY_DEED_SQL)
     if (registry_sources and _table_exists(con, "company_people")
             and _table_exists(con, "debtor_companies")):  # fmt: skip
         if not deeds:
@@ -1640,6 +1783,17 @@ def compute(
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    if _table_exists(con, "owners"):
+        con.execute(OWNER_SITUS_SQL)
+    _view(con, "df_situs", lake, owner_sources, "parcel", SITUS_COLS)
+    _view(con, "df_geo", lake, [GEOCODER[0]], GEOCODER[1], GEO_COLS)
+    con.execute(PLACE_SQL)
+    _view(con, "df_fac", lake, [PLANTS[0]], PLANTS[1], FAC_COLS)
+    con.execute(NEAREST_PLANT_SQL)
+    _view(con, "df_qoz", lake, [QOZ[0]], QOZ[1], QOZ_COLS)
+    row = con.execute("SELECT count(*) FROM df_qoz WHERE vintage = 'qoz_2027'").fetchone()
+    if row is not None and row[0] > 0:
+        con.execute(QOZ_SQL)
     # Court sources' filings, and the recorded judgments of the recorder sources the run reads
     # (equity.judgment_filings: judgment_uid = the recorded instrument).
     filing_sources = sorted(set(sources) | set(court_sources or []))

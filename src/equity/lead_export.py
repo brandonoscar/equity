@@ -33,7 +33,9 @@ Lines are never edited or removed by this tool.
 (config/intake_template.yaml: the template's 119 columns in its order, its dropdown values),
 one row per claim, released ones included and shown as such (the template keeps every
 judgment and flags it). A column is filled only from a run table; every other column is left
-blank, never guessed (INTAKE_FIELDS says how each filled column is read).
+blank, never guessed (INTAKE_FIELDS says how each filled column is read). Liens ahead of each
+claim and the equity behind it are worked out per claim (equity.matching.liens_ahead), beside
+the debtor-wide equity_est that `export` keeps.
     uv run python -m equity.lead_export intake --run NY [--min-amount 30000] [--no-header]
                                                [--keep statistics_only ...]
 
@@ -58,6 +60,7 @@ import datetime as dt
 import json
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -65,9 +68,9 @@ import duckdb
 import yaml
 
 from equity import big_creditors, buy_box, forensic, intake_docket, intake_liens, intake_screen
-from equity.matching import holders
+from equity.matching import holders, liens_ahead
 from equity.matching.derived_facts import obligor_classes
-from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
+from equity.matching.resolve import DERIVED, LAKE, STATES, _view, kind_attributes
 
 CONTACT_LOG = DERIVED / "contact_log.jsonl"
 TEMPLATE = Path(__file__).resolve().parents[2] / "config" / "intake_template.yaml"
@@ -77,14 +80,31 @@ ADDR_COLS = {"address_id": "VARCHAR", "line1": "VARCHAR", "city": "VARCHAR",
 # Optional run tables and the empty shape each takes when a run lacks it.
 OPTIONAL = {
     "matches": "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid, "
-               "NULL::VARCHAR AS decision WHERE false",
+               "NULL::VARCHAR AS decision, NULL::VARCHAR AS debtor_party_id WHERE false",
     "derived_fact": "SELECT NULL::VARCHAR AS subject_id, NULL::VARCHAR AS fact, "
                     "NULL::BOOLEAN AS value_bool, NULL::VARCHAR AS related_id, "
                     "NULL::VARCHAR AS value_text, NULL::DOUBLE AS value_num WHERE false",
     "people": "SELECT NULL::VARCHAR AS person_id, NULL::VARCHAR AS name WHERE false",
     "debtor_summary": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::DOUBLE AS parcel_value, "
                       "NULL::DOUBLE AS equity_est WHERE false",
+    "debtor_companies": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::VARCHAR AS sos_id, "
+                        "NULL::VARCHAR AS business_name, NULL::VARCHAR AS rule_id, "
+                        "NULL::VARCHAR AS decision, NULL::BOOLEAN AS ambiguous WHERE false",
+    "debtor_company_parcels": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::VARCHAR AS sos_id, "
+                              "NULL::VARCHAR AS business_name, NULL::VARCHAR AS decision, "
+                              "NULL::VARCHAR AS parcel_uid, NULL::VARCHAR AS owner_name, "
+                              "NULL::DOUBLE AS parcel_value WHERE false",
+    **liens_ahead.EMPTY,
 }  # fmt: skip
+# Registry entities that are assets in themselves, by the id prefix their source gives them:
+# a motor carrier registration (FMCSA census) and USPTO marks and patents. Every other linked
+# registry entity is listed under entities.
+ASSET_IDS = {
+    "USDOT:": "motor carrier (FMCSA)",
+    "USPTO-TM:": "trademark owner (USPTO)",
+    "USPTO-TA:": "trademark assignee (USPTO)",
+    "USPTO-PA:": "patent assignee (USPTO)",
+}
 
 EXPORT_SQL = """
 WITH c AS (
@@ -248,7 +268,11 @@ INTAKE_FIELDS: dict[str, str] = {
     "entry_date": "a court judgment's entry date (claims.claim_on); blank for recorded "
     "instruments and writ rows",
     "entry_method": "judgment_detail.entry_method, where the court source gives it",
-    "defendant_represented": "true where the court source names the defendant's lawyer",
+    "service_method": "judgment_detail.service_method, where the court source gives it",
+    "served_on": "judgment_detail.served_on: the date the docket shows the defendant served",
+    "defendant_appeared": "true where the court source names the defendant's lawyer or the "
+    "docket shows the defendant's answer (judgment_detail.defendant_represented, "
+    "defendant_appeared)",
     "creditor_names": "the creditor of record as written: the original creditor (a later "
     "holder is in holder_of_record)",
     "assignments": "each assignment of record, oldest first: date, assignor to assignee, and "
@@ -283,8 +307,25 @@ INTAKE_FIELDS: dict[str, str] = {
     "parcels_matched": "how many auto-matched parcels",
     "homestead": "true when derived fact homestead_exemption_parcels is above 0 for one of "
     "the claim's people",
-    "equity_est": "the debtor's gross equity estimate (debtor_summary.equity_est)",
-    "equity_basis": "how equity_est is worked out",
+    "liens_ahead": "each open lien dated on or before the claim on one of its auto-matched "
+    "parcels, oldest first: date, type, holder, stated amount, parcels, the reasons it looks "
+    "unperfected, ref (equity.matching.liens_ahead: the run's open claims and open mortgages); "
+    "with --index, followed by each linked parcel's lien stack in the search index (open "
+    "encumbrances and delinquent tax listings ahead of the claim's date: equity.intake_liens), "
+    "and the parcel's value less them, when every amount is stated, in equity_basis",
+    "equity_behind": "the claim's parcels' values less every lien ahead at its stated amount, "
+    "in recorded order; blank with no value, or where mortgages were not checked "
+    "(equity.matching.liens_ahead)",
+    "equity_basis": "each parcel's value with its source, basis and tax year, the liens "
+    "subtracted, and the second estimate with the liens that look unperfected removed",
+    "entities": "registry entities an auto rule links to one of the claim's debtor parties "
+    "(debtor_companies: the debtor's own organization, or a company the debtor is an officer "
+    "of at the same address): name, id and rule; asset registries are under other_assets",
+    "entity_property": "parcels those entities own (debtor_company_parcels): parcel, owner "
+    "name, the entity, and the parcel's value where loaded",
+    "other_assets": "linked entities from asset registries (ASSET_IDS: FMCSA motor carrier "
+    "registrations, USPTO trademark owners and patent and trademark assignees): kind, name, "
+    "id and rule. Aircraft and documented vessels are not loaded",
     "other_claims": "the run's other claims naming one of the same people: creditor, amount, "
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
@@ -307,20 +348,12 @@ INTAKE_FIELDS: dict[str, str] = {
     "another court or post-judgment discovery",
     "last_enforcement_on": "the latest of those entries' dates",
     "last_docket_entry_on": "CourtListener's date of the docket's last filing",
-    "liens_ahead": "with --index: per linked parcel, the open encumbrances and delinquent tax "
-    "listings ahead of the claim's date, at their stated amounts (equity.intake_liens); the "
-    "parcel's value less them, when every amount is stated, is added to equity_basis",
     "priority": "1-based rank by the buy box (config/buy_box.yaml: flags met, then amount, "
     "then oldest); a rank, never a reason to drop a row",
 }
 DOCKET_FIELDS = ("docket_url", "case_filed_on", "documents_pulled", "satisfaction_date",
                  "execution_status", "last_enforcement_on", "last_docket_entry_on",
-                 "priority", "liens_ahead")  # fmt: skip
-EQUITY_BASIS = (
-    "all of the debtor's matched parcels: value as each source gives it (latest appraisal or "
-    "assessment), less open recorded mortgages at their recorded amounts; other liens ahead "
-    "are not subtracted"
-)
+                 "priority")  # fmt: skip
 _COLUMN_KEYS = {"header", "field", "values"}
 
 
@@ -380,7 +413,8 @@ def _flags(con: duckdb.DuckDBPyConnection, folder: Path) -> dict[tuple[str, str]
 
 
 CLAIM_COLS = ("claim_kind", "released", "legal_form", "debt_kind", "claim_on", "amount",
-              "court_level", "entry_method", "defendant_represented", "case_type",
+              "court_level", "entry_method", "defendant_represented", "service_method",
+              "served_on", "defendant_appeared", "case_type",
               "nature_of_suit", "debtor_party_kinds", "person_ids", "debtor_party_ids",
               "creditor_names", "source_id")  # fmt: skip
 
@@ -441,12 +475,43 @@ def _review_parcels(con: duckdb.DuckDBPyConnection) -> dict[str, list[str]]:
     return out
 
 
+def _companies(con: duckdb.DuckDBPyConnection) -> defaultdict[str, dict[str, list[str]]]:
+    """debtor party -> {entities, assets, property}: its auto-linked registry entities
+    (asset registries apart, by ASSET_IDS) and the parcels they own, each as text."""
+    out: defaultdict[str, dict[str, list[str]]] = defaultdict(
+        lambda: {"entities": [], "assets": [], "property": []})  # fmt: skip
+
+    rows = con.execute("""
+        SELECT DISTINCT debtor_party_id, sos_id, business_name, rule_id,
+               coalesce(ambiguous, false) FROM debtor_companies
+        WHERE decision = 'auto' ORDER BY ALL""").fetchall()  # fmt: skip
+    for party, sos_id, name, rule, ambiguous in rows:
+        kind = next((k for p, k in ASSET_IDS.items() if str(sos_id).startswith(p)), None)
+        text = (
+            f"{name} [{sos_id}] ({rule}{', name shared by several entities' if ambiguous else ''})"
+        )
+        if kind:
+            out[party]["assets"].append(f"{kind}: {text}")
+        else:
+            out[party]["entities"].append(text)
+    rows = con.execute("""
+        SELECT DISTINCT debtor_party_id, parcel_uid, owner_name, business_name, sos_id,
+               parcel_value FROM debtor_company_parcels
+        WHERE decision = 'auto' AND parcel_uid IS NOT NULL ORDER BY ALL""").fetchall()  # fmt: skip
+    for party, parcel, owner, name, sos_id, value in rows:
+        worth = f"value {float(value):.2f}" if value is not None else "no value loaded"
+        out[party]["property"].append(f"{parcel} {owner} via {name} [{sos_id}] {worth}")
+    return out
+
+
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
+    mortgage_sources: list[str] | None = None,
 ) -> list[dict[str, Any]]:  # fmt: skip
     """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
-    With `lake`, the claims' assignments are read from their sources' stored rows."""
+    With `lake`, the claims' assignments are read from their sources' stored rows, and the
+    lenders of the mortgages ahead from `mortgage_sources`."""
     cols, data = _query(con, sql_summary, "", False, min_amount, county)
     claims = _claims(con)
     attrs, restricted = kind_attributes()
@@ -458,6 +523,11 @@ def intake_rows(
     if lake is not None and sources:
         holders.build(con, lake, sources, "intake_assignment")
         assigned = holders.by_claim(con, "intake_assignment")
+    liens_ahead.build(con, assigned=set(assigned))
+    if lake is not None and mortgage_sources:
+        liens_ahead.lenders(con, lake, mortgage_sources)
+    ahead = liens_ahead.by_claim(con)
+    companies = _companies(con)
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
@@ -500,7 +570,7 @@ def intake_rows(
             for o in others)  # fmt: skip
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
-        eq = rec["equity_est"]
+        la = ahead.get(uid) or {"liens": [], "values": []}
         bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
         notes += [f"people {'; '.join(people)}"] if people else []
@@ -524,7 +594,11 @@ def intake_rows(
             "entry_date": on if c["claim_kind"] == "judgment" and not uid.startswith("writ:")
             else None,
             "entry_method": c["entry_method"],
-            "defendant_represented": True if c["defendant_represented"] else None,
+            "service_method": c["service_method"],
+            "served_on": c["served_on"],
+            "defendant_appeared": True
+            if c["defendant_represented"] or c["defendant_appeared"]
+            else None,
             "assignments": "; ".join(holders.describe(x) for x in links),
             "assignment_count": len(links) or None,
             "holder_of_record": "; ".join(holders.holder_of_record(assigned.get(uid, []))),
@@ -549,8 +623,12 @@ def intake_rows(
             "parcels": rec["parcels"],
             "parcels_matched": rec["parcels_matched"],
             "homestead": True if homestead & set(people) else None,
-            "equity_est": round(float(eq), 2) if eq is not None else None,
-            "equity_basis": EQUITY_BASIS if eq is not None else None,
+            "liens_ahead": "; ".join(liens_ahead.describe(x) for x in la["liens"]),
+            "equity_behind": la.get("equity_recorded"),
+            "equity_basis": liens_ahead.basis(la) if rec["parcels_matched"] else None,
+            "entities": "; ".join(e for p in parties for e in companies[p]["entities"]),
+            "entity_property": "; ".join(e for p in parties for e in companies[p]["property"]),
+            "other_assets": "; ".join(e for p in parties for e in companies[p]["assets"]),
             "other_claims": other_text,
             "paid_another": True if any(claims[o]["released"] for o in others) else None,
             "claim_class": "commercial" if "commercial_judgments" in hits else None,
@@ -650,6 +728,7 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
            template: Path = TEMPLATE, header: bool = True,
+           mortgage_sources: list[str] | None = None,
            screens: Path = intake_screen.CONFIG, keep: frozenset[str] = frozenset(),
            dockets: Path = intake_docket.DOCKETS, box: Path = buy_box.CONFIG,
            index: Path | None = None,
@@ -657,15 +736,19 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     """Write the run's claims in the intake template's columns to `out` as CSV, after the
     intake screens, in buy-box order; the rows they take out go to excluded_path(out) with
     the reason first. Rows out only for being statistics-file rows go, in buy-box order by
-    the file's figure, to queue_path(out) for `equity.docket_pull pull --intake`. Returns the
-    main sheet's row count; `report` (if given) gets the counts per reason, the docket-backed
-    and queued counts and the screen registries the lake lacked."""
+    the file's figure, to queue_path(out) for `equity.docket_pull pull --intake`. Lenders of
+    the mortgages ahead are read from `mortgage_sources` (default: the run's state's recorder
+    sources in resolve.STATES). Returns the main sheet's row count; `report` (if given) gets
+    the counts per reason, the docket-backed and queued counts and the screen registries the
+    lake lacked."""
     cols = load_template(template)
     sc = intake_screen.load(screens)
     bb = buy_box.load(box)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
-    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
+    if mortgage_sources is None:
+        mortgage_sources = list(STATES.get(run.upper(), {}).get("mortgages", []))
+    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake, mortgage_sources)
     solvent = intake_screen.solvent_names(lake, sc)
     big = big_creditors.load(cut_at=sc.name_cut_length)
     kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets), big)

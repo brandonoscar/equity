@@ -7,6 +7,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import duckdb
 import pytest
 
 from equity import big_creditors, lead_export
@@ -108,6 +109,11 @@ def test_intake_writes_every_claim_in_the_template_columns(
     config: None,  # noqa: F811
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    # j1's docket: served (method not stated) and answered.
+    _write(lake / "zz.court" / "judgment_detail" / "0.parquet", [
+        {"judgment_uid": "j1", "entry_method": "default", "court_level": "county",
+         "service_method": "unknown", "served_on": "2020-02-03", "defendant_appeared": True,
+         "source_id": "zz.court"}])  # fmt: skip
     _run(lake, tmp_path / "zz")
     for name in ("open_claims", "more_than_one_home"):
         spec = searches.load(Path(__file__).parents[1] / f"config/searches/{name}.yaml")
@@ -125,7 +131,7 @@ def test_intake_writes_every_claim_in_the_template_columns(
     out = tmp_path / "intake.csv"
     kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
     report: dict[str, object] = {}
-    assert lead_export.intake("ZZ", out, report=report, **kw) == 4  # type: ignore[arg-type]
+    assert lead_export.intake("ZZ", out, mortgage_sources=["zz.recorder"], report=report, **kw) == 4  # type: ignore[arg-type]
     # Nothing in the fixture trips a screen; the registries for the solvent check are absent
     # from this lake and are reported as not checked, never as passed.
     assert (report["excluded"], report["reasons"]) == (0, {})
@@ -149,6 +155,10 @@ def test_intake_writes_every_claim_in_the_template_columns(
         "2020-06-01", "BIG LENDER INC", "JOHN A SMITH")  # fmt: skip
     assert (j1["Debtor type"], j1["Number of parcels linked"], j1["Homestead claimed"]) == (
         "Individual", "3", "Yes")  # fmt: skip
+    assert (j1["Service method"], j1["Service date"], j1["Defendant appeared or had a lawyer"]) == (
+        "Unknown", "2020-02-03", "Yes")  # fmt: skip
+    assert (i1["Service method"], i1["Service date"], i1["Defendant appeared or had a lawyer"]) == (
+        "", "", "")  # fmt: skip
     assert (
         j1["Other judgments against debtor"] == "OLD BANK 1000.0 2020-01-01 no release found [i1]"
     )
@@ -165,6 +175,28 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert (i1["Current holder of record"], i1["Number of assignments"]) == ("TESTBUYER LLC", "1")
     assert i1["Assignments of record"] == "2021-02-01 OLD BANK to TESTBUYER LLC (recorded, a9)"
     assert j1["Satisfaction status"] == ""  # a court release may be a vacatur: flag only
+    # Liens ahead of j1 (2020-06-01) on its parcels, oldest first: the mortgage (lender
+    # inactive) and i1 (its creditor is inactive too, but i1 was assigned: no reason).
+    assert j1["Liens ahead"] == (
+        "2018-01-01 mortgage OLD BANK 100000.00 on 36061-2 (looks unperfected: "
+        "lender_not_active) [M0]; 2020-01-01 claim OLD BANK 1000.00 on 36047-3, 36061-1, "
+        "36061-2 [i1]")  # fmt: skip
+    # 36047 has no recorder index loaded: mortgages not checked there, so no estimate.
+    assert (j1["Estimated equity"], i2["Liens ahead"]) == ("", "")
+    assert j1["Equity estimate basis"] == (
+        "value 36061-1 1.00 appraised 2026 source not named; 36061-2 1.00 appraised 2025 "
+        "source not named; mortgages not checked in every county of the debtor's parcels "
+        "(no recorder index loaded): no estimate")  # fmt: skip
+    assert (i2["Equity estimate basis"], i3["Equity estimate basis"]) == (
+        "no parcel value loaded: no estimate", "")  # fmt: skip
+    # Registry entities linked to the debtor, and the parcels they own.
+    assert (j1["LLCs and entities linked"], j1["Entity property"]) == (
+        "Smith Holdings, LLC [B9] (person_officer_address)",
+        "36061-5 SMITH HOLDINGS LLC via Smith Holdings, LLC [B9] value 1.00")  # fmt: skip
+    assert (i2["LLCs and entities linked"], i2["Entity property"]) == (
+        "Acme Holdings, LLC [A1] (org_name_registry)",
+        "36061-4 ACME HOLDINGS L.L.C. via Acme Holdings, LLC [A1] no value loaded")  # fmt: skip
+    assert {r["Other assets"] for r in rows.values()} == {""}
     assert i1["Lead flags"].split("; ") == ["assignment_found", "more_than_one_home", "open_claims"]
     i1_refs = i1["Notes"].split("; ", 1)[1]  # after the buy-box flags
     assert i1_refs.startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
@@ -228,3 +260,24 @@ def test_creditor_class_is_government_by_kind_or_by_every_name() -> None:
         "government")  # fmt: skip
     assert lead_export.creditor_class(None, ["CITY OF X", "ACME LLC"], set(), public) is None
     assert lead_export.creditor_class(None, [], set(), public) is None
+
+
+def test_asset_registries_are_listed_apart_from_other_entities() -> None:
+    con = duckdb.connect()
+    con.execute("CREATE TABLE debtor_companies AS SELECT * FROM (VALUES "
+                "('d1', 'USDOT:77', 'TESTHAUL LLC', 'org_name_registry', 'auto', false), "
+                "('d1', 'USPTO-TM:9:10-1', 'TESTHAUL LLC', 'org_name_registry', 'auto', false), "
+                "('d1', 'S1', 'TESTHAUL LLC', 'org_name_registry', 'auto', true), "
+                "('d1', 'S2', 'TESTOTHER LLC', 'person_officer_zip', 'review', false)) "
+                "t(debtor_party_id, sos_id, business_name, rule_id, decision, ambiguous)"
+                )  # fmt: skip
+    con.execute(f"CREATE VIEW debtor_company_parcels AS "
+                f"{lead_export.OPTIONAL['debtor_company_parcels']}")  # fmt: skip
+    links = lead_export._companies(con)
+    assert links["d1"]["assets"] == [
+        "motor carrier (FMCSA): TESTHAUL LLC [USDOT:77] (org_name_registry)",
+        "trademark owner (USPTO): TESTHAUL LLC [USPTO-TM:9:10-1] (org_name_registry)"]  # fmt: skip
+    # A review link is not listed; a name several entities share says so.
+    assert links["d1"]["entities"] == [
+        "TESTHAUL LLC [S1] (org_name_registry, name shared by several entities)"]  # fmt: skip
+    assert links["nobody"] == {"entities": [], "assets": [], "property": []}

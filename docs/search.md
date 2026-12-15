@@ -169,7 +169,9 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   `gate eligible` or `gate blocked: <reasons>` and `DECEASED FLAG`, `--show` lists the
   gated rows and death records, and leads carry `gate_eligible`, `gate_blocks`,
   `deceased_flag` and `death_date`. Death lists run per county run (`IL-COOK`), not per
-  state, so they load only where a state folder holds `death_flags.parquet`.
+  state, so they load only where a state folder holds `death_flags.parquet`. Each claim's
+  assignments of record (`claim_assignment.parquet`, `equity.matching.holders`) load as
+  `m_claim_assignment`, read by the collect grade's holder check.
 - **Name flags.** Each printed name gets `name_flag`: `placeholder` (no real word: Ohio's
   statewide `39005 | <parcel id>`), `withheld`, `continued` (`... (CONT'D #1 OF #4)`),
   `government` (cities, counties, treasurers: usually the creditor) or `one_word`. Flagged
@@ -285,7 +287,7 @@ read; unknown means the fact is not collected yet, never that it is fine.
 | standing | default judgment or judgment entered, or a recorded lien with no release | satisfied, vacated, dismissed, closed for bankruptcy | case status says neither |
 | enforce_window | before the last day to enforce | past it | no confirmed state rule |
 | lien_recorded | a recorded judgment lien names the debtor | its lien period ended | a court case with no recorded lien linked |
-| holder | | | always (assignments are not collected) |
+| holder | a loaded assignment of record names who holds it now (its latest assignee: `m_claim_assignment`) | | no assignment loaded (the creditor of record may have sold it in a record not loaded), or the latest one names no assignee |
 | senior_debt | equity behind the lien > 0 | equity <= 0 | the county's mortgages are not loaded |
 | title | the debtor is the only owner of record | | co-owners (tenancy by the entireties possible) |
 | homestead | no exemption on the roll | exemption in an unlimited-homestead state | exemption elsewhere, or not on the roll |
