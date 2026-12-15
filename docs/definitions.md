@@ -90,6 +90,7 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `instrument.legal_desc_raw` (eviction sources) | the premises the case or notice is about, as printed (`property_address` in the source config: street, city, state and ZIP joined); a block-level address ('700 Block Of ...') is kept as text only, with no address row. The tenant living there is never stored |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
+| `judgment_detail.service_method`, `served_on`, `defendant_appeared` | as the docket shows them, read only where a court config sets the rules (Citrus County FL, `service` in `config/courts_state/fl.citrus.civil.yaml`) and only for a case with one defendant, from entries dated on or before the judgment: `served_on` the first return of service marked served; `service_method` `posting` when that return says posted, `unknown` when it names no method, `publication` when there is no served return and a proof of publication is docketed; `defendant_appeared` true on the defendant's answer, false on a clerk's default with no answer, empty otherwise. Empty never means not served or did not appear |
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |
 | `claim_holder.holder_type` | as the record shows the holder: `original_creditor` (the plaintiff), `bankruptcy_trustee`, `receiver`, `estate`, `trust`, `government`, `bank` (a registry or FDIC record says so), `individual` / `business` (party kind); `debt_buyer` and `law_firm` only from a published registry or license list; otherwise `unknown` |
 | `forced_sale.status`, `surplus_status`, `surplus_claim.result` | as the sale record or court order states them |
@@ -358,6 +359,27 @@ types (`RELEASE`, `PARTIAL_RELEASE`): lien status reads `RELEASE` to close a lie
 way is `EASEMENT` (V0051). None of these types is in `config/doc_types.yaml`, so none is a lien
 or an encumbrance in the temporal views.
 
+### Chain of title from the deed indexes (`ownership_period`; search index `ownership_periods`)
+Rule `chain_of_title.deed_chain` v1 (`equity.chain_of_title`). One chain per parcel and source:
+the source's DEED instruments tied to the parcel (`instrument_parcel`) with a recording date.
+The search index stores it as `ownership_periods` (compact); `equity.chain_of_title lake` writes
+the same periods to the lake as `ownership_period` rows of the recorder's own source
+(`ownership_period/deed_chain.parquet`), each with its opening deed's provenance, book and page.
+| Column | Definition |
+|---|---|
+| order of the deeds | recording date; among deeds recorded the same day, a deed whose grantor has the chain key of a grantee of another of them comes after it; then `instrument_uid`. The index has no time of day |
+| `valid_from`, `valid_to` | a deed opens a period for each grantee it names on its recording date; the next deed of the chain closes it on its own recording date (`valid_to` empty: no later deed is loaded). A deed is read as conveying the parcel: a conveyance of part of an interest is not marked in the index, so it closes the earlier holders' periods too. A deed naming no grantee opens no period |
+| `owner_seq` | the grantees of the deeds recorded on one day numbered in deed order, then by name, so (source, parcel, `owner_seq`, `valid_from`) is unique |
+| chain key | how the chain compares names: the printed name without the tenancy and marital tags (`equity.matching.names.TAGS`: JTWROS, JT TEN, TEN COM, H/W, ET UX, L/E, LIFE ESTATE...) then `name_key`; a name the index flags `placeholder` or `withheld` is no name |
+| `deed_subtype` (lake `warranty_type`) | the kind of deed the recorder's own code table names for the deed's `doc_type_raw` (its code, or the label the config gives it: `desc`, `name`, `description`, or the code itself), the first of these the label prints: `without_warranty` (W/O, WITHOUT or NO WARRANTY), `special_warranty`, `limited_warranty`, `warranty`, `quitclaim`, `grant` (GRANT DEED), `bargain_and_sale`, `trustee` (TRUSTEE'S DEED, SUBSTITUTE TRUSTEE DEED), `sheriff`, `tax` (TAX DEED, TAX SALE DEED), `certificate_of_title`, `in_lieu_of_foreclosure`, `foreclosure`, `in_rem`, `correction`, `confirmatory`, `gift`, `donation`, `life_estate`, `partition`, `survivorship`, `bankruptcy`, `from_estate`, `condemnation`, `court_order`, `adverse_possession`, `timeshare`. Empty when the label names none of them (DEED, TRANSFER, DEED OTHER) or the source has no code table in `config/recorders/` (statewide last-sale files, ms.desoto's bare codes). `python -m equity.chain_of_title subtypes` lists every code |
+| `tenancy` | the form of ownership the grantee string literally prints, the patterns of `owner_tenancy` (`equity.matching.names.TENANCY`): `entireties`, `joint_survivorship`, `in_common`, `life_estate`, `community`, `spouses` (H/W, ET UX); empty when it prints none. In the lake row, `survivorship` is true only for `joint_survivorship` and `life_estate` only for `life_estate`; nothing else is set from it |
+| sole-owner window | a period whose deed names one grantee chain key and no grantee without a name (`search --parcel` `chain.sole_owner_windows`) |
+| holders on a date | the periods with `valid_from` on or before it and `valid_to` after it or empty: a deed recorded that day is in force that day (`--parcel --as-of` `as_of.chain_owners`; the title report's vesting at each lien's recording date) |
+
+Legal description parts (subdivision, lot, block) are not stored: the lake `instrument` has
+only `legal_desc_raw`, and reading parts out of that text is legal-description matching, which
+needs an approved rule.
+
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
 
@@ -433,6 +455,20 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
 | `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
 | `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0052) |
+
+### Chain of title (search index `chain_facts`)
+Rule `chain_of_title.<fact>` v1, in `derived_fact`'s columns (subject, related, value, as_of,
+citations as `source_id:instrument_uid`). Stored in the search index only: `derived_fact`'s
+CHECK lists its fact names, so writing them there needs a migration that adds these five.
+as_of is the latest recording date in the deed's chain (for `parcel_no_deed_loaded`, in the
+parcel's county).
+| Fact | Subject | Value | Definition |
+|---|---|---|---|
+| `deed_grantor_not_prior_grantee` | deed × previous deed of the chain | yes/no | yes when no grantor of the deed has the chain key of a grantee of the previous deed, no when one has; no row when either deed names nobody |
+| `grantor_prior_conveyance_days` | deed × earlier deed | number | days from the latest earlier deed of the chain granted by one of this deed's grantors (same chain key) to this deed, when no deed from that earlier one up to this one names that grantor as a grantee; no row otherwise. A correction or re-recorded deed gives a row too (its subtype says which) |
+| `deed_co_owners_changed` | deed × previous deed | text | `added`, `removed` or `added_and_removed`: the two deeds' grantee chain keys share at least one name and are not the same; no row when they are the same, share none, or either names nobody |
+| `chain_owner_unknown` | deed × parcel | yes | the deed names no grantee with a name, so the chain names no holder from it to the next deed |
+| `parcel_no_deed_loaded` | parcel | yes | the parcel (any source's record) has no dated DEED in the index, and its county (five-digit prefix) has at least one; cites the parcel's records, there being no deed to cite |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 

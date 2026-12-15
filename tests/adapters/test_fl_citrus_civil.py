@@ -308,8 +308,9 @@ def _zip(dob: bool = True) -> bytes:
         party_rows.append({"UniformCaseNumber": UCN, "Description": "Attorney",
                            "LastName": "LAWYER", "BarNumber": "1"})  # fmt: skip
         z.writestr("export_Party.csv", _csv(party_rows))
-        z.writestr("export_Docket.csv", _csv([*DOCKETS, {"UniformCaseNumber": UCN,
-                   "DocketDate": " 2026-01-01 00:00:00", "dockettext": "ANSWER"}]))  # fmt: skip
+        z.writestr("export_Docket.csv", _csv([*DOCKETS, *({"UniformCaseNumber": UCN,
+                   "DocketDate": " 2026-01-01 00:00:00", "dockettext": x}
+                   for x in ("NOTICE OF HEARING", "ANSWER"))]))  # fmt: skip
     return buf.getvalue()
 
 
@@ -319,7 +320,9 @@ def test_unpack_drops_sensitive_columns_attorneys_and_other_docket_rows() -> Non
     assert all(not {"DOB", "Race", "DLNo", "BarNumber"} & set(p) for p in data["parties"])
     assert all(p["Description"] != "Attorney" for p in data["parties"])
     assert len(data["parties"]) == len(PARTIES)
-    assert [d["dockettext"] for d in data["dockets"]].count("ANSWER") == 0
+    texts = [d["dockettext"] for d in data["dockets"]]
+    assert "NOTICE OF HEARING" not in texts  # nothing about a judgment or its service
+    assert texts.count("ANSWER") == 1  # kept: the service rules read it
     empty = io.BytesIO()
     zipfile.ZipFile(empty, "w").close()
     assert unpack_export(empty.getvalue(), load_config().docket_keep) == {
@@ -537,3 +540,56 @@ def test_a_judgment_has_its_court_level_and_entry_method() -> None:
         "fl.citrus:X4": ("circuit", "default"),
     }
     assert len(judgments) == 3
+
+
+def test_service_and_appearance_from_the_docket() -> None:
+    """A one-defendant case: served on the first RETURN OF SERVICE-SERVED (posted), answered
+    before the judgment; entries after the judgment do not count."""
+    dockets = [_docket(" 2026-03-20 00:00:00", "RETURN OF SERVICE-UNSERVED"),
+               _docket(" 2026-04-02 00:00:00", "RETURN OF SERVICE-SERVED - POSTED"),
+               _docket(" 2026-05-01 00:00:00", "RETURN OF SERVICE-SERVED"),
+               _docket(" 2026-05-10 00:00:00", "DEFENDANT'S ANSWER AND AFFIRMATIVE DEFENSES"),
+               *DOCKETS[:2]]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    [d] = _of(out, "judgment_detail")
+    assert (d["service_method"], d["served_on"], d["defendant_appeared"]) == (
+        "posting",
+        date(2026, 4, 2),
+        True,
+    )
+    # the same docket with two defendants: the docket does not say which one
+    two = [
+        *PARTIES,
+        {
+            "UniformCaseNumber": UCN,
+            "Description": "Defendant",
+            "PartyType": "PRIMARY",
+            "LastName": "ROE",
+            "FirstName": "TESTOWNER",
+        },
+    ]
+    [d2] = _of(_norm(_fetched([CASE], two, dockets)), "judgment_detail")
+    assert (d2["service_method"], d2["served_on"], d2["defendant_appeared"]) == (None,) * 3
+
+
+@pytest.mark.parametrize(("texts", "want"), [
+    ([], (None, None, None)),
+    (["RETURN OF SERVICE-SERVED", "RETURN OF SERVICE-SERVED (POSTED)"], ("unknown", 1, None)),
+    (["RETURN OF SERVICE-SERVED (POSTED)"], ("posting", 1, None)),
+    (["PROOF OF PUBLICATION", "MOTION FOR DEFAULT/DEFAULT - ENTERED"],
+     ("publication", None, False)),
+    (["MOTION FOR DEFAULT/DEFAULT NOT ENTERED"], (None, None, None)),
+    (["MOTION FOR DEFAULT/DEFAULT - ENTERED", "ANSWER"], (None, None, True)),
+    (["PLAINTIFFS ANSWER TO COUNTERCLAIM", "ANSWER TO COUNTERCLAIM"], (None, None, None)),
+    (["CERTIFICATE OF SALE/PROOF OF PUBLICATION"], (None, None, None)),
+])  # fmt: skip
+def test_service_rules(texts: list[str], want: tuple[Any, ...]) -> None:
+    from equity.adapters.fl.citrus_civil import service_facts
+
+    day = date(2026, 1, 1)
+    rules = load_config().service
+    method, served, appeared = service_facts(rules, [(day, t) for t in texts], day)
+    assert (method, 1 if served == day else served, appeared) == want
+    # entries dated after the judgment are not read; no rules, nothing read
+    assert service_facts(rules, [(day, t) for t in texts], date(2025, 12, 31)) == (None,) * 3
+    assert service_facts(None, [(day, t) for t in texts], day) == (None,) * 3

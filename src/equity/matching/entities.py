@@ -18,9 +18,10 @@ role, title) and the role holders' `party` and `address` rows.
 Registries a run reads: its state's SOS registry (STATES "registries"), plus, optionally,
 the national lists that name the people behind businesses (FMCSA carrier officers, NPI
 authorized officials, IRS 990 officers, SEC Form D related persons, insiders and adviser
-owners, MSHA mine controllers, FCC licensees, lobbying registrants) and the state's license
-boards (resolve.optional_registries). All are filtered to businesses whose jurisdiction is in
-the run's state: an organization name is unique only within one state.
+owners, MSHA mine controllers, FCC licensees, lobbying registrants), the owners of
+registered assets (USPTO trademark owners, patent and trademark assignees) and the state's
+license boards (resolve.optional_registries). All are filtered to businesses whose
+jurisdiction is in the run's state: an organization name is unique only within one state.
 
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   owner_companies   owner organization -> registry entity, per parcel
