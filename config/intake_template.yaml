@@ -106,7 +106,7 @@ columns:
   - {header: Costs}
   - {header: Attorney fees}
   - {header: Total judgment amount, field: amount}
-  - {header: Amount source}
+  - {header: Amount source, field: amount_source}
   - {header: Post-judgment interest rate (%)}
   - {header: Interest rate basis}
   - {header: Payments or credits of record}
@@ -126,12 +126,12 @@ columns:
   - {header: Clock status}
   - {header: Possible tolling events}
   # Bankruptcy
-  - {header: Debtor bankruptcy}
-  - {header: Bankruptcy court and case number}
-  - {header: Chapter}
-  - {header: Petition date}
+  - {header: Debtor bankruptcy, field: bankruptcy}
+  - {header: Bankruptcy court and case number, field: bankruptcy_case}
+  - {header: Chapter, field: bankruptcy_chapter}
+  - {header: Petition date, field: bankruptcy_filed}
   - {header: Conversion}
-  - {header: Bankruptcy outcome}
+  - {header: Bankruptcy outcome, field: bankruptcy_outcome}
   - {header: Outcome date}
   - {header: Automatic stay dates}
   - {header: Lien attached before filing}
@@ -159,7 +159,7 @@ columns:
   - {header: Business activity signals}
   - {header: Divorce or co-owner death}
   # Buyer review
-  - {header: Commercial or consumer, field: claim_class, values: {commercial: Commercial}}
+  - {header: Commercial or consumer, field: claim_class, values: {commercial: Commercial, consumer: Consumer}}
   - {header: Lead flags, field: lead_flags}
   - {header: Why the holder may sell}
   - {header: Priority}

@@ -35,6 +35,17 @@ one row per claim, released ones included and shown as such (the template keeps 
 judgment and flags it). A column is filled only from a run table; every other column is left
 blank, never guessed (INTAKE_FIELDS says how each filled column is read).
     uv run python -m equity.lead_export intake --run NY [--min-amount 30000] [--no-header]
+                                               [--keep statistics_only ...]
+
+Before writing, the intake screens (config/intake_screens.yaml, equity.intake_screen) take
+out rows the buyer cannot use, into intake_<date>_excluded.csv with the reason first:
+placeholder debtors (Schedule A sellers, Does), intellectual-property cases, debtors that
+are active FDIC-insured banks or SEC reporting companies (exact name match), consumer claims
+below the configured minimum, and rows only the FJC statistics file states (no docket: no
+award, no satisfaction; their amount moves to Amount source and they are flagged
+needs_docket). `--keep <reason>` keeps a reason's rows in the main sheet, flagged. A
+bankruptcy whose debtor has the debtor's name (the run's bankruptcy_flags) fills the
+bankruptcy columns as a name match to review.
 
 Output names people: it goes under data/derived/ (git-ignored) and nowhere else.
 """
@@ -53,6 +64,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import intake_screen
 from equity.matching import holders
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
@@ -250,7 +262,16 @@ INTAKE_FIELDS: dict[str, str] = {
     "attorney_names": "the attorney of record, where the court source names one",
     "debtor_names": "the people the claim names (people.parquet)",
     "debtor_kind": "person or org when every debtor party of the claim is that kind",
-    "amount": "the claim's amount as the source states it",
+    "amount": "the claim's amount as the source states it; blank for a statistics-file row "
+    "(the FJC figure is in amount_source, not the award)",
+    "amount_source": "where amount comes from; for an FJC statistics-file row, its figure and "
+    "that it is not the award (equity.intake_screen)",
+    "bankruptcy": "a bankruptcy case whose debtor has the claim debtor's name "
+    "(bankruptcy_flags.parquet): a name match to review, never a confirmed filing",
+    "bankruptcy_case": "court and case of each name-matched bankruptcy",
+    "bankruptcy_chapter": "chapter of each name-matched bankruptcy, where the docket gives it",
+    "bankruptcy_filed": "filing date of each name-matched bankruptcy",
+    "bankruptcy_outcome": "dismissed, discharged, closed or open, from the bankruptcy docket",
     "satisfaction": "satisfied: a recorded release of the instrument was found (a court "
     "judgment's release may be a satisfaction or a vacatur: see lead_flags)",
     "lien_recorded": "true for a recorded lien (legal form recorded_lien)",
@@ -265,9 +286,13 @@ INTAKE_FIELDS: dict[str, str] = {
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
     "release found",
-    "claim_class": "commercial when the commercial_judgments search lists the claim",
+    "claim_class": "commercial when the commercial_judgments search lists the claim; consumer "
+    "when the debtor is a person and a creditor is a consumer lender or debt buyer "
+    "(config/intake_screens.yaml)",
     "lead_flags": "every saved search whose output lists the claim, one of its people, one "
-    "of its debtor parties or one of its matched parcels; release_found; assignment_found",
+    "of its debtor parties or one of its matched parcels; release_found; assignment_found; "
+    "the intake screens' flags (needs_docket, name_cut, consumer_creditor) and, on a kept "
+    "row, the screen reasons it was kept despite",
     "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
     "creditor's registry status, contacts logged, derived facts",
 }
@@ -365,6 +390,24 @@ def _split(text: Any) -> list[str]:
     return [x for x in str(text or "").split("; ") if x]
 
 
+def _bankruptcies(folder: Path) -> dict[str, list[dict[str, Any]]]:
+    """person_id -> the run's name-matched bankruptcy cases (bankruptcy_flags.parquet), or
+    nothing when the run read no bankruptcy source."""
+    path = folder / "bankruptcy_flags.parquet"
+    if not path.exists():
+        return {}
+    con = duckdb.connect()
+    cur = con.execute("SELECT DISTINCT person_id, court_id, case_uid, chapter, filed_on, status "
+                      "FROM read_parquet(?) ORDER BY filed_on, case_uid", [str(path)])  # fmt: skip
+    names = [d[0] for d in cur.description]
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in cur.fetchall():
+        rec = dict(zip(names, r, strict=True))
+        out.setdefault(str(rec["person_id"]), []).append(rec)
+    con.close()
+    return out
+
+
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
@@ -385,6 +428,7 @@ def intake_rows(
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
+    bankrupt = _bankruptcies(folder)
     by_person: dict[str, list[str]] = {}
     for uid, c in claims.items():
         for pid in c["person_ids"] or []:
@@ -423,6 +467,7 @@ def intake_rows(
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         eq = rec["equity_est"]
+        bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
@@ -452,6 +497,13 @@ def intake_rows(
             "debtor_kind": kinds.pop() if len(kinds) == 1 and kinds <= {"person", "org"}
             else None,
             "amount": rec["amount"],
+            "amount_source": None,
+            "nature_of_suit": c["nature_of_suit"],
+            "bankruptcy": "name match (review)" if bk else None,
+            "bankruptcy_case": "; ".join(f"{b['court_id']} {b['case_uid']}" for b in bk),
+            "bankruptcy_chapter": "; ".join(str(b["chapter"]) for b in bk if b["chapter"]),
+            "bankruptcy_filed": "; ".join(str(b["filed_on"]) for b in bk if b["filed_on"]),
+            "bankruptcy_outcome": "; ".join(str(b["status"]) for b in bk if b["status"]),
             "satisfaction": "satisfied" if c["released"] and c["claim_kind"] == "instrument"
             else None,
             "lien_recorded": True if recorded else None,
@@ -470,25 +522,77 @@ def intake_rows(
     return rows
 
 
+def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
+                  solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
+                  ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
+    """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
+    carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
+    Every row's amount, amount source, flags and class follow the screen's verdict."""
+    kept, out = [], []
+    for r in rows:
+        v = intake_screen.screen(r, screens, solvent)
+        r["amount"], r["amount_source"] = v.amount, v.amount_source
+        if "consumer_creditor" in v.flags and r["claim_class"] is None:
+            r["claim_class"] = "consumer"
+        blocking = [x for x in v.reasons if x in screens.exclude and x not in keep]
+        flags = [*_split(r["lead_flags"]), *v.flags,
+                 *(x for x in v.reasons if x not in blocking)]  # fmt: skip
+        r["lead_flags"] = "; ".join(sorted(set(flags)))
+        r["notes"] = "; ".join([*_split(r["notes"]), *v.notes])
+        if blocking:
+            r["excluded_because"] = "; ".join(blocking)
+            out.append(r)
+        else:
+            kept.append(r)
+    return kept, out
+
+
+def _write_intake(path: Path, cols: list[dict[str, Any]], rows: list[dict[str, Any]],
+                  header: bool, lead: tuple[str, str] | None = None) -> None:  # fmt: skip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        w = csv.writer(f)
+        if header:
+            w.writerow(([lead[0]] if lead else []) + [c["header"] for c in cols])
+        for r in rows:
+            w.writerow(([r[lead[1]]] if lead else [])
+                       + [_cell(r[c["field"]], c.get("values")) if c.get("field") else ""
+                          for c in cols])  # fmt: skip
+
+
+def excluded_path(out: Path) -> Path:
+    """Where intake writes the rows its screens took out of `out`."""
+    return out.with_name(f"{out.stem}_excluded{out.suffix}")
+
+
 def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
-           template: Path = TEMPLATE, header: bool = True) -> int:  # fmt: skip
-    """Write the run's claims in the intake template's columns to `out` as CSV; returns the
-    row count."""
+           template: Path = TEMPLATE, header: bool = True,
+           screens: Path = intake_screen.CONFIG, keep: frozenset[str] = frozenset(),
+           report: dict[str, Any] | None = None) -> int:  # fmt: skip
+    """Write the run's claims in the intake template's columns to `out` as CSV, after the
+    intake screens; the rows they take out go to excluded_path(out) with the reason first.
+    Returns the main sheet's row count; `report` (if given) gets the counts per reason and
+    the screen registries the lake lacked."""
     cols = load_template(template)
+    sc = intake_screen.load(screens)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="") as f:
-        w = csv.writer(f)
-        if header:
-            w.writerow([c["header"] for c in cols])
-        for r in rows:
-            w.writerow([_cell(r[c["field"]], c.get("values")) if c.get("field") else ""
-                        for c in cols])  # fmt: skip
-    return len(rows)
+    solvent = intake_screen.solvent_names(lake, sc)
+    kept, dropped = apply_screens(rows, sc, solvent, keep)
+    _write_intake(out, cols, kept, header)
+    _write_intake(excluded_path(out), cols, dropped, header, ("Excluded because",
+                                                             "excluded_because"))  # fmt: skip
+    if report is not None:
+        counts: dict[str, int] = {}
+        for r in dropped:
+            for x in _split(r["excluded_because"]):
+                counts[x] = counts.get(x, 0) + 1
+        report.update(excluded=len(dropped), reasons=counts, not_checked=solvent.missing,
+                      out_excluded=excluded_path(out).as_posix())  # fmt: skip
+    return len(kept)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -512,6 +616,8 @@ def main(argv: list[str] | None = None) -> int:
     it.add_argument("--no-header", action="store_true", help="rows only, to paste under the "
                     "sheet's own header")  # fmt: skip
     it.add_argument("--template", type=Path, default=TEMPLATE)
+    it.add_argument("--keep", action="append", default=[], choices=intake_screen.REASONS,
+                    help="keep this screen reason's rows in the main sheet, flagged")  # fmt: skip
     it.add_argument("--derived", type=Path, default=DERIVED)
     it.add_argument("--lake", type=Path, default=LAKE)
     lg = sub.add_parser("log", help="the private contact log")
@@ -535,13 +641,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "intake":
         out = args.out or args.derived / args.run.lower() / "exports" / f"intake_{today}.csv"
         try:
+            report: dict[str, Any] = {}
             n = intake(args.run, out, derived=args.derived, lake=args.lake,
                        min_amount=args.min_amount, county=args.county, registry=args.registry,
-                       template=args.template, header=not args.no_header)  # fmt: skip
+                       template=args.template, header=not args.no_header,
+                       keep=frozenset(args.keep), report=report)  # fmt: skip
         except (FileNotFoundError, ValueError) as e:
             print(e, file=sys.stderr)
             return 1
-        print(json.dumps({"run": args.run.upper(), "rows": n, "out": out.as_posix()}))
+        print(json.dumps({"run": args.run.upper(), "rows": n, "out": out.as_posix(), **report}))
         return 0
     out = args.out or args.derived / args.run.lower() / "exports" / f"leads_{today}.csv"
     try:

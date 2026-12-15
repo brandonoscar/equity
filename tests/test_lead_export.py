@@ -115,7 +115,14 @@ def test_intake_writes_every_claim_in_the_template_columns(
         {"instrument_uid": "a9", "party_id": "c8", "role": "assignee"}])  # fmt: skip
     out = tmp_path / "intake.csv"
     kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
-    assert lead_export.intake("ZZ", out, **kw) == 4  # type: ignore[arg-type]
+    report: dict[str, object] = {}
+    assert lead_export.intake("ZZ", out, report=report, **kw) == 4  # type: ignore[arg-type]
+    # Nothing in the fixture trips a screen; the registries for the solvent check are absent
+    # from this lake and are reported as not checked, never as passed.
+    assert (report["excluded"], report["reasons"]) == (0, {})
+    assert report["not_checked"] == ["us.fdic.institutions", "us.sec.insiders"]
+    with lead_export.excluded_path(out).open() as f:
+        assert next(csv.reader(f))[0] == "Excluded because"
     with out.open() as f:
         header = next(csv.reader(f))
     assert header == [c["header"] for c in lead_export.load_template()]
@@ -147,6 +154,7 @@ def test_intake_writes_every_claim_in_the_template_columns(
     assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
                                   "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
     assert (i2["Satisfaction status"], i2["Debtor type"]) == ("Satisfied", "Business entity")
+    assert i1["Amount source"] == "as the source states it"
     assert (i3["Number of parcels linked"], i3["Real property linked"]) == ("0", "")
     # Never collected here: left blank, not guessed.
     assert {i2["Current holder of record"], i3["Number of assignments"]} == {""}
