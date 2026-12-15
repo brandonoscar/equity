@@ -124,7 +124,7 @@ codes:
   "161": {desc: "DIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "162": {desc: "DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "163": {desc: "DONATION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "164": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "164": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "165": {desc: "ELECTION", doc_type: OTHER, grantors: other, grantees: other}
   "166": {desc: "EXCHANGE", doc_type: OTHER, grantors: other, grantees: other}
   "167": {desc: "EXHIBIT \"A\"", doc_type: OTHER, grantors: other, grantees: other}
@@ -199,7 +199,7 @@ codes:
   "237": {desc: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
   "238": {desc: "RIGHT", doc_type: OTHER, grantors: other, grantees: other}
   "239": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
-  "240": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "240": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "241": {desc: "SALE", doc_type: OTHER, grantors: other, grantees: other}
   "242": {desc: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "243": {desc: "SCHEDULE", doc_type: OTHER, grantors: other, grantees: other}

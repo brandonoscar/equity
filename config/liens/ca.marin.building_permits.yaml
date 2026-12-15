@@ -22,6 +22,9 @@ uid: unique_id
 doc_type: OTHER
 doc_type_raw: {field: type_permit}
 consideration: construction_value
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  work_class: permit_work_class
 extra_pii: [address]
 parties:
   - {role: other, name: contractor, person_names: false}

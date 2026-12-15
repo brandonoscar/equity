@@ -24,6 +24,10 @@ first_year: 2020
 uid: PermitNumber
 doc_type: OTHER
 doc_type_raw: {field: PermitType}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: Status
+  work_class: WorkType
 extra_pii: [WorkDesc, StreetAddress, AddressUnit]
 parties: []   # no names in the layer
 parcel: {kind: pin, field: GPIN, county_fips: "51810"}

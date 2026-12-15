@@ -21,6 +21,8 @@ uid: [ECRVID, PARCELID]
 doc_type: {field: SALETYPE, map: {CD: LAND_CONTRACT}, default: DEED}   # CD = contract for deed
 doc_type_raw: {field: SALETYPE}
 consideration: SALEAMNT
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: SALE_QUALIFIED, multi_parcel_sale: MULTI_PARCEL}
 parties:
   - role: grantor
     name: SELLER

@@ -62,7 +62,7 @@ descriptions:
   FINANCING STMNT/UCC: {doc_type: FIXTURE_FILING, frm: debtor, to: creditor}
   AFFIDAVIT: {doc_type: AFFIDAVIT, frm: other, to: other}
   POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, frm: other, to: other}
-  EASEMENT: {doc_type: OTHER, frm: grantor, to: grantee}
+  EASEMENT: {doc_type: EASEMENT, frm: grantor, to: grantee}
   NOTICE OF COMMENCEMENT: {doc_type: OTHER, frm: other, to: other}
   NOTICE: {doc_type: OTHER, frm: other, to: other}
   CERTIFICATE: {doc_type: OTHER, frm: other, to: other}

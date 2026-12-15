@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "balance": "$ 8,721.47",
+   "bid_amount": "$ 15,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 648B45",
+   "excess": "$ 8,721.47",
+   "parcel_number": "232A A009",
+   "property_description": "TESTOWNER 84EB47",
+   "sale_date": "2021-09-07",
+   "taxes": "$ 6,278.53"
+  },
+  {
+   "balance": "$ 4,144.19",
+   "bid_amount": "$ 10,200.00",
+   "claimed": "$ (4,144.19)",
+   "defendant_in_fifa": "TESTOWNER A61B32",
+   "excess": "$ 8,288.38",
+   "parcel_number": "172B3 B006A",
+   "property_description": "TESTOWNER 032793",
+   "sale_date": "2021-09-07",
+   "taxes": "$ 1,911.62"
+  },
+  {
+   "balance": "$ 4,410.72",
+   "bid_amount": "$ 6,500.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER E22EDD",
+   "excess": "$ 4,410.72",
+   "parcel_number": "152 011A",
+   "property_description": "TESTOWNER 6A1CBE",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 2,089.28"
+  },
+  {
+   "balance": "$ 15,163.10",
+   "bid_amount": "$ 20,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 2A3576",
+   "excess": "$ 15,163.10",
+   "parcel_number": "164C4 D026",
+   "property_description": "TESTOWNER 5CBA75",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 4,836.90"
+  },
+  {
+   "balance": "$ 1,001.46",
+   "bid_amount": "$ 2,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 7B8357",
+   "excess": "$ 1,001.46",
+   "parcel_number": "224C1 B002",
+   "property_description": "TESTOWNER AB13EE",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 998.54"
+  },
+  {
+   "balance": "$ 5,454.49",
+   "bid_amount": "$ 14,500.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER C24868",
+   "excess": "$ 5,454.49",
+   "parcel_number": "231B 009",
+   "property_description": "TESTOWNER 338A84",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 9,045.51"
+  },
+  {
+   "balance": "$ 2,123.39",
+   "bid_amount": "$ 4,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 30434B INC",
+   "excess": "$ 2,123.39",
+   "parcel_number": "224 007A",
+   "property_description": "TESTOWNER E9E544",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 1,876.61"
+  },
+  {
+   "balance": "$ 2,963.71",
+   "bid_amount": "$ 6,400.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER F61B29",
+   "excess": "$ 2,963.71",
+   "parcel_number": "172C2 E030A",
+   "property_description": "TESTOWNER 7CD973",
+   "sale_date": "2021-12-07",
+   "taxes": "$ 3,436.29"
+  },
+  {
+   "balance": "$ 32,704.71",
+   "bid_amount": "$ 35,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 101BC9",
+   "excess": "$ 32,704.71",
+   "parcel_number": "122D2 F012",
+   "property_description": "TESTOWNER 06A8B4",
+   "sale_date": "2022-04-05",
+   "taxes": "$ 2,295.29"
+  },
+  {
+   "balance": "$ 11,639.94",
+   "bid_amount": "$ 27,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER F62596",
+   "excess": "$ 11,639.94",
+   "parcel_number": "164C3 G004",
+   "property_description": "TESTOWNER 4A6CBE",
+   "sale_date": "2022-04-05",
+   "taxes": "$ 15,360.06"
+  },
+  {
+   "balance": "$ 2,328.13",
+   "bid_amount": "$ 6,000.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER E13F12",
+   "excess": "$ 2,328.13",
+   "parcel_number": "163D1 E012",
+   "property_description": "TESTOWNER 68D682",
+   "sale_date": "2022-08-02",
+   "taxes": "$ 3,671.87"
+  },
+  {
+   "balance": "$ 897.44",
+   "bid_amount": "$ 7,200.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER 8CFEF6",
+   "excess": "$ 897.44",
+   "parcel_number": "172A3 C001F",
+   "property_description": "TESTOWNER 0EED99",
+   "sale_date": "2022-12-06",
+   "taxes": "$ 6,302.56"
+  },
+  {
+   "balance": "$ 7,712.17",
+   "bid_amount": "$ 10,200.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER CB464E",
+   "excess": "$ 7,712.17",
+   "parcel_number": "122B3 D007",
+   "property_description": "TESTOWNER 5F7078",
+   "sale_date": "2023-03-07",
+   "taxes": "$ 2,412.83"
+  },
+  {
+   "balance": "$ 3,620.27",
+   "bid_amount": "$ 9,200.00",
+   "claimed": "$ (3,620.28)",
+   "defendant_in_fifa": "TESTOWNER 2D2073",
+   "excess": "$ 7,240.55",
+   "parcel_number": "231B 019A",
+   "property_description": "TESTOWNER 93A86B",
+   "sale_date": "2023-06-06",
+   "taxes": "$ 1,959.45"
+  },
+  {
+   "balance": "$ 426.97",
+   "bid_amount": "$ 2,200.00",
+   "claimed": "",
+   "defendant_in_fifa": "TESTOWNER ED3EDE",
+   "excess": "$ 426.97",
+   "parcel_number": "064D4 A002F",
+   "property_description": "TESTOWNER C16FD8",
+   "sale_date": "2023-06-06",
+   "taxes": "$ 1,773.03"
+  }
+ ],
+ "url": "https://accgov.com/DocumentCenter/View/16566"
+}

@@ -165,6 +165,11 @@ CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
+-- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
+-- V0048): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
+-- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
+CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
+    fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);
 """
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
@@ -299,6 +304,55 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 LEFT JOIN mstat s USING (parcel_uid);
+-- Facts per parcel that anyone applying the written definition to the index gets
+-- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
+-- who bought before 2010") is a saved search over these columns.
+--   owner_mailing_is_situs   yes when an owner's address (owner of record in any source) has the
+--                            same street key and ZIP as one of the parcel's situs addresses; no
+--                            when owner addresses and a situs are known and none is the same;
+--                            NULL when either is missing
+--   owner_mailing_in_state   yes when an owner's address is in the parcel source's state; no
+--                            when owner addresses with a state are known and none is; else NULL
+--   deeds_loaded             DEED documents tied to the parcel in the index (the sources loaded,
+--                            not every deed ever recorded)
+--   last_deed_on             the latest recording date of those deeds
+CREATE OR REPLACE VIEW v_parcel_facts AS
+WITH base AS (
+    SELECT p.parcel_uid, first(s.state ORDER BY p.source_id) AS state
+    FROM parcels p JOIN sources s USING (source_id) GROUP BY p.parcel_uid
+), situs AS (
+    SELECT DISTINCT p.parcel_uid, a.street_key, a.zip5
+    FROM parcels p JOIN addresses a ON a.address_id = p.situs_address_id
+    WHERE a.street_key IS NOT NULL AND a.zip5 IS NOT NULL
+), mail AS (
+    SELECT DISTINCT o.parcel_uid, a.street_key, a.zip5, a.state
+    FROM owners o JOIN names n USING (source_id, party_id)
+    JOIN addresses a ON a.address_id = n.address_id
+), at_situs AS (
+    SELECT m.parcel_uid, bool_or(s.parcel_uid IS NOT NULL) AS same
+    FROM mail m LEFT JOIN situs s
+      ON s.parcel_uid = m.parcel_uid AND s.street_key = m.street_key AND s.zip5 = m.zip5
+    WHERE m.street_key IS NOT NULL AND m.zip5 IS NOT NULL
+    GROUP BY m.parcel_uid
+), in_state AS (
+    SELECT m.parcel_uid, bool_or(m.state = b.state) AS same
+    FROM mail m JOIN base b USING (parcel_uid)
+    WHERE m.state IS NOT NULL AND b.state IS NOT NULL
+    GROUP BY m.parcel_uid
+), deeds AS (
+    SELECT x.parcel_uid, count(DISTINCT (i.source_id, i.instrument_uid)) AS deeds_loaded,
+           max(i.recorded_on) AS last_deed_on
+    FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+    WHERE i.doc_type = 'DEED'
+    GROUP BY x.parcel_uid
+)
+SELECT b.parcel_uid,
+       CASE WHEN b.parcel_uid IN (SELECT parcel_uid FROM situs) THEN a.same END
+         AS owner_mailing_is_situs,
+       st.same AS owner_mailing_in_state,
+       coalesce(d.deeds_loaded, 0) AS deeds_loaded, d.last_deed_on
+FROM base b LEFT JOIN at_situs a USING (parcel_uid) LEFT JOIN in_state st USING (parcel_uid)
+LEFT JOIN deeds d USING (parcel_uid);
 """
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
@@ -482,7 +536,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("docket_entries", "case_uid"), ("bankruptcies", "case_uid"),
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
-             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"))  # fmt: skip
+             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
+             ("instrument_facts", "instrument_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -933,6 +988,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                     ("appraised_land", "appraised_bldg", "tax_class")),
     "business_addresses": ("business", ("source_id", "sos_id", "principal_address_id",
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
+    "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
+                         "value_text", "source_field"), ()),
 }  # fmt: skip
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
@@ -1753,6 +1810,8 @@ STORED_VIEWS = {
                                 "SELECT DISTINCT state FROM sources"),
     "parcel_equity": ("v_parcel_equity", "left(parcel_uid, 2)", "parcel_uid",
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
+    "parcel_facts": ("v_parcel_facts", "left(parcel_uid, 2)", "parcel_uid",
+                     "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
 }  # fmt: skip
 
 
@@ -2021,6 +2080,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
+    store_view(con, "parcel_facts")
     store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)
@@ -2044,6 +2104,7 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
     sort = dict(SORT_KEYS) | {"sources": "source_id", "word_sounds": "sound", "word_edits": "del"}
     shutil.rmtree(work, ignore_errors=True)
     manifest: dict[str, Any] = {"exported_at": datetime.now(UTC).isoformat(), "tables": {}}
+    hashes: dict[str, str] = {}  # lets a pull with a part cache skip parts it already has
     sent = 0
     for t in TABLES:
         out = work / t
@@ -2054,11 +2115,14 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
                     "ROW_GROUP_SIZE 100000)")  # fmt: skip
         files = sorted(p.name for p in out.glob("*.parquet"))
         for name in files:
-            store.upload(f"{SHARE_PREFIX}/{t}/{name}", (out / name).read_bytes())
+            data = (out / name).read_bytes()
+            store.upload(f"{SHARE_PREFIX}/{t}/{name}", data)
+            hashes[f"{t}/{name}"] = hashlib.sha256(data).hexdigest()
             sent += 1
         manifest["tables"][t] = files
         shutil.rmtree(out)  # free each table's copy as soon as it is uploaded
         log(f"exported {t}: {len(files)} parts")
+    manifest["sha256"] = hashes
     manifest["sources"] = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
     store.upload(f"{SHARE_PREFIX}/manifest.json",
                  json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
@@ -2083,30 +2147,79 @@ def add_missing_columns(con: duckdb.DuckDBPyConnection, table: str,
     return added
 
 
-def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
+def manifest_path(db: Path) -> Path:
+    """Where pull keeps the manifest of the export it loaded, next to the index file."""
+    return db.with_suffix(".manifest.json")
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None = None,
+         force: bool = False) -> int:  # fmt: skip
     """Download an exported index and load it into a new local file at db (replacing it).
-    Returns the number of sources in it."""
+    Returns the number of sources in it.
+
+    Every byte downloaded is billed bandwidth (the export is about 34 GB), so: when db exists
+    and was loaded from the same export (its saved manifest is byte-identical to the stored
+    one, and db was not written since), nothing is downloaded unless force. With cache, parts
+    are kept in that directory and a part whose SHA-256 matches the manifest is reused
+    instead of downloaded; parts no longer in the export are deleted from it. Exports made
+    before the manifest carried hashes are always downloaded in full."""
     import shutil
 
-    manifest = json.loads(store.download(f"{SHARE_PREFIX}/manifest.json"))
+    raw = store.download(f"{SHARE_PREFIX}/manifest.json")
+    mark = manifest_path(db)
+    # Current only if the saved manifest matches and db was not written after it (a local
+    # build since then means db is no longer that export).
+    current = (db.exists() and mark.exists() and mark.read_bytes() == raw
+               and db.stat().st_mtime <= mark.stat().st_mtime)  # fmt: skip
+    if current and not force:
+        log(f"{db} is already the shared export of {json.loads(raw).get('exported_at')}; "
+            "nothing downloaded")  # fmt: skip
+        ro = connect(db, read_only=True)
+        try:
+            return int(ro.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
+        finally:
+            ro.close()
+    manifest = json.loads(raw)
+    hashes: dict[str, str] = manifest.get("sha256") or {}
     shutil.rmtree(work, ignore_errors=True)
     tmp = db.with_suffix(".pull.duckdb")
     tmp.unlink(missing_ok=True)
     con = connect(tmp)
+    fetched = reused = 0
     for t, files in manifest["tables"].items():
-        # One table at a time, its download deleted once loaded: peak disk is the index plus
-        # one table's Parquet, not twice the index.
-        (work / t).mkdir(parents=True)
+        # One table at a time, its download deleted once loaded (unless cached): peak disk
+        # is the index plus one table's Parquet, not twice the index.
+        home = (cache or work) / t
+        home.mkdir(parents=True, exist_ok=True)
         for name in files:
-            (work / t / name).write_bytes(store.download(f"{SHARE_PREFIX}/{t}/{name}"))
+            part, want = home / name, hashes.get(f"{t}/{name}")
+            if cache is not None and want and part.exists() and _sha256(part) == want:
+                reused += 1
+                continue
+            part.write_bytes(store.download(f"{SHARE_PREFIX}/{t}/{name}"))
+            fetched += 1
         con.execute(f"DELETE FROM {t}")  # noqa: S608
         if files:
-            paths = [str(work / t / f) for f in files]
+            paths = [str(home / f) for f in files]
             add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
                         [paths])  # fmt: skip
-        shutil.rmtree(work / t)
+        if cache is None:
+            shutil.rmtree(home)
+        else:
+            for stale in set(p.name for p in home.glob("*.parquet")) - set(files):
+                (home / stale).unlink()
         log(f"pulled {t}: {len(files)} parts")
+    log(f"{fetched} parts downloaded, {reused} reused from {cache}" if cache else
+        f"{fetched} parts downloaded")  # fmt: skip
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
     for table in STORED_VIEWS:
@@ -2117,6 +2230,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     _store_court_judgments(con)
     con.close()
     tmp.replace(db)
+    mark.write_bytes(raw)
     shutil.rmtree(work, ignore_errors=True)
     return n
 
@@ -2179,6 +2293,8 @@ def refresh(
             log(f"exported {export(ro, store, db.parent / 'search_index_export', log)} files")
         finally:
             ro.close()
+        # db is now the stored export: a later pull here need not download it again
+        manifest_path(db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
     return 0
 
 
@@ -2213,7 +2329,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     c.add_argument("--only", nargs="*", help="re-sort just these tables")
     sub.add_parser("status")
     sub.add_parser("export", help="upload the index to object storage (for other machines)")
-    sub.add_parser("pull", help="replace the local index with the exported one")
+    p = sub.add_parser("pull", help="replace the local index with the exported one "
+                       "(skipped when it already is that export)")  # fmt: skip
+    p.add_argument("--cache", type=Path, help="keep parts here and reuse unchanged ones "
+                   "(for a machine that keeps its disk)")  # fmt: skip
+    p.add_argument("--force", action="store_true", help="download even if current")
     r = sub.add_parser("refresh", help="pull if missing, build, compact and export if changed")
     r.add_argument("--workers", type=int, default=6)
     r.add_argument("--min-free-gb", type=float, default=3.0)
@@ -2221,7 +2341,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     if args.cmd == "refresh":
         return refresh(args.db, args.workers, args.min_free_gb)
     if args.cmd == "pull":
-        n = pull(_store(), args.db, Path("data/work/search_index_pull"))
+        n = pull(_store(), args.db, Path("data/work/search_index_pull"), cache=args.cache,
+                 force=args.force)  # fmt: skip
         print(f"pulled {n} sources into {args.db}")
         return 0
     con = connect(args.db, read_only=args.cmd in ("status", "export"))
@@ -2243,7 +2364,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     elif args.cmd == "compact":
         compact(con, args.only)
     elif args.cmd == "export":
-        print(f"uploaded {export(con, _store(), Path('data/work/search_index_export'))} files")
+        store = _store()
+        print(f"uploaded {export(con, store, Path('data/work/search_index_export'))} files")
+        manifest_path(args.db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
     print(status(con))
     return 0
 

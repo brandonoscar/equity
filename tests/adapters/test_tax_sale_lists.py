@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import zlib
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -349,3 +350,140 @@ def test_a_surplus_list_needs_a_known_sale_type_and_holder(tmp_path: Path) -> No
                 {"sale_type": "tax_deed", "holder": "bank"}):  # fmt: skip
         with pytest.raises(LienConfigError, match="surplus needs"):
             load_lien_config(_cfg(tmp_path, surplus=bad))
+
+
+def test_dallas_excess_funds_fixture_reads_columns_and_dates() -> None:
+    out = _fixture_rows("tx.dallas.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 20 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} >= {"2024-12-03", "2025-01-07"}  # sale dates
+    assert len({r["instrument_uid"] for r in inst}) == 20  # case + sale date + excess
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "court_registry", "held")
+    }
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+def test_fort_bend_excess_proceeds_fixture_reads_wrapped_blocks() -> None:
+    out = _fixture_rows("tx.fort_bend.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert len({r["instrument_uid"] for r in inst}) == 15  # case + comment
+    recs = [r for t, r in out if t == "source_record"]
+    assert len(recs) == 15
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
+
+
+def test_clayton_excess_funds_fixture_reads_short_dates_and_parcels() -> None:
+    out = _fixture_rows("ga.clayton.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert all(str(r["recorded_on"])[:2] == "20" for r in inst)  # M/D/YY sale dates -> 20YY
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13063-05015017010" in lots  # ga.clayton.parcels PARCELID '05015 017010'
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_sacramento_excess_proceeds_fixture_reads_apn_blocks() -> None:
+    out = _fixture_rows("ca.sacramento.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 3 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-02-23"}  # the auction date
+    assert sorted(r["principal_amount"] for r in inst)[-1] == Decimal("245602.22")
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 3
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_worcester_excess_proceeds_fixture_links_sdat_accounts() -> None:
+    out = _fixture_rows("md.worcester.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["recorded_on"] is not None for r in inst)  # 'May 14,2021' reads too
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all(p.startswith("24047-23") and len(p) == 16 for p in lots)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_lien_certificate", "county")
+    }
+
+
+def test_pasco_tax_deed_surplus_fixture_reads_the_last_tab() -> None:
+    out = _fixture_rows("fl.pasco.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "12101-1625170100162000050" in lots  # '16-25-17-0100-16200-0050', dashes removed
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "clerk")}
+
+
+def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
+    out = _fixture_rows("ga.clarke.excess_funds")
+    inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+    assert len(inst) == 15 and {r["doc_type"] for r in inst.values()} == {"OTHER"}
+    recs = [r for t, r in out if t == "source_record"]
+    amounts = {r["principal_amount"] for r in inst.values()}
+    assert Decimal("4144.19") in amounts  # excess 8,288.38 less 4,144.19 claimed
+    assert len(recs) == 15
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
+
+
+def test_stanislaus_excess_proceeds_fixture_keeps_sold_parcels_with_excess() -> None:
+    out = _fixture_rows("ca.stanislaus.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 6 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-05-20"}  # 'MAY 18 - MAY 20, 2026'
+    assert sum(r["principal_amount"] for r in inst) == Decimal("699444.78")  # the list's total
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "06099-021-089-043-000" in lots
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_fresno_excess_proceeds_fixture_splits_the_merged_amounts() -> None:
+    out = _fixture_rows("ca.fresno.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 14 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-09-11"}  # 'SEPTEMBER 10-11, 2026'
+    first = next(r for r in inst if r["principal_amount"] == Decimal("39815.12"))
+    assert first["consideration"] == Decimal("47100.00")  # '47,100.0039,815.12' split
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "06019-418-161-06S" in lots  # a lettered APN
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_kitsap_surplus_fixture_keeps_open_balances_only() -> None:
+    out = _fixture_rows("wa.kitsap.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] > 0 for r in inst)  # paid-out rows (0.00) skipped
+    assert all(str(r["recorded_on"]) >= "2019-01-01" for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "53035-022302-1-061-2009" in lots
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_king_excess_funds_fixture_reads_a_foreclosure_year() -> None:
+    out = _fixture_rows("wa.king.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 5 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2024-09-18", "2024-09-25"}
+    assert max(r["principal_amount"] for r in inst) == Decimal("479954.14")  # '$ 479,954.14'
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "53033-1471700990" in lots  # major and minor, ten digits
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}

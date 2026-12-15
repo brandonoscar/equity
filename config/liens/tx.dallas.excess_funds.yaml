@@ -1,0 +1,47 @@
+source_id: tx.dallas.excess_funds
+state: TX
+county_fips: "48113"   # Dallas County
+# Dallas County District Clerk 'District Clerk Excess Funds List' (PDF, 'AS OF 12/1/2026', 152
+# rows on 2026-12-10): money left over after a sheriff's (or a city's) sale of property under a
+# tax judgment and paid into the court's registry, held for the former owner and other claimants
+# until the court orders it paid out (Tax Code 34.03-34.04): case number, style ('TAXING UNIT VS
+# OWNER ET AL'), source of the sale, excess, date received, notice mailed, sale date and the end
+# of the unclaimed redemption period. SURPLUS FUNDS: no doc type holds money owed back to an
+# owner, so each row is OTHER (amount = the excess); the style's defendant is named with role
+# 'other' (a possible claimant, not a debtor). A few rows are execution sales for a private
+# plaintiff ('DEFAULTED-SHERIFF'), not tax sales; sale_type is tax_deed for all, the plaintiff
+# stays in the row. One case can list several tracts with the same case number, so the uid adds
+# the sale date and the excess. No parcel is printed. A new file each month (the date in its
+# name), linked from the District Clerk's public data page. The date is the sale date: the
+# received date has typos in the file (3 of 152 rows on 2026-12-10, e.g. a 3-digit year).
+api: pdf
+url: https://www.dallascounty.org/Assets/uploads/docs/district-clerk/excess-funds/ExcessFunds-120126.pdf
+link_from:
+  page: https://www.dallascounty.org/government/district-clerk/public-data.php
+  pattern: 'excess-funds/ExcessFunds-[^"/]+\.pdf'
+header: CASE NO.
+pdf_columns:
+  names: [case_no, style, source, excess_funds, payment_received, notice_mailed, sale_date,
+          redemption_period_ends]
+  cuts: [88, 290, 345, 402, 438, 470, 504]
+  require: {case_no: '^[A-Z]{2}-[0-9]{2}-[0-9]+$', excess_funds: '[0-9]\.[0-9]{2}'}
+as_of: {field: as_of, after: "AS OF"}
+us_dates: [payment_received, notice_mailed, sale_date, redemption_period_ends]
+date_field: sale_date
+uid: [case_no, sale_date, excess_funds]
+doc_type: OTHER
+doc_type_raw: Dallas County District Clerk tax sale excess funds
+amount: excess_funds
+caption_field: style
+# Each row is also a forced_sale (sheriff's tax sale, excess in the court registry).
+surplus: {sale_type: tax_deed, holder: court_registry}
+parties:
+  - {role: other, name: caption_defendant}
+  - {role: other, const: Dallas County District Clerk, person_names: false}
+extra_pii: [style, caption_plaintiff, caption_defendant]
+terms:
+  url: https://www.dallascounty.org/government/district-clerk/public-data.php
+  summary: "Dallas County TX District Clerk public PDF, linked from the District Clerk's Public Data page on dallascounty.org, free, no login, CAPTCHA or fee; no license or reuse restriction stated on the page (read 2026-12-10). dallascounty.org/robots.txt: 'User-agent: * / Allow: /'."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

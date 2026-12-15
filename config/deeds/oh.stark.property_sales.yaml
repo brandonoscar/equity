@@ -20,6 +20,9 @@ uid: [CONVEYANCE_NUMBER, INSTRUMENT_NUMBER, PARID]
 doc_type: DEED
 doc_type_raw: {field: SALE_VALIDITY}
 consideration: SALE_PRICE
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: ARMS_LENGTH, sale_validity: SALE_VALIDITY,
+        parcels_in_sale: NUMBER_OF_PARCELS}
 parties:
   - {role: grantor, name: FORMER_OWNER}
   - {role: grantee, name: NEW_OWNER}
