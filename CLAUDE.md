@@ -75,6 +75,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
 | "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected |
+| "Pull the dockets for <judgments>" (federal, from the IDB) | `uv run python -m equity.docket_pull pull --ref <record id>` or `--intake <csv>`: CourtListener entries (judgment, satisfaction, assignment, writs), paced at 5/min, 50/h, 125/day; cached under `data/derived/courtlistener/` |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |
