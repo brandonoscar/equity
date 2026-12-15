@@ -462,14 +462,16 @@ HOSTED_FAMILIES = ("equity.adapters.deeds.DeedAdapter", "equity.adapters.license
 # Federal registries and lists that download themselves (no hand-saved file, no key, no login).
 # Left out: court RSS (polled by the refresh workflow), FCC ULS and DOL WHD (read hand-saved
 # files), voter files (use limits: the owner decides per state).
-HOSTED_FEDERAL = ("us.eia.form860", "us.sba.7a_504_loans", "us.sba.ppp_loans",
-                  "us.dol.msha_mines", "us.dol.msha_assessed_penalties", "us.hhs_oig.leie",
+HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz_2027", "us.sba.7a_504_loans",
+                  "us.sba.ppp_loans", "us.dol.msha_mines", "us.dol.msha_assessed_penalties",
+                  "us.hhs_oig.leie",
                   "us.cms.opt_out_affidavits", "us.cms.revoked_providers", "us.cms.nppes",
                   "us.cms.open_payments", "us.fdic.institutions", "us.fdic.locations",
                   "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",
                   "us.sec.form_d", "us.sec.insiders", "us.sec.submissions", "us.sec.iapd_advisers",
                   "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
-                  "us.fmcsa.carrier_census", "us.fda.drug_establishments",
+                  "us.fmcsa.carrier_census", "us.fmcsa.licensing_insurance",
+                  "us.fda.drug_establishments",
                   "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",
                   "fl.dor.sdf")  # fmt: skip
 

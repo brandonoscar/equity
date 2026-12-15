@@ -38,7 +38,10 @@ rows as JSON {"file", "url", "state", "rows"}.
 
 Access: registry.faa.gov and www.faa.gov (robots.txt included) answered every request from
 this project's network with an Akamai 403 "Access Denied" on 2026-11-25, whatever the client.
-The adapter does not work around it: save the zip from the download page by hand to
+Rechecked 2026-12-15: both robots.txt files now answer 200 (registry.faa.gov disallows only
+/aircraftinquiry/*.asp; www.faa.gov names no agent and does not disallow the download page),
+but the zip, the registry home page and the download page still answer an Akamai 403. The
+adapter does not work around it: save the zip from the download page by hand to
 data/manual/us.faa.aircraft_registry/ReleasableAircraft.zip or pass path=<zip>.
 """
 
@@ -158,9 +161,10 @@ class FAAAircraftRegistry(Adapter):
                 "refreshed daily, free, no login; public U.S. government data. No use "
                 "restriction on the download page beyond the 49 U.S.C. 44114(b) procedure "
                 "by which owners have name and address withheld (such rows are skipped). "
-                "registry.faa.gov and www.faa.gov, robots.txt included, answered this "
-                "client with an Akamai 403 on 2026-11-25, so neither could be re-read; the "
-                "adapter then reads a hand-saved zip (path= or data/manual/<source_id>/)."
+                "registry.faa.gov and www.faa.gov answered this client with an Akamai 403 "
+                "on 2026-11-25 and again on 2026-12-15 (robots.txt was readable that day and "
+                "allows the zip; the zip and download page were not), so the adapter reads a "
+                "hand-saved zip (path= or data/manual/<source_id>/)."
             ),
             "terms_checked_on": None,
             "robots_checked_on": None,

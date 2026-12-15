@@ -1669,3 +1669,176 @@ def test_a_csv_with_carriage_return_line_ends_is_read_row_by_row() -> None:
     rows = csv_table(b'"A","B"\r"1","x\ny"\r"2","z"\r')
     assert rows == [["A", "B"], ["1", "x\ny"], ["2", "z"]]
     assert csv_table(b"A,B\r\n1,2\r\n") == csv_table(b"A,B\n1,2\n") == [["A", "B"], ["1", "2"]]
+
+
+def _ucc_cfg(tmp_path: Path, **over: Any) -> Path:
+    """A CT-style UCC list: one row per party pair, amendments naming their original."""
+    parties = [
+        {"role": "debtor", "name": "debtor", "address": {"line1": "d_addr", "city": "d_city",
+                                                          "state": "d_st", "zip": "d_zip"}},
+        {"role": "creditor", "name": "secured"},
+    ]  # fmt: skip
+    amendments = {
+        "field": "kind", "originals": ["ORIG FIN STMT"], "uid": "number", "original": "orig",
+        "map": {"CONTINUATION": ["EXTENSION", "extends"], "TERMINATION": ["RELEASE", "releases"],
+                "ASSIGNMENT": ["ASSIGNMENT", "assigns"]},
+        "default": ["MODIFICATION", "modifies"],
+    }  # fmt: skip
+    base = {"uid": "orig", "doc_type": "FIXTURE_FILING", "doc_type_raw": {"field": "kind"},
+            "date_field": "accepted", "lapse_date": "lapse", "amount": None,
+            "released_on": None, "parcel": None, "county_fips": "09", "parties": parties,
+            "amendments": amendments}  # fmt: skip
+    return _cfg(tmp_path, **{**base, **over})
+
+
+def test_amendments_are_instruments_linked_to_their_original(tmp_path: Path) -> None:
+    from equity.schema.ids import stable_id
+
+    cls = lien_adapter_for(load_lien_config(_ucc_cfg(tmp_path)))
+    row = {
+        "orig": "0001",
+        "debtor": "ACME LLC",
+        "d_addr": "1 MAIN ST",
+        "d_city": "HARTFORD",
+        "d_st": "CT",
+        "d_zip": "06103",
+        "secured": "FIRST BANK",
+        "lapse": "2031-02-09",
+    }
+    rows = [
+        {**row, "kind": "ORIG FIN STMT", "number": "0001", "accepted": "2006-02-09"},
+        {**row, "kind": "CONTINUATION", "number": "0009", "accepted": "2010-12-09"},
+        {**row, "kind": "AMENDMENT", "number": "0012", "accepted": "2015-12-09"},
+        {**row, "kind": "ASSIGNMENT", "number": "0015", "accepted": "2020-10-19",
+         "secured": "SECOND BANK"},
+        {**row, "kind": "TERMINATION", "number": "0020", "accepted": "2025-09-02"},
+        {**row, "kind": "TERMINATION", "number": "0021"},  # no date: skipped like a filing
+    ]  # fmt: skip
+    out = list(cls().normalize(Fetched(cls.source_id, "x", AT, 200,
+                                       json.dumps({"rows": rows}).encode(), "")))  # fmt: skip
+    inst = {r.row["instrument_number"]: r.row for r in out if r.table == "instrument"}
+    assert sorted(inst) == ["0001", "0009", "0012", "0015", "0020"]
+    orig = stable_id(cls.source_id, "lien", "0001")
+    assert inst["0001"]["instrument_uid"] == orig
+    assert (inst["0001"]["doc_type"], str(inst["0001"]["maturity_date"])) == (
+        "FIXTURE_FILING", "2031-02-09")  # fmt: skip
+    got = {n: (inst[n]["doc_type"], inst[n]["doc_type_raw"], str(inst[n]["recorded_on"]),
+               inst[n]["maturity_date"]) for n in ("0009", "0012", "0015", "0020")}  # fmt: skip
+    assert got == {"0009": ("EXTENSION", "CONTINUATION", "2010-12-09", None),
+                   "0012": ("MODIFICATION", "AMENDMENT", "2015-12-09", None),
+                   "0015": ("ASSIGNMENT", "ASSIGNMENT", "2020-10-19", None),
+                   "0020": ("RELEASE", "TERMINATION", "2025-09-02", None)}  # fmt: skip
+    refs = sorted((r.row["from_uid"], r.row["ref_type"]) for r in out
+                  if r.table == "instrument_ref" and r.row["to_uid"] == orig)  # fmt: skip
+    assert refs == sorted([(inst["0009"]["instrument_uid"], "extends"),
+                           (inst["0012"]["instrument_uid"], "modifies"),
+                           (inst["0015"]["instrument_uid"], "assigns"),
+                           (inst["0020"]["instrument_uid"], "releases")])  # fmt: skip
+    assert len({r["instrument_uid"] for r in inst.values()}) == 5
+    names = {r.row["party_id"]: r.row["raw_name"] for r in out if r.table == "party"}
+    by_inst: dict[str, list[tuple[str, str]]] = {}
+    for r in out:
+        if r.table == "instrument_party":
+            by_inst.setdefault(r.row["instrument_uid"], []).append(
+                (r.row["role"], names[r.row["party_id"]])
+            )
+    # The original keeps its debtor; an amendment carries only the secured party it prints.
+    assert sorted(by_inst[orig]) == [("creditor", "FIRST BANK"), ("debtor", "ACME LLC")]
+    assert by_inst[inst["0015"]["instrument_uid"]] == [("creditor", "SECOND BANK")]
+    assert all(role == "creditor" for uid, ps in by_inst.items() if uid != orig
+               for role, _ in ps)  # fmt: skip
+    kinds = {r.row["record_key"]: r.row["record_type"] for r in out if r.table == "source_record"}
+    assert kinds["0001"] == "lien" and kinds["0015"] == "amendment"
+
+
+def test_a_filing_s_maturity_date_is_the_latest_lapse_its_rows_print(tmp_path: Path) -> None:
+    """Oregon: the filing's first entry (monthly list) and the current secured-party list
+    print different lapse dates once a continuation is filed: the later one is the filing's."""
+    cls = lien_adapter_for(load_lien_config(_ucc_cfg(tmp_path)))
+    rows = [{"orig": "7", "kind": "ORIG FIN STMT", "accepted": "2021-05-01",
+             "lapse": "2026-05-01", "debtor": "ACME LLC", "secured": "BANK"},
+            {"orig": "7", "kind": "ORIG FIN STMT", "accepted": "2021-05-01",
+             "lapse": "2031-05-01", "secured": "BANK"}]  # fmt: skip
+    out = list(cls().normalize(Fetched(cls.source_id, "x", AT, 200,
+                                       json.dumps({"rows": rows}).encode(), "")))  # fmt: skip
+    inst = [r.row for r in out if r.table == "instrument"]
+    assert [(i["instrument_number"], str(i["maturity_date"])) for i in inst] == [
+        ("7", "2031-05-01")]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("over", "message"),
+    [
+        ({"amendments": {"field": "kind"}}, "amendments needs"),
+        ({"amendments": {"field": "k", "originals": ["O"], "uid": "n", "original": "o",
+                         "map": {"X": ["LAPSE", "extends"]}}}, "doc_type, ref_type"),
+        ({"amendments": {"field": "k", "originals": ["O"], "uid": "n", "original": "o",
+                         "default": ["EXTENSION", "continues"]}}, "doc_type, ref_type"),
+        ({"also_datasets": [{"dataset": "wxyz-9999", "rename": {"a": "b"}}]}, "also_datasets"),
+        ({"single_partition": True, "also_datasets": [{"dataset": "wxyz-9999"}]},
+         "also_datasets"),
+    ],
+)  # fmt: skip
+def test_amendment_and_also_dataset_config_checks(
+    tmp_path: Path, over: dict[str, Any], message: str
+) -> None:
+    with pytest.raises(LienConfigError, match=message):
+        load_lien_config(_cfg(tmp_path, **over))
+
+
+def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
+    """Oregon: the current secured-party list (another dataset) is read in the same fetch,
+    renamed into the monthly list's fields, so a filing's rows from both are one instrument."""
+    parties = [
+        {"role": "debtor", "name": "entity", "when": {"party_type": "DB"}},
+        {"role": "creditor", "name": "entity", "when": {"party_type": "SP"}},
+    ]
+    also = [{"dataset": "wxyz-9999", "where": "fn not like '%-%'",
+             "rename": {"fn": "ticket", "filed": "docketed", "lapse": "lapse",
+                        "sp": "entity"},
+             "const": {"party_type": "SP", "kind": "INITIAL"}}]  # fmt: skip
+    amendments = {"field": "kind", "originals": ["INITIAL"], "uid": "ticket",
+                  "original": "orig"}  # fmt: skip
+    cfg = _cfg(tmp_path, parties=parties, parcel=None, county_fips="41", released_on=None,
+               amount=None, single_partition=True, lapse_date="lapse", doc_type="FIXTURE_FILING",
+               amendments=amendments, also_datasets=also)  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    monthly = [
+        {"ticket": "500", "kind": "INITIAL", "docketed": "2026-11-02", "lapse": "2031-11-02",
+         "party_type": "DB", "entity": "ACME LLC"},
+        {"ticket": "100-4", "orig": "100", "kind": "AMENDMENT", "docketed": "2026-11-05",
+         "lapse": "2032-03-03", "party_type": "SP", "entity": "BANK NA"},
+    ]  # fmt: skip
+    current = [
+        {"fn": "100", "filed": "1992-03-03", "lapse": "2032-03-03", "sp": "BANK NA",
+         "other": "dropped"},
+        {"fn": "500", "filed": "2026-11-02", "lapse": "2031-11-02", "sp": "LENDER INC"},
+    ]  # fmt: skip
+    a = cls(_client({"/resource/abcd-1234": json.dumps(monthly).encode(),
+                     "/resource/wxyz-9999": json.dumps(current).encode()}))  # fmt: skip
+    fetched = a.fetch(FetchRequest({"file": "all"}))
+    body = json.loads(fetched.content)
+    assert body["also"] == ["wxyz-9999"] and len(body["rows"]) == 4
+    assert {
+        "ticket": "100",
+        "docketed": "1992-03-03",
+        "lapse": "2032-03-03",
+        "entity": "BANK NA",
+        "party_type": "SP",
+        "kind": "INITIAL",
+    } in body["rows"]
+    out = list(a.normalize(fetched))
+    inst = {r.row["instrument_number"]: r.row for r in out if r.table == "instrument"}
+    assert {k: (v["doc_type"], str(v["recorded_on"]), str(v["maturity_date"]))
+            for k, v in inst.items()} == {
+        "100": ("FIXTURE_FILING", "1992-03-03", "2032-03-03"),
+        "500": ("FIXTURE_FILING", "2026-11-02", "2031-11-02"),
+        "100-4": ("MODIFICATION", "2026-11-05", "None")}  # fmt: skip
+    names = {r.row["party_id"]: r.row["raw_name"] for r in out if r.table == "party"}
+    on_500 = sorted((r.row["role"], names[r.row["party_id"]]) for r in out
+                    if r.table == "instrument_party"
+                    and r.row["instrument_uid"] == inst["500"]["instrument_uid"])  # fmt: skip
+    assert on_500 == [("creditor", "LENDER INC"), ("debtor", "ACME LLC")]
+    ref = next(r.row for r in out if r.table == "instrument_ref")
+    assert (ref["from_uid"], ref["to_uid"], ref["ref_type"]) == (
+        inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip

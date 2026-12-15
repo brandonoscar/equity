@@ -85,6 +85,22 @@ Facts and how each is computed (days are calendar days, later date minus earlier
   homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
                              when its latest assessment year with a homestead value says
                              homestead; no row when no year has a value
+  owner_mailing_address_is_situs  per parcel linked to a person that way: yes when a roll
+                             owner listed for it has a mailing address with the parcel's situs
+                             street line and ZIP; no when none of its owners with a mailing
+                             address does; no row without a situs or any owner mailing address
+  parcel_census_tract        per parcel linked to a person that way: the 2020 census tract
+                             (11-digit GEOID) the Census geocoder (equity.geocode) places the
+                             parcel's situs address in; only when the parcel has one situs
+                             address, the geocoder matched it, and the matched county is the
+                             parcel's own county (its id before '-')
+  nearest_power_plant_km     per parcel placed that way: great-circle km from the geocoded
+                             point to the nearest EIA-860 plant (facility, power_plant) within
+                             100 km; no row when none is that close
+  parcel_tract_in_qoz_2027   per parcel with a parcel_census_tract: yes when that tract GEOID is
+                             on Treasury's list of Qualified Opportunity Zones designated for
+                             2027 (area_fact qoz_designated, vintage qoz_2027, 2020 tracts); no
+                             when it is not; no rows when the lake has no copy of the list
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -193,12 +209,28 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name, itself included
   instrument_unmatched       per debt instrument: yes when no instrument_parcel row and no
                              match (any rule, any decision) ties it to a parcel
+  mortgage_same_day_as_deed_to_borrower  per lien_status mortgage and DEED recorded the same
+                             day on one of its lots to a grantee with the name (person
+                             name_key, organization name) of one of its borrowers: yes; the
+                             deed related, citations the mortgage, the deed, the lot. The
+                             record's pattern of a loan that paid for the land; no row otherwise
   release_matches_no_lien    per RELEASE instrument of the run's debt and mortgage sources
                              that is the matched release of no lien_status row and of no debt
                              (instrument_ref releases, claim events): yes, one row per
                              instrument it cites (related, when it cites one); rule_id ends
                              with cites_none, cites_loaded (the cited instrument is in the
                              run's sources) or cites_unloaded. Matched releases get no row
+  days_to_surplus_deadline   per forced_sale: the surplus claim deadline the source prints
+                             (deadline_basis document) minus as_of
+  winning_bid_minus_debt     per forced_sale naming the lien it enforced: the winning bid
+                             minus that lien's lien_status amount, else its principal
+  surplus_minus_junior_liens per forced_sale naming the enforced lien, its parcel and its
+                             date: the surplus minus the amounts of the lien_status liens on
+                             the parcel recorded after the enforced lien and on or before the
+                             sale and not released on or before it; no row when one of them
+                             states no amount
+  junior_liens_without_surplus_claim  per such sale whose source prints surplus claims: the
+                             junior liens no printed claim rests on (surplus_claim.basis_uid)
 
 Not computed yet, for want of data (see NOT_YET).
 
@@ -238,10 +270,6 @@ CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
-    "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
-    "days_to_surplus_deadline": "forced_sale is not loaded",
-    "winning_bid_minus_debt": "forced_sale is not loaded",
     "index_document_mismatch": "no document images or OCR text are loaded",
 }
 
@@ -254,6 +282,25 @@ ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
 ADDR_COLS = {"address_id": V, "line1": V, "zip5": V}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+SALE_COLS = {"sale_uid": V, "source_id": V, "sale_type": V, "parcel_uid": V,
+             "foreclosed_uid": V, "scheduled_on": "DATE", "held_on": "DATE",
+             "winning_bid": "DOUBLE", "surplus_amount": "DOUBLE",
+             "surplus_claim_deadline": "DATE", "deadline_basis": V,
+             "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+SURPLUS_CLAIM_COLS = {"sale_uid": V, "source_id": V, "basis_uid": V,
+                      "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+SITUS_COLS = {"parcel_uid": V, "situs_address_id": V, "superseded_at": "TIMESTAMPTZ"}
+GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lon": "DOUBLE",
+            "lat": "DOUBLE"}  # fmt: skip
+FAC_COLS = {"facility_uid": V, "facility_kind": V, "latitude": "DOUBLE", "longitude": "DOUBLE",
+            "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+# National inputs read whenever the lake has them: the Census geocoder's answers
+# (equity.geocode), the EIA-860 plants and Treasury's Opportunity Zone list.
+GEOCODER = ("us.census.geocoder", "address_geocode")
+PLANTS = ("us.eia.form860", "facility")
+QOZ = ("us.treasury.qoz_2027", "area_fact")
+QOZ_COLS = {"geo_type": V, "geoid": V, "measure": V, "value": "DOUBLE", "vintage": V,
+            "source_record_id": V, "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
@@ -578,6 +625,88 @@ GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
 # A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
 # the debtor's companies (entities.debtor_company_parcels, auto rule): the debtor may live or
 # work in property held in the company's name.
+# Per parcel linked to a person at confirmed level: whether a roll owner listed for it has the
+# parcel's own situs address as mailing address (same street line and ZIP, resolve.addr).
+OWNER_SITUS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.owner_mailing_address_is_situs' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_mailing_address_is_situs' AS fact,
+       bool_or(mail_key = situs_key) AS value_bool,
+       list_concat([parcel_uid], list(DISTINCT party_id ORDER BY party_id)) AS citations
+FROM owners
+WHERE coalesce(owner_basis, 'roll') = 'roll' AND situs_key IS NOT NULL AND mail_key IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY parcel_uid;
+"""
+
+# Per parcel linked to a person at confirmed level: where the Census geocoder puts its situs
+# address, kept only when the parcel has one situs address and the geocoder's county is the
+# parcel's own (a street with no city or ZIP can match a same-named street elsewhere).
+PLACE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_place AS
+SELECT s.parcel_uid, min(g.address_id) AS address_id, any_value(g.tract_geoid) AS tract,
+       any_value(g.lon) AS lon, any_value(g.lat) AS lat
+FROM (SELECT DISTINCT parcel_uid, situs_address_id FROM df_situs
+      WHERE superseded_at IS NULL AND situs_address_id IS NOT NULL
+        AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)) s
+JOIN (SELECT DISTINCT address_id, match, county_fips, tract_geoid, lon, lat FROM df_geo) g
+  ON g.address_id = s.situs_address_id
+WHERE g.match = 'Match' AND g.county_fips = split_part(s.parcel_uid, '-', 1)
+  AND g.lon IS NOT NULL AND g.lat IS NOT NULL
+  AND s.parcel_uid IN (SELECT parcel_uid FROM df_situs WHERE superseded_at IS NULL
+                       AND situs_address_id IS NOT NULL
+                       GROUP BY parcel_uid HAVING count(DISTINCT situs_address_id) = 1)
+GROUP BY s.parcel_uid
+HAVING count(*) = 1;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_census_tract' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'parcel_census_tract' AS fact, tract AS value_text,
+       [parcel_uid, address_id] AS citations
+FROM df_place WHERE tract IS NOT NULL;
+"""
+
+# Great-circle distance (mean Earth radius 6371.0088 km) from each placed parcel to the nearest
+# current EIA-860 plant within 100 km; ties go to the lower facility_uid.
+NEAREST_PLANT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.nearest_power_plant_km' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'facility' AS related_kind, facility_uid AS related_id,
+       'nearest_power_plant_km' AS fact, round(km, 3) AS value_num,
+       [parcel_uid, address_id, facility_uid] AS citations
+FROM (
+    SELECT p.parcel_uid, p.address_id, f.facility_uid,
+           2 * 6371.0088 * asin(sqrt(
+               pow(sin(radians(f.latitude - p.lat) / 2), 2)
+               + cos(radians(p.lat)) * cos(radians(f.latitude))
+                 * pow(sin(radians(f.longitude - p.lon) / 2), 2))) AS km
+    FROM df_place p
+    JOIN (SELECT DISTINCT facility_uid, latitude, longitude FROM df_fac
+          WHERE superseded_at IS NULL AND facility_kind = 'power_plant'
+            AND latitude IS NOT NULL AND longitude IS NOT NULL) f
+      ON abs(f.latitude - p.lat) <= 1
+     AND abs(f.longitude - p.lon) <= 1 / greatest(cos(radians(p.lat)), 0.1)
+)
+WHERE km <= 100
+QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY km, facility_uid) = 1;
+"""
+
+# Per placed parcel: is its tract on Treasury's 2027 Opportunity Zone list? Run only when the
+# lake holds the list, so an absent list never reads as "no".
+QOZ_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_tract_in_qoz_2027' AS rule_id, 'parcel' AS subject_kind,
+       p.parcel_uid AS subject_id, 'parcel_tract_in_qoz_2027' AS fact,
+       q.geoid IS NOT NULL AS value_bool,
+       CASE WHEN q.geoid IS NULL THEN [p.parcel_uid, p.address_id]
+            ELSE [p.parcel_uid, p.address_id, q.source_record_id] END AS citations
+FROM df_place p
+LEFT JOIN (SELECT geoid, min(source_record_id) AS source_record_id FROM df_qoz
+           WHERE superseded_at IS NULL AND vintage = 'qoz_2027' AND geo_type = 'tract'
+             AND measure = 'qoz_designated' AND value = 1
+           GROUP BY geoid) q ON q.geoid = p.tract
+WHERE p.tract IS NOT NULL;
+"""
+
 COMPANY_SITUS_SQL = """
 INSERT INTO df_rows BY NAME
 SELECT DISTINCT 'derived_facts.debtor_address_at_company_parcel' AS rule_id,
@@ -715,6 +844,33 @@ SELECT 'derived_facts.new_mortgage_after_deed_out.' || f.link AS rule_id,
        f.parcel_uid AS related_id, 'new_mortgage_after_deed_out' AS fact,
        l.lenders AS value_text, [f.debt_uid, f.deed_uid, f.mortgage_uid] AS citations
 FROM first f JOIN lender l ON l.instrument_uid = f.mortgage_uid;
+"""
+
+# A mortgage recorded the same day as a deed on its lot into one of its borrowers: the
+# printed pattern of a purchase-money loan. Names compare like every deed fact (df_who).
+SAME_DAY_DEED_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mort AS (
+    SELECT DISTINCT l.lien_uid, l.parcel_uid, i.recorded_on
+    FROM lien_status l
+    JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1) i
+      ON i.instrument_uid = l.lien_uid
+    WHERE l.legal_form = 'recorded_mortgage' AND i.recorded_on IS NOT NULL
+), borrower AS (
+    SELECT DISTINCT ip.instrument_uid,
+           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'borrower' AND ip.instrument_uid IN (SELECT lien_uid FROM mort)
+)
+SELECT 'derived_facts.mortgage_same_day_as_deed_to_borrower' AS rule_id,
+       'instrument' AS subject_kind, m.lien_uid AS subject_id, 'instrument' AS related_kind,
+       n.deed_uid AS related_id, 'mortgage_same_day_as_deed_to_borrower' AS fact,
+       true AS value_bool, [m.lien_uid, n.deed_uid, m.parcel_uid] AS citations
+FROM mort m JOIN df_deed d ON d.deed_on = m.recorded_on
+JOIN df_deed_name n ON n.deed_uid = d.deed_uid AND n.parcel_uid = m.parcel_uid
+                   AND n.role = 'grantee'
+JOIN borrower b ON b.instrument_uid = m.lien_uid AND b.who = n.who
+QUALIFY row_number() OVER (PARTITION BY m.lien_uid, n.deed_uid ORDER BY m.parcel_uid) = 1;
 """
 
 LIEN_SQL = """
@@ -1485,6 +1641,84 @@ SELECT 'derived_facts.name_frequency_in_state' AS rule_id, 'party' AS subject_ki
 FROM df_subject_party s JOIN df_name_count n USING (who);
 """
 
+# Forced sales the run's sources list (forced_sale; today the surplus lists of
+# equity.adapters.liens). Each sale is one row of facts: its claim deadline where the source
+# prints one (deadline_basis 'document'; a deadline from a rule set is never used), its winning
+# bid minus the amount of the lien or judgment it enforced, and, where the sale names that
+# lien, its parcel and its date, the liens of record junior to it: on the parcel, recorded
+# after the enforced lien and on or before the sale, and not released by a release recorded on
+# or before the sale (a lien whose release is not loaded counts). The junior amounts are
+# subtracted from the surplus only when every junior lien states one.
+SALE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale AS
+SELECT sale_uid, any_value(source_id) AS source_id, any_value(parcel_uid) AS parcel_uid,
+       any_value(foreclosed_uid) AS foreclosed_uid,
+       any_value(coalesce(held_on, scheduled_on)) AS sale_on,
+       any_value(winning_bid) AS winning_bid, any_value(surplus_amount) AS surplus_amount,
+       any_value(surplus_claim_deadline) FILTER (WHERE deadline_basis = 'document')
+           AS deadline
+FROM df_sale_v WHERE superseded_at IS NULL AND sale_uid IS NOT NULL
+GROUP BY sale_uid;
+CREATE OR REPLACE TEMP TABLE df_sale_inst AS
+SELECT instrument_uid, min(recorded_on) AS recorded_on, max(principal_amount) AS amount
+FROM ({insts}) GROUP BY instrument_uid;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.days_to_surplus_deadline.document' AS rule_id, 'sale' AS subject_kind,
+       sale_uid AS subject_id, 'days_to_surplus_deadline' AS fact,
+       date_diff('day', {as_of}, deadline) AS value_num, [sale_uid] AS citations
+FROM df_sale WHERE deadline IS NOT NULL AND {as_of} IS NOT NULL;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.winning_bid_minus_debt' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'winning_bid_minus_debt' AS fact,
+       s.winning_bid - coalesce({lien_amount}, i.amount) AS value_num,
+       [s.sale_uid, s.foreclosed_uid] AS citations
+FROM df_sale s LEFT JOIN df_sale_inst i ON i.instrument_uid = s.foreclosed_uid
+WHERE s.winning_bid IS NOT NULL AND coalesce({lien_amount}, i.amount) IS NOT NULL;
+"""
+
+JUNIOR_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale_ok AS
+SELECT s.*, f.recorded_on AS foreclosed_on
+FROM df_sale s JOIN df_sale_inst f ON f.instrument_uid = s.foreclosed_uid
+WHERE s.parcel_uid IS NOT NULL AND s.sale_on IS NOT NULL AND f.recorded_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_junior AS
+SELECT DISTINCT s.sale_uid, l.lien_uid, l.amount
+FROM df_sale_ok s
+JOIN lien_status l ON l.parcel_uid = s.parcel_uid
+JOIN df_sale_inst i ON i.instrument_uid = l.lien_uid
+LEFT JOIN df_sale_inst r ON r.instrument_uid = l.release_uid
+WHERE l.lien_uid NOT IN (s.sale_uid, s.foreclosed_uid)
+  AND i.recorded_on > s.foreclosed_on AND i.recorded_on <= s.sale_on
+  AND NOT (l.status = 'release_matched' AND coalesce(r.recorded_on <= s.sale_on, true));
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.surplus_minus_junior_liens' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'surplus_minus_junior_liens' AS fact,
+       s.surplus_amount - coalesce(sum(j.amount), 0) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.surplus_amount IS NOT NULL
+GROUP BY s.sale_uid, s.foreclosed_uid, s.surplus_amount
+HAVING count(j.lien_uid) = count(j.amount);
+-- Only for sales whose list prints surplus claims (a surplus_claim row from the same source).
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.junior_liens_without_surplus_claim' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'junior_liens_without_surplus_claim' AS fact,
+       count(j.lien_uid) FILTER (WHERE NOT EXISTS (
+           SELECT 1 FROM df_sclaim c
+           WHERE c.sale_uid = s.sale_uid AND c.basis_uid = j.lien_uid)) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.source_id IN (SELECT source_id FROM df_sclaim WHERE source_id IS NOT NULL)
+GROUP BY s.sale_uid, s.foreclosed_uid;
+"""
+
 FINAL_SQL = """
 CREATE OR REPLACE TEMP TABLE derived_fact AS
 SELECT substr(sha256($run_id || '|' || rule_id || '|' || fact || '|' || subject_kind || ':'
@@ -1526,6 +1760,25 @@ def _release_unmatched(con: duckdb.DuckDBPyConnection, mortgages: bool) -> None:
         else "SELECT NULL::VARCHAR WHERE false"
     )
     con.execute(RELEASE_UNMATCHED_SQL.format(insts=insts, refs=refs, matched=matched))
+
+
+def _sales(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], mortgages: bool,
+           on: str) -> None:  # fmt: skip
+    """The forced-sale facts (SALE_SQL, JUNIOR_SQL) over the sources' forced_sale rows."""
+    _view(con, "df_sale_v", lake, sorted(set(sources)), "forced_sale", SALE_COLS)
+    _view(con, "df_sclaim_v", lake, sorted(set(sources)), "surplus_claim", SURPLUS_CLAIM_COLS)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_sclaim AS SELECT DISTINCT sale_uid, "
+                "source_id, basis_uid FROM df_sclaim_v WHERE superseded_at IS NULL")  # fmt: skip
+    cols = "instrument_uid, recorded_on, principal_amount"
+    insts = f"SELECT {cols} FROM d_inst"  # noqa: S608 - constants
+    if mortgages:
+        insts += f" UNION ALL SELECT {cols} FROM m_inst"  # noqa: S608 - constants
+    liens = _table_exists(con, "lien_status")
+    lien_amount = ("(SELECT max(amount) FROM lien_status x WHERE x.lien_uid = s.foreclosed_uid)"
+                   if liens else "NULL::DOUBLE")  # fmt: skip
+    con.execute(SALE_SQL.format(insts=insts, as_of=on, lien_amount=lien_amount))
+    if liens:
+        con.execute(JUNIOR_SQL)
 
 
 def compute(
@@ -1619,6 +1872,7 @@ def compute(
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
             con.execute(LENDER_TOOK_TITLE_SQL)
+            con.execute(SAME_DAY_DEED_SQL)
     if (registry_sources and _table_exists(con, "company_people")
             and _table_exists(con, "debtor_companies")):  # fmt: skip
         if not deeds:
@@ -1640,6 +1894,17 @@ def compute(
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    if _table_exists(con, "owners"):
+        con.execute(OWNER_SITUS_SQL)
+    _view(con, "df_situs", lake, owner_sources, "parcel", SITUS_COLS)
+    _view(con, "df_geo", lake, [GEOCODER[0]], GEOCODER[1], GEO_COLS)
+    con.execute(PLACE_SQL)
+    _view(con, "df_fac", lake, [PLANTS[0]], PLANTS[1], FAC_COLS)
+    con.execute(NEAREST_PLANT_SQL)
+    _view(con, "df_qoz", lake, [QOZ[0]], QOZ[1], QOZ_COLS)
+    row = con.execute("SELECT count(*) FROM df_qoz WHERE vintage = 'qoz_2027'").fetchone()
+    if row is not None and row[0] > 0:
+        con.execute(QOZ_SQL)
     # Court sources' filings, and the recorded judgments of the recorder sources the run reads
     # (equity.judgment_filings: judgment_uid = the recorded instrument).
     filing_sources = sorted(set(sources) | set(court_sources or []))
@@ -1664,6 +1929,7 @@ def compute(
     if not deeds:
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
     con.execute(OWNER_SOURCES_SQL)
+    _sales(con, lake, sources, mortgages, on)
     _view(con, "df_all_party", lake, sorted(set(sources)), "party")
     con.execute(NAME_FREQUENCY_SQL)
     con.execute(

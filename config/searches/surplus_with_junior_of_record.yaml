@@ -1,0 +1,29 @@
+# The buyer's "surplus with an unclaimed junior" list (docs/definitions.md "Searches"): forced
+# sales whose surplus is still claimable by the deadline the source prints, with liens of record
+# junior to the enforced lien that no printed surplus claim rests on. Only sales whose list
+# prints claims, names the enforced lien, the parcel and the sale date can appear. Nothing here
+# says a junior holder is entitled to the surplus, only that the record shows the lien.
+name: surplus_with_junior_of_record
+description: Forced-sale surplus with junior liens of record and no printed claim on them
+requires: [derived_fact]
+params:
+  min_days_left: 1   # days to the printed claim deadline, at least
+sql: |
+  SELECT subject_id AS sale_uid,
+         any_value(related_id) AS enforced_uid,
+         max(value_num) FILTER (WHERE fact = 'junior_liens_without_surplus_claim')
+             AS juniors_without_claim,
+         max(value_num) FILTER (WHERE fact = 'surplus_minus_junior_liens')
+             AS surplus_minus_junior_liens,
+         max(value_num) FILTER (WHERE fact = 'days_to_surplus_deadline') AS days_to_deadline,
+         CAST(any_value(citations) FILTER (WHERE fact = 'junior_liens_without_surplus_claim')
+              AS VARCHAR) AS citations,
+         any_value(as_of) AS as_of
+  FROM derived_fact
+  WHERE subject_kind = 'sale'
+    AND fact IN ('junior_liens_without_surplus_claim', 'surplus_minus_junior_liens',
+                 'days_to_surplus_deadline')
+  GROUP BY subject_id
+  HAVING max(value_num) FILTER (WHERE fact = 'junior_liens_without_surplus_claim') > 0
+     AND max(value_num) FILTER (WHERE fact = 'days_to_surplus_deadline') >= $min_days_left
+  ORDER BY days_to_deadline, sale_uid
