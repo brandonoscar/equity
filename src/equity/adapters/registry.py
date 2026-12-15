@@ -52,6 +52,7 @@ from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
+from equity.adapters.federal.fmcsa_li import FMCSALicensingInsurance
 from equity.adapters.federal.fws_nwi import FwsNwi
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
 from equity.adapters.federal.hmda_lar import HmdaLar
@@ -289,6 +290,7 @@ _ALL: tuple[type[Adapter], ...] = (
     CMSNPPES,
     CMSOpenPayments,
     FMCSACarrierCensus,  # ATFFirearmsLicensees joins once a hand-saved fixture exists
+    FMCSALicensingInsurance,
     DOLWageHourCases,  # reads saved files (the DOL API needs a key); DOLOSHAPenalties too, once
     HHSOIGExclusions,
     SECSubmissions,

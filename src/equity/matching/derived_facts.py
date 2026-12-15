@@ -220,6 +220,17 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              instrument it cites (related, when it cites one); rule_id ends
                              with cites_none, cites_loaded (the cited instrument is in the
                              run's sources) or cites_unloaded. Matched releases get no row
+  days_to_surplus_deadline   per forced_sale: the surplus claim deadline the source prints
+                             (deadline_basis document) minus as_of
+  winning_bid_minus_debt     per forced_sale naming the lien it enforced: the winning bid
+                             minus that lien's lien_status amount, else its principal
+  surplus_minus_junior_liens per forced_sale naming the enforced lien, its parcel and its
+                             date: the surplus minus the amounts of the lien_status liens on
+                             the parcel recorded after the enforced lien and on or before the
+                             sale and not released on or before it; no row when one of them
+                             states no amount
+  junior_liens_without_surplus_claim  per such sale whose source prints surplus claims: the
+                             junior liens no printed claim rests on (surplus_claim.basis_uid)
 
 Not computed yet, for want of data (see NOT_YET).
 
@@ -259,10 +270,6 @@ CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
-    "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
-    "days_to_surplus_deadline": "forced_sale is not loaded",
-    "winning_bid_minus_debt": "forced_sale is not loaded",
     "index_document_mismatch": "no document images or OCR text are loaded",
 }
 
@@ -275,6 +282,13 @@ ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
 ADDR_COLS = {"address_id": V, "line1": V, "zip5": V}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+SALE_COLS = {"sale_uid": V, "source_id": V, "sale_type": V, "parcel_uid": V,
+             "foreclosed_uid": V, "scheduled_on": "DATE", "held_on": "DATE",
+             "winning_bid": "DOUBLE", "surplus_amount": "DOUBLE",
+             "surplus_claim_deadline": "DATE", "deadline_basis": V,
+             "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+SURPLUS_CLAIM_COLS = {"sale_uid": V, "source_id": V, "basis_uid": V,
+                      "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SITUS_COLS = {"parcel_uid": V, "situs_address_id": V, "superseded_at": "TIMESTAMPTZ"}
 GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lon": "DOUBLE",
             "lat": "DOUBLE"}  # fmt: skip
@@ -1627,6 +1641,84 @@ SELECT 'derived_facts.name_frequency_in_state' AS rule_id, 'party' AS subject_ki
 FROM df_subject_party s JOIN df_name_count n USING (who);
 """
 
+# Forced sales the run's sources list (forced_sale; today the surplus lists of
+# equity.adapters.liens). Each sale is one row of facts: its claim deadline where the source
+# prints one (deadline_basis 'document'; a deadline from a rule set is never used), its winning
+# bid minus the amount of the lien or judgment it enforced, and, where the sale names that
+# lien, its parcel and its date, the liens of record junior to it: on the parcel, recorded
+# after the enforced lien and on or before the sale, and not released by a release recorded on
+# or before the sale (a lien whose release is not loaded counts). The junior amounts are
+# subtracted from the surplus only when every junior lien states one.
+SALE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale AS
+SELECT sale_uid, any_value(source_id) AS source_id, any_value(parcel_uid) AS parcel_uid,
+       any_value(foreclosed_uid) AS foreclosed_uid,
+       any_value(coalesce(held_on, scheduled_on)) AS sale_on,
+       any_value(winning_bid) AS winning_bid, any_value(surplus_amount) AS surplus_amount,
+       any_value(surplus_claim_deadline) FILTER (WHERE deadline_basis = 'document')
+           AS deadline
+FROM df_sale_v WHERE superseded_at IS NULL AND sale_uid IS NOT NULL
+GROUP BY sale_uid;
+CREATE OR REPLACE TEMP TABLE df_sale_inst AS
+SELECT instrument_uid, min(recorded_on) AS recorded_on, max(principal_amount) AS amount
+FROM ({insts}) GROUP BY instrument_uid;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.days_to_surplus_deadline.document' AS rule_id, 'sale' AS subject_kind,
+       sale_uid AS subject_id, 'days_to_surplus_deadline' AS fact,
+       date_diff('day', {as_of}, deadline) AS value_num, [sale_uid] AS citations
+FROM df_sale WHERE deadline IS NOT NULL AND {as_of} IS NOT NULL;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.winning_bid_minus_debt' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'winning_bid_minus_debt' AS fact,
+       s.winning_bid - coalesce({lien_amount}, i.amount) AS value_num,
+       [s.sale_uid, s.foreclosed_uid] AS citations
+FROM df_sale s LEFT JOIN df_sale_inst i ON i.instrument_uid = s.foreclosed_uid
+WHERE s.winning_bid IS NOT NULL AND coalesce({lien_amount}, i.amount) IS NOT NULL;
+"""
+
+JUNIOR_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale_ok AS
+SELECT s.*, f.recorded_on AS foreclosed_on
+FROM df_sale s JOIN df_sale_inst f ON f.instrument_uid = s.foreclosed_uid
+WHERE s.parcel_uid IS NOT NULL AND s.sale_on IS NOT NULL AND f.recorded_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_junior AS
+SELECT DISTINCT s.sale_uid, l.lien_uid, l.amount
+FROM df_sale_ok s
+JOIN lien_status l ON l.parcel_uid = s.parcel_uid
+JOIN df_sale_inst i ON i.instrument_uid = l.lien_uid
+LEFT JOIN df_sale_inst r ON r.instrument_uid = l.release_uid
+WHERE l.lien_uid NOT IN (s.sale_uid, s.foreclosed_uid)
+  AND i.recorded_on > s.foreclosed_on AND i.recorded_on <= s.sale_on
+  AND NOT (l.status = 'release_matched' AND coalesce(r.recorded_on <= s.sale_on, true));
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.surplus_minus_junior_liens' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'surplus_minus_junior_liens' AS fact,
+       s.surplus_amount - coalesce(sum(j.amount), 0) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.surplus_amount IS NOT NULL
+GROUP BY s.sale_uid, s.foreclosed_uid, s.surplus_amount
+HAVING count(j.lien_uid) = count(j.amount);
+-- Only for sales whose list prints surplus claims (a surplus_claim row from the same source).
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.junior_liens_without_surplus_claim' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'junior_liens_without_surplus_claim' AS fact,
+       count(j.lien_uid) FILTER (WHERE NOT EXISTS (
+           SELECT 1 FROM df_sclaim c
+           WHERE c.sale_uid = s.sale_uid AND c.basis_uid = j.lien_uid)) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.source_id IN (SELECT source_id FROM df_sclaim WHERE source_id IS NOT NULL)
+GROUP BY s.sale_uid, s.foreclosed_uid;
+"""
+
 FINAL_SQL = """
 CREATE OR REPLACE TEMP TABLE derived_fact AS
 SELECT substr(sha256($run_id || '|' || rule_id || '|' || fact || '|' || subject_kind || ':'
@@ -1668,6 +1760,25 @@ def _release_unmatched(con: duckdb.DuckDBPyConnection, mortgages: bool) -> None:
         else "SELECT NULL::VARCHAR WHERE false"
     )
     con.execute(RELEASE_UNMATCHED_SQL.format(insts=insts, refs=refs, matched=matched))
+
+
+def _sales(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], mortgages: bool,
+           on: str) -> None:  # fmt: skip
+    """The forced-sale facts (SALE_SQL, JUNIOR_SQL) over the sources' forced_sale rows."""
+    _view(con, "df_sale_v", lake, sorted(set(sources)), "forced_sale", SALE_COLS)
+    _view(con, "df_sclaim_v", lake, sorted(set(sources)), "surplus_claim", SURPLUS_CLAIM_COLS)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_sclaim AS SELECT DISTINCT sale_uid, "
+                "source_id, basis_uid FROM df_sclaim_v WHERE superseded_at IS NULL")  # fmt: skip
+    cols = "instrument_uid, recorded_on, principal_amount"
+    insts = f"SELECT {cols} FROM d_inst"  # noqa: S608 - constants
+    if mortgages:
+        insts += f" UNION ALL SELECT {cols} FROM m_inst"  # noqa: S608 - constants
+    liens = _table_exists(con, "lien_status")
+    lien_amount = ("(SELECT max(amount) FROM lien_status x WHERE x.lien_uid = s.foreclosed_uid)"
+                   if liens else "NULL::DOUBLE")  # fmt: skip
+    con.execute(SALE_SQL.format(insts=insts, as_of=on, lien_amount=lien_amount))
+    if liens:
+        con.execute(JUNIOR_SQL)
 
 
 def compute(
@@ -1818,6 +1929,7 @@ def compute(
     if not deeds:
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
     con.execute(OWNER_SOURCES_SQL)
+    _sales(con, lake, sources, mortgages, on)
     _view(con, "df_all_party", lake, sorted(set(sources)), "party")
     con.execute(NAME_FREQUENCY_SQL)
     con.execute(

@@ -470,7 +470,8 @@ HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz_2027", "us.sba.7a_504_loans
                   "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",
                   "us.sec.form_d", "us.sec.insiders", "us.sec.submissions", "us.sec.iapd_advisers",
                   "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
-                  "us.fmcsa.carrier_census", "us.fda.drug_establishments",
+                  "us.fmcsa.carrier_census", "us.fmcsa.licensing_insurance",
+                  "us.fda.drug_establishments",
                   "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",
                   "fl.dor.sdf")  # fmt: skip
 

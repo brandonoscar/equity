@@ -114,6 +114,9 @@ class AcclaimConfig:
     search_path: str
     search_fields: Mapping[str, str]
     results_marker: str
+    # Santa Rosa answers a day with no documents with the search form again (the day filled
+    # in, no grid): when set, that page is read as an empty day (no rows) instead of an error.
+    empty_day_echoes_form: bool
     grid_path: str
     grid_fields: Mapping[str, str]
     grid_data_key: str
@@ -206,6 +209,17 @@ def type_keys(description: str, suffixes: Sequence[str] = ()) -> tuple[str, ...]
     return (key,)
 
 
+def _echoes_day(page: str, cfg: AcclaimConfig, fields: Mapping[str, str]) -> bool:
+    """The page is the search form (form_marker) with every searched date field's value filled
+    in as sent, and no grid."""
+    if cfg.form_marker is None or cfg.form_marker not in page or cfg.results_marker in page:
+        return False
+    dated = [k for k, v in cfg.search_fields.items() if "{" in v]
+    return bool(dated) and all(
+        re.search(rf'name="{re.escape(k)}"[^>]*value="{re.escape(fields[k])}"', page) for k in dated
+    )
+
+
 def _date_fields(template: Mapping[str, str], day: date) -> dict[str, str]:
     parts = {"m": str(day.month), "d": str(day.day), "mm": f"{day.month:02d}",
              "dd": f"{day.day:02d}", "yyyy": f"{day.year:04d}"}  # fmt: skip
@@ -275,6 +289,7 @@ def load_config(relpath: str) -> AcclaimConfig:
         search_path=str(search["path"]),
         search_fields={str(k): str(v) for k, v in search["fields"].items()},
         results_marker=str(search["results_marker"]),
+        empty_day_echoes_form=bool(search.get("empty_day_echoes_form", False)),
         grid_path=str(grid["path"]),
         grid_fields={str(k): "" if v is None else str(v) for k, v in grid["fields"].items()},
         grid_data_key=str(grid["data"]),
@@ -603,19 +618,23 @@ class AcclaimRecorderIndex(Adapter):
             raise RuntimeError(f"HTTP {resp.status} from {url}")
         return page
 
-    def _search(self, day: date) -> None:
-        """Submit the form for one day; the results page must hold the grid. A page showing the
-        disclaimer again (the session expired) is accepted once more and the search repeated."""
+    def _search(self, day: date) -> bool:
+        """Submit the form for one day; the results page must hold the grid (True). A page
+        showing the disclaimer again (the session expired) is accepted once more and the search
+        repeated. With empty_day_echoes_form, the search form again with this day filled in and
+        no grid is a day without documents (False)."""
         cfg = self.config
         fields = _date_fields(cfg.search_fields, day)
         page = self._checked(self._post(cfg.search_url, fields), f"the search for {day}")
         if cfg.results_marker in page:
-            return
+            return True
         if cfg.disclaimer_path is not None and cfg.disclaimer_path.lower() in page.lower():
             self._accept_disclaimer()
             page = self._checked(self._post(cfg.search_url, fields), f"the search for {day}")
             if cfg.results_marker in page:
-                return
+                return True
+        if cfg.empty_day_echoes_form and _echoes_day(page, cfg, fields):
+            return False
         raise RuntimeError(f"{self.source_id}: no results grid for {day}")
 
     def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
@@ -627,7 +646,8 @@ class AcclaimRecorderIndex(Adapter):
     def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         """Every grid row of one day, page by page; (Total, rows)."""
         size = self.config.page_size
-        self._search(day)
+        if not self._search(day):
+            return 0, []
         total, rows = self._grid(1, size)
         pages = -(-total // size)
         for page_no in range(2, pages + 1):
