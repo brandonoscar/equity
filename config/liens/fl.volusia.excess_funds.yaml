@@ -1,0 +1,41 @@
+source_id: fl.volusia.excess_funds
+state: FL
+county_fips: "12127"   # Volusia County
+# Volusia County Clerk of the Circuit Court 'TAX DEED SURPLUS' list (a workbook printed to PDF,
+# 23 pages and 642 deposits on 2026-12-15, balances as of 10/31/2026): money left over after a
+# tax deed sale, held by the Clerk for lienholders and the former titleholder who claim it
+# (Fla. Stat. 197.582). Each deposit prints the date received, the tax certificate ('6912-20'),
+# the property owner names, the deposit, the Clerk's fee (FS 197.552), the balance after the
+# fee, refunds per court order, the amount paid out, a holds mark, the remaining balance and
+# the date the balance is remitted to the State as unclaimed property. The parser
+# (sale_listings.volusia_surplus) reconciles to the printed column totals (deposits
+# 4,546,751.22; remaining 3,950,328.46 on 2026-12-15). No parcel, address or case number is
+# printed, so rows link to no parcel: the owner names are the lead. SURPLUS FUNDS: no doc type
+# holds money owed back to an owner, so each deposit is OTHER (amount = the remaining balance)
+# and also a held forced_sale; a deposit paid out in full (amount paid printed, no remaining
+# balance) is surplus_status paid with surplus_amount 0. The amount paid is kept as the
+# paid_amount fact. The 'remit to State' date is not mapped to a claim deadline (it is when
+# the Clerk sends the balance to the State, not a statutory claim bar). A certificate number
+# repeats (641 distinct over 642 deposits), so the uid adds the date received. One file at a
+# fixed address, replaced by the Clerk as balances change.
+api: listing
+parser: volusia_surplus
+url: https://www.clerk.org/pdf/user_publish/TaxDeeds/Tax_Deed_Surplus_List.pdf
+date_field: received
+uid: [cert, received]
+doc_type: OTHER
+doc_type_raw: Volusia County Clerk tax deed surplus list
+amount: remaining_balance
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, paid: amount_paid}
+facts: {paid_amount: amount_paid}
+parties:
+  - {role: other, name: owners, split: " | "}
+  - {role: other, const: Volusia County Clerk of the Circuit Court, person_names: false}
+extra_pii: [owners]
+terms:
+  url: https://www.clerk.org/
+  summary: "Volusia County Clerk of the Circuit Court website, a public PDF at a fixed address, no login, token, CAPTCHA or fee. The site posts a disclaimer of warranty and liability (footer, 'disclaimer-para') and a privacy page (privacy.aspx); neither restricts automated access or reuse. The PDF is not linked from tax-deeds.aspx (found by web search). robots.txt redirects to an HTML error page (Error/NotFound.aspx), which means no rules. Internal use only, not redistributed."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

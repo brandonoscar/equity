@@ -27,6 +27,7 @@ from equity.adapters.sale_listings import (
     jcso_pdf,
     json_rows,
     okcounties,
+    volusia_surplus,
 )
 
 CARD = """
@@ -189,6 +190,39 @@ def test_jcso_pdf_listing() -> None:
         "sold_to": "CY POE", "price": "$276,000.00",
     }]  # fmt: skip
     assert jcso_pdf(_pdf([[(10, 10, "nothing here")]])) == []
+
+
+VOLUSIA = _pdf([
+    [(1022, 1443, "1 of 1")],
+    [(37, 1375, "680-2089008"), (497, 1375, "10/31/2026"), (948, 1375, "1,870.00")],
+    [(36, 1336, "TAX DEED SURPLUS")],
+    [(122, 1291, "Deposit amount"), (558, 1290, "-"), (580, 1290, "Formula is the following")],
+    [(55, 1211, "Received"), (207, 1211, "Property Owner Name"), (429, 1211, "CERT #"),
+     (488, 1211, "AMT OF DEPOSIT"), (872, 1211, "HOLDS")],
+    [(36, 1176, "7/12/2023"), (122, 1176, "TESTOWNER ALPHA"), (427, 1176, "6912-20"),
+     (486, 1176, "$           1,000.00"), (602, 1175, "30.00"), (679, 1175, "970.00"),
+     (826, 1175, "100.00"), (885, 1175, "X"), (962, 1175, "870.00"), (1015, 1175, "12/31/2024")],
+    [(122, 1123, "TESTOWNER BETA OF A")],  # a long name: its first line above the deposit
+    [(36, 1079, "8/23/2023"), (122, 1080, "LONG NAME"), (427, 1080, "3414-20"),
+     (537, 1080, "500.00"), (616, 1079, "15.00"), (699, 1079, "485.00"),
+     (826, 1079, "485.00"), (962, 1079, "-"), (1015, 1079, "12/31/2024")],
+    [(122, 1060, "TESTOWNER GAMMA"), (427, 1060, "3414-20"), (537, 1060, "-")],  # co-owner
+    [(486, 1000, "$           1,500.00"), (962, 1000, "870.00")],  # the totals
+])  # fmt: skip
+
+
+def test_volusia_surplus_list() -> None:
+    base = {"refund_per_order": None, "remit_to_state": "2024-12-31", "as_of": "2026-10-31"}
+    assert volusia_surplus(VOLUSIA) == [
+        {**base, "received": "2023-07-12", "cert": "6912-20", "owners": "TESTOWNER ALPHA",
+         "deposit": "1,000.00", "fee": "30.00", "balance_after_fee": "970.00",
+         "amount_paid": "100.00", "holds": "X", "remaining_balance": "870.00"},
+        {**base, "received": "2023-08-23", "cert": "3414-20",
+         "owners": "TESTOWNER BETA OF A LONG NAME | TESTOWNER GAMMA", "deposit": "500.00",
+         "fee": "15.00", "balance_after_fee": "485.00", "amount_paid": "485.00", "holds": None,
+         "remaining_balance": None},
+    ]  # fmt: skip
+    assert volusia_surplus(_pdf([[(10, 10, "nothing here")]])) == []
 
 
 def _cfg(tmp_path: Path, **over: Any) -> Path:
