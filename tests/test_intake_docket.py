@@ -135,3 +135,17 @@ def test_buy_box_ranks_and_never_drops() -> None:
     # A statistics row is not record-backed until its docket is pulled.
     assert "record_backed" not in buy_box.met(_row(), BOX, STATS)
     assert "record_backed" in buy_box.met(_row(lead_flags="docket_pulled"), BOX, STATS)
+
+
+def test_review_grade_parcels_are_listed_but_never_linked() -> None:
+    import duckdb
+
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE matches AS SELECT * FROM (VALUES "
+        "('c1', '39005-P1', 'person_name_zip', 'review'), "
+        "('c1', '39005-P2', 'person_name_address', 'auto'), "
+        "('c2', NULL, 'org_name_county', 'review')) "
+        "t(instrument_uid, parcel_uid, rule_id, decision)"
+    )
+    assert lead_export._review_parcels(con) == {"c1": ["39005-P1 (person_name_zip)"]}
