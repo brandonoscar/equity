@@ -286,7 +286,7 @@ rules:
     every_hours: 8760
     mode: rebuild
   # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
-  - match: [us.courtlistener.bankruptcy_dockets]
+  - match: [us.courtlistener.bankruptcy_dockets, us.courtlistener.judgment_registrations]
     every_hours: 2208
     mode: rebuild
   # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
