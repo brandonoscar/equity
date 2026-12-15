@@ -67,11 +67,11 @@ descriptions:
   NOTICE: {doc_type: OTHER, frm: other, to: other}
   CERTIFICATE: {doc_type: OTHER, frm: other, to: other}
   AGREEMENT: {doc_type: OTHER, frm: other, to: other}
-  RESTRICTIONS: {doc_type: OTHER, frm: other, to: other}
+  RESTRICTIONS: {doc_type: RESTRICTIVE_COVENANT, frm: other, to: other}
   PLAT: {doc_type: OTHER, frm: other, to: other}
   PLAT RELATED: {doc_type: OTHER, frm: other, to: other}
   COUNTY RIGHT OF WAY PLAT: {doc_type: OTHER, frm: other, to: other}
-  NOTICE OF HOMESTEAD: {doc_type: OTHER, frm: other, to: other}
+  NOTICE OF HOMESTEAD: {doc_type: HOMESTEAD_DECLARATION, frm: other, to: other}
   BOND: {doc_type: OTHER, frm: other, to: other}
   GOVERNMENT: {doc_type: OTHER, frm: other, to: other}
   SINKHOLE REPORTS: {doc_type: OTHER, frm: other, to: other}

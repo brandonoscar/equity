@@ -112,9 +112,11 @@ codes:
   LAND CONTRACT: {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   COND LAND CONTRACT: {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   FIXTURE AND UCC: {doc_type: FIXTURE_FILING, grantors: grantor, grantees: grantee}
-  AFF CONVERSION REAL EST: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
+  AFF CONVERSION REAL EST: {doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: grantor, grantees: grantee}
   AFF REAL PROP TFR OR INTESTATE: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
   AFFD OF DESCENT: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
+  RESTRICT/COVENANTS: {doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
+  BOND TO REL ML: {doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
 # The clerk's instrument types (label: code), from the land-records search page, 2026-12-10.
 legend:
   "3RD PTY TAX REL": "056"
