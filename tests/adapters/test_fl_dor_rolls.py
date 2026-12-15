@@ -321,6 +321,27 @@ def test_nal_owners_values_and_homestead() -> None:
     assert {r["jurisdiction"] for t, r in out if t not in ("address", "source_record")} == {"12077"}
 
 
+def test_nal_building_facts_reach_the_parcel_rows() -> None:
+    head = ["CO_NO", "PARCEL_ID", "ASMNT_YR", "ACT_YR_BLT", "EFF_YR_BLT", "TOT_LVG_AREA",
+            "NO_BULDNG", "NO_RES_UNTS", "LND_SQFOOT", "CENSUS_BK"]  # fmt: skip
+    rows = [["49", "0011N6W00306000", "2026", "1978", "1995", "1,840", "2", "1", "21780",
+             "120779501001023"],
+            ["49", "0011N6W00307000", "2026", "0", "2031", "", "0", "", "", "1207"]]  # fmt: skip
+    out = facts(FloridaDORNAL(), fetched(FloridaDORNAL, {"county": "49",
+                                                         "rows": rows_of(head, rows)}))  # fmt: skip
+    parcels = {r["parcel_uid"]: r for t, r in out if t == "parcel"}
+    built = parcels["12077-0011N6W00306000"]
+    assert (built["year_built"], built["effective_year_built"], built["living_sqft"],
+            built["building_count"], built["residential_units"], built["land_sqft"],
+            built["census_block"]) == (1978, 1995, 1840, 2, 1, 21780,
+                                       "120779501001023")  # fmt: skip
+    land = parcels["12077-0011N6W00307000"]  # 0 year, a year past the roll, a short block
+    assert (land["year_built"], land["effective_year_built"], land["living_sqft"],
+            land["building_count"], land["census_block"]) == (None, None, None, 0,
+                                                              None)  # fmt: skip
+    assert {"ACT_YR_BLT", "TOT_LVG_AREA", "CENSUS_BK"} <= set(FloridaDORNAL.keep)
+
+
 def test_sdf_groups_rows_of_one_deed() -> None:
     f = fetched(FloridaDORSDF, {"county": "49", "rows": rows_of(SDF_HEAD, SDF_ROWS)})
     out = facts(FloridaDORSDF(), f)
