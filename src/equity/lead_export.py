@@ -29,6 +29,13 @@ first). No rank: ordering by flag count waits on the owner's list of which flags
 it names people): one JSON line per contact with the UTC time, claim, channel and note.
 Lines are never edited or removed by this tool.
 
+`intake` writes the same run's claims in the buyer's judgment intake template
+(config/intake_template.yaml: the template's 119 columns in its order, its dropdown values),
+one row per claim, released ones included and shown as such (the template keeps every
+judgment and flags it). A column is filled only from a run table; every other column is left
+blank, never guessed (INTAKE_FIELDS says how each filled column is read).
+    uv run python -m equity.lead_export intake --run NY [--min-amount 30000] [--no-header]
+
 Output names people: it goes under data/derived/ (git-ignored) and nowhere else.
 """
 
@@ -38,15 +45,20 @@ import argparse
 import csv
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.matching.resolve import DERIVED, LAKE, _view
+from equity.matching import holders
+from equity.matching.derived_facts import obligor_classes
+from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
 
 CONTACT_LOG = DERIVED / "contact_log.jsonl"
+TEMPLATE = Path(__file__).resolve().parents[2] / "config" / "intake_template.yaml"
 BIZ_COLS = {"sos_id": "VARCHAR", "principal_address_id": "VARCHAR"}
 ADDR_COLS = {"address_id": "VARCHAR", "line1": "VARCHAR", "city": "VARCHAR",
              "state": "VARCHAR", "zip5": "VARCHAR"}  # fmt: skip
@@ -56,7 +68,7 @@ OPTIONAL = {
                "NULL::VARCHAR AS decision WHERE false",
     "derived_fact": "SELECT NULL::VARCHAR AS subject_id, NULL::VARCHAR AS fact, "
                     "NULL::BOOLEAN AS value_bool, NULL::VARCHAR AS related_id, "
-                    "NULL::VARCHAR AS value_text WHERE false",
+                    "NULL::VARCHAR AS value_text, NULL::DOUBLE AS value_num WHERE false",
     "people": "SELECT NULL::VARCHAR AS person_id, NULL::VARCHAR AS name WHERE false",
     "debtor_summary": "SELECT NULL::VARCHAR AS debtor_party_id, NULL::DOUBLE AS parcel_value, "
                       "NULL::DOUBLE AS equity_est WHERE false",
@@ -65,7 +77,7 @@ OPTIONAL = {
 EXPORT_SQL = """
 WITH c AS (
     SELECT * FROM claims
-    WHERE is_claim AND NOT released AND coalesce(amount, 0) >= $min_amount {only}
+    WHERE is_claim {unpaid} AND coalesce(amount, 0) >= $min_amount {only}
 ), lots AS (
     SELECT instrument_uid AS claim_uid, list(DISTINCT parcel_uid ORDER BY parcel_uid) AS parcels,
            list(DISTINCT left(parcel_uid, 5) ORDER BY left(parcel_uid, 5)) AS counties
@@ -147,11 +159,10 @@ def add_contact(claim_uid: str, channel: str, note: str, path: Path = CONTACT_LO
     return row
 
 
-def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
-           min_amount: float = 0.0, county: str | None = None, search: str | None = None,
-           registry: list[str] | None = None, log: Path = CONTACT_LOG) -> int:  # fmt: skip
-    """Write the run's unpaid claims to `out` as CSV; returns the row count."""
-    folder = derived / run.lower()
+def _open(folder: Path, lake: Path, registry: list[str], log: Path
+          ) -> tuple[duckdb.DuckDBPyConnection, str]:  # fmt: skip
+    """A connection with the run's tables as views (an absent optional table is empty) and the
+    contact log; returns it with the name of the debtor summary to read equity from."""
     if not (folder / "claims.parquet").exists():
         raise FileNotFoundError(f"no claims.parquet in {folder} (run the match first)")
     con = duckdb.connect()
@@ -168,12 +179,32 @@ def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
         sql_summary = "debtor_summary_v"
     else:
         sql_summary = "debtor_summary"
-    _view(con, "h_biz", lake, registry or [], "business", BIZ_COLS)
-    _view(con, "h_addr", lake, registry or [], "address", ADDR_COLS)
+    _view(con, "h_biz", lake, registry, "business", BIZ_COLS)
+    _view(con, "h_addr", lake, registry, "address", ADDR_COLS)
     con.execute("CREATE TEMP TABLE contact_log (contacted_at TIMESTAMP, claim_uid VARCHAR)")
     rows = [(r["at"], r["claim_uid"]) for r in read_log(log)]
     if rows:
         con.executemany("INSERT INTO contact_log VALUES (?, ?)", rows)
+    return con, sql_summary
+
+
+def _query(
+    con: duckdb.DuckDBPyConnection, sql_summary: str, only: str, unpaid: bool,
+    min_amount: float, county: str | None,
+) -> tuple[list[str], list[tuple[Any, ...]]]:  # fmt: skip
+    # Every piece is this module's own text or a column name checked by the caller.
+    sql = EXPORT_SQL.format(only=only, unpaid="AND NOT released" if unpaid else "")
+    sql = sql.replace("JOIN debtor_summary d", f"JOIN {sql_summary} d")
+    cur = con.execute(sql, {"min_amount": min_amount, "county": county})
+    return [d[0] for d in cur.description], cur.fetchall()
+
+
+def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
+           min_amount: float = 0.0, county: str | None = None, search: str | None = None,
+           registry: list[str] | None = None, log: Path = CONTACT_LOG) -> int:  # fmt: skip
+    """Write the run's unpaid claims to `out` as CSV; returns the row count."""
+    folder = derived / run.lower()
+    con, sql_summary = _open(folder, lake, registry or [], log)
     only = ""
     if search:
         path = folder / "searches" / f"{search}.parquet"
@@ -185,17 +216,279 @@ def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
         if key is None:
             raise ValueError(f"search {search} lists no claim_uid or judgment_uid")
         only = f"AND claim_uid IN (SELECT {key} FROM only_rows)"  # noqa: S608
-    # Every piece is this module's own text or a column name checked above.
-    sql = EXPORT_SQL.format(only=only).replace("JOIN debtor_summary d", f"JOIN {sql_summary} d")
-    cur = con.execute(sql, {"min_amount": min_amount, "county": county})
-    cols = [d[0] for d in cur.description]
-    data = cur.fetchall()
+    cols, data = _query(con, sql_summary, only, True, min_amount, county)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         w.writerows(data)
     return len(data)
+
+
+# How each intake field is read from the run's tables (config/intake_template.yaml names
+# them). Nothing here is an estimate of a fact a table does not hold.
+INTAKE_FIELDS: dict[str, str] = {
+    "claim_uid": "the claim's id in the run (claims.parquet)",
+    "source_id": "the source the claim was loaded from",
+    "state": "the source's state (the first part of its id); blank for national sources",
+    "court_level": "judgment_detail.court_level, where the court source gives it",
+    "case_type": "case type and federal nature-of-suit code as the court source prints them",
+    "entry_date": "a court judgment's entry date (claims.claim_on); blank for recorded "
+    "instruments and writ rows",
+    "entry_method": "judgment_detail.entry_method, where the court source gives it",
+    "defendant_represented": "true where the court source names the defendant's lawyer",
+    "creditor_names": "the creditor of record as written: the original creditor (a later "
+    "holder is in holder_of_record)",
+    "assignments": "each assignment of record, oldest first: date, assignor to assignee, and "
+    "the document or record that says so (equity.matching.holders)",
+    "assignment_count": "how many assignments of record (statements of one assignment merged)",
+    "holder_of_record": "the assignees of the latest assignment of record, when it names them; "
+    "blank when no assignment is loaded (the creditor may have sold it in a record not loaded)",
+    "creditor_class": "government: the source's creditors are all government "
+    "(config/debt_kinds.yaml) or every creditor name matches the public "
+    "class of config/derived_facts.yaml obligor_class",
+    "attorney_names": "the attorney of record, where the court source names one",
+    "debtor_names": "the people the claim names (people.parquet)",
+    "debtor_kind": "person or org when every debtor party of the claim is that kind",
+    "amount": "the claim's amount as the source states it",
+    "satisfaction": "satisfied: a recorded release of the instrument was found (a court "
+    "judgment's release may be a satisfaction or a vacatur: see lead_flags)",
+    "lien_recorded": "true for a recorded lien (legal form recorded_lien)",
+    "first_lien_date": "a recorded lien's recording date",
+    "parcels": "auto-matched parcels (parcel ids, county FIPS first)",
+    "parcels_matched": "how many auto-matched parcels",
+    "homestead": "true when derived fact homestead_exemption_parcels is above 0 for one of "
+    "the claim's people",
+    "equity_est": "the debtor's gross equity estimate (debtor_summary.equity_est)",
+    "equity_basis": "how equity_est is worked out",
+    "other_claims": "the run's other claims naming one of the same people: creditor, amount, "
+    "date, whether a release was found, and the claim id",
+    "paid_another": "true when another claim of the run naming one of the same people has a "
+    "release found",
+    "claim_class": "commercial when the commercial_judgments search lists the claim",
+    "lead_flags": "every saved search whose output lists the claim, one of its people, one "
+    "of its debtor parties or one of its matched parcels; release_found; assignment_found",
+    "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
+    "creditor's registry status, contacts logged, derived facts",
+}
+EQUITY_BASIS = (
+    "all of the debtor's matched parcels: value as each source gives it (latest appraisal or "
+    "assessment), less open recorded mortgages at their recorded amounts; other liens ahead "
+    "are not subtracted"
+)
+_COLUMN_KEYS = {"header", "field", "values"}
+
+
+def load_template(path: Path = TEMPLATE) -> list[dict[str, Any]]:
+    """The intake template's columns in order, checked: a header each, never repeated; a
+    field, where given, one of INTAKE_FIELDS; values, where given, a field's map to text."""
+    data = yaml.safe_load(path.read_text())
+    cols = data.get("columns") if isinstance(data, dict) else None
+    if not isinstance(cols, list) or not cols:
+        raise ValueError(f"{path}: columns must be a non-empty list")
+    seen: set[str] = set()
+    for c in cols:
+        if not isinstance(c, dict) or set(c) - _COLUMN_KEYS:
+            raise ValueError(f"{path}: a column takes only {sorted(_COLUMN_KEYS)}: {c!r}")
+        head = c.get("header")
+        if not isinstance(head, str) or not head.strip():
+            raise ValueError(f"{path}: a column has no header: {c!r}")
+        if head in seen:
+            raise ValueError(f"{path}: header {head!r} is repeated")
+        seen.add(head)
+        field, values = c.get("field"), c.get("values")
+        if field is not None and field not in INTAKE_FIELDS:
+            raise ValueError(f"{path}: {head!r}: unknown field {field!r}")
+        if values is not None and (
+            field is None
+            or not isinstance(values, dict)
+            or not values
+            or not all(isinstance(v, str) for v in values.values())
+        ):
+            raise ValueError(f"{path}: {head!r}: values must map a field's values to text")
+    return cols
+
+
+def _cell(value: Any, values: dict[str, str] | None) -> Any:
+    if value is None or value == "" or value == []:
+        return ""
+    if values is not None:
+        key = str(value).lower() if isinstance(value, bool) else str(value)
+        return values.get(key, "")
+    return value
+
+
+def _flags(con: duckdb.DuckDBPyConnection, folder: Path) -> dict[tuple[str, str], set[str]]:
+    """(key kind, id) -> names of the saved searches whose output lists that id."""
+    keys = {"claim_uid": "claim", "judgment_uid": "claim", "person_id": "person",
+            "debtor_party_id": "party", "parcel_uid": "parcel"}  # fmt: skip
+    out: dict[tuple[str, str], set[str]] = {}
+    for path in sorted((folder / "searches").glob("*.parquet")):
+        con.execute("DROP VIEW IF EXISTS search_rows")
+        _table(con, "search_rows", path)
+        have = [r[0] for r in con.execute("DESCRIBE search_rows").fetchall()]
+        for col in (k for k in keys if k in have):  # a name from `keys`, checked above
+            sql = f"SELECT DISTINCT CAST({col} AS VARCHAR) FROM search_rows WHERE {col} IS NOT NULL"  # noqa: S608
+            for (i,) in con.execute(sql).fetchall():
+                out.setdefault((keys[col], i), set()).add(path.stem)
+    return out
+
+
+CLAIM_COLS = ("claim_kind", "released", "legal_form", "debt_kind", "claim_on", "amount",
+              "court_level", "entry_method", "defendant_represented", "case_type",
+              "nature_of_suit", "debtor_party_kinds", "person_ids", "debtor_party_ids",
+              "creditor_names", "source_id")  # fmt: skip
+
+
+def _claims(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, Any]]:
+    """Every claim row of the run (is_claim), with the columns intake reads; a column an
+    older run lacks is null."""
+    have = {r[0] for r in con.execute("DESCRIBE claims").fetchall()}
+    sel = ", ".join(c if c in have else f"NULL AS {c}" for c in CLAIM_COLS)
+    cur = con.execute(f"SELECT claim_uid, {sel} FROM claims WHERE is_claim")  # noqa: S608
+    names = [d[0] for d in cur.description]
+    return {r[0]: dict(zip(names, r, strict=True)) for r in cur.fetchall()}
+
+
+def creditor_class(debt_kind: str | None, names: list[str], gov_kinds: set[str],
+                   public: str | None) -> str | None:  # fmt: skip
+    """'government' when the source's creditors are all government bodies (the debt kind) or
+    every creditor name matches the public obligor pattern; otherwise unknown (None)."""
+    if debt_kind in gov_kinds:
+        return "government"
+    if names and public is not None and all(re.search(public, n.upper()) for n in names):
+        return "government"
+    return None
+
+
+def _split(text: Any) -> list[str]:
+    return [x for x in str(text or "").split("; ") if x]
+
+
+def intake_rows(
+    con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
+    min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
+) -> list[dict[str, Any]]:  # fmt: skip
+    """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
+    With `lake`, the claims' assignments are read from their sources' stored rows."""
+    cols, data = _query(con, sql_summary, "", False, min_amount, county)
+    claims = _claims(con)
+    attrs, restricted = kind_attributes()
+    gov_kinds = {k for k, a in attrs.items() if a.get("creditor") == "government"}
+    public = dict(obligor_classes()).get("public")
+    flags = _flags(con, folder)
+    sources = sorted({c["source_id"] for c in claims.values() if c["source_id"]})
+    assigned: dict[str, list[dict[str, Any]]] = {}
+    if lake is not None and sources:
+        holders.build(con, lake, sources, "intake_assignment")
+        assigned = holders.by_claim(con, "intake_assignment")
+    homestead = {r[0] for r in con.execute(
+        "SELECT DISTINCT subject_id FROM derived_fact "
+        "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
+    by_person: dict[str, list[str]] = {}
+    for uid, c in claims.items():
+        for pid in c["person_ids"] or []:
+            by_person.setdefault(pid, []).append(uid)
+    rows = []
+    for rec in (dict(zip(cols, r, strict=True)) for r in data):
+        uid = rec["claim_uid"]
+        c = claims.get(uid) or {k: None for k in CLAIM_COLS}
+        if c["debt_kind"] in restricted:
+            continue
+        people, parties = c["person_ids"] or [], c["debtor_party_ids"] or []
+        parcels = _split(rec["parcels"])
+        hits = set(flags.get(("claim", uid), set()))
+        for kind, ids in (("person", people), ("party", parties), ("parcel", parcels)):
+            for i in ids:
+                hits |= flags.get((kind, i), set())
+        if c["released"]:
+            hits.add("release_found")
+        links = holders.chain(assigned.get(uid, []))
+        if links:
+            hits.add("assignment_found")
+        names = c["creditor_names"] or []
+        kinds = set(c["debtor_party_kinds"] or [])
+        prefix = str(c["source_id"] or "").split(".")[0]
+        recorded = c["claim_kind"] == "instrument" and c["legal_form"] == "recorded_lien"
+        on = c["claim_on"].isoformat() if c["claim_on"] else None
+        others = sorted(
+            {o for p in people for o in by_person.get(p, []) if o != uid},
+            key=lambda o: (str(claims[o]["claim_on"] or ""), o))  # fmt: skip
+        other_text = "; ".join(
+            f"{', '.join(claims[o]['creditor_names'] or []) or 'creditor not named'} "
+            f"{claims[o]['amount'] if claims[o]['amount'] is not None else 'amount not stated'} "
+            f"{claims[o]['claim_on'] or 'date not stated'} "
+            f"{'release found' if claims[o]['released'] else 'no release found'} [{o}]"
+            for o in others)  # fmt: skip
+        case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
+                            if c["nature_of_suit"] else None) if x]  # fmt: skip
+        eq = rec["equity_est"]
+        notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
+        notes += [f"people {'; '.join(people)}"] if people else []
+        notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
+        if rec["holder_registry_status"]:
+            notes.append(f"creditor registry {rec['holder_registry_status']}")
+        if rec["contacts"]:
+            notes.append(f"contacts {rec['contacts']} (last {rec['last_contact_on']})")
+        if rec["reasons"]:
+            notes.append(f"facts {rec['reasons']}")
+        rows.append({
+            "claim_uid": uid,
+            "source_id": rec["source_id"],
+            "state": prefix.upper() if len(prefix) == 2 and prefix != "us" else None,
+            "court_level": c["court_level"],
+            "case_type": "; ".join(case),
+            "entry_date": on if c["claim_kind"] == "judgment" and not uid.startswith("writ:")
+            else None,
+            "entry_method": c["entry_method"],
+            "defendant_represented": True if c["defendant_represented"] else None,
+            "assignments": "; ".join(holders.describe(x) for x in links),
+            "assignment_count": len(links) or None,
+            "holder_of_record": "; ".join(holders.holder_of_record(assigned.get(uid, []))),
+            "creditor_names": "; ".join(names),
+            "creditor_class": creditor_class(c["debt_kind"], names, gov_kinds, public),
+            "attorney_names": rec["attorney_names"],
+            "debtor_names": rec["debtor_names"],
+            "debtor_kind": kinds.pop() if len(kinds) == 1 and kinds <= {"person", "org"}
+            else None,
+            "amount": rec["amount"],
+            "satisfaction": "satisfied" if c["released"] and c["claim_kind"] == "instrument"
+            else None,
+            "lien_recorded": True if recorded else None,
+            "first_lien_date": on if recorded else None,
+            "parcels": rec["parcels"],
+            "parcels_matched": rec["parcels_matched"],
+            "homestead": True if homestead & set(people) else None,
+            "equity_est": round(float(eq), 2) if eq is not None else None,
+            "equity_basis": EQUITY_BASIS if eq is not None else None,
+            "other_claims": other_text,
+            "paid_another": True if any(claims[o]["released"] for o in others) else None,
+            "claim_class": "commercial" if "commercial_judgments" in hits else None,
+            "lead_flags": "; ".join(sorted(hits)),
+            "notes": "; ".join(notes),
+        })  # fmt: skip
+    return rows
+
+
+def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
+           min_amount: float = 0.0, county: str | None = None,
+           registry: list[str] | None = None, log: Path = CONTACT_LOG,
+           template: Path = TEMPLATE, header: bool = True) -> int:  # fmt: skip
+    """Write the run's claims in the intake template's columns to `out` as CSV; returns the
+    row count."""
+    cols = load_template(template)
+    folder = derived / run.lower()
+    con, sql_summary = _open(folder, lake, registry or [], log)
+    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="") as f:
+        w = csv.writer(f)
+        if header:
+            w.writerow([c["header"] for c in cols])
+        for r in rows:
+            w.writerow([_cell(r[c["field"]], c.get("values")) if c.get("field") else ""
+                        for c in cols])  # fmt: skip
+    return len(rows)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -210,6 +503,17 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--out", type=Path, help="CSV path (default under data/derived/<run>/)")
     ex.add_argument("--derived", type=Path, default=DERIVED)
     ex.add_argument("--lake", type=Path, default=LAKE)
+    it = sub.add_parser("intake", help="a run's claims in the buyer's intake template")
+    it.add_argument("--run", required=True, help="a match run, e.g. NY")
+    it.add_argument("--min-amount", type=float, default=0.0)
+    it.add_argument("--county", help="5-digit county FIPS of a matched parcel")
+    it.add_argument("--registry", action="append", help="registry source for holder status")
+    it.add_argument("--out", type=Path, help="CSV path (default under data/derived/<run>/)")
+    it.add_argument("--no-header", action="store_true", help="rows only, to paste under the "
+                    "sheet's own header")  # fmt: skip
+    it.add_argument("--template", type=Path, default=TEMPLATE)
+    it.add_argument("--derived", type=Path, default=DERIVED)
+    it.add_argument("--lake", type=Path, default=LAKE)
     lg = sub.add_parser("log", help="the private contact log")
     lsub = lg.add_subparsers(dest="log_cmd", required=True)
     add = lsub.add_parser("add")
@@ -228,6 +532,17 @@ def main(argv: list[str] | None = None) -> int:
                     print(json.dumps(r))
         return 0
     today = dt.datetime.now(dt.UTC).date().isoformat()
+    if args.cmd == "intake":
+        out = args.out or args.derived / args.run.lower() / "exports" / f"intake_{today}.csv"
+        try:
+            n = intake(args.run, out, derived=args.derived, lake=args.lake,
+                       min_amount=args.min_amount, county=args.county, registry=args.registry,
+                       template=args.template, header=not args.no_header)  # fmt: skip
+        except (FileNotFoundError, ValueError) as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(json.dumps({"run": args.run.upper(), "rows": n, "out": out.as_posix()}))
+        return 0
     out = args.out or args.derived / args.run.lower() / "exports" / f"leads_{today}.csv"
     try:
         n = export(args.run, out, derived=args.derived, lake=args.lake,

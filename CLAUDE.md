@@ -74,6 +74,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Find <category> opportunities (surplus funds, tax deeds, unclaimed property, zombie seconds...)" | `uv run python -m equity.search --category <id> --state XX` (`--categories` lists the 18; coverage in `docs/categories.md`) |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
+| "Fill the buyer's intake sheet" | `uv run python -m equity.lead_export intake --run <STATE> [--min-amount 30000] [--no-header]`: the template's 119 columns (`config/intake_template.yaml`), blank where not collected |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |

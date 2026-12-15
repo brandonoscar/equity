@@ -35,7 +35,13 @@ BUCKET = "lake"
 MAX_BYTES = 4_900_000_000
 # Small files that describe a source's build state; push also bundles them, with every
 # finished-part marker, into one _state.json per source so a fresh machine needs one download.
-STATE_FILES = ("_plan.json", "_counts.json", "_offloaded", "_refreshed.json")
+STATE_FILES = (
+    "_plan.json",
+    "_counts.json",
+    "_offloaded",
+    "_refreshed.json",
+    "_change_marker.json",
+)  # equity.change_gate: the last build's edit markers
 BUNDLE = "_state.json"
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 

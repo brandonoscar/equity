@@ -6,7 +6,7 @@ repository secret `SUPABASE_SECRET_KEY` (object storage); without it they do not
 | Step | Workflow | When | What it does |
 |---|---|---|---|
 | First load | `lake.yml` | every 6 hours | Builds every source not yet in the lake: parcel, zoning and lien-config sources, and every source a match run reads (`equity.lake.parcel_sources`). A new adapter wired into a run is picked up without listing it anywhere else. |
-| Refresh | `refresh.yml` | every 2 hours, acting on what is due | Re-fetches each source on its `config/refresh.yaml` rule: court RSS feeds every 2 hours, sale listings daily (dated snapshots), debt and delinquent-tax lists weekly. |
+| Refresh | `refresh.yml` | every 2 hours, acting on what is due | Re-fetches each source on its `config/refresh.yaml` rule: court RSS feeds every 2 hours, sale listings daily (dated snapshots), debt and delinquent-tax lists weekly. A due ArcGIS or Socrata source whose published edit marker has not moved since its last build is carried instead of downloaded again (change gate, below). |
 | Match | `match.yml` | Mondays 10:13 UTC (or by hand) | Runs the debtor-to-owner matcher for every `STATES` key, one job per state (4 at a time), and uploads the results to storage under `derived/<state>/`. Only counts reach the job summary. |
 | Health | `nightly.yml` | daily | Checks every adapter's source and opens or updates the health issue for failing ones. |
 
@@ -29,3 +29,41 @@ Blocked hosts: `nightly.yml` also runs `equity.recheck`, which probes each host 
 rule and lists court RSS feeds with no entries, into `data/health/rechecks/<day>.json`. A host
 that answers is a prompt to add or refresh its source by hand; take it off the list once its
 source loads.
+
+## Change gate
+
+Before a due source is rebuilt, `equity.refresh gate` reads one metadata document per layer or
+dataset it declares (`Adapter.change_targets()`): the ArcGIS layer's
+`editingInfo.dataLastEditDate`, or the Socrata view's `rowsUpdatedAt`. If every marker equals
+the one stored with its last completed build (`_change_marker.json`, synced with the lake
+state), the refresh is recorded as unchanged (`"unchanged": true` in `_refreshed.json` and the
+day's snapshot) and, for a listing, the latest earlier listing copy becomes that day's copy.
+Anything else builds: a moved marker, a marker that cannot be read, no stored marker yet, a
+last full build 28 days old or more (a backstop for a publisher that replaces data without
+moving its marker), or a source with no targets (HTML, PDF, file, RSS and CKAN sources; configs with `past_due_days`,
+whose rows depend on the day they are read; configs with `enrich`, which read a second table;
+configs held for `terms_approved`). Markers are read before the build and stored only after
+it completes, so an edit made during a build is caught on the next check.
+
+## Alerts
+
+Three optional repository secrets turn the refresh into a push feed (`equity.notify`). Without
+them nothing is sent.
+
+| Secret | What it gets |
+|---|---|
+| `EQUITY_NOTIFY_URL` | After the daily listing snapshots: each sale list whose listings appeared or dropped, as source id and counts. An ntfy topic URL (`https://ntfy.sh/<hard-to-guess topic>`, or a self-hosted ntfy) gets plain text; any other URL gets a JSON POST (`EQUITY_NOTIFY_FORMAT=ntfy` or `json` in the environment overrides that). |
+| `EQUITY_NOTIFY_TOKEN` | Optional bearer token for that URL (a protected ntfy topic, an authenticated webhook). |
+| `EQUITY_HEALTHCHECK_URL` | A Healthchecks ping URL (healthchecks.io or self-hosted): `start` when a run begins, `success` or `fail` when it ends. Set the check's period to 2 hours so a stalled schedule raises an alert. |
+
+`equity.watch` sends its own alert after each watchlist check when `EQUITY_NOTIFY_URL` is set in
+the shell that runs it: per changed entry, its position in the watchlist, its kind (name, ref,
+parcel) and the counts of new and gone items. No alert carries a name, an address, a label or
+a watched entry's key; each send is written to the action log (host and counts). A public ntfy
+topic can be read by anyone who guesses its name: use a long random topic, a token, or a
+self-hosted server.
+
+Test a setup by hand:
+
+    EQUITY_HEALTHCHECK_URL=... uv run python -m equity.notify ping success
+    EQUITY_NOTIFY_URL=... uv run python -m equity.notify listings --day 2026-12-14
