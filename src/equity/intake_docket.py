@@ -1,0 +1,135 @@
+"""Docket facts for intake rows that a statistics file names (fix: build from dockets).
+
+An FJC Integrated Database row is a lead to pull a docket for, not a judgment (Trey's review
+of the first intake sheet). `equity.docket_pull` writes what CourtListener holds of each such
+docket to <folder>/dockets/<court>_<office>_<core>.json; this reads those files and, for a row
+whose docket holds an entry whose text says it is a judgment, fills the row from the docket:
+
+    docket_url, case_filed_on   the docket's CourtListener page and filing date
+    documents_pulled            which entries CourtListener holds (it rarely holds all)
+    debtor_names                the docket's defendants, when its parties are held (the IDB
+                                cuts names at about 30 characters); the IDB names go to notes
+    amount, amount_source       the dollar amounts the judgment entries' text states, each with
+                                where it was read; amount is filled only when exactly one
+                                distinct amount is stated (none is chosen from several)
+    satisfaction(_date)         an entry whose text says satisfaction; none held stays blank,
+                                never "unsatisfied"
+    assignments                 entries whose text says assignment or substitution
+    attorney_names              the plaintiff's attorneys of record, when the parties are held
+    execution_status,           writ, garnishment, registration and post-judgment discovery
+    last_enforcement_on         entries, and the latest one's date
+    last_docket_entry_on        CourtListener's date of the docket's last filing
+    lead_flags                  docket_pulled; docket_bankruptcy_entry when an entry says so
+
+A row whose docket was pulled but holds no judgment entry keeps the statistics_only reason,
+with a note. Rows still statistics_only go to the docket queue, ranked by the buy box, for
+`equity.docket_pull pull --intake <queue>` to work through at the account's pace.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+from equity import docket_pull
+
+DOCKETS = docket_pull.OUT
+
+
+def load_facts(folder: Path = DOCKETS) -> dict[str, dict[str, Any]]:
+    """Docket facts by target key (court_office_core), as equity.docket_pull wrote them."""
+    out: dict[str, dict[str, Any]] = {}
+    for path in sorted((folder / "dockets").glob("*.json")):
+        facts = json.loads(path.read_text(encoding="utf-8"))
+        out[path.stem] = facts
+    return out
+
+
+def facts_for(
+    row: Mapping[str, Any], dockets: Mapping[str, dict[str, Any]]
+) -> dict[str, Any] | None:
+    t = docket_pull.parse_ref(str(row.get("claim_uid") or ""))
+    return dockets.get(t.key) if t is not None else None
+
+
+def federal_state(row: Mapping[str, Any]) -> str | None:
+    """A federal district court id starts with its state's postal code (flmd -> FL)."""
+    t = docket_pull.parse_ref(str(row.get("claim_uid") or ""))
+    return t.court[:2].upper() if t is not None else None
+
+
+def _events(facts: Mapping[str, Any], *kinds: str) -> list[dict[str, Any]]:
+    return [e for e in facts.get("events") or [] if e["kind"] in kinds]
+
+
+def _cite(e: Mapping[str, Any]) -> str:
+    return f"#{e['entry'] or '?'} {e['date']}"
+
+
+def has_judgment(facts: Mapping[str, Any] | None) -> bool:
+    return bool(facts and facts.get("status") == "found" and _events(facts, "judgment"))
+
+
+def defendants(facts: Mapping[str, Any]) -> list[str]:
+    return [
+        str(p["name"])
+        for p in facts.get("parties") or []
+        if p.get("name") and any("defendant" in t.lower() for t in p.get("types") or [])
+    ]
+
+
+def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
+    """Fill a statistics-file row from its docket's facts (see the module docstring)."""
+    notes: list[str] = [f"docket {facts.get('docket_number')} ({facts.get('url')})"]
+    row["docket_url"] = facts.get("url")
+    row["case_filed_on"] = facts.get("date_filed")
+    held = facts.get("entries_held") or 0
+    row["documents_pulled"] = (
+        f"CourtListener docket: {held} entries held ({facts.get('entry_numbers_held') or 'none'})"
+    )
+    row["last_docket_entry_on"] = facts.get("date_last_filing")
+    names = defendants(facts)
+    if names:
+        notes.append(f"FJC names {row.get('debtor_names')}")
+        row["debtor_names"] = "; ".join(names)
+    stated = facts.get("amounts_stated") or []
+    distinct = {a["amount"].replace(" ", "") for a in stated}
+    if stated:
+        where = "; ".join(f"{a['amount']} ({a['where']})" for a in stated)
+        row["amount_source"] = f"docket judgment text states: {where}"
+    else:
+        row["amount_source"] = "docket: no amount in the judgment entries held; read the judgment"
+    if len(distinct) == 1:
+        row["amount"] = float(distinct.pop().lstrip("$").replace(",", ""))
+    judgments = _events(facts, "judgment")
+    notes.append("judgment entries " + "; ".join(_cite(e) for e in judgments))
+    sat = _events(facts, "satisfaction")
+    if sat:
+        row["satisfaction"] = "satisfied"
+        row["satisfaction_date"] = sat[-1]["date"]
+    moved = _events(facts, "assignment")
+    if moved:
+        text = "; ".join(f"{_cite(e)} {e['text'][:120]} (docket entry)" for e in moved)
+        row["assignments"] = "; ".join(x for x in (row.get("assignments"), text) if x)
+    lawyers = [
+        a["name"]
+        for p in facts.get("parties") or []
+        if any("plaintiff" in t.lower() for t in p.get("types") or [])
+        for a in p.get("attorneys") or []
+        if a.get("name")
+    ]
+    if lawyers and not row.get("attorney_names"):
+        row["attorney_names"] = "; ".join(dict.fromkeys(lawyers))
+    active = _events(facts, "execution", "registration", "post_judgment_discovery")
+    if active:
+        row["execution_status"] = "; ".join(f"{e['kind']} {_cite(e)}" for e in active)
+        row["last_enforcement_on"] = max(str(e["date"]) for e in active if e.get("date"))
+    flags = ["docket_pulled"]
+    if _events(facts, "bankruptcy"):
+        flags.append("docket_bankruptcy_entry")
+    row["lead_flags"] = "; ".join(
+        sorted({*str(row.get("lead_flags") or "").split("; "), *flags} - {""})
+    )
+    row["notes"] = "; ".join(x for x in (str(row.get("notes") or ""), *notes) if x)

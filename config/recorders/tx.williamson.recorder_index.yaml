@@ -79,7 +79,7 @@ codes:
   "AbstractOfJudgment": {desc: "Abstract of Judgment", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
   "BKPT": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
   "BN": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
-  "BNI": {desc: "BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "BNI": {desc: "BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "BONDOFF": {desc: "BONDS - OFFICIAL'S", doc_type: OTHER, grantors: other, grantees: other}
   "BS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "BY": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
@@ -151,7 +151,7 @@ codes:
   "REPORTSALE": {desc: "REPORT OF SALE OF IMPOUNDED LIVESTOCK", doc_type: OTHER, grantors: other, grantees: other}
   "RESA": {desc: "RESCISSION OF ACCEL MATURITY", doc_type: OTHER, grantors: other, grantees: other}
   "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REVO": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "RLCL": {desc: "RELEASE CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
   "RLFT": {desc: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}

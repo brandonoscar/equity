@@ -83,7 +83,8 @@
 #    lien or another lien recorded under plain RELEASE would be mislabeled the same way.
 #  - SUPPLEMENTAL MORTGAGE, RE-RECORDED MORTGAGE and MODIFICATION OF MORTGAGE are MODIFICATION,
 #    so they are not counted as a second open mortgage; RE-RECORDED DEED, SUPPLEMENTAL DEED,
-#    SUNDRIES DEED and TRANSFER ON DEATH DEED are OTHER (grantor, grantee), not transfers.
+#    SUNDRIES DEED are OTHER (grantor, grantee) and TRANSFER ON DEATH DEED is
+#    TRANSFER_ON_DEATH_DEED: none is a DEED (a transfer).
 #  - JUDGMENT is COURT_ORDER, not JUDGMENT_LIEN: Ohio certificates of judgment are filed with
 #    the clerk of courts (ORC 2329.02), and what this type holds was not read. BOND LIEN,
 #    FINANCIAL RESPONSIBILITY BOND LIEN and VENDOR'S LIEN are OTHER.
@@ -192,7 +193,7 @@ types:
   "SUPPLEMENTAL DEED * REG/UNREG * DISPLAY ONLY": {doc_type: OTHER, party1: grantor, party2: grantee}
   "SUNDRIES DEED": {doc_type: OTHER, party1: grantor, party2: grantee}
   "NO CHARGE SUNDRIES DEED": {doc_type: OTHER, party1: grantor, party2: grantee}
-  "TRANSFER ON DEATH DEED * REG/UNREG * DISPLAY ONLY": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "TRANSFER ON DEATH DEED * REG/UNREG * DISPLAY ONLY": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}
   "LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
   "NO CHARGE LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
   # mortgages, their releases, assignments and changes
@@ -292,6 +293,8 @@ types:
   "NO CHARGE LEASE": {doc_type: LEASE, party1: other, party2: other}
   "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
   "LESSEE DUPLICATE": {doc_type: LEASE, party1: other, party2: other}
+  "COVENANTS * REG/UNREG * DISPLAY ONLY": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "RESTRICTIONS * REG/UNREG * DISPLAY ONLY": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
 # Types read as OTHER (parties role other) without a data_issue: plats, easements, zoning,
 # corporate and partnership filings, registered-land certificates, the non-indexed image
 # series and the office's own bookkeeping types. Any type in neither list loads as OTHER with
@@ -313,8 +316,6 @@ other_types:
   - DECLARATION * REG/UNREG * DISPLAY ONLY
   - DECLARATION BY LAWS
   - BY-LAWS
-  - COVENANTS * REG/UNREG * DISPLAY ONLY
-  - RESTRICTIONS * REG/UNREG * DISPLAY ONLY
   - CONDITIONS
   - DEDICATION
   - VACATION

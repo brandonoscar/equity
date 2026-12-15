@@ -14,7 +14,9 @@ kinds:
   tax_delinquency: delinquent tax account or list, no lien filing stated
   code_enforcement_charge: city charge for code-enforcement work, fines or fees on a property
   code_enforcement_lien: code-enforcement charge recorded as a lien
-  statutory_lien: other lien created by statute (UCC, labor, utility)
+  statutory_lien: other lien created by statute (UCC, labor); a utility's lien on a parcel is utility_lien
+  special_assessment: "charge a government body levied on a parcel for a local improvement or service district (street lighting, sewer, water, road, stormwater, flood or vector control) and placed against the parcel on the property tax roll or duplicate; a levy, not a statement that it is unpaid"
+  utility_lien: "unpaid water, sewer, stormwater or trash charge placed against the parcel served (certified to the tax roll or duplicate, offered in a lien sale, or recorded as a lien); the source config says which"
   foreclosure: foreclosure filing or sheriff-sale judgment (counted, not added to open amounts)
   housing_court_case: housing court litigation against an owner
   eviction: "landlord-tenant eviction record (case filing, notice filed with a rent board, warrant or writ of possession, or executed eviction); never for tenant screening"
@@ -37,6 +39,8 @@ attributes:
   code_enforcement_charge: {legal_form: municipal_charge, creditor: government, attaches_to: property}
   code_enforcement_lien: {legal_form: recorded_lien, creditor: government, attaches_to: property}
   statutory_lien: {legal_form: recorded_lien, creditor: any, attaches_to: both}
+  special_assessment: {legal_form: municipal_charge, creditor: government, attaches_to: property}
+  utility_lien: {legal_form: municipal_charge, creditor: government, attaches_to: property}
   foreclosure: {legal_form: court_case, creditor: any, attaches_to: property}
   housing_court_case: {legal_form: court_case, creditor: any, attaches_to: property}
   eviction: {legal_form: court_case, creditor: any, attaches_to: property}
@@ -131,6 +135,7 @@ sources:
   pa.dli.bllc_noncompliance: administrative_order
   us.dol.msha_assessed_penalties: administrative_order  # unpaid MSHA civil penalties past due
   md.mhic.guaranty_fund_awards: administrative_order   # contractor owes the Guaranty Fund
+  us.epa.echo.administrative_orders: administrative_order  # EPA penalty / cost recovery orders
   # taxes
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: child_support_warrant
@@ -350,6 +355,7 @@ sources:
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency
   or.sos.ucc: statutory_lien                       # UCC filings and federal tax liens
+  ia.dnr.ust_liens: statutory_lien                 # UST Fund environmental liens on a property
   # Midwest tax sales, recorded foreclosure suits, scofflaws and code tickets (2026-11-25)
   il.cook.annual_tax_sale: tax_lien                 # certificate of purchase sold (or forfeited)
   il.cook.scavenger_sale: tax_lien
@@ -417,3 +423,7 @@ sources:
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien
   mi.wayne.forfeited_property: tax_delinquency
+  # special assessments and utility liens on the tax roll (none is in a match run)
+  ca.los_angeles.special_assessment_liens: special_assessment
+  oh.clermont.special_assessments: special_assessment
+  oh.clermont.delinquent_utility_assessments: utility_lien

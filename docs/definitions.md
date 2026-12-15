@@ -46,6 +46,17 @@ claim against the tenant: eviction sources store no tenant names and read no mat
 NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
 decision (FCRA; CLAUDE.md "Scoring").
 
+Debt kinds `special_assessment` and `utility_lien` (legal form `municipal_charge`, government
+creditor, attached to the property): a charge placed against a parcel on the property tax roll
+or duplicate. `special_assessment` is a levy for a local improvement or service district
+(lighting, sewer, water, road, stormwater, flood or vector control); a row says the levy was
+placed, not that it is unpaid (`ca.los_angeles.special_assessment_liens` is the current secured
+roll, `oh.clermont.special_assessments` the auditor's assessments by tax year).
+`utility_lien` is an unpaid water, sewer, stormwater or trash charge placed against the parcel
+served: certified to the tax roll or duplicate, offered in a lien sale, or recorded as a lien,
+as the source config says (`oh.clermont.delinquent_utility_assessments`: certified to the
+duplicate). Neither kind carries a priority or a deadline; those wait on the owner.
+
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
 `child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
@@ -335,6 +346,29 @@ stay `OTHER`.
 
 These are not in `config/doc_types.yaml` `notice_doc_types`, so they are not encumbrances in
 the temporal views: a notice is rarely released of record and would read as open forever.
+
+### Document types added in V0057
+
+What a recorded document is, as the recorder's index names it. The type says nothing about
+whether the owner has died, the lien was bonded off, the homestead claim holds, the home is
+real property or the covenant binds a given parcel. Each recorder code mapped to one of these
+is listed in its `config/recorders/` file; a revocation, release, amendment or correction of
+one stays `OTHER`, and so does a code that only might be one (a bare `HOMESTEAD`, `BOND` or
+`INDEMNITY BOND`, `DECLARATION` or `WITHDRAWAL`).
+
+| `doc_type` | Definition |
+|---|---|
+| `TRANSFER_ON_DEATH_DEED` | a deed by which an owner names who takes the property on the owner's death (transfer on death deed, beneficiary deed); it conveys nothing before the death and can be revoked until then, so it is not a `DEED`. Its revocation is `OTHER` |
+| `LIEN_RELEASE_BOND` | a bond recorded to release real property from a recorded lien, the lien claim then running against the bond instead of the property: a Texas bond to indemnify against a lien, a mechanic's lien surety bond, a bond to release a mechanic's lien. The bond is not itself a release: no `instrument_ref` ends the lien |
+| `HOMESTEAD_DECLARATION` | an owner's recorded declaration, designation, notice or affidavit naming the property claimed as homestead (a Texas designation of homestead, a Florida notice of homestead under Fla. Stat. 222.01), including a designation of homestead combined with an affidavit that other property is not the homestead. An affidavit that only says a property is not a homestead stays `AFFIDAVIT` |
+| `AFFIDAVIT_OF_AFFIXATION` | an affidavit that a manufactured home is permanently affixed to land and is to be treated as real property (an affidavit of affixation; a Kentucky affidavit of conversion to real estate). Its severance from the land is not this type |
+| `RESTRICTIVE_COVENANT` | a recorded covenant, restriction or declaration of covenants, conditions and restrictions limiting or governing the use of land (deed restrictions, subdivision restrictions, a covenant of nondiscrimination). A deed that carries restrictions stays `DEED`; a condominium declaration stays `OTHER` |
+| `NOTICE_TO_PRESERVE_INTEREST` | a notice recorded under a state marketable record title act to preserve an interest in land that the act would otherwise extinguish (an Ohio preservation notice, R.C. 5301.51; a Florida notice under Fla. Stat. 712.05). No loaded index prints one yet: the type is there for the recorders that will |
+
+Federal tax lien withdrawals, certificates of release and certificates of discharge keep their
+types (`RELEASE`, `PARTIAL_RELEASE`): lien status reads `RELEASE` to close a lien. A right of
+way is `EASEMENT` (V0051). None of these types is in `config/doc_types.yaml`, so none is a lien
+or an encumbrance in the temporal views.
 
 ### Chain of title from the deed indexes (`ownership_period`; search index `ownership_periods`)
 Rule `chain_of_title.deed_chain` v1 (`equity.chain_of_title`). One chain per parcel and source:

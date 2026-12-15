@@ -322,11 +322,30 @@ rules:
             ga.fulton.vendor_payments]
     every_hours: 720
     mode: rebuild
+  # Special-assessment and utility-lien rolls (debt kinds special_assessment, utility_lien):
+  # levied once a tax year and corrected through it. The LA County secured-roll layer is
+  # updated weekly but is 2.4M rows (about 2,430 pages at one a second), so monthly; the
+  # Clermont County auditor's assessments (one dataset, split in two) monthly with it. Listed
+  # before the weekly "*liens" / "*delinquent*" rule.
+  - match: [ca.los_angeles.special_assessment_liens, oh.clermont.special_assessments,
+            oh.clermont.delinquent_utility_assessments]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Environmental liens and orders (P36). EPA's ICIS-FE&C case download is rebuilt weekly
+  # (Last-Modified 2026-12-12), so its administrative penalty orders are checked weekly. The
+  # Iowa DNR UST Fund lien list is a three-row PDF updated a few times a year ('Updated
+  # 10/23/2026'): monthly. Listed before the generic weekly "*liens" rule.
+  - match: [us.epa.echo.administrative_orders]
+    every_hours: 168
+    mode: rebuild
+  - match: [ia.dnr.ust_liens]
+    every_hours: 720
+    mode: rebuild
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",

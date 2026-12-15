@@ -1,0 +1,37 @@
+# CourtListener REST API v4 (courtlistener.com/help/api/rest/), read with an account token:
+# phase 2, Brandon's decision of 2026-12-15 (equity.docket_pull). The limits are his
+# account's, read off its profile page: 5 requests a minute, 50 an hour and 125 a day (the
+# API's 429 says "Rate limit exceeded: 5/min"). The client stays a little under each, and
+# counts requests in a ledger shared by every run on a machine.
+schema_version: 1
+api: https://www.courtlistener.com/api/rest/v4
+limits:
+  per_minute: 4
+  per_hour: 48
+  per_day: 120
+
+# What a docket entry is, matched case-insensitively on the entry's description and its
+# documents' short descriptions. Kinds are tried in this order and the first match wins; an
+# entry may match none. A kind names what the entry's text says, nothing more: an entry
+# listed as a judgment is one whose text says it is a judgment.
+entry_kinds:
+  - kind: satisfaction
+    pattern: '\bsatisf(?:action|ied)\b'
+  - kind: assignment
+    pattern: '\bassignment\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
+  - kind: bankruptcy
+    pattern: '\bbankruptcy\b|\bautomatic stay\b'
+  - kind: registration
+    pattern: '\bregist(?:er|ration|ered) (?:of )?(?:foreign )?judgment\b|\bcertif(?:ied|ication of) (?:copy of )?judgment\b|\babstract of judgment\b'
+  - kind: execution
+    pattern: '\bwrit\b|\bgarnish|\bexecution\b|\blevy\b'
+  - kind: post_judgment_discovery
+    pattern: '\bpost.?judgment\b|\bjudgment debtor\b|\bproceedings supplementary\b'
+  - kind: motion_for_judgment
+    pattern: '\bmotion\b.*\bjudgment\b'
+  - kind: judgment
+    pattern: '^\W*(?:(?:amended|final|default|clerk.?s|consent|summary|partial|agreed)\s+)*judgment\b|\bjudgment (?:is )?(?:entered|in favor)\b|\bentry of (?:default |final )?judgment\b'
+
+# A dollar amount, as written. Amounts are quoted from the text of entries and documents of
+# kind judgment, each with where it was read; none is chosen, summed or inferred.
+amount_pattern: '\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?\d+(?:\.\d{2})?'

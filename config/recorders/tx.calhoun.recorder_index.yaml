@@ -90,7 +90,7 @@ codes:
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "CTF": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CTN": {desc: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
-  "CVNT": {desc: "COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CVNT": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DCG": {desc: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DE": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEC": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -153,7 +153,7 @@ codes:
   "RLQ": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ROAT": {desc: "REMOVE AND/OR APPOINT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
   "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
-  "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RS": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RSTL": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
   "SEC": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "STD": {desc: "SUBSTITUTE TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
