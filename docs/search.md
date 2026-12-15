@@ -61,7 +61,13 @@ uv run python -m equity.search --bench 60
 
 `--parcel` shows each source's record of a parcel (situs, latest value, homestead), its
 owners, and every document recorded against it with its parties (`instrument_parcels`:
-deeds, mortgages, liens, lis pendens).
+deeds, mortgages, liens, lis pendens). `value_summary` lists every value the index holds for
+the parcel, each with its basis, source and year: each source's latest `appraised` and
+`assessed` value, and the stated price (`sale_price`) of each deed that conveys this parcel
+alone. Per basis it gives the count, low, high, average and spread (high minus low). Bases are
+never mixed, and no value is adjusted, converted or indexed. `acres` is the acreage each
+geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
+parcel geometry is re-indexed).
 
 `--network` walks a party's links outward, breadth first: parcels and their other owners,
 documents and their other parties, cases, businesses and their officers, parties at the same
@@ -196,6 +202,18 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   snapshots. `--parcel <id> --as-of 2024-06-30` adds who owned it then: snapshot owners in
   force on that date and the grantees of the last deed recorded by then. Before the first
   snapshot and the first deed the answer is empty, not a guess.
+- **Chain of title.** `compact` stores each parcel's deed chain per source
+  (`ownership_periods`: each deed's grantees hold from its recording date to the next deed's)
+  and its facts (`chain_facts`: grantor not the prior grantee, a grantor conveying again
+  without reacquiring, co-owners changed, owner unknown, no deed loaded), both from the
+  index's own deeds (`equity.chain_of_title`; definitions in docs/definitions.md "Chain of
+  title"), with the deed subtype the recorder's code table names (`deed_subtypes`, refilled
+  from `config/recorders/` by `compact` and `pull`) and the tenancy the grantee string prints.
+  `--parcel` shows them as `chain` (periods, open holders, sole-owner windows, facts) and,
+  with `--as-of`, `as_of.chain_owners`; the title report adds who the chain vests the parcel
+  in on each lien's recording date. `compact --only ownership_periods` (or `chain_facts`)
+  rebuilds one. `uv run python -m equity.chain_of_title lake` writes the periods to the lake
+  as `ownership_period` rows of each recorder source.
 - **Net equity.** Where the county has recorder data in the index, `parcel_equity` (stored
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
@@ -265,6 +283,15 @@ bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`
 `hide_expired`, leaves out the expired on request). Court judgments with a recorded
 satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
 moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+
+Every row has an `amount_label`: `actual` when the source states the amount (`amount_basis`
+says where: a court row's `judgment`, `judgment_terms` or `docket_text`, a recorded row's
+`recorded_index`), or `unknown` when it states none. No amount is estimated. The text output
+opens with a totals line that counts each claim once: rows with the same `judgment_ref` are one
+claim, and a recorded judgment that corrects or re-records another listed one joins it, at the
+latest member's stated amount (`--totals --json` gives `{"totals", "rows"}`; MCP
+`with_totals`). Recorded judgments are not yet tied to their court cases in the index, so an
+abstract and the court judgment it abstracts can count as two claims.
 
 ### Collect grade (A-F, DRAFT)
 

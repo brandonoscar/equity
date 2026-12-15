@@ -23,11 +23,15 @@ rules:
   - match: ["us.*.rss"]
     every_hours: 2
     mode: append
-  # Oregon UCC: the dataset holds only last month's filings and is replaced monthly, so it is
-  # polled daily in append mode (each poll a new part, rows already stored dropped): no month
-  # is lost when the next one replaces it. Listed before the weekly "*.ucc" rebuild rule.
+  # Oregon UCC: the filings dataset holds only last month's filings and is replaced monthly,
+  # so it is polled in append mode (each poll a new part, rows already stored dropped): no
+  # month is lost when the next one replaces it. Each poll also reads the current secured-party
+  # list (about 214k rows, also monthly; a filing's row is stored again only when its lapse
+  # date or parties change, e.g. after a continuation), so the poll is weekly, not daily: a
+  # monthly list is up for about 30 days, so a weekly poll still sees every one.
+  # Listed before the weekly "*.ucc" rebuild rule.
   - match: [or.sos.ucc]
-    every_hours: 24
+    every_hours: 168
     mode: append
   # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
   # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
@@ -262,6 +266,17 @@ rules:
   # State licence lists republished whole on a schedule: Virginia DPOR regulant lists (every
   # 5 business days) and the California DRE licensee file (daily), read weekly.
   - match: ["va.dpor.*", ca.dre.licensees]
+    every_hours: 168
+    mode: rebuild
+  # California CSLB License Master (updated daily on the portal): read weekly. The download
+  # stops after 150 s from some networks; the adapter then refuses the partial file
+  # (complete_rows), so a failed week keeps the last full load.
+  - match: [ca.cslb.license_master]
+    every_hours: 168
+    mode: rebuild
+  # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
+  # authority status, insurance on file and policy cancellations change daily; read weekly.
+  - match: [us.fmcsa.licensing_insurance]
     every_hours: 168
     mode: rebuild
   # Yearly lists: Boston tax takings (one ~670 KB PDF per parcel), the DC tax lien sale

@@ -27,3 +27,9 @@ Every CSV export drops rows whose person-name columns match a listed name (word 
 punctuation and middle initials ignored), and the action gate blocks those debtors. With no
 `suppression/` folder, nothing is checked and the gate blocks every row as
 `suppression_not_checked`; an empty folder counts as checked with nobody listed.
+
+## Ledger settings (`ledger.yaml`)
+
+`equity.ledger metrics` reads an optional `hurdle_rate` here (annual, as a decimal, e.g.
+`0.15`). With no file or no key, nothing is reported against a hurdle. The ledger itself lives
+in `data/derived/ledger/` (docs/ledger.md).
