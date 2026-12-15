@@ -18,6 +18,7 @@ uv run python -m equity.search_index compact                 # sort the lookup t
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
+uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
                                                        # (skipped if already current; --cache DIR
                                                        # reuses unchanged parts; ~34 GB billed)
@@ -26,8 +27,11 @@ uv run python -m equity.search_index refresh           # all of it, unattended: 
 ```
 
 `export` writes every table, sorted by its lookup key, as zstd Parquet parts of at most 40 MB
-under `_search_index/` in the lake bucket (the bucket takes 50 MB per object), with a manifest
-of the source versions it holds, including the matcher tables (`m_*`). Each table's local copy
+under `_search_index/` in the store `config/index_store.yaml` names (the Supabase lake bucket,
+which takes 50 MB per object and bills egress, or a Cloudflare R2 bucket, which does not;
+`equity.r2_store`), with a manifest of the source versions it holds, including the matcher
+tables (`m_*`), and each part's SHA-256. `copy-index` moves an export from the lake bucket to
+the configured store once, adding the hashes. Each table's local copy
 is deleted once uploaded, and `pull` loads one table at a time, so neither needs twice the
 index's disk. `pull` downloads them and loads a fresh local index, so the
 data and cross-linking sessions can search without rebuilding; a later `build --remote`
