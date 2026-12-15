@@ -1298,13 +1298,15 @@ def test_an_unpaid_default_judgment_on_owned_land_is_listed(
            [{"judgment_uid": "j0", "event": "satisfied", "event_date": "2021-03-15"}])  # fmt: skip
     _write(c / "judgment_detail" / "0.parquet", [
         {"judgment_uid": "j1", "entry_method": "default", "court_level": "federal_district",
-         "defendant_represented": False, "source_id": "zz.court"}])  # fmt: skip
+         "defendant_represented": False, "service_method": "posting", "served_on": "2020-03-02",
+         "defendant_appeared": False, "source_id": "zz.court"}])  # fmt: skip
     out = tmp_path / "out"
     _run(lake, out)
+    cols = "entry_method, defendant_represented, service_method, served_on, defendant_appeared"
     claim = duckdb.connect().execute(
-        f"SELECT entry_method, defendant_represented FROM '{(out / 'claims.parquet').as_posix()}'"
+        f"SELECT {cols} FROM '{(out / 'claims.parquet').as_posix()}'"
         " WHERE claim_uid = 'j1'").fetchall()  # fmt: skip
-    assert claim == [("default", False)]
+    assert claim == [("default", False, "posting", date(2020, 3, 2), False)]
     spec = searches.load(Path(__file__).parents[1] / "config/searches"
                          / "default_judgments_on_owned_land.yaml")  # fmt: skip
     assert searches.run_search(spec, "out", tmp_path)["rows"] == 1

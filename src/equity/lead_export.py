@@ -256,7 +256,11 @@ INTAKE_FIELDS: dict[str, str] = {
     "entry_date": "a court judgment's entry date (claims.claim_on); blank for recorded "
     "instruments and writ rows",
     "entry_method": "judgment_detail.entry_method, where the court source gives it",
-    "defendant_represented": "true where the court source names the defendant's lawyer",
+    "service_method": "judgment_detail.service_method, where the court source gives it",
+    "served_on": "judgment_detail.served_on: the date the docket shows the defendant served",
+    "defendant_appeared": "true where the court source names the defendant's lawyer or the "
+    "docket shows the defendant's answer (judgment_detail.defendant_represented, "
+    "defendant_appeared)",
     "creditor_names": "the creditor of record as written: the original creditor (a later "
     "holder is in holder_of_record)",
     "assignments": "each assignment of record, oldest first: date, assignor to assignee, and "
@@ -364,7 +368,8 @@ def _flags(con: duckdb.DuckDBPyConnection, folder: Path) -> dict[tuple[str, str]
 
 
 CLAIM_COLS = ("claim_kind", "released", "legal_form", "debt_kind", "claim_on", "amount",
-              "court_level", "entry_method", "defendant_represented", "case_type",
+              "court_level", "entry_method", "defendant_represented", "service_method",
+              "served_on", "defendant_appeared", "case_type",
               "nature_of_suit", "debtor_party_kinds", "person_ids", "debtor_party_ids",
               "creditor_names", "source_id")  # fmt: skip
 
@@ -506,7 +511,11 @@ def intake_rows(
             "entry_date": on if c["claim_kind"] == "judgment" and not uid.startswith("writ:")
             else None,
             "entry_method": c["entry_method"],
-            "defendant_represented": True if c["defendant_represented"] else None,
+            "service_method": c["service_method"],
+            "served_on": c["served_on"],
+            "defendant_appeared": True
+            if c["defendant_represented"] or c["defendant_appeared"]
+            else None,
             "assignments": "; ".join(holders.describe(x) for x in links),
             "assignment_count": len(links) or None,
             "holder_of_record": "; ".join(holders.holder_of_record(assigned.get(uid, []))),

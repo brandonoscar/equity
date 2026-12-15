@@ -100,6 +100,11 @@ def test_intake_writes_every_claim_in_the_template_columns(
     config: None,  # noqa: F811
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    # j1's docket: served (method not stated) and answered.
+    _write(lake / "zz.court" / "judgment_detail" / "0.parquet", [
+        {"judgment_uid": "j1", "entry_method": "default", "court_level": "county",
+         "service_method": "unknown", "served_on": "2020-02-03", "defendant_appeared": True,
+         "source_id": "zz.court"}])  # fmt: skip
     _run(lake, tmp_path / "zz")
     for name in ("open_claims", "more_than_one_home"):
         spec = searches.load(Path(__file__).parents[1] / f"config/searches/{name}.yaml")
@@ -128,6 +133,10 @@ def test_intake_writes_every_claim_in_the_template_columns(
         "2020-06-01", "BIG LENDER INC", "JOHN A SMITH")  # fmt: skip
     assert (j1["Debtor type"], j1["Number of parcels linked"], j1["Homestead claimed"]) == (
         "Individual", "3", "Yes")  # fmt: skip
+    assert (j1["Service method"], j1["Service date"], j1["Defendant appeared or had a lawyer"]) == (
+        "Unknown", "2020-02-03", "Yes")  # fmt: skip
+    assert (i1["Service method"], i1["Service date"], i1["Defendant appeared or had a lawyer"]) == (
+        "", "", "")  # fmt: skip
     assert (
         j1["Other judgments against debtor"] == "OLD BANK 1000.0 2020-01-01 no release found [i1]"
     )

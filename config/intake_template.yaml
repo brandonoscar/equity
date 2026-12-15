@@ -54,10 +54,21 @@ columns:
       arbitration_award: Arbitration award confirmed
       other: Other
       unknown: Unknown
-  - {header: Service method}
-  - {header: Service date}
-  # Only a stated lawyer is read; a defendant without one may still have appeared.
-  - {header: Defendant appeared or had a lawyer, field: defendant_represented, values: {"true": "Yes"}}
+  # Florida's posting (a return of service "SERVED - POSTED") has no value in the template's
+  # list and is left blank.
+  - header: Service method
+    field: service_method
+    values:
+      personal: Personal
+      substitute: Substitute or abode
+      mail: Certified mail
+      publication: Publication
+      waiver: Waived or appeared
+      unknown: Unknown
+  - {header: Service date, field: served_on}
+  # Yes from a stated lawyer or a docketed answer; a defendant with neither may still have
+  # appeared, so No is never written.
+  - {header: Defendant appeared or had a lawyer, field: defendant_appeared, values: {"true": "Yes"}}
   - {header: Motion to vacate filed}
   - {header: Motion to vacate result}
   - {header: Appeal filed}
