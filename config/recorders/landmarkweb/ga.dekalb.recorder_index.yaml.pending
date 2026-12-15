@@ -1,0 +1,110 @@
+# DeKalb County (GA) Clerk of Superior Court, Real Estate Records, LandmarkWeb search
+# (deeds.dekalbcountyga.gov/LandmarkWeb). Read by src/equity/adapters/landmarkweb.py (one
+# record-date search per day; the module docstring has the flow). Notes: reports/Nationwide
+# recorder and judgment sweep.md.
+#
+# Read live on 2026-12-15: the 2026-12-01 record-date search returned 430 documents (not
+# capped; the search offers "Show first 5000 / 100 / 500 / 1000 records", so record_count is
+# 5000, the largest offered). The search page has no reCAPTCHA section
+# (ReCaptchaSiteKeyV3Active is empty) and no challenge was served.
+#
+# The grid's Doc Type column holds the description ("SECURITY DEED"), which is what the keys
+# below are. Only descriptions seen on 2026-12-01 are mapped (with roles read from the rows),
+# plus a few whose name says what they are (roles other); any other loads as OTHER with the
+# description kept in doc_type_raw (and an unknown_doc_code data_issue). The search form lists
+# 208 doc types.
+#
+# Directions, read from the 2026-12-01 rows: deeds direct = grantor, reverse = grantee;
+# security deeds direct = borrower, reverse = lender; cancellations of security deeds,
+# RELEASE, CANCELLATION and QUIT CLAIM DEED RELEASING direct = the lender, reverse = the
+# borrower, with DocLinks naming the record released ("D 23757 / 231"); assignments direct =
+# assignor (MERS), reverse = assignee; FIFA direct = debtor, reverse = creditor (Midland
+# Funding, Capital One ...); LIEN CANCELLATION direct = creditor, reverse = debtor, with
+# DocLinks to the lien book ("L 2857 / 158"); FEDERAL TAX LIEN direct = taxpayer, reverse =
+# the IRS; CERTIFICATE OF FEDERAL TAX RELEASE and WITHDRAWAL OF FEDERAL TAX LIEN direct = the
+# IRS; GDOR LIEN and GDOR RELEASE direct = taxpayer, reverse = the Georgia Department of
+# Revenue; mechanics' and materialmen's liens direct = owner, reverse = contractor; LIENS
+# FILES ON REAL ESTATE RECORD (deed book) direct = owner, reverse = a finance company (solar,
+# HVAC and similar fixture financing).
+#
+# The legal column carries the parcel inside free text ("Parcel: 18 168 08 118 Tax District:
+# 90 S"), not as a line of its own, so parcel_pattern is null and documents link to parcels
+# through a later legal-description or owner-name step.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - SECURITY DEED (a deed to secure debt, O.C.G.A. 44-14-60: title to the lender with a power
+#    of sale, no trustee) is MORTGAGE.
+#  - FIFA (WRIT OF FIERA FACIAS) is JUDGMENT_LIEN: a writ of fieri facias on a money judgment,
+#    entered on the general execution docket (O.C.G.A. 9-12-81), is a lien on the debtor's
+#    property in the county. Tax-commissioner, sanitation and water & sewer FIFAs are separate
+#    types and are not mapped (none on the sample day).
+#  - LIEN (lien book, 45 on the sample day) is excluded: 31 of its 53 lienors were hospitals or
+#    health systems (Grady Health System, Emory hospitals), i.e. hospital liens under O.C.G.A.
+#    44-14-470, which attach to a patient's cause of action, not to real property, and reveal
+#    medical treatment. The index does not tell the other LIEN rows apart. Say if LIEN should
+#    load instead.
+#  - LIENS FILES ON REAL ESTATE RECORD is FIXTURE_FILING (debtor, creditor), as the finance
+#    companies on the sample day suggest.
+#  - FORECLOSURE (deed book: direct = borrower, reverse = the lender or buyer) is OTHER.
+#  - PARTIAL RELEASE is PARTIAL_RELEASE with no ref (its scope cannot be stated).
+#  - exclude: death certificates, military records and the hospital-lien types are not loaded
+#    at all (data minimization).
+source_id: ga.dekalb.recorder_index
+platform: landmarkweb
+# Live-checked on 2026-12-15; no scrubbed fixture recorded yet, so not registered.
+enabled: false
+county_fips: "13089"
+base_url: https://deeds.dekalbcountyga.gov/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 5000
+page_size: 500
+parcel_pattern: null
+exclude: [CERTIFICATE OF DEATH RECORD, MILITARY RECORDS, LIEN, HOSPITAL LIEN AMENDMENT,
+          HOSPITAL LIEN CANCELLATION, ASSIGNMENT OF HOSPITAL LIEN]
+doc_types:
+  WARRANTY DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  QUIT CLAIM DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DEED - FROM ESTATE: {doc_type: DEED, direct: grantor, reverse: grantee}
+  TRUSTEE DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  GENERAL DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  SECURITY DEED: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  CANCELLATION OF SECURITY DEED: {doc_type: RELEASE, direct: lender, reverse: borrower,
+                                  ref: releases}
+  CANCELLATION: {doc_type: RELEASE, direct: lender, reverse: borrower, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: lender, reverse: borrower, ref: releases}
+  QUIT CLAIM DEED RELEASING: {doc_type: RELEASE, direct: lender, reverse: borrower,
+                              ref: releases}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: lender, reverse: borrower}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  FIFA (WRIT OF FIERA FACIAS): {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  LIEN CANCELLATION: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  CERTIFICATE OF FEDERAL TAX RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor,
+                                       ref: releases}
+  WITHDRAWAL OF FEDERAL TAX LIEN: {doc_type: RELEASE, direct: creditor, reverse: debtor,
+                                   ref: releases}
+  GDOR LIEN: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  GDOR RELEASE: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  MECHANIC`S AND MATERIALMANS LIEN: {doc_type: MECHANICS_LIEN, direct: debtor,
+                                     reverse: creditor}
+  MATERIALMAN`S LIEN: {doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}
+  LIENS FILES ON REAL ESTATE RECORD: {doc_type: FIXTURE_FILING, direct: debtor,
+                                      reverse: creditor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  FORECLOSURE: {doc_type: OTHER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  COURT ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  EASEMENT: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  RIGHT OF WAY DEED: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  ASSIGNMENT OF RENTS & LEASES: {doc_type: OTHER, direct: other, reverse: other}
+  CONTRACTS, AGREEMENT, AMENDMENTS: {doc_type: OTHER, direct: other, reverse: other}
+  UCC TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  LIEN AMENDMENT: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://deeds.dekalbcountyga.gov/LandmarkWeb
+  summary: "DeKalb County Clerk of Superior Court LandmarkWeb real estate records search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer), read in full 2026-12-15: 'The Dekalb County Public Records presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. Dekalb County Public Records makes no warranty or guarantee concerning the accuracy or reliability of the content ... It is understood that the data contained on this website is subject to constant change and that its accuracy cannot be guaranteed. Assessing accuracy and reliability of information is the responsibility of the user. ... The Dekalb County Public Records shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download. No reCAPTCHA section on the search page, no Cloudflare or other challenge. deeds.dekalbcountyga.gov/robots.txt: HTTP 404, no robots file (read 2026-12-15). One request every 3 seconds."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

@@ -1,0 +1,398 @@
+# Douglas County (WA) Auditor, Recording, AcclaimWeb official-records index
+# (edocs.douglascountywa.gov/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md.
+#
+# Harris Recording Solutions AcclaimWeb, Kendo grid generation. A guest accepts the
+# disclaimer ("Accept Disclaimer"; agent logins exist and are never used) and searches by
+# Record Date:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY
+#   POST Search/GridResults                    Kendo JSON {"Data": [...], "Total": N}
+# Grid row: TransactionItemId, InstrumentNumber (the auditor file number, 3284876, a running
+# number), RecordDate (2026/09/01), BookType (GR, MAR), BookPage (blank on every sample row),
+# DocTypeDescription, DirectName, IndirectName, ParcelNumber (11 digits, 39 of 42 sample rows),
+# DocLegalDescription, U. No consideration column.
+#
+# Read live on 2026-12-15: 42 rows on 2026-09-01 (one row per instrument), released through
+# 09/16/2026, i.e. the index is about three months behind. No CAPTCHA on the form. The search
+# form lists 292 doc types.
+#
+# Party direction (read on the 2026-09-01 rows): Direct is the grantor on deeds, the borrower
+# on deeds of trust, the trustee's agent on full reconveyances (Indirect the borrower), the
+# beneficiary on substitutions and appointments of trustee (Indirect the new trustee), the
+# assignor on assignments of deeds of trust.
+#
+# Parcel numbers: ParcelNumber (11 digits, e.g. a lot in a platted subdivision) becomes
+# parcel_uid 53017-<number>. TODO: check it against the ORIG_PARCEL_ID that wa.statewide
+# parcels (config/states/wa.yaml) keys Douglas County parcels by.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - DEED OF TRUST: Indirect named the trustee (a title company) on 2 of 5 sample rows and the
+#    lender on the others; it loads as the lender either way.
+#  - Judgments, federal liens (FEDERAL LIEN may be a non-tax federal judgment lien), state,
+#    county and city liens, employment security liens, district liens, lis pendens, levies and
+#    their releases were not on the sample day: mapped by name with roles other.
+#  - exclude: death certificates, marriage records, DSHS government liens and releases (GOVT
+#    LIEN, GOVT RELEASE) and wage liens are not loaded at all (data minimization; see
+#    wa.chelan.recorder_index). Say if they should load.
+
+platform: acclaim
+source_id: wa.douglas.recorder_index
+county_fips: "53017"
+base_url: https://edocs.douglascountywa.gov/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults
+  fields: {sort: TransactionItemId-asc, page: "{page}", pageSize: "{size}", group: "",
+           filter: ""}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday released when read (42 documents on 2026-09-01).
+health: {day: 2026-09-01, min_total: 20}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# The form showed "Released through date: 09/16/2026" on 2026-12-15 (90 days behind).
+# A day is planned only once it is this many days old; fetch() refuses a day after that date.
+index_lag_days: 100
+page_size: 500
+parcel:
+  pattern: "^(\\d{11})$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - "DEATH CERTIFICATE"
+  - "MARRIAGE APPLICATION"
+  - "MARRIAGE IN BOOK GR"
+  - "MARRIAGE RECORD"
+  - "GOVT LIEN"
+  - "GOVT RELEASE"
+  - "WAGE LIEN"
+  - "WAGE LIEN RELEASE"
+# grid type: {doc_type, party1: role, party2: role}
+types:
+  # direction read from the sample day's rows
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED OF TRUST": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "FULL RECONVEYANCE": {doc_type: RELEASE, party1: trustee, party2: borrower}
+  "ASSIGNMENT DEED OF TRUST": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "SUBSTITUTION OF TRUSTEE": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}
+  "APPOINTMENT OF TRUSTEE": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}
+  "EASEMENT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  # mapped by name (not on the sample day): roles other unless a deed or mortgage
+  "SHERIFF DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED IN LIEU OF FORCLOSURE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "WARRANTY FULFILLMENT DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "PARTIAL RECONVEYANCE": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "PARTIAL RELEASE DEED OF TRUST": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "SATISFACTION OF MORTGAGE": {doc_type: RELEASE, party1: other, party2: other}
+  "PARTIAL RELEASE MORTGAGE": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "ASSIGNMENT OF MORTGAGE": {doc_type: ASSIGNMENT, party1: other, party2: other}
+  "RESIGNATION AND APPOINTMENT OF SUCCESSOR TRUSTEE": {doc_type: SUBSTITUTE_TRUSTEE, party1: other, party2: other}
+  "MODIFICATION OF DEED OF TRUST": {doc_type: MODIFICATION, party1: other, party2: other}
+  "MODIFICATION OF MORTGAGE": {doc_type: MODIFICATION, party1: other, party2: other}
+  "SUBORDINATION AGREEMENT": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "JUDGEMENT": {doc_type: JUDGMENT_LIEN, party1: other, party2: other}
+  "SATISFACTION OF JUDGEMENT": {doc_type: RELEASE, party1: other, party2: other}
+  "PARTIAL SATISFACTION JUDGEMENT": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: other, party2: other}
+  "FEDERAL LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: other, party2: other}
+  "RELEASE FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "WITHDRAWAL FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "WITHDRAWAL FEDERAL TAX LIEN NO FEE": {doc_type: RELEASE, party1: other, party2: other}
+  "CERT DISCHARGE FED TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "FEDERAL TAX LIEN DISCHARGE OF PROPERTY": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "SUBORDINATION FEDERAL TAX LIEN": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "FEDERAL TAX LIEN SUBORDINATION": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "EMPLOYMENT SECURITY LIEN": {doc_type: TAX_LIEN_STATE, party1: other, party2: other}
+  "EMPLOYMENT SECURITY RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "STATE,COUNTY AND CITY LIENS": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "STATE,COUNTY AND CITY RELEASE LIENS": {doc_type: RELEASE, party1: other, party2: other}
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "REAL ESTATE LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "RELEASE LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "REAL ESTATE RELEASE LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "PARTIAL RELEASE LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "SEWER DISTRICT LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "SEWER DISTRICT LIEN RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "WATER DISTRICT LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "WATER DISTRICT LIEN RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "RELEASE LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  "UCC FIXTURE FILING": {doc_type: FIXTURE_FILING, party1: other, party2: other}
+  "SHERIFF LEVY ON REAL PROPERTY": {doc_type: EXECUTION, party1: other, party2: other}
+  "NOTICE LEVY REAL PROPERTY": {doc_type: EXECUTION, party1: other, party2: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "MEMORANDUM OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "BANKRUPTCY": {doc_type: COURT_ORDER, party1: other, party2: other}
+# The search form's other types, read as OTHER (parties role other) without a data_issue.
+# Any type in no list loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - "ABANDONMENT OF LEASES"
+  - "ADDENDUM"
+  - "ADDENDUM REAL ESTATE CONTRACT"
+  - "AFFI DEATH JOINT TENANT"
+  - "AFFID OF MINOR CORR. TO SURVEY"
+  - "AFFIDAVIT AND INDEMNITY"
+  - "AFFIDAVIT OF COMMUNITY PROPERTY AGREEMENT"
+  - "AFFIDAVIT OF DEATH"
+  - "AFFIDAVIT OF EASEMENT"
+  - "AFFIDAVIT OF MINOR CORRECTION"
+  - "AFFIDAVIT OF SUCESSION"
+  - "AFFIDAVIT OF SURVIVING SPOUSE"
+  - "AFFIT OF HEIRSHIP"
+  - "AG TO AG TRANSFER"
+  - "AGREEMENT"
+  - "AGREEMENT TO RESCIND REAL ESTATE CONT"
+  - "AMENDED NOTICE TRUSTEE SALE"
+  - "AMENDED REAL ESTATE CONTRACT"
+  - "AMENDEMENT LEASES"
+  - "AMENDEMENT RENTS/LEASES"
+  - "AMENDMENT"
+  - "AMENDMENT AGREEMENT"
+  - "AMENDMENT DEED OF TRUST"
+  - "AMENDMENT OF LIEN"
+  - "AMENDMENT TO MORTGAGE"
+  - "APPOINTMENT"
+  - "APPT OF AGENT TO RECEIVE CLAIMS"
+  - "ARCHIVES AND RECORD MANAGEMENT"
+  - "ARTICLES OF INCORPORATION"
+  - "ASSIGNMENT PROMISSORY NOTE"
+  - "ASSIGNMENT"
+  - "ASSIGNMENT CERTIFICATE SALE"
+  - "ASSIGNMENT CONTRACT AND DEED"
+  - "ASSIGNMENT LEASE AFFI"
+  - "ASSIGNMENT LEASE REAL ESTATE"
+  - "ASSIGNMENT OF EASEMENT"
+  - "ASSIGNMENT OF INTEREST"
+  - "ASSIGNMENT OF LEASE"
+  - "ASSIGNMENT OF LIEN"
+  - "ASSIGNMENT OF OPTION"
+  - "ASSIGNMENT OF RENTS AND LEASES"
+  - "ASSIGNMENT REAL ESTATE CONTRACT"
+  - "ASSUMPTION AGREEMENT"
+  - "BILL OF SALE"
+  - "BILL OF SALE AFFI"
+  - "BINDING SITE PLAN"
+  - "BOND"
+  - "BOUNDARY ADJUSTMENT"
+  - "BY-LAWS"
+  - "CANCELLATION"
+  - "CANCELLATION OF RECONVEYANCE"
+  - "CENTERLINE DESCRIPTION"
+  - "CERTIFICATE"
+  - "CERTIFICATE OF SALE SEIZED PROPERTY"
+  - "CLAIM OF ABANDONMENT"
+  - "COMBINING LOT LETTER"
+  - "COMMUNITY PROPERTY AGREEMENT"
+  - "CONSENT"
+  - "CONSOLIDATION OF PARCELS"
+  - "CONSOLIDATION PARCEL"
+  - "CONTRACT"
+  - "COVENANTS"
+  - "CREATE FOR IMAGE UPLOAD NEED TO KEEP"
+  - "CURRENT USE APPLICATION"
+  - "DECLARATION"
+  - "DECLARATION FORFEITURE C/D"
+  - "DECLARATION OF HOMESTEAD"
+  - "DEMAND LIST OF CREDITORS"
+  - "DISCLAIMER"
+  - "DIVORCE"
+  - "EASMENT PURCHASE"
+  - "ESTOPPEL"
+  - "FILING FOR OFFICE"
+  - "FRANCHISE"
+  - "GEOLOGICAL HAZARD ASSESSMENT"
+  - "ILLEGAL SEGREGATION"
+  - "INTERLOCAL AGREEMENT"
+  - "LACK OF PROBATE AFFIDAVIT"
+  - "LAND CORNER RECORDS"
+  - "LAST WILL AND TESTAMENT"
+  - "LETTER"
+  - "LETTER OF GUARDIANSHIP"
+  - "LETTER OF TESTAMENTARY"
+  - "LETTERS OF ADMINISTRATION"
+  - "LICENSE TO ENCROACH"
+  - "MEMORANDUM"
+  - "MEMORANDUM AGREEMENT"
+  - "MEMORANDUM OF CONTRACT"
+  - "MEMORANDUM OF REAL ESTATE CONTRACT"
+  - "MEMORANDUM OF UNDERSTANDING"
+  - "MEMORANDUM SALE REAL PROPERTY"
+  - "MERGER"
+  - "MINE"
+  - "MISCELLANEOUS"
+  - "MOBILE HOME REMOVAL REAL PROP"
+  - "MOBILE HOME TITLE ELIMINATION"
+  - "MODIFICATION AGREEMENT"
+  - "MODIFICATION OF ASSIGNMENT"
+  - "MODIFICATION REAL ESTATE CONTRACT"
+  - "NAME CHANGE"
+  - "NOTICE"
+  - "NOTICE CLAIM INTEREST"
+  - "NOTICE DISCONTINUANCE FORFEIT"
+  - "NOTICE FORFEITURE"
+  - "NOTICE INTENT FORFEIT"
+  - "NOTICE OF BULK TRANSFER"
+  - "NOTICE OF CONTINUANCE"
+  - "NOTICE OF DEFAULT"
+  - "NOTICE OF DISCONTINUANCE"
+  - "NOTICE OF FORECLOSURE"
+  - "NOTICE OF TRUSTEE SALE"
+  - "NOTICE REQUEST WITHDRAWAL"
+  - "NOTICE SUCCESSOR TRUSTEE"
+  - "NOTICE TO TITLE"
+  - "NSF"
+  - "OATH OF OFFICE"
+  - "OPEN SPACE"
+  - "OPEN SPACE DENIAL"
+  - "OPTION"
+  - "ORDER"
+  - "ORDER OF SALE"
+  - "ORDER OF VACATION"
+  - "ORDINANCE"
+  - "PART ASSIGN REAL ESTATE CONT"
+  - "PARTIAL ASSIGNMENT"
+  - "PARTIAL ASSIGNMENT OF OPTION"
+  - "PARTIAL RELEASE"
+  - "PARTIAL RELEASE AGREEMENT"
+  - "PARTIAL RELEASE OF EASEMENT"
+  - "PARTIAL RELEASE REL EST CONTRACT"
+  - "PARTIAL RELEASE TAX LIEN"
+  - "PARTIAL TERMINATION LEASE"
+  - "PARTIAL TERMINATION OPTION"
+  - "PARTIAL WARRANTY FULFILLMENT"
+  - "PATENT"
+  - "PERMIT"
+  - "PLANNING DEPT MISC"
+  - "PLAT"
+  - "PROCESS SERVER"
+  - "PROCESS SERVER RENEWAL AND CHANGES"
+  - "PROMISSORY NOTE"
+  - "PURCHASE AND SALE AGREEMENT"
+  - "PURCHASERS ASSIGN CONTRACT & DEED"
+  - "REAL ESTATE AFFIDAVIT"
+  - "REAL ESTATE AGREEMENT"
+  - "REAL ESTATE AMENDED SECURITY AGREEMENT"
+  - "REAL ESTATE ASSIGNMENT"
+  - "REAL ESTATE ASSIGNMENT AND ASSUMPTION"
+  - "REAL ESTATE ASSIGNMENT RENTS AND LEASES"
+  - "REAL ESTATE ASSUMPTION"
+  - "REAL ESTATE CONTRACT"
+  - "REAL ESTATE DECLARATION"
+  - "REAL ESTATE DIVORCE"
+  - "REAL ESTATE ESTOPPEL AGREEMENT"
+  - "REAL ESTATE MODIFICATION AGREEMENT"
+  - "REAL ESTATE NOTICE"
+  - "REAL ESTATE PARTIAL RELEASE"
+  - "REAL ESTATE SECURITY AGREEMENT"
+  - "REAL ESTATE SUBORDINATION AGREEMENT"
+  - "REAL ESTATE TERMINIATION"
+  - "REFUND"
+  - "REINSTATEMENT OF DEED OF TRUST"
+  - "RELEASE"
+  - "RELEASE AGREEMENT"
+  - "RELEASE ASSIGNMENT OF LEASE"
+  - "RELEASE EASEMENT"
+  - "RELEASE OF ASSIGNMENT"
+  - "RELEASE OIL AND GAS LEASE"
+  - "RELEASE OPEN SPACE"
+  - "RELEASE PURCHASER ASSIGNMENT"
+  - "RELEASE REAL ESTATE CONTRACT"
+  - "RELEASE SECURITY AGREEMENT"
+  - "REMOVAL CURRENT USE CLASS"
+  - "REMOVAL OF NOTICE TO TITLE"
+  - "REQUEST"
+  - "REQUEST EXEMPTION PUBLIC DISCLOSURE"
+  - "REQUEST FOR DISCLOSURE OF DISCHARGE"
+  - "REQUEST FULL RECONVEYANCE"
+  - "REQUEST PARTIAL RECONVEYANCE"
+  - "RESCISSION"
+  - "RESCISSION DEED"
+  - "RESCISSION NOTICE DEFAULT"
+  - "RESCISSION POWER OF ATTORNEY"
+  - "RESCISSION REAL ESTATE CONTRACT"
+  - "RESERVE LOT MANAGEMENT PLAN"
+  - "RESIGNATION OF TRUSTEE"
+  - "RESOLUTION"
+  - "RESTRICTIVE COVENANT MODIFICATION"
+  - "REVOCATION"
+  - "REVOCATION AND REDESIGNATION DISCLOSURE"
+  - "REVOCATION CERT RELEASE FED. TAX LN"
+  - "REVOCATION COMMUNTIY PROPERTY AGR"
+  - "REVOCATION FED TAX LIEN"
+  - "REVOCATION OF DECLARATION FORFEITURE"
+  - "REVOCATION POWER OF ATTY"
+  - "REVOCATION RELEASE OF FED TAX LIEN"
+  - "RIGHT FIRST REFUSAL"
+  - "RIGHT OF WAY DEED"
+  - "ROAD CENTERLINE DESCRIPTION"
+  - "SATISFACTION"
+  - "SATISFACTION FIRST REFUSAL"
+  - "SATISFACTION SELLER ASSN"
+  - "SEARCH"
+  - "SECURITY AGREEMENT"
+  - "SEGREGATION"
+  - "SELLERS ASSIGNMENT"
+  - "SHERIFF CERTIFICATE OF SALE ASSIGNMENT"
+  - "SHERIFF CERTIFICATE SALE REAL"
+  - "SHERIFF NOTICE OF ATTACHMENT"
+  - "SUPPLEMENTAL AGREEMENT"
+  - "SUPPLEMENTAL INDENTURE"
+  - "SURVEY\\SHORT PLAT"
+  - "SURVEYS FOR AUDITOR"
+  - "SURVIVING JOINT TENANT IN DEED RIGHT OF SURVIVORSHIP"
+  - "TERMINATION"
+  - "TERMINATION LEASE"
+  - "TOD PERFECT"
+  - "TRANSFER ON DEATH DEED"
+  - "TRUST"
+  - "UCC AMENDMENT, RELEASE, CONTINUATION"
+  - "UCC FINANCIAL STATEMENT"
+  - "UCC TERMINATION"
+  - "UNUSED AUDITOR FILE NO"
+  - "VEHICLE LICENSE"
+  - "VIOLATION"
+  - "WAIVER"
+  - "WATER"
+  - "WITHDRAWAL DEC FORFEIT"
+terms:
+  url: https://edocs.douglascountywa.gov/AcclaimWeb/
+  summary: "Douglas County (WA) Auditor AcclaimWeb (Harris Recording Solutions): guest search after a disclaimer click-through ('Accept Disclaimer'); agent logins exist and are never used. Disclaimer, read in full 2026-12-15: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining or bulk clause; the search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds. No reCAPTCHA, Cloudflare or other challenge on the pages. edocs.douglascountywa.gov/robots.txt: HTTP 404, no robots file (read 2026-12-15)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

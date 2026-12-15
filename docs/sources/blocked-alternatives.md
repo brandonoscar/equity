@@ -468,3 +468,26 @@ Not built:
 | Duval FL, Horry SC, Hamilton OH, Santa Rosa FL (Acclaim) | Days with no documents (Sundays, holidays) show the search form without the grid, and asking for rows then answers HTTP 500. Fixed: such a day is read as empty when the page echoes the date searched. |
 | Tyler Self-Service TX (Donley, McLennan, Somervell, Taylor, Williamson) | HTTP 405 after 1 to 64 days: the site drops the session. Fixed: the day is read again, whole, in a new session once. |
 | Orange CA (`ca.orange.recorder_index`, RecorderWorks) | A day's search shows only its first 456 to 581 results ("exceeded 456 records. Only the top 456 records will be displayed"). Groups are split code by code; a single code still capped keeps the rows shown and is flagged `search_capped`, so on busy days Orange's deeds of trust and reconveyances are incomplete. |
+
+### Tyler Self-Service and AcclaimWeb sweep (2026-12-15)
+
+197 Tyler hosts (194 counties) were read once each: 27 configured, 58 CAPTCHA, 12 AWS WAF "Human
+Verification" (HTTP 405), 3 terms that ban automation, 9 login only, 47 down, 41 skipped. Five
+more AcclaimWeb counties were configured (Nevada CA, Eagle CO, Hudson NJ, Chelan WA, Douglas WA).
+
+| Counties | Result |
+|---|---|
+| Reno KS, Shelby AL (`*.recorder_index.yaml.pending`) | Held for the owner. Reno's disclaimer is a K.S.A. 45-220(c)(2) certification (no using name lists to sell property or services); Shelby's asks for "a valid reason" and bars "improperly selling this information, harassment". Neither bans automation. |
+| Ector TX (`tx.ector.recorder_index.yaml.pending`) | Held: exactly 100 documents on one page on the sample day, a possible cap the adapter would not see. |
+| Weld CO, Orange FL, Washoe NV | Terms ban automated searching, scrapers, robots or bots. |
+| Cherokee GA; Panola, Tarrant, Van Zandt, Waller, Wichita, Wise TX; Hanover, Rockingham VA; Grant, Lincoln WA; Fremont WY | AWS WAF "Human Verification" (HTTP 405; Fremont's robots.txt too). |
+| Pima, Yavapai AZ; Fresno, Glenn, Kings, Madera, San Bernardino, San Joaquin, Santa Barbara, Santa Cruz, Sierra, Tuolumne, Yolo CA; Delta, Elbert, Fremont, Gilpin, Prowers, Pueblo CO; DeKalb GA; Cassia ID; Clinton, Leelanau, Macomb, Osceola MI; Anoka MN; Cascade MT; Wake NC; Bernalillo, Catron, Otero, San Miguel, Valencia NM; Pershing, Storey NV; Summit OH; Rogers OK; Chester PA; Pulaski AR; Bowie, Brazoria, Erath, Gonzales, Hays, Henderson, Hill, Hood, Howard, Hunt, Karnes, Liberty, Pecos, Potter, Scurry, Upshur TX; Millard UT; Okanogan WA | reCAPTCHA (a `g-recaptcha` widget with `data-sitekey` and `recaptcha/api.js`). |
+| Broomfield, Crowley CO; Minidoka ID; Lewis and Clark, Yellowstone MT; Montgomery PA; Tom Green TX; Sevier UT; Spokane WA | Login or guest login only. |
+| Yuma AZ; Ada, Adams, Blaine, Teton, Valley ID; Humboldt, Mariposa CA; Fulton GA; Wexford MI; Nye NV; Andrews, Hamilton, Kaufman, Lamar, Lavaca, Navarro, Rockwall TX; Scott VA | Heading or book-reference shapes the parser does not read yet (a recording stamp mid-heading, a "(Public)" suffix, "L:/P:" or "Vol:" references). Adapter work, not a block. |
+| Kern, Marin CA; Somerset NJ; Erie NY; Orange, Webb, Polk, Kimble TX | Index stale (months to years behind). |
+
+Two adapter fixes came out of the sweep: a California number carries one row per title (a
+deed of trust and its assignment of rents), now one instrument typed by its lien, with the
+other titles in a `conflicting_doc_types` issue; and Montrose CO's 2025 headings carry a
+"BT: REAL ESTATE" book-type label, now dropped. Child support, Medicaid, welfare,
+medical-assistance and health care directive types are excluded in the new configs.

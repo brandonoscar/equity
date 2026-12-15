@@ -1,0 +1,148 @@
+# Hudson County (NJ) Register of Deeds and Mortgages, AcclaimWeb official-records index
+# (acclaim.hcnj.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md.
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation. A guest accepts the
+# disclaimer ("Accept Disclaimer"; agent logins exist and are never used) and searches by
+# Record Date:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N}
+# Grid row: TransactionItemId, InstrumentNumber (17 digits: the date, a book code and a
+# sequence, so no recorded_seq), RecordDate (/Date(ms)/, read in America/New_York), BookType
+# (DEED, MTG, SATIS, ASSIGN, REL, CAN, LP, FTL, UCC, NSM), BookPage, DocTypeDescription,
+# DirectName, IndirectName, DocLegalDescription ("Lot: 20 Blk: 5402 Municipality: 0906
+# Address: ..."), Comments ("DISCHARGE", "FORECLOSURE", "REFILE"; not stored), U. No
+# consideration, no parcel id column (the legal column's lot/block/municipality is the NJ tax
+# parcel key, left for a later legal-description step).
+#
+# Read live on 2026-12-15: 190 rows on 2026-12-01 (one row per instrument), released through
+# 12/13/2026. No CAPTCHA on the record-date form (the sweep report's "Hudson CAPTCHA" was not
+# seen there). The search form lists 43 doc types.
+#
+# Party direction (read on the 2026-12-01 rows): Direct is the grantor on deeds, the borrower
+# on mortgages, SATISFACTION and RELEASE (Indirect the lender), the owner on CANCELLATION and
+# SATISFACTION BY MUNICIPALITY (Indirect a tax sale certificate holder or the city), the
+# taxpayer on FEDERAL LIENS (Indirect blank), the debtor on UCC ORIGINAL.
+#
+# Money judgments: New Jersey judgments are docketed statewide by the Superior Court Clerk,
+# not recorded here; this index holds deeds, mortgages, their discharges, lis pendens, federal
+# liens and UCC fixture filings.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - LIS PENDENS holds discharges of lis pendens too (Comments "DISCHARGE" on 1 of 2 sample
+#    rows) and FEDERAL LIENS may hold releases (none seen: Comments were blank, "UNIT 2",
+#    "REFILE"); the type cannot tell them apart, so each loads as the notice or lien.
+#  - CANCELLATION and SATISFACTION BY MUNICIPALITY are RELEASE (debtor, creditor): the samples
+#    were tax sale certificate cancellations; mortgage cancellations may share the type.
+#  - ASSIGNMENT names the borrower on the direct side on some rows: roles other.
+#  - MORTGAGES BY MUNICIPALITY and ASSIGNMENT BY MUNICIPALITY (likely tax sale certificates and
+#    their assignments) are OTHER.
+
+platform: acclaim
+source_id: nj.hudson.recorder_index
+county_fips: "34017"
+base_url: https://acclaim.hcnj.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: America/New_York
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: null
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday with the common types (190 documents on 2026-12-01).
+health: {day: 2026-12-01, min_total: 100}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# The form showed "Released through date: 12/13/2026" on 2026-12-15.
+# A day is planned only once it is this many days old; fetch() refuses a day after that date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types: []
+# grid type: {doc_type, party1: role, party2: role}
+types:
+  # direction read from the sample day's rows
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED NON RESIDENT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MORTGAGES": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "SATISFACTION": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "RELEASE": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "CANCELLATION": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "SATISFACTION BY MUNICIPALITY": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "FEDERAL LIENS": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, party1: other, party2: other}
+  "UCC ORIGINAL": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  # mapped by name (not on the sample day): roles other unless a deed or mortgage
+  "DEED BY MUNICIPALITY": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED - MASTER": {doc_type: DEED, party1: grantor, party2: grantee}
+  "RELEASE (GENERAL)": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE BY MUNICIPALITY": {doc_type: RELEASE, party1: other, party2: other}
+  "CANCELLATION BY MUNICIPALITY": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS BY MUNICIPALITY": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+# The search form's other types, read as OTHER (parties role other) without a data_issue.
+# Any type in no list loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - "AGREEMENT (GENERAL)"
+  - "AMENDMENT"
+  - "AMENDMENT TO MASTER DEED"
+  - "ASSIGNMENT (GENERAL)"
+  - "ASSIGNMENT BY MUNICIPALITY"
+  - "BANK MERGER"
+  - "BILL OF SALE"
+  - "CONTRACTS FOR SALE OF PROPERTY"
+  - "DEPT. OF ENVIRONMENTAL PROTECTION PERMITS"
+  - "DISCHARGE OF NOTICE OF SETTLEMENT"
+  - "DISCLAIMER"
+  - "EASEMENT"
+  - "MAP MUNICIPALITY"
+  - "MAPS"
+  - "MORTGAGES BY MUNICIPALITY"
+  - "NOTICE OF SETTLEMENT"
+  - "RIGHT OF FIRST REFUSAL"
+  - "STREET VACATIONS"
+  - "STREET VACATIONS BY MUNICIPALITY"
+  - "UCC AMENDMENT"
+  - "UCC ASSIGNMENT"
+  - "UCC CONTINUATION"
+  - "UCC RELEASE"
+  - "UCC TERMINATION"
+terms:
+  url: https://acclaim.hcnj.us/AcclaimWeb/
+  summary: "Hudson County Register AcclaimWeb (Harris Recording Solutions): guest search after a disclaimer click-through ('Accept Disclaimer'); agent logins exist and are never used. Disclaimer, read in full 2026-12-15: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining or bulk clause; the search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds. No reCAPTCHA, Cloudflare or other challenge on the record-date search. acclaim.hcnj.us/robots.txt: HTTP 404, no robots file (read 2026-12-15)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

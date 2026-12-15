@@ -1,0 +1,230 @@
+# Cerro Gordo County, Iowa: Recorder official records index on Tyler Technologies
+# Self-Service (https://cerrogordocountyia-web.tylerhost.net/web/, version 2023.3.32, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Document Search and Copies", DOCSEARCH548S1) with Recording Date =
+# that day, read every result page (55 documents in 1 page on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee/party 2, grantor/party 1, legal, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH548S1,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - STATE TAX LIEN: grantor = the State (4 rows): creditor -> debtor; its release and the federal
+#    tax lien release likewise
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - judgments are docketed by the clerk of court, not here: any JUDGMENT type is COURT_ORDER.
+#  - no row on the test day showed which side is the debtor for these lien types, so their roles are
+#    other/other until a sample is read: ABSTRACT OF JUDGMENT, FEDERAL TAX LIEN.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+#  - DISCHARGE: probably military discharges (DD214); kept as OTHER like the Texas configs'
+#    DISCHARGE. Say if they should be excluded.
+platform: tyler_selfservice
+source_id: ia.cerro_gordo.recorder_index
+name: Cerro Gordo County Recorder official records index (Tyler Self-Service)
+state: IA
+county_name: Cerro Gordo
+fips: "19033"
+base_url: https://cerrogordocountyia-web.tylerhost.net/web/
+search_id: DOCSEARCH548S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://cerrogordocountyia-web.tylerhost.net/web/user/disclaimer
+  summary: "Cerro Gordo County Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AGW": {desc: "AMENDED GROUND WATER", doc_type: OTHER, grantors: other, grantees: other}
+  "ASDT": {desc: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "DACD": {desc: "ASSIGNMENT OF CONTRACT & COURT OFFICER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DAD": {desc: "ASSIGNMENT OF CONTRACT & DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DAFC": {desc: "AFFIDAVIT OF FORECLOSURE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "DAFF": {desc: "AFFIDAVIT - DEED", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "DAGR": {desc: "AGREEMENT - DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DAJT": {desc: "AFFIDAVIT OF JOINT TENANCY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "DAWD": {desc: "ASSIGNMENT OF CONTRACT & WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DBS": {desc: "BARGIN & SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCD": {desc: "COURT OFFICER DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCDJ": {desc: "COURT OFFICER DEED JOINT TENANCY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCDM": {desc: "CONDEMNATION - DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCON": {desc: "CONVEYANCE - DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCQ": {desc: "QUIT CLAIM DEED & COURT OFFICER DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DCR": {desc: "COURT ORDER RULING & ORDER - DEED", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DCT": {desc: "CHANGE OF TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "DECY": {desc: "EASEMENT & CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DNM": {desc: "NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DNUN": {desc: "NUNC PRO TUNC", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DPAT": {desc: "PATENT - DEED DOCUMENT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DPLT": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "DQAS": {desc: "QUIT CLAIM DEED & ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "DQB": {desc: "QUIT CLAIM DEED & BILL OF SALE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DQC": {desc: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DQCJ": {desc: "QUIT CLAIM DEED JOINT TENANCY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DSD": {desc: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DTRD": {desc: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DTXD": {desc: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DWD": {desc: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DWDJ": {desc: "WARRANTY DEED JOINT TENANCY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DWQ": {desc: "WARRANTY DEED & QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GWH": {desc: "GROUNDWATER HAZARD STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "I28E": {desc: "28E AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IACP": {desc: "ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "IAFF": {desc: "AFFIDAVIT - MISCELLANEOUS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "IAGR": {desc: "AGREEMENT - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "IAJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "IAMDC": {desc: "AMENDMENT TO DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IANX": {desc: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IAPL": {desc: "APPEAL", doc_type: OTHER, grantors: other, grantees: other}
+  "IAPP": {desc: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IAPS": {desc: "AFFIDAVIT OF POSSESSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "IAPT": {desc: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IARS": {desc: "AMENDMENT TO RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "IART": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IASG": {desc: "ASSIGNMENT - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "IBKY": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "IBND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "IBOS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "IBYL": {desc: "BYLAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "ICAN": {desc: "CANCELLATION - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ICDM": {desc: "CONDEMNATION - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ICHR": {desc: "CHARTER", doc_type: OTHER, grantors: other, grantees: other}
+  "ICLM": {desc: "CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "ICNV": {desc: "CONVEYANCE - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ICON": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ICOV": {desc: "COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ICPL": {desc: "COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "ICRT": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "IDCG": {desc: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "IDCM": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "IDCR": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "IDEC": {desc: "DECLARATION - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "IDED": {desc: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IDHR": {desc: "DECLARATION OF CONDOMINIUM", doc_type: OTHER, grantors: other, grantees: other}
+  "IDIS": {desc: "INTENT TO DISSOLVE", doc_type: OTHER, grantors: other, grantees: other}
+  "IDMD": {desc: "DEMAND", doc_type: OTHER, grantors: other, grantees: other}
+  "IDTX": {desc: "DISCHARGE OF PROPERTY", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "IEAS": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IESC": {desc: "ESCROW STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IFNL": {desc: "INSPECTION FINAL", doc_type: OTHER, grantors: other, grantees: other}
+  "IFRL": {desc: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "IFTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "IGRT": {desc: "GRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "IJUD": {desc: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ILET": {desc: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "ILN": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ILPT": {desc: "LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "ILSE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "IMEM": {desc: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
+  "IMER": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "IMIN": {desc: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "IMOD": {desc: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "IMPC": {desc: "MONUMENT PRESERVATION CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "INOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "INTE": {desc: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "INUP": {desc: "ANTE-NUPTIAL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IOFF": {desc: "OFFER", doc_type: OTHER, grantors: other, grantees: other}
+  "IOPT": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "IORD": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "IORR": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "IPLAN": {desc: "URBAN RENEWAL PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "IPLT": {desc: "HOME PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "IPMT": {desc: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "IPOA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "IPOQ": {desc: "AMENDED TO POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "IPRA": {desc: "PARTIAL RELEASE OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IPRE": {desc: "PARTIAL RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IPRF": {desc: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IPRL": {desc: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "IPRO": {desc: "UNKNOWN DOCUMENT TYPE", doc_type: OTHER, grantors: other, grantees: other}
+  "IPTL": {desc: "PARTIAL RELEASE TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "IPTR": {desc: "AMENDMENT TO PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "IRDM": {desc: "REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "IREF": {desc: "REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "IREG": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "IREL": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "IREP": {desc: "ANNUAL REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "IREQ": {desc: "REQUEST - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "IRES": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "IRET": {desc: "AMENDMENT TO ASSIGNMENT OF LEASE & RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "IREV": {desc: "REVOCATION POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "ISEC": {desc: "SECTION CORNER", doc_type: OTHER, grantors: other, grantees: other}
+  "ISEV": {desc: "SEVERANCE AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "ISRL": {desc: "STATE TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "ISTL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor}
+  "ISTM": {desc: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ISUB": {desc: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "ISUP": {desc: "SUPPLEMENTAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ISUR": {desc: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "ITRM": {desc: "TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ITRN": {desc: "TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "ITRS": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "ITST": {desc: "ADDENDUM TO TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "IVAC": {desc: "VACATION OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IWIL": {desc: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "IWVR": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "MAAG": {desc: "AMENDMENT & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MADD": {desc: "ADDENDUM TO CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MAG": {desc: "MORTGAGE & ASSIGNMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MAGR": {desc: "REAMORTIZATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MAMC": {desc: "AMENDMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MAMM": {desc: "AMENDMENT OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MASP": {desc: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MCAN": {desc: "CANCELLATION - MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "MCON": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MDT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "MEXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "MFCL": {desc: "FORECLOSURE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MFFT": {desc: "FORFEITURE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MIND": {desc: "SUPPLEMENTAL INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS/OTHER", doc_type: OTHER, grantors: other, grantees: other}
+  "MJTF": {desc: "JUDGEMENT FORECLOSURE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "MMOD": {desc: "MODIFICATION OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MREJ": {desc: "REJECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MRID": {desc: "RIDER OF MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MSUB": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "MTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGR": {desc: "RELEASE & MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MUC2": {desc: "UCC 2 - MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MUC4": {desc: "UCC 4 - MORTGAGE - AMENDMENT CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MVFR": {desc: "VOLUNTARY FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "RASG": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "RASP": {desc: "ASSUMPTION & RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RASR": {desc: "ASSIGNMENT & RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RMOD": {desc: "MODIFICATION & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RPR": {desc: "PARTIAL RELEASE MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "RPRA": {desc: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RRAS": {desc: "RELEASE OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RUC4": {desc: "UCC 4 - MORTGAGE - RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RecordingAuditorAssessor": {desc: "Recording Auditor/Assessor Integration", doc_type: OTHER, grantors: other, grantees: other}
+  "UC1": {desc: "UCC 1", doc_type: OTHER, grantors: other, grantees: other}
+  "UC2": {desc: "UCC 2", doc_type: OTHER, grantors: other, grantees: other}
+  "UC3": {desc: "UCC 3", doc_type: OTHER, grantors: other, grantees: other}
+  "UC4": {desc: "UCC 4", doc_type: OTHER, grantors: other, grantees: other}
+  "UCT": {desc: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "IADT": "ADOPTION OF NAME"

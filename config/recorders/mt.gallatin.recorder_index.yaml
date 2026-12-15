@@ -1,0 +1,124 @@
+# Gallatin County, Montana: Clerk and Recorder official records index on Tyler Technologies
+# Self-Service (https://gallatincountymt-web.tylerhost.net/web/, version 2025.1.22, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Official Public Records Search - Web", DOCSEARCH1817S1) with Recording Date =
+# that day, read every result page (88 documents in 1 page on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee, grantor, legal description, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH1817S1,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - LIEN (OTHER THAN FED): grantor = a business, grantee = a person (4 rows): creditor -> debtor
+#    (kept OTHER: the index does not say which statute)
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - judgments are docketed by the clerk of district court, not here: any JUDGMENT type is
+#    COURT_ORDER.
+#  - no row on the test day showed which side is the debtor for these lien types, so their roles are
+#    other/other until a sample is read: Federal Tax Lien.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+platform: tyler_selfservice
+source_id: mt.gallatin.recorder_index
+name: Gallatin County Clerk and Recorder official records index (Tyler Self-Service)
+state: MT
+county_name: Gallatin
+fips: "30031"
+base_url: https://gallatincountymt-web.tylerhost.net/web/
+search_id: DOCSEARCH1817S1
+date_field: RecDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://gallatincountymt-web.tylerhost.net/web/user/disclaimer
+  summary: "Gallatin County Clerk and Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AB": {desc: "Auctioneers Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN": {desc: "Assignment", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ATTACH": {desc: "Attachment", doc_type: OTHER, grantors: other, grantees: other}
+  "AW": {desc: "Annual Work - Mining Claim Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "CB": {desc: "Contract Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTSALE": {desc: "Certificate Of Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {desc: "Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "COPIES": {desc: "Copies", doc_type: OTHER, grantors: other, grantees: other}
+  "CORREC": {desc: "Corner Recordations", doc_type: OTHER, grantors: other, grantees: other}
+  "COS": {desc: "Certificate of Survey", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE": {desc: "Decree", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED": {desc: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FT": {desc: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "FTRP": {desc: "Federal Tax Lien Release Partial", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "GP": {desc: "Geophysical Permit", doc_type: OTHER, grantors: other, grantees: other}
+  "IA": {desc: "Interlocal Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "IMP": {desc: "Improvements Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {desc: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {desc: "Lien (other than Fed)", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "LP": {desc: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LPPR": {desc: "Lis Pendens Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "LPR": {desc: "Lis Pendens Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "MC": {desc: "Mining Claim", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCMAP": {desc: "Miscellaneous Map", doc_type: OTHER, grantors: other, grantees: other}
+  "MTG": {desc: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOC": {desc: "Notice of Completion Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTARY": {desc: "Notary Certification", doc_type: OTHER, grantors: other, grantees: other}
+  "NP": {desc: "Nominating Petition", doc_type: OTHER, grantors: other, grantees: other}
+  "NR": {desc: "Notary Records", doc_type: OTHER, grantors: other, grantees: other}
+  "NTE": {desc: "Notice of Tax Exemption", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFBOND": {desc: "Official Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "OGLEASE": {desc: "Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "PA": {desc: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PLAT": {desc: "Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "PLATCTF": {desc: "Platting Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "PTD": {desc: "Pending Tax Deed Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {desc: "Release", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELLIEN": {desc: "Lien Released (other than Fed tax)", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELP": {desc: "Partial release of Mortgage", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "RFT": {desc: "Federal Tax Lien Released", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RLIENP": {desc: "Release Lien Partial (other than Fed)", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "RN": {desc: "Ranch Name", doc_type: OTHER, grantors: other, grantees: other}
+  "RTL": {desc: "Right to Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RTLA": {desc: "Right to Lien Affidavit", doc_type: OTHER, grantors: other, grantees: other}
+  "RTLR": {desc: "Right to Lien Release", doc_type: OTHER, grantors: other, grantees: other}
+  "SEARCH": {desc: "Search", doc_type: OTHER, grantors: other, grantees: other}
+  "TA": {desc: "Treasurers Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "TCR": {desc: "Treasurer's Certificate Of Redemption", doc_type: OTHER, grantors: other, grantees: other}
+  "TDR": {desc: "Transfer Of Development Rights", doc_type: OTHER, grantors: other, grantees: other}
+  "TLC": {desc: "Tax Lien Cerficate", doc_type: OTHER, grantors: other, grantees: other}
+  "TS": {desc: "Trustee Sale Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "TSC": {desc: "Trustee Notice Cancellation", doc_type: OTHER, grantors: other, grantees: other}
+  "TempImageHolder": {desc: "Temp Image Holder", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UCC (New Filings)", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCAMEND": {desc: "UCC Amendments", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCASSIGN": {desc: "UCC Assignments", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCCONT": {desc: "UCC Continuations", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCPR": {desc: "UCC Partial Release", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCSEARCH": {desc: "Ucc Search", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCSOC": {desc: "UCC Statement of Claim", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCS_FILED": {desc: "UCCs - Filed", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCTERM": {desc: "UCC Terminations", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "Unused File Number", doc_type: OTHER, grantors: other, grantees: other}
+  "WR": {desc: "Water Rights", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

@@ -51,7 +51,22 @@ INSTRUMENT_SOURCES = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.o
                       "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
                       "oh.hamilton.recorder_index", "sc.horry.recorder_index",
                       "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
-                      "fl.duval.recorder_index")  # fmt: skip
+                      "fl.duval.recorder_index",
+                      "az.gila.recorder_index", "ca.del_norte.recorder_index",
+                      "ca.lake.recorder_index", "ca.san_benito.recorder_index",
+                      "ca.trinity.recorder_index", "co.costilla.recorder_index",
+                      "co.montrose.recorder_index", "co.morgan.recorder_index",
+                      "co.ouray.recorder_index", "co.rio_grande.recorder_index",
+                      "co.san_miguel.recorder_index", "fl.okaloosa.recorder_index",
+                      "ia.cerro_gordo.recorder_index", "ia.hamilton.recorder_index",
+                      "mn.mille_lacs.recorder_index", "mt.gallatin.recorder_index",
+                      "mt.lake.recorder_index", "ny.orleans.recorder_index",
+                      "pa.beaver.recorder_index", "pa.cambria.recorder_index",
+                      "pa.lackawanna.recorder_index", "pa.lancaster.recorder_index",
+                      "tx.randall.recorder_index", "tx.wood.recorder_index",
+                      "ca.nevada.recorder_index", "co.eagle.recorder_index",
+                      "nj.hudson.recorder_index", "wa.chelan.recorder_index",
+                      "wa.douglas.recorder_index")  # fmt: skip
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (

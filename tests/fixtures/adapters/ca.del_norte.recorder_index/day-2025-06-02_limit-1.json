@@ -1,0 +1,269 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 38,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER C4A1A9",
+      "TESTOWNER B89E9A",
+      "TESTOWNER D57128"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 62A44A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:46 PM"
+     ]
+    }
+   },
+   "desc": "DEED - GRANT",
+   "docid": "DOC204S101",
+   "number": "20251419",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49B069"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 000DD8",
+      "TESTOWNER 88CA90"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:30 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF TRUST DEED",
+   "docid": "DOC204S95",
+   "number": "20251416",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "20103421",
+     "recorded": "08/30/2010"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0FEC99"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER C7F972",
+      "TESTOWNER 10A6C2",
+      "TESTOWNER 7B4777"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:14 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC204S90",
+   "number": "20251415",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2C966D",
+      "TESTOWNER 398C9A"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F5953C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:12 AM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOC204S88",
+   "number": "20251413",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "20242542",
+     "recorded": "08/08/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2C966D",
+      "TESTOWNER 398C9A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:12 AM"
+     ]
+    }
+   },
+   "desc": "SUBSTITUTION TRUSTEE",
+   "docid": "DOC204S87",
+   "number": "20251413",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "20242542",
+     "recorded": "08/08/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 238C9D"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1EFF2B",
+      "TESTOWNER 03D856"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:05 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE BOE",
+   "docid": "DOC204S84",
+   "number": "20251411",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "LIEN (FOR ANY TAX)",
+     "number": "20231227",
+     "recorded": "04/27/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0391C7"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AB177B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:53 AM"
+     ]
+    }
+   },
+   "desc": "JUDGMENT ABSTRACT CIVIL",
+   "docid": "DOC204S82",
+   "number": "20251409",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9BB318 CO"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C5C353",
+      "TESTOWNER 7AD8D0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:10 AM"
+     ]
+    }
+   },
+   "desc": "DEED - TAX",
+   "docid": "DOC204S71",
+   "number": "20251401",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH201S8",
+ "total": 38
+}

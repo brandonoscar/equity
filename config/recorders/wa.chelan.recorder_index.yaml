@@ -1,0 +1,210 @@
+# Chelan County (WA) Auditor, Recording, AcclaimWeb official-records index
+# (acclaim.co.chelan.wa.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md.
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation. A guest accepts the
+# disclaimer ("Accept Disclaimer"; agent logins exist and are never used) and searches by
+# Record Date:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N}
+# Grid row: TransactionItemId, InstrumentNumber (the auditor file number, 2626506, a running
+# number), RecordDate (/Date(ms)/, read in America/Los_Angeles), DocType (the CODE, "DT"; the
+# grid has no description, so the keys below are codes: the search form lists each as
+# "DEED OF TRUST (DT)"), DirectName, IndirectName, DocLegalDescription, BookPage (blank on 91
+# of 92 sample rows), U. No consideration, no parcel column.
+#
+# Read live on 2026-12-15: 92 rows (85 instruments) on 2026-09-01, released through
+# 09/03/2026, i.e. the index is about three months behind. No CAPTCHA on the form. The search
+# form lists 109 doc types.
+#
+# Party direction (read on the 2026-09-01 rows): Direct is the grantor on deeds (D), the
+# borrower on deeds of trust (DT), the trustee or its agent on full reconveyances (FULLREC,
+# Indirect the borrower), the beneficiary on appointments of successor trustee (APPT, Indirect
+# the new trustee), the assignor on ASMTDT, the debtor on UCC filings.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - APPT (appointment of successor trustee) is SUBSTITUTE_TRUSTEE (lender, trustee). One
+#    sample instrument was indexed as APPT then FULLREC (two rows); the adapter types a
+#    document by its first row, so that reconveyance loaded as SUBSTITUTE_TRUSTEE.
+#  - JUDGE (notice of judgment), FTL/FTLR/FTLPR, LIEN, LIENWWS and LP were not on the sample
+#    day: mapped by name with roles other.
+#  - exclude: death certificates (DC), marriage applications and certificates (MA, MC),
+#    SEALED, the military unused-number type, DSHS government liens and releases (GOVLIEN,
+#    GOVREL: the one sample release was the Department of Social and Health Services', whose
+#    liens are child-support and medical-assistance liens) and the wage lien/assignment types
+#    (WAGELIEN, WAGEREL, WAGEASMT: may be child-support wage orders) are not loaded at all
+#    (data minimization). Say if GOVLIEN or WAGELIEN should load.
+
+platform: acclaim
+source_id: wa.chelan.recorder_index
+county_fips: "53007"
+base_url: https://acclaim.co.chelan.wa.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: America/Los_Angeles
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday released when read (92 rows on 2026-09-01).
+health: {day: 2026-09-01, min_total: 50}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# The form showed "Released through date: 09/03/2026" on 2026-12-15 (103 days behind).
+# A day is planned only once it is this many days old; fetch() refuses a day after that date.
+index_lag_days: 120
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - "DC"
+  - "MA"
+  - "MC"
+  - "SEALED"
+  - "UAFN - MILITARY"
+  - "GOVLIEN"
+  - "GOVREL"
+  - "WAGELIEN"
+  - "WAGEREL"
+  - "WAGEASMT"
+# grid type: {doc_type, party1: role, party2: role}
+types:
+  # direction read from the sample day's rows
+  "D": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DT": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "FULLREC": {doc_type: RELEASE, party1: trustee, party2: borrower}
+  "ASMTDT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "APPT": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "AFFD": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  # mapped by name (not on the sample day): roles other unless a deed or mortgage
+  "MTG": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "PTREC": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "REL": {doc_type: RELEASE, party1: other, party2: other}
+  "PTREL": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "SUBAGMT": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "JUDGE": {doc_type: JUDGMENT_LIEN, party1: other, party2: other}
+  "FTL": {doc_type: TAX_LIEN_FEDERAL, party1: other, party2: other}
+  "FTLR": {doc_type: RELEASE, party1: other, party2: other}
+  "FTLPR": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "LIENWWS": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "RELWS": {doc_type: RELEASE, party1: other, party2: other}
+  "LP": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "AC": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "SUBLEASE": {doc_type: LEASE, party1: other, party2: other}
+  "OGL": {doc_type: LEASE, party1: other, party2: other}
+  "LOB": {doc_type: LEASE, party1: other, party2: other}
+  "CONT": {doc_type: LAND_CONTRACT, party1: other, party2: other}
+# The search form's other types, read as OTHER (parties role other) without a data_issue.
+# Any type in no list loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - "ADD"
+  - "AGENT"
+  - "AGMT"
+  - "AGMTNR"
+  - "AMND"
+  - "BUDGET"
+  - "ARTINC"
+  - "ASMT"
+  - "ASMTCD"
+  - "ASMTSUB"
+  - "ASMP"
+  - "BOND"
+  - "BLA"
+  - "BYLAWS"
+  - "CERT"
+  - "CE"
+  - "CPA"
+  - "COVEN"
+  - "DEC"
+  - "DF"
+  - "DECPAY"
+  - "DMI"
+  - "EASE"
+  - "GOOBS"
+  - "HMSTD"
+  - "INAGMT"
+  - "IRS"
+  - "LCR"
+  - "LANDUSE"
+  - "MHA"
+  - "MM"
+  - "MISC"
+  - "NC"
+  - "NOTASG"
+  - "NOT"
+  - "NIF"
+  - "NOD"
+  - "NL"
+  - "NTS"
+  - "NTSCOM"
+  - "OATH"
+  - "OBJECTDEC"
+  - "OPT"
+  - "ORD"
+  - "PAT"
+  - "PLAT"
+  - "PA"
+  - "PS"
+  - "PL"
+  - "RAST"
+  - "RES"
+  - "REV"
+  - "SP"
+  - "SURVEY"
+  - "TOD"
+  - "TRUST"
+  - "UCCM"
+  - "UCCA"
+  - "UCCC"
+  - "UCCP"
+  - "UCCR"
+  - "UCCT"
+  - "UAFN - MINING"
+  - "UAFN"
+  - "UAFN-MA"
+  - "UAFN-PLAT"
+  - "UAFN-SP"
+  - "UAFN-SV"
+  - "UAFN-UCC"
+  - "VAC"
+  - "WATER"
+  - "WILL"
+terms:
+  url: https://acclaim.co.chelan.wa.us/AcclaimWeb/
+  summary: "Chelan County Auditor AcclaimWeb (Harris Recording Solutions): guest search after a disclaimer click-through ('Accept Disclaimer'); agent logins exist and are never used. Disclaimer, read in full 2026-12-15: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining or bulk clause; the search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds. No reCAPTCHA, Cloudflare or other challenge on the pages. acclaim.co.chelan.wa.us/robots.txt: HTTP 404, no robots file (read 2026-12-15)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

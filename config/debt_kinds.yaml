@@ -81,6 +81,11 @@ sources:
   ms.desoto.recorder_index: recorded_judgment_or_lien  # federal tax, construction liens
   fl.santa_rosa.recorder_index: recorded_judgment_or_lien
   fl.duval.recorder_index: recorded_judgment_or_lien
+  ca.nevada.recorder_index: recorded_judgment_or_lien   # AcclaimWeb
+  co.eagle.recorder_index: recorded_judgment_or_lien   # AcclaimWeb
+  nj.hudson.recorder_index: recorded_judgment_or_lien   # AcclaimWeb
+  wa.chelan.recorder_index: recorded_judgment_or_lien   # AcclaimWeb
+  wa.douglas.recorder_index: recorded_judgment_or_lien   # AcclaimWeb
   tx.harris.clerk.rp: recorded_judgment_or_lien
   ky.fayette.recorder_daily_notebook: recorded_judgment_or_lien
   ky.fayette.recorder_index: recorded_judgment_or_lien
@@ -97,6 +102,30 @@ sources:
   tx.somervell.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.taylor.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.williamson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  az.gila.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.del_norte.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.san_benito.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.trinity.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.costilla.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.montrose.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.morgan.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.ouray.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.rio_grande.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.san_miguel.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  fl.okaloosa.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.cerro_gordo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.hamilton.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mn.mille_lacs.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.gallatin.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.beaver.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.cambria.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lackawanna.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.randall.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.wood.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien

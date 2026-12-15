@@ -1,0 +1,504 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 26,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER EBC50B"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D41D66",
+      "TESTOWNER FD31F8"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "SUBORDINATION DEED OF TRUST",
+   "docid": "DOC586S13",
+   "number": "202500455534",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9D78EE",
+      "TESTOWNER 32BB24"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D41D66",
+      "TESTOWNER FD31F8"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC586S12",
+   "number": "202500455533",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D41D66",
+      "TESTOWNER FD31F8"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D1FE38",
+      "TESTOWNER 3DB4AA"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOC586S11",
+   "number": "202500455532",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D41D66",
+      "TESTOWNER FD31F8"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D1FE38",
+      "TESTOWNER 3DB4AA"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "SPECIAL WARRANTY DEED",
+   "docid": "DOC586S10",
+   "number": "202500455531",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 62EE00",
+      "TESTOWNER C91637"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 758C4F"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:54 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN",
+   "docid": "DOC586S8",
+   "number": "202500455525",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "NOTICE OF LIEN",
+     "number": "202400452547",
+     "recorded": "05/15/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 758C4F"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DE96CC",
+      "TESTOWNER C5FC83"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:54 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF LIEN",
+   "docid": "DOC586S7",
+   "number": "202500455524",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 79A390",
+      "TESTOWNER AD2889",
+      "TESTOWNER F11AAE"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B445E7",
+      "TESTOWNER 64D4DC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:47 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC586S6",
+   "number": "202500455523",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 836379"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER EA2031",
+      "TESTOWNER 6C9E5D"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:17 AM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOC586S1",
+   "number": "202500455521",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F74CE"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 5C192A",
+      "TESTOWNER 90729E",
+      "TESTOWNER 3A85AA"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "ELECTRONIC FINANCING STATEMENT UCC",
+   "docid": "DOC583S34",
+   "number": "202500455520",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F74CE"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 5C192A",
+      "TESTOWNER 90729E",
+      "TESTOWNER 1592CB",
+      "TESTOWNER 9E20EC",
+      "TESTOWNER 013CE3"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "DISBURSERS NOTICE",
+   "docid": "DOC583S33",
+   "number": "202500455519",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F74CE"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 05134F",
+      "TESTOWNER 08339C",
+      "TESTOWNER 5C192A",
+      "TESTOWNER 90729E"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "CONSTRUCTION DEED OF TRUST",
+   "docid": "DOC583S32",
+   "number": "202500455518",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 10D881",
+      "TESTOWNER A5F2B6",
+      "TESTOWNER FF4977"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49D250 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:42 AM"
+     ]
+    }
+   },
+   "desc": "STATEMENT OF AUTHORITY",
+   "docid": "DOC583S29",
+   "number": "202500455515",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 676244",
+      "TESTOWNER CC4623"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 75ABCE LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:39 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF LIEN NO CHARGE",
+   "docid": "DOC583S27",
+   "number": "202500455513",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 67CD64"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER EBFDF5",
+      "TESTOWNER B283EC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:29 AM"
+     ]
+    }
+   },
+   "desc": "SUBORDINATION AGREEMENT",
+   "docid": "DOC583S26",
+   "number": "202500455512",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "202500455044",
+     "recorded": "04/07/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "202500455042",
+     "recorded": "04/07/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH422S1",
+ "total": 26
+}

@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from collections.abc import Mapping
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs
@@ -48,7 +48,22 @@ COUNTIES = {
     "ms.desoto.recorder_index": ("28033", "telerik"),
     "fl.santa_rosa.recorder_index": ("12113", "telerik"),
     "fl.duval.recorder_index": ("12031", "kendo"),
+    "ca.nevada.recorder_index": ("06057", "kendo"),
+    "co.eagle.recorder_index": ("08037", "telerik"),
+    "nj.hudson.recorder_index": ("34017", "telerik"),
+    "wa.chelan.recorder_index": ("53007", "telerik"),
+    "wa.douglas.recorder_index": ("53017", "kendo"),
 }
+# Counties whose index runs months behind (released through about 3 months back when read on
+# 2026-12-15): health and the fixture use an earlier, released day.
+SAMPLE_DAY = {"wa.chelan.recorder_index": date(2026, 9, 1),
+              "wa.douglas.recorder_index": date(2026, 9, 1)}  # fmt: skip
+
+
+def _sample_day(sid: str) -> date:
+    return SAMPLE_DAY.get(sid, date(2026, 12, 1))
+
+
 FORM = (
     '<html><form id="schfrm"><input name="RecordDate"></form>'
     "<div>Released through date: 12/09/2026</div></html>"
@@ -237,9 +252,10 @@ def test_partitions_need_the_owner_first_day(sid: str) -> None:
     a = _adapter(sid, first_day=None)
     with pytest.raises(RuntimeError, match="first_day is not set"):
         list(a.partitions())
-    a = _adapter(sid, first_day=date(2026, 12, 2))
-    assert list(a.partitions()) == [{"day": "2026-12-02"}, {"day": "2026-12-03"},
-                                    {"day": "2026-12-04"}]  # fmt: skip
+    last = date(2026, 12, 11) - timedelta(days=_cfg(sid).index_lag_days)  # the fake clock's day
+    a = _adapter(sid, first_day=last - timedelta(days=2))
+    assert list(a.partitions()) == [{"day": (last - timedelta(days=n)).isoformat()}
+                                    for n in (2, 1, 0)]  # fmt: skip
     assert next(iter(_adapter(sid).partitions())) == {"day": "2016-12-11"}
 
 
@@ -486,6 +502,14 @@ def test_session_expiry_captcha_and_released_through() -> None:
     t = FakeAcclaim(cfg, rows, disclaimer_page="<p>reCAPTCHA verification failed</p>")
     with pytest.raises(CaptchaRequired):
         _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    for flag in ("true", "1"):  # the ca.nevada switch, turned on
+        switch = f"<script>var isCaptchaApplicable = {flag};</script></form>"
+        t = FakeAcclaim(cfg, rows, form=FORM.replace("</form>", switch))
+        with pytest.raises(CaptchaRequired):
+            _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    off = '<script src="recaptcha/api.js?render=k"></script>'
+    off += '<script>var isCaptchaApplicable = false;</script><input name="captcha" value="" />'
+    assert not acclaim.captcha_required(off)
     t = FakeAcclaim(cfg, rows, form="<html>no form here</html>")
     with pytest.raises(RuntimeError, match="no search form"):
         _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
@@ -526,13 +550,14 @@ def test_record_time() -> None:
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
 def test_health(sid: str) -> None:
     cfg = _cfg(sid)
+    day = _sample_day(sid)
     rows = [_raw(cfg, item_id=n, instrument=f"2026{n:06d}", book_type="OR",
-                 book_page=f"1/{n}", doc_type="DEED", recorded="2026/12/01")
+                 book_page=f"1/{n}", doc_type="DEED", recorded=day.strftime("%Y/%m/%d"))
             for n in range(cfg.health_min_total + 1)]  # fmt: skip
     t = FakeAcclaim(cfg, rows)
     report = _adapter(sid, t).health()
     assert report.ok, report
-    assert cfg.health_day == date(2026, 12, 1)
+    assert cfg.health_day == day
     report = _adapter(sid, FakeAcclaim(cfg, rows[:3])).health()
     assert not report.ok
 
@@ -578,13 +603,13 @@ def test_fixture_is_scrubbed_and_loads(sid: str) -> None:
     for path in files:
         data = json.loads(path.read_text())
         assert data["released_through"] and data["missing"] == 0, path.name
-        assert data["day"] == "2026-12-01" and data["rows"], path.name
+        assert data["day"] == _sample_day(sid).isoformat() and data["rows"], path.name
         for r in data["rows"]:
             assert set(r) == set(cfg.columns), path.name
             for col in ("party1", "party2"):
                 names = r[col].split(cfg.name_separator) if cfg.name_separator else [r[col]]
                 assert all(not n or n.startswith("TESTOWNER ") for n in names), path.name
-            assert r["legal"] in ("", "LOT 1 TEST SUBDIVISION"), path.name
+            assert r.get("legal", "") in ("", "LOT 1 TEST SUBDIVISION"), path.name
             assert not cfg.excluded(r["doc_type"], r.get("book_type")), r["doc_type"]
             assert not cfg.excluded_case(r.get("case_number")), r.get("case_number")
             assert cfg.spec(r["doc_type"], r.get("book_type")) is not None, r["doc_type"]
@@ -593,7 +618,7 @@ def test_fixture_is_scrubbed_and_loads(sid: str) -> None:
         assert "unknown_doc_code" not in _issues(out), path.name
         instruments = _of(out, "instrument")
         assert len(instruments) == len(acclaim.documents(data["rows"], cfg.doc_key))
-        assert all(i["recorded_on"] == date(2026, 12, 1) for i in instruments)
+        assert all(i["recorded_on"] == _sample_day(sid) for i in instruments)
         assert {"instrument", "instrument_party", "party", "source_record"} <= {t for t, _ in out}
         if "parcel" in cfg.columns:
             assert _of(out, "instrument_parcel"), path.name

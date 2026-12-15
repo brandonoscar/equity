@@ -1,0 +1,127 @@
+# Hamilton County, Iowa: Recorder official records index on Tyler Technologies
+# Self-Service (https://hamiltoncountyia-web.tylerhost.net/web/, version 2026.1.18, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Document Search and Copies", DOCSEARCH565S6) with Recording Date =
+# that day, read every result page (13 documents in 1 page on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee/party 2, grantor/party 1, legal, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH565S6,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - STATE TAX LIEN: grantor = the State (1 row): creditor -> debtor
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - judgments are docketed by the clerk of court, not here: any JUDGMENT type is COURT_ORDER.
+#  - no row on the test day showed which side is the debtor for these lien types, so their roles are
+#    other/other until a sample is read: FEDERAL TAX LIEN.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+platform: tyler_selfservice
+source_id: ia.hamilton.recorder_index
+name: Hamilton County Recorder official records index (Tyler Self-Service)
+state: IA
+county_name: Hamilton
+fips: "19079"
+base_url: https://hamiltoncountyia-web.tylerhost.net/web/
+search_id: DOCSEARCH565S6
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://hamiltoncountyia-web.tylerhost.net/web/user/disclaimer
+  summary: "Hamilton County Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "01001": {desc: "ROAD PASS", doc_type: OTHER, grantors: other, grantees: other}
+  "03001": {desc: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "03002": {desc: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "03003": {desc: "SHERIFF'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "03004": {desc: "COURT OFFICER DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "03005": {desc: "CHANGE OF TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "03006": {desc: "PERPETUAL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "03007": {desc: "PLAT PROCEEDING", doc_type: OTHER, grantors: other, grantees: other}
+  "03008": {desc: "CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "03009": {desc: "OTHER DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "03010": {desc: "AFFIDAVIT OF SURVIVING SPOUSE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "04001": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "04002": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "04003": {desc: "ADDENDUM/AMENDMENT TO CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "04004": {desc: "FORFEITURE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "04005": {desc: "EXTENTION/CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "04006": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "04007": {desc: "UCC MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "04008": {desc: "OTHER MORTGAGE & CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "04009": {desc: "MORTGAGE MERGED IN JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "05001": {desc: "ASSIGNS MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "05002": {desc: "ASSIGNS CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "05003": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "05004": {desc: "RELEASE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "05005": {desc: "RELEASE OF NOTICE OF LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "05006": {desc: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "05007": {desc: "RELEASE OF STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "05008": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "05009": {desc: "RELEASE OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "05010": {desc: "OTHER RELEASES & ASSIGNMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "06001": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06002": {desc: "SURVEYS", doc_type: OTHER, grantors: other, grantees: other}
+  "06003": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "06004": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor}
+  "06005": {desc: "STATEMENT OF ESCROW AGENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06006": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06007": {desc: "PRENUPTUAL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06008": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "06009": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "06010": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "06011": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "06012": {desc: "FARM NAMES", doc_type: OTHER, grantors: other, grantees: other}
+  "06013": {desc: "DRAINAGE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06014": {desc: "FENCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "06015": {desc: "LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "06017": {desc: "MONUMENT PRESERVATION CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "06018": {desc: "OTHER MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "06019": {desc: "SURVEY CORNER CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "06020": {desc: "RESOLUTION/ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "06021": {desc: "AGRICULTURAL AREAS", doc_type: OTHER, grantors: other, grantees: other}
+  "06022": {desc: "MANURE DISPOSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "06023": {desc: "28E AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "07001": {desc: "LEASES", doc_type: LEASE, grantors: other, grantees: other}
+  "07002": {desc: "OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "07003": {desc: "OIL & GAS RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "07004": {desc: "OIL & GAS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "07005": {desc: "OTHER LEASES", doc_type: LEASE, grantors: other, grantees: other}
+  "08001": {desc: "VERIFIED STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "08002": {desc: "OTHER TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "09001": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "09002": {desc: "STATEMENT OF CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "09003": {desc: "OTHER ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "10001": {desc: "UCC G", doc_type: OTHER, grantors: other, grantees: other}
+  "10002": {desc: "UCC RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "10003": {desc: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "10004": {desc: "UCC REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "14001": {desc: "UCC NON STANDARD", doc_type: OTHER, grantors: other, grantees: other}
+  "14002": {desc: "UCC REAL ESTATE NON-STANDARD", doc_type: OTHER, grantors: other, grantees: other}
+  "49001": {desc: "GROUND WATER HAZARD", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

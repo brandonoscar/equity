@@ -126,6 +126,78 @@ tx.taylor.recorder_index:
 tx.williamson.recorder_index:
   min_interval_s: 3.0
 
+az.gila.recorder_index:
+  min_interval_s: 3.0
+
+ca.del_norte.recorder_index:
+  min_interval_s: 3.0
+
+ca.lake.recorder_index:
+  min_interval_s: 3.0
+
+ca.san_benito.recorder_index:
+  min_interval_s: 3.0
+
+ca.trinity.recorder_index:
+  min_interval_s: 3.0
+
+co.costilla.recorder_index:
+  min_interval_s: 3.0
+
+co.montrose.recorder_index:
+  min_interval_s: 3.0
+
+co.morgan.recorder_index:
+  min_interval_s: 3.0
+
+co.ouray.recorder_index:
+  min_interval_s: 3.0
+
+co.rio_grande.recorder_index:
+  min_interval_s: 3.0
+
+co.san_miguel.recorder_index:
+  min_interval_s: 3.0
+
+fl.okaloosa.recorder_index:
+  min_interval_s: 3.0
+
+ia.cerro_gordo.recorder_index:
+  min_interval_s: 3.0
+
+ia.hamilton.recorder_index:
+  min_interval_s: 3.0
+
+mn.mille_lacs.recorder_index:
+  min_interval_s: 3.0
+
+mt.gallatin.recorder_index:
+  min_interval_s: 3.0
+
+mt.lake.recorder_index:
+  min_interval_s: 3.0
+
+ny.orleans.recorder_index:
+  min_interval_s: 3.0
+
+pa.beaver.recorder_index:
+  min_interval_s: 3.0
+
+pa.cambria.recorder_index:
+  min_interval_s: 3.0
+
+pa.lackawanna.recorder_index:
+  min_interval_s: 3.0
+
+pa.lancaster.recorder_index:
+  min_interval_s: 3.0
+
+tx.randall.recorder_index:
+  min_interval_s: 3.0
+
+tx.wood.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

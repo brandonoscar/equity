@@ -1,0 +1,248 @@
+# Eagle County (CO) Clerk and Recorder, AcclaimWeb official-records index
+# (acclaim.eaglecounty.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md.
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation. A guest accepts the
+# disclaimer ("Accept Disclaimer"; the landing page says "You do not need a login to search
+# data only"; agent logins are for images and are never used) and searches by Record Date:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N}
+# Grid row: TransactionItemId, InstrumentNumber (the reception number, 202615638), RecordDate
+# (/Date(ms)/, read in America/Denver), DocTypeDescription, DirectName, IndirectName,
+# DocLegalDescription, Consideration, BookPage (blank on every sample row), ParcelNumber (null
+# on every sample row, so not mapped), U.
+#
+# Read live on 2026-12-15: 85 rows on 2026-12-01 (one grid page, one row per instrument),
+# released through 12/13/2026; no CAPTCHA on the form. The search form lists 152 doc types.
+#
+# Party direction (read on the 2026-12-01 rows): Direct is the grantor on deeds (and interval
+# deeds), the borrower on deeds of trust and modifications, the bank on releases and partial
+# releases of deeds of trust (Indirect the borrower), the releasing party (a bank, a town) on
+# RELEASE, the owner on LIEN (Indirect the contractor). Consideration held the deed price, the
+# deed-of-trust amount and the lien amount.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - LIEN is STATUTORY_LIEN (debtor, creditor): both sample rows were contractors' liens; the
+#    index does not say what else it holds.
+#  - Judgments, transcripts of judgment, federal and state tax liens, lis pendens and their
+#    releases were not on the sample day: mapped by name with roles other.
+#  - exclude: death certificates, marriage licenses and DISSOLUTION (it may hold dissolution of
+#    marriage decrees) are not loaded at all (data minimization).
+
+platform: acclaim
+source_id: co.eagle.recorder_index
+county_fips: "08037"
+base_url: https://acclaim.eaglecounty.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  consideration: Consideration
+  item_id: TransactionItemId
+timezone: America/Denver
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: [DEED]
+amount_doc_types: [DEED_OF_TRUST, MORTGAGE, STATUTORY_LIEN]
+# Sample day used by health(): a weekday with the common types (85 documents on 2026-12-01).
+health: {day: 2026-12-01, min_total: 50}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# The form showed "Released through date: 12/13/2026" on 2026-12-15.
+# A day is planned only once it is this many days old; fetch() refuses a day after that date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - "DEATH CERTIFICATE"
+  - "MARRIAGE LICENSE"
+  - "DISSOLUTION"
+# grid type: {doc_type, party1: role, party2: role}
+types:
+  # direction read from the sample day's rows
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "INTERVAL DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED OF TRUST": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "RELEASE OF DEED OF TRUST": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "PARTIAL REL DEED OF TRUST": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}
+  "RELEASE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "ASSIGNMENT OF DEED OF TRUST": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "MODIFICATION": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  # mapped by name (not on the sample day): roles other unless a deed or mortgage
+  "WARRANTY DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SPECIAL WARRANTY DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PUBLIC TRUSTEES DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SHERIFFS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CONFIRMATION DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MINING DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED OF TRUST/INTERVAL": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "SATISFACTION OF MORTGAGE": {doc_type: RELEASE, party1: other, party2: other}
+  "RECONVEYANCE": {doc_type: RELEASE, party1: other, party2: other}
+  "EXTENSION OF DEED OF TRUST": {doc_type: EXTENSION, party1: other, party2: other}
+  "SUBORDINATION AGREEMENT": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "SATISFACTION OF LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "JUDGMENT": {doc_type: JUDGMENT_LIEN, party1: other, party2: other}
+  "TRANSCRIPT OF JUDGMENT": {doc_type: JUDGMENT_LIEN, party1: other, party2: other}
+  "SATISFACTION OF JUDGMENT": {doc_type: RELEASE, party1: other, party2: other}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: other, party2: other}
+  "RELEASE OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "WITHDRAWAL OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "WITHDRAWL OF NOTICE OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "DISCHARGE OF FEDERAL TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "PART REL OF FEDERAL TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "CERT SUBORDINATN FED TAX LIEN": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "STATE TAX LIEN": {doc_type: TAX_LIEN_STATE, party1: other, party2: other}
+  "RELEASE STATE TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "UCC FINANCING STATEMENT": {doc_type: FIXTURE_FILING, party1: other, party2: other}
+  "FINANCING STATEMENT FILED": {doc_type: FIXTURE_FILING, party1: other, party2: other}
+  "AFFIDAVIT OF TRUST": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "ESTOPPEL AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "SUPPLEMENTAL AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "COURT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "BANKRUPTCY": {doc_type: COURT_ORDER, party1: other, party2: other}
+# The search form's other types, read as OTHER (parties role other) without a data_issue.
+# Any type in no list loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - "ACCEPTANCE"
+  - "ACKNOWLEDGEMENT"
+  - "ADDENDUM"
+  - "AFFIDAVIT FOR REAL PROPERTY"
+  - "AGREEMENT"
+  - "APPLICATION"
+  - "APPOINTMENT"
+  - "ARTICLES OF INCORPORATION"
+  - "ASSIGN CERT OF PURCHASE"
+  - "ASSIGNMENT & ACCEPT"
+  - "ASSIGNMENT"
+  - "ASSIGNMENT OF RENTS"
+  - "ASSIGNMENT TO FILED UCC"
+  - "ASSUMED/FICTUTOUS NAME"
+  - "ASSUMPTION"
+  - "ATTACHMENT"
+  - "BENEFICIARY DEED"
+  - "BILL OF SALE"
+  - "BOND"
+  - "BY-LAWS"
+  - "CANCELLATION INST ALL TYPES"
+  - "CERTIFICATE"
+  - "CERTIFICATE OF DESTRUCTION"
+  - "CERTIFICATE OF PERMANENT LOCATION"
+  - "CERTIFICATE OF PURCHASE"
+  - "CERTIFICATE OF REDEMPTION"
+  - "CERTIFICATE OF REMOVAL"
+  - "CHANGE OF NAME"
+  - "COLLATERAL RELEASE TO FILED UCC"
+  - "CONSENT"
+  - "CONTINUATION TO FILED UCC"
+  - "CONTRACT"
+  - "COVENANTS"
+  - "DECLARATION OF TRUST"
+  - "DESIGN REVIEW REGULATIONS"
+  - "DESIGNATED BENEFICIARY AGREEMENT"
+  - "DISBURSERS NOTICE"
+  - "DITCH MAP"
+  - "EASEMENT"
+  - "EXEMPTION"
+  - "EXTENSION"
+  - "FILED/MISC MAP"
+  - "HOMESTEAD"
+  - "INTERVAL WEEK CONDO LEASE"
+  - "LETTERS"
+  - "LICENSE AGREEMENT"
+  - "MAP SPECIAL DISTRICT"
+  - "MECH LIEN CLAIM NOTICE TO DISB"
+  - "MERGER"
+  - "MINING"
+  - "NODOCTYPE"
+  - "NON-INDEXED"
+  - "NOTE"
+  - "NOTICE"
+  - "NOTICE EXTENSION TO FILE LIEN"
+  - "NOTICE OF ELECTION & DEMAND SALE"
+  - "OATH OF OFFICE"
+  - "OPTION"
+  - "ORDINANCE"
+  - "OTHER"
+  - "PARTIAL ASSIGNMENT TO FILED UCC"
+  - "PARTIAL RELEASE"
+  - "PARTIAL RELEASE OF FILED UCC"
+  - "PARTY WALL AGREEMENT"
+  - "PATENT"
+  - "PERMIT"
+  - "PLANNED UNIT DEVELOPMENT"
+  - "PLAT"
+  - "PLAT PLAN"
+  - "RATIFICATION"
+  - "RELEASE OF COLLATERAL (UCC)"
+  - "RELINQUISHMENT"
+  - "REQUEST FOR NOTICE"
+  - "RESOLUTION"
+  - "RESTRICTION"
+  - "REVOCATION"
+  - "RIDER"
+  - "RIGHT OF FIRST REFUSAL"
+  - "RIGHT OF WAY MAP"
+  - "SECURITY AGREEMENT"
+  - "STATEMENT OF AUTHORITY"
+  - "STATEMENT OF LIEN/NOTICE INTENT"
+  - "SUBDIVISION IMPROVEMENT AGREEMENT"
+  - "SUBSTITUTION"
+  - "SUPPLEMENTAL INSTRUMENT"
+  - "SURVEY MAP"
+  - "TERMINIATION OF FILED UCC"
+  - "TRADE NAME"
+  - "TRANSFER OF LIEN"
+  - "UCC AMENDMENT STATEMENT"
+  - "UCC ASSIGNMENT STATEMENT"
+  - "UCC CONTINUATION STATEMENT"
+  - "UCC PARTIAL RELEASE STATEMENT"
+  - "UCC RELEASE STATEMENT"
+  - "UCC TERMINATION"
+  - "VACATION"
+  - "VACATION OF EASEMENT"
+  - "VARIANCE"
+  - "VERIFICATION OF TITLE APPLICATION"
+  - "WAIVER"
+  - "WATER RIGHTS"
+  - "WILL"
+  - "WITHDRAWAL OF NOTICE OF E AND D"
+terms:
+  url: https://acclaim.eaglecounty.us/AcclaimWeb/
+  summary: "Eagle County Clerk and Recorder AcclaimWeb (Harris Recording Solutions): guest search after a disclaimer click-through ('Accept Disclaimer'); the landing page says 'You do not need a login to search data only. County-registered users (agents) must use their agent key to log in to view images.' Agent logins are never used. Disclaimer, read in full 2026-12-15: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining or bulk clause; the search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds. No reCAPTCHA, Cloudflare or other challenge on the pages. acclaim.eaglecounty.us/robots.txt redirects to /AcclaimWeb/robots.txt, which answers the site's HTML page (HTTP 200, no robots rules): no robots file (read 2026-12-15)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

@@ -172,14 +172,19 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 # --- configs -----------------------------------------------------------------------------
 
 
+# State FIPS prefixes of the states with a Tyler Self-Service county config.
+STATE_FIPS = {"AZ": "04", "CA": "06", "CO": "08", "FL": "12", "IA": "19", "MN": "27", "MT": "30",
+              "NY": "36", "PA": "42", "TX": "48"}  # fmt: skip
+
+
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 12
+    assert len(COUNTIES) == 36
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
         cfg = by_source_id(sid).config  # type: ignore[attr-defined]
-        assert cfg.source_id == sid and cfg.state == "TX" and len(cfg.fips) == 5
-        assert cfg.fips.startswith("48")
+        assert cfg.source_id == sid and sid.startswith(cfg.state.lower() + ".")
+        assert len(cfg.fips) == 5 and cfg.fips.startswith(STATE_FIPS[cfg.state])
 
 
 @pytest.mark.parametrize("sid", COUNTIES)
@@ -207,13 +212,29 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                 "MEDICAL",
                 "MILITARY",
                 "DD214",
+                "BIRTH",
+                "PROTECTION",
+                "CONSERVAT",
+                "HEALTH CARE",
+                "DISSOLUTION",
+                "SUPPORT",
+                "CHILD",
+                "MEDICAID",
+                "WELFARE",
             )
         ), desc
-    # Abstracts of judgment: the creditor is the grantor in every Tyler county sampled.
+    # Abstracts of judgment: the creditor is the grantor in every Texas county sampled. Other
+    # states may have none (judgments docketed by the court), may list the debtor first (CA, as
+    # ca.orange and ca.san_mateo) or leave the direction unread (other, other).
     ajs = [s for s in cfg.codes.values() if s.doc_type == "ABSTRACT_OF_JUDGMENT"]
-    assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
-    assert feds and all(s.creditor_side == "us_government" for s in feds)
+    assert all(s.creditor_side == "us_government" for s in feds)
+    if cfg.state == "TX":
+        assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
+        assert feds
+    else:
+        pairs = {("creditor", "debtor"), ("debtor", "creditor"), ("other", "other")}
+        assert all((s.grantors, s.grantees) in pairs for s in ajs)
     t = cfg.terms
     assert t["url"] == cfg.base_url + "user/disclaimer" and t["cost_model"] == "free"
     assert "owner allowed search-form postbacks" in t["owner_decision"]
@@ -445,6 +466,34 @@ def test_normalize_roles_refs_and_issues() -> None:
     )
 
 
+def test_one_number_with_several_titles_is_one_instrument_typed_by_its_lien() -> None:
+    a, _ = _adapter(sid="ca.lake.recorder_index")
+
+    def row(number: str, docid: str, desc: str) -> dict[str, Any]:
+        cols = {"Grantor": {"count": 1, "values": ["TESTOWNER A"]},
+                "Grantee": {"count": 1, "values": ["TESTOWNER B BANK"]},
+                "Recording Date": {"count": 1, "values": ["06/02/2025 04:24 PM"]}}  # fmt: skip
+        return {"number": number, "docid": docid, "desc": desc, "stamp": None, "volref": None,
+                "related": [], "cols": cols}  # fmt: skip
+
+    rows = [row("2025000001", "D2", "ASSIGNMENT"), row("2025000001", "D1", "DEED OF TRUST"),
+            row("2025000002", "D3", "ABSTRACT OF JUDGMENT"),
+            row("2025000002", "D4", "ABSTRACT OF JUDGMENT CHILD SUPPORT"),
+            row("2025000003", "D5", "REQUEST FOR NOTICE OF DEFAULT")]  # fmt: skip
+    body = {"day": "2025-06-02", "limited": False, "listed": 5, "total": 5, "rows": rows}
+    out = _rows(a, json.dumps(body).encode())
+    inst = {i["instrument_number"]: i for i in _of(out, "instrument")}
+    # the deed of trust types the document, listed second; the assignment of rents is reported
+    assert set(inst) == {"2025000001", "2025000003"}  # a child support title drops the whole doc
+    assert inst["2025000001"]["doc_type"] == "DEED_OF_TRUST"
+    assert inst["2025000001"]["doc_type_raw"] == "DEED OF TRUST"
+    (issue,) = [i for i in _of(out, "data_issue") if i["issue_code"] == "conflicting_doc_types"]
+    assert issue["detail"]["doc_types"] == ["ASSIGNMENT", "DEED OF TRUST"]
+    roles = {p["role"] for p in _of(out, "instrument_party")
+             if p["instrument_uid"] == inst["2025000001"]["instrument_uid"]}  # fmt: skip
+    assert roles == {"borrower", "lender"}
+
+
 def test_a_release_without_a_linked_lien_is_reported() -> None:
     site = FakeSite({"/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST": (200, "")})
     a, _ = _adapter(site)
@@ -474,16 +523,19 @@ def test_heading_and_book_page_shapes() -> None:
         + _row("D2", ["26-1216", "V: 426 P: 442", "WARRANTY DEED"], "")
         + _row("D3", ["00000182331", "B: OPR", "AFFIDAVIT"], _col("Document Date", ["05/28/2025"]))
         + _row("D4", ["2026098470", "DEED", "12/01/2026 08:07 AM"], _col("Book/Page", []))
+        + _row("D5", ["981554", "BT: REAL ESTATE", "QUIT CLAIM DEED"], "")
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
         ("26-1216", "WARRANTY DEED", None),
         ("00000182331", "AFFIDAVIT", None),
         ("2026098470", "DEED", "12/01/2026 08:07 AM"),
+        ("981554", "QUIT CLAIM DEED", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
         (None, "426", "442"),
+        (None, None, None),
         (None, None, None),
         (None, None, None),
     ]
@@ -539,7 +591,8 @@ def test_recorded_fixture_is_pseudonymized_and_parses(sid: str) -> None:
     a, _ = _adapter(sid=sid)
     rows = _rows(a, content)
     inst = _of(rows, "instrument")
-    assert len(inst) == len(data["rows"])
+    # California lists one number once per title (a deed of trust and its assignment of rents)
+    assert len(inst) == len({r["number"] or r["docid"] for r in data["rows"]})
     assert all(i["instrument_uid"].startswith(sid + ":") for i in inst)
     assert all(i["recorded_on"] == date(2025, 6, 2) for i in inst)
     assert "unknown_doc_code" not in {i["issue_code"] for i in _of(rows, "data_issue")}

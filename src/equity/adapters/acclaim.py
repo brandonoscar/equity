@@ -75,6 +75,9 @@ DOC_KEYS = ("instrument", "book_page")
 _CAPTCHA_SWITCH = re.compile(
     r"if\s*\(\s*(\w+)\s*===\s*true\s*\)\s*\{\s*grecaptcha\.execute\(\s*\)", re.I
 )
+# Newer forms set a flag instead ('var isCaptchaApplicable = false;', ca.nevada) and call
+# grecaptcha.execute from a script file when it is true.
+_CAPTCHA_FLAG = re.compile(r"\bisCaptchaApplicable\s*=\s*(\w+)\s*;", re.I)
 # A page that asks for a CAPTCHA outright (a v2 widget or a refusal message).
 _CAPTCHA_ASK = re.compile(
     r"class=[\"'][^\"']*\bg-recaptcha\b|"
@@ -330,6 +333,9 @@ def load_config(relpath: str) -> AcclaimConfig:
 def captcha_required(page: str) -> bool:
     """True when the page switches its reCAPTCHA on for the search, or asks for one."""
     if _CAPTCHA_ASK.search(page):
+        return True
+    flag = _CAPTCHA_FLAG.search(page)
+    if flag is not None and flag.group(1).lower() != "false":
         return True
     m = _CAPTCHA_SWITCH.search(page)
     if m is None:

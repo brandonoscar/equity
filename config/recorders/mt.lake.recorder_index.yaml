@@ -1,0 +1,140 @@
+# Lake County, Montana: Clerk and Recorder official records index on Tyler Technologies
+# Self-Service (https://lakecountymt-web.tylerhost.net/web/, version 2023.3.27, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Document Number Search", DOCSEARCH138S1) with Recording Date =
+# that day, read every result page (16 documents in 1 page on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee/party 2, grantor/party 1, legal, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH138S1,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - judgments are docketed by the clerk of district court, not here: any JUDGMENT type is
+#    COURT_ORDER.
+#  - no row on the test day showed which side is the debtor for these lien types, so their roles are
+#    other/other until a sample is read: FEDERAL TAX LIEN.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+#  - the only document search the site offers is "Document Number Search"; it takes a recording-date
+#    range and returned every type on the test day.
+platform: tyler_selfservice
+source_id: mt.lake.recorder_index
+name: Lake County Clerk and Recorder official records index (Tyler Self-Service)
+state: MT
+county_name: Lake
+fips: "30047"
+base_url: https://lakecountymt-web.tylerhost.net/web/
+search_id: DOCSEARCH138S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://lakecountymt-web.tylerhost.net/web/user/disclaimer
+  summary: "Lake County Clerk and Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "1": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "10": {desc: "INACTIVE", doc_type: OTHER, grantors: other, grantees: other}
+  "100": {desc: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "101": {desc: "CANCEL TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "102": {desc: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "103": {desc: "MISSED NUMBERS", doc_type: OTHER, grantors: other, grantees: other}
+  "105": {desc: "MODIFICATION DEED OF TRUST/MTG", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "106": {desc: "JOINT TENANCY TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "107": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "108": {desc: "RECORD OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "109": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "11": {desc: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "110": {desc: "DEED RESTRICTION", doc_type: OTHER, grantors: other, grantees: other}
+  "111": {desc: "ROW PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "12": {desc: "DEED- QUIT CLAIM, WARRANTY, ETC", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "14": {desc: "FINANCIAL STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "15": {desc: "FINANCIAL STATEMENT AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "16": {desc: "FINANCIAL STATEMENT ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "17": {desc: "FINANCIAL STATEMENT CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "18": {desc: "FINANCING STATEMENT PARTIAL RE", doc_type: OTHER, grantors: other, grantees: other}
+  "19": {desc: "HOMESTEAD EXEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "2": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "20": {desc: "INACTIVE DETERMINE INHERITANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "21": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "22": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "23": {desc: "LIS PENDENS (ACTION IN COURT)", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "24": {desc: "MINING CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "25": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "26": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "27": {desc: "OIL & GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "28": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "29": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "3": {desc: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "30": {desc: "PROOF OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "31": {desc: "SATISFACTION OR RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "32": {desc: "RELEASE CONTRACT FOR DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "33": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "34": {desc: "WATER RIGHT", doc_type: OTHER, grantors: other, grantees: other}
+  "35": {desc: "TAX LIEN CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "36": {desc: "RELEASE LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "38": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "4": {desc: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "40": {desc: "FINANCING STATEMENT TERMINATIO", doc_type: OTHER, grantors: other, grantees: other}
+  "42": {desc: "BOARD MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "44": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "45": {desc: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "5": {desc: "NOTICE OF RIGHT TO CLAIM LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "50": {desc: "TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "55": {desc: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "6": {desc: "RELEASE OF RIGHT TO CLAIM LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "61": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "7": {desc: "CONTRACT FOR DEED OR NPI", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "9": {desc: "CERTIFIED CORNER RECORDATION", doc_type: OTHER, grantors: other, grantees: other}
+  "90": {desc: "BONDS", doc_type: OTHER, grantors: other, grantees: other}
+  "91": {desc: "SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "92": {desc: "COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "93": {desc: "CERTIFICATE OF TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "95": {desc: "CERTIFICATE OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "96": {desc: "MONTANA TRUST INDENTURE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "97": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "98": {desc: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "99": {desc: "RESOLUTION; CITY OR COUNTY ETC", doc_type: OTHER, grantors: other, grantees: other}
+  "AERIALPHOTO": {desc: "AERIAL PHOTOGRAPHS", doc_type: OTHER, grantors: other, grantees: other}
+  "BINMAPS": {desc: "BIN MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "BOOKVAULT": {desc: "BOOK VAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKDR": {desc: "CLERK DRIVE", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERS": {desc: "COMMISSIONERS", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERSJOURNAL": {desc: "COMMISSIONERS JOURNAL", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERSRESOLUTIONS": {desc: "COMMISSIONERS RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTYMISC": {desc: "FLATHEAD COUNTY MISC INDEX", doc_type: OTHER, grantors: other, grantees: other}
+  "DEPTENVIRONQUAL": {desc: "DEPARTMENT OF ENVIRONMENTAL QUALITY", doc_type: OTHER, grantors: other, grantees: other}
+  "DEPTHEALTH": {desc: "DEPARTMENT OF HEALTH & ENVIRONMENTAL", doc_type: OTHER, grantors: other, grantees: other}
+  "GOVTLANDOFFICE": {desc: "GOVT LAND OFFICE MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "Historical": {desc: "Historical", doc_type: OTHER, grantors: other, grantees: other}
+  "HistoricalIndex": {desc: "Historical Index", doc_type: OTHER, grantors: other, grantees: other}
+  "IRRIGATIONMAPS": {desc: "IRRIGATION MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "MASTERTITLE": {desc: "MASTER TITLE PLAT MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "ROADMAP": {desc: "ROADMAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMaps": {desc: "Recording Maps", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingUCC": {desc: "Recording UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

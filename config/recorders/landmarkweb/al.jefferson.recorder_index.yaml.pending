@@ -1,0 +1,83 @@
+# Jefferson County (AL) Probate Court, Recording Department (Birmingham and Bessemer
+# divisions), LandmarkWeb search (landmarkweb.jccal.org/LandmarkWeb, LandmarkWeb 1.5.103.0).
+# Read by src/equity/adapters/landmarkweb.py (one record-date search per day; the module
+# docstring has the flow). Notes: reports/Nationwide recorder and judgment sweep.md.
+#
+# Read live on 2026-12-15: the 2026-12-01 record-date search returned 615 documents (not
+# capped; the search offers "Show first 100 / 500 / 1000 / 2000 records"). The search page has
+# no reCAPTCHA section. The pages load Imperva's passive _Incapsula_Resource script; no
+# challenge page was served to the disclaimer POST, the search page or the record-date search.
+#
+# The grid's Doc Type column holds the description ("MTG OR AMEND OF MTG"), which is what the
+# keys below are. Only descriptions seen on 2026-12-01 are mapped (with roles read from the
+# rows), plus a few whose name says what they are (roles other); any other loads as OTHER with
+# the description kept in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Directions, read from the 2026-12-01 rows: deeds direct = grantor, reverse = grantee;
+# mortgages direct = borrower, reverse = lender; MTG RELEASE-FULL and RELEASE OF
+# MTG\RENTS\LEASES direct = the lender (often with MERS), reverse = the borrower; LIEN/JUDGMENT
+# and LIEN RELEASE OR SATISFACTION direct = the lienor (the Alabama Department of Revenue, the
+# Jefferson County sewer service, a credit union), reverse = the debtor; UCC fixture filings
+# direct = debtor, reverse = secured party; easements direct = owner, reverse = the utility.
+# ASSIGN. OF MTG names the lender and the borrower on the direct side alike, so its roles are
+# other. The grid has no DocLinks column: releases and assignments carry no instrument_ref.
+#
+# The legal column holds section / township / range text ("S19 TS15S R1E"), not a parcel id,
+# so parcel_pattern is null.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - The disclaimer says "Subscribers to our Landmark Web service have access to our land
+#    records ... and may view images", but the index search ran with no login and no account.
+#    Images are never fetched. Say if the subscriber wording rules this source out.
+#  - LIEN/JUDGMENT is STATUTORY_LIEN: on the sample day it held 57 Department of Revenue liens,
+#    40 county sewer liens and a few certificates of judgment (Ala. Code 6-9-210), and the
+#    index does not tell them apart.
+#  - FED TAX LIENS, STATE AND JEFF CO TAX LIENS and their releases were not seen on the sample
+#    day: mapped by name with roles other.
+#  - exclude: vital records (birth/death certificates, marriage licenses and affidavits,
+#    military discharges), prenuptial agreements and hospital liens (a lien on a patient's
+#    personal-injury claim, Ala. Code 35-11-370) are not loaded at all (data minimization).
+source_id: al.jefferson.recorder_index
+platform: landmarkweb
+# Live-checked on 2026-12-15; no scrubbed fixture recorded yet, so not registered.
+enabled: false
+county_fips: "01073"
+base_url: https://landmarkweb.jccal.org/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+exclude: [MARRIAGE AFFIDAVIT, MARRIAGE LICENSE, MARRIAGE LICENSE SERVICE FEE,
+          BIRTH/DEATH/PERSONAL CERT, MILITARY DISCH/MILITARY PAPERS,
+          HOSPITAL LIEN /LIEN ON PERS PROP, SAT. OF HOSPITAL LIEN, PRENUP AGREE OR PERS AGREE]
+doc_types:
+  DEEDS: {doc_type: DEED, direct: grantor, reverse: grantee}
+  FORECLOSURE DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MTG OR AMEND OF MTG: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTG RELEASE-FULL: {doc_type: RELEASE, direct: lender, reverse: borrower}
+  'RELEASE OF MTG\RENTS\LEASES': {doc_type: RELEASE, direct: lender, reverse: borrower}
+  MTG OR NOTE RELEASE-PAR: {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  ASSIGN. OF MTG: {doc_type: ASSIGNMENT, direct: other, reverse: other}
+  LIEN/JUDGMENT: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  LIEN RELEASE OR SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  FED TAX LIENS: {doc_type: TAX_LIEN_FEDERAL, direct: other, reverse: other}
+  SATISFY FED TAX LIENS: {doc_type: RELEASE, direct: other, reverse: other}
+  PARTIAL RELEASE FED TAX LIENS: {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  STATE AND JEFF CO TAX LIENS: {doc_type: TAX_LIEN_STATE, direct: other, reverse: other}
+  UCC FIXTURE FILING: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  UCC TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  UCC CONTINUATION: {doc_type: OTHER, direct: other, reverse: other}
+  EASEMENT/RELEASE OF SAME: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  ASSIGN OF RENT AND LEASE: {doc_type: OTHER, direct: borrower, reverse: lender}
+  RELEASE OF LEASE/RENTS & LEASES: {doc_type: OTHER, direct: other, reverse: other}
+  POA OR REV OF SAME: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  AFFIDAVIT, STATEMENT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  COURT ORDER / DECREE: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://landmarkweb.jccal.org/LandmarkWeb
+  summary: "Jefferson County (AL) Probate Court Recording Department LandmarkWeb search, no login, no fee, no CAPTCHA for the index search. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer), read in full 2026-12-15: 'Jefferson Couny is pleased to present to you our new state of the art official records application. ... Here you will find a wealth of information to assist in your dealings with land records and public filings. ... Subscribers to our Landmark Web service have access to our land records and public record filings in Probate Court via an easy-to-use web interface and may view images of select documents on file with the Recording Department. Our Record Room Clerks provide free on-site training to subscribers. Jefferson County, Alabama has two Probate divisions, Birmingham and Bessemer. ... Unauthorized attempts to upload information or change information on this web site is prohibited. ... I agree to and understand the above.' Nothing forbids automated access, data mining or bulk download (the subscriber wording is an owner question, see TODO). No reCAPTCHA section on the search page; the pages load Imperva's passive _Incapsula_Resource script and no challenge was served. landmarkweb.jccal.org/robots.txt: HTTP 404, no robots file (read 2026-12-15). One request every 3 seconds."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

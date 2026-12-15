@@ -1,0 +1,263 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 18,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4601FF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D02251 LLC"
+     ]
+    },
+    "Legal Data": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:31 PM"
+     ]
+    }
+   },
+   "desc": "Lien",
+   "docid": "DOC1032S21",
+   "number": "956681",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 11F164",
+      "TESTOWNER C5D6F0"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 78966D",
+      "TESTOWNER 8E7658",
+      "TESTOWNER CB39A7 INC"
+     ]
+    },
+    "Legal Data": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:07 PM"
+     ]
+    }
+   },
+   "desc": "Manufactured Home",
+   "docid": "DOC1032S17",
+   "number": "956677",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7AA5B7"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 86862F",
+      "TESTOWNER 8C470B",
+      "TESTOWNER B0C9BA LLC",
+      "TESTOWNER E6E709 CO"
+     ]
+    },
+    "Legal Data": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:29 PM"
+     ]
+    }
+   },
+   "desc": "Release",
+   "docid": "DOC1032S14",
+   "number": "956676",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Deed of Trust",
+     "number": "944893",
+     "recorded": "02/08/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3CBFA0"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 752728",
+      "TESTOWNER CA9EF8"
+     ]
+    },
+    "Legal Data": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:16 PM"
+     ]
+    }
+   },
+   "desc": "Deed",
+   "docid": "DOC1032S12",
+   "number": "956672",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 752728"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FD8094",
+      "TESTOWNER CA9EF8"
+     ]
+    },
+    "Legal Data": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:16 PM"
+     ]
+    }
+   },
+   "desc": "Letter",
+   "docid": "DOC1032S11",
+   "number": "956671",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 86862F",
+      "TESTOWNER 83A015",
+      "TESTOWNER AC806B",
+      "TESTOWNER 279E92 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 804F75"
+     ]
+    },
+    "Legal Data": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:41 AM"
+     ]
+    }
+   },
+   "desc": "Deed of Trust",
+   "docid": "DOC1032S8",
+   "number": "956668",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02D8CA"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 38BD52",
+      "TESTOWNER A6B462"
+     ]
+    },
+    "Legal Data": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:32 AM"
+     ]
+    }
+   },
+   "desc": "Assignment",
+   "docid": "DOC1032S2",
+   "number": "956667",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH1077S1",
+ "total": 18
+}

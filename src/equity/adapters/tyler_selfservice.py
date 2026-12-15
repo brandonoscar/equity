@@ -69,6 +69,13 @@ ROLES = frozenset({"grantor", "grantee", "borrower", "lender", "trustee", "benef
 # A site-side safety limit: the result page sets this header (its script then reloads).
 THRESHOLD_HEADER = "isthresholdreached"
 MIN_INTERVAL_FLOOR_S = 2.0
+# The title that types a document listed under several (one number), in this order: the lien or
+# conveyance, then what clears it, then the debts; ancillary titles (assignments of rents,
+# requests for notice, fixture filings) never type a document that has one of these.
+PRIMARY_TYPES = ("MORTGAGE", "DEED_OF_TRUST", "LAND_CONTRACT", "DEED", "RELEASE",
+                 "PARTIAL_RELEASE", "ABSTRACT_OF_JUDGMENT", "JUDGMENT_LIEN", "TAX_LIEN_FEDERAL",
+                 "TAX_LIEN_STATE", "MECHANICS_LIEN", "STATUTORY_LIEN", "HOA_LIEN", "LIS_PENDENS",
+                 "MODIFICATION", "SUBORDINATION", "ASSIGNMENT")  # fmt: skip
 # Sample day used by health(): a weekday (the search itself is what is checked).
 HEALTH_DAY = date(2026, 12, 1)
 
@@ -109,6 +116,8 @@ _BETWEEN = re.compile(
 _STAMP = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}\b")
 # Heading part naming the book: "B: OR V: 2642 P: 198", "V: 426 P: 442", "B: OPR" (no page).
 _VOLREF = re.compile(r"^(?=[BVP]:)(?:B:\s*(\S+)\s*)?(?:V:\s*(\S*)\s*)?(?:P:\s*(\S*))?$")
+# A book-type label before the type in older headings ("BT: REAL ESTATE", co.montrose 2025).
+_BOOKTYPE = re.compile(r"^BT:\s")
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
 
@@ -343,7 +352,7 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
         parts = [p for p in parts if p]
         stamp = parts.pop() if parts and _STAMP.match(parts[-1]) else None
         volref = next((p for p in parts[1:] if _VOLREF.match(p)), None)
-        rest = [p for p in parts[1:] if p != volref]
+        rest = [p for p in parts[1:] if p != volref and not _BOOKTYPE.match(p)]
         cols: dict[str, dict[str, Any]] = {}
         for col in _COLUMN.findall(chunk):
             label_m = _LABEL.search(col)
@@ -676,13 +685,31 @@ class TylerSelfService(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-        done: set[str] = set()
+        docs: dict[str, list[Mapping[str, Any]]] = {}
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or norm_desc(r.get("desc") or "") in excluded:
+            if key:
+                docs.setdefault(key, []).append(r)
+        for key, rows in docs.items():
+            # One number, several titles (California: "DEED OF TRUST" and "ASSIGNMENT" of
+            # rents, DOC146S753/754): one instrument. A document any of whose titles is
+            # excluded is not loaded at all.
+            if any(norm_desc(r.get("desc") or "") in excluded for r in rows):
                 continue
-            done.add(key)
-            yield from self._row(fetched, day, today, key, r)
+            yield from self._row(fetched, day, today, key, self.primary(rows), rows)
+
+    def primary(self, rows: list[Mapping[str, Any]]) -> Mapping[str, Any]:
+        """The title that types a document listed under several: the first in PRIMARY_TYPES
+        order (the deed of trust, not the assignment of rents that rides with it), else the
+        first listed."""
+        by_desc = self.cfg.by_desc
+
+        def rank(r: Mapping[str, Any]) -> int:
+            spec = by_desc.get(norm_desc(r.get("desc") or ""))
+            t = spec.doc_type if spec else ""
+            return PRIMARY_TYPES.index(t) if t in PRIMARY_TYPES else len(PRIMARY_TYPES)
+
+        return min(rows, key=rank)
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip
@@ -694,7 +721,13 @@ class TylerSelfService(Adapter):
         return f"{self.source_id}:{docid}"
 
     def _row(
-        self, fetched: Fetched, day: date, today: date, key: str, r: Mapping[str, Any]
+        self,
+        fetched: Fetched,
+        day: date,
+        today: date,
+        key: str,
+        r: Mapping[str, Any],
+        doc: list[Mapping[str, Any]] | None = None,
     ) -> Iterator[NormalizedRow]:
         cfg = self.cfg
         ctx = RecordContext(fetched, cfg.fips, key, "recorder_entry", dict(r))
@@ -709,6 +742,9 @@ class TylerSelfService(Adapter):
             )
 
         desc = r.get("desc") or ""
+        titles = [d.get("desc") or "" for d in doc or [r]]
+        if len(set(titles)) > 1:
+            yield issue("conflicting_doc_types", "instrument", doc_types=titles, typed_as=desc)
         rec_col = _column(r, "Recording Date")["values"]
         recorded_on = us_date(rec_col[0] if rec_col else r.get("stamp")) or day
         if not desc:
