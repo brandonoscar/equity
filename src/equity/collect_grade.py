@@ -18,7 +18,10 @@ names the fact it read; unknown means the fact is not collected yet, never that 
   enforce_window  the last day to enforce (config/sol.yaml) is not past
   lien_recorded   a recorded judgment lien names the debtor (judgments_ranked rows) and its
                   lien period has not ended; a court case alone is unknown
-  holder          who holds the judgment now (assignments are not collected: unknown)
+  holder          who holds the judgment now: the assignees of its latest assignment of
+                  record (m_claim_assignment, equity.matching.holders); no assignment
+                  loaded, or one naming no assignee: unknown (the creditor of record may
+                  have sold it in a record not loaded, so it is never taken as the holder)
   senior_debt     equity behind the lien where the county's mortgages are loaded
   title           the debtor is the parcel's only owner of record (co-owners: unknown, since
                   tenancy by the entireties may protect the parcel)
@@ -42,6 +45,8 @@ from typing import Any
 
 import duckdb
 import yaml
+
+from equity.matching import holders
 
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "collect_grade.yaml"
 ORDER = "ABCDF"
@@ -70,12 +75,68 @@ def _co_owners(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]) -> di
     return {str(u): int(n) for u, n in got}
 
 
+def _assignments(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
+                 ) -> dict[tuple[str, str], list[dict[str, Any]]] | None:  # fmt: skip
+    """Assignments of record by (state, claim key): a recorded lien's instrument_uid, or a
+    court case's case_uid; None when the index has no m_claim_assignment (built before it
+    was loaded, or from runs that predate it)."""
+    have = con.execute("SELECT count(*) FROM duckdb_tables() "
+                       "WHERE table_name = 'm_claim_assignment'").fetchone()  # fmt: skip
+    if not (have and have[0]):
+        return None
+    keys = sorted({_claim_key(r)[1].removeprefix("case:") for r in rows
+                   if r.get("judgment_ref")})  # fmt: skip
+    if not keys:
+        return {}
+    marks = ", ".join("?" for _ in keys)
+    cur = con.execute(
+        "SELECT * FROM m_claim_assignment "  # noqa: S608
+        f"WHERE uid IN ({marks}) OR case_uid IN ({marks})",
+        keys + keys,
+    )
+    names = [d[0] for d in cur.description]
+    out: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for got in cur.fetchall():
+        a = dict(zip(names, got, strict=True))
+        out.setdefault((str(a["state"]), str(a["uid"])), []).append(a)
+        if a.get("case_uid"):
+            out.setdefault((str(a["state"]), "case:" + str(a["case_uid"])), []).append(a)
+    return out
+
+
+def _claim_key(r: dict[str, Any]) -> tuple[str, str]:
+    """(state, claim key) of a judgment row: judgment_ref is <source_id>:<instrument_uid>,
+    or <source_id>:<case_uid> for a court case (doc_type COURT_JUDGMENT)."""
+    uid = str(r.get("judgment_ref") or "").split(":", 1)[-1]
+    case = r.get("doc_type") == "COURT_JUDGMENT"
+    return str(r.get("state") or ""), ("case:" if case else "") + uid
+
+
+def _holder(assigned: list[dict[str, Any]] | None) -> dict[str, str]:
+    if assigned is None:
+        return _check("holder", "unknown", "assignments of judgment not collected")
+    if not assigned:
+        return _check("holder", "unknown", "no assignment of record loaded (the creditor of "
+                      "record may have sold it in a record not loaded)")  # fmt: skip
+    last = holders.describe(holders.chain(assigned)[-1])
+    held = holders.holder_of_record(assigned)
+    if not held:
+        return _check("holder", "unknown", f"assigned, assignee not named: {last}")
+    return _check("holder", "pass", f"holder of record {', '.join(held)}: {last}")
+
+
 def _check(name: str, status: str, fact: str) -> dict[str, str]:
     return {"check": name, "status": status, "fact": fact}
 
 
-def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[dict[str, str]]:
-    """The checklist for one row (with its statute dates already added: search.add_clock)."""
+def checks(
+    r: dict[str, Any],
+    owners: int | None,
+    cfg: dict[str, Any],
+    assigned: list[dict[str, Any]] | None = None,
+) -> list[dict[str, str]]:
+    """The checklist for one row (with its statute dates already added: search.add_clock).
+    `assigned`: its assignments of record (m_claim_assignment rows), None when not loaded."""
     court = r.get("doc_type") == "COURT_JUDGMENT"  # a court_judgments row: a case, no recording
     status = str(r.get("case_status") or "")
     out = []
@@ -133,7 +194,7 @@ def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[d
         out.append(_check("lien_recorded", "fail", f"lien period ended {r.get('lien_until')}"))
     else:
         out.append(_check("lien_recorded", "pass", f"{r.get('doc_type')} {r.get('recorded_on')}"))
-    out.append(_check("holder", "unknown", "assignments of judgment not collected"))
+    out.append(_holder(assigned))
     eq = r.get("equity_behind_lien")
     out.append(_check("senior_debt", "unknown", "the county's mortgages are not loaded")
                if eq is None else _check("senior_debt", "pass" if eq > 0 else "fail",
@@ -199,8 +260,14 @@ def add_collect_grade(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
     row, and collect_rubric (draft or approved)."""
     cfg = rubric(path)
     owners = _co_owners(con, rows)
+    assigned = _assignments(con, rows)
     for r in rows:
-        cl = checks(r, owners.get(str(r.get("parcel_uid"))), cfg)
+        cl = checks(
+            r,
+            owners.get(str(r.get("parcel_uid"))),
+            cfg,
+            None if assigned is None else assigned.get(_claim_key(r), []),
+        )
         r["collect_checks"] = cl
         r["collect_grade"] = grade(cl, r.get("grade"), cfg)
         r["collect_missing"] = [c["check"] for c in cl if c["status"] == "unknown"]

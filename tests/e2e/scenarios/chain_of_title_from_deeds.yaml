@@ -1,0 +1,106 @@
+name: chain_of_title_from_deeds
+doc: A parcel's deeds make its chain (each deed's grantees hold from it to the next deed), with
+  the deed subtype the recorder's code table names, the tenancy the grantee string prints, the
+  owners on a date, the sole-owner windows, who held the parcel when a lien was recorded, and
+  the chain facts (grantor not the prior grantee, conveying again without reacquiring, co-owner
+  added, owner unknown, a parcel with no deed in a county that has deeds).
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER DELTA
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39061-0001
+      observed_on: '2026-11-01'
+    parcel:
+    - parcel_uid: 39061-0001
+      jurisdiction: '39061'
+    - parcel_uid: 39061-0002
+      jurisdiction: '39061'
+    parcel_assessment:
+    - parcel_uid: 39061-0001
+      tax_year: 2025
+      appraised_total: 150000
+      valid_from: '2025-01-01'
+  oh.hamilton.recorder_index:   # a real code table (config/recorders/), synthetic rows
+    party:
+    - party_id: a
+      raw_name: TESTOWNER ALPHA
+    - party_id: b
+      raw_name: TESTOWNER BETA
+    - party_id: b2
+      raw_name: TESTOWNER BETA H/W
+    - party_id: c
+      raw_name: TESTOWNER GAMMA
+    - party_id: d
+      raw_name: TESTOWNER DELTA JTWROS
+    - party_id: x
+      raw_name: TESTOWNER NAME WITHHELD
+    - party_id: k
+      raw_name: TESTOWNER LENDER BANK
+    instrument:
+    - instrument_uid: d1
+      doc_type: DEED
+      doc_type_raw: DEED
+      recorded_on: '2001-01-01'
+    - instrument_uid: d2
+      doc_type: DEED
+      doc_type_raw: QUIT CLAIM DEED
+      recorded_on: '2005-01-01'
+    - instrument_uid: d3
+      doc_type: DEED
+      doc_type_raw: DEED
+      recorded_on: '2010-01-01'
+    - instrument_uid: d4
+      doc_type: DEED
+      doc_type_raw: DEED
+      recorded_on: '2012-01-01'
+    - instrument_uid: m1
+      doc_type: MORTGAGE
+      doc_type_raw: MORTGAGE
+      recorded_on: '2006-03-01'
+      principal_amount: 50000
+    instrument_party:
+    - {instrument_uid: d1, party_id: a, role: grantor}
+    - {instrument_uid: d1, party_id: b, role: grantee}
+    - {instrument_uid: d2, party_id: b, role: grantor}
+    - {instrument_uid: d2, party_id: b2, role: grantee}
+    - {instrument_uid: d2, party_id: c, role: grantee}
+    - {instrument_uid: d3, party_id: a, role: grantor}
+    - {instrument_uid: d3, party_id: d, role: grantee}
+    - {instrument_uid: d4, party_id: d, role: grantor}
+    - {instrument_uid: d4, party_id: x, role: grantee}
+    - {instrument_uid: m1, party_id: b2, role: borrower}
+    - {instrument_uid: m1, party_id: k, role: lender}
+    instrument_parcel:
+    - {instrument_uid: d1, parcel_uid: 39061-0001}
+    - {instrument_uid: d2, parcel_uid: 39061-0001}
+    - {instrument_uid: d3, parcel_uid: 39061-0001}
+    - {instrument_uid: d4, parcel_uid: 39061-0001}
+    - {instrument_uid: m1, parcel_uid: 39061-0001}
+expect:
+- chain:
+    parcel: 39061-0001
+    owners_on:
+      '2000-06-01': []
+      '2006-06-01': [oh.hamilton.recorder_index:b2, oh.hamilton.recorder_index:c]
+      '2010-01-01': [oh.hamilton.recorder_index:d]
+      '2026-11-01': [oh.hamilton.recorder_index:x]
+    sole_owner_windows:
+    - [oh.hamilton.recorder_index:b, '2001-01-01', '2005-01-01']
+    - [oh.hamilton.recorder_index:d, '2010-01-01', '2012-01-01']
+    subtypes: {d1: null, d2: quitclaim}
+    tenancy: {b2: spouses, d: joint_survivorship}
+    facts:
+      deed_grantor_not_prior_grantee: {d2: false, d3: true, d4: false}
+      grantor_prior_conveyance_days: {d3: 3287}
+      deed_co_owners_changed: {d2: added}
+      chain_owner_unknown: {d4: true}
+    vesting_at:
+      m1: [oh.hamilton.recorder_index:b2, oh.hamilton.recorder_index:c]
+- chain:
+    parcel: 39061-0002
+    owners_on: {'2026-11-01': []}
+    facts:
+      parcel_no_deed_loaded: {39061-0002: true}

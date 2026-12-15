@@ -835,7 +835,11 @@ def show_parcel(
     record with situs and latest value, its owners, the documents recorded against it with
     their parties and whether a recorded release points at them, the value history, and net
     equity where recorder data exists. With as_of, also who owned it on that date: the
-    owner snapshots in force then, and the grantees of the last deed recorded by then."""
+    owner snapshots in force then, and the grantees of the last deed recorded by then.
+    `chain` is each source's chain of title from its deeds (equity.chain_of_title): the
+    periods, the holders with an open period, the sole-owner windows and the chain facts;
+    with as_of, `as_of.chain_owners` are the holders by the chain on that date (absent when
+    the chain names nobody then)."""
     found = _parcel_records(con, parcel)
     uids = {r["parcel_uid"] for r in found}
     # Each big table is read by literal keys only: a join against names (272M rows) or
@@ -910,7 +914,11 @@ def show_parcel(
     pfacts = _parcel_facts(con, uids)
     past = owners_as_of(con, uids, as_of) if as_of and uids else {}
     extra = _parcel_extras(con, uids)
+    from equity import chain_of_title
     from equity.opportunities import parcel_categories
+
+    chain = chain_of_title.periods(con, uids) if uids else None
+    cfacts = chain_of_title.chain_facts(con, uids) if uids else None
 
     tags = {u: parcel_categories(con, [u]) for u in uids}
     for r in found:
@@ -925,8 +933,15 @@ def show_parcel(
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
+        mine = None if chain is None else [p for p in chain if p["parcel_uid"] == uid]
+        r["chain"] = chain_of_title.summary(
+            mine, [f for f in cfacts or [] if f["parcel_uid"] == uid]
+        )
         if as_of:
             r["as_of"] = {"date": as_of.isoformat(), **past.get(uid, {})}
+            held = chain_of_title.owners_on(mine or [], as_of)
+            if held:  # like the snapshot owners: absent when the chain names nobody then
+                r["as_of"]["chain_owners"] = held
     return found
 
 

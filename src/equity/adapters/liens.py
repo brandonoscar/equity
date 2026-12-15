@@ -1014,6 +1014,22 @@ class LienAdapter(Adapter):
             return f"{self.config['carto']}?table={self.config['table']}"
         return f"{self.config['portal']}/resource/{self.config['dataset']}.json"
 
+    @classmethod
+    def change_targets(cls) -> tuple[tuple[str, str], ...] | None:
+        """The layers or dataset an arcgis or socrata config reads. None when its rows depend
+        on more than that data: on the fetch date (past_due_days drops bills not yet past due
+        on the day read), on another table (enrich), or when it is held for the owner."""
+        cfg = cls.config
+        api = str(cfg.get("api", "socrata"))
+        if (cfg.get("past_due_days") is not None or cfg.get("enrich")
+                or cfg.get("terms_approved", True) is not True):  # fmt: skip
+            return None
+        if api == "arcgis":
+            return tuple(("arcgis", str(u)) for u in cfg.get("layer_urls") or [cfg["layer_url"]])
+        if api == "socrata":
+            return (("socrata", f"{cfg['portal']}/api/views/{cfg['dataset']}.json"),)
+        return None
+
     @property
     def held(self) -> bool:
         """True while the config waits on the owner's ruling on the site's terms."""

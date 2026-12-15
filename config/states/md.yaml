@@ -56,7 +56,17 @@ fields:
   bldg_value: NFMIMPVL       # "New Appraised Improvement Value"
   total_value: NFMTTLVL      # "New Appraised Full Value"
   tax_year: {const: 2027}
-value_basis: "NFMLNDVL/NFMIMPVL/NFMTTLVL = SDAT full cash (market) value of land, improvements and total from each account's most recent triennial reassessment (aliases 'New Appraised Land/Improvement/Full Value'). LASTASSD (last date assessed) spans 2022-2026 because one third of the state is reassessed each year; every row's value is the current-cycle full value in force for the levy year that began 2026-07-01 (SDATDATE '2026AUG' = date of the SDAT linkage; 484,695 rows have LASTASSD 202601). tax_year is the const 2027 = Maryland fiscal/levy year July 2026 - June 2027 (valid_from 2026-07-01 via prior_july1). These are full values, not the phased-in taxable assessment (no phase-in field in this layer). Bump the const each August when SDATDATE moves to the next year."
+  # OOI (SDAT field #6, "Owner Occupied Indicator"). SDAT's Real Property Data Search glossary
+  # (OCC; sdatcert3.resiusa.org/rp_rewrite/rp_def.html, copy read 2026-12-14 at
+  # montgomeryplanning.org/wp-content/uploads/2018/06/SDAT-Glossary-of-Terms.pdf): "whether the property is the owner's principal residence. A principal residence
+  # will have an H or a D in this field. Other property types will have an N", and N
+  # properties "are not eligible for the Homestead Tax Credit". 2026-12-14: H 1,542,128,
+  # D 40,803, N 812,805, blank 1. HOMQLCOD (Homestead Tax Credit application status, codes
+  # 1-9) is not mapped: no published table gives the meaning of its codes.
+  homestead:
+    lookup: [OOI]
+    codes: {H: "Y", D: "Y", N: "N"}
+value_basis: "NFMLNDVL/NFMIMPVL/NFMTTLVL = SDAT full cash (market) value of land, improvements and total from each account's most recent triennial reassessment (aliases 'New Appraised Land/Improvement/Full Value'). LASTASSD (last date assessed) spans 2022-2026 because one third of the state is reassessed each year; every row's value is the current-cycle full value in force for the levy year that began 2026-07-01 (SDATDATE '2026AUG' = date of the SDAT linkage; 484,695 rows have LASTASSD 202601). tax_year is the const 2027 = Maryland fiscal/levy year July 2026 - June 2027 (valid_from 2026-07-01 via prior_july1). These are full values, not the phased-in taxable assessment (no phase-in field in this layer). Bump the const each August when SDATDATE moves to the next year. homestead = OOI (owner occupancy code): H or D = the owner's principal residence, N = not (SDAT glossary); blank = unknown."
 assessment_valid_from: prior_july1
 terms:
   url: https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer

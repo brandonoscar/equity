@@ -8,11 +8,16 @@ Sections (each from an existing deterministic query):
   parcel       each source's record: situs, latest value (appraised or assessed, tax year),
                homestead (equity.search.show_parcel)
   vesting      owners of record now, and on --as-of: the snapshot owners in force then and
-               the grantees of the last deed recorded by then (search.owners_as_of)
+               the grantees of the last deed recorded by then (search.owners_as_of); by each
+               source's deed chain (equity.chain_of_title): the holders on --as-of, the
+               holders with an open period, and the sole-owner windows
   chain        every DEED recorded against the parcel, oldest first, grantors and grantees
-               as printed; each grantee's holding runs from its deed to the next deed
+               as printed, the deed subtype its recorder's code table names; each grantee's
+               holding runs from its deed to the next deed; and the chain facts (gap, repeat
+               conveyance, co-owner change, owner unknown, no deed loaded)
   encumbrances the lien stack (equity.forensic.priority_stack): mortgages and debts recorded
-               against the parcel, whether a recorded release points at each, its assignments
+               against the parcel, whether a recorded release points at each, its assignments,
+               and who the deed chain vests the parcel in on its recording date
   judgments    per holder in the chain (and owner of record): judgments against a record with
                the holder's exact name_key in the parcel's state, dated during, before or after
                the holding. Name only: a lead, never a finding that the holder is the debtor
@@ -36,6 +41,7 @@ from typing import Any
 
 import duckdb
 
+from equity import chain_of_title
 from equity.forensic import _judgments, _same_name, priority_stack
 from equity.search import _doc_table, _in, _rows, names_by_party, owners_as_of, show_parcel
 from equity.search_index import DEFAULT_DB, connect
@@ -117,6 +123,10 @@ def report(
     state = str(st[0]) if st and st[0] else None
     today = as_of or _today()
     chain = _chain(con, uid)
+    periods = chain_of_title.periods(con, [uid])
+    subtype = {p["opened_by"]: p["deed_subtype"] for p in periods or []}
+    for d in chain:
+        d["deed_subtype"] = subtype.get(d["instrument_uid"])
     owners = [o for r in records for o in r.get("owners", [])]
     holders = [{"name": n, "via": d["ref"], "from": d["held_from"], "to": d["held_to"]}
                for d in chain for n in d["grantees"]]  # fmt: skip
@@ -126,9 +136,21 @@ def report(
                      "to": chain[0]["recorded_on"]} for n in chain[0]["grantors"]]  # fmt: skip
     holders += [{"name": o["raw_name"], "via": o["ref"], "from": None, "to": None}
                 for o in owners if o.get("raw_name")]  # fmt: skip
+    summary = chain_of_title.summary(periods, chain_of_title.chain_facts(con, [uid]))
     stack = priority_stack(con, uid)
+    for e in stack.get("encumbrances", []):
+        on = e.get("recorded_on")
+        # who the deed chain vests the parcel in on the lien's recording date (a deed recorded
+        # the same day counts as in force: the index has no time of day)
+        e["vesting_at_recording"] = (None if periods is None or on is None
+                                     else chain_of_title.owners_on(periods, on))  # fmt: skip
     tax = [t for r in records for t in r.get("tax_delinquency", [])]
     gaps = []
+    if periods is None:
+        gaps.append("the index has no deed chain (ownership_periods, built by compact): "
+                    "vesting by deed and the chain facts are not shown")  # fmt: skip
+    elif chain and not periods:
+        gaps.append("the loaded deeds name no grantee: the chain names no holder")
     if not chain:
         gaps.append("no deed recorded against this parcel is loaded: the chain is empty and "
                     "earlier owners are unknown")  # fmt: skip
@@ -165,8 +187,12 @@ def report(
         "vesting": {
             "owners_of_record": owners,
             "on_as_of": owners_as_of(con, {uid}, today).get(uid, {}),
+            "chain_on_as_of": [] if periods is None else chain_of_title.owners_on(periods, today),
+            "chain_open": summary["open"],
+            "sole_owner_windows": summary["sole_owner_windows"],
         },
         "chain": chain,
+        "chain_facts": summary["facts"],
         "encumbrances": stack.get("encumbrances", []),
         "judgments_by_holder": _holder_judgments(con, holders, state),
         "tax_delinquency": tax,
@@ -176,6 +202,16 @@ def report(
 
 def _money(v: Any) -> str:
     return "" if v is None else f"${float(v):,.0f}"
+
+
+def _held(h: dict[str, Any]) -> str:
+    """One holding by the deed chain: name, dates, the opening deed and its subtype."""
+    extra = ", ".join(x for x in (h.get("deed_subtype"), h.get("tenancy")) if x)
+    return (
+        f"{h['raw_name']} (`{h['ref']}`) from {h['valid_from']} to "
+        f"{h['valid_to'] or 'no later deed loaded'}, by `{h['opened_by']}`"
+        + (f" ({extra})" if extra else "")
+    )
 
 
 def markdown(r: dict[str, Any]) -> str:
@@ -198,20 +234,46 @@ def markdown(r: dict[str, Any]) -> str:
         lines.append(f"- Last deed by {r['as_of']}: `{last['instrument_uid']}` "
                      f"({last['recorded_on']}) to "
                      f"{', '.join(last.get('grantees') or [])}")  # fmt: skip
-    lines += ["", "## Chain of title", "", "| Recorded | Deed | Grantors | Grantees | Price |",
-              "|---|---|---|---|---|"]  # fmt: skip
+    for h in r["vesting"].get("chain_on_as_of", []):
+        lines.append(f"- By the deed chain on {r['as_of']}: {_held(h)}")
+    windows = r["vesting"].get("sole_owner_windows", [])
+    if windows:
+        lines += ["", "Sole-owner windows (one grantee name on the deed):", ""]
+        lines += [f"- {_held(w)}" for w in windows]
+    lines += ["", "## Chain of title", "",
+              "| Recorded | Deed | Subtype | Grantors | Grantees | Price |",
+              "|---|---|---|---|---|---|"]  # fmt: skip
     for d in r["chain"]:
         lines.append(f"| {d['recorded_on']} | `{d['ref']}` {d.get('doc_type_raw') or ''} | "
-                     f"{'; '.join(d['grantors'])} | {'; '.join(d['grantees'])} | "
+                     f"{d.get('deed_subtype') or ''} | {'; '.join(d['grantors'])} | "
+                     f"{'; '.join(d['grantees'])} | "
                      f"{_money(d.get('consideration'))} |")  # fmt: skip
+    if r.get("chain_facts"):
+        lines += ["", "Chain facts (docs/definitions.md):", ""]
+        for f in r["chain_facts"]:
+            shown = next((f[k] for k in ("value_bool", "value_num", "value_text")
+                          if f[k] is not None), None)  # fmt: skip
+            cites = ", ".join(f"`{c}`" for c in f["citations"])
+            lines.append(f"- {f['fact']}: {shown} ({cites})")
     lines += ["", "## Encumbrances", "", "| Recorded | Document | Type | Amount | Release | "
-              "Assignments |", "|---|---|---|---|---|---|"]  # fmt: skip
+              "Assignments | Vested in (deed chain) |",
+              "|---|---|---|---|---|---|---|"]  # fmt: skip
     for e in r["encumbrances"]:
         assigned = "; ".join(f"{a['instrument_uid']} to {', '.join(a['assignees']) or 'none'}"
                              for a in e.get("assignments", []))  # fmt: skip
+        vested = e.get("vesting_at_recording")
+        held = (
+            "not shown"
+            if vested is None
+            else (
+                "; ".join(f"{h['raw_name']} (`{h['opened_by']}`)" for h in vested)
+                or "none in the loaded deeds"
+            )
+        )
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
                      f"{e['doc_type']} | {_money(e.get('amount'))} | "
-                     f"{'found' if e['released'] else 'none found'} | {assigned} |")  # fmt: skip
+                     f"{'found' if e['released'] else 'none found'} | {assigned} | "
+                     f"{held} |")  # fmt: skip
     lines += ["", "## Judgments against holders' names (leads)", "",
               "| Holder | Judgment | Dated | Period of holding |", "|---|---|---|---|"]  # fmt: skip
     for j in r["judgments_by_holder"]:
