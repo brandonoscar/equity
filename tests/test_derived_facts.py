@@ -1474,6 +1474,127 @@ def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: N
     assert found == [("u1", True, 1 if counted else 0)]
 
 
+def _ucc_lake_part(lake: Path, cfg: dict[str, Any], part: str,
+                   rows: list[dict[str, Any]], tmp: Path) -> None:  # fmt: skip
+    """Normalize rows with a lien config (equity.adapters.liens) and write the instrument
+    tables as one lake part, as a build would."""
+    from datetime import UTC, datetime
+    from decimal import Decimal
+
+    import yaml
+
+    from equity.adapters.base import Fetched
+    from equity.adapters.liens import lien_adapter_for, load_lien_config
+
+    path = tmp / f"{cfg['source_id']}.yaml"
+    path.write_text(yaml.safe_dump(cfg))
+    cls = lien_adapter_for(load_lien_config(path))
+    out = cls().normalize(Fetched(cls.source_id, "x", datetime(2021, 7, 1, tzinfo=UTC), 200,
+                                  json.dumps({"rows": rows}).encode(), ""))  # fmt: skip
+    tables: dict[str, list[dict[str, Any]]] = {}
+    for r in out:
+        if r.table in ("instrument", "instrument_party", "party", "instrument_ref"):
+            tables.setdefault(r.table, []).append({
+                k: (v.isoformat() if hasattr(v, "isoformat") else
+                    float(v) if isinstance(v, Decimal) else v)
+                for k, v in r.row.items() if not isinstance(v, dict | list)})  # fmt: skip
+    for table, got in tables.items():
+        _write(lake / cfg["source_id"] / table / f"{part}.parquet", got)
+
+
+def _ucc_cfg(source_id: str, kind: str, originals: list[str]) -> dict[str, Any]:
+    return {
+        "source_id": source_id, "state": "NY", "portal": "https://p.test", "dataset": "a-b",
+        "county_fips": "36", "date_field": "filed", "uid": "orig", "lapse_date": "lapse",
+        "doc_type": "FIXTURE_FILING", "doc_type_raw": {"field": kind},
+        "parties": [{"role": "debtor", "name": "debtor"},
+                    {"role": "creditor", "name": "secured"}],
+        "amendments": {"field": kind, "originals": originals, "uid": "number",
+                       "original": "orig",
+                       "map": {"CONTINUATION": ["EXTENSION", "extends"],
+                               "TERMINATION": ["RELEASE", "releases"],
+                               "ASSIGNMENT": ["ASSIGNMENT", "assigns"]}},
+        "terms": {"summary": "s", "checked_on": "2026-12-15", "cost_model": "free"},
+    }  # fmt: skip
+
+
+def test_ucc_continuations_move_the_lapse_date_and_terminations_release(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    """CT (zz.ct): every row of a lien prints its current lapse date, and its amendments are
+    their own instruments. OR (zz.or): the monthly list's first entry of a filing, then the
+    current secured-party list printing the lapse date as continued, as a later part."""
+    ct = _ucc_cfg("zz.ct", "kind", ["ORIG FIN STMT"])
+    acme = {"debtor": "ACME WIDGETS LLC", "secured": "OLD BANK"}
+    _ucc_lake_part(lake, ct, "0", [
+        # F1: filed 2010, continued in 2014 and amended in 2019; lapses 2025 as printed
+        {**acme, "orig": "F1", "number": "F1", "kind": "ORIG FIN STMT", "filed": "2010-01-04",
+         "lapse": "2025-01-04"},
+        {**acme, "orig": "F1", "number": "F1-C", "kind": "CONTINUATION", "filed": "2014-07-01",
+         "lapse": "2025-01-04"},
+        {**acme, "orig": "F1", "number": "F1-A", "kind": "AMENDMENT", "filed": "2019-07-01",
+         "lapse": "2025-01-04"},
+        # F2: terminated before its 2015 lapse date
+        {**acme, "orig": "F2", "number": "F2", "kind": "ORIG FIN STMT", "filed": "2010-02-01",
+         "lapse": "2015-02-01"},
+        {**acme, "orig": "F2", "number": "F2-T", "kind": "TERMINATION", "filed": "2014-06-01",
+         "lapse": "2015-02-01"},
+        # F3: assigned, never continued: past its 2015 lapse date
+        {**acme, "orig": "F3", "number": "F3", "kind": "ORIG FIN STMT", "filed": "2010-03-01",
+         "lapse": "2015-03-01"},
+        {**acme, "orig": "F3", "number": "F3-S", "kind": "ASSIGNMENT", "filed": "2012-01-01",
+         "lapse": "2015-03-01", "secured": "NEW BANK"},
+    ], tmp_path)  # fmt: skip
+    oregon = _ucc_cfg("zz.or", "file_type", ["INITIAL"])
+    beta = {"debtor": "BETA TOOLS INC", "secured": "LENDER NA"}
+    _ucc_lake_part(lake, oregon, "0", [  # the month each was filed
+        {**beta, "orig": "O1", "number": "O1", "file_type": "INITIAL", "filed": "2014-03-01",
+         "lapse": "2019-03-01"},
+        {**beta, "orig": "O2", "number": "O2", "file_type": "INITIAL", "filed": "2014-04-01",
+         "lapse": "2019-04-01"},
+    ], tmp_path)  # fmt: skip
+    _ucc_lake_part(lake, oregon, "1", [  # a later poll: O1 continued; O2 left the list
+        {"orig": "O1", "number": "O1", "file_type": "INITIAL", "filed": "2014-03-01",
+         "lapse": "2024-03-01", "secured": "LENDER NA"},
+        {"orig": "O1", "number": "O1-2", "file_type": "AMENDMENT", "filed": "2018-11-01",
+         "lapse": "2024-03-01", "secured": "LENDER NA"},
+    ], tmp_path)  # fmt: skip
+    from equity.schema.ids import stable_id
+
+    def uid(source: str, number: str) -> str:
+        return stable_id(source, "lien", number)
+
+    derived = tmp_path / "derived"
+    out = derived / "zz"
+    # CT counts every filing as a debt; OR only its tax liens.
+    run(lake, out, ["zz.debts", "zz.ct", "zz.or"], ["zz.parcels", "zz.parcels2"],
+        debtor_doc_types={"zz.or": ["TAX_LIEN_FEDERAL"]})  # fmt: skip
+    con = duckdb.connect()
+    got = {r[0]: r[1:] for r in con.execute(
+        "SELECT filing_uid, lapse_on, past_lapse_date, released, secured_party_names FROM "
+        f"'{out.as_posix()}/ucc_filings.parquet'").fetchall()}  # fmt: skip
+    assert got == {
+        uid("zz.ct", "F1"): (date(2025, 1, 4), False, False, ["OLD BANK"]),
+        uid("zz.ct", "F2"): (date(2015, 2, 1), True, True, ["OLD BANK"]),
+        uid("zz.ct", "F3"): (date(2015, 3, 1), True, False, ["OLD BANK"]),
+        uid("zz.or", "O1"): (date(2024, 3, 1), False, False, ["LENDER NA"]),
+        uid("zz.or", "O2"): (date(2019, 4, 1), True, False, ["LENDER NA"]),
+    }  # fmt: skip
+    # An amendment names no debtor, so it is never a debt, even where every filing is one.
+    claims = {r[0] for r in con.execute(
+        f"SELECT claim_uid FROM '{out.as_posix()}/claims.parquet'").fetchall()}  # fmt: skip
+    amended = {stable_id(s, "amendment", n) for s, n in (
+        ("zz.ct", "F1-C"), ("zz.ct", "F1-A"), ("zz.ct", "F2-T"), ("zz.ct", "F3-S"),
+        ("zz.or", "O1-2"))}  # fmt: skip
+    assert uid("zz.ct", "F1") in claims and not claims & amended
+    assert searches.main(["--run", "ZZ", "--derived", str(derived),
+                          "--search", "lapsed_ucc_filings"]) == 0  # fmt: skip
+    lapsed = {r[0] for r in con.execute(
+        f"SELECT filing_uid FROM '{out.as_posix()}/searches/lapsed_ucc_filings.parquet'"
+    ).fetchall()}  # fmt: skip
+    assert lapsed == {uid("zz.ct", "F3"), uid("zz.or", "O2")}
+
+
 def test_filings_from_a_recorder_source_the_run_reads_count(
     lake: Path, tmp_path: Path, config: None
 ) -> None:
