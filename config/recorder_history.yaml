@@ -73,3 +73,26 @@ sources:
       Results on every sample day 1973-2015 (34 or more documents); 21 on the June 1969
       sample day, none on the 1970-1972 or other 1968-1969 sample days, so 1969-1972 may hold
       only a few indexed documents.
+  nj.hudson.recorder_index:
+    first_day: 1947-01-01
+    checked_on: 2026-12-15
+    note: >-
+      15 to 92 documents on the 1947-1979 sample days, 100 to 535 from 1983 on; none on the
+      1942-1946 sample days. The June 2003 and 1954 sample days were empty (single days).
+  co.eagle.recorder_index:
+    first_day: 1969-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Sparse before 1979: 3 to 28 documents on the 1969-1978 sample days, 30 to 295 from 1979
+      on; none on the 1965-1968 sample days.
+  wa.douglas.recorder_index:
+    first_day: 1972-06-01
+    checked_on: 2026-12-15
+    note: >-
+      Very sparse before 1976: 0 to 15 documents on the 1972-1975 sample days (1 in June
+      1972), 7 to 96 from 1976 on; none on the 1967-1971 sample days.
+  ca.nevada.recorder_index:
+    first_day: 1987-01-01
+    checked_on: 2026-12-15
+    note: >-
+      106 to 369 documents on every 1987-2015 sample day; none on the 1982-1986 sample days.
