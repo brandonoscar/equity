@@ -148,6 +148,7 @@ types:
   "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
   "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
   "OIL GAS MINERAL LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
 # Types read as OTHER (parties role other) without a data_issue. Any type in neither list
 # loads as OTHER with an unknown_doc_code data_issue.
 other_types:
@@ -168,7 +169,6 @@ other_types:
   - PLAT RELATED
   - PROBATE
   - RESOLUTION
-  - RESTRICTIONS
   - SKIPPED
 terms:
   url: https://acclaim.srccol.com/AcclaimWeb/

@@ -51,7 +51,7 @@
 #  - CERTIFICATE OF TITLE DEED (the clerk's certificate after a foreclosure sale), TAX DEED,
 #    TRANSFER and DEED DOC STAMP are DEED; TAX DEED (CITY REDEEMED) is OTHER.
 #  - TERMINATION is RELEASE with no direction (notices of commencement, mostly, as in
-#    fl.putnam.or). NOTICE OF HOMESTEAD (Fla. Stat. 222.01) is OTHER.
+#    fl.putnam.or). NOTICE OF HOMESTEAD (Fla. Stat. 222.01) is HOMESTEAD_DECLARATION.
 
 platform: acclaim
 source_id: fl.duval.recorder_index
@@ -158,6 +158,8 @@ types:
   "NOTICE COMMENCEMENT": {doc_type: OTHER, party1: owner, party2: other}
   "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
   "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "NOTICE OF HOMESTEAD": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}
+  "RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
 # Types read as OTHER (parties role other) without a data_issue. Any type in neither list
 # loads as OTHER with an unknown_doc_code data_issue.
 other_types:
@@ -178,13 +180,11 @@ other_types:
   - NOTICE
   - NOTICE CONTEST OF LIEN
   - NOTICE OF BOND
-  - NOTICE OF HOMESTEAD
   - NOTICE OF TAX DEED SALE
   - PLAT
   - PLAT RELATED
   - PROBATE
   - REPORT SINKHOLE ACTIVITY
-  - RESTRICTIONS
   - TRANS
   - WITHDRAWAL
   - WITHDRAWAL NO FEE

@@ -69,7 +69,7 @@ codes:
   "ADT": {desc: "ASSIGNMENT DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFH": {desc: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AFFHOME": {desc: "AFFIDAVIT OF HOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFHOME": {desc: "AFFIDAVIT OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "AFFNHOME": {desc: "AFFIDAVIT OF NONHOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGRE": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
@@ -100,10 +100,10 @@ codes:
   "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDWW": {desc: "DEED W/O WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DESIG": {desc: "DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
-  "DOHS": {desc: "DECLARATION OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "DOHS": {desc: "DECLARATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "DOT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "DRD": {desc: "DEED RESTRICTIONS", doc_type: OTHER, grantors: grantor, grantees: grantee}
-  "DSHS": {desc: "DESIGNATION OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "DRD": {desc: "DEED RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
+  "DSHS": {desc: "DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "DSTRI": {desc: "DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
   "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
@@ -162,7 +162,7 @@ codes:
   "TAX": {desc: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "TRSF": {desc: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
-  "TRSFD": {desc: "TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "TRSFD": {desc: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TRSFLIE": {desc: "TRANSFER OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "TRST": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "TRSTD": {desc: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

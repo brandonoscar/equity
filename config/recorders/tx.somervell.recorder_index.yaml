@@ -88,7 +88,7 @@ codes:
   "CONVEY": {desc: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "CORR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "COURTCOPIES": {desc: "COURT COPIES", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {desc: "COVENANT & RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "COVENANT & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CS": {desc: "COMPROMISE & SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "CSLR": {desc: "CHILD SUPPORT LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}

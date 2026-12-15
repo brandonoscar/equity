@@ -73,7 +73,7 @@ codes:
   "AS": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "BO": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
   "BS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "BTI": {desc: "BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "BTI": {desc: "BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "BYL": {desc: "BYLAWS", doc_type: OTHER, grantors: other, grantees: other}
   "CCPROB": {desc: "CC PROBATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {desc: "CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -86,7 +86,7 @@ codes:
   "ContentCaptureMissingConversionDocs": {desc: "Content Capture for Missing Conversion Docs", doc_type: OTHER, grantors: other, grantees: other}
   "DE": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEC": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
-  "DH": {desc: "DESIGN HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "DH": {desc: "DESIGN HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "DOT": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "EL": {desc: "EXTENSION LIEN", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
@@ -130,11 +130,11 @@ codes:
   "RESIG": {desc: "RESIGNATION TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "REST": {desc: "RESTITUTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "RESTRIC": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRIC": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REV": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "RL": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "ROI": {desc: "RECORD OF INSPECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RS": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RWE": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SI": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "STL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}

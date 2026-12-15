@@ -169,7 +169,7 @@ codes:
   "REG": {desc: "REGULATIONS", doc_type: OTHER, grantors: other, grantees: other}
   "REIN": {desc: "REINSTATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
-  "RES": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RESC": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RETRACTION": {desc: "RETRACTION", doc_type: OTHER, grantors: other, grantees: other}
