@@ -50,6 +50,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import chain_of_title
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -175,6 +176,10 @@ CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
 CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
     fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);
+-- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
+-- from config/recorders/ by compact and pull: the chain's deed_subtype.
+CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
+    deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
 """
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
@@ -786,6 +791,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _load_nicknames(con)
         con.execute(VIEWS)
         con.execute(CANDIDATES_MACRO)
+        con.execute(chain_of_title.MACROS)
     return con
 
 
@@ -1818,6 +1824,13 @@ STORED_VIEWS = {
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
     "parcel_facts": ("v_parcel_facts", "left(parcel_uid, 2)", "parcel_uid",
                      "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
+    # Chain of title from the deed indexes (equity.chain_of_title): periods and facts.
+    "ownership_periods": ("ownership_periods_for(?)", None,
+                          "parcel_uid, source_id, valid_from, owner_seq",
+                          "SELECT DISTINCT left(parcel_uid, 2) FROM instrument_parcels"),
+    "chain_facts": ("chain_facts_for(?)", None, "parcel_uid, fact, subject_id, related_id",
+                    "SELECT DISTINCT left(parcel_uid, 2) FROM instrument_parcels UNION "
+                    "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
 }  # fmt: skip
 
 
@@ -2039,6 +2052,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
     tables (and skips the rest of the work)."""
     sync_restricted(con)  # the candidates view reads it: today's restricted_kinds
+    chain_of_title.sync_subtypes(con)  # the chain reads it: today's recorder code tables
     null_zero_values(con)
     if only is not None:
         keys = dict(SORT_KEYS)
@@ -2087,6 +2101,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
+    store_view(con, "ownership_periods")
+    store_view(con, "chain_facts")
     store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)
@@ -2228,6 +2244,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         f"{fetched} parts downloaded")  # fmt: skip
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
+    chain_of_title.sync_subtypes(con)
     for table in STORED_VIEWS:
         store_view(con, table)
     store_recorder_coverage(con)
