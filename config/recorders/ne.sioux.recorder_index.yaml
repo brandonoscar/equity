@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (208 types). How each was mapped:
-# default 85, excluded 5, hidden 1, lexicon 65, ne_rule 46, rule 7
+# default 84, excluded 5, hidden 1, lexicon 65, ne_rule 45, rule 9
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -76,7 +76,7 @@ codes:
   "CM": {name: "CORRECTIVE MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "CML": {name: "CORRECTION OF MEMO OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
-  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "COA": {name: "CORRECTION OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "COE": {name: "COUNTY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "COGL": {name: "CORRECTION OIL AND GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}

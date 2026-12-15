@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (371 types). How each was mapped:
-# default 215, excluded 5, hidden 2, lexicon 62, ne_rule 67, rule 22
+# default 212, excluded 5, hidden 2, lexicon 62, ne_rule 65, rule 27
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -71,14 +71,14 @@ codes:
   "AMDACC": {name: "AMENDEED ACCESS AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMDCNL": {name: "CONSTRUCTION LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMDEAS": {name: "AMENDMENT TO EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMDNOT": {name: "AMENDED NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDNOT": {name: "AMENDED NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AMDOT": {name: "AMENDMENT DEED OF TR", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMDPRO": {name: "AMENDMENT PROTECTIVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
   "AMDTRD": {name: "AMENDMENT TO TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMEMLE": {name: "AMEND MEMO OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMMTGE": {name: "AMENDMENT TO MTGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMNDEC": {name: "AMENDMENT OF DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNTDF": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNTDF": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMRCOV": {name: "AMENDED RESTRCTVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
   "APPTRS": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSAGR": {name: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -275,7 +275,7 @@ codes:
   "REFDOR": {name: "REFILED DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "REFFS": {name: "REFILED FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REFILD": {name: "REFILED DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "REFNTD": {name: "REFILED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "REFNTD": {name: "REFILED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "REFQCD": {name: "REFILED QUIT CLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "REFRES": {name: "REFILED RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "REFTRD": {name: "REFILED TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}

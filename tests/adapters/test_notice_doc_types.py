@@ -8,6 +8,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from equity.adapters.base import Fetched
 from equity.adapters.liens import LIENS_DIR, lien_adapter_for, load_lien_config
 
@@ -45,11 +47,31 @@ NOTICE_LABEL = re.compile(
     r"NOTICE OF DEFAULT|NOTICE DEFAULT|NOTICE OF (SUBSTITUTE )?TRUSTEE'?S? SALE|NT TRUSTEE SALE|"
     r"NOTICE TRUSTEES SALE|NOTICE OF SALE BY SUBSTITUTE TRUSTEE"
 )
+# ... and not another document about one: a request or demand for notice of default (a
+# junior holder asking to be told), or the notice's cancellation, release, withdrawal or
+# termination. Typed as a notice, those would show a default that is not there.
+NOT_A_NOTICE = re.compile(
+    r"REQ|DEMAND|CANC\w*( OF)? NOTICE|RELEASE|\bRELS?\b|WITHDRAW|TERMINAT|RESCI"
+)
 
 
 def test_no_recorder_code_labelled_a_default_or_sale_notice_loads_as_other() -> None:
     left = [f"{p.relative_to(ROOT)}: {line.strip()}"
             for p in sorted((ROOT / "config" / "recorders").rglob("*.yaml"))
             for line in p.read_text().splitlines()
-            if NOTICE_LABEL.search(line) and "doc_type: OTHER" in line]  # fmt: skip
+            if NOTICE_LABEL.search(line) and not NOT_A_NOTICE.search(line)
+            and "doc_type: OTHER" in line]  # fmt: skip
     assert left == []
+
+
+def test_a_request_for_notice_or_a_cancelled_notice_is_not_a_notice() -> None:
+    codes = {}
+    for sid in ("ne.hamilton", "ne.cass"):
+        cfg = yaml.safe_load((ROOT / "config" / "recorders" / f"{sid}.recorder_index.yaml")
+                             .read_text())  # fmt: skip
+        codes[sid] = {k: v["doc_type"] for k, v in cfg["codes"].items()}
+    assert codes["ne.hamilton"]["RNDNS"] == "OTHER"  # REQUEST NOTICE OF DEFAULT/SALE
+    assert codes["ne.hamilton"]["NODC"] == "OTHER"  # CANCEL NOTICE OF DEFAULT
+    assert codes["ne.cass"]["DMDNTC"] == "OTHER"  # DEMAND NOTICE OF DEFAULT/SALE
+    assert codes["ne.cass"]["NOTDA"] == "NOTICE_OF_DEFAULT"  # NOTICE OF DEFAULT/AMENDED
+    assert codes["ne.cass"]["AMNTS"] == "NOTICE_OF_SALE"  # AMENDED NOTICE TRUSTEES SALE

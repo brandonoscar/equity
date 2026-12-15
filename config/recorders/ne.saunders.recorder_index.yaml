@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (191 types). How each was mapped:
-# default 69, excluded 4, hidden 1, lexicon 60, ne_rule 46, rule 12
+# default 68, excluded 4, hidden 1, lexicon 60, ne_rule 44, rule 15
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -55,7 +55,7 @@ codes:
   "AMCOV": {name: "AMENDMENT OF COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
   "AMEASE": {name: "AMENDMENT OT EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDN": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDN": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMMTG": {name: "AMENDMENT TO MTG", doc_type: OTHER, grantors: other, grantees: other}
   "ANXORD": {name: "ANNEXATION ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
   "ANXPLA": {name: "ANNEXATION PLAT", doc_type: OTHER, grantors: other, grantees: other}

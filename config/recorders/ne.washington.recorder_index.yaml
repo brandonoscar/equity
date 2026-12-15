@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (393 types). How each was mapped:
-# default 222, excluded 6, hidden 1, lexicon 81, ne_rule 71, rule 13
+# default 220, excluded 6, hidden 1, lexicon 81, ne_rule 69, rule 17
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -77,7 +77,7 @@ codes:
   "AMLC": {name: "AMENDED LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AMWD": {name: "AMENDED WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "ANOC": {name: "AMENDED NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "ANOL": {name: "AMENDED NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "AO": {name: "ARTICLES OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
   "AOC": {name: "ARTICLES OF CONVERSION", doc_type: OTHER, grantors: other, grantees: other}
@@ -166,7 +166,7 @@ codes:
   "CQT": {name: "COMPLAINT TO QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
   "CRES": {name: "CORRECTIVE RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "CRNOC": {name: "CORRECTIVE NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
-  "CRNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CRNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CRR/NC": {name: "CORRECTIVE RECORDING NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "CSD": {name: "CORRECTED SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CSOT": {name: "CORRECTIVE SOT", doc_type: OTHER, grantors: other, grantees: other}

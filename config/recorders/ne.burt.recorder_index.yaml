@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (317 types). How each was mapped:
-# default 176, excluded 5, hidden 1, lexicon 60, lexicon_neutral 2, ne_rule 67, rule 7
+# default 174, excluded 5, hidden 1, lexicon 60, lexicon_neutral 2, ne_rule 66, rule 10
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -54,7 +54,7 @@ codes:
   "ALC": {name: "AMENDED LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMEND FINANCE STMT- DO NOT USE", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "ANOTS": {name: "AMENDED NTC TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
   "AOC": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AOE": {name: "ACCEPTANCE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -100,7 +100,7 @@ codes:
   "CLR": {name: "CONSTRUCTION LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "CM": {name: "CERT MAIL PROOF OF SERVE", doc_type: OTHER, grantors: other, grantees: other}
   "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
-  "CNOD": {name: "COR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "COR NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CO": {name: "CERTIFICATION OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
   "COEAS": {name: "BURT COUNTY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "COM": {name: "CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}

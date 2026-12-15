@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (272 types). How each was mapped:
-# default 113, excluded 3, hidden 2, lexicon 62, ne_rule 86, rule 8
+# default 112, excluded 3, hidden 2, lexicon 61, ne_rule 85, rule 11
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -54,7 +54,7 @@ codes:
   "AFFIX": {name: "AFFIDAVIT OF AFFIXTURE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFPRO": {name: "AFFIDAVIT OF PROBATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AM DEF": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AM DEF": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMDOT": {name: "AMENDMENT DEED OF TR", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMMECH": {name: "AMENDED MECH LIEN", doc_type: OTHER, grantors: other, grantees: other}

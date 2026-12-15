@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (222 types). How each was mapped:
-# default 102, excluded 3, hidden 2, lexicon 58, ne_rule 52, rule 7
+# default 101, excluded 3, hidden 2, lexicon 58, ne_rule 51, rule 9
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -55,7 +55,7 @@ codes:
   "AMCOM": {name: "AMENDED COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
   "AMDMIS": {name: "AMENDMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
   "AMDMTG": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNTDT": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNTDT": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "APPL": {name: "APPLICATION FOR REGISTRATION", doc_type: OTHER, grantors: other, grantees: other}
   "APPLIC": {name: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
   "APPMTG": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}

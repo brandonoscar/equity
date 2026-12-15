@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (329 types). How each was mapped:
-# default 166, excluded 3, hidden 2, lexicon 62, ne_rule 90, rule 8
+# default 165, excluded 3, hidden 2, lexicon 61, ne_rule 89, rule 11
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -107,7 +107,7 @@ codes:
   "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: OTHER, grantors: other, grantees: other}
   "CORJTW": {name: "CORRECTED JTWD", doc_type: OTHER, grantors: other, grantees: other}
   "CORMTG": {name: "CORRECTIVE MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
-  "CORNOT": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CORNOT": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CORPJT": {name: "CORPORATION JTWD", doc_type: OTHER, grantors: other, grantees: other}
   "CORPQC": {name: "CORPORATION QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORPRD": {name: "CORRECTIVE PR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

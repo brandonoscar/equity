@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (559 types). How each was mapped:
-# default 344, excluded 8, hidden 2, lexicon 91, ne_rule 78, rule 38
+# default 337, excluded 8, hidden 2, lexicon 90, ne_rule 77, rule 47
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -94,8 +94,8 @@ codes:
   "AMECER": {name: "AMENDED CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "AMLEAS": {name: "AMMENDMENT TO LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMMTG": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNTS": {name: "AMENDED NOTICE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "AMNTS": {name: "AMENDED NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AORCOR": {name: "CORRECTIVE ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "APPAGT": {name: "APPOINTMENT OF AGENT", doc_type: OTHER, grantors: other, grantees: other}
   "APPZON": {name: "REZONING APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -361,12 +361,12 @@ codes:
   "NOTCON": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCRR": {name: "NOTICE OF COMM-RE-RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCT": {name: "NOTICE OF COMM/TERM", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTDA": {name: "NOTICE OF DEFAULT/AMENDED", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTDC": {name: "NOTICE OF DEFAULT-CORRECTIVE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTDA": {name: "NOTICE OF DEFAULT/AMENDED", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTDC": {name: "NOTICE OF DEFAULT-CORRECTIVE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDEF": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTDFS": {name: "NOTICE DEF & FORECLOSURE SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTDR": {name: "NOTICE OF DEFAULT-REFILE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTDRR": {name: "NOTICE OF DEFAULT-RERECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTDR": {name: "NOTICE OF DEFAULT-REFILE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTDRR": {name: "NOTICE OF DEFAULT-RERECORD", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTFOR": {name: "NOTICE OF FORECLOSURE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTINT": {name: "NOTICE OF INTENTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -381,7 +381,7 @@ codes:
   "NOTSUI": {name: "NOTICE OF SUIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTTER": {name: "NOTICE TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "NOTTS": {name: "NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
-  "NOTTSR": {name: "NOTICE TRUSTEES SALE-RERECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTTSR": {name: "NOTICE TRUSTEES SALE-RERECORD", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OPTLEA": {name: "OPTION TO LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "OPTPUR": {name: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "ORDBC": {name: "ORDER-BANKRUPTCY COURT", doc_type: OTHER, grantors: other, grantees: other}

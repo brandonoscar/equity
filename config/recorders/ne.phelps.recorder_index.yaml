@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (264 types). How each was mapped:
-# default 135, excluded 4, hidden 2, lexicon 58, ne_rule 55, rule 12
+# default 133, excluded 4, hidden 2, lexicon 58, ne_rule 54, rule 15
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -56,7 +56,7 @@ codes:
   "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMENDED UCC FINANCE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMNLP": {name: "AMENDED NOTICE OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNTRS": {name: "AMENDED NOTICE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNTRS": {name: "AMENDED NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AMPT": {name: "AMENDED PERMIT", doc_type: OTHER, grantors: other, grantees: other}
   "AMQCD": {name: "AMENDED QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "APPRBC": {name: "APPLICATION REMOV BRIDGE/CROSS", doc_type: OTHER, grantors: other, grantees: other}
@@ -101,7 +101,7 @@ codes:
   "COJTD": {name: "CORRECTIVE JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COMAD": {name: "CORRECTIVE MARSHAL DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CONOC": {name: "CORRECTIVE NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
-  "CONOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CONSEN": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "CONT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRS": {name: "CONTRIBUTION/TRANSFER PROPERTY", doc_type: OTHER, grantors: other, grantees: other}

@@ -167,6 +167,10 @@ EMPTY = ts.Lexicon({}, {}, frozenset())
         ("WAIVER OF RESTRICTIVE COVENANTS", "OTHER", None),
         ("CANCELLATION OF RESTRICTIONS", "OTHER", None),
         ("AMENDED RESTRICTIONS", "OTHER", None),
+        ("AMENDED NOTICE OF DEFAULT", "NOTICE_OF_DEFAULT", None),
+        ("NOTICE TRUSTEES SALE-RERECORD", "NOTICE_OF_SALE", None),
+        ("REQUEST FOR NOTICE OF DEFAULT", "OTHER", None),
+        ("CANCELLATION NOTICE OF DEFAULT", "OTHER", None),
         # Precision: a release or assignment of something that is not a security stays OTHER.
         ("RELEASE OF OPTION", "OTHER", None),
         ("RELEASE OF EASEMENT/RIGHT OF WAY", "OTHER", None),

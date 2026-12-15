@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (247 types). How each was mapped:
-# default 117, excluded 3, hidden 2, lexicon 59, ne_rule 55, rule 13
+# default 116, excluded 3, hidden 2, lexicon 59, ne_rule 53, rule 16
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -56,7 +56,7 @@ codes:
   "AMFS": {name: "AMENDMENT FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMO": {name: "AMENDMENT TO MEMORANDUM OF OPT", doc_type: OTHER, grantors: other, grantees: other}
   "AMOR": {name: "ADDENDUM MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AOC": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AOM": {name: "AFFIDAVIT OF MERGER", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AOO": {name: "ARTICLES OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}

@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (200 types). How each was mapped:
-# default 90, excluded 3, hidden 2, lexicon 47, ne_rule 53, rule 7
+# default 89, excluded 3, hidden 2, lexicon 47, ne_rule 51, rule 10
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -142,7 +142,7 @@ codes:
   "NOC": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOCR": {name: "NOTICE OF COMMENCEMENT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "NOD": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "NODCD": {name: "NOTICE OF DEFAULT-CONTRACT DEE", doc_type: OTHER, grantors: other, grantees: other}
+  "NODCD": {name: "NOTICE OF DEFAULT-CONTRACT DEE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOF": {name: "NOTICE OF FORCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
   "NOFC": {name: "NOTICE OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "NORLA": {name: "NOTICE RESIDENTIAL LEASE AGREE", doc_type: OTHER, grantors: other, grantees: other}

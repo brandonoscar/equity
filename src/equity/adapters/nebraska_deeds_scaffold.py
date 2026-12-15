@@ -14,8 +14,9 @@ Each type is mapped by its name, first match wins:
  1. VITAL: vital, family, medical and military records go to exclude_codes (data
     minimization), except a deed or trust deed recorded with a death certificate attached
     (WARRANTY DEED & DEATH CERT): that is a deed;
- 2. tyler_scaffold.V0057_RULES: transfer on death deeds, lien release bonds, homestead
-    declarations, affixation affidavits and restrictive covenants, shared with Texas;
+ 2. tyler_scaffold.V0057_RULES and NOTICE_RULES, shared with Texas: transfer on death deeds,
+    lien release bonds, homestead declarations, affixation affidavits, restrictive covenants,
+    and notices of default or sale (amended or re-recorded; not a request for one);
  3. RULES: Nebraska's own names (DEED RECONVEYANCE, CONST LIEN, STATE TAX LIEN TERM, ...),
     precision over recall: a name that does not say what it is stays OTHER;
  4. tyler_scaffold.map_type for NE: a name the reviewed Tyler configs map one way, then the
@@ -229,7 +230,7 @@ def map_type(code: str, name: str, lex: Lexicon) -> Mapped:
     key = _PRIOR.sub("", norm_desc(name))
     if VITAL.search(key) and not _A_DEED.search(key) and "EASEMENT" not in key:
         return Mapped(code, name, None, "excluded")
-    for rx, rule in tyler_scaffold.V0057_RULES:
+    for rx, rule in tyler_scaffold.V0057_RULES + tyler_scaffold.NOTICE_RULES:
         if rx.search(key):
             return Mapped(code, name, rule, "rule")
     for rx, rule in RULES:

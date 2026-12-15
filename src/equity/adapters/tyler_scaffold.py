@@ -120,12 +120,23 @@ V0057_RULES: tuple[tuple[re.Pattern[str], Spec], ...] = (
      Spec("RESTRICTIVE_COVENANT")),
 )  # fmt: skip
 
+# A notice of default or of a trustee's sale, amended, corrected or re-recorded; not a request
+# or demand for one, nor its cancellation, release, withdrawal or termination
+# (tests/adapters/test_notice_doc_types.py keeps every config to the same words).
+_NOT_A_NOTICE = r"REQ|DEMAND|CANC\w*( OF)? NOTICE|RELEASE|\bRELS?\b|WITHDRAW|TERMINAT|RESCI"
+NOTICE_RULES: tuple[tuple[re.Pattern[str], Spec], ...] = (
+    (_names(r"NOTICE (OF )?DEFAULT", _NOT_A_NOTICE), Spec("NOTICE_OF_DEFAULT")),
+    (_names(r"NOTICE (OF )?(SUBSTITUTE )?TRUSTEE'?S? SALE|NT TRUSTEE SALE"
+            r"|NOTICE OF SALE BY SUBSTITUTE TRUSTEE", _NOT_A_NOTICE),
+     Spec("NOTICE_OF_SALE")),
+)  # fmt: skip
+
 # Description patterns for types no reviewed config has seen, first match wins. Precision over
 # recall: a pattern names the instrument it maps (a release OF A DEED OF TRUST, not a release of
 # an easement or an option), and anything else stays OTHER. Roles and refs are the ones the
 # reviewed Texas configs use for the same doc type.
 _SECURITY = r"(DEED OF TRUST|MORTGAGE|LIEN|VENDOR'?S LIEN|(REAL ESTATE )?NOTE AND LIEN|LOAN)"
-RULES: tuple[tuple[re.Pattern[str], Spec], ...] = V0057_RULES + tuple(
+RULES: tuple[tuple[re.Pattern[str], Spec], ...] = V0057_RULES + NOTICE_RULES + tuple(
     (re.compile(p), s)
     for p, s in (
         (r"^PARTIAL RELEASE OF (NOTICE OF )?FED(ERAL)? TAX LIEN$",

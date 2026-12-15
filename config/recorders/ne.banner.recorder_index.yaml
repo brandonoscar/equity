@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (170 types). How each was mapped:
-# default 77, excluded 2, hidden 1, lexicon 43, ne_rule 42, rule 6
+# default 76, excluded 2, hidden 1, lexicon 43, ne_rule 40, rule 9
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -52,7 +52,7 @@ codes:
   "AMDOT": {name: "AMEND/ADD TO DOT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEN": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMENDED FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMNOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMSUR": {name: "AMENDED SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTLR": {name: "ASSIGN LEASES/RENTS", doc_type: OTHER, grantors: other, grantees: other}

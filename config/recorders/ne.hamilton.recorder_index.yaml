@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (640 types). How each was mapped:
-# default 437, excluded 18, hidden 1, lexicon 72, ne_rule 82, rule 31
+# default 435, excluded 18, hidden 1, lexicon 71, ne_rule 81, rule 35
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -100,7 +100,7 @@ codes:
   "AMPN": {name: "AMENDMENT TO PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "ANLP": {name: "AMEND NOTICE OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "ANNEX": {name: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AOA": {name: "ACCEPTANCE OF APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AOAD": {name: "AFFIDAVIT OF ACKNOWLEDGEMENT D", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AOC": {name: "AFFIDAVIT OF CONSENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -191,7 +191,7 @@ codes:
   "CNC": {name: "CORPORATION NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
   "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
   "CNOC": {name: "CORR.NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CNTRS": {name: "CANCEL NOTICE OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
   "CO": {name: "CORRECTIVE ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
   "COEAS": {name: "COUNTY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}

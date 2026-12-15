@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (430 types). How each was mapped:
-# default 258, excluded 1, hidden 2, lexicon 87, lexicon_conflict 1, lexicon_neutral 1, ne_rule 69, rule 13
+# default 257, excluded 1, hidden 2, lexicon 87, lexicon_conflict 1, lexicon_neutral 1, ne_rule 67, rule 16
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -152,7 +152,7 @@ codes:
   "CNFTND": {name: "CONFRONTATION DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CNLISP": {name: "CANCELLATION LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
   "CNOC": {name: "CONT. NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CNSDOT": {name: "CONSTRUCTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CNSTD": {name: "CONST. TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CNVY": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}

@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (315 types). How each was mapped:
-# default 197, excluded 3, hidden 1, lexicon 50, ne_rule 54, rule 11
+# default 195, excluded 3, hidden 1, lexicon 49, ne_rule 53, rule 15
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -72,7 +72,7 @@ codes:
   "AMJDG": {name: "AMENDED JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMMELE": {name: "AMENDMENT MEMORANDUM OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMTG": {name: "ADDENDUM,MTG", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "APP TR": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "APSUTR": {name: "APPT SUCC TRUSTEE TRUST AMEN", doc_type: OTHER, grantors: other, grantees: other}
   "ARENTS": {name: "ASSGN OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
@@ -117,7 +117,7 @@ codes:
   "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
   "CNDOT": {name: "CANCELLATION OF DOT", doc_type: OTHER, grantors: other, grantees: other}
   "CNLP": {name: "CORRECTIVE LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
-  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "CORRECTIVE NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "CNTRS": {name: "CANC OF NOT OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
   "COC": {name: "CERTIFICATE OF CONVERSION", doc_type: OTHER, grantors: other, grantees: other}
   "CODT": {name: "CONSTRUCTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}

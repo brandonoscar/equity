@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (246 types). How each was mapped:
-# default 122, excluded 3, hidden 1, lexicon 57, ne_rule 51, rule 13
+# default 121, excluded 3, hidden 1, lexicon 57, ne_rule 49, rule 16
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
@@ -59,7 +59,7 @@ codes:
   "AMLSE": {name: "AMENDMENT TO LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMMORT": {name: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMRC": {name: "AMENDMENT TO RESTRICTIVE COVEN", doc_type: OTHER, grantors: other, grantees: other}
-  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AON": {name: "ABATEMENT OF NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
   "AOR": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
   "APPT": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}

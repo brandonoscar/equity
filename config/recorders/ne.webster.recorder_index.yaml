@@ -4,7 +4,7 @@
 #
 # Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
 # the county's own instrument-type list (208 types). How each was mapped:
-# default 73, excluded 5, hidden 1, lexicon 83, ne_rule 41, rule 5, rule_neutral 1
+# default 73, excluded 5, hidden 1, lexicon 83, ne_rule 39, rule 7, rule_neutral 1
 # (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
 # rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
 # hidden = a death certificate code the list leaves out but searches return).
