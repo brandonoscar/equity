@@ -13,6 +13,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-11 | Search-form postbacks (an ordinary form POST, no account) and disclaimer click-throughs (accepting a page of terms with a button, no login) are allowed. | Every recorder and court search adapter added on or after this date |
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
 | 2026-12-15 | Recorder indexes load as far back as each site's online index goes. The 10-year window is built first; the earlier days are then appended to the plan newest first (`uv run python -m equity.lake extend <source>`), so finished parts keep their numbers. The first day found for each source, and how it was found, is in `config/recorder_history.yaml`. | Every day-by-day recorder index listed in `config/recorder_history.yaml` |
+| 2026-12-15 | A disclaimer that limits how the records may be used, without banning automated access, does not stop a source: Reno KS (a K.S.A. 45-220(c)(2) certification that names and addresses will not be used to sell property or services to the people listed) and Shelby AL ("a valid reason"; no "improperly selling this information, harassment") are loaded. The business's use must keep to such a clause. | `ks.reno.recorder_index`, `al.shelby.recorder_index` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.

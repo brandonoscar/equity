@@ -26,7 +26,7 @@
 # TODO(Brandon): confirm every mapping. In particular:
 #  - the disclaimer asks users to have "a valid reason for accessing this information" and not to
 #    use it for "improperly selling this information, harassment, or any other illegal purpose".
-#    Confirm the use fits.
+#    Owner decision 2026-12-15: load it (the clause limits use, it does not ban automation).
 #  - JUDGEMENT (a certificate of judgment registered with the Judge of Probate, Ala. Code 6-9-210)
 #    is JUDGMENT_LIEN.
 #  - no row on the test day showed which side is the debtor for these lien types, so their roles are

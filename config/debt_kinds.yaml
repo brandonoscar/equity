@@ -126,6 +126,8 @@ sources:
   pa.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.randall.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.wood.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ks.reno.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  al.shelby.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien

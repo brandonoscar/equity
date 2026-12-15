@@ -477,7 +477,7 @@ more AcclaimWeb counties were configured (Nevada CA, Eagle CO, Hudson NJ, Chelan
 
 | Counties | Result |
 |---|---|
-| Reno KS, Shelby AL (`*.recorder_index.yaml.pending`) | Held for the owner. Reno's disclaimer is a K.S.A. 45-220(c)(2) certification (no using name lists to sell property or services); Shelby's asks for "a valid reason" and bars "improperly selling this information, harassment". Neither bans automation. |
+| Reno KS, Shelby AL | Held, then loaded on the owner's decision of 2026-12-15 (access-rulings.md). Reno's disclaimer is a K.S.A. 45-220(c)(2) certification (no using name lists to sell property or services); Shelby's asks for "a valid reason" and bars "improperly selling this information, harassment". Neither bans automation. |
 | Ector TX (`tx.ector.recorder_index.yaml.pending`) | Held: exactly 100 documents on one page on the sample day, a possible cap the adapter would not see. |
 | Weld CO, Orange FL, Washoe NV | Terms ban automated searching, scrapers, robots or bots. |
 | Cherokee GA; Panola, Tarrant, Van Zandt, Waller, Wichita, Wise TX; Hanover, Rockingham VA; Grant, Lincoln WA; Fremont WY | AWS WAF "Human Verification" (HTTP 405; Fremont's robots.txt too). |

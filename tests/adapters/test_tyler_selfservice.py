@@ -173,12 +173,12 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 # State FIPS prefixes of the states with a Tyler Self-Service county config.
-STATE_FIPS = {"AZ": "04", "CA": "06", "CO": "08", "FL": "12", "IA": "19", "MN": "27", "MT": "30",
-              "NY": "36", "PA": "42", "TX": "48"}  # fmt: skip
+STATE_FIPS = {"AL": "01", "AZ": "04", "CA": "06", "CO": "08", "FL": "12", "IA": "19", "KS": "20",
+              "MN": "27", "MT": "30", "NY": "36", "PA": "42", "TX": "48"}  # fmt: skip
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 36
+    assert len(COUNTIES) == 38
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:

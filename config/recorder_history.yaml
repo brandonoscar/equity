@@ -96,3 +96,12 @@ sources:
     checked_on: 2026-12-15
     note: >-
       106 to 369 documents on every 1987-2015 sample day; none on the 1982-1986 sample days.
+  wa.chelan.recorder_index:
+    first_day: 1880-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on every June sample day back to 1900 (1 to 174 documents; 40 or more from 1963
+      on), then 1 to 5 documents on scattered days 1884-1899 (the county was formed in 1899;
+      older records were carried over). Nothing on the 1880-1883 monthly sample days; searches
+      before 1880 are refused (no results grid), so first_day is the first day the site
+      answers.

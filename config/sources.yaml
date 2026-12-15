@@ -198,6 +198,12 @@ tx.randall.recorder_index:
 tx.wood.recorder_index:
   min_interval_s: 3.0
 
+ks.reno.recorder_index:
+  min_interval_s: 3.0
+
+al.shelby.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

@@ -21,8 +21,9 @@
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - the disclaimer is a K.S.A. 45-220(c)(2) certification that names and addresses from the records
-#    will not be used to sell or offer property or services to the people listed. Confirm the
-#    business's use fits before the first build.
+#    will not be used to sell or offer property or services to the people listed. Owner decision
+#    2026-12-15: load it (the clause limits use, it does not ban automation); the use must keep
+#    to the certification.
 #  - judgments are liens from the district court docket, not here: any JUDGMENT type is COURT_ORDER.
 #  - no row on the test day showed which side is the debtor for these lien types, so their roles are
 #    other/other until a sample is read: ABSTRACT OF JUDGMENT, ABSTRACT OF JUDGMENT CRIMINAL, ESTATE
@@ -151,8 +152,6 @@ codes:
   "LS": {desc: "LOT SPLIT", doc_type: OTHER, grantors: other, grantees: other}
   "LSE": {desc: "MISCELLANEOUS LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LSER": {desc: "RELEASE OF MISCELLANEOUS LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "MEDLN": {desc: "MEDICAL ASSISTANCE LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
-  "MEDLNR": {desc: "MEDICAL ASSISTANCE LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
   "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
   "MER": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "MISC": {desc: "MISCELLANEOUS DOCUMENTS RECORDED", doc_type: OTHER, grantors: other, grantees: other}
@@ -232,8 +231,6 @@ codes:
   "UCCLISP": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "UCCLISPR": {desc: "RELEASE LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "UCCMCHLN": {desc: "MECHANIC LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
-  "UCCMEDLN": {desc: "UCC MEDICAL ASSISTANCE LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
-  "UCCMEDLR": {desc: "UCC MEDICAL ASSISTANCE LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
   "UCCNOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "UCCPRELS": {desc: "UNIFORM COMMERCIAL CODE PARTIAL RELEASE STATE TAX", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
   "UCCREL": {desc: "RELEASE FINANCE STATEMENT (PARTIAL)", doc_type: OTHER, grantors: other, grantees: other}
@@ -253,5 +250,10 @@ codes:
   "WDLS": {desc: "WIND LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "XSMC": {desc: "SEVERED MINERAL CLAIMS", doc_type: OTHER, grantors: other, grantees: other}
   "XTL": {desc: "TAX LIENS, INCLUSIVE", doc_type: OTHER, grantors: other, grantees: other}
+# Medical assistance liens are excluded too (a privacy category, as mn.mille_lacs), 2026-12-15.
 exclude_codes:
+  "MEDLN": "MEDICAL ASSISTANCE LIEN"
+  "MEDLNR": "MEDICAL ASSISTANCE LIEN RELEASE"
+  "UCCMEDLN": "UCC MEDICAL ASSISTANCE LIEN"
+  "UCCMEDLR": "UCC MEDICAL ASSISTANCE LIEN RELEASE"
   "CTFDTH": "CERTIFICATE OF DEATH"
