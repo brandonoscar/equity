@@ -47,6 +47,18 @@ sources:
   tx.williamson.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
                                  STATE OF TEXAS ABSTRACT OF JUDGMENT: abstract,
                                  Abstract of Judgment: abstract}
+  tx.andrews.recorder_index: {ABSTRACT JUDGMENT: abstract,
+    ABSTRACT JUDGMENT (Land Record): abstract}
+  tx.ector.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.kaufman.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.lamar.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.mills.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.navarro.recorder_index: {ABSTRACT JUDGEMENT: abstract}
+  tx.palo_pinto.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.randall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.wood.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract}
   ca.san_mateo.recorder_index: {"ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF": abstract,

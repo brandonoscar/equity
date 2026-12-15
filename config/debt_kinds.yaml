@@ -97,6 +97,17 @@ sources:
   tx.somervell.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.taylor.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.williamson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.andrews.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.ector.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.kaufman.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.lamar.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.mills.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.navarro.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.palo_pinto.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.randall.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.rockwall.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.winkler.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.wood.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien

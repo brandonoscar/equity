@@ -36,7 +36,18 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
 
 - **Copyright and use-limiting notices.** Union County NJ's index footer says "All rights
   reserved". Oregon sheriff sales (`or.ossa.sheriff_sales`) carry the same notice and are held by
-  `terms_approved: null`.
+  `terms_approved: null`. Nebraska Deeds Online (about 60 NE registers of deeds, a date search
+  with no name) and USLandRecords carry the same kind of footer
+  ([vendor-platforms.md](vendor-platforms.md)).
+- **Statutory redistribution limits.** Three Virginia circuit clerks on Tyler Self-Service
+  (Hanover, Rockingham, Harrisonburg) pass every technical check; Rockingham's disclaimer cites
+  Va. Code 17.1-293 (data "is not to be sold or posted on any other website or in any way
+  redistributed to any third party").
+- **Bot management that serves no challenge.** USLandRecords (Neumo i2, about 25 offices) sets
+  Cloudflare Bot Management cookies and script on every page but served no challenge in 31
+  requests. Compiled Technologies (OH, WV) fingerprints the browser (FingerprintJS2) and posts
+  the hash to the server: a loader would have to send an invented device id. Neither is built
+  until the owner says whether these count as bot walls.
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to
