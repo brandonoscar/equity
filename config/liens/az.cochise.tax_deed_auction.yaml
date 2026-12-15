@@ -22,6 +22,11 @@ parties:
     name: Previous_Owner_s_Name
   - {role: creditor, const: Cochise County Board of Supervisors}
 parcel: {kind: pin, field: apn, county_fips: "04003"}
+# Stages: deeded to the State and offered at the tax deed auction, as the layer shows it when
+# read (no deed date is printed), with the taxes owed.
+tax_sale_events:
+  - {stage: deed_issued, date: listed, amount: Taxes}
+  - {stage: offered, date: listed}
 terms:
   url: https://www.arcgis.com/home/item.html?id=b4fa34a4e91b4536b1a5a31ecdef3b92
   summary: "Cochise County public ArcGIS Online layer (owner Mnarup_cochise), free, no login; no licenseInfo on the item (read 2026-11-23). A.R.S. 39-121.03 (commercial-purpose public-records requests) is the Arizona backdrop."

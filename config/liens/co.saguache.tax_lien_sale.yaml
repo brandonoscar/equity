@@ -26,6 +26,10 @@ parties:
   - {role: creditor, const: Saguache County Treasurer}
 parcel: {kind: pin, field: TaxSale_Parcel, county_fips: "08109"}   # = co.statewide parcel_id
 extra_pii: [Situs_Num, Situs_Street]
+# Stages: advertised for the tax lien sale, as the list shows it when read (sale number, total
+# due).
+tax_sale_events:
+  - {stage: offered, date: listed, certificate: TaxSale_Number, amount: Total_Due}
 terms:
   url: https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/2026_Tax_Sale/FeatureServer/204
   summary: "San Luis Valley GIS (owner slvgis) public ArcGIS Online layer, free, no login; no licenseInfo or description on the item and the owning organisation is not public (read 2026-11-25). Lower trust: confirm against the Saguache County Treasurer. services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."

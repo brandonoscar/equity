@@ -184,6 +184,11 @@ CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
 CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
     fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);
+-- A parcel's tax-sale stages as a tax-sale list prints them (tax_sale_event, V0006; written by
+-- equity.adapters.tax_sale_events): status_raw starts with the stage, record_key is the list's row.
+CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
+    record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
+    amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -560,7 +565,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
-             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"))  # fmt: skip
+             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
+             ("tax_sale_events", "parcel_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1017,6 +1023,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                          "value_text", "source_field"), ()),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
+    "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
+                        "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
 }  # fmt: skip
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
