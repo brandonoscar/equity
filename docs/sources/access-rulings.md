@@ -76,3 +76,16 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   account, so it is not built. The old RODLookup (`apps.sarpy.gov/RODLookup/`) still answers
   but is now titled "Historical" and reads "Indexed Thru: 3/11/2026": a closed archive (Daily
   Filings postback after a "Continue" click). Building it would load history only.
+- **Sacramento Superior Court (CA) dockets**: not built. Civil, probate and small-claims cases
+  moved from the Public Case Access System to a Journal Technologies portal
+  (`prod-portal-sacramento-ca.journaltech.com/public-portal/`), whose Terms of Use read "To
+  perform a search, you must have an online account" and whose searches (including "Public
+  Reports (Filings) Search", by filing date and case type, 5-day window) redirect to a login
+  with a math CAPTCHA; the terms add "Automated data mining above a Court determined threshold
+  is not an activity that is supported by this system". The old system's "Historical" filing-
+  date search covers civil cases filed 1936-1995 only and loads reCAPTCHA (read 2026-12-15).
+- **Iowa Courts Online** (`www.iowacourts.state.ia.us/ESAWebApp`): not built. The anonymous
+  statewide trial-court search takes a name, case ID or citation only (no filing-date search)
+  and carries a reCAPTCHA v2 widget; Advanced Case Search redirects to a login (2026-12-15). The
+  court's main site (`www.iowacourts.gov`) serves a Cloudflare-managed robots.txt that disallows
+  ClaudeBot, anthropic-ai and Claude-Web.
