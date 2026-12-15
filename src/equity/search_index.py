@@ -51,7 +51,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title
+from equity import bankruptcy_facts, chain_of_title, docket_events
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -2102,6 +2102,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "bankruptcy_facts":
                 bankruptcy_facts.store(con, log=print)
                 continue
+            if table == "docket_events":
+                docket_events.store(con, log=print)
+                continue
             if table in STORED_VIEWS:
                 store_view(con, table, log=print)
                 continue
@@ -2121,6 +2124,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
+    docket_events.store(con)
     store_view(con, "ownership_periods")
     store_view(con, "chain_facts")
     store_recorder_coverage(con)
@@ -2268,6 +2272,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     for table in STORED_VIEWS:
         store_view(con, table)
     bankruptcy_facts.store(con, log)
+    docket_events.store(con, log)
     store_recorder_coverage(con)
     store_leads(con, log)
     store_judgments(con)

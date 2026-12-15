@@ -535,6 +535,45 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
 `derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
 
+### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
+A docket entry is classified only by what its text prints, by the keyword table of its court's
+config (`docket_events` in `config/courts_state/<court>.yaml`, read by `equity.docket_events`,
+rule version 1): within a family the first matching rule wins, a family's `exclude` keeps
+requests, responses and (where set) denials out of it, and an entry no rule takes is a docket
+entry only. No event is ever read from the absence of an entry. Tables exist for the courts
+whose dockets are loaded with text: `fl.citrus.civil` (every family) and
+`fl.hillsborough.garnishment` (writs of garnishment filed and issued). The loaded TX and IN
+court sources write no docket entries (Harris District and JP extracts carry the case's
+disposition and an undated status; the Hamilton judgment books carry judgments only), so they
+have no table. Stored by `compact` and `pull` in the search index table `docket_events` (one row
+per entry and family: `family`, `event`, `judgment_event`, `judgments_before` = the case's
+judgments in the index entered on or before the entry, `config`, `rule_version`, `text`) and
+shown by `--show` as `docket_events`.
+| Family | Event | The entry prints |
+|---|---|---|
+| clock | `clock_event.event` values | a suggestion or notice of bankruptcy (`bankruptcy_stay_began`), relief from or lifting of a stay (`stay_lifted`), a notice of appeal (`appeal_filed`), an order staying execution (`enforcement_stayed`); an appellate decision (family appeal) is also `appeal_decided`. Fl.citrus.civil writes them as `clock_event` rows of each judgment of the case entered on or before the entry |
+| enforcement | `execution_writ` | a writ of execution (alias, pluries), with no word that it issued |
+| | `execution_writ_issued` | a writ of execution issued; fl.citrus.civil also writes `judgment_event` `execution_issued` for the case's only judgment entered on or before it |
+| | `execution_returned` | a return of a writ of execution, outcome not printed |
+| | `execution_returned_unsatisfied` | an execution entry that says unsatisfied, nulla bona or no property found |
+| | `execution_returned_satisfied` | a return of execution that says satisfied or paid in full |
+| | `execution_satisfied` | a satisfaction of a writ of execution |
+| | `levy` | a (sheriff's) notice of levy |
+| | `garnishment_writ`, `garnishment_writ_filed`, `garnishment_writ_issued` | a writ of (continuing) garnishment; filed or issued when the entry says so (a prejudgment writ and a motion for a writ are not taken) |
+| | `garnishment_answer` | the garnishee's answer to the writ |
+| | `garnishment_answer_nothing_held` | a garnishee's answer that says not indebted, no funds, no money, holds nothing, not employed or no property |
+| | `garnishment_judgment` | a final judgment of or in garnishment, or against the garnishee |
+| | `garnishment_judgment_vacated` | an order vacating or setting aside a judgment of garnishment |
+| | `garnishment_dismissed` | an order dissolving, dismissing or releasing a writ of garnishment (or granting a motion to), a writ dissolved or dismissed, a notice of dismissal or release of the garnishment |
+| | `garnishment_satisfied` | a satisfaction of a judgment or writ of garnishment |
+| vacate | `vacate_motion_filed` | a motion to vacate or set aside a judgment (not a clerk's default) -> `judgment_detail.vacate_motion_on`, the first one on or after the judgment |
+| | `vacate_granted`, `vacate_denied`, `vacate_withdrawn` | an order granting the motion or vacating the judgment, an order denying it (or "... - DENIED"), a notice withdrawing it -> `judgment_detail.vacate_result` `granted` / `denied` / `withdrawn`, the latest one |
+| appeal | `appeal_affirmed`, `appeal_reversed`, `appeal_modified`, `appeal_dismissed` | a mandate, opinion or appeal entry that says affirmed, reversed, affirmed or reversed in part or modified, or the appeal dismissed -> `judgment_detail.appeal_result`, the latest one; `appeal_filed_on` is the first clock `appeal_filed` |
+`judgment_detail`'s vacate and appeal columns are filled only from entries tied to the
+judgment (its case's only judgment entered on or before the entry) and dated on or after it; a
+column no entry states stays empty, never `pending`. The enforcement events have no lake table
+with that vocabulary (no migration adds one), so they live in the search index only.
+
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
 `started_on`, `deadline` under the cited rule (`rule_ref`), and `days_to_deadline` = deadline
