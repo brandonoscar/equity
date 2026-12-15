@@ -404,7 +404,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
 | `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
 | `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
-| `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0048) |
+| `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0052) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 
