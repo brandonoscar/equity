@@ -11,13 +11,14 @@ AppraisalExportLayout_06182026.zip on the same page). Read here: PROP.TXT, one f
 run date in APPR_HDR.TXT. Only real property (prop_type_cd 'R') is kept.
 
 Per record (1-based inclusive positions from the layout): prop_id (1-12; the TCAD property
-id, PROP_ID in tx.statewide.parcels and tx.travis.parcels), the property-year owner name and
-mailing address (609-989), its confidential flag (990, 'T' when the owner's name and address
-are withheld under Tax Code 25.025), the situs, the land and improvement values (homestead
-and non-homestead), agricultural and timber market value, appraised, assessed (after the
-homestead cap) and market value, the deed volume, page and date and the deed (instrument)
-number, the homestead exemption flag hs_exempt (2609, 'T' = has the exemption), the land and
-improvement state codes and prop_owner_sequence ('100301', '100301-1', ... one per owner).
+id, PROP_ID in tx.statewide.parcels and tx.travis.parcels), the PACS owner id (597-608), the
+property-year owner name and mailing address (609-989), its confidential flag (990, 'T' when
+the owner's name and address are withheld under Tax Code 25.025), the situs, the land and
+improvement values (homestead and non-homestead), agricultural and timber market value,
+appraised, assessed (after the homestead cap) and market value, the deed volume, page and
+date and the deed (instrument) number, the homestead exemption flag hs_exempt (2609, 'T' = has
+the exemption), the land and improvement state codes and prop_owner_sequence ('100301',
+'100301-1', ... one per owner).
 
 The zip is read through Range requests (traviscad.org answers them): only PROP.TXT and
 APPR_HDR.TXT are transferred, 130 MB of a 510 MB zip.
@@ -27,7 +28,7 @@ from __future__ import annotations
 
 import html
 import re
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from datetime import UTC, datetime
 from typing import Any, ClassVar
 
@@ -54,9 +55,9 @@ Spec = tuple[tuple[str, int, int], ...]
 # (name, start, end): 1-based inclusive positions, Legacy 8.0.33 PROP.TXT layout
 PROP: Spec = (
     ("prop_id", 1, 12), ("prop_type_cd", 13, 17), ("prop_val_yr", 18, 22),
-    ("name", 609, 678), ("partial_owner", 679, 679), ("addr1", 694, 753),
-    ("addr2", 754, 813), ("addr3", 814, 873), ("city", 874, 923), ("state", 924, 973),
-    ("country", 974, 978), ("zip", 979, 983), ("confidential", 990, 990),
+    ("owner_id", 597, 608), ("name", 609, 678), ("partial_owner", 679, 679),
+    ("addr1", 694, 753), ("addr2", 754, 813), ("addr3", 814, 873), ("city", 874, 923),
+    ("state", 924, 973), ("country", 974, 978), ("zip", 979, 983), ("confidential", 990, 990),
     ("situs_prefix", 1040, 1049), ("situs_street", 1050, 1099), ("situs_suffix", 1100, 1109),
     ("situs_city", 1110, 1139), ("situs_zip", 1140, 1149), ("land_hstd", 1796, 1810),
     ("land_non_hstd", 1811, 1825), ("imprv_hstd", 1826, 1840), ("imprv_non_hstd", 1841, 1855),
@@ -108,21 +109,33 @@ def _mail(r: Mapping[str, str]) -> dict[str, str]:
             "mail_zip": r["zip"]}  # fmt: skip
 
 
-def roll_row(recs: Sequence[Mapping[str, str]]) -> dict[str, Any]:
+Deed = Callable[[Mapping[str, str]], dict[str, Any] | None]
+
+
+def travis_deed(r: Mapping[str, str]) -> dict[str, Any] | None:
+    """The deed of record as TCAD fills it: the instrument number and the volume and page
+    (MM-DD-YYYY deed date)."""
+    date = mdy(r["deed_dt"])
+    if not date:
+        return None
+    return {"number": r["deed_num"] or None, "book": _book_page(r["deed_book"]),
+            "page": _book_page(r["deed_page"]), "date": date}  # fmt: skip
+
+
+def roll_row(recs: Sequence[Mapping[str, str]], deed: Deed = travis_deed) -> dict[str, Any]:
     """One property's records as a roll row. A property held in undivided interests has one
     record per owner, each with that owner's mailing address and share of the values: the
-    property's values are their sum, and it is a homestead when any owner's share is."""
-    recs = sorted(recs, key=lambda r: (_seq(r["owner_seq"]), r["owner_seq"]))
+    property's values are their sum, and it is a homestead when any owner's share is. Owners
+    are in prop_owner_sequence order, then by PACS owner id (districts that leave the sequence
+    blank)."""
+    recs = sorted(recs, key=lambda r: (_seq(r["owner_seq"]), r["owner_seq"], r["owner_id"]))
     first = recs[0]
 
     def total(*cols: str) -> str:
         return str(sum(_int(r[c]) for r in recs for c in cols))
 
-    deeds = []
-    date = mdy(first["deed_dt"])
-    if date:
-        deeds.append({"number": first["deed_num"] or None, "book": _book_page(first["deed_book"]),
-                      "page": _book_page(first["deed_page"]), "date": date})  # fmt: skip
+    found = deed(first)
+    deeds = [found] if found else []
     year = first["prop_val_yr"].lstrip("0")
     return {
         "account": first["prop_id"],

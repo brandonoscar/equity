@@ -1,0 +1,154 @@
+{
+ "export": "https://guadalupead.org/wp-content/uploads/2026/11/2026-GCO-Certified-Appraisal-Roll-as-of-Supplement-47.zip",
+ "file_date": "2026-11-17",
+ "rows": [
+  {
+   "account": "13277",
+   "assessed": "201900",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2019-03-12",
+     "number": "2019004882",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "209310",
+   "land": "45000",
+   "mail_address1": "2114 TEST ST",
+   "mail_address2": "",
+   "mail_city": "SEGUIN",
+   "mail_state": "TX",
+   "mail_zip": "78155",
+   "market": "254310",
+   "owners": [
+    {
+     "mail_address1": "2114 TEST ST",
+     "mail_address2": "",
+     "mail_city": "SEGUIN",
+     "mail_state": "TX",
+     "mail_zip": "78155",
+     "name": "TESTOWNER 410227",
+     "seq": 1
+    }
+   ],
+   "situs_address": "2114 TEST ST",
+   "situs_city": "SEGUIN",
+   "situs_zip": "78155",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "13279",
+   "assessed": "150000",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-11-08",
+     "number": "2021-027218",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "100000",
+   "land": "50000",
+   "mail_address1": "507 TEST ST",
+   "mail_address2": "",
+   "mail_city": "SEGUIN",
+   "mail_state": "TX",
+   "mail_zip": "78155",
+   "market": "150000",
+   "owners": [
+    {
+     "mail_address1": "507 TEST ST",
+     "mail_address2": "",
+     "mail_city": "SEGUIN",
+     "mail_state": "TX",
+     "mail_zip": "78155",
+     "name": "TESTOWNER 733051",
+     "seq": 1
+    },
+    {
+     "mail_address1": "88 TEST ST",
+     "mail_address2": "",
+     "mail_city": "HOUSTON",
+     "mail_state": "TX",
+     "mail_zip": "77007",
+     "name": "TESTOWNER 918402 LLC",
+     "seq": 2
+    }
+   ],
+   "situs_address": "507 TEST ST",
+   "situs_city": "SEGUIN",
+   "situs_zip": "78155",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "14046",
+   "assessed": "300000",
+   "deeds": [],
+   "homestead": true,
+   "improvement": "200000",
+   "land": "100000",
+   "mail_address1": "",
+   "mail_address2": "",
+   "mail_city": "",
+   "mail_state": "TX",
+   "mail_zip": "",
+   "market": "300000",
+   "owners": [],
+   "situs_address": "16 TEST ST",
+   "situs_city": "SEGUIN",
+   "situs_zip": "78155",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": true
+  },
+  {
+   "account": "14050",
+   "assessed": "12500",
+   "deeds": [
+    {
+     "book": "2251",
+     "date": "1991-05-21",
+     "number": null,
+     "page": "247"
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "12500",
+   "mail_address1": "4471 TEST ST",
+   "mail_address2": "",
+   "mail_city": "SEGUIN",
+   "mail_state": "TX",
+   "mail_zip": "78155",
+   "market": "12500",
+   "owners": [
+    {
+     "mail_address1": "4471 TEST ST",
+     "mail_address2": "",
+     "mail_city": "SEGUIN",
+     "mail_state": "TX",
+     "mail_zip": "78155",
+     "name": "TESTOWNER 204466",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "C1",
+   "tax_year": 2026,
+   "withheld": false
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}

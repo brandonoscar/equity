@@ -2611,7 +2611,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "courts": FEDERAL_COURTS,
                     "owners": ["tx.collin.parcels", "tx.dallas_city.parcels",
                                "tx.montgomery.parcels", "tx.navarro.parcels",
-                               "tx.williamson.parcels", "tx.travis.parcels"],
+                               "tx.williamson.parcels", "tx.travis.parcels",
+                               # PACS appraisal roll exports (homestead, mailing, deed of record)
+                               "tx.galveston.cad_roll", "tx.guadalupe.cad_roll",
+                               "tx.nueces.cad_roll"],
                     "record_owners": ["tx.collin.cad_building_permits"]},
     "MD-COUNTIES": {"debtors": ["md.mhic.guaranty_fund_awards",
                     "md.st_marys.tax_sale"], "courts": FEDERAL_COURTS,

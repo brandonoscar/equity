@@ -1195,7 +1195,7 @@ counties:
       url: "https://ava.fidlar.com/TXGalveston/AvaWeb/#/search"
       access: free_search
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
-    note: "Official records search found via two directories (county site blocks automated fetching). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    note: "Appraisal district roll: tx.galveston.cad_roll (Galveston CAD PACS appraisal export with owner, as of the latest supplement, galvestoncad.org; free, no login) - owners, values, homestead and the deed of record (instrument number and date only), not the clerk's index. Official records search found via two directories (county site blocks automated fetching). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48169':
     name: Garza County
     note: "The County Clerk's page (https://www.garzacounty.gov/page/clerk.home, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1964-2026); Courthouse Direct (paid; index from 1987). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
@@ -1344,7 +1344,7 @@ counties:
       url: "https://roam.guadalupetx.gov/"
       access: login
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
-    note: "Clerk's own records site needs a free account. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    note: "Appraisal district roll: tx.guadalupe.cad_roll (Guadalupe AD PACS certified roll as of the latest supplement, guadalupead.org; free, no login) - owners, values, homestead and the deed of record (instrument number and date only), not the clerk's index. Clerk's own records site needs a free account. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48189':
     name: Hale County
     deeds:
@@ -2564,7 +2564,7 @@ counties:
       url: "https://nueces.tx.publicsearch.us/"
       access: free_search
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
-    note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    note: "Appraisal district roll: tx.nueces.cad_roll (Nueces CAD PACS certified roll export, posted yearly in October, nuecescad.net; free, no login) - owners, values, homestead and the deed of record, not the clerk's index. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48357':
     name: Ochiltree County
     deeds:

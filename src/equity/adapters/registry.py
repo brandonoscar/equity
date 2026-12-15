@@ -187,7 +187,7 @@ _ALL: tuple[type[Adapter], ...] = (
     BaltimoreCitationLiens,
     DouglasTaxLiens,
     TexasStratMapParcels,
-    *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
+    *CAD_ROLLS,  # Texas appraisal district roll exports (equity.adapters.tx.cad_roll_sources)
     CookCountyParcels,
     IndianaDLGFParcels,
     PolkCountyParcels,
