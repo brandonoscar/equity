@@ -538,6 +538,55 @@ owner" or "long tenure" are saved searches over them.
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
 
+### Parcel context (search `--parcel` `context`; `equity.parcel_context`, rule version 1)
+What loaded listings and parcel points say around one parcel. Context only: never a ranking
+input, and no label ("rental", "active", "busy", "risky"). Computed when `--parcel` asks, from
+the index's rows; nothing is written to the lake (no migration). Which sources are which kind
+of listing is a written list, `config/parcel_context.yaml` (`listing_kinds`); a source not
+listed gives no context rows.
+
+| Kind | Definition |
+|---|---|
+| `rental_registry` | a city's register of long-term rental properties: the registration, licence or certificate it requires before a dwelling is let (Boulder rental licences, Detroit rental registrations, Syracuse rental registry) |
+| `short_term_rental` | a city's licence, permit or registration for short-term (transient) rental of a dwelling |
+| `building_permit` | a permit or permit application for work on a property (building, construction, trade, electrical, demolition, board-up, landmark, development) as the city, county or appraisal district publishes it |
+
+| Fact | Value | Definition |
+|---|---|---|
+| listing on a parcel (`basis`) | `parcel_link` / `situs_address` | `parcel_link`: the listing's source ties it to the parcel by the source's own parcel id (`instrument_parcels`). `situs_address`: the source names no parcel, and the listing's `CITED PROPERTY` party (the property address as printed) has the same `street_key` and ZIP as one of the parcel's situs addresses (index table `listing_sites`, stored by `compact` and `pull`). A listing tied both ways counts once, as `parcel_link` |
+| `listings` | number | the listings of the kind on the parcel |
+| `sources_searched` | list | the listed sources of the kind that are in the index and whose config `county_fips` is the parcel's county (the first five characters of `parcel_uid`). A kind is absent when no source of it is searched and none is found: absent is "not covered", not "not listed" |
+| `sources_found` | list | the sources the listings come from (a source with no county in its config, or a parcel link in another county, can be found without being searched) |
+| `instrument_number` | text | the registration, licence or permit number the listing prints (the lake `instrument.instrument_number`: the config's `uid` field(s); index supplement `listing_numbers`, kept for listed sources only) |
+| `dated_on`, `date_field`, `fetch_day` | date, text, yes/no | the listing's date as the source prints it in the config's `date_field` (issue, filing, entry, expiration date: the column name is given, its meaning is the source's). `fetch_day` is yes when the source prints no date and the list is dated the day it was fetched (`date_field` = `listed_on`) |
+| `first_dated_on`, `last_dated_on`, `by_year` | date, date, counts | the earliest and latest `dated_on` of the kind's listings, and the number of listings per calendar year of `dated_on` |
+| `job_value_total`, `job_value_listings` | number, number | the sum of the listings' printed job value (`instrument.consideration`: the column the config maps as `consideration`, the source's valuation, estimated or revised project cost or job value, as printed, not adjusted), and how many listings print one. Listings printing none are not counted; empty when none prints one |
+| `parties[].owner_name_key` | yes/no | yes when the listing party's name key (two or more words, no name flag) equals the name key of an owner of record of the same parcel (any source): a same-name lead, never identity |
+| `owner_name_key_listings` | number | listings of the kind with at least one such party |
+| `rows`, `rows_left_out` | list, number | the listings newest first (by `dated_on`, then ref), at most `max_listed` (setting, 50); the counts and sums cover all of them |
+| `facts` | as printed | the listing's `instrument_fact` rows (permit status, work class, square feet, units), as the source gives them |
+
+`--show` lists `listings_same_name`: listings of any listed source, on any parcel, naming a
+party with the record's name key (two or more words, no name flag), each with its parcels;
+`basis` `same_name_key`. A lead to read, never a match.
+
+Nearest parcels (`nearest`): from the parcel points the index keeps (supplement
+`parcel_points`: each current `parcel_geometry` row's lon, lat and `location_method`), for each
+point of the subject parcel the `k` other parcels (setting, 5; `--nearest K`) whose nearest
+point is closest by great-circle (haversine) distance on a sphere of radius 6,371,008.8 m
+(`distance_m`, rounded to 0.1 m; ties to the lower `parcel_uid`), searched out to `max_m`
+meters (setting, 2,000; `searched_m` is the radius reached). A parcel with several points
+(several sources) is as near as its nearest point (`point_source_id`, `point_method`). Points
+are compared as stored, with no datum shift; no search crosses the antimeridian. Fewer than
+`k` come back when fewer lie within `max_m`. `owners` are the neighbours' owners of record as
+printed, with refs. A point is the publisher's or the ring centroid (`docs/sources/parcel-geometry.md`),
+not the parcel's edge: nearest by point is not adjacency.
+
+Not computed (`not_computed` says so on every parcel): **adjacency** (parcels sharing a
+boundary) needs parcel polygons, and no parcel config keeps them (`keep_polygon`), so the
+index stores none; a **landlocked** check needs parcel polygons and a road layer, and neither
+is loaded.
+
 ### Bankruptcy events (`bankruptcy_event.event`)
 Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
 (petition = filing date, closed = termination date). The RSS item gives the CM/ECF event name,

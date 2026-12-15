@@ -19,7 +19,14 @@ description: Everything the search index holds on one parcel - every source's re
    back that far.
 4. **Owners:** list owner names with refs; for each, `--show <ref>` reveals other parcels and
    debts under that record.
-5. **Value:** state the basis (appraised/market vs assessed and the state's ratio if known
+5. **Context (never a ranking input):** `context.listings` gives rental registry,
+   short-term rental and permit listings by kind (count, sources searched in the county,
+   dates as printed, per year, summed printed job value, each listing's number and parties;
+   `owner_name_key` marks a same-name lead). A kind that is absent was not covered: say "no
+   source loaded", not "not registered". `context.nearest` lists the nearest parcels by point
+   with distance and owners (`--nearest K`); adjacency and a landlocked check are not computed
+   (`context.not_computed` says why). Definitions: docs/definitions.md "Parcel context".
+6. **Value:** state the basis (appraised/market vs assessed and the state's ratio if known
    from `value_basis` in the source config) and the tax year. `tax_year` from an
    `as_retrieved` source is the retrieval year, not a roll year.
 

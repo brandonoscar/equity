@@ -131,6 +131,9 @@ class Entity:
     # Stored docket events (equity.docket_events) of its cases: clock, enforcement (writs,
     # returns, garnishment outcomes), vacate and appeal entries, as the docket prints them.
     docket_events: list[dict[str, Any]] = field(default_factory=list)
+    # Permits, rental registrations and short-term rental licences naming a party with this
+    # name key (equity.parcel_context.same_name_listings): leads, never identity.
+    listings_same_name: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -717,6 +720,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY n.source_id, n.party_id LIMIT 50
     """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
     e.held_as_creditor = held_as_creditor(con, n["name_key"])
+    from equity.parcel_context import same_name_listings
+
+    e.listings_same_name = same_name_listings(con, n["name_key"])
     e.name_flag = n.get("name_flag")
     eq = _equity_rows(con, {p["parcel_uid"] for p in e.parcels})
     for p in e.parcels:
@@ -870,7 +876,10 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
 
 
 def show_parcel(
-    con: duckdb.DuckDBPyConnection, parcel: str, as_of: date | None = None
+    con: duckdb.DuckDBPyConnection,
+    parcel: str,
+    as_of: date | None = None,
+    nearest: int | None = None,
 ) -> list[dict[str, Any]]:
     """A parcel by parcel_uid ("39049-010-1") or the id as the county prints it: each source's
     record with situs and latest value, its owners, the documents recorded against it with
@@ -880,18 +889,28 @@ def show_parcel(
     `chain` is each source's chain of title from its deeds (equity.chain_of_title): the
     periods, the holders with an open period, the sole-owner windows and the chain facts;
     with as_of, `as_of.chain_owners` are the holders by the chain on that date (absent when
-    the chain names nobody then)."""
+    the chain names nobody then). `context` is the parcel's context (equity.parcel_context):
+    rental registry, short-term rental and permit listings by kind, and the `nearest` other
+    parcels by point (k from config/parcel_context.yaml, or `nearest`) with their owners."""
+    from equity import parcel_context
+
     found = _parcel_records(con, parcel)
     uids = {r["parcel_uid"] for r in found}
+    near = parcel_context.nearest(con, uids, nearest) if uids else None
+    near_uids = parcel_context.neighbor_uids(near)
     # Each big table is read by literal keys only: a join against names (272M rows) or
     # instruments in one query makes DuckDB build a hash table over all of it (gigabytes).
-    owner_rows = _rows(con, f"""
+    all_owner_rows = _rows(con, f"""
         SELECT parcel_uid, source_id, party_id, observed_on FROM owners
-        WHERE parcel_uid IN {_in(uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
+        WHERE parcel_uid IN {_in(uids | near_uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
+    owner_rows = [o for o in all_owner_rows if o["parcel_uid"] in uids]
     links = _rows(con, f"""
         SELECT parcel_uid, source_id, instrument_uid FROM instrument_parcels
         WHERE parcel_uid IN {_in(uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
-    iids = {r["instrument_uid"] for r in links}
+    # listings on the parcel, by its parcel id or (sources that name none) its situs address
+    ctx_links = parcel_context.listing_links(
+        con, uids, parcel_context.situs_keys(con, uids)) if uids else []  # fmt: skip
+    iids = {r["instrument_uid"] for r in links} | {r["instrument_uid"] for r in ctx_links}
     icols = "source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, amount, consideration"
     isql = f"SELECT {icols} FROM instruments WHERE instrument_uid IN {_in(iids)}"  # noqa: S608
     inst = {(r["source_id"], r["instrument_uid"]): r for r in _rows(con, isql, [])} if iids else {}
@@ -909,7 +928,10 @@ def show_parcel(
             ORDER BY fact""", []):  # noqa: S608  # fmt: skip
             v = f["value_text"] if f["value_text"] is not None else f["value_num"]
             facts.setdefault((f["source_id"], f["instrument_uid"]), {})[f["fact"]] = v
-    who = names_by_party(con, [(r["source_id"], r["party_id"]) for r in owner_rows + roles])
+    named = {(r["source_id"], r["party_id"]): r for r in _named(
+        con, [(r["source_id"], r["party_id"]) for r in all_owner_rows + roles],
+        "source_id, party_id, raw_name, name_key, name_flag")}  # fmt: skip
+    who = {k: str(v["raw_name"]) for k, v in named.items()}
     owners = sorted(({"parcel_uid": o["parcel_uid"], "source_id": o["source_id"],
                       "ref": f"{o['source_id']}:{o['party_id']}",
                       "raw_name": who.get((o["source_id"], o["party_id"])),
@@ -972,6 +994,22 @@ def show_parcel(
     cfacts = chain_of_title.chain_facts(con, uids) if uids else None
 
     tags = {u: parcel_categories(con, [u]) for u in uids}
+    owner_keys: dict[str, set[str]] = defaultdict(set)
+    for o in owner_rows:
+        n = named.get((o["source_id"], o["party_id"]))
+        if n and n["name_key"] and len(str(n["name_key"]).split()) >= 2 and not n["name_flag"]:
+            owner_keys[o["parcel_uid"]].add(str(n["name_key"]))
+    doc_parties: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in roles:
+        n = named.get((r["source_id"], r["party_id"]))
+        if n is not None:
+            doc_parties[(r["source_id"], r["instrument_uid"])].append({**n, "role": r["role"]})
+    listings = parcel_context.summarize(
+        uids, ctx_links, inst, parcel_context.listing_numbers(
+            con, {x["instrument_uid"] for x in ctx_links}),
+        facts, doc_parties, owner_keys, parcel_context.loaded_sources(con))  # fmt: skip
+    parcel_context.add_owners(near, [o for o in all_owner_rows if o["parcel_uid"] in near_uids],
+                              who)  # fmt: skip
     for r in found:
         r.update({k: v.get(r["parcel_uid"], []) for k, v in extra.items()})
         # values exactly as the source gives them: never scaled by a house price index or a
@@ -987,6 +1025,15 @@ def show_parcel(
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
+        r["context"] = {
+            "listings": listings.get(uid, {}),
+            "nearest": None if near is None else {
+                **{k: v for k, v in near.items() if k != "points"},
+                "points": [p for p in near["points"] if p["parcel_uid"] == uid]},
+            "not_computed": parcel_context.context_notes()
+            | ({} if near is not None else {"nearest": "the index has no parcel_points table "
+                                            "(built before parcel context)"}),
+        }  # fmt: skip
         mine = None if chain is None else [p for p in chain if p["parcel_uid"] == uid]
         r["chain"] = chain_of_title.summary(
             mine, [f for f in cfacts or [] if f["parcel_uid"] == uid]
@@ -1779,6 +1826,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         help="with --parcel: owners on this date; with --judgment(s): days count to it",
     )
     ap.add_argument(
+        "--nearest",
+        type=int,
+        metavar="K",
+        help="with --parcel: how many nearest parcels to list (config/parcel_context.yaml k)",
+    )
+    ap.add_argument(
         "--category",
         metavar="ID",
         help="records in an opportunity category (--categories lists them)",
@@ -1809,7 +1862,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     elif args.grade:
         out = grade_pair(con, *args.grade)
     elif args.parcel:
-        out = show_parcel(con, args.parcel, args.as_of)
+        out = show_parcel(con, args.parcel, args.as_of, args.nearest)
     elif args.bench:
         out = benchmark(con, args.bench)
     elif args.network:

@@ -51,7 +51,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import bankruptcy_facts, chain_of_title, docket_events
+from equity import bankruptcy_facts, chain_of_title, docket_events, parcel_context
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -193,6 +193,16 @@ CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHA
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
+-- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
+-- lat in WGS84 and how the point was found), the number each listing of a listed source prints
+-- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
+-- compact and pull, the property address of listings that name no parcel.
+CREATE TABLE IF NOT EXISTS parcel_points (source_id VARCHAR, parcel_uid VARCHAR, lon DOUBLE,
+    lat DOUBLE, location_method VARCHAR);
+CREATE TABLE IF NOT EXISTS listing_numbers (source_id VARCHAR, instrument_uid VARCHAR,
+    instrument_number VARCHAR);
+CREATE TABLE IF NOT EXISTS listing_sites (source_id VARCHAR, instrument_uid VARCHAR,
+    street_key VARCHAR, zip5 VARCHAR);
 """
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
@@ -572,7 +582,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"))  # fmt: skip
+             ("tax_sale_events", "parcel_uid"), ("parcel_points", "parcel_uid"),
+             ("listing_numbers", "instrument_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1031,7 +1042,16 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "chapter_to"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
+                      "location_method"), ("lon",)),
+    "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),
+                        ("instrument_number",)),
 }  # fmt: skip
+# Supplements read from only some sources (the rest get no rows): the listing numbers of the
+# sources config/parcel_context.yaml lists.
+SUPPLEMENT_SOURCES: dict[str, Any] = {"listing_numbers": parcel_context.numbered_source}
+# A further condition on the lake rows, used when the lake table has the column it names.
+SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {"parcel_points": ("valid_to", "valid_to IS NULL")}
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
                       "value_parts")  # fmt: skip
@@ -1079,7 +1099,9 @@ def index_supplements(
             for table in tables:
                 lake, cols, keep = SUPPLEMENTS[table]
                 con.execute(f"DELETE FROM {table} WHERE source_id = ?", [sid])  # noqa: S608
-                files = source.files(sid, lake) if lake in has else []
+                only = SUPPLEMENT_SOURCES.get(table)
+                files = source.files(sid, lake) if lake in has and (
+                    only is None or only(sid)) else []  # fmt: skip
                 if not files:
                     continue
                 present = _columns(con, files)
@@ -1089,6 +1111,9 @@ def index_supplements(
                 conds = ["superseded_at IS NULL"] if "superseded_at" in present else []
                 if filled:
                     conds.append("(" + " OR ".join(f"{c} IS NOT NULL" for c in filled) + ")")
+                col, cond = SUPPLEMENT_WHERE.get(table, ("", ""))
+                if col in present:
+                    conds.append(cond)
                 select = ", ".join(c if c in present else f"NULL AS {c}" for c in cols)
                 where = f" WHERE {' AND '.join(conds)}" if conds else ""
                 reader = "read_parquet(?, union_by_name = true)"
@@ -2156,6 +2181,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
+            if table == "listing_sites":
+                parcel_context.store(con, log=print)
+                continue
             if table in STORED_VIEWS:
                 store_view(con, table, log=print)
                 continue
@@ -2176,6 +2204,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "parcel_facts")
     bankruptcy_facts.store(con)
     docket_events.store(con)
+    parcel_context.store(con)
     store_view(con, "ownership_periods")
     store_view(con, "chain_facts")
     store_recorder_coverage(con)
@@ -2324,6 +2353,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         store_view(con, table)
     bankruptcy_facts.store(con, log)
     docket_events.store(con, log)
+    parcel_context.store(con, log)
     store_recorder_coverage(con)
     store_leads(con, log)
     store_judgments(con)
