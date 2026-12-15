@@ -264,6 +264,10 @@ bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`
 satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
 moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
 
+`creditor_is_debtor` is true on a row where one of the creditors has the debtor's name key (two
+or more words): the record cannot tell the two sides apart. The row is flagged and kept; nothing
+guesses which side is which.
+
 ### Collect grade (A-F, DRAFT)
 
 The identity grade (A, B, C above) says only that the debtor and the owner are the same. Every

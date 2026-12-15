@@ -191,6 +191,9 @@ categories:
         sources: [ny.nyc.dof_property_tax_refunds]
       - rule: assessed_above_town_ratio
         kind: assessment_ratio
+        # Compares two numbers the sources print (the parcel's assessed / appraised ratio and
+        # the town's published ratio); no value is converted, adjusted or shown adjusted (the
+        # buyer's answers Q16). Stays off until the owner sets the gap.
         params:
           min_gap_points: null  # TODO(Brandon): percentage points above the town's ratio that count as over-assessed
         feeds: [ny.orpts.residential_assessment_ratios, ny.orpts.equalization_rates, ct.opm.equalized_grand_list]
@@ -303,8 +306,11 @@ categories:
         pattern: '\bESTATE OF\b|\bHEIRS?\b|\bDECEASED\b|\bDEC''?D\b'
         feeds: ['@parcel_rolls']
     note: >-
-      A deceased debtor is in inherited_property (death lists). Delinquency lists of every
-      kind are in tax_liens; here only the parcel-level delinquency supplement is used.
+      Context about a parcel, not a lead signal: vacant, absentee or abandoned status says
+      nothing about whether a debtor owes or can pay (the buyer's answers Q39), so no search
+      should rank or select leads by it. A deceased debtor is in inherited_property (death
+      lists). Delinquency lists of every kind are in tax_liens; here only the parcel-level
+      delinquency supplement is used.
 
   - id: inherited_property
     label: Inherited property

@@ -524,3 +524,21 @@ def test_claim_package_of_a_court_judgment(court: Any) -> None:
     assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
     c5 = cp.package(court, f"{CIV}:c5")
     assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"
+
+
+def test_a_creditor_with_the_debtors_name_is_flagged(tmp_path: Path) -> None:
+    """i6 names as its creditor a party with the debtor's own name: the row is flagged (the
+    sides cannot be told apart), not dropped; i1's creditor is someone else."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    world[LIENS]["party"].append(
+        {"party_id": "c2", "raw_name": "SMITH TESTOWNER ALPHA", "address_id": "a2"}
+    )
+    world[LIENS]["instrument_party"].append(
+        {"instrument_uid": "i6", "party_id": "c2", "role": "creditor"}
+    )
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert rows[f"{LIENS}:i6"]["creditor_is_debtor"] is True
+    assert rows[f"{LIENS}:i1"]["creditor_is_debtor"] is False
+    assert rows[f"{LIENS}:i4"]["creditor_is_debtor"] is False  # no creditor named

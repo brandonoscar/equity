@@ -159,7 +159,7 @@ A parcel the records show as vacant, condemned, under code enforcement, held by 
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 
-A deceased debtor is in inherited_property (death lists). Delinquency lists of every kind are in tax_liens; here only the parcel-level delinquency supplement is used.
+Context about a parcel, not a lead signal: vacant, absentee or abandoned status says nothing about whether a debtor owes or can pay (the buyer's answers Q39), so no search should rank or select leads by it. A deceased debtor is in inherited_property (death lists). Delinquency lists of every kind are in tax_liens; here only the parcel-level delinquency supplement is used.
 
 ## 13. Inherited property (`inherited_property`)
 
