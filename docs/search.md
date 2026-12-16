@@ -516,6 +516,44 @@ the grade each debtor-owner pair must get. It exits 1 on any failure, so a chang
 rules can be checked against what a person established from the documents. The pipeline's own
 acceptance cases stay in the owner-protected `tests/golden/`.
 
+## Match review (a person's decisions)
+
+`uv run python -m equity.match_review` records a person's decision on a debtor-owner pair in
+the run's append-only `match_decision_log.parquet` (`data/derived/<run>/`, git-ignored: it
+names people and reviewers), the same log the rules write (`equity.matching.decisions`):
+
+    uv run python -m equity.match_review show --run OH --debtor <debtor_ref> --owner <owner_ref>
+    uv run python -m equity.match_review decide --run OH --debtor <ref> --owner <ref> \
+        --level rejected --by <reviewer> --reason "the deed gives another middle name"
+    uv run python -m equity.match_review undo --run OH --decision <decision_id> \
+        --by <reviewer> --reason "recorded on the wrong pair"
+    uv run python -m equity.match_review history --run OH [--debtor <ref>] [--by <reviewer>]
+
+- **Levels** (`match_decision.level`, docs/definitions.md): `confirmed`, `likely`, `possible`
+  (name only, the C grade: no rule writes it, a person can store it) and `rejected`.
+- **Who, when, why:** `--by` and `--reason` are required; the time is the clock's (UTC).
+  decided_by is never read from git or the environment, and cannot start with `rule:`.
+- **Pair:** a debtor party, its instrument, the owner (or, for a lot no source names an owner
+  for, the parcel) and the parcel, as on a rule's row. Without `--instrument` and `--parcel`
+  the decision is written on every pair the run's rules hold for the debtor and owner; a pair
+  no rule made (a C lead) must be named and is checked against the index first.
+- **Undo:** `undo` appends a row naming the decision it withdraws (`evidence.undoes`, born
+  superseded); the pair's earlier decision, if any, is in force again. No row is ever deleted
+  or changed: a person's later row on a pair supersedes the earlier one, and rule runs never
+  supersede a person's row.
+- **show** lays the debtor and owner side by side (name, name_key, address, ZIP, record
+  county), then each pair's instrument, parcel and county, the rule that matched with its
+  evidence, the review queue's label, the grade from the code (`--grade`) with the level that
+  grade has by definition (A confirmed, B likely, C possible), the person's decision in force
+  and the pair's decision history. `--json` for the same as JSON.
+- **Name frequency is display only.** Beside each pair, `show` counts the party records in the
+  index with the same name_key in the run's state, and in the parcel's county (a record from
+  that county's source, or owning a parcel there; restricted sources not counted). The counts
+  never lift or lower a grade or a level: using name rarity in a grade needs the owner's
+  sign-off.
+- **Not applied downstream.** A person's `rejected` or `confirmed` is recorded and shown only;
+  leads, totals and exports do not read it. Whether they should is the owner's decision.
+
 ## SQL (CLI, notebooks, or the MCP server)
 
 The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
