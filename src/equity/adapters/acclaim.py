@@ -722,6 +722,25 @@ class AcclaimRecorderIndex(Adapter):
         if not strays <= own:
             raise RuntimeError(f"{stop}, and {other}'s own search does not list it")
         if own == strays:
+            self._searched_again(day, other, {row_id(r) for r in rows}, stop)
+
+    def _searched_again(self, day: date, other: date, shown: set[str], stop: str) -> None:
+        """The grid for `day` is all of `other`'s grid, so it may be the grid of the search
+        before (stale). Search a day of the week before that shows other rows, then `day` again:
+        the same rows again are `day`'s own answer (oh.hamilton 2007-03-17, a Saturday, shows
+        the two rows of Sunday 2007-03-18, all that day's search shows); other rows stop."""
+        for back in range(1, 8):
+            prior = day - timedelta(days=back)
+            try:
+                prior_rows = self._searched_rows(prior)[1]
+            except UnreadableDay:
+                continue
+            if prior_rows and {row_id(r) for r in prior_rows} != shown:
+                break
+        else:
+            raise RuntimeError(f"{stop}: it is {other}'s whole grid, and so is every grid of "
+                               "the week before")  # fmt: skip
+        if {row_id(r) for r in self._searched_rows(day)[1]} != shown:
             raise RuntimeError(f"{stop}: it is {other}'s whole grid (a stale grid)")
 
     def fetch(self, request: FetchRequest) -> Fetched:

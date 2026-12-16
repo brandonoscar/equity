@@ -650,7 +650,7 @@ def test_a_grid_of_another_days_rows_only_is_an_empty_day_if_that_day_lists_them
     out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)]
     (issue,) = _of(out, "data_issue")
     assert issue["issue_code"] == "rows_of_other_day" and not _of(out, "instrument")
-    with pytest.raises(RuntimeError, match="2026-12-02's whole grid"):
+    with pytest.raises(RuntimeError, match="2026-12-02's whole grid, and so is every grid"):
         _adapter(sid, FakeAcclaim(cfg, [stray])).fetch(FetchRequest({"day": "2026-12-01"}))
     with pytest.raises(RuntimeError, match="own search does not list it"):
         _adapter(sid, FakeAcclaim(cfg, [stray], then=[[more]])).fetch(
@@ -668,6 +668,38 @@ def test_a_grid_of_another_days_rows_only_is_an_empty_day_if_that_day_lists_them
     with pytest.raises(RuntimeError, match="2026-12-02 cannot be read: HTTP 500") as e:
         a.fetch(FetchRequest({"day": "2026-12-01"}))
     assert not isinstance(e.value, UnreadableDay)  # not a gap of 2026-12-01
+
+
+def test_a_grid_that_is_another_days_whole_grid_is_searched_again() -> None:
+    """oh.hamilton 2007-03-17 (a Saturday) shows the two rows of Sunday 2007-03-18, all that
+    day's own search shows. The grid may be the search before's (stale): after a day of the
+    week before that shows other rows, the day is searched again; the same rows again make it a
+    day with no rows of its own, other rows stop."""
+    sid = "fl.duval.recorder_index"
+    cfg = _cfg(sid)
+    stray = _raw(
+        cfg,
+        item_id=2,
+        instrument="2026277001",
+        book_page="1/2",
+        doc_type="DEED",
+        party1="TESTOWNER C",
+        party2="TESTOWNER D",
+        recorded="2026/12/02",
+    )
+    prior = _raw(cfg, item_id=1, instrument="2026275001", book_page="1/1", doc_type="DEED",
+                 party1="TESTOWNER A", party2="TESTOWNER B", recorded="2026/11/30")  # fmt: skip
+    t = FakeAcclaim(cfg, [stray], then=[[stray], [prior], [stray]])
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["rows"] == [] and body["missing"] == 0
+    assert [r["item_id"] for r in body["other_day"]] == [2]
+    assert [u for u, _ in t.posts if u == cfg.search_url] == [cfg.search_url] * 4
+    days = [f for u, f in t.posts if u == cfg.search_url]
+    assert days[1] != days[0] and days[2] not in (days[0], days[1]) and days[3] == days[0]
+    with pytest.raises(RuntimeError, match="2026-12-02's whole grid \\(a stale grid\\)"):
+        _adapter(sid, FakeAcclaim(cfg, [stray], then=[[stray], [prior], [prior]])).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
 
 
 def test_record_time() -> None:
