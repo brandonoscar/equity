@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 import yaml
 
-from equity.adapters.base import REGISTRY, Fetched, FetchRequest, register
+from equity.adapters.base import REGISTRY, Fetched, FetchRequest
 from equity.adapters.http import Response
 from equity.adapters.socrata_parcels import (
     API_DIR,
@@ -212,10 +212,10 @@ def test_all_configs_load_with_unique_new_source_ids() -> None:
     assert len(set(ids)) == len(ids)
     taken = {c.source_id for c in REGISTRY if not issubclass(c, ApiParcelAdapter)}
     assert not set(ids) & taken
-    for cls in adapters:  # registering is idempotent; registry.py will list them later
-        if cls not in REGISTRY:
-            register(cls)
-    assert {c.source_id for c in REGISTRY} >= set(ids)
+    # registry.py already registered them. Registering the classes built here would add a
+    # second class per source id to the shared REGISTRY for the rest of the test run.
+    registered = [c.source_id for c in REGISTRY if c.source_id in set(ids)]
+    assert sorted(registered) == sorted(ids)
 
 
 def test_ny_star_exemption_codes_are_the_homestead_flag() -> None:

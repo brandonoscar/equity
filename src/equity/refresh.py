@@ -88,6 +88,27 @@ def rules(config_dir: Path | None = None) -> list[Rule]:
     return out
 
 
+FIXED = "fixed"  # publisher_updates value: a closed extract the publisher does not add to
+
+
+def publisher_updates(config_dir: Path | None = None) -> dict[str, float | str | None]:
+    """refresh.yaml `publisher_updates`: how often the publisher adds to each listed source,
+    in hours, FIXED for a closed extract, or None when no cadence is stated. Read for reports
+    only; `due` never schedules from it."""
+    raw = _load("refresh.yaml", config_dir).get("publisher_updates") or {}
+    out: dict[str, float | str | None] = {}
+    for sid, value in raw.items():
+        if value is None or value == FIXED:
+            out[str(sid)] = value
+        elif isinstance(value, int | float) and not isinstance(value, bool) and value > 0:
+            out[str(sid)] = float(value)
+        else:
+            raise ValueError(
+                f"refresh.yaml publisher_updates {sid}: hours > 0, {FIXED!r} or null, not {value!r}"
+            )
+    return out
+
+
 def rule_for(source_id: str, rule_list: list[Rule]) -> Rule | None:
     return next((r for r in rule_list if r.covers(source_id)), None)
 

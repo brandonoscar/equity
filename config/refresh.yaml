@@ -361,3 +361,177 @@ rules:
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]
     every_hours: 168
     mode: rebuild
+
+# How often the publisher adds to or replaces each recorder index, recorded-transfer file and
+# business registry that no rule above schedules (P31). This is what the publisher does, not a
+# schedule: equity.refresh never reads it to start a build (a recorder index is one partition
+# per recording day, so a rebuild would fetch every day again; these are refreshed by hand, as
+# the header says). equity.county_coverage shows it beside each source's refresh rule.
+#
+#   <source_id>: <hours>   the publisher's stated cadence (24 daily, 168 weekly, 720 monthly),
+#                          cited in a comment with the page or the repo note that states it
+#   <source_id>: fixed     a closed extract: the dataset covers fixed years and is not added to
+#   <source_id>: null      the publisher states no cadence (not guessed)
+#
+# Every recorder index and business registry without a rule (equity.county_coverage groups
+# "recorder" and "business") is listed here (tests/test_refresh.py), and so are the recorded
+# transfer files gaps.md counts as deeds.
+publisher_updates:
+  # -- Recorder and clerk indexes ------------------------------------------------------------
+  # One index file per recording day (config/recorders/fl.hillsborough.or.yaml):
+  # https://publicrec.hillsclerk.com/OfficialRecords/DailyIndexes/
+  fl.hillsborough.or: 24
+  # Weekly Official Records index files: https://subscriber.hernandoclerk.com/
+  # (config/recorders/fl.hernando.or.yaml)
+  fl.hernando.or: 168
+  # The current-year ORI file runs "from January 1 through last Sunday":
+  # https://apps.putnam-fl.com/bocc/putsubs/main.php (config/recorders/fl.putnam.or.yaml)
+  fl.putnam.or: 168
+  # Searched one recording day at a time; the sites show how far the index is released or
+  # verified ("Released through date", verifyDate) but state no posting cadence.
+  ca.orange.recorder_index: null
+  ca.san_mateo.recorder_index: null
+  de.sussex.recorder_index: null
+  fl.duval.recorder_index: null
+  fl.indian_river.recorder_index: null
+  fl.martin.recorder_index: null
+  fl.santa_rosa.recorder_index: null
+  fl.wakulla.recorder_index: null
+  ky.fayette.recorder_index: null
+  ms.desoto.recorder_index: null
+  nj.union.recorder_index: null
+  ny.erie.clerk_index: null
+  oh.hamilton.recorder_index: null
+  sc.horry.recorder_index: null
+  tx.aransas.recorder_index: null
+  tx.burnet.recorder_index: null
+  tx.calhoun.recorder_index: null
+  tx.carson.recorder_index: null
+  tx.colorado.recorder_index: null
+  tx.dallam.recorder_index: null
+  tx.delta.recorder_index: null
+  tx.donley.recorder_index: null
+  tx.harris.clerk.rp: null
+  tx.mclennan.recorder_index: null
+  tx.somervell.recorder_index: null
+  tx.taylor.recorder_index: null
+  tx.williamson.recorder_index: null
+  ut.utah.recorder_index: null
+  # NYC ACRIS and Philadelphia real estate transfers (open-data tables): no cadence recorded.
+  ny.nyc.acris.real: null
+  ny.nyc.acris.personal: null
+  pa.philadelphia.rtt: null
+  # Nebraska and Texas recorder scaffolds (config/recorders/ne.*, tx.*): no cadence checked yet.
+  ne.adams.recorder_index: null
+  ne.antelope.recorder_index: null
+  ne.banner.recorder_index: null
+  ne.boone.recorder_index: null
+  ne.box_butte.recorder_index: null
+  ne.boyd.recorder_index: null
+  ne.brown.recorder_index: null
+  ne.burt.recorder_index: null
+  ne.butler.recorder_index: null
+  ne.cass.recorder_index: null
+  ne.cedar.recorder_index: null
+  ne.chase.recorder_index: null
+  ne.clay.recorder_index: null
+  ne.colfax.recorder_index: null
+  ne.cuming.recorder_index: null
+  ne.dakota.recorder_index: null
+  ne.dawes.recorder_index: null
+  ne.dawson.recorder_index: null
+  ne.fillmore.recorder_index: null
+  ne.frontier.recorder_index: null
+  ne.furnas.recorder_index: null
+  ne.gage.recorder_index: null
+  ne.garden.recorder_index: null
+  ne.garfield.recorder_index: null
+  ne.gosper.recorder_index: null
+  ne.greeley.recorder_index: null
+  ne.hall.recorder_index: null
+  ne.hamilton.recorder_index: null
+  ne.harlan.recorder_index: null
+  ne.hitchcock.recorder_index: null
+  ne.howard.recorder_index: null
+  ne.jefferson.recorder_index: null
+  ne.johnson.recorder_index: null
+  ne.kearney.recorder_index: null
+  ne.keith.recorder_index: null
+  ne.knox.recorder_index: null
+  ne.madison.recorder_index: null
+  ne.merrick.recorder_index: null
+  ne.nance.recorder_index: null
+  ne.nemaha.recorder_index: null
+  ne.nuckolls.recorder_index: null
+  ne.pawnee.recorder_index: null
+  ne.perkins.recorder_index: null
+  ne.phelps.recorder_index: null
+  ne.pierce.recorder_index: null
+  ne.platte.recorder_index: null
+  ne.red_willow.recorder_index: null
+  ne.rock.recorder_index: null
+  ne.saline.recorder_index: null
+  ne.saunders.recorder_index: null
+  ne.scotts_bluff.recorder_index: null
+  ne.seward.recorder_index: null
+  ne.sioux.recorder_index: null
+  ne.stanton.recorder_index: null
+  ne.thayer.recorder_index: null
+  ne.thurston.recorder_index: null
+  ne.valley.recorder_index: null
+  ne.washington.recorder_index: null
+  ne.wayne.recorder_index: null
+  ne.webster.recorder_index: null
+  ne.york.recorder_index: null
+  tx.andrews.recorder_index: null
+  tx.ector.recorder_index: null
+  tx.kaufman.recorder_index: null
+  tx.lamar.recorder_index: null
+  tx.mills.recorder_index: null
+  tx.navarro.recorder_index: null
+  tx.palo_pinto.recorder_index: null
+  tx.randall.recorder_index: null
+  tx.rockwall.recorder_index: null
+  tx.winkler.recorder_index: null
+  tx.wood.recorder_index: null
+  # -- Recorded-transfer and sales files -------------------------------------------------------
+  # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
+  # https://data.illinois.gov/d/it54-y4c6
+  il.ptax.transfers: 168
+  # Cook County Assessor parcel sales ('updated 2026-11' when read; no cadence stated) and the
+  # Maryland SDAT transfers (no cadence recorded).
+  il.cook.sales: null
+  md.sdat.transfers_1: null
+  md.sdat.transfers_2: null
+  md.sdat.transfers_3: null
+  # Indiana sales disclosures: one zip per year on www.stats.indiana.edu/topic/sdf.asp; how
+  # often a year's zip is replaced is not stated.
+  in.dlgf.sales_disclosures: null
+  # Cook County Recorder open-data extracts, one dataset per recording year (2011 to 2015).
+  il.cook.recorder_foreclosures_2011: fixed
+  il.cook.recorder_foreclosures_2012: fixed
+  il.cook.recorder_mortgages_2011: fixed
+  il.cook.recorder_mortgages_2012: fixed
+  il.cook.recorder_mortgages_2013_2015: fixed
+  il.cook.recorder_quitclaims_2011: fixed
+  il.cook.recorder_quitclaims_2012: fixed
+  il.cook.recorder_quitclaims_2013_2015: fixed
+  # -- Business registries (docs/sources/business-registry-sources.md, "Format / frequency") --
+  # Socrata, daily (verified): https://data.colorado.gov/Business/Business-Entities-in-Colorado/4ykn-tg5h
+  co.sos.business: 24
+  # Socrata, daily (verified):
+  # https://data.ct.gov/Business/Connecticut-Business-Registry-Business-Master/n7gp-d28j
+  ct.sos.business: 24
+  # Iowa Data Hub dataset 554, "refreshed monthly": https://data.iowa.gov/catalog/dataset/554
+  ia.sos.business: 720
+  # "Active entities as of the last business day of the month": https://data.ny.gov/d/n9v6-gdp6
+  ny.sos.business: 720
+  # Weekly export of new entities; the index keeps the last 31 weeks:
+  # https://business.sos.ri.gov/corp/WeeklyCorpExport/WeeklyCorpExportList.asp
+  ri.sos.business: 168
+  # DC DLCP ArcGIS layers: the research table says "about daily", which is not a stated
+  # cadence. Oregon tckn-sxa6: none recorded. Pennsylvania xvd7-5r2c: "weekly" from third
+  # parties, unverified (the host was blocked when checked).
+  dc.dlcp.business: null
+  or.sos.business: null
+  pa.dos.business: null
