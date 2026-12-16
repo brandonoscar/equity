@@ -1,0 +1,38 @@
+# Tax-warrant and top-delinquent-taxpayer list rows linked to the recorded instrument in the
+# county's land records that carries the same debtor name, amount and date (equity.tax_list_links,
+# rule tax_list_link.name_amount_date, table rule_output). Exact comparisons only; nothing is
+# scored or guessed.
+#
+# lists: {list source_id: spec}
+#   date       how the list row's date (instrument.recorded_on as the list adapter stores it)
+#              is compared with the recording date:
+#                same_day      equal: the list prints the warrant's filing (docketing) date
+#                on_or_before  the recording is on or before the list's date: the list prints
+#                              only an "as of" date, not the warrant's (FL DOR)
+#   recorders  {recorder source_id: [doc_type, ...]}: the recorded instruments compared, in
+#              the list row's county (instrument.jurisdiction, five digits) only
+# A link needs: a debtor of each with the same name_key (words upper-cased, punctuation
+# dropped, filler words and suffixes removed, sorted; two or more words) and the same
+# generational suffixes (JR, SR, II ...; both none counts as the same), principal_amount equal
+# to the cent on both (neither blank nor zero), and the date rule. Every recorded instrument
+# that qualifies gets a row; `candidates` says how many there are for the list row.
+#
+# Read 2026-12-15 in the lake: ny.dtf.tax_warrants rows for Erie (36029) filed 2016-12-12 ..
+# 2017-08-23 (125) and Erie 108T / 108 / 135 warrants: 124 of the 125 share amount and date
+# with one; fl.dor.tax_warrants rows for Putnam (12107, 7): all 7 share the amount of a
+# Putnam LN recorded before the list date.
+# Not listed: Hillsborough (LN, LNCORPTX) and Hernando (LIEN) index no amount; Oklahoma's
+# top 100 names no county.
+lists:
+  ny.dtf.tax_warrants:
+    date: same_day
+    recorders: {ny.erie.clerk_index: [TAX_LIEN_STATE]}
+  ny.dtf.top100_individuals:
+    date: same_day
+    recorders: {ny.erie.clerk_index: [TAX_LIEN_STATE]}
+  ny.dtf.top100_businesses:
+    date: same_day
+    recorders: {ny.erie.clerk_index: [TAX_LIEN_STATE]}
+  fl.dor.tax_warrants:
+    date: on_or_before
+    recorders: {fl.putnam.or: [STATUTORY_LIEN, TAX_LIEN_STATE]}

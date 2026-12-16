@@ -1,0 +1,181 @@
+# CourtListener (Free Law Project) docket bulk file: registrations of federal judgments in
+# another district (28 U.S.C. 1963), written as judgment_lien_filing rows (venue court, kind
+# foreign_registration). Read by src/equity/adapters/federal/courtlistener_registrations.py.
+#
+# The same quarterly snapshot as us.courtlistener.dockets (bulk-data/dockets-<YYYY-MM-DD>.csv
+# .bz2, 5,144,011,100 bytes on 2026-09-30), streamed in byte ranges and decompressed as it
+# arrives, never written whole to disk. Columns used: id, court_id, docket_number,
+# docket_number_core, cause, nature_of_suit, case_name, case_name_full, date_filed,
+# date_terminated. The bulk export has no docket entries (no docket-entry object under
+# bulk-data/, listed 2026-12-15), so the docket text is not available: only the docket row.
+#
+# What marks a registration: the docket's `cause`, the cause the clerk entered in CM/ECF
+# ("28:1963 Registration of judgment from another district", "Registration of Foreign
+# Judgment", SDNY's "M 18-302 Registration of Foreign Judgment"). A docket whose cause matches
+# cause_pattern (case-insensitive) is one registration, whatever its case type (most are 'mc'
+# or 'mi'; some courts open them as 'cv' or, in D. Colo., 'rj'). Nothing else is read as one:
+# not the case name, not the case type, not nature_of_suit.
+# Sample, 2026-12-15: the first 200 MB (compressed) of dockets-2026-09-30.csv.bz2, 2,626,269
+# rows (about 3.6% of the 72,998,758): 168 dockets matched, in 19 district courts (flmd 80,
+# gand 28, nysd 16, flsd 10, dcd 4, njd 4, mdd 4, ...); 127 'mc', 27 'mi', 12 'cv', 2 'rj';
+# causes 'Registration of Foreign Judgment' 79, '28:1963 Registration of judgment from
+# another district' 70, 'M 18-302 Registration of Foreign Judgment' 15, 'Registration of
+# Foreign Judgments' 2, '28:1963 - Registration of Judgment From Another District' 1,
+# '28:1404 Registration of Judgment' 1. 165 of the 168 captions are "A v. B" (the original
+# case's parties); none names the original court and case number.
+# Not caught (no cause entered): D. Colo. 'rj' dockets with a blank cause (23 in the sample)
+# or 'Civil Miscellaneous Case' (22), C.D. Cal. 'mc' dockets with cause 'Civil Miscellaneous
+# Case' whose captions name judgment-recovery companies, and one E.D. Mich. 'mc' captioned
+# "Certification of Judgment <case> <district>" with a blank cause. Their type or caption
+# suggests a registration, but no field says so.
+# TODO(Brandon): confirm whether D. Colo. case type 'rj' is "registered judgment" (then list it
+# under registration_case_types: {cod: [rj]}); not listed until a court source says so.
+source_id: us.courtlistener.judgment_registrations
+bucket: https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/
+prefix: bulk-data/dockets-
+chunk_bytes: 16777216
+cause_pattern: '^\s*28\s*:\s*0*1963\b|\bregist(?:er|ered|ering|ration)\s+(?:of\s+)?(?:a\s+)?(?:foreign\s+)?judgments?\b'
+# {court_id: [case types]}: dockets of these types are registrations whatever their cause.
+registration_case_types: {}
+#
+# Linking a registration to its judgment (rule registrations.caption_cites_case, version 1):
+# the caption (case_name and case_name_full, read together) names exactly one district court below (its
+# long name "Southern District of Florida", CourtListener's short name "S.D. Florida" or its
+# citation "S.D. Fla.", compared case-insensitively with spaces collapsed) other than the
+# registering court, and exactly one civil case number ("[office:]yy-cv-number", "yy-c-",
+# "yy civ"). The FJC IDB money judgments in the lake (us.fjc.idb.civil_judgments,
+# us.fjc.idb.direct.civil_judgments: court_case + judgment, current rows) of that court whose
+# case_number_norm is <office>:<yy><number padded to 5> (any office when the caption gives
+# none) are the candidates; exactly one judgment_uid links, none or several leave it unlinked.
+# No name, amount or date is compared. Read when the snapshot is extracted (fetch), so a
+# relink needs a new extract.
+#
+# Model: one court_case per registration docket (case_uid courtlistener:<docket id>, the
+# us.courtlistener.dockets uid of the same docket; court_id us.<court>, case_number_norm
+# <office>:<docket core>, case_type 'judgment_registration'), the caption split once at the
+# first " v. " into a plaintiff and a defendant party; and one judgment_lien_filing (venue
+# court, kind foreign_registration, filed_on = date_filed, index_reference = the docket
+# number) for a docket with a filing date and a county (court_counties). judgment_uid is the
+# linked FJC judgment's, else courtlistener:<docket id>:registered (the judgment as the
+# registering court dockets it; no judgment row is written for it). A linked registration
+# also gives a clock_event 'registered_other_district' on the FJC judgment (related_case_uid
+# = the registration's case_uid), which needs no county.
+#
+# court_counties: {court_id: county FIPS} for judgment_lien_filing.county_fips, which must be
+# a county. A district court sits in more than one county and the docket row names no county
+# or courthouse, so only a district that is one county-equivalent is listed. Registrations in
+# other courts get their court_case and parties, no filing row (counted as no_county).
+# TODO(Brandon): a division (office code) -> courthouse county table per district would place
+# the rest; the U.S. Courts district/division code table found (bankruptcynotices.uscourts.gov,
+# November 2024) lists bankruptcy offices, whose codes differ from the district courts'
+# (D. Md. Greenbelt is 0 there, 8 on district dockets), so it was not used.
+court_counties:
+  dcd: "11001"  # District of Columbia: the district is the one county-equivalent
+#
+# The 94 district courts the FJC IDB covers (court ids from
+# config/courts_federal/us.fjc.idb.direct.civil_judgments.yaml), with CourtListener's
+# short_name and citation_string (bulk-data/courts-2026-09-30.csv.bz2). A short name
+# "X.D. <State>" also reads as "<Northern|Southern|Eastern|Western|Middle|Central> District of
+# <State>", "D. <State>" as "District of <State>". A name that is also a party's
+# ("Virgin Islands", "Northern Mariana Islands") is given in its court form only.
+districts:
+  akd: ["D. Alaska", "D. Alaska"]
+  almd: ["M.D. Alabama", "M.D. Ala."]
+  alnd: ["N.D. Alabama", "N.D. Ala."]
+  alsd: ["S.D. Alabama", "S.D. Ala."]
+  ared: ["E.D. Arkansas", "E.D. Ark."]
+  arwd: ["W.D. Arkansas", "W.D. Ark."]
+  azd: ["D. Arizona", "D. Ariz."]
+  cacd: ["C.D. California", "C.D. Cal."]
+  caed: ["E.D. California", "E.D. Cal."]
+  cand: ["N.D. California", "N.D. Cal."]
+  casd: ["S.D. California", "S.D. Cal."]
+  cod: ["D. Colorado", "D. Colo."]
+  ctd: ["D. Connecticut", "D. Conn."]
+  dcd: ["District of Columbia", "D.D.C."]
+  ded: ["D. Delaware", "D. Del."]
+  flmd: ["M.D. Florida", "M.D. Fla."]
+  flnd: ["N.D. Florida", "N.D. Fla."]
+  flsd: ["S.D. Florida", "S.D. Fla."]
+  gamd: ["M.D. Georgia", "M.D. Ga."]
+  gand: ["N.D. Georgia", "N.D. Ga."]
+  gasd: ["S.D. Georgia", "S.D. Ga."]
+  gud: ["D. Guam", "D. Guam"]
+  hid: ["D. Hawaii", "D. Haw."]
+  iand: ["N.D. Iowa", "N.D. Iowa"]
+  iasd: ["S.D. Iowa", "S.D. Iowa"]
+  idd: ["D. Idaho", "D. Idaho"]
+  ilcd: ["C.D. Illinois", "C.D. Ill."]
+  ilnd: ["N.D. Illinois", "N.D. Ill."]
+  ilsd: ["S.D. Illinois", "S.D. Ill."]
+  innd: ["N.D. Indiana", "N.D. Ind."]
+  insd: ["S.D. Indiana", "S.D. Ind."]
+  ksd: ["D. Kansas", "D. Kan."]
+  kyed: ["E.D. Kentucky", "E.D. Ky."]
+  kywd: ["W.D. Kentucky", "W.D. Ky."]
+  laed: ["E.D. Louisiana", "E.D. La."]
+  lamd: ["M.D. Louisiana", "M.D. La."]
+  lawd: ["W.D. Louisiana", "W.D. La."]
+  mad: ["D. Massachusetts", "D. Mass."]
+  mdd: ["D. Maryland", "D. Maryland"]
+  med: ["D. Maine", "D. Me."]
+  mied: ["E.D. Michigan", "E.D. Mich."]
+  miwd: ["W.D. Michigan", "W.D. Mich."]
+  mnd: ["D. Minnesota", "D. Minnesota"]
+  moed: ["E.D. Missouri", "E.D. Mo."]
+  mowd: ["W.D. Missouri", "W.D. Mo."]
+  msnd: ["N.D. Mississippi", "N.D. Miss."]
+  mssd: ["S.D. Mississippi", "S.D. Miss."]
+  mtd: ["D. Montana", "D. Mont."]
+  nced: ["E.D. North Carolina", "E.D.N.C."]
+  ncmd: ["M.D. North Carolina", "M.D.N.C."]
+  ncwd: ["W.D. North Carolina", "W.D.N.C."]
+  ndd: ["D. North Dakota", "D.N.D."]
+  ned: ["D. Nebraska", "D. Neb."]
+  nhd: ["D. New Hampshire", "D.N.H."]
+  njd: ["D. New Jersey", "D.N.J."]
+  nmd: ["D. New Mexico", "D.N.M."]
+  nmid: ["District of the Northern Mariana Islands", "N. Mar. I."]
+  nvd: ["D. Nevada", "D. Nev."]
+  nyed: ["E.D. New York", "E.D.N.Y"]
+  nynd: ["N.D. New York", "N.D.N.Y."]
+  nysd: ["S.D. New York", "S.D.N.Y."]
+  nywd: ["W.D. New York", "W.D.N.Y."]
+  ohnd: ["N.D. Ohio", "N.D. Ohio"]
+  ohsd: ["S.D. Ohio", "S.D. Ohio"]
+  oked: ["E.D. Oklahoma", "E.D. Okla."]
+  oknd: ["N.D. Oklahoma", "N.D. Okla."]
+  okwd: ["W.D. Oklahoma", "W.D. Okla."]
+  ord: ["D. Oregon", "D. Or."]
+  paed: ["E.D. Pennsylvania", "E.D. Pa."]
+  pamd: ["M.D. Pennsylvania", "M.D. Penn."]
+  pawd: ["W.D. Pennsylvania", "W.D. Pa."]
+  prd: ["D. Puerto Rico", "D.P.R."]
+  rid: ["D. Rhode Island", "D.R.I."]
+  scd: ["D. South Carolina", "D.S.C."]
+  sdd: ["D. South Dakota", "D.S.D."]
+  tned: ["E.D. Tennessee", "E.D. Tenn."]
+  tnmd: ["M.D. Tennessee", "M.D. Tenn."]
+  tnwd: ["W.D. Tennessee", "W.D. Tenn."]
+  txed: ["E.D. Texas", "E.D. Tex."]
+  txnd: ["N.D. Texas", "N.D. Tex."]
+  txsd: ["S.D. Texas", "S.D. Tex."]
+  txwd: ["W.D. Texas", "W.D. Tex."]
+  utd: ["D. Utah", "D. Utah"]
+  vaed: ["E.D. Virginia", "E.D. Va."]
+  vawd: ["W.D. Virginia", "W.D. Va."]
+  vid: ["District of the Virgin Islands", "D.V.I."]
+  vtd: ["D. Vermont", "D. Vt."]
+  waed: ["E.D. Washington", "E.D. Wash."]
+  wawd: ["W.D. Washington", "W.D. Wash."]
+  wied: ["E.D. Wisconsin", "E.D. Wis."]
+  wiwd: ["W.D. Wisconsin", "W.D. Wis."]
+  wvnd: ["N.D. West Virginia", "N.D.W. Va."]
+  wvsd: ["S.D. West Virginia", "S.D.W. Va"]
+  wyd: ["D. Wyoming", "D. Wyo."]
+terms:
+  url: https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data
+  summary: "CourtListener bulk data (Free Law Project): 'Our bulk data files are free of known copyright restrictions', marked with the Creative Commons Public Domain Mark 1.0. Public S3 bucket com-courtlistener-storage, no login, free; bucket robots.txt answers 404 (no restrictions; rechecked 2026-12-15). The underlying docket data is from PACER and court websites (public records)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

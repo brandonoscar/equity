@@ -1,0 +1,69 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "RECONV",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 59DBE8"
+   ],
+   "grantors": [
+    "TESTOWNER 4992FE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-01584"
+  },
+  {
+   "code": "CONSNT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 95D005",
+    "TESTOWNER 704F42",
+    "TESTOWNER BDF5AB"
+   ],
+   "grantors": [
+    "TESTOWNER BC983E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-01583"
+  },
+  {
+   "code": "DOT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER FF06DE"
+   ],
+   "grantors": [
+    "TESTOWNER 1645B8",
+    "TESTOWNER 66AF4D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-01582"
+  },
+  {
+   "code": "EASE",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 4D15B8"
+   ],
+   "grantors": [
+    "TESTOWNER 34941C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-01580"
+  }
+ ],
+ "rows_read": 20,
+ "to": "2025-06-06",
+ "total": 78
+}

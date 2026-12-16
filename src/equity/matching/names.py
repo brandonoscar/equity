@@ -35,7 +35,9 @@ Debtor names (debtor_name_variants) also print aliases, each the same debtor:
 from __future__ import annotations
 
 import re
+from datetime import date
 from decimal import Decimal
+from typing import Any
 
 from equity.matching.orgs import _ORG_WORDS, classify
 
@@ -260,4 +262,117 @@ def debtor_name_variants(raw: str | None) -> list[tuple[str, str]]:
         if n != whole and key not in seen:
             seen.add(key)
             out.append((n, kind))
+    return out
+
+
+# Trust facts an owner string prints (docs/definitions.md "Trust facts"): what the string says
+# about a trust, read only where it is printed, never inferred. Bump the version when a pattern
+# changes (the search index's trust_facts table carries it).
+TRUST_FACTS_VERSION = "1"
+# Revocability, as printed. REV alone is also an abbreviation of Reverend, so it counts only
+# right before a word of a trust's name (REV LIV TR, REV TRUST); the other forms are
+# unambiguous. IRREVOCABLE is tried first (REVOCABLE never matches inside it: no word break).
+TRUST_REVOCABILITY: tuple[tuple[str, str], ...] = (
+    ("irrevocable", r"\b(IRREVOCABLE|IRREVOC|IRREV)\b"),
+    ("revocable", r"\b(REVOCABLE|REVOC)\b|\bREV\b(?=\s+(LIV|LIVING|TR|TRS|TRST|TRUST|FAM|"
+                  r"FAMILY)\b)"),
+)  # fmt: skip
+_REVOCABILITY = [(v, re.compile(p)) for v, p in TRUST_REVOCABILITY]
+# Words that only a trust's own name carries before TR or TRST ("SMITH FAMILY REV TR"): there
+# the abbreviation is the trust's name, elsewhere ("SMITH JOHN A TR") it may be the trustee.
+_NAME_QUALIFIERS = {"REVOCABLE", "IRREVOCABLE", "REVOC", "IRREVOC", "REV", "IRREV", "LIVING",
+                    "LIV", "FAMILY", "FAM"}  # fmt: skip
+_TRUST_END = re.compile(r"\b(TRUST|TRST|TR)\b")
+# A trust number printed right after the trust word ("LAND TRUST NO 1234", "TRUST #5").
+_TRUST_NO = re.compile(r"(?:\s+(?:NO\.?|NUMBER)\s*|\s*#\s*)\d[0-9A-Z-]*\b")
+# TRUST followed by one of these names a company (BANK & TRUST CO, WILMINGTON TRUST NA).
+_COMPANY_AFTER = {"CO", "COMPANY", "CORP", "CORPORATION", "INC", "BANK", "NA", "N",
+                  "NATIONAL", "LLC", "LTD", "ASSOCIATION", "ASSN", "FSB", "SERVICES", "SVCS",
+                  "GROUP"}  # fmt: skip
+# Where a trust's printed name can start: after a comma, semicolon or bracket, after "TRUSTEE
+# OF" (and TTEE, TR, TRS ... OF, FOR, UNDER), after C/O, FBO, U/A, or a date marker.
+_NAME_START = re.compile(
+    r"[,;()]|\bC\s*/\s*O\b|\bFBO\b|\bU\s*/\s*[AD](\s*/\s*[ADT])?\b|\b(DTD|DATED)\b|"
+    r"\b(AS\s+)?(TRUSTEES?|TTEES?|TRSTEES?|TRSTE|TRS|TR)\s+(OF|FOR|UNDER)\b"
+)
+_LEADING = re.compile(r"^(?:[\s&+/.-]|AND\b|\d{1,2}\s*[/-]\s*\d{1,2}\s*[/-]\s*\d{2,4}\b)+")
+_MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8,
+           "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}  # fmt: skip
+# A trust's date: a marker (DTD, DATED, U/A, U/A/D, UAD, UTD, UDT, U/D, U/D/T), optionally
+# DTD or DATED again, then a date as month/day/year or "MONTH DAY, YEAR".
+_TRUST_DATE = re.compile(
+    r"\b(?:DTD|DATED|U\s*/\s*[AD](?:\s*/\s*[ADT])?|UAD|UTD|UDT|UA)\b\.?\s*(?:(?:DTD|DATED)\b\.?\s*)?"
+    r"(?:(?P<m>\d{1,2})\s*[/-]\s*(?P<d>\d{1,2})\s*[/-]\s*(?P<y>\d{4}|\d{2})\b"
+    r"|(?P<mon>JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s+(?P<md>\d{1,2})"
+    r"(?:ST|ND|RD|TH)?,?\s+(?P<my>\d{4})\b)"
+)
+
+
+def _trust_date(m: re.Match[str]) -> tuple[str, date | None]:
+    """The printed date and, when it prints a four-digit year and is a real day, that date.
+    A two-digit year prints no century, so it gives no date (the text is kept)."""
+    if m.group("mon"):
+        y, mo, d = m.group("my"), _MONTHS[m.group("mon")], int(m.group("md"))
+        text = m.group(0)[m.start("mon") - m.start(0) :]
+    else:
+        y, mo, d = m.group("y"), int(m.group("m")), int(m.group("d"))
+        text = m.group(0)[m.start("m") - m.start(0) :]
+    when = None
+    if len(y) == 4:
+        try:
+            when = date(int(y), mo, d)
+        except ValueError:
+            when = None
+    return text.strip(), when
+
+
+def _trust_names(s: str) -> list[str]:
+    """Each trust name the string prints, as printed: from where the name can start
+    (_NAME_START, or after the previous name) to the trust word and any trust number."""
+    out: list[str] = []
+    floor = 0
+    for m in _TRUST_END.finditer(s):
+        before = s[: m.start()].split()
+        prev = before[-1] if before else ""
+        after = s[m.end() :].split()
+        if m.group(1) != "TRUST" and prev not in _NAME_QUALIFIERS:
+            continue  # TR, TRST: the trustee's mark unless a trust's name word comes first
+        if prev in ("&", "AND") or (after and after[0].strip(".,") in _COMPANY_AFTER):
+            continue  # BANK & TRUST, TRUST COMPANY: a company's name
+        if prev == "OF" and len(before) >= 2 and before[-2] == "DEED":
+            continue  # DEED OF TRUST: a document
+        end = m.end()
+        num = _TRUST_NO.match(s, end)
+        if num:
+            end = num.end()
+        start = max([floor, *(x.end() for x in _NAME_START.finditer(s, floor, m.start()))])
+        name = _LEADING.sub("", s[start:end]).strip()
+        words = re.findall(r"[A-Z0-9]+", name)
+        if any(w not in TRUST_WORDS for w in words):  # names something beyond trust words
+            out.append(name)
+        floor = end
+    return out
+
+
+def trust_facts(raw: str | None) -> list[dict[str, Any]]:
+    """The trust facts an owner string prints, each {fact, value, value_date, printed}:
+    trust_name (the trust's printed name), trust_revocability (revocable or irrevocable, as
+    printed) and trust_date (the date after DTD, DATED, U/A ...; value_date only when the
+    year has four digits). Upper case, spaces collapsed. Empty when the string is not a
+    trust's (no TRUST, TR, TRUSTEE, TTEE ...) or prints none of them: nothing is inferred."""
+    s = re.sub(r"\s+", " ", (raw or "").upper()).strip()
+    if not s or not TRUST_MARK.search(s):
+        return []
+    out: list[dict[str, Any]] = []
+    for name in _trust_names(s):
+        out.append({"fact": "trust_name", "value": name, "value_date": None, "printed": name})
+    for value, pat in _REVOCABILITY:
+        hit = pat.search(s)
+        if hit:
+            out.append({"fact": "trust_revocability", "value": value, "value_date": None,
+                        "printed": hit.group(0)})  # fmt: skip
+    for m in _TRUST_DATE.finditer(s):
+        text, when = _trust_date(m)
+        out.append({"fact": "trust_date", "value": when.isoformat() if when else text,
+                    "value_date": when, "printed": m.group(0).strip()})  # fmt: skip
     return out

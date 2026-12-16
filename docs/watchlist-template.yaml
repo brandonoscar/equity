@@ -1,6 +1,15 @@
 # Copy to config/private/watchlist.yaml (git-ignored: it names people) and fill in.
 # `uv run python -m equity.watch` checks it, and every `search_index build` checks it at the
 # end. The first check of an entry records a baseline; later checks report what is new.
+
+# Optional: watch open claims without adding each one. contact_log: every claim whose latest
+# line in data/derived/contact_log.jsonl is not channel `closed`
+# (`uv run python -m equity.lead_export log add --claim <uid> --channel closed` stops it).
+# exports: every claim in each run's latest leads export (data/derived/<run>/exports/).
+auto:
+  contact_log: true
+  exports: [OH]
+
 watch:
   - name: "TESTOWNER ALPHA"     # every record with this exact name in the state
     state: OH

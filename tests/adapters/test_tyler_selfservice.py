@@ -171,7 +171,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 12
+    assert len(COUNTIES) == 23
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -200,6 +200,7 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                 "DIVORCE",
                 "MARRIAGE",
                 "DEATH",
+                "BIRTH",
                 "ADOPTION",
                 "GUARDIAN",
                 "MEDICAL",
@@ -442,23 +443,41 @@ def test_side_roles_follow_the_government_party() -> None:
         "debtor", "creditor")  # fmt: skip
 
 
+def test_a_category_after_the_row_type_is_dropped_only_when_needed() -> None:
+    cfg = by_source_id("tx.andrews.recorder_index").config  # type: ignore[attr-defined]
+    assert cfg.key("Deed (Land Record)") == "DEED" and "DEED" in cfg.by_desc
+    assert cfg.key("ABSTRACT JUDGMENT (Land Record)") == "ABSTRACT JUDGMENT"
+    assert cfg.key("NOT A TYPE (Land Record)") == "NOT A TYPE (LAND RECORD)"
+    # A configured type that itself ends in a parenthetical is matched whole.
+    burnet = by_source_id("tx.burnet.recorder_index").config  # type: ignore[attr-defined]
+    full = next(d for d in burnet.by_desc if d.endswith(")"))
+    assert burnet.key(full) == full
+
+
 def test_heading_and_book_page_shapes() -> None:
     rows = parse_rows(
         _row("D1", ["25-2234", "B: OPR V: 1095 P: 518", "DEED"], _col("Grantor", ["X"]))
         + _row("D2", ["26-1216", "V: 426 P: 442", "WARRANTY DEED"], "")
         + _row("D3", ["00000182331", "B: OPR", "AFFIDAVIT"], _col("Document Date", ["05/28/2025"]))
         + _row("D4", ["2026098470", "DEED", "12/01/2026 08:07 AM"], _col("Book/Page", []))
+        # Spelled-out labels (Palo Pinto) and empty ones (Lamar) are the volume, not the type.
+        + _row("D5", ["2501", "Book: OR Volume: 2596 Page: 116", "DEED"], "")
+        + _row("D6", ["2502", "Vol: P:", "WARRANTY DEED (Public Record)"], "")
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
         ("26-1216", "WARRANTY DEED", None),
         ("00000182331", "AFFIDAVIT", None),
         ("2026098470", "DEED", "12/01/2026 08:07 AM"),
+        ("2501", "DEED", None),
+        ("2502", "WARRANTY DEED (Public Record)", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
         (None, "426", "442"),
         (None, None, None),
+        (None, None, None),
+        ("OR", "2596", "116"),
         (None, None, None),
     ]
     assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)

@@ -91,6 +91,7 @@ life under the cited, owner-approved state rule. Empty when no rule is loaded.
 | `rejected` | a person or rule decided the records are different parties |
 Each decision stores which fields agreed (`evidence`) and who or what decided.
 A run writes one decision per match (`equity.matching.decisions`): a rule's `auto` is `confirmed`, its `review` is `likely`; no rule writes `possible` or `rejected`. `match_decision_log.parquet` keeps every run's decisions append-only: a rule decision a later run no longer makes gets `superseded_at`, and a person's decision is never superseded by a rule.
+A person's decision (`equity.match_review`, docs/search.md "Match review") is appended to the same log with `decided_by` (the `--by` given), `decided_at` (the clock, UTC) and `reason`, at any of the four levels; a person's later row on the same pair supersedes the earlier one, and an undo row (`evidence.action` `undo`, `evidence.undoes` the withdrawn id) takes one back. No row is changed after it is written. The count of same-name parties shown beside a pair is display only: it never changes a grade or a level.
 
 ### Other stored categories
 | Column | Definition |
@@ -102,6 +103,9 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge); on eviction sources (debt kind `eviction`) `hearing_status` is the court case status, `hearing_result` the judgment-for party or the disposition, and `compliance_status` the Sheriff's status of the warrant or writ (Received, Executed, Cancelled - Paid, Served...), each as published. On sales files and transfer declarations (V0048): `sale_qualified` (the source's own qualified, arm's-length or valid indicator: Q/U, Yes/No, T/F), `sale_validity` (the source's sale validity or qualification code or text, e.g. 'H-UNQUALIFIED - FORCED SALE', 'LOVE AND AFFECTION SALE'), `parcels_in_sale` (number of parcels the source says the sale conveyed), `multi_parcel_sale` (the source's Y/N flag), `outstanding_mortgage` (Illinois PTAX-203 line 15: dollars of mortgage the property stays subject to, as declared; stored only above 0.00), and `related_party_sale`, `court_ordered_sale`, `sale_in_lieu_of_foreclosure` (PTAX-203 boxes 10b, 10d, 10e; stored only when checked, so no row means unchecked). None says a sale was or was not at arm's length, only what the source said; codes are each source's own and are not mapped to one scale. On building permits, rental licences and short-term rental registrations (V0049): `permit_status` (the permit's, licence's or registration's status: issued, finaled, expired, active...), `work_class` (the source's class or type of work: new, alteration, roof, HVAC...), `square_feet`, `dwelling_units`, `units_added` and `units_removed` (numbers as the source gives them for the work or the registration; `source_field` names the column, e.g. a total, added or project square footage). A 0 the source prints is stored as 0; a blank writes no row. Status and work words are each source's own, not mapped to one list |
 | `instrument.legal_desc_raw` (eviction sources) | the premises the case or notice is about, as printed (`property_address` in the source config: street, city, state and ZIP joined); a block-level address ('700 Block Of ...') is kept as text only, with no address row. The tenant living there is never stored |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
+| `judgment_obligor.role` | the capacity in which a party owes a court judgment, as the source prints it: `principal` (named as the judgment's debtor or defendant in its own right, with no other capacity printed), `guarantor`, `co_defendant`, `spouse`, `successor` (each only where the source prints that word), `other` (a printed capacity not in this list). No loaded court prints a capacity, so every row is `principal`; the V0025 vocabulary has no `unknown` role. Which parties are obligors (equity.adapters.obligors): the parties a source names `debtor`; in a court that records only plaintiff and defendant, every defendant of a judgment of type `default`, `money`, `deficiency` or `consent` (the matcher's rule; a final judgment that does not say it awards money, a foreclosure or a possession judgment names none). Per source: IN Hamilton, each debtor of the docket entry; Citrus FL, every PRIMARY defendant (AKA rows are other names); Hillsborough FL cases, the one defendant the style prints ("et al" others are not named); Harris TX district, the one defendant printed; Harris TX JP, the losing side's first and second party (none when the winner cannot be told); FJC IDB (both copies), the first-listed defendant only; EPA judicial cases, the defendants named in a settlement; Polk IA writs and the writ-sale notices (Duval, Palm Beach, Tarrant, Fort Bend), each levied debtor of a money judgment. CourtListener dockets, Hernando FL civil and Alaska civil filings write none: they emit no judgment |
+| `judgment_obligor.liability` | `joint_and_several`, `several` or `partial` as the judgment prints it; `unknown` when it prints none (every loaded court). `liable_amount` is a share the judgment prints for that obligor, else empty: the judgment's amount stays on the judgment and is counted once, however many obligors it has |
+| release of one obligor | no table has a party column for it: a court docket's "SATISFACTION OF JUDGMENT AS TO <one defendant> [ONLY]" (Citrus FL) is a `judgment_event` `partial_satisfaction` of the judgment, and its text stays in `docket_entry`. The search index reads the name after "AS TO" and marks the obligor with that exact name key `released_on` (search.md, `court_judgments`). No other loaded court prints a release of one defendant |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
 | `judgment_detail.service_method`, `served_on`, `defendant_appeared` | as the docket shows them, read only where a court config sets the rules (Citrus County FL, `service` in `config/courts_state/fl.citrus.civil.yaml`) and only for a case with one defendant, from entries dated on or before the judgment: `served_on` the first return of service marked served; `service_method` `posting` when that return says posted, `unknown` when it names no method, `publication` when there is no served return and a proof of publication is docketed; `defendant_appeared` true on the defendant's answer, false on a clerk's default with no answer, empty otherwise. Empty never means not served or did not appear |
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |
@@ -459,7 +463,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 ### People and companies
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
-| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
+| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in); residential is the publisher's code read with its code table (`config/derived_facts.yaml` `residential_land_use`, each parcel's reading in the run's `parcel_land_use.parquet`, manufactured homes flagged where the table defines them); a code the table does not define is unknown and not counted |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
 | `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
@@ -525,7 +529,60 @@ previous grantee printed `TESTOWNER ALPHA AND BETA` as one party have different 
 
 | Column | Definition |
 |---|---|
-| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v3, `equity.case_links`): a recorded document of the recorder read by the rule (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder: a recorded judgment, or a judgment's renewal, revival or assignment; or one of doc_type `LIS_PENDENS` (v2), `RELEASE`, `PARTIAL_RELEASE`, `ASSIGNMENT`, `EXTENSION` (v3)) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed), or one of its ` \| `-separated lines (v3), matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). Where the recorder's spec has a `court_suffix` (v3; Hernando: the court's trailing division code `AXMX`, which the index never prints) that trailing code is removed from the court's `case_number_norm` before comparing, and `case_number_norm` here is the number without it. `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded document with no link is not evidence that it has no case. `python -m equity.case_links numbers` lists every number read, linked or not |
+| `judgment_lien_filing` (land records, `equity.judgment_filings` v2) | a recorded judgment (a recording kind: `docketed`, `certified_copy`, `abstract`, `certificate`, `transcript`, `foreign_registration`) is a filing of itself (`judgment_uid` = `instrument_uid`). A renewal, revival or assignment of a judgment (v2: a code the recorder's published doc-type list names as one of a judgment) is a filing of the judgment it cites only: the recorded judgment its own `instrument_ref` names (`extends` for renewal and revival, `assigns` for assignment), `judgment_uid` = that cited record and `instrument_uid` = the renewal or assignment; one that cites nothing gives no row |
+
+### Court record beside land record (`rule_output`, `equity.court_land`; V0007 table)
+Rows of the generic `rule_output` table (`subject_kind` judgment, `subject_id` the court
+judgment_uid, `result` JSON, `citations` JSON list of `table:id` refs), written to
+`data/lake/<court source>/rule_output/court_land.parquet`. `run_id` is
+`<rule_id>@<version>:<computed on>`. Which recorded documents are a court judgment's:
+its **recorded judgments** are the judgment row's `lien_instrument_uid`, its land-records
+`judgment_lien_filing` rows of a recording kind (with an `instrument_uid`) and, when it is the
+only judgment of its case, the recorded judgments whose printed case number links them to the
+case (`instrument_case`); a **recorded satisfaction** is a dated recorded document that
+releases, satisfies or vacates one of those (`equity.matching.claim_events`, basis recorded:
+`instrument_ref` releases, an index-text citation, a land satisfaction / release / vacated
+filing), a land satisfaction or release filing of the judgment itself, or (only judgment of the
+case) a `RELEASE` linked to the case by case number; a **recorded renewal** is a land renewal or
+revival filing of the judgment or of one of its recorded judgments, or (only judgment of the
+case) an `EXTENSION` linked to the case by case number. A **court satisfaction** is a dated
+`judgment_event` `satisfied` or court `judgment_lien_filing` `satisfaction`; a **court
+renewal** a dated `judgment_event` `renewed` / `revived`, `clock_event` `renewal_granted` /
+`revived`, or court `judgment_lien_filing` `renewal` / `revival`.
+
+| Rule | Subject | Result | Definition |
+|---|---|---|---|
+| `court_land.satisfaction_dates` v1 | judgment | dates, counts, uids | written when the judgment has a recorded satisfaction, or has a court satisfaction and at least one recorded judgment. `court_satisfied_on` and `land_satisfied_on`: the earliest of each side, empty when that side has none loaded; `land_minus_court_days` when both; `court_satisfactions`, `land_satisfactions` (counts), `land_instrument_uids`, `recorded_judgment_uids`; `court_source_satisfied_events`: how many `satisfied` events the judgment's court source holds in all (0: that source loads no satisfactions, so an empty court date says nothing about the court). No word says which side is right or whether the gap matters: a saved search compares the dates |
+| `court_land.renewal_pair` v1 | judgment | dates | one row per court renewal and recorded renewal of the same judgment: `court_event`, `court_on`, `land_instrument_uid`, `land_on`, `land_minus_court_days`, `land_link` (`judgment_lien_filing` or `instrument_case`: how the document is the judgment's) |
+
+### Tax list row ↔ recorded instrument (`rule_output`, `equity.tax_list_links`; V0007 table)
+Rule `tax_list_link.name_amount_date` v1 (`config/tax_list_links.yaml`), written to
+`data/lake/<list source>/rule_output/tax_list_links.parquet`, `subject_kind` instrument,
+`subject_id` the list row's instrument_uid, citations both instruments and both debtor parties.
+A list row (a current instrument of a listed tax-warrant or top-delinquent list with a
+five-digit county, an amount above zero and a date) links to a current recorded instrument of
+one of the list's recorder sources, of a listed doc_type, in the same county, when a debtor of
+each has the same name key (upper-cased, punctuation as spaces, the filler words and suffixes of
+`equity.tax_list_links.STOP` removed, repeats dropped, words sorted; two or more words), the
+same generational suffixes (none on both counts as the same), `principal_amount` equal to the
+cent, and the list's date rule: `same_day` (recording date = the list's filing date) or
+`on_or_before` (recording date on or before a list that prints only an as-of date). `result`:
+`recorder_instrument_uid`, `recorder_source_id`, `county_fips`, `name_key`, `amount`,
+`list_date`, `recorded_on`, `date_rule`, `candidates` (how many recorded instruments link to
+the list row: more than one is stated, never resolved). No fuzzy or partial name is compared;
+a list row with no link may be recorded under another name or amount, or where no index with
+amounts is loaded.
+
+### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
+
+| Column | Definition |
+|---|---|
+| registration | a district-court docket in CourtListener's docket bulk file whose `cause` (the cause the clerk entered in CM/ECF) matches `cause_pattern` in `config/courts_federal/us.courtlistener.judgment_registrations.yaml` ("28:1963 Registration of judgment from another district", "Registration of Foreign Judgment", "M 18-302 Registration of Foreign Judgment"), or whose court and case type the config lists (none yet). The case name, case type and nature of suit are not read for this: a docket with no such cause is not one, whatever its caption says |
+| `court_case.case_type` = `judgment_registration` | the registration docket: `case_uid` `courtlistener:<docket id>`, `court_id` `us.<court>`, `case_number_norm` `<office>:<docket core>`, filed and terminated as the docket gives them; the caption split once at the first " v. " into a `plaintiff` and a `defendant` party (the original case's parties as captioned) |
+| `judgment_lien_filing` kind `foreign_registration` | venue `court`, `filed_on` the docket's filing date, `index_reference` the docket number, `county_fips` from `court_counties` (only a district that is one county-equivalent, `dcd` 11001: the docket names no county, so a registration elsewhere has no filing row). `judgment_uid` the linked FJC judgment's, else `courtlistener:<docket id>:registered` (unlinked; no `judgment` row is written for it) |
+| link (rule `registrations.caption_cites_case` v1) | the case name and full case name together name exactly one district court other than the registering one (long name "Southern District of Florida", CourtListener's short name "S.D. Florida" or citation "S.D. Fla.") and exactly one civil case number ("[office:]yy-cv-number", "yy Civ. n"); the FJC IDB money judgments in the lake on that court with `case_number_norm` `<office>:<yy><number padded to 5>` (any office when none is given) are the candidates, and exactly one links. Read when the snapshot is extracted. No name, amount or date is compared; an unlinked registration is not evidence that no judgment exists |
+| `clock_event.event` = `registered_other_district` | a linked registration, on the FJC judgment: `event_date` the registration's filing date, `related_case_uid` the registration's `case_uid`, `note` the rule. Whether registration extends or creates a lien is the state rule's question, not stored |
 
 ### Parcel facts (search index `parcel_facts`)
 Stored by `compact` for every parcel in the index (view `v_parcel_facts`), shown by `--parcel`
@@ -537,6 +594,37 @@ owner" or "long tenure" are saved searches over them.
 | `owner_mailing_in_state` | yes/no | yes when an owner's address is in the state of the parcel's source; no when owner addresses with a state are known and none is; empty otherwise |
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
+
+### Value history (search index `v_value_history`; `--parcel` `values_by_year`)
+Every value the index holds for a parcel, one row per value, as the source gives it: never
+adjusted by a house price index, an assessment ratio or anything else (the buyer's answers
+Q16). Bases are never mixed.
+| Basis | From (`source_field`) | `year` |
+|---|---|---|
+| `appraised` | `parcel_assessment.appraised_total` (the roll's appraised or market total; 0 or less is missing) | the tax year |
+| `assessed` | `parcel_assessment.assessed_value` (0 or less is missing) | the tax year |
+| `appraised_land`, `appraised_improvement` | `parcel_assessment.appraised_land`, `.appraised_bldg`, as given (0 included: vacant land has no improvement value) | the tax year |
+| `sale_price` | `ownership_period.sale_price` (index `ownership_sales`), above 0 | the year of `valid_from` |
+| `sale_price` | `instrument.consideration` of a DEED tied to this parcel alone (`--parcel` only: the view does not count parcels per deed), above 0 | the recording year |
+| as the source labels it | `value_estimate.value` (index `value_estimates`): `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, with its `provider` | the year of `as_of` |
+Every row is the source's current (not superseded) row; every tax year a roll gives is kept.
+`year_of` says which year it is (`tax_year`, `sale_date`, `as_of`). `value_summary.latest_year`
+is, per basis, the latest `year` with a value of that basis and, over that year's values from
+every source: `count`, `sources`, `low`, `high` and `spread` (high minus low). Acreage is
+`acres`, as each geometry source states it (`parcel_geometry.acres`).
+
+### Trust facts (search index `trust_facts`; `--show` / `--parcel` `trust_facts`)
+Rule `equity.matching.names.trust_facts` (version `TRUST_FACTS_VERSION`, 1). Read from the
+printed name (`source_field` `party.raw_name`), upper-cased with spaces collapsed, only when the
+name carries a trust word (TRUST, TR, TRS, TRST, TRUSTEE, TRUSTEES, TTEE, TTEES). Each fact
+keeps the text it was read from (`printed`). Nothing is inferred: a fact that is not printed
+has no row.
+| Fact | Value | Definition |
+|---|---|---|
+| `trust_name` | text | each trust name printed: from the start of the name, or after a comma, semicolon, bracket, C/O, FBO, U/A or U/D, DTD or DATED, or "TRUSTEE(S) / TTEE(S) / TR / TRS OF (FOR, UNDER)", up to the word TRUST (or TR / TRST right after REVOCABLE, IRREVOCABLE, REVOC, IRREVOC, REV, IRREV, LIVING, LIV, FAMILY, FAM) and a trust number printed after it (NO 1234, # 5). Not a name: TRUST after `&` or AND, or before CO, COMPANY, CORP, INC, BANK, NA, NATIONAL, LLC, LTD, ASSOCIATION, FSB, SERVICES, GROUP (a company), DEED OF TRUST, and a name of trust words only (REVOCABLE TRUST) |
+| `trust_revocability` | `revocable` / `irrevocable` | IRREVOCABLE, IRREVOC or IRREV printed: irrevocable; REVOCABLE or REVOC, or REV right before LIV, LIVING, TR, TRS, TRST, TRUST, FAM or FAMILY (REV alone may be Reverend): revocable. A string printing both gets both rows |
+| `trust_date` | date | a date after DTD, DATED, U/A, U/A/D, UAD, UTD, UDT, U/D or U/D/T: month/day/year (slashes or dashes) or MONTH DAY, YEAR. `value_date` only when the year has four digits and the day exists; otherwise the printed date is kept as text and no date is made of it |
+`owner_types` (the source's own owner-type column) is unchanged; these facts come from the name.
 
 ### Bankruptcy events (`bankruptcy_event.event`)
 Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
@@ -653,7 +741,8 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | Deed out shortly before a petition | the `before_petition` badge on `transfer_flags` (`equity.matching.transfers`): a deed the debtor granted after the debt, with `days_before_petition` (the debtor's earliest name-matched petition filed on or after the deed: its filing date minus the deed's recording date, as `deed_days_before_petition` counts it; `petition_case_uid` is that case) at most `rules.yaml` `transfer_flags.petition_lookback_days` (the owner's setting; 11 U.S.C. 548(a)(1) reaches back two years). Unknown while the setting is unset or the run loads no bankruptcy source; never a default |
-| More than one home | `residential_parcels_owned > 1` |
+| More than one home | `residential_parcels_owned > 1` (`more_than_one_home`; residential land use read per owner source from its publisher's code table, `config/derived_facts.yaml` `residential_land_use`: NY, OH, IN, FL, TX, NJ, WA, MA, MI) |
+| Homestead assumed, residential | a residential parcel (`parcel_land_use`) with no `homestead_exemption_on_parcel` value at all, `owner_mailing_address_is_situs` yes, tied by an auto match to a debt whose debtors of record are people only; manufactured homes shown (`homestead_assumed_residential`; the assumption is the search's, nothing is stored) |
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |

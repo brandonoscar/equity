@@ -210,3 +210,88 @@ def test_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
     assert judgment_filings.main(["counts", "--lake", str(lake)]) == 0
     out = capsys.readouterr().out
     assert "99001\tzz.rec\tcertified_copy\t1" in out
+
+
+CITING = judgment_filings.parse(
+    {
+        "sources": {
+            "zz.rec": {
+                "100": "transcript",
+                "138": "renewal",
+                "10A": "assignment",
+                "REVIVAL": "revival",
+            }
+        }
+    }
+)
+
+
+def test_a_renewal_or_assignment_is_a_filing_of_the_judgment_it_cites() -> None:
+    refs = judgment_filings.cited(
+        [
+            {"from_uid": "zz.rec:2", "to_uid": "zz.rec:1", "ref_type": "extends"},
+            {"from_uid": "zz.rec:3", "to_uid": "zz.rec:1", "ref_type": "assigns"},
+            {"from_uid": "zz.rec:3", "to_uid": "zz.rec:9", "ref_type": "assigns"},  # two cited
+            {"from_uid": "zz.rec:4", "to_uid": "zz.rec:1", "ref_type": "assigns"},  # wrong type
+            {"from_uid": "zz.rec:6", "to_uid": "zz.rec:6", "ref_type": "extends"},  # itself
+            {"from_uid": "zz.rec:7", "to_uid": None, "ref_type": "extends"},
+        ]
+    )
+    rows = [
+        _inst("zz.rec:1", "100"),
+        _inst("zz.rec:2", "138", on=date(2026, 11, 20), number="2026020"),
+        _inst("zz.rec:3", "10A"),
+        _inst("zz.rec:4", "REVIVAL"),  # a revival needs an extends ref; it has assigns: no row
+        _inst("zz.rec:5", "138"),  # cites nothing: no row
+        _inst("zz.rec:6", "138"),
+    ]
+    got = list(judgment_filings.filings(rows, CITING, refs))
+    assert [(r["judgment_uid"], r["instrument_uid"], r["filing_kind"]) for r in got] == [
+        ("zz.rec:1", "zz.rec:1", "transcript"),
+        ("zz.rec:1", "zz.rec:2", "renewal"),
+        ("zz.rec:1", "zz.rec:3", "assignment"),
+        ("zz.rec:9", "zz.rec:3", "assignment"),
+    ]
+    assert (got[1]["filed_on"], got[1]["index_reference"]) == (date(2026, 11, 20),
+                                                               "instrument 2026020")  # fmt: skip
+    # Without the refs a citing kind is never a filing of itself.
+    assert [r["filing_kind"] for r in judgment_filings.filings(rows, CITING)] == ["transcript"]
+
+
+def test_from_fetch_reads_the_fetch_refs(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(judgment_filings, "load", lambda config_dir=None: CITING)
+    got = judgment_filings.from_fetch({
+        "instrument": [_inst("zz.rec:2", "138")],
+        "instrument_ref": [{"from_uid": "zz.rec:2", "to_uid": "zz.rec:1", "ref_type": "extends"}],
+    })  # fmt: skip
+    assert [(r["judgment_uid"], r["filing_kind"]) for r in got] == [("zz.rec:1", "renewal")]
+
+
+def test_backfill_ties_renewals_through_the_lake_refs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(judgment_filings, "load", lambda config_dir=None: CITING)
+    lake = tmp_path / "lake"
+    _lake_part(lake, "zz.rec", [_inst("zz.rec:1", "100"), _inst("zz.rec:2", "138")])
+    refs = lake / "zz.rec" / "instrument_ref"
+    refs.mkdir(parents=True)
+    con = duckdb.connect()
+    con.execute("CREATE TABLE r AS SELECT * FROM (VALUES ('zz.rec:2', 'zz.rec:1', 'extends', "
+                "NULL::TIMESTAMPTZ), ('zz.rec:2', 'zz.rec:8', 'extends', now())) "
+                "t(from_uid, to_uid, ref_type, superseded_at)")  # fmt: skip
+    con.execute(f"COPY r TO '{(refs / '0.parquet').as_posix()}' (FORMAT parquet)")
+    assert judgment_filings.backfill(lake, log=lambda _: None) == {"zz.rec": 2}
+    got = duckdb.connect().execute(
+        "SELECT judgment_uid, instrument_uid, filing_kind FROM read_parquet(?) ORDER BY ALL",
+        [str(lake / "zz.rec" / "judgment_lien_filing" / "00000.parquet")]).fetchall()  # fmt: skip
+    assert got == [("zz.rec:1", "zz.rec:1", "transcript"), ("zz.rec:1", "zz.rec:2", "renewal")]
+
+
+def test_the_shipped_citing_kinds_are_judgment_documents() -> None:
+    cfg = judgment_filings.load()
+    assert cfg["ny.erie.clerk_index"]["138"] == "renewal"
+    assert cfg["ny.erie.clerk_index"]["10A"] == "assignment"
+    assert cfg["tx.delta.recorder_index"]["ASSIGNEMENT OF JUDGMENT"] == "assignment"
+    assert cfg["ca.san_mateo.recorder_index"]["APPLIC FOR & RENEWAL OF JDGMT"] == "renewal"
+    # A generic RENEWAL or ASSIGNMENT code (mortgages, leases too) is never listed.
+    assert not {"RENEWAL", "ASSIGNMENT", "ASG"} & {r for c in cfg.values() for r in c}

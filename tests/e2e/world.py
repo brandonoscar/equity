@@ -73,6 +73,9 @@ COLUMNS: dict[str, dict[str, str]] = {
                  "interest": "DECIMAL(14,2)", "costs": "DECIMAL(14,2)",
                  "rate": "DECIMAL(9,6)", "judgment_type": "VARCHAR",
                  "lien_instrument_uid": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
+    "judgment_obligor": {"source_id": "VARCHAR", "judgment_uid": "VARCHAR",
+                         "party_id": "VARCHAR", "role": "VARCHAR", "liability": "VARCHAR",
+                         "liable_amount": "DECIMAL(14,2)", "superseded_at": "TIMESTAMPTZ"},
     "business": {"source_id": "VARCHAR", "sos_id": "VARCHAR", "name": "VARCHAR",
                  "org_form": "VARCHAR", "status": "VARCHAR", "formed_on": "DATE",
                  "principal_address_id": "VARCHAR", "mailing_address_id": "VARCHAR",
@@ -95,6 +98,13 @@ COLUMNS: dict[str, dict[str, str]] = {
                      "entry_date": "DATE", "text": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
     "parcel_geometry": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "acres": "DOUBLE",
                         "superseded_at": "TIMESTAMPTZ"},
+    "ownership_period": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "party_id": "VARCHAR",
+                         "valid_from": "DATE", "sale_price": "DECIMAL(14,2)",
+                         "deed_book": "VARCHAR", "deed_page": "VARCHAR",
+                         "superseded_at": "TIMESTAMPTZ"},
+    "value_estimate": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "basis": "VARCHAR",
+                       "provider": "VARCHAR", "as_of": "DATE", "value": "DECIMAL(14,2)",
+                       "superseded_at": "TIMESTAMPTZ"},
     "house_price_index": {"source_id": "VARCHAR", "geo_level": "VARCHAR", "geo_id": "VARCHAR",
                           "year": "INTEGER", "period": "INTEGER", "index_value": "DOUBLE",
                           "annual_change_pct": "DOUBLE", "superseded_at": "TIMESTAMPTZ"},
@@ -104,6 +114,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "party": {"party_kind": "unknown"},
     "owner_snapshot": {"observed_on": "2026-11-01"},
     "instrument_parcel": {"method": "index_parcel_id"},
+    "judgment_obligor": {"role": "principal", "liability": "unknown"},
 }
 
 
