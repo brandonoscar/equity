@@ -83,6 +83,8 @@
      }
     },
     "last_deed_on": null,
+    "partial_satisfaction_text": null,
+    "partial_satisfied_on": null,
     "releases_or_satisfactions": [],
     "satisfied_on": null,
     "vacated_on": null
@@ -294,6 +296,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m1",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -324,6 +327,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m2",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -353,6 +357,7 @@
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
     "instrument_uid": "i9",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -380,6 +385,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp2",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -422,6 +428,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -452,6 +459,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -481,6 +489,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m3",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -504,7 +513,7 @@
     ]
    }
   ],
-  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one",
+  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
   "owners_of_record": 1,
@@ -524,6 +533,8 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "kind": "debt",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -560,6 +571,8 @@
     "equity_share_behind": null,
     "holder_of_record": [],
     "instrument_uid": "lp1",
+    "kind": "debt",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -598,6 +611,8 @@
     "equity_share_behind": null,
     "holder_of_record": [],
     "instrument_uid": "m3",
+    "kind": "mortgage",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -646,6 +661,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m1",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -676,6 +692,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m2",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -705,6 +722,7 @@
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
     "instrument_uid": "i9",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -732,6 +750,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp2",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -774,6 +793,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -804,6 +824,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -833,6 +854,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m3",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -856,7 +878,7 @@
     ]
    }
   ],
-  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one",
+  "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
   "owner_share": 1.0,
   "owner_share_basis": "equal_split_assumed",
   "owners_of_record": 1,
@@ -879,7 +901,8 @@
    "senior_amount_known": 0,
    "senior_amount_unknown": [
     "fl.testcounty.parcels:C-1"
-   ]
+   ],
+   "senior_land_contracts_amount_unstated": []
   },
   "positions": [
    {
@@ -896,6 +919,8 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "kind": "debt",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -932,6 +957,8 @@
     "equity_share_behind": null,
     "holder_of_record": [],
     "instrument_uid": "lp1",
+    "kind": "debt",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -970,6 +997,8 @@
     "equity_share_behind": null,
     "holder_of_record": [],
     "instrument_uid": "m3",
+    "kind": "mortgage",
+    "land_contracts_ahead_amount_unstated": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1040,6 +1069,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m1",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -1070,6 +1100,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m2",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1099,6 +1130,7 @@
     "doc_type_raw": "TEST CLAIM OF LIEN (satisfied)",
     "holder_of_record": [],
     "instrument_uid": "i9",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -1126,6 +1158,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp2",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1168,6 +1201,7 @@
      "TESTOWNER BUYER LLC"
     ],
     "instrument_uid": "i1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -1198,6 +1232,7 @@
     "doc_type_raw": "LIS_PENDENS",
     "holder_of_record": [],
     "instrument_uid": "lp1",
+    "kind": "debt",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1227,6 +1262,7 @@
     "doc_type_raw": "MORTGAGE",
     "holder_of_record": [],
     "instrument_uid": "m3",
+    "kind": "mortgage",
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1345,7 +1381,8 @@
      "parcel_uid": "12017-0001",
      "raw_name": "TESTOWNER ALPHA SMITH",
      "ref": "fl.testcounty.parcels:o1",
-     "source_id": "fl.testcounty.parcels"
+     "source_id": "fl.testcounty.parcels",
+     "trust_facts": []
     }
    ],
    "sole_owner_windows": [
