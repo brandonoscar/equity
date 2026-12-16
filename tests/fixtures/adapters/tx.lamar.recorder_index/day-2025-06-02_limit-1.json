@@ -1,0 +1,418 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 21,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DF5558 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 221ADB"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED (Public Record)",
+   "docid": "DOC1485S6",
+   "number": "223634-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7C34C6",
+      "TESTOWNER 73B931"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 71E977 LLC",
+      "TESTOWNER BD476A",
+      "TESTOWNER CC4F0A",
+      "TESTOWNER CBE10A",
+      "TESTOWNER 7E4305"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:03 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF LIEN (Public Record)",
+   "docid": "DOC1485S21",
+   "number": "223643-2025",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "223643-2025",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 04436A LLC",
+      "TESTOWNER 867A01 LP",
+      "TESTOWNER D80BF8",
+      "TESTOWNER 6D7C1E LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 4F6812",
+      "TESTOWNER 5CE809",
+      "TESTOWNER 9FB96B"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:17 PM"
+     ]
+    }
+   },
+   "desc": "MINERAL DEED (Public Record)",
+   "docid": "DOC1485S23",
+   "number": "223645-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A2F56C"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 706B31",
+      "TESTOWNER 810998"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST (Public Record)",
+   "docid": "DOC1485S9",
+   "number": "223636-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 243EB6",
+      "TESTOWNER 9644FA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 978095 NA"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:52 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN (Public Record)",
+   "docid": "DOC1485S10",
+   "number": "223637-2025",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "223637-2025",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 66EB69",
+      "TESTOWNER CA751D",
+      "TESTOWNER 23B4FD",
+      "TESTOWNER 348F99",
+      "TESTOWNER F41DB1"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D856EE"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:29 PM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED (Public Record)",
+   "docid": "DOC1485S15",
+   "number": "223640-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E79929"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 08BE7F LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:52 PM"
+     ]
+    }
+   },
+   "desc": "ASSUMED NAME (Public Record)",
+   "docid": "DOC1485S18",
+   "number": "223641-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 05ABA2"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B9CCBF",
+      "TESTOWNER 7A05A3"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:55 PM"
+     ]
+    }
+   },
+   "desc": "DECLARATION OF RESTRICTIVE COVENANTS (Public Record)",
+   "docid": "DOC1485S28",
+   "number": "223648-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 930F33"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AE899E"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "PROBATE PROCEEDINGS, CERTIFIED COPY (Public Record)",
+   "docid": "DOC1485S5",
+   "number": "223633-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2B7F99"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6CCC86",
+      "TESTOWNER 42AF38"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:12 PM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT (Public Record)",
+   "docid": "DOC1485S13",
+   "number": "223639-2025",
+   "related": null,
+   "stamp": null,
+   "volref": "Vol: P:"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 11DC62",
+      "TESTOWNER EAD3A0"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1A1B92"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:25 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF STATE TAX LIEN (Public Record)",
+   "docid": "DOC1485S24",
+   "number": "223646-2025",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "223646-2025",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Vol: P:"
+  }
+ ],
+ "search_id": "DOCSEARCH1307S1",
+ "total": 21
+}

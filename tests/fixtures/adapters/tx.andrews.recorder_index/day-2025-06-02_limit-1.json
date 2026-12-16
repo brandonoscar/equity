@@ -1,0 +1,325 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 14,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B0FACA",
+      "TESTOWNER C3ACCF"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 015A70",
+      "TESTOWNER 0B2BB5",
+      "TESTOWNER 509E6A"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:51 AM"
+     ]
+    }
+   },
+   "desc": "DEED (Land Record)",
+   "docid": "DOC753S15",
+   "number": "25-2084",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 40132E"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 854C53 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:03 AM"
+     ]
+    }
+   },
+   "desc": "CORRECTION (Land Record)",
+   "docid": "DOC753S16",
+   "number": "25-2085",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E52C9D",
+      "TESTOWNER 8CF78D"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 115CA2 CORP"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:06 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE (Land Record)",
+   "docid": "DOC753S17",
+   "number": "25-2086",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 135C1D LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER BDD301 LLC",
+      "TESTOWNER 1AB40C",
+      "TESTOWNER 0D36B1",
+      "TESTOWNER 1BFCD5"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:05 AM"
+     ]
+    }
+   },
+   "desc": "EASEMENT/ROW (Land Record)",
+   "docid": "DOC753S22",
+   "number": "25-2089",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9B21BE LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 336621 LP",
+      "TESTOWNER 0E789C"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:12 AM"
+     ]
+    }
+   },
+   "desc": "MEMORANDUM (Land Record)",
+   "docid": "DOC753S23",
+   "number": "25-2090",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D8485D"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 854DC3"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:58 PM"
+     ]
+    }
+   },
+   "desc": "CEMETERY DEED (Land Record)",
+   "docid": "DOC753S37",
+   "number": "25-2092",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 68AEC0",
+      "TESTOWNER 616400 CORP",
+      "TESTOWNER 1C14D0 CORP"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER DA8A61",
+      "TESTOWNER C6E2B0",
+      "TESTOWNER 68AEC0"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:15 PM"
+     ]
+    }
+   },
+   "desc": "MECH&MAT LIEN (Land Record)",
+   "docid": "DOC753S33",
+   "number": "25-2094",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 616400 CORP",
+      "TESTOWNER 1C14D0 CORP"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DA8A61",
+      "TESTOWNER C6E2B0"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:15 PM"
+     ]
+    }
+   },
+   "desc": "DEED TRUST/FS/LIEN (Land Record)",
+   "docid": "DOC753S34",
+   "number": "25-2095",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3E192C"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3E192C"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:46 PM"
+     ]
+    }
+   },
+   "desc": "PROBATE (Land Record)",
+   "docid": "DOC753S35",
+   "number": "25-2096",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH642S1",
+ "total": 14
+}
