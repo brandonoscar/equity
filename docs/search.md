@@ -73,6 +73,20 @@ never mixed, and no value is adjusted, converted or indexed. `acres` is the acre
 geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
 parcel geometry is re-indexed).
 
+`context` (`equity.parcel_context`, `docs/definitions.md` "Parcel context") is what loaded
+listings and parcel points say around the parcel, never a ranking input: `listings` by kind
+(`rental_registry`, `short_term_rental`, `building_permit`; which sources are which:
+`config/parcel_context.yaml`), each with its count, the sources searched in the parcel's
+county, first and last date as printed, listings per year, the sum of printed job values, and
+the listings with their number, date column and parties (a party with an owner's name key is
+marked: a lead); `nearest`, the `k` nearest other parcels by point with distance and owners
+(`--nearest K`, default 5, out to 2,000 m); and `not_computed` (adjacency and a landlocked
+check: no parcel polygons or road layer are loaded). `--show` adds `listings_same_name`:
+permits and registrations anywhere naming the same name key (leads). The address table the
+`situs_address` listings come from, `listing_sites`, is stored by `compact` and `pull`
+(`compact --only listing_sites` rebuilds just it); the points and numbers are supplements,
+loaded by the next `build`.
+
 `values_by_year` is the parcel's whole value history, newest year first: one row per value
 with its `basis` (`appraised`, `assessed`, `appraised_land`, `appraised_improvement`,
 `sale_price`, or a `value_estimate`'s own basis), `source_id`, `year` and `year_of` (`tax_year`
@@ -285,6 +299,8 @@ only that table, and never re-indexes the core tables.
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
 | `role_last_seen` | registry roles with a `valid_to`: as the source prints it, or the last day a registry snapshot listed a role its latest snapshot does not (`equity.registry_history`, `docs/definitions.md`) | `--show` (`role_valid_to` beside a business role) |
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
+| `parcel_points` | each parcel's current point (`parcel_geometry` lon, lat, `location_method`) | `--parcel` `context.nearest` |
+| `listing_numbers` | the number a listing prints (registration, licence, permit), for the sources `config/parcel_context.yaml` lists only | `--parcel` `context.listings`, `--show` `listings_same_name` |
 
 ## Forensic tracing
 
