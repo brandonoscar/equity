@@ -40,9 +40,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {"ref": _STR}}},
     {"name": "parcel", "description": "A parcel by parcel_uid or county id: each source's "
      "record, value history, owners, recorded documents, net equity, tax delinquency, "
-     "house-price estimate; with as_of (YYYY-MM-DD) who owned it then.",
+     "house-price estimate, context (rental registry, short-term rental and permit "
+     "listings; the nearest parcels and their owners, `nearest` of them); with as_of "
+     "(YYYY-MM-DD) who owned it then.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
-         "parcel": _STR, "as_of": _STR}}},
+         "parcel": _STR, "as_of": _STR, "nearest": _INT}}},
     {"name": "grade", "description": "Identity grade (A/B/C/reject) of a debtor record and an "
      "owner record by the matcher's rules, with the evidence.",
      "inputSchema": {"type": "object", "required": ["debtor_ref", "owner_ref"],
@@ -172,7 +174,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return None if e is None else asdict(e)
         if name == "parcel":
             as_of = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
-            return s.show_parcel(con, str(a["parcel"]), as_of)
+            k = int(a["nearest"]) if a.get("nearest") else None
+            return s.show_parcel(con, str(a["parcel"]), as_of, k)
         if name == "grade":
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
