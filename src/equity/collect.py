@@ -181,7 +181,11 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
         "amount_basis",
         "satisfied_on",
         "satisfaction_text",
+        "partial_satisfied_on",
+        "partial_satisfaction_text",
         "vacated_on",
+        "obligor_count",
+        "obligors",
     ):
         if k in j:
             record[k] = j[k]

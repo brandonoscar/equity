@@ -1,0 +1,77 @@
+# California Contractors State License Board, Public Data Portal
+# (www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList): the Personnel file, CSV, the
+# people and entities on each license in the License Master (ca.cslb.license_master). One row
+# per license and person (LIC-NO, SEQ-NO): the name type and name (Name-TP, Name: "Principal",
+# or "Principal| AKA" with a second name after the '|', or "Business" for an entity), and the
+# person's associations with the license, one per '|'-separated piece of five parallel cells:
+# title (EMP-Titl-CDE: Sole Owner, Officer, Responsible Managing Officer, Responsible Managing
+# Employee, Chief Executive Officer/President, Qualifying Partner, General Partner, LLC
+# Member, LLC Manager, Deceased, ...), classification (CL-CDE: C57, B, HIC, ...), a Y/N flag
+# CSLB does not label on the portal (CL-CDE-STAT), association date (ASSN-DT) and
+# disassociation date (DIS-ASSN-DT). Then the qualifier's bond as printed (SURETY-TP: Qualifiers
+# Bond, Percentage Statement, Qualifiers Cash Deposit; SuretyCompany, BOND-NO, BOND-AMT,
+# EffectiveDate, CancellationDate) and the joint-venture license type and number. Every
+# column stays in the raw record (bonds, CL-CDE-STAT, SEQ-NO and LastUpdated are only there).
+#
+# Header and format seen live on 2026-12-15 (19 columns, as `columns` would list them):
+# LIC-NO, LastUpdated, REC-TP, SEQ-NO, Name-TP, Name, EMP-Titl-CDE, CL-CDE, CL-CDE-STAT,
+# ASSN-DT, DIS-ASSN-DT, SURETY-TP, SuretyCompany, BOND-NO, BOND-AMT, EffectiveDate,
+# CancellationDate, JointVentureLicenseType, JointVentureLicenseNumber. Lines end in CRLF;
+# rows are in license-number order. The name is fixed width: last name in 35 characters,
+# first in 15, middle the rest (a first name filling its 15 runs into the middle name with no
+# space, hence `widths`). Every piece count agreed across the five association cells, and
+# Name had as many pieces as Name-TP, on all 113,612 rows read. SEQ-NO named one person on
+# every row it appeared on (109,543 numbers, 3,600 of them on more than one license).
+#
+# Each association is a role on the license's business (CA-CSLB:<license number>, written by
+# ca.cslb.license_master: this file writes no business row): role 'other', title = the title
+# and classification as printed ("Responsible Managing Officer: C57"; an AKA name's roles
+# start "AKA: "), valid_from = the association date, valid_to = the disassociation date. Two
+# associations of one person starting the same day (C57 and HIC qualifiers from one date)
+# make one role row (the first title in sort order); the raw record keeps both.
+#
+# Access (2026-12-15): DownLoadFile.ashx?fName=PersonnelData&type=C answers a plain GET with no
+# session, login or CAPTCHA (text/csv, attachment PersonnelData.csv, no Content-Length).
+# www.cslb.ca.gov/robots.txt answered 404 (RFC 9309: no rules). From this project's network
+# the download stopped after 150.3 seconds with HTTP 200 and no error, at 26,754,761 bytes
+# (~178 KB/s), mid-row: 113,612 complete rows on 54,903 licenses, numbers 8 to 775228, as the
+# License Master download did. `complete_rows` refuses such a file instead of loading part of
+# it, so this source loads only from a network that gets the whole file.
+source_id: ca.cslb.personnel
+state: CA
+jurisdiction: "06"
+fetch: csv
+urls:
+  - https://www.cslb.ca.gov/OnlineServices/DataPortal/DownLoadFile.ashx?fName=PersonnelData&type=C
+encoding: latin-1  # ASCII on 2026-12-15; latin-1 reads any byte
+complete_rows: true
+key: LIC-NO
+record_key: [LIC-NO]
+id_prefix: "CA-CSLB:"  # the License Master's: these roles join its businesses
+roles_for: ca.cslb.license_master
+terms_url: https://www.cslb.ca.gov/OnlineServices/DataPortal/ContractorList
+terms_summary: "CSLB Public Data Portal, Personnel list of California licensed contractors: 'There is no charge for this service'; no login, no agreement, no CAPTCHA (2026-12-15: the CSV link's GET answered this client directly). The site's Conditions of Use (www.ca.gov/use) say information on the site is 'in general ... considered in the public domain' and set no reuse limit beyond using the system for its intended purposes. www.cslb.ca.gov/robots.txt answers 404 (RFC 9309: no rules)."
+checked_on: 2026-12-15
+robots_checked_on: 2026-12-15
+holders:
+  - role: other
+    name: Name
+    widths: [[last, 35], [first, 15], [middle, null]]
+    each: [[Name-TP, Name], [EMP-Titl-CDE, CL-CDE, CL-CDE-STAT, ASSN-DT, DIS-ASSN-DT]]
+    unless: {Name-TP: AKA}
+    title_field: [EMP-Titl-CDE, CL-CDE]
+    with_type: false
+    valid_from: ASSN-DT
+    valid_to: DIS-ASSN-DT
+  - role: other
+    name: Name
+    widths: [[last, 35], [first, 15], [middle, null]]
+    each: [[Name-TP, Name], [EMP-Titl-CDE, CL-CDE, CL-CDE-STAT, ASSN-DT, DIS-ASSN-DT]]
+    when: {Name-TP: AKA}
+    title_field: [Name-TP, EMP-Titl-CDE, CL-CDE]
+    with_type: false
+    valid_from: ASSN-DT
+    valid_to: DIS-ASSN-DT
+# Names, and the numbers that would undo the pseudonyms in a fixture through CSLB's public
+# license check (license, personnel sequence, bond and joint-venture license numbers).
+pii_fields: [Name, LIC-NO, SEQ-NO, BOND-NO, JointVentureLicenseNumber]

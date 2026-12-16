@@ -1,0 +1,90 @@
+# Parcel context (equity.parcel_context, docs/definitions.md "Parcel context"): which loaded
+# sources are listings of a parcel (rental registries, short-term rental registrations,
+# permits), and the settings of the nearest-parcel search. Context only: nothing here ranks a
+# parcel or labels it. Each list is a written classification of what the source is, read from
+# its config/liens/<source_id>.yaml header; a source not listed gives no context rows.
+
+listing_kinds:
+  # A city's register of long-term rental properties (registration, licence or certificate
+  # the city requires before a dwelling is let).
+  rental_registry:
+    - co.boulder.rental_licenses
+    - mi.detroit.rental_registrations
+    - ny.syracuse.rental_registry
+  # A city's licence, permit or registration for short-term (transient) rental of a dwelling.
+  short_term_rental:
+    - az.scottsdale.short_term_rentals
+    - ca.sacramento.short_term_rentals
+    - ca.san_diego.short_term_rentals
+    - co.denver.short_term_rentals
+    - ky.louisville.short_term_rentals
+    - nv.henderson.short_term_rentals
+    - nv.las_vegas.short_term_rentals
+    - tn.nashville.short_term_rental_permits
+    - wa.seattle.short_term_rentals
+  # A permit (or permit application) for work on a property: building, construction, trade,
+  # electrical, demolition, board-up, landmark and development permits, as the city, county or
+  # appraisal district publishes them.
+  building_permit:
+    - az.mesa.building_permits
+    - az.peoria.building_permits
+    - az.tempe.building_permits
+    - ca.los_angeles.building_permits
+    - ca.los_angeles.building_permits_2010s
+    - ca.los_angeles.building_permits_pre2010
+    - ca.marin.building_permits
+    - ca.sacramento.building_permits
+    - ca.sacramento.building_permits_archive
+    - ca.san_francisco.building_permits
+    - co.boulder.construction_permits
+    - co.denver.commercial_permits
+    - co.denver.residential_permits
+    - dc.dob.building_permits
+    - fl.cape_coral.building_permits
+    - fl.miami_dade.building_permits
+    - fl.orlando.permit_applications
+    - il.cook.assessor_permits
+    - la.ebr.building_permits
+    - la.nola.permits
+    - mi.detroit.building_permits
+    - mi.detroit.demolition_permits
+    - mi.detroit.trades_permits
+    - mn.minneapolis.building_permits
+    - mn.st_paul.building_permits
+    - mo.kansas_city.permits
+    - nc.mecklenburg.building_permits
+    - nc.raleigh.building_permits
+    - nm.albuquerque.building_permits
+    - nv.las_vegas.building_permits_archive
+    - ny.nyc.dob_electrical_permits
+    - ny.nyc.dob_permits
+    - ny.nyc.lpc_permits
+    - oh.cincinnati.building_permits
+    - oh.cleveland.boardup_permits
+    - oh.cleveland.building_permits
+    - oh.cleveland.demolition_permits
+    - or.portland.residential_permits
+    - pa.philadelphia.permits
+    - pa.pittsburgh.pli_permits
+    - tn.nashville.building_permits
+    - tn.nashville.trade_permits
+    - tx.austin.construction_permits
+    - tx.college_station.permits
+    - tx.collin.cad_building_permits
+    - tx.fort_worth.development_permits
+    - tx.williamson.cad_building_permits
+    - va.lynchburg.building_permits
+    - va.norfolk.permits
+    - wa.pierce.permits
+    - wa.seattle.building_permits
+
+# Listings shown per parcel and kind, newest first (the counts and sums cover all of them).
+max_listed: 50
+
+# Nearest parcels by parcel point (search_index parcel_points, from parcel_geometry): the k
+# parcels whose nearest point is closest to the subject parcel's point, searched out to
+# max_m meters (a parcel farther away is not searched, so fewer than k can come back). Both
+# are search settings (--nearest overrides k); neither is stored with a result.
+nearest:
+  k: 5
+  max_m: 2000

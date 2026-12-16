@@ -9,9 +9,10 @@ recovery above zero.
 
 Each kept case becomes one court_case, the United States as creditor, each defendant named
 in a settlement as debtor (others as defendant), and one judgment per kept conclusion
-(principal = federal penalty, costs = cost recovery). ICIS has no defendant address; a
-facility's street address goes on the debtor whose name is the facility's name, or on the
-only debtor of a single-facility case (see the config's TODOs on what that address is).
+(principal = federal penalty, costs = cost recovery), owed by each debtor (judgment_obligor:
+role principal, liability unknown; ICIS prints no capacity or share). ICIS has no defendant
+address; a facility's street address goes on the debtor whose name is the facility's name, or
+on the only debtor of a single-facility case (see the config's TODOs on what that address is).
 
 fetch() downloads the zip and stores only the kept cases, with the columns used here, as one
 JSON document (the whole download is one partition: about 7,000 cases).
@@ -45,6 +46,7 @@ from typing import Any, ClassVar
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.federal.fjc_idb import strip_et_al
 from equity.adapters.http import PoliteClient
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address
 from equity.config import CONFIG_DIR
@@ -187,7 +189,7 @@ def state_jurisdiction(state: str) -> str | None:
 
 class EPAJudicialCases(Adapter):
     source_id: ClassVar[str] = "us.epa.echo.judicial_cases"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for each debtor
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = (
         "CASE_NAME", "ENF_CONCLUSION_NAME", "DEFENDANT_NAME", "FACILITY_NAME", "LOCATION_ADDRESS",
@@ -263,6 +265,9 @@ class EPAJudicialCases(Adapter):
             )  # fmt: skip
             yield from self._party(ctx, uid, "creditor", cfg.creditor_name, None)
             yield from self._defendants(ctx, uid, case, facilities)
+            debtors = [stable_id(self.source_id, uid, role, clean(name))
+                       for role, name, _ in defendant_roles(case, facilities, "defendant")
+                       if role == "debtor"]  # fmt: skip
             for c, entered in sorted(judgments, key=lambda cd: canonical_json(cd[0])):
                 yield ctx.fact(
                     "judgment", judgment_uid=f"{uid}:{c['ENF_CONCLUSION_ID']}", case_uid=uid,
@@ -272,6 +277,7 @@ class EPAJudicialCases(Adapter):
                                                          "other"),
                     lien_instrument_uid=None,
                 )  # fmt: skip
+                yield from obligor_rows(ctx, f"{uid}:{c['ENF_CONCLUSION_ID']}", debtors)
 
     def _defendants(
         self, ctx: RecordContext, uid: str, case: Mapping[str, Any], facilities: list[Any]

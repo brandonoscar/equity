@@ -1,0 +1,138 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "RETAGR",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 037484"
+   ],
+   "grantors": [
+    "TESTOWNER 2C8558",
+    "TESTOWNER 0478B4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0771-00575"
+  },
+  {
+   "code": "DOT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 15369A",
+    "TESTOWNER 526D60"
+   ],
+   "grantors": [
+    "TESTOWNER 2C8558",
+    "TESTOWNER 0478B4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0771-00556"
+  },
+  {
+   "code": "AON",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 383222"
+   ],
+   "grantors": [
+    "TESTOWNER 286C46"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0771-00548"
+  },
+  {
+   "code": "REQNOT",
+   "filed": "06/06/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 4D1F0D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0771-00547"
+  },
+  {
+   "code": "WD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 167A33"
+   ],
+   "grantors": [
+    "TESTOWNER 36CF4A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0259-01266"
+  },
+  {
+   "code": "ATWOP",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 30796B"
+   ],
+   "grantors": [
+    "TESTOWNER 0F6ED5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0259-01258"
+  },
+  {
+   "code": "AFF",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER C03EFF"
+   ],
+   "grantors": [
+    "TESTOWNER D28A67"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0259-01253"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 013F80",
+    "TESTOWNER 0FC66E"
+   ],
+   "grantors": [
+    "TESTOWNER 4EA3F1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0771-00515"
+  },
+  {
+   "code": "QCD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER AE0D77"
+   ],
+   "grantors": [
+    "TESTOWNER 2AD2ED LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "0259-01250"
+  }
+ ],
+ "rows_read": 20,
+ "to": "2025-06-06",
+ "total": 107
+}

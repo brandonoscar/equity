@@ -73,6 +73,9 @@ COLUMNS: dict[str, dict[str, str]] = {
                  "interest": "DECIMAL(14,2)", "costs": "DECIMAL(14,2)",
                  "rate": "DECIMAL(9,6)", "judgment_type": "VARCHAR",
                  "lien_instrument_uid": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
+    "judgment_obligor": {"source_id": "VARCHAR", "judgment_uid": "VARCHAR",
+                         "party_id": "VARCHAR", "role": "VARCHAR", "liability": "VARCHAR",
+                         "liable_amount": "DECIMAL(14,2)", "superseded_at": "TIMESTAMPTZ"},
     "business": {"source_id": "VARCHAR", "sos_id": "VARCHAR", "name": "VARCHAR",
                  "org_form": "VARCHAR", "status": "VARCHAR", "formed_on": "DATE",
                  "principal_address_id": "VARCHAR", "mailing_address_id": "VARCHAR",
@@ -95,6 +98,13 @@ COLUMNS: dict[str, dict[str, str]] = {
                      "entry_date": "DATE", "text": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
     "parcel_geometry": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "acres": "DOUBLE",
                         "superseded_at": "TIMESTAMPTZ"},
+    "ownership_period": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "party_id": "VARCHAR",
+                         "valid_from": "DATE", "sale_price": "DECIMAL(14,2)",
+                         "deed_book": "VARCHAR", "deed_page": "VARCHAR",
+                         "superseded_at": "TIMESTAMPTZ"},
+    "value_estimate": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "basis": "VARCHAR",
+                       "provider": "VARCHAR", "as_of": "DATE", "value": "DECIMAL(14,2)",
+                       "superseded_at": "TIMESTAMPTZ"},
     "house_price_index": {"source_id": "VARCHAR", "geo_level": "VARCHAR", "geo_id": "VARCHAR",
                           "year": "INTEGER", "period": "INTEGER", "index_value": "DOUBLE",
                           "annual_change_pct": "DOUBLE", "superseded_at": "TIMESTAMPTZ"},
@@ -104,6 +114,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "party": {"party_kind": "unknown"},
     "owner_snapshot": {"observed_on": "2026-11-01"},
     "instrument_parcel": {"method": "index_parcel_id"},
+    "judgment_obligor": {"role": "principal", "liability": "unknown"},
 }
 
 
@@ -153,24 +164,30 @@ def write_sources(lake: Path, sources: dict[str, dict[str, list[dict[str, Any]]]
 
 def write_derived(lake: Path, derived: dict[str, dict[str, list[dict[str, Any]]]]) -> None:
     """The matcher's output beside the lake (data/derived/<state>/<file>.parquet), e.g.
-    {oh: {matches: [{debtor_party_id, owner_party_id, rule_id, decision, ...}]}}."""
+    {oh: {matches: [{debtor_party_id, owner_party_id, rule_id, decision, ...}]}}. Saved
+    searches (equity.rules.searches) read the same folder as their run."""
     con = duckdb.connect()
     for state, files in derived.items():
         d = lake.parent / "derived" / state.lower()
         d.mkdir(parents=True, exist_ok=True)
         for stem, rows in files.items():
             cols = sorted({k for r in rows for k in r})
-            # a list is VARCHAR[] and a bool BOOLEAN (the gate's blocks, eligible); the rest
-            # text, cast by the index on load
+            # a list is VARCHAR[], a bool BOOLEAN (the gate's blocks, eligible) and a number
+            # BIGINT or DOUBLE (a claim's amount; DOUBLE when any row has a fraction); the
+            # rest text, cast by the index on load
             kinds = {c: next((type(r[c]) for r in rows if r.get(c) is not None), str)
                      for c in cols}  # fmt: skip
-            sql = {list: "VARCHAR[]", bool: "BOOLEAN"}
+            for c in cols:
+                if kinds[c] is int and any(type(r.get(c)) is float for r in rows):
+                    kinds[c] = float
+            sql = {list: "VARCHAR[]", bool: "BOOLEAN", int: "BIGINT", float: "DOUBLE"}
             con.execute("CREATE OR REPLACE TABLE t (" + ", ".join(
                 f'"{c}" {sql.get(kinds[c], "VARCHAR")}' for c in cols) + ")")  # fmt: skip
             con.executemany(f"INSERT INTO t VALUES ({', '.join('?' for _ in cols)})",
                             [[None if r.get(c) is None
                               else [str(x) for x in r[c]] if kinds[c] is list
-                              else r[c] if kinds[c] is bool else str(r[c]) for c in cols]
+                              else r[c] if kinds[c] in (bool, int, float) else str(r[c])
+                              for c in cols]
                              for r in rows])  # fmt: skip
             con.execute(f"COPY t TO '{d / f'{stem}.parquet'}' (FORMAT parquet)")
     con.close()

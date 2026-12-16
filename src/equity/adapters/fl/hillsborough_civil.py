@@ -13,6 +13,15 @@ Three CSV series, each its own source because they overlap in what they describe
 All three use case_uid fl.hillsborough:<case number>, the same number the Official Records
 index carries in its legal column, so a recorded judgment can be tied to its case.
 
+Obligors (judgment_obligor): the case file's style prints one defendant ("A vs B et al": the
+others are not named in it), who owes a judgment whose code runs against the defendants
+(default, consent, deficiency: equity.adapters.obligors.AGAINST_DEFENDANTS; FJ/FJZ final
+judgments do not say they award money and name no obligor). Role principal, liability
+unknown. The daily filings file names every party of a new case, but no judgment, so it
+writes no obligor.
+
+Release of one defendant: not printed (no satisfaction codes).
+
 Post-judgment events (judgment_event): none mapped. A case row carries only its latest
 disposition code, so a later code replaces the judgment's: OSAFJ "ORDER SETTING ASIDE FINAL
 JUDGMENT" (2 rows in three months) leaves no judgment row to tie a vacatur to. The files
@@ -39,6 +48,7 @@ from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
+from equity.adapters.obligors import AGAINST_DEFENDANTS, obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address, parse_full_address
 from equity.config import CONFIG_DIR
@@ -258,6 +268,7 @@ class HillsboroughCivilCases(_CivilFiles):
     )
     pii_columns: ClassVar[tuple[str, ...]] = ()
     style_columns: ClassVar[tuple[str, ...]] = ("Style",)
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for the style's defendant
 
     def file_date(self, name: str) -> date:
         m = re.search(r"(\d{2})-(\d{2})-(\d{4})", name)
@@ -297,6 +308,11 @@ class HillsboroughCivilCases(_CivilFiles):
                     case_uid=uid, entered_on=entered, principal=None, interest=None, costs=None,
                     rate=None, judgment_type=cfg.judgment_codes[code], lien_instrument_uid=None,
                 )  # fmt: skip
+                if cfg.judgment_codes[code] in AGAINST_DEFENDANTS and defendant:
+                    yield from obligor_rows(
+                        ctx, f"{uid}:{code}:{entered.isoformat()}",
+                        [stable_id(self.source_id, uid, "defendant", clean(defendant))],
+                    )  # fmt: skip
                 level = court_level(cfg, norm)
                 if level is not None:
                     jtype = cfg.judgment_codes[code]

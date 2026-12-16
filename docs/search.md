@@ -73,6 +73,37 @@ never mixed, and no value is adjusted, converted or indexed. `acres` is the acre
 geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
 parcel geometry is re-indexed).
 
+`context` (`equity.parcel_context`, `docs/definitions.md` "Parcel context") is what loaded
+listings and parcel points say around the parcel, never a ranking input: `listings` by kind
+(`rental_registry`, `short_term_rental`, `building_permit`; which sources are which:
+`config/parcel_context.yaml`), each with its count, the sources searched in the parcel's
+county, first and last date as printed, listings per year, the sum of printed job values, and
+the listings with their number, date column and parties (a party with an owner's name key is
+marked: a lead); `nearest`, the `k` nearest other parcels by point with distance and owners
+(`--nearest K`, default 5, out to 2,000 m); and `not_computed` (adjacency and a landlocked
+check: no parcel polygons or road layer are loaded). `--show` adds `listings_same_name`:
+permits and registrations anywhere naming the same name key (leads). The address table the
+`situs_address` listings come from, `listing_sites`, is stored by `compact` and `pull`
+(`compact --only listing_sites` rebuilds just it); the points and numbers are supplements,
+loaded by the next `build`.
+
+`values_by_year` is the parcel's whole value history, newest year first: one row per value
+with its `basis` (`appraised`, `assessed`, `appraised_land`, `appraised_improvement`,
+`sale_price`, or a `value_estimate`'s own basis), `source_id`, `year` and `year_of` (`tax_year`
+for a roll value, `sale_date` or `as_of` otherwise), `dated`, `provider` and `source_field`
+(the lake column the value is; a deed price also has its `ref`). It reads `v_value_history`
+(every roll year, land and improvement values, a period's stated sale price, value
+estimates) and adds the stated price of each one-lot deed. `value_summary.latest_year` gives,
+per basis, that basis's latest year with its `count`, `sources`, `low`, `high` and `spread`
+across sources (`docs/definitions.md`, "Value history"). Thresholds on a spread belong in a
+saved search.
+
+Each owner in `--parcel`, and the party itself in `--show`, carries `trust_facts`: what its
+printed name states about a trust (`trust_name`, `trust_revocability`, `trust_date`), each
+with the text read (`printed`) and `source_field` (`party.raw_name`); empty when the name
+prints none (`docs/definitions.md`, "Trust facts"). Fact sheets list them per parcel as
+`owner_trust_facts`, beside `values_by_year` and `value_latest_year` (sheet version 3).
+
 `--network` walks a party's links outward, breadth first: parcels and their other owners,
 documents and their other parties, cases, businesses and their officers, parties at the same
 address, and the same name in other sources. Edges are labelled (`owns`, `party_to:<role>`,
@@ -222,7 +253,25 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
   makes `equity_est` NULL (`principal_unknown`). Counties without recorder data get no row:
-  senior debt there is unknown, not zero.
+  senior debt there is unknown, not zero. Net equity stays gross value minus recorded open
+  mortgages: delinquent property tax is shown beside it, never netted from it
+  (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
+  `tax_delinquencies` listings, which print no amount).
+- **What is ahead of a lien.** `senior_items` (`judgments_ranked`, `court_judgments`) lists
+  each line ahead of the judgment on its parcel, labelled by `kind`: `mortgage` and
+  `recorded_debt` (open, recorded on or before it), `tax_lien` (`TAX_LIEN_STATE`, whatever its
+  date) and `delinquent_property_tax` (a `tax_delinquencies` listing: `ref` is
+  `source_id:certificate_no`, with `status_raw` and `observed_on` as listed and `amount`
+  empty, since the listings print none; no interest or penalty is computed). An item with no
+  amount counts in `senior_unknown`, so `equity_behind_lien` and `recoverable` stay empty
+  for a listed parcel, as in `--stack`; the leads' `equity_behind_lien` follows the same rule.
+  Whether unpaid property tax outranks every lien is `config/rules.yaml`
+  `priority.property_tax_first`, still unset (null): an unknown amount ahead leaves the figure
+  unknown, which holds whichever way it is decided. Code liens (`STATUTORY_LIEN`) keep their
+  recording date's place: no approved rule ranks them ahead of earlier liens (that varies by
+  state and is the owner's rule), so they are not moved to the front. Changed fields
+  (P11): the `kind`, `observed_on` and `status_raw` keys of `senior_items`, `senior_unknown`
+  and `equity_behind_lien` where a listing exists, and the two count columns above.
 
 ## Supplements: lake tables beside the core
 
@@ -235,16 +284,23 @@ only that table, and never re-indexes the core tables.
 | `bankruptcies` | federal bankruptcy court feeds: chapter, petition, discharge, dismissal, conversion | `--show` cases |
 | `bankruptcy_events` | a bankruptcy case's dated events: petition, dismissal, discharge, conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the CM/ECF entry prints them (`docs/definitions.md`, "Bankruptcy events") | `bankruptcy_facts` (filing date) |
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
+| `judgment_ids` | every court judgment by its own uid: case, date, principal, type (`judgments` has no uid) | the obligor views |
+| `judgment_obligors` | every party a court source prints as owing a judgment (`judgment_obligor`): role and liability as printed (`docs/definitions.md`) | `--show` cases (`obligors`), `court_judgments.obligors`, `v_judgment_obligors`, `v_creditor_debtor_judgments` |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
 | `tax_sale_events` | a parcel's tax-sale stages as a tax-sale list prints them (delinquent, certificate sold or struck off, forfeited, adjudicated, offered, deed, redeemed), dated as printed or as of the list's date; `status_raw` starts with the stage (`docs/definitions.md`) | `--parcel` |
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
+| `ownership_sales` | a sale price a source states per ownership period (`ownership_period.sale_price`, e.g. WV ParcelWeb's transfer history), rows with a price | `--parcel` `values_by_year` (`v_value_history`) |
+| `value_estimates` | every value a source gives with its basis (`value_estimate`: assessed, appraised, market_estimate, sale_price, broker_opinion) and provider; no adapter writes it yet | `--parcel` `values_by_year` (`v_value_history`) |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
 | `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; a building permit's or rental registration's status, work class, square feet and units; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
 | `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
+| `role_last_seen` | registry roles with a `valid_to`: as the source prints it, or the last day a registry snapshot listed a role its latest snapshot does not (`equity.registry_history`, `docs/definitions.md`) | `--show` (`role_valid_to` beside a business role) |
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
+| `parcel_points` | each parcel's current point (`parcel_geometry` lon, lat, `location_method`) | `--parcel` `context.nearest` |
+| `listing_numbers` | the number a listing prints (registration, licence, permit), for the sources `config/parcel_context.yaml` lists only | `--parcel` `context.listings`, `--show` `listings_same_name` |
 
 ## Forensic tracing
 
@@ -253,7 +309,7 @@ lists facts and named signs and never concludes fraud, alter ego or identity:
 
 | Command | What |
 |---|---|
-| `--stack <parcel> [--lien <instrument_uid>]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior) |
+| `--stack <parcel> [--lien <instrument_uid>] [--as-of DATE]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior, delinquent property tax at an unknown amount). With `--csv PATH`, one row per open position: rank, amounts ahead, equity behind, the parties as printed, `holder_of_record` (the assignees of the latest recorded assignment, `equity.matching.holders` rule; blank when none is loaded or the latest names none, never the creditor of record), `assignments`, `vesting_at_recording` (who the deed chain vests the parcel in on its recording date, with the tenancy printed; blank before the first loaded deed or with no chain built), `release_status` (`partial_release_recorded`, `no_release_linked`, or `source_links_no_releases` when its source links no release to any document), `partial_releases`, and `renewal_links` (`extends` / `re_records` references, `by` a later document or `of` an earlier one). The owner share is the stack's equal split of owners of record (`owner_share_basis`): the index stores no stated shares. With `--as-of`, the stack on that date (below) |
 | `--badges <ref>` | deeds out by the debtor's name from 180 days before the first debt, each with badges: same-name or name-word grantee, grantee organization, grantee run by the debtor (registry role), grantee at the debtor's address, no or nominal consideration (`rules.yaml` threshold, only when set), quitclaim, debtor still listed after, timing; and `facts`: the objective transfer facts of docs/definitions.md (`deed_consideration`, `deed_days_after_judgment`, `grantee_shares_mailing_address`, `grantor_holds_grantee_registry_role`, `grantee_company_age_days`), with no threshold applied |
 | `--ring <ref>` | businesses the name holds a role in, their parcels, formation after the first debt, deeds from the debtor into them (organizations compared by `org_key`: punctuation and legal form ignored) |
 | `--timeline <ref>` | one dated list: documents, cases, judgments, bankruptcy events, business formations, deeds and mortgages on owned parcels |
@@ -264,6 +320,47 @@ The `leads` table carries `equity_behind_lien` (the debtor's own lien on an owne
 value minus only what is senior to it) and ranks on it where known. The `forensic-trace`
 skill and the `asset-trace` workflow (gather, investigate, a skeptic per finding, dossier
 under `data/derived/forensic/`) build on these; the `equity-tools` MCP server exposes them.
+
+## Title report and claim package as of a date
+
+`uv run python -m equity.title_report <parcel> --as-of YYYY-MM-DD` and
+`uv run python -m equity.claim_package <judgment_ref> --as-of YYYY-MM-DD` (and
+`equity.forensic --stack <parcel> --as-of`, MCP `lien_stack` with `as_of`) cut the lien stack
+to the date. The same code builds today's stack (`forensic.priority_stack`); without a date
+its output, the title report and the claim package are unchanged
+(`tests/e2e/test_as_of.py` holds them to a copy written before the cut existed).
+
+**The as-of rule.** Valid time is the recording date the source prints (a court case's filing
+and closing dates; a docket entry's date). A document counts on the date when it was recorded
+on or before it; one recorded the same day counts (the index has no time of day). A document
+with no recording date loaded is left out and counted (`undated_left_out`). Precisely:
+
+| On the date | Rule |
+|---|---|
+| encumbrances | mortgages, deeds of trust and debts recorded against the parcel on or before the date |
+| released | only when a release or satisfaction pointing at it (`instrument_refs` `releases`, `satisfies_judgment`) is loaded with a recording date on or before the date. A release recorded later is shown (`release_recorded_on`) and not counted; a release with no recording date, and the undated `(satisfied)` mark some sources print in the document type, are flagged (`release_without_date`) and not counted |
+| assignments | those recorded on or before the date; in the claim package, later assignments and releases of the judgment are listed apart (`assignments_after_as_of`, `releases_after_as_of`) |
+| value | the latest tax year up to the date's year, current or superseded (`value_history`), appraised else assessed, with its basis and year; never adjusted |
+| owners | snapshot owners in force on the date (`owners_as_of`), else the grantees of the last deed recorded by then; the deed chain's holders on the date; the owner share is an equal split of those names |
+| mortgages open | mortgages and deeds of trust in the cut stack with no release counted (`mortgages_open`: refs, principal stated, how many state none) |
+| tax delinquency | listings observed on or before the date (a listing says nothing about earlier dates) |
+| suits pending | a court case filed on or before the date with no disposition (`closed_on`) on or before it, naming a holder on the date by exact `name_key` in the parcel's state in a debtor or defendant role (a lead, not identity); a lis pendens on the parcel recorded on or before the date with no release counted |
+| funds preserved | rows of the surplus/excess-funds lists (`surplus_funds` sources in `config/opportunity_categories.yaml`) recorded against the parcel on or before the date, as the list states them; garnishment answers (`docket_events` `garnishment_answer`, `garnishment_answer_nothing_held`) docketed on or before the date in those court cases |
+
+**No transaction-time history.** The index loads the current lake rows of documents, parties,
+parcel links, references and cases (`superseded_at IS NULL`); it keeps no record of when such
+a row was loaded, corrected or replaced (the lake's `retrieved_at` is not indexed, and
+superseded rows are dropped). Only owner snapshots keep their replaced versions
+(`owner_history`, used by `owners_as_of`). An as-of report is therefore today's records cut
+by their recording dates, not what the records showed on that date: a document recorded by
+then but loaded later is counted, and a row the source has since corrected shows only its
+correction.
+
+**Not loaded, so not shown** (each report lists them under `not_loaded`): registry-of-court
+deposits (no source); surplus claims and whether a surplus was claimed, paid or escheated
+(`forced_sale`, `surplus_claim` are lake tables only); garnishment rows (`judgment_event`) and
+garnishment answers outside courts with a `docket_events` table; the lis pendens to case links
+(`instrument_case`), so a case is tied to the parcel only by a holder's name.
 
 ## Judgments and their collectability
 
@@ -281,7 +378,15 @@ judicial cases), one row per parcel of an owner with the debtor's exact name key
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
 the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
+first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
+`partial_satisfaction_text` instead: the judgment stands against the others and stays on the
+list. `obligors` lists every party the source prints as owing the case's judgments
+(`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
+debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
+a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
+prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
 dropped (the buyer's answers Q4, Q10, Q14): rows past the last day to enforce, in
@@ -415,6 +520,45 @@ check (`data/derived/watch/state.json`) and writes what is new to
 `data/derived/watch/alerts-<date>.md`. A name held by more than 200 records in the state is
 too common to watch and is reported as such.
 
+List rows are reported by kind, the lists named in `config/watch.yaml`:
+
+| Kind | What is reported | Read from |
+|---|---|---|
+| `sale` | tax-sale stages of a watched parcel, or of a watched record's parcels; rows of forced-sale lists (sheriff, constable, writ, tax, forfeited-land, upset, judicial sales) recorded against those parcels | `tax_sale_events`; `instruments` of the `forced_sale_sources` globs |
+| `surplus` | rows of surplus-funds lists on those parcels | `instruments` of the `surplus_funds` category's sources |
+| `payee` | government payee records: checkbooks, vendor payments, federal awards (one item per payee partition, so a new month of payments is new) | `businesses` / `business_roles` of the `government_receivables` category's sources |
+| `ucc` | UCC filings | `instruments` of `ucc_doc_types` (FIXTURE_FILING) |
+
+A watched record's parcels are the ones it is listed owner of and the ones the matcher linked
+to it automatically (`m_matches`, decision auto). For a `ref` entry, payee, UCC, surplus and
+sale rows of other records with the same name in the state are reported too, each with the
+grade `--grade` gives the pair (C `name_only` is a lead, never proof; rejected pairs, such as a
+JR against an SR, are left out); a `name` entry already covers every record of the name. The
+index does not hold the lake's `forced_sale` table (sale dates, bids, surplus amounts and
+claim deadlines), so those fields are not reported; the payment rows of a payee list are not
+indexed either (only the payee and its partition). A kind an older `state.json` did not hold
+starts with a baseline, so upgrading reports nothing old as new.
+
+**Open claims.** An `auto` block in the watchlist adds, at every check, one `ref` entry per
+debtor party and one `parcel` entry per auto-matched parcel of each open claim, labelled
+`claim <uid>`: with `contact_log: true` every claim whose latest contact-log line
+(`equity.lead_export log`) is not channel `closed`, and with `exports: [NY, ...]` every claim
+in each run's latest leads export (`data/derived/<run>/exports/leads_<date>.csv`). Claims are
+read from the runs' `claims.parquet` and `matches.parquet`; a claim no run holds is listed with
+that note. Log `--channel closed` to stop watching a claim.
+
+**Pre-offer recheck.** `uv run python -m equity.watch recheck <claim_uid | lead_id>
+[--since YYYY-MM-DD] [--json]` re-reads one lead (a run's claim: its debtor parties and
+auto-matched parcels; or a `leads` row: its debtor and owner records and parcels) and lists,
+by group and each with its ref, everything dated on or after the day it was first exported or
+logged: transfers, releases and satisfactions (also those pointing at the claim), bankruptcies
+(the debtors' own and the matcher's name matches), judgments, liens, UCC filings, sales and
+tax-sale stages, surplus rows, value changes (by tax year), owners first observed or dropped,
+tax delinquency listings, case filings and classified docket entries. A lead id has no export
+date, so it needs `--since` unless the contact log names it. Only dates are compared: a record
+dated earlier but loaded later is not listed (the daily alerts catch those). It gives no
+deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.yaml`).
+
 ## Grades and the golden set
 
 `uv run python -m equity.search --grade <debtor_ref> <owner_ref>` applies the matcher's rules
@@ -430,6 +574,44 @@ the grade each debtor-owner pair must get. It exits 1 on any failure, so a chang
 rules can be checked against what a person established from the documents. The pipeline's own
 acceptance cases stay in the owner-protected `tests/golden/`.
 
+## Match review (a person's decisions)
+
+`uv run python -m equity.match_review` records a person's decision on a debtor-owner pair in
+the run's append-only `match_decision_log.parquet` (`data/derived/<run>/`, git-ignored: it
+names people and reviewers), the same log the rules write (`equity.matching.decisions`):
+
+    uv run python -m equity.match_review show --run OH --debtor <debtor_ref> --owner <owner_ref>
+    uv run python -m equity.match_review decide --run OH --debtor <ref> --owner <ref> \
+        --level rejected --by <reviewer> --reason "the deed gives another middle name"
+    uv run python -m equity.match_review undo --run OH --decision <decision_id> \
+        --by <reviewer> --reason "recorded on the wrong pair"
+    uv run python -m equity.match_review history --run OH [--debtor <ref>] [--by <reviewer>]
+
+- **Levels** (`match_decision.level`, docs/definitions.md): `confirmed`, `likely`, `possible`
+  (name only, the C grade: no rule writes it, a person can store it) and `rejected`.
+- **Who, when, why:** `--by` and `--reason` are required; the time is the clock's (UTC).
+  decided_by is never read from git or the environment, and cannot start with `rule:`.
+- **Pair:** a debtor party, its instrument, the owner (or, for a lot no source names an owner
+  for, the parcel) and the parcel, as on a rule's row. Without `--instrument` and `--parcel`
+  the decision is written on every pair the run's rules hold for the debtor and owner; a pair
+  no rule made (a C lead) must be named and is checked against the index first.
+- **Undo:** `undo` appends a row naming the decision it withdraws (`evidence.undoes`, born
+  superseded); the pair's earlier decision, if any, is in force again. No row is ever deleted
+  or changed: a person's later row on a pair supersedes the earlier one, and rule runs never
+  supersede a person's row.
+- **show** lays the debtor and owner side by side (name, name_key, address, ZIP, record
+  county), then each pair's instrument, parcel and county, the rule that matched with its
+  evidence, the review queue's label, the grade from the code (`--grade`) with the level that
+  grade has by definition (A confirmed, B likely, C possible), the person's decision in force
+  and the pair's decision history. `--json` for the same as JSON.
+- **Name frequency is display only.** Beside each pair, `show` counts the party records in the
+  index with the same name_key in the run's state, and in the parcel's county (a record from
+  that county's source, or owning a parcel there; restricted sources not counted). The counts
+  never lift or lower a grade or a level: using name rarity in a grade needs the owner's
+  sign-off.
+- **Not applied downstream.** A person's `rejected` or `confirmed` is recorded and shown only;
+  leads, totals and exports do not read it. Whether they should is the owner's decision.
+
 ## SQL (CLI, notebooks, or the MCP server)
 
 The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
@@ -440,8 +622,13 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_owner_parcels` | owner → parcel → latest value and situs |
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
+| `v_judgment_obligors` | each obligor of a court judgment (`judgment_obligors`): ref, name, name key, role, liability, the judgment's case, date, amount and type, and how many obligors it has. Filter on `party_id`, `name_key` or `case_uid` |
+| `v_creditor_debtor_judgments` | several judgments of one creditor against one debtor: one row per debtor name key, creditor name key and state, with `judgment_count`, `case_count`, `total_amount` (judgments that state one), `judgments_without_amount`, first and last dates and the judgments (judgment and case refs, date, amount). Each judgment counts once per pair however many of its obligors or creditors share the keys. Debtors are the judgment's obligors, else (a source that writes none) the case's debtors, or its defendants on a default, money, deficiency or consent judgment in a case that names no debtor or creditor; creditors are the case's creditors, else its plaintiffs. Same name key is a lead, not proof of one person; two judgments of one case (a judgment and its amended judgment) can be one debt, so read the list. Filter on `debtor_key` or `creditor_key`; `judgment_count >= 2` for repeats |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
+| `v_value_history` | every value of a parcel, one row per value: basis, source, year, `source_field` (roll totals, land and improvement, a period's stated sale price, value estimates; deed prices are added by `--parcel`). Filter on `parcel_uid` (`docs/definitions.md`, "Value history") |
+| `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
+| `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
@@ -454,6 +641,11 @@ SELECT debtor_name, debts, debt_amount, doc_types, parcels, parcel_value,
 FROM v_debtor_owner_candidates
 WHERE state = 'OH' AND parcel_value >= 100000 AND parcels <= 5
 ORDER BY debt_amount DESC NULLS LAST LIMIT 50;
+
+-- Every judgment one creditor holds against one debtor name, each counted once
+SELECT creditor_key, state, judgment_count, case_count, total_amount, judgments
+FROM v_creditor_debtor_judgments
+WHERE debtor_key = name_key('Smith, John A') AND judgment_count >= 2;
 
 -- Everything one name owns, across every source
 SELECT * FROM v_owner_parcels WHERE ref IN (

@@ -18,6 +18,7 @@ import pytest
 import yaml
 
 from equity import facts, forensic, search, title_report, watch
+from equity.rules import searches
 from equity.search_index import (
     FileSource,
     build,
@@ -115,8 +116,9 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         if len(rows) != 1:
             return [f"lead {x['name']} {x['state']}: {len(rows)} rows, want 1"]
         return _check_fields(f"lead {x['name']}", rows[0], x.get("fields", {}))
-    if kind == "stack":
-        s = forensic.priority_stack(con, x["parcel"], x.get("lien"))
+    if kind == "stack":  # with as_of: the stack on that date (recording dates)
+        on = date.fromisoformat(str(x["as_of"])) if x.get("as_of") else None
+        s = forensic.priority_stack(con, x["parcel"], x.get("lien"), on)
         out = []
         if "order" in x:
             order = [d["instrument_uid"] for d in s["encumbrances"]]
@@ -176,7 +178,14 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                 if not any(g in s for s in sheet["gaps"])]  # fmt: skip
         out += [f"facts: unexpected gap containing {g!r}" for g in x.get("gaps_exclude", [])
                 if any(g in s for s in sheet["gaps"])]  # fmt: skip
+        if "held_as_creditor" in x:  # [kind, ref, role, record_uid, amount], in order
+            got = [[h["kind"], h["ref"], h["role"], h["record_uid"], h["amount"]]
+                   for h in sheet["held_as_creditor"]]  # fmt: skip
+            if not _same(got, x["held_as_creditor"]):
+                out.append(f"facts.held_as_creditor: {got}, want {x['held_as_creditor']}")
         return out
+    if kind == "saved_search":  # a config/searches file over the scenario's derived run
+        return _check_saved_search(x, cfg.parent / "derived")
     if kind == "parcel":
         recs = search.show_parcel(con, x["parcel"])
         if not recs:
@@ -188,6 +197,18 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                 got = got.get(part) if isinstance(got, dict) else None
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
+        return out
+    if kind == "show":  # one party's record (search --show), fields by dotted path
+        e = search.show(con, x["ref"])
+        if e is None:
+            return [f"show {x['ref']}: not found"]
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got: Any = asdict(e)
+            for part in path.split("."):
+                got = got.get(part) if isinstance(got, dict) else None
+            if not _same(got, want):
+                out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
         return out
     if kind == "chain":  # the deed chain (equity.chain_of_title) through --parcel and the report
         return _check_chain(con, x)
@@ -222,6 +243,30 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             return [f"timeline: {kinds} lacks the order {x['in_order']}"]
         return []
     raise AssertionError(f"unknown expectation {kind}")
+
+
+def _check_saved_search(x: dict[str, Any], derived: Path) -> list[str]:
+    """Run one saved search (its file's params, with the scenario's on top) on the run
+    `x['run']` and compare the `key` column of its rows, in order, and fields of some rows."""
+    name, key = x["name"], x.get("key", "claim_uid")
+    spec = searches.load(searches.SEARCH_DIR / f"{name}.yaml")
+    spec["params"] = {**spec["params"], **x.get("params", {})}
+    res = searches.run_search(spec, x["run"], derived)
+    if "skipped" in res:
+        return [f"saved search {name}: skipped ({res['skipped']})"]
+    path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
+    c = duckdb.connect()
+    cur = c.execute("SELECT * FROM read_parquet(?)", [path.as_posix()])
+    cols = [d[0] for d in cur.description]
+    rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+    c.close()
+    got = [r[key] for r in rows]
+    out = [] if got == x["rows"] else [f"saved search {name}: rows {got}, want {x['rows']}"]
+    by_key = {r[key]: r for r in rows}
+    for k, want in x.get("on", {}).items():
+        out += ([f"saved search {name}: no row {k}"] if k not in by_key
+                else _check_fields(f"saved search {name} {k}", by_key[k], want))  # fmt: skip
+    return out
 
 
 def _check_chain(con: duckdb.DuckDBPyConnection, x: dict[str, Any]) -> list[str]:

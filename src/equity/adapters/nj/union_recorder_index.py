@@ -27,7 +27,7 @@ search lists by grantor) and the "first reverse party" the grantee side.
 
 Source: https://clerk.ucnj.org/UCPA/DocIndex?s=date (robots.txt 404, re-checked 2026-12-11).
 Terms: https://clerk.ucnj.org/UCPA/DocIndex?s=terms (quota above; the index is marked
-"copyrighted ... All rights reserved", an owner question recorded in the config).
+"copyrighted ... All rights reserved", which the owner ruled on 2026-12-15 is not a bar).
 """
 
 from __future__ import annotations
@@ -395,8 +395,8 @@ class UnionRecorderIndex(Adapter):
         cfg = self.config
         if not cfg.terms_approved:
             raise RuntimeError(
-                f"{self.source_id}: terms_approved is not set in config/{CONFIG} (owner decision "
-                "pending: the index's copyright notice, see the TODO above its terms)"
+                f"{self.source_id}: terms_approved is not set in config/{CONFIG} (the owner "
+                "approves the source's terms there)"
             )
         if cfg.first_day is None:
             raise RuntimeError(

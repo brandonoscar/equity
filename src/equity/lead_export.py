@@ -279,6 +279,8 @@ INTAKE_FIELDS: dict[str, str] = {
     "the document or record that says so (equity.matching.holders)",
     "assignment_count": "how many assignments of record (statements of one assignment merged)",
     "holder_of_record": "the assignees of the latest assignment of record, when it names them; "
+    "for a statistics-file row with a pulled docket, the filer of the latest docket entry "
+    "stating an assignment, when the docket types it as a holder (equity.intake_docket.holder); "
     "blank when no assignment is loaded (the creditor may have sold it in a record not loaded)",
     "creditor_class": "government: the source's creditors are all government "
     "(config/debt_kinds.yaml) or every creditor name matches the public "
@@ -507,11 +509,12 @@ def _companies(con: duckdb.DuckDBPyConnection) -> defaultdict[str, dict[str, lis
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
-    mortgage_sources: list[str] | None = None,
+    mortgage_sources: list[str] | None = None, unstated: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:  # fmt: skip
     """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
     With `lake`, the claims' assignments are read from their sources' stored rows, and the
-    lenders of the mortgages ahead from `mortgage_sources`."""
+    lenders of the mortgages ahead from `mortgage_sources`. A lien ahead from an `unstated`
+    source (a statistics file) is listed with no amount, not subtracted."""
     cols, data = _query(con, sql_summary, "", False, min_amount, county)
     claims = _claims(con)
     attrs, restricted = kind_attributes()
@@ -523,7 +526,7 @@ def intake_rows(
     if lake is not None and sources:
         holders.build(con, lake, sources, "intake_assignment")
         assigned = holders.by_claim(con, "intake_assignment")
-    liens_ahead.build(con, assigned=set(assigned))
+    liens_ahead.build(con, assigned=set(assigned), unstated=unstated)
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
@@ -778,7 +781,9 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     con, sql_summary = _open(folder, lake, registry or [], log)
     if mortgage_sources is None:
         mortgage_sources = list(STATES.get(run.upper(), {}).get("mortgages", []))
-    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake, mortgage_sources)
+    rows = intake_rows(
+        con, folder, sql_summary, min_amount, county, lake, mortgage_sources, sc.statistics_sources
+    )
     solvent = intake_screen.solvent_names(lake, sc)
     big = big_creditors.load(cut_at=sc.name_cut_length)
     kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets), big)

@@ -6,16 +6,23 @@ config/judgment_filings.yaml.
     uv run python -m equity.judgment_filings backfill                # write them into the lake
     uv run python -m equity.judgment_filings backfill --source fl.putnam.or
 
-Rule judgment_filings.recorded_judgment, version 1:
+Rule judgment_filings.recorded_judgment, version 2:
   * An instrument row of a listed source whose doc_type_raw is listed (compared upper-cased
     with runs of whitespace as one space; then with trailing digits removed) is one filing:
-    judgment_uid and instrument_uid = the instrument_uid, county_fips = the row's
-    jurisdiction (5 digits; any other jurisdiction gives no row), venue land_records,
-    filing_kind = the listed kind, filed_on = recorded_on (no date: no row),
-    index_reference = '<book_type> <book>/<page>' and/or 'instrument <number>' as indexed.
+    county_fips = the row's jurisdiction (5 digits; any other jurisdiction gives no row),
+    venue land_records, filing_kind = the listed kind, filed_on = recorded_on (no date: no
+    row), instrument_uid = the instrument_uid, index_reference = '<book_type> <book>/<page>'
+    and/or 'instrument <number>' as indexed.
+  * A kind that records a judgment (docketed, certified_copy, abstract, ...): judgment_uid =
+    the instrument_uid (the recorded document is the judgment as the land records know it).
+  * A kind that acts on an earlier judgment (renewal, revival, assignment; CITED_BY): the
+    row is written only for the judgment the document cites, by an instrument_ref of the
+    same source with the kind's ref_type (renewal, revival: extends; assignment: assigns),
+    judgment_uid = that ref's to_uid, one row per cited record. No citation: no row (the
+    document is not tied to a judgment by its name or anything else).
   * Provenance columns are the instrument row's: the filing is the same record, restated.
   * Nothing is inferred: no link to a court case, no lien claimed, satisfactions and
-    releases not tied to a filing (no index here cites the judgment they end).
+    releases not listed (no index here cites the judgment they end in a way this reads).
 
 New fetches get these rows from equity.ingest.load_fetched. `backfill` writes them for the
 instrument rows already in the lake: for each listed source, each
@@ -41,6 +48,11 @@ from equity.schema.enums import VOCABULARIES
 
 CONFIG = "judgment_filings.yaml"
 LAKE = Path("data/lake")
+RULE_ID = "judgment_filings.recorded_judgment"
+RULE_VERSION = "2"
+# Kinds that act on an earlier judgment: the instrument_ref type that ties the document to it.
+CITED_BY = {"renewal": "extends", "revival": "extends", "assignment": "assigns"}
+REF_COLS = ("from_uid", "to_uid", "ref_type")
 PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
               "retrieved_at", "content_sha256")  # fmt: skip
 INSTRUMENT_COLS = ("instrument_uid", "instrument_number", "book_type", "book", "page",
@@ -98,11 +110,24 @@ def index_reference(row: Mapping[str, Any]) -> str | None:
     return " ".join(parts) or None
 
 
+def cited(refs: Iterable[Mapping[str, Any]]) -> dict[tuple[str, str], list[str]]:
+    """{(from_uid, ref_type): [to_uid, ...]} of instrument_ref rows, sorted, no self refs."""
+    out: dict[tuple[str, str], set[str]] = {}
+    for r in refs:
+        frm, to, kind = r.get("from_uid"), r.get("to_uid"), r.get("ref_type")
+        if frm and to and kind and frm != to:
+            out.setdefault((str(frm), str(kind)), set()).add(str(to))
+    return {k: sorted(v) for k, v in out.items()}
+
+
 def filings(
-    instruments: Iterable[Mapping[str, Any]], config: Mapping[str, Mapping[str, str]]
+    instruments: Iterable[Mapping[str, Any]],
+    config: Mapping[str, Mapping[str, str]],
+    refs: Mapping[tuple[str, str], list[str]] | None = None,
 ) -> Iterator[dict[str, Any]]:
-    """judgment_lien_filing rows (without row_id and load columns) for instrument rows."""
-    seen: set[str] = set()
+    """judgment_lien_filing rows (without row_id and load columns) for instrument rows; refs
+    (cited()) ties a renewal, revival or assignment to the judgment it cites."""
+    seen: set[tuple[str, str]] = set()
     for row in instruments:
         codes = config.get(str(row.get("source_id")))
         if codes is None:
@@ -112,13 +137,18 @@ def filings(
         uid = row.get("instrument_uid")
         if kind is None or not _FIPS.fullmatch(county) or row.get("recorded_on") is None:
             continue
-        if not uid or uid in seen:
+        if not uid:
             continue
-        seen.add(uid)
-        yield {"judgment_uid": uid, "county_fips": county, "venue": "land_records",
-               "filing_kind": kind, "filed_on": row["recorded_on"], "instrument_uid": uid,
-               "index_reference": index_reference(row),
-               **{k: row[k] for k in PROVENANCE}}  # fmt: skip
+        ref_type = CITED_BY.get(kind)
+        targets = [uid] if ref_type is None else (refs or {}).get((uid, ref_type), [])
+        for judgment_uid in targets:
+            if (judgment_uid, uid) in seen:
+                continue
+            seen.add((judgment_uid, uid))
+            yield {"judgment_uid": judgment_uid, "county_fips": county, "venue": "land_records",
+                   "filing_kind": kind, "filed_on": row["recorded_on"], "instrument_uid": uid,
+                   "index_reference": index_reference(row),
+                   **{k: row[k] for k in PROVENANCE}}  # fmt: skip
 
 
 def from_fetch(by_table: Mapping[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
@@ -129,7 +159,7 @@ def from_fetch(by_table: Mapping[str, list[dict[str, Any]]]) -> list[dict[str, A
     config = load()
     if not any(str(r.get("source_id")) in config for r in rows[:1]):
         return []
-    return list(filings(rows, config))
+    return list(filings(rows, config, cited(by_table.get("instrument_ref") or [])))
 
 
 def _read(con: duckdb.DuckDBPyConnection, path: Path) -> list[dict[str, Any]]:
@@ -148,6 +178,24 @@ def parts(lake: Path, source_id: str) -> list[Path]:
     return sorted((lake / source_id / "instrument").glob("*.parquet"))
 
 
+def lake_refs(con: duckdb.DuckDBPyConnection, lake: Path,
+              source_id: str) -> dict[tuple[str, str], list[str]]:  # fmt: skip
+    """cited() of the source's current instrument_ref rows of the ref types CITED_BY uses."""
+    files = sorted(str(p) for p in (lake / source_id / "instrument_ref").glob("*.parquet"))
+    if not files:
+        return {}
+    src = "read_parquet(?, union_by_name=true)"
+    have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {src}", [files]).fetchall()}  # noqa: S608
+    if not set(REF_COLS) <= have:
+        return {}
+    q = (
+        f"SELECT from_uid, to_uid, ref_type FROM {src} WHERE ref_type IN "  # noqa: S608
+        "(SELECT unnest(?))" + (" AND superseded_at IS NULL" if "superseded_at" in have else "")
+    )
+    rows = con.execute(q, [files, sorted(set(CITED_BY.values()))]).fetchall()
+    return cited(dict(zip(REF_COLS, r, strict=True)) for r in rows)
+
+
 def backfill(lake: Path = LAKE, only: list[str] | None = None,
              log: Any = print) -> dict[str, int]:  # fmt: skip
     """Write judgment_lien_filing Parquet beside each listed source's instrument parts."""
@@ -162,8 +210,13 @@ def backfill(lake: Path = LAKE, only: list[str] | None = None,
         if source_id not in config:
             raise SystemExit(f"{source_id}: not in config/{CONFIG}")
         out_dir = lake / source_id / "judgment_lien_filing"
+        refs = (
+            lake_refs(reader, lake, source_id)
+            if set(config[source_id].values()) & set(CITED_BY)
+            else {}
+        )
         for part in parts(lake, source_id):
-            rows = list(filings(_read(reader, part), config))
+            rows = list(filings(_read(reader, part), config, refs))
             target = out_dir / part.name
             if not rows:
                 target.unlink(missing_ok=True)

@@ -20,6 +20,15 @@ into the SQL text; every parameter must be used and every $name given. A paramet
 null makes the tests that use it false: an unset threshold selects nothing through it, and
 code never substitutes a value.
 
+Two views come from outside the run folder (a search lists them in requires like a table):
+  run_info   one row: the run's name and, for a two-letter run, its state (upper case)
+  sol_rule   the state judgment clocks of config/sol.yaml that count (a statute and a
+             confirmer, as equity.collect.clock reads them): years to enforce, lien years,
+             renewal fields, the statute and confirmed_by as written, and verification:
+             'unverified' when confirmed_by says the values are unverified research (every
+             entry promoted from config/sol_proposed.yaml says so), else 'confirmed'.
+             Read when the search runs, never stored: a deadline is a search's arithmetic.
+
 Results: <derived>/<run>/searches/<name>.parquet (git-ignored with the rest of the run).
 """
 
@@ -35,7 +44,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity.config import CONFIG_DIR
+from equity.config import CONFIG_DIR, _load
 from equity.matching.resolve import DERIVED
 
 SEARCH_DIR = CONFIG_DIR / "searches"
@@ -43,6 +52,40 @@ _NAME = re.compile(r"[A-Za-z0-9_-]+")
 _TABLE = re.compile(r"[a-z][a-z0-9_]*")
 _PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
 KEYS = {"name", "description", "requires", "params", "sql"}
+BUILTIN = ("run_info", "sol_rule")
+SOL_COLUMNS = (
+    "state VARCHAR, judgment_enforceable_years DOUBLE, lien_years DOUBLE, renewable BOOLEAN, "
+    "renewal_years DOUBLE, renewal_keeps_priority BOOLEAN, statute VARCHAR, "
+    "confirmed_by VARCHAR, verification VARCHAR"
+)
+
+
+def sol_rules(config_dir: Path | None = None) -> list[tuple[Any, ...]]:
+    """The config/sol.yaml entries that count (a statute and a confirmer), one per state."""
+    out = []
+    for st, e in sorted((_load("sol.yaml", config_dir).get("states") or {}).items()):
+        e = e or {}
+        if not (e.get("statute") and e.get("confirmed_by")):
+            continue
+        by = str(e["confirmed_by"])
+        out.append((
+            str(st).upper(), e.get("judgment_enforceable_years"), e.get("lien_years"),
+            e.get("renewable"), e.get("renewal_years"), e.get("renewal_keeps_priority"),
+            str(e["statute"]), by, "unverified" if "unverified" in by.lower() else "confirmed",
+        ))  # fmt: skip
+    return out
+
+
+def _builtin_views(con: duckdb.DuckDBPyConnection, run: str, skip: set[str]) -> None:
+    """run_info and sol_rule (module docstring), unless the run folder has a table so named."""
+    if "run_info" not in skip:
+        state = run.upper() if re.fullmatch(r"[A-Za-z]{2}", run) else None
+        con.execute("CREATE TABLE run_info AS SELECT ? AS run, ? AS state", [run.upper(), state])
+    if "sol_rule" not in skip:
+        con.execute(f"CREATE TABLE sol_rule ({SOL_COLUMNS})")
+        rows = sol_rules()
+        if rows:
+            con.executemany("INSERT INTO sol_rule VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -88,13 +131,14 @@ def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED) -> dict[
     name, sql, params, requires = validate(spec)
     folder = derived / run.lower()
     tables = {p.stem: p for p in sorted(folder.glob("*.parquet")) if _TABLE.fullmatch(p.stem)}
-    missing = sorted(set(requires) - set(tables))
+    missing = sorted(set(requires) - set(tables) - set(BUILTIN))
     if missing:
         return {"search": name, "run": run.upper(), "skipped": f"missing {', '.join(missing)}"}
     con = duckdb.connect()
     for table, path in tables.items():
         src = path.as_posix().replace("'", "''")
         con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{src}')")  # noqa: S608
+    _builtin_views(con, run, set(tables))
     # Null parameters are typed by their use; DuckDB binds an untyped NULL fine.
     con.execute(f"CREATE TEMP TABLE result AS {sql}", params)
     out = folder / "searches"

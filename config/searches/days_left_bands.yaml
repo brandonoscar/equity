@@ -1,0 +1,55 @@
+# Days left on the state's judgment clocks, in bands (docs/definitions.md "Searches"): each
+# unpaid claim of a kind in debt_kinds, for the run's state where config/sol.yaml has a rule
+# that counts (sol_rule: a statute and a confirmer), once per clock the rule gives a length
+# for: enforce (judgment_enforceable_years) and lien (lien_years). deadline = claim_on (the
+# record's date as the source gives it: docketing, entry or recording) plus those years;
+# days_left = deadline minus as_of; band past (days_left < 0), within (0 to within_days) or
+# current. Every value is computed when the search runs and never stored. Each row carries
+# the rule's statute, confirmed_by as written and its verification ('unverified' while
+# confirmed_by says the values are unverified research): read it before relying on a band.
+# A renewal, revival or re-recording of record is not applied (the clock runs from claim_on),
+# and nothing here says a judgment is expired: that is the statute's question.
+# as_of: 'today' (the day the search runs) or a date (YYYY-MM-DD). Every number is a setting.
+name: days_left_bands
+description: Unpaid judgments by days left on the state's enforcement and lien clocks (past, within N days, current)
+requires: [claims, run_info, sol_rule]
+params:
+  as_of: today
+  within_days: 180
+  bands: [past, within, current]
+  debt_kinds: [court_judgment, recorded_judgment_or_lien]
+  min_amount: 0
+sql: |
+  WITH clock AS (
+      SELECT s.state, 'enforce' AS clock, s.judgment_enforceable_years AS years, s.statute,
+             s.confirmed_by, s.verification
+      FROM sol_rule s JOIN run_info r ON r.state = s.state
+      WHERE s.judgment_enforceable_years IS NOT NULL
+      UNION ALL
+      SELECT s.state, 'lien', s.lien_years, s.statute, s.confirmed_by, s.verification
+      FROM sol_rule s JOIN run_info r ON r.state = s.state
+      WHERE s.lien_years IS NOT NULL
+  ), day AS (
+      SELECT CASE WHEN $as_of = 'today' THEN current_date ELSE try_cast($as_of AS DATE) END AS d
+  ), x AS (
+      SELECT c.claim_uid, c.claim_kind, c.source_id, c.debt_kind,
+             CAST(c.amount AS DOUBLE) AS amount, c.claim_on, k.clock, k.years,
+             CAST(c.claim_on + to_years(CAST(k.years AS INTEGER)) AS DATE) AS deadline,
+             day.d AS as_of, k.state, k.statute, k.confirmed_by, k.verification, c.person_ids,
+             c.creditor_names
+      FROM claims c CROSS JOIN clock k CROSS JOIN day
+      WHERE c.is_claim AND NOT c.released AND c.claim_on IS NOT NULL
+        AND list_contains($debt_kinds, c.debt_kind) AND coalesce(c.amount, 0) >= $min_amount
+  ), b AS (
+      SELECT *, date_diff('day', as_of, deadline) AS days_left FROM x
+  ), banded AS (
+      SELECT *, CASE WHEN days_left < 0 THEN 'past' WHEN days_left <= $within_days THEN 'within'
+                     ELSE 'current' END AS band
+      FROM b
+  )
+  SELECT claim_uid, clock, band, days_left, deadline, as_of, claim_on, years, amount, claim_kind,
+         debt_kind, source_id, state, verification, statute, confirmed_by, person_ids,
+         creditor_names
+  FROM banded
+  WHERE list_contains($bands, band)
+  ORDER BY days_left, claim_uid, clock

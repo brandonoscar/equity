@@ -1,0 +1,120 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "STTERM",
+   "filed": "06/06/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 7F5FC3 LLC"
+   ],
+   "legal": [],
+   "number": "2025-00166"
+  },
+  {
+   "code": "QCD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 8A8D17",
+    "TESTOWNER 28B2AD",
+    "TESTOWNER F21B3D"
+   ],
+   "grantors": [
+    "TESTOWNER 239130",
+    "TESTOWNER A8641A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00165"
+  },
+  {
+   "code": "TREQCD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 239130",
+    "TESTOWNER A8641A"
+   ],
+   "grantors": [
+    "TESTOWNER BCF6F7",
+    "TESTOWNER DB52C3",
+    "TESTOWNER FBF547",
+    "TESTOWNER B41145"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00164"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER 020961",
+    "TESTOWNER 813C00"
+   ],
+   "grantors": [
+    "TESTOWNER 2D9FE4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00163"
+  },
+  {
+   "code": "SA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FF6649",
+    "TESTOWNER E452BD"
+   ],
+   "grantors": [
+    "TESTOWNER B61E00",
+    "TESTOWNER 54AF83"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00162"
+  },
+  {
+   "code": "DOT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8F65B2",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER B61E00",
+    "TESTOWNER 54AF83"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00161"
+  },
+  {
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 43897F",
+    "TESTOWNER 895DCC"
+   ],
+   "grantors": [
+    "TESTOWNER 523396",
+    "TESTOWNER 85CEA2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00160"
+  }
+ ],
+ "rows_read": 7,
+ "to": "2025-06-06",
+ "total": 7
+}

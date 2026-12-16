@@ -1,0 +1,98 @@
+name: stack_as_of_cuts_to_recording_dates
+doc: The lien stack as of a date keeps only documents recorded on or before it and counts a
+  release only when the release was recorded on or before it (same day included); a mortgage
+  released later is open and senior on the date, one recorded later is not in the stack, and
+  the value is the latest tax year up to the date's year. Without a date the stack is today's.
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+      observed_on: '2020-01-01'
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2022
+      appraised_total: 120000
+      valid_from: '2022-01-01'
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 200000
+      valid_from: '2025-01-01'
+  oh.testcounty.liens:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+    instrument:
+    - instrument_uid: m1
+      doc_type: MORTGAGE
+      recorded_on: '2018-01-01'
+      principal_amount: 60000
+    - instrument_uid: r1
+      doc_type: RELEASE
+      recorded_on: '2023-06-01'
+    - instrument_uid: m2
+      doc_type: MORTGAGE
+      recorded_on: '2019-01-01'
+      principal_amount: 20000
+    - instrument_uid: r2
+      doc_type: RELEASE
+      recorded_on: '2024-02-01'
+    - instrument_uid: i1
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2023-01-15'
+      principal_amount: 25000
+    - instrument_uid: m3
+      doc_type: MORTGAGE
+      recorded_on: '2024-03-01'
+      principal_amount: 90000
+    instrument_party:
+    - {instrument_uid: i1, party_id: d1, role: debtor}
+    instrument_parcel:
+    - {instrument_uid: m1, parcel_uid: 39001-0001}
+    - {instrument_uid: m2, parcel_uid: 39001-0001}
+    - {instrument_uid: i1, parcel_uid: 39001-0001}
+    - {instrument_uid: m3, parcel_uid: 39001-0001}
+    instrument_ref:
+    - {from_uid: r1, to_uid: m1, ref_type: releases}
+    - {from_uid: r2, to_uid: m2, ref_type: releases}
+expect:
+- stack:  # on 2024-02-01: m1 released 2023-06-01, m2's release recorded that day, no m3
+    parcel: 39001-0001
+    lien: i1
+    as_of: '2024-02-01'
+    order: [m1, m2, i1]
+    released: [m1, m2]
+    position:
+      rank: 1
+      senior: []
+      equity_behind_lien: 120000.0
+- stack:  # the day before: m2 is open and senior to i1
+    parcel: 39001-0001
+    lien: i1
+    as_of: '2024-01-31'
+    order: [m1, m2, i1]
+    released: [m1]
+    position:
+      rank: 2
+      senior: [m2]
+      equity_behind_lien: 100000.0
+- stack:  # 2022-12-31: i1 is not recorded yet; m1 and m2 are open
+    parcel: 39001-0001
+    as_of: '2022-12-31'
+    order: [m1, m2]
+    released: []
+- stack:  # today: every release counts, m3 is junior, the 2025 value
+    parcel: 39001-0001
+    lien: i1
+    order: [m1, m2, i1, m3]
+    released: [m1, m2]
+    position:
+      rank: 1
+      junior: [m3]
+      equity_behind_lien: 200000.0
