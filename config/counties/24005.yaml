@@ -15,7 +15,10 @@ county: {constant: "005"}
 fields:
   parcel_id: TAXPIN      # '0602000510'
   owner1: OWNER_NA1
-  owner2: OWNER_NA2      # second SDAT owner line (a co-owner on the sampled rows)
+  # OWNER_NA2 (the second SDAT owner line, filled on 177,594 owner rows on 2026-12-16) is not
+  # mapped as owner2: 992 are care-of, ATTN or '%' lines (957 start with 'C/O', 22 carry
+  # 'ATTN', 13 carry '%'), and elsewhere it is a co-owner or the continuation of OWNER_NA1,
+  # which the adapter cannot tell apart row by row (as in md.cecil.parcels).
   mail_line1: ADDRESS_1
   mail_line2: ADDRESS_2
   mail_city: OWNER_CITY

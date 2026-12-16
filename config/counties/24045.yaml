@@ -17,7 +17,11 @@ use_restrictions: [attribution_required]
 fields:
   parcel_id: acctid      # '2301000020' (SDAT ACCTID); null on unmatched polygons, which are skipped
   owner1: ownname1
-  owner2: ownname2       # second SDAT owner line: usually a co-owner, sometimes a name continuation
+  # ownname2 (the second SDAT owner line) is not mapped as owner2: it cannot be checked for
+  # care-of lines today (ownname1 and ownname2 are null on all 48,656 rows on 2026-12-16; the
+  # layer was republished 2026-12-03), and on the same SDAT schema every other MD layer
+  # carries care-of or ATTN lines in it (md.baltimore_county, md.cecil, md.charles,
+  # md.queen_annes, md.st_marys, md.washington).
   mail_line1: ownadd1
   mail_line2: ownadd2
   mail_city: owncity

@@ -1,306 +1,433 @@
 {
  "attributes": [
   {
-   "ACCTID": "0901015303",
-   "ADDRESS": "8420 TEST ST",
-   "CITY": "PORT TOBACCO",
+   "ACCTID": "0901000039",
+   "ADDRESS": "4590 TEST ST",
+   "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "369",
-   "DR1LIBER": "11423",
+   "DR1FOLIO": "0136",
+   "DR1LIBER": "11554",
    "FID": 1,
-   "OWNNAME1": "TESTOWNER AC12F1",
-   "OWNNAME2": "TESTOWNER 6543E5",
-   "ZIPCODE": "20677"
+   "OWNNAME1": "TESTOWNER E09493",
+   "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029673",
-   "ADDRESS": "8012 TEST ST",
+   "ACCTID": "0901000047",
+   "ADDRESS": "4051 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "122",
-   "DR1LIBER": "13927",
+   "DR1FOLIO": "0467",
+   "DR1LIBER": "11263",
    "FID": 2,
-   "OWNNAME1": "TESTOWNER 07D7B8 LLC",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 092135",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901015338",
-   "ADDRESS": "5104 TEST ST",
-   "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "481",
-   "DR1LIBER": "6389",
-   "FID": 3,
-   "OWNNAME1": "TESTOWNER F68AD8",
-   "OWNNAME2": " ",
-   "ZIPCODE": "20646"
-  },
-  {
-   "ACCTID": "0901029681",
-   "ADDRESS": "7716 TEST ST",
-   "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "466",
-   "DR1LIBER": "11729",
-   "FID": 4,
-   "OWNNAME1": "TESTOWNER 41DB3B",
-   "OWNNAME2": "TESTOWNER D4A2DD",
-   "ZIPCODE": "20646"
-  },
-  {
-   "ACCTID": "0901015354",
-   "ADDRESS": " ",
-   "CITY": "PORT TOBACCO",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "328",
-   "DR1LIBER": "4856",
-   "FID": 5,
-   "OWNNAME1": "TESTOWNER 85E73D",
-   "OWNNAME2": " ",
-   "ZIPCODE": "20677"
-  },
-  {
-   "ACCTID": "0901029711",
-   "ADDRESS": "5826 TEST ST",
-   "CITY": "LA PLATA",
-   "DESCLU": "Exempt Commercial (EC)",
-   "DR1FOLIO": "513",
-   "DR1LIBER": "2688",
-   "FID": 6,
-   "OWNNAME1": "TESTOWNER 70769C INC",
-   "OWNNAME2": " ",
-   "ZIPCODE": "20646"
-  },
-  {
-   "ACCTID": "0901029746",
-   "ADDRESS": "4793 TEST ST",
+   "ACCTID": "0901000063",
+   "ADDRESS": "6182 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Commercial (C)",
-   "DR1FOLIO": "103",
-   "DR1LIBER": "10499",
+   "DR1FOLIO": "0121",
+   "DR1LIBER": "13699",
+   "FID": 3,
+   "OWNNAME1": "TESTOWNER 25933C",
+   "ZIPCODE": "20646"
+  },
+  {
+   "ACCTID": "0901000098",
+   "ADDRESS": "2235 TEST ST",
+   "CITY": "LA PLATA",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0326",
+   "DR1LIBER": "08339",
+   "FID": 4,
+   "OWNNAME1": "TESTOWNER 72F22D LLC",
+   "ZIPCODE": "20646"
+  },
+  {
+   "ACCTID": "0901000152",
+   "ADDRESS": "1562 TEST ST",
+   "CITY": "LA PLATA",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0404",
+   "DR1LIBER": "09421",
+   "FID": 5,
+   "OWNNAME1": "TESTOWNER 39D3D2 LLC",
+   "ZIPCODE": "20646"
+  },
+  {
+   "ACCTID": "0901000179",
+   "ADDRESS": "6466 TEST ST",
+   "CITY": "LA PLATA",
+   "DESCLU": "Residential (R)",
+   "DR1FOLIO": "0064",
+   "DR1LIBER": "11051",
+   "FID": 6,
+   "OWNNAME1": "TESTOWNER 941699",
+   "ZIPCODE": "20646"
+  },
+  {
+   "ACCTID": "0901000187",
+   "ADDRESS": "6439 TEST ST",
+   "CITY": "LA PLATA",
+   "DESCLU": "Residential (R)",
+   "DR1FOLIO": "0205",
+   "DR1LIBER": "08756",
    "FID": 7,
-   "OWNNAME1": "TESTOWNER 9F7D3B LLC",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 1E4420",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901015362",
-   "ADDRESS": "1569 TEST ST",
-   "CITY": "PORT TOBACCO",
+   "ACCTID": "0901000195",
+   "ADDRESS": "1590 TEST ST",
+   "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "313",
-   "DR1LIBER": "11082",
+   "DR1FOLIO": "0086",
+   "DR1LIBER": "02623",
    "FID": 8,
-   "OWNNAME1": "TESTOWNER 8D6E96",
-   "OWNNAME2": " ",
-   "ZIPCODE": "20677"
+   "OWNNAME1": "TESTOWNER 17C312",
+   "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901015389",
-   "ADDRESS": "3420 TEST ST",
-   "CITY": "PORT TOBACCO",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "475",
-   "DR1LIBER": "1121",
+   "ACCTID": "0901000209",
+   "ADDRESS": "6398 TEST ST",
+   "CITY": "LA PLATA",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0001",
+   "DR1LIBER": "09721",
    "FID": 9,
-   "OWNNAME1": "TESTOWNER 9BD599",
-   "OWNNAME2": " ",
-   "ZIPCODE": "20677"
+   "OWNNAME1": "TESTOWNER 7D935D",
+   "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029762",
-   "ADDRESS": "8888 TEST ST",
+   "ACCTID": "0901000217",
+   "ADDRESS": "7291 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "342",
-   "DR1LIBER": "5149",
+   "DR1FOLIO": "0001",
+   "DR1LIBER": "11079",
    "FID": 10,
-   "OWNNAME1": "TESTOWNER 83E276",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 3E05A0",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901015397",
-   "ADDRESS": "6072 TEST ST",
+   "ACCTID": "0901000225",
+   "ADDRESS": "2844 TEST ST",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "413",
-   "DR1LIBER": "8056",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0076",
+   "DR1LIBER": "04614",
    "FID": 11,
-   "OWNNAME1": "TESTOWNER 9DDFCE",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 7D935D",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029789",
-   "ADDRESS": "8462 TEST ST",
+   "ACCTID": "0901000233",
+   "ADDRESS": "2293 TEST ST",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "409",
-   "DR1LIBER": "12772",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0441",
+   "DR1LIBER": "07577",
    "FID": 12,
-   "OWNNAME1": "TESTOWNER F56E08",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 0D0C25 LLC",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029797",
-   "ADDRESS": "4139 TEST ST",
+   "ACCTID": "0901000241",
+   "ADDRESS": "4594 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "495",
-   "DR1LIBER": "3169",
+   "DR1FOLIO": "0309",
+   "DR1LIBER": "02578",
    "FID": 13,
-   "OWNNAME1": "TESTOWNER C5FEBD",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 5893A7",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029819",
-   "ADDRESS": "2482 TEST ST",
+   "ACCTID": "0901000284",
+   "ADDRESS": "2738 TEST ST",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "235",
-   "DR1LIBER": "11709",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0341",
+   "DR1LIBER": "11842",
    "FID": 14,
-   "OWNNAME1": "TESTOWNER 84DFD5",
-   "OWNNAME2": "TESTOWNER B662F1",
+   "OWNNAME1": "TESTOWNER 61E424 LLC",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029827",
-   "ADDRESS": "5634 TEST ST",
+   "ACCTID": "0901000292",
+   "ADDRESS": "7892 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "75",
-   "DR1LIBER": "9373",
+   "DR1FOLIO": "0404",
+   "DR1LIBER": "12293",
    "FID": 15,
-   "OWNNAME1": "TESTOWNER A797E5",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 51EB68",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029835",
-   "ADDRESS": "1670 TEST ST",
+   "ACCTID": "0901000306",
+   "ADDRESS": "7167 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "256",
-   "DR1LIBER": "10558",
+   "DR1FOLIO": "0186",
+   "DR1LIBER": "10669",
    "FID": 16,
-   "OWNNAME1": "TESTOWNER 43FCB8",
-   "OWNNAME2": "TESTOWNER BFF6D6",
+   "OWNNAME1": "TESTOWNER 393B95",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029843",
-   "ADDRESS": "650 TEST ST",
+   "ACCTID": "0901000349",
+   "ADDRESS": " ",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "485",
-   "DR1LIBER": "11376",
+   "DR1FOLIO": "0194",
+   "DR1LIBER": "03059",
    "FID": 17,
-   "OWNNAME1": "TESTOWNER 9CFE2C",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER BB6945 LLC",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029851",
-   "ADDRESS": "8653 TEST ST",
+   "ACCTID": "0901000357",
+   "ADDRESS": "6517 TEST ST",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "225",
-   "DR1LIBER": "10522",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0298",
+   "DR1LIBER": "07067",
    "FID": 18,
-   "OWNNAME1": "TESTOWNER 8A0D75",
-   "OWNNAME2": "TESTOWNER A96676",
+   "OWNNAME1": "TESTOWNER 01E088 LLC",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029878",
-   "ADDRESS": "8250 TEST ST",
+   "ACCTID": "0901000365",
+   "ADDRESS": "6306 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "129",
-   "DR1LIBER": "7495",
+   "DR1FOLIO": "0275",
+   "DR1LIBER": "09772",
    "FID": 19,
-   "OWNNAME1": "TESTOWNER FADBF5",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER B315C3",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029886",
-   "ADDRESS": "4842 TEST ST",
+   "ACCTID": "0901000373",
+   "ADDRESS": "8313 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "290",
-   "DR1LIBER": "6322",
+   "DR1FOLIO": "0177",
+   "DR1LIBER": "03328",
    "FID": 20,
-   "OWNNAME1": "TESTOWNER A6A64F",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 8794FB",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029894",
-   "ADDRESS": "7247 TEST ST",
+   "ACCTID": "0901000411",
+   "ADDRESS": "6769 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "162",
-   "DR1LIBER": "11738",
+   "DR1FOLIO": "0312",
+   "DR1LIBER": "03184",
    "FID": 21,
-   "OWNNAME1": "TESTOWNER 3F7B21",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 098705",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029908",
-   "ADDRESS": "8070 TEST ST",
+   "ACCTID": "0901000438",
+   "ADDRESS": "8618 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "247",
-   "DR1LIBER": "13539",
+   "DR1FOLIO": "0305",
+   "DR1LIBER": "13042",
    "FID": 22,
-   "OWNNAME1": "TESTOWNER 96252C",
-   "OWNNAME2": "TESTOWNER 54DB35",
+   "OWNNAME1": "TESTOWNER 9CAE1F",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029916",
-   "ADDRESS": "3323 TEST ST",
+   "ACCTID": "0901000446",
+   "ADDRESS": "5833 TEST ST",
    "CITY": "LA PLATA",
    "DESCLU": "Residential (R)",
-   "DR1FOLIO": "477",
-   "DR1LIBER": "11258",
+   "DR1FOLIO": "0062",
+   "DR1LIBER": "00560",
    "FID": 23,
-   "OWNNAME1": "TESTOWNER E57E7F",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 750A10",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029924",
-   "ADDRESS": "4359 TEST ST",
+   "ACCTID": "0901000454",
+   "ADDRESS": " ",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "1",
-   "DR1LIBER": "13116",
+   "DESCLU": "Exempt (E)",
+   "DR1FOLIO": "0046",
+   "DR1LIBER": "01115",
    "FID": 24,
-   "OWNNAME1": "TESTOWNER 8864D3",
-   "OWNNAME2": "TESTOWNER 1DFFA0",
+   "OWNNAME1": "TESTOWNER 7FE255",
    "ZIPCODE": "20646"
   },
   {
-   "ACCTID": "0901029932",
-   "ADDRESS": "5046 TEST ST",
+   "ACCTID": "0901000462",
+   "ADDRESS": "4712 TEST ST",
    "CITY": "LA PLATA",
-   "DESCLU": "Residential (R)",
-   "DR1FOLIO": "297",
-   "DR1LIBER": "2216",
+   "DESCLU": "Commercial (C)",
+   "DR1FOLIO": "0316",
+   "DR1LIBER": "08249",
    "FID": 25,
-   "OWNNAME1": "TESTOWNER 5D49E8",
-   "OWNNAME2": " ",
+   "OWNNAME1": "TESTOWNER 7349CE",
    "ZIPCODE": "20646"
   }
  ],
  "layer": "https://services7.arcgis.com/3BMWkdyrt45RNCrq/arcgis/rest/services/Tax_Parcels_(View)/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.9914524,
+    38.5399721
+   ]
+  },
+  {
+   "centroid": [
+    -76.9749128,
+    38.5270371
+   ]
+  },
+  {
+   "centroid": [
+    -76.9788612,
+    38.5290193
+   ]
+  },
+  {
+   "centroid": [
+    -76.9811833,
+    38.5234712
+   ]
+  },
+  {
+   "centroid": [
+    -76.9848105,
+    38.5384895
+   ]
+  },
+  {
+   "centroid": [
+    -76.9726855,
+    38.527776
+   ]
+  },
+  {
+   "centroid": [
+    -76.9765277,
+    38.5367976
+   ]
+  },
+  {
+   "centroid": [
+    -76.974666,
+    38.5260023
+   ]
+  },
+  {
+   "centroid": [
+    -76.9818006,
+    38.5283957
+   ]
+  },
+  {
+   "centroid": [
+    -76.9929567,
+    38.5237106
+   ]
+  },
+  {
+   "centroid": [
+    -76.9818853,
+    38.5289018
+   ]
+  },
+  {
+   "centroid": [
+    -76.9754035,
+    38.5297027
+   ]
+  },
+  {
+   "centroid": [
+    -76.9704782,
+    38.5315155
+   ]
+  },
+  {
+   "centroid": [
+    -76.978903,
+    38.5279826
+   ]
+  },
+  {
+   "centroid": [
+    -76.9807785,
+    38.5396155
+   ]
+  },
+  {
+   "centroid": [
+    -76.9927728,
+    38.524923
+   ]
+  },
+  {
+   "centroid": [
+    -76.9731487,
+    38.5314644
+   ]
+  },
+  {
+   "centroid": [
+    -76.9821601,
+    38.5299258
+   ]
+  },
+  {
+   "centroid": [
+    -76.9804543,
+    38.5405623
+   ]
+  },
+  {
+   "centroid": [
+    -76.9789503,
+    38.5339437
+   ]
+  },
+  {
+   "centroid": [
+    -76.9749829,
+    38.5255862
+   ]
+  },
+  {
+   "centroid": [
+    -76.9766844,
+    38.5373169
+   ]
+  },
+  {
+   "centroid": [
+    -76.9800251,
+    38.520716
+   ]
+  },
+  {
+   "centroid": [
+    -76.9585556,
+    38.5155737
+   ]
+  },
+  {
+   "centroid": [
+    -76.9826834,
+    38.5323225
+   ]
+  }
+ ],
  "where": "1=1"
 }

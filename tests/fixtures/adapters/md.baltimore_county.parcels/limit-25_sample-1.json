@@ -1,48 +1,6 @@
 {
  "attributes": [
   {
-   "ADDRESS_1": "3345 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": null,
-   "DEED_FOLIO": "0784",
-   "DEED_LIBER": "08246",
-   "GIS_LU_CODE": "AGRICULTURAL VACANT",
-   "LU_CODE": "AGRICULTURAL",
-   "OBJECTID": 24332,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER 3FE795",
-   "OWNER_NA2": "TESTOWNER 8AEECD",
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER 5051A1",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": null,
-   "TAXPIN": "0602000510",
-   "ZIP_CODE": "00000"
-  },
-  {
-   "ADDRESS_1": "8927 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "PARKTON",
-   "DEED_FOLIO": "0408",
-   "DEED_LIBER": "17741",
-   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24333,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "PARKTON",
-   "OWNER_NA1": "TESTOWNER E5BC29",
-   "OWNER_NA2": "TESTOWNER 906470",
-   "OWNER_ZIP": "21120",
-   "STREETNAME": "TESTOWNER DDD306",
-   "STREETTYPE": "TESTOWNER 7E0C82",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER F5AE01",
-   "TAXPIN": "2300013062",
-   "ZIP_CODE": "21120"
-  },
-  {
    "ADDRESS_1": "1749 TEST ST",
    "ADDRESS_2": null,
    "CITY": null,
@@ -50,101 +8,16 @@
    "DEED_LIBER": "45368",
    "GIS_LU_CODE": "VACANT",
    "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24334,
+   "OBJECTID": 24364,
    "OWNERSTATE": "MD",
    "OWNER_CITY": "FREELAND",
    "OWNER_NA1": "TESTOWNER 69BDA7",
-   "OWNER_NA2": null,
    "OWNER_ZIP": "21053",
    "STREETNAME": "TESTOWNER EEBF2A",
    "STREETTYPE": "TESTOWNER B30E5B",
    "ST_DIR": null,
    "ST_NUM": null,
    "TAXPIN": "0608000521",
-   "ZIP_CODE": "00000"
-  },
-  {
-   "ADDRESS_1": "4216 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "MANCHESTER",
-   "DEED_FOLIO": "0193",
-   "DEED_LIBER": "38158",
-   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24335,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "MANCHESTER",
-   "OWNER_NA1": "TESTOWNER DC8EE8",
-   "OWNER_NA2": "TESTOWNER F0A798",
-   "OWNER_ZIP": "21102",
-   "STREETNAME": "TESTOWNER 1FC55C",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER B1C96D",
-   "TAXPIN": "0616075026",
-   "ZIP_CODE": "21102"
-  },
-  {
-   "ADDRESS_1": "3684 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0484",
-   "DEED_LIBER": "45450",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24336,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "BALTIMORE",
-   "OWNER_NA1": "TESTOWNER 70A0DB",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "21229",
-   "STREETNAME": "TESTOWNER D1A64E",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER F5B1F5",
-   "TAXPIN": "0105880160",
-   "ZIP_CODE": "21229"
-  },
-  {
-   "ADDRESS_1": "8430 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "ESSEX",
-   "DEED_FOLIO": "0258",
-   "DEED_LIBER": "48691",
-   "GIS_LU_CODE": "ROAD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24337,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "BEL AIR",
-   "OWNER_NA1": "TESTOWNER 780A40",
-   "OWNER_NA2": "TESTOWNER 5ABD48",
-   "OWNER_ZIP": "21015",
-   "STREETNAME": "TESTOWNER AE4EC8",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": null,
-   "TAXPIN": "1700005826",
-   "ZIP_CODE": "21221"
-  },
-  {
-   "ADDRESS_1": "3653 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": null,
-   "DEED_FOLIO": "0510",
-   "DEED_LIBER": "09370",
-   "GIS_LU_CODE": "PLACE OF WORSHIP",
-   "LU_CODE": "EXEMPT COMMERCIAL",
-   "OBJECTID": 24338,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "MILLERS",
-   "OWNER_NA1": "TESTOWNER F8EAE5",
-   "OWNER_NA2": "TESTOWNER 7B862D",
-   "OWNER_ZIP": "21107",
-   "STREETNAME": "TESTOWNER 90D67D",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": null,
-   "TAXPIN": "2200013083",
    "ZIP_CODE": "00000"
   },
   {
@@ -155,11 +28,10 @@
    "DEED_LIBER": "39817",
    "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
    "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24339,
+   "OBJECTID": 24365,
    "OWNERSTATE": "MD",
    "OWNER_CITY": "WHITE HALL",
    "OWNER_NA1": "TESTOWNER B56A75",
-   "OWNER_NA2": "TESTOWNER 0E6BCE",
    "OWNER_ZIP": "21161",
    "STREETNAME": "TESTOWNER EAA73D",
    "STREETTYPE": "TESTOWNER 8CE2E5",
@@ -169,48 +41,6 @@
    "ZIP_CODE": "21161"
   },
   {
-   "ADDRESS_1": "6019 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0098",
-   "DEED_LIBER": "31660",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24340,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "BALTIMORE",
-   "OWNER_NA1": "TESTOWNER 3BEE23",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "21235",
-   "STREETNAME": "TESTOWNER 1F203E",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER F5B1F5",
-   "TAXPIN": "0119071460",
-   "ZIP_CODE": "21229"
-  },
-  {
-   "ADDRESS_1": "5419 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "PARKTON",
-   "DEED_FOLIO": "0389",
-   "DEED_LIBER": "50965",
-   "GIS_LU_CODE": "VACANT",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24341,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "PARKTON",
-   "OWNER_NA1": "TESTOWNER 2F0AB3",
-   "OWNER_NA2": "TESTOWNER 039741",
-   "OWNER_ZIP": "21120",
-   "STREETNAME": "TESTOWNER 3A9B84",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 1D70B5",
-   "TAXPIN": "2500017638",
-   "ZIP_CODE": "21120"
-  },
-  {
    "ADDRESS_1": "3380 TEST ST",
    "ADDRESS_2": null,
    "CITY": "BALTIMORE",
@@ -218,11 +48,10 @@
    "DEED_LIBER": "14511",
    "GIS_LU_CODE": "SFD",
    "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24342,
+   "OBJECTID": 24366,
    "OWNERSTATE": "VA",
    "OWNER_CITY": "VIRGINIA BEACH",
    "OWNER_NA1": "TESTOWNER 3B444D",
-   "OWNER_NA2": null,
    "OWNER_ZIP": "23455",
    "STREETNAME": "TESTOWNER 41766B",
    "STREETTYPE": "TESTOWNER B30E5B",
@@ -230,90 +59,6 @@
    "ST_NUM": "TESTOWNER C7D7EB",
    "TAXPIN": "1316001030",
    "ZIP_CODE": "21227"
-  },
-  {
-   "ADDRESS_1": "3380 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0736",
-   "DEED_LIBER": "14511",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24343,
-   "OWNERSTATE": "VA",
-   "OWNER_CITY": "VIRGINIA BEACH",
-   "OWNER_NA1": "TESTOWNER 3B444D",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "23455",
-   "STREETNAME": "TESTOWNER 41766B",
-   "STREETTYPE": "TESTOWNER B30E5B",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER C7D7EB",
-   "TAXPIN": "1316001030",
-   "ZIP_CODE": "21227"
-  },
-  {
-   "ADDRESS_1": "3380 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0736",
-   "DEED_LIBER": "14511",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24344,
-   "OWNERSTATE": "VA",
-   "OWNER_CITY": "VIRGINIA BEACH",
-   "OWNER_NA1": "TESTOWNER 3B444D",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "23455",
-   "STREETNAME": "TESTOWNER 41766B",
-   "STREETTYPE": "TESTOWNER B30E5B",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER C7D7EB",
-   "TAXPIN": "1316001030",
-   "ZIP_CODE": "21227"
-  },
-  {
-   "ADDRESS_1": "2216 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0032",
-   "DEED_LIBER": "51856",
-   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24345,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER 9B5293",
-   "OWNER_NA2": "TESTOWNER D5F5C3",
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER 084152",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 4D3FC5",
-   "TAXPIN": "1600014320",
-   "ZIP_CODE": "21053"
-  },
-  {
-   "ADDRESS_1": "8364 TEST ST",
-   "ADDRESS_2": "6119 TEST ST",
-   "CITY": "ELLICOTT CITY",
-   "DEED_FOLIO": "0001",
-   "DEED_LIBER": "37970",
-   "GIS_LU_CODE": "HOA/COA/DEVELOPER/MULTIFAMILY MGMT",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24346,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "TOWSON",
-   "OWNER_NA1": "TESTOWNER 46E9FA",
-   "OWNER_NA2": "TESTOWNER 36B368 INC",
-   "OWNER_ZIP": "21286",
-   "STREETNAME": "TESTOWNER EBF7CA",
-   "STREETTYPE": "TESTOWNER 29AE8E",
-   "ST_DIR": null,
-   "ST_NUM": null,
-   "TAXPIN": "2500010022",
-   "ZIP_CODE": "21042"
   },
   {
    "ADDRESS_1": "7957 TEST ST",
@@ -323,11 +68,10 @@
    "DEED_LIBER": "40633",
    "GIS_LU_CODE": "PERMANENT EASEMENT",
    "LU_CODE": "AGRICULTURAL",
-   "OBJECTID": 24347,
+   "OBJECTID": 24367,
    "OWNERSTATE": "MD",
    "OWNER_CITY": "FREELAND",
    "OWNER_NA1": "TESTOWNER 9C7E19",
-   "OWNER_NA2": "TESTOWNER 481C9E",
    "OWNER_ZIP": "21053",
    "STREETNAME": "TESTOWNER 5051A1",
    "STREETTYPE": "TESTOWNER 8CE2E5",
@@ -344,11 +88,10 @@
    "DEED_LIBER": "49902",
    "GIS_LU_CODE": "SFD",
    "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24348,
+   "OBJECTID": 24368,
    "OWNERSTATE": "MD",
    "OWNER_CITY": "LUTHERVILLE TIMONIUM",
    "OWNER_NA1": "TESTOWNER C6C93C",
-   "OWNER_NA2": "TESTOWNER B90B81",
    "OWNER_ZIP": "21093",
    "STREETNAME": "TESTOWNER 1889FA",
    "STREETTYPE": "TESTOWNER 8CE2E5",
@@ -358,174 +101,1974 @@
    "ZIP_CODE": "21093"
   },
   {
-   "ADDRESS_1": "6373 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0454",
-   "DEED_LIBER": "31375",
-   "GIS_LU_CODE": "AGRICULTURE",
-   "LU_CODE": "AGRICULTURAL",
-   "OBJECTID": 24349,
+   "ADDRESS_1": "8427 TEST ST",
+   "ADDRESS_2": "3881 TEST ST",
+   "CITY": null,
+   "DEED_FOLIO": "0289",
+   "DEED_LIBER": "04898",
+   "GIS_LU_CODE": "ELECTRIC, GAS, TELECOMMUNICATIONS UTILITY",
+   "LU_CODE": "INDUSTRIAL",
+   "OBJECTID": 24369,
    "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER C0341F",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER 084152",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 562E92",
-   "TAXPIN": "0618047025",
-   "ZIP_CODE": "21053"
-  },
-  {
-   "ADDRESS_1": "5086 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0273",
-   "DEED_LIBER": "49095",
-   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24350,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER 48B484",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER D56E82",
-   "STREETTYPE": "TESTOWNER B30E5B",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 7C6742",
-   "TAXPIN": "0623035330",
-   "ZIP_CODE": "21053"
-  },
-  {
-   "ADDRESS_1": "4198 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "LUTHERVILLE TIMONIUM",
-   "DEED_FOLIO": "0067",
-   "DEED_LIBER": "49902",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24351,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "LUTHERVILLE TIMONIUM",
-   "OWNER_NA1": "TESTOWNER C6C93C",
-   "OWNER_NA2": "TESTOWNER B90B81",
-   "OWNER_ZIP": "21093",
-   "STREETNAME": "TESTOWNER 1889FA",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER BA904E",
-   "TAXPIN": "0803037425",
-   "ZIP_CODE": "21093"
-  },
-  {
-   "ADDRESS_1": "6883 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0024",
-   "DEED_LIBER": "33523",
-   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24352,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER 80E528",
-   "OWNER_NA2": null,
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER 084152",
-   "STREETTYPE": "TESTOWNER 8CE2E5",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER F2CCA9",
-   "TAXPIN": "0719027160",
-   "ZIP_CODE": "21053"
-  },
-  {
-   "ADDRESS_1": "676 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0320",
-   "DEED_LIBER": "40689",
-   "GIS_LU_CODE": "VACANT",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24353,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "FREELAND",
-   "OWNER_NA1": "TESTOWNER E8266F",
-   "OWNER_NA2": "TESTOWNER 317192",
-   "OWNER_ZIP": "21053",
-   "STREETNAME": "TESTOWNER BD2EEF",
+   "OWNER_CITY": "BALTIMORE",
+   "OWNER_NA1": "TESTOWNER 8681EF CO",
+   "OWNER_ZIP": "21203",
+   "STREETNAME": "TESTOWNER 6738AF",
    "STREETTYPE": "TESTOWNER 8CE2E5",
    "ST_DIR": null,
    "ST_NUM": null,
-   "TAXPIN": "1600000672",
-   "ZIP_CODE": "21053"
+   "TAXPIN": "0702000880",
+   "ZIP_CODE": "00000"
   },
   {
-   "ADDRESS_1": "5782 TEST ST",
+   "ADDRESS_1": "2845 TEST ST",
    "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0180",
-   "DEED_LIBER": "34806",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24354,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "HYDES",
-   "OWNER_NA1": "TESTOWNER DBEDCD",
-   "OWNER_NA2": "TESTOWNER 99C952",
-   "OWNER_ZIP": "21082",
-   "STREETNAME": "TESTOWNER B11046",
-   "STREETTYPE": "TESTOWNER B30E5B",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 7FB80F",
-   "TAXPIN": "1403051110",
-   "ZIP_CODE": "21234"
-  },
-  {
-   "ADDRESS_1": "5782 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "BALTIMORE",
-   "DEED_FOLIO": "0180",
-   "DEED_LIBER": "34806",
-   "GIS_LU_CODE": "SFD",
-   "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24355,
-   "OWNERSTATE": "MD",
-   "OWNER_CITY": "HYDES",
-   "OWNER_NA1": "TESTOWNER DBEDCD",
-   "OWNER_NA2": "TESTOWNER 99C952",
-   "OWNER_ZIP": "21082",
-   "STREETNAME": "TESTOWNER B11046",
-   "STREETTYPE": "TESTOWNER B30E5B",
-   "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 7FB80F",
-   "TAXPIN": "1403051110",
-   "ZIP_CODE": "21234"
-  },
-  {
-   "ADDRESS_1": "4998 TEST ST",
-   "ADDRESS_2": null,
-   "CITY": "FREELAND",
-   "DEED_FOLIO": "0422",
-   "DEED_LIBER": "39865",
+   "CITY": "PARKTON",
+   "DEED_FOLIO": "0413",
+   "DEED_LIBER": "06717",
    "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
    "LU_CODE": "RESIDENTIAL",
-   "OBJECTID": 24356,
+   "OBJECTID": 24370,
    "OWNERSTATE": "MD",
-   "OWNER_CITY": "MANCHESTER",
-   "OWNER_NA1": "TESTOWNER 1DA4C8",
-   "OWNER_NA2": "TESTOWNER 618CD1",
-   "OWNER_ZIP": "21102",
-   "STREETNAME": "TESTOWNER 81F782",
+   "OWNER_CITY": "PARKTON",
+   "OWNER_NA1": "TESTOWNER 275E64",
+   "OWNER_ZIP": "21120",
+   "STREETNAME": "TESTOWNER AA418A",
    "STREETTYPE": "TESTOWNER 8CE2E5",
    "ST_DIR": null,
-   "ST_NUM": "TESTOWNER 9803C7",
-   "TAXPIN": "0619039140",
+   "ST_NUM": null,
+   "TAXPIN": "1800012908",
+   "ZIP_CODE": "21120"
+  },
+  {
+   "ADDRESS_1": "990 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "WHITE HALL",
+   "DEED_FOLIO": "0487",
+   "DEED_LIBER": "38982",
+   "GIS_LU_CODE": "AGRICULTURE",
+   "LU_CODE": "AGRICULTURAL",
+   "OBJECTID": 24371,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "WHITE HALL",
+   "OWNER_NA1": "TESTOWNER FD3DE2",
+   "OWNER_ZIP": "21161",
+   "STREETNAME": "TESTOWNER EAA73D",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 451873",
+   "TAXPIN": "2000010977",
+   "ZIP_CODE": "21161"
+  },
+  {
+   "ADDRESS_1": "7957 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "FREELAND",
+   "DEED_FOLIO": "0263",
+   "DEED_LIBER": "40633",
+   "GIS_LU_CODE": "PERMANENT EASEMENT",
+   "LU_CODE": "AGRICULTURAL",
+   "OBJECTID": 24372,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "FREELAND",
+   "OWNER_NA1": "TESTOWNER 9C7E19",
+   "OWNER_ZIP": "21053",
+   "STREETNAME": "TESTOWNER 5051A1",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 057FA3",
+   "TAXPIN": "0602057425",
    "ZIP_CODE": "21053"
+  },
+  {
+   "ADDRESS_1": "7125 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": null,
+   "DEED_FOLIO": "0086",
+   "DEED_LIBER": "09789",
+   "GIS_LU_CODE": "SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24373,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "BALTIMORE",
+   "OWNER_NA1": "TESTOWNER 56B8A7",
+   "OWNER_ZIP": "21228",
+   "STREETNAME": "TESTOWNER 078126",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": null,
+   "TAXPIN": "2000002981",
+   "ZIP_CODE": "00000"
+  },
+  {
+   "ADDRESS_1": "815 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "MONKTON",
+   "DEED_FOLIO": "0329",
+   "DEED_LIBER": "47846",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24374,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "MONKTON",
+   "OWNER_NA1": "TESTOWNER 0A77E6",
+   "OWNER_ZIP": "21111",
+   "STREETNAME": "TESTOWNER CB81FA",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER BE3DA4",
+   "TAXPIN": "0712020751",
+   "ZIP_CODE": "21111"
+  },
+  {
+   "ADDRESS_1": "6694 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "PARKTON",
+   "DEED_FOLIO": "0534",
+   "DEED_LIBER": "09687",
+   "GIS_LU_CODE": "AGRICULTURE",
+   "LU_CODE": "AGRICULTURAL",
+   "OBJECTID": 24375,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "PARKTON",
+   "OWNER_NA1": "TESTOWNER E64C16",
+   "OWNER_ZIP": "21120",
+   "STREETNAME": "TESTOWNER D590F9",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 8BAD12",
+   "TAXPIN": "1700001393",
+   "ZIP_CODE": "21120"
+  },
+  {
+   "ADDRESS_1": "2671 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "OWINGS MILLS",
+   "DEED_FOLIO": "0189",
+   "DEED_LIBER": "44259",
+   "GIS_LU_CODE": "SFA",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24376,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "OWINGS MILLS",
+   "OWNER_NA1": "TESTOWNER 4992D2",
+   "OWNER_ZIP": "21117",
+   "STREETNAME": "TESTOWNER 03A73F",
+   "STREETTYPE": "TESTOWNER 7EF783",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER C1F79C",
+   "TAXPIN": "2100005433",
+   "ZIP_CODE": "21117"
+  },
+  {
+   "ADDRESS_1": "2321 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "MONKTON",
+   "DEED_FOLIO": "0018",
+   "DEED_LIBER": "18769",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24377,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "MONKTON",
+   "OWNER_NA1": "TESTOWNER 2817C1",
+   "OWNER_ZIP": "21111",
+   "STREETNAME": "TESTOWNER 6A956F",
+   "STREETTYPE": "TESTOWNER 00D5F7",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 1D2E35",
+   "TAXPIN": "2000009533",
+   "ZIP_CODE": "21111"
+  },
+  {
+   "ADDRESS_1": "2510 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "FREELAND",
+   "DEED_FOLIO": "0388",
+   "DEED_LIBER": "48611",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24378,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "FREELAND",
+   "OWNER_NA1": "TESTOWNER D60834",
+   "OWNER_ZIP": "21053",
+   "STREETNAME": "TESTOWNER 084152",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER C50CF5",
+   "TAXPIN": "1900012787",
+   "ZIP_CODE": "21053"
+  },
+  {
+   "ADDRESS_1": "8736 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "PERRY HALL",
+   "DEED_FOLIO": "0456",
+   "DEED_LIBER": "38405",
+   "GIS_LU_CODE": "SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24379,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "PERRY HALL",
+   "OWNER_NA1": "TESTOWNER D1B0A2",
+   "OWNER_ZIP": "21128",
+   "STREETNAME": "TESTOWNER 7ACD7F",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER CFAAE2",
+   "TAXPIN": "1102003920",
+   "ZIP_CODE": "21128"
+  },
+  {
+   "ADDRESS_1": "4646 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "PARKTON",
+   "DEED_FOLIO": "0628",
+   "DEED_LIBER": "22043",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24380,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "PARKTON",
+   "OWNER_NA1": "TESTOWNER C66ABB",
+   "OWNER_ZIP": "21120",
+   "STREETNAME": "TESTOWNER B625E3",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 8EDAF7",
+   "TAXPIN": "0712020710",
+   "ZIP_CODE": "21120"
+  },
+  {
+   "ADDRESS_1": "582 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "WHITE HALL",
+   "DEED_FOLIO": "0036",
+   "DEED_LIBER": "47463",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24381,
+   "OWNERSTATE": "DE",
+   "OWNER_CITY": "BETHANY BEACH",
+   "OWNER_NA1": "TESTOWNER AF8956",
+   "OWNER_ZIP": "19950",
+   "STREETNAME": "TESTOWNER 5F946F",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 87373A",
+   "TAXPIN": "0712020860",
+   "ZIP_CODE": "21161"
+  },
+  {
+   "ADDRESS_1": "1450 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "OWINGS MILLS",
+   "DEED_FOLIO": "0126",
+   "DEED_LIBER": "42435",
+   "GIS_LU_CODE": "SFA",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24382,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "OWINGS MILLS",
+   "OWNER_NA1": "TESTOWNER 86F412",
+   "OWNER_ZIP": "21117",
+   "STREETNAME": "TESTOWNER D5F61D",
+   "STREETTYPE": "TESTOWNER F52AAF",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 2769B6",
+   "TAXPIN": "1700014091",
+   "ZIP_CODE": "21117"
+  },
+  {
+   "ADDRESS_1": "5919 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "OWINGS MILLS",
+   "DEED_FOLIO": "0165",
+   "DEED_LIBER": "35765",
+   "GIS_LU_CODE": "SFA",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24383,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "OWINGS MILLS",
+   "OWNER_NA1": "TESTOWNER F44E50",
+   "OWNER_ZIP": "21117",
+   "STREETNAME": "TESTOWNER D5F61D",
+   "STREETTYPE": "TESTOWNER F52AAF",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER F0820A",
+   "TAXPIN": "1700014085",
+   "ZIP_CODE": "21117"
+  },
+  {
+   "ADDRESS_1": "6498 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "HAMPSTEAD",
+   "DEED_FOLIO": "0686",
+   "DEED_LIBER": "07014",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24384,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "HAMPSTEAD",
+   "OWNER_NA1": "TESTOWNER AC6003",
+   "OWNER_ZIP": "21074",
+   "STREETNAME": "TESTOWNER D4F9BE",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 36B7DC",
+   "TAXPIN": "1600012352",
+   "ZIP_CODE": "21074"
+  },
+  {
+   "ADDRESS_1": "6773 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": null,
+   "DEED_FOLIO": "0468",
+   "DEED_LIBER": "07033",
+   "GIS_LU_CODE": "VACANT",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24385,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "REISTERSTOWN",
+   "OWNER_NA1": "TESTOWNER FB6F0E",
+   "OWNER_ZIP": "21136",
+   "STREETNAME": "TESTOWNER 4CCB69",
+   "STREETTYPE": "TESTOWNER 7EF783",
+   "ST_DIR": null,
+   "ST_NUM": null,
+   "TAXPIN": "1900000689",
+   "ZIP_CODE": "00000"
+  },
+  {
+   "ADDRESS_1": "8030 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "UPPERCO",
+   "DEED_FOLIO": "0275",
+   "DEED_LIBER": "43389",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24386,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "UPPERCO",
+   "OWNER_NA1": "TESTOWNER 5BF7D2",
+   "OWNER_ZIP": "21155",
+   "STREETNAME": "TESTOWNER 7D785C",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 24B0C1",
+   "TAXPIN": "0419065170",
+   "ZIP_CODE": "21155"
+  },
+  {
+   "ADDRESS_1": "8387 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "MONKTON",
+   "DEED_FOLIO": "0043",
+   "DEED_LIBER": "20893",
+   "GIS_LU_CODE": "AGRICULTURE",
+   "LU_CODE": "AGRICULTURAL",
+   "OBJECTID": 24387,
+   "OWNERSTATE": "WY",
+   "OWNER_CITY": "MOOSE",
+   "OWNER_NA1": "TESTOWNER 182B58",
+   "OWNER_ZIP": "83012",
+   "STREETNAME": "TESTOWNER 13BFAA",
+   "STREETTYPE": "TESTOWNER 8CE2E5",
+   "ST_DIR": null,
+   "ST_NUM": null,
+   "TAXPIN": "0816035126",
+   "ZIP_CODE": "21111"
+  },
+  {
+   "ADDRESS_1": "8770 TEST ST",
+   "ADDRESS_2": null,
+   "CITY": "MONKTON",
+   "DEED_FOLIO": "0125",
+   "DEED_LIBER": "09035",
+   "GIS_LU_CODE": "RURAL RESIDENTIAL SFD",
+   "LU_CODE": "RESIDENTIAL",
+   "OBJECTID": 24388,
+   "OWNERSTATE": "MD",
+   "OWNER_CITY": "MONKTON",
+   "OWNER_NA1": "TESTOWNER A943D1",
+   "OWNER_ZIP": "21111",
+   "STREETNAME": "TESTOWNER 8FB0AC",
+   "STREETTYPE": "TESTOWNER 7E0C82",
+   "ST_DIR": null,
+   "ST_NUM": "TESTOWNER 836D7B",
+   "TAXPIN": "2200006124",
+   "ZIP_CODE": "21111"
   }
  ],
  "layer": "https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Property/Property/MapServer/1",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -76.7073341,
+      39.720631
+     ],
+     [
+      -76.7073377,
+      39.7204772
+     ],
+     [
+      -76.7073411,
+      39.720329
+     ],
+     [
+      -76.708442,
+      39.7203505
+     ],
+     [
+      -76.7084268,
+      39.7206604
+     ],
+     [
+      -76.7073341,
+      39.720631
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.5863386,
+      39.6833923
+     ],
+     [
+      -76.5873821,
+      39.6828871
+     ],
+     [
+      -76.5876383,
+      39.6834197
+     ],
+     [
+      -76.5881759,
+      39.6841439
+     ],
+     [
+      -76.5880915,
+      39.6841436
+     ],
+     [
+      -76.5879495,
+      39.6841367
+     ],
+     [
+      -76.5878083,
+      39.6841222
+     ],
+     [
+      -76.5876686,
+      39.6841001
+     ],
+     [
+      -76.5875319,
+      39.6840704
+     ],
+     [
+      -76.5873976,
+      39.6840334
+     ],
+     [
+      -76.5872673,
+      39.6839892
+     ],
+     [
+      -76.587141,
+      39.683938
+     ],
+     [
+      -76.5870201,
+      39.6838801
+     ],
+     [
+      -76.5869046,
+      39.6838157
+     ],
+     [
+      -76.5867949,
+      39.6837453
+     ],
+     [
+      -76.5866923,
+      39.6836691
+     ],
+     [
+      -76.5864447,
+      39.6834721
+     ],
+     [
+      -76.5863828,
+      39.6834246
+     ],
+     [
+      -76.5863386,
+      39.6833923
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6896568,
+      39.2343902
+     ],
+     [
+      -76.6900671,
+      39.234029
+     ],
+     [
+      -76.6901332,
+      39.2340745
+     ],
+     [
+      -76.6897231,
+      39.2344355
+     ],
+     [
+      -76.6896916,
+      39.234414
+     ],
+     [
+      -76.6896568,
+      39.2343902
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7486134,
+      39.7049429
+     ],
+     [
+      -76.749468,
+      39.7049679
+     ],
+     [
+      -76.7494946,
+      39.7050042
+     ],
+     [
+      -76.7495239,
+      39.7050444
+     ],
+     [
+      -76.7495548,
+      39.7050862
+     ],
+     [
+      -76.7495856,
+      39.705128
+     ],
+     [
+      -76.7496164,
+      39.7051699
+     ],
+     [
+      -76.7496485,
+      39.7052131
+     ],
+     [
+      -76.7496806,
+      39.7052564
+     ],
+     [
+      -76.7497127,
+      39.7052996
+     ],
+     [
+      -76.7497413,
+      39.7053404
+     ],
+     [
+      -76.7497699,
+      39.7053812
+     ],
+     [
+      -76.7497985,
+      39.705422
+     ],
+     [
+      -76.7498268,
+      39.7054617
+     ],
+     [
+      -76.7498558,
+      39.7055024
+     ],
+     [
+      -76.7494285,
+      39.7056741
+     ],
+     [
+      -76.7495555,
+      39.7058113
+     ],
+     [
+      -76.749957,
+      39.7056442
+     ],
+     [
+      -76.7499674,
+      39.7056589
+     ],
+     [
+      -76.7499997,
+      39.7057046
+     ],
+     [
+      -76.750032,
+      39.7057502
+     ],
+     [
+      -76.7500643,
+      39.7057959
+     ],
+     [
+      -76.7500949,
+      39.7058411
+     ],
+     [
+      -76.7501255,
+      39.7058863
+     ],
+     [
+      -76.750156,
+      39.7059316
+     ],
+     [
+      -76.7501858,
+      39.7059742
+     ],
+     [
+      -76.7502156,
+      39.7060169
+     ],
+     [
+      -76.7502454,
+      39.7060596
+     ],
+     [
+      -76.7502712,
+      39.7060975
+     ],
+     [
+      -76.7502895,
+      39.7061244
+     ],
+     [
+      -76.7481397,
+      39.7070809
+     ],
+     [
+      -76.7470841,
+      39.7056557
+     ],
+     [
+      -76.7474413,
+      39.7054892
+     ],
+     [
+      -76.7486134,
+      39.7049429
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6223184,
+      39.4367193
+     ],
+     [
+      -76.6224067,
+      39.4367148
+     ],
+     [
+      -76.6224418,
+      39.437125
+     ],
+     [
+      -76.6223535,
+      39.4371296
+     ],
+     [
+      -76.6223184,
+      39.4367193
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6313559,
+      39.6960528
+     ],
+     [
+      -76.6316049,
+      39.6958231
+     ],
+     [
+      -76.631997,
+      39.6961164
+     ],
+     [
+      -76.6321503,
+      39.696231
+     ],
+     [
+      -76.6312711,
+      39.6961311
+     ],
+     [
+      -76.6313559,
+      39.6960528
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6438731,
+      39.6436475
+     ],
+     [
+      -76.6439775,
+      39.6437225
+     ],
+     [
+      -76.6439259,
+      39.6437416
+     ],
+     [
+      -76.6438731,
+      39.6436475
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.5888125,
+      39.6802288
+     ],
+     [
+      -76.589884,
+      39.6799427
+     ],
+     [
+      -76.5913884,
+      39.6833347
+     ],
+     [
+      -76.5902885,
+      39.6835521
+     ],
+     [
+      -76.5888125,
+      39.6802288
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7527491,
+      39.7079868
+     ],
+     [
+      -76.752118,
+      39.7074056
+     ],
+     [
+      -76.7514555,
+      39.7076495
+     ],
+     [
+      -76.7513979,
+      39.7076707
+     ],
+     [
+      -76.7513502,
+      39.7076024
+     ],
+     [
+      -76.7513176,
+      39.7075555
+     ],
+     [
+      -76.7512932,
+      39.7075187
+     ],
+     [
+      -76.7512687,
+      39.7074819
+     ],
+     [
+      -76.7512443,
+      39.7074451
+     ],
+     [
+      -76.7512199,
+      39.7074084
+     ],
+     [
+      -76.7511968,
+      39.7073738
+     ],
+     [
+      -76.7511738,
+      39.7073392
+     ],
+     [
+      -76.7511507,
+      39.7073046
+     ],
+     [
+      -76.7511291,
+      39.7072714
+     ],
+     [
+      -76.7511075,
+      39.7072382
+     ],
+     [
+      -76.7510859,
+      39.707205
+     ],
+     [
+      -76.7510597,
+      39.7071663
+     ],
+     [
+      -76.7510336,
+      39.7071277
+     ],
+     [
+      -76.7510074,
+      39.707089
+     ],
+     [
+      -76.7509823,
+      39.707052
+     ],
+     [
+      -76.7509572,
+      39.707015
+     ],
+     [
+      -76.7509321,
+      39.7069779
+     ],
+     [
+      -76.7509034,
+      39.7069323
+     ],
+     [
+      -76.7508747,
+      39.7068866
+     ],
+     [
+      -76.7508459,
+      39.7068409
+     ],
+     [
+      -76.7508202,
+      39.706802
+     ],
+     [
+      -76.7507944,
+      39.7067631
+     ],
+     [
+      -76.7507686,
+      39.7067241
+     ],
+     [
+      -76.7507436,
+      39.7066854
+     ],
+     [
+      -76.7507186,
+      39.7066467
+     ],
+     [
+      -76.7506936,
+      39.706608
+     ],
+     [
+      -76.7506659,
+      39.7065667
+     ],
+     [
+      -76.7506381,
+      39.7065254
+     ],
+     [
+      -76.7506104,
+      39.7064841
+     ],
+     [
+      -76.7505906,
+      39.7064547
+     ],
+     [
+      -76.7505866,
+      39.7064487
+     ],
+     [
+      -76.7505626,
+      39.7064121
+     ],
+     [
+      -76.7504958,
+      39.7063119
+     ],
+     [
+      -76.750476,
+      39.7062817
+     ],
+     [
+      -76.7504732,
+      39.7062774
+     ],
+     [
+      -76.7504562,
+      39.7062515
+     ],
+     [
+      -76.7504335,
+      39.7062168
+     ],
+     [
+      -76.7504108,
+      39.7061822
+     ],
+     [
+      -76.750388,
+      39.7061476
+     ],
+     [
+      -76.7503622,
+      39.7061097
+     ],
+     [
+      -76.7503364,
+      39.7060717
+     ],
+     [
+      -76.7503106,
+      39.7060338
+     ],
+     [
+      -76.7502831,
+      39.7059902
+     ],
+     [
+      -76.7502555,
+      39.7059466
+     ],
+     [
+      -76.7502279,
+      39.7059029
+     ],
+     [
+      -76.7501971,
+      39.7058574
+     ],
+     [
+      -76.7501663,
+      39.705812
+     ],
+     [
+      -76.7501356,
+      39.7057665
+     ],
+     [
+      -76.7501031,
+      39.7057206
+     ],
+     [
+      -76.7500707,
+      39.7056747
+     ],
+     [
+      -76.7500383,
+      39.7056289
+     ],
+     [
+      -76.7500103,
+      39.7055896
+     ],
+     [
+      -76.7499822,
+      39.7055503
+     ],
+     [
+      -76.7499542,
+      39.705511
+     ],
+     [
+      -76.7499259,
+      39.7054714
+     ],
+     [
+      -76.7498977,
+      39.7054317
+     ],
+     [
+      -76.7498695,
+      39.7053921
+     ],
+     [
+      -76.7498407,
+      39.7053511
+     ],
+     [
+      -76.7498121,
+      39.7053102
+     ],
+     [
+      -76.7497833,
+      39.7052693
+     ],
+     [
+      -76.7497511,
+      39.7052258
+     ],
+     [
+      -76.7497189,
+      39.7051823
+     ],
+     [
+      -76.7496866,
+      39.7051389
+     ],
+     [
+      -76.7496558,
+      39.7050971
+     ],
+     [
+      -76.749625,
+      39.7050554
+     ],
+     [
+      -76.7495942,
+      39.7050136
+     ],
+     [
+      -76.7495649,
+      39.7049734
+     ],
+     [
+      -76.7495629,
+      39.7049707
+     ],
+     [
+      -76.754762,
+      39.7051227
+     ],
+     [
+      -76.7541776,
+      39.7072609
+     ],
+     [
+      -76.7541766,
+      39.7072647
+     ],
+     [
+      -76.7541403,
+      39.7073894
+     ],
+     [
+      -76.7541019,
+      39.7075212
+     ],
+     [
+      -76.754052,
+      39.7076925
+     ],
+     [
+      -76.754007,
+      39.7077036
+     ],
+     [
+      -76.7527491,
+      39.7079868
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7570012,
+      39.3012667
+     ],
+     [
+      -76.7587709,
+      39.3021387
+     ],
+     [
+      -76.7570079,
+      39.3013764
+     ],
+     [
+      -76.7570012,
+      39.3012667
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6308941,
+      39.5946131
+     ],
+     [
+      -76.6320009,
+      39.5934017
+     ],
+     [
+      -76.6320259,
+      39.5934208
+     ],
+     [
+      -76.6320665,
+      39.5934499
+     ],
+     [
+      -76.6321071,
+      39.5934791
+     ],
+     [
+      -76.6321668,
+      39.5935244
+     ],
+     [
+      -76.6321529,
+      39.5935436
+     ],
+     [
+      -76.6316211,
+      39.5942812
+     ],
+     [
+      -76.631266,
+      39.5947736
+     ],
+     [
+      -76.6308941,
+      39.5946131
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7061072,
+      39.5881448
+     ],
+     [
+      -76.7043484,
+      39.586502
+     ],
+     [
+      -76.703827,
+      39.5866907
+     ],
+     [
+      -76.7031252,
+      39.5869492
+     ],
+     [
+      -76.7030856,
+      39.5869637
+     ],
+     [
+      -76.7027633,
+      39.5861182
+     ],
+     [
+      -76.7017512,
+      39.5856649
+     ],
+     [
+      -76.701748,
+      39.5856635
+     ],
+     [
+      -76.7022901,
+      39.5854491
+     ],
+     [
+      -76.7022922,
+      39.5854482
+     ],
+     [
+      -76.7039378,
+      39.5851261
+     ],
+     [
+      -76.7050796,
+      39.5863325
+     ],
+     [
+      -76.7052309,
+      39.5863435
+     ],
+     [
+      -76.7052383,
+      39.586344
+     ],
+     [
+      -76.7058625,
+      39.5869269
+     ],
+     [
+      -76.7067525,
+      39.5877581
+     ],
+     [
+      -76.7068138,
+      39.5878153
+     ],
+     [
+      -76.7061122,
+      39.5881495
+     ],
+     [
+      -76.7061072,
+      39.5881448
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7914876,
+      39.44662
+     ],
+     [
+      -76.7915177,
+      39.4465703
+     ],
+     [
+      -76.791835,
+      39.4466859
+     ],
+     [
+      -76.7918671,
+      39.4466975
+     ],
+     [
+      -76.7918369,
+      39.4467472
+     ],
+     [
+      -76.7918049,
+      39.4467356
+     ],
+     [
+      -76.7914876,
+      39.44662
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6504669,
+      39.5853005
+     ],
+     [
+      -76.6500294,
+      39.5858972
+     ],
+     [
+      -76.6494611,
+      39.5856477
+     ],
+     [
+      -76.6498996,
+      39.5850509
+     ],
+     [
+      -76.6499075,
+      39.5850402
+     ],
+     [
+      -76.6499528,
+      39.5850593
+     ],
+     [
+      -76.6504803,
+      39.5852823
+     ],
+     [
+      -76.6504669,
+      39.5853005
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7246784,
+      39.6780221
+     ],
+     [
+      -76.7255103,
+      39.6791606
+     ],
+     [
+      -76.7254719,
+      39.6791778
+     ],
+     [
+      -76.7245125,
+      39.679606
+     ],
+     [
+      -76.7234463,
+      39.6781469
+     ],
+     [
+      -76.7235568,
+      39.6781277
+     ],
+     [
+      -76.7236678,
+      39.6781124
+     ],
+     [
+      -76.7237792,
+      39.6781009
+     ],
+     [
+      -76.7245733,
+      39.6780327
+     ],
+     [
+      -76.7246302,
+      39.6780273
+     ],
+     [
+      -76.7246784,
+      39.6780221
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.4539578,
+      39.4070028
+     ],
+     [
+      -76.4544282,
+      39.4066111
+     ],
+     [
+      -76.4549109,
+      39.4069342
+     ],
+     [
+      -76.4544406,
+      39.4073257
+     ],
+     [
+      -76.4543107,
+      39.4072388
+     ],
+     [
+      -76.4539578,
+      39.4070028
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6772023,
+      39.6216786
+     ],
+     [
+      -76.6779793,
+      39.6211754
+     ],
+     [
+      -76.6780488,
+      39.6211305
+     ],
+     [
+      -76.6780662,
+      39.6211494
+     ],
+     [
+      -76.6781359,
+      39.6212199
+     ],
+     [
+      -76.6782086,
+      39.6212885
+     ],
+     [
+      -76.6782553,
+      39.6213295
+     ],
+     [
+      -76.6782939,
+      39.6213633
+     ],
+     [
+      -76.6774528,
+      39.6218805
+     ],
+     [
+      -76.6774505,
+      39.621882
+     ],
+     [
+      -76.6774481,
+      39.6218801
+     ],
+     [
+      -76.6772023,
+      39.6216786
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6396162,
+      39.6266859
+     ],
+     [
+      -76.6399008,
+      39.6262193
+     ],
+     [
+      -76.6404776,
+      39.6270737
+     ],
+     [
+      -76.6404459,
+      39.6270797
+     ],
+     [
+      -76.6404254,
+      39.6270835
+     ],
+     [
+      -76.6403141,
+      39.6271022
+     ],
+     [
+      -76.6402022,
+      39.627119
+     ],
+     [
+      -76.6401524,
+      39.6271246
+     ],
+     [
+      -76.6401026,
+      39.6271303
+     ],
+     [
+      -76.6400527,
+      39.6271359
+     ],
+     [
+      -76.6399932,
+      39.6271431
+     ],
+     [
+      -76.6399336,
+      39.6271503
+     ],
+     [
+      -76.639874,
+      39.6271575
+     ],
+     [
+      -76.6398145,
+      39.6271647
+     ],
+     [
+      -76.6397577,
+      39.6271711
+     ],
+     [
+      -76.6397009,
+      39.6271775
+     ],
+     [
+      -76.6396442,
+      39.6271839
+     ],
+     [
+      -76.6395874,
+      39.6271903
+     ],
+     [
+      -76.6395306,
+      39.6271967
+     ],
+     [
+      -76.6394656,
+      39.6272046
+     ],
+     [
+      -76.6394005,
+      39.6272126
+     ],
+     [
+      -76.6393339,
+      39.627221
+     ],
+     [
+      -76.6393212,
+      39.6272225
+     ],
+     [
+      -76.6392898,
+      39.627226
+     ],
+     [
+      -76.6396162,
+      39.6266859
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7498161,
+      39.3993737
+     ],
+     [
+      -76.7498667,
+      39.3993352
+     ],
+     [
+      -76.7500933,
+      39.3995147
+     ],
+     [
+      -76.7500427,
+      39.3995531
+     ],
+     [
+      -76.7498161,
+      39.3993737
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7494741,
+      39.3992628
+     ],
+     [
+      -76.7495772,
+      39.3991844
+     ],
+     [
+      -76.7498038,
+      39.3993639
+     ],
+     [
+      -76.7497007,
+      39.3994422
+     ],
+     [
+      -76.7494741,
+      39.3992628
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7981076,
+      39.6370831
+     ],
+     [
+      -76.8001669,
+      39.6369298
+     ],
+     [
+      -76.8003215,
+      39.6371921
+     ],
+     [
+      -76.7983718,
+      39.6375312
+     ],
+     [
+      -76.7981076,
+      39.6370831
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.7097409,
+      39.4803991
+     ],
+     [
+      -76.710631,
+      39.4802999
+     ],
+     [
+      -76.7106494,
+      39.4805705
+     ],
+     [
+      -76.7106495,
+      39.4805715
+     ],
+     [
+      -76.7106853,
+      39.4810987
+     ],
+     [
+      -76.7106335,
+      39.4810988
+     ],
+     [
+      -76.7105812,
+      39.4810999
+     ],
+     [
+      -76.7105294,
+      39.4811021
+     ],
+     [
+      -76.7104771,
+      39.4811053
+     ],
+     [
+      -76.7104253,
+      39.4811098
+     ],
+     [
+      -76.7103735,
+      39.4811151
+     ],
+     [
+      -76.7103221,
+      39.4811217
+     ],
+     [
+      -76.7102707,
+      39.4811293
+     ],
+     [
+      -76.7102202,
+      39.4811381
+     ],
+     [
+      -76.7101696,
+      39.4811479
+     ],
+     [
+      -76.7101187,
+      39.4811586
+     ],
+     [
+      -76.710069,
+      39.4811705
+     ],
+     [
+      -76.7098134,
+      39.4805695
+     ],
+     [
+      -76.709813,
+      39.4805684
+     ],
+     [
+      -76.7097409,
+      39.4803991
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.8362992,
+      39.5451356
+     ],
+     [
+      -76.8367758,
+      39.5449604
+     ],
+     [
+      -76.8368198,
+      39.5449443
+     ],
+     [
+      -76.8370557,
+      39.5448576
+     ],
+     [
+      -76.8370759,
+      39.5450976
+     ],
+     [
+      -76.8365323,
+      39.5452909
+     ],
+     [
+      -76.8365237,
+      39.5452852
+     ],
+     [
+      -76.8364735,
+      39.5452515
+     ],
+     [
+      -76.8364234,
+      39.5452178
+     ],
+     [
+      -76.8363776,
+      39.5451875
+     ],
+     [
+      -76.8363319,
+      39.5451572
+     ],
+     [
+      -76.8362992,
+      39.5451356
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.6169546,
+      39.5683727
+     ],
+     [
+      -76.6171999,
+      39.5683707
+     ],
+     [
+      -76.6172697,
+      39.5683747
+     ],
+     [
+      -76.6173395,
+      39.5683786
+     ],
+     [
+      -76.6173933,
+      39.5683822
+     ],
+     [
+      -76.6174471,
+      39.5683859
+     ],
+     [
+      -76.617501,
+      39.5683895
+     ],
+     [
+      -76.6175548,
+      39.5683931
+     ],
+     [
+      -76.6176136,
+      39.5683967
+     ],
+     [
+      -76.6176724,
+      39.5684002
+     ],
+     [
+      -76.6177202,
+      39.5684031
+     ],
+     [
+      -76.6177312,
+      39.5684037
+     ],
+     [
+      -76.6177855,
+      39.568407
+     ],
+     [
+      -76.6177351,
+      39.5693105
+     ],
+     [
+      -76.6166127,
+      39.5694437
+     ],
+     [
+      -76.6165943,
+      39.5694459
+     ],
+     [
+      -76.616256,
+      39.568551
+     ],
+     [
+      -76.6166182,
+      39.5684297
+     ],
+     [
+      -76.6166548,
+      39.5684194
+     ],
+     [
+      -76.6167125,
+      39.5684032
+     ],
+     [
+      -76.6169546,
+      39.5683727
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -76.5437238,
+      39.5311883
+     ],
+     [
+      -76.5450153,
+      39.5308109
+     ],
+     [
+      -76.5450537,
+      39.5311194
+     ],
+     [
+      -76.5449847,
+      39.5316503
+     ],
+     [
+      -76.5438974,
+      39.531678
+     ],
+     [
+      -76.5438908,
+      39.5316789
+     ],
+     [
+      -76.5438837,
+      39.53168
+     ],
+     [
+      -76.543877,
+      39.5316812
+     ],
+     [
+      -76.5438708,
+      39.5316827
+     ],
+     [
+      -76.5438642,
+      39.5316844
+     ],
+     [
+      -76.5438575,
+      39.5316863
+     ],
+     [
+      -76.5438517,
+      39.5316883
+     ],
+     [
+      -76.5438451,
+      39.5316907
+     ],
+     [
+      -76.5438393,
+      39.5316931
+     ],
+     [
+      -76.5438331,
+      39.5316956
+     ],
+     [
+      -76.5438273,
+      39.5316985
+     ],
+     [
+      -76.5438215,
+      39.5317014
+     ],
+     [
+      -76.5437238,
+      39.5311883
+     ]
+    ]
+   ]
+  }
+ ],
  "where": "(OWNER_NA1 IS NOT NULL) AND (1=1)"
 }
