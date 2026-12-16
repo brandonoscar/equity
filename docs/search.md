@@ -462,6 +462,45 @@ check (`data/derived/watch/state.json`) and writes what is new to
 `data/derived/watch/alerts-<date>.md`. A name held by more than 200 records in the state is
 too common to watch and is reported as such.
 
+List rows are reported by kind, the lists named in `config/watch.yaml`:
+
+| Kind | What is reported | Read from |
+|---|---|---|
+| `sale` | tax-sale stages of a watched parcel, or of a watched record's parcels; rows of forced-sale lists (sheriff, constable, writ, tax, forfeited-land, upset, judicial sales) recorded against those parcels | `tax_sale_events`; `instruments` of the `forced_sale_sources` globs |
+| `surplus` | rows of surplus-funds lists on those parcels | `instruments` of the `surplus_funds` category's sources |
+| `payee` | government payee records: checkbooks, vendor payments, federal awards (one item per payee partition, so a new month of payments is new) | `businesses` / `business_roles` of the `government_receivables` category's sources |
+| `ucc` | UCC filings | `instruments` of `ucc_doc_types` (FIXTURE_FILING) |
+
+A watched record's parcels are the ones it is listed owner of and the ones the matcher linked
+to it automatically (`m_matches`, decision auto). For a `ref` entry, payee, UCC, surplus and
+sale rows of other records with the same name in the state are reported too, each with the
+grade `--grade` gives the pair (C `name_only` is a lead, never proof; rejected pairs, such as a
+JR against an SR, are left out); a `name` entry already covers every record of the name. The
+index does not hold the lake's `forced_sale` table (sale dates, bids, surplus amounts and
+claim deadlines), so those fields are not reported; the payment rows of a payee list are not
+indexed either (only the payee and its partition). A kind an older `state.json` did not hold
+starts with a baseline, so upgrading reports nothing old as new.
+
+**Open claims.** An `auto` block in the watchlist adds, at every check, one `ref` entry per
+debtor party and one `parcel` entry per auto-matched parcel of each open claim, labelled
+`claim <uid>`: with `contact_log: true` every claim whose latest contact-log line
+(`equity.lead_export log`) is not channel `closed`, and with `exports: [NY, ...]` every claim
+in each run's latest leads export (`data/derived/<run>/exports/leads_<date>.csv`). Claims are
+read from the runs' `claims.parquet` and `matches.parquet`; a claim no run holds is listed with
+that note. Log `--channel closed` to stop watching a claim.
+
+**Pre-offer recheck.** `uv run python -m equity.watch recheck <claim_uid | lead_id>
+[--since YYYY-MM-DD] [--json]` re-reads one lead (a run's claim: its debtor parties and
+auto-matched parcels; or a `leads` row: its debtor and owner records and parcels) and lists,
+by group and each with its ref, everything dated on or after the day it was first exported or
+logged: transfers, releases and satisfactions (also those pointing at the claim), bankruptcies
+(the debtors' own and the matcher's name matches), judgments, liens, UCC filings, sales and
+tax-sale stages, surplus rows, value changes (by tax year), owners first observed or dropped,
+tax delinquency listings, case filings and classified docket entries. A lead id has no export
+date, so it needs `--since` unless the contact log names it. Only dates are compared: a record
+dated earlier but loaded later is not listed (the daily alerts catch those). It gives no
+deadline alerts: those wait on approved rules (`config/rules.yaml`, `config/sol.yaml`).
+
 ## Grades and the golden set
 
 `uv run python -m equity.search --grade <debtor_ref> <owner_ref>` applies the matcher's rules
