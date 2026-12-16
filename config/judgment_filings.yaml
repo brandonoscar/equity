@@ -13,6 +13,15 @@
 # JDGMNT1 for the same description). A raw type not listed gives no row. filing_kind is one
 # of VOCABULARIES[judgment_lien_filing.filing_kind].
 #
+# Renewals, revivals and assignments of a judgment (rule version 2): listed only where the
+# recorder's published doc-type list names the document as one of a judgment (a generic
+# ASSIGNMENT or RENEWAL code, which also covers mortgages and leases, is not listed). Such a
+# document gives a filing only for the judgment it cites through an instrument_ref of its own
+# source (renewal, revival: extends; assignment: assigns), judgment_uid = the cited record;
+# a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links)
+# and Delta (ASSIGNJDG, ref assigns) write those refs; Orange and San Mateo do not (their
+# codes carry no ref), so their renewals and assignments are listed but give no row yet.
+#
 # Satisfactions and releases are not listed: no index here cites the judgment a SAT or REL
 # document ends (SAT and REL also cover mortgages), so they cannot be tied to one filing.
 #
@@ -23,6 +32,10 @@
 # checked; no lien is claimed.
 #
 # TODO(Brandon): confirm the kinds still left out:
+#  - Partial assignments (Orange 635 PTL ASGT JUDGMT): the vocabulary has no partial kind;
+#    as 'assignment' the whole judgment would read as sold.
+#  - Texas codes named only RENEWAL (Calhoun REN, Dallam RENEW, Colorado 224) or REVIVOR
+#    (Colorado 235): the list does not say they are a judgment's.
 #  - Not listed until a kind is confirmed: Utah (J, J LN, J DEF, JD, AF J, F J; a lien needs
 #    a judgment information statement too, Utah Code 78B-5-201), Kentucky Fayette (JUDGEMENT
 #    LIEN, a judgment lien notice in the lis pendens book, KRS 426.720), Erie's judgment codes
@@ -37,7 +50,8 @@ sources:
   tx.carson.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.colorado.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.dallam.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.delta.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.delta.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
+                            ASSIGNEMENT OF JUDGMENT: assignment}  # spelt as the list prints it
   tx.donley.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.mclennan.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.somervell.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
@@ -47,10 +61,26 @@ sources:
   tx.williamson.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
                                  STATE OF TEXAS ABSTRACT OF JUDGMENT: abstract,
                                  Abstract of Judgment: abstract}
+  tx.andrews.recorder_index: {ABSTRACT JUDGMENT: abstract,
+    ABSTRACT JUDGMENT (Land Record): abstract}
+  tx.ector.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.kaufman.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.lamar.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.mills.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.navarro.recorder_index: {ABSTRACT JUDGEMENT: abstract}
+  tx.palo_pinto.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.randall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.wood.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
-  ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract}
+  # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
+  ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract,
+                             APPL RNWL JDGT: renewal, NT RNWL JDGT: renewal,
+                             ASGT JUDGMENT: assignment}
   ca.san_mateo.recorder_index: {"ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF": abstract,
-                                "ABSTRACT OF JUDGEMENT (WITH PROOF OF SER": abstract}
+                                "ABSTRACT OF JUDGEMENT (WITH PROOF OF SER": abstract,
+                                "APPLIC FOR & RENEWAL OF JDGMT": renewal}
   # Florida: a judgment recorded in the clerk's Official Records.
   fl.hillsborough.or: {CCJ: certified_copy, JUD: certified_copy}
   fl.putnam.or: {CCJ: certified_copy, JUD: certified_copy}
@@ -63,5 +93,9 @@ sources:
   fl.martin.recorder_index: {CERTIFIED COPY OF COURT JUDGMENT: certified_copy,
                              COURT JUDGMENT: certified_copy}
   fl.wakulla.recorder_index: {CIVIL JUDGMENT: certified_copy}
-  # New York: a transcript of a judgment docketed with the county clerk (CPLR 5018).
-  ny.erie.clerk_index: {"100": transcript}
+  # New York: a transcript of a judgment docketed with the county clerk (CPLR 5018); a
+  # renewal judgment (CPLR 5014; 138 RENEWAL JUDGMENT, 138T) and an assignment of a judgment
+  # (10A ASSIGN JUDGMENT; 103 ASSIGNMENT, in the clerk's judgment-family list) cite the
+  # judgment on the detail page (instrument_ref extends / assigns).
+  ny.erie.clerk_index: {"100": transcript, "138": renewal, 138T: renewal, 10A: assignment,
+                        "103": assignment}

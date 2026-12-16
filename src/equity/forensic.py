@@ -3,7 +3,7 @@ assembles, gathered by fixed rules. It lists facts and named signs; it never con
 transfer was fraudulent or that two records are one person. Those are a lawyer's and a
 court's calls, made on the documents.
 
-    uv run python -m equity.forensic --stack <parcel_uid> [--lien <instrument_uid>]
+    uv run python -m equity.forensic --stack <parcel_uid> [--lien <instrument_uid>] [--as-of D]
     uv run python -m equity.forensic --badges <source_id:party_id>
     uv run python -m equity.forensic --ring <source_id:party_id>
     uv run python -m equity.forensic --timeline <source_id:party_id>
@@ -15,8 +15,9 @@ stack       every encumbrance recorded against a parcel by recording date, relea
             and the equity behind it net of only the senior debt; each encumbrance with its
             assignments and holder of record, release status, renewal or re-recording
             links and who the deed chain vests the parcel in on its recording date
-            (--csv writes the open positions with them). Each carries a kind:
-            mortgage, debt, or land_contract (a recorded LAND_CONTRACT: the vendor, its
+            (--csv writes the open positions with them); with --as-of, the stack on that
+            date (documents and releases recorded on or before it; AS_OF_RULE). Each carries
+            a kind: mortgage, debt, or land_contract (a recorded LAND_CONTRACT: the vendor, its
             grantor, is listed as the secured party and the vendee, its grantee, as the
             debtor side; ahead of a lien it is subtracted only at an amount the record
             states, and one with no stated amount is listed without making the equity
@@ -106,6 +107,14 @@ TAX_LIENS = ("TAX_LIEN_STATE",)
 QUITCLAIM_WORDS = ("QUIT", "QCD", "Q/C", "Q C D")
 BEFORE_DAYS = 180
 AFTER_DAYS = 365
+AS_OF_RULE = (
+    "valid time is the recording date: a document counts on the date when it was recorded on "
+    "or before it (same day included: the index has no time of day), and a lien is released "
+    "on the date only when a release or satisfaction pointing at it was recorded on or before "
+    "it. The index keeps no transaction-time history of documents (when a row was loaded or "
+    "corrected), so this is today's records cut to the date, not what the records showed on "
+    "the date: a document recorded by then but loaded later is counted"
+)
 
 
 def nominal_max(config_dir: Path | None = None) -> float | None:
@@ -215,16 +224,20 @@ def org_records(
 # -- (1) lien priority stack ------------------------------------------------------------------
 
 
-def _assignment_chains(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]]) -> None:
+def _assignment_chains(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+) -> None:
     """Each document's assignments, oldest first: the recorded documents that cite it as
     assigned (instrument_refs assigns), with their assignors and assignees as printed. An
-    assignment with no assignee of record lists none."""
+    assignment with no assignee of record lists none. With as_of, only the assignments
+    recorded on or before it (one with no recording date loaded is left out)."""
+    cut = "" if as_of is None else "AND i.recorded_on <= ?"
     refs = _rows(con, f"""
         SELECT r.source_id, r.to_uid, r.from_uid, i.recorded_on FROM instrument_refs r
         LEFT JOIN instruments i ON i.source_id = r.source_id AND i.instrument_uid = r.from_uid
         WHERE r.ref_type = 'assigns' AND r.from_uid IS NOT NULL
-          AND r.to_uid IN {_in(d["instrument_uid"] for d in docs)}
-        ORDER BY i.recorded_on NULLS LAST, r.from_uid""", [])  # noqa: S608  # fmt: skip
+          AND r.to_uid IN {_in(d["instrument_uid"] for d in docs)} {cut}
+        ORDER BY i.recorded_on NULLS LAST, r.from_uid""", [] if as_of is None else [as_of])  # noqa: S608  # fmt: skip
     roles = _rows(con, f"""
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
         WHERE role IN ('assignor', 'assignee')
@@ -245,12 +258,78 @@ def _assignment_chains(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]
         ]  # fmt: skip
 
 
+# Full releases only: a partial release does not release the document on a date.
+AS_OF_RELEASE_REFS = ("releases", "satisfies_judgment")
+# With as_of: each encumbrance's release facts. A release counts on the date only when the
+# releasing document is loaded with a recording date on or before it; the '(satisfied)' mark
+# some sources print in the document type has no date, so it never counts on a past date.
+_RELEASED_AS_OF = f"""
+    EXISTS (SELECT 1 FROM instrument_refs r JOIN instruments ri
+              ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+            WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
+              AND r.ref_type IN {AS_OF_RELEASE_REFS} AND ri.recorded_on <= ?) AS released,
+    (SELECT min(ri.recorded_on) FROM instrument_refs r JOIN instruments ri
+              ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+            WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
+              AND r.ref_type IN {AS_OF_RELEASE_REFS}) AS release_recorded_on,
+    EXISTS (SELECT 1 FROM instrument_refs r LEFT JOIN instruments ri
+              ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+            WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
+              AND r.ref_type IN {AS_OF_RELEASE_REFS} AND ri.recorded_on IS NULL)
+    OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS release_without_date"""  # noqa: S608
+
+
+def value_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any] | None:
+    """The parcel's value for the latest tax year up to the date's year, from the current
+    values (parcel_values) or the superseded ones (value_history), current first on a tie;
+    None when no value is loaded for those years."""
+    rows = _rows(con, """
+        SELECT source_id, tax_year, appraised_total, assessed_value FROM (
+            SELECT source_id, tax_year, appraised_total, assessed_value, 0 AS ord
+            FROM parcel_values WHERE parcel_uid = ?
+            UNION ALL
+            SELECT source_id, tax_year, appraised_total, assessed_value, 1
+            FROM value_history WHERE parcel_uid = ?)
+        WHERE tax_year <= ? AND coalesce(appraised_total, assessed_value) IS NOT NULL
+        ORDER BY tax_year DESC, ord, source_id LIMIT 1""", [uid, uid, on.year])  # fmt: skip
+    if not rows:
+        return None
+    r = rows[0]
+    appraised = r["appraised_total"] is not None
+    value = r["appraised_total"] if appraised else r["assessed_value"]
+    return {"source_id": r["source_id"], "tax_year": r["tax_year"],
+            "basis": "appraised" if appraised else "assessed", "value": value}  # fmt: skip
+
+
+def _owner_count_on(
+    con: duckdb.DuckDBPyConnection, parcel: str, on: date
+) -> tuple[int, str | None]:
+    """Owners on a date by distinct name: the snapshot owners in force then
+    (search.owners_as_of), else the grantees of the last deed recorded by then; (0, None)
+    when neither is loaded."""
+    from equity.search import owners_as_of
+
+    past = owners_as_of(con, {parcel}, on).get(parcel, {})
+    snaps = [o["raw_name"] for o in past.get("snapshot_owners", [])]
+    deed = (past.get("last_deed") or {}).get("grantees") or []
+    for basis, names in (("snapshot_owners", snaps), ("last_deed_grantees", deed)):
+        named = [str(n) for n in names if n]
+        if named:
+            row = con.execute(
+                "SELECT count(DISTINCT name_key(n)) FROM unnest(?::VARCHAR[]) AS t(n)", [named]
+            ).fetchone()
+            return (int(row[0]) if row else 0), basis
+    return 0, None
+
+
 # instrument_refs types that renew, extend or re-record the document they point at.
 RENEWAL_REFS = ("extends", "re_records")
 RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
 
 
-def _release_and_renewal(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]]) -> None:
+def _release_and_renewal(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]], as_of: date | None = None
+) -> None:
     """Each document's release status, its partial releases, and its renewal or re-recording
     links, from instrument_refs as recorded (nothing inferred):
 
@@ -265,6 +344,9 @@ def _release_and_renewal(con: duckdb.DuckDBPyConnection, docs: list[dict[str, An
       partial_releases  the partial releases pointing at it
       renewal_links     extends / re_records refs: the documents that renew or re-record it
                         (direction 'by') and the documents it renews or re-records ('of')
+
+    With as_of, a partial release or a renewal recorded after the date, or with no recording
+    date, is left out (AS_OF_RULE); release_status then reads by the as-of `released`.
     """
     if not docs:
         return
@@ -284,7 +366,9 @@ def _release_and_renewal(con: duckdb.DuckDBPyConnection, docs: list[dict[str, An
           AND source_id IN {_in(d["source_id"] for d in docs)}""").fetchall()}  # noqa: S608  # fmt: skip
     for d in docs:
         src, uid = d["source_id"], d["instrument_uid"]
-        mine = [r for r in refs if r["source_id"] == src]
+        mine = [r for r in refs if r["source_id"] == src
+                and (as_of is None or r["to_uid"] != uid
+                     or (r["from_on"] is not None and r["from_on"] <= as_of))]  # fmt: skip
         d["partial_releases"] = [r["from_uid"] for r in mine if r["ref_type"] == "partial_release"
                                  and r["to_uid"] == uid and r["from_uid"]]  # fmt: skip
         d["renewal_links"] = (
@@ -317,21 +401,38 @@ def _holder_of_record(d: dict[str, Any]) -> list[str]:
 
 
 def priority_stack(
-    con: duckdb.DuckDBPyConnection, parcel: str, lien: str | None = None
+    con: duckdb.DuckDBPyConnection,
+    parcel: str,
+    lien: str | None = None,
+    as_of: date | None = None,
 ) -> dict[str, Any]:
     """Every encumbrance recorded against a parcel, oldest first, with whether a recorded
-    release points at it; with `lien` (an instrument_uid on the parcel), its position."""
-    docs = _rows(con, f"""
-        SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on,
-               i.amount,
+    release points at it; with `lien` (an instrument_uid on the parcel), its position.
+
+    With `as_of`, the stack on that date (valid time is the recording date; the index keeps
+    no history of when a row was loaded): only documents recorded on or before it (an
+    undated one is left out and counted); released only by a release recorded on or before
+    it; assignments recorded by then; the value of the latest tax year up to the date's
+    year; tax delinquency listings observed by then; owners by name on the date
+    (search.owners_as_of). Without it the output is today's, unchanged."""
+    params: list[Any]
+    if as_of is None:
+        released = """
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
-               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released"""
+        cut, params = "", [parcel]
+    else:
+        released = _RELEASED_AS_OF
+        cut, params = "AND i.recorded_on <= ?", [as_of, parcel, as_of]
+    docs = _rows(con, f"""
+        SELECT i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on,
+               i.amount,{released}
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
-        WHERE x.parcel_uid = ? AND i.doc_type IN {_in(ENCUMBRANCES)}
+        WHERE x.parcel_uid = ? AND i.doc_type IN {_in(ENCUMBRANCES)} {cut}
         ORDER BY i.recorded_on NULLS LAST, i.instrument_uid
-    """, [parcel])  # noqa: S608  # fmt: skip
+    """, params)  # noqa: S608  # fmt: skip
     # Each document's parties: keyed lookups (doc_parties, party_names), not a join to names.
     roles = _rows(con, f"""
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
@@ -355,8 +456,8 @@ def priority_stack(
                      and (r["source_id"], r["party_id"]) in who}  # fmt: skip
             d["secured_party"] = sorted(n for role, n in named if role == "grantor")
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
-    _assignment_chains(con, docs)
-    _release_and_renewal(con, docs)
+    _assignment_chains(con, docs, as_of)
+    _release_and_renewal(con, docs, as_of)
     periods = chain_of_title.periods(con, [parcel])
     for d in docs:
         d["holder_of_record"] = _holder_of_record(d)
@@ -365,21 +466,29 @@ def priority_stack(
         # same day counts as in force: the index has no time of day); None: no chain built
         d["vesting_at_recording"] = (None if periods is None or on is None
                                      else chain_of_title.owners_on(periods, on))  # fmt: skip
-    value = con.execute("""
-        SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
-        FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip
+    if as_of is None:
+        value = con.execute("""
+            SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
+            FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip
+    else:
+        v = value_on(con, parcel, as_of)
+        value = (v["value"], v["tax_year"]) if v else (None, None)
     # Property tax listed delinquent on the parcel: ahead of every lien whatever its date, at
     # an amount the delinquency lists do not state.
-    tax = _rows(con, """
+    seen, by = ("", []) if as_of is None else ("AND observed_on <= ?", [as_of])
+    tax = _rows(con, f"""
         SELECT source_id, certificate_no, status_raw, times_listed, observed_on
-        FROM tax_delinquencies WHERE parcel_uid = ?
-        ORDER BY observed_on DESC NULLS LAST, source_id, certificate_no""", [parcel])  # fmt: skip
+        FROM tax_delinquencies WHERE parcel_uid = ? {seen}
+        ORDER BY observed_on DESC NULLS LAST, source_id, certificate_no""", [parcel, *by])  # noqa: S608  # fmt: skip
     # Owners of record by distinct name: with no stated shares, an equal split (assumed).
-    owners = con.execute("""
-        SELECT count(DISTINCT coalesce(n.name_key, o.party_id)) FROM owners o
-        LEFT JOIN names n USING (source_id, party_id) WHERE o.parcel_uid = ?""",
-                         [parcel]).fetchone()  # fmt: skip
-    n_owners = int(owners[0]) if owners and owners[0] else 0
+    if as_of is None:
+        owners = con.execute("""
+            SELECT count(DISTINCT coalesce(n.name_key, o.party_id)) FROM owners o
+            LEFT JOIN names n USING (source_id, party_id) WHERE o.parcel_uid = ?""",
+                             [parcel]).fetchone()  # fmt: skip
+        n_owners = int(owners[0]) if owners and owners[0] else 0
+    else:
+        n_owners, owners_basis = _owner_count_on(con, parcel, as_of)
     share = round(1 / n_owners, 6) if n_owners else None
     out: dict[str, Any] = {
         "parcel_uid": parcel, "value": value[0] if value else None,
@@ -396,13 +505,29 @@ def priority_stack(
                 "A land contract ahead counts only at an amount its record states; one with "
                 "none is listed (land_contracts_ahead_amount_unstated), not subtracted",
     }  # fmt: skip
+    if as_of is not None:
+        undated = con.execute(f"""
+            SELECT count(*) FROM instrument_parcels x JOIN instruments i
+              USING (source_id, instrument_uid)
+            WHERE x.parcel_uid = ? AND i.doc_type IN {_in(ENCUMBRANCES)}
+              AND i.recorded_on IS NULL""", [parcel]).fetchone()  # noqa: S608  # fmt: skip
+        out |= {
+            "as_of": as_of.isoformat(),
+            "value_source_id": v["source_id"] if v else None,
+            "value_basis": v["basis"] if v else None,
+            "owners_basis": owners_basis,
+            "undated_left_out": int(undated[0]) if undated else 0,
+            "mortgages_open": _mortgages_open(docs),
+            "as_of_rule": AS_OF_RULE,
+        }
     out["positions"] = [_position(d, docs, tax, out["value"], share) for d in docs
                         if not d["released"]]  # fmt: skip
     if lien is None:
         return out
     mine = next((d for d in docs if d["instrument_uid"] == lien), None)
     if mine is None:
-        out["position"] = {"error": f"{lien} is not recorded against {parcel}"}
+        when = "" if as_of is None else f" on or before {as_of.isoformat()}"
+        out["position"] = {"error": f"{lien} is not recorded against {parcel}{when}"}
         return out
     pos = _position(mine, docs, tax, out["value"], share)
     junior = [d for d in docs if not d["released"] and d["instrument_uid"] != lien
@@ -427,6 +552,17 @@ def _kind(doc_type: str) -> str:
     if doc_type in MORTGAGES:
         return "mortgage"
     return "land_contract" if doc_type in LAND_CONTRACTS else "debt"
+
+
+def _mortgages_open(docs: list[dict[str, Any]]) -> dict[str, Any]:
+    """The mortgages and deeds of trust in a stack with no release counted: their refs, the
+    principal they state, and how many state none."""
+    open_ = [d for d in docs if d["doc_type"] in MORTGAGES and not d["released"]]
+    return {
+        "refs": [f"{d['source_id']}:{d['instrument_uid']}" for d in open_],
+        "principal_known": sum(float(d["amount"]) for d in open_ if d["amount"] is not None),
+        "without_amount": sum(d["amount"] is None for d in open_),
+    }
 
 
 def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str, Any]],
@@ -879,12 +1015,14 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     g.add_argument("--portfolios", metavar="STATE")
     ap.add_argument("--lien", help="with --stack: the lien's instrument_uid")
     ap.add_argument("--csv", type=Path, help="with --stack: also write the positions as CSV")
+    ap.add_argument("--as-of", type=date.fromisoformat,
+                    help="with --stack: the stack on this date (YYYY-MM-DD)")  # fmt: skip
     ap.add_argument("--min-leads", type=int, default=3)
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
     out: Any
     if args.stack:
-        out = priority_stack(con, args.stack, args.lien)
+        out = priority_stack(con, args.stack, args.lien, args.as_of)
         if args.csv:
             write_stack_csv(out, args.csv)
     elif args.badges:

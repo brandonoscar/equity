@@ -15,7 +15,14 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 dollar figure in a docket entry that mentions a judgment (amount_basis says
                 which: judgment, judgment_terms, docket_text)
   satisfied_on  the first docket entry that mentions a satisfaction of the judgment, with its
-                text; vacated_on likewise for a vacatur (facts; the search decides what to hide)
+                text; vacated_on likewise for a vacatur (facts; the search decides what to hide).
+                A partial satisfaction (PARTIAL: it says partial, or "AS TO <one defendant>")
+                is partial_satisfied_on instead: the judgment stands
+  obligors      every party of the case the source prints as owing its judgments
+                (judgment_obligors: ref, name, role, liability), else, for a source that writes
+                none, the debtor side with role empty; released_on on an obligor whose name key
+                is the name a partial satisfaction gives after "AS TO" (exact name key, else
+                empty: nothing guessed). obligor_count counts them
   grade         against each owner with the debtor's exact name key in the same state:
                 A same_name_same_address (the debtor's address is the owner's mailing address
                   or the parcel's situs: the same address_id, as search --grade compares)
@@ -41,6 +48,11 @@ from typing import Any
 import duckdb
 
 MAX_PARCELS = 25
+# A docket entry that satisfies a judgment only in part: it says partial, or it names whom it
+# satisfies the judgment as to ("SATISFACTION OF JUDGMENT AS TO <one defendant> ONLY"), unless
+# that is all of them. The judgment stands (against the others).
+PARTIAL = ("(text ILIKE '%partial%' OR (regexp_matches(upper(text), '\\bAS T[OI]\\s')"
+           " AND upper(text) NOT LIKE '%AS TO ALL%'))")  # fmt: skip
 
 _SQL = """
 CREATE OR REPLACE TEMP TABLE _cj AS
@@ -57,8 +69,14 @@ WITH j AS (
            max(TRY_CAST(replace(regexp_extract(text, '\\$\\s*([0-9][0-9,]*(\\.[0-9]{2})?)', 1),
                                 ',', '') AS DECIMAL(14, 2)))
              FILTER (WHERE text ILIKE '%judgment%' AND text NOT ILIKE '%motion%') AS amount,
-           min(entry_date) FILTER (WHERE text ILIKE '%satisf%') AS satisfied_on,
-           arg_min(text, entry_date) FILTER (WHERE text ILIKE '%satisf%') AS satisfaction_text,
+           min(entry_date) FILTER (WHERE text ILIKE '%satisf%' AND NOT __PARTIAL__)
+             AS satisfied_on,
+           arg_min(text, entry_date) FILTER (WHERE text ILIKE '%satisf%' AND NOT __PARTIAL__)
+             AS satisfaction_text,
+           min(entry_date) FILTER (WHERE text ILIKE '%satisf%' AND __PARTIAL__)
+             AS partial_satisfied_on,
+           arg_min(text, entry_date) FILTER (WHERE text ILIKE '%satisf%' AND __PARTIAL__)
+             AS partial_satisfaction_text,
            min(entry_date) FILTER (WHERE text ILIKE '%judgment%' AND text ILIKE '%vacat%'
                                    AND text NOT ILIKE '%motion%' AND text NOT ILIKE '%deny%'
                                    AND text NOT ILIKE '%denied%') AS vacated_on
@@ -69,7 +87,8 @@ SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
        CASE WHEN j.principal IS NOT NULL THEN 'judgment'
             WHEN jt.principal IS NOT NULL THEN 'judgment_terms'
             WHEN dk.amount IS NOT NULL THEN 'docket_text' END AS amount_basis,
-       dk.satisfied_on, dk.satisfaction_text, dk.vacated_on,
+       dk.satisfied_on, dk.satisfaction_text, dk.partial_satisfied_on,
+       dk.partial_satisfaction_text, dk.vacated_on,
        c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
        CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
        src.county_fips
@@ -92,6 +111,37 @@ SELECT p.source_id, p.case_uid, p.party_id,
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
 WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
+
+CREATE OR REPLACE TEMP TABLE _cj_obligors AS
+WITH ob AS (  -- the source's judgment_obligor rows, by case
+    SELECT DISTINCT ji.source_id, ji.case_uid, o.party_id, o.role, o.liability
+    FROM judgment_obligors o
+    JOIN judgment_ids ji ON ji.source_id = o.source_id AND ji.judgment_uid = o.judgment_uid
+    WHERE o.source_id IN (SELECT source_id FROM _cj_src)
+), fallback AS (  -- a source that writes none: the case's debtor side, role not recorded
+    SELECT DISTINCT p.source_id, p.case_uid, p.party_id, NULL::VARCHAR, NULL::VARCHAR
+    FROM _cj_parties p
+    WHERE p.side = 'debtor' AND NOT EXISTS (SELECT 1 FROM ob WHERE ob.source_id = p.source_id
+                                            AND ob.case_uid = p.case_uid)
+), rel AS (  -- "SATISFACTION OF JUDGMENT AS TO <one defendant> [ONLY]": the name it gives
+    SELECT source_id, case_uid, entry_date, name_key(regexp_replace(regexp_replace(
+               regexp_extract(regexp_replace(upper(text), '\\(OR\\.[^)]*\\)', '', 'g'),
+                              '\\bAS T[OI]\\s+(.*)$', 1),
+               '^DEFENDANTS?\\s+', ''), '\\s*\\bONLY\\b.*$', '')) AS key
+    FROM docket_entries
+    WHERE source_id IN (SELECT source_id FROM _cj_src) AND text ILIKE '%satisf%' AND __PARTIAL__
+)
+SELECT a.source_id, a.case_uid, count(DISTINCT a.party_id) AS obligor_count,
+       list({'ref': a.source_id || ':' || a.party_id, 'name': n.raw_name, 'role': a.role,
+             'liability': a.liability, 'released_on': r.released_on}
+            ORDER BY n.raw_name, a.party_id) AS obligors
+FROM (SELECT * FROM ob UNION ALL SELECT * FROM fallback) a
+JOIN (SELECT DISTINCT source_id, case_uid, party_id, raw_name, name_key FROM _cj_parties) n
+  ON n.source_id = a.source_id AND n.case_uid = a.case_uid AND n.party_id = a.party_id
+LEFT JOIN (SELECT source_id, case_uid, key, min(entry_date) AS released_on FROM rel
+           WHERE key <> '' GROUP BY ALL) r
+  ON r.source_id = a.source_id AND r.case_uid = a.case_uid AND r.key = n.name_key
+GROUP BY a.source_id, a.case_uid;
 
 CREATE OR REPLACE TEMP TABLE _cj_debtors AS
 SELECT DISTINCT d.*, cj.state FROM _cj_parties d JOIN _cj cj USING (source_id, case_uid)
@@ -251,10 +301,13 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        r.owner_refs,
        -- the case's own facts
        cj.court_id, cj.case_number, cj.case_type, cj.nature_of_suit, cj.case_status,
-       cj.amount_basis, cj.satisfied_on, cj.satisfaction_text, cj.vacated_on,
-       r.street_key AS debtor_street_key, r.zip5 AS debtor_zip
+       cj.amount_basis, cj.satisfied_on, cj.satisfaction_text, cj.partial_satisfied_on,
+       cj.partial_satisfaction_text, cj.vacated_on,
+       r.street_key AS debtor_street_key, r.zip5 AS debtor_zip,
+       coalesce(ob.obligor_count, 0) AS obligor_count, ob.obligors
 FROM rows r JOIN _cj cj USING (source_id, case_uid)
 LEFT JOIN cred c USING (source_id, case_uid)
+LEFT JOIN _cj_obligors ob ON ob.source_id = r.source_id AND ob.case_uid = r.case_uid
 LEFT JOIN senior s ON s.source_id = r.source_id AND s.case_uid = r.case_uid
                   AND s.parcel_uid = r.parcel_uid
 LEFT JOIN pv ON pv.parcel_uid = r.parcel_uid
@@ -313,7 +366,7 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     if sol:
         con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
     log(f"court judgments from {len(srcs)} sources")
-    for stmt in (s for s in _SQL.split(";\n") if s.strip()):
+    for stmt in (s for s in _SQL.replace("__PARTIAL__", PARTIAL).split(";\n") if s.strip()):
         con.execute(stmt)
     log("court judgments: matched to owners")
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)

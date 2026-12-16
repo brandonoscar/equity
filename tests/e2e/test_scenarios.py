@@ -116,8 +116,9 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         if len(rows) != 1:
             return [f"lead {x['name']} {x['state']}: {len(rows)} rows, want 1"]
         return _check_fields(f"lead {x['name']}", rows[0], x.get("fields", {}))
-    if kind == "stack":
-        s = forensic.priority_stack(con, x["parcel"], x.get("lien"))
+    if kind == "stack":  # with as_of: the stack on that date (recording dates)
+        on = date.fromisoformat(str(x["as_of"])) if x.get("as_of") else None
+        s = forensic.priority_stack(con, x["parcel"], x.get("lien"), on)
         out = []
         if "order" in x:
             order = [d["instrument_uid"] for d in s["encumbrances"]]
@@ -196,6 +197,18 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                 got = got.get(part) if isinstance(got, dict) else None
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
+        return out
+    if kind == "show":  # one party's record (search --show), fields by dotted path
+        e = search.show(con, x["ref"])
+        if e is None:
+            return [f"show {x['ref']}: not found"]
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got: Any = asdict(e)
+            for part in path.split("."):
+                got = got.get(part) if isinstance(got, dict) else None
+            if not _same(got, want):
+                out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
         return out
     if kind == "chain":  # the deed chain (equity.chain_of_title) through --parcel and the report
         return _check_chain(con, x)

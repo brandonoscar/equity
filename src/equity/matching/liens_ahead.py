@@ -20,7 +20,11 @@ derived_fact. For a claim and each parcel an auto match links it to:
                   abstract): not counted ahead.
   amounts         each lien at its stated amount: a mortgage at the principal secured when it
                   was recorded, a claim at the amount its record states. No interest, payments
-                  or payoff. A lien with no stated amount is listed, not subtracted.
+                  or payoff. A lien with no stated amount is listed, not subtracted. A claim
+                  from a statistics source (`unstated`: config/intake_screens.yaml
+                  statistics_sources, the FJC Integrated Database, whose figure is a code in
+                  thousands and not the award) has no stated amount; its figure still counts
+                  for the same-debt check.
   value           the parcel's value as a source gives it (value_estimates, appraised or
                   assessed, never adjusted): the latest tax year, an appraisal before an
                   assessment, then the higher value, then the first source id.
@@ -79,7 +83,10 @@ QUALIFY row_number() OVER (PARTITION BY parcel_uid
                                     value DESC, source_id) = 1;
 CREATE OR REPLACE TEMP TABLE la_liens AS
 SELECT DISTINCT c.claim_uid AS lien_uid, 'claim' AS lien_kind, c.debt_kind AS kind,
-       c.claim_on AS lien_on, CAST(c.amount AS DOUBLE) AS amount,
+       c.claim_on AS lien_on,
+       CASE WHEN {source} IN (SELECT source_id FROM la_unstated) THEN NULL
+            ELSE CAST(c.amount AS DOUBLE) END AS amount,
+       CAST(c.amount AS DOUBLE) AS figure,
        coalesce(c.creditor_names, []) AS holders, coalesce(c.person_ids, []) AS people,
        l.parcel_uid
 FROM claims c JOIN la_lots l USING (claim_uid)
@@ -87,7 +94,7 @@ WHERE c.is_claim AND NOT coalesce(c.released, false)
   AND coalesce(c.debt_kind, '') NOT IN (SELECT kind FROM la_restricted)
 UNION ALL
 SELECT DISTINCT instrument_uid, 'mortgage', 'mortgage', recorded_on,
-       CAST(principal_amount AS DOUBLE), [], [], parcel_uid
+       CAST(principal_amount AS DOUBLE), CAST(principal_amount AS DOUBLE), [], [], parcel_uid
 FROM mortgage_status
 WHERE status = 'open' AND NOT coalesce(via_unit, false)
   AND parcel_uid IN (SELECT parcel_uid FROM la_lots);
@@ -111,7 +118,7 @@ SELECT o.claim_uid, o.parcel_uid, x.lien_uid, x.lien_kind, x.kind, x.lien_on, x.
 FROM la_lots o JOIN claims c ON c.claim_uid = o.claim_uid
 JOIN la_liens x ON x.parcel_uid = o.parcel_uid AND x.lien_uid <> o.claim_uid
 WHERE c.claim_on IS NOT NULL AND x.lien_on IS NOT NULL AND x.lien_on <= c.claim_on
-  AND NOT (x.lien_kind = 'claim' AND coalesce(x.amount = CAST(c.amount AS DOUBLE), false)
+  AND NOT (x.lien_kind = 'claim' AND coalesce(x.figure = CAST(c.amount AS DOUBLE), false)
            AND list_has_any(x.people, coalesce(c.person_ids, []))
            AND list_has_any(x.holders, coalesce(c.creditor_names, [])));
 CREATE OR REPLACE TEMP TABLE la_checked AS
@@ -169,10 +176,15 @@ def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
     return any(r[0] for r in row)
 
 
-def build(con: duckdb.DuckDBPyConnection, assigned: set[str] | None = None) -> None:
+def build(
+    con: duckdb.DuckDBPyConnection,
+    assigned: set[str] | None = None,
+    unstated: frozenset[str] = frozenset(),
+) -> None:
     """`liens_ahead` (claim, parcel, lien) and `claim_equity` (per claim) from the run's
     tables on `con` (claims and matches required). `assigned`: claims with an assignment
-    loaded, whose creditor of record's registry status is no reason."""
+    loaded, whose creditor of record's registry status is no reason. `unstated`: sources
+    whose claims state no amount (statistics files)."""
     for name, empty in EMPTY.items():
         if not _has(con, name):
             con.execute(f"CREATE TEMP VIEW {name} AS {empty}")
@@ -180,14 +192,19 @@ def build(con: duckdb.DuckDBPyConnection, assigned: set[str] | None = None) -> N
     checked = "SELECT NULL::VARCHAR AS debtor_party_id, NULL::BOOLEAN AS checked"
     if "mortgages_checked" in cols:
         checked = "SELECT debtor_party_id, mortgages_checked AS checked FROM debtor_summary"
+    claim_cols = {r[0] for r in con.execute("DESCRIBE claims").fetchall()}
+    source = "c.source_id" if "source_id" in claim_cols else "NULL::VARCHAR"
     _attrs, restricted = kind_attributes()
+    con.execute("CREATE OR REPLACE TEMP TABLE la_unstated (source_id VARCHAR)")
+    if unstated:
+        con.executemany("INSERT INTO la_unstated VALUES (?)", [[s] for s in sorted(unstated)])
     con.execute("CREATE OR REPLACE TEMP TABLE la_restricted (kind VARCHAR)")
     con.execute("CREATE OR REPLACE TEMP TABLE la_assigned (uid VARCHAR)")
     if restricted:
         con.executemany("INSERT INTO la_restricted VALUES (?)", [[k] for k in sorted(restricted)])
     if assigned:
         con.executemany("INSERT INTO la_assigned VALUES (?)", [[u] for u in sorted(assigned)])
-    con.execute(SQL.format(checked=checked))
+    con.execute(SQL.format(checked=checked, source=source))
 
 
 def lenders(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:

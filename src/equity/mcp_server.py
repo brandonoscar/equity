@@ -99,9 +99,10 @@ TOOLS: list[dict[str, Any]] = [
      "assumed; a land contract as kind land_contract, vendor as secured party, vendee "
      "as debtor side, subtracted only at a stated amount); with lien (an instrument_uid), "
      "its rank, what is senior and junior, and the equity behind it net of only senior "
-     "debt.",
+     "debt. With as_of (YYYY-MM-DD), the stack on that date: documents and releases "
+     "recorded on or before it.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
-         "parcel": _STR, "lien": _STR}}},
+         "parcel": _STR, "lien": _STR, "as_of": _STR}}},
     {"name": "transfer_badges", "description": "Deeds out by the debtor's name since 180 days "
      "before the first debt, each with the badges the records show (grantee run by the "
      "debtor, no consideration, quitclaim, debtor still listed...). Badges, not findings.",
@@ -203,7 +204,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
                                     int(a.get("limit") or 25))  # fmt: skip
         if name == "lien_stack":
-            return fx.priority_stack(con, str(a["parcel"]), a.get("lien"))
+            day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
+            return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
         if name == "transfer_badges":
             return fx.transfer_badges(con, str(a["ref"]))
         if name == "entity_ring":

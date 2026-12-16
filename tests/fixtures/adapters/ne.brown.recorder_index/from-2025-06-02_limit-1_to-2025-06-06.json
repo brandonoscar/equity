@@ -1,0 +1,135 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "TDOR",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER C9C3C2",
+    "TESTOWNER 98C546",
+    "TESTOWNER 2068F6",
+    "TESTOWNER 07D0F8"
+   ],
+   "grantors": [
+    "TESTOWNER 1B938F",
+    "TESTOWNER 54E9AD",
+    "TESTOWNER 698219"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00287"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 1C1F51 LLC",
+    "TESTOWNER 3D5D3E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER DCB4FD",
+    "TESTOWNER 791791"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00286"
+  },
+  {
+   "code": "TDPR",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER B20C5B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 870A1B",
+    "TESTOWNER BB57F4",
+    "TESTOWNER BFE1C9",
+    "TESTOWNER C8BFA5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00285"
+  },
+  {
+   "code": "RELMSC",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 3A20F2"
+   ],
+   "grantors": [
+    "TESTOWNER 760382",
+    "TESTOWNER F388B5",
+    "TESTOWNER 27ED93"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00284"
+  },
+  {
+   "code": "WD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER D8160F CO"
+   ],
+   "grantors": [
+    "TESTOWNER F497BF",
+    "TESTOWNER 35152D",
+    "TESTOWNER 8ED162",
+    "TESTOWNER 56CE76"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00283"
+  },
+  {
+   "code": "DEED",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER 8E8F9D"
+   ],
+   "grantors": [
+    "TESTOWNER 986B42",
+    "TESTOWNER 98C546",
+    "TESTOWNER 2068F6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00281"
+  },
+  {
+   "code": "ASSI",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 72DEFE NA",
+    "TESTOWNER DCB22F",
+    "TESTOWNER 28D966",
+    "TESTOWNER E57676 LLC",
+    "TESTOWNER E4C21C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 0C087B",
+    "TESTOWNER D8CDD8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00276"
+  }
+ ],
+ "rows_read": 12,
+ "to": "2025-06-06",
+ "total": 12
+}

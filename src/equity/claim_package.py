@@ -14,7 +14,9 @@ under the eight questions:
 
   1 owned           what the claim is: type, date, amount (as the source states it), case
   2 who_enforces    the creditor of record and each recorded assignment (assignor, assignee)
-  3 against_whom    every obligor on the record, with the identity grade of the parcel match
+  3 against_whom    every obligor on the record, with the identity grade of the parcel match;
+                    on a court judgment, the role and liability the court prints for each
+                    (judgment_obligor) and the date a partial satisfaction released that one
   4 what_defeats    release or satisfaction, vacatur, the enforcement clock, bankruptcy,
                     homestead, transfers after the debt, death, the action gate
   5 evidence        every ref the package cites
@@ -26,6 +28,11 @@ under the eight questions:
                     debtor's name, business roles, and the asset roll-up: every obligor's
                     parcels by name (each counted once) and deeds out after the judgment with
                     the value and open mortgages on the transfer date
+
+With --as-of the clock runs to that date and, as in the title report (docs/search.md "Title
+report and claim package as of a date"), the lien stack of each parcel is cut to it
+(7_net.stack_as_of, with the owners on the date) and assignments and releases of the judgment
+recorded after it are listed apart, not counted. Without it the package is today's.
 
 Output: data/derived/claim_packages/<ref>.json and .md, the .md with a file-note template
 (git-ignored: a package names real parties).
@@ -44,7 +51,8 @@ from typing import Any
 import duckdb
 
 from equity.collect import judgment_sheet
-from equity.forensic import _same_name
+from equity.forensic import AS_OF_RULE, _same_name, priority_stack
+from equity.forensic import value_on as _value_on
 from equity.search import (
     _doc_table,
     _equity_rows,
@@ -53,6 +61,7 @@ from equity.search import (
     _rows,
     judgments_from,
     names_by_party,
+    owners_as_of,
     show,
 )
 
@@ -125,28 +134,6 @@ def _other_judgments(con: duckdb.DuckDBPyConnection, ref: str,
 
 
 MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
-
-
-def _value_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any] | None:
-    """The parcel's value for the latest tax year up to the date's year, from the current
-    values (parcel_values) or the superseded ones (value_history), current first on a tie;
-    None when no value is loaded for those years."""
-    rows = _rows(con, """
-        SELECT source_id, tax_year, appraised_total, assessed_value FROM (
-            SELECT source_id, tax_year, appraised_total, assessed_value, 0 AS ord
-            FROM parcel_values WHERE parcel_uid = ?
-            UNION ALL
-            SELECT source_id, tax_year, appraised_total, assessed_value, 1
-            FROM value_history WHERE parcel_uid = ?)
-        WHERE tax_year <= ? AND coalesce(appraised_total, assessed_value) IS NOT NULL
-        ORDER BY tax_year DESC, ord, source_id LIMIT 1""", [uid, uid, on.year])  # fmt: skip
-    if not rows:
-        return None
-    r = rows[0]
-    appraised = r["appraised_total"] is not None
-    value = r["appraised_total"] if appraised else r["assessed_value"]
-    return {"source_id": r["source_id"], "tax_year": r["tax_year"],
-            "basis": "appraised" if appraised else "assessed", "value": value}  # fmt: skip
 
 
 def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any]:
@@ -272,6 +259,7 @@ def package(
 ) -> dict[str, Any] | None:
     """The claim package of a judgment_ref (module docstring), or None when the judgments
     table has no such judgment. Raises LookupError without the table."""
+    cut = as_of  # an explicit date also cuts the lien stack and the recorded documents
     as_of = as_of or _today()
     sheet = judgment_sheet(con, ref, as_of, config_dir)
     if sheet is None:
@@ -297,8 +285,21 @@ def package(
     releases = [{"ref": d["ref"], "ref_type": d["ref_type"], "recorded_on": d["recorded_on"],
                  "doc_type_raw": d["doc_type_raw"]}
                 for d in pointing if d["ref_type"] != "assigns"]  # fmt: skip
+    later: dict[str, list[dict[str, Any]]] = {}
+    if cut is not None:  # documents recorded after the date are listed apart, not counted
+        for key, docs in (("assignments", assignments), ("releases", releases)):
+            later[key] = [d for d in docs if d["recorded_on"] is None or d["recorded_on"] > cut]
+        assignments = [d for d in assignments if d not in later["assignments"]]
+        releases = [d for d in releases if d not in later["releases"]]
     creditor_roles = ("creditor", "plaintiff", "petitioner")
     obligors = [p for p in parties if p["role"] not in creditor_roles]
+    # what the court source prints about each (judgment_obligor: role, liability, and a
+    # release of that one obligor by a partial satisfaction), on a court judgment's row
+    printed = {o["ref"]: o for o in r.get("obligors") or [] if o.get("role")}
+    for o in obligors:
+        if o["ref"] in printed:
+            o.update({k: printed[o["ref"]].get(k) for k in ("liability", "released_on")},
+                     obligor_role=printed[o["ref"]]["role"])  # fmt: skip
     homestead = sheet["state_law"]["homestead"]
     property_ = sheet["property"]
 
@@ -328,7 +329,7 @@ def package(
     first_step.append("the documents themselves (images) are not in the index: pull the "
                       "judgment, any assignment and the abstract before acting")  # fmt: skip
 
-    questions = {
+    questions: dict[str, Any] = {
         "1_owned": {
             "judgment_ref": ref,
             "debt_kind": r["debt_kind"],
@@ -376,6 +377,8 @@ def package(
         "4_what_defeats": {
             "releases_or_satisfactions": releases,
             "satisfied_on": r.get("satisfied_on"),
+            "partial_satisfied_on": r.get("partial_satisfied_on"),
+            "partial_satisfaction_text": r.get("partial_satisfaction_text"),
             "vacated_on": r.get("vacated_on"),
             "clock": clock,
             "bankruptcy": {
@@ -425,8 +428,19 @@ def package(
             "asset_rollup": asset_rollup(con, obligors, r.get("state"), r["recorded_on"]),
         },
     }
-    return {"package_version": PACKAGE_VERSION, "as_of": as_of.isoformat(),
-            "judgment_ref": ref, "questions": questions}  # fmt: skip
+    if cut is not None:
+        questions["2_who_enforces"]["assignments_after_as_of"] = later["assignments"]
+        questions["4_what_defeats"]["releases_after_as_of"] = later["releases"]
+        questions["7_net"]["stack_as_of"] = [
+            {**priority_stack(con, m["parcel_uid"], uid if recorded else None, cut),
+             "owners_on_as_of": owners_as_of(con, {m["parcel_uid"]}, cut).get(
+                 m["parcel_uid"], {})}
+            for m in sheet["money"] if m.get("parcel_uid")]  # fmt: skip
+    out = {"package_version": PACKAGE_VERSION, "as_of": as_of.isoformat(),
+           "judgment_ref": ref, "questions": questions}  # fmt: skip
+    if cut is not None:
+        out["as_of_rule"] = AS_OF_RULE
+    return out
 
 
 def _money(v: Any) -> str:
@@ -460,7 +474,11 @@ def markdown(p: dict[str, Any]) -> str:
     ]
     lines += [f"- Attorney: {a['name']} (`{a['ref']}`)" for a in who["attorneys"]]
     lines += ["", "## 3. Against whom", ""]
-    lines += [f"- {o['name'] or '?'} ({o['role']}, `{o['ref']}`)" for o in whom["obligors"]]
+    lines += [f"- {o['name'] or '?'} ({o['role']}"
+              + (f", owes as {o['obligor_role']}, liability {o.get('liability') or '?'}"
+                 if o.get("obligor_role") else "")
+              + (f", released {o['released_on']}" if o.get("released_on") else "")
+              + f", `{o['ref']}`)" for o in whom["obligors"]]  # fmt: skip
     lines.append(f"- Identity grade {whom['identity_grade'] or 'none'} "
                  f"({whom['identity_rule'] or '-'}); {whom['name_records_in_state']} records "
                  "with this name in the state")  # fmt: skip
@@ -494,6 +512,20 @@ def markdown(p: dict[str, Any]) -> str:
                      f"{_money(m['recoverable'])} |")  # fmt: skip
     g = q["7_net"]["collect_grade"]
     lines += ["", f"Collect grade {g['grade']} ({g['label']})."]
+    for st in q["7_net"].get("stack_as_of", []):
+        pos, m = st.get("position") or {}, st["mortgages_open"]
+        rank = f"rank {pos['rank']}" if "rank" in pos else pos.get("error", "no lien position")
+        lines += ["", f"Stack on {p['as_of']} (`{st['parcel_uid']}`, rule below): "
+                  f"value {_money(st['value'])} {st.get('value_basis') or ''} (tax year "
+                  f"{st['value_tax_year'] or 'none loaded'}); "
+                  f"{len(m['refs'])} mortgages open, {_money(m['principal_known'])} stated; "
+                  f"{rank}, "
+                  f"equity behind the lien {_money(pos.get('equity_behind_lien'))}."]  # fmt: skip
+    later = [*who.get("assignments_after_as_of", []), *beat.get("releases_after_as_of", [])]
+    if p.get("as_of_rule"):
+        lines += ["", f"As-of rule: {p['as_of_rule']}."]
+    lines += [f"- Recorded after {p['as_of']} (not counted): `{d['ref']}` {d['recorded_on']}"
+              for d in later]  # fmt: skip
     alt = q["8_alternatives"]
     lines += ["", "## 8. Alternatives", ""]
     lines += [
