@@ -1,0 +1,211 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 23,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 65BD34"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50585B"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:51 PM"
+     ]
+    }
+   },
+   "desc": "JUDGMENT",
+   "docid": "DOC1409S62",
+   "number": "E24-01477",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 382344"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 382344"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:45 AM"
+     ]
+    }
+   },
+   "desc": "UNUSED FILE NUMBER",
+   "docid": "DOC1409S54",
+   "number": "CV25-00318",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 37DE7D"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 999D24"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:01 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE DISCHARGE",
+   "docid": "DOC1409S71",
+   "number": "2025-129553",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 80AC4F"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D7CB1B",
+      "TESTOWNER 99F7D0"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:33 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOC1409S68",
+   "number": "2025-129550",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6C842F",
+      "TESTOWNER 62A5AE"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 92AC15",
+      "TESTOWNER 259C75"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:08 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC1409S65",
+   "number": "2025-129546",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 748E4E"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5724B3"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording/Filing Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:17 PM"
+     ]
+    }
+   },
+   "desc": "DOING BUSINESS AS",
+   "docid": "DOC1409S59",
+   "number": "2025-129543",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH1333S1",
+ "total": 23
+}

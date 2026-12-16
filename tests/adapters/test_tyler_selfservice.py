@@ -38,6 +38,7 @@ from equity.adapters.tyler_selfservice import (
 )
 from equity.config import CONFIG_DIR, source_params
 from equity.gaps import INSTRUMENT_SOURCES
+from equity.geo import state_fips
 from equity.schema.enums import DOC_TYPES, REF_TYPES
 
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
@@ -171,13 +172,13 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 23
+    assert len(COUNTIES) == 32
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
         cfg = by_source_id(sid).config  # type: ignore[attr-defined]
-        assert cfg.source_id == sid and cfg.state == "TX" and len(cfg.fips) == 5
-        assert cfg.fips.startswith("48")
+        assert cfg.source_id == sid and cfg.state == sid[:2].upper() and len(cfg.fips) == 5
+        assert cfg.fips.startswith(state_fips(cfg.state))
 
 
 @pytest.mark.parametrize("sid", COUNTIES)
@@ -206,13 +207,25 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                 "MEDICAL",
                 "MILITARY",
                 "DD214",
+                "VETERAN",
+                "DISCHARGE PAPERS",
+                "DISCLOSURE OF DISCHARGE",
+                "HEALTH DIRECTIVE",
             )
         ), desc
-    # Abstracts of judgment: the creditor is the grantor in every Tyler county sampled.
-    ajs = [s for s in cfg.codes.values() if s.doc_type == "ABSTRACT_OF_JUDGMENT"]
-    assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
-    assert feds and all(s.creditor_side == "us_government" for s in feds)
+    assert all(s.creditor_side == "us_government" for s in feds)
+    ajs = [s for s in cfg.codes.values() if s.doc_type == "ABSTRACT_OF_JUDGMENT"]
+    if sid.startswith("tx."):
+        # Abstracts of judgment: the creditor is the grantor in every Texas county sampled.
+        assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
+        assert feds
+    else:
+        # Elsewhere no direction was sampled: a creditor or debtor side is found only by a
+        # government's name, and the counties' judgment liens are not settled here.
+        assert all(s.creditor_side is not None for s in cfg.codes.values()
+                   if "creditor" in (s.grantors, s.grantees))  # fmt: skip
+        assert all((s.grantors, s.grantees) == ("other", "other") for s in ajs)
     t = cfg.terms
     assert t["url"] == cfg.base_url + "user/disclaimer" and t["cost_model"] == "free"
     assert "owner allowed search-form postbacks" in t["owner_decision"]
@@ -463,6 +476,11 @@ def test_heading_and_book_page_shapes() -> None:
         # Spelled-out labels (Palo Pinto) and empty ones (Lamar) are the volume, not the type.
         + _row("D5", ["2501", "Book: OR Volume: 2596 Page: 116", "DEED"], "")
         + _row("D6", ["2502", "Vol: P:", "WARRANTY DEED (Public Record)"], "")
+        # The stamp right after the number (Ada, Yuma) and a book type alone (Montrose).
+        + _row("D7", ["2025-13596", "06/02/2025 04:49 PM", "SPECIAL WARRANTY DEED"], "")
+        + _row("D8", ["981557", "BT: REAL ESTATE", "QUIT CLAIM DEED"], "")
+        # Michigan's liber after the type (Wexford).
+        + _row("D9", ["2025-4410", "DIS MTG", "L: 699 P: 1775"], "")
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
@@ -471,6 +489,9 @@ def test_heading_and_book_page_shapes() -> None:
         ("2026098470", "DEED", "12/01/2026 08:07 AM"),
         ("2501", "DEED", None),
         ("2502", "WARRANTY DEED (Public Record)", None),
+        ("2025-13596", "SPECIAL WARRANTY DEED", "06/02/2025 04:49 PM"),
+        ("981557", "QUIT CLAIM DEED", None),
+        ("2025-4410", "DIS MTG", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
@@ -479,6 +500,9 @@ def test_heading_and_book_page_shapes() -> None:
         (None, None, None),
         ("OR", "2596", "116"),
         (None, None, None),
+        (None, None, None),
+        (None, None, None),
+        (None, "699", "1775"),
     ]
     assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)
     assert us_date("12/01/2026 08:07 AM") == date(2026, 12, 1) and us_date("x") is None
@@ -494,6 +518,16 @@ def test_parse_related_documents() -> None:
         }
     ]
     assert parse_related("") == []
+
+
+def test_scrub_fixture_refuses_rows_that_name_no_configured_type() -> None:
+    """A heading laid out otherwise (names where the type goes) is never written as a fixture."""
+    a, _ = _adapter()
+    raw = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    raw["rows"][0]["desc"] = "TESTOWNER A, TESTOWNER B | TESTOWNER C"
+    county = by_source_id(SID)
+    with pytest.raises(ValueError, match=r"row heading\(s\) name no configured type"):
+        county.scrub_fixture(json.dumps(raw).encode())  # type: ignore[attr-defined]
 
 
 def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:

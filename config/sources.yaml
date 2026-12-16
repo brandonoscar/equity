@@ -84,7 +84,8 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
-# Texas county clerk official public records indexes on Tyler Technologies Self-Service
+# County clerk and recorder official records indexes on Tyler Technologies Self-Service
+# (Texas, Arizona, Colorado, Idaho, Michigan, New York, Washington)
 # (src/equity/adapters/tyler_selfservice.py, one config per county in config/recorders/).
 # min_interval_s: seconds between requests to the county's tylerhost.net site (the adapter
 # refuses anything under 2). A day costs 3 requests to open the session (once), one search
@@ -157,6 +158,33 @@ tx.winkler.recorder_index:
   min_interval_s: 3.0
 
 tx.wood.recorder_index:
+  min_interval_s: 3.0
+
+az.yuma.recorder_index:
+  min_interval_s: 3.0
+
+co.montrose.recorder_index:
+  min_interval_s: 3.0
+
+id.ada.recorder_index:
+  min_interval_s: 3.0
+
+id.blaine.recorder_index:
+  min_interval_s: 3.0
+
+id.teton.recorder_index:
+  min_interval_s: 3.0
+
+id.valley.recorder_index:
+  min_interval_s: 3.0
+
+mi.wexford.recorder_index:
+  min_interval_s: 3.0
+
+ny.orleans.recorder_index:
+  min_interval_s: 3.0
+
+wa.lincoln.recorder_index:
   min_interval_s: 3.0
 
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in

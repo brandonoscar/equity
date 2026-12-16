@@ -1,7 +1,8 @@
 """Tyler Technologies "Self-Service" recorder search: one generic adapter, one config per county.
 
-County clerks on Tyler's hosted Self-Service (<county>countytx-web.tylerhost.net/web/) publish
-their official public records index behind a click-through disclaimer. Each county is a YAML
+County clerks and recorders on Tyler's hosted Self-Service (<county>county<st>-web.tylerhost.net
+/web/, in Texas and six other states) publish their official public records index behind a
+click-through disclaimer. Each county is a YAML
 file in config/recorders/ with `platform: tyler_selfservice` (one source_id per county); this
 module turns every such file into an adapter class. One partition is one recording day:
 
@@ -108,14 +109,18 @@ _BETWEEN = re.compile(
 )
 _STAMP = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}\b")
 # Heading part naming the book: "B: OR V: 2642 P: 198", "V: 426 P: 442", "B: OPR" (no page).
-# B: OR V: 2642 P: 198, or spelled out: Book: OR Volume: 2596 Page: 116, Vol: P:
+# B: OR V: 2642 P: 198, or spelled out: Book: OR Volume: 2596 Page: 116, Vol: P:, or Michigan's
+# liber: L: 699 P: 1777
 _VOLREF = re.compile(
-    r"^(?=(?:B(?:ook)?|V(?:ol(?:ume)?)?|P(?:age)?):)"
-    r"(?:B(?:ook)?:\s*([^\s:]+)\s*)?(?:V(?:ol(?:ume)?)?:\s*([^\s:]*)\s*)?(?:P(?:age)?:\s*([^\s:]*))?$"
+    r"^(?=(?:B(?:ook)?|V(?:ol(?:ume)?)?|L(?:iber)?|P(?:age)?):)"
+    r"(?:B(?:ook)?:\s*([^\s:]+)\s*)?(?:(?:V(?:ol(?:ume)?)?|L(?:iber)?):\s*([^\s:]*)\s*)?"
+    r"(?:P(?:age)?:\s*([^\s:]*))?$"
 )
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
+# Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
+_BOOK_TYPE = re.compile(r"^BT:\s")
 
 
 class CaptchaRequired(RuntimeError):
@@ -346,7 +351,8 @@ def check_challenge(page: str, where: str) -> None:
 
 def parse_rows(page: str) -> list[dict[str, Any]]:
     """Result rows: document id, heading parts and the labelled columns (label -> count,
-    values). The heading is number [volume/page] description [recorded stamp]."""
+    values). The heading is number [volume/page or book type] description [recorded stamp],
+    the stamp sometimes right after the number."""
     rows: list[dict[str, Any]] = []
     for chunk in page.split(_ROW_SPLIT)[1:]:
         chunk = chunk.split("<script", 1)[0]
@@ -354,9 +360,11 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
         h1 = _H1.search(chunk)
         parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
         parts = [p for p in parts if p]
-        stamp = parts.pop() if parts and _STAMP.match(parts[-1]) else None
-        volref = next((p for p in parts[1:] if _VOLREF.match(p)), None)
-        rest = [p for p in parts[1:] if p != volref]
+        # The recorded stamp ends the heading in most counties and follows the number in
+        # others (Ada ID, Yuma AZ); either way it is not part of the type.
+        stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
+        volref = next((p for p in parts[1:] if _VOLREF.match(p) or _BOOK_TYPE.match(p)), None)
+        rest = [p for p in parts[1:] if p not in (volref, stamp)]
         cols: dict[str, dict[str, Any]] = {}
         for col in _COLUMN.findall(chunk):
             label_m = _LABEL.search(col)
@@ -631,13 +639,28 @@ class TylerSelfService(Adapter):
             content_type="application/json",
         )
 
-    @staticmethod
-    def scrub_fixture(content: bytes) -> bytes:
+    @classmethod
+    def scrub_fixture(cls, content: bytes) -> bytes:
         """Grantor/grantee names become pseudonyms (entity suffixes kept); legal descriptions
-        become a test lot (they can locate a home)."""
+        become a test lot (they can locate a home). A county's rows must each name a type of
+        its config: a heading laid out otherwise can carry the parties' names where the type
+        goes (Garfield WA), and nothing is written."""
         from equity.adapters.record import pseudonym  # the recorder imports the registry
 
         data = json.loads(content)
+        cfg: TylerConfig | None = getattr(cls, "config", None)
+        if cfg is not None:
+            unknown = sum(
+                1
+                for r in data["rows"]
+                if cfg.key(r.get("desc") or "") not in cfg.by_desc
+                and cfg.key(r.get("desc") or "") not in cfg.excluded_desc
+            )
+            if unknown:
+                raise ValueError(
+                    f"{cfg.source_id}: {unknown} row heading(s) name no configured type; the "
+                    "layout may put names there, so no fixture is written"
+                )
         for r in data["rows"]:
             for label, col in r["cols"].items():
                 if label.startswith(("Grantor", "Grantee")):

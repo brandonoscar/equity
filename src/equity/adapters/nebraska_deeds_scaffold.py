@@ -236,7 +236,8 @@ def map_type(code: str, name: str, lex: Lexicon) -> Mapped:
     for rx, rule in RULES:
         if rx.search(key):
             return Mapped(code, name, rule, "ne_rule")
-    t = tyler_scaffold.map_type(code, name, "NE", lex)
+    # A bare RELEASE keeps the Texas lender/borrower roles the Nebraska configs were made with.
+    t = tyler_scaffold.map_type(code, name, "NE", lex, named_releases_only=False)
     if t.spec is None:  # a deed or easement the Tyler words would drop
         return Mapped(code, name, Spec("OTHER"), "default")
     s = t.spec  # without its ref: this index cites no instrument
