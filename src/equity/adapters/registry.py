@@ -116,9 +116,11 @@ from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
+from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
+from equity.adapters.pjm_queue import PJMInterconnectionQueue
 from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
@@ -313,6 +315,8 @@ _ALL: tuple[type[Adapter], ...] = (
     CMSRevokedProviders,
     FDADrugEstablishments,
     EIA860,
+    OsmSubstations,  # OpenStreetMap power=substation, PJM states (ODbL)
+    PJMInterconnectionQueue,  # PJM queue export, saved by hand
     *FCC_ULS_ADAPTERS,  # FAAAircraftRegistry joins once a hand-saved fixture exists
     PrinceGeorgesProperty,
     NYNameHistory,
