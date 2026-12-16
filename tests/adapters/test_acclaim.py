@@ -656,6 +656,11 @@ def test_a_grid_of_another_days_rows_only_is_an_empty_day_if_that_day_lists_them
         _adapter(sid, FakeAcclaim(cfg, [stray], then=[[more]])).fetch(
             FetchRequest({"day": "2026-12-01"})
         )
+    # oh.hamilton 2005-09-26 once left out a row it lists: that day is searched once more.
+    t = FakeAcclaim(cfg, [stray], then=[[more], [stray, more]])
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["rows"] == [] and [r["item_id"] for r in body["other_day"]] == [2]
+    assert [u for u, _ in t.posts if u == cfg.search_url] == [cfg.search_url] * 3
     a = _adapter(sid, FakeAcclaim(cfg, [stray]))
     searched = a._searched_rows
 

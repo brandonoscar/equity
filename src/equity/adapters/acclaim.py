@@ -715,14 +715,19 @@ class AcclaimRecorderIndex(Adapter):
     def _listed_on_its_day(self, day: date, other: date, rows: list[dict[str, Any]]) -> None:
         stop = f"{self.source_id}: the grid for {day} holds a row of {other} and none of its own"
         strays = {row_id(r) for r in rows if record_day(r["recorded"]) == other}
-        try:
-            own = {row_id(r) for r in self._searched_rows(other)[1]}
-        except UnreadableDay as e:
-            raise RuntimeError(f"{stop}, and {other} cannot be read: {e}") from e
+        own = self._row_ids(other, stop)
+        if not strays <= own:  # once more: oh.hamilton 2005-09-26 once left out a row it lists
+            own |= self._row_ids(other, stop)
         if not strays <= own:
             raise RuntimeError(f"{stop}, and {other}'s own search does not list it")
         if own == strays:
             self._searched_again(day, other, {row_id(r) for r in rows}, stop)
+
+    def _row_ids(self, other: date, stop: str) -> set[str]:
+        try:
+            return {row_id(r) for r in self._searched_rows(other)[1]}
+        except UnreadableDay as e:
+            raise RuntimeError(f"{stop}, and {other} cannot be read: {e}") from e
 
     def _searched_again(self, day: date, other: date, shown: set[str], stop: str) -> None:
         """The grid for `day` is all of `other`'s grid, so it may be the grid of the search
