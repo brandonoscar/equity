@@ -425,7 +425,9 @@ has their names (`businesses`, `--show` `aka`) but not their dates.
 
 A lien source's list can also write one `forced_sale` row per lien (`equity.adapters.liens`).
 A surplus list (`surplus`) writes the sale whose surplus is held (status `held`, the row's
-amount as `surplus_amount`). A sale list (`forced_sale`, today the Indiana sheriff's sale lists
+amount as `surplus_amount`), or paid out (`surplus_status` `paid`, `surplus_amount` 0) when the
+row's amount is blank or zero and the amount the list says was paid out is above zero; its
+`held_on` is the sale date the list prints, where the config names that field. A sale list (`forced_sale`, today the Indiana sheriff's sale lists
 of Morgan and Grant counties) writes the sale the list sets, as it prints it:
 
 | Column | Definition |

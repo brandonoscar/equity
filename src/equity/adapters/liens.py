@@ -171,10 +171,13 @@ Config keys:
                       omit (text compared case-blind, numbers by value): an unchecked box or a
                       0.00 line on a declaration, so no row means the source left it unset
   surplus             a list of money left over from forced sales and held for claimants:
-                      {sale_type, holder, winning_bid (optional field)}: each row is also a
-                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
-                      the row's amount, surplus_status held, the first lot named); sale_type is
-                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      {sale_type, holder, winning_bid (optional field), held_on (optional
+                      field: the sale date the list prints), paid (optional field: the amount
+                      the list says was paid out)}: each row is also a forced_sale (sale_uid =
+                      the instrument uid, status held, surplus_amount = the row's amount,
+                      surplus_status held, or paid with surplus_amount 0 when the row's amount
+                      is blank or zero and its paid amount is above zero; the first lot named);
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], holder of
                       [forced_sale.surplus_holder]
   forced_sale         a list of sales set to be held (a sheriff's sale list): {sale_type, date,
                       status: {field, map: {regex: status}, default}}: each lien is also a
@@ -455,8 +458,10 @@ def load_lien_config(path: Path) -> LienConfig:
     if surplus is not None and (
         surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
         or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+        or set(surplus) - {"sale_type", "holder", "winning_bid", "held_on", "paid"}
     ):
-        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder "
+                              "(and only winning_bid, held_on, paid)")  # fmt: skip
     _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
     if "tax_sale_events" in data:
         try:
@@ -1847,14 +1852,22 @@ class LienAdapter(Adapter):
                 bid_field = surplus.get("winning_bid")
                 bid = _amount(first.get(bid_field)) if bid_field else None
                 left = amount if amount is not None and amount >= 0 else None
+                held_field = surplus.get("held_on")
+                held_on = _date(first.get(held_field)) if held_field else None
+                # paid out in full: the list prints a payment and nothing left over
+                paid_field = surplus.get("paid")
+                paid = _amount(first.get(paid_field)) if paid_field else None
+                paid_out = bool(paid and paid > 0 and not left)
                 yield ctx.fact(
                     "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
                     parcel_uid=lots[0][0] if lots else None, case_uid=None,
                     foreclosed_uid=None, foreclosing_party_id=None, status="held",
-                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    scheduled_on=None, held_on=held_on, opening_bid=None, opening_bid_basis=None,
                     winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
-                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
-                    surplus_holder=surplus["holder"], surplus_status="held",
+                    buyer_party_id=None, redemption_deadline=None,
+                    surplus_amount=Decimal(0) if paid_out else left,
+                    surplus_holder=surplus["holder"],
+                    surplus_status="paid" if paid_out else "held",
                     surplus_claim_deadline=None, deadline_basis=None,
                 )  # fmt: skip
             if cfg.get("forced_sale") is not None:
