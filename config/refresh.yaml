@@ -421,6 +421,79 @@ publisher_updates:
   ny.nyc.acris.real: null
   ny.nyc.acris.personal: null
   pa.philadelphia.rtt: null
+  # Nebraska and Texas recorder scaffolds (config/recorders/ne.*, tx.*): no cadence checked yet.
+  ne.adams.recorder_index: null
+  ne.antelope.recorder_index: null
+  ne.banner.recorder_index: null
+  ne.boone.recorder_index: null
+  ne.box_butte.recorder_index: null
+  ne.boyd.recorder_index: null
+  ne.brown.recorder_index: null
+  ne.burt.recorder_index: null
+  ne.butler.recorder_index: null
+  ne.cass.recorder_index: null
+  ne.cedar.recorder_index: null
+  ne.chase.recorder_index: null
+  ne.clay.recorder_index: null
+  ne.colfax.recorder_index: null
+  ne.cuming.recorder_index: null
+  ne.dakota.recorder_index: null
+  ne.dawes.recorder_index: null
+  ne.dawson.recorder_index: null
+  ne.fillmore.recorder_index: null
+  ne.frontier.recorder_index: null
+  ne.furnas.recorder_index: null
+  ne.gage.recorder_index: null
+  ne.garden.recorder_index: null
+  ne.garfield.recorder_index: null
+  ne.gosper.recorder_index: null
+  ne.greeley.recorder_index: null
+  ne.hall.recorder_index: null
+  ne.hamilton.recorder_index: null
+  ne.harlan.recorder_index: null
+  ne.hitchcock.recorder_index: null
+  ne.howard.recorder_index: null
+  ne.jefferson.recorder_index: null
+  ne.johnson.recorder_index: null
+  ne.kearney.recorder_index: null
+  ne.keith.recorder_index: null
+  ne.knox.recorder_index: null
+  ne.madison.recorder_index: null
+  ne.merrick.recorder_index: null
+  ne.nance.recorder_index: null
+  ne.nemaha.recorder_index: null
+  ne.nuckolls.recorder_index: null
+  ne.pawnee.recorder_index: null
+  ne.perkins.recorder_index: null
+  ne.phelps.recorder_index: null
+  ne.pierce.recorder_index: null
+  ne.platte.recorder_index: null
+  ne.red_willow.recorder_index: null
+  ne.rock.recorder_index: null
+  ne.saline.recorder_index: null
+  ne.saunders.recorder_index: null
+  ne.scotts_bluff.recorder_index: null
+  ne.seward.recorder_index: null
+  ne.sioux.recorder_index: null
+  ne.stanton.recorder_index: null
+  ne.thayer.recorder_index: null
+  ne.thurston.recorder_index: null
+  ne.valley.recorder_index: null
+  ne.washington.recorder_index: null
+  ne.wayne.recorder_index: null
+  ne.webster.recorder_index: null
+  ne.york.recorder_index: null
+  tx.andrews.recorder_index: null
+  tx.ector.recorder_index: null
+  tx.kaufman.recorder_index: null
+  tx.lamar.recorder_index: null
+  tx.mills.recorder_index: null
+  tx.navarro.recorder_index: null
+  tx.palo_pinto.recorder_index: null
+  tx.randall.recorder_index: null
+  tx.rockwall.recorder_index: null
+  tx.winkler.recorder_index: null
+  tx.wood.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6
