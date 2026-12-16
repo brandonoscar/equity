@@ -646,6 +646,8 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
                   solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
                   dockets: dict[str, dict[str, Any]] | None = None,
                   big: big_creditors.BigCreditors | None = None,
+                  as_of: dt.date | None = None,
+                  periods: dict[str, dict[str, Any]] | None = None,
                   ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
     """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
     carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
@@ -653,8 +655,14 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
 
     A statistics-file row whose pulled docket (`dockets`, equity.intake_docket) holds a
     judgment entry is filled from the docket and is no longer statistics_only; its docket's
-    defendants are screened in place of the file's cut names. `fjc_figure` keeps the file's
+    defendants are screened in place of the file's cut names. Any pulled docket's full party
+    names are screened again; one that holds no judgment is flagged docket_no_judgment (or
+    docket_none_held), and one whose entries say a class action settled is class_settlement.
+    Every judgment's entry date is checked against its state's confirmed enforcement period
+    (`periods`, config/sol.yaml): flagged, never screened out. `fjc_figure` keeps the file's
     figure, which ranks the docket queue."""
+    as_of = as_of or dt.datetime.now(dt.UTC).date()
+    periods = intake_screen.enforcement_periods() if periods is None else periods
     kept, out = [], []
     for r in rows:
         stats = r["source_id"] in screens.statistics_sources
@@ -672,6 +680,28 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
             v.amount, v.amount_source = docket_amount
         elif facts is not None:
             v.notes.append(f"docket pulled ({facts.get('status')}): no judgment entry held")
+            none = facts.get("status") != "found" or not facts.get("entries_held")
+            v.flags.append("docket_none_held" if none else "docket_no_judgment")
+        if facts is not None:
+            debtors, creditors = intake_docket.sides(facts)
+            nos = str(r.get("nature_of_suit") or "")
+            again = intake_screen.name_checks(debtors, creditors, nos, screens, solvent, big)
+            for x in again.reasons:
+                if x not in v.reasons:
+                    v.reasons.append(x)
+                    v.notes.extend(f"docket names: {n}" for n in again.notes)
+            v.flags.extend(x for x in again.flags if x not in v.flags)
+            settled = intake_docket.class_settlement(facts)
+            if settled:
+                v.reasons.append("class_settlement")
+                v.notes.append("class action settled: " + "; ".join(
+                    f"#{e['entry'] or '?'} {e['date']}" for e in settled))  # fmt: skip
+        if r.get("entry_date"):  # set for court judgments only
+            state = r.get("state") or intake_docket.federal_state(r)
+            age = intake_screen.enforcement_flag(state, r["entry_date"], as_of, periods)
+            if age:  # an unset period is a note only: most states have none yet
+                v.flags.extend(x for x in (age[0],) if x == "past_enforcement_period")
+                v.notes.append(age[1])
         r["amount"], r["amount_source"] = v.amount, v.amount_source
         if "consumer_creditor" in v.flags and r["claim_class"] is None:
             r["claim_class"] = "consumer"

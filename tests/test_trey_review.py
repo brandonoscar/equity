@@ -116,3 +116,88 @@ def test_cut_placeholder_names_from_the_statistics_file_are_caught() -> None:
     assert [n for n in cut if not SC.placeholder.search(n)] == []
     real = ["TESTOWNER PARTNERS LLC", "TESTCO & CO., LLC, ET AL", "INDIVIDUAL TESTCO INC"]
     assert [n for n in real if SC.placeholder.search(n)] == []
+
+
+# The audit of the first docket pulls (2026-12-16): rows the statistics file got wrong that the
+# screens let through, and what the dockets showed.
+AUDIT = [
+    # The debtor column repeats the creditor (a fund suing for an employer's contributions).
+    _row(_fjc("mied", "0400001"), creditor_names="TESTWORKERS LOCAL 999",
+         debtor_names="TESTWORKERS LOCAL 999", nature_of_suit="791"),
+    # ...or names the creditor's own union in an employee-benefit case.
+    _row(_fjc("paed", "0600002"), creditor_names="THE BOARDS OF TRUSTEES OF THE",
+         debtor_names="THE TESTLABORERS' DISTRICT COUNCIL", nature_of_suit="791"),
+    # The debtor is a mega bank (or one of its former names): it paid.
+    _row(_fjc("miwd", "0800003"), debtor_names="TESTMEGA BANK"),
+    # A class action that settled: the docket says so and holds no judgment.
+    _row(_fjc("ncwd", "2300004"), creditor_names="TESTPLAINTIFF", nature_of_suit="791"),
+    # The file's cut name misses the registry; the docket's full name finds it.
+    _row(_fjc("nysd", "2500005"), debtor_names="TESTMEGACORP HOLDINGS INTERNA"),
+    # A docket with no judgment entry, and a 1990 judgment past a 20-year period.
+    _row(_fjc("nysd", "2500006")),
+    _row("fl.testcounty.official_records:7", source_id="fl.testcounty.official_records",
+         state="FL", entry_date="1990-03-01", amount=120000.0),
+]  # fmt: skip
+AUDIT_DOCKETS = {
+    "ncwd_1_2300004": {
+        "status": "found", "docket_number": "3:23-cv-00004", "url": "https://cl.test/d/4/",
+        "entries_held": 54, "case_name": "Testplaintiff v. Testshipping Inc.", "parties": [],
+        "events": [{"kind": "class_settlement", "entry": 32, "date": "2024-11-01",
+                    "text": "ORDER that the Motion for Final Approval of the Settlement"}],
+    },
+    "nysd_1_2500005": {
+        "status": "found", "docket_number": "1:25-cv-00005", "url": "https://cl.test/d/5/",
+        "entries_held": 26, "case_name": "Testco LLC v. Testmegacorp", "parties": [],
+        "events": [],
+    },
+    "nysd_1_2500006": {
+        "status": "found", "docket_number": "1:25-cv-00006", "url": "https://cl.test/d/6/",
+        "entries_held": 12, "case_name": "Testco LLC v. Testowner Devco LLC", "parties": [],
+        "events": [],
+    },
+}  # fmt: skip
+PERIODS = {"FL": {"judgment_enforceable_years": 20, "renewable": True,
+                  "statute": "Test Stat. 1", "confirmed_by": "test"}}  # fmt: skip
+
+
+def test_the_audit_rows_are_screened_or_flagged() -> None:
+    import datetime as dt
+
+    kept, out = lead_export.apply_screens(
+        [dict(r) for r in AUDIT], SC, SOLVENT, dockets=AUDIT_DOCKETS, big=BIG,
+        as_of=dt.date(2026, 12, 16), periods=PERIODS,
+    )  # fmt: skip
+    why = {r["claim_uid"].split(":")[-2]: r["excluded_because"] for r in out}
+    assert why == {
+        "0400001": "debtor_is_creditor_side; statistics_only",
+        "0600002": "debtor_is_creditor_side; statistics_only",
+        "0800003": "solvent_debtor; statistics_only",
+        "2300004": "statistics_only; class_settlement",
+        "2500005": "statistics_only; solvent_debtor",
+        "2500006": "statistics_only",
+    }
+    flags = {r["claim_uid"].split(":")[-2]: r["lead_flags"].split("; ") for r in out + kept}
+    assert "docket_no_judgment" in flags["2500006"]
+    assert "past_enforcement_period" in flags["fl.testcounty.official_records"]
+    (old,) = kept  # flagged, never dropped
+    assert "past 2010-03-01 unless renewed" in old["notes"]
+
+
+def test_a_fund_suing_a_contractor_is_not_screened() -> None:
+    from equity.intake_screen import name_checks
+
+    fund = name_checks(["TESTPAVING ASSOCIATES, INC."], ["TRUSTEES OF THE TESTPAVERS FUNDS"],
+                       "791", SC, SOLVENT, BIG)  # fmt: skip
+    union_owes = name_checks(["TESTWORKERS LOCAL 999"], ["TESTSUPPLY LLC"], "190", SC, SOLVENT)
+    assert (fund.reasons, union_owes.reasons) == ([], [])
+
+
+def test_counterclaim_parties_keep_their_own_role() -> None:
+    from equity import intake_docket
+
+    facts = {"parties": [
+        {"name": "TESTCO INC.", "types": ["Defendant", "Counter Claimant"]},
+        {"name": "TESTOWNER A", "types": ["Plaintiff", "Counter Defendant"]},
+    ]}  # fmt: skip
+    assert intake_docket.sides(facts) == (["TESTCO INC."], ["TESTOWNER A"])
+    assert intake_docket.counterclaim(facts)

@@ -42,6 +42,22 @@ placeholder_debtor:
 # online sellers.
 ip_nature_of_suit: ["820", "830", "835", "840"]
 
+# The debtor column names the creditor's own side: the statistics file sometimes puts the
+# plaintiff (or its union) in both columns. Screened as `debtor_is_creditor_side` when a
+# debtor's org key equals a creditor's, or, in an employee-benefit case (these nature-of-suit
+# codes), when every debtor name is a union, fund or its trustees: those cases are a fund
+# collecting from an employer, so the fund is never the debtor.
+benefit_plan_nature_of_suit: ["791"]
+plan_side_debtor:
+  - '\bLOCAL\s+(UNION\s+)?(NO\.?\s*)?\d+'
+  - '\bUNION\b'
+  - '\bDISTRICT\s+COUNCIL\b'
+  - '\bFUNDS?\b'
+  - '\bTRUSTEES?\b'
+  - '\bPENSION\b'
+  - '\bWELFARE\b'
+  - '\bANNUITY\b'
+
 # Debtors that pay or can't be bought cheaply: an exact organization-name match (org key:
 # uppercased, punctuation dropped, a trailing entity form or NATIONAL ASSOCIATION removed)
 # against these registries in the lake. A source missing from the lake is reported as not
@@ -49,6 +65,9 @@ ip_nature_of_suit: ["820", "830", "835", "840"]
 solvent_sources:
   us.fdic.institutions: {label: FDIC-insured bank, status: active}
   us.sec.insiders: {label: SEC reporting company (insider filings)}
+
+# Mega banks (the list below, former names included) are solvent debtors too: a judgment
+# against one is paid, so a debtor that matches it is screened as `solvent_debtor`.
 
 # Creditors that are mega banks (Brandon, 2026-12-15: "Drop big creditors too"): a mega bank
 # collects its own judgments, charges them off or sells them in pools, so a single judgment is
@@ -96,6 +115,14 @@ consumer_creditors:
 # said "only if very large" and named no figure; owner confirmed $100,000 on 2026-12-15.
 consumer_min_amount: 100000
 
+# A pulled docket whose entries say a class action was settled (equity.docket_pull kind
+# class_settlement) is `class_settlement`: the award is a settlement fund, not a debt.
+
+# A judgment past its state's enforcement period (config/sol.yaml judgment_enforceable_years,
+# counted only with its statute and confirmer; a federal court uses its state's) is flagged
+# `past_enforcement_period`, never screened out: renewals are not tracked, and the buyer
+# takes old judgments. A state with no confirmed period gets a note saying so, no flag.
+
 # Reasons screened out of the main sheet by default.
 exclude:
   - placeholder_debtor
@@ -104,3 +131,5 @@ exclude:
   - big_creditor
   - consumer_below_minimum
   - statistics_only
+  - debtor_is_creditor_side
+  - class_settlement
