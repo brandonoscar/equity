@@ -161,7 +161,12 @@ bulk data or offers none.
   terms apply.
 
 ### Connecticut (loaded; UCC verified)
-- The registry has 5 datasets. A filing-history dataset `ah3s-bes7` also exists.
+- The registry has 5 datasets. A filing-history dataset `ah3s-bes7` also exists (filing
+  number, type such as "Amend Name", dates; no names).
+- **Name Change History `enwv-52we`** (Public Domain, checked 2026-12-15): 97,251 rows for
+  80,356 entities, `unique_key` (the Business Master id), `business_name_old`,
+  `business_name_new`, `name_change_date`; no filing id. Loaded as `ct.sos.name_changes`
+  (`equity.adapters.name_changes`).
 - **UCC `xfev-8smz`.** 851,348 rows with debtor name and address (individual or business),
   secured party name and address, lien status, lapse and accept dates. Public Domain. The UCC
   rows hold debtor names that can be joined to judgment debtors.
@@ -180,6 +185,13 @@ bulk data or offers none.
 - All three are Public Domain and updated daily. Join them on `fileid`.
 - Also available: `qpft-q492` (entities with true name) and `casm-dbbj` (entity transaction
   history).
+- **`casm-dbbj` Business Entity Transaction History** (Public Domain, checked 2026-12-15):
+  every filing (`entityid`, `transactionid`, `historydes`, `comment`, `receiveddate`,
+  `effectivedate`, `name`). 287,247 rows (237,111 entities) change or correct the entity name;
+  the old name is printed only on 'Entity Name Change' rows (to 2004) and in "Change of entity
+  name from ..." comments. Loaded as `co.sos.name_changes` (`equity.adapters.name_changes`).
+  robots.txt (data.colorado.gov, data.ct.gov): `User-agent: *`, Crawl-delay 1, /resource/
+  and /api/views/ allowed; no rule names Claude.
 
 ### Oregon UCC (verified)
 - `snfi-f79b` new UCC filings from the last month (about 5.3k rows): party type, entity name,

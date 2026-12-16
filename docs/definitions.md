@@ -378,6 +378,49 @@ listing was on it; `amount_change` the difference of the two printed amounts. `o
 false on the first snapshot a listing is missing from after being on the one before; nothing
 says why it dropped. Balances between snapshots are not estimated.
 
+### Registry role history (`business_role.valid_to`; `equity.registry_history`)
+
+Rule `registry_history.last_seen` v1. A business registry build replaces the last one, so the
+lake holds only the roles the latest build read. After each build of a registry
+(`registry_history.registry_sources()`: `config/business/*.yaml` and `dc.dlcp.business`),
+`snapshot` keeps a dated copy of its `business_role` rows and their holders' `party` rows
+(`_snapshots/<date>/`; `equity.refresh finish` does it for a registry with a refresh rule, by
+hand otherwise). With two or more snapshots, `lake` writes
+`<source>/business_role/role_history.parquet` and `<source>/party/role_history.parquet`.
+
+| Column | Definition |
+|---|---|
+| role | (`sos_id`, `party_id`, `role`) of the registry; `party_id` is fixed by source, entity id, role and cleaned printed name, so a holder whose printed name changed is another party |
+| rows written | each role some snapshot listed and the latest snapshot does not, as the last snapshot that listed it had the row (title, `valid_from`, provenance of that build's fetch), with its holder's party row when the latest snapshot lists that holder in no role |
+| `valid_to` | the day the last snapshot listing the role read it from the registry (`retrieved_at`, UTC date), unless the registry printed one. It is the last day the role was seen listed, not the day it ended: the role ended, if it did, between that day and the next snapshot, and nothing says why it is no longer listed. With fewer than two snapshots nothing is written |
+
+The search index loads every `business_role` row with a `valid_to` as the supplement
+`role_last_seen`; `--show` prints it as `role_valid_to` beside the role.
+
+### Business name changes (`co.sos.name_changes`, `ct.sos.name_changes`; `equity.adapters.name_changes`)
+
+A name change as the state's open-data filing history prints it, stored as `business` rows
+keyed by the registry's own entity id (the `sos_id` of `co.sos.business` / `ct.sos.business`),
+so every name an entity filed under reaches it. Colorado: the Business Entity Transaction
+History filings whose type changes or corrects the entity name (Entity Name Change, Statements
+of Change or Correction of the entity or true name) or whose comment says "change of entity
+name", "changed entity name" or "correction of entity name"; the new name is the filing's
+`name`, the old name is printed only on Entity Name Change rows (the comment) and in comments
+"Change of entity name from <old>"; the filing id (`transactionid`) is in `record_key`
+(`<entity id>@<transaction id>`). Connecticut: the Business Registry Name Change History (old
+name, new name, date; no filing id: `record_key` is `<entity id>@<date>`).
+
+| Column | Definition |
+|---|---|
+| `status` `name change: new name` | `name` = the new name as printed; `valid_from` = the date the name took effect (CO `effectivedate`, else `receiveddate`; CT `name_change_date`); `status_date` = the filing date (CO `receiveddate`; CT the change date); `valid_to` empty. One row per entity and day: of several changes the same day the last in filing order is kept |
+| `status` `name change: old name` | for an entity's earliest listed change that prints the old name: `name` = the old name as printed, `valid_to` = the change date, `valid_from` = the formation date the state's master registry prints for the entity (CO `entityformdate`, CT `date_registration`, read for the same ids): the name before the earliest change listed is read as the name since formation. No row when no formation date is printed or it is not before the change |
+| data issues | `name_change_missing_fields` (no id, new name or date), `name_change_after_read` (dated after the day read: a future effective date, not stored), `name_change_same_day` (a change replaced by a later one the same day; detail holds its names), `name_change_old_name_differs` (a later change's printed old name is not the previous change's new name, case ignored; detail holds both as printed) |
+
+An entity's name history is its rows ordered by `valid_from`; a change is the step from one
+row's name to the next. Nothing says why a name changed. The match run's registries list
+(`equity.matching.resolve` `STATES`) does not read these two sources yet; the search index
+has their names (`businesses`, `--show` `aka`) but not their dates.
+
 ### Forced sales from sale lists (`forced_sale`; config `surplus` or `forced_sale`)
 
 A lien source's list can also write one `forced_sale` row per lien (`equity.adapters.liens`).

@@ -305,6 +305,24 @@ def test_business_hit_and_its_people(cat: duckdb.DuckDBPyConnection) -> None:
     assert show_business(cat, "oh.sos.business:business:none") is None
 
 
+def test_role_last_seen_shows_beside_the_role(cat: duckdb.DuckDBPyConnection) -> None:
+    from datetime import date
+
+    from equity.search import show, show_business
+
+    ref = "oh.sos.business:business:B7"
+    b = show_business(cat, ref)
+    assert b is not None and [p["role_valid_to"] for p in b["people"]] == [None]
+    row = cat.execute("SELECT party_id FROM business_roles WHERE sos_id = 'B7'").fetchone()
+    assert row is not None
+    cat.execute("INSERT INTO role_last_seen VALUES ('oh.sos.business', 'B7', ?, 'member', "
+                "DATE '2026-10-01')", [row[0]])  # fmt: skip
+    b = show_business(cat, ref)
+    assert b is not None and [p["role_valid_to"] for p in b["people"]] == [date(2026, 10, 1)]
+    e = show(cat, f"oh.sos.business:{row[0]}")
+    assert e is not None and [x["role_valid_to"] for x in e.businesses] == [date(2026, 10, 1)]
+
+
 def test_network_walks_parcels_documents_names_and_addresses(
     cat: duckdb.DuckDBPyConnection,
 ) -> None:
