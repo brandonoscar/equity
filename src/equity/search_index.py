@@ -24,11 +24,14 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   parcels          parcel_uid, situs_address_id, land use, zoning
   parcel_values    latest assessment per parcel and source
   parcel_acres     the acreage a parcel's geometry source states (parcel_geometry.acres)
+  value_history    every current assessment year (appraised and assessed totals); with
+                   value_parts, ownership_sales and value_estimates it makes v_value_history
   addresses        address_id -> line1, city, state, zip5, street_key (content-addressed)
   instruments      recorded documents and debt-list items (doc_type, date, amount)
   instrument_parcels  which parcel a document is recorded against (deed, mortgage, lien)
   instrument_parties, cases, case_parties, judgments, businesses, business_roles
   debtor_owner_candidates  v_debtor_owner_candidates stored by compact (fast to filter)
+  trust_facts      what each name prints about a trust (name, revocability, date), by compact
 
 name_key is the matcher's key (equity.matching.resolve): upper-case name words, letters and
 digits only, without JR/SR/AND/TR/..., de-duplicated and sorted. street_key is the matcher's
@@ -151,6 +154,10 @@ CREATE TABLE IF NOT EXISTS supplement_runs (source_id VARCHAR PRIMARY KEY, versi
     loaded_at TIMESTAMPTZ, counts VARCHAR);
 CREATE TABLE IF NOT EXISTS business_addresses (source_id VARCHAR, sos_id VARCHAR,
     principal_address_id VARCHAR, mailing_address_id VARCHAR);
+-- Registry roles with a valid_to: as the source prints it, or the last day a snapshot of a
+-- registry listed a role its latest snapshot does not (equity.registry_history).
+CREATE TABLE IF NOT EXISTS role_last_seen (source_id VARCHAR, sos_id VARCHAR, party_id VARCHAR,
+    role VARCHAR, valid_to DATE);
 CREATE TABLE IF NOT EXISTS assessment_ratios (source_id VARCHAR, geo_level VARCHAR,
     geo_id VARCHAR, geo_name VARCHAR, year INTEGER, property_class VARCHAR,
     ratio_kind VARCHAR, ratio_pct DOUBLE);
@@ -174,11 +181,27 @@ CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARC
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
     judgment_uid VARCHAR, principal DECIMAL(14,2), interest DECIMAL(14,2),
     costs DECIMAL(14,2), rate DECIMAL(9,6), lien_instrument_uid VARCHAR);
+-- Every court judgment by its own uid (judgments has one row per judgment but no uid), and
+-- every party a court source prints as owing one (judgment_obligor: role and liability as
+-- printed, docs/definitions.md). A judgment's amount is on the judgment, counted once.
+CREATE TABLE IF NOT EXISTS judgment_ids (source_id VARCHAR, case_uid VARCHAR,
+    judgment_uid VARCHAR, entered_on DATE, principal DECIMAL(14,2), judgment_type VARCHAR);
+CREATE TABLE IF NOT EXISTS judgment_obligors (source_id VARCHAR, judgment_uid VARCHAR,
+    party_id VARCHAR, role VARCHAR, liability VARCHAR, liable_amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
     parcel_uid VARCHAR, owner_type VARCHAR);
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
+-- A sale price a source states per ownership period (ownership_period.sale_price: an assessor's
+-- transfer history, such as WV ParcelWeb's), as given; rows with a price only.
+CREATE TABLE IF NOT EXISTS ownership_sales (source_id VARCHAR, parcel_uid VARCHAR,
+    party_id VARCHAR, valid_from DATE, sale_price DECIMAL(14,2), deed_book VARCHAR,
+    deed_page VARCHAR);
+-- Every value a source gives with its basis (value_estimate, V0025: assessed, appraised,
+-- market_estimate, sale_price, broker_opinion), as given, never adjusted.
+CREATE TABLE IF NOT EXISTS value_estimates (source_id VARCHAR, parcel_uid VARCHAR,
+    basis VARCHAR, provider VARCHAR, as_of DATE, value DECIMAL(14,2));
 -- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
 -- V0048): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
@@ -194,6 +217,52 @@ CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHA
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
     deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
 """
+
+# Every value the index holds for a parcel, one row per value with its basis (named after the
+# column it came from) and year, as the source gives it: never adjusted by an index or a ratio
+# (CLAUDE.md; the buyer's answers Q16). Per table the index may lack (an index built before
+# the table existed): (table, SELECT ...). Columns: parcel_uid, source_id, basis, value, year
+# (the tax year of a roll value, else the year of `dated`), year_of (tax_year, sale_date or
+# as_of), dated (a sale's or estimate's date; NULL for roll values), provider (a
+# value_estimate's provider), source_field (the lake column the value is). Totals of 0 or
+# less are missing (value_or_null); land and improvement values as given, 0 included; a sale
+# price only above 0. Deed prices (instrument.consideration) need the parcels per deed, so
+# equity.search.show_parcel adds them (one-lot deeds) and this view does not.
+VALUE_HISTORY_PARTS: tuple[tuple[str, str], ...] = (
+    ("value_history", "SELECT parcel_uid, source_id, 'appraised' AS basis, "
+                      "appraised_total::DOUBLE AS value, tax_year AS year, 'tax_year' AS year_of, "
+                      "NULL::DATE AS dated, NULL::VARCHAR AS provider, "
+                      "'parcel_assessment.appraised_total' AS source_field "
+                      "FROM value_history WHERE appraised_total IS NOT NULL"),
+    ("value_history", "SELECT parcel_uid, source_id, 'assessed', assessed_value::DOUBLE, "
+                      "tax_year, 'tax_year', NULL, NULL, 'parcel_assessment.assessed_value' "
+                      "FROM value_history WHERE assessed_value IS NOT NULL"),
+    ("value_parts", "SELECT parcel_uid, source_id, 'appraised_land', appraised_land::DOUBLE, "
+                    "tax_year, 'tax_year', NULL, NULL, 'parcel_assessment.appraised_land' "
+                    "FROM value_parts WHERE appraised_land IS NOT NULL"),
+    ("value_parts", "SELECT parcel_uid, source_id, 'appraised_improvement', "
+                    "appraised_bldg::DOUBLE, tax_year, 'tax_year', NULL, NULL, "
+                    "'parcel_assessment.appraised_bldg' "
+                    "FROM value_parts WHERE appraised_bldg IS NOT NULL"),
+    ("ownership_sales", "SELECT parcel_uid, source_id, 'sale_price', sale_price::DOUBLE, "
+                        "year(valid_from), 'sale_date', valid_from, NULL, "
+                        "'ownership_period.sale_price' FROM ownership_sales WHERE sale_price > 0"),
+    ("value_estimates", "SELECT parcel_uid, source_id, basis, value::DOUBLE, year(as_of), "
+                        "'as_of', as_of, provider, 'value_estimate.value' "
+                        "FROM value_estimates WHERE value IS NOT NULL"),
+)  # fmt: skip
+
+
+def value_history_sql(have: Iterable[str] | None = None) -> str:
+    """The union behind v_value_history, from the tables in `have` (all when None)."""
+    tables = None if have is None else set(have)
+    parts = [sql for t, sql in VALUE_HISTORY_PARTS if tables is None or t in tables]
+    empty = ("SELECT NULL::VARCHAR AS parcel_uid, NULL::VARCHAR AS source_id, "
+             "NULL::VARCHAR AS basis, NULL::DOUBLE AS value, NULL::INTEGER AS year, "
+             "NULL::VARCHAR AS year_of, NULL::DATE AS dated, NULL::VARCHAR AS provider, "
+             "NULL::VARCHAR AS source_field WHERE false")  # fmt: skip
+    return " UNION ALL ".join(parts) if parts else empty
+
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
 # matches: the matcher (equity.matching.resolve) decides links with address and ZIP rules.
@@ -222,6 +291,72 @@ SELECT cp.source_id, cp.party_id, cp.source_id || ':' || cp.party_id AS ref, n.r
        j.entered_on AS judgment_on, j.principal AS judgment_principal
 FROM case_parties cp JOIN cases c USING (source_id, case_uid)
 JOIN names n USING (source_id, party_id) LEFT JOIN judgments j USING (source_id, case_uid);
+-- Each party a court judgment is owed by (judgment_obligors), with its role and liability as
+-- the source prints them, the judgment's case, date and amount, and the case's creditors
+-- (role creditor, else plaintiff). Filter on party_id, name_key or case_uid.
+CREATE OR REPLACE VIEW v_judgment_obligors AS
+SELECT o.source_id, o.judgment_uid, j.case_uid, o.party_id,
+       o.source_id || ':' || o.party_id AS ref, n.raw_name, n.name_key, o.role, o.liability,
+       o.liable_amount, j.entered_on, j.principal, j.judgment_type,
+       (SELECT count(DISTINCT x.party_id) FROM judgment_obligors x
+         WHERE x.source_id = o.source_id AND x.judgment_uid = o.judgment_uid) AS obligors
+FROM judgment_obligors o
+LEFT JOIN judgment_ids j ON j.source_id = o.source_id AND j.judgment_uid = o.judgment_uid
+LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id;
+-- Several judgments of one creditor against one debtor, by name key (a saved search, not a
+-- conclusion: same name key is a lead, not proof of one person or one creditor). One row per
+-- (debtor name key, creditor name key, state): each court judgment counted once however many
+-- of its obligors or creditors share the keys. The debtors are a judgment's obligors
+-- (judgment_obligors), else, for a source that writes none, its case's debtor parties, or its
+-- defendants when the case names no debtor or creditor and the judgment's type runs against
+-- them (default, money, deficiency, consent: the matcher's rule); the creditors are the case's
+-- creditor parties, else its plaintiffs. total_amount sums the judgments that state an
+-- amount; two judgments of one case (e.g. a judgment and its amended judgment) can be one
+-- debt, so judgments lists each with its case to read. Filter on debtor_key or
+-- creditor_key, and judgment_count >= 2 for repeats.
+CREATE OR REPLACE VIEW v_creditor_debtor_judgments AS
+WITH jd AS (
+    SELECT source_id, case_uid, judgment_uid, entered_on, principal, judgment_type
+    FROM judgment_ids
+), has_obl AS (
+    SELECT DISTINCT source_id, judgment_uid FROM judgment_obligors
+), case_roles AS (
+    SELECT source_id, case_uid, bool_or(role IN ('debtor', 'creditor')) AS named
+    FROM case_parties GROUP BY ALL
+), deb AS (
+    SELECT o.source_id, o.judgment_uid, o.party_id FROM judgment_obligors o
+    UNION
+    SELECT jd.source_id, jd.judgment_uid, cp.party_id
+    FROM jd JOIN case_parties cp USING (source_id, case_uid)
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE NOT EXISTS (SELECT 1 FROM has_obl h WHERE h.source_id = jd.source_id
+                      AND h.judgment_uid = jd.judgment_uid)
+      AND (cp.role = 'debtor'
+           OR (cp.role = 'defendant' AND NOT cr.named
+               AND jd.judgment_type IN ('default', 'money', 'deficiency', 'consent')))
+), cred AS (
+    SELECT cp.source_id, cp.case_uid, cp.party_id FROM case_parties cp
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE cp.role = 'creditor' OR (cp.role = 'plaintiff' AND NOT cr.named)
+), pairs AS (
+    SELECT DISTINCT dn.name_key AS debtor_key, cn.name_key AS creditor_key, s.state,
+           jd.source_id, jd.judgment_uid, jd.case_uid, jd.entered_on, jd.principal
+    FROM jd JOIN deb d USING (source_id, judgment_uid)
+    JOIN cred c ON c.source_id = jd.source_id AND c.case_uid = jd.case_uid
+    JOIN names dn ON dn.source_id = d.source_id AND dn.party_id = d.party_id
+    JOIN names cn ON cn.source_id = c.source_id AND cn.party_id = c.party_id
+    JOIN sources s ON s.source_id = jd.source_id
+    WHERE dn.name_key <> '' AND cn.name_key <> ''
+)
+SELECT debtor_key, creditor_key, state, count(*) AS judgment_count,
+       count(DISTINCT source_id || ':' || case_uid) AS case_count,
+       sum(principal) AS total_amount,
+       count(*) FILTER (WHERE principal IS NULL) AS judgments_without_amount,
+       min(entered_on) AS first_entered, max(entered_on) AS last_entered,
+       list({'judgment_ref': source_id || ':' || judgment_uid,
+             'case_ref': source_id || ':' || case_uid, 'entered_on': entered_on,
+             'amount': principal} ORDER BY entered_on, judgment_uid) AS judgments
+FROM pairs GROUP BY debtor_key, creditor_key, state;
 -- One row per name and state: a name on a debt (lien, judgment, lis pendens...) that also
 -- owns parcels in the same state, with the debts and parcels behind it. Each side is
 -- aggregated before the join, so a common name cannot multiply rows. Name-only: these are
@@ -383,6 +518,9 @@ SELECT b.parcel_uid,
 FROM base b LEFT JOIN at_situs a USING (parcel_uid) LEFT JOIN in_state st USING (parcel_uid)
 LEFT JOIN deeds d USING (parcel_uid);
 """
+# Every value of a parcel by basis, source and year (VALUE_HISTORY_PARTS; docs/definitions.md
+# "Value history"). Filter on parcel_uid.
+VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
 # keeps rows not superseded, False keeps only superseded ones (history).
@@ -572,7 +710,9 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"))  # fmt: skip
+             ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
+             ("value_estimates", "parcel_uid"), ("role_last_seen", "sos_id"),
+             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1023,14 +1163,24 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "value_parts": ("parcel_assessment", ("source_id", "parcel_uid", "tax_year",
                     "appraised_land", "appraised_bldg", "tax_class"),
                     ("appraised_land", "appraised_bldg", "tax_class")),
+    "ownership_sales": ("ownership_period", ("source_id", "parcel_uid", "party_id", "valid_from",
+                        "sale_price", "deed_book", "deed_page"), ("sale_price",)),
+    "value_estimates": ("value_estimate", ("source_id", "parcel_uid", "basis", "provider",
+                        "as_of", "value"), ("value",)),
     "business_addresses": ("business", ("source_id", "sos_id", "principal_address_id",
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
+    "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
+                     "principal", "judgment_type"), ()),
+    "judgment_obligors": ("judgment_obligor", ("source_id", "judgment_uid", "party_id", "role",
+                          "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "role_last_seen": ("business_role", ("source_id", "sos_id", "party_id", "role", "valid_to"),
+                       ("valid_to",)),
 }  # fmt: skip
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
@@ -1977,6 +2127,55 @@ def build_party_names(con: duckdb.DuckDBPyConnection) -> int:
     return int(row[0]) if row else 0
 
 
+# Names that may print a trust (equity.matching.names.TRUST_MARK, any case): only these are
+# parsed by build_trust_facts; the parser decides.
+TRUST_PREFILTER = r"(?i)\b(TRUST|TRST|TRS?|TRUSTEES?|TTEES?)\b"
+TRUST_FACT_COLUMNS = {"source_id": "VARCHAR", "party_id": "VARCHAR", "fact": "VARCHAR",
+                      "value_text": "VARCHAR", "value_date": "DATE", "printed": "VARCHAR",
+                      "source_field": "VARCHAR", "rule_version": "VARCHAR"}  # fmt: skip
+
+
+def build_trust_facts(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """trust_facts: what each indexed name prints about a trust (equity.matching.names
+    .trust_facts: trust_name, trust_revocability, trust_date; docs/definitions.md "Trust
+    facts"), one row per fact with the field it was read from (party.raw_name) and the rule
+    version, sorted by party_id. Nothing is stored for a name that prints none. The rows are
+    written as JSON lines next to the index and loaded (a Python UDF would need numpy), then
+    swapped in: a failed run leaves the old table."""
+    from equity.matching.names import TRUST_FACTS_VERSION, trust_facts
+
+    work = _sort_work(con)
+    work.mkdir(parents=True, exist_ok=True)
+    path = work / "trust_facts.jsonl"
+    n = 0
+    cur = con.execute("SELECT source_id, party_id, raw_name FROM names "
+                      "WHERE regexp_matches(raw_name, ?)", [TRUST_PREFILTER])  # fmt: skip
+    with path.open("w") as out:
+        while rows := cur.fetchmany(100_000):
+            for sid, pid, raw in rows:
+                for f in trust_facts(raw):
+                    out.write(json.dumps({
+                        "source_id": sid, "party_id": pid, "fact": f["fact"],
+                        "value_text": f["value"],
+                        "value_date": f["value_date"].isoformat() if f["value_date"] else None,
+                        "printed": f["printed"], "source_field": "party.raw_name",
+                        "rule_version": TRUST_FACTS_VERSION}) + "\n")  # fmt: skip
+                    n += 1
+    cols = ", ".join(f"{c} {t}" for c, t in TRUST_FACT_COLUMNS.items())
+    con.execute(f"CREATE OR REPLACE TABLE _trust_facts_new ({cols})")
+    if n:
+        spec = "{" + ", ".join(f"'{c}': '{t}'" for c, t in TRUST_FACT_COLUMNS.items()) + "}"
+        con.execute(f"INSERT INTO _trust_facts_new SELECT * FROM read_json(?, "  # noqa: S608
+                    f"format = 'newline_delimited', columns = {spec}) "
+                    "ORDER BY party_id, source_id, fact", [str(path)])  # fmt: skip
+    path.unlink(missing_ok=True)
+    con.execute("DROP TABLE IF EXISTS trust_facts")
+    con.execute("ALTER TABLE _trust_facts_new RENAME TO trust_facts")
+    con.execute("CHECKPOINT")
+    log(f"trust_facts {n:,}")
+    return n
+
+
 def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
     """Confirmed judgment enforcement periods (config/sol.yaml: a statute and a confirmer)."""
     from equity.config import _load
@@ -2153,6 +2352,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "bankruptcy_facts":
                 bankruptcy_facts.store(con, log=print)
                 continue
+            if table == "trust_facts":
+                build_trust_facts(con, log=print)
+                continue
             if table == "docket_events":
                 docket_events.store(con, log=print)
                 continue
@@ -2184,6 +2386,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_judgments(con)
     _store_court_judgments(con)
     build_party_names(con)
+    build_trust_facts(con)
 
 
 SHARE_PREFIX = "_search_index"
@@ -2328,6 +2531,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     store_leads(con, log)
     store_judgments(con)
     _store_court_judgments(con)
+    build_trust_facts(con, log)
     con.close()
     tmp.replace(db)
     mark.write_bytes(raw)

@@ -1,0 +1,44 @@
+name: trust_facts_as_printed
+doc: A trust's name, revocability and date are kept as the owner string prints them, with the field read; a trustee mark or a plain name prints none, so nothing is inferred.
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER FAMILY REVOCABLE TRUST DTD 01/02/2003
+    - party_id: o2
+      raw_name: TESTOWNER GAMMA A TR
+    - party_id: o3
+      raw_name: TESTOWNER BETA JONES
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+    - party_id: o2
+      parcel_uid: 39001-0002
+    - party_id: o3
+      parcel_uid: 39001-0003
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+    - parcel_uid: 39001-0002
+      jurisdiction: '39001'
+    - parcel_uid: 39001-0003
+      jurisdiction: '39001'
+expect:
+- show:
+    ref: oh.testcounty.parcels:o1
+    fields:
+      trust_facts:
+      - {fact: trust_name, value: TESTOWNER FAMILY REVOCABLE TRUST, value_date: null,
+         printed: TESTOWNER FAMILY REVOCABLE TRUST, source_field: party.raw_name}
+      - {fact: trust_revocability, value: revocable, value_date: null, printed: REVOCABLE,
+         source_field: party.raw_name}
+      - {fact: trust_date, value: '2003-01-02', value_date: '2003-01-02',
+         printed: DTD 01/02/2003, source_field: party.raw_name}
+- show:
+    ref: oh.testcounty.parcels:o2
+    fields:
+      trust_facts: []
+- show:
+    ref: oh.testcounty.parcels:o3
+    fields:
+      trust_facts: []

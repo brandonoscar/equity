@@ -17,9 +17,9 @@ county_fips: "41"   # statewide; each row's county comes from its county term (c
 # creditor and its defendants (split at '; ') the debtors, each cut before ', Plaintiff',
 # ', Defendants' and the descriptions ', an individual' / ', an Oregon corporation'. A caption
 # that separates defendants with commas only stays one name (no guessing where a name ends).
-# Debt kind: foreclosure. Held until the owner rules on the site's terms (terms_approved,
-# below): it refuses to plan, has no refresh schedule (config/refresh.yaml excludes it) and is
-# in no match run (the OR run would need it refreshed).
+# Debt kind: foreclosure. Read daily with the other sale listings (config/refresh.yaml) and
+# matched in the OR run. It overlaps the Deschutes and Josephine county sheriff-sale lists in
+# that run: a sale on both shows as two claims, one per source.
 api: listing
 parser: wp_listings
 # One page of up to 100 posts (34 on 2026-12-10); no '{page}' paging: WordPress answers HTTP
@@ -42,16 +42,12 @@ parties:
 skip_names: [OCCUPANTS OF THE PROPERTY, OCCUPANTS OF THE PREMISES, PARTIES IN POSSESSION,
              ALL PARTIES IN POSSESSION, and PARTIES IN POSSESSION, ET AL]
 extra_pii: [title, slug, link]
-# TODO(Brandon): set true (or remove the source) once you rule on the terms question below.
-terms_approved: null
+# Owner ruling 2026-12-15: a bare copyright footer is not a bar (docs/sources/access-rulings.md).
+terms_approved: true
 terms:
   url: https://oregonsheriffssales.org/
-  # TODO(Brandon): the site footer reads '(c) 2026 Oregon Sheriffs Sales. All Rights
-  # Reserved.' Is reading its public REST listing (post titles, dates, counties: the case
-  # captions of court-ordered sales) for internal research acceptable? Until you rule,
-  # terms_approved stays null: the source refuses to plan, has no refresh schedule
-  # (config/refresh.yaml excludes it) and is in no match run.
-  summary: "Oregon State Sheriffs' Association (OSSA) notice site oregonsheriffssales.org, public, no login, token, CAPTCHA or fee; the WordPress REST endpoint wp-json/wp/v2/property-listing answers without authentication. The home page says 'OSSA's sole function in relation to Sheriffs' Sales of real and personal property is to post legal notices as authorized by ORS 18.924. OSSA has no further information about the items offered for sale', 'Not all pending Sheriffs' Sales are posted on this site', and 'The Oregon State Sheriffs' Association is not responsible for the content of notices published on this website'. The footer reads '(c) 2026 Oregon Sheriffs Sales. All Rights Reserved.' (no terms of use or license page linked): an open owner question (TODO in this block). Internal use only, not redistributed. oregonsheriffssales.org/robots.txt (read 2026-12-10): 'User-agent: * Disallow: /wp-admin/ Allow: /wp-admin/admin-ajax.php' plus a sitemap; /wp-json/ is not disallowed."
+  summary: "Oregon State Sheriffs' Association (OSSA) notice site oregonsheriffssales.org, public, no login, token, CAPTCHA or fee; the WordPress REST endpoint wp-json/wp/v2/property-listing answers without authentication. The home page says 'OSSA's sole function in relation to Sheriffs' Sales of real and personal property is to post legal notices as authorized by ORS 18.924. OSSA has no further information about the items offered for sale', 'Not all pending Sheriffs' Sales are posted on this site', and 'The Oregon State Sheriffs' Association is not responsible for the content of notices published on this website'. The footer reads '(c) 2026 Oregon Sheriffs Sales. All Rights Reserved.' (no terms of use or license page linked): not a bar under the owner's 2026-12-15 ruling. Internal use only, not redistributed. oregonsheriffssales.org/robots.txt (read 2026-12-10): 'User-agent: * Disallow: /wp-admin/ Allow: /wp-admin/admin-ajax.php' plus a sitemap; /wp-json/ is not disallowed."
   checked_on: 2026-12-10
   robots_checked_on: 2026-12-10
   cost_model: free
+  owner_decision: "2026-12-15: a bare copyright footer is not a bar"

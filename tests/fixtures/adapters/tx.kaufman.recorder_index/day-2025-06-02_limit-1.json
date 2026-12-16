@@ -1,0 +1,985 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 207,
+ "pages": 3,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AED2E2 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 482431",
+      "TESTOWNER FEFBFD"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:32 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT (Public)",
+   "docid": "DOC1143S349",
+   "number": "2025-0017316",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 373"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A34BE6"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B3D868",
+      "TESTOWNER C948F3"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:11 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE (Public)",
+   "docid": "DOC1143S347",
+   "number": "2025-0017308",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 337"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 78CFF2"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D9E850"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:55 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE (Public)",
+   "docid": "DOC1143S340",
+   "number": "2025-0017301",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 283"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 78CFF2"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CF1405 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:55 PM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED (Public)",
+   "docid": "DOC1143S338",
+   "number": "2025-0017299",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 265"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8C0E62"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 759D33"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:51 PM"
+     ]
+    }
+   },
+   "desc": "DEED (Public)",
+   "docid": "DOC1143S337",
+   "number": "2025-0017298",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 261"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DA7D0D",
+      "TESTOWNER CAC84E LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 653A6A",
+      "TESTOWNER B7FF46"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:35 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST (Public)",
+   "docid": "DOC1143S332",
+   "number": "2025-0017293",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 220"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D4C6DF",
+      "TESTOWNER 306882"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DA7D0D",
+      "TESTOWNER 35CFA2 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:26 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN (Public)",
+   "docid": "DOC1143S280",
+   "number": "2025-0017268",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 19"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 278FB1 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER DA7D0D",
+      "TESTOWNER 278FB1 LLC",
+      "TESTOWNER 5BC607"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:26 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF LIEN (Public)",
+   "docid": "DOC1143S281",
+   "number": "2025-0017269",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 22"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DE2A9A NA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3DC701"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:30 PM"
+     ]
+    }
+   },
+   "desc": "FINANCING STATEMENT (Public)",
+   "docid": "DOC1143S288",
+   "number": "2025-0017273",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 65"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 930F33"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 8F2254",
+      "TESTOWNER F447D5",
+      "TESTOWNER AD82D9"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:23 PM"
+     ]
+    }
+   },
+   "desc": "HOMESTEAD AFFIDAVIT/DECLARATION/DESIGNATION (Public)",
+   "docid": "DOC1143S270",
+   "number": "2025-0017260",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9000 P: 563"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D35ED2 LLC",
+      "TESTOWNER 7C55A1"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 77B8A1"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:00 PM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT (Public)",
+   "docid": "DOC1143S313",
+   "number": "2025-0017281",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 126"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 080CDD"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 36A862 NA"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:59 PM"
+     ]
+    }
+   },
+   "desc": "FINANCING STATEMENT RELEASE/TERMINATION (Public)",
+   "docid": "DOC1143S303",
+   "number": "2025-0017280",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 123"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F46008"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3B7BEF LLC",
+      "TESTOWNER 16E004 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:32 PM"
+     ]
+    }
+   },
+   "desc": "DECLARATION OF RESTRICTIVE COVENANTS (Public)",
+   "docid": "DOC1143S328",
+   "number": "2025-0017290",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 196"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E9D682"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 400227"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:26 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT OF HEIRSHIP (Public)",
+   "docid": "DOC1143S363",
+   "number": "2025-0017314",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 365"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A7AD48"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1F9897",
+      "TESTOWNER CA80C9"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:37 PM"
+     ]
+    }
+   },
+   "desc": "CONTRACT FOR DEED (Public)",
+   "docid": "DOC1143S364",
+   "number": "2025-0017322",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 433"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 16E004 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3EBACB LTD"
+     ]
+    },
+    "Legal Description": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:37 PM"
+     ]
+    }
+   },
+   "desc": "EASEMENT (Public)",
+   "docid": "DOC1143S360",
+   "number": "2025-0017324",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 442"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8BF638"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1A1B92",
+      "TESTOWNER A5E6F8"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:16 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF CHILD SUPPORT LIEN (Public)",
+   "docid": "DOC1143S352",
+   "number": "2025-0017309",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 345"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B30E47 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1A1B92"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:07 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF STATE TAX LIEN (Public)",
+   "docid": "DOC1143S351",
+   "number": "2025-0017307",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 335"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8C3FDF LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 658BFD LP",
+      "TESTOWNER CCB8F4"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:53 PM"
+     ]
+    }
+   },
+   "desc": "MEMORANDUM OF LEASE (Public)",
+   "docid": "DOC1143S383",
+   "number": "2025-0017336",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 594"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DFAF21"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C67248",
+      "TESTOWNER 3BE54E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:05 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN CLAIMED (Public)",
+   "docid": "DOC1143S382",
+   "number": "2025-0017337",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 599"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D3C4DA LTD"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 642FB1"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:05 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE OF LIEN (Public)",
+   "docid": "DOC1143S370",
+   "number": "2025-0017329",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9001 P: 532"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 930F33"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F64939",
+      "TESTOWNER 68D52B LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:58 AM"
+     ]
+    }
+   },
+   "desc": "WASTE DISPOSAL SITE (Public)",
+   "docid": "DOC1143S291",
+   "number": "2025-0017159",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 8999 P: 423"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER FCA844 LTD",
+      "TESTOWNER BBAA2C",
+      "TESTOWNER 7502D0"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DDFFB0 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:36 AM"
+     ]
+    }
+   },
+   "desc": "OPTION (Public)",
+   "docid": "DOC1143S207",
+   "number": "2025-0017189",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9000 P: 30"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 90D180",
+      "TESTOWNER 52EA00"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0FBA18"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:03 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE ABSTRACT OF JUDGEMENT (Public)",
+   "docid": "DOC1143S307",
+   "number": "2025-0017229",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 9000 P: 305"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 930F33"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8AA545",
+      "TESTOWNER 1C4E0D"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:01 AM"
+     ]
+    }
+   },
+   "desc": "COURT ORDER, CERTIFIED COPY (Public)",
+   "docid": "DOC1143S296",
+   "number": "2025-0017164",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 8999 P: 434"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C0B95D",
+      "TESTOWNER C5B567"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FDE086",
+      "TESTOWNER C36743"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:31 AM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION (Public)",
+   "docid": "DOC1143S172",
+   "number": "2025-0017145",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 8999 P: 324"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 609738",
+      "TESTOWNER 73D82D"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C67248",
+      "TESTOWNER 3BE54E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:21 AM"
+     ]
+    }
+   },
+   "desc": "ASSESSMENT LIEN BY HOMEOWNERS ASSOCIATION (Public)",
+   "docid": "DOC1143S156",
+   "number": "2025-0017135",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 8999 P: 227"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8FC749 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 2D3C0D",
+      "TESTOWNER 4C693D",
+      "TESTOWNER ED8F5E"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:05 AM"
+     ]
+    }
+   },
+   "desc": "TRANSFER OF TAX LIEN (Public)",
+   "docid": "DOC1143S153",
+   "number": "2025-0017131",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 8999 P: 212"
+  }
+ ],
+ "search_id": "DOCSEARCH1008S7",
+ "total": 207
+}

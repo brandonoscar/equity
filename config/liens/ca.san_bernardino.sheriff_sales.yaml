@@ -1,0 +1,43 @@
+source_id: ca.san_bernardino.sheriff_sales
+state: CA
+county_fips: "06071"   # San Bernardino County
+# San Bernardino County, CA Sheriff's Department 'Sheriff's Property Sales' page
+# (wp.sbcounty.gov/sheriff/property-sales-listings/, 4 sales and 5 properties on 2026-12-15):
+# court-ordered sales the Sheriff conducts under a writ (Code Civ. Proc. 701.510 on). Each sale
+# is a WordPress table: 'Sale Date & Time' (a postponed date is struck out: 'POSTPONED DATE
+# TBD'; a moved sale says 'rescheduled from 10/19/2026'), the Sheriff's number, the court case
+# number(s) and, per property, its address, 'APN: ...' (one or several) and the sale notice
+# PDF (scanned, no text layer: not read). Personal property is listed too (a vehicle: no APN,
+# no address). NO NAMES: the page names no judgment debtor, creditor or bid. One EXECUTION
+# instrument per Sheriff's number and property (sale_key '2026002827-2'), dated by the sale
+# date not struck out (else the struck one). The APN is printed as the 13-digit roll number
+# ('0225-122-62-0000', '3087-531-19-0-000'); ca.sanbernardino.parcels keys ParcelNumber by its
+# first 9 digits (book, page, parcel: 3 of 4 found on 2026-12-15; '1074-621-04' is not on the
+# layer), so the dashes are stripped and the rest cut to 9 digits. One page, read in full each
+# refresh (the "*.sheriff_sales" listing rule).
+api: listing
+parser: label_tables
+url: https://wp.sbcounty.gov/sheriff/property-sales-listings/
+address_split: {field: address, prefix: prop_, form: comma}   # 'street, CITY, CA ZIP'
+date_field: sale_date
+uid: sale_key
+doc_type: EXECUTION
+doc_type_raw: San Bernardino County Sheriff's property sale (court-ordered)
+parties:
+  - role: other                 # the property for sale; no party is named on the page
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: CA, zip: prop_zip}
+parcel:
+  kind: pin
+  field: apn
+  split: "; "
+  strip: "-"
+  rewrite: {pattern: '^([0-9]{9})[0-9]*$', replace: '\1'}
+  county_fips: "06071"
+extra_pii: [address, property, notice_url]
+terms:
+  url: https://main.sbcounty.gov/policy/
+  summary: "San Bernardino County Sheriff's Department website (wp.sbcounty.gov/sheriff), a public sale page, no login, token, CAPTCHA or fee. The county's website policy (main.sbcounty.gov/policy/, linked from the page footer) disclaims accuracy and says information on the site 'is intended to allow the public immediate access to public information'; it sets no restriction on automated access or reuse. wp.sbcounty.gov/robots.txt and main.sbcounty.gov/robots.txt (read 2026-12-15): 'User-agent: *' disallows /wp-admin/ only (SemrushBot is blocked; Claude is not named). Factual sale data only, internal use, not redistributed."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

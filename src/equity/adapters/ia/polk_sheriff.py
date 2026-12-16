@@ -41,8 +41,11 @@ Normalizing. One writ (sheriff number) is one source record:
                status date or the retrieval date when earlier. judgment_type 'money', or
                'other' in an equity case.
   judgment_event  'execution_issued', dated the same way, amount the approximate judgment.
-Sale price, buyer and redemption period stay in the raw record: the V0023 claim tables
-(forced_sale, claim_holder, judgment_obligor) are not in this schema yet.
+  judgment_obligor  each debtor of a money judgment's writ (role principal, liability
+               unknown: the page prints neither a capacity nor a share); an equity case names
+               no debtor, so no obligor. Release of one defendant: not printed.
+Sale price, buyer and redemption period stay in the raw record (forced_sale and claim_holder
+are not written).
 """
 
 from __future__ import annotations
@@ -60,6 +63,7 @@ from typing import Any, ClassVar
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.html_table import tables
 from equity.adapters.http import PoliteClient, decode_body
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address, parse_line_city_zip
 from equity.matching.orgs import classify, clean
@@ -261,7 +265,7 @@ def polite_client() -> PoliteClient:
 
 class PolkSheriffWrits(Adapter):
     source_id: ClassVar[str] = "ia.polk.sheriff_writs"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for each debtor
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
     # Daily polls (config/refresh.yaml, append mode) re-read writs already stored: the lake
@@ -501,11 +505,14 @@ class PolkSheriffWrits(Adapter):
             *(("other", n, None) for n in [" ".join(f.get("Attorney", "").split())] if n),
         ]
         seen: set[tuple[str, str]] = set()
+        debtors: list[str] = []
         for role, name, a in parties:
             key = (role, clean(name))
             if not key[1] or key in seen:
                 continue
             seen.add(key)
+            if role == "debtor":
+                debtors.append(stable_id(self.source_id, uid, role, key[1]))
             if a is not None:
                 yield NormalizedRow("address", a)
             nc = classify(name)
@@ -524,5 +531,6 @@ class PolkSheriffWrits(Adapter):
             principal=amount, interest=None, costs=None, rate=None,
             judgment_type="other" if equity_case else "money", lien_instrument_uid=None,
         )  # fmt: skip
+        yield from obligor_rows(ctx, judgment_uid, debtors)
         yield ctx.fact("judgment_event", judgment_uid=judgment_uid, event="execution_issued",
                        event_date=bound, amount=amount)  # fmt: skip

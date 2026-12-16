@@ -1,0 +1,43 @@
+# Which indexed sources each watch kind reads (equity.watch, docs/search.md "Watchlists").
+# Source ids are matched as globs. Nothing here weighs a record: a kind only says which list
+# a row came from, so an alert can say "a sheriff sale list names ..." instead of "a document".
+
+# Forced-sale lists: sheriff, constable and writ sales, tax sales and auctions, tax deeds,
+# forfeited-land, upset, judicial, repository and commissioner sales, as their source ids name
+# them. Market sales files (*.last_sale, *.property_sales, *.parcel_sales) are not forced sales
+# and are left out, as are writ lists that are mostly executions (ia.polk.sheriff_writs). Every tax_sale_events row (a tax-sale list's stages) is a forced-sale row
+# whatever its source.
+forced_sale_sources:
+  - "*.sheriff_sales"
+  - "*.sheriff_writ_sales"
+  - "*.constable_sales"
+  - "*.constable*_writ_sales"
+  - "*.tax_sale"
+  - "*.tax_sale_*"
+  - "*.tax_sales"
+  - "*.tax_lien_sale"
+  - "*.delinquent_tax_sale"
+  - "*.tax_deed_sales"
+  - "*.tax_deed_auction"
+  - "*.tax_auction"
+  - "*.tax_auctions"
+  - "*.back_tax_auction"
+  - "*.forfeited_land_sale"
+  - "*.upset_sale"
+  - "*.upset_sales"
+  - "*.judicial_sale"
+  - "*.judicial_sales"
+  - "*.repository_sales"
+  - "*.commissioner_sale_results"
+  - "*.foreclosure_sales"
+  - "*.civil_sales"
+  - "*.treasury_sales"
+  - "*.post_third_sale"
+
+# Opportunity categories (config/opportunity_categories.yaml) whose source_records selectors
+# list the sources of each kind, so the two never drift apart.
+payee_categories: [government_receivables]   # checkbooks, vendor payments, federal awards
+surplus_categories: [surplus_funds]           # excess proceeds / excess funds lists
+
+# Recorded document types that are UCC filings (financing statements and fixture filings).
+ucc_doc_types: [FIXTURE_FILING]

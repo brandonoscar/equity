@@ -79,7 +79,8 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              use code is residential under config/derived_facts.yaml
                              residential_land_use (a parcel is residential when any listed
                              source's code for it matches); counted only over parcels with a
-                             code from a listed source, no row when there are none
+                             code from a listed source that its code table defines (see
+                             parcel_land_use below), no row when there are none
   homestead_exemption_parcels  of those, parcels whose latest assessment year with a homestead
                              value says homestead; no row unless every one has a value
   homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
@@ -239,7 +240,12 @@ mortgages (the records are complete to then), so a re-run on the same lake gives
 rows. run_id: rule, version, as_of and a digest of the sources the run reads. row_id: a
 digest of the run, rule, fact, subject, related record and text value.
 
-Output: derived_fact.parquet in the run's derived folder (git-ignored: it names parties by id).
+Output: derived_fact.parquet in the run's derived folder (git-ignored: it names parties by id),
+and parcel_land_use.parquet: each parcel linked to a person at confirmed level, with each
+listed owner source's land use code that its code table defines (config/derived_facts.yaml
+residential_land_use): the code, residential yes/no under that table, manufactured_home yes
+where the table defines the code as a manufactured or mobile home (else null, never no), and
+the table's citation. A code the table does not define has no row (unknown).
 """
 
 from __future__ import annotations
@@ -247,6 +253,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -264,8 +271,10 @@ from equity.matching.resolve import (
 )
 
 RULE_ID = "derived_facts"
-RULE_VERSION = "1"
-TABLES = ("derived_fact",)
+# 2: residential land use per owner source from code tables (published / manufactured_home),
+# parcel_land_use output.
+RULE_VERSION = "2"
+TABLES = ("derived_fact", "parcel_land_use")
 CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
@@ -275,7 +284,8 @@ NOT_YET = {
 
 V = "VARCHAR"
 CASE_COLS = {"case_uid": V, "filed_on": "DATE", "jurisdiction": V}
-PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V}
+PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V,
+               "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
              "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid_to": "DATE"}
@@ -304,11 +314,53 @@ QOZ_COLS = {"geo_type": V, "geoid": V, "measure": V, "value": "DOUBLE", "vintage
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
+@dataclass(frozen=True)
+class LandUseTable:
+    """One owner source's reading of its land use codes (full-match regular expressions):
+    which codes are dwellings, which the publisher defines as manufactured or mobile homes,
+    which codes the cited table defines at all (None: every code), and the table cited."""
+
+    residential: str
+    manufactured_home: str | None = None
+    published: str | None = None
+    table: str | None = None
+
+
+LAND_USE_KEYS = {"residential", "manufactured_home", "published", "table"}
+
+
+def land_use_tables(config_dir: Path | None = None) -> dict[str, LandUseTable]:
+    """Owner source -> LandUseTable from config/derived_facts.yaml residential_land_use. An
+    entry is a pattern (every code classified) or a mapping with residential and table, and
+    optionally manufactured_home and published."""
+    data = _load(CONFIG, config_dir)
+    out: dict[str, LandUseTable] = {}
+    for key, v in (data.get("residential_land_use") or {}).items():
+        src = str(key)
+        if isinstance(v, str):
+            out[src] = LandUseTable(v)
+            continue
+        if not isinstance(v, dict):
+            raise ValueError(f"{CONFIG}: residential_land_use.{src} must be a pattern or a mapping")
+        unknown = sorted(set(v) - LAND_USE_KEYS)
+        if unknown:
+            raise ValueError(f"{CONFIG}: residential_land_use.{src}: unknown keys {unknown}")
+        if not isinstance(v.get("residential"), str) or not isinstance(v.get("table"), str):
+            raise ValueError(
+                f"{CONFIG}: residential_land_use.{src} needs residential and table (its code table)"
+            )
+        opt = {k: str(v[k]) if v.get(k) is not None else None
+               for k in ("manufactured_home", "published")}  # fmt: skip
+        out[src] = LandUseTable(str(v["residential"]), opt["manufactured_home"],
+                                opt["published"], str(v["table"]))  # fmt: skip
+    return out
+
+
 def classifications(config_dir: Path | None = None) -> tuple[dict[str, str], dict[str, str]]:
     """(owner source -> residential land use code pattern, deed source -> name order) from
     config/derived_facts.yaml. Patterns are full-match regular expressions."""
     data = _load(CONFIG, config_dir)
-    res = {str(k): str(v) for k, v in (data.get("residential_land_use") or {}).items()}
+    res = {k: t.residential for k, t in land_use_tables(config_dir).items()}
     order = {str(k): str(v) for k, v in (data.get("deed_name_order") or {}).items()}
     bad = sorted(k for k, v in order.items() if v not in NAME_ORDERS)
     if bad:
@@ -1338,13 +1390,28 @@ SELECT DISTINCT so.person_id, m.parcel_uid
 FROM match_subject m JOIN subject_of so ON so.subject = m.subject
 WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL;
 {company_lots}
+-- Each listed owner source's current land use code of those parcels, read with its code
+-- table; a code the table does not define (published) has no row: its land use is unknown.
+CREATE OR REPLACE TEMP TABLE parcel_land_use AS
+WITH c AS (
+    SELECT DISTINCT p.parcel_uid, p.source_id, trim(p.land_use_code) AS land_use_code
+    FROM df_parcel p
+    WHERE p.superseded_at IS NULL AND trim(coalesce(p.land_use_code, '')) <> ''
+      AND p.parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+)
+SELECT c.parcel_uid, c.source_id, c.land_use_code,
+       regexp_full_match(c.land_use_code, r.pattern) AS residential,
+       CASE WHEN r.manufactured IS NOT NULL
+                 AND regexp_full_match(c.land_use_code, r.manufactured) THEN true
+       END AS manufactured_home,
+       r.code_table
+FROM c JOIN df_res r ON r.source_id = c.source_id
+WHERE r.published IS NULL OR regexp_full_match(c.land_use_code, r.published)
+ORDER BY c.parcel_uid, c.source_id, c.land_use_code;
 CREATE OR REPLACE TEMP TABLE df_land AS
-SELECT p.parcel_uid, bool_or(regexp_full_match(trim(p.land_use_code), r.pattern))
-           AS residential
-FROM df_parcel p JOIN df_res r ON r.source_id = p.source_id
-WHERE trim(coalesce(p.land_use_code, '')) <> ''
-  AND p.parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
-GROUP BY p.parcel_uid;
+SELECT parcel_uid, bool_or(residential) AS residential
+FROM parcel_land_use
+GROUP BY parcel_uid;
 CREATE OR REPLACE TEMP TABLE df_home AS
 SELECT parcel_uid, arg_max(homestead, tax_year) AS homestead FROM o_assess
 WHERE homestead IS NOT NULL AND tax_year IS NOT NULL
@@ -1796,6 +1863,7 @@ def compute(
     (entities, transfers, equity, lien_status) for the given sources. `sources` is every
     source the run reads (for name_frequency_in_state and the run id)."""
     residential, name_order = classifications(config_dir)
+    tables = land_use_tables(config_dir)
     attrs, _restricted = kind_attributes()
     kinds = debt_kinds()
     con.execute(ROWS_SQL)
@@ -1889,9 +1957,12 @@ def compute(
         con.executemany("INSERT INTO df_obligor_pat VALUES (?, ?, ?)", pats)
     con.execute(OBLIGOR_SQL)
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
-    con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR, "
+                "manufactured VARCHAR, published VARCHAR, code_table VARCHAR)")  # fmt: skip
     if residential:
-        con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
+        con.executemany("INSERT INTO df_res VALUES (?, ?, ?, ?, ?)", [
+            (src, pat, *_extras(tables.get(src), pat)) for src, pat in sorted(residential.items())
+        ])  # fmt: skip
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
     if _table_exists(con, "owners"):
@@ -1936,6 +2007,14 @@ def compute(
         FINAL_SQL,
         {"run_id": run_id(as_of, sources), "version": RULE_VERSION, "as_of": as_of},
     )
+
+
+def _extras(table: LandUseTable | None, pattern: str) -> tuple[str | None, str | None, str | None]:
+    """(manufactured_home, published, table) of a source's code table, when the table is the
+    one whose residential pattern is used; nothing otherwise."""
+    if table is None or table.residential != pattern:
+        return None, None, None
+    return table.manufactured_home, table.published, table.table
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:

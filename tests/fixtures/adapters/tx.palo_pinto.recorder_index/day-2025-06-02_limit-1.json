@@ -1,0 +1,541 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 48,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 87EB63"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:27 PM"
+     ]
+    }
+   },
+   "desc": "Deputation",
+   "docid": "DOC537S41",
+   "number": "DEP2025-0190",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: DEP Volume: 2 Page: 190"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 67252E"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B0F0E7",
+      "TESTOWNER 4C4454"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:59 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC537S52",
+   "number": "2025-00003050",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 116"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F3B16B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4FBEB7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:47 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC537S51",
+   "number": "2025-00003049",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 107"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F3B16B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4FBEB7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:47 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF RENTS",
+   "docid": "DOC537S50",
+   "number": "2025-00003048",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 101"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50E7B7"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5A4E10"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:25 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE",
+   "docid": "DOC537S46",
+   "number": "2025-00003045",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 82"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9CD043",
+      "TESTOWNER A006EE"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 024E82"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:23 PM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOC537S45",
+   "number": "2025-00003044",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 79"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F1ABA2"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AEB27C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:18 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN",
+   "docid": "DOC537S44",
+   "number": "2025-00003043",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "2025-00003043",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 76"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 76821C CORP"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FEA1E6"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:22 PM"
+     ]
+    }
+   },
+   "desc": "EASEMENT",
+   "docid": "DOC537S39",
+   "number": "2025-00003039",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 65"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C3700E"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7FB26B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:16 PM"
+     ]
+    }
+   },
+   "desc": "HOMESTEAD AFFIDAVIT/DECLARATION/DESIGNATION",
+   "docid": "DOC537S35",
+   "number": "2025-00003035",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 56"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2C651D"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3DC728"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:11 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT OF HEIRSHIP",
+   "docid": "DOC537S31",
+   "number": "2025-00003031",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2596 Page: 21"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FC439B LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4564E0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:48 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOC537S23",
+   "number": "2025-00003023",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "2025-00003023",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 864"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E1261F"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER A2AAE1",
+      "TESTOWNER 97BE9B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:11 AM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION",
+   "docid": "DOC537S18",
+   "number": "2025-00003019",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "",
+     "number": "2025-00003019",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 842"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 930F33"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8E8970",
+      "TESTOWNER D545F7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:03 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOC537S15",
+   "number": "2025-00003016",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 829"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER CC356E LLC",
+      "TESTOWNER 5E6FF9"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3F3D80 LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:03 AM"
+     ]
+    }
+   },
+   "desc": "TRANSFER OF LIEN",
+   "docid": "DOC537S13",
+   "number": "2025-00003014",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 793"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3F3D80 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5E6FF9"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:03 AM"
+     ]
+    }
+   },
+   "desc": "MECHANIC'S LIEN",
+   "docid": "DOC537S12",
+   "number": "2025-00003013",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 782"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D612BB"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER E824D3",
+      "TESTOWNER F4DE85",
+      "TESTOWNER A12150",
+      "TESTOWNER 1EBD9E"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:44 AM"
+     ]
+    }
+   },
+   "desc": "DEED - FROM ESTATE",
+   "docid": "DOC537S9",
+   "number": "2025-00003010",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 766"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DF6548"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F4DE85"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:44 AM"
+     ]
+    }
+   },
+   "desc": "CERTIFIED COPY OF PROBATE",
+   "docid": "DOC537S8",
+   "number": "2025-00003009",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 754"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D75162"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 141AD6"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:33 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF ROYALTY INTEREST",
+   "docid": "DOC537S5",
+   "number": "2025-00003006",
+   "related": null,
+   "stamp": null,
+   "volref": "Book: OR Volume: 2595 Page: 731"
+  }
+ ],
+ "search_id": "DOCSEARCH399S1",
+ "total": 48
+}

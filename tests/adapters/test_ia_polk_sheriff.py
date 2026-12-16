@@ -319,3 +319,16 @@ def test_fixture_writs() -> None:
     roles = Counter(r["role"] for r in _of(out, "case_party"))
     assert roles["creditor"] > 0 and roles["debtor"] > 0 and roles["other"] > 0
     assert all(p["raw_name"].startswith("TESTOWNER") for p in _of(out, "party"))
+
+
+def test_each_debtor_of_a_money_writ_owes_its_judgment() -> None:
+    two = {**WRIT, "Plaintiff": "TESTCREDIT LLC", "Defendant": "ANN TESTOWNER, BOB TESTOWNER"}
+    out = _norm([record(200000, two)])
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    (j,) = _of(out, "judgment")
+    obligors = _of(out, "judgment_obligor")
+    assert sorted(names[o["party_id"]] for o in obligors) == ["ANN TESTOWNER", "BOB TESTOWNER"]
+    assert {(o["judgment_uid"], o["role"], o["liability"]) for o in obligors} == {
+        (j["judgment_uid"], "principal", "unknown")}  # fmt: skip
+    # an equity case's defendants (junior lienholders, occupants) are not named debtors
+    assert _of(_norm([record(1261, SALE, SALE_HISTORY)]), "judgment_obligor") == []

@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "amount_available": "20,754.50",
+   "certificate": "6032024",
+   "previous_owner": "",
+   "property_id": "032528340700014223",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "155-2026"
+  },
+  {
+   "amount_available": "20,346.87",
+   "certificate": "5992024",
+   "previous_owner": "",
+   "property_id": "032528340700014216",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "172-2026"
+  },
+  {
+   "amount_available": "20,925.76",
+   "certificate": "5242024",
+   "previous_owner": "",
+   "property_id": "032528340700012200",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "190-2026"
+  },
+  {
+   "amount_available": "86,385.71",
+   "certificate": "19272024",
+   "previous_owner": "",
+   "property_id": "092529365300010060",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "193-2026"
+  },
+  {
+   "amount_available": "69,278.30",
+   "certificate": "22902024",
+   "previous_owner": "",
+   "property_id": "112630060907440030",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "194-2026"
+  },
+  {
+   "amount_available": "79,708.21",
+   "certificate": "22912024",
+   "previous_owner": "",
+   "property_id": "112630060907440040",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "195-2026"
+  },
+  {
+   "amount_available": "8,988.95",
+   "certificate": "44602024",
+   "previous_owner": "",
+   "property_id": "242833000033110010",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "216-2026"
+  },
+  {
+   "amount_available": "4,147.54",
+   "certificate": "49232024",
+   "previous_owner": "",
+   "property_id": "252833000001610000",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-11-10",
+   "tax_deed": "218-2026"
+  },
+  {
+   "amount_available": "185,873.81",
+   "certificate": "41862024",
+   "previous_owner": "",
+   "property_id": "222630007700010450",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-10-13",
+   "tax_deed": "145-2026"
+  },
+  {
+   "amount_available": "17,143.28",
+   "certificate": "45842024",
+   "previous_owner": "",
+   "property_id": "252628610005640170",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-09-15",
+   "tax_deed": "082-2026"
+  },
+  {
+   "amount_available": "35,971.05",
+   "certificate": "46142024",
+   "previous_owner": "",
+   "property_id": "252628610006500040",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-09-15",
+   "tax_deed": "084-2026"
+  },
+  {
+   "amount_available": "23,257.35",
+   "certificate": "47692024",
+   "previous_owner": "",
+   "property_id": "252628612818090080",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-09-15",
+   "tax_deed": "101-2026"
+  },
+  {
+   "amount_available": "8,121.74",
+   "certificate": "61362024",
+   "previous_owner": "",
+   "property_id": "3627316000000L1620",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-08-18",
+   "tax_deed": "69-2026"
+  },
+  {
+   "amount_available": "10,608.37",
+   "certificate": "34492024",
+   "previous_owner": "",
+   "property_id": "182529184900011105",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-08-18",
+   "tax_deed": "78-2026"
+  },
+  {
+   "amount_available": "22,262.49",
+   "certificate": "37342024",
+   "previous_owner": "",
+   "property_id": "182733272000011140",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-08-18",
+   "tax_deed": "79-2026"
+  },
+  {
+   "amount_available": "14,219.45",
+   "certificate": "61132024",
+   "previous_owner": "",
+   "property_id": "3627316000000L1000",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-07-07",
+   "tax_deed": "43-2026"
+  },
+  {
+   "amount_available": "3,274.65",
+   "certificate": "36692024",
+   "previous_owner": "",
+   "property_id": "182732000022330020",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-06-16",
+   "tax_deed": "41-2026"
+  },
+  {
+   "amount_available": "6,651.01",
+   "certificate": "61062024",
+   "previous_owner": "",
+   "property_id": "3627316000000K2380",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-06-16",
+   "tax_deed": "44-2026"
+  },
+  {
+   "amount_available": "1,122.06",
+   "certificate": "52282023",
+   "previous_owner": "",
+   "property_id": "31273260002444001M",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "002-2026"
+  },
+  {
+   "amount_available": "5,315.97",
+   "certificate": "56222023",
+   "previous_owner": "",
+   "property_id": "35273160001431001J",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "004-2026"
+  },
+  {
+   "amount_available": "3,123.01",
+   "certificate": "52702023",
+   "previous_owner": "",
+   "property_id": "31273260004341000N",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "009-2026"
+  },
+  {
+   "amount_available": "3,463.56",
+   "certificate": "56232023",
+   "previous_owner": "",
+   "property_id": "35273160001432001J",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "014-2026"
+  },
+  {
+   "amount_available": "2,629.99",
+   "certificate": "56162023",
+   "previous_owner": "",
+   "property_id": "35273160001122002J",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "017-2026"
+  },
+  {
+   "amount_available": "2,035.39",
+   "certificate": "56312023",
+   "previous_owner": "",
+   "property_id": "35273160004143007J",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "018-2026"
+  },
+  {
+   "amount_available": "3,037.27",
+   "certificate": "46102019",
+   "previous_owner": "",
+   "property_id": "22252900U001240000",
+   "report_date": "2026-12-15",
+   "sale_date": "2026-05-19",
+   "tax_deed": "15-2026"
+  }
+ ],
+ "url": "https://courts.osceolaclerk.com/reports/TaxDeedsSurplusFundsAvailableWeb.pdf"
+}

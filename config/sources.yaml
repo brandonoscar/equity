@@ -126,6 +126,39 @@ tx.taylor.recorder_index:
 tx.williamson.recorder_index:
   min_interval_s: 3.0
 
+tx.andrews.recorder_index:
+  min_interval_s: 3.0
+
+tx.ector.recorder_index:
+  min_interval_s: 3.0
+
+tx.kaufman.recorder_index:
+  min_interval_s: 3.0
+
+tx.lamar.recorder_index:
+  min_interval_s: 3.0
+
+tx.mills.recorder_index:
+  min_interval_s: 3.0
+
+tx.navarro.recorder_index:
+  min_interval_s: 3.0
+
+tx.palo_pinto.recorder_index:
+  min_interval_s: 3.0
+
+tx.randall.recorder_index:
+  min_interval_s: 3.0
+
+tx.rockwall.recorder_index:
+  min_interval_s: 3.0
+
+tx.winkler.recorder_index:
+  min_interval_s: 3.0
+
+tx.wood.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

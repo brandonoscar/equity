@@ -33,6 +33,7 @@ from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
 from equity.adapters.federal.courtlistener_bankruptcy import CourtListenerBankruptcyDockets
 from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
+from equity.adapters.federal.courtlistener_registrations import CourtListenerJudgmentRegistrations
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
@@ -105,7 +106,9 @@ from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
+from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
+from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.nj_sr1a import NewJerseySR1A
@@ -114,9 +117,11 @@ from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
+from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
+from equity.adapters.pjm_queue import PJMInterconnectionQueue
 from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
@@ -247,6 +252,7 @@ _ALL: tuple[type[Adapter], ...] = (
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
     *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
+    *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
@@ -254,6 +260,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FJCDirectCivilJudgments,
     CourtListenerDockets,
     CourtListenerBankruptcyDockets,
+    CourtListenerJudgmentRegistrations,
     EPAJudicialCases,
     EPAAdministrativeOrders,
     HudFhaReo,
@@ -309,9 +316,13 @@ _ALL: tuple[type[Adapter], ...] = (
     CMSRevokedProviders,
     FDADrugEstablishments,
     EIA860,
+    OsmSubstations,  # OpenStreetMap power=substation, PJM states (ODbL)
+    PJMInterconnectionQueue,  # PJM queue export, saved by hand
     *FCC_ULS_ADAPTERS,  # FAAAircraftRegistry joins once a hand-saved fixture exists
     PrinceGeorgesProperty,
     NYNameHistory,
+    ColoradoNameChanges,
+    ConnecticutNameChanges,
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,

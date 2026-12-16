@@ -15,15 +15,26 @@ Sections (each from an existing deterministic query):
                as printed, the deed subtype its recorder's code table names; each grantee's
                holding runs from its deed to the next deed; and the chain facts (gap, repeat
                conveyance, co-owner change, owner unknown, no deed loaded)
-  encumbrances the lien stack (equity.forensic.priority_stack): mortgages and debts recorded
-               against the parcel, whether a recorded release points at each, its assignments,
-               and who the deed chain vests the parcel in on its recording date
+  encumbrances the lien stack (equity.forensic.priority_stack): mortgages, debts and land
+               contracts (vendor and vendee named) recorded against the parcel, whether a
+               recorded release points at each, its assignments, and who the deed chain vests
+               the parcel in on its recording date
   judgments    per holder in the chain (and owner of record): judgments against a record with
                the holder's exact name_key in the parcel's state, dated during, before or after
                the holding. Name only: a lead, never a finding that the holder is the debtor
   tax          tax delinquency listings
   gaps         what the loaded data cannot show for this parcel (no deed source, no value,
                documents past the last load, ...)
+
+With --as-of (docs/search.md "Title report and claim package as of a date", AS_OF_RULE): the
+encumbrances are the stack on that date (recorded on or before it, released only by a release
+recorded on or before it), tax listings observed by then, and three more sections:
+  stack_on_as_of   value of the latest tax year up to the date, owners and mortgages open then
+  suits_pending    lis pendens on the parcel open then; court cases filed by then and not
+                   disposed by then naming a holder on the date (exact name_key, lead only)
+  preserved_funds  surplus/excess-funds list rows on the parcel dated by then, garnishment
+                   answers docketed by then in those cases, and what is not loaded
+Valid time is the recording date; the index has no transaction-time history.
 
 A document recorded outside the loaded sources and periods does not appear: the report is
 of the index, not of the county's records. Output: data/derived/title_reports/<parcel>.json
@@ -36,13 +47,14 @@ import argparse
 import json
 import sys
 from datetime import UTC, date, datetime
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
-from equity import chain_of_title
-from equity.forensic import _judgments, _same_name, priority_stack
+from equity import chain_of_title, docket_events, opportunities
+from equity.forensic import AS_OF_RULE, _judgments, _same_name, priority_stack
 from equity.search import _doc_table, _in, _rows, names_by_party, owners_as_of, show_parcel
 from equity.search_index import DEFAULT_DB, connect
 
@@ -109,6 +121,141 @@ def _holder_judgments(
     return sorted(out, key=lambda r: (r["holder"], r["dated"], r["judgment_ref"]))
 
 
+SUIT_ROLES = ("debtor", "defendant")  # the roles forensic._judgments reads as the obligor's
+GARNISHMENT_ANSWERS = ("garnishment_answer", "garnishment_answer_nothing_held")
+PENDING_RULE = (
+    "a court case is pending on the date when it was filed on or before it and no disposition "
+    "(closed_on) is dated on or before it; a lis pendens when it was recorded on or before it "
+    "and no release pointing at it was recorded on or before it (an event dated on the day "
+    "itself has happened: the index has no time of day)"
+)
+NOT_LOADED = (
+    "registry-of-court deposits: no loaded source lists funds paid into a court registry",
+    "surplus claims and their status (lake tables forced_sale and surplus_claim) are not in "
+    "the search index: whether a listed surplus was claimed, paid or escheated by the date "
+    "is not shown",
+    "garnishment rows (lake judgment_event) are not in the search index: garnishment answers "
+    "are read only from the docket entries of courts with a docket_events table "
+    "(config/courts_state/)",
+    "the lis pendens to court case links (lake instrument_case) are not in the search index: "
+    "a lis pendens is not tied to its case here, and a court case is tied to the parcel only "
+    "by a holder's exact name in the parcel's state (a lead, not identity)",
+)
+
+
+def _holders_on(vesting: dict[str, Any]) -> list[dict[str, Any]]:
+    """The names the records show holding the parcel on the as-of date: snapshot owners in
+    force, grantees of the last deed recorded by then, and holders by the deed chain."""
+    on = vesting["on_as_of"]
+    out = [(o["raw_name"], o["ref"]) for o in on.get("snapshot_owners", [])]
+    last = on.get("last_deed")
+    if last:
+        out += [(n, last["instrument_uid"]) for n in last.get("grantees") or []]
+    out += [(h["raw_name"], h["ref"]) for h in vesting.get("chain_on_as_of", [])]
+    seen: set[str] = set()
+    holders = []
+    for name, via in out:
+        if name and name not in seen:
+            seen.add(name)
+            holders.append({"name": name, "via": via})
+    return holders
+
+
+def _cases_by_holder(
+    con: duckdb.DuckDBPyConnection, holders: list[dict[str, Any]], state: str | None, on: date
+) -> list[dict[str, Any]]:
+    """Court cases filed on or before the date naming a holder's exact name_key in the
+    parcel's state in an obligor role (SUIT_ROLES), with the pending rule applied."""
+    out: list[dict[str, Any]] = []
+    if not state:
+        return out
+    for h in holders:
+        row = con.execute("SELECT name_key(?)", [h["name"]]).fetchone()
+        key = str(row[0]) if row and row[0] else ""
+        if len(key.split()) < 2:  # a one-word name says nothing (matcher: surname only)
+            continue
+        records = set(_same_name(con, key, state))
+        ids = {p for _s, p in records}
+        if not ids:
+            continue
+        rows = _rows(con, f"""
+            SELECT c.source_id, c.case_uid, c.court_id, c.case_number, c.case_type,
+                   c.nature_of_suit, c.filed_on, c.closed_on, c.status, cp.party_id, cp.role
+            FROM case_parties cp JOIN cases c USING (source_id, case_uid)
+            WHERE cp.party_id IN {_in(ids)} AND cp.role IN {_in(SUIT_ROLES)}
+              AND c.filed_on <= ?
+            ORDER BY c.filed_on, c.source_id, c.case_uid""", [on])  # noqa: S608  # fmt: skip
+        for r in rows:
+            if (r["source_id"], r.pop("party_id")) not in records:
+                continue
+            r["ref"] = f"{r['source_id']}:{r['case_uid']}"
+            r["holder"], r["via"] = h["name"], h["via"]
+            r["pending"] = r["closed_on"] is None or r["closed_on"] > on
+            r["basis"] = "same name_key in the state (lead, not identity)"
+            out.append(r)
+    return sorted(out, key=lambda r: (str(r["filed_on"]), r["ref"], r["holder"]))
+
+
+def suits_pending(
+    con: duckdb.DuckDBPyConnection,
+    stack: dict[str, Any],
+    cases: list[dict[str, Any]],
+    on: date,
+) -> dict[str, Any]:
+    """The suits pending on the date (PENDING_RULE): lis pendens on the parcel from the
+    as-of stack, and the holder-name court cases still open then."""
+    lis = [{"ref": f"{e['source_id']}:{e['instrument_uid']}", "recorded_on": e["recorded_on"],
+            "doc_type_raw": e.get("doc_type_raw"), "parties": e.get("parties", []),
+            "release_recorded_on": e.get("release_recorded_on")}
+           for e in stack.get("encumbrances", [])
+           if e["doc_type"] == "LIS_PENDENS" and not e["released"]]  # fmt: skip
+    return {
+        "as_of": on.isoformat(),
+        "rule": PENDING_RULE,
+        "lis_pendens": lis,
+        "court_cases_by_holder_name": [c for c in cases if c["pending"]],
+    }
+
+
+def preserved_funds(
+    con: duckdb.DuckDBPyConnection, uid: str, cases: list[dict[str, Any]], on: date
+) -> dict[str, Any]:
+    """Funds the loaded records show held by the date: rows of the surplus/excess-funds lists
+    (config/opportunity_categories.yaml surplus_funds sources) recorded against the parcel on
+    or before it, and garnishment answers docketed by then in the holder-name court cases;
+    with what is not loaded named."""
+    cat = opportunities.load().category("surplus_funds")
+    globs = [str(g) for sel in cat.selectors if sel.kind == "source_records"
+             for g in sel.get("sources") or []]  # fmt: skip
+    ids = [str(r[0]) for r in con.execute("SELECT source_id FROM sources").fetchall()
+           if any(fnmatchcase(str(r[0]), g) for g in globs)]  # fmt: skip
+    surplus = _rows(con, f"""
+        SELECT i.source_id || ':' || i.instrument_uid AS ref, i.doc_type_raw,
+               i.recorded_on, i.amount
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.source_id IN {_in(ids)} AND i.recorded_on <= ?
+        ORDER BY i.recorded_on, ref""", [uid, on]) if ids else []  # noqa: S608  # fmt: skip
+    events = docket_events.events_for(con, {c["case_uid"] for c in cases})
+    keys = {(c["source_id"], c["case_uid"]): c for c in cases}
+    answers = [{"case_ref": f"{e['source_id']}:{e['case_uid']}", "entry_no": e["entry_no"],
+                "entry_date": e["entry_date"], "event": e["event"], "text": e["text"],
+                "holder": keys[(e["source_id"], e["case_uid"])]["holder"]}
+               for e in events or []
+               if (e["source_id"], e["case_uid"]) in keys and e["event"] in GARNISHMENT_ANSWERS
+               and e["entry_date"] is not None and e["entry_date"] <= on]  # fmt: skip
+    not_loaded = list(NOT_LOADED)
+    if events is None:
+        not_loaded.append("the index has no docket_events table (built by compact): no "
+                          "garnishment answer is read")  # fmt: skip
+    return {
+        "as_of": on.isoformat(),
+        "surplus_lists": surplus,
+        "surplus_sources": globs,
+        "garnishment_answers": answers,
+        "not_loaded": not_loaded,
+    }
+
+
 def report(
     con: duckdb.DuckDBPyConnection, parcel: str, as_of: date | None = None
 ) -> dict[str, Any] | None:
@@ -139,8 +286,9 @@ def report(
     summary = chain_of_title.summary(periods, chain_of_title.chain_facts(con, [uid]))
     # each encumbrance carries vesting_at_recording: who the deed chain vests the parcel in
     # on its recording date (equity.forensic.priority_stack)
-    stack = priority_stack(con, uid)
-    tax = [t for r in records for t in r.get("tax_delinquency", [])]
+    stack = priority_stack(con, uid, as_of=as_of)
+    tax = [t for r in records for t in r.get("tax_delinquency", [])
+           if as_of is None or (t.get("observed_on") or date.max) <= as_of]  # fmt: skip
     gaps = []
     if periods is None:
         gaps.append("the index has no deed chain (ownership_periods, built by compact): "
@@ -157,9 +305,12 @@ def report(
                     "indexed by name only, without a parcel id, is not tied to it)")  # fmt: skip
     if not state:
         gaps.append("the parcel's source has no state: judgments by name were not searched")
+    if stack.get("undated_left_out"):
+        gaps.append(f"{stack['undated_left_out']} encumbrance(s) on the parcel have no recording "
+                    "date loaded: left out of the stack on the date")  # fmt: skip
     gaps.append("documents recorded after each source's last load, and in sources not "
                 "loaded, are not in this report")  # fmt: skip
-    return {
+    out: dict[str, Any] = {
         "parcel_uid": uid,
         "as_of": today.isoformat(),
         "parcel": [
@@ -194,6 +345,17 @@ def report(
         "tax_delinquency": tax,
         "gaps": gaps,
     }
+    if as_of is None:
+        return out
+    cases = _cases_by_holder(con, _holders_on(out["vesting"]), state, as_of)
+    out["as_of_rule"] = AS_OF_RULE
+    out["stack_on_as_of"] = {k: stack.get(k) for k in (
+        "value", "value_tax_year", "value_basis", "value_source_id", "owners_of_record",
+        "owners_basis", "owner_share", "undated_left_out", "mortgages_open",
+        "tax_delinquencies", "positions")}  # fmt: skip
+    out["suits_pending"] = suits_pending(con, stack, cases, as_of)
+    out["preserved_funds"] = preserved_funds(con, uid, cases, as_of)
+    return out
 
 
 def _money(v: Any) -> str:
@@ -216,6 +378,8 @@ def markdown(r: dict[str, Any]) -> str:
              "index only; see Gaps.", "", "## Parcel", "",
              "| Source | Situs | Value | Tax year | Homestead |",
              "|---|---|---|---|---|"]  # fmt: skip
+    if r.get("as_of_rule"):
+        lines[3:3] = ["", f"As-of rule: {r['as_of_rule']}."]
     for p in r["parcel"]:
         basis = "appraised" if p.get("appraised_total") else "assessed"
         value = _money(p.get("appraised_total") or p.get("assessed_value"))
@@ -266,10 +430,28 @@ def markdown(r: dict[str, Any]) -> str:
                 or "none in the loaded deeds"
             )
         )
+        kind = e["doc_type"]
+        if e.get("kind") == "land_contract":  # vendor and vendee as the index names them
+            kind += (
+                f" (vendor: {'; '.join(e.get('secured_party') or []) or 'not named'}; "
+                f"vendee: {'; '.join(e.get('debtor_side') or []) or 'not named'})"
+            )
+        release = (_release(e, r) if "as_of_rule" in r
+                   else "found" if e["released"] else "none found")  # fmt: skip
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
-                     f"{e['doc_type']} | {_money(e.get('amount'))} | "
-                     f"{'found' if e['released'] else 'none found'} | {assigned} | "
+                     f"{kind} | {_money(e.get('amount'))} | {release} | {assigned} | "
                      f"{held} |")  # fmt: skip
+    on = r.get("stack_on_as_of")
+    if on:
+        m = on["mortgages_open"]
+        lines += ["", f"On {r['as_of']}: value {_money(on['value'])} "
+                  f"{on['value_basis'] or ''} (tax year {on['value_tax_year'] or 'none loaded'}); "
+                  f"{len(m['refs'])} mortgages open "
+                  f"({', '.join(f'`{x}`' for x in m['refs']) or 'none'}), "
+                  f"{_money(m['principal_known'])} principal stated, "
+                  f"{m['without_amount']} without an amount; owners by name "
+                  f"{on['owners_of_record']} ({on['owners_basis'] or 'none loaded'}). The "
+                  "Parcel table shows the latest value loaded."]  # fmt: skip
     lines += ["", "## Judgments against holders' names (leads)", "",
               "| Holder | Judgment | Dated | Period of holding |", "|---|---|---|---|"]  # fmt: skip
     for j in r["judgments_by_holder"]:
@@ -278,8 +460,48 @@ def markdown(r: dict[str, Any]) -> str:
     lines += [f"- {t.get('source_id')}: {t.get('certificate_no') or ''} "
               f"{t.get('status_raw') or ''} (observed {t.get('observed_on')})"
               for t in r["tax_delinquency"]] or ["- none listed"]  # fmt: skip
+    if "suits_pending" in r:
+        lines += _as_of_sections(r)
     lines += ["", "## Gaps", ""] + [f"- {g}" for g in r["gaps"]]
     return "\n".join(lines) + "\n"
+
+
+def _release(e: dict[str, Any], r: dict[str, Any]) -> str:
+    """The release column of an as-of report: a release counted on the date, one recorded
+    after it, one with no recording date (not counted), or none."""
+    if e["released"]:
+        return f"recorded {e.get('release_recorded_on')}"
+    if e.get("release_recorded_on"):
+        return f"recorded {e['release_recorded_on']}, after {r['as_of']}"
+    if e.get("release_without_date"):
+        return "release with no recording date loaded (not counted)"
+    return "none found"
+
+
+def _as_of_sections(r: dict[str, Any]) -> list[str]:
+    """Suits pending on the as-of date and funds preserved by it, as Markdown."""
+    sp, pf = r["suits_pending"], r["preserved_funds"]
+    lines = ["", f"## Suits pending on {r['as_of']}", "", f"Rule: {sp['rule']}.", ""]
+    lines += [f"- Lis pendens `{x['ref']}` recorded {x['recorded_on']}"
+              + (f" (release recorded {x['release_recorded_on']})"
+                 if x.get("release_recorded_on") else "")
+              for x in sp["lis_pendens"]] or ["- No lis pendens open on the parcel"]  # fmt: skip
+    lines += ["", "Court cases naming a holder's exact name in an obligor role (leads, not "
+              "identity):", "", "| Case | Number | Type | Filed | Closed | Status | Holder | "
+              "Role |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    lines += [f"| `{c['ref']}` | {c.get('case_number') or ''} | {c.get('case_type') or ''} | "
+              f"{c['filed_on']} | {c.get('closed_on') or ''} | {c.get('status') or ''} | "
+              f"{c['holder']} | {c['role']} |"
+              for c in sp["court_cases_by_holder_name"]]  # fmt: skip
+    lines += ["", f"## Funds preserved by {r['as_of']}", ""]
+    lines += [f"- Surplus list `{x['ref']}` {x.get('doc_type_raw') or ''} dated "
+              f"{x['recorded_on']}: {_money(x.get('amount'))}"
+              for x in pf["surplus_lists"]] or ["- No surplus list row on the parcel"]  # fmt: skip
+    lines += [f"- Garnishment answer in `{g['case_ref']}` entry {g['entry_no']} "
+              f"({g['entry_date']}, {g['event']}): {g['text']}"
+              for g in pf["garnishment_answers"]]  # fmt: skip
+    lines += ["", "Not loaded:", ""] + [f"- {x}" for x in pf["not_loaded"]]
+    return lines
 
 
 def write(r: dict[str, Any], out: Path = OUT) -> Path:
