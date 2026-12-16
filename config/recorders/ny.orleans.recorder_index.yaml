@@ -1,0 +1,138 @@
+# Orleans, NY: Orleans County Clerk official records index on Tyler Technologies
+# Self-Service (https://orleanscountyny-web.tylerhost.net/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-16 from the
+# site's own lists: search DOCSEARCH1333S1 (of 1 search form(s)
+# linked from the records menu) and its 94 document types
+# (POST search/documentTypes/DOCSEARCH1333S1).
+# How each type was mapped: default 47, excluded 1, lexicon 33, lexicon_neutral 2, rule 10, rule_neutral 1 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - NY: which recorded documents are judgment liens under NY law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: ny.orleans.recorder_index
+name: Orleans County Clerk official public records index (Tyler Self-Service)
+state: NY
+county_name: Orleans
+fips: "36073"
+base_url: https://orleanscountyny-web.tylerhost.net/web/
+search_id: DOCSEARCH1333S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://orleanscountyny-web.tylerhost.net/web/user/disclaimer
+  summary: "Orleans County Clerk disclaimer (read in full 2026-12-16): The Orleans County Clerk's office provides this web site as a public service. Information available on this web site is collected, maintained and provided solely for the convenience of the public users.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AA": {desc: "AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFMTTAX": {desc: "AFFIDAVIT TO PAY MORTGAGE TAX", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGR": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ALEASE": {desc: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ALEASEM": {desc: "ASSIGNMENT OF LEASE FOR MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPORT": {desc: "APPORTIONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRO": {desc: "APPROPRIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGNADD": {desc: "ADDITIONAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASNM": {desc: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASNR": {desc: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASSLRTP": {desc: "ASSIGNMENT OF LEASE RENTS W TP", doc_type: OTHER, grantors: other, grantees: other}
+  "BL": {desc: "BUILDING LOAN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BLINE": {desc: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "COAMEND": {desc: "CORPORATE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CODIS": {desc: "CORPORATE DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CORP": {desc: "CERTIFICATE OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPREL": {desc: "CORPORATIONS - RELIGIOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPS": {desc: "CORPORATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DBA": {desc: "DOING BUSINESS AS", doc_type: OTHER, grantors: other, grantees: other}
+  "DBAAMEND": {desc: "DBA AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DBDIS": {desc: "DBA DISCONTINUANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DLEASE": {desc: "DISCHARGE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "DT": {desc: "Delinquent Tax", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTPL": {desc: "ESTOPLE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EXTAGR": {desc: "EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "FL": {desc: "FL", doc_type: OTHER, grantors: other, grantees: other}
+  "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FTLR": {desc: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "FederalLien": {desc: "Federal Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "HIS": {desc: "HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDG": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGASGN": {desc: "JUDGMENT ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "JUDGDISP": {desc: "CERT OF DISPOSITION", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEXEC": {desc: "JUDGMENT EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
+  "JUDGMISC": {desc: "JUDGMENT MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGSAT": {desc: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "JUDGVACT": {desc: "NOTICE TO VACATE JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LCONT": {desc: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LETTAP": {desc: "LETTER OF APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTDES": {desc: "LETTER OF DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTRES": {desc: "LETTER OF RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTTER": {desc: "LETTER OF TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {desc: "NOTICE OF PENDENCY", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LSE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LTR": {desc: "LETTER OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "MAP": {desc: "MAP - FILE", doc_type: OTHER, grantors: other, grantees: other}
+  "MEDICAID": {desc: "MEDICAID LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCA": {desc: "ASSIGNEMENT & SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCR": {desc: "MISCELLANEOUS RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "MODA": {desc: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGA": {desc: "MORTGAGE ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "MTGAGR": {desc: "MORTGAGE AGREEMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGDIS": {desc: "MORTGAGE DISCHARGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "NOTICETOD": {desc: "NOTICE - TRANSFER OF DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "NP": {desc: "NOTARY PUBLIC", doc_type: OTHER, grantors: other, grantees: other}
+  "NTOD": {desc: "NOTICE - TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "POA": {desc: "POWER ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "PRL": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REV": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RTODD": {desc: "REVOCATION OF TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RWAY": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SPRA": {desc: "SPREADER AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBA": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TODD": {desc: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCAMI": {desc: "UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCASG": {desc: "UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCCONT": {desc: "UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCDocuments": {desc: "UCC Documents", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCPRE": {desc: "UCC PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCRP": {desc: "UCC REAL PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCSRC": {desc: "UCC SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCSRCH": {desc: "UCC FTL SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCTERM": {desc: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCs": {desc: "UCCs", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {desc: "WITHDRAWL", doc_type: OTHER, grantors: other, grantees: other}
+  "WELFARE": {desc: "WELFARE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {desc: "LAST WILL AND TESTAMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WRTS": {desc: "WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "DEATH": "DEATH CERTIFICATE"

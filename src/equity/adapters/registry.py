@@ -247,7 +247,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FayetteDailyNotebook,
     FayetteRecorderIndex,
     UnionRecorderIndex,
-    *all_tyler_selfservice_adapters(),  # Texas county clerk indexes on Tyler Self-Service
+    *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)

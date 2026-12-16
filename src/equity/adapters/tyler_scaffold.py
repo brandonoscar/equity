@@ -13,15 +13,21 @@ on a CAPTCHA or bot challenge (never attempted), and on a disclaimer that names 
 access, robots, scraping, data mining or bulk download (TERMS_BAN): those need the owner.
 
 Each document type is mapped, by its description, in this order:
- 1. the lexicon: the same description in a reviewed Tyler config (config/recorders/*.yaml).
-    A description mapped the same way everywhere is copied (or, for a tax lien whose creditor
-    is found by the government's name, the most common mapping); one mapped two ways keeps
-    its doc_type with other/other roles (the party direction differs by county);
- 2. RULES: a fixed table of description patterns (deeds, deeds of trust, releases, liens...);
+ 1. the lexicon: the same description in a reviewed Texas Tyler config (config/recorders/
+    tx.*.yaml). A description mapped the same way everywhere is copied (or, for a tax lien
+    whose creditor is found by the government's name, the most common mapping); one mapped two
+    ways keeps its doc_type with other/other roles (the party direction differs by county).
+    Configs in other states are drafts made from the lexicon and teach it nothing;
+ 2. RULES: a fixed table of description patterns (deeds, deeds of trust, releases, liens...),
+    with the names the western and northern counties use (trust deeds, reconveyances,
+    statutory warranty deeds, satisfactions of judgment, writs and levies...);
  3. otherwise OTHER with other/other roles.
 Vital, family, medical and military records go to exclude_codes (data minimization). Outside
-Texas, the Texas-only creditor names (texas_state) and the Texas abstract-of-judgment direction
-are not used: those codes get other/other roles until rows are sampled in that state.
+Texas, the Texas-only creditor names (texas_state) and every creditor/debtor direction not
+found by a government's name (abstracts, judgments and their releases, hospital liens) are not
+used, nor the lender/borrower roles of a release that names no mortgage or deed of trust (a bare
+RELEASE or RELEASE OF LIEN: in Texas, the lien a deed of trust secures; elsewhere often a
+mechanic's lien): those codes get other/other roles until rows are sampled in that state.
 
 The draft carries the same TODO(Brandon) as every reviewed config: confirm every mapping.
 --read-terms says the operator read the printed disclaimer in full; without it the terms
@@ -68,8 +74,9 @@ TERMS_BAN = re.compile(
 # are the ones tests/adapters/test_tyler_selfservice.py accepts for exclude_codes. Death alone
 # is not one: a transfer on death deed or an affidavit of death and heirship is a land record.
 EXCLUDE = re.compile(
-    r"DIVORCE|MARRIAGE|DEATH CERT|CERTIFICATE OF DEATH|BIRTH|ADOPTION|GUARDIAN|MEDICAL"
-    r"|MILITARY|DD ?214",
+    r"DIVORCE|MARRIAGE|DEATH CERT|CERT(IFICATE|\.)? OF DEATH|DEATH RECORD|^DEATH$|BIRTH|ADOPTION"
+    r"|GUARDIAN|MEDICAL|HEALTH DIRECTIVE|MILITARY|DD ?214|VETERAN|DISCHARGE PAPERS"
+    r"|DISCLOSURE OF DISCHARGE",
     re.I,
 )
 # Land-records action groups on the main menu (not marriage, brands, assumed names, licences).
@@ -190,6 +197,133 @@ RULES: tuple[tuple[re.Pattern[str], Spec], ...] = V0057_RULES + NOTICE_RULES + t
         (r"^(CERTIFIED COPY OF )?(JUDGMENT|COURT ORDER|ORDER|DECREE)(, CERTIFIED COPY)?$",
          Spec("COURT_ORDER")),
     )
+) + tuple(
+    # The names the western and northern counties use (AZ, CO, ID, MI, NY, WA lists read
+    # 2026-12-16). The same precision: a release names what it releases, a deed what kind of
+    # deed it is; corrections, amendments of deeds, re-recordings, requests, revocations and
+    # catch-all groups ("RECONVEYANCES, RELEASES & SATISFACTIONS") stay OTHER.
+    (re.compile(p), s)
+    for p, s in (
+        # Federal tax liens: the creditor is the side naming the United States.
+        (r"^FED(ERAL)? TAX (LIEN )?PART(IAL|\.)? REL(EASE|\.)?$",
+         Spec("PARTIAL_RELEASE", "creditor", "debtor", None, "us_government")),
+        (r"^FED(ERAL)? TAX (LIEN )?(REL\.?|RELEASE|WITHDRAWAL)$|^RELEASE, FEDERAL TAX$"
+         r"|^WITHDRAW(AL)?( NOTICE)?( OF)? (FEDERAL TAX|IRS) LIEN$",
+         Spec("RELEASE", "creditor", "debtor", "releases", "us_government")),
+        (r"^(IRS )?FED(ERAL)? ?TAX (LIEN|LEIN)S?$|^LIEN, FEDERAL TAX$",
+         Spec("TAX_LIEN_FEDERAL", "creditor", "debtor", None, "us_government")),
+        # State tax liens (no creditor name outside Texas: neutral there).
+        (r"^STATE TAX (LIEN )?PART(IAL|\.)? REL(EASE|\.)?$",
+         Spec("PARTIAL_RELEASE", "creditor", "debtor", None, "texas_state")),
+        (r"^STATE TAX (LIEN )?REL(EASE|\.)?$|^RELEASE, STATE TAX$",
+         Spec("RELEASE", "creditor", "debtor", "releases", "texas_state")),
+        (r"^LIEN, STATE TAX$|^STATE TAX LIENS$",
+         Spec("TAX_LIEN_STATE", "creditor", "debtor", None, "texas_state")),
+        # Other liens a state or local government records: unemployment contributions,
+        # support enforcement, utilities and local improvement assessments.
+        (r"^PARTIAL (RELEASE|SATISFACTION)( OF)?( LIEN -)? (SUPPORT ENFORCEMENT|MICHIGAN "
+         r"UNEMPLOY\w*|EMPLOYMENT SECURITY)( LIEN)?$",
+         Spec("PARTIAL_RELEASE")),
+        (r"^(RELEASE|DISCHARGE)( OF)? (STATE|SUPPORT ENFORCEMENT|MICHIGAN UNEMPLOY\w*"
+         r"|EMPLOYMENT SECURITY|CITY|COUNTY) LIEN$",
+         Spec("RELEASE")),
+        (r"^(STATE|SUPPORT ENFORCEMENT|CHILD SUPPORT( TRANSITION STATE)?|MICHIGAN UNEMPLOY\w*"
+         r"|EMPLOYMENT SECURITY|CITY|COUNTY|WATER|SEWER WATER|LID ASSESSMENT"
+         r"|NOTICE OF ASSESSMENT) LIEN$",
+         Spec("STATUTORY_LIEN")),
+        (r"^HOMEOWNERS LIEN$", Spec("HOA_LIEN")),
+        # Mechanic's liens and lis pendens.
+        (r"^NOTICE OF CLAIM OF LIEN MECHANICS$", Spec("MECHANICS_LIEN")),
+        (r"^MECHANIC PARTIAL LIEN RELEASE$|^PARTIAL RELEASE OF LIS PENDENS$",
+         Spec("PARTIAL_RELEASE")),
+        (r"^MECH(ANIC'?S?)? LIEN REL(EASE|\.)?$|^LIS PENDENS REL(EASE|\.)?$"
+         r"|^(RELEASE & )?SATISFACTION OF LIS PENDENS$",
+         Spec("RELEASE")),
+        (r"^NOTICE LIS PENDENS$", Spec("LIS_PENDENS")),
+        # Judgments: their satisfactions, partial releases and assignments; a transcript of
+        # judgment is the clerk's abstract under another name.
+        (r"^(SATISFACTION|ACKNOWLEDGMENT OF SATISFACT(ION)?)( OF)? (ABSTRACT (OF )?)?JUDG(E)?MENT$"
+         r"|^JUDG(E)?MENT,? (REL\.?|RELEASE|SATISFACTION( OF)?)$|^DISCHARGE OF JUDG(E)?MENT"
+         r"( LIEN)?$",
+         Spec("RELEASE", "creditor", "debtor", "releases")),
+        (r"^JUDG(E)?MENT,? (PART\.? REL\.?|PARTIAL RELEASE( OF)?)$"
+         r"|^PARTIAL (RELEASE|SATISFACTION)( OF)? (LIEN )?JUDG(E)?MENT$",
+         Spec("PARTIAL_RELEASE", "creditor", "debtor")),
+        (r"^JUDG(E)?MENT ASSIGN(MENT|\.)?$", Spec("ASSIGNMENT", "assignor", "assignee", "assigns")),
+        (r"^JUDG(E)?MENT, ABSTRACT OF$|^TRANSCRIPT OF JUDG(E)?MENT$",
+         Spec("ABSTRACT_OF_JUDGMENT", "creditor", "debtor")),
+        (r"^(JUDGEMENT|JUDGMENTS|FOREIGN JUDG(E)?MENT|SUMMARY JUDG(E)?MENT)$", Spec("COURT_ORDER")),
+        # Writs and levies on a judgment.
+        (r"^(WRIT OF EXECUTION|LEVY/WRIT OF EXECUTION|NOTICE OF LEVY(/WRIT OF EXECUTION)?"
+         r"|SHERIFF'?S LEVY|CERTIFICATE OF LEVY|JUDGMENT EXECUTION)$",
+         Spec("EXECUTION")),
+        # Reconveyances and releases of deeds of trust and mortgages (the lender's side is
+        # the grantor), whole or partial.
+        (r"^PARTIAL (DEED OF )?RECONVEYANCE$|^DEED OF PARTIAL RELEASE AND RECONVEYANCE$"
+         r"|^SUB(STITUTION)?( OF)? TRUSTEE ?(/|&|AND) ?PARTIAL RECONVEYANCE$"
+         r"|^(DEED OF TR(UST)?|(REAL ESTATE )?MORTGAGE) PART(IAL|\.)? REL(EASE|\.)?$"
+         r"|^PARTIAL (REL(EASE)?|SATISFACTION)( OF)? (REAL ESTATE )?(MORTGAGE|DEED OF TRUST)$"
+         r"|^RELEASE OF MORTGAGE - PARTIAL$",
+         Spec("PARTIAL_RELEASE", "lender", "borrower")),
+        (r"^(FULL |TRUSTEE'?S? )?RECONVEYANCE( WITHOUT SATISFACTION)?$"
+         r"|^DEED OF (RELEASE AND )?RECONVEYANCE$"
+         r"|^SUB(STITUTION)?( OF)? TRUSTEE ?(/|&|AND) ?(FULL )?RECONVEYANCE$"
+         r"|^SUBSTITUTION/APPOINTMENT OF TRUSTEE ?& ?DEED OF RECONVEYANCE$"
+         r"|^(DEED OF TR(UST)?|(REAL ESTATE )?MORTGAGE|MTG) (REL\.?|RELEASE|DISCHARGE"
+         r"|SATISFACTION)$|^(RELEASE|DISCHARGE|SATISFACTION)( OF)? (REAL ESTATE )?(MORTGAGE"
+         r"|DEED OF TRUST)( WITHOUT SATISFACTION)?$|^MORTGAGE, SATISFACTION OF$",
+         Spec("RELEASE", "lender", "borrower", "releases")),
+        (r"^(ASSIGN(MENT)?( OF)? (MTG|(REAL ESTATE )?MORTGAGE|TRUST DEED( AND NOTE)?)"
+         r"|MORTGAGE ASSIGNMENT)$",
+         Spec("ASSIGNMENT", "assignor", "assignee", "assigns")),
+        (r"^ASSIGNMENT( OF)? (LEASES (&|AND) RENTS|RENTS?( (&|AND) LEASES)?)$",
+         Spec("ASSIGNMENT_OF_RENTS", "borrower", "lender")),
+        (r"^(RESIGNATION AND )?APPOINTMENT( OF)? (SUCCESSOR )?TRUSTEE$"
+         r"|^SUBSTITUTIONS & APPOINTMENTS OF SUCCESSOR TRUSTEE$",
+         Spec("SUBSTITUTE_TRUSTEE", "lender", "trustee", "substitutes_trustee")),
+        (r"^(MODIFY|AMEND(ED|MENT)?) (DEED OF TRUST|MORTGAGE)$|^DEED OF TR(UST)? MODIFICATION$",
+         Spec("MODIFICATION", "borrower", "lender", "modifies")),
+        (r"^(MTG|MORTGAGE) SUBORD(INATION)?$",
+         Spec("SUBORDINATION", "lender", "other", "subordinates")),
+        (r"^((2ND|3RD|SECOND|THIRD|HOME EQUITY LINE|LINE OF CREDIT) )?(DEEDS? OF TRUST"
+         r"|TRUST DEED)( AND FIXTURE FILING| - COUNTY| ASSIGNMENT RENT)?$"
+         r"|^DEED OF TR(UST)?/SECURITY AGREE(MENT)?(/ASSIGNMENT OF RENTS & LEASES)?$",
+         Spec("DEED_OF_TRUST", "borrower", "lender")),
+        (r"^((2ND|3RD|SECOND|THIRD|SUBORDINATE) )?MORTGAGE( AGREEMENT| DEED|/FIXTURE)?$"
+         r"|^MORTGAGE, REAL ESTATE$",
+         Spec("MORTGAGE", "borrower", "lender")),
+        # Seller-financed sales: a real estate (land) contract, or a notice of one.
+        (r"^(REAL ESTATE|LAND|INSTALLMENT LAND) CONTRACT$|^NOTICE OF REAL ESTATE CONTRACT$",
+         Spec("LAND_CONTRACT", "grantor", "grantee")),
+        # Arizona's beneficiary deed is its transfer on death deed (a revocation is not one).
+        (r"^BENEFICIARY DEED$", Spec("TRANSFER_ON_DEATH_DEED", "grantor", "grantee")),
+        (r"^((STATUTORY|PARTIAL|PARTIAL STATUTORY) )?WARRANTY( FULFILLMENT)? DEED( NO CHARGE)?$"
+         r"|^(PARTIAL )?FULFILLMENT DEED$|^BARGAIN (AND )?SALE DEED$"
+         r"|^DEED, (BARGAIN AND SALE|WARRANTY|SPECIAL WARRANTY|CORPORATION WARRANTY|QUIT-?CLAIM"
+         r"|GRANT|GIFT|PERSONAL REPRESENTATIVE|TRUSTEE'?S|TAX|REDEMPTION|TRUST TRANSFER|COUNTY"
+         r"|RESERVING LIFE ESTATE|EXCHANGE \(PARTITION DEED\))$"
+         r"|^(PERSONAL REP(RESENTATIVE)?'?S?|TREASURER'?S?|REDEMPTION|JOINT TENANCY"
+         r"|CONSERVATOR'?S?|CONFIRMATION|CORRECTIVE|COUNTY|TRUSTEE SALE|SHERIFF'?S?/MARSHALL?'?S?)"
+         r" DEED$|^DEED (CORRECTION|INTO TRUST|IN LIEU (OF )?FORECLOSURE)$"
+         r"|^DEED (OF )?DISTRIBUTION( PERSONAL REPRESENTATIVE| TRUSTEE| HEIR AT LAW)?$"
+         r"|^WARRANTY(, |/)QUIT ?CLAIM(, CORPORATION)? DEEDS$",
+         Spec("DEED", "grantor", "grantee")),
+        # Notices a trustee records, under shorter names.
+        (r"^NOTICE/DEFAULT$", Spec("NOTICE_OF_DEFAULT")),
+        (r"^NTC\.? OF TRUSTEE'?S? SALE$", Spec("NOTICE_OF_SALE")),
+        # Michigan's short names (Wexford): a discharge of mortgage, a mortgage modification or
+        # extension agreement, a deed by kind, a land contract or its memorandum, a fixture
+        # filing, a discharge of lis pendens, and a recorded judgment lien (MCL 600.2803;
+        # which ones count as judgment filings stays the owner's call).
+        (r"^DIS(CHARGE)? (OF )?(MTG|MORTGAGE)$", Spec("RELEASE", "lender", "borrower", "releases")),
+        (r"^AMEND MTG$|^MTG MOD AGR$", Spec("MODIFICATION", "borrower", "lender", "modifies")),
+        (r"^MTG EX AGRE?$", Spec("EXTENSION", "borrower", "lender", "extends")),
+        (r"^(WARRANTY|EXECUTOR|PER REP|SHERIFF) D$", Spec("DEED", "grantor", "grantee")),
+        (r"^LAND CONTRA$|^MEM LAND CO$", Spec("LAND_CONTRACT", "grantor", "grantee")),
+        (r"^FIX(TURE)? FILING$", Spec("FIXTURE_FILING")),
+        (r"^DIS LIS PEN$", Spec("RELEASE")),
+        (r"^(NOTICE OF )?(JUDGE|JUDGMENT) LIEN$", Spec("JUDGMENT_LIEN")),
+    )
 )  # fmt: skip
 
 
@@ -234,8 +368,12 @@ def build_lexicon(configs: Iterable[Mapping[str, Any]]) -> Lexicon:
 
 
 def load_lexicon(directory: Path = RECORDERS_DIR) -> Lexicon:
+    """The reviewed Texas configs. Elsewhere the configs are drafts made from this lexicon,
+    their roles neutralized where Texas is not evidence, so they would only add conflicts."""
     return build_lexicon(
-        yaml.safe_load(p.read_text(encoding="utf-8")) for p in config_paths(directory)
+        yaml.safe_load(p.read_text(encoding="utf-8"))
+        for p in config_paths(directory)
+        if p.name.startswith("tx.")
     )
 
 
@@ -243,10 +381,22 @@ def for_state(spec: Spec, state: str) -> tuple[Spec, bool]:
     """The spec as it may be used in `state`, and whether it had to be neutralized."""
     if state == "TX":
         return spec, False
-    texas_only = spec.creditor_side == "texas_state" or spec.doc_type == "ABSTRACT_OF_JUDGMENT"
+    # A creditor/debtor direction is evidence only where it was sampled (Texas), unless the
+    # creditor is found by a government's name in any state (us_government).
+    by_position = spec.creditor_side is None and "creditor" in (spec.grantors, spec.grantees)
+    texas_only = (
+        spec.creditor_side == "texas_state"
+        or spec.doc_type == "ABSTRACT_OF_JUDGMENT"
+        or by_position
+    )
     if not texas_only:
         return spec, False
     return Spec(spec.doc_type, "other", "other", spec.ref), True
+
+
+# A release that names the security it releases; outside Texas only these keep lender/borrower.
+_NAMES_SECURITY = re.compile(r"MORTGAGE|\bMTGE?\b|DEED OF TR|TRUST DEED|\bD/?T\b|\bDOT\b|RECONVEY")
+_RELEASES = ("RELEASE", "PARTIAL_RELEASE")
 
 
 @dataclass(frozen=True)
@@ -257,7 +407,12 @@ class Mapped:
     how: str  # lexicon, lexicon_conflict, rule, default, excluded (+ "_neutral" outside TX)
 
 
-def map_type(code: str, desc: str, state: str, lex: Lexicon) -> Mapped:
+def map_type(
+    code: str, desc: str, state: str, lex: Lexicon, *, named_releases_only: bool = True
+) -> Mapped:
+    """named_releases_only: outside Texas, a release that names no mortgage or deed of trust
+    gets other/other roles (the Nebraska scaffolder, whose configs keep the Texas roles for a
+    bare RELEASE, passes False)."""
     key = norm_desc(desc)
     if key in lex.excluded or EXCLUDE.search(key):
         return Mapped(code, desc, None, "excluded")
@@ -268,6 +423,14 @@ def map_type(code: str, desc: str, state: str, lex: Lexicon) -> Mapped:
     else:
         spec, how = next(((s, "rule") for rx, s in RULES if rx.search(key)), (OTHER, "default"))
     spec, neutral = for_state(spec, state)
+    if (
+        named_releases_only
+        and state != "TX"
+        and spec.doc_type in _RELEASES
+        and spec.grantors == "lender"
+        and not _NAMES_SECURITY.search(key)
+    ):
+        spec, neutral = Spec(spec.doc_type, "other", "other", spec.ref), True
     return Mapped(code, desc, spec, how + ("_neutral" if neutral else ""))
 
 
@@ -438,6 +601,18 @@ def first_sentences(words: str, n: int = 2, limit: int = 420) -> str:
     return out if len(out) <= limit else out[: limit - 3].rstrip() + "..."
 
 
+_DIRECTION_TX = (
+    "#  - party direction was not sampled in this county: lien codes use the direction",
+    "#    the reviewed Texas configs found (abstracts: grantor = creditor);",
+)
+_DIRECTION_ELSEWHERE = (
+    "#  - party direction was not sampled in this county: a creditor side is found only",
+    "#    by the United States' name; deeds, deeds of trust and releases that name one",
+    "#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,",
+    "#    abstracts and bare releases are other/other;",
+)
+
+
 def render(
     found: Discovery,
     form: Form,
@@ -469,8 +644,7 @@ def render(
         "# Texas).",
         "#",
         "# TODO(Brandon): confirm every mapping. In particular:",
-        "#  - party direction was not sampled in this county: lien codes use the direction the",
-        "#    reviewed Texas configs found (abstracts: grantor = creditor), other/other elsewhere;",
+        *(_DIRECTION_TX if state == "TX" else _DIRECTION_ELSEWHERE),
         "#  - exclude_codes: vital, family, guardianship, medical and military records are dropped",
         "#    before anything is stored (data minimization).",
     ]

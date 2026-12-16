@@ -1,0 +1,365 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 14,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D85D58 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DCAC12",
+      "TESTOWNER 352ADE"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 1,
+     "values": [
+      "60252"
+     ]
+    }
+   },
+   "desc": "STATUTORY WARRANTY DEED",
+   "docid": "DOC205S16",
+   "number": "2025-0500298",
+   "related": null,
+   "stamp": "06/02/2025 02:13 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7EA8F4",
+      "TESTOWNER A1F785"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7EA8F4"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 1,
+     "values": [
+      "60251"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOC205S15",
+   "number": "2025-0500297",
+   "related": null,
+   "stamp": "06/02/2025 02:10 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F62B59",
+      "TESTOWNER 3A7CAD"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F62B59",
+      "TESTOWNER 3A7CAD"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "COMMUNITY PROPERTY AGREEMENT",
+   "docid": "DOC205S14",
+   "number": "2025-0500296",
+   "related": null,
+   "stamp": "06/02/2025 02:05 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DFDEDF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1DB133",
+      "TESTOWNER 8ED34D"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SUBORDINATE DEED OF TRUST",
+   "docid": "DOC205S13",
+   "number": "2025-0500295",
+   "related": null,
+   "stamp": "06/02/2025 01:27 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 66F70B"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E45307"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "REMOVE FARM",
+   "docid": "DOC205S12",
+   "number": "2025-0500294",
+   "related": null,
+   "stamp": "06/02/2025 12:55 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FD6F8F LLC",
+      "TESTOWNER 47BE0B"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8F8C94 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC205S11",
+   "number": "2025-0500293",
+   "related": null,
+   "stamp": "06/02/2025 12:46 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 97FA31 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 97FA31 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "BOUND ADJUST",
+   "docid": "DOC205S9",
+   "number": "2025-0500291",
+   "related": null,
+   "stamp": "06/02/2025 12:11 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 96C580",
+      "TESTOWNER 1D4F9D"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 1D8E05 CO",
+      "TESTOWNER 1D518E LLC",
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 2BE7C0 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "FULL RECONVEYANCE",
+   "docid": "DOC205S7",
+   "number": "2025-0500289",
+   "related": [
+    {
+     "book_page": "B: 139 P: 4668",
+     "desc": "DEED OF TRUST",
+     "number": "2025-0499872",
+     "recorded": "04/03/2025"
+    }
+   ],
+   "stamp": "06/02/2025 11:23 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1D8E05 CO"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 2BE7C0 LLC",
+      "TESTOWNER 96C580",
+      "TESTOWNER 1D4F9D",
+      "TESTOWNER 1D518E LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SUBSTITUTION TRUSTEE",
+   "docid": "DOC205S6",
+   "number": "2025-0500288",
+   "related": [
+    {
+     "book_page": "B: 139 P: 4668",
+     "desc": "DEED OF TRUST",
+     "number": "2025-0499872",
+     "recorded": "04/03/2025"
+    }
+   ],
+   "stamp": "06/02/2025 11:23 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B7CC27 INC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3D15C3"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "RELEASE MORTGAGE",
+   "docid": "DOC205S3",
+   "number": "2025-0500285",
+   "related": [
+    {
+     "book_page": "B: 97 P: 419",
+     "desc": "MORTGAGE",
+     "number": "2008-0450207",
+     "recorded": "09/29/2008"
+    }
+   ],
+   "stamp": "06/02/2025 11:13 AM",
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH138S1",
+ "total": 14
+}

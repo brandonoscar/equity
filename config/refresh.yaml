@@ -421,7 +421,15 @@ publisher_updates:
   ny.nyc.acris.real: null
   ny.nyc.acris.personal: null
   pa.philadelphia.rtt: null
-  # Nebraska and Texas recorder scaffolds (config/recorders/ne.*, tx.*): no cadence checked yet.
+  # Nebraska and Tyler Self-Service recorder scaffolds (config/recorders/ne.*, tx.* and the
+  # AZ, CO, ID, MI, NY and WA counties): no cadence checked yet.
+  az.yuma.recorder_index: null
+  co.montrose.recorder_index: null
+  id.ada.recorder_index: null
+  id.blaine.recorder_index: null
+  id.teton.recorder_index: null
+  id.valley.recorder_index: null
+  mi.wexford.recorder_index: null
   ne.adams.recorder_index: null
   ne.antelope.recorder_index: null
   ne.banner.recorder_index: null
@@ -483,6 +491,7 @@ publisher_updates:
   ne.wayne.recorder_index: null
   ne.webster.recorder_index: null
   ne.york.recorder_index: null
+  ny.orleans.recorder_index: null
   tx.andrews.recorder_index: null
   tx.ector.recorder_index: null
   tx.kaufman.recorder_index: null
@@ -494,6 +503,7 @@ publisher_updates:
   tx.rockwall.recorder_index: null
   tx.winkler.recorder_index: null
   tx.wood.recorder_index: null
+  wa.lincoln.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

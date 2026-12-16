@@ -188,7 +188,19 @@ def test_rules_map_named_instruments_only(desc: str, doc_type: str, ref: str | N
 
 
 @pytest.mark.parametrize(
-    "desc", ["DEATH CERTIFICATE", "BIRTH CERTIFICATE, CERTIFIED COPY", "DD 214", "MEDICAL LIEN"]
+    "desc",
+    [
+        "DEATH CERTIFICATE",
+        "BIRTH CERTIFICATE, CERTIFIED COPY",
+        "DD 214",
+        "MEDICAL LIEN",
+        "CERT. OF DEATH",
+        "VERIFICATION OF A DEATH RECORD",
+        "DEATH",
+        "VETERANS",
+        "REQUEST FOR DISCLOSURE OF DISCHARGE PAPERS",
+        "HEALTH DIRECTIVE",
+    ],
 )
 def test_vital_family_medical_and_military_records_are_excluded(desc: str) -> None:
     m = ts.map_type("X", desc, "TX", EMPTY)
@@ -219,6 +231,93 @@ def test_reviewed_configs_build_a_lexicon() -> None:
     lex = ts.load_lexicon()
     assert lex.mapped["ABSTRACT OF JUDGMENT"].doc_type == "ABSTRACT_OF_JUDGMENT"
     assert all(s.doc_type in DOC_TYPES for s in lex.mapped.values())
+    # Texas only: a draft elsewhere, its roles neutralized, would turn the Texas mapping of the
+    # same description into a conflict.
+    assert lex.mapped["ABSTRACT OF JUDGMENT"] == ts.Spec(
+        "ABSTRACT_OF_JUDGMENT", "creditor", "debtor"
+    )
+
+
+@pytest.mark.parametrize(
+    ("desc", "doc_type", "roles"),
+    [
+        ("TRUST DEED", "DEED_OF_TRUST", ("borrower", "lender")),
+        ("DEED OF TRUST/SECURITY AGREEMENT/ASSIGNMENT OF RENTS & LEASES", "DEED_OF_TRUST",
+         ("borrower", "lender")),
+        ("MORTGAGE, REAL ESTATE", "MORTGAGE", ("borrower", "lender")),
+        ("FULL RECONVEYANCE", "RELEASE", ("lender", "borrower")),
+        ("SUBSTITUTION TRUSTEE/FULL RECONVEYANCE", "RELEASE", ("lender", "borrower")),
+        ("MORTGAGE DISCHARGE", "RELEASE", ("lender", "borrower")),
+        ("SUBSTITUTION TRUSTEE/PARTIAL RECONVEYANCE", "PARTIAL_RELEASE", ("lender", "borrower")),
+        ("DEED OF TR PART. REL.", "PARTIAL_RELEASE", ("lender", "borrower")),
+        ("ASSIGNMENT OF TRUST DEED AND NOTE", "ASSIGNMENT", ("assignor", "assignee")),
+        ("APPOINTMENT TRUSTEE", "SUBSTITUTE_TRUSTEE", ("lender", "trustee")),
+        ("MODIFY DEED OF TRUST", "MODIFICATION", ("borrower", "lender")),
+        ("STATUTORY WARRANTY DEED", "DEED", ("grantor", "grantee")),
+        ("STATUTORY WARRANTY FULFILLMENT DEED", "DEED", ("grantor", "grantee")),
+        ("DEED, QUIT-CLAIM", "DEED", ("grantor", "grantee")),
+        ("TREASURER'S DEED", "DEED", ("grantor", "grantee")),
+        ("BENEFICIARY DEED", "TRANSFER_ON_DEATH_DEED", ("grantor", "grantee")),
+        ("REAL ESTATE CONTRACT", "LAND_CONTRACT", ("grantor", "grantee")),
+        ("IRS FEDERAL TAX LIEN", "TAX_LIEN_FEDERAL", ("creditor", "debtor")),
+        ("WITHDRAWAL OF IRS LIEN", "RELEASE", ("creditor", "debtor")),
+        # Directions sampled only in Texas, or none at all: neutral.
+        ("SATISFACTION OF JUDGEMENT", "RELEASE", ("other", "other")),
+        ("JUDGMENT, PARTIAL RELEASE OF", "PARTIAL_RELEASE", ("other", "other")),
+        ("TRANSCRIPT OF JUDGMENT", "ABSTRACT_OF_JUDGMENT", ("other", "other")),
+        ("LIEN, STATE TAX", "TAX_LIEN_STATE", ("other", "other")),
+        ("SUPPORT ENFORCEMENT LIEN", "STATUTORY_LIEN", ("other", "other")),
+        ("RELEASE EMPLOYMENT SECURITY LIEN", "RELEASE", ("other", "other")),
+        ("WRIT OF EXECUTION", "EXECUTION", ("other", "other")),
+        ("SHERIFF'S LEVY", "EXECUTION", ("other", "other")),
+        ("NOTICE LIS PENDENS", "LIS_PENDENS", ("other", "other")),
+        ("NTC. OF TRUSTEE'S SALE", "NOTICE_OF_SALE", ("other", "other")),
+        # Michigan's short names.
+        ("DIS MTG", "RELEASE", ("lender", "borrower")),
+        ("MTG MOD AGR", "MODIFICATION", ("borrower", "lender")),
+        ("WARRANTY D", "DEED", ("grantor", "grantee")),
+        ("MEM LAND CO", "LAND_CONTRACT", ("grantor", "grantee")),
+        ("JUDGE LIEN", "JUDGMENT_LIEN", ("other", "other")),
+        ("MINERAL D", "OTHER", ("other", "other")),
+        # Corrections, requests, revocations, groups and medical liens stay OTHER.
+        ("CORRECTION FULL RECONVEYANCE", "OTHER", ("other", "other")),
+        ("REQUEST FOR PARTIAL RECONVEYANCE", "OTHER", ("other", "other")),
+        ("BENEFICIARY DEED REVOCATION", "OTHER", ("other", "other")),
+        ("RECONVEYANCES, RELEASES & SATISFACTIONS", "OTHER", ("other", "other")),
+        ("DEED OF TRUST, RE-RECORDED", "OTHER", ("other", "other")),
+        ("REVOCATION OF FEDERAL TAX LIEN", "OTHER", ("other", "other")),
+        ("AHCCCS LIEN", "OTHER", ("other", "other")),
+        ("MINERAL DEED", "OTHER", ("other", "other")),
+    ],
+)  # fmt: skip
+def test_rules_map_the_western_names(desc: str, doc_type: str, roles: tuple[str, str]) -> None:
+    m = ts.map_type("X", desc, "WA", EMPTY)
+    assert m.spec is not None, m
+    assert (m.spec.doc_type, (m.spec.grantors, m.spec.grantees)) == (doc_type, roles), m
+
+
+def test_outside_texas_a_direction_is_kept_only_where_a_name_or_the_text_shows_it() -> None:
+    # A judgment release: creditor/debtor in Texas, neutral elsewhere.
+    assert ts.map_type("R", "RELEASE OF JUDGMENT", "TX", EMPTY).spec == ts.Spec(
+        "RELEASE", "creditor", "debtor", "releases"
+    )
+    rj = ts.map_type("R", "RELEASE OF JUDGMENT", "ID", EMPTY)
+    assert rj.spec == ts.Spec("RELEASE", "other", "other", "releases") and rj.how == "rule_neutral"
+    # A release that does not name a mortgage or deed of trust: neutral, so it never closes the
+    # owner's mortgage by name; one that names it keeps lender/borrower.
+    lex = ts.build_lexicon([_cfg(("RL", "RELEASE OF LIEN", "RELEASE", "lender", "borrower",
+                                  "releases", None))])  # fmt: skip
+    assert ts.map_type("RL", "RELEASE OF LIEN", "TX", lex).spec == ts.Spec(
+        "RELEASE", "lender", "borrower", "releases"
+    )
+    rl = ts.map_type("RL", "RELEASE OF LIEN", "MI", lex)
+    assert rl.spec == ts.Spec("RELEASE", "other", "other", "releases")
+    assert rl.how == "lexicon_neutral"
+    rm = ts.map_type("RM", "RELEASE OF MORTGAGE", "MI", EMPTY).spec
+    assert rm is not None and (rm.grantors, rm.grantees) == ("lender", "borrower")
+    # A government found by name keeps its direction anywhere.
+    fed = ts.map_type("F", "FEDERAL TAX LIEN REL.", "AZ", EMPTY).spec
+    assert fed == ts.Spec("RELEASE", "creditor", "debtor", "releases", "us_government")
 
 
 # --- discovery -----------------------------------------------------------------------
