@@ -594,6 +594,37 @@ owner" or "long tenure" are saved searches over them.
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
 
+### Value history (search index `v_value_history`; `--parcel` `values_by_year`)
+Every value the index holds for a parcel, one row per value, as the source gives it: never
+adjusted by a house price index, an assessment ratio or anything else (the buyer's answers
+Q16). Bases are never mixed.
+| Basis | From (`source_field`) | `year` |
+|---|---|---|
+| `appraised` | `parcel_assessment.appraised_total` (the roll's appraised or market total; 0 or less is missing) | the tax year |
+| `assessed` | `parcel_assessment.assessed_value` (0 or less is missing) | the tax year |
+| `appraised_land`, `appraised_improvement` | `parcel_assessment.appraised_land`, `.appraised_bldg`, as given (0 included: vacant land has no improvement value) | the tax year |
+| `sale_price` | `ownership_period.sale_price` (index `ownership_sales`), above 0 | the year of `valid_from` |
+| `sale_price` | `instrument.consideration` of a DEED tied to this parcel alone (`--parcel` only: the view does not count parcels per deed), above 0 | the recording year |
+| as the source labels it | `value_estimate.value` (index `value_estimates`): `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, with its `provider` | the year of `as_of` |
+Every row is the source's current (not superseded) row; every tax year a roll gives is kept.
+`year_of` says which year it is (`tax_year`, `sale_date`, `as_of`). `value_summary.latest_year`
+is, per basis, the latest `year` with a value of that basis and, over that year's values from
+every source: `count`, `sources`, `low`, `high` and `spread` (high minus low). Acreage is
+`acres`, as each geometry source states it (`parcel_geometry.acres`).
+
+### Trust facts (search index `trust_facts`; `--show` / `--parcel` `trust_facts`)
+Rule `equity.matching.names.trust_facts` (version `TRUST_FACTS_VERSION`, 1). Read from the
+printed name (`source_field` `party.raw_name`), upper-cased with spaces collapsed, only when the
+name carries a trust word (TRUST, TR, TRS, TRST, TRUSTEE, TRUSTEES, TTEE, TTEES). Each fact
+keeps the text it was read from (`printed`). Nothing is inferred: a fact that is not printed
+has no row.
+| Fact | Value | Definition |
+|---|---|---|
+| `trust_name` | text | each trust name printed: from the start of the name, or after a comma, semicolon, bracket, C/O, FBO, U/A or U/D, DTD or DATED, or "TRUSTEE(S) / TTEE(S) / TR / TRS OF (FOR, UNDER)", up to the word TRUST (or TR / TRST right after REVOCABLE, IRREVOCABLE, REVOC, IRREVOC, REV, IRREV, LIVING, LIV, FAMILY, FAM) and a trust number printed after it (NO 1234, # 5). Not a name: TRUST after `&` or AND, or before CO, COMPANY, CORP, INC, BANK, NA, NATIONAL, LLC, LTD, ASSOCIATION, FSB, SERVICES, GROUP (a company), DEED OF TRUST, and a name of trust words only (REVOCABLE TRUST) |
+| `trust_revocability` | `revocable` / `irrevocable` | IRREVOCABLE, IRREVOC or IRREV printed: irrevocable; REVOCABLE or REVOC, or REV right before LIV, LIVING, TR, TRS, TRST, TRUST, FAM or FAMILY (REV alone may be Reverend): revocable. A string printing both gets both rows |
+| `trust_date` | date | a date after DTD, DATED, U/A, U/A/D, UAD, UTD, UDT, U/D or U/D/T: month/day/year (slashes or dashes) or MONTH DAY, YEAR. `value_date` only when the year has four digits and the day exists; otherwise the printed date is kept as text and no date is made of it |
+`owner_types` (the source's own owner-type column) is unchanged; these facts come from the name.
+
 ### Bankruptcy events (`bankruptcy_event.event`)
 Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
 (petition = filing date, closed = termination date). The RSS item gives the CM/ECF event name,

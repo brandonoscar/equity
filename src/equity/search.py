@@ -48,13 +48,16 @@ from typing import Any
 
 import duckdb
 
+from equity.matching.names import trust_facts
 from equity.search_index import (
     DEFAULT_DB,
     INITIAL_SOUNDS,
+    VALUE_HISTORY_PARTS,
     connect,
     not_restricted,
     restricted_ref,
     restricted_sources,
+    value_history_sql,
 )
 
 # Doc types that are debts or liens against the party (not deeds or mortgages they hold).
@@ -128,6 +131,8 @@ class Entity:
     # documents: earlier filings, days between filings, trustee, a holder or officer in
     # bankruptcy. Same-name links are leads, as the rule_id says.
     bankruptcy_facts: list[dict[str, Any]] = field(default_factory=list)
+    # What the printed name states about a trust (trust_rows): its name, revocability, date.
+    trust_facts: list[dict[str, Any]] = field(default_factory=list)
     # Stored docket events (equity.docket_events) of its cases: clock, enforcement (writs,
     # returns, garnishment outcomes), vacate and appeal entries, as the docket prints them.
     docket_events: list[dict[str, Any]] = field(default_factory=list)
@@ -180,14 +185,10 @@ def value_summary(recs: list[dict[str, Any]], docs: list[dict[str, Any]],
             if r.get(col) is not None:
                 values.append({"basis": basis, "source_id": r["source_id"],
                                "year": r.get("tax_year"), "value": float(r[col])})  # fmt: skip
-    for d in docs:
-        key = (d["source_id"], d["instrument_uid"])
-        price = d.get("consideration")
-        if d.get("doc_type") == "DEED" and price and price > 0 and lots.get(key) == 1:
-            on = d.get("recorded_on")
-            values.append({"basis": "sale_price", "source_id": d["source_id"],
-                           "year": on.year if on else None, "value": float(price),
-                           "recorded_on": on, "ref": f"{key[0]}:{key[1]}"})  # fmt: skip
+    for d in deed_prices("", docs, lots):
+        values.append({"basis": "sale_price", "source_id": d["source_id"],
+                       "year": d["year"], "value": d["value"], "recorded_on": d["dated"],
+                       "ref": d["ref"]})  # fmt: skip
     by_basis: dict[str, dict[str, Any]] = {}
     for basis in ("appraised", "assessed", "sale_price"):
         got = [v["value"] for v in values if v["basis"] == basis]
@@ -199,6 +200,63 @@ def value_summary(recs: list[dict[str, Any]], docs: list[dict[str, Any]],
                                  if v["basis"] == basis and v["year"] is not None}),
             }  # fmt: skip
     return {"values": values, "by_basis": by_basis}
+
+
+def value_history(con: duckdb.DuckDBPyConnection, uids: set[str]) -> list[dict[str, Any]]:
+    """Every roll value, stated period sale price and value estimate the index holds for
+    these parcels, one row per value with its basis, year and source field
+    (search_index.VALUE_HISTORY_PARTS, the v_value_history view): newest year first. Tables an
+    older index lacks are left out."""
+    if not uids:
+        return []
+    have = {t for t, _sql in VALUE_HISTORY_PARTS if _has(con, t)}
+    sql = (f"SELECT * FROM ({value_history_sql(have)}) WHERE parcel_uid IN {_in(uids)} "  # noqa: S608
+           "ORDER BY year DESC NULLS LAST, basis, source_id, value")  # fmt: skip
+    return [{**r, "ref": None} for r in _rows(con, sql, [])]  # a deed price's ref: deed_prices
+
+
+def deed_prices(uid: str, docs: list[dict[str, Any]],
+                lots: dict[tuple[str, str], int]) -> list[dict[str, Any]]:  # fmt: skip
+    """The stated price of each deed that conveys this parcel alone (`lots`: parcels per deed),
+    as value-history rows: basis sale_price, the recording year, the deed's ref."""
+    out = []
+    for d in docs:
+        key = (d["source_id"], d["instrument_uid"])
+        price = d.get("consideration")
+        if d.get("doc_type") == "DEED" and price and price > 0 and lots.get(key) == 1:
+            on = d.get("recorded_on")
+            out.append({"parcel_uid": uid, "source_id": d["source_id"], "basis": "sale_price",
+                        "value": float(price), "year": on.year if on else None,
+                        "year_of": "sale_date", "dated": on, "provider": None,
+                        "source_field": "instrument.consideration",
+                        "ref": f"{key[0]}:{key[1]}"})  # fmt: skip
+    return out
+
+
+def latest_year(rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Per basis, the values of its latest year across sources: the year, how many values and
+    sources, the low, the high and the spread (high minus low). Bases are never mixed and no
+    value is adjusted; a basis with no dated value is left out."""
+    out: dict[str, dict[str, Any]] = {}
+    for basis in sorted({r["basis"] for r in rows}):
+        years = [r["year"] for r in rows if r["basis"] == basis and r["year"] is not None]
+        if not years:
+            continue
+        year = max(years)
+        got = [r for r in rows if r["basis"] == basis and r["year"] == year]
+        vals = [float(r["value"]) for r in got]
+        out[basis] = {"year": year, "count": len(vals),
+                      "sources": sorted({r["source_id"] for r in got}),
+                      "low": min(vals), "high": max(vals),
+                      "spread": max(vals) - min(vals)}  # fmt: skip
+    return out
+
+
+def trust_rows(raw: str | None) -> list[dict[str, Any]]:
+    """The trust facts a printed name states (equity.matching.names.trust_facts: trust_name,
+    trust_revocability, trust_date), each with the field it was read from. Empty when the
+    name prints none."""
+    return [{**f, "source_field": "party.raw_name"} for f in trust_facts(raw)]
 
 
 def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
@@ -719,6 +777,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
     e.held_as_creditor = held_as_creditor(con, n["name_key"])
     e.name_flag = n.get("name_flag")
+    e.trust_facts = trust_rows(n["raw_name"])
     eq = _equity_rows(con, {p["parcel_uid"] for p in e.parcels})
     for p in e.parcels:
         p["equity"] = eq.get(p["parcel_uid"])
@@ -953,7 +1012,9 @@ def show_parcel(
     owners = sorted(({"parcel_uid": o["parcel_uid"], "source_id": o["source_id"],
                       "ref": f"{o['source_id']}:{o['party_id']}",
                       "raw_name": who.get((o["source_id"], o["party_id"])),
-                      "observed_on": o["observed_on"]} for o in owner_rows),
+                      "observed_on": o["observed_on"],
+                      "trust_facts": trust_rows(who.get((o["source_id"], o["party_id"])))}
+                     for o in owner_rows),
                     key=lambda o: (str(o["raw_name"]), o["ref"]))  # fmt: skip
     parties: dict[tuple[str, str], list[str]] = {}
     for r in sorted(
@@ -997,6 +1058,7 @@ def show_parcel(
                FROM instrument_parcels WHERE instrument_uid IN {_in({u for _, u in sales})}
                GROUP BY ALL"""  # noqa: S608
     lots = {(str(a), str(b)): int(n) for a, b, n in con.execute(lsql).fetchall()} if sales else {}
+    history = value_history(con, uids)
     acres = _rows(con, f"""
         SELECT DISTINCT parcel_uid, source_id, acres FROM parcel_acres
         WHERE parcel_uid IN {_in(uids)} AND acres IS NOT NULL ORDER BY source_id
@@ -1021,8 +1083,14 @@ def show_parcel(
         r["documents"] = [d for d in docs if d["parcel_uid"] == uid]
         r["value_history"] = [v for v in values if v["parcel_uid"] == uid
                               and v["source_id"] == r["source_id"]]  # fmt: skip
+        # every value by basis, source and year, newest first, and the latest year's spread
+        years = [h for h in history if h["parcel_uid"] == uid]
+        years += deed_prices(uid, r["documents"], lots)
+        years.sort(key=lambda h: (-(h["year"] or 0), h["basis"], h["source_id"], h["value"]))
+        r["values_by_year"] = years
         r["value_summary"] = value_summary([x for x in found if x["parcel_uid"] == uid],
                                            r["documents"], lots)  # fmt: skip
+        r["value_summary"]["latest_year"] = latest_year(years)
         r["acres"] = [a for a in acres if a["parcel_uid"] == uid]
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
