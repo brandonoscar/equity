@@ -19,16 +19,22 @@ whose docket holds an entry whose text says it is a judgment, fills the row from
     execution_status,           writ, garnishment, registration and post-judgment discovery
     last_enforcement_on         entries, and the latest one's date
     last_docket_entry_on        CourtListener's date of the docket's last filing
-    lead_flags                  docket_pulled; docket_bankruptcy_entry when an entry says so
+    lead_flags                  docket_pulled; docket_bankruptcy_entry when an entry says so;
+                                counterclaim when a party counter- or cross-claims (the
+                                judgment may be for the defendant)
 
 A row whose docket was pulled but holds no judgment entry keeps the statistics_only reason,
-with a note. Rows still statistics_only go to the docket queue, ranked by the buy box, for
+with a note and the flag docket_no_judgment (docket_none_held when CourtListener holds no
+entries or no such docket). Every pulled docket's full party names are screened again (the
+IDB cuts them), and a docket whose entries say a class action was settled is screened out as
+class_settlement. Rows still statistics_only go to the docket queue, ranked by the buy box, for
 `equity.docket_pull pull --intake <queue>` to work through at the account's pace.
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -72,12 +78,47 @@ def has_judgment(facts: Mapping[str, Any] | None) -> bool:
     return bool(facts and facts.get("status") == "found" and _events(facts, "judgment"))
 
 
-def defendants(facts: Mapping[str, Any]) -> list[str]:
+def _role(facts: Mapping[str, Any], role: str) -> list[str]:
+    """Parties whose own role is `role` ("Defendant", not "Counter Defendant")."""
     return [
         str(p["name"])
         for p in facts.get("parties") or []
-        if p.get("name") and any("defendant" in t.lower() for t in p.get("types") or [])
+        if p.get("name") and any(t.strip().lower() == role for t in p.get("types") or [])
     ]
+
+
+def defendants(facts: Mapping[str, Any]) -> list[str]:
+    return _role(facts, "defendant")
+
+
+def plaintiffs(facts: Mapping[str, Any]) -> list[str]:
+    return _role(facts, "plaintiff")
+
+
+def counterclaim(facts: Mapping[str, Any]) -> bool:
+    """A party is a counter or cross claimant: a judgment may be for the defendant."""
+    return any(
+        re.match(r"(counter|cross)[ -]?claimant", t.strip(), re.I)
+        for p in facts.get("parties") or []
+        for t in p.get("types") or []
+    )
+
+
+def sides(facts: Mapping[str, Any]) -> tuple[list[str], list[str]]:
+    """(defendants, plaintiffs) by the docket's full names: its parties where held, else the
+    two sides of its case name ("A v. B"); empty where neither is held."""
+    debtors, creditors = defendants(facts), plaintiffs(facts)
+    name = str(facts.get("case_name_full") or facts.get("case_name") or "")
+    left, sep, right = name.partition(" v. ")
+    if sep:
+        debtors = debtors or [right.strip()]
+        creditors = creditors or [left.strip()]
+    return debtors, creditors
+
+
+def class_settlement(facts: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Entries whose text says a class action was settled (docket_pull kind class_settlement)."""
+    return _events(facts, "class_settlement") if facts else []
 
 
 def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
@@ -116,7 +157,7 @@ def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
     lawyers = [
         a["name"]
         for p in facts.get("parties") or []
-        if any("plaintiff" in t.lower() for t in p.get("types") or [])
+        if any(t.strip().lower() == "plaintiff" for t in p.get("types") or [])
         for a in p.get("attorneys") or []
         if a.get("name")
     ]
@@ -129,6 +170,8 @@ def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
     flags = ["docket_pulled"]
     if _events(facts, "bankruptcy"):
         flags.append("docket_bankruptcy_entry")
+    if counterclaim(facts):
+        flags.append("counterclaim")  # check which side the judgment is for
     row["lead_flags"] = "; ".join(
         sorted({*str(row.get("lead_flags") or "").split("; "), *flags} - {""})
     )

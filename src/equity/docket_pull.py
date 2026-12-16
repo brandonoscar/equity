@@ -406,7 +406,7 @@ def summary_row(f: Mapping[str, Any]) -> dict[str, str]:
     lawyers = [
         f"{a['name']}"
         for p in f.get("parties") or []
-        if any("plaintiff" in t.lower() for t in p["types"])
+        if any(t.strip().lower() == "plaintiff" for t in p["types"])
         for a in p["attorneys"]
     ]
     row["plaintiff_attorneys"] = "; ".join(dict.fromkeys(lawyers))

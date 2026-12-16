@@ -17,6 +17,9 @@ limits:
 entry_kinds:
   - kind: satisfaction
     pattern: '\bsatisf(?:action|ied)\b'
+  # A class action settled: the money is a settlement fund, not a debt a creditor can sell.
+  - kind: class_settlement
+    pattern: '\bclass action settlement\b|\bclass settlement\b|\bsettlement class\b|\b(?:preliminary|final) approval of (?:the |a )?(?:proposed )?(?:class (?:action )?)?settlement\b'
   # A judgment by its own heading ("CLERK'S JUDGMENT ...") wins over what its body goes on to
   # mention (post-judgment interest, a writ, a motion), so it is tried right after satisfaction;
   # it reads only the entry's own description.
