@@ -15,7 +15,11 @@ whose docket holds an entry whose text says it is a judgment, fills the row from
     satisfaction(_date)         an entry whose text says satisfaction; none held stays blank,
                                 never "unsatisfied"
     assignments                 entries whose text says assignment or substitution
-    attorney_names              the plaintiff's attorneys of record, when the parties are held
+    holder_of_record            the filer of the latest entry stating the judgment was assigned
+                                or its creditor substituted, when a docket party filed it and
+                                the docket types that party as a holder (`holder`); blank
+                                otherwise, never the original creditor
+    attorney_names             the plaintiff's attorneys of record, when the parties are held
     execution_status,           writ, garnishment, registration and post-judgment discovery
     last_enforcement_on         entries, and the latest one's date
     last_docket_entry_on        CourtListener's date of the docket's last filing
@@ -29,6 +33,7 @@ with a note. Rows still statistics_only go to the docket queue, ranked by the bu
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -72,6 +77,59 @@ def has_judgment(facts: Mapping[str, Any] | None) -> bool:
     return bool(facts and facts.get("status") == "found" and _events(facts, "judgment"))
 
 
+def _norm(text: str) -> str:
+    """Upper case, every run of characters other than letters and digits one space."""
+    return " ".join(re.sub(r"[^A-Z0-9]+", " ", text.upper()).split())
+
+
+def filers(entry: Mapping[str, Any], parties: list[Mapping[str, Any]],
+           extra_types: tuple[str, ...] = ()) -> list[Mapping[str, Any]]:  # fmt: skip
+    """The docket parties whose name follows "by" in the entry's text (CM/ECF's filer), with
+    one of the party's own types or `extra_types` allowed between them. A name contained in
+    another matched name is dropped (the longer one is the filer)."""
+    text = _norm(str(entry.get("text") or ""))
+    found = []
+    for p in parties:
+        name = _norm(str(p.get("name") or ""))
+        if not name:
+            continue
+        roles = {_norm(x) for x in (*(p.get("types") or []), *extra_types)} - {""}
+        alt = "|".join(re.escape(r) for r in sorted(roles, key=len, reverse=True))
+        role = f"(?:THE )?(?:(?:{alt}) )?" if alt else "(?:THE )?"
+        if re.search(rf"(?<![A-Z0-9])BY {role}{re.escape(name)}(?![A-Z0-9])", text):
+            found.append((name, p))
+    names = [n for n, _ in found]
+    return [p for n, p in found if not any(n != m and n in m for m in names)]
+
+
+def holder(
+    facts: Mapping[str, Any], cfg: docket_pull.Config | None = None
+) -> tuple[list[str], dict[str, Any] | None, list[str]]:
+    """(holder names, the entry that names them, their docket types) from a pulled docket:
+    the filer of the latest entry whose text states an assignment of the judgment or a
+    substitution of the judgment creditor, among the entries a docket party filed
+    (config/courtlistener.yaml `holder`). The filer is the holder only when the docket gives
+    it one of the holder filer types; otherwise (the original creditor filing that it sold
+    the judgment) the names are empty, never the creditor."""
+    cfg = cfg or docket_pull.load()
+    parties = list(facts.get("parties") or [])
+    filed = []
+    for e in _events(facts, "assignment"):
+        text = str(e.get("text") or "")
+        if not cfg.holder_statement.search(text) or cfg.holder_not.search(text):
+            continue
+        by = filers(e, parties, cfg.holder_types)
+        if by:
+            filed.append((str(e.get("date") or ""), int(e.get("entry") or 0), e, by))
+    if not filed:
+        return [], None, []
+    _, _, entry, by = max(filed, key=lambda x: (x[0], x[1]))
+    allowed = {_norm(t) for t in cfg.holder_types}
+    held = [p for p in by if any(_norm(t) in allowed for t in p.get("types") or [])]
+    types = sorted({t for p in held for t in p.get("types") or [] if _norm(t) in allowed})
+    return [str(p["name"]) for p in held], entry, types
+
+
 def defendants(facts: Mapping[str, Any]) -> list[str]:
     return [
         str(p["name"])
@@ -113,6 +171,13 @@ def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
     if moved:
         text = "; ".join(f"{_cite(e)} {e['text'][:120]} (docket entry)" for e in moved)
         row["assignments"] = "; ".join(x for x in (row.get("assignments"), text) if x)
+    held, by_entry, types = holder(facts)
+    if held and not row.get("holder_of_record"):
+        row["holder_of_record"] = "; ".join(held)
+        notes.append(
+            f"holder of record: filer of docket entry {_cite(by_entry or {})}, a docket party "
+            f"typed {', '.join(types)}"
+        )
     lawyers = [
         a["name"]
         for p in facts.get("parties") or []
