@@ -16,7 +16,12 @@ stack       every encumbrance recorded against a parcel by recording date, relea
             assignments and holder of record, release status, renewal or re-recording
             links and who the deed chain vests the parcel in on its recording date
             (--csv writes the open positions with them); with --as-of, the stack on that
-            date (documents and releases recorded on or before it; AS_OF_RULE)
+            date (documents and releases recorded on or before it; AS_OF_RULE). Each carries
+            a kind: mortgage, debt, or land_contract (a recorded LAND_CONTRACT: the vendor, its
+            grantor, is listed as the secured party and the vendee, its grantee, as the
+            debtor side; ahead of a lien it is subtracted only at an amount the record
+            states, and one with no stated amount is listed without making the equity
+            unknown: no balance is guessed)
 badges      deeds out by the debtor's name in the state, from 180 days before the first
             debt on, each with the UVTA-style badges the records show (badges below)
 ring        businesses the debtor's name holds a role in, their parcels, whether they were
@@ -91,8 +96,11 @@ from equity.search_index import (
     restricted_ref,
 )
 
-ENCUMBRANCES = ("MORTGAGE", "DEED_OF_TRUST", *DEBT_TYPES)
 MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
+# A recorded land contract (contract for deed, installment land contract, memorandum): listed
+# beside the mortgages as kind land_contract, its vendor shown as the secured party.
+LAND_CONTRACTS = ("LAND_CONTRACT",)
+ENCUMBRANCES = (*MORTGAGES, *DEBT_TYPES, *LAND_CONTRACTS)
 # Senior whatever their recording date (property and state tax liens, by statute). A federal
 # tax lien ranks by its filing date against an earlier judgment lien (26 U.S.C. 6323(a)).
 TAX_LIENS = ("TAX_LIEN_STATE",)
@@ -438,6 +446,16 @@ def priority_stack(
             and (r["source_id"], r["party_id"]) in who
         )
         d["parties"] = [p for p, _role in sorted(d["parties"], key=lambda x: (x[1], x[0]))]
+        d["kind"] = _kind(d["doc_type"])
+        if d["kind"] == "land_contract":
+            # the vendor (role grantor) as secured party, the vendee (role grantee) as the
+            # debtor side: names as the index prints them
+            named = {(r["role"], who[(r["source_id"], r["party_id"])]) for r in roles
+                     if (r["source_id"], r["instrument_uid"])
+                     == (d["source_id"], d["instrument_uid"])
+                     and (r["source_id"], r["party_id"]) in who}  # fmt: skip
+            d["secured_party"] = sorted(n for role, n in named if role == "grantor")
+            d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
     _release_and_renewal(con, docs, as_of)
     periods = chain_of_title.periods(con, [parcel])
@@ -483,7 +501,9 @@ def priority_stack(
                 "6323(a)), same-day recordings as senior (their order is unknown), and a "
                 "purchase-money mortgage can outrank an earlier judgment lien: confirm the "
                 "order with a title search. Delinquent property tax counts as senior at an "
-                "unknown amount; the owner share is an equal split unless a deed states one",
+                "unknown amount; the owner share is an equal split unless a deed states one. "
+                "A land contract ahead counts only at an amount its record states; one with "
+                "none is listed (land_contracts_ahead_amount_unstated), not subtracted",
     }  # fmt: skip
     if as_of is not None:
         undated = con.execute(f"""
@@ -517,6 +537,7 @@ def priority_stack(
         "senior": pos["senior"], "junior": [d["instrument_uid"] for d in junior],
         "senior_amount_known": pos["amount_ahead_known"],
         "senior_amount_unknown": pos["amount_ahead_unknown"],
+        "senior_land_contracts_amount_unstated": pos["land_contracts_ahead_amount_unstated"],
         "same_day_as_lien": pos["same_day"],
         "equity_behind_lien": pos["equity_behind"],
         "equity_share_behind_lien": pos["equity_share_behind"],
@@ -524,6 +545,13 @@ def priority_stack(
                                         if d["doc_type"] in MORTGAGES],
     }  # fmt: skip
     return out
+
+
+def _kind(doc_type: str) -> str:
+    """An encumbrance's kind in the stack: mortgage, land_contract or debt."""
+    if doc_type in MORTGAGES:
+        return "mortgage"
+    return "land_contract" if doc_type in LAND_CONTRACTS else "debt"
 
 
 def _mortgages_open(docs: list[dict[str, Any]]) -> dict[str, Any]:
@@ -542,23 +570,30 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
     """One encumbrance's place in the stack: the open documents ahead of it (tax liens, and
     anything recorded the same day or before, same-day as senior), delinquent tax listings
     (unknown amounts), the known amount ahead, and the equity behind it when every amount
-    ahead is known."""
+    ahead is known. A land contract ahead with no stated amount is listed apart
+    (land_contracts_ahead_amount_unstated) and leaves the equity as it is: its balance is not
+    in the record, and none is guessed."""
     when = d["recorded_on"]
     senior = [s for s in docs if not s["released"] and s["instrument_uid"] != d["instrument_uid"]
               and (s["doc_type"] in TAX_LIENS
                    or (when and s["recorded_on"] and s["recorded_on"] <= when))]  # fmt: skip
     known = sum(float(s["amount"]) for s in senior if s["amount"] is not None)
-    unknown = [s["instrument_uid"] for s in senior if s["amount"] is None]
+    unstated = [s["instrument_uid"] for s in senior
+                if s["amount"] is None and s["doc_type"] in LAND_CONTRACTS]  # fmt: skip
+    unknown = [s["instrument_uid"] for s in senior
+               if s["amount"] is None and s["doc_type"] not in LAND_CONTRACTS]  # fmt: skip
     unknown += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
     equity = None
     if value is not None and not unknown:
         equity = round(float(value) - known, 2)
     return {
-        "instrument_uid": d["instrument_uid"], "doc_type": d["doc_type"], "recorded_on": when,
+        "instrument_uid": d["instrument_uid"], "doc_type": d["doc_type"],
+        "kind": _kind(d["doc_type"]), "recorded_on": when,
         "amount": d["amount"], "rank": 1 + len(senior) + len(tax),
         "senior": [s["instrument_uid"] for s in senior],
         "same_day": [s["instrument_uid"] for s in senior if s["recorded_on"] == when],
         "amount_ahead_known": known, "amount_ahead_unknown": unknown,
+        "land_contracts_ahead_amount_unstated": unstated,
         "equity_behind": equity,
         "equity_share_behind": round(equity * share, 2)
         if equity is not None and share is not None else None,
@@ -574,7 +609,8 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
 
 POSITION_COLUMNS = ("rank", "instrument_uid", "doc_type", "recorded_on", "amount",
                     "amount_ahead_known", "amount_ahead_unknown", "equity_behind",
-                    "equity_share_behind", "same_day", "senior", "parties",
+                    "equity_share_behind", "same_day", "senior", "kind",
+                    "land_contracts_ahead_amount_unstated", "parties",
                     "holder_of_record", "assignments", "vesting_at_recording",
                     "release_status", "partial_releases", "renewal_links")  # fmt: skip
 

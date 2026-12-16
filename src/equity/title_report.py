@@ -15,9 +15,10 @@ Sections (each from an existing deterministic query):
                as printed, the deed subtype its recorder's code table names; each grantee's
                holding runs from its deed to the next deed; and the chain facts (gap, repeat
                conveyance, co-owner change, owner unknown, no deed loaded)
-  encumbrances the lien stack (equity.forensic.priority_stack): mortgages and debts recorded
-               against the parcel, whether a recorded release points at each, its assignments,
-               and who the deed chain vests the parcel in on its recording date
+  encumbrances the lien stack (equity.forensic.priority_stack): mortgages, debts and land
+               contracts (vendor and vendee named) recorded against the parcel, whether a
+               recorded release points at each, its assignments, and who the deed chain vests
+               the parcel in on its recording date
   judgments    per holder in the chain (and owner of record): judgments against a record with
                the holder's exact name_key in the parcel's state, dated during, before or after
                the holding. Name only: a lead, never a finding that the holder is the debtor
@@ -429,10 +430,16 @@ def markdown(r: dict[str, Any]) -> str:
                 or "none in the loaded deeds"
             )
         )
+        kind = e["doc_type"]
+        if e.get("kind") == "land_contract":  # vendor and vendee as the index names them
+            kind += (
+                f" (vendor: {'; '.join(e.get('secured_party') or []) or 'not named'}; "
+                f"vendee: {'; '.join(e.get('debtor_side') or []) or 'not named'})"
+            )
         release = (_release(e, r) if "as_of_rule" in r
                    else "found" if e["released"] else "none found")  # fmt: skip
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
-                     f"{e['doc_type']} | {_money(e.get('amount'))} | {release} | {assigned} | "
+                     f"{kind} | {_money(e.get('amount'))} | {release} | {assigned} | "
                      f"{held} |")  # fmt: skip
     on = r.get("stack_on_as_of")
     if on:
