@@ -391,6 +391,7 @@ sources:
   az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
   nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)
   wa.thurston.sheriff_sales: foreclosure           # sheriff sale under a writ (no names; in no run yet)
+  ca.san_bernardino.sheriff_sales: foreclosure     # sheriff sale under a writ (no names: APN; in no run yet)
   or.ossa.sheriff_sales: foreclosure               # OSSA notices (statewide; in the OR run)
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency

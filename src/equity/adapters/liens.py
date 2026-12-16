@@ -171,11 +171,26 @@ Config keys:
                       omit (text compared case-blind, numbers by value): an unchecked box or a
                       0.00 line on a declaration, so no row means the source left it unset
   surplus             a list of money left over from forced sales and held for claimants:
-                      {sale_type, holder, winning_bid (optional field)}: each row is also a
-                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
-                      the row's amount, surplus_status held, the first lot named); sale_type is
-                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      {sale_type, holder, winning_bid (optional field), held_on (optional
+                      field: the sale date the list prints), paid (optional field: the amount
+                      the list says was paid out)}: each row is also a forced_sale (sale_uid =
+                      the instrument uid, status held, surplus_amount = the row's amount,
+                      surplus_status held, or paid with surplus_amount 0 when the row's amount
+                      is blank or zero and its paid amount is above zero; the first lot named);
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], holder of
                       [forced_sale.surplus_holder]
+  forced_sale         a list of sales set to be held (a sheriff's sale list): {sale_type, date,
+                      status: {field, map: {regex: status}, default}}: each lien is also a
+                      forced_sale (sale_uid and foreclosed_uid = the instrument uid, whose
+                      amount is the judgment the list prints; the first lot named), dated
+                      scheduled_on = the latest `date` its rows print (a reset moves a sale
+                      later); status: the first map regex (case-blind) the rows' `field`
+                      matches, else default, and unknown when its rows disagree. No case,
+                      bid, buyer or surplus is written: the lists loaded print none.
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
+                      [forced_sale.status]; not with surplus
+  adapter_version     optional: the source's adapter version (default "1"), raised when a
+                      change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
                       when}]: the tax-sale stages the list prints, as tax_sale_event rows on
                       the lien's parcels (equity.adapters.tax_sale_events)
@@ -385,6 +400,32 @@ def _fields(spec: Any) -> list[str]:
     return [spec] if isinstance(spec, str) else [str(s) for s in spec]
 
 
+def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
+    """Config forced_sale: a known sale_type, a date field, known statuses, no surplus."""
+    if spec is None:
+        return
+    statuses = VOCABULARIES[("forced_sale", "status")]
+    status = spec.get("status") if isinstance(spec, dict) else None
+    if (
+        surplus
+        or not isinstance(spec, dict)
+        or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or not spec.get("date")
+        or not isinstance(status, dict)
+        or not status.get("field")
+        or status.get("default") not in statuses
+        or not all(v in statuses for v in (status.get("map") or {}).values())
+    ):
+        raise LienConfigError(f"{path.name}: forced_sale needs a known sale_type, a date, a "
+                              "status field with known statuses and a default, and no "
+                              "surplus")  # fmt: skip
+    for pattern in status.get("map") or {}:
+        try:
+            re.compile(str(pattern))
+        except re.error as e:
+            raise LienConfigError(f"{path.name}: forced_sale status {pattern!r}: {e}") from e
+
+
 def load_lien_config(path: Path) -> LienConfig:
     data = yaml.safe_load(path.read_text())
     api = data.get("api", "socrata")
@@ -417,8 +458,11 @@ def load_lien_config(path: Path) -> LienConfig:
     if surplus is not None and (
         surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
         or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+        or set(surplus) - {"sale_type", "holder", "winning_bid", "held_on", "paid"}
     ):
-        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder "
+                              "(and only winning_bid, held_on, paid)")  # fmt: skip
+    _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
     if "tax_sale_events" in data:
         try:
             tax_sale_events.check(data["tax_sale_events"], data.get("year_dates") or (),
@@ -1808,16 +1852,26 @@ class LienAdapter(Adapter):
                 bid_field = surplus.get("winning_bid")
                 bid = _amount(first.get(bid_field)) if bid_field else None
                 left = amount if amount is not None and amount >= 0 else None
+                held_field = surplus.get("held_on")
+                held_on = _date(first.get(held_field)) if held_field else None
+                # paid out in full: the list prints a payment and nothing left over
+                paid_field = surplus.get("paid")
+                paid = _amount(first.get(paid_field)) if paid_field else None
+                paid_out = bool(paid and paid > 0 and not left)
                 yield ctx.fact(
                     "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
                     parcel_uid=lots[0][0] if lots else None, case_uid=None,
                     foreclosed_uid=None, foreclosing_party_id=None, status="held",
-                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    scheduled_on=None, held_on=held_on, opening_bid=None, opening_bid_basis=None,
                     winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
-                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
-                    surplus_holder=surplus["holder"], surplus_status="held",
+                    buyer_party_id=None, redemption_deadline=None,
+                    surplus_amount=Decimal(0) if paid_out else left,
+                    surplus_holder=surplus["holder"],
+                    surplus_status="paid" if paid_out else "held",
                     surplus_claim_deadline=None, deadline_basis=None,
                 )  # fmt: skip
+            if cfg.get("forced_sale") is not None:
+                yield self._forced_sale(ctx, uid, rows, lots[0][0] if lots else None)
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
                          if d is not None and d >= recorded] if rel_field else []  # fmt: skip
@@ -1836,6 +1890,33 @@ class LienAdapter(Adapter):
                                method="index_xref")  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _forced_sale(
+        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]], lot: str | None
+    ) -> NormalizedRow:
+        """Config forced_sale: the sale the list sets, as the list prints it (module
+        docstring)."""
+        spec = self.config["forced_sale"]
+        dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
+        found = {self._sale_status(r) for r in rows}
+        return ctx.fact(
+            "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,
+            case_uid=None, foreclosed_uid=uid, foreclosing_party_id=None,
+            status=found.pop() if len(found) == 1 else "unknown",
+            scheduled_on=max(dates) if dates else None, held_on=None, opening_bid=None,
+            opening_bid_basis=None, winning_bid=None, credit_bid=None, buyer_party_id=None,
+            redemption_deadline=None, surplus_amount=None, surplus_holder=None,
+            surplus_status=None, surplus_claim_deadline=None, deadline_basis=None,
+        )  # fmt: skip
+
+    def _sale_status(self, row: Mapping[str, Any]) -> str:
+        """The status a row's printed text maps to (config forced_sale.status)."""
+        spec = self.config["forced_sale"]["status"]
+        text = _text(row.get(spec["field"])) or ""
+        for pattern, status in (spec.get("map") or {}).items():
+            if text and re.search(str(pattern), text, re.IGNORECASE):
+                return str(status)
+        return str(spec["default"])
 
     def _is_amendment(self, row: Mapping[str, Any]) -> bool:
         """Config amendments: the row's filing type is not one of the original types."""
@@ -2107,6 +2188,7 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
     return type("Liens_" + sid.replace(".", "_"), (LienAdapter,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
                  "append_polls": bool(cfg.get("append_polls")),
+                 "adapter_version": str(cfg.get("adapter_version") or "1"),
                  "__module__": __name__})  # fmt: skip
 
 

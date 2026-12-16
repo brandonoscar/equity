@@ -1,0 +1,247 @@
+{
+ "master": [
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139384"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139407"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139452"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139473"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139478"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139544"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139694"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139707"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139713"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139824"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139831"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139840"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139863"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139883"
+  },
+  {
+   "entityformdate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139897"
+  }
+ ],
+ "rows": [
+  {
+   "comment": "Change of entity name",
+   "effectivedate": "2024-04-05T14:02:00.000",
+   "entityid": "19961139384",
+   "historydes": "Statement of Change Changing the Entity Name",
+   "name": "TESTOWNER A0EF4B LLP",
+   "receiveddate": "2024-04-05T14:02:00.000",
+   "transactionid": "20241396946"
+  },
+  {
+   "comment": "TESTOWNER 032388 LLP",
+   "effectivedate": "2002-03-07T00:00:00.000",
+   "entityid": "19961139384",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER F1B6EE LLP",
+   "receiveddate": "2002-03-07T00:00:00.000",
+   "transactionid": "20021055583"
+  },
+  {
+   "comment": "Change of Entity Name",
+   "effectivedate": "2017-05-01T23:59:00.000",
+   "entityid": "19961139384",
+   "historydes": "Amend and Restate Registration Statement for a General Partnership",
+   "name": "TESTOWNER 727A0F LLP",
+   "receiveddate": "2017-04-13T10:57:33.000",
+   "transactionid": "20171286771"
+  },
+  {
+   "comment": "Changed entity name;",
+   "effectivedate": "2015-01-06T12:08:19.000",
+   "entityid": "19961139384",
+   "historydes": "Statement of Change Changing Information Other Than Principal Office Address or Registered Agent Information",
+   "name": "TESTOWNER 6664AD LLP",
+   "receiveddate": "2015-01-06T12:08:19.000",
+   "transactionid": "20151011524"
+  },
+  {
+   "comment": "TESTOWNER 4BA82C",
+   "effectivedate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139407",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 48F3BE LP",
+   "receiveddate": "1996-10-25T00:00:00.000",
+   "transactionid": "19961139408"
+  },
+  {
+   "comment": "Change of Entity Name",
+   "effectivedate": "2007-04-06T13:27:55.000",
+   "entityid": "19961139452",
+   "historydes": "Amend Articles of Organization for an LLC",
+   "name": "TESTOWNER 2F6C08 LLC",
+   "receiveddate": "2007-04-06T13:27:55.000",
+   "transactionid": "20071170720"
+  },
+  {
+   "comment": "TESTOWNER 668773 LLC",
+   "effectivedate": "2003-06-02T00:00:00.000",
+   "entityid": "19961139473",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER E337A6 LLC",
+   "receiveddate": "2003-06-02T00:00:00.000",
+   "transactionid": "20031176217"
+  },
+  {
+   "comment": "TESTOWNER F3EE0C LLC",
+   "effectivedate": "1997-09-03T00:00:00.000",
+   "entityid": "19961139478",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER F3EE0C LLC",
+   "receiveddate": "1997-09-03T00:00:00.000",
+   "transactionid": "19971139727"
+  },
+  {
+   "comment": "TESTOWNER 4190B1 LP",
+   "effectivedate": "1997-06-02T00:00:00.000",
+   "entityid": "19961139544",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 7BAE94 LP",
+   "receiveddate": "1997-06-02T00:00:00.000",
+   "transactionid": "19971087131"
+  },
+  {
+   "comment": "Principal address changed, Change in registered agent information, Change of entity name from TESTOWNER 5CFD22",
+   "effectivedate": "2026-02-02T15:41:09.000",
+   "entityid": "19961139694",
+   "historydes": "Statement Curing Delinquency",
+   "name": "TESTOWNER 14A15A LLC",
+   "receiveddate": "2026-02-02T15:41:09.000",
+   "transactionid": "20261146075"
+  },
+  {
+   "comment": "TESTOWNER 96864F INC",
+   "effectivedate": "1996-12-10T00:00:00.000",
+   "entityid": "19961139707",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 043B35 INC",
+   "receiveddate": "1996-12-10T00:00:00.000",
+   "transactionid": "19961160313"
+  },
+  {
+   "comment": "TESTOWNER 043B35 INC",
+   "effectivedate": "1997-01-09T00:00:00.000",
+   "entityid": "19961139707",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER B17530 INC",
+   "receiveddate": "1997-01-09T00:00:00.000",
+   "transactionid": "19971003361"
+  },
+  {
+   "comment": "TESTOWNER B17530 INC",
+   "effectivedate": "2002-04-15T00:00:00.000",
+   "entityid": "19961139707",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 4F5FC3 INC",
+   "receiveddate": "2002-04-15T00:00:00.000",
+   "transactionid": "20021096811"
+  },
+  {
+   "comment": "TESTOWNER 5DAB4C LTD",
+   "effectivedate": "1996-10-25T00:00:00.000",
+   "entityid": "19961139713",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 2620A6 LLLP",
+   "receiveddate": "1996-10-25T00:00:00.000",
+   "transactionid": "19961139714"
+  },
+  {
+   "comment": "TESTOWNER 2BA2D4 INC",
+   "effectivedate": "1997-02-19T00:00:00.000",
+   "entityid": "19961139824",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER B3CFA4 INC",
+   "receiveddate": "1997-02-19T00:00:00.000",
+   "transactionid": "19971024152"
+  },
+  {
+   "comment": "TESTOWNER 26D061",
+   "effectivedate": "1996-10-29T00:00:00.000",
+   "entityid": "19961139831",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 64C24D LLC",
+   "receiveddate": "1996-10-29T00:00:00.000",
+   "transactionid": "19961141307"
+  },
+  {
+   "comment": "TESTOWNER 4B63D2 LLC",
+   "effectivedate": "1997-04-21T00:00:00.000",
+   "entityid": "19961139840",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 166AC8 LLC",
+   "receiveddate": "1997-04-21T00:00:00.000",
+   "transactionid": "19971063311"
+  },
+  {
+   "comment": "Change of Entity Name",
+   "effectivedate": "2005-01-25T14:35:16.000",
+   "entityid": "19961139863",
+   "historydes": "Amend Articles of Incorporation for a Profit Corporation",
+   "name": "TESTOWNER C329CD INC",
+   "receiveddate": "2005-01-25T14:35:16.000",
+   "transactionid": "20051038337"
+  },
+  {
+   "comment": "TESTOWNER C29110 INC",
+   "effectivedate": "1997-08-18T00:00:00.000",
+   "entityid": "19961139883",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 4CA497 INC",
+   "receiveddate": "1997-08-18T00:00:00.000",
+   "transactionid": "19971130821"
+  },
+  {
+   "comment": "TESTOWNER 64C0DF INC",
+   "effectivedate": "2000-07-05T00:00:00.000",
+   "entityid": "19961139897",
+   "historydes": "Entity Name Change",
+   "name": "TESTOWNER 64C0DF INC",
+   "receiveddate": "2000-07-05T00:00:00.000",
+   "transactionid": "20001131717"
+  }
+ ],
+ "where": "(historydes in ('Entity Name Change', 'Statement of Change Changing the Entity Name', 'Statement of Change Changing the True Name', 'Statement of Correction Correcting the Entity Name', 'Statement of Correction Correcting the True Name') OR upper(comment) like '%CHANGE OF ENTITY NAME%' OR upper(comment) like '%CHANGED ENTITY NAME%' OR upper(comment) like '%CORRECTION OF ENTITY NAME%') AND entityid >= '19961139384' AND entityid < '19961140000'"
+}

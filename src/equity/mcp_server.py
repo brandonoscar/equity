@@ -40,9 +40,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {"ref": _STR}}},
     {"name": "parcel", "description": "A parcel by parcel_uid or county id: each source's "
      "record, value history, owners, recorded documents, net equity, tax delinquency, "
-     "house-price estimate; with as_of (YYYY-MM-DD) who owned it then.",
+     "house-price estimate, context (rental registry, short-term rental and permit "
+     "listings; the nearest parcels and their owners, `nearest` of them); with as_of "
+     "(YYYY-MM-DD) who owned it then.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
-         "parcel": _STR, "as_of": _STR}}},
+         "parcel": _STR, "as_of": _STR, "nearest": _INT}}},
     {"name": "grade", "description": "Identity grade (A/B/C/reject) of a debtor record and an "
      "owner record by the matcher's rules, with the evidence.",
      "inputSchema": {"type": "object", "required": ["debtor_ref", "owner_ref"],
@@ -96,9 +98,11 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "lien_stack", "description": "Every encumbrance on a parcel by recording date, "
      "released or open; each open one's rank, amount ahead and equity behind it "
      "(delinquent property tax ahead at an unknown amount, owner share an equal split "
-     "assumed); with lien (an instrument_uid), its rank, what is senior and junior, "
-     "and the equity behind it net of only senior debt. With as_of (YYYY-MM-DD), the "
-     "stack on that date: documents and releases recorded on or before it.",
+     "assumed; a land contract as kind land_contract, vendor as secured party, vendee "
+     "as debtor side, subtracted only at a stated amount); with lien (an instrument_uid), "
+     "its rank, what is senior and junior, and the equity behind it net of only senior "
+     "debt. With as_of (YYYY-MM-DD), the stack on that date: documents and releases "
+     "recorded on or before it.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
          "parcel": _STR, "lien": _STR, "as_of": _STR}}},
     {"name": "transfer_badges", "description": "Deeds out by the debtor's name since 180 days "
@@ -170,7 +174,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return None if e is None else asdict(e)
         if name == "parcel":
             as_of = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
-            return s.show_parcel(con, str(a["parcel"]), as_of)
+            k = int(a["nearest"]) if a.get("nearest") else None
+            return s.show_parcel(con, str(a["parcel"]), as_of, k)
         if name == "grade":
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
