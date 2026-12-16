@@ -17,7 +17,7 @@ Raw probe responses were kept out of the repository (they hold real names).
 
 | Platform | Counties in the survey | Verdict | Why |
 |---|---|---|---|
-| Tyler Self-Service (`*.tylerhost.net/web/`) | 85 | **Built**, 12 + 11 + 9 counties | Disclaimer click-through, then a search by recording date. Of the 73 not first configured: 32 put a CAPTCHA on the disclaimer, 13 offer no public land-records search (menu has only marriage or vital records), 7 did not answer, 2 are Virginia (held, below) and 21 passed. 20 of the 21 are configured: 11 in Texas, and Yuma AZ, Montrose CO, Ada, Blaine, Teton and Valley ID, Wexford MI, Orleans NY and Lincoln WA, whose lien directions are neutral until sampled (below). Garfield WA is held: its result rows print the parties' names where the document type goes, which the adapter does not parse. |
+| Tyler Self-Service (`*.tylerhost.net/web/`) | 85 | **Built**, 12 + 11 + 10 counties | Disclaimer click-through, then a search by recording date. Of the 73 not first configured: 32 put a CAPTCHA on the disclaimer, 13 offer no public land-records search (menu has only marriage or vital records), 7 did not answer, 2 are Virginia (held, below) and 21 passed. All 21 are configured: 11 in Texas, and Yuma AZ, Montrose CO, Ada, Blaine, Teton and Valley ID, Wexford MI, Orleans NY, Garfield and Lincoln WA, whose lien directions are neutral until sampled (below). Garfield's result rows print the parties' names where the document type goes: its config reads them with `row_layout: parties_heading` (below). |
 | LandmarkWeb, AcclaimWeb, RecorderWorks, NewVision BrowserView | 22, 21, 5, 1 | Built (`landmarkweb.py`, `acclaim.py`, `recorderworks.py`, `newvision_browserview.py`) | More counties can be added per config; not surveyed again here. |
 | Nebraska Deeds Online (MIPS, `nebraskadeedsonline.us`) | 61 (NE) | **Built** (`ne.<county>.recorder_index`) | No robots.txt (404), no login, no CAPTCHA or CDN. A date-range search with every type box ticked and no name returns the window's instruments, 20 a page: number, filing date, legal, grantor and grantee columns, type code; a detail page adds remarks (e.g. a reconveyance citing its deed of trust, not read). Each county's codes and names come from its own type list (`equity.adapters.nebraska_deeds_scaffold`). Tax lien notices name only the taxpayer. Its footer reads "Copyright 2009 MIPS Inc. All rights reserved": not a bar under the 2026-12-15 ruling. |
 | USLandRecords / Neumo i2 (`i2*.uslandrecords.com`) | 29 | Owner's call | Date search with no name (all types, 100 rows a page) and no login, robots.txt 404. Every host sends Cloudflare Bot Management cookies and script (no challenge was served in 31 requests); the result list has no names, so names cost one request per document. Terms differ by office: Nassau NY bans "automated data search and programs" (out). TexasLandRecords.com is now only a portal to these i2 sites, and its own terms say not to access the service "by any means other than through the interface". |
@@ -55,3 +55,12 @@ showed: a creditor side comes only from the United States' name, and judgments, 
 transcript of judgment included), state and local liens and any release that names no mortgage
 or deed of trust are other/other. Which recorded documents are judgment liens in that state is
 left open: no `judgment_filings.yaml` entry until the owner settles it.
+
+A county whose result rows read "number • grantors • grantees", with no type column (Garfield
+WA), takes `row_layout: parties_heading`. The adapter then reads each row's type from its
+document page (one more request a row), and puts a heading with one group of names, which
+could be either side, to the search form's Grantor and then Grantee name field for the same
+day; neither listing the row keeps the names with role other and a `party_side_unknown` issue.
+Before setting it, check the side order on a few rows with those two fields. The fixture
+recorder refuses any row whose heading names no configured type, so a county laid out this way
+and missed is never written as a fixture.

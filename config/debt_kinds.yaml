@@ -122,6 +122,7 @@ sources:
   id.valley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   mi.wexford.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online

@@ -24,6 +24,20 @@ module turns every such file into an adapter class. One partition is one recordi
                                                       release's deed of trust), read only for
                                                       rows whose doc type has a ref
 
+A county can lay its result rows out otherwise (`row_layout: parties_heading`, Garfield WA):
+the heading is "number • grantors • grantees" (names apart by non-breaking spaces) and no
+column gives the type or the date. Then the type is read from each row's own page, and a row
+whose heading has one group of names, which could be either side, is put to the form's own
+Grantor and then Grantee name field (the same day):
+
+    GET  {base}document/{document id}?search={search_id}
+                                                      the document page: its Document Type
+    POST {base}searchPost/{search_id}                 the day and field_GrantorID (or
+                                                      field_GranteeID) = the group's first
+                                                      name: the side whose search lists the
+                                                      row; neither, and the names are kept
+                                                      with role other (party_side_unknown)
+
 Nothing is fetched behind a login, and a page carrying an active CAPTCHA (a reCAPTCHA,
 hCaptcha or Turnstile widget) or a bot challenge raises CaptchaRequired: the adapter never
 tries to pass one. The fetched body is the parsed rows as JSON; rows of excluded document
@@ -121,6 +135,15 @@ _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 # Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
 _BOOK_TYPE = re.compile(r"^BT:\s")
+# Result row layouts: labelled columns under a "number • [book] type [• stamp]" heading
+# (most counties), or the parties in the heading and the type on the document page.
+LAYOUTS = ("columns", "parties_heading")
+# The document page's index box: a "Document Type" divider, then the type.
+_DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*>(.*?)</li>', re.S)
+# The search form's name fields, by the column a resolved group of names goes to.
+NAME_FIELDS = {"Grantor": "field_GrantorID", "Grantee": "field_GranteeID"}
+# A heading's one group of names whose side neither name search showed.
+UNSIDED = "Party (side not indexed)"
 
 
 class CaptchaRequired(RuntimeError):
@@ -161,6 +184,7 @@ class TylerConfig:
     # Rows carry the description, not the code: lookups by normalized description.
     by_desc: Mapping[str, CodeSpec]
     excluded_desc: frozenset[str]
+    row_layout: str = "columns"
 
     def key(self, desc: str) -> str:
         """The normalized description a row's type is looked up by. Some counties (Andrews)
@@ -200,6 +224,9 @@ def load_config(path: Path) -> TylerConfig:
         r"\w+", str(d["search_id"])
     ):
         raise ConfigError(f"{path.name}: date_field and search_id are identifiers")
+    layout = str(d.get("row_layout") or "columns")
+    if layout not in LAYOUTS:
+        raise ConfigError(f"{path.name}: row_layout must be one of {LAYOUTS}")
     codes: dict[str, CodeSpec] = {}
     for code, v in (d.get("codes") or {}).items():
         spec = CodeSpec(
@@ -254,6 +281,7 @@ def load_config(path: Path) -> TylerConfig:
         terms=d["terms"],
         by_desc=by_desc,
         excluded_desc=frozenset(norm_desc(v) for v in excluded.values()),
+        row_layout=layout,
     )
 
 
@@ -349,17 +377,40 @@ def check_challenge(page: str, where: str) -> None:
         raise CaptchaRequired(f"{where}: the page requires a CAPTCHA or bot challenge")
 
 
-def parse_rows(page: str) -> list[dict[str, Any]]:
+def heading_parties(h1: str) -> tuple[str | None, dict[str, dict[str, Any]]]:
+    """A parties_heading row's heading, "number • grantors • grantees": the number and the
+    name columns. Groups keep their place (an empty one stays empty); a heading with one
+    group puts it under UNSIDED, since either side could be the one shown."""
+    parts = h1.split("&#149;")
+    number = _text(parts[0]) or None
+    groups = [[n for n in (_text(x) for x in part.split("&nbsp;")) if n] for part in parts[1:]]
+    if len(groups) > 2:
+        raise SearchRefused(f"a result heading has {len(groups)} name groups: the layout changed")
+    labels = ["Grantor", "Grantee"] if len(groups) == 2 else [UNSIDED] * len(groups)
+    cols = {
+        label: {"count": len(names), "values": names}
+        for label, names in zip(labels, groups, strict=True)
+    }
+    return number, cols
+
+
+def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
     """Result rows: document id, heading parts and the labelled columns (label -> count,
     values). The heading is number [volume/page or book type] description [recorded stamp],
-    the stamp sometimes right after the number."""
+    the stamp sometimes right after the number; in the parties_heading layout it is the
+    number and the names (heading_parties), and the description is read later."""
     rows: list[dict[str, Any]] = []
     for chunk in page.split(_ROW_SPLIT)[1:]:
         chunk = chunk.split("<script", 1)[0]
         docid = _DOCID.search(chunk)
         h1 = _H1.search(chunk)
-        parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
-        parts = [p for p in parts if p]
+        if layout == "parties_heading":
+            number, names = heading_parties(h1.group(1) if h1 else "")
+            parts = [number] if number else []
+        else:
+            names = {}
+            parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
+            parts = [p for p in parts if p]
         # The recorded stamp ends the heading in most counties and follows the number in
         # others (Ada ID, Yuma AZ); either way it is not part of the type.
         stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
@@ -376,6 +427,7 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
             values = [_text(v) for v in _VALUE.findall(col)]
             values = [v for v in values if v]
             cols[name] = {"count": len(values) if count is None else count, "values": values}
+        cols.update(names)
         rows.append(
             {
                 "docid": docid.group(1) if docid else None,
@@ -387,6 +439,12 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
             }
         )
     return rows
+
+
+def parse_doc_type(page: str) -> str | None:
+    """The Document Type a document page shows in its index box."""
+    m = _DOC_TYPE.search(page)
+    return (_text(m.group(1)) or None) if m else None
 
 
 def parse_showing(page: str) -> tuple[int, int, int] | None:
@@ -560,13 +618,20 @@ class TylerSelfService(Adapter):
         form = self._checked(self.client.get_with(form_url, {}), form_url)
         if f'name="field_{self.cfg.date_field}_DOT_StartDate"' not in form:
             raise SearchRefused(f"{form_url}: no field_{self.cfg.date_field} date field")
+        if self.cfg.row_layout == "parties_heading":
+            missing = [f for f in NAME_FIELDS.values() if f'name="{f}"' not in form]
+            if missing:
+                raise SearchRefused(f"{form_url}: no {', '.join(missing)} name field")
         self._ready = True
 
-    def _search(self, day: date) -> int:
-        """Post the one-day search; the number of result pages."""
+    def _search(
+        self, day: date, names: Sequence[tuple[str, str]] = (), *, refusal_raises: bool = True
+    ) -> int | None:
+        """Post the one-day search (narrowed by name fields, if given); the number of result
+        pages. A validation message raises, or is None when refusal_raises is false."""
         url = self._url(f"searchPost/{self.cfg.search_id}")
         f = f"field_{self.cfg.date_field}_DOT_"
-        fields = [(f + "StartDate", site_date(day)), (f + "EndDate", site_date(day))]
+        fields = [(f + "StartDate", site_date(day)), (f + "EndDate", site_date(day)), *names]
         for attempt in (0, 1):
             if not self._ready:
                 self._handshake()
@@ -577,6 +642,8 @@ class TylerSelfService(Adapter):
                 reply = None
             if isinstance(reply, dict):
                 if reply.get("validationMessages"):
+                    if not refusal_raises:
+                        return None
                     raise SearchRefused(f"{url}: {reply['validationMessages']}")
                 return int(reply.get("totalPages") or 0)
             # Not JSON: the session (or the disclaimer cookie) expired. Accept again once.
@@ -585,15 +652,12 @@ class TylerSelfService(Adapter):
                 raise SearchRefused(f"{url}: no JSON reply ({text[:80]!r})")
         raise AssertionError("unreachable")
 
-    def fetch(self, request: FetchRequest) -> Fetched:
-        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
-        cfg = self.cfg
-        day = date.fromisoformat(request.params["day"])
-        pages = self._search(day)
+    def _results(self, day: date, pages: int) -> tuple[list[dict[str, Any]], int | None]:
+        """The rows of a posted search's result pages, and the total the site reports."""
         rows: list[dict[str, Any]] = []
         total: int | None = None
         for n in range(1, pages + 1):
-            url = self._url(f"searchResults/{cfg.search_id}?page={n}")
+            url = self._url(f"searchResults/{self.cfg.search_id}?page={n}")
             page = self._checked(self.client.get_with(url, AJAX), url)
             between = parse_between(page)
             if between is not None and between != (between_date(day), between_date(day)):
@@ -601,7 +665,39 @@ class TylerSelfService(Adapter):
             showing = parse_showing(page)
             if showing is not None:
                 total = showing[2]
-            rows.extend(parse_rows(page))
+            rows.extend(parse_rows(page, self.cfg.row_layout))
+        return rows, total
+
+    def _doc_type(self, docid: str | None) -> str | None:
+        """parties_heading: the type, from the document's own page."""
+        if not docid:
+            return None
+        url = self._url(f"document/{docid}?search={self.cfg.search_id}")
+        return parse_doc_type(self._checked(self.client.get_with(url, {}), url))
+
+    def _resolve_side(self, day: date, row: dict[str, Any]) -> None:
+        """parties_heading: a heading with one group of names goes under the side whose name
+        search (the day and the group's first name) lists the row; else it stays UNSIDED.
+        Run after the day's own pages are read: it replaces the session's search."""
+        col = row["cols"].get(UNSIDED)
+        if not col or not col["values"] or not row.get("docid"):
+            return
+        for label, name_field in NAME_FIELDS.items():
+            pages = self._search(day, [(name_field, col["values"][0])], refusal_raises=False)
+            if pages and any(r.get("docid") == row["docid"] for r in self._results(day, pages)[0]):
+                row["cols"][label] = row["cols"].pop(UNSIDED)
+                row["side_from"] = name_field
+                return
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
+        cfg = self.cfg
+        day = date.fromisoformat(request.params["day"])
+        pages = self._search(day) or 0
+        rows, total = self._results(day, pages)
+        if cfg.row_layout == "parties_heading":
+            for r in rows:
+                r["desc"] = self._doc_type(r.get("docid"))
         # Excluded types are dropped here, before anything is stored (data minimization).
         kept = [r for r in rows if cfg.key(r.get("desc") or "") not in cfg.excluded_desc]
         limit = request.params.get("limit")
@@ -620,6 +716,9 @@ class TylerSelfService(Adapter):
                 url = self._url(f"search/loadRelatedDocuments/{cfg.search_id}/{r['docid']}")
                 page = self._checked(self.client.post_with(url, [], AJAX), url)
                 r["related"] = parse_related(page)
+        if cfg.row_layout == "parties_heading":
+            for r in kept:
+                self._resolve_side(day, r)
         body = {
             "day": day.isoformat(),
             "search_id": cfg.search_id,
@@ -644,7 +743,8 @@ class TylerSelfService(Adapter):
         """Grantor/grantee names become pseudonyms (entity suffixes kept); legal descriptions
         become a test lot (they can locate a home). A county's rows must each name a type of
         its config: a heading laid out otherwise can carry the parties' names where the type
-        goes (Garfield WA), and nothing is written."""
+        goes (Garfield WA's does, read with row_layout: parties_heading), and a config that
+        misses this writes nothing."""
         from equity.adapters.record import pseudonym  # the recorder imports the registry
 
         data = json.loads(content)
@@ -663,7 +763,7 @@ class TylerSelfService(Adapter):
                 )
         for r in data["rows"]:
             for label, col in r["cols"].items():
-                if label.startswith(("Grantor", "Grantee")):
+                if label.startswith(("Grantor", "Grantee", UNSIDED)):
                     col["values"] = [pseudonym("name", v) for v in col["values"]]
                 elif label.startswith("Legal"):
                     col["values"] = [
@@ -772,6 +872,7 @@ class TylerSelfService(Adapter):
         )
         grantors = _column(r, "Grantor")
         grantees = _column(r, "Grantee")
+        unsided = _column(r, UNSIDED)
         for label, col in (
             ("Grantor", grantors),
             ("Grantee", grantees),
@@ -782,12 +883,16 @@ class TylerSelfService(Adapter):
                 table = "instrument" if label == "Legal Description" else "instrument_party"
                 yield issue("index_list_truncated", table, column=label,
                             count=int(col["count"]), listed=len(col["values"]))  # fmt: skip
-        if not grantors["values"] and not grantees["values"]:
+        if not grantors["values"] and not grantees["values"] and not unsided["values"]:
             yield issue("no_parties_indexed", "instrument_party", desc=desc)
+        if unsided["values"]:
+            # One group of names in the heading, and neither name search showed its side.
+            yield issue("party_side_unknown", "instrument_party", names=len(unsided["values"]))
         g_role, e_role = side_roles(spec, grantors["values"], grantees["values"])
         seen: dict[str, set[str]] = defaultdict(set)
         for side, role, names in (("grantor", g_role, grantors["values"]),
-                                  ("grantee", e_role, grantees["values"])):  # fmt: skip
+                                  ("grantee", e_role, grantees["values"]),
+                                  ("party", "other", unsided["values"])):  # fmt: skip
             for raw in names:
                 name = " ".join(str(raw).split())
                 if not name or name in seen[role]:
@@ -843,11 +948,12 @@ class TylerSelfService(Adapter):
 
     def health(self) -> HealthReport:
         try:
-            pages = self._search(HEALTH_DAY)
+            pages = self._search(HEALTH_DAY) or 0
             shape: tuple[str, ...] = ()
             if pages:
                 url = self._url(f"searchResults/{self.cfg.search_id}?page=1")
-                rows = parse_rows(self._checked(self.client.get_with(url, AJAX), url))
+                page = self._checked(self.client.get_with(url, AJAX), url)
+                rows = parse_rows(page, self.cfg.row_layout)
                 shape = tuple(sorted({label for r in rows for label in r["cols"]}))
         except (RuntimeError, OSError) as exc:
             return HealthReport(self.source_id, False, datetime.now(UTC), repr(exc))

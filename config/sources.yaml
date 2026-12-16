@@ -184,6 +184,9 @@ mi.wexford.recorder_index:
 ny.orleans.recorder_index:
   min_interval_s: 3.0
 
+wa.garfield.recorder_index:
+  min_interval_s: 3.0
+
 wa.lincoln.recorder_index:
   min_interval_s: 3.0
 
