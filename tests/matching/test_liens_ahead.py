@@ -189,3 +189,87 @@ def test_a_run_without_recorder_tables(missing: str) -> None:
     con.execute(f"CREATE TEMP VIEW {other} AS {liens_ahead.EMPTY[other]}")
     liens_ahead.build(con)
     assert liens_ahead.by_claim(con) == {}
+
+
+def test_a_statistics_source_states_no_amount() -> None:
+    """An FJC IDB claim ahead is listed with no amount and not subtracted (its figure is a
+    code in thousands, not the award); the figure still makes the file's row of the claim's
+    own award the same debt."""
+    fjc = "us.fjc.idb.civil_judgments"
+    con = duckdb.connect()
+    _table(
+        con,
+        "claims",
+        "claim_uid VARCHAR, source_id VARCHAR, is_claim BOOLEAN, "
+        "released BOOLEAN, debt_kind VARCHAR, claim_on DATE, amount DECIMAL(14, 2), "
+        "person_ids VARCHAR[], creditor_names VARCHAR[]",
+        [
+            (
+                "x",
+                "xx.rec",
+                True,
+                False,
+                "recorded_judgment_or_lien",
+                D("2021-06-01"),
+                50000.0,
+                ["pp1"],
+                ["TESTACME LLC"],
+            ),
+            (
+                "f1",
+                fjc,
+                True,
+                False,
+                "court_judgment",
+                D("2020-01-01"),
+                9999000.0,
+                ["pp2"],
+                ["TESTCREDITOR CO"],
+            ),  # ahead: no stated amount
+            (
+                "f2",
+                fjc,
+                True,
+                False,
+                "court_judgment",
+                D("2021-01-01"),
+                50000.0,
+                ["pp1"],
+                ["TESTACME LLC"],
+            ),
+        ],
+    )  # x's own award in the file: the same debt
+    _table(
+        con,
+        "matches",
+        "instrument_uid VARCHAR, parcel_uid VARCHAR, decision VARCHAR, debtor_party_id VARCHAR",
+        [(u, "36001-1", "auto", "d1") for u in ("x", "f1", "f2")],
+    )
+    _table(
+        con,
+        "value_estimates",
+        "parcel_uid VARCHAR, source_id VARCHAR, tax_year INTEGER, basis VARCHAR, value DOUBLE",
+        [("36001-1", "xx.roll", 2024, "assessed", 100000.0)],
+    )
+    _table(
+        con,
+        "derived_fact",
+        "subject_id VARCHAR, related_id VARCHAR, fact VARCHAR, "
+        "value_bool BOOLEAN, value_text VARCHAR",
+        [],
+    )
+    _table(
+        con, "debtor_summary", "debtor_party_id VARCHAR, mortgages_checked BOOLEAN", [("d1", True)]
+    )
+    liens_ahead.build(con, unstated=frozenset({fjc}))
+    e = liens_ahead.by_claim(con)["x"]
+    assert [(x["lien_uid"], x["amount"]) for x in e["liens"]] == [("f1", None)]
+    assert (e["liens_ahead"], e["amount_ahead"], e["liens_no_amount"], e["equity_recorded"]) == (
+        1, 0, 1, 100000.0)  # fmt: skip
+    assert liens_ahead.describe(e["liens"][0]) == (
+        "2020-01-01 court_judgment TESTCREDITOR CO amount not stated on 36001-1 [f1]"
+    )
+    assert "1 with no stated amount not subtracted" in liens_ahead.basis(e)
+    # Without the list, the code would be subtracted as if it were the award.
+    liens_ahead.build(con)
+    assert liens_ahead.by_claim(con)["x"]["amount_ahead"] == 9999000.0

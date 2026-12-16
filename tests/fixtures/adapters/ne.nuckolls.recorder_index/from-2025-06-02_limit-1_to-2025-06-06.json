@@ -1,0 +1,122 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "DOT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER E9FCF8",
+    "TESTOWNER 3E8AA0"
+   ],
+   "grantors": [
+    "TESTOWNER 10BEAE",
+    "TESTOWNER 7EED31"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00415"
+  },
+  {
+   "code": "WD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 10BEAE",
+    "TESTOWNER 7EED31"
+   ],
+   "grantors": [
+    "TESTOWNER 6BAA13",
+    "TESTOWNER C8CFDC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00414"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 1184FE",
+    "TESTOWNER C8CFDC"
+   ],
+   "grantors": [
+    "TESTOWNER F68365"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00413"
+  },
+  {
+   "code": "PRD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER CC005F"
+   ],
+   "grantors": [
+    "TESTOWNER F2FDAA",
+    "TESTOWNER D9586B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00412"
+  },
+  {
+   "code": "TRD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER DE3267"
+   ],
+   "grantors": [
+    "TESTOWNER 96D305",
+    "TESTOWNER 89C726"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00411"
+  },
+  {
+   "code": "STL",
+   "filed": "06/04/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER E82517"
+   ],
+   "legal": [],
+   "number": "2025-00405"
+  },
+  {
+   "code": "STT",
+   "filed": "06/04/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER E82517"
+   ],
+   "legal": [],
+   "number": "2025-00404"
+  },
+  {
+   "code": "SUR",
+   "filed": "06/03/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER F49D6B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00403"
+  }
+ ],
+ "rows_read": 16,
+ "to": "2025-06-06",
+ "total": 16
+}

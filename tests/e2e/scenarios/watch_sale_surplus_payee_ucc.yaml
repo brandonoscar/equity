@@ -1,0 +1,117 @@
+name: watch_sale_surplus_payee_ucc
+doc: A watched owner record is told of a sheriff sale row, a surplus funds row and a tax-sale stage
+  on its parcel, and of a government payee and a UCC filing under the same name in the state,
+  each with its grade; the watched parcel gets the list rows and the stage.
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a1
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+      observed_on: '2026-11-01'
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+      situs_address_id: a2
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 200000
+      valid_from: '2025-01-01'
+      homestead: null
+    address:
+    - address_id: a1
+      line1: 1 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+    - address_id: a2
+      line1: 2 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+expect:
+- watch:
+    entries:
+    - ref: oh.testcounty.parcels:o1
+    - parcel: 39001-0001
+    new:
+    - - 'government payee list oh.cincinnati.vendor_payments: TESTOWNER ALPHA SMITH [oh.cincinnati.vendor_payments:CIN-2026-10-1]
+        (PAYEE); same name as the watched record: TESTOWNER ALPHA SMITH [oh.cincinnati.vendor_payments:p1],
+        grade B (name_zip)'
+      - 'forced-sale list oh.testcounty.sheriff_sales: SHERIFF SALE recorded 2026-10-09 against 39001-0001
+        $150,000 [oh.testcounty.sheriff_sales:s1] (a parcel the watched record owns)'
+      - 'forced-sale list oh.testcounty.sheriff_sales: tax sale sold 2026-10-09 on 39001-0001 $150,000
+        [oh.testcounty.sheriff_sales:r1] (a parcel the watched record owns)'
+      - 'surplus funds list oh.testcounty.excess_funds: EXCESS FUNDS recorded 2026-10-07 against 39001-0001
+        $12,000 [oh.testcounty.excess_funds:x1] (a parcel the watched record owns)'
+      - 'UCC filing FIXTURE_FILING recorded 2026-10-05 (debtor) [oh.testsos.ucc:f1]; same name as the
+        watched record: TESTOWNER ALPHA SMITH [oh.testsos.ucc:u1], grade C (name_only)'
+    - - 'surplus funds list oh.testcounty.excess_funds: OTHER recorded 2026-10-07 against 39001-0001
+        ($12,000)'
+      - 'forced-sale list oh.testcounty.sheriff_sales: OTHER recorded 2026-10-09 against 39001-0001
+        ($150,000)'
+      - 'forced-sale list oh.testcounty.sheriff_sales: tax sale sold 2026-10-09 on 39001-0001 $150,000
+        [oh.testcounty.sheriff_sales:r1]'
+then:
+  oh.cincinnati.vendor_payments:
+    party:
+    - party_id: p1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a5
+    business:
+    - sos_id: CIN-2026-10-1
+      name: TESTOWNER ALPHA SMITH
+      principal_address_id: a5
+    business_role:
+    - sos_id: CIN-2026-10-1
+      party_id: p1
+      role: other
+      title: PAYEE
+    address:
+    - address_id: a5
+      line1: 5 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+  oh.testsos.ucc:
+    party:
+    - party_id: u1
+      raw_name: TESTOWNER ALPHA SMITH
+    instrument:
+    - instrument_uid: f1
+      doc_type: FIXTURE_FILING
+      recorded_on: '2026-10-05'
+    instrument_party:
+    - instrument_uid: f1
+      party_id: u1
+      role: debtor
+  oh.testcounty.excess_funds:
+    instrument:
+    - instrument_uid: x1
+      doc_type: OTHER
+      doc_type_raw: EXCESS FUNDS
+      recorded_on: '2026-10-07'
+      principal_amount: 12000
+    instrument_parcel:
+    - instrument_uid: x1
+      parcel_uid: 39001-0001
+  oh.testcounty.sheriff_sales:
+    instrument:
+    - instrument_uid: s1
+      doc_type: OTHER
+      doc_type_raw: SHERIFF SALE
+      recorded_on: '2026-10-09'
+      principal_amount: 150000
+    instrument_parcel:
+    - instrument_uid: s1
+      parcel_uid: 39001-0001
+    tax_sale_event:
+    - parcel_uid: 39001-0001
+      record_key: r1
+      event: sold
+      event_date: '2026-10-09'
+      amount: 150000

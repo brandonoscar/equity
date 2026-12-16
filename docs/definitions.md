@@ -91,6 +91,7 @@ life under the cited, owner-approved state rule. Empty when no rule is loaded.
 | `rejected` | a person or rule decided the records are different parties |
 Each decision stores which fields agreed (`evidence`) and who or what decided.
 A run writes one decision per match (`equity.matching.decisions`): a rule's `auto` is `confirmed`, its `review` is `likely`; no rule writes `possible` or `rejected`. `match_decision_log.parquet` keeps every run's decisions append-only: a rule decision a later run no longer makes gets `superseded_at`, and a person's decision is never superseded by a rule.
+A person's decision (`equity.match_review`, docs/search.md "Match review") is appended to the same log with `decided_by` (the `--by` given), `decided_at` (the clock, UTC) and `reason`, at any of the four levels; a person's later row on the same pair supersedes the earlier one, and an undo row (`evidence.action` `undo`, `evidence.undoes` the withdrawn id) takes one back. No row is changed after it is written. The count of same-name parties shown beside a pair is display only: it never changes a grade or a level.
 
 ### Other stored categories
 | Column | Definition |
@@ -306,6 +307,18 @@ coverage and what is not loaded: `docs/sources/wells-minerals.md`.
 | `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
 | `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
 
+### Substations and the PJM queue (`facility`, `rule_output`; P39)
+Context for a developer-sale screen only, never a ranking signal: no near / far label is
+stored and no score reads these rows. Sources, licences and access: `docs/sources/substations-pjm.md`.
+OSM rows carry the attribution "© OpenStreetMap contributors, ODbL 1.0".
+
+| Column / fact | Definition |
+|---|---|
+| `facility` with `facility_kind = 'substation'` | one OpenStreetMap element (node, way or relation) tagged `power=substation`, as the Overpass API returned it for a state query (`us.osm.power_substations`); `facility_uid` = `osm:<type>/<id>` (the OSM element), `facility_name` and `operator_name` = its `name` and `operator` tags, `sector` = its `substation` tag (OSM's own type: transmission, distribution, minor_distribution, industrial, traction, converter, ...), `latitude` / `longitude` = the node's coordinates or, for a way or relation, the centre of its bounding box as Overpass returns it (`out center`; not an area-weighted centroid), rounded to 7 decimals, empty when none is printed; `valid_from` = the UTC date of the answer's `timestamp_osm_base` (the date of the extract); `jurisdiction` = the state FIPS of the query that returned it (the first alphabetically when two did); `county_fips` empty. Every other tag (voltage, ref, ...) is in the raw record only |
+| `facility` with `facility_kind = 'interconnection_request'` | one request in PJM's interconnection queue export (`us.pjm.interconnection_queue`), as PJM prints it: `facility_uid` = `pjm-queue:<queue number>`, `facility_name` = the project name, `county_fips` = the FIPS code of the county PJM names in its state (empty when PJM names several counties or a name the Census county list does not hold), `sector` = PJM's fuel, `capacity_mw` = PJM's "MW Energy" (the energy injection the request asks for), `valid_from` = PJM's submitted date (the saved file's date when none is printed), `valid_to` = PJM's withdrawal date when printed and not before `valid_from`. PJM's status, in-service dates, transmission owner and other MW columns are in the raw record only |
+| `parcel_substation_distance` (`rule_output.rule_id`) | derived (v1, `equity.substation_distance`), one row per parcel `parcel_geometry` point and substation source, `subject_kind` parcel: `result.nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m from the parcel point to the nearest current substation point of the source, rounded to 0.1 m, searching every state the source loaded (`substations_searched`, `state_fips_searched`; substations deduplicated by `facility_uid`, latest `valid_from`); ties to the lower facility row id; coordinates compared as stored, no datum shift. The row cites the substation (`nearest_facility_row_id`, `nearest_facility_uid` = the OSM element, `nearest_substation_tag`) and `extract_date` (that substation's `valid_from`). A parcel whose state the source did not load gets no row. `point_method` is the parcel point's `location_method` |
+| `pjm_queue_county_count` (`rule_output.rule_id`) | derived (v1, `equity.substation_distance`), one row per county and queue source when at least one request of the loaded file names the county, `subject_kind` county: `requests` = the requests (deduplicated by `facility_uid`) whose `county_fips` is the county; `with_withdrawal_date` / `without_withdrawal_date` = of those, how many PJM prints a withdrawal date for and how many it does not; `mw_energy_without_withdrawal_date` = the sum of MW Energy of the latter (`without_withdrawal_date_no_mw` of them print none); `without_withdrawal_date_by_fuel` = the latter per fuel as printed. A request without a withdrawal date is not thereby "active": PJM's status words are not stored as a column (proposed DDL in the source doc). Requests naming several counties are in no county's count |
+
 ### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0050)
 Loan records as the FFIEC HMDA Data Browser publishes them (originated loans, loan-term columns
 only; `docs/sources/hmda.md` lists what is never loaded). The file names no borrower and no
@@ -505,7 +518,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 ### People and companies
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
-| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
+| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in); residential is the publisher's code read with its code table (`config/derived_facts.yaml` `residential_land_use`, each parcel's reading in the run's `parcel_land_use.parquet`, manufactured homes flagged where the table defines them); a code the table does not define is unknown and not counted |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
 | `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
@@ -571,7 +584,50 @@ previous grantee printed `TESTOWNER ALPHA AND BETA` as one party have different 
 
 | Column | Definition |
 |---|---|
-| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v3, `equity.case_links`): a recorded document of the recorder read by the rule (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder: a recorded judgment, or a judgment's renewal, revival or assignment; or one of doc_type `LIS_PENDENS` (v2), `RELEASE`, `PARTIAL_RELEASE`, `ASSIGNMENT`, `EXTENSION` (v3)) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed), or one of its ` \| `-separated lines (v3), matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). Where the recorder's spec has a `court_suffix` (v3; Hernando: the court's trailing division code `AXMX`, which the index never prints) that trailing code is removed from the court's `case_number_norm` before comparing, and `case_number_norm` here is the number without it. `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded document with no link is not evidence that it has no case. `python -m equity.case_links numbers` lists every number read, linked or not |
+| `judgment_lien_filing` (land records, `equity.judgment_filings` v2) | a recorded judgment (a recording kind: `docketed`, `certified_copy`, `abstract`, `certificate`, `transcript`, `foreign_registration`) is a filing of itself (`judgment_uid` = `instrument_uid`). A renewal, revival or assignment of a judgment (v2: a code the recorder's published doc-type list names as one of a judgment) is a filing of the judgment it cites only: the recorded judgment its own `instrument_ref` names (`extends` for renewal and revival, `assigns` for assignment), `judgment_uid` = that cited record and `instrument_uid` = the renewal or assignment; one that cites nothing gives no row |
+
+### Court record beside land record (`rule_output`, `equity.court_land`; V0007 table)
+Rows of the generic `rule_output` table (`subject_kind` judgment, `subject_id` the court
+judgment_uid, `result` JSON, `citations` JSON list of `table:id` refs), written to
+`data/lake/<court source>/rule_output/court_land.parquet`. `run_id` is
+`<rule_id>@<version>:<computed on>`. Which recorded documents are a court judgment's:
+its **recorded judgments** are the judgment row's `lien_instrument_uid`, its land-records
+`judgment_lien_filing` rows of a recording kind (with an `instrument_uid`) and, when it is the
+only judgment of its case, the recorded judgments whose printed case number links them to the
+case (`instrument_case`); a **recorded satisfaction** is a dated recorded document that
+releases, satisfies or vacates one of those (`equity.matching.claim_events`, basis recorded:
+`instrument_ref` releases, an index-text citation, a land satisfaction / release / vacated
+filing), a land satisfaction or release filing of the judgment itself, or (only judgment of the
+case) a `RELEASE` linked to the case by case number; a **recorded renewal** is a land renewal or
+revival filing of the judgment or of one of its recorded judgments, or (only judgment of the
+case) an `EXTENSION` linked to the case by case number. A **court satisfaction** is a dated
+`judgment_event` `satisfied` or court `judgment_lien_filing` `satisfaction`; a **court
+renewal** a dated `judgment_event` `renewed` / `revived`, `clock_event` `renewal_granted` /
+`revived`, or court `judgment_lien_filing` `renewal` / `revival`.
+
+| Rule | Subject | Result | Definition |
+|---|---|---|---|
+| `court_land.satisfaction_dates` v1 | judgment | dates, counts, uids | written when the judgment has a recorded satisfaction, or has a court satisfaction and at least one recorded judgment. `court_satisfied_on` and `land_satisfied_on`: the earliest of each side, empty when that side has none loaded; `land_minus_court_days` when both; `court_satisfactions`, `land_satisfactions` (counts), `land_instrument_uids`, `recorded_judgment_uids`; `court_source_satisfied_events`: how many `satisfied` events the judgment's court source holds in all (0: that source loads no satisfactions, so an empty court date says nothing about the court). No word says which side is right or whether the gap matters: a saved search compares the dates |
+| `court_land.renewal_pair` v1 | judgment | dates | one row per court renewal and recorded renewal of the same judgment: `court_event`, `court_on`, `land_instrument_uid`, `land_on`, `land_minus_court_days`, `land_link` (`judgment_lien_filing` or `instrument_case`: how the document is the judgment's) |
+
+### Tax list row ↔ recorded instrument (`rule_output`, `equity.tax_list_links`; V0007 table)
+Rule `tax_list_link.name_amount_date` v1 (`config/tax_list_links.yaml`), written to
+`data/lake/<list source>/rule_output/tax_list_links.parquet`, `subject_kind` instrument,
+`subject_id` the list row's instrument_uid, citations both instruments and both debtor parties.
+A list row (a current instrument of a listed tax-warrant or top-delinquent list with a
+five-digit county, an amount above zero and a date) links to a current recorded instrument of
+one of the list's recorder sources, of a listed doc_type, in the same county, when a debtor of
+each has the same name key (upper-cased, punctuation as spaces, the filler words and suffixes of
+`equity.tax_list_links.STOP` removed, repeats dropped, words sorted; two or more words), the
+same generational suffixes (none on both counts as the same), `principal_amount` equal to the
+cent, and the list's date rule: `same_day` (recording date = the list's filing date) or
+`on_or_before` (recording date on or before a list that prints only an as-of date). `result`:
+`recorder_instrument_uid`, `recorder_source_id`, `county_fips`, `name_key`, `amount`,
+`list_date`, `recorded_on`, `date_rule`, `candidates` (how many recorded instruments link to
+the list row: more than one is stated, never resolved). No fuzzy or partial name is compared;
+a list row with no link may be recorded under another name or amount, or where no index with
+amounts is loaded.
 
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
@@ -740,7 +796,8 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | Deed out shortly before a petition | the `before_petition` badge on `transfer_flags` (`equity.matching.transfers`): a deed the debtor granted after the debt, with `days_before_petition` (the debtor's earliest name-matched petition filed on or after the deed: its filing date minus the deed's recording date, as `deed_days_before_petition` counts it; `petition_case_uid` is that case) at most `rules.yaml` `transfer_flags.petition_lookback_days` (the owner's setting; 11 U.S.C. 548(a)(1) reaches back two years). Unknown while the setting is unset or the run loads no bankruptcy source; never a default |
-| More than one home | `residential_parcels_owned > 1` |
+| More than one home | `residential_parcels_owned > 1` (`more_than_one_home`; residential land use read per owner source from its publisher's code table, `config/derived_facts.yaml` `residential_land_use`: NY, OH, IN, FL, TX, NJ, WA, MA, MI) |
+| Homestead assumed, residential | a residential parcel (`parcel_land_use`) with no `homestead_exemption_on_parcel` value at all, `owner_mailing_address_is_situs` yes, tied by an auto match to a debt whose debtors of record are people only; manufactured homes shown (`homestead_assumed_residential`; the assumption is the search's, nothing is stored) |
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |

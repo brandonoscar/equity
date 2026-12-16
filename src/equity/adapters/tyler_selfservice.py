@@ -108,9 +108,14 @@ _BETWEEN = re.compile(
 )
 _STAMP = re.compile(r"^\d{1,2}/\d{1,2}/\d{4}\b")
 # Heading part naming the book: "B: OR V: 2642 P: 198", "V: 426 P: 442", "B: OPR" (no page).
-_VOLREF = re.compile(r"^(?=[BVP]:)(?:B:\s*(\S+)\s*)?(?:V:\s*(\S*)\s*)?(?:P:\s*(\S*))?$")
+# B: OR V: 2642 P: 198, or spelled out: Book: OR Volume: 2596 Page: 116, Vol: P:
+_VOLREF = re.compile(
+    r"^(?=(?:B(?:ook)?|V(?:ol(?:ume)?)?|P(?:age)?):)"
+    r"(?:B(?:ook)?:\s*([^\s:]+)\s*)?(?:V(?:ol(?:ume)?)?:\s*([^\s:]*)\s*)?(?:P(?:age)?:\s*([^\s:]*))?$"
+)
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
+_CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 
 
 class CaptchaRequired(RuntimeError):
@@ -151,6 +156,19 @@ class TylerConfig:
     # Rows carry the description, not the code: lookups by normalized description.
     by_desc: Mapping[str, CodeSpec]
     excluded_desc: frozenset[str]
+
+    def key(self, desc: str) -> str:
+        """The normalized description a row's type is looked up by. Some counties (Andrews)
+        print a category after the type in result rows, "DEED (Land Record)", while the
+        form's type list says "DEED": a trailing parenthetical is dropped, but only when the
+        full description is not itself a configured type ("LOAN FORFEITURES (VA)" is)."""
+        full = norm_desc(desc)
+        if full in self.by_desc or full in self.excluded_desc:
+            return full
+        m = _CATEGORY.match(full)
+        if m and (m.group(1) in self.by_desc or m.group(1) in self.excluded_desc):
+            return m.group(1)
+        return full
 
 
 class ConfigError(ValueError):
@@ -422,8 +440,9 @@ def between_date(day: date) -> str:
 
 
 def book_page(row: Mapping[str, Any]) -> tuple[str | None, str | None, str | None]:
-    """(book_type, book, page) from 'B: OR V: 2642 P: 198', 'V: 426 P: 442' or a Book/Page
-    column '1234/567'; zeros and blanks are none."""
+    """(book_type, book, page) from 'B: OR V: 2642 P: 198', 'V: 426 P: 442', the spelled-out
+    'Book: OR Volume: 2596 Page: 116' or a Book/Page column '1234/567'; zeros and blanks are
+    none."""
     m = _VOLREF.match(row.get("volref") or "")
     if m is not None:
         kind, book, page = m.group(1), m.group(2), m.group(3)
@@ -576,18 +595,18 @@ class TylerSelfService(Adapter):
                 total = showing[2]
             rows.extend(parse_rows(page))
         # Excluded types are dropped here, before anything is stored (data minimization).
-        kept = [r for r in rows if norm_desc(r.get("desc") or "") not in cfg.excluded_desc]
+        kept = [r for r in rows if cfg.key(r.get("desc") or "") not in cfg.excluded_desc]
         limit = request.params.get("limit")
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             limited = []
             for r in kept:
-                seen[norm_desc(r.get("desc") or "")] += 1
-                if seen[norm_desc(r.get("desc") or "")] <= int(limit):
+                seen[cfg.key(r.get("desc") or "")] += 1
+                if seen[cfg.key(r.get("desc") or "")] <= int(limit):
                     limited.append(r)
             kept = limited
         for r in kept:
-            spec = cfg.by_desc.get(norm_desc(r.get("desc") or ""))
+            spec = cfg.by_desc.get(cfg.key(r.get("desc") or ""))
             r["related"] = None
             if spec is not None and spec.ref is not None and r.get("docid"):
                 url = self._url(f"search/loadRelatedDocuments/{cfg.search_id}/{r['docid']}")
@@ -654,7 +673,7 @@ class TylerSelfService(Adapter):
         done: set[str] = set()
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or norm_desc(r.get("desc") or "") in excluded:
+            if not key or key in done or self.cfg.key(r.get("desc") or "") in excluded:
                 continue
             done.add(key)
             yield from self._row(fetched, day, today, key, r)
@@ -695,7 +714,7 @@ class TylerSelfService(Adapter):
         if recorded_on > today:
             yield issue("recorded_after_retrieval", "instrument", recorded=str(recorded_on))
             return
-        spec = cfg.by_desc.get(norm_desc(desc))
+        spec = cfg.by_desc.get(cfg.key(desc))
         if spec is None:
             yield issue("unknown_doc_code", "instrument", desc=desc)
             spec = CodeSpec("", desc, "OTHER", "other", "other", None, None)
@@ -778,7 +797,7 @@ class TylerSelfService(Adapter):
         targets = []
         lien_types = set(doc_types().encumbrances)
         for link in related:
-            target = cfg.by_desc.get(norm_desc(link.get("desc") or ""))
+            target = cfg.by_desc.get(cfg.key(link.get("desc") or ""))
             if target is None or target.doc_type not in lien_types or not link.get("number"):
                 continue
             to_uid = f"{self.source_id}:{link['number']}"

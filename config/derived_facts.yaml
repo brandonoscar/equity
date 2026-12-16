@@ -3,21 +3,185 @@
 # prints, so two people applying it get the same answer. No thresholds or preferences here:
 # those are saved searches (config/searches/).
 
-# Residential land use, per owner source: a full-match regular expression over the parcel's
-# land_use_code as the source prints it. A parcel is residential when the code of any listed
-# source matches. Parcels of sources not listed have no known land use and are not counted.
+# Residential land use, per owner source: what the source's land_use_code means under the
+# publisher's code table. A parcel is residential when the code of any listed source matches.
+# Parcels of sources not listed have no known land use and are not counted.
+#
+# An entry is either a full-match regular expression over the code as the source prints it
+# (every non-blank code of that source is classified: residential or not), or a mapping:
+#   residential:        full-match regular expression: the codes whose published meaning is a
+#                       household dwelling (single-family, two or more families / apartments,
+#                       condominium or cooperative unit, townhouse, manufactured or mobile home)
+#   manufactured_home:  optional; the codes the publisher defines as a manufactured or mobile
+#                       home (a subset of residential). Other codes are not flagged: no code
+#                       ever says "not a manufactured home"
+#   published:          optional; the codes the table defines at all. A code outside it (a local
+#                       code the cited table does not define) has no known land use: unknown,
+#                       never "not residential". Without it, every code is classified
+#   table:              the publisher's code table (URL), required with a mapping
+# Vacant land, common areas, hotels, institutional lodging, mobile home parks and "other
+# residential structures" are not dwellings here. Codes whose meaning is a coarse class that
+# mixes vacant land and homes (Wisconsin class 1, Maryland SDAT 'R', Iowa 'R') are not mapped.
+# Each mapping is classification only: a source's homestead flag is the roll's own field
+# (config/states, config/counties), never inferred from land use.
 residential_land_use:
   # NYS ORPTS property class codes: 200-299 is "Residential" (210 one family, 220 two family,
   # 230 three family, 240 rural residence, 250 estate, 260 seasonal, 270 mobile home,
   # 280 multiple residences). 3xx vacant land and 4xx (411 apartments, 412 condominium) are
-  # other classes in the ORPTS manual and are not residential here.
-  ny.statewide.parcels: '2[0-9]{2}'
-  ny.local_rolls.parcels: '2[0-9]{2}'
+  # other classes in the ORPTS manual and are not residential here. 270 "Manufactured home"
+  # and 271 "Multiple manufactured homes" are the manual's manufactured-home codes.
+  ny.statewide.parcels: &ny_orpts
+    residential: '2[0-9]{2}'
+    manufactured_home: '27[01]'
+    table: https://www.tax.ny.gov/research/property/assess/manuals/prclas.htm
+  ny.local_rolls.parcels: *ny_orpts
   # NYC DOF building classes: A one family, B two family, C walk-up apartments, D elevator
   # apartments, S residence with stores or offices (primarily residential); condominium
   # residential units R1-R4, R6, R9 (co-op in a condominium) and RR (condominium rental).
   # R0 billing lots, R5/R7/R8 commercial units and every other letter are not residential.
   ny.nyc.parcels: '[ABCDS][0-9A-Z]|R[12346R9]'
+
+  # Ohio: OAC 5703-25-10 (Tax Commissioner, eff. 2016-10-03), the land use codes every county
+  # auditor uses. "The first digit identifies the major use"; "in the residential coding the
+  # third or last digit indicates the size of tract". Residential: 510 single family, 520 two
+  # family, 530 three family, 550 condominium residential unit, 560 house trailers or mobile
+  # homes affixed to real estate (each 5x0-5x9 by tract size); apartments 401 (4-19 units),
+  # 402 (20-39), 403 (40 or more). 500 vacant land and 599 other residential structures are
+  # not dwellings. Unknown: 54x and 57x-58x (not in the rule, e.g. Tuscarawas' 580
+  # "PP MOBILE"), 6xx exempt and 7xx special tax abatements (either may hold a home), and
+  # anything outside 100-899.
+  oh.delaware.parcels: &ohio_dte
+    residential: '40[1-3]|5[1-3][0-9]|5[56][0-9]'
+    manufactured_home: '56[0-9]'
+    published: '[1-48][0-9]{2}|5[0-35-69][0-9]'
+    table: https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-10
+  oh.clermont.parcels: *ohio_dte
+  oh.fairfield.parcels: *ohio_dte
+  oh.franklin.parcels: *ohio_dte
+  oh.greene.parcels: *ohio_dte
+  oh.licking.parcels: *ohio_dte
+  oh.lorain.parcels: *ohio_dte
+  oh.lucas.parcels: *ohio_dte
+  oh.mahoning.parcels: *ohio_dte
+  oh.stark.parcels: *ohio_dte
+  oh.summit.parcels: *ohio_dte
+  oh.tuscarawas.parcels: *ohio_dte
+  oh.union.parcels: *ohio_dte
+  oh.wayne.parcels: *ohio_dte
+  # The statewide layer prints the code and its label ("510: Res-Single Family").
+  oh.statewide.parcels:
+    residential: '(40[1-3]|5[1-3][0-9]|5[56][0-9])(: .*)?'
+    manufactured_home: '56[0-9](: .*)?'
+    published: '([1-48][0-9]{2}|5[0-35-69][0-9])(: .*)?'
+    table: https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-10
+  # Cuyahoga prints the state code with one more digit ('5100' 1-FAMILY PLATTED LOT, '5200'
+  # 2-FAMILY PLATTED LOT): the first three digits are the OAC 5703-25-10 code.
+  oh.cuyahoga.parcels:
+    residential: '(40[1-3]|5[1-3][0-9]|5[56][0-9])[0-9]'
+    manufactured_home: '56[0-9][0-9]'
+    published: '([1-48][0-9]{2}|5[0-35-69][0-9])[0-9]'
+    table: https://codes.ohio.gov/ohio-administrative-code/rule-5703-25-10
+
+  # Indiana: DLGF Property Tax Management System Code List Manual (2025-06-12), Code List 1,
+  # Property Class Codes (50 IAC 26). Residential: 510-515 one family, 520-525 two family,
+  # 530-535 three family, 540-545 mobile/manufactured home, 550-555 condominium unit, 556
+  # condominiums, 590/591 personal-property mobile home; 401-403 apartments; 141/149
+  # agricultural land with a (personal-property) mobile home. Not dwellings: 50x vacant, 557
+  # condominium common areas, 558 master card, 598 residential on leased land, 599 other
+  # structures, 415 mobile home parks, 419 other housing. Published: the 180 listed codes.
+  in.dlgf.parcels: &indiana_dlgf
+    residential: '14[19]|40[1-3]|5[1-3][0-5]|54[0-5]|55[0-6]|59[01]'
+    manufactured_home: '14[19]|54[0-5]|59[01]'
+    published: '10[0-9]|11[01]|120|14[19]|19[89]|200|30[09]|310|320|330|34[056]|350|360|370|38[05]|39[089]|40[0-39]|41[0-2569]|42[0-24-9]|43[0159]|44[0-57-9]|45[0-6]|46[0-9]|48[0-2]|49[05689]|50[0-59]|51[0-5]|52[0-5]|53[0-5]|54[0-5]|55[0-8]|59[0189]|600|610|62[0-2]|630|64[05]|650|66[0-259]|670|68[056]|69[09]|80[05]|81[015]|82[0135]|83[015]|84[015]|85[015]|86[015]|87[015]'
+    table: https://www.in.gov/dlgf/files/Property-Tax-Management-System-Code-List-Manual-250610.pdf
+  in.statewide.parcels: *indiana_dlgf
+  in.lake.parcels: *indiana_dlgf
+  in.marion.parcels: *indiana_dlgf
+  in.vanderburgh.parcels: *indiana_dlgf
+
+  # Florida: DOR land use codes, Fla. Admin. Code R. 12D-8.008(2)(c); the NAL roll's DOR_UC
+  # prints the two-digit code with a leading 0 ('001'). Residential: 01 single family, 02
+  # mobile homes, 03 multi-family 10 units or more, 04 condominia, 05 cooperatives, 08
+  # multi-family less than 10 units. Not dwellings: 00 vacant residential, 06 retirement homes,
+  # 07 miscellaneous residential (migrant camps, boarding homes). 09 is "Undefined - Reserved
+  # for Use by Department of Revenue only": unknown.
+  fl.statewide.parcels: &florida_dor
+    residential: '00[1-58]'
+    manufactured_home: '002'
+    published: '00[0-8]|0[1-9][0-9]'
+    table: https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12D-8-008
+  fl.dor.nal: *florida_dor
+
+  # Texas: the Comptroller's state property categories (Property Classification Guide, PTAD,
+  # March 2026), which every appraisal district reports; districts add their own subcodes
+  # (A1, A2P, C11), so a code is classified by its category prefix. Residential: A single-
+  # family (houses, townhouses, condominiums, owner-occupied duplexes, mobile homes on land of
+  # the same owner), B multifamily (two or more units), M1 mobile homes. Only M1 is flagged
+  # as a manufactured home: a mobile home in category A has no code of its own. Unknown: E
+  # (rural land and its improvements, homes included) and any letter the guide does not list.
+  tx.statewide.parcels: &texas_ptad
+    residential: '[AB][0-9A-Z]*|M1[0-9A-Z]*'
+    manufactured_home: 'M1[0-9A-Z]*'
+    published: '(A|B|C[12]|D[12]|F[12]|G[123]|H|J|L[12]|M[12]|O|S|X)[0-9A-Z]*'
+    table: https://comptroller.texas.gov/taxes/property-tax/docs/96-313.pdf
+  tx.collin.parcels: *texas_ptad
+  tx.montgomery.parcels: *texas_ptad
+  tx.navarro.parcels: *texas_ptad
+  tx.travis.parcels: *texas_ptad
+  tx.dallas.cad_roll: *texas_ptad
+  tx.harris.cad_roll: *texas_ptad
+  tx.travis.cad_roll: *texas_ptad
+
+  # New Jersey: property classes, N.J.A.C. 18:12-2.2. Residential: 2 (a dwelling for not more
+  # than four families, condominiums included) and 4C apartments (five families or more).
+  nj.statewide.parcels: &nj_class
+    residential: '2|4C'
+    published: '1|2|3A|3B|4A|4B|4C|5A|5B|6A|6B|15[A-F]'
+    table: https://law.cornell.edu/regulations/new-jersey/N-J-A-C-18-12-2-2
+  nj.monmouth.parcels: *nj_class
+
+  # Washington: DOR land use codes, WAC 458-53-030 (counties may add digits after the two
+  # standard ones: Pierce '1101', Whatcom '1112'). Residential: 11 household single family, 12
+  # household 2-4 units, 13 household multiunits (5 or more), 14 residential condominiums, 19
+  # vacation and cabin. Not dwellings: 15 mobile home parks, 16 hotels/motels, 17
+  # institutional lodging. Unknown: 18 "all other residential not elsewhere coded".
+  wa.statewide.parcels: &wa_dor
+    residential: '(1[1-4]|19)[0-9]*'
+    published: '(1[1-79]|[2-46-9][1-9]|5[0-9])[0-9]*'
+    table: https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20458%20%20TITLE/WAC%20458%20-%2053%20%20CHAPTER/WAC%20458%20-%2053%20-030.htm
+  wa.island.parcels: *wa_dor
+  wa.pierce.parcels: *wa_dor
+  wa.thurston.parcels: *wa_dor
+  wa.whatcom.parcels: *wa_dor
+
+  # Massachusetts: DOR Division of Local Services property type classification codes (class 1
+  # residential; towns may add a fourth character). Residential: 101 single family, 102
+  # condominium, 103 mobile home (the code also covers land used for a mobile home park),
+  # 104 two-family, 105 three-family, 111 apartments of four to eight units, 112 more than
+  # eight. 106 is accessory land with improvement. Every other code is unknown here: only
+  # these codes were confirmed from the booklet (mass.gov blocks automated reads of the PDF).
+  ma.statewide.parcels:
+    residential: '(10[1-5]|11[12])[0-9A-Z]?'
+    manufactured_home: '103[0-9A-Z]?'
+    published: '(10[1-6]|11[12])[0-9A-Z]?'
+    table: https://www.mass.gov/info-details/property-coding-and-sales-reporting
+
+  # Michigan: State Tax Commission property class codes (MCL 211.34c classes; STC CAMA Data
+  # Standards). Residential: 401 residential improved and 407 residential condominiums.
+  # Known not residential: 402 residential vacant and the improved/vacant codes of the
+  # agricultural (101/102), commercial (201/202) and industrial (301/302) classes, as the
+  # county layers also label them. Every other code (local subclasses such as 403 common
+  # elements, timber-cutover, developmental, exempt) is unknown.
+  mi.wayne.parcels: &michigan_stc
+    residential: '40[17]'
+    published: '[1-3]0[12]|40[127]'
+    table: https://www.michigan.gov/documents/treasury/CAMA_Data_Standards_Final_121719_674322_7.pdf
+  mi.eaton.parcels: *michigan_stc
+  mi.grand_traverse.parcels: *michigan_stc
+  mi.ingham.parcels: *michigan_stc
+  mi.kalamazoo.parcels: *michigan_stc
+  mi.oakland.parcels: *michigan_stc
+  mi.ottawa.parcels: *michigan_stc
 
 # How each deed source prints a person's name, for the surname in grantee_shares_surname
 # when the name has no comma (with a comma the surname is the text before it): last_first

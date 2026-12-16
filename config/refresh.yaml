@@ -10,7 +10,8 @@
 # the same, and so is oh.hamilton.recorder_index (a form search and one or two grid pages a day,
 # about 4 seconds) with the other AcclaimWeb counties on the same platform adapter (sc.horry,
 # ms.desoto, fl.santa_rosa, fl.duval .recorder_index: about 10 seconds a day at one request
-# every 2 seconds).
+# every 2 seconds). The 61 Nebraska Deeds Online counties (ne.*.recorder_index) are the same:
+# one search per 7-day window plus a page per 20 rows, 3 seconds apart, all on one host.
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -146,9 +147,6 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
-    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
-    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
-    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
@@ -271,10 +269,10 @@ rules:
   - match: ["va.dpor.*", ca.dre.licensees]
     every_hours: 168
     mode: rebuild
-  # California CSLB License Master (updated daily on the portal): read weekly. The download
-  # stops after 150 s from some networks; the adapter then refuses the partial file
-  # (complete_rows), so a failed week keeps the last full load.
-  - match: [ca.cslb.license_master]
+  # California CSLB License Master and Personnel files (updated daily on the portal): read
+  # weekly. The downloads stop after 150 s from some networks; the adapter then refuses the
+  # partial file (complete_rows), so a failed week keeps the last full load.
+  - match: [ca.cslb.license_master, ca.cslb.personnel]
     every_hours: 168
     mode: rebuild
   # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
