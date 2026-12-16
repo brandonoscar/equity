@@ -20,6 +20,9 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
   _snapshots/<date>/<t>.parquet  listing mode only: the listing table as it stood that day
   _snapshots/<date>/tax_balance.parquet  other delinquent-tax and tax-lien sources: each open
                                listing's amount that day (equity.tax_balances)
+  _snapshots/<date>/business_role.parquet + role_party.parquet  business registries: the
+                               roles and their holders that day; the registry's
+                               role_history.parquet is then rewritten (equity.registry_history)
 `gate` (equity.change_gate) reads each due source's published edit marker first: a source
 whose markers all equal those of its last build (made within REBUILD_AT_LEAST, 28 days) is
 not rebuilt but carried: the refresh is
@@ -227,6 +230,12 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             )
     elif source_id in tax_balances.tax_sources():  # amounts per snapshot (equity.tax_balances)
         tax_balances.snapshot(src, day)
+    else:
+        from equity import registry_history
+
+        if source_id in registry_history.registry_sources():  # roles per snapshot
+            registry_history.snapshot(src, day)
+            registry_history.write_lake(src)
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / BEFORE).unlink(missing_ok=True)
     return record

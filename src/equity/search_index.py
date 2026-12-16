@@ -154,6 +154,10 @@ CREATE TABLE IF NOT EXISTS supplement_runs (source_id VARCHAR PRIMARY KEY, versi
     loaded_at TIMESTAMPTZ, counts VARCHAR);
 CREATE TABLE IF NOT EXISTS business_addresses (source_id VARCHAR, sos_id VARCHAR,
     principal_address_id VARCHAR, mailing_address_id VARCHAR);
+-- Registry roles with a valid_to: as the source prints it, or the last day a snapshot of a
+-- registry listed a role its latest snapshot does not (equity.registry_history).
+CREATE TABLE IF NOT EXISTS role_last_seen (source_id VARCHAR, sos_id VARCHAR, party_id VARCHAR,
+    role VARCHAR, valid_to DATE);
 CREATE TABLE IF NOT EXISTS assessment_ratios (source_id VARCHAR, geo_level VARCHAR,
     geo_id VARCHAR, geo_name VARCHAR, year INTEGER, property_class VARCHAR,
     ratio_kind VARCHAR, ratio_pct DOUBLE);
@@ -718,8 +722,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
              ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
-             ("listing_numbers", "instrument_uid"), ("judgment_ids", "case_uid"),
-             ("judgment_obligors", "party_id"))  # fmt: skip
+             ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
+             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1190,6 +1194,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),
                         ("instrument_number",)),
+    "role_last_seen": ("business_role", ("source_id", "sos_id", "party_id", "role", "valid_to"),
+                       ("valid_to",)),
 }  # fmt: skip
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the
 # sources config/parcel_context.yaml lists.

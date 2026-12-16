@@ -765,12 +765,12 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY c.filed_on DESC NULLS LAST, c.case_uid
     """, [source_id, party_id])  # fmt: skip
     add_case_obligors(con, source_id, e.cases)
-    e.businesses = _rows(con, """
-        SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title
+    e.businesses = _rows(con, f"""
+        SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title, {_role_to(con)}
         FROM business_roles r JOIN businesses b USING (source_id, sos_id)
         WHERE r.source_id = ? AND r.party_id = ?
         ORDER BY b.name
-    """, [source_id, party_id])  # fmt: skip
+    """, [source_id, party_id])  # noqa: S608  # fmt: skip
     e.same_name = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, s.state
         FROM names n JOIN sources s USING (source_id)
@@ -921,6 +921,19 @@ def matcher_view(con: duckdb.DuckDBPyConnection, party_id: str) -> dict[str, Any
     return {k: v for k, v in out.items() if v}
 
 
+def _role_to(con: duckdb.DuckDBPyConnection) -> str:
+    """A business_roles row's valid_to (role_last_seen: as the source prints it, or the last
+    day a registry snapshot listed a role its latest snapshot does not), as `role_valid_to`;
+    empty in an index built before the supplement."""
+    if not _has(con, "role_last_seen"):
+        return "NULL::DATE AS role_valid_to"
+    return (
+        "(SELECT max(l.valid_to) FROM role_last_seen l WHERE l.source_id = r.source_id "
+        "AND l.sos_id = r.sos_id AND l.party_id = r.party_id AND l.role = r.role) "
+        "AS role_valid_to"
+    )
+
+
 def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | None:
     """A registered business (ref source_id:business:<sos_id>): its record, its officers,
     agents and members, and what each of them owns or owes in the catalog."""
@@ -930,14 +943,14 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
                  [source_id, sos_id])  # fmt: skip
     if not head:
         return None
-    people = _rows(con, """
-        SELECT r.role, r.title, n.source_id || ':' || n.party_id AS ref, n.raw_name,
-               n.party_kind, n.name_key
+    people = _rows(con, f"""
+        SELECT r.role, r.title, {_role_to(con)}, n.source_id || ':' || n.party_id AS ref,
+               n.raw_name, n.party_kind, n.name_key
         FROM business_roles r JOIN names n
           ON n.source_id = r.source_id AND n.party_id = r.party_id
         WHERE r.source_id = ? AND r.sos_id = ?
         ORDER BY r.role, n.raw_name
-    """, [source_id, sos_id])  # fmt: skip
+    """, [source_id, sos_id])  # noqa: S608  # fmt: skip
     keys = {p["name_key"] for p in people if p["name_key"]}
     owners = _rows(con, f"""
         SELECT n.name_key, count(DISTINCT o.parcel_uid) AS parcels
