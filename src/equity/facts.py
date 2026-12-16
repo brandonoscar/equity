@@ -6,8 +6,9 @@ and labels facts, it does not weigh them. Every fact carries the ref it came fro
     uv run python -m equity.facts --state OH --top 25  # the best-ranked leads, to files
 
 A sheet has the lead row, identity grades for its debtor-owner pairs (grade_pair), the debts
-with whether a release points at them, each owned parcel's value, equity, homestead, tax
-delinquency, house-price estimate and deeds after the debt, the debtor's cases (judgment
+with whether a release points at them, each owned parcel's value (and every value by basis,
+source and year, with the latest year's spread), equity, homestead, tax delinquency, the
+trust facts its owners' names print and deeds after the debt, the debtor's cases (judgment
 terms, bankruptcy), the stored bankruptcy facts (equity.bankruptcy_facts), debts owed to the
 debtor (`held_as_creditor`: documents and cases where a party under the debtor record's name
 key is creditor, lender, assignee or plaintiff, as `--show` lists them; a same-name lead
@@ -47,7 +48,7 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "3"  # 2: bankruptcy_facts; 3: held_as_creditor
+SHEET_VERSION = "4"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -146,6 +147,12 @@ def fact_sheet(
                 "equity": eq,
                 "tax_delinquency": rec["tax_delinquency"], "value_parts": rec["value_parts"],
                 "owner_types": rec["owner_types"],
+                # every value by basis, source and year, and the latest year's spread per basis
+                "values_by_year": rec["values_by_year"],
+                "value_latest_year": rec["value_summary"]["latest_year"],
+                # what each owner's printed name states about a trust
+                "owner_trust_facts": [{"ref": o["ref"], **f} for o in rec["owners"]
+                                      for f in o["trust_facts"]],
                 "deeds_after_first_debt": [
                     {"instrument_uid": d["instrument_uid"], "recorded_on": d["recorded_on"],
                      "parties": d["parties"]} for d in deeds_after],

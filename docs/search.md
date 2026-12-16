@@ -73,6 +73,23 @@ never mixed, and no value is adjusted, converted or indexed. `acres` is the acre
 geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
 parcel geometry is re-indexed).
 
+`values_by_year` is the parcel's whole value history, newest year first: one row per value
+with its `basis` (`appraised`, `assessed`, `appraised_land`, `appraised_improvement`,
+`sale_price`, or a `value_estimate`'s own basis), `source_id`, `year` and `year_of` (`tax_year`
+for a roll value, `sale_date` or `as_of` otherwise), `dated`, `provider` and `source_field`
+(the lake column the value is; a deed price also has its `ref`). It reads `v_value_history`
+(every roll year, land and improvement values, a period's stated sale price, value
+estimates) and adds the stated price of each one-lot deed. `value_summary.latest_year` gives,
+per basis, that basis's latest year with its `count`, `sources`, `low`, `high` and `spread`
+across sources (`docs/definitions.md`, "Value history"). Thresholds on a spread belong in a
+saved search.
+
+Each owner in `--parcel`, and the party itself in `--show`, carries `trust_facts`: what its
+printed name states about a trust (`trust_name`, `trust_revocability`, `trust_date`), each
+with the text read (`printed`) and `source_field` (`party.raw_name`); empty when the name
+prints none (`docs/definitions.md`, "Trust facts"). Fact sheets list them per parcel as
+`owner_trust_facts`, beside `values_by_year` and `value_latest_year` (sheet version 3).
+
 `--network` walks a party's links outward, breadth first: parcels and their other owners,
 documents and their other parties, cases, businesses and their officers, parties at the same
 address, and the same name in other sources. Edges are labelled (`owns`, `party_to:<role>`,
@@ -260,6 +277,8 @@ only that table, and never re-indexes the core tables.
 | `tax_sale_events` | a parcel's tax-sale stages as a tax-sale list prints them (delinquent, certificate sold or struck off, forfeited, adjudicated, offered, deed, redeemed), dated as printed or as of the list's date; `status_raw` starts with the stage (`docs/definitions.md`) | `--parcel` |
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
+| `ownership_sales` | a sale price a source states per ownership period (`ownership_period.sale_price`, e.g. WV ParcelWeb's transfer history), rows with a price | `--parcel` `values_by_year` (`v_value_history`) |
+| `value_estimates` | every value a source gives with its basis (`value_estimate`: assessed, appraised, market_estimate, sale_price, broker_opinion) and provider; no adapter writes it yet | `--parcel` `values_by_year` (`v_value_history`) |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
 | `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; a building permit's or rental registration's status, work class, square feet and units; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
 | `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
@@ -472,6 +491,8 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_creditor_debtor_judgments` | several judgments of one creditor against one debtor: one row per debtor name key, creditor name key and state, with `judgment_count`, `case_count`, `total_amount` (judgments that state one), `judgments_without_amount`, first and last dates and the judgments (judgment and case refs, date, amount). Each judgment counts once per pair however many of its obligors or creditors share the keys. Debtors are the judgment's obligors, else (a source that writes none) the case's debtors, or its defendants on a default, money, deficiency or consent judgment in a case that names no debtor or creditor; creditors are the case's creditors, else its plaintiffs. Same name key is a lead, not proof of one person; two judgments of one case (a judgment and its amended judgment) can be one debt, so read the list. Filter on `debtor_key` or `creditor_key`; `judgment_count >= 2` for repeats |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
+| `v_value_history` | every value of a parcel, one row per value: basis, source, year, `source_field` (roll totals, land and improvement, a period's stated sale price, value estimates; deed prices are added by `--parcel`). Filter on `parcel_uid` (`docs/definitions.md`, "Value history") |
+| `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |
 | `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
