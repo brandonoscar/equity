@@ -1,0 +1,35 @@
+source_id: sd.turner.parcels
+state: SD
+# Turner County parcels on the Planning & Development District III GIS server, which hosts the
+# county's web viewer (TURNER_COUNTY_LAYERS MapServer layer 4 'Parcels'; the county Equalization
+# page links gis.districtiii.org/turner). 10,121 rows on 2026-12-16, OWNERNAME filled on 9,463;
+# SALE_DATE_1 (the last sale) runs to November 2026, 1,820 owner rows dated 2024 or later: owner,
+# owner mailing address and site address.
+# Only owner rows are read (the filter). parcel_id ('NNNNN-NNNNN-NNN-NN'; PARCEL is the same id)
+# repeats on 43 parcels (89 owner rows, up to 4 polygons on one parcel): the lowest OBJECTID row
+# wins.
+# 230 owner values hold digits: ownership shares ('(50% INT)'), life-estate and trust dates and
+# numbered entities, not addresses (no 'BOX' in any owner value); 10 carry 'ATTN' text. All are
+# kept as published. CONTRACTTO is blank on every row.
+layer_url: https://gis.districtiii.org/server/rest/services/TURNER_COUNTY_LAYERS/MapServer/4
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1      # gis.districtiii.org/robots.txt answers 404 (no rules, no crawl-delay)
+county: {constant: "125"}
+filter: "OWNERNAME IS NOT NULL AND OWNERNAME <> '' AND OWNERNAME <> ' '"
+fields:
+  parcel_id: parcel_id
+  owner1: OWNERNAME
+  mail_line1: MAILING_ADDRESS   # 18 owner rows carry a care-of, ATTN or '%' line here, kept as published
+  mail_city: MAILING_CITY
+  mail_state: MAILING_STATE
+  mail_zip: MAILING_ZIP         # ZIP+4 'NNNNN-NNNN' gives the first five digits
+  situs_line1: SITE_ADDRESS     # 4,793 owner rows; no '0 ' house numbers
+  situs_state: {const: SD}
+value_basis: "VAL_LAND_TTL / VAL_BLD_TTL / VAL_MH_TTL / VAL_AG_TTL / VAL_NA_TTL and the per-class value columns are present but the layer states no assessment or tax year, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: SALE_DATE_1..12 are sale dates on the county sales file, not recording dates, so no SALE_BOOK_n / SALE_PAGE_n can be dated as one recorded instrument. SALE_SELLER_n and SALE_BUYER_n (names on the sales) are never mapped; sale amounts, permits, residential building columns, LEGAL, DEEDED_ACRE, FIRE_DIST, SCHOOL_DIST, UPDATED and Comments are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/TURNER_COUNTY_LAYERS/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Turner County's layers; the county Equalization page (turner.sdcounties.org/equalization.html) links the viewer gis.districtiii.org/turner (county research pass, 2026-12-15). Free, no login, token or fee. Service description and copyright text are empty; the county page has no sale, fee or redistribution text (read 2026-12-15). gis.districtiii.org/robots.txt answers 404 (no rules; 2026-12-16) and /llms.txt answers 404."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free

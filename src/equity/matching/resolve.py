@@ -2414,7 +2414,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.clarke.parcels", "ga.bibb.parcels", "ga.richmond.parcels",
                       "ga.bartow.parcels", "ga.lowndes.parcels",
                       "ga.columbia.parcels", "ga.coweta.parcels", "ga.glynn.parcels",
-                      "ga.barrow.parcels", "ga.jackson.parcels", "ga.effingham.parcels"]},
+                      "ga.barrow.parcels", "ga.jackson.parcels", "ga.effingham.parcels",
+                      "ga.sumter.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
@@ -2547,7 +2548,9 @@ STATES: dict[str, dict[str, Any]] = {
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels",
-                      "sd.davison.parcels", "sd.brule.parcels"]},
+                      "sd.davison.parcels", "sd.brule.parcels", "sd.hutchinson.parcels",
+                      "sd.jerauld.parcels", "sd.mellette.parcels", "sd.tripp.parcels",
+                      "sd.turner.parcels"]},
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,

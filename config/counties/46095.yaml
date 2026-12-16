@@ -1,0 +1,39 @@
+source_id: sd.mellette.parcels
+state: SD
+# Mellette County parcels on the Planning & Development District III GIS server, which hosts the
+# county's web viewer (MELLETTE_COUNTY_WEB_LAYERS MapServer layer 5 'PARCEL'; the county page
+# mellette.sdcounty.gov/residents/gis-mapping/ links gis.districtiii.org/MELLETTE). 7,550 rows on 2026-12-16,
+# CAMA_OWNERNAME filled on 5,174 (much of the county is trust land with no owner row); VAL_YEAR_1 (the newest of the nine
+# valuation slots) is 2026 on 5,173 owner rows: owner, owner mailing address, site address and
+# the 2026 assessed values.
+# Only owner rows are read (the filter). PARCEL_ID repeats on 3 parcels (6 owner rows, 2 polygons each): the lowest
+# OBJECTID row wins.
+# 132 owner values hold digits (numbered ranches and LLCs, not addresses; no 'BOX'). 123 rows of one ranch LLC carry 'ATTN' and a person's name after the entity, and 5 carry 'C/O' text: kept as published, as in sd.brule.parcels.
+# CAMA_ADD_OWNER (an additional-owner line, 222 rows; none is a care-of line) is not mapped as owner2; CAMA_SORTNAME
+# repeats the owner for sorting.
+layer_url: https://gis.districtiii.org/server/rest/services/MELLETTE_COUNTY_WEB_LAYERS/MapServer/5
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1      # gis.districtiii.org/robots.txt answers 404 (no rules, no crawl-delay)
+county: {constant: "095"}
+filter: "CAMA_OWNERNAME IS NOT NULL AND CAMA_OWNERNAME <> '' AND CAMA_OWNERNAME <> ' '"
+fields:
+  parcel_id: PARCEL_ID
+  owner1: CAMA_OWNERNAME
+  mail_line1: CAMA_MAILING_ADDRESS   # no care-of, ATTN or '%' lines
+  mail_city: CAMA_MAILING_CITY
+  mail_state: CAMA_MAILING_STATE
+  mail_zip: CAMA_MAILING_ZIP         # 'NNNNN', 'NNNNN-' or ZIP+4: the first five digits are kept
+  situs_line1: CAMA_SITE_ADDRESS     # 5,009 owner rows; no '0 ' house numbers
+  situs_state: {const: SD}
+  tax_year: VAL_YEAR_1               # 2026 on 5,173 owner rows (blank on the rest)
+  land_value: VAL_TOTAL_LAND_VALUE_1 # '$12,345' text
+  bldg_value: VAL_TOTAL_BLDG_VALUE_1
+  assessed_value: VAL_TOTAL_VALUE_1
+value_basis: "VAL_TOTAL_VALUE_1 is the total assessed (full and true) value of the newest valuation slot, VAL_YEAR_1 (2026), mapped as assessed_value with tax_year = VAL_YEAR_1; VAL_TOTAL_LAND_VALUE_1 and VAL_TOTAL_BLDG_VALUE_1 are its land and building parts (on 200 sampled 2026 rows the total equals land + building + VAL_TOTAL_MH_VAL_1, the mobile-home part, which is not mapped; VAL_TOTAL_DISC_VAL_1 was 0 on all of them). The older slots (VAL_*_2..9) and the CAMA_AG/NA/OO class values are not mapped. Deed fields are not mapped: CAMA_FILED_DATE and CAMA_INST_DATE are text MM/DD/YYYY, not a form the adapter's deed_date reads. CAMA_CFD_NAME and its address (the contract-for-deed holder) and SALES_GRANTOR_n / SALES_GRANTEE_n (names on the sales) are never mapped. TAX_OWNER_NAME_1..9 (the taxpayer of each tax year) and TAX_TOTAL_BILL_AMOUNT_n are never mapped. CAMA_OWNER_OCC_STATUS, legal description, acreage, school district, mobile-home title and serial, and building columns are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/MELLETTE_COUNTY_WEB_LAYERS/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Mellette County's web viewer; the county page mellette.sdcounty.gov/residents/gis-mapping/ links the viewer gis.districtiii.org/MELLETTE (county research pass, 2026-12-15). Free, no login, token or fee. Service copyright text is empty; the county pages have no sale, fee, copyright or redistribution text (read 2026-12-15). gis.districtiii.org/robots.txt answers 404 (no rules; 2026-12-16) and /llms.txt answers 404."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free

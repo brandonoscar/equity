@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "A1_TOTAL": "$180,041",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5067,
+   "PARCEL": "26.33.1000",
+   "TC_ADDRESS": "5314 TEST ST",
+   "TC_CITY_ST": "VALENTINE  NE",
+   "TC_OWNER": "TESTOWNER A54362",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "69201"
+  },
+  {
+   "A1_TOTAL": "$321,930",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5068,
+   "PARCEL": "26.34.1000",
+   "TC_ADDRESS": "5314 TEST ST",
+   "TC_CITY_ST": "VALENTINE  NE",
+   "TC_OWNER": "TESTOWNER A54362",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "69201"
+  },
+  {
+   "A1_TOTAL": "$216,149",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5069,
+   "PARCEL": "26.35.2000",
+   "TC_ADDRESS": "5314 TEST ST",
+   "TC_CITY_ST": "VALENTINE  NE",
+   "TC_OWNER": "TESTOWNER A54362",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "69201"
+  },
+  {
+   "A1_TOTAL": "$96,493",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5070,
+   "PARCEL": "26.36.2000",
+   "TC_ADDRESS": "5314 TEST ST",
+   "TC_CITY_ST": "VALENTINE  NE",
+   "TC_OWNER": "TESTOWNER A54362",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "69201"
+  },
+  {
+   "A1_TOTAL": "$30,223",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5071,
+   "PARCEL": "32.31.3000",
+   "TC_ADDRESS": "8254 TEST ST",
+   "TC_CITY_ST": "MILLBORO SD",
+   "TC_OWNER": "TESTOWNER 963330",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$274,826",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5072,
+   "PARCEL": "18.32.2000",
+   "TC_ADDRESS": "1942 TEST ST",
+   "TC_CITY_ST": "GALESBURG  MI",
+   "TC_OWNER": "TESTOWNER D02C43 LLC",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "49053"
+  },
+  {
+   "A1_TOTAL": "$298,819",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5073,
+   "PARCEL": "18.33.1000",
+   "TC_ADDRESS": "7359 TEST ST",
+   "TC_CITY_ST": "AUGUSTA  MI",
+   "TC_OWNER": "TESTOWNER 10B8DB",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "49012"
+  },
+  {
+   "A1_TOTAL": "$77,030",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5074,
+   "PARCEL": "40.32.1000",
+   "TC_ADDRESS": "7981 TEST ST",
+   "TC_CITY_ST": "DALLAS  SD",
+   "TC_OWNER": "TESTOWNER 67D6A1",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57529"
+  },
+  {
+   "A1_TOTAL": "$372,457",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5075,
+   "PARCEL": "32.32.2000",
+   "TC_ADDRESS": "2931 TEST ST",
+   "TC_CITY_ST": "MILLBORO SD",
+   "TC_OWNER": "TESTOWNER 2F6081",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$317,543",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5076,
+   "PARCEL": "18.34.1000",
+   "TC_ADDRESS": "8475 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER EBF315",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$382,319",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5077,
+   "PARCEL": "18.35.1000",
+   "TC_ADDRESS": "6154 TEST ST",
+   "TC_CITY_ST": "SHAWNEE MISSION  KS",
+   "TC_OWNER": "TESTOWNER 0A41C6",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "66226"
+  },
+  {
+   "A1_TOTAL": "$123,747",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5078,
+   "PARCEL": "32.59.1000",
+   "TC_ADDRESS": "7675 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER 64C335",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$271,547",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5079,
+   "PARCEL": "18.36.1000",
+   "TC_ADDRESS": "1016 TEST ST",
+   "TC_CITY_ST": "DALLAS  SD",
+   "TC_OWNER": "TESTOWNER AD15F6",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57529"
+  },
+  {
+   "A1_TOTAL": "$278,884",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5080,
+   "PARCEL": "32.61.3000",
+   "TC_ADDRESS": "6000 TEST ST",
+   "TC_CITY_ST": "SPRINGVIEW, NE",
+   "TC_OWNER": "TESTOWNER 96EF12",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "68778"
+  },
+  {
+   "A1_TOTAL": "$108,158",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5081,
+   "PARCEL": "32.62.1100",
+   "TC_ADDRESS": "3697 TEST ST",
+   "TC_CITY_ST": "WINNER, SD",
+   "TC_OWNER": "TESTOWNER 7C599E",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$126,801",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5082,
+   "PARCEL": "40.36.2000",
+   "TC_ADDRESS": "5301 TEST ST",
+   "TC_CITY_ST": "DALLAS  SD",
+   "TC_OWNER": "TESTOWNER A51CF0",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57529"
+  },
+  {
+   "A1_TOTAL": "$258,302",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5083,
+   "PARCEL": "31.17.1000",
+   "TC_ADDRESS": "7320 TEST ST",
+   "TC_CITY_ST": "CARTER, SD",
+   "TC_OWNER": "TESTOWNER D97CA7",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$385,935",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5084,
+   "PARCEL": "06.14.1000",
+   "TC_ADDRESS": "773 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER ADCE87",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$173,262",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5085,
+   "PARCEL": "06.15.1000",
+   "TC_ADDRESS": "5437 TEST ST",
+   "TC_CITY_ST": "YELLOWSTONE NATIONAL",
+   "TC_OWNER": "TESTOWNER 6D37A2",
+   "TC_SITE_ADDRESS": "8920 TEST ST",
+   "TC_ZIP": "82190"
+  },
+  {
+   "A1_TOTAL": "$286,863",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5086,
+   "PARCEL": "06.25.1000",
+   "TC_ADDRESS": "4023 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER EC7777 LLC",
+   "TC_SITE_ADDRESS": "5305 TEST ST",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$123,127",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5087,
+   "PARCEL": "39.05.1500",
+   "TC_ADDRESS": "5494 TEST ST",
+   "TC_CITY_ST": "PIERRE  SD",
+   "TC_OWNER": "TESTOWNER 8E6C75",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57501"
+  },
+  {
+   "A1_TOTAL": "$292,859",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5088,
+   "PARCEL": "39.08.1000",
+   "TC_ADDRESS": "4023 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER EC7777 LLC",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$230,932",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5089,
+   "PARCEL": "39.17.1000",
+   "TC_ADDRESS": "5910 TEST ST",
+   "TC_CITY_ST": "CARTER, SD",
+   "TC_OWNER": "TESTOWNER 38938B",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$110,740",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5090,
+   "PARCEL": "39.20.1000",
+   "TC_ADDRESS": "2189 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER 68A01D",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  },
+  {
+   "A1_TOTAL": "$237,496",
+   "A1_YEAR": 2026,
+   "OBJECTID": 5091,
+   "PARCEL": "39.29.1000",
+   "TC_ADDRESS": "1299 TEST ST",
+   "TC_CITY_ST": "WINNER  SD",
+   "TC_OWNER": "TESTOWNER 15AD86",
+   "TC_SITE_ADDRESS": "",
+   "TC_ZIP": "57580"
+  }
+ ],
+ "layer": "https://gis.districtiii.org/server/rest/services/TRIPP_TODD_WEB_LAYERS/MapServer/6",
+ "where": "(TRIPP_TODD_COUNTY_CODE = '61' AND TC_OWNER IS NOT NULL AND TC_OWNER <> '' AND TC_OWNER <> ' ' AND NOT (TC_OWNER LIKE '%0%' OR TC_OWNER LIKE '%1%' OR TC_OWNER LIKE '%2%' OR TC_OWNER LIKE '%3%' OR TC_OWNER LIKE '%4%' OR TC_OWNER LIKE '%5%' OR TC_OWNER LIKE '%6%' OR TC_OWNER LIKE '%7%' OR TC_OWNER LIKE '%8%' OR TC_OWNER LIKE '%9%' OR UPPER(TC_OWNER) LIKE '%PO BOX%' OR UPPER(TC_OWNER) LIKE '%P O BOX%')) AND (1=1)"
+}

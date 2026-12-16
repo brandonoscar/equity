@@ -1,0 +1,36 @@
+source_id: sd.hutchinson.parcels
+state: SD
+# Hutchinson County parcels on the Planning & Development District III GIS server, which hosts the
+# county's web viewer (HUTCHINSON_COUNTY_WEB_LAYERS2 MapServer layer 14 'PARCELS'; the county
+# Treasurer page's Equalization section links gis.districtiii.org/Hutchinson and says the office
+# assists District III with GIS mapping). 13,440 rows on 2026-12-16, OWNERNAME filled on 10,446;
+# SALE_YEAR (year of the last sale) is 2024-2026 on 581 rows, 151 in 2026: owner, owner mailing
+# address and site address.
+# Only owner rows are read (the filter). PARCEL_ID ('NNN.NN.NN.NNNN'; PARCEL_NUM is the same id)
+# repeats on 248 parcels (610 owner rows, up to 9 polygons on one parcel): the lowest OBJECTID
+# row wins.
+# OWNERNAME is 'LAST, FIRST & FIRST'. 107 owner values hold digits: fractional interests
+# ('(1/2)'), percentages and numbered entities, not addresses (no 'BOX' in any owner value);
+# they are kept as published. No owner value carries 'C/O' or 'ATTN'.
+layer_url: https://gis.districtiii.org/server/rest/services/HUTCHINSON_COUNTY_WEB_LAYERS2/MapServer/14
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1      # gis.districtiii.org/robots.txt answers 404 (no rules, no crawl-delay)
+county: {constant: "067"}
+filter: "OWNERNAME IS NOT NULL AND OWNERNAME <> '' AND OWNERNAME <> ' '"
+fields:
+  parcel_id: PARCEL_ID
+  owner1: OWNERNAME
+  mail_line1: MAILING_ADDRESS   # 3 owner rows carry a care-of or ATTN line here, kept as published
+  mail_city: MAILING_CITY
+  mail_state: MAILING_ST
+  mail_zip: MAILING_ZIP         # ZIP+4 'NNNNN-NNNN' gives the first five digits
+  situs_line1: SITE_ADDRESS     # 4,574 owner rows; no '0 ' house numbers
+  situs_state: {const: SD}
+value_basis: "The layer has no assessed or market values; FIRST_HALF_BILLED, SECOND_HALF_BILLED, GROSS_TAX, SPECIAL_ASSESSMENT and TOTAL are tax amounts ('$N,NNN.NN' text) with no tax-year field, so none are mapped and no assessment facts are emitted. Deed fields are not mapped: SALE_DATE is text MM/DD/YYYY, not a form the adapter's deed_date reads, and RECORDING ('A-NNN') is not a book and page. SELLER and BUYER (names on the sale), CFD (the contract-for-deed holder) and REMARKS (free text) are never mapped; SALE_AMOUNT, SALE_YEAR, LEGAL and DEEDED_ACRES are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/HUTCHINSON_COUNTY_WEB_LAYERS2/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Hutchinson County's web layers; the county Treasurer page (www.hutchinsoncountysd.gov/departments/treasurer.php, Equalization section) links the viewer gis.districtiii.org/Hutchinson (county research pass, 2026-12-15). Free, no login, token or fee. Service description and copyright text are empty; the county page has no sale, fee or redistribution text (read 2026-12-15). gis.districtiii.org/robots.txt answers 404 (no rules; 2026-12-16) and /llms.txt answers 404."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: sd.tripp.parcels
+state: SD
+# Tripp County (Winner) parcels on the Planning & Development District III GIS server, which hosts
+# the joint Tripp / Todd web viewer (TRIPP_TODD_WEB_LAYERS MapServer layer 6 'PARCELS'; the Tripp
+# County Equalization page links gis.districtiii.org/tripp_todd). The layer holds both counties:
+# only Tripp rows (TRIPP_TODD_COUNTY_CODE '61', TRIPP_TODD_COUNTY 'TRIPP COUNTY'; Todd is '60')
+# are read. 10,609 Tripp rows on 2026-12-16, TC_OWNER filled on 9,173; A1_YEAR and TC_YEAR are
+# 2026 on every Tripp owner row: owner, owner mailing address, site address and the 2026
+# assessed value.
+# TC_OWNER is filled from a fixed-width roll, as in sd.brule.parcels on the same server. Most of
+# its 233 values with digits are ownership shares ('UNDIV 1/2 INT'), but on some the owner's
+# mailing address ran into it (5 hold 'PO BOX', others a house number and street). As in Brule,
+# every row whose TC_OWNER holds a digit, 'PO BOX' or 'P O BOX' is left out (about 2.5% of owner
+# rows), so no address lands in an owner name.
+# 205 TC_OWNER values carry care-of text ('OWNER  C/O NAME') and 3 'ATTN': kept as published, as
+# in Brule. TC_OWNER2 / TC_OWNER3 are not mapped (blank or the spill-over of a long owner line).
+# PARCEL ('NN.NN.NN.NNNN') repeats on one parcel (2 rows): the lowest OBJECTID row wins.
+layer_url: https://gis.districtiii.org/server/rest/services/TRIPP_TODD_WEB_LAYERS/MapServer/6
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 3.1      # gis.districtiii.org/robots.txt answers 404 (no rules, no crawl-delay)
+county: {constant: "123"}
+filter: "TRIPP_TODD_COUNTY_CODE = '61' AND TC_OWNER IS NOT NULL AND TC_OWNER <> '' AND TC_OWNER <> ' ' AND NOT (TC_OWNER LIKE '%0%' OR TC_OWNER LIKE '%1%' OR TC_OWNER LIKE '%2%' OR TC_OWNER LIKE '%3%' OR TC_OWNER LIKE '%4%' OR TC_OWNER LIKE '%5%' OR TC_OWNER LIKE '%6%' OR TC_OWNER LIKE '%7%' OR TC_OWNER LIKE '%8%' OR TC_OWNER LIKE '%9%' OR UPPER(TC_OWNER) LIKE '%PO BOX%' OR UPPER(TC_OWNER) LIKE '%P O BOX%')"
+fields:
+  parcel_id: PARCEL
+  owner1: TC_OWNER
+  mail_line1: TC_ADDRESS
+  # TC_CITY_ST is 'CITY ST' (some 'CITY, ST'); TC_ZIP is a 5-digit number.
+  mail_city_state_zip: {join: [TC_CITY_ST, TC_ZIP]}
+  situs_line1: TC_SITE_ADDRESS   # 2,953 Tripp owner rows; no '0 ' house numbers
+  situs_state: {const: SD}
+  tax_year: A1_YEAR              # 2026 on every Tripp owner row: the newest of the five assessment slots
+  assessed_value: A1_TOTAL       # '$13,123' text, all classes of the A1_YEAR assessment
+value_basis: "A1_TOTAL is the total assessed (full and true) value of the newest assessment slot, A1_YEAR (2026), mapped as assessed_value with tax_year = A1_YEAR, as in sd.brule.parcels; TC_VALUE (the treasurer's taxable value), the per-class A1_CLASS/A1_VALUE columns, the older A2-A5 slots and the T1-T5 tax payment columns are not mapped. Deed fields are not mapped: DATE1 is text M/D/YYYY, not a form the adapter's deed_date reads, and BOOK1 mixes plain numbers with letter suffixes. SELLER_n and BUYER_n (names on the sales), SALE_AMOUNT, PROP_LOCATION, the legal description, TC_ADDRESS2/3 and the MULTIPLE_PARCELS columns are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/TRIPP_TODD_WEB_LAYERS/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting the joint Tripp / Todd County web layers; the Tripp County Equalization page (trippcounty.us/equalizationoffice.html) links the viewer gis.districtiii.org/tripp_todd (county research pass, 2026-12-15). Only Tripp rows are read: Todd County has no county site linking the viewer. Free, no login, token or fee. Service description and copyright text are empty; the county page has no sale, fee or redistribution text (read 2026-12-15). gis.districtiii.org/robots.txt answers 404 (no rules; 2026-12-16) and /llms.txt answers 404."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free
