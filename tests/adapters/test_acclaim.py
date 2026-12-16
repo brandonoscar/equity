@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -20,6 +20,7 @@ from equity.adapters.acclaim import (
     AcclaimRecorderIndex,
     CaptchaRequired,
     DocSpec,
+    UnreadableDay,
     adapter_for,
     all_acclaim_adapters,
     load_config,
@@ -107,10 +108,13 @@ class FakeAcclaim:
         results: str | None = None,
         grid_error: str | None = None,
         search_fail: int = 0,
+        then: Sequence[list[dict[str, Any]]] = (),
     ) -> None:
         self.cfg, self.rows, self.form, self.expire = cfg, rows, form, expire
         self.disclaimer_page, self.results, self.grid_error = disclaimer_page, results, grid_error
         self.search_fail = search_fail  # the first N searches answer the site's search error
+        self.then = list(then)  # the rows the second, third... search shows (else the same)
+        self.searches = 0
         self.accepted = False
         self.gets: list[str] = []
         self.posts: list[tuple[str, dict[str, str]]] = []
@@ -144,6 +148,9 @@ class FakeAcclaim:
             if self.search_fail:
                 self.search_fail -= 1
                 return 200, b"ShowError( 'Error in executing the search. ')", "text/html"
+            self.searches += 1
+            if self.searches > 1 and self.then:
+                self.rows = self.then.pop(0)
             page = self.results or f'<div id="{cfg.results_marker}"></div>'
             return 200, page.encode(), "text/html"
         assert url == cfg.grid_url
@@ -610,6 +617,57 @@ def test_a_row_of_another_day_is_left_to_its_day_and_noted() -> None:
     assert [i["instrument_number"] for i in _of(out, "instrument")] == ["2026276001"]
     with pytest.raises(RuntimeError, match="holds a row of 2026-12-02 and none of its own"):
         _fetch_norm(sid, rows[1:])
+
+
+def test_a_grid_of_another_days_rows_only_is_an_empty_day_if_that_day_lists_them_and_more(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """oh.hamilton 2012-11-12 (a holiday): the grid holds one row, recorded 2012-11-13, which
+    that day's own search lists among 631. The day has no rows and the stray is noted. A grid
+    that is the other day's whole grid (stale), or whose row that day does not list, stops."""
+    sid = "fl.duval.recorder_index"
+    cfg = _cfg(sid)
+    stray = _raw(
+        cfg,
+        item_id=2,
+        instrument="2026277001",
+        book_page="1/2",
+        doc_type="DEED",
+        party1="TESTOWNER C",
+        party2="TESTOWNER D",
+        recorded="2026/12/02",
+    )
+    more = _raw(cfg, item_id=3, instrument="2026277002", book_page="1/3", doc_type="DEED",
+                party1="TESTOWNER E", party2="TESTOWNER F", recorded="2026/12/02")  # fmt: skip
+    t = FakeAcclaim(cfg, [stray], then=[[stray, more]])
+    f = _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert body["rows"] == [] and body["missing"] == 0 and "unreadable" not in body
+    assert body["other_day"] == [
+        {"item_id": 2, "instrument": "2026277001", "recorded": "2026/12/02"}
+    ]
+    assert [u for u, _ in t.posts if u == cfg.search_url] == [cfg.search_url] * 2
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)]
+    (issue,) = _of(out, "data_issue")
+    assert issue["issue_code"] == "rows_of_other_day" and not _of(out, "instrument")
+    with pytest.raises(RuntimeError, match="2026-12-02's whole grid"):
+        _adapter(sid, FakeAcclaim(cfg, [stray])).fetch(FetchRequest({"day": "2026-12-01"}))
+    with pytest.raises(RuntimeError, match="own search does not list it"):
+        _adapter(sid, FakeAcclaim(cfg, [stray], then=[[more]])).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
+    a = _adapter(sid, FakeAcclaim(cfg, [stray]))
+    searched = a._searched_rows
+
+    def unreadable_after_the_first(on: date) -> tuple[int, list[dict[str, Any]]]:
+        if on != date(2026, 12, 1):
+            raise UnreadableDay("HTTP 500: Error reading record")
+        return searched(on)
+
+    monkeypatch.setattr(a, "_searched_rows", unreadable_after_the_first)
+    with pytest.raises(RuntimeError, match="2026-12-02 cannot be read: HTTP 500") as e:
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
+    assert not isinstance(e.value, UnreadableDay)  # not a gap of 2026-12-01
 
 
 def test_record_time() -> None:

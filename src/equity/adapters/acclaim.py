@@ -686,8 +686,8 @@ class AcclaimRecorderIndex(Adapter):
         }
         return parse_grid(self._post(self.config.grid_url, fields), self.config)
 
-    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
-        """Every grid row of one day, page by page; (Total, rows)."""
+    def _searched_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
+        """Every grid row the search for one day shows, page by page; (Total, rows)."""
         size = self.config.page_size
         if not self._search(day):
             return 0, []
@@ -698,13 +698,31 @@ class AcclaimRecorderIndex(Adapter):
             if again != total:
                 raise RuntimeError(f"{self.source_id}: {day} total changed while paging")
             rows.extend(more)
-        # A grid of other days' rows only is a stale or wrong grid: stop. A stray row among
-        # the day's own is left to its own day by fetch (other_day).
+        return total, rows
+
+    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
+        """Every grid row of one day; (Total, rows). A stray row among the day's own is left
+        to its own day by fetch (other_day). So is a grid of other days' rows only, when each
+        such day's own search lists them among more (oh.hamilton 2012-11-12, a holiday, shows
+        one row of 2012-11-13); else it is a stale or wrong grid and the build stops."""
+        total, rows = self._searched_rows(day)
         days = {on for r in rows if (on := record_day(r["recorded"])) is not None}
         if days and day not in days:
-            raise RuntimeError(f"{self.source_id}: the grid for {day} holds a row of "
-                               f"{min(days)} and none of its own")  # fmt: skip
+            for other in sorted(days):
+                self._listed_on_its_day(day, other, rows)
         return total, rows
+
+    def _listed_on_its_day(self, day: date, other: date, rows: list[dict[str, Any]]) -> None:
+        stop = f"{self.source_id}: the grid for {day} holds a row of {other} and none of its own"
+        strays = {row_id(r) for r in rows if record_day(r["recorded"]) == other}
+        try:
+            own = {row_id(r) for r in self._searched_rows(other)[1]}
+        except UnreadableDay as e:
+            raise RuntimeError(f"{stop}, and {other} cannot be read: {e}") from e
+        if not strays <= own:
+            raise RuntimeError(f"{stop}, and {other}'s own search does not list it")
+        if own == strays:
+            raise RuntimeError(f"{stop}: it is {other}'s whole grid (a stale grid)")
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): keep at most N documents of each type."""
