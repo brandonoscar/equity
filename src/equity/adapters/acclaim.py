@@ -89,6 +89,10 @@ _CAPTCHA_ASK = re.compile(
 # (fl.duval 2018-08-06: "'\x1e', hexadecimal value 0x1E, is an invalid character"): every page
 # and page size answers the same HTTP 500.
 _BAD_RECORD = re.compile(r"hexadecimal value 0x[0-9A-F]+, is an invalid character[^<]*", re.I)
+# The search itself can fail for one day in every session while the days around it search
+# (ca.nevada 2026-05-04, seen 2026-12-16: the page is only "ShowError( 'Error in executing the
+# search. ')").
+_SEARCH_FAILED = re.compile(r"ShowError\(\s*'Error in executing the search\.?\s*'\s*\)", re.I)
 _RELEASED = re.compile(r"Released through date:\s*(\d{1,2})/(\d{1,2})/(\d{4})", re.I)
 _TAG = re.compile(r"<[^>]+>")
 # ASP.NET's JSON date (Telerik grids): milliseconds since 1970 UTC, converted from the server's
@@ -98,7 +102,8 @@ _MS_DATE = re.compile(r"^/Date\((-?\d+)\)/$")
 
 class UnreadableDay(RuntimeError):
     """The site cannot list a day: its own record data breaks the grid (an HTTP 500 naming an
-    invalid character). The day is stored with no rows and a day_unreadable issue."""
+    invalid character), or its search fails for that day while the day before searches. The
+    day is stored with no rows and a day_unreadable issue."""
 
 
 class CaptchaRequired(RuntimeError):
@@ -656,9 +661,24 @@ class AcclaimRecorderIndex(Adapter):
             page = self._checked(self._post(cfg.search_url, fields), f"the search for {day}")
             if grid_shown(page, cfg.results_marker):
                 return True
+        if _SEARCH_FAILED.search(page):
+            self._only_this_day_fails(day)
         if empty_day(page, day):
             return False
         raise RuntimeError(f"{self.source_id}: no results grid for {day}")
+
+    def _only_this_day_fails(self, day: date) -> None:
+        """The search failed for `day`. It is that day's own fault (UnreadableDay, a recorded
+        gap) only when the day before still searches; otherwise the site is failing and the
+        build stops."""
+        before = day - timedelta(days=1)
+        fields = _date_fields(self.config.search_fields, before)
+        page = self._checked(self._post(self.config.search_url, fields), f"the search for {before}")
+        if grid_shown(page, self.config.results_marker) or empty_day(page, before):
+            raise UnreadableDay(
+                f"the search for {day} fails ('Error in executing the search'); {before} searches"
+            )
+        raise RuntimeError(f"{self.source_id}: the search fails for {day} and for {before}")
 
     def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
         fields = {
@@ -678,10 +698,12 @@ class AcclaimRecorderIndex(Adapter):
             if again != total:
                 raise RuntimeError(f"{self.source_id}: {day} total changed while paging")
             rows.extend(more)
-        for r in rows:
-            on = record_day(r["recorded"])
-            if on is not None and on != day:
-                raise RuntimeError(f"{self.source_id}: the grid for {day} holds a row of {on}")
+        # A grid of other days' rows only is a stale or wrong grid: stop. A stray row among
+        # the day's own is left to its own day by fetch (other_day).
+        days = {on for r in rows if (on := record_day(r["recorded"])) is not None}
+        if days and day not in days:
+            raise RuntimeError(f"{self.source_id}: the grid for {day} holds a row of "
+                               f"{min(days)} and none of its own")  # fmt: skip
         return total, rows
 
     def fetch(self, request: FetchRequest) -> Fetched:
@@ -699,6 +721,11 @@ class AcclaimRecorderIndex(Adapter):
         except UnreadableDay as e:  # the county's own data error: a recorded gap, not a stop
             unreadable, total, rows = str(e), 0, []
         unique = list({row_id(r): r for r in rows}.values())
+        missing = max(total - len(unique), 0)
+        # A row recorded on another day (oh.hamilton's 2015-02-04 grid lists one of 2015-02-05,
+        # which that day's own search lists too) is left to its own day and noted.
+        other = [r for r in unique if record_day(r["recorded"]) not in (None, day)]
+        unique = [r for r in unique if record_day(r["recorded"]) in (None, day)]
         docs = documents(unique, cfg.doc_key)
         kept = [d for d in docs if not self._excluded(d)]
         excluded = len(docs) - len(kept)
@@ -715,12 +742,16 @@ class AcclaimRecorderIndex(Adapter):
             "day": day.isoformat(),
             "released_through": None if released is None else released.isoformat(),
             "total": total,
-            "missing": max(total - len(unique), 0),
+            "missing": missing,
             "excluded": excluded,
             "rows": [r for d in kept for r in d],
         }
         if unreadable is not None:
             body["unreadable"] = unreadable
+        if other:
+            body["other_day"] = [
+                {k: r.get(k) for k in ("item_id", "instrument", "recorded")} for r in other
+            ]
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.form_url}?day={day.isoformat()}",
@@ -772,8 +803,9 @@ class AcclaimRecorderIndex(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         data = json.loads(fetched.content)
         today = fetched.retrieved_at.astimezone(UTC).date()
+        day_ctx: RecordContext | None = None
         if data.get("missing"):
-            ctx = RecordContext(
+            ctx = day_ctx = RecordContext(
                 fetched,
                 self.config.county,
                 f"day-{data['day']}",
@@ -796,6 +828,17 @@ class AcclaimRecorderIndex(Adapter):
                 issue_code="day_unreadable",
                 target_table="instrument",
                 detail={"day": data["day"], "reason": data["unreadable"]},
+            )
+        if data.get("other_day"):
+            if day_ctx is None:
+                day_ctx = RecordContext(fetched, self.config.county, f"day-{data['day']}",
+                                        "record_date_search", {"day": data["day"]})  # fmt: skip
+                yield day_ctx.source_record()
+            yield day_ctx.fact(
+                "data_issue",
+                issue_code="rows_of_other_day",
+                target_table="instrument",
+                detail={"day": data["day"], "rows": data["other_day"]},
             )
         unique = list({row_id(r): r for r in data["rows"]}.values())
         for doc in documents(unique, self.config.doc_key):

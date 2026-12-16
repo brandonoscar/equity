@@ -106,9 +106,11 @@ class FakeAcclaim:
         disclaimer_page: str = "<html>accepted</html>",
         results: str | None = None,
         grid_error: str | None = None,
+        search_fail: int = 0,
     ) -> None:
         self.cfg, self.rows, self.form, self.expire = cfg, rows, form, expire
         self.disclaimer_page, self.results, self.grid_error = disclaimer_page, results, grid_error
+        self.search_fail = search_fail  # the first N searches answer the site's search error
         self.accepted = False
         self.gets: list[str] = []
         self.posts: list[tuple[str, dict[str, str]]] = []
@@ -139,6 +141,9 @@ class FakeAcclaim:
                 link = f'<a href="/AcclaimWeb/{cfg.disclaimer_path}">Disclaimer</a>'
                 return 200, link.encode(), "text/html"
             assert self.accepted
+            if self.search_fail:
+                self.search_fail -= 1
+                return 200, b"ShowError( 'Error in executing the search. ')", "text/html"
             page = self.results or f'<div id="{cfg.results_marker}"></div>'
             return 200, page.encode(), "text/html"
         assert url == cfg.grid_url
@@ -562,6 +567,49 @@ def test_a_day_the_county_grid_cannot_build_is_a_recorded_gap() -> None:
         _adapter(sid, FakeAcclaim(cfg, [], grid_error="<html>Server Error</html>")).fetch(
             FetchRequest({"day": "2026-12-01"})
         )
+
+
+def test_a_day_the_county_search_fails_on_is_a_gap_only_if_the_day_before_searches() -> None:
+    """ca.nevada 2026-05-04: the search answers only "Error in executing the search" in every
+    session while 2026-05-05 searches. The day is a recorded gap when the day before still
+    searches; when that fails too the site is failing and the build stops."""
+    sid = "fl.duval.recorder_index"
+    cfg = _cfg(sid)
+    t = FakeAcclaim(cfg, [], search_fail=1)
+    f = _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert body["rows"] == [] and "Error in executing the search" in body["unreadable"]
+    assert [u for u, _ in t.posts if u != cfg.disclaimer_url] == [cfg.search_url] * 2
+    (issue,) = _of([(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)], "data_issue")
+    assert issue["issue_code"] == "day_unreadable"
+    with pytest.raises(RuntimeError, match="the search fails for 2026-12-01 and for 2026-11-30"):
+        _adapter(sid, FakeAcclaim(cfg, [], search_fail=2)).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
+
+
+def test_a_row_of_another_day_is_left_to_its_day_and_noted() -> None:
+    """oh.hamilton 2015-02-04: one of the grid's 490 rows was recorded 2015-02-05, and that
+    day's own search lists it too. It is left out of this day and noted; a grid with none of
+    the day's own rows still stops (a stale grid)."""
+    sid = "fl.duval.recorder_index"
+    cfg = _cfg(sid)
+    rows = [_raw(cfg, item_id=1, instrument="2026276001", book_page="1/1", doc_type="DEED",
+                 party1="TESTOWNER A", party2="TESTOWNER B"),
+            _raw(cfg, item_id=2, instrument="2026277001", book_page="1/2", doc_type="DEED",
+                 party1="TESTOWNER C", party2="TESTOWNER D", recorded="2026/12/02")]  # fmt: skip
+    body, out = _fetch_norm(sid, rows)
+    assert [r["instrument"] for r in body["rows"]] == ["2026276001"]
+    assert body["missing"] == 0
+    assert body["other_day"] == [
+        {"item_id": 2, "instrument": "2026277001", "recorded": "2026/12/02"}
+    ]
+    (issue,) = _of(out, "data_issue")
+    assert issue["issue_code"] == "rows_of_other_day"
+    assert issue["detail"] == {"day": "2026-12-01", "rows": body["other_day"]}
+    assert [i["instrument_number"] for i in _of(out, "instrument")] == ["2026276001"]
+    with pytest.raises(RuntimeError, match="holds a row of 2026-12-02 and none of its own"):
+        _fetch_norm(sid, rows[1:])
 
 
 def test_record_time() -> None:
