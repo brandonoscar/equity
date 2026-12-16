@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -11,6 +13,7 @@ from equity.matching.names import (
     owner_name_variants,
     stated_share,
     tenancy_tag,
+    trust_facts,
     vesting_form,
 )
 
@@ -140,3 +143,78 @@ def test_an_estate_names_its_deceased() -> None:
 def test_vesting_form_and_stated_share(raw: str, form: str, share: Decimal | None) -> None:
     assert vesting_form(raw) == form
     assert stated_share(raw) == share
+
+
+def _facts(raw: str) -> list[tuple[str, Any]]:
+    return [(f["fact"], f["value"]) for f in trust_facts(raw)]
+
+
+@pytest.mark.parametrize(
+    ("raw", "want"),
+    [
+        (
+            "TESTOWNER FAMILY REVOCABLE TRUST DTD 01/02/2003",
+            [
+                ("trust_name", "TESTOWNER FAMILY REVOCABLE TRUST"),
+                ("trust_revocability", "revocable"),
+                ("trust_date", "2003-01-02"),
+            ],
+        ),
+        # IRREVOCABLE is never read as REVOCABLE
+        (
+            "TESTOWNER IRREVOCABLE TRUST",
+            [("trust_name", "TESTOWNER IRREVOCABLE TRUST"), ("trust_revocability", "irrevocable")],
+        ),
+        # TR after a trust's own word is its name; REV there is revocable
+        (
+            "TESTOWNER FAMILY REV LIV TR",
+            [("trust_name", "TESTOWNER FAMILY REV LIV TR"), ("trust_revocability", "revocable")],
+        ),
+        # the trustee's name is not the trust's: the name starts after TRUSTEES OF
+        (
+            "TESTOWNER ALPHA & TESTOWNER BETA TRUSTEES OF THE TESTOWNER FAMILY TRUST "
+            "DATED JANUARY 2, 2003",
+            [("trust_name", "THE TESTOWNER FAMILY TRUST"), ("trust_date", "2003-01-02")],
+        ),
+        ("TESTOWNER A & B LIVING TRUST", [("trust_name", "TESTOWNER A & B LIVING TRUST")]),
+        ("TESTOWNER LAND TRUST NO 1234", [("trust_name", "TESTOWNER LAND TRUST NO 1234")]),
+        (
+            "TESTOWNER A TRUST & TESTOWNER B IRREV TRUST",
+            [
+                ("trust_name", "TESTOWNER A TRUST"),
+                ("trust_name", "TESTOWNER B IRREV TRUST"),
+                ("trust_revocability", "irrevocable"),
+            ],
+        ),
+        # a two-digit year prints no century: the printed text, no date
+        (
+            "TESTOWNER TRUST U/A 1/2/03",
+            [("trust_name", "TESTOWNER TRUST"), ("trust_date", "1/2/03")],
+        ),
+        # an impossible date stays text
+        (
+            "TESTOWNER TRUST DTD 13/45/2003",
+            [("trust_name", "TESTOWNER TRUST"), ("trust_date", "13/45/2003")],
+        ),
+        ("TESTOWNER ALPHA TRUSTEE U/A DTD 01/02/2003", [("trust_date", "2003-01-02")]),
+        # nothing printed, nothing inferred
+        ("TESTOWNER ALPHA A TR", []),  # TR alone: may be the trustee's mark
+        ("REVOCABLE TRUST", [("trust_revocability", "revocable")]),  # no name beyond trust words
+        ("REV TESTOWNER ALPHA TRUSTEE", []),  # REV here may be Reverend
+        ("TESTOWNER ALPHA REVOCABLE", []),  # no trust word at all
+        ("TESTOWNER NATIONAL BANK & TRUST CO", []),  # a company
+        ("TESTOWNER TRUST COMPANY", []),
+        ("TESTOWNER ALPHA SMITH", []),
+        ("", []),
+    ],
+)
+def test_trust_facts_as_printed(raw: str, want: list[tuple[str, Any]]) -> None:
+    assert _facts(raw) == want
+
+
+def test_trust_facts_keep_the_printed_text() -> None:
+    got = trust_facts("testowner   family revocable trust dtd 01/02/2003")
+    assert got[2] == {"fact": "trust_date", "value": "2003-01-02",
+                      "value_date": date(2003, 1, 2), "printed": "DTD 01/02/2003"}  # fmt: skip
+    assert got[1]["printed"] == "REVOCABLE"
+    assert trust_facts(None) == []
