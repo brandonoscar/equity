@@ -12,8 +12,11 @@ whose docket holds an entry whose text says it is a judgment, fills the row from
     amount, amount_source       the dollar amounts the judgment entries' text states, each with
                                 where it was read; amount is filled only when exactly one
                                 distinct amount is stated (none is chosen from several)
-    satisfaction(_date)         an entry whose text says satisfaction; none held stays blank,
-                                never "unsatisfied"
+    satisfaction(_date)         "satisfied" when an entry whose text says the judgment was
+                                satisfied is dated on or after the latest judgment entry
+                                (`paid`); an earlier one (of an earlier judgment), a partial
+                                one or a motion for one is a note and a flag. None held stays
+                                blank, never "unsatisfied"
     assignments                 entries whose text says assignment or substitution
     holder_of_record            the filer of the latest entry stating the judgment was assigned
                                 or its creditor substituted, when a docket party filed it and
@@ -31,8 +34,9 @@ A row whose docket was pulled but holds no judgment entry keeps the statistics_o
 with a note and the flag docket_no_judgment (docket_none_held when CourtListener holds no
 entries or no such docket). Every pulled docket's full party names are screened again (the
 IDB cuts them), and a docket whose entries say a class action was settled is screened out as
-class_settlement. Rows still statistics_only go to the docket queue, ranked by the buy box, for
-`equity.docket_pull pull --intake <queue>` to work through at the account's pace.
+class_settlement; one satisfied on or after its latest judgment entry is screened out as
+satisfied_after_judgment. Rows still statistics_only go to the docket queue, ranked by the buy
+box, for `equity.docket_pull pull --intake <queue>` to work through at the account's pace.
 """
 
 from __future__ import annotations
@@ -178,6 +182,31 @@ def class_settlement(facts: Mapping[str, Any] | None) -> list[dict[str, Any]]:
     return _events(facts, "class_settlement") if facts else []
 
 
+def paid(facts: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Satisfaction entries dated on or after the docket's latest judgment entry: the judgment
+    the row is for was satisfied. None when no judgment entry is dated."""
+    if not facts:
+        return []
+    dates = [str(e["date"]) for e in _events(facts, "judgment") if e.get("date")]
+    if not dates:
+        return []
+    last = max(dates)
+    return [e for e in _events(facts, "satisfaction") if e.get("date") and str(e["date"]) >= last]
+
+
+def unpaid_satisfactions(facts: Mapping[str, Any] | None) -> list[dict[str, Any]]:
+    """Entries that speak of satisfaction without showing this judgment paid: a satisfaction
+    before the latest judgment entry (or undated), a partial one, a motion for one."""
+    if not facts:
+        return []
+    done = {id(e) for e in paid(facts)}
+    return [
+        e
+        for e in _events(facts, "satisfaction", "partial_satisfaction", "satisfaction_motion")
+        if id(e) not in done
+    ]
+
+
 def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
     """Fill a statistics-file row from its docket's facts (see the module docstring)."""
     notes: list[str] = [f"docket {facts.get('docket_number')} ({facts.get('url')})"]
@@ -203,10 +232,14 @@ def merge(row: dict[str, Any], facts: Mapping[str, Any]) -> None:
         row["amount"] = float(distinct.pop().lstrip("$").replace(",", ""))
     judgments = _events(facts, "judgment")
     notes.append("judgment entries " + "; ".join(_cite(e) for e in judgments))
-    sat = _events(facts, "satisfaction")
+    sat = paid(facts)
     if sat:
         row["satisfaction"] = "satisfied"
         row["satisfaction_date"] = sat[-1]["date"]
+    other = unpaid_satisfactions(facts)
+    if other:
+        notes.append("satisfaction entries that do not show this judgment paid " + "; ".join(
+            f"{e['kind']} {_cite(e)}" for e in other))  # fmt: skip
     moved = _events(facts, "assignment")
     if moved:
         text = "; ".join(f"{_cite(e)} {e['text'][:120]} (docket entry)" for e in moved)

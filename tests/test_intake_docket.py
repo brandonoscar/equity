@@ -76,15 +76,39 @@ def test_several_amounts_are_quoted_and_none_is_chosen() -> None:
     assert kept[0]["amount_source"] == "docket judgment text states: $900,000 (a); $400 (b)"
 
 
-def test_a_satisfaction_entry_is_reported_with_its_date() -> None:
-    events = [
-        *_facts()["events"],
-        {"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"},
-    ]
-    kept, _ = lead_export.apply_screens(
-        [_row()], SC, Solvent(), dockets={"flmd_8_1302776": _facts(events=events)}
+def _with(*extra: dict[str, object]) -> dict[str, object]:
+    return _facts(events=[*_facts()["events"], *extra])
+
+
+def test_a_judgment_satisfied_after_it_was_entered_is_screened_out() -> None:
+    facts = _with({"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"})
+    kept, out = lead_export.apply_screens(
+        [_row()], SC, Solvent(), dockets={"flmd_8_1302776": facts}
     )
-    assert (kept[0]["satisfaction"], kept[0]["satisfaction_date"]) == ("satisfied", "2019-05-15")
+    assert kept == [] and out[0]["excluded_because"] == "satisfied_after_judgment"
+    assert (out[0]["satisfaction"], out[0]["satisfaction_date"]) == ("satisfied", "2019-05-15")
+    assert "#90 2019-05-15" in out[0]["notes"]
+
+
+def test_an_earlier_judgments_satisfaction_is_flagged_not_screened() -> None:
+    facts = _with(
+        {"kind": "satisfaction", "entry": 60, "date": "2015-01-02", "text": "x"},
+        {"kind": "partial_satisfaction", "entry": 88, "date": "2018-02-02", "text": "x"},
+        {"kind": "satisfaction_motion", "entry": 89, "date": "2018-03-03", "text": "x"},
+    )
+    kept, _ = lead_export.apply_screens([_row()], SC, Solvent(), dockets={"flmd_8_1302776": facts})
+    assert kept[0]["satisfaction"] is None  # never "satisfied" for want of this judgment's
+    assert "satisfaction_entry" in kept[0]["lead_flags"]
+    assert "#60 2015-01-02" in kept[0]["notes"] and "#88 2018-02-02" in kept[0]["notes"]
+
+
+def test_an_undated_judgment_cannot_be_shown_paid() -> None:
+    facts = _facts(events=[
+        {"kind": "judgment", "entry": 70, "date": None, "text": "JUDGMENT"},
+        {"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"},
+    ])  # fmt: skip
+    assert intake_docket.paid(facts) == []
+    assert [e["entry"] for e in intake_docket.unpaid_satisfactions(facts)] == [90]
 
 
 def test_a_docket_without_a_judgment_entry_stays_in_the_queue() -> None:

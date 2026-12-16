@@ -15,8 +15,15 @@ limits:
 # entry may match none. A kind names what the entry's text says, nothing more: an entry
 # listed as a judgment is one whose text says it is a judgment.
 entry_kinds:
+  # Only a partial satisfaction, or a motion that asks for one: the judgment is not paid.
+  - kind: partial_satisfaction
+    pattern: '\bpartial(?:ly)?\s+satisf(?:action|ied)\b'
+  - kind: satisfaction_motion
+    pattern: '\bmotion\b[^|.]{0,80}\bsatisfaction\b'
+  # A satisfaction of the judgment. "The Court is satisfied that ..." is not one (an order to
+  # seal read as a satisfaction, 2026-12-16), so the word alone does not count.
   - kind: satisfaction
-    pattern: '\bsatisf(?:action|ied)\b'
+    pattern: '\bsatisfaction (?:of|in full)\b|\b(?:notice|acknowledg\w*|certificate|release) of (?:full )?satisfaction\b|\bfull satisfaction\b|\bsatisfied in full\b|\b(?:judgment|debt)s? (?:(?:is|was|has been|have been) )?(?:fully |paid and )?satisfied\b'
   # A class action settled: the money is a settlement fund, not a debt a creditor can sell.
   - kind: class_settlement
     pattern: '\bclass action settlement\b|\bclass settlement\b|\bsettlement class\b|\b(?:preliminary|final) approval of (?:the |a )?(?:proposed )?(?:class (?:action )?)?settlement\b'
