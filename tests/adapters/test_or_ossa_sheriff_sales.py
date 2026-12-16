@@ -107,20 +107,17 @@ def test_captions_become_a_creditor_and_debtors_in_the_posts_county() -> None:
     ]
 
 
-def test_held_until_the_owner_rules_on_the_terms() -> None:
+def test_approved_under_the_copyright_footer_ruling() -> None:
+    """Owner ruling 2026-12-15: the site's bare "All Rights Reserved" footer is not a bar."""
     raw = CONFIG.read_text()
-    assert "terms_approved: null" in raw and "TODO(Brandon)" in raw
+    assert "terms_approved: true" in raw and "TODO(Brandon)" not in raw
     assert "All Rights Reserved" in raw
-    seen: list[str] = []
-    a = by_source_id(SID)(client=_client({URL: b"[]"}, seen))
-    assert a.held
-    with pytest.raises(LienConfigError, match="terms_approved"):
-        list(a.partitions())
-    report = a.health()
-    assert not report.ok and report.detail == "held: terms_approved not set"
-    assert seen == []  # no request while held
-    assert refresh.rule_for(SID, refresh.rules()) is None  # excluded from the listing rule
-    assert not any(SID in run.get("debtors", []) for run in STATES.values())
+    a = by_source_id(SID)(client=_client({URL: b"[]"}, []))
+    assert not a.held
+    assert list(a.partitions())
+    rule = refresh.rule_for(SID, refresh.rules())
+    assert rule is not None and rule.mode == "listing"  # read daily with the sale listings
+    assert SID in STATES["OR"]["debtors"]
     assert debt_kinds()[SID] == "foreclosure"
 
 

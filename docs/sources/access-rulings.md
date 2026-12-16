@@ -12,6 +12,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-09 | Build under a site's "personal or informational use" terms when nothing in them forbids automated access. | `ut.utah.recorder_index` |
 | 2026-12-11 | Search-form postbacks (an ordinary form POST, no account) and disclaimer click-throughs (accepting a page of terms with a button, no login) are allowed. | Every recorder and court search adapter added on or after this date |
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
+| 2026-12-15 | A bare copyright footer ("Copyright ... All rights reserved") is not a bar. Terms that ban automated access, scraping, data mining or mass downloading still are. | `nj.union.recorder_index`, `or.ossa.sheriff_sales`, Nebraska Deeds Online |
 | 2026-12-15 | Utah County's recorder index starts at 2014-01-01 (`first_day: 2014-01-01`), replacing its 2016-12-10 start. | `ut.utah.recorder_index` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
@@ -35,9 +36,15 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 
 Each is a `TODO(Brandon)` in the config or a source held out of the build.
 
-- **Copyright and use-limiting notices.** Union County NJ's index footer says "All rights
-  reserved". Oregon sheriff sales (`or.ossa.sheriff_sales`) carry the same notice and are held by
-  `terms_approved: null`.
+- **Statutory redistribution limits.** Three Virginia circuit clerks on Tyler Self-Service
+  (Hanover, Rockingham, Harrisonburg) pass every technical check; Rockingham's disclaimer cites
+  Va. Code 17.1-293 (data "is not to be sold or posted on any other website or in any way
+  redistributed to any third party").
+- **Bot management that serves no challenge.** USLandRecords (Neumo i2, about 25 offices) sets
+  Cloudflare Bot Management cookies and script on every page but served no challenge in 31
+  requests. Compiled Technologies (OH, WV) fingerprints the browser (FingerprintJS2) and posts
+  the hash to the server: a loader would have to send an invented device id. Neither is built
+  until the owner says whether these count as bot walls.
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to

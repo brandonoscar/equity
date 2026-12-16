@@ -2,15 +2,20 @@
 # prints (equity.case_links, rule case_link.exact_case_number, table instrument_case).
 #
 # sources: {recorder source_id: spec}. A spec reads the index text (instrument.legal_desc_raw)
-# of the source's recorded judgments (the doc types config/judgment_filings.yaml lists for it)
-# and lis pendens (doc_type LIS_PENDENS; most print a legal description, not a case number):
-#   pattern    a regex the whole text must match (upper-cased, trimmed), with named groups
-#   format     the court's case_number_norm built from the groups; {yy} is the last two digits
-#              of group `year`, {num:0>6} the group `num` padded with zeros
-#   court_ids  the courts of the recorder's county whose court_case rows are compared
+# of the source's recorded judgments and judgment renewals, revivals and assignments (the doc
+# types config/judgment_filings.yaml lists for it), lis pendens, releases and satisfactions,
+# partial releases, assignments and extensions (doc_type LIS_PENDENS, RELEASE,
+# PARTIAL_RELEASE, ASSIGNMENT, EXTENSION; most print a legal description, not a case number):
+#   pattern       a regex the whole text, or one of its ' | '-separated lines, must match
+#                 (upper-cased, spaces collapsed), with named groups
+#   format        the court's case_number_norm built from the groups; {yy} is the last two
+#                 digits of group `year`, {num:0>6} the group `num` padded with zeros
+#   court_ids     the courts of the recorder's county whose court_case rows are compared
+#   court_suffix  optional regex: a trailing division code of the court's numbers that the
+#                 index never prints; it is removed from case_number_norm before comparing
 # A link is written only where the formatted number equals a court_case's case_number_norm
-# character for character, for one of court_ids, filed on or before the recording date.
-# Text that does not match the pattern gives no link; nothing is guessed.
+# (less court_suffix) character for character, for one of court_ids, filed on or before the
+# recording date. Text that does not match the pattern gives no link; nothing is guessed.
 #
 # Hillsborough (Official Records index, the "legal" field of judgments): the clerk prints the
 # court case number in several spacings ("26CC034906", "25 CC 015613", "26-CA-008218-A"); the
@@ -18,12 +23,27 @@
 # not part of the case number. Only civil types are read: CF/CM/CT (felony, misdemeanor,
 # traffic) are criminal cases, and no criminal court source is loaded.
 #
+# Hernando (Official Records weekly index, the legal column of judgments and satisfactions):
+# the clerk prints TYPE-YYYY-NNNN ("CA-2024-0028", "CC-2025-1234", "SC-2023-0456"; read
+# 2026-12-15 in the lake: 59 CF, 37 MM, 24 CC, 15 CT, 15 SC, 6 CJ, 5 CA judgments, 11
+# satisfactions). The clerk's civil data files (fl.hernando.civil.filings) number the same
+# cases YYNNNNNNTYPE + AXMX ("26001374CAAXMX", "26002629CCAXMX"; every fixture row ends in
+# AXMX). The index prints no AXMX, so it is court_suffix: the year's last two digits, the
+# sequence padded to six and the type are compared. Only CA, CC and SC are civil types that
+# source loads (CF/MM/CT/CJ are criminal, traffic, juvenile). Its daily files start
+# 2024-01-01: earlier cases have no court_case to link to.
+# TODO(Brandon): confirm AXMX is a division code that never tells two cases apart (two
+# court numbers differing only there would both link, and the row says which).
+#
 # TODO(Brandon): not listed, the number does not convert exactly:
-#  - Hernando prints CA-2024-0028; its court source numbers cases 26001374CAAXMX (the AXMX
-#    part is not in the index text).
 #  - Putnam prints numbers like 97-5058-CA-52 on a few judgments; no Putnam court source.
 sources:
   fl.hillsborough.or:
     pattern: '(?P<year>\d{2}|\d{4})\s*-?\s*(?P<type>CA|CC)\s*-?\s*(?P<num>\d{1,6})(?:\s*-?\s*[A-Z])?'
     format: '{yy}-{type}-{num:0>6}'
     court_ids: [fl.13th_circuit.hillsborough.civil]
+  fl.hernando.or:
+    pattern: '(?P<type>CA|CC|SC)\s*-\s*(?P<year>\d{4})\s*-\s*(?P<num>\d{1,6})'
+    format: '{yy}{num:0>6}{type}'
+    court_ids: [fl.5th_circuit.hernando.civil]
+    court_suffix: '[A-Z]{4}'
