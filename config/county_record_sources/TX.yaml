@@ -2590,17 +2590,17 @@ counties:
     name: Orange County
     deeds:
       name: Orange County Clerk online records (ORS portal)
-      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"
+      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"  # pragma: allowlist secret (the county clerk's published public guest login)
       access: free_search
       note: "Link from NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11) carries a published public user in the URL (no personal account); not opened (search budget)."
     mortgages:
       name: Orange County Clerk online records (ORS portal)
-      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"
+      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"  # pragma: allowlist secret (the county clerk's published public guest login)
       access: free_search
       note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
     judgments:
       name: Orange County Clerk online records (ORS portal)
-      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"
+      url: "http://ors.co.orange.tx.us:8052/portal/?user=online&password=search&environment=live&portal=false&autoLogout=true&app=1007"  # pragma: allowlist secret (the county clerk's published public guest login)
       access: free_search
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
     note: "District Clerk case management system per the OCA 2025 district clerk directory: CSCD."
