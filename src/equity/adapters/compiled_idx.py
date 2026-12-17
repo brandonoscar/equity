@@ -601,6 +601,12 @@ class CompiledIdx(Adapter):
         )
 
     @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Values scrub_fixture writes that name nobody: the test legal description
+        (tests/test_fixture_privacy.py allows exactly these)."""
+        return frozenset({TEST_LEGAL})
+
+    @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:
         """Party names become pseudonyms (placeholders stay); descriptions become a test lot
         (they can locate a home)."""

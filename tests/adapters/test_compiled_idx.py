@@ -578,6 +578,7 @@ def test_scrub_fixture() -> None:
     body["rows"][1]["description"] = ""
     out = json.loads(type(a).scrub_fixture(canonical_json(body)))
     r, s = out["rows"]
+    assert r["description"] in type(a).fixture_placeholders()
     assert r["name"].startswith("TESTOWNER ") and r["other"] == "PUBLIC"
     assert r["description"] == ci.TEST_LEGAL and s["description"] == "" and s["name"] == ""
     assert s["other"].startswith("TESTOWNER ")
