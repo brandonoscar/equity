@@ -1,0 +1,106 @@
+# Chester County, Pennsylvania: Recorder of Deeds official records index on Tyler Technologies
+# EagleWeb (https://chesterpa.countygovernmentrecords.com/ChesterRecorder/, version 2021.1, read
+# 2026-12-17). Read by the generic adapter src/equity/adapters/tyler_eagleweb.py (platform:
+# tyler_eagleweb).
+#
+# One partition per recording day: open the disclaimer, press "Public Login" (guest=true, no user
+# id or password), post the document search with Recording Date = that day over every document
+# type, and read every result page (100 rows a page; 156 documents in 2 pages on 2026-12-01).
+# Result rows give document type description, document number, recording time, the book and
+# page of every page of the document, the book and page of related documents, grantor and
+# grantee names (each side one ", "-joined list, split back into names by the adapter) and one
+# location line (municipality and parcel UPI, e.g. 'TOWNSHIP 67-5-9.27'), stored as the legal
+# description. No amount. The login page says the index data runs from 1960 and images from
+# January 1994.
+#
+# codes: every document type the search form lists (53, read 2026-12-17), keyed by the form's
+# code; rows carry the description. Party direction was read from the 2026-12-01 rows (party
+# classes only): Mortgage: grantor = borrower (2 of 32 grantor lists name a company), grantee =
+# lender (32 of 32); Satisfaction: grantor = the lender (25 of 27), no grantee; Assignment Of
+# Mortgage: both sides companies (assignor, assignee). A satisfaction's or assignment's Rel Book
+# Page is the mortgage's book and first page (the instrument key here).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - Tax Claim (TXC), Notice (MSC) and the Miscellaneous types are OTHER with other/other roles:
+#    the index does not say which statute or side;
+#  - Deed Of Correction and the re-recorded types are OTHER with their roles (the Texas configs'
+#    rule); Sheriff's Deed and Deed Of Dedication are DEED;
+#  - Court Order (MSC) and Writ Of Assistance are COURT_ORDER;
+#  - UCC is OTHER (as in the Lancaster config);
+#  - no type in the list is a vital, family, medical or military record, so exclude_codes is
+#    empty.
+platform: tyler_eagleweb
+source_id: pa.chester.recorder_index
+name: Chester County Recorder of Deeds official records index (Tyler EagleWeb)
+state: PA
+county_name: Chester
+fips: "42029"
+base_url: https://chesterpa.countygovernmentrecords.com/ChesterRecorder/
+search_id: docSearch
+date_field: RecordingDateID
+first_day: 2016-12-11  # Same 10-year window as the owner's 2026-12-11 decision for Tyler counties
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://chesterpa.countygovernmentrecords.com/ChesterRecorder/web/splash.jsp
+  summary: "Chester County Recorder of Deeds EagleWeb disclaimer (read in full 2026-12-17): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the Chester County County Recorder ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. The search opens after a 'Public Login' button (guest, no credentials); registered accounts are only for official copies. No CAPTCHA on the disclaimer, login, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-17: owner allowed the credential-free Public Login (guest) and splitting the joined name lists"
+codes:
+  "ASM": {desc: "Assignment Of Mortgage", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BLK": {desc: "Blanket Document", doc_type: OTHER, grantors: other, grantees: other}
+  "COM": {desc: "Commission", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDEM": {desc: "Condemnation (MSC)", doc_type: OTHER, grantors: other, grantees: other}
+  "CPN": {desc: "Condominium Plan", doc_type: OTHER, grantors: other, grantees: other}
+  "COU": {desc: "Court Order (MSC)", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DSA": {desc: "Declaration (MSA)", doc_type: OTHER, grantors: other, grantees: other}
+  "DSC": {desc: "Declaration (MSC)", doc_type: OTHER, grantors: other, grantees: other}
+  "DST": {desc: "Declaration - Taxable (MST)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEE": {desc: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DOC": {desc: "Deed Of Correction", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DOD": {desc: "Deed Of Dedication", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "ESA": {desc: "Easement (MSA)", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EST": {desc: "Easement - Taxable (MST)", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "ELB": {desc: "Elected Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "ECR": {desc: "Elected Commission - ROW", doc_type: OTHER, grantors: other, grantees: other}
+  "ECJ": {desc: "Elected Commissions - Coroner/Judge", doc_type: OTHER, grantors: other, grantees: other}
+  "ECM": {desc: "Elected Commissions - DJ", doc_type: OTHER, grantors: other, grantees: other}
+  "LST": {desc: "Lease Over 30 (MST)", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "LSC": {desc: "Lease Under 30 (MSC)", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "MSF": {desc: "Misc - Special Fee", doc_type: OTHER, grantors: other, grantees: other}
+  "MSC": {desc: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "MSA": {desc: "Miscellaneous W/ Aopc", doc_type: OTHER, grantors: other, grantees: other}
+  "MST": {desc: "Miscellaneous With Taxes", doc_type: OTHER, grantors: other, grantees: other}
+  "MTG": {desc: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NTR": {desc: "Notary", doc_type: OTHER, grantors: other, grantees: other}
+  "NOT": {desc: "Notice (MSC)", doc_type: OTHER, grantors: other, grantees: other}
+  "ORD": {desc: "Ordinance", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POB": {desc: "Public Office Bonding", doc_type: OTHER, grantors: other, grantees: other}
+  "PUF": {desc: "Public Utility Filing", doc_type: OTHER, grantors: other, grantees: other}
+  "QCD": {desc: "Quit Claim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RRA": {desc: "Re-Recorded Assignment", doc_type: OTHER, grantors: assignor, grantees: assignee}
+  "RRD": {desc: "Re-Recorded Deed", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "RRX": {desc: "Re-Recorded Misc", doc_type: OTHER, grantors: other, grantees: other}
+  "RRM": {desc: "Re-Recorded Mortgage", doc_type: OTHER, grantors: borrower, grantees: lender}
+  "RDT": {desc: "Redetermination", doc_type: OTHER, grantors: other, grantees: other}
+  "RDTPP": {desc: "Redetermination Partial Payment", doc_type: OTHER, grantors: other, grantees: other}
+  "RMO": {desc: "Release of Mortgage (MSA)", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RLT": {desc: "Relocation", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {desc: "Resolution", doc_type: OTHER, grantors: other, grantees: other}
+  "RWA": {desc: "Right of Way (MSA)", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "RWC": {desc: "Right of Way (MSC)", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "RWT": {desc: "Right of Way (MST)", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "SAT": {desc: "Satisfaction", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SHD": {desc: "Sheriff's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SBD": {desc: "State Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "STD": {desc: "State Decree (Fees Waived)", doc_type: OTHER, grantors: other, grantees: other}
+  "SDP": {desc: "Subdivision Plan", doc_type: OTHER, grantors: other, grantees: other}
+  "TXC": {desc: "Tax Claim", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "Unused File Number", doc_type: OTHER, grantors: other, grantees: other}
+  "WRA": {desc: "Writ Of Assistance", doc_type: COURT_ORDER, grantors: other, grantees: other}
+exclude_codes: {}
