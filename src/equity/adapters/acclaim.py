@@ -760,10 +760,12 @@ class AcclaimRecorderIndex(Adapter):
 
     def _searched_again(self, day: date, other: date, shown: set[str], stop: str) -> None:
         """The grid for `day` is all of `other`'s grid, so it may be the grid of the search
-        before (stale). Search a day of the week before that shows other rows, then `day` again:
-        the same rows again are `day`'s own answer (oh.hamilton 2007-03-17, a Saturday, shows
-        the two rows of Sunday 2007-03-18, all that day's search shows); other rows stop."""
-        for back in range(1, 8):
+        before (stale). Search a day of the month before that shows other rows, then `day`
+        again: the same rows again are `day`'s own answer (oh.hamilton 2007-03-17, a Saturday,
+        shows the two rows of Sunday 2007-03-18, all that day's search shows); other rows stop.
+        A month, not a week: oh.hamilton 1949-10-19 shows the one row of 1949-10-20, and every
+        day from 1949-10-11 to 1949-10-18 is empty; 1949-10-10 shows three rows of its own."""
+        for back in range(1, 32):
             prior = day - timedelta(days=back)
             try:
                 prior_rows = self._searched_rows(prior)[1]
@@ -772,8 +774,8 @@ class AcclaimRecorderIndex(Adapter):
             if prior_rows and {row_id(r) for r in prior_rows} != shown:
                 break
         else:
-            raise RuntimeError(f"{stop}: it is {other}'s whole grid, and so is every grid of "
-                               "the week before")  # fmt: skip
+            raise RuntimeError(f"{stop}: it is {other}'s whole grid, and every grid of the "
+                               "month before is empty or the same")  # fmt: skip
         if {row_id(r) for r in self._searched_rows(day)[1]} != shown:
             raise RuntimeError(f"{stop}: it is {other}'s whole grid (a stale grid)")
 

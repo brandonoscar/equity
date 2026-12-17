@@ -650,7 +650,7 @@ def test_a_grid_of_another_days_rows_only_is_an_empty_day_if_that_day_lists_them
     out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)]
     (issue,) = _of(out, "data_issue")
     assert issue["issue_code"] == "rows_of_other_day" and not _of(out, "instrument")
-    with pytest.raises(RuntimeError, match="2026-12-02's whole grid, and so is every grid"):
+    with pytest.raises(RuntimeError, match="2026-12-02's whole grid, and every grid of the"):
         _adapter(sid, FakeAcclaim(cfg, [stray])).fetch(FetchRequest({"day": "2026-12-01"}))
     with pytest.raises(RuntimeError, match="own search does not list it"):
         _adapter(sid, FakeAcclaim(cfg, [stray], then=[[more]])).fetch(
@@ -705,6 +705,11 @@ def test_a_grid_that_is_another_days_whole_grid_is_searched_again() -> None:
         _adapter(sid, FakeAcclaim(cfg, [stray], then=[[stray], [prior], [prior]])).fetch(
             FetchRequest({"day": "2026-12-01"})
         )
+    # oh.hamilton 1949-10-19: the eight days before are empty; the ninth shows other rows.
+    t = FakeAcclaim(cfg, [stray], then=[[stray], *[[]] * 8, [prior], [stray]])
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["rows"] == [] and [r["item_id"] for r in body["other_day"]] == [2]
+    assert [u for u, _ in t.posts if u == cfg.search_url] == [cfg.search_url] * 12
 
 
 def test_record_time() -> None:
