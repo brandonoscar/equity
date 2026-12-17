@@ -1,0 +1,231 @@
+# Brevard County (FL) Clerk of the Circuit Court and Comptroller, AcclaimWeb official records
+# index (vaclmweb1.brevardclerk.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation (2012), the same as
+# fl.santa_rosa.recorder_index. A guest accepts the disclaimer (an optional login exists and is
+# never used) and searches by Record Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N},
+#                                              ordered by TransactionItemId, up to 500 rows a
+#                                              page (the X-Requested-With form field is
+#                                              required)
+# Grid row: InstrumentNumber (2026243550: year + sequence), RecordDate ('/Date(ms)/',
+# converted to Eastern time), BookType (OR), BookPage, DocTypeDescription, DirectName,
+# IndirectName, DocLegalDescription (legal description, or 'NO LEGAL ...'), Comments (a word or
+# two, not kept), Consideration (a number), CaseNumber ('05-2026-CF-012345-AXXX-BC' on court
+# papers, judgments, probate), U (unverified), TransactionItemId. No parcel id, no addresses.
+#
+# Volume (live, 2026-12-17): 1,000 rows on 2026-12-01 (359 of the 2026-12-01..12-08 sample were
+# notices of commencement), 1,047 on 12-02, 945 on 12-08; released through 12/16/2026. A day
+# with no documents (Sunday 2026-12-06) answers the search form with the date filled in and no
+# grid. Every calendar day is one partition (about 5 requests a day at one every 3 s).
+#
+# Party direction (read on the 2026-12-01, 12-02 and 12-08 rows): Direct is the creditor on
+# JUDGMENT (civil CC/SC judgments; the many STATE OF FLORIDA ones are criminal, CF/CT/MM case
+# numbers, and are not loaded), the lienor on LIEN (city and county code-enforcement liens,
+# Department of Revenue, homeowners associations), the satisfying or releasing creditor on
+# SATISFACTION, RELEASE, PARTIAL RELEASE/SATISFACTION and DISCHARGE (Florida Housing Finance
+# Authority), the plaintiff on LIS PENDENS and JUDGMENT REAL PROPERTY (foreclosure judgments:
+# servicers, associations, the VA), the grantor on deeds, the borrower on MORTGAGE and MODIFIED
+# MORTGAGE, the assignor on ASSIGNMENT (MERS to a servicer), the debtor on FINANCING STATEMENT
+# (the secured party is Indirect), the owner on NOTICE OF COMMENCEMENT. Consideration is the
+# deed price and the mortgage amount (322 of 329 deeds, 209 of 209 mortgages in the sample).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT is JUDGMENT_LIEN (Fla. Stat. 55.10 conditions are not checked), as in
+#    fl.santa_rosa.recorder_index. JUDGMENT REAL PROPERTY (final judgments of foreclosure, CA
+#    and CC cases) is OTHER with creditor, debtor roles: it is a foreclosure judgment, not a
+#    money-judgment lien. Should it be JUDGMENT_LIEN (deficiency) or COURT_ORDER?
+#  - Not loaded at all (data minimization): IV-D COURT DOC, JUDGMENT DOM, SUPPORT JUDGMENT (child
+#    support and family court), JUDGMENT INJUNCTION MINOR PET ... (injunctions for the protection
+#    of a minor), every MARRIAGE ... type, CERTIFICATE OF DEATH, DISCHARGE ARMED FORCES, NAME
+#    CHANGE, and any document whose case number is a family (DR, DP), criminal (CF, MM, CT, CJ,
+#    MO) or mental-health (MH) case: criminal-cost JUDGMENTs and their SATISFACTIONs go with
+#    them. Probate (CP, GA) is kept.
+#  - LIEN is STATUTORY_LIEN (city/county code-enforcement, Department of Revenue and HOA liens
+#    share the one type). TERMINATION (notices of commencement, mostly) is RELEASE with no
+#    direction, as in fl.santa_rosa.recorder_index.
+#  - The bond types (TRANSFER OF LIEN TO BOND ..., LIEN TO BOND ..., JUDGMENT TO BOND ...) are
+#    LIEN_RELEASE_BOND; none was seen on the sample days.
+#  - amount_doc_types: only MORTGAGE. MODIFIED MORTGAGE carries the modified amount on 3 of 10
+#    rows; it is not loaded as a principal.
+
+platform: acclaim
+source_id: fl.brevard.recorder_index
+county_fips: "12009"
+base_url: https://vaclmweb1.brevardclerk.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+  # A day with no documents (Sunday 2026-12-06, read 2026-12-17) comes back as the search form
+  # with the date filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  consideration: Consideration
+  case_number: CaseNumber
+  item_id: TransactionItemId
+timezone: America/New_York
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+# Index markers, not parties ('PUBLIC' as the Indirect name on recorded public papers).
+placeholder_names: [PUBLIC]
+consideration_doc_types: [DEED]
+amount_doc_types: [MORTGAGE]
+# Family (DR, DP), criminal (CF, MM, CT traffic, CJ juvenile, MO ordinance) and mental-health
+# (MH) case numbers ('05-2026-CF-012345-AXXX-BC'): such documents are not loaded at all.
+exclude_case_patterns:
+  - "^\\s*\\d{2}-\\d{4}-(?:DR|DP|CF|MM|CT|CJ|MO|MH)-"
+# Sample day used by health(): a weekday with every common type (1,000 documents).
+health: {day: 2026-12-01, min_total: 300}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/16/2026" on 2026-12-17); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - IV-D COURT DOC
+  - JUDGMENT DOM
+  - SUPPORT JUDGMENT
+  - JUDGMENT INJUNCTION MINOR PET ADULT RESP
+  - JUDGMENT INJUNCTION MINOR PET MINOR RESP
+  - AMENDED MARRIAGE LICENSES
+  - DUPLICATE MARRIAGE LICENSES
+  - DUPLICATE OR AMENDED MARRIAGE LICENSES
+  - MARRIAGE FL RESIDENT WITHOUT COUNSELING
+  - MARRIAGE LICENSE (FROM LEGACY SYSTEM/OTHER FLA COUNTY)
+  - MARRIAGE LICENSE (HISTORICAL-PRE 1981)
+  - MARRIAGE NON-FL RESIDENT
+  - MARRIAGE WITH COUNSELING
+  - CERTIFICATE OF DEATH
+  - DISCHARGE ARMED FORCES
+  - NAME CHANGE
+# description: {doc_type, party1: role, party2: role}
+types:
+  # judgments and court papers
+  "JUDGMENT": {doc_type: JUDGMENT_LIEN, party1: creditor, party2: debtor}
+  "JUDGMENT REAL PROPERTY": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "JUDGMENT TO BOND CASH": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "JUDGEMENT TO BOND CASH": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "JUDGMENT TO BOND SURETY": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED EXEMPT DOC STAMPS": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CERTIFICATE OF TITLE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "AGREEMENT/CONTRACT FOR DEED": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  "EASEMENT": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  # mortgages, assignments, modifications
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE EXEMPT DOC & INTANGIBLE TAXES": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE EXEMPT DOC STAMP TAX": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE EXEMPT INTANGIBLE TAX": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MODIFIED MORTGAGE": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "MODIFICATION": {doc_type: MODIFICATION, party1: other, party2: other}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "SUBORDINATION": {doc_type: SUBORDINATION, party1: other, party2: other}
+  # satisfactions and releases
+  "SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "RELEASE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "DISCHARGE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL RELEASE/SATISFACTION": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "TERMINATION": {doc_type: RELEASE, party1: other, party2: other}
+  # liens, lis pendens, financing statements
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: creditor, party2: debtor}
+  "LIEN TO BOND CASH": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "LIEN TO BOND SURETY": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "TRANSFER OF LIEN TO BOND CASH": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "TRANSFER OF LIEN TO BOND SURETY": {doc_type: LIEN_RELEASE_BOND, party1: other, party2: other}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "FINANCING STATEMENT": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "NOTICE OF COMMENCEMENT": {doc_type: OTHER, party1: owner, party2: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "HOMESTEAD ELECTION (SURVIVING SPOUSE)": {doc_type: HOMESTEAD_DECLARATION, party1: owner, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - ADMINISTRATIVE ORDER
+  - AGREEMENT
+  - ANNEXATION
+  - APPEAL
+  - BANKRUPTCY
+  - BILL OF SALE
+  - BOND
+  - BYLAWS
+  - CERTIFICATE
+  - CONDOMINIUM
+  - CONDOMINIUM DRAWING
+  - CONSENT
+  - CONTEST
+  - DECLARATION
+  - DEED/MORTGAGE COMBO
+  - DISCLAIMER
+  - DISMISSAL
+  - DOMICILE
+  - FICTITIOUS NAME
+  - JOINDER
+  - LETTERS
+  - LEVY
+  - NOTE
+  - NOTICE
+  - ORDINANCE
+  - PETITION
+  - PLAT
+  - PROBATE ORDER ADMITTING WILL
+  - PROBATE/GUARDIANSHIP MISC ORDER
+  - PROBATE/GUARDIANSHIP ORDER APPOINTING PR/GDN
+  - PROBATE/GUARDIANSHIP ORDER DISCH PR/GDN
+  - PROBATE/GUARDIANSHIP PETITION DISCH PR/GDN
+  - PROOF
+  - RESOLUTION
+  - REVOCATION
+  - ROAD PLAT
+  - SECURITY AGREEMENT
+  - SURVEY
+  - TRUST
+  - VERDICT
+  - WAIVER
+  - WILL
+  - WITHDRAWAL
+terms:
+  url: https://vaclmweb1.brevardclerk.us/AcclaimWeb/
+  summary: "Brevard County Clerk of the Circuit Court and Comptroller AcclaimWeb official records (Harris Recording Solutions): guest search after a disclaimer click-through; an optional login exists and is never used. Disclaimer, read in full 2026-12-17: two Florida notices (Ch. 2021-231: the right to ask the Clerk to add a respondent's identity to an injunction record; Ch. 2021-215: the right to ask the Clerk to remove exempt information or images of military discharges, death certificates, family, juvenile and probate papers), then 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining, bulk or redistribution clause; no reCAPTCHA, Cloudflare or other challenge on the pages. vaclmweb1.brevardclerk.us/robots.txt: HTTP 404, no robots file (read 2026-12-17). Florida official records are public (Fla. Stat. ch. 119, 28.222). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

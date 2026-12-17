@@ -9,7 +9,9 @@ ny.erie.clerk_index). The site is an AngularJS page over a JSON API (no login, n
                                  raises ChallengeError when a CAPTCHA, a login or encrypted
                                  search fields are switched on, and never attempts them.
     POST api/search              documents of the given codes recorded in a date range, one
-                                 row per party ("*" the direct party, "" the reverse party).
+                                 row per party ("*" the direct party, "" the reverse party;
+                                 an older site marks them "D" and "R": the config's
+                                 direct_party_code names the direct mark).
                                  At most 1,000 rows (_max_rows) and no further page: a group of
                                  codes over the cap is searched again code by code, and a code
                                  still over it is kept partial with a search_capped issue.
@@ -23,7 +25,11 @@ file number is <doc_type>:<book>-<page>, the same key a link to it gives.
 
 Bergen County (NJ) Clerk runs BrowserView too (bclrs.co.bergen.nj.us/BrowserView/) but its
 clientinfo sets useRecaptchaV3 "1" (read 2026-12-11: reCAPTCHA v3 runs before every search),
-so it has no config: an active CAPTCHA is never attempted (owner ruling 2026-12-11).
+so it has no config: an active CAPTCHA is never attempted (owner ruling 2026-12-11). Marion
+County (FL) Clerk (nvweb.marioncountyclerk.org/BrowserView/) sets useRecaptchaV3 "1" with
+maxSearchCountBeforeExpired "5" (read 2026-12-17), and Polk County (FL) Clerk
+(apps.polkcountyclerk.net/browserviewor/) sets encryptData "1" (the search fields are
+encrypted in the browser before the API takes them, read 2026-12-17): neither has a config.
 """
 
 from __future__ import annotations
@@ -68,6 +74,10 @@ LINK_FIELDS = ("link_cfn", "link_book", "link_page", "link_doctype", "invalid")
 CAPTCHA_FLAGS = ("useRecaptcha", "useRecaptchaV3")
 # Fixed sample used by health(): Erie judgment rolls on a weekday (78 party rows).
 HEALTH_DAY = date(2026, 12, 1)
+# An execution date the site fills in when the document has none (Osceola 2026-12-17).
+NO_DATE = date(1900, 1, 1)
+# The legal description scrub_fixture writes in place of a real one.
+TEST_LEGAL = "Lot 1 - TEST SUBDIVISION"
 
 
 @dataclass(frozen=True)
@@ -86,6 +96,8 @@ class BrowserViewConfig:
     search_groups: tuple[tuple[str, ...], ...]
     codes: Mapping[str, CodeSpec]
     terms: Mapping[str, Any]
+    # The search rows' party_code of the direct party; every other code is the reverse party.
+    direct_party_code: str = "*"
 
     def spec(self, code: str) -> CodeSpec | None:
         return self.codes.get(code)
@@ -112,6 +124,7 @@ def load_config(d: Mapping[str, Any]) -> BrowserViewConfig:
         search_groups=search_groups(d["search_groups"], codes, where),
         codes=codes,
         terms=d["terms"],
+        direct_party_code=str(d.get("direct_party_code", "*")),
     )
 
 
@@ -286,11 +299,18 @@ class NewVisionBrowserView(Adapter):
             if name and str(name).strip().upper() not in cls.config.skip_names:
                 r["party_name"] = pseudonym("name", name)
             if r.get("legal_1"):
-                r["legal_1"] = "Lot 1 - TEST SUBDIVISION"
+                r["legal_1"] = TEST_LEGAL
         for d in data["details"].values():
             if d and d.get("case_num"):
                 d["case_num"] = "TEST-" + pseudonym("case", d["case_num"]).split()[-1]
         return canonical_json(data)
+
+    @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Values in pii_fields that name nobody: the placeholder party names (skip_names) and
+        the test legal description scrub_fixture writes (tests/test_fixture_privacy.py allows
+        exactly these)."""
+        return frozenset({*cls.config.skip_names, TEST_LEGAL.upper()})
 
     # --- rows -----------------------------------------------------------------------------
 
@@ -358,6 +378,7 @@ class NewVisionBrowserView(Adapter):
         cfn = str(first.get("file_num") or "").strip() or None
         book = first.get("book")
         page = first.get("page")
+        executed = iso_day(detail.get("exec_date")) if detail else None
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -370,7 +391,7 @@ class NewVisionBrowserView(Adapter):
             recorded_on=recorded_on,
             # County file numbers run in recording order, so they order a day.
             recorded_seq=digits(cfn) if cfn else None,
-            executed_on=iso_day(detail.get("exec_date")) if detail else None,
+            executed_on=executed if executed != NO_DATE else None,
             consideration=price,
             principal_amount=principal,
             max_secured_amount=None,
@@ -378,8 +399,9 @@ class NewVisionBrowserView(Adapter):
             amount_source="index" if (price or principal) is not None else None,
             legal_desc_raw=legal,
         )
-        direct = [str(r.get("party_name") or "") for r in rows if r.get("party_code") == "*"]
-        reverse = [str(r.get("party_name") or "") for r in rows if r.get("party_code") != "*"]
+        mark = cfg.direct_party_code
+        direct = [str(r.get("party_name") or "") for r in rows if r.get("party_code") == mark]
+        reverse = [str(r.get("party_name") or "") for r in rows if r.get("party_code") != mark]
         yield from party_rows(
             ctx,
             self.source_id,

@@ -1,0 +1,337 @@
+{
+ "day": "2026-11-10",
+ "partial": true,
+ "rows": [
+  {
+   "docid": "210405",
+   "found_by": [
+    "49",
+    "28",
+    "8",
+    "63"
+   ],
+   "grantees": [
+    "TESTOWNER 7B554E",
+    "TESTOWNER D0D139"
+   ],
+   "grantors": [
+    "TESTOWNER 5FA1C8",
+    "TESTOWNER 9C7A13"
+   ],
+   "number": "20260002533",
+   "recorded": "11/10/2026",
+   "types": [
+    "RELEASE"
+   ]
+  },
+  {
+   "docid": "210410",
+   "found_by": [
+    "5"
+   ],
+   "grantees": [
+    "TESTOWNER 13453A",
+    "TESTOWNER 7DCD88"
+   ],
+   "grantors": [],
+   "number": "20260002538",
+   "recorded": "11/10/2026",
+   "types": [
+    "RECON"
+   ]
+  },
+  {
+   "docid": "210410",
+   "found_by": [
+    "9"
+   ],
+   "grantees": [
+    "TESTOWNER 13453A",
+    "TESTOWNER 7DCD88"
+   ],
+   "grantors": [],
+   "number": "20260002538",
+   "recorded": "11/10/2026",
+   "types": [
+    "RECON"
+   ]
+  },
+  {
+   "docid": "210401",
+   "found_by": [
+    "9"
+   ],
+   "grantees": [
+    "TESTOWNER 31AF9C INC"
+   ],
+   "grantors": [
+    "TESTOWNER DB0341",
+    "TESTOWNER 043374",
+    "TESTOWNER 3A04E8",
+    "TESTOWNER 3531DA",
+    "TESTOWNER 04C3C5"
+   ],
+   "number": "20260002529",
+   "recorded": "11/10/2026",
+   "types": [
+    "SUBSTN TR"
+   ]
+  },
+  {
+   "docid": "210403",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER 2678BB",
+    "TESTOWNER 88E017"
+   ],
+   "grantors": [
+    "TESTOWNER 119E25",
+    "TESTOWNER 347057"
+   ],
+   "number": "20260002531",
+   "recorded": "11/10/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "210404",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER F6E324",
+    "TESTOWNER 917227"
+   ],
+   "grantors": [
+    "TESTOWNER A39FE5 INC"
+   ],
+   "number": "20260002532",
+   "recorded": "11/10/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "210406",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER 7B554E"
+   ],
+   "grantors": [
+    "TESTOWNER D0D139"
+   ],
+   "number": "20260002534",
+   "recorded": "11/10/2026",
+   "types": [
+    "Q.C. DEED"
+   ]
+  },
+  {
+   "docid": "210402",
+   "found_by": [
+    "92",
+    "51",
+    "93",
+    "37",
+    "4",
+    "16",
+    "10",
+    "33",
+    "36",
+    "57",
+    "7",
+    "11"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER DB0341",
+    "TESTOWNER 043374"
+   ],
+   "number": "20260002530",
+   "recorded": "11/10/2026",
+   "types": [
+    "NT SALE"
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "codes": [
+    "12"
+   ],
+   "excluded": 1,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "140"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "25"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "44"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "49",
+    "28",
+    "8",
+    "63"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "133"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "2"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "3"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "38",
+    "102"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "5"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "32"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "14"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "9"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 2,
+   "status": "ok",
+   "total": 2
+  },
+  {
+   "codes": [
+    "1",
+    "21",
+    "6"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 8,
+   "status": "ok",
+   "total": 8
+  },
+  {
+   "codes": [
+    "92",
+    "51",
+    "93",
+    "37",
+    "4",
+    "16",
+    "10",
+    "33",
+    "36",
+    "57",
+    "7",
+    "11"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  }
+ ]
+}

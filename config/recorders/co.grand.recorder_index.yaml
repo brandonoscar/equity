@@ -1,0 +1,669 @@
+# Grand County (CO) Clerk & Recorder, AcclaimWeb official records index
+# (recording.co.grand.co.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Kendo grid generation (2023). A guest accepts the
+# disclaimer (a login exists to view and buy images and is never used) and searches by Record
+# Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults                    Kendo JSON {"Data": [...], "Total": N}, up to
+#                                              500 rows a page
+# The grid request is sent unsorted (sort ""): sorting by InstrumentNumber answered HTTP 500
+# ("Invalid property or field - 'InstrumentNumber' for type: Char") on days with no documents
+# (2016-12-11, 2026-11-15), where the unsorted request answers Total 0. A day is well under
+# one page (27 to 32 rows on the days read), so the page order does not matter.
+# Grid row: InstrumentNumber (the reception number, 10 digits: 2026 + a 6-digit sequence;
+# survey plats in book SP carry a short plat number), RecordDate (2026/12/01), BookType (RE
+# real estate, BRD brands, MON monument records, SP survey plats), BookPage (blank in the rows
+# read), DocTypeDescription, DirectName, IndirectName (one name each: the first party of each
+# side; blank on monument records), DocLegalDescription, Consideration (a number: the sale
+# price or documentary fee on deeds, the amount on liens), Comments ("Remarks": free text,
+# not stored), U (unverified), TransactionItemId. No parcel id and no case number.
+# recorded_seq = year * 10^7 + sequence.
+#
+# Volume (live, 2026-12-17): 27 rows on 2026-12-01, 32 on 2026-09-01 and on 2016-12-12, 0 on
+# Sunday 2016-12-11. Released through 12/16/2026. A 1-month Document Type search (all types,
+# 2026-11) and 2-year searches for judgments, liens, releases and personal types read 1,932
+# rows: DEATH CERTIFICATE 205, LIEN 178, DEED OF TRUST 142, RELEASE OF DEED OF TRUST 123,
+# RELEASE OF LIEN 106, JUDGEMENT 99, SPECIAL WARRANTY DEED 94, QUIT CLAIM DEED 88, SHERIFFS
+# DEED 71, CERTIFICATE OF PURCHASE - SHERIFFS 71, WARRANTY DEED 68, LIS PENDENS 56, MECHANICS
+# LIEN 55, NOTICE OF ELECTION & DEMAND 37, SATISFACTION OF JUDGEMENT 36, BRAND 25, FEDERAL
+# TAX LIEN 15.
+#
+# Party direction (read on those rows; names classified by kind, never printed): Direct is
+# the debtor on JUDGEMENT (person > lender 34, person > State 18 of 99), LIEN (owner > HOA 60,
+# business > State 47 of 178), MECHANICS LIEN (owner > contractor on most of 55), FEDERAL TAX
+# LIEN (> United States, all 15); the releasing creditor on SATISFACTION OF JUDGEMENT (State >
+# person 22 of 36), RELEASE OF LIEN, RELEASE OF MECHANICS LIEN, RELEASE OF FEDERAL TAX LIEN;
+# the defendant (owner) on LIS PENDENS (owner > HOA 22 of 56); the grantor on deeds (the
+# foreclosed owner > the HOA buyer on 68 of 71 SHERIFFS DEED); the borrower on deeds of trust
+# and assignments of rents; the lender on releases of deeds of trust (94 of 123) and on
+# NOTICE OF ELECTION & DEMAND (lender > owner 20 of 37); the owner on WITHDRAWAL OF NOTICE &
+# ELECTION (owner > lender 13 of 20).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CO: which recorded documents are judgment liens under CO law is not settled here (no
+#    judgment_filings.yaml entry). Grand records money judgments as JUDGEMENT (99 in 2 years,
+#    no amount; TRANSCRIPT OF JUDGMENT is on the type list but in none of the rows read).
+#    JUDGEMENT is COURT_ORDER (debtor, creditor), as co.montrose maps JUD; TRANSCRIPT OF
+#    JUDGMENT is ABSTRACT_OF_JUDGMENT other/other, as co.montrose maps TJ.
+#  - LIEN is STATUTORY_LIEN (debtor, creditor): HOA assessment liens and Colorado Department of
+#    Revenue liens on businesses. MECHANICS LIEN is MECHANICS_LIEN (debtor = the owner,
+#    creditor = the claimant).
+#  - NOTICE OF ELECTION & DEMAND (Public Trustee foreclosure) stays OTHER (as co.montrose
+#    NEDS) with the lender and owner roles read: NOTICE_OF_DEFAULT is defined for the
+#    CA/NV/UT/TX notices only. Certificates of purchase (sheriff, Public Trustee) are OTHER.
+#  - Not loaded at all (data minimization, a person rather than property or debt): DEATH
+#    CERTIFICATE (205 in 2 years), BRAND (livestock brands, book BRD), marriage and civil
+#    union licenses, divorce, dissolution of marriage, annulment, adoption, birth, military
+#    discharge, change of name, wills, living wills, prenuptial agreements, guardian and
+#    conservator discharges, assignments of wages, ID cards, notary commissions, oaths,
+#    change of address, identity affidavits, generic LETTERS and APPOINTMENT (letters
+#    testamentary stay, as OTHER).
+#  - Only the types seen in the rows read were checked for direction; the rest of the 581
+#    types on the form's list are mapped by their name with other/other roles, or left OTHER.
+
+platform: acclaim
+source_id: co.grand.recorder_index
+county_fips: "08049"
+base_url: https://recording.co.grand.co.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults
+  fields: {sort: "", page: "{page}", pageSize: "{size}", group: "", filter: ""}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  consideration: Consideration
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d{6})$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: [DEED]
+amount_doc_types: [STATUTORY_LIEN, MECHANICS_LIEN]
+exclude_case_patterns: []
+# Sample day used by health(): a weekday with the common types (27 documents).
+health: {day: 2026-12-01, min_total: 10}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/16/2026" on 2026-12-17); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - DEATH CERTIFICATE
+  - DEATH CERTIFICATE-COUNTY
+  - BRAND
+  - COUNTY MARRIAGE LICENSE
+  - CIVIL UNION LICENSE
+  - DIVORCE
+  - DISSOLUTION OF MARRIAGE
+  - DECREE DISSOLUTION
+  - DISSOLUTION OF MARRIAGE/PARTNERSHIP
+  - ANNULMENT
+  - ADOPTION
+  - BIRTH CERTIFICATE
+  - AFFIDAVIT OF BIRTH
+  - DISCHARGE MILITARY
+  - CHANGE OF NAME
+  - LAST WILL & TESTAMENT
+  - LIVING WILLS
+  - PRENUPTIAL AGREEMENT
+  - DISCHARGE OF GUARDIAN
+  - DISCHARGE OF CONSERVATOR
+  - ASSIGNMENT OF WAGES
+  - ASSUGBNEBT IF WAGES
+  - ID CARD
+  - NOTARY PUBLIC COMMISSION
+  - NOTARY AFFIDAVIT
+  - OATH
+  - OATH OF OFFICE
+  - APPOINTMENT & OATH
+  - CHANGE OF ADDRESS
+  - AFFIDAVIT OF IDENITY
+  - LETTERS
+  - APPOINTMENT
+# description: {doc_type, party1: role, party2: role}
+types:
+  # judgments
+  "JUDGEMENT": {doc_type: COURT_ORDER, party1: debtor, party2: creditor}
+  "TRANSCRIPT OF JUDGMENT": {doc_type: ABSTRACT_OF_JUDGMENT, party1: other, party2: other}
+  "JUDGEMENT & DECREE": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORDER DEFAULT JUDGEMENT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORDER AND DECREE": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "DECREE": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "SATISFACTION OF JUDGEMENT": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "RELEASE OF JUDGEMENT": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "CERTIFICATE OF SATISFACTION OF JUDGEMENT": {doc_type: RELEASE, party1: other, party2: other}
+  # executions and levies
+  "WRIT OF EXECUTION": {doc_type: EXECUTION, party1: other, party2: other}
+  "EXECUTION": {doc_type: EXECUTION, party1: other, party2: other}
+  "WRIT OF ATTACHMENT": {doc_type: EXECUTION, party1: other, party2: other}
+  "CERTIFICATE OF ATTACHMENT": {doc_type: EXECUTION, party1: other, party2: other}
+  "CERTIFICATE OF LEVY": {doc_type: EXECUTION, party1: other, party2: other}
+  "NOTICE OF LEVY OR SEIZURE": {doc_type: EXECUTION, party1: other, party2: other}
+  # liens and their releases
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "STATE LIEN": {doc_type: TAX_LIEN_STATE, party1: other, party2: other}
+  "TAX LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "NOTICE OF TAX LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "NOTICE OF LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "DECLARATION OF LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "AGISTORS LIEN": {doc_type: STATUTORY_LIEN, party1: other, party2: other}
+  "MECHANICS LIEN": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "RELEASE OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL RELEASE OF FEDERAL TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "CERTIFICATE OF DISCHARGE OF PROPERTY FROM FEDERAL TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "WITHDRAWAL OF FILED NOTICE OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE OF LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "RELEASE OF MECHANICS LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "RELEASE & DISCHARGE OF STMT OF LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "SATISFACTION OF LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE INHERITANCE TAX LIEN": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "GENERAL RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "NOTICE OF LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "RELEASE OF LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  "DISCHARGE LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  # foreclosure (Public Trustee)
+  "NOTICE OF ELECTION & DEMAND": {doc_type: OTHER, party1: lender, party2: borrower}
+  "WITHDRAWAL OF NOTICE & ELECTION": {doc_type: OTHER, party1: borrower, party2: lender}
+  # deeds of trust and mortgages
+  "DEED OF TRUST": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "DEED TRUST & ASSIGNMENT": {doc_type: DEED_OF_TRUST, party1: other, party2: other}
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "REAL ESTATE MORTGAGE": {doc_type: MORTGAGE, party1: other, party2: other}
+  "RELEASE OF DEED OF TRUST": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "PARTIAL RELEASE OF DEED OF TRUST": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}
+  "RECONVEYANCE": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE OF MORTGAGE": {doc_type: RELEASE, party1: other, party2: other}
+  "SATISFACTION OF MORTGAGE": {doc_type: RELEASE, party1: other, party2: other}
+  "PARTIAL RELEASE OF MORTGAGE": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}
+  "ASSIGNMENT OF DEED OF TRUST": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "ASSIGNMENT OF MORTGAGE": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "ASSIGNMENT OF RENTS": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "MODIFICATION OF DEED OF TRUST": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "MODIFICATION AGREEMENT": {doc_type: MODIFICATION, party1: other, party2: other}
+  "EXTENSION OF DEED OF TRUST": {doc_type: EXTENSION, party1: other, party2: other}
+  "EXTENSION DEED OF TRUST": {doc_type: EXTENSION, party1: other, party2: other}
+  "EXTENSION OF MORTGAGE": {doc_type: EXTENSION, party1: other, party2: other}
+  "SUBORDINATION AGREEMENT": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "DEED OF TRUST SUBORDINATION": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "UCC REAL ESTATE RECORDS": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "FINANCING STATEMENT": {doc_type: FIXTURE_FILING, party1: other, party2: other}
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "WARRANTY DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SPECIAL WARRANTY DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "QUIT CLAIM DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "BARGAIN & SALE DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PERSONAL REP DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TRUSTEES DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SHERIFFS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PUBLIC TRUSTEES DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TREASURERS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TREASURERS DEED MINING CLAIM": {doc_type: DEED, party1: grantor, party2: grantee}
+  "ADMINISTRATORS/TRIX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "EXECUTORS/EXECUTRIX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "EXECUTORS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CONSERVATORS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "GUARDIANS DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "GRANT DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "GIFT DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED IN LIEU": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED OF DISTRIBUTION": {doc_type: DEED, party1: grantor, party2: grantee}
+  "BANKRUPTCY DEED (FROM TRUSTEE)": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MINING DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MINERAL DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CONVEYANCE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "BARGAIN & SALE DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "GRANT DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "QUIT CLAIM DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SPECIAL WARRANTY DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "WARRANTY DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SHERIFFS DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PUBLIC TRUSTEES DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TREASURERS DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PERSONAL REP DEED TIME SHARE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "BENEFICIARY DEED": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}
+  "INSTALLMENT LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: other, party2: other}
+  "LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: other, party2: other}
+  "CONTRACT FOR DEED": {doc_type: LAND_CONTRACT, party1: other, party2: other}
+  "AGREEMENT FOR DEED": {doc_type: LAND_CONTRACT, party1: other, party2: other}
+  # other documents with a known kind
+  "EASEMENT": {doc_type: EASEMENT, party1: other, party2: other}
+  "RIGHT OF WAY EASEMENT": {doc_type: EASEMENT, party1: other, party2: other}
+  "RIGHT OF WAY": {doc_type: EASEMENT, party1: other, party2: other}
+  "RIGHT OF WAY DEED": {doc_type: EASEMENT, party1: other, party2: other}
+  "TERM EASEMENT": {doc_type: EASEMENT, party1: other, party2: other}
+  "DEED PERPETUAL EASEMENT": {doc_type: EASEMENT, party1: other, party2: other}
+  "DEED OF CONSERVATION EASEMENT": {doc_type: EASEMENT, party1: other, party2: other}
+  "COVENANTS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "BUILDING RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "PROTECTIVE COVENANTS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "DECLARATION OF COVENANT": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "DECLARATION OF COVENANTS SEWER": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "RESTRICTION": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "CONDOMINIUM DECLARATION": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "CONDOMINIUM DEC": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "DECLARATION OF HOMESTEAD": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}
+  "HOMESTEAD": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}
+  "HOMESTEAD CERTIFICATE": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF REAL PROPERTY": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF TRUST": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFADAVIT OF TRUST": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF HEIRSHIP": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "ESTOPPEL AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "SUPPLEMENTAL AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "LEASE ANY & ALL": {doc_type: LEASE, party1: other, party2: other}
+  "OIL & GAS LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "MEMORANDUM OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - ABANDMENT
+  - ABANDONMENT
+  - ABSTRACT OF ELECTION
+  - ABSTRACT OF LEASE
+  - ABSTRACT OF TITLE
+  - ACCEPTANCE
+  - ACCESS RIGHTS DEED
+  - ACKNOWLEDGEMENT
+  - ACKNOWLEDGEMENT AGREEMENT
+  - ACKNOWLEDGEMENT OF LIEN
+  - ACKNOWLEDGMENT OF JUDGEMENT
+  - ADDENDUM
+  - ADDITIONAL ADVANCE
+  - ADJUSTING FEES
+  - ADVANCE AGREEMENT
+  - AFFIDAVIT OF NON COMPLETION
+  - AFFIDAVIT OF NON DEVELOPMENT
+  - AFFIDAVIT PROPERTY TRUST
+  - AFFIDAVIT(SM EST PROCEEDING AFF OF TST
+  - AGREEMENT
+  - AGREEMENT MINING
+  - AMENDED DEC
+  - AMENDMENT
+  - AMENDMENT CONDO DEC
+  - AMENDMENT PARTNERSHIP
+  - ANNEXATION
+  - ANNEXATION AGREEMENT
+  - APPLICATION
+  - APPLICATION FOR TREASURERS DEED
+  - APPLICATION FOR WAIVER OF SUB REQUIREMEN
+  - APPLICATION FOR WITHDRAWAL OF TREASURERS DEED
+  - APPRAISERS AFFIDAVIT
+  - APPROPRIATION
+  - APPROVAL
+  - "APPROVAL FINAL REPORT & DISCHARGE"
+  - ARTICLE
+  - ARTICLES OF AMENDMENT
+  - ARTICLES OF DISSOLUTION
+  - ARTICLES OF INCORPORATION
+  - ARTICLES OF MERGER/CONSOLIDATION
+  - ARTICLES OF PARTNERSHIP
+  - AS SHOWN
+  - ASSESSMENT
+  - ASSESSMENT OF LIEN NOTICE
+  - ASSIGNMENT
+  - ASSIGNMENT OF CERTIFICATE OF PURCHASE
+  - ASSIGNMENT OF LEASE
+  - ASSIGNMENT OF LIEN
+  - "ASSIGNMENT OF OIL & GAS LEASE"
+  - "ASSIGNMENT OF SALE & PURCHASE"
+  - ASSIGNMENT OF TAX SALE CERTIFICATE
+  - ASSUMED FICTITIOUS NAME
+  - ASSUMED/FICITIOUS NAME
+  - "ASSUMPTION & MODIFICATION AGREEMENT"
+  - ASSUMPTION AGREEMENT
+  - ATTACHMENT
+  - BANKRUPTCY
+  - BANKRUPTCY APPOINTMENT
+  - BANKRUPTCY DISCHARGE
+  - BANKRUPTCY ORDERS
+  - BANKRUPTCY RELEASE
+  - BANKRUPTCY TRUSTEES BOND
+  - BILL OF SALE
+  - BOCC FILES
+  - BOCC HOUSING AUTHORITY MINUTES
+  - BOCC MINUTES
+  - BOND
+  - BOND FILING
+  - BOND IN PROBATE
+  - BOND PROPERTY
+  - BOND WAIVER BY COURT
+  - BONDINDENTURE
+  - BUSINESS LEASE
+  - "BUY & SELL AGREEMENT"
+  - BYLAW
+  - BYLAWS
+  - CANCELLATION INSTRUMENT
+  - CD GRAND COUNTY ROAD ATLAS
+  - CEMETERY DEED
+  - CERT REDEMPTION PUBLIC TRUSTEE
+  - CERTIFICATE
+  - CERTIFICATE LIMITED PARTNERSHIP
+  - CERTIFICATE OF AUTHORITY
+  - CERTIFICATE OF CANCELLATION
+  - CERTIFICATE OF CORRECTION
+  - CERTIFICATE OF DESTRUCTION
+  - CERTIFICATE OF DESTRUCTION FOR A MANUFACTURED HOME
+  - CERTIFICATE OF DISCHARGE
+  - CERTIFICATE OF DISMISSAL
+  - CERTIFICATE OF ESTATE TAX
+  - CERTIFICATE OF EVIDENCE APPT OF REC
+  - CERTIFICATE OF EXEMPTION
+  - CERTIFICATE OF INCORPORATION
+  - CERTIFICATE OF JUDGEMENT
+  - CERTIFICATE OF LIMITED PARTNERSHIP
+  - CERTIFICATE OF OCCUPANCY
+  - CERTIFICATE OF OPTION FOR TREASURERS DEED
+  - CERTIFICATE OF PERMANENET LOCATION
+  - CERTIFICATE OF PURCHASE - ALL OTHER
+  - CERTIFICATE OF PURCHASE - SHERIFFS
+  - CERTIFICATE OF REDEMPTION
+  - CERTIFICATE OF REDEMPTION OF TAX LIEN
+  - CERTIFICATE OF RELEASE
+  - CERTIFICATE OF REMOVAL
+  - CERTIFICATE OF SALE OF SEIZED PROPERTY
+  - CERTIFICATE OF TRUST
+  - CERTIFICATE SHERIFF PURCHASE
+  - CHARTER
+  - CHATTEL MORTGAGE
+  - COLLATERAL
+  - COLLATERAL ASSIGNMENT
+  - CONCELLATION INSTRUMENT
+  - CONDEMNATION
+  - CONDITIONAL SALE CONTRACT/AGREEMENT
+  - CONDO RIDER
+  - CONSENT
+  - CONSENT DECREE
+  - CONSENT TO ASSIGMENT
+  - CONSIGMENT
+  - CONSOLIDATION
+  - CONSTRUCTION CONTRACT
+  - CONSTRUCTION LOAN AGREEMENT
+  - CONSUMER LIEN NOTE
+  - CONTINGENT
+  - CONTINUING GUARANTY
+  - CONTRACT
+  - CONVERSION
+  - CONVEYANCE OF PROFIT A PRENDRE
+  - COPYRIGHT
+  - CORPORATE RESOLUTION
+  - CORRECTION ASSIGNED DT
+  - CORRECTION ASSIGNMENT
+  - CORRECTION OF PLAT NAME
+  - CORRECTION SURVEY
+  - CORRECTION VARIOUS DOCUMENTS
+  - CORRESPONDENCE
+  - COUNTERPROPOSAL
+  - COURT DENIAL
+  - COVENANTS NOT TO SUE
+  - CREDITORS AFFDAVIT
+  - DECISION
+  - DECISION RIGHT OF WAY GRANT
+  - DECLARATION
+  - DECLARATION OF PARTY WALL
+  - DECLARATION VARIOUS TYPES
+  - DECREE OF CONDEMNATION
+  - DECREE OF DECEASED PERSON
+  - "DECREE OF DISCHARGE & FINAL SETTLEMENT"
+  - DECREE OF FINAL SETTLEMENT
+  - DECREE OF HEIRSHIP
+  - DECREE QUIETING TITLE
+  - DECREEE
+  - DEDICATION
+  - DEED OF DEDICATION
+  - DEED OF TRUST ASSUMPTION
+  - DEED RELEASE
+  - DESIGN GUIDELINES
+  - DETERMINATION OF HEIRS
+  - DISBURSERS NOTICE
+  - DISCHARGE
+  - DISCHARGE OF RECEIVER
+  - DISCLAIMER
+  - DISMISSAL
+  - DISSOLUTION INC
+  - DISSOLUTION OF TRUST
+  - DITCH
+  - EQUIPMENT LEASE
+  - ESCROW
+  - ESCROW AGREEMENT
+  - ESTATE CLOSING LETTER
+  - EXCLUSIVE AGENCY LISTING CONTRACT
+  - EXCLUSIVE RIGHT OT LEASE
+  - EXCLUSIVE RIGHT TO SELL CONTRACT
+  - EXEMPTION
+  - EXHIBIT
+  - EXTENSION
+  - EXTENSION OF LEASE
+  - FARM OR RANCH NAME
+  - FINAL PLANNED DEVELOPMENT PLAN
+  - FINDING
+  - "FINDING & RULING OF REFEREE"
+  - "FINDING & RULING OF REFEREEE"
+  - "FINDING OF FACTS & DECREE"
+  - "FINDINGS, ORDER & DECREE"
+  - GENERAL ASSIGNMENT
+  - GRAND COUNTY RESOLUTION
+  - GRAND COUNTY RESOLUTION INDEX
+  - GRAND COUNTY ROAD ATLAS
+  - GRANT ALL TYPES
+  - HAZARDOUS SUB CERTIFICATE
+  - HOMESTEAD EXEMPTION
+  - INDEMNIFICATION
+  - INDEMNITY AGREEMENT CONTRACT
+  - INDENTURE
+  - INJUNCTION
+  - INSTALLMENT NOTE
+  - LAND PATENT
+  - LAND SURVEY PLAT
+  - LEASE PURCHASE AGREEMENT
+  - LEASE TERMINATION
+  - LETTER
+  - LETTERS TESTAMENTARY
+  - LICENSE
+  - LICENSE AGREEMENT
+  - LIEN EXTENSION
+  - LIEN NOTE
+  - LIEN/UCC BOOKTYPE DOC
+  - LIMITED LIABILITY AGREEMENT
+  - LIMITED PARTNERSHIP
+  - LOCATION CERTIFICATE
+  - LOST COUNTY WARRANT
+  - MANAGEMENT
+  - MAP
+  - MECHANIC LIEN SUBORDINATION
+  - MEMORANDUM
+  - MEMORANDUM OF CONTRACT
+  - MERGER
+  - MINING CLAIM AFF OF LABOR
+  - MINING PATENT
+  - MINUTE ORDER
+  - MINUTES
+  - MISCELLANEOUS
+  - MISCELLANEOUS DOCUMENT
+  - MITIGATION PLAN
+  - ML BOOKTYPE DOC
+  - "MODIFICATION & ASSUMPTION AGREEMENT"
+  - MONUMENT RECORD
+  - MOTION
+  - MOTOR V ROAD AND BRIDGE
+  - NON INDEXED
+  - NON-ACCEPTANCE
+  - NONINDEXED
+  - NOTICE
+  - NOTICE EXTENDING TIME TO FILE LIEN
+  - "NOTICE OF ELECTION & DEMAND TIMESHARE"
+  - NOTICE OF ELECTION TIME SHARE
+  - NOTICE OF INTENT
+  - OMITTED RECEPTION NUMBER
+  - OPEN LISTING CONTRACT
+  - OPTION
+  - OPTION TO PURCHASE
+  - ORDER ADMITTING WILL TO PROBATE
+  - ORDER ANNEXATION
+  - ORDER APPOINTING PERSONAL REP
+  - ORDER AUTHORIZING SALE OF REAL ESTATE
+  - ORDER OF ANNEXATION
+  - ORDER OF DISMISSAL
+  - ORDER OF EXCLUSION
+  - ORDER OF FINAL SETTLEMENT
+  - ORDER OF INCLUSION
+  - ORDINANCE
+  - OWNER
+  - PAID NOTE
+  - PARTIAL RELINQUISHMENT
+  - PARTIAL WITHDRAWAL FILED NOTICE FEDERAL TAX LIEN
+  - PARTICIPATION CERTIFICATE
+  - PARTNERSHIP AGREEMENT
+  - PATENT
+  - PERMIT
+  - PETITION
+  - PLAN
+  - PLANNED BUILDING GROUP
+  - PLANNED DEVELOPMENT PRELIMINARY PLAN
+  - PLANNED URBAN DEVELOPMENT
+  - PLAT
+  - PLAT VACATION
+  - POLICY
+  - PROBATE OF WILL
+  - PROHIBITION AGAINST TRANS OF OWNERSHIP
+  - PROMISSORY NOTE
+  - PROPERTY BOND
+  - PROPERTY BOND RELEASE
+  - PROPERTY LINE AGREEMENT
+  - PROPOSAL
+  - PUBLIC TRUSTEES CERTIFICATE
+  - PUBLIC TRUSTEES CERTIFICATE OF PURCHASE
+  - PUBLIC TRUSTEES CERTIFICATE TIME SHARE
+  - QUIET TITLE DECREE
+  - RATIFICATION AGREEMENT
+  - RATIFICATION OF DEED OF TRUST
+  - RDC BOOKTYPE DOC
+  - "RECEIPT & OPTION"
+  - RECISSION
+  - RECISSION - VARIOUS TYPES
+  - "RECORDER'S NOTE"
+  - RECORDING REFUND
+  - REFEREES RULING OR FINDING
+  - RELEASE OF ASSIGNMENT OF RENTS
+  - RELEASE OF BOND
+  - RELEASE OF LEASE
+  - RELEASE OF LIEN BOND
+  - RELEASE OF NOTE
+  - "RELEASE OF OIL & GAS LEASE"
+  - RELEASE OF TRADE NAME
+  - RELEASE OR TERMINATION OF BOND
+  - RELINQUISHMENT
+  - RELINQUISHMENT ANY KIND
+  - RELOCATION CERTIFICATE
+  - RENEWAL OF INC
+  - REPORT
+  - REQUEST FOR MATERIALS
+  - REQUEST FOR PURGE MOBILE HOME TITLE
+  - RESIGNATION
+  - RESOLUTION
+  - RETAINED FEE
+  - REVOCATION
+  - REVOCATION OF CERTIFICATE OF APPT
+  - REVOCATION OF POA
+  - RIDER
+  - RIGHT OF REFUSAL
+  - RIGHT OF SET-OFF
+  - RIGHT OF WAY CERTIFICATE
+  - "RULES & REGULATIONS"
+  - RULING ALL KINDS
+  - SALE CONTRACT
+  - SECURITY AGREEMENT
+  - SHERIFFS CERTIFICATE OF REDEMPTION
+  - SHERIFFS SALE
+  - SIGNER/SETTLER
+  - SPECIAL DISTRICT PUBLIC DISCLOSURE
+  - STATEMENT
+  - STATEMENT OF AUTHORITY
+  - STATEMENT OF LOAN ASSUMPTION
+  - STIPULATION
+  - SUBDIVISION IMPROVEMENTS AGREE
+  - SUBORDINATION OF HOMESTEAD
+  - SUBSTITUTION
+  - SUMMONS
+  - SUPPLEMENTAL
+  - SUPPLEMENTAL INDENTURE
+  - SURVEY
+  - TAX DEFFERRAL
+  - TAX LIEN SALE
+  - TAX LIEN SALE CERTIFICATE OF REDEMPTION
+  - TAX RECEIPT
+  - TAX SALE CERTIFICATE
+  - TERMINATION
+  - TERMINATION OF LEASE
+  - TERMINATION OF UCC
+  - TESTIMONY
+  - TRADE NAME AFFIDAVIT
+  - TRADE NAME REGISTRATION
+  - TRANSFER OF INTEREST
+  - TRANSFER OF LIEN
+  - TRUST
+  - UCC
+  - UCC -NEW FILING
+  - UCC AMENDMENTS
+  - UCC ASSIGNMENTS
+  - UCC CONTINUATIONS
+  - UCC INTERNAL MODIFICATIONS
+  - UCC PARTIAL ASSIGNMENTS
+  - UCC PARTIAL RELEASE
+  - UCC TERMINATION
+  - UCC TERMINATION REAL ESTATE REC
+  - VACATION
+  - VERIFICATION OF APPLICATION
+  - WAIVER
+  - WAIVER AND RELEASE OF HOMESTEAD EXEMPT
+  - WITHDRAWAL AFFIDAVIT
+  - WITHDRAWAL OF SALE
+  - WITHDRAWAL OF TRADE NAME
+  - ZONING APPLICATION
+  - ZONING ORDINANCE
+  - ZONING RESOLUTION
+terms:
+  url: https://recording.co.grand.co.us/AcclaimWeb/
+  summary: "Grand County Clerk & Recorder AcclaimWeb official records (Harris Recording Solutions): guest search after a disclaimer click-through; a login exists only to view and buy document images ('In order to view & purchase documents you must create a username and password to login') and is never used. Disclaimer, read in full 2026-12-17: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Footer: 'Copyright 2026 (c) Acclaim, is a registered trademark of HARRIS RECORDING SOLUTIONS' (a copyright footer, no use terms). No automation, robot, scraping, data-mining, bulk or redistribution clause; no reCAPTCHA, Cloudflare or other challenge on the pages (acclaim.captcha_required false on the form). recording.co.grand.co.us/robots.txt: HTTP 404, no robots file (RFC 9309: no restrictions; read 2026-12-17). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

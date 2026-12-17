@@ -14,6 +14,8 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
 | 2026-12-15 | A bare copyright footer ("Copyright ... All rights reserved") is not a bar. Terms that ban automated access, scraping, data mining or mass downloading still are. | `nj.union.recorder_index`, `or.ossa.sheriff_sales`, Nebraska Deeds Online |
 | 2026-12-15 | Utah County's recorder index starts at 2014-01-01 (`first_day: 2014-01-01`), replacing its 2016-12-10 start. | `ut.utah.recorder_index` |
+| 2026-12-17 | A robots.txt group that names Claude crawlers is a bar only where it disallows the paths used. A group that keeps them off other pages (CMS, calendar, RSS) is not; the `*` group and its Crawl-delay still apply. | `ca.modoc.recorder_index` (its county robots.txt names ClaudeBot, GPTBot and others for CMS paths only; loaded 10 s apart) |
+| 2026-12-17 | Larimer County CO's frequent-user agreement: skipped for now, to be signed later. The source stays `enabled: false` until it is signed; it is not read anonymously in the meantime. | `co.larimer.recorder_index` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -28,7 +30,8 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - CAPTCHAs of any kind (reCAPTCHA v2 or v3, hCaptcha, Turnstile), whether or not a person could
   pass them.
 - Bot walls: Cloudflare, Akamai, F5 and Incapsula challenges or blocks.
-- robots.txt that disallows the paths used, or that names Claude crawlers.
+- robots.txt that disallows the paths used, including a group naming Claude crawlers that
+  disallows them (2026-12-17 ruling above).
 - Disclaimers or terms that ban automated access, scraping, data mining or mass downloading.
 - OCR of scanned images (an ML model under the no-AI rule).
 
@@ -55,6 +58,15 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   Digital Archives).
 - **Writing for permission or buying bulk data** where terms ban robots but offer a paid or written
   route (Indiana statewide judgments, Erie County NY table index from early 2027).
+- **Terms that could not be read.** Contra Costa County CA's index
+  (`crsecurepayment.com/RW/`, titled the Clerk-Recorder's Official Records Index) shows no
+  disclaimer and no robots.txt, but the county's own site (`contracostavote.gov`) answers with
+  an AWS WAF challenge, so its web terms were not read (2026-12-17). Held out
+  (`enabled: false`) until the owner reads them in a browser and confirms the index host.
+- **Browser-side field encryption.** Polk County FL BrowserView (`encryptData "1"`) accepts a
+  search only with its fields RSA-encrypted by the page's script (JSEncrypt, 2026-12-17). No
+  login or CAPTCHA; not built until the owner says whether this counts as an anti-automation
+  measure.
 
 ## Rechecked since the sweep
 

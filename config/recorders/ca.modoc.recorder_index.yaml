@@ -1,0 +1,144 @@
+# Modoc County (CA) Recorder: the recorded-document index behind the public search site
+# (RecorderWorks, https://rwindex.co.modoc.ca.us/recorderworksinternet/, linked from the
+# county's "Online Official Records Index" page). Read by src/equity/adapters/recorderworks.py
+# (one generic adapter for every RecorderWorks county; this file is one county).
+#
+# Same platform as config/recorders/ca.san_mateo.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA on the search
+# page or in a search answer (2026-12-17). Modoc's type codes are numbers and its names are
+# abbreviations (ABST JDGT, REL TAX LIEN, Q.C. DEED). Index from 1984; read 2026-12-17: 142
+# type codes, indexed through 2026-12-16. A small county: 298 deeds, trust deeds,
+# reconveyances, assignments, substitutions and foreclosure notices from 2026-10-01 to
+# 12-12, and about 6 abstracts of judgment a month. No amounts, no APN, no citation of the
+# released document: instruments join to people by name only.
+#
+# robots.txt: rwindex.co.modoc.ca.us/robots.txt redirects to the county site's robots.txt
+# (www.countyofmodoc.gov), which applies here: its "*" group disallows only CMS paths and
+# sets Crawl-delay: 10, so requests to this host are 10 s apart whatever min_interval_s says.
+# A named group lists AI crawlers (ClaudeBot, Claude-SearchBot, GPTBot, CCBot ...) with the
+# same CMS paths plus calendar, RSS, alert, bid and FAQ endpoints; it disallows no index path
+# and not "/". Owner ruling 2026-12-17: allowed. A robots.txt that names Claude crawlers is a
+# bar only where that group disallows the paths used (docs/sources/access-rulings.md); this
+# one names them only to keep them off CMS pages (our user agent, equity-records, matches "*").
+#
+# Party direction read on 2025-01-01..2026-12-12 results (TODO(Brandon): confirm every
+# mapping):
+#  - ABST JDGT: grantor = the debtor (169 of 171 grantor names people), grantee = the
+#    creditor. 71 of 136 abstracts named the Department of Child Support Services as
+#    grantee: rows naming a child-support agency are dropped unstored (exclude_parties).
+#    Another 44 grantee names were counties (Modoc 24, and 14 other counties such as
+#    Shasta, Butte and Sacramento once or a few times each): abstracts of support judgments
+#    filed by other counties' child-support offices look the same, but the index does not
+#    say. Say if abstracts naming another county as creditor should be dropped too.
+#  - TAX LIEN is STATUTORY_LIEN: grantor = the taxpayer, grantee = the agency. Of 216 liens
+#    read from 2025-06-01 on, the grantees were the Modoc County Tax Collector (173 names),
+#    the State of California / FTB / CDTFA / EDD (72) and the IRS (6): county, state and
+#    federal tax liens share the code, so none of the tax-lien types fits all of them.
+#  - REL JDGT, REL TAX LIEN, REL LIEN and RELEASE: grantor = the creditor (the tax collector,
+#    the State, FTB, IRS, CDTFA, banks), grantee = the debtor.
+#  - MECH LIEN: grantor = the owner, grantee = the lienor (2 seen).
+#  - LIEN (7) keeps neutral roles: one seen (an agency grantor, a person grantee).
+#  - JDGT is COURT_ORDER, as San Mateo's and Orange's: a recorded judgment is not itself a
+#    money-judgment lien in California; the abstract is (CCP 697.310). 3 seen, person to
+#    person.
+#  - DEED OF TRUST: grantor = borrower (39 of 39 people), grantee = lender (46 of 54 lenders
+#    or MERS; the rest seller carry-backs). Result rows of trust deeds often show "ASSIGNMENT
+#    OF RENTS" (11 of 34, Oct-Dec 2026): that code (27) is left out of this file so those
+#    rows take the trust-deed search's mapping.
+#  - MOD TR D: grantor = borrower, grantee = lender. RECON: no grantor, grantee = the
+#    borrower (43 of 45 people).
+#  - ASSIGNMENT DEED OF TRUST: grantor = assignor (lenders and MERS, with the borrowers also
+#    listed: 16 of 34 grantor names people), grantee = assignee (lenders).
+#  - SUBSTN TR keeps neutral roles: grantors people (21) and lenders (18), grantees
+#    trustees, title companies and lenders.
+#  - Not seen in the samples (mapped by name, direction as the codes above): JUDGEMENT
+#    RENEWAL, PARTIAL RELEASE OF TAX LIEN, MORTGAGE, PART RECON, LOAN MODIFICATION
+#    AGREEMENT, LIS PENDENS, NT ACTION, WITHDRAWL OF LIS PENDENS, REL NT ACT, NT LEVY, HMSTD.
+platform: recorderworks
+source_id: ca.modoc.recorder_index
+name: Modoc County Recorder (CA)
+county_fips: "06049"
+base_url: https://rwindex.co.modoc.ca.us/recorderworksinternet/
+# First recording day to load. The index reaches back to 1984.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (the index ran one
+# day behind on 2026-12-17; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests (a landing page, an options post and ~16 searches a day): the
+# host's robots.txt Crawl-delay (10 s), about 3 minutes a day, 10 days of fetching for 10
+# years.
+min_interval_s: 10.0
+rows_per_page: 100
+skip_names: []
+# Rows naming a party that matches are dropped as they are read, never stored.
+exclude_parties: ["CHILD SUPPORT"]
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices and orders, mixes doc types. About 16 searches a day.
+search_groups:
+  - ["12"]                                # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - ["140"]                               # EXTENSION debtor -> creditor
+  - ["25"]                                # STATUTORY_LIEN
+  - ["44"]                                # MECHANICS_LIEN
+  - ["49", "28", "8", "63"]               # RELEASE creditor -> debtor
+  - ["133"]                               # PARTIAL_RELEASE creditor -> debtor
+  - ["2"]                                 # DEED_OF_TRUST
+  - ["3"]                                 # MORTGAGE
+  - ["38", "102"]                         # MODIFICATION borrower -> lender
+  - ["5"]                                 # RELEASE lender -> borrower
+  - ["32"]                                # PARTIAL_RELEASE lender -> borrower
+  - ["14"]                                # ASSIGNMENT
+  - ["9"]                                 # SUBSTITUTE_TRUSTEE (neutral roles)
+  - ["1", "21", "6"]                      # DEED
+  - ["92", "51", "93", "37", "4", "16", "10", "33", "36", "57", "7", "11"]
+# Codes never searched (data minimization or no use here): prenuptial agreements (137),
+# transfer-on-death deeds (128), fictitious trust deeds (41: a lender's master form naming no
+# borrower), orders and decrees (15, 109), bankruptcy petitions (77, 116), letters (76, 96,
+# 110), trusts, maps and surveys, financing statements (17-20, 34, 54), and every other code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments, levies and liens
+  "12": {name: "ABST JDGT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "140": {name: "JUDGEMENT RENEWAL", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "36": {name: "JDGT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "57": {name: "NT LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "25": {name: "TAX LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "7": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "44": {name: "MECH LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "49": {name: "REL JDGT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "28": {name: "REL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "8": {name: "REL LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "63": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "133": {name: "PARTIAL RELEASE OF TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  # trust deeds and mortgages
+  "2": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "3": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "38": {name: "MOD TR D", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "102": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "33": {name: "SUBDN AGMNT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "5": {name: "RECON", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "32": {name: "PART RECON", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "14": {name: "ASSIGNMENT DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "9": {name: "SUBSTN TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  # deeds
+  "1": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "21": {name: "Q.C. DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "6": {name: "TRUSTEES D", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens, foreclosure notices and homesteads
+  "92": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "51": {name: "NT ACTION", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "93": {name: "WITHDRAWL OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "37": {name: "REL NT ACT", doc_type: RELEASE, grantors: other, grantees: other}
+  "4": {name: "NT DFLT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "16": {name: "CNC NT DFLT", doc_type: OTHER, grantors: other, grantees: other}
+  "10": {name: "NT SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "11": {name: "HMSTD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+terms:
+  url: https://www.countyofmodoc.gov/605/Online-Official-Records-Index
+  summary: "Modoc County Recorder RecorderWorks index (rwindex.co.modoc.ca.us/recorderworksinternet/): free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-17; the adapter raises if one appears). The county's Online Official Records Index page offers it to the public: 'if you are unable to come into our office to use our public computer, you can use this online index search option to view our Index.' County website disclaimer (countyofmodoc.gov/125/Disclaimer): 'The County of Modoc makes no representations or warranties regarding the accuracy, completeness, timeliness, or suitability of any information provided on this website ... The County shall not be liable for any direct, indirect, incidental, consequential, or special damages arising out of or in any way connected with access to, use of, or reliance upon website content.' No clause on automated access, scraping, data mining or redistribution found; the footer carries a bare copyright notice. robots.txt: the index host's robots.txt redirects to the county site's, whose '*' group disallows only CMS paths (/admin, /activedit, /publiclogin.aspx ...) with Crawl-delay 10; a named group for AI crawlers (ClaudeBot, GPTBot, CCBot ...) disallows CMS and calendar/RSS/FAQ endpoints, not '/' or the index (owner ruling 2026-12-17: allowed, since the named group disallows no path used). Requests are spaced 10 s apart (the Crawl-delay), one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

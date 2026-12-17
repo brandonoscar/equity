@@ -1,4 +1,5 @@
-"""NewVision BrowserView clerk index (ny.erie.clerk_index): JSON search API. Offline."""
+"""NewVision BrowserView clerk index (ny.erie.clerk_index, fl.osceola.recorder_index): JSON
+search API. Offline."""
 
 from __future__ import annotations
 
@@ -34,8 +35,10 @@ from equity.schema.ids import sha256_hex
 from equity.schema.load import load_rows
 
 SID = "ny.erie.clerk_index"
+OSC = "fl.osceola.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
-FIX = Path(__file__).parents[1] / "fixtures" / "adapters" / SID
+FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
+FIX = FIXTURES / SID
 INFO = {
     "name": "Test County Clerk",
     "authentication": "0",
@@ -165,9 +168,11 @@ def _adapter(api: FakeApi | None = None, **cfg: Any) -> tuple[NewVisionBrowserVi
     return a, api
 
 
-def _norm(body: Mapping[str, Any], at: datetime = AT) -> list[tuple[str, dict[str, Any]]]:
-    f = Fetched(SID, "https://x.test/x", at, 200, canonical_json(body), "application/json")
-    return [(r.table, dict(r.row)) for r in by_source_id(SID)().normalize(f)]
+def _norm(
+    body: Mapping[str, Any], at: datetime = AT, sid: str = SID
+) -> list[tuple[str, dict[str, Any]]]:
+    f = Fetched(sid, "https://x.test/x", at, 200, canonical_json(body), "application/json")
+    return [(r.table, dict(r.row)) for r in by_source_id(sid)().normalize(f)]
 
 
 def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any]]:
@@ -176,7 +181,7 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 def test_config_and_registration() -> None:
     classes = {c.source_id: c for c in browserview_adapters()}
-    assert set(classes) == {SID}
+    assert set(classes) == {SID, OSC}
     cls = by_source_id(SID)
     assert issubclass(cls, NewVisionBrowserView)
     cfg = cls.config  # type: ignore[attr-defined]
@@ -197,6 +202,78 @@ def test_config_and_registration() -> None:
     terms = cfg.terms
     assert terms["owner_decision"].startswith("2026-12-11")
     assert {"url", "summary", "checked_on", "robots_checked_on", "cost_model"} <= set(terms)
+    assert cfg.direct_party_code == "*"
+
+
+def test_osceola_config() -> None:
+    cls = by_source_id(OSC)
+    assert issubclass(cls, NewVisionBrowserView)
+    cfg = cls.config
+    assert cfg.county_fips == "12097"
+    assert cfg.base_url == "https://officialrecords.osceolaclerk.org/browserview/"
+    assert cfg.first_day == date(2016, 12, 11) and cfg.min_interval_s >= 3
+    assert cfg.direct_party_code == "D"  # this site marks the parties D and R
+    for code, spec in cfg.codes.items():
+        assert spec.doc_type in DOC_TYPES, code
+        assert spec.ref is None or (spec.ref in REF_TYPES and spec.ref != "partial_release")
+    # Florida clerk indexes put the claimant first: direct = creditor.
+    assert cfg.codes["JUDG"].mapping == ("JUDGMENT_LIEN", "creditor", "debtor")
+    assert cfg.codes["JUDG CC"].ref == "re_records"
+    assert cfg.codes["SAT"].mapping == ("RELEASE", "creditor", "debtor")
+    assert cfg.codes["SAT"].ref == "releases"
+    assert cfg.codes["MTG"].mapping == ("MORTGAGE", "borrower", "lender")
+    assert cfg.codes["FTL"].doc_type == "TAX_LIEN_FEDERAL"
+    # family-law, vital, military, Medicaid, probate and order codes are never searched
+    for code in ("FAMLAW", "FAMILY", "MIN INJ", "ADOPT", "MARR LIC", "DEATH", "MILITARY",
+                 "MEDLIEN", "PROB", "ORD", "DPR"):  # fmt: skip
+        assert code not in cfg.codes
+    assert cfg.amount_doc_types == frozenset() and cfg.terms["checked_on"] == date(2026, 12, 17)
+    # the scrubbed legal description is a declared placeholder for the privacy check
+    assert "LOT 1 - TEST SUBDIVISION" in cls.fixture_placeholders()
+
+
+def test_direct_party_code_and_placeholder_execution_date() -> None:
+    def row(party: str, name: str) -> dict[str, Any]:
+        return {**_row(31, "JUDG CC", party, name, "2026155586"), "consid_1": None}
+
+    body: dict[str, Any] = {
+        "day": "2026-12-01",
+        "verify_date": None,
+        "searches": [],
+        "rows": [row("D", "TEST FINANCE LLC"), row("R", "DOE JANE")],
+        "details": {
+            "31": {
+                "book_type": "O ",
+                "case_num": None,
+                "exec_date": "1900-01-01T00:00:00",
+                "links": [
+                    {
+                        "invalid": 0,
+                        "link_book": "1245",
+                        "link_cfn": "95025316",
+                        "link_doctype": "JUDG",
+                        "link_page": "988",
+                    }
+                ],
+            }
+        },
+    }
+    out = _norm(body, sid=OSC)
+    parties = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    roles = {(parties[r["party_id"]], r["role"]) for r in _of(out, "instrument_party")}
+    assert roles == {("TEST FINANCE LLC", "creditor"), ("DOE JANE", "debtor")}
+    (inst,) = _of(out, "instrument")
+    assert inst["doc_type"] == "JUDGMENT_LIEN" and inst["executed_on"] is None
+    refs = [(r["to_uid"], r["ref_type"]) for r in _of(out, "instrument_ref")]
+    assert refs == [(f"{OSC}:95025316", "re_records")]
+    # The same rows under Erie's "*" mark (as Erie's judgment roll 104): nobody is direct.
+    as_104 = [dict(r, doc_type="104") for r in body["rows"]]
+    erie = _norm({**body, "rows": as_104, "details": {}}, sid=SID)
+    assert {r["role"] for r in _of(erie, "instrument_party")} == {"creditor"}
+    # A real execution date is kept.
+    body["details"]["31"]["exec_date"] = "2026-11-30T00:00:00"
+    (inst,) = _of(_norm(body, sid=OSC), "instrument")
+    assert inst["executed_on"] == date(2026, 11, 30)
 
 
 def test_config_is_checked() -> None:
@@ -361,28 +438,30 @@ def test_doc_key() -> None:
     assert doc_key(None, "104", None, 1) is None
 
 
-def test_fixture_is_pseudonymized_and_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
+@pytest.mark.parametrize("sid", [SID, OSC])
+def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyConnection) -> None:
     clock = fixed_clock(datetime(2026, 12, 11, 13, tzinfo=UTC))
-    paths = sorted(FIX.glob("*.json"))
+    paths = sorted((FIXTURES / sid).glob("*.json"))
     assert paths
-    cls = by_source_id(SID)
+    cls = by_source_id(sid)
     load_rows(empty_db, "source", [dict(cls().source_row())], clock)
     for path in paths:
         data = json.loads(path.read_text())
         for r in data["rows"]:
             assert r["party_name"].startswith("TESTOWNER") or r["party_name"] == "SATISFACTION"
+            assert r["legal_1"] in (None, "", "Lot 1 - TEST SUBDIVISION")
             assert "cross_party_name" not in r
         for d in data["details"].values():
             assert d is None or d["case_num"] is None or d["case_num"].startswith("TEST-")
         content = path.read_bytes()
-        fetched = Fetched(SID, path.as_uri(), AT, 200, content, "application/json")
+        fetched = Fetched(sid, path.as_uri(), AT, 200, content, "application/json")
         load_rows(
             empty_db,
             "fetch_log",
             [
                 {
                     "fetch_id": fetch_id(fetched),
-                    "source_id": SID,
+                    "source_id": sid,
                     "adapter": cls.__name__,
                     "adapter_version": cls.adapter_version,
                     "request": fetched.request,

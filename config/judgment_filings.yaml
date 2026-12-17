@@ -81,6 +81,8 @@ sources:
   ca.san_mateo.recorder_index: {"ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF": abstract,
                                 "ABSTRACT OF JUDGEMENT (WITH PROOF OF SER": abstract,
                                 "APPLIC FOR & RENEWAL OF JDGMT": renewal}
+  ca.modoc.recorder_index: {ABST JDGT: abstract, JUDGEMENT RENEWAL: renewal}
+  ca.nevada.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
   # Florida: a judgment recorded in the clerk's Official Records.
   fl.hillsborough.or: {CCJ: certified_copy, JUD: certified_copy}
   fl.putnam.or: {CCJ: certified_copy, JUD: certified_copy}
@@ -93,6 +95,13 @@ sources:
   fl.martin.recorder_index: {CERTIFIED COPY OF COURT JUDGMENT: certified_copy,
                              COURT JUDGMENT: certified_copy}
   fl.wakulla.recorder_index: {CIVIL JUDGMENT: certified_copy}
+  fl.okeechobee.recorder_index: {CERTIFIED COPY OF COURT JUDGMENT: certified_copy,
+                                 CIVIL JUDGMENT: certified_copy}
+  # Osceola: F JUDG and FOREIGN are foreign judgments recorded here (Fla. Stat. 55.501-55.509).
+  fl.osceola.recorder_index: {JUDG: certified_copy, JUDG CC: certified_copy, CCJ: certified_copy,
+                              F JUDG: foreign_registration, FOREIGN: foreign_registration}
+  fl.brevard.recorder_index: {JUDGMENT: certified_copy}
+  fl.highlands.recorder_index: {FJ: certified_copy, J: certified_copy}
   # New York: a transcript of a judgment docketed with the county clerk (CPLR 5018); a
   # renewal judgment (CPLR 5014; 138 RENEWAL JUDGMENT, 138T) and an assignment of a judgment
   # (10A ASSIGN JUDGMENT; 103 ASSIGNMENT, in the clerk's judgment-family list) cite the

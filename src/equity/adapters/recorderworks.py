@@ -26,6 +26,10 @@ San Mateo 2026-12-01). A row whose type is not in the config takes the mapping o
 that found it when every code of that search maps alike, so each config groups its codes by
 mapping (doc type and roles); a mixed group gives OTHER.
 
+A config may list exclude_parties, patterns of party names whose rows are dropped as they are
+read and never stored (data minimization: a child-support agency's abstracts and releases,
+where the index gives them no type of their own); each search records how many it dropped.
+
 The index carries no amounts, no parcel number and no citation of the document a release
 acts on: instruments are <source_id>:<document number>, with parties and doc type only.
 """
@@ -98,6 +102,8 @@ class RecorderWorksConfig:
     search_groups: tuple[tuple[str, ...], ...]
     codes: Mapping[str, CodeSpec]
     terms: Mapping[str, Any]
+    # Rows naming a party that matches are dropped unstored (None: keep every row).
+    exclude_parties: re.Pattern[str] | None = None
 
     def by_name(self) -> dict[str, str]:
         return {spec.name: code for code, spec in self.codes.items() if spec.name}
@@ -112,6 +118,8 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
     interval = float(d["min_interval_s"])
     if interval < 2.0:
         raise ValueError(f"{where}: min_interval_s must be at least 2 s")
+    patterns = [str(p) for p in d.get("exclude_parties") or ()]
+    exclude = re.compile("|".join(f"(?:{p})" for p in patterns), re.I) if patterns else None
     return RecorderWorksConfig(
         source_id=str(d["source_id"]),
         name=str(d["name"]),
@@ -125,6 +133,7 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
         search_groups=search_groups(d["search_groups"], codes, where),
         codes=codes,
         terms=d["terms"],
+        exclude_parties=exclude,
     )
 
 
@@ -133,7 +142,9 @@ def _text(fragment: str) -> str:
 
 
 def _div(row: str, cls: str) -> list[str]:
-    m = re.search(rf"<div class='{cls}'[^>]*>(.*?)</div>", row, re.S)
+    # A newer page adds classes after the container's own ("GrtContainer combinedResulItem",
+    # Contra Costa 2026-12-17).
+    m = re.search(rf"<div class='{cls}(?: [^']*)?'[^>]*>(.*?)</div>", row, re.S)
     if m is None:
         return []
     return [t for t in (_text(p) for p in _P.findall(m.group(1))) if t]
@@ -292,8 +303,16 @@ class RecorderWorks(Adapter):
                 return
             searches.append({"codes": list(codes), "status": "too_large"})
             return
-        searches.append({"codes": list(codes), "status": "ok", "total": total,
-                         "rows": len(got), "pages": pages})  # fmt: skip
+        entry: dict[str, Any] = {"codes": list(codes), "status": "ok", "total": total,
+                                 "rows": len(got), "pages": pages}  # fmt: skip
+        drop = self.config.exclude_parties
+        if drop is not None:
+            kept = [
+                r for r in got if not any(drop.search(n) for n in r["grantors"] + r["grantees"])
+            ]
+            entry["excluded"] = len(got) - len(kept)
+            got = kept
+        searches.append(entry)
         rows.extend({**r, "found_by": list(codes)} for r in got)
 
     def fetch(self, request: FetchRequest) -> Fetched:
@@ -445,10 +464,13 @@ class RecorderWorks(Adapter):
 
 
 def recorderworks_adapters() -> tuple[type[RecorderWorks], ...]:
-    """One adapter class per config/recorders/*.yaml with platform: recorderworks."""
+    """One adapter class per config/recorders/*.yaml with platform: recorderworks, except a
+    config the owner holds out with `enabled: false` (it is still checked by load_config)."""
     out = []
     for d in platform_configs(PLATFORM):
         cfg = load_config(d)
+        if d.get("enabled", True) is False:
+            continue
         name = "RecorderWorks_" + cfg.source_id.replace(".", "_")
         out.append(type(name, (RecorderWorks,), {"source_id": cfg.source_id, "config": cfg}))
     return tuple(out)

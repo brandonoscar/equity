@@ -1,0 +1,123 @@
+# Merrimack County (NH) Registry of Deeds, LandmarkWeb official-records search
+# (merrimackcountydeedsnh.com/landmarkweb). Read by src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-17: record-date searches returned 107 documents on 2026-12-01, 85 on
+# 2026-12-08 and 131 on 2016-12-12 (the search offers "Show first 100 / 500 / 1000 / 2000
+# records"). No reCAPTCHA on the search page. The landing page says that from 2026-01-01
+# subscriptions are no longer needed and documents are viewed at no charge (accounts are only
+# for ordering copies).
+#
+# The grid's Doc Type column holds the registry's short description ("DISCH", "NOTC OF
+# DECISION"). Only descriptions seen on those days and in 2026-09-01..12-15 searches for
+# judgments, liens, attachments, decisions and their discharges are mapped (with roles), plus a
+# few whose name says what they are (roles other); any other loads as OTHER with the
+# description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Every record has book type OPR, a book and a page (keys OPR-<book>-<page>) and a 12-digit,
+# year-prefixed instrument number. The grid also has a town column, no DocLinks and no parcel
+# id. A document indexed under more than one type gets extra rows with the same book and page
+# and a lettered instrument number ("...060A", "...060B": a foreclosure deed also indexed as
+# DEED and CONSENT, a mortgage with a "--" row naming one more party); the adapter loads the
+# first (unlettered) row only, so those extra rows' names are not loaded (6 of 107 rows on
+# 2026-12-01).
+#
+# Directions, read from the rows: the index puts the owner / debtor side in the direct column
+# and the other party in the reverse column. Deeds direct = grantor; mortgages direct =
+# borrower, reverse = lender (MERS in half); judgments direct = debtor, reverse = creditor
+# (debt buyers, a hospital, credit unions); TAX LIEN direct = taxpayer, reverse = UNITED STATES
+# (45 of 46); NOTICE OF LIEN direct = owner, reverse = the State of New Hampshire (26 of 48),
+# towns and condominium / homeowner associations; RE T/LIEN direct = owner, reverse = the town;
+# ATTACH direct = defendant, reverse = plaintiff. Discharges (DISCH, DISCH OF LIEN, DIS TAXLN,
+# DISATTACH, DISFINST) name only the owner, and their legal line is the book and page of the
+# record discharged ("3812-1045"); legal_ref turns that into the ref (9 of 9 checked with a
+# book / page search hit a mortgage, tax lien, notice of lien, attachment or financing
+# statement with the same owner). ASSIGNMENT cites the mortgage the same way; its direct column
+# mixes owners and assignors, so its roles are other.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT is JUDGMENT_LIEN. Under RSA 511:55 and 524:13 a judgment creditor's lien on real
+#    estate comes from an attachment or a recorded execution / writ; whether a recorded
+#    JUDGMENT alone is a lien is not checked here.
+#  - NOTC OF DECISION (71 rows in 2026-09-01..12-15) is left OTHER. Its direct column holds the
+#    creditor (Midland in 34, card banks, towns), the debtor and the court; the reverse column is
+#    empty, so the roles cannot be read. A DISCH OF LIEN discharged one, so it may be New
+#    Hampshire's recorded notice of a court judgment. Decide whether it is a JUDGMENT_LIEN.
+#  - ATTACH (a writ of attachment on real estate) is COURT_ORDER with roles debtor / creditor:
+#    it secures a claim before judgment. Decide whether it counts as a lien.
+#  - RE T/LIEN (a town's real estate tax lien) is TAX_LIEN_STATE; TAXREDEMP (13 rows, owner
+#    only, no book / page cited) is read as its redemption and is a RELEASE without a ref.
+#  - TAX LIEN is TAX_LIEN_FEDERAL: the reverse party was UNITED STATES in 45 of 46 rows.
+#  - NOTICE OF LIEN is STATUTORY_LIEN: it holds State of New Hampshire liens (likely tax),
+#    town liens and condominium assessment liens, which the index does not tell apart.
+#  - DECREE (5 rows, 4 with an organization) is left OTHER. OAA LIEN, DISABL LIEN and OLD AGE
+#    ASSISTANCE & DISABLED LIEN (public-assistance liens, none seen) are left OTHER: decide
+#    whether to load them at all.
+#  - exclude: death certificates and name changes are not loaded at all (data minimization).
+source_id: nh.merrimack.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-17 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "33013"
+base_url: https://merrimackcountydeedsnh.com/landmarkweb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+legal_ref: {pattern: '^(\d{3,5})-(\d{1,4})$', book_type: OPR}
+exclude: [CHANGE OF NAME, DEATH CTF]
+doc_types:
+  WARRANTY: {doc_type: DEED, direct: grantor, reverse: grantee}
+  QUITCLAIM: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  COLL DEED: {doc_type: DEED, direct: other, reverse: other}
+  SHERIFFS DEED: {doc_type: DEED, direct: other, reverse: other}
+  TRANSFER ON DEATH DEED: {doc_type: TRANSFER_ON_DEATH_DEED, direct: other, reverse: other}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE & SEC AGREE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  NOTICE OF LIEN: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  RE T/LIEN: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  ATTACH: {doc_type: COURT_ORDER, direct: debtor, reverse: creditor}
+  EXECUTION: {doc_type: EXECUTION, direct: other, reverse: other}
+  NOTC LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  NOTICE OF LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  DISCH: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  DISCH OF LIEN: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  DIS TAXLN: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  DISATTACH: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  DISFINST: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  DISCH EXECUTION: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  DIS LIS PENDENS: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  TAXREDEMP: {doc_type: RELEASE, direct: debtor, reverse: creditor}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: debtor, reverse: creditor}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: other, reverse: other, ref: assigns}
+  ASSIGNMENT OF RENT: {doc_type: ASSIGNMENT_OF_RENTS, direct: borrower, reverse: lender}
+  ASSIGN OF RENTS L&C: {doc_type: ASSIGNMENT_OF_RENTS, direct: borrower, reverse: lender}
+  MODIFICATION AGREEMENT: {doc_type: MODIFICATION, direct: borrower, reverse: lender,
+                           ref: modifies}
+  SUB AGREE: {doc_type: SUBORDINATION, direct: other, reverse: other}
+  FIN STATE: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  EASEMENT: {doc_type: EASEMENT, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  NOTC OF DECISION: {doc_type: OTHER, direct: other, reverse: other}
+  "--": {doc_type: OTHER, direct: other, reverse: other}
+  TRUSTEES CERTIF: {doc_type: OTHER, direct: other, reverse: other}
+  CONSENT: {doc_type: OTHER, direct: other, reverse: other}
+  PLAN: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF MERGER: {doc_type: OTHER, direct: other, reverse: other}
+  PAR REL CURR USE: {doc_type: OTHER, direct: other, reverse: other}
+  CURR USE RELEASE: {doc_type: OTHER, direct: other, reverse: other}
+  CORR/MTG: {doc_type: OTHER, direct: other, reverse: other}
+  CORR/DEED: {doc_type: OTHER, direct: other, reverse: other}
+  FORECLOSE: {doc_type: OTHER, direct: other, reverse: other}
+  AGREE: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://merrimackcountydeedsnh.com/landmarkweb
+  summary: "Merrimack County Registry of Deeds LandmarkWeb search, no login, no fee (from 2026-01-01, per the landing page), no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'Ensure that the information contained in this electronic search system is accurate. Merrimack County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download. merrimackcountydeedsnh.com/robots.txt: 404 (no rules), re-read 2026-12-17. One request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

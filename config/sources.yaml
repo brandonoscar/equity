@@ -203,3 +203,18 @@ fl.martin.recorder_index:
 
 fl.wakulla.recorder_index:
   min_interval_s: 3.0
+
+co.larimer.recorder_index:
+  min_interval_s: 3.0
+
+fl.okeechobee.recorder_index:
+  min_interval_s: 3.0
+
+nh.merrimack.recorder_index:
+  min_interval_s: 3.0
+
+nv.churchill.recorder_index:
+  min_interval_s: 3.0
+
+nv.elko.recorder_index:
+  min_interval_s: 3.0
