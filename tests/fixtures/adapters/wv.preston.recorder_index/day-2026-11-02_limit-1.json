@@ -496,9 +496,39 @@
    "sub": "GRANTEE",
    "sub2": "",
    "type": "AFFIDAVIT OF MAILING NOTICE"
+  },
+  {
+   "book_page": "20 @ 311",
+   "cross_date": "",
+   "date": "11/02/2026",
+   "description": "LOT 1 TEST SUBDIVISION",
+   "instrument": "21664388",
+   "name": "TESTOWNER 625BC6",
+   "other": "",
+   "pages": "6",
+   "seq": "101",
+   "status": "Verified",
+   "sub": "CREDITOR",
+   "sub2": "",
+   "type": "POWER OF ATTORNEY"
+  },
+  {
+   "book_page": "20 @ 311",
+   "cross_date": "",
+   "date": "11/02/2026",
+   "description": "LOT 1 TEST SUBDIVISION",
+   "instrument": "21664388",
+   "name": "TESTOWNER 10729B",
+   "other": "",
+   "pages": "6",
+   "seq": "102",
+   "status": "Verified",
+   "sub": "DEBTOR",
+   "sub2": "",
+   "type": "POWER OF ATTORNEY"
   }
  ],
- "rows_read": 100,
+ "rows_read": 127,
  "to": "2026-11-02",
  "total": 127
 }

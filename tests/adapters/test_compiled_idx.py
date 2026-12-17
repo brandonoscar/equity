@@ -143,8 +143,10 @@ class FakeSite:
     """Default.aspx, setsession, the Date and Search callbacks and the Excel export."""
 
     def __init__(self, total: int = 12, home: str | None = None, answer: str | None = None,
-                 export: bytes | None = None) -> None:  # fmt: skip
+                 export: bytes | None = None, pages: Sequence[str] = ()) -> None:  # fmt: skip
         self.total = total
+        self.pages = list(pages)  # the results grid's later pages, in order
+        self.turned = 0
         self.home = home or page()
         self.answer = answer
         self.export = export
@@ -166,6 +168,12 @@ class FakeSite:
         self.calls.append(("POST", url, f))
         assert f["__VIEWSTATE"] == "vs1" and f["__EVENTVALIDATION"] == "ev&1"
         assert f[ci._KEY] == "Date Range" and "btnGo" not in f
+        if f.get("__CALLBACKID") == ci._RESULTS_UNIQUE:
+            assert f["__CALLBACKPARAM"] == "c0:KV|2;[];GB|20;12|PAGERONCLICK3|PBN;"
+            state = json.loads(f[ci._RESULTS_UNIQUE])
+            assert state["callbackState"] == f"cs{self.turned}"  # the last page's state
+            self.turned += 1
+            return 200, self.pages.pop(0).encode(), "text/plain"
         if f.get("__CALLBACKPARAM") == "c0:Date":
             return 200, b"s/*DX*/({'id':0,'result':''})", "text/plain"
         if f.get("__CALLBACKPARAM") == "c0:Search":
@@ -377,8 +385,10 @@ GRID_HEADER = ["Image", "Flag", "Status", "Date", "Document", "Book Page", "Page
                "Description", "Instrument"]  # fmt: skip
 
 
-def grid_answer(rows: Sequence[Sequence[str]], total: int) -> str:
-    """An older build's search answer: one party per grid row, 100 rows a page."""
+def grid_answer(rows: Sequence[Sequence[str]], total: int, page: int = 0) -> str:
+    """An older build's results grid, one party per row, 100 rows a page: the search answer
+    (page 0, the grid's createControl call carrying its state) or a "next page" answer (the
+    state first)."""
     head = "".join(f'<td id="{ci._RESULTS}_col{i}" class="dxgvHeader">{h}</td>'
                    for i, h in enumerate(GRID_HEADER))  # fmt: skip
     body = "".join(
@@ -386,39 +396,88 @@ def grid_answer(rows: Sequence[Sequence[str]], total: int) -> str:
         + "".join(f"<td>{escape(c)}</td>" for c in ["Image", "", "Verified", *r]) + "</tr>"
         for n, r in enumerate(rows)
     )  # fmt: skip
-    pager = f"Page 1 of {-(-total // 100)} ({total} items)" if total else "No data to paginate"
-    return f"s/*DX*/({{'id':0,'result':'<table><tr>{head}</tr>{body}</table><b>{pager}</b>'}})"
+    pages = -(-total // 100)
+    pager = f"Page {page + 1} of {pages} ({total} items)" if total else "No data to paginate"
+    state = f"{{'focusedRow':'','keys':['  1'],'callbackState':'cs{page}','scrollState':null}}"
+    control = f"'pageRowCount':{len(rows)},'pageIndex':{page},'pageCount':{pages}"
+    html = f"<table><tr>{head}</tr>{body}</table><b>{pager}</b>"
+    if page:
+        return f"s/*DX*/({{'id':0,'result':{{'stateObject':{state},'html':'{html}',{control}}}}})"
+    grid = f"ASPx.createControl(ASPxClientGridView,'{ci._RESULTS}','grd',"
+    script = f"{grid}{{'stateObject':{state},{control}}});"
+    return f"s/*DX*/({{'id':0,'result':'{html}<script>{script}</script>'}})"
 
 
-def test_grid_results_read_the_first_page() -> None:
+def _grid_row(n: int) -> list[str]:
+    return ["11/02/2026", "DEED", "48 @ 119", "1", "GRANTOR" if n % 2 else "GRANTEE",
+            f"TESTOWNER P{n}", "", f"2026{n // 2:08d}"]  # fmt: skip
+
+
+def test_grid_results_read_the_answer_grid() -> None:
     rows = [["11/02/2026", "RELEASE", "48 @ 119", "1", "CREDITOR", "TESTOWNER BANK",
              "LOT 1 TEST SUBDIVISION", "202600005234"],
             ["11/02/2026", "RELEASE", "48 @ 119", "1", "DEBTOR", "TESTOWNER A", "",
              "202600005234"]]  # fmt: skip
-    a, site = _adapter(FakeSite(answer=grid_answer(rows, 2)), results="grid", span_days=1)
+    a, site = _adapter(FakeSite(answer=grid_answer(rows, 2)), results="grid")
     total, got = a.search(date(2026, 11, 2), date(2026, 11, 2))
     assert total == 2 and [r["sub"] for r in got] == ["CREDITOR", "DEBTOR"]
     assert got[0]["date"] == "11/02/2026" and got[0]["other"] == "" and got[1]["seq"] == "2"
-    assert not any(c[2].get("__EVENTTARGET") == "ExportExcel" for c in site.calls if c[0] == "POST"
-                   and isinstance(c[2], dict))  # fmt: skip
+    posts = [c[2] for c in site.calls if c[0] == "POST" and isinstance(c[2], dict)]
+    assert not any(p.get("__EVENTTARGET") == "ExportExcel" for p in posts)
+    assert not any(p.get("__CALLBACKID") == ci._RESULTS_UNIQUE for p in posts)  # one page
     out = _norm(a, _body(got))
     roles = {p["role"] for p in _of(out, "instrument_party")}
     assert roles == {"creditor", "debtor"}
     assert _of(out, "instrument")[0]["recorded_on"] == date(2026, 11, 2)
-    # A day with more than one page: what was read is kept and flagged.
-    a, _ = _adapter(FakeSite(answer=grid_answer(rows, 150)), results="grid", span_days=1)
-    data = json.loads(a.fetch(FetchRequest({"day": "2026-11-02"})).content)
-    assert (data["total"], data["rows_read"]) == (150, 2)
-    assert "search_rows_missing" in {i["issue_code"] for i in _of(_norm(a, data), "data_issue")}
-    a, _ = _adapter(FakeSite(answer=grid_answer([], 0)), results="grid", span_days=1)
+    a, _ = _adapter(FakeSite(answer=grid_answer([], 0)), results="grid")
     assert a.search(date(2026, 11, 3), date(2026, 11, 3)) == (0, [])
     with pytest.raises(ci.SearchRefused, match="grid columns changed"):
         ci.grid_rows("<table></table>")
-    report = _adapter(FakeSite(answer=grid_answer(rows, 150)), results="grid", span_days=1)[0]
-    assert not report.health().ok  # 2 rows read of a first page that should hold 100
-    with pytest.raises(ValueError, match="grid with span_days 1"):
-        ci.load_config(_raw(results="grid"))
-    assert ci.load_config(_raw(results="grid", span_days=1)).results == "grid"
+    assert ci.load_config(_raw(results="grid")).results == "grid"
+    with pytest.raises(ValueError, match="results is export or grid"):
+        ci.load_config(_raw(results="pdf"))
+
+
+def test_grid_results_page_through_every_row() -> None:
+    every = [_grid_row(n) for n in range(250)]
+    site = FakeSite(answer=grid_answer(every[:100], 250),
+                    pages=[grid_answer(every[100:200], 250, 1),
+                           grid_answer(every[200:], 250, 2)])  # fmt: skip
+    a, site = _adapter(site, results="grid")
+    data = json.loads(a.fetch(FetchRequest({"from": "2026-11-02", "to": "2026-11-08"})).content)
+    assert (data["total"], data["rows_read"]) == (250, 250) and not site.pages
+    assert [r["seq"] for r in data["rows"]] == [str(n) for n in range(1, 251)]
+    assert data["rows"][249]["name"] == "TESTOWNER P249"
+    issues = {i["issue_code"] for i in _of(_norm(a, data), "data_issue")}
+    assert "search_rows_missing" not in issues
+    report = _adapter(
+        FakeSite(
+            answer=grid_answer(every[:100], 250),
+            pages=[grid_answer(every[100:200], 250, 1), grid_answer(every[200:], 250, 2)],
+        ),
+        results="grid",
+    )[0].health()
+    assert report.ok and report.rows == 250
+    # A page that does not turn, or turns up empty, stops the read.
+    stuck = FakeSite(answer=grid_answer(every[:100], 250), pages=[grid_answer(every[:100], 250)])
+    with pytest.raises(ci.SearchRefused, match="did not turn to page 2 of 3"):
+        _adapter(stuck, results="grid")[0].search(date(2026, 11, 2), date(2026, 11, 8))
+    empty = FakeSite(answer=grid_answer(every[:100], 250), pages=[grid_answer([], 250, 1)])
+    with pytest.raises(ci.SearchRefused, match="did not turn"):
+        _adapter(empty, results="grid")[0].search(date(2026, 11, 2), date(2026, 11, 8))
+
+
+def test_grid_state() -> None:
+    first = grid_answer([_grid_row(0)], 150)
+    state, index = ci.grid_state(first)
+    assert json.loads(state)["callbackState"] == "cs0" and index == 0
+    state, index = ci.grid_state(grid_answer([_grid_row(0)], 150, 1))
+    assert json.loads(state)["callbackState"] == "cs1" and index == 1
+    for broken, why in (("<table></table>", "carries no state"),
+                        ("'stateObject':{'a':{'b':1}", "cut off"),
+                        ("'stateObject':{a:1}", "does not parse")):  # fmt: skip
+        with pytest.raises(ci.SearchRefused, match=why):
+            ci.grid_state(broken)
 
 
 def test_health_and_source_row() -> None:

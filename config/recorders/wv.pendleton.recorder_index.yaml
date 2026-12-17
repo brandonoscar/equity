@@ -33,10 +33,10 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A window is loaded once its last day is this many days old (names are indexed after
 # recording; a built window is not re-read).
 index_lag_days: 14
-# This build exports only PDF: each day is read from the first page of the search
-# grid (100 rows; a day with more is flagged search_rows_missing).
+# This build exports only PDF: each window is read from the search's results
+# grid, 100 rows a page, one callback a page.
 results: grid
-span_days: 1
+span_days: 7
 min_interval_s: 2.5
 skip_names: ["PUBLIC", "THE PUBLIC", "UNKNOWN"]
 terms:

@@ -102,8 +102,15 @@ _GRID_ROW = r'<tr[^>]*id="{gid}_DXDataRow\d+"[^>]*>(.*?)</tr>'
 _CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 _RESULTS = "CallFormPanel_contentSplitter_grd"
 _GRID_HEADER = re.compile(rf'id="{_RESULTS}_col\d+"[^>]*>(.*?)</td>', re.S)
-# Rows on one page of the results grid (the "grid" results mode reads only the first page).
+# Rows on one page of the results grid; the "grid" results mode pages through them.
 GRID_PAGE = 100
+_RESULTS_UNIQUE = "CallFormPanel$contentSplitter$grd"
+_GRID_CONTROL = f"createControl(ASPxClientGridView,'{_RESULTS}'"
+_STATE_KEY = "'stateObject':"
+_PAGE_INDEX = re.compile(r"'pageIndex':(-?\d+)")
+# The pager's "next page" button, as the grid's own script sends it (DevExpress callback
+# arguments: each one is its length, a bar and its text).
+_NEXT_PAGE = "12|PAGERONCLICK3|PBN"
 _TAG = re.compile(r"<[^>]+>")
 _BOOK_PAGE = re.compile(r"^\s*(\S+)\s*@\s*(\S+)\s*$")
 _XL = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -150,8 +157,8 @@ class IdxConfig:
     excluded: Mapping[str, str]
     terms: Mapping[str, Any]
     # "export": every row from the Excel export; "grid": an older build that exports only
-    # PDF, read from the first page of the search answer's grid (GRID_PAGE rows, one-day
-    # windows; a day with more is flagged search_rows_missing).
+    # PDF, read from the search answer's results grid, GRID_PAGE rows a page, paged with the
+    # grid's own "next page" callback.
     results: str = "export"
 
     @property
@@ -179,8 +186,8 @@ def load_config(d: Mapping[str, Any]) -> IdxConfig:
     if not re.fullmatch(r"https?://[^/\s]+/(?:[A-Za-z]+/)?", base):
         raise ValueError(f"{where}: base_url is the folder of Default.aspx, ending in /")
     results = str(d.get("results", "export"))
-    if results not in ("export", "grid") or (results == "grid" and span != 1):
-        raise ValueError(f"{where}: results is export, or grid with span_days 1")
+    if results not in ("export", "grid"):
+        raise ValueError(f"{where}: results is export or grid")
     return IdxConfig(
         source_id=str(d["source_id"]),
         name=str(d["name"]),
@@ -284,6 +291,32 @@ def grid_rows(answer: str) -> list[dict[str, str]]:
                 r[COLUMNS[name]] = value
         out.append(r)
     return out
+
+
+def grid_state(answer: str) -> tuple[str, int]:
+    """(the results grid's client state as JSON, its page index) from a search answer (the
+    grid's createControl call) or a paging answer (the state comes first). The grid posts
+    this state back, under its own name, with each callback."""
+    start = answer.find(_GRID_CONTROL)
+    at = answer.find(_STATE_KEY, max(start, 0))
+    if at < 0:
+        raise SearchRefused("the results grid carries no state")
+    depth, i = 0, at + len(_STATE_KEY)
+    for end in range(i, len(answer)):
+        if answer[end] == "{":
+            depth += 1
+        elif answer[end] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+    else:
+        raise SearchRefused("the results grid's state is cut off")
+    try:
+        state = json.loads(answer[i : end + 1].replace("'", '"'))
+    except ValueError as exc:
+        raise SearchRefused(f"the results grid's state does not parse: {exc}") from exc
+    page = _PAGE_INDEX.search(answer, end)
+    return json.dumps(state, separators=(",", ":")), int(page.group(1)) if page else -1
 
 
 def item_count(page: str) -> int | None:
@@ -496,7 +529,7 @@ class CompiledIdx(Adapter):
         if total == 0:
             return 0, []
         if self.config.results == "grid":
-            return total, grid_rows(answer)
+            return total, self._grid_pages(fields, answer, total)
         resp = self.client.post_form(url, {**fields, "__EVENTTARGET": "ExportExcel",
                                            "__EVENTARGUMENT": "ExportExcel"})  # fmt: skip
         if resp.status != 200 or not resp.content.startswith(b"PK"):
@@ -504,6 +537,33 @@ class CompiledIdx(Adapter):
             raise SearchRefused(f"{self.source_id}: the export of {first}..{last} is not a "
                                 f"spreadsheet ({resp.content_type})")  # fmt: skip
         return total, xlsx_rows(resp.content)
+
+    def _grid_pages(
+        self, fields: Mapping[str, str], answer: str, total: int
+    ) -> list[dict[str, str]]:
+        """Every row of the results grid: the search answer's first page, then one "next
+        page" callback a page until `total` rows are read. A page that is not the one asked
+        for, or holds no rows, stops the read."""
+        url = self.config.search_url
+        rows = grid_rows(answer)
+        pages = -(-total // GRID_PAGE)
+        for want in range(1, pages):
+            if len(rows) >= total:
+                break
+            state, _ = grid_state(answer)
+            param = f"c0:KV|2;[];GB|{len(_NEXT_PAGE)};{_NEXT_PAGE};"
+            answer = callback_text(self._checked(url, self.client.post_form(url, {
+                **fields, _RESULTS_UNIQUE: state,
+                "__CALLBACKID": _RESULTS_UNIQUE, "__CALLBACKPARAM": param})))  # fmt: skip
+            _, index = grid_state(answer)
+            page = grid_rows(answer)
+            if index != want or not page:
+                raise SearchRefused(f"{self.source_id}: the results grid did not turn to "
+                                    f"page {want + 1} of {pages}")  # fmt: skip
+            rows += page
+        for n, r in enumerate(rows, start=1):
+            r["seq"] = str(n)
+        return rows
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: from and to (YYYY-MM-DD), or day for one day; limit (fixtures): keep at
@@ -641,8 +701,7 @@ class CompiledIdx(Adapter):
             total, rows = self.search(*HEALTH_SPAN)
         except (RuntimeError, OSError) as exc:
             return HealthReport(self.source_id, False, now, repr(exc))
-        whole = min(total, GRID_PAGE) if self.config.results == "grid" else total
-        ok = total > 0 and len(rows) == whole and all(r["type"] for r in rows)
+        ok = total > 0 and len(rows) == total and all(r["type"] for r in rows)
         detail = "ok" if ok else f"unexpected search answer ({total} total, {len(rows)} rows)"
         return HealthReport(self.source_id, ok, now, detail, tuple(COLUMNS.values()), total)
 

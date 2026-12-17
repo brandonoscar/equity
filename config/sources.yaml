@@ -207,7 +207,7 @@ fl.wakulla.recorder_index:
 # Compiled Technologies IDX Search, Ohio recorders and West Virginia county clerks
 # (src/equity/adapters/compiled_idx.py, one config per county in config/recorders/).
 # Each county is its own host: a window costs a search (two callbacks) and one Excel
-# export, or for a PDF-only build (results: grid) one search per day.
+# export, or for a PDF-only build (results: grid) one callback per 100-row page.
 oh.crawford.recorder_index:
   min_interval_s: 2.5
 

@@ -358,12 +358,12 @@ def render(sv: Survey, mapped: Sequence[Mapped]) -> str:
             []
             if sv.results == "export"
             else [
-                "# This build exports only PDF: each day is read from the first page of the search",
-                f"# grid ({GRID_PAGE} rows; a day with more is flagged search_rows_missing).",
+                "# This build exports only PDF: each window is read from the search's results",
+                f"# grid, {GRID_PAGE} rows a page, one callback a page.",
                 "results: grid",
             ]
         ),
-        f"span_days: {SPAN_DAYS if sv.results == 'export' else 1}",
+        f"span_days: {SPAN_DAYS}",
         f"min_interval_s: {MIN_INTERVAL_S}",
         f"skip_names: [{', '.join(q(s) for s in SKIP_NAMES)}]",
         "terms:",
@@ -413,7 +413,7 @@ def survey(
 ) -> Survey:  # pragma: no cover - network
     state = STATES[fips[:2]]
     cfg = IdxConfig(source_id(state, county), county, county, fips, base_url, None,
-                    INDEX_LAG_DAYS, 1 if results == "grid" else SPAN_DAYS, MIN_INTERVAL_S,
+                    INDEX_LAG_DAYS, SPAN_DAYS, MIN_INTERVAL_S,
                     frozenset(), {}, {}, {}, results)  # fmt: skip
     cls = type("Scaffold", (CompiledIdx,), {"source_id": cfg.source_id, "config": cfg})
     adapter: CompiledIdx = cls()
