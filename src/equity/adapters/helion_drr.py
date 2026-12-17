@@ -40,7 +40,9 @@ PAGE_SIZE = 500  # the largest page the site offers ("Show 500")
 MAX_PAGES = 20
 
 _TOTAL = re.compile(r"(\d[\d,]*)\s+Results?\s+Found", re.I)
-_NO_RESULTS = re.compile(r"\bNo\s+(?:results|documents|records)\s+(?:were\s+)?found", re.I)
+_NO_RESULTS = re.compile(
+    r"\bNo\s+(?:matching\s+)?(?:results|documents|records)\s+(?:were\s+)?found", re.I
+)
 _FORM = re.compile(r'<form[^>]*action="([^"]*)"[^>]*>(.*?)</form>', re.S)
 _INPUT = re.compile(r"<input[^>]*>", re.S)
 _NAME = re.compile(r'name="([^"]+)"')

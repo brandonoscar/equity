@@ -1,0 +1,393 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 945438",
+    "TESTOWNER 144E5E",
+    "TESTOWNER D993CC"
+   ],
+   "grantors": [
+    "TESTOWNER D993CC",
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 96D681 LLC"
+   ],
+   "legal": [],
+   "number": "2025-653035",
+   "page": null,
+   "refs": [
+    "2024-645558"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CFF922",
+    "TESTOWNER D993CC"
+   ],
+   "grantors": [
+    "TESTOWNER D993CC",
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER D9C9C9 LLC"
+   ],
+   "legal": [],
+   "number": "2025-653034",
+   "page": null,
+   "refs": [
+    "2021-612990"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF TRUST ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 16AF71"
+   ],
+   "grantors": [
+    "TESTOWNER 97E69E"
+   ],
+   "legal": [],
+   "number": "2025-653032",
+   "page": null,
+   "refs": [
+    "2022-629673"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 06080B CO",
+    "TESTOWNER EB50D1"
+   ],
+   "grantors": [
+    "TESTOWNER 760D25",
+    "TESTOWNER 9FC8E7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653031",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF TRUST ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 16AF71"
+   ],
+   "grantors": [
+    "TESTOWNER 97E69E"
+   ],
+   "legal": [],
+   "number": "2025-653030",
+   "page": null,
+   "refs": [
+    "2015-538455"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C369B7 CO",
+    "TESTOWNER CFF281",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 196A2A",
+    "TESTOWNER FF0E19"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653027",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED-WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 196A2A",
+    "TESTOWNER FF0E19"
+   ],
+   "grantors": [
+    "TESTOWNER 7E8225",
+    "TESTOWNER 2F686C",
+    "TESTOWNER AD5A47"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653026",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED-WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B68840 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4F0A37",
+    "TESTOWNER 028052"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653024",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED - EASEMENT RECORDS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 87ECA5"
+   ],
+   "grantors": [
+    "TESTOWNER B9816A",
+    "TESTOWNER B8DC76"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653020",
+   "page": null,
+   "refs": [
+    "1966-9000771"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED-BARGAIN AND SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B77D0C",
+    "TESTOWNER D1A7A6",
+    "TESTOWNER 2445D8"
+   ],
+   "grantors": [
+    "TESTOWNER E7590E",
+    "TESTOWNER FC78CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653019",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED-BARGAIN AND SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B77D0C",
+    "TESTOWNER D1A7A6",
+    "TESTOWNER 2445D8"
+   ],
+   "grantors": [
+    "TESTOWNER E7590E",
+    "TESTOWNER FC78CE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653018",
+   "page": null,
+   "refs": [
+    "2020-593765"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED - DEATH CERTIFICATE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-653013",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 717CEE LLP",
+    "TESTOWNER 712E9B CO"
+   ],
+   "grantors": [
+    "TESTOWNER 08BEFF",
+    "TESTOWNER F02609"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653008",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED-PERSONAL REPRESENTATIVES DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 990602"
+   ],
+   "grantors": [
+    "TESTOWNER 6A15AB",
+    "TESTOWNER 9E2027"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653006",
+   "page": null,
+   "refs": [
+    "1880-9000491",
+    "1990-9000033"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED-PERSONAL REPRESENTATIVES DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 990602"
+   ],
+   "grantors": [
+    "TESTOWNER 6A15AB",
+    "TESTOWNER 7B2FB2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653005",
+   "page": null,
+   "refs": [
+    "1957-1610511"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED-QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 56F6B3",
+    "TESTOWNER 25057A"
+   ],
+   "grantors": [
+    "TESTOWNER 56F6B3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653004",
+   "page": null,
+   "refs": [
+    "2023-641074"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CONSTRUCTION - LIEN COMPLETION NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A83DE1"
+   ],
+   "grantors": [
+    "TESTOWNER CB5537",
+    "TESTOWNER C46D27"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-653001",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DE-CEMETERY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3E5EFA"
+   ],
+   "grantors": [
+    "TESTOWNER 285AEE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-652997",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8CB595",
+    "TESTOWNER 1A15DA"
+   ],
+   "grantors": [
+    "TESTOWNER 9693AF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-652993",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED- COVENANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3622D6"
+   ],
+   "grantors": [
+    "TESTOWNER EB1828",
+    "TESTOWNER CEB62E",
+    "TESTOWNER DD4990",
+    "TESTOWNER C16411",
+    "TESTOWNER 0BD2FA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-652988",
+   "page": null,
+   "refs": [
+    "2005-394089"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 50,
+ "total": 55,
+ "unit": "documents"
+}

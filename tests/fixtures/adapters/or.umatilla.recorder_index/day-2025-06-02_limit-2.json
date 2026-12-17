@@ -1,0 +1,341 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "PATENT (LAND PATENT - STATE OR FEDERAL ONLY)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C55E5A"
+   ],
+   "grantors": [
+    "TESTOWNER 93D209"
+   ],
+   "legal": [],
+   "number": "2025-0003891",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3CF0F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 930436 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0003890",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER ABB806",
+    "TESTOWNER 1CE568",
+    "TESTOWNER F164DB"
+   ],
+   "grantors": [
+    "TESTOWNER 93D209",
+    "TESTOWNER 97E7F9",
+    "TESTOWNER 4F8360"
+   ],
+   "legal": [],
+   "number": "2025-0003889",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED - MODIFICATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4CB7D5 LLC",
+    "TESTOWNER 4E4386"
+   ],
+   "grantors": [
+    "TESTOWNER 30346A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0003888",
+   "page": null,
+   "refs": [
+    "2023-0000671",
+    "2024-0000855",
+    "2024-0004254"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 011377"
+   ],
+   "grantors": [
+    "TESTOWNER 0555C9",
+    "TESTOWNER 3EDAA6"
+   ],
+   "legal": [],
+   "number": "2025-0003887",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6439E2"
+   ],
+   "grantors": [
+    "TESTOWNER 66ADDE",
+    "TESTOWNER 352F69"
+   ],
+   "legal": [],
+   "number": "2025-0003884",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON EMPLOYMENT DIVISION DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 175351",
+    "TESTOWNER C3215C"
+   ],
+   "grantors": [
+    "TESTOWNER DB3D2B",
+    "TESTOWNER 98E5D1"
+   ],
+   "legal": [],
+   "number": "2025-0003882",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON EMPLOYMENT DIVISION DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0BB1BC",
+    "TESTOWNER 1F1FBF"
+   ],
+   "grantors": [
+    "TESTOWNER DB3D2B",
+    "TESTOWNER 6518F7"
+   ],
+   "legal": [],
+   "number": "2025-0003881",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT (INCLUDES ASSIGNMENTS OF & AMENDMENTS TO)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C9B2D9"
+   ],
+   "grantors": [
+    "TESTOWNER FFAFB9"
+   ],
+   "legal": [],
+   "number": "2025-0003880",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ORDINANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 514A03",
+    "TESTOWNER D18F2A"
+   ],
+   "grantors": [
+    "TESTOWNER FFAFB9"
+   ],
+   "legal": [],
+   "number": "2025-0003879",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECONVEYANCE (FULL OR PARTIAL)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D993CC",
+    "TESTOWNER 7D4495",
+    "TESTOWNER 2A7E80"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER D993CC"
+   ],
+   "legal": [],
+   "number": "2025-0003874",
+   "page": null,
+   "refs": [
+    "2009-5550378"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECONVEYANCE (FULL OR PARTIAL)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D993CC",
+    "TESTOWNER 4363DA"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER D993CC"
+   ],
+   "legal": [],
+   "number": "2025-0003873",
+   "page": null,
+   "refs": [
+    "2021-7160382"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON DEPT OF REVENUE DISTRAINT WARANT RELEASE OR SATISFACTION (FULL OR PARTIAL)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CE930A",
+    "TESTOWNER 0AAA12"
+   ],
+   "grantors": [
+    "TESTOWNER E82B4A",
+    "TESTOWNER 3F923D"
+   ],
+   "legal": [],
+   "number": "2025-0003866",
+   "page": null,
+   "refs": [
+    "2015-6270453",
+    "2025-0000665"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON DEPT OF REVENUE DISTRAINT WARANT RELEASE OR SATISFACTION (FULL OR PARTIAL)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BC8754",
+    "TESTOWNER 362A2E"
+   ],
+   "grantors": [
+    "TESTOWNER E82B4A",
+    "TESTOWNER 1CBF4F"
+   ],
+   "legal": [],
+   "number": "2025-0003865",
+   "page": null,
+   "refs": [
+    "2019-6920774"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON DEPT OF REVENUE DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F664FF",
+    "TESTOWNER 25E3CC"
+   ],
+   "grantors": [
+    "TESTOWNER E82B4A",
+    "TESTOWNER DD51BE"
+   ],
+   "legal": [],
+   "number": "2025-0003861",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LIEN - OREGON DEPT OF REVENUE DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C1B042",
+    "TESTOWNER 2FCA34"
+   ],
+   "grantors": [
+    "TESTOWNER E82B4A",
+    "TESTOWNER 2860F5"
+   ],
+   "legal": [],
+   "number": "2025-0003860",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "COMPLETION NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B38AD5",
+    "TESTOWNER 3287D4",
+    "TESTOWNER F3D18E"
+   ],
+   "grantors": [
+    "TESTOWNER 1726BA LLC"
+   ],
+   "legal": [],
+   "number": "2025-0003859",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "EASEMENT (INCLUDES ASSIGNMENTS OF & AMENDMENTS/MODIFICATIONS TO)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 83DC03"
+   ],
+   "grantors": [
+    "TESTOWNER 4033AC",
+    "TESTOWNER 6E464C"
+   ],
+   "legal": [],
+   "number": "2025-0003856",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 83DC03"
+   ],
+   "grantors": [
+    "TESTOWNER 90D89F"
+   ],
+   "legal": [],
+   "number": "2025-0003848",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 46,
+ "total": 46,
+ "unit": "documents"
+}

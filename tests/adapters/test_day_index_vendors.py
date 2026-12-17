@@ -583,3 +583,12 @@ def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> No
     assert [(r["from_uid"], r["to_uid"], r["ref_type"]) for r in refs] == [
         ("nc.testcounty.recorder_index:2025-004001",
          "nc.testcounty.recorder_index:2023-009317", "releases")]  # fmt: skip
+
+
+def test_helion_reads_an_empty_day() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, (HEL_HOME if method == "GET" else "<p>No matching results found</p>")
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR", county_fips="41069")
+    found = a.search(DAY)
+    assert (found.total, found.read, found.docs) == (0, 0, [])
