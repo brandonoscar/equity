@@ -658,6 +658,8 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
     defendants are screened in place of the file's cut names. Any pulled docket's full party
     names are screened again; one that holds no judgment is flagged docket_no_judgment (or
     docket_none_held), and one whose entries say a class action settled is class_settlement.
+    A docket satisfied on or after its latest judgment entry is satisfied_after_judgment; any
+    other satisfaction entry (earlier, partial, a motion) is flagged satisfaction_entry.
     Every judgment's entry date is checked against its state's confirmed enforcement period
     (`periods`, config/sol.yaml): flagged, never screened out. `fjc_figure` keeps the file's
     figure, which ranks the docket queue."""
@@ -691,6 +693,13 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
                     v.reasons.append(x)
                     v.notes.extend(f"docket names: {n}" for n in again.notes)
             v.flags.extend(x for x in again.flags if x not in v.flags)
+            done = intake_docket.paid(facts)
+            if done:
+                v.reasons.append("satisfied_after_judgment")
+                v.notes.append("satisfied on or after the latest judgment entry: " + "; ".join(
+                    f"#{e['entry'] or '?'} {e['date']}" for e in done))  # fmt: skip
+            if intake_docket.unpaid_satisfactions(facts):
+                v.flags.append("satisfaction_entry")  # read it: an earlier or partial one
             settled = intake_docket.class_settlement(facts)
             if settled:
                 v.reasons.append("class_settlement")

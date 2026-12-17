@@ -32,7 +32,7 @@ CONFIG = Path(__file__).resolve().parents[2] / "config" / "intake_screens.yaml"
 SOL = CONFIG.with_name("sol.yaml")
 REASONS = ("placeholder_debtor", "ip_case", "solvent_debtor", "big_creditor",
            "consumer_below_minimum", "statistics_only", "debtor_is_creditor_side",
-           "class_settlement")  # fmt: skip
+           "class_settlement", "satisfied_after_judgment")  # fmt: skip
 _NA = re.compile(r"\s+(NATIONAL ASSOCIATION|N A|NA)$")
 _AMP = re.compile(r"\s+&\s+")
 _ET_AL = re.compile(r"\s+ET\s+AL$")
