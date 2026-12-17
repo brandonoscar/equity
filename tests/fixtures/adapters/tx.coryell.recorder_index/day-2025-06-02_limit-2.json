@@ -1,0 +1,527 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "0",
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 14DE6A"
+   ],
+   "grantors": [
+    "TESTOWNER E9151F",
+    "TESTOWNER 3C7212"
+   ],
+   "legal": [],
+   "number": "383548",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DF7DA9",
+    "TESTOWNER C828BD"
+   ],
+   "grantors": [
+    "TESTOWNER 0A7F10",
+    "TESTOWNER 61AB93"
+   ],
+   "legal": [],
+   "number": "383545",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "AFFIDAVIT OF COMPLETION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A8A8A"
+   ],
+   "grantors": [
+    "TESTOWNER 34BFCB",
+    "TESTOWNER 0A7F10",
+    "TESTOWNER 61AB93"
+   ],
+   "legal": [],
+   "number": "383546",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D44390"
+   ],
+   "grantors": [
+    "TESTOWNER 637A48"
+   ],
+   "legal": [],
+   "number": "383547",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "ASSUMED NAME CERTIFICATE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A7F631"
+   ],
+   "grantors": [
+    "TESTOWNER 493C0F"
+   ],
+   "legal": [],
+   "number": "383544",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "BOND & OATH ELECTED/APPOINTED OFFICIALS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 098A0B"
+   ],
+   "grantors": [
+    "TESTOWNER 764A57",
+    "TESTOWNER 41D96D"
+   ],
+   "legal": [],
+   "number": "383542",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "STATEMENT OF ELECTED/APPOINTED OFFICER",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A8A8A"
+   ],
+   "grantors": [
+    "TESTOWNER 70417D"
+   ],
+   "legal": [],
+   "number": "383543",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CAA7BA",
+    "TESTOWNER ECC64E",
+    "TESTOWNER 0D7DCC"
+   ],
+   "grantors": [
+    "TESTOWNER 154910",
+    "TESTOWNER FEEB49"
+   ],
+   "legal": [],
+   "number": "383537",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "W/DEED & VENDOR/LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 415863",
+    "TESTOWNER C9D27C"
+   ],
+   "grantors": [
+    "TESTOWNER 3C31E8 INC",
+    "TESTOWNER 1C4755 LP"
+   ],
+   "legal": [],
+   "number": "383540",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "POWER OF ATTORNEY AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 332AF9",
+    "TESTOWNER 7A8A8A"
+   ],
+   "grantors": [
+    "TESTOWNER 02EA04"
+   ],
+   "legal": [],
+   "number": "383539",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "W/DEED & VENDOR/LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 154910",
+    "TESTOWNER FEEB49"
+   ],
+   "grantors": [
+    "TESTOWNER 0022EA",
+    "TESTOWNER 111AE5"
+   ],
+   "legal": [],
+   "number": "383536",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 863ACC",
+    "TESTOWNER 9D2D3C",
+    "TESTOWNER CAFE59"
+   ],
+   "grantors": [
+    "TESTOWNER 1C9EB6",
+    "TESTOWNER 8F930D"
+   ],
+   "legal": [],
+   "number": "383534",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "SUBORDINATE DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B03B3D",
+    "TESTOWNER 070A9A"
+   ],
+   "grantors": [
+    "TESTOWNER 0BE0B0",
+    "TESTOWNER 2739E9"
+   ],
+   "legal": [],
+   "number": "383532",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "UCC 3 AMENDMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 96213F",
+    "TESTOWNER 4EEE67"
+   ],
+   "grantors": [
+    "TESTOWNER BE2F39"
+   ],
+   "legal": [],
+   "number": "383529",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "UCC 3 AMENDMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D4EE9",
+    "TESTOWNER 50A610"
+   ],
+   "grantors": [
+    "TESTOWNER BE2F39"
+   ],
+   "legal": [],
+   "number": "383527",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "EXECUTORS DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0F1C10",
+    "TESTOWNER 8BE5C4"
+   ],
+   "grantors": [
+    "TESTOWNER 7CE6E8",
+    "TESTOWNER F5369C",
+    "TESTOWNER 4DFB87"
+   ],
+   "legal": [],
+   "number": "383531",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8FBA5F",
+    "TESTOWNER E59F98",
+    "TESTOWNER AF9299"
+   ],
+   "grantors": [
+    "TESTOWNER 6AFA6D"
+   ],
+   "legal": [],
+   "number": "383530",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "CORRECTION WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 646DFD",
+    "TESTOWNER 573249"
+   ],
+   "grantors": [
+    "TESTOWNER 05493F",
+    "TESTOWNER 00F703"
+   ],
+   "legal": [],
+   "number": "383526",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "LIFE ESTATE DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0A1E80",
+    "TESTOWNER F49E47",
+    "TESTOWNER DA4F45"
+   ],
+   "grantors": [
+    "TESTOWNER 0B56AD",
+    "TESTOWNER 9388D4"
+   ],
+   "legal": [],
+   "number": "383520",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "CHILD SUPPORT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F31503"
+   ],
+   "grantors": [
+    "TESTOWNER 9F77DE"
+   ],
+   "legal": [],
+   "number": "383513",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "TAX LIEN ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E45F9D",
+    "TESTOWNER E9012D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER FE4EC3"
+   ],
+   "legal": [],
+   "number": "383511",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "AFFIDAVIT OF HEIRSHIP WITH WILL ANNEXED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1E6F0A",
+    "TESTOWNER B16AE3",
+    "TESTOWNER E08173",
+    "TESTOWNER 711BDB",
+    "TESTOWNER 5BE2BB",
+    "TESTOWNER 7E4FDB",
+    "TESTOWNER 7A8A8A",
+    "TESTOWNER BAE61B"
+   ],
+   "grantors": [
+    "TESTOWNER 6370B8"
+   ],
+   "legal": [],
+   "number": "383522",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "MODIFICATIONS/EXTENSION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 47C9A0",
+    "TESTOWNER FC143B"
+   ],
+   "grantors": [
+    "TESTOWNER D4047D"
+   ],
+   "legal": [],
+   "number": "383519",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "UCC 1 STANDARD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B5BAA5 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 30BCE9"
+   ],
+   "legal": [],
+   "number": "383509",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DD58A8",
+    "TESTOWNER 3E0F03"
+   ],
+   "grantors": [
+    "TESTOWNER D0F623"
+   ],
+   "legal": [],
+   "number": "383510",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "PROBATE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A8A8A"
+   ],
+   "grantors": [
+    "TESTOWNER BFD1E1",
+    "TESTOWNER 1E058E"
+   ],
+   "legal": [],
+   "number": "383523",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "DISTRIBUTION DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER ED09D0"
+   ],
+   "grantors": [
+    "TESTOWNER 29342D",
+    "TESTOWNER 7A6EE8",
+    "TESTOWNER ADBE14"
+   ],
+   "legal": [],
+   "number": "383518",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D214A8"
+   ],
+   "grantors": [
+    "TESTOWNER 6AB6F7",
+    "TESTOWNER F896FE",
+    "TESTOWNER EF0A08"
+   ],
+   "legal": [],
+   "number": "383515",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A8A8A"
+   ],
+   "grantors": [
+    "TESTOWNER 281F9A",
+    "TESTOWNER BFD1E1"
+   ],
+   "legal": [],
+   "number": "383524",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "DISTRIBUTION DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 56D924",
+    "TESTOWNER B2741A",
+    "TESTOWNER 34613C"
+   ],
+   "grantors": [
+    "TESTOWNER BFD1E1",
+    "TESTOWNER 281F9A"
+   ],
+   "legal": [],
+   "number": "383525",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "DEED IN LIEU OF FORECLOSURE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6AB6F7"
+   ],
+   "grantors": [
+    "TESTOWNER D214A8"
+   ],
+   "legal": [],
+   "number": "383514",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2C9209",
+    "TESTOWNER 7B6F5C"
+   ],
+   "grantors": [
+    "TESTOWNER 2FF901",
+    "TESTOWNER 0271A2",
+    "TESTOWNER CAA7BA"
+   ],
+   "legal": [],
+   "number": "383512",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "WARRANTY DEED WITH RESERVED LIFE ESTATE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 15B193",
+    "TESTOWNER F818B4"
+   ],
+   "grantors": [
+    "TESTOWNER 82592A"
+   ],
+   "legal": [],
+   "number": "383507",
+   "page": "0"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 158,
+ "total": 158,
+ "unit": "party rows"
+}

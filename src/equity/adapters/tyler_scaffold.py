@@ -524,7 +524,7 @@ def discover(url: str, fetch: Fetch) -> Discovery:
         if re.search(r"claude|anthropic", robots, re.I):
             raise Refused(f"{base}: robots.txt names Claude crawlers")
         rp = urllib.robotparser.RobotFileParser()
-        rp.parse(robots.splitlines())
+        rp.parse(robots.lstrip("\ufeff").splitlines())  # a byte-order mark hides the first group
         if not rp.can_fetch(USER_AGENT, base + "search/"):
             raise Refused(f"{base}: robots.txt disallows the search")
     status, page = fetch(base + "user/disclaimer", None, {})

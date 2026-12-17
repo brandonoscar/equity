@@ -505,6 +505,24 @@ publisher_updates:
   tx.wood.recorder_index: null
   wa.garfield.recorder_index: null
   wa.lincoln.recorder_index: null
+  # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
+  nc.avery.recorder_index: null
+  nc.columbus.recorder_index: null
+  nc.mcdowell.recorder_index: null
+  nc.robeson.recorder_index: null
+  nc.transylvania.recorder_index: null
+  nc.yancey.recorder_index: null
+  tx.camp.recorder_index: null
+  tx.comanche.recorder_index: null
+  tx.coryell.recorder_index: null
+  tx.falls.recorder_index: null
+  tx.hardeman.recorder_index: null
+  tx.lampasas.recorder_index: null
+  tx.llano.recorder_index: null
+  tx.mitchell.recorder_index: null
+  tx.washington.recorder_index: null
+  ms.copiah.recorder_index: null
+  ms.lowndes.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6
