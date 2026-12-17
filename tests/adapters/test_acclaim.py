@@ -710,6 +710,13 @@ def test_a_grid_that_is_another_days_whole_grid_is_searched_again() -> None:
     body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert body["rows"] == [] and [r["item_id"] for r in body["other_day"]] == [2]
     assert [u for u, _ in t.posts if u == cfg.search_url] == [cfg.search_url] * 12
+    # oh.hamilton 1945-06-13: the whole month before is empty; a day of the latest two weeks
+    # shows other rows.
+    t = FakeAcclaim(cfg, [stray], then=[[stray], *[[]] * 31, [], [prior], [stray]])
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["rows"] == [] and [r["item_id"] for r in body["other_day"]] == [2]
+    days = [f for u, f in t.posts if u == cfg.search_url]
+    assert len(days) == 36 and days[-1] == days[0] and days[-2] not in days[2:33]
 
 
 def test_record_time() -> None:

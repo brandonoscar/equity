@@ -764,9 +764,14 @@ class AcclaimRecorderIndex(Adapter):
         again: the same rows again are `day`'s own answer (oh.hamilton 2007-03-17, a Saturday,
         shows the two rows of Sunday 2007-03-18, all that day's search shows); other rows stop.
         A month, not a week: oh.hamilton 1949-10-19 shows the one row of 1949-10-20, and every
-        day from 1949-10-11 to 1949-10-18 is empty; 1949-10-10 shows three rows of its own."""
-        for back in range(1, 32):
-            prior = day - timedelta(days=back)
+        day from 1949-10-11 to 1949-10-18 is empty; 1949-10-10 shows three rows of its own.
+        Where the whole month is empty too (oh.hamilton 1945-06-13 shows the one row of
+        1945-06-14; 1945-05-13 to 1945-06-12 show none), a day of the two weeks up to the
+        released-through date (or today) serves: any other rows prove the next grid fresh."""
+        recent = released_through(self._search_form()) or datetime.now(UTC).date()
+        tries = [day - timedelta(days=back) for back in range(1, 32)]
+        tries += [recent - timedelta(days=back) for back in range(14)]
+        for prior in tries:
             try:
                 prior_rows = self._searched_rows(prior)[1]
             except UnreadableDay:
@@ -775,7 +780,8 @@ class AcclaimRecorderIndex(Adapter):
                 break
         else:
             raise RuntimeError(f"{stop}: it is {other}'s whole grid, and every grid of the "
-                               "month before is empty or the same")  # fmt: skip
+                               "month before and of the latest two weeks is empty or the "
+                               "same")  # fmt: skip
         if {row_id(r) for r in self._searched_rows(day)[1]} != shown:
             raise RuntimeError(f"{stop}: it is {other}'s whole grid (a stale grid)")
 
