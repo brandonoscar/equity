@@ -715,6 +715,27 @@ def test_record_time() -> None:
         record_time(_ms(2026, 12, 1), None)
 
 
+def test_record_time_before_1987_is_read_by_the_servers_daylight_rule() -> None:
+    """co.eagle, nj.hudson and wa.chelan send 1986-04-25's midnight as daylight time (the
+    server's 1987-2006 rule starts it on the first Sunday of April, April 6), where the law of
+    1986 started it on April 27: read by the tz database it is 1986-04-24 23:00."""
+    assert record_time(_ms(1986, 4, 25, 6), "America/Denver") == "1986/04/25 00:00:00"
+    assert record_time(_ms(1986, 4, 25, 4), "America/New_York") == "1986/04/25 00:00:00"
+    assert record_time(_ms(1986, 4, 25, 22, 2), "America/Los_Angeles") == "1986/04/25 15:02:00"
+    assert record_time(_ms(1985, 4, 8, 6), "America/Denver") == "1985/04/08 00:00:00"
+    # Before the first Sunday of April, after the real start and after October: standard
+    # and daylight time as the law had them.
+    assert record_time(_ms(1986, 4, 4, 7), "America/Denver") == "1986/04/04 00:00:00"
+    assert record_time(_ms(1986, 4, 28, 6), "America/Denver") == "1986/04/28 00:00:00"
+    assert record_time(_ms(1986, 10, 27, 7), "America/Denver") == "1986/10/27 00:00:00"
+    # 1974: the law's daylight time from January 6; the server's from April 7.
+    assert record_time(_ms(1974, 1, 10, 7), "America/Denver") == "1974/01/10 00:00:00"
+    # From 1987 the server and the tz database agree; a zone without daylight time is as is.
+    assert record_time(_ms(1987, 4, 3, 7), "America/Denver") == "1987/04/03 00:00:00"
+    assert record_time(_ms(1987, 4, 6, 6), "America/Denver") == "1987/04/06 00:00:00"
+    assert record_time(_ms(1986, 4, 25, 7), "America/Phoenix") == "1986/04/25 00:00:00"
+
+
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
 def test_health(sid: str) -> None:
     cfg = _cfg(sid)

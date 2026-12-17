@@ -43,7 +43,7 @@ import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from functools import cache
 from pathlib import Path
@@ -385,15 +385,44 @@ def legal_text(cell: str | None) -> str:
 
 def record_time(value: Any, timezone: str | None) -> str:
     """A grid date as the grid shows it ('2026/12/01'); a Telerik '/Date(ms)/' becomes the
-    server's local time '2026/12/01 08:06:37' (the county's timezone)."""
+    server's local time '2026/12/01 08:06:37' (the county's timezone, by the server's own
+    daylight-saving rule: server_local)."""
     text = "" if value is None else " ".join(str(value).split())
     m = _MS_DATE.match(text)
     if m is None:
         return text
     if timezone is None:
         raise RuntimeError(f"grid date {text!r} needs the county's timezone in its config")
-    at = datetime.fromtimestamp(int(m.group(1)) / 1000, UTC).astimezone(ZoneInfo(timezone))
+    at = server_local(datetime.fromtimestamp(int(m.group(1)) / 1000, UTC), ZoneInfo(timezone))
     return at.strftime("%Y/%m/%d %H:%M:%S")
+
+
+def _sunday(year: int, month: int, *, last: bool) -> date:
+    """The first (or last) Sunday of a month."""
+    if last:
+        end = date(year + month // 12, month % 12 + 1, 1) - timedelta(days=1)
+        return end - timedelta(days=(end.weekday() - 6) % 7)
+    first = date(year, month, 1)
+    return first + timedelta(days=(6 - first.weekday()) % 7)
+
+
+def server_local(at: datetime, zone: ZoneInfo) -> datetime:
+    """The server's local wall time of a UTC instant. The tz database keeps each year's own
+    US daylight-saving dates; the server reads every year before 1987 by the 1987-2006 rule
+    (the first Sunday of April to the last Sunday of October, at 2:00), so 1967-1986 it is on
+    daylight time three weeks early (the law then began it on the last Sunday of April), and
+    1974-1975 not yet on the year's early start. co.eagle (America/Denver), nj.hudson and
+    wa.chelan send 1986-04-25's midnight as 06:00, 04:00 and 07:00 UTC, which the tz database
+    reads as 1986-04-24 23:00; Chelan's document 8604250079 is numbered for 1986-04-25. A zone
+    without daylight time keeps the tz database's reading."""
+    local = at.astimezone(zone)
+    if local.year >= 1987 or not datetime(1990, 7, 1, tzinfo=zone).dst():
+        return local.replace(tzinfo=None)
+    offset = (local.utcoffset() or timedelta()) - (local.dst() or timedelta())
+    wall = (at + offset).replace(tzinfo=None)  # standard time
+    start = datetime.combine(_sunday(wall.year, 4, last=False), time(2))
+    end = datetime.combine(_sunday(wall.year, 10, last=True), time(1))  # 2:00 daylight time
+    return wall + timedelta(hours=1) if start <= wall < end else wall
 
 
 def _amount(value: Any) -> float | None:
