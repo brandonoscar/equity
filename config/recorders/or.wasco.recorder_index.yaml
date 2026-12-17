@@ -1,0 +1,148 @@
+# Wasco County, OR: county clerk / recorder index on Helion Software's Digital Research Room (https://public.co.wasco.or.us/DigitalResearchRoomPublic/). Read by the generic adapter
+# src/equity/adapters/helion_drr.py (platform: helion_drr).
+#
+# Drafted on 2026-12-17 from the county's type list (the advanced search's document subtypes, by name: its result rows print the type by name alone). Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 46, excluded 4, lexicon 47, lexicon_neutral 1, lexicon_neutral_release_neutral 2, rule 7, rule_neutral_release_neutral 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: DIRECT names are the grantor side, INDIRECT the grantee side; in
+#    live rows (Polk, Yamhill, 2025-06-02) deeds of trust run from people to
+#    organizations (borrower/lender); reconveyances and releases name people and
+#    organizations on both sides, so releases keep other/other roles;
+#  - OR: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - a document with several titles is loaded under its first type.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: helion_drr
+source_id: or.wasco.recorder_index
+name: "Wasco County OR recorder index (Helion Digital Research Room)"
+state: OR
+county_name: Wasco
+county_fips: "41065"
+base_url: https://public.co.wasco.or.us/DigitalResearchRoomPublic/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://public.co.wasco.or.us/DigitalResearchRoomPublic/
+  summary: "Wasco County's Digital Research Room disclaimer (read in full 2026-12-17) limits liability and says images are not certified; no clause on automated access, robots, scraping or bulk download. The index search needs no login (sign-in is for purchases); no CAPTCHA on the disclaimer or search. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Disclaimer Wasco County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. However, Wasco County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which it links. Assessing accuracy and reliability of information is the responsibility of the user. All data contained herein is subject to change without notice. Wasco County shall not be liable for errors or omissions contained or for any damages in connection with the use of the information contained herein. Images from this website have not been certified as true, complete and exact as recorded with the Wasco County Clerk’s Office. Call us at 541-506-2530 to obtain information on how to request a certified copy. By clicking the \"I Agree\" button, or navigating to any other part of this site, you agree to the above terms. I Agree © 2000-2026 Helion Software, All rights reserved"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMPLIANCE": {name: "AFFIDAVIT OF COMPLIANCE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEXATION": {name: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINT SUCCESSOR TRUSTEE": {name: "APPOINT SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF JUDGMENT": {name: "ASSIGNMENT OF JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BOUNDARY LINE ADJUSTMENT": {name: "BOUNDARY LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BY LAWS": {name: "BY LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL": {name: "CANCEL", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "COMPLETION NOTICE": {name: "COMPLETION NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDOMINIUM PLAT": {name: "CONDOMINIUM PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION CONTRACT": {name: "CONSTRUCTION CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION LIEN": {name: "CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY LIEN": {name: "COUNTY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "COUNTY LIEN RELEASE": {name: "COUNTY LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANTS/RESTRICTIONS": {name: "COVENANTS/RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEFAULT": {name: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEFAULT RESCISSION": {name: "DEFAULT RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEPT REV LIEN": {name: "DEPT REV LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEPT REV LIEN RELEASE": {name: "DEPT REV LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISMISSAL": {name: "DISMISSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "DORMANT MINERAL INTEREST": {name: "DORMANT MINERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EMP DEPT LIEN": {name: "EMP DEPT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "EMP DEPT LIEN REL": {name: "EMP DEPT LIEN REL", doc_type: OTHER, grantors: other, grantees: other}
+  "EXEMPT MANUF STRUCTURE": {name: "EXEMPT MANUF STRUCTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL LIEN RELEASE": {name: "FEDERAL LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL PARTIAL LIEN RELEASE": {name: "FEDERAL PARTIAL LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "FINAL DECISION": {name: "FINAL DECISION", doc_type: OTHER, grantors: other, grantees: other}
+  "FORECLOSURE": {name: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "FORFEITURE": {name: "FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
+  "HAZARDOUS": {name: "HAZARDOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "INSTRUMENT PRESENTED BY POLITICAL SUBDIVISION": {name: "INSTRUMENT PRESENTED BY POLITICAL SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
+  "INSTRUMENT PRESENTED POLITICAL SUBDIVISION": {name: "INSTRUMENT PRESENTED POLITICAL SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
+  "INSTRUMENT RECOGNIZED UNDER LAW": {name: "INSTRUMENT RECOGNIZED UNDER LAW", doc_type: OTHER, grantors: other, grantees: other}
+  "INTERGOVERNMENTAL AGMTS": {name: "INTERGOVERNMENTAL AGMTS", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENTS": {name: "JUDGMENTS", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAST WILL AND TESTAMENT": {name: "LAST WILL AND TESTAMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE SUBORDINATION": {name: "LEASE SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LICENSE": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN RELEASE": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LINE OF CREDIT": {name: "LINE OF CREDIT", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MASTER FORM": {name: "MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
+  "MINES": {name: "MINES", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS RECORDING (HISTORICAL)": {name: "MISCELLANEOUS RECORDING (HISTORICAL)", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIS PENDENS RELEASE": {name: "NOTICE OF LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LOCATION": {name: "NOTICE OF LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTIAL REL OF JUDGMENT": {name: "PARTIAL REL OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL SATIS OF JUDGMENT": {name: "PARTIAL SATIS OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTITION": {name: "PARTITION", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMIT": {name: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POST MONUMENTATION": {name: "POST MONUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROOF OF SERVICE": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF CLAIMS AND WAIVER": {name: "RELEASE OF CLAIMS AND WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF JUDGMENT": {name: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REPLAT": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST": {name: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ROAD": {name: "ROAD", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "STATE LIEN": {name: "STATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE LIEN RELEASE": {name: "STATE LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBDIVISION": {name: "SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTION OF TRUSTEE": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "TAX DEF PROP PARTIAL RELEASE": {name: "TAX DEF PROP PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEF PROP RELEASE": {name: "TAX DEF PROP RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEF PROP SATIS": {name: "TAX DEF PROP SATIS", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEFERRED PROPERTY": {name: "TAX DEFERRED PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "UNIFORM COMMERCIAL CODE": {name: "UNIFORM COMMERCIAL CODE", doc_type: OTHER, grantors: other, grantees: other}
+  "UNKNOWN": {name: "UNKNOWN", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATION": {name: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "VOID": {name: "VOID", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WELL": {name: "WELL", doc_type: OTHER, grantors: other, grantees: other}
+  "WILDFIRE HAZARD ZONE": {name: "WILDFIRE HAZARD ZONE", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWL": {name: "WITHDRAWL", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "DEATH CERTIFICATE": "DEATH CERTIFICATE"
+  "DISSOLUTION MARRIAGE": "DISSOLUTION MARRIAGE"
+  "MARRIAGE": "MARRIAGE"
+  "PERFORM MARRIAGE (HISTORIC)": "PERFORM MARRIAGE (HISTORIC)"

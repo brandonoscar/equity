@@ -248,6 +248,45 @@ ms.copiah.recorder_index:
 ms.lowndes.recorder_index:
   min_interval_s: 3.0
 
+# Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
+# county per host; a day costs 3-4 requests to open the search plus one per 500 documents.
+
+nv.esmeralda.recorder_index:
+  min_interval_s: 3.0
+
+or.benton.recorder_index:
+  min_interval_s: 3.0
+
+or.harney.recorder_index:
+  min_interval_s: 3.0
+
+or.klamath.recorder_index:
+  min_interval_s: 3.0
+
+or.lincoln.recorder_index:
+  min_interval_s: 3.0
+
+or.malheur.recorder_index:
+  min_interval_s: 3.0
+
+or.polk.recorder_index:
+  min_interval_s: 3.0
+
+or.tillamook.recorder_index:
+  min_interval_s: 3.0
+
+or.umatilla.recorder_index:
+  min_interval_s: 3.0
+
+or.wasco.recorder_index:
+  min_interval_s: 3.0
+
+or.wheeler.recorder_index:
+  min_interval_s: 3.0
+
+or.yamhill.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

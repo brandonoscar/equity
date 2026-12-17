@@ -94,6 +94,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
 from equity.adapters.hi.maui_owners import MauiOwners
 from equity.adapters.ia.polk_parcels import PolkCountyParcels
@@ -259,6 +260,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
+    *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files

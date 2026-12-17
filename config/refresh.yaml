@@ -523,6 +523,19 @@ publisher_updates:
   tx.washington.recorder_index: null
   ms.copiah.recorder_index: null
   ms.lowndes.recorder_index: null
+  # Helion Digital Research Room (OR, NV): no cadence checked yet.
+  nv.esmeralda.recorder_index: null
+  or.benton.recorder_index: null
+  or.harney.recorder_index: null
+  or.klamath.recorder_index: null
+  or.lincoln.recorder_index: null
+  or.malheur.recorder_index: null
+  or.polk.recorder_index: null
+  or.tillamook.recorder_index: null
+  or.umatilla.recorder_index: null
+  or.wasco.recorder_index: null
+  or.wheeler.recorder_index: null
+  or.yamhill.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

@@ -1,5 +1,6 @@
-"""BIS "The Lookup" (NC), eDocTec PublicRecords (TX) and DuProcess Web Inquiry (MS): the shared
-day-index base and the three vendor parsers. Offline, pseudonymous."""
+"""BIS "The Lookup" (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS) and Helion
+Digital Research Room (OR, NV): the shared day-index base and the vendor parsers. Offline,
+pseudonymous."""
 
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from equity.adapters import bis_lookup as bis
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import edoctec_records as edt
+from equity.adapters import helion_drr as hel
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
@@ -147,7 +149,12 @@ def test_load_config_and_its_checks() -> None:
             di.load_config(_raw(**over))
 
 
-FACTORIES = (bis.bis_lookup_adapters, edt.edoctec_records_adapters, dup.duprocess_adapters)
+FACTORIES = (
+    bis.bis_lookup_adapters,
+    edt.edoctec_records_adapters,
+    dup.duprocess_adapters,
+    hel.helion_drr_adapters,
+)
 
 
 def test_committed_configs_are_registered_and_wired() -> None:
@@ -443,3 +450,136 @@ def test_duprocess_stops_where_the_county_requires_a_login() -> None:
     with pytest.raises(di.ChallengeError, match="requires a login"):
         a.search(DAY)
     assert not any("Criteria" in c for c in calls)
+
+
+# --- Helion Digital Research Room ---------------------------------------------------------
+
+HEL_BASE = "https://x.test/DigitalResearchRoom/"
+HEL_ANTIFORGERY = '<input name="__RequestVerificationToken" type="hidden" value="tok" />'
+HEL_DISCLAIMER = (
+    '<form action="/DigitalResearchRoom/Disclaimer" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="ReturnUrl" type="hidden" value="/DigitalResearchRoom/" />'
+    '<input name="Agreed" type="hidden" value="True" /></form>'
+)
+HEL_HOME = (
+    '<form action="/DigitalResearchRoom/" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="Criteria.Filter.LastName" type="text" value="" /></form>'
+    '<form action="/DigitalResearchRoom/" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="Filter.CurrentViewType" type="hidden" value="Document" />'
+    '<input name="Criteria.Filter.RecordingDateStart" type="text" value="" />'
+    '<input name="Criteria.Filter.RecordingDateEnd" type="text" value="" /></form>'
+)
+HEL_MORE = (
+    '<form action="/DigitalResearchRoom/RecordingSearch/NextResults" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input type="hidden" value="77" name="SearchId" /><input type="hidden" value="51"'
+    ' name="Start" /><input type="hidden" value="50" name="NumberToShow" /></form>'
+)
+
+
+def _hel_block(n: int, kind: str = "DOT: DEED OF TRUST", ref: str = "") -> str:
+    refs = (
+        '<strong class="bold-light">References:</strong></p><ul><li><a class="reference-link"'
+        f' href="#">{ref}</a></li></ul>'
+        if ref
+        else ""
+    )
+    return (
+        '<table class="table search-result"><div class="container row-header">'
+        f'<a class="recording-link" href="#">2025-{4000 + n:06d}</a>'
+        '<p><strong class="bold-light">Date Recorded:</strong> 06/02/2025 04:08 PM </p>'
+        f'<p><strong class="bold-light">Doc Type:</strong> {kind} </p>{refs}</div>'
+        f'<li class="result-subline"><strong class="bold-light">DIRECT:</strong>TESTOWNER G{n}</li>'
+        '<li class="result-subline"><strong class="bold-light">INDIRECT:</strong>TESTOWNER'
+        f' E{n}</li><span class="bold-light" aria-hidden="true">Sub</span> <span'
+        ' class="visually-hidden">Subdivision</span> <span>TEST SUBDIVISION</span>'
+        ' <span class="visually-hidden">Lot</span> <span>1</span></table>'
+    )
+
+
+def test_helion_search_agrees_then_pages_by_500() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        path = urlsplit(url).path
+        if path.endswith("/Disclaimer"):
+            return 200, HEL_DISCLAIMER
+        if path.endswith("/NextResults"):
+            assert (form["SearchId"], form["Start"], form["NumberToShow"]) == ("77", "1", "500")
+            return 200, "60 Results Found" + "".join(_hel_block(n) for n in range(60))
+        if method == "POST":
+            return 200, (
+                "60 Results Found Displaying results 1 - 50"
+                + "".join(_hel_block(n) for n in range(50))
+                + HEL_MORE
+            )
+        return 200, HEL_HOME
+
+    a, site = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                       county_fips="41053")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.cap) == (60, 60, 2, None)
+    agreed = [f for m, u, f in site.calls if m == "POST" and u.endswith("/Disclaimer")]
+    assert agreed == [{"__RequestVerificationToken": "tok", "ReturnUrl": "/DigitalResearchRoom/",
+                       "Agreed": "True"}]  # fmt: skip
+    search = [
+        f for m, u, f in site.calls if m == "POST" and u == "https://x.test/DigitalResearchRoom/"
+    ]
+    assert search[0]["Criteria.Filter.RecordingDateStart"] == "06/02/2025"
+    assert search[0]["Criteria.Filter.RecordingDateEnd"] == "06/02/2025"
+    assert "Criteria.Filter.LastName" not in search[0]
+    d = found.docs[0]
+    assert (d["number"], d["filed"], d["code"]) == ("2025-004000", "06/02/2025", "DOT")
+    assert d["grantors"] == ["TESTOWNER G0"] and d["grantees"] == ["TESTOWNER E0"]
+    assert d["legal"] == ["Subdivision TEST SUBDIVISION Lot 1"]
+
+
+def test_helion_reads_the_name_only_layout_and_a_site_without_disclaimer() -> None:
+    block = (
+        '<div class="table search-result"><a class="recording-link" href="#">2025-005119</a>'
+        '<span class="bold-light">Date Recorded:</span> 06/02/2025 03:50 PM'
+        '<span class="bold-light">Doc Type: </span> <span>DEED OF TRUST</span>'
+        '<div class="result-subline"><span class="bold-light">DIRECT:</span> TESTOWNER A </div>'
+        '<div class="result-subline"><span class="bold-light">INDIRECT:</span> TESTOWNER B </div>'
+        '<span class="result-subline"><span class="bold-light">Sub</span> <span>TEST'
+        ' SUBDIVISION</span></span><span class="result-subline"><span class="bold-light">Sct'
+        "</span> <span>21</span></span></div>"
+    )
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "POST":
+            return 200, "1 Results Found" + block
+        return 200, HEL_HOME  # the disclaimer URL lands on the search page
+
+    a, site = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                       county_fips="41071")  # fmt: skip
+    d = a.search(DAY).docs[0]
+    assert (d["code"], d["filed"], d["grantors"], d["grantees"]) == (
+        "DEED OF TRUST", "06/02/2025", ["TESTOWNER A"], ["TESTOWNER B"])  # fmt: skip
+    assert d["legal"] == ["Sub TEST SUBDIVISION Sct 21"]
+    assert not any(u.endswith("/Disclaimer") for m, u, _ in site.calls if m == "POST")
+
+
+def test_helion_refuses_an_answer_without_a_count() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, HEL_HOME if m == "GET" else "oops"),
+                    base_url=HEL_BASE, state="OR", county_fips="41053")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no result count"):
+        a.search(DAY)
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, "<html></html>"), base_url=HEL_BASE,
+                    state="OR", county_fips="41053")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no recording-date form"):
+        a.search(DAY)
+
+
+def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> None:
+    codes = {**CODES, "DR": CodeSpec("RELEASE", "other", "other", "releases", "DR")}
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, ""), codes=codes, state="OR",
+                    county_fips="41053", base_url=HEL_BASE)  # fmt: skip
+    rel = dict(_doc("2025-004001", "DR", ["TESTOWNER A"], ["TESTOWNER B"]),
+               refs=["2023-009317", "2023-009317", "2025-004001"])  # fmt: skip
+    dot = dict(_doc("2025-004002", "D/T", ["TESTOWNER A"], ["TESTOWNER B"]), refs=["2020-1"])
+    refs = _of(_norm(a, _body([rel, dot])), "instrument_ref")
+    assert [(r["from_uid"], r["to_uid"], r["ref_type"]) for r in refs] == [
+        ("nc.testcounty.recorder_index:2025-004001",
+         "nc.testcounty.recorder_index:2023-009317", "releases")]  # fmt: skip

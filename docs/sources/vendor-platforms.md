@@ -45,8 +45,9 @@ Raw probe responses were kept out of the repository (they hold real names).
 | masslandrecords.com, nylandrecords.com | 8 (MA), 2 (NY) | **Out** | Challenge page on the search. |
 | crmspublic.com, arcountyrecords.com | 3 (MS), 2 (AR) | **Out** | robots.txt disallows the search; arcountyrecords' robots.txt names Claude. |
 | NJ county clerks (NewVision SearchNG, PRESS) | 9 (NJ) | **Out** here | Atlantic, Camden, Mercer, Ocean and Bergen offer BrowserView (another session's platform) or a desktop client; Burlington and Passaic need a guest login or disallow in robots.txt; Monmouth answers 403, Cape May's robots.txt 503, Essex did not answer. |
-| Helion DigitalResearchRoom, Mediciland | 9 (OR 7, NV, WA), 2 (UT) | Not finished | Script-built pages behind a disclaimer; no gate found, the search route is not yet traced. |
-| theCountyRecorder.com | 6 (AZ) | Not finished | ASP.NET disclaimer for informational use, no automation clause; the date search is not yet traced. |
+| Helion Digital Research Room (`<host>/DigitalResearchRoom[Public]/`) | 30 probed (OR 24, NV 3, WA 2, ID 1) | **Built**, 12 counties (`helion_drr.py`) | ASP.NET MVC. A disclaimer with "I Agree" (accuracy and liability only, no automation clause) or none at all, then a recording-date form with no name: "N Results Found", 50 documents a page, then 500 a page. Each document gives its number, date, type, every DIRECT (grantor) and INDIRECT (grantee) party, legal fields and the documents it cites (loaded as instrument refs). Configured (checked 2026-12-17): Esmeralda NV; Benton, Harney, Klamath, Lincoln, Malheur, Polk, Tillamook, Umatilla, Wasco, Wheeler, Yamhill OR. Out: a reCAPTCHA on the disclaimer (Canyon ID; Clackamas, Coos, Crook, Hood River, Jackson, Josephine OR), a Cloudflare challenge (Douglas OR), robots.txt disallows (Deschutes, Marion OR; San Juan WA) or does not answer (Lincoln, White Pine NV; Curry, Jefferson, Sherman OR; Skamania WA). |
+| Mediciland | 2 (UT) | Not finished | Script-built pages behind a disclaimer; the search route is not yet traced. |
+| theCountyRecorder.com (Saul's Creek Engineering) | 6 (AZ) | Held | robots.txt 404; the disclaimer is informational use and liability only; the public search is free. The search takes a recording date range with no name, but two plain form posts for one Navajo day answered the site's "Unrecoverable Error" page (2026-12-17), so it was left there rather than send more; the page's own request would have to be traced in a browser. The "Index Book" pages are scanned images (OCR: out). Web Subscriptions and Corporate Services are the paid route. |
 | Computer Arts | 2 (ID) | Not finished | A date-only GET answers (about 12 documents a day) but prints no total, so completeness would rest on instrument-number continuity. |
 | landweb.dll, LandShark, landTract (MI) | 5 (MI) | Not finished | Stateful IntraWeb and similar apps; not traced. |
 | Tyler Self-Service, Virginia circuit clerks | 3 | Owner's call | Hanover, Rockingham and Harrisonburg pass every technical check, but Rockingham's disclaimer cites Va. Code 17.1-293: data "is not to be sold or posted on any other website or in any way redistributed to any third party". |
@@ -78,8 +79,14 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   are judgment liens there is the owner's call. Texas abstracts on eDocTec are listed.
 - **Thin rows.** DuProcess lists only the first grantor and grantee per instrument; the parcel
   id it prints stays in the legal text (no instrument-to-parcel link yet).
-- **Held.** Marion MS (new app, disclaimer not readable), Forsyth NC (other BIS page), Helion,
+- **Held.** Marion MS (new app, disclaimer not readable), Forsyth NC (other BIS page),
   theCountyRecorder, Computer Arts, Mediciland and the Michigan apps (rows above).
+- **Helion types.** Most counties' type lists are long (Tillamook 846, Umatilla 604) and most
+  names match no reviewed mapping, so they load as OTHER until reviewed; releases and
+  reconveyances keep neutral roles. Which recorded documents are judgment liens in Oregon and
+  Nevada is left open (no `judgment_filings.yaml` entry).
+- **theCountyRecorder trace.** Tracing its search in a browser would load the page's assets
+  faster than 2 s apart on that host: the owner's call.
 - **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
   nylandrecords and Delta counties would need the office's own bulk export or a records
   request; Judici sells civil dispositions (above). Nothing was sent.

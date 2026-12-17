@@ -103,7 +103,7 @@ class DayIndexConfig:
     terms: Mapping[str, Any]
 
 
-STATE_FIPS = {"MS": "28", "NC": "37", "TX": "48"}
+STATE_FIPS = {"MS": "28", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
@@ -368,6 +368,14 @@ class DayIndexAdapter(Adapter):
             amount_source=None,
             legal_desc_raw=" | ".join(legal) or None,
         )
+        if spec.ref:
+            # A document the index cites (Helion's References: a reconveyance's deed of
+            # trust), by its number in this same index.
+            for ref in dict.fromkeys(str(r).strip() for r in d.get("refs") or ()):
+                if ref and ref != number:
+                    yield ctx.fact("instrument_ref", from_uid=uid, to_uid=f"{self.source_id}:{ref}",
+                                   ref_type=spec.ref, scope_parcel_uid=None,
+                                   method="index_xref")  # fmt: skip
         grantors, grantees = list(d["grantors"]), list(d["grantees"])
         first, second = side_roles(cfg.creditor_sides.get(code), spec, grantors, grantees)
         yield from party_rows(
