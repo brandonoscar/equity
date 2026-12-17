@@ -26,6 +26,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
@@ -70,6 +71,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"]) for d in platform_configs(NEBRASKA_PLATFORM)
 )
+# Plus each Compiled Technologies IDX county (config/recorders/oh.*, wv.*: platform compiled_idx).
+INSTRUMENT_SOURCES += tuple(str(d["source_id"]) for d in platform_configs(COMPILED_IDX_PLATFORM))
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (

@@ -491,6 +491,44 @@ publisher_updates:
   ne.wayne.recorder_index: null
   ne.webster.recorder_index: null
   ne.york.recorder_index: null
+  # Compiled Technologies IDX counties (OH, WV): searched by date window, no stated cadence.
+  oh.crawford.recorder_index: null
+  oh.meigs.recorder_index: null
+  oh.noble.recorder_index: null
+  wv.boone.recorder_index: null
+  wv.brooke.recorder_index: null
+  wv.cabell.recorder_index: null
+  wv.doddridge.recorder_index: null
+  wv.fayette.recorder_index: null
+  wv.gilmer.recorder_index: null
+  wv.grant.recorder_index: null
+  wv.greenbrier.recorder_index: null
+  wv.hancock.recorder_index: null
+  wv.jefferson.recorder_index: null
+  wv.lewis.recorder_index: null
+  wv.lincoln.recorder_index: null
+  wv.logan.recorder_index: null
+  wv.marion.recorder_index: null
+  wv.marshall.recorder_index: null
+  wv.mason.recorder_index: null
+  wv.mineral.recorder_index: null
+  wv.mingo.recorder_index: null
+  wv.nicholas.recorder_index: null
+  wv.ohio.recorder_index: null
+  wv.pendleton.recorder_index: null
+  wv.pleasants.recorder_index: null
+  wv.pocahontas.recorder_index: null
+  wv.preston.recorder_index: null
+  wv.randolph.recorder_index: null
+  wv.ritchie.recorder_index: null
+  wv.roane.recorder_index: null
+  wv.summers.recorder_index: null
+  wv.taylor.recorder_index: null
+  wv.tucker.recorder_index: null
+  wv.tyler.recorder_index: null
+  wv.wayne.recorder_index: null
+  wv.wirt.recorder_index: null
+  wv.wood.recorder_index: null
   ny.orleans.recorder_index: null
   tx.andrews.recorder_index: null
   tx.ector.recorder_index: null

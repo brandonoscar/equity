@@ -1,0 +1,39 @@
+{
+ "from": "2026-11-02",
+ "partial": true,
+ "rows": [
+  {
+   "book_page": "278 @ 703",
+   "cross_date": "",
+   "date": "11/02/2026",
+   "description": "LOT 1 TEST SUBDIVISION",
+   "instrument": "118173",
+   "name": "TESTOWNER 5F703F",
+   "other": "",
+   "pages": "4",
+   "seq": "1",
+   "status": "Verified",
+   "sub": "GRANTOR",
+   "sub2": "",
+   "type": "DEED"
+  },
+  {
+   "book_page": "278 @ 703",
+   "cross_date": "",
+   "date": "11/02/2026",
+   "description": "LOT 1 TEST SUBDIVISION",
+   "instrument": "118173",
+   "name": "TESTOWNER 0E45CE",
+   "other": "",
+   "pages": "4",
+   "seq": "2",
+   "status": "Verified",
+   "sub": "GRANTEE",
+   "sub2": "",
+   "type": "DEED"
+  }
+ ],
+ "rows_read": 7,
+ "to": "2026-11-02",
+ "total": 7
+}
