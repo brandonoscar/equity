@@ -536,6 +536,10 @@ publisher_updates:
   or.wasco.recorder_index: null
   or.wheeler.recorder_index: null
   or.yamhill.recorder_index: null
+  # Computer Arts Recorded Documents (ID): no cadence checked yet.
+  id.washington.recorder_index: null
+  # BIS name-pick search (Forsyth NC): no cadence checked yet.
+  nc.forsyth.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

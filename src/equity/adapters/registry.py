@@ -16,9 +16,11 @@ from equity.adapters.assessment_ratios import (
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
 from equity.adapters.bis_lookup import bis_lookup_adapters
+from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
+from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
@@ -261,6 +263,8 @@ _ALL: tuple[type[Adapter], ...] = (
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
+    *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
+    *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files

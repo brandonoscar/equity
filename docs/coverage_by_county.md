@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1458). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1460). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -25,7 +25,7 @@ Cost model as the source rows state it: free (1458). Adapters never log in or pa
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
-| ID | 44 | 7 | 7 | 1 | parcels (2), recorder (4), court (1) | parcels (1) |
+| ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 10 | 43 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1458). Adapters never log in or pa
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 0 | 0 | 2 | — | parcels (1), other (1) |
-| NC | 100 | 17 | 23 | 2 | parcels (1), recorder (6), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 0 | 0 | 3 | — | parcels (2), other (1) |
@@ -443,6 +443,7 @@ Cost model as the source rows state it: free (1458). Adapters never log in or pa
 | Teton County | 16081 | Recorder index | `id.teton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Twin Falls County | 16083 | Parcels / owners | `id.twin_falls.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valley County | 16085 | Recorder index | `id.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Washington County | 16087 | Recorder index | `id.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## IL
 
@@ -788,6 +789,7 @@ Cost model as the source rows state it: free (1458). Adapters never log in or pa
 | Columbus County | 37047 | Recorder index | `nc.columbus.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cumberland County | 37051 | Other | `nc.fayetteville.code_enforcement` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Durham County | 37063 | Other | `nc.durham.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
+| Forsyth County | 37067 | Recorder index | `nc.forsyth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Forsyth County | 37067 | Tax | `nc.forsyth.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |

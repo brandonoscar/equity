@@ -214,6 +214,8 @@ sources:
   or.wasco.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.wheeler.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.yamhill.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
+  nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien

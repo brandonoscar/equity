@@ -15,6 +15,8 @@ import pytest
 import yaml
 
 from equity.adapters import bis_lookup as bis
+from equity.adapters import bis_namepick as bnp
+from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import edoctec_records as edt
@@ -154,6 +156,8 @@ FACTORIES = (
     edt.edoctec_records_adapters,
     dup.duprocess_adapters,
     hel.helion_drr_adapters,
+    ca.computer_arts_adapters,
+    bnp.bis_namepick_adapters,
 )
 
 
@@ -592,3 +596,174 @@ def test_helion_reads_an_empty_day() -> None:
     a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR", county_fips="41069")
     found = a.search(DAY)
     assert (found.total, found.read, found.docs) == (0, 0, [])
+
+
+# --- Computer Arts --------------------------------------------------------------------------
+
+CA_BASE = "https://rec.test/"
+
+
+def _ca_row(n: int, kind: str, desc: str = "LOT 1 TEST SUBDIVISION") -> str:
+    return (f"<tr><td>{n}</td><td>06/02/2025</td><td>1</td><td>TESTOWNER SUBMITTER</td><td>"
+            f"</td><td>{kind}</td><td>{desc}</td></tr>")  # fmt: skip
+
+
+def _ca_day(rows: list[str]) -> str:
+    body = "".join(rows) or (
+        '<tr><td colspan="6"> No records were found for the search critera: </td></tr>'
+    )
+    return f"<table><thead><tr><th>Instrument#</th></tr></thead><tbody>{body}</tbody></table>"
+
+
+def _ca_detail(n: int, kind: str, desc: str, names: list[tuple[str, str]]) -> str:
+    rows = "".join(f"<tr><td>{name}</td><td>{side}</td></tr>" for name, side in names)
+    return (f'<input id="INNUMB" name="INNUMB" readonly="readonly" type="text" value="{n}" />'
+            f'<textarea id="FullType" name="FullType"> 310 {kind} </textarea>'
+            f'<textarea id="INDES1" name="INDES1" rows="2"> {desc} </textarea>'
+            '<input id="FullSection" name="FullSection" type="text" value=" / / / " />'
+            "<h3>Grantors / Grantees</h3><table><thead><tr><th>Name</th><th>Type</th></tr>"
+            f"</thead><tbody>{rows}</tbody></table>")  # fmt: skip
+
+
+def test_computer_arts_searches_the_day_then_reads_each_kept_document() -> None:
+    details = {
+        "101": _ca_detail(101, "D/T", "LOT 1 TEST SUBDIVISION",
+                          [("TESTOWNER ANNE", "R - Grantor"), ("TESTOWNER BANK", "E - Grantee"),
+                           ("TESTOWNER NOTARY", "N - Notary")]),
+        "102": _ca_detail(102, "DEED", "RELEASE OF #000099 / #000098",
+                          [("TESTOWNER BOB", "R - Grantor"), ("TESTOWNER CAROL", "E - Grantee")]),
+    }  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "/Home/InstDetails/" in url:
+            return 200, details[url.rsplit("/", 1)[1]]
+        assert form["FromDate"] == form["ToDate"] == "2025-06-02" and "NameSearch=&" in url
+        return 200, _ca_day([_ca_row(101, "D/T"), _ca_row(102, "DEED", "X"),
+                             _ca_row(103, "MARR")])  # fmt: skip
+
+    a, site = _adapter(ca.ComputerArts, handler, base_url=CA_BASE, state="ID",
+                       county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap) == (3, "documents", 3, ca.CAP)
+    assert [d["number"] for d in found.docs] == ["101", "102"]  # the excluded type is not read
+    assert not any(u.endswith("/103") for _m, u, _f in site.calls)
+    first, second = found.docs
+    assert (first["grantors"], first["grantees"], first["unsided"]) == (
+        ["TESTOWNER ANNE"],
+        ["TESTOWNER BANK"],
+        1,
+    )
+    assert first["legal"] == ["LOT 1 TEST SUBDIVISION"] and first["refs"] == []
+    assert second["refs"] == ["000099", "000098"]
+    assert (second["book"], second["page"]) == (None, None)
+
+
+def test_computer_arts_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _adapter(ca.ComputerArts, lambda m, u, f: (200, _ca_day([])), base_url=CA_BASE,
+                    state="ID", county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.docs) == (0, [])
+    b, _ = _adapter(ca.ComputerArts, lambda m, u, f: (200, "<p>Server Error</p>"),
+                    base_url=CA_BASE, state="ID", county_fips="16087")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+
+    def no_detail(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, ("<p>nothing</p>" if "InstDetails" in url else _ca_day([_ca_row(5, "DEED")]))
+
+    c, _ = _adapter(ca.ComputerArts, no_detail, base_url=CA_BASE, state="ID",
+                    county_fips="16087")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no detail page for 5"):
+        c.search(DAY)
+
+
+# --- BIS name-pick (Forsyth) ----------------------------------------------------------------
+
+BNP_BASE = "https://deeds.test/"
+
+
+def _bnp_pick(picks: list[tuple[int, int]]) -> str:
+    boxes = "".join(f"<input type = 'checkbox' value = '{e}' name = 'entityID[{e}]' id='{e}' "
+                    f"onchange=\"updateRecCount('{n}','{e}')\">" for e, n in picks)  # fmt: skip
+    return (f"<script>var totalReturned = '{sum(n for _, n in picks)}';</script>"
+            f"<p>{len(picks)} Names Found / &nbsp;Records Found</p><form name='frm'>{boxes}"
+            "</form>")  # fmt: skip
+
+
+def _bnp_group(name: str, side: str, rows: list[tuple[int, str, str]]) -> str:
+    out = (f"<tr><td colspan = 7 bgcolor = '#CCCCCC'>\n <b>{name} ({side}) </b></td></tr>"
+           "<tr><td width = '10%'><b>Date</td></tr>")  # fmt: skip
+    for n, kind, ref in rows:
+        cite = f'<a href="forsythDetailScreen.php?inst_num={ref}">RE 1 2</a>' if ref else " &nbsp;"
+        out += (f'<tr bgcolor="#FFFFFF">\n<td>\n<a href="forsythDetailScreen.php?inst_num={n}">'
+                f"\n06/02/2025</a></td><td>RE-003866-002557 &nbsp;</td><td>{kind} &nbsp;</td>"
+                f"<td>LOT 1 TEST SUBDIVISION &nbsp;</td><td>TESTOWNER OTHER &nbsp;</td>"
+                f"<td>{cite}</td><td>Img</td></tr>")  # fmt: skip
+    return out
+
+
+def test_bis_namepick_batches_stay_under_the_display_cap() -> None:
+    assert bnp.batches([("1", 1500), ("2", 400), ("3", 200), ("4", 2500), ("5", 1)]) == [
+        ["1", "2"],
+        ["3"],
+        ["4"],
+        ["5"],
+    ]
+
+
+def test_bis_namepick_picks_every_name_then_merges_the_listing() -> None:
+    listing = (_bnp_group("TESTOWNER ANNE", "Grantor", [(2025000001, "DEED OF TRUST", 0)])
+               + _bnp_group("TESTOWNER BANK", "Grantee", [(2025000001, "DEED OF TRUST", 0)])
+               + _bnp_group("TESTOWNER BOB", "Grantor", [(2025000002, "SATISFACTION",
+                                                          2006005415)]))  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("testNameSearch.php?Accept=Accept"):
+            return 200, "<form></form>"
+        if url.endswith("testNamePick.php"):
+            assert form["start_date"] == form["end_date"] == "06/02/2025"
+            assert form["last_name"] == "" and form["instType[ALL]"] == "ALL"
+            return 200, _bnp_pick([(11, 1), (12, 1), (13, 1)])
+        assert url.endswith("testNameDisplay.php")
+        assert sorted(k for k in form if k.startswith("entityID")) == [
+            "entityID[11]",
+            "entityID[12]",
+            "entityID[13]",
+        ]
+        return 200, f"<table>{listing}</table>"
+
+    a, _ = _adapter(bnp.BisNamePick, handler, base_url=BNP_BASE)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.pages) == (3, "party rows", 3, 1)
+    first, second = found.docs
+    assert first["number"] == "2025000001" and first["code"] == "DEED OF TRUST"
+    assert (first["grantors"], first["grantees"]) == (["TESTOWNER ANNE"], ["TESTOWNER BANK"])
+    assert (first["book"], first["page"], first["refs"]) == ("3866", "2557", [])
+    assert second["refs"] == ["2006005415"] and second["grantees"] == []
+
+
+def test_bis_namepick_refuses_missing_counts_and_short_listings() -> None:
+    a, _ = _adapter(bnp.BisNamePick, lambda m, u, f: (200, "<p>Error</p>"), base_url=BNP_BASE)
+    with pytest.raises(di.SearchRefused, match="no name count"):
+        a.search(DAY)
+
+    def short(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("NamePick.php"):
+            return 200, _bnp_pick([(11, 2)])
+        return 200, _bnp_group("TESTOWNER ANNE", "Grantor", [(1, "DEED", 0)])
+
+    b, _ = _adapter(bnp.BisNamePick, short, base_url=BNP_BASE)
+    with pytest.raises(di.SearchRefused, match="1 records read, the site counts 2"):
+        b.search(DAY)
+
+
+def test_bis_namepick_reads_an_empty_day_without_a_listing() -> None:
+    empty = "<p>0 Names Found / &nbsp;Records Found</p><script>var totalReturned = '';</script>"
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert not url.endswith("NameDisplay.php")
+        return 200, empty if url.endswith("NamePick.php") else "<form></form>"
+
+    a, _ = _adapter(bnp.BisNamePick, handler, base_url=BNP_BASE)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.docs) == (0, 0, 0, [])

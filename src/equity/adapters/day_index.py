@@ -103,7 +103,7 @@ class DayIndexConfig:
     terms: Mapping[str, Any]
 
 
-STATE_FIPS = {"MS": "28", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
+STATE_FIPS = {"ID": "16", "MS": "28", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:

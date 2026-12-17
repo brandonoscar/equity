@@ -27,6 +27,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
+from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
+from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
@@ -71,7 +73,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
-# the day-index vendors (BIS The Lookup NC, eDocTec TX, DuProcess MS, Helion OR and NV).
+# the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
+# and NV, Computer Arts ID).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -80,6 +83,8 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
         HELION_PLATFORM,
+        COMPUTER_ARTS_PLATFORM,
+        BIS_NAMEPICK_PLATFORM,
     )
     for d in platform_configs(platform)
 )
