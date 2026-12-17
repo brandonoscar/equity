@@ -15,11 +15,13 @@ import pytest
 import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
+from equity.adapters.record import pseudonym
 from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.tyler_selfservice import (
     CREDITOR_NAMES,
     MIN_INTERVAL_FLOOR_S,
     ROLES,
+    UNSIDED,
     CaptchaRequired,
     CodeSpec,
     ConfigError,
@@ -30,7 +32,9 @@ from equity.adapters.tyler_selfservice import (
     all_tyler_selfservice_adapters,
     book_page,
     check_challenge,
+    heading_parties,
     load_config,
+    parse_doc_type,
     parse_related,
     parse_rows,
     side_roles,
@@ -172,7 +176,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 32
+    assert len(COUNTIES) == 33
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -543,6 +547,167 @@ def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:
         "LOT 1 TEST SUBDIVISION", "NO LEGAL DESCRIPTION"]  # fmt: skip
 
 
+# --- parties in the heading (Garfield WA) -------------------------------------------------
+
+GSID = "wa.garfield.recorder_index"
+G_BETWEEN = "<div>Recording Date is between Jun 2, 2025 and Jun 2, 2025</div>"
+G_BOOK = _col("BookPage", [])
+
+
+def _g_row(docid: str, number: str, *groups: list[str]) -> str:
+    return _row(docid, [number, *(" &nbsp; ".join(g) for g in groups)], G_BOOK)
+
+
+G_ROWS = {
+    # Two groups: grantors, then grantees.
+    "G1": _g_row("G1", "2025000201", ["TESTOWNER AA"], ["TESTOWNER BANK NA", "TESTOWNER TR"]),
+    # One group, which the Grantor name search lists.
+    "G2": _g_row("G2", "2025000202", ["TESTOWNER CC", "TESTOWNER DD"]),
+    # One group that neither name search lists.
+    "G3": _g_row("G3", "2025000203", ["TESTOWNER EE"]),
+    # No names at all.
+    "G4": _g_row("G4", "2025000204"),
+}
+G_TYPES = {"G1": "DEED OF TRUST", "G2": "STATUTORY WARRANTY DEED", "G3": "APPLICATION",
+           "G4": "POWER OF ATTORNEY"}  # fmt: skip
+
+
+def _doc_page(doc_type: str) -> str:
+    return (
+        '<ul class="ui-listview"><li data-role="list-divider" data-theme="a" class="ui-li-'
+        'divider ui-bar-a ui-first-child" role="heading" aria-level="1"> Document Type </li> '
+        f'<li class="ui-li-static ui-body-inherit ui-last-child"> {doc_type} </li></ul>'
+        '<div id="documentPresentation"><div></div></div>'
+    )
+
+
+def _garfield() -> FakeSite:
+    form = (
+        '<form><input name="field_rdate_DOT_StartDate"><input name="field_rdate_DOT_EndDate">'
+        '<input name="field_GrantorID"><input name="field_GranteeID">'
+    )
+    one, none = (
+        '{"validationMessages":{},"totalPages":1}',
+        '{"validationMessages":{},"totalPages":0}',
+    )
+    refused = '{"validationMessages":{"field_GranteeID":"not a name"},"totalPages":0}'
+    return FakeSite({
+        "/web/search/DOCSEARCH558S1 GET": (200, form),
+        # The day; G2 by Grantor (listed); G3 by Grantor (none), then by Grantee (refused).
+        "/web/searchPost/DOCSEARCH558S1 POST": [(200, one), (200, one), (200, none),
+                                                (200, refused)],
+        "/web/searchResults/DOCSEARCH558S1 GET": [
+            (200, G_BETWEEN + "".join(G_ROWS.values())
+             + "<span>Showing page 1 of 1 for 4 Total Results</span>"),
+            (200, G_BETWEEN + G_ROWS["G2"]),
+        ],
+        **{f"/web/document/{d} GET": (200, _doc_page(t)) for d, t in G_TYPES.items()},
+    })  # fmt: skip
+
+
+def test_heading_parties_keep_each_group_in_its_place() -> None:
+    number, cols = heading_parties(" 20250180 &nbsp;&#149;&nbsp; TESTOWNER A &nbsp; TESTOWNER B "
+                                   "&nbsp;&#149;&nbsp; TESTOWNER C &amp; D INC ")  # fmt: skip
+    assert number == "20250180"
+    assert cols == {"Grantor": {"count": 2, "values": ["TESTOWNER A", "TESTOWNER B"]},
+                    "Grantee": {"count": 1, "values": ["TESTOWNER C & D INC"]}}  # fmt: skip
+    # An empty first group stays the grantors: the grantees never move up.
+    _, cols = heading_parties("7 &nbsp;&#149;&nbsp; &nbsp;&#149;&nbsp; TESTOWNER C")
+    assert cols["Grantor"]["values"] == [] and cols["Grantee"]["values"] == ["TESTOWNER C"]
+    # One group could be either side; none is no names.
+    assert heading_parties("7 &nbsp;&#149;&nbsp; TESTOWNER A")[1] == {
+        UNSIDED: {"count": 1, "values": ["TESTOWNER A"]}}  # fmt: skip
+    assert heading_parties(" 20170105 ") == ("20170105", {})
+    with pytest.raises(SearchRefused, match="3 name groups"):
+        heading_parties("7 &#149; A &#149; B &#149; C")
+    rows = parse_rows("".join(G_ROWS.values()), "parties_heading")
+    assert [(r["number"], r["desc"], r["volref"], r["stamp"], sorted(r["cols"])) for r in rows] == [
+        ("2025000201", None, None, None, ["BookPage", "Grantee", "Grantor"]),
+        ("2025000202", None, None, None, ["BookPage", UNSIDED]),
+        ("2025000203", None, None, None, ["BookPage", UNSIDED]),
+        ("2025000204", None, None, None, ["BookPage"]),
+    ]
+    assert parse_doc_type(_doc_page("STATUTORY WARRANTY DEED")) == "STATUTORY WARRANTY DEED"
+    assert parse_doc_type("<html></html>") is None
+
+
+def test_parties_heading_reads_types_and_puts_a_lone_group_to_the_name_fields() -> None:
+    a, site = _adapter(_garfield(), sid=GSID)
+    assert a.cfg.row_layout == "parties_heading"
+    content = a.fetch(FetchRequest({"day": "2025-06-02"})).content
+    body = json.loads(content)
+    assert site.requests() == [
+        "GET /web/user/disclaimer", "POST /web/user/disclaimer",
+        "GET /web/search/DOCSEARCH558S1",
+        "POST /web/searchPost/DOCSEARCH558S1", "GET /web/searchResults/DOCSEARCH558S1",
+        "GET /web/document/G1", "GET /web/document/G2", "GET /web/document/G3",
+        "GET /web/document/G4",
+        # G2: listed by its first name in the Grantor field.
+        "POST /web/searchPost/DOCSEARCH558S1", "GET /web/searchResults/DOCSEARCH558S1",
+        # G3: no Grantor result, and the Grantee search is refused.
+        "POST /web/searchPost/DOCSEARCH558S1", "POST /web/searchPost/DOCSEARCH558S1",
+    ]  # fmt: skip
+    posted = [dict(parse_qsl((d or b"").decode())) for m, u, _, d in site.calls
+              if m == "POST" and "searchPost" in u]  # fmt: skip
+    assert posted[0] == {"field_rdate_DOT_StartDate": "6/2/2025",
+                         "field_rdate_DOT_EndDate": "6/2/2025"}  # fmt: skip
+    assert posted[1]["field_GrantorID"] == "TESTOWNER CC"
+    assert posted[1]["field_rdate_DOT_StartDate"] == "6/2/2025"
+    assert posted[3]["field_GranteeID"] == "TESTOWNER EE"
+    by_number = {r["number"]: r for r in body["rows"]}
+    assert {n: r["desc"] for n, r in by_number.items()} == {
+        "2025000201": "DEED OF TRUST", "2025000202": "STATUTORY WARRANTY DEED",
+        "2025000203": "APPLICATION", "2025000204": "POWER OF ATTORNEY"}  # fmt: skip
+    assert by_number["2025000202"]["side_from"] == "field_GrantorID"
+    assert sorted(by_number["2025000202"]["cols"]) == ["BookPage", "Grantor"]
+    assert UNSIDED in by_number["2025000203"]["cols"]
+
+    rows = _rows(a, content)
+    parties = {p["party_id"]: p["raw_name"] for p in _of(rows, "party")}
+    roles = {(ip["instrument_uid"].split(":")[1], parties[ip["party_id"]]): ip["role"]
+             for ip in _of(rows, "instrument_party")}  # fmt: skip
+    assert roles == {
+        ("2025000201", "TESTOWNER AA"): "borrower",
+        ("2025000201", "TESTOWNER BANK NA"): "lender",
+        ("2025000201", "TESTOWNER TR"): "lender",
+        ("2025000202", "TESTOWNER CC"): "grantor",
+        ("2025000202", "TESTOWNER DD"): "grantor",
+        ("2025000203", "TESTOWNER EE"): "other",
+    }
+    issues = {(i["issue_code"], i["detail"]["document"]) for i in _of(rows, "data_issue")}
+    assert issues == {("party_side_unknown", "2025000203"), ("no_parties_indexed", "2025000204")}
+    inst = {i["instrument_number"]: i for i in _of(rows, "instrument")}
+    assert inst["2025000201"]["doc_type"] == "DEED_OF_TRUST"
+    assert all(i["recorded_on"] == date(2025, 6, 2) for i in inst.values())
+
+
+def test_parties_heading_needs_the_name_fields_on_the_form() -> None:
+    site = _garfield()
+    site.routes["/web/search/DOCSEARCH558S1 GET"] = (
+        200,
+        '<form><input name="field_rdate_DOT_StartDate"><input name="field_GrantorID">',
+    )
+    a, _ = _adapter(site, sid=GSID)
+    with pytest.raises(SearchRefused, match="no field_GranteeID name field"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_config_rejects_an_unknown_row_layout(tmp_path: Path) -> None:
+    src = (CONFIG_DIR / "recorders" / f"{GSID}.yaml").read_text()
+    bad = tmp_path / f"{GSID}.yaml"
+    bad.write_text(src.replace("row_layout: parties_heading", "row_layout: names_first", 1))
+    with pytest.raises(ConfigError, match="row_layout"):
+        load_config(bad)
+
+
+def test_scrub_fixture_pseudonymizes_a_group_of_unknown_side() -> None:
+    a, _ = _adapter(_garfield(), sid=GSID)
+    raw = a.fetch(FetchRequest({"day": "2025-06-02"})).content
+    data = json.loads(by_source_id(GSID).scrub_fixture(raw))  # type: ignore[attr-defined]
+    lone = next(r for r in data["rows"] if r["number"] == "2025000203")
+    assert lone["cols"][UNSIDED]["values"] == [pseudonym("name", "TESTOWNER EE")]
+
+
 # --- recorded fixtures ---------------------------------------------------------------------
 
 
@@ -558,7 +723,7 @@ def test_recorded_fixture_is_pseudonymized_and_parses(sid: str) -> None:
     assert data["day"] == "2025-06-02" and data["rows"]
     for r in data["rows"]:
         for label, col in r["cols"].items():
-            if label.startswith(("Grantor", "Grantee")):
+            if label.startswith(("Grantor", "Grantee", UNSIDED)):
                 assert all(v.startswith("TESTOWNER ") for v in col["values"]), (sid, label)
             if label.startswith("Legal"):
                 assert set(col["values"]) <= {"LOT 1 TEST SUBDIVISION"} | {

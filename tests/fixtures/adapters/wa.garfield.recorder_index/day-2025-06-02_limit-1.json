@@ -1,0 +1,139 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 5,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "BookPage": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DCB009",
+      "TESTOWNER F048AC"
+     ]
+    }
+   },
+   "desc": "BUILDING PERMIT",
+   "docid": "DOC603S7",
+   "number": "20250182",
+   "related": null,
+   "side_from": "field_GrantorID",
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "BookPage": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4EF7B4 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 39F37D LLC"
+     ]
+    }
+   },
+   "desc": "MEMORANDUM OF AGREEMENT",
+   "docid": "DOC603S3",
+   "number": "20250181",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "BookPage": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 41D419 INC",
+      "TESTOWNER 50EC94",
+      "TESTOWNER F92EE3 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BFA8BC"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC603S6",
+   "number": "20250180",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "BookPage": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BFA8BC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B85D87"
+     ]
+    }
+   },
+   "desc": "STATUTORY WARRANTY DEED",
+   "docid": "DOC603S5",
+   "number": "20250179",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "BookPage": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D8DAAD"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 61154C",
+      "TESTOWNER 1C324F"
+     ]
+    }
+   },
+   "desc": "APPLICATION",
+   "docid": "DOC603S4",
+   "number": "20250178",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH558S1",
+ "total": 5
+}
