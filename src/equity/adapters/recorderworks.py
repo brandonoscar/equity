@@ -69,6 +69,7 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
 _TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+_EXPIRED = re.compile(r"session has expired", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
 _DOCID = re.compile(r'class="EntityTitleDocId"\s+value="(\d+)"|[?&;]docid=(\d+)')
@@ -82,6 +83,10 @@ HEALTH_DAY = date(2026, 12, 1)
 
 class SearchTooLarge(RuntimeError):
     """The server refused a search as too large a range of documents."""
+
+
+class SessionExpired(RuntimeError):
+    """The server dropped the search session (seen on San Mateo after hours of searching)."""
 
 
 @dataclass(frozen=True)
@@ -229,7 +234,7 @@ class RecorderWorks(Adapter):
             resp = client.post_form(url, fields)
         text = self._check(url, resp)
         if "refreshPage:" in text:
-            raise RuntimeError(f"{self.source_id}: the search session expired")
+            raise SessionExpired(f"{self.source_id}: the search session expired")
         return text
 
     def open_session(self) -> None:
@@ -255,13 +260,27 @@ class RecorderWorks(Adapter):
         if head.strip() == "ResultCount0:":
             return 0, []
         if head.strip():
-            raise RuntimeError(f"{self.source_id}: server message: {_text(head)[:200]}")
+            message = _text(head)[:200]
+            if _EXPIRED.search(message):
+                raise SessionExpired(f"{self.source_id}: server message: {message}")
+            raise RuntimeError(f"{self.source_id}: server message: {message}")
         return parse_results(text)
 
     def search(
         self, day: date, codes: tuple[str, ...], all_pages: bool = True
     ) -> tuple[int, list[dict[str, Any]], int]:
-        """(total, rows, pages read) of the documents of these codes recorded on `day`."""
+        """(total, rows, pages read) of the documents of these codes recorded on `day`. If the
+        server drops the session, a fresh one is opened and the whole search read again, once:
+        pages belong to the session that ran the search."""
+        try:
+            return self._search(day, codes, all_pages)
+        except SessionExpired:
+            self.open_session()
+            return self._search(day, codes, all_pages)
+
+    def _search(
+        self, day: date, codes: tuple[str, ...], all_pages: bool
+    ) -> tuple[int, list[dict[str, Any]], int]:
         cfg = self.config
         stamp = day.strftime("%m/%d/%Y")
         query = {"FromDate": stamp, "ToDate": stamp,
