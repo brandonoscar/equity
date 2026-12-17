@@ -8,7 +8,9 @@ DOC_TYPES: tuple[str, ...] = (
     "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS", "MECHANICS_LIEN",
     "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "FIXTURE_FILING",
     "LAND_CONTRACT", "LEASE", "POWER_OF_ATTORNEY", "COURT_ORDER", "AFFIDAVIT",
-    "NOTICE_OF_DEFAULT", "NOTICE_OF_SALE", "ASSIGNMENT_OF_RENTS", "EASEMENT", "OTHER",
+    "NOTICE_OF_DEFAULT", "NOTICE_OF_SALE", "ASSIGNMENT_OF_RENTS", "EASEMENT",
+    "TRANSFER_ON_DEATH_DEED", "LIEN_RELEASE_BOND", "HOMESTEAD_DECLARATION",
+    "AFFIDAVIT_OF_AFFIXATION", "RESTRICTIVE_COVENANT", "NOTICE_TO_PRESERVE_INTEREST", "OTHER",
 )  # fmt: skip
 
 REF_TYPES: tuple[str, ...] = (
@@ -22,6 +24,11 @@ JUDGMENT_EVENTS: tuple[str, ...] = (
     "satisfied", "vacated", "execution_issued",
 )  # fmt: skip
 
+# tax_sale_event.event (V0006): a parcel's stages in the tax-sale process, as a list prints them.
+TAX_SALE_EVENTS: tuple[str, ...] = (
+    "listed_delinquent", "certified_to_auditor", "sold", "redeemed", "deed_issued",
+    "status_reported",
+)  # fmt: skip
 
 # parcel_geometry.location_method (V0037); docs/definitions.md defines each.
 LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")
@@ -444,6 +451,12 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "parcel_census_tract",
         "nearest_power_plant_km",
         "parcel_tract_in_qoz_2027",
+        # V0058: chain of title (equity.chain_of_title)
+        "deed_grantor_not_prior_grantee",
+        "grantor_prior_conveyance_days",
+        "deed_co_owners_changed",
+        "chain_owner_unknown",
+        "parcel_no_deed_loaded",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (

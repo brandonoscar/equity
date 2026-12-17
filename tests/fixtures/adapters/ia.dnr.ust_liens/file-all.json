@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "book_page": "Book 6, Pg 275-6",
+   "claim_no": "15013",
+   "cost_recovery_letter": "2006-10-30",
+   "county": "Montgomery",
+   "filed": "2007-02-16",
+   "lien_amount": "$2,795.00",
+   "lien_no": "0702023",
+   "owner": "TESTOWNER 5527B8",
+   "renewed": "2017-01-09",
+   "site_address": "3393 TEST ST",
+   "site_city": null,
+   "site_line1": "TESTOWNER 5017AF",
+   "site_no": "8607574",
+   "site_state": null,
+   "site_zip": null
+  },
+  {
+   "book_page": "Book 2017 - 1371",
+   "claim_no": "14005",
+   "cost_recovery_letter": "2006-12-07",
+   "county": "Tama",
+   "filed": "2007-05-17",
+   "lien_amount": "$17,839.00",
+   "lien_no": "0704025",
+   "owner": "TESTOWNER C7F5A2",
+   "renewed": "2017-04-28",
+   "site_address": "2599 TEST ST",
+   "site_city": "Chelsea",
+   "site_line1": "TESTOWNER BCEDC2",
+   "site_no": "9017159",
+   "site_state": null,
+   "site_zip": null
+  },
+  {
+   "book_page": "Roll 754, Image 1063- 64",
+   "claim_no": "73002",
+   "cost_recovery_letter": "2007-03-27",
+   "county": "Woodbury",
+   "filed": "2007-08-07",
+   "lien_amount": "$14,400.00",
+   "lien_no": "0706029",
+   "owner": "TESTOWNER 49E15A",
+   "renewed": "2017-08-04",
+   "site_address": "1439 TEST ST",
+   "site_city": "Climbing Hill",
+   "site_line1": "TESTOWNER 04C236",
+   "site_no": "9217516",
+   "site_state": null,
+   "site_zip": null
+  }
+ ],
+ "url": "https://www.iowadnr.gov/media/8397/download"
+}

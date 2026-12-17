@@ -156,6 +156,40 @@ def test_unlinked_liens_are_graded_on_their_own_record(tmp_path: Path) -> None:
     assert rows[f"{LIENS}:i1"]["grade"] == "A" and rows[f"{LIENS}:i3"]["grade"] == "A"
 
 
+TAXES = "wv.testdelinquent.taxes"
+LISTING = {"certificate_no": "C-1", "status_raw": "certified", "times_listed": 2,
+           "observed_on": "2026-06-01"}  # fmt: skip
+
+
+def test_delinquent_tax_is_its_own_senior_line(tmp_path: Path) -> None:
+    """A tax delinquency listing on the judgment's parcel is a senior line of its own (kind
+    delinquent_property_tax), at the unknown amount the listing prints (none), so equity
+    behind the lien is unknown; net equity (value minus open mortgages) is not netted by it,
+    and the leads and parcel equity rows show it as a count."""
+    world = dict(WORLD)
+    world[TAXES] = {"tax_delinquency_snapshot": [{"parcel_uid": "39001-0001", **LISTING}]}
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    j = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}[
+        f"{LIENS}:i1"]  # fmt: skip
+    assert [(s["ref"], s["kind"]) for s in j["senior_items"]] == [
+        (f"{LIENS}:m1", "mortgage"), (f"{TAXES}:C-1", "delinquent_property_tax")]  # fmt: skip
+    tax = j["senior_items"][1]
+    assert (tax["amount"], tax["status_raw"], tax["observed_on"], tax["recorded_on"]) == (
+        None, "certified", date(2026, 6, 1), None)  # fmt: skip
+    assert (j["senior_known"], j["senior_unknown"]) == (50000, 1)
+    assert j["equity_behind_lien"] is None and j["recoverable"] is None
+    checks = {c["check"]: c for c in j["collect_checks"]}
+    assert checks["senior_debt"]["status"] == "unknown"
+    assert "delinquent_property_tax" in checks["senior_debt"]["fact"]
+    lead = con.execute("SELECT net_equity_known, equity_behind_lien, tax_delinquent_parcels "
+                       "FROM leads WHERE debtor_name = ?", [NAME]).fetchone()  # fmt: skip
+    assert lead == (140000, None, 1)  # 200,000 - the 50,000 and 10,000 mortgages, not netted
+    pe = con.execute("SELECT equity_est, tax_delinquency_listings FROM parcel_equity "
+                     "WHERE parcel_uid = '39001-0001'").fetchone()  # fmt: skip
+    assert pe == (140000, 1)
+
+
 def test_no_table_says_so(tmp_path: Path) -> None:
     from equity.search_index import connect
 
@@ -416,6 +450,24 @@ def test_court_judgments(court: Any) -> None:
     assert jr == [(None, "no_owner_match")]
 
 
+def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
+    """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
+    from equity.court_judgments import store_court_judgments
+
+    world = dict(COURT)
+    world[TAXES] = {"tax_delinquency_snapshot": [{"parcel_uid": "12017-0001", **LISTING}]}
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    row = con.execute("SELECT senior_items, senior_unknown, equity_behind_lien FROM "
+                      "court_judgments WHERE judgment_ref = ?",
+                      [f"{CIV}:c1"]).fetchone()  # fmt: skip
+    assert row is not None
+    assert [(s["ref"], s["kind"], s["amount"]) for s in row[0]] == [
+        (f"{TAXES}:C-1", "delinquent_property_tax", None)]  # fmt: skip
+    assert (row[1], row[2]) == (1, None)
+
+
 def test_collect_grade_fails_non_money_cases() -> None:
     """A foreclosure or eminent-domain case is not a money judgment against the debtor: F."""
     from equity.collect_grade import checks, grade, rubric
@@ -658,6 +710,12 @@ def test_claim_package(tmp_path: Path) -> None:
         {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
     ]
     liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    # the debtor deeds 39001-0001 away after the judgment (2025-03-01): m1 ($50,000) is open
+    # then, m2 is recorded later, the 2025 appraisal is $200,000
+    liens["instrument"].append({"instrument_uid": "k9", "doc_type": "DEED",
+                                "recorded_on": "2025-03-01", "consideration": 10})  # fmt: skip
+    liens["instrument_party"].append({"instrument_uid": "k9", "party_id": "d1", "role": "grantor"})
+    liens["instrument_parcel"].append({"instrument_uid": "k9", "parcel_uid": "39001-0001"})
     write_sources(tmp_path / "lake", world)
     con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
     p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
@@ -684,9 +742,23 @@ def test_claim_package(tmp_path: Path) -> None:
     assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
     assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
     assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    roll = q["8_alternatives"]["asset_rollup"]
+    assert [x["parcel_uid"] for x in roll["owned"]] == ["39001-0001", "39003-0001"]
+    assert roll["owned"][0]["obligors"] == [f"{LIENS}:d1"]
+    assert roll["owned_value_known"] == 300000
+    (t,) = roll["transferred_after_judgment"]
+    assert (t["deed"], t["parcel_uid"], t["days_after_judgment"]) == (
+        f"{LIENS}:k9",
+        "39001-0001",
+        411,
+    )
+    assert t["value_at_transfer"]["value"] == 200000
+    assert [m["ref"] for m in t["open_mortgages_at_transfer"]["mortgages"]] == [f"{LIENS}:m1"]
+    assert t["equity_at_transfer"] == 150000
     md = cp.write(p, tmp_path / "out")
     text = md.read_text()
     assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert "equity at transfer $150,000" in text
     assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
     assert cp.package(con, f"{LIENS}:nope") is None
 
@@ -703,3 +775,62 @@ def test_claim_package_of_a_court_judgment(court: Any) -> None:
     assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
     c5 = cp.package(court, f"{CIV}:c5")
     assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"
+
+
+def test_a_creditor_with_the_debtors_name_is_flagged(tmp_path: Path) -> None:
+    """i6 names as its creditor a party with the debtor's own name: the row is flagged (the
+    sides cannot be told apart), not dropped; i1's creditor is someone else."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    world[LIENS]["party"].append(
+        {"party_id": "c2", "raw_name": "SMITH TESTOWNER ALPHA", "address_id": "a2"}
+    )
+    world[LIENS]["instrument_party"].append(
+        {"instrument_uid": "i6", "party_id": "c2", "role": "creditor"}
+    )
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert rows[f"{LIENS}:i6"]["creditor_is_debtor"] is True
+    assert rows[f"{LIENS}:i1"]["creditor_is_debtor"] is False
+    assert rows[f"{LIENS}:i4"]["creditor_is_debtor"] is False  # no creditor named
+
+
+def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
+    """Each row says whether its amount is stated or unknown (never estimated), and the
+    headline total counts a corrected or re-recorded judgment once, at its latest amount."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    liens = world[LIENS]
+    liens["instrument"].append(
+        {
+            "instrument_uid": "i7",
+            "doc_type": "JUDGMENT_LIEN",
+            "recorded_on": "2024-05-01",
+            "principal_amount": 26000,
+        }
+    )
+    liens["instrument_party"].append({"instrument_uid": "i7", "party_id": "d1", "role": "debtor"})
+    liens["instrument_parcel"].append({"instrument_uid": "i7", "parcel_uid": "39001-0001"})
+    liens["instrument_ref"].append({"from_uid": "i7", "to_uid": "i1", "ref_type": "corrects"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = search.judgments(con, "OH", grades=("A", "B"))
+    by = {r["judgment_ref"]: r for r in rows}
+    assert (by[f"{LIENS}:i4"]["amount_label"], by[f"{LIENS}:i4"]["amount_basis"]) == (
+        "unknown", None)  # fmt: skip
+    assert (by[f"{LIENS}:i1"]["amount_label"], by[f"{LIENS}:i1"]["amount_basis"]) == (
+        "actual", "recorded_index")  # fmt: skip
+    assert {r["amount_label"] for r in rows} <= {"actual", "unknown"}
+    t = search.judgment_totals(con, rows)
+    assert t["rows"] == len(rows) == 5 and t["claims"] == 4
+    assert t["merged"] == [f"{LIENS}:i7"]
+    # i1 and its correction i7 count once at i7's amount; i3 and i6 as stated; i4 unknown
+    assert t["amount_total"] == 26000 + 7000 + 5000
+    assert (t["claims_with_amount"], t["claims_amount_unknown"]) == (3, 1)
+    assert t["amount_basis"] == {"recorded_index": 3}
+    con.close()
+    out = mcp_server.call(
+        "judgments",
+        {"state": "OH", "grades": ["A", "B"], "with_totals": True},
+        tmp_path / "i.duckdb",
+    )
+    assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5

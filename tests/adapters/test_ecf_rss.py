@@ -13,6 +13,7 @@ from equity.adapters.federal.ecf_rss import (
     NDWVBankruptcyRSS,
     NDWVDistrictRSS,
     caption_parties,
+    outcome_events,
     parse_case,
 )
 from equity.adapters.http import PoliteClient
@@ -137,6 +138,68 @@ def test_bankruptcy_events_from_docket_entries() -> None:
     # A motion to dismiss is not an order: no event.
     assert got == [("00009", "petition", 15, None), ("00009", "converted", 17, "7"),
                    ("00010", "discharged", 18, None), ("00011", "dismissed", 18, None)]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("entry_type", "expected"),
+    [
+        ("Order Granting Motion for Relief from Stay", ["stay_relief"]),
+        ("Order Granting Relief from the Automatic Stay", ["stay_relief"]),
+        ("Notice of Order for Relief from Stay", ["stay_relief"]),
+        ("Order Terminating Automatic Stay", ["stay_relief"]),
+        ("Relief from Stay Granted", ["stay_relief"]),
+        ("Agreed Order Granting Relief from Stay and Abandonment", ["stay_relief", "abandonment"]),
+        ("Order Reopening Case", ["reopened"]),
+        ("Order Granting Motion to Reopen Case", ["reopened"]),
+        ("Case Reopened", ["reopened"]),
+        ("Order Granting Trustee's Motion to Abandon Property", ["abandonment"]),
+        ("Order Authorizing Abandonment of Property", ["abandonment"]),
+        ("Order Avoiding Judicial Lien", ["lien_avoided"]),
+        ("Notice of Order to Avoid Lien", ["lien_avoided"]),
+        ("Order Granting Debtor's Motion to Avoid Lien", ["lien_avoided"]),
+        # The outcome is not printed: a motion, an order "on" a motion, an order event name.
+        ("Order on Motion for Relief from Stay", []),
+        ("Relief from Stay (Order)", []),
+        ("Notice of Order on Motion for Relief from Stay and Abandonment", []),
+        ("Reopen Chapter 7", []),
+        ("Notice to Abandon Property (batch)", []),
+        ("Avoid Lien on Household Goods (under Sec.522(f)(1)(B)(i))", []),
+        ("Order Terminating Employer Deduction Order", []),
+        ("Order to Extend Automatic Stay", []),
+        ("Order Granting Relief from Co-Debtor Stay", []),  # not the debtor's stay
+        # Not the outcome: a certificate of mailing, a denial, a vacatur, a request.
+        ("Certificate of Mailing by BNC of Order Granting Relief from Stay", []),
+        ("Order Granting in Part and Denying in Part Motion for Relief from Stay", []),
+        ("Order Vacating Order Granting Relief from Stay", []),
+        ("Motion for Order to Avoid Lien", []),
+        ("Motion for Order to Reopen Case", []),
+    ],
+)
+def test_outcome_events_only_where_the_entry_prints_them(entry_type: str,
+                                                        expected: list[str]) -> None:  # fmt: skip
+    assert outcome_events(entry_type) == expected
+
+
+OUTCOMES = """<?xml version="1.0"?><rss><channel><title>x</title>
+<item><title>1:26-bk-00012 Doe, Pat</title><pubDate>Thu, 19 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Order on Motion for Relief from Stay] ( 40 )
+</description></item>
+<item><title>1:26-bk-00012 Doe, Pat</title><pubDate>Fri, 20 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Notice of Order for Relief from Stay] ( 41 )
+</description></item>
+<item><title>1:26-bk-00012 Doe, Pat</title><pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Notice of Order to Avoid Lien] ( 42 )
+</description></item>
+<item><title>1:26-bk-00012 Doe, Pat</title><pubDate>Mon, 23 Nov 2026 11:00:00 GMT</pubDate>
+<description>Type: bk Office: 1 Chapter: 13 [Certificate of Mailing by BNC of Order to Avoid
+ Lien] ( 43 )</description></item>
+</channel></rss>"""
+
+
+def test_outcome_events_from_docket_entries() -> None:
+    out = rows(NDWVBankruptcyRSS, OUTCOMES.encode())
+    got = [(r["event"], r["event_date"].day) for t, r in out if t == "bankruptcy_event"]
+    assert got == [("stay_relief", 20), ("lien_avoided", 20)]
 
 
 def test_rss_without_channel() -> None:

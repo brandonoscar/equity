@@ -1,0 +1,36 @@
+source_id: oh.clermont.special_assessments
+state: OH
+county_fips: "39025"
+# Clermont County Auditor 'Non-TIF Special Assessments' (136,159 rows on 2026-12-15, tax years
+# 2016-2025): one row per parcel, tax year and assessment project (street lighting, sewer,
+# water, road and ditch improvements, township and village 'MISC' charges), with the owner(s),
+# the levying authority and the amount placed on the tax duplicate; under ORC 727 and 5531
+# a special assessment is a lien on the parcel. parid + taxyr + projno is unique (checked
+# 2026-12-15). Delinquent county utility charges certified as assessments ('COUNTY DELQ UTIL'
+# projects) are oh.clermont.delinquent_utility_assessments, so they are left out here. Some
+# projects print 0.00 for every row (the 'MISC' charges): read as no amount, not a debt of $0.
+# Debt kind special_assessment.
+portal: https://internal.opendata.clermontauditor.org
+dataset: 77ey-nevf
+where: "projnam NOT LIKE 'COUNTY DELQ UTIL%'"
+select: [parid, taxyr, projno, projnam, amount, calcamt, own1, own2, authority_code,
+         authority_description]
+order_by: [":id"]
+partition: none
+year_dates: [taxyr]
+date_field: taxyr
+uid: [parid, taxyr, projno]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: projnam}
+amount: amount
+zero_amount_is_blank: true
+parties:
+  - {role: debtor, name: own1}
+  - {role: debtor, name: own2}
+  - {role: creditor, name: authority_description, person_names: false}
+parcel: {kind: pin, field: parid, county_fips: "39025"}   # same parid as oh.clermont.parcels
+terms:
+  url: https://internal.opendata.clermontauditor.org/d/77ey-nevf
+  summary: "Clermont County, OH Auditor open data (Socrata); license Public Domain. robots.txt (read 2026-12-15) disallows only browse/catalog facet URLs and asks Crawl-delay: 1."
+  checked_on: 2026-12-15
+  cost_model: free

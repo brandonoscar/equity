@@ -47,8 +47,8 @@ dataset, joined) and `use_restrictions` for lien configs.
 | MD District Court eviction data (mvqb-b4hf) | Host now reachable (814,426 rows) | not built | No party names: case number, tenant city/ZIP, event dates only |
 | Shelby County TN eviction cases (Data Midsouth, 271,472 cases) | Checked 2026-12-11 | not available | robots.txt disallows `/api/` and `/explore/download` for all agents; not used (docs/sources/evictions.md) |
 | Eviction Lab tracking and tract files | Checked 2026-12-11 | not available | Aggregates only; evictionlab.org answers this project's client with a CloudFront 403 (not worked around) |
-| MI EGLE perfected environmental liens | None | not available | www.michigan.gov answers Akamai 403 |
-| Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397) | not built | 3 liens on the list; wrapped PDF cells; not worth an extractor |
+| MI EGLE perfected environmental liens | None | not available | Rechecked 2026-12-15 (P36): www.michigan.gov answers Akamai "Access Denied" 403 to the project's agent on /robots.txt and on the RRD perfected lien list page; not worked around |
+| Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397, 'Updated 10/23/2026') | built (`ia.dnr.ust_liens`) | P36, 2026-12-15: 3 liens; wrapped cells read as one pdf_blocks block per row (config/liens/ia.dnr.ust_liens.yaml) |
 | WI DNR contamination liens | Not found as a list | not available | |
 | SC DOR top delinquent taxpayers | The list is served by MyDORWAY (mydorway.dor.sc.gov) | bot wall | dor.sc.gov itself is reachable and says every listed taxpayer has a filed lien. Re-checked 2026-12-14 from outside the cloud proxy: F5 bot-defense cookie check with hCaptcha, so not used |
 | NY court landlord-tenant XML (ww2.nycourts.gov) | None | not available | Redirects to www.nycourts.gov, Cloudflare challenge |
@@ -95,16 +95,27 @@ dataset, joined) and `use_restrictions` for lien configs.
 | NC AOC unclaimed PDFs; PA Bulletin notices | None | not available | 403 / robots `Disallow: /` |
 | MD, MA, NJ full, OH full, RI, KY, FL, VA, WV, DC, CT, GA, SC, AL, MS, TN, MI, IN, AK, ND, WY, CO, OR, AR, KS, HI, NM, MT unclaimed files | None free | needs request / fee | Ramsey County MN lists (ea8s-irrm, t2fe-qrnd) exist but robots.txt disallows /resource/ |
 | WA, MN, IL, DE, UT, ID, IA, LA, NV, AZ, NE, SD unclaimed | None | not available | Barred or search-only |
-| FAA aircraft registry, USPTO, ATF FFL, OSHA, DOL WHD, FJC IDB, FCC ULS | None | built, waiting on file | Each official channel needs a key or sits behind Akamai / AWS WAF / robots; no other official publisher found |
+| FAA aircraft registry, USPTO, ATF FFL, OSHA, DOL WHD, FJC IDB, FCC ULS | None | built, waiting on file | Each official channel needs a key or sits behind Akamai / AWS WAF / robots; no other official publisher found. Rechecked 2026-12-15: FAA robots.txt now readable, the zip and download page still Akamai 403; USPTO ODP /ui/ file route still the portal HTML ("Error from cloudfront") |
+| USCG vessel documentation (owners) | None | not available | 2026-12-15: the MVUS vessel file (with owners) on www.dco.uscg.mil is behind an Akamai 403 (robots.txt included); the free PSIX web service on cgmix.uscg.mil carries no owner names (Privacy Act; ownership is an NVDC certified-copy request) |
+| FMCSA licensing and insurance | Motus "All With History" datasets on data.transportation.gov | built (`us.fmcsa.licensing_insurance`) | The legacy L&I datasets stopped refreshing on 2026-05-14 |
 | GSA Auctions | None | not available | api.data.gov key (DEMO_KEY is still a key) |
 | BLM sale parcels, BOEM lease owners, MT DNRC leases | BOEM lease-owner files reachable on data.boem.gov | not built | Company names only, low value for locating people |
 | HMDA LAR, Freddie PMMS | Reachable | not built | No names (not people data) |
 | Business registries blocked (OH, AK, NV, VT, VA, WA, FL Sunbiz, MD, KY, MN, WY, GA, TX, NC, OK, ND, WI, SD, WV, LA, NE, MT, AR, AZ, NJ, CA, DE, MS, ME, TN, MI, IL, NH, IN, MA) | No state open-data copy found (Socrata catalog search); existing city business-licence and tax lists remain the partial substitute | not available | Ohio SOS still in Cloudflare maintenance; FL Sunbiz SFTP needs the published login (legal read) |
 | GLEIF golden copy | CC0 confirmed on gleif.org (open data page); api.gleif.org free, no key: 366,254 US LEIs | not built | Needs a JSON:API adapter or streaming the 488 MB golden-copy zip; next step |
 | Boston licence data (robots), AZ ROC (Cloudflare), NC contractors (robots), NC real estate (403) | None | not available | |
-| CA CSLB full licence file ($235) | CSLB's Public Data Portal offers the License Master, Personnel and Workers' Comp files free ("There is no charge for this service") | needs hand download | An F5 WAF rejects a scripted postback of the portal form; a person can save the CSV and it could load as a delivered file |
+| CA CSLB full licence file ($235) | CSLB's Public Data Portal offers the License Master, Personnel and Workers' Comp files free ("There is no charge for this service") | built (`ca.cslb.license_master`; `ca.cslb.personnel`: each person's titles, classes and association dates as dated roles on the licence's `CA-CSLB:` business; workers' comp not yet) | 2026-12-15: the CSV link's target (DownLoadFile.ashx) answers a plain GET; from this network both responses stop after 150 s mid-file (personnel: 26.8 MB, 113,612 complete rows, licences 8 to 775228), so the configs refuse a partial file (`complete_rows`) |
 | FL FWC hunting/fishing licence holders | myfwc.com public-record files | built (`fl.fwc.recreational_licenses`, `fl.fwc.commercial_licenses`) | |
 | Surplus-funds PDFs (Gwinnett excess funds, Wise TX, Hillsborough tax deed) | Pages reachable; no machine-readable list linked (Gwinnett and Wise), Hillsborough claim workbook dated 2023 | not built | Per-county extractors still needed |
+| TX district clerk excess proceeds lists, more counties (checked 2026-12-15; Harris, Tarrant, Travis and Bexar checked before) | Tom Green, Young (hosted on newtools.cira.state.tx.us) and Matagorda: free PDFs, robots.txt 404 (no rules) | built (`tx.tom_green.excess_funds`, `tx.young.excess_proceeds`, `tx.matagorda.excess_proceeds`) | Not built: Ector (co.ector.tx.us robots.txt, Cloudflare-managed, disallows ClaudeBot, anthropic-ai and Claude-Web; its lists sit on newtools.cira.state.tx.us page 7861), Wise and Denton (co.wise.tx.us and dentoncounty.gov robots.txt name ClaudeBot and Claude-SearchBot), Hockley (the current 'Excess Proceeds 2026' PDF is a scan with no text layer; the text list is dated 2022) |
+| TX tax sale excess proceeds: Harris, Tarrant, Travis, Bexar (checked 2026-12-15, after Dallas and Fort Bend were built) | None published | needs request / not available | Harris (hcdistrictclerk.com Accounting page, `#taxSale`) and Travis (traviscountytx.gov District Clerk Court Registry page) both say a listing of excess proceeds held in the registry is sent on email request, "subject to applicable fees"; no list on Harris's Public Reports or Public Datasets pages. Tarrant's District Clerk pages (Civil/Tax, Online Resources; robots.txt `Crawl-delay: 30`, obeyed) link no list, only the law library's excess funds motion form. Bexar: www.bexar.org answered a Cloudflare managed challenge (429, `cf-mitigated: challenge`) to a plain GET; not retried past it, not used |
+| FL clerk tax deed surplus lists, more counties (checked 2026-12-15, after Pasco) | Osceola (courts.osceolaclerk.com 'Tax Deeds Surplus Funds Available', a daily PDF report, no owner names printed: the parcel is the lead) and Volusia (clerk.org 'TAX DEED SURPLUS' workbook PDF with owner names, no parcel) | built (`fl.osceola.excess_funds`, `fl.volusia.excess_funds`) | Not used, robots.txt names Claude, ClaudeBot or anthropic: Collier (www.collierclerk.com, also a Content-Signal ai-train=no), Hillsborough (www.hillsclerk.com, a ClaudeBot crawl-delay group), Seminole (www.seminoleclerk.org), Pinellas (www.mypinellasclerk.gov), Martin (www.martinclerk.com), Escambia (www.escambiaclerk.com), Citrus (www.citrusclerk.org; the existing `fl.citrus.civil` reads apps.citrusclerk.org) and Polk (www.polkclerkfl.gov). Sarasota and Alachua point to the RealTDM vendor site (not used); Brevard to an online tax deed application. Lee, Palm Beach, Manatee and Flagler answered robots.txt with 403 (no rules); their lists were not surveyed in this pass |
+| Marion FL tax deed surplus funds (marioncountyclerk.org, a dated PDF on the Unclaimed Funds page) | Free PDF, robots.txt allows all: sale date, sale number, tax number, parcel, current balance, assessed name | not built (owner decision) | The site's terms of use page claims copyright with a 'retrieval system' clause and a public-domain carve-out: needs the owner's read before use. The names are centred across several lines, so the PDF also needs a block reader |
+| SC county tax sale overage lists (checked 2026-12-15) | Calhoun County (calhouncounty.sc.gov; robots allows) posts overage PDFs for the 2021, 2022 and 2023 sales (sale number, taxpayer, map number, overage), each in a different layout | not built | York's overage list (yorkcountysc.gov) answers a Cloudflare 'Attention Required' 403; not used. laurenscounty.us redirects to unrelated sites. Spartanburg and Aiken robots.txt answer Cloudflare blocks; Dorchester 403. Greenville's appsas400/taxsale page is the delinquent sale list (item, map number, name, amount due), not overages. Charleston and Lexington publish sale lists only. Calhoun is a small county with old, per-year layouts: left for a later pass |
+| NC county tax foreclosure surplus | None published | not available | Surplus from a tax foreclosure sale is held by the Clerk of Superior Court in the case file (UNC School of Government); no county list was found |
+| MI remaining-proceeds (foreclosure surplus) notices | None published as a list | not available | Chippewa posts claim forms only; Saginaw and Bay no list. Wayne (waynecountymi.gov, robots OK) posts 'Properties sold in the 2026 October/September Auction' PDFs (parcel, address, sale amount, bidder name and address): sale results, not remaining proceeds; not built (bidders are private buyers, and the rows would need a sale-result config) |
+| CA sheriff property sales, San Bernardino (checked 2026-12-15) | wp.sbcounty.gov/sheriff/property-sales-listings/: WordPress tables of sale date, Sheriff's number, case number, address, APN and notice PDF; robots.txt disallows /wp-admin/ only | built (`ca.san_bernardino.sheriff_sales`) | The notice PDFs are scans with no text layer and are not read; the page names no party or bid |
+| AZ Maricopa CivilView sheriff sales (countyId=47) | `az.maricopa.sheriff_sales` already built | built earlier | Still 'No search results found' on 2026-12-15; the fixture stays synthetic |
 
 ## Other federal sale notices (checked 2026-11-26)
 
@@ -479,3 +490,49 @@ already built there.
 | dos.fl.gov Sunbiz | information pages reachable; downloads need the published shared login | not used (owner: stay phase 1) |
 | api.us.socrata.com catalog | reachable | discovery only |
 | catalog.data.gov | host reachable; `/api/3/action/package_search` now answers 404 | discovery only; the catalog API path has moved |
+
+### Special-assessment and utility liens (2026-12-15, backlog P29)
+
+New debt kinds `special_assessment` and `utility_lien` (config/debt_kinds.yaml,
+docs/definitions.md). Discovery: the Socrata discovery API (`water lien`, `sewer lien`,
+`utility lien`, `water liens`, `delinquent water`, `lien water sewer`, `solid waste lien`,
+`trash lien`, `special assessment`, `sewer charges`, `water shutoff`, `water delinquent
+accounts`, `assessment liens`, `direct assessments`, `lien certification`, `municipal liens`),
+ArcGIS Online item search (`water lien`, `sewer lien`, `utility lien(s)`, `delinquent
+utility`, `solid waste lien`, `stormwater lien`) and web search, for the buy states FL, OH,
+LA, NY, NJ, IN, MI, GA, AL, TX, CA, NC, SC, PA. Each candidate's robots.txt was read first
+with the project's user agent, one request at a time. None of the built sources is in a
+match run (that is `matching/resolve.py`, the cross-linking session's).
+
+Built:
+
+| source_id | Publisher | Rows on 2026-12-15 | Debt kind |
+|---|---|---|---|
+| `ca.los_angeles.special_assessment_liens` | LA County Treasurer and Tax Collector, "TTC Secured Property Taxes Liens" (ArcGIS Online `Liens Secured Tax Roll`, weekly) | 2,431,389 parcels on the current secured roll, up to 25 direct assessments each, summed (AIN, agency, account, amount; no owner) | `special_assessment` |
+| `oh.clermont.special_assessments` | Clermont County Auditor, Non-TIF Special Assessments (Socrata `77ey-nevf`, Public Domain) | 126,401 parcel-year-project rows, tax years 2016-2025 (owners, authority, amount) | `special_assessment` |
+| `oh.clermont.delinquent_utility_assessments` | the same dataset, projects 'COUNTY DELQ UTILITY' and 'COUNTY DELQ UTIL BATAVIA VILL' | 9,758 rows, 2016-2025 (owners, parcel; amount printed 0.00, so none stored) | `utility_lien` |
+
+Already in the lake inside a broader source (not split, to avoid counting a lien twice and
+because both sources feed match runs):
+
+| Where | Utility rows | Note |
+|---|---|---|
+| `ny.nyc.tax_lien_sale` (Socrata `9rz4-mjek`) | 89,037 notices with `water_debt_only` YES/Y (of 264,142) | NYC DEP water and sewer charges noticed for the lien sale. Splitting them into a `utility_lien` source means a `where` on this source and a change to the NY-NYC-LIENSALE run: for the owner and the cross-linking session. Last updated 2025-12-01; a data.gov copy of the listing calls it deprecated [UNVERIFIED on the portal]. |
+| `pa.allegheny.tax_liens` (WPRDC) | 11,809 liens with `lien_description` 'Pgh Water & Sewer Tax Lien' ($7.9M face) | PWSA municipal claims docketed with the Department of Court Records; the description already says which. Same split question (PA run). |
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| OH | Erie County Auditor special-assessment PDFs (`auditor.eriecounty.oh.gov/media/Publications/Special Assessments/...`, e.g. Sandusky water-sewer-storm and County delinquent water and sewer) | robots.txt `Disallow: /Media` (ISSG auditor site): read as covering `/media/` and not used. One file was fetched in the same command as robots.txt, before the rule was read, and deleted: a scanned certification letter. |
+| OH | Muskingum County Auditor "Certified Special Assessments" PDFs (`/media/Special Assessments/`) | same ISSG robots.txt, `Disallow: /Media`: not fetched. |
+| OH | Kent (Portage County) ordinance 2026-76 certifying delinquent water, wastewater, storm water and recycling charges | a council ordinance scanned to PDF (OCR text layer; its Exhibit A lists the properties), one new file a year: not a machine-readable list. |
+| OH | Ashtabula County commissioners' resolution packets certifying delinquent sewer and water charges (ORC 6117.33) | one packet per resolution, no stable list or index; not fetched. |
+| OH | Hamilton County Auditor settlement distribution (`2025_Municipalities.pdf`) | totals per special-assessment project, no parcels. |
+| IN | Bloomington Utilities 'CBU Customer Delinquent Account Dataset' (Socrata `bzzd-26re`) | monthly counts and dollar totals only, no accounts or parcels. |
+| IN | County tax-sale notices (Cass, Wabash, Randolph) | the certified list is on sriservices.com or by request, per the notices; not checked here. |
+| PA | Philadelphia Water Revenue Bureau water liens | a name lookup on the city site, no bulk list; liens are docketed in the Common Pleas Locality In Rem index (court search). |
+| FL | City utility liens (Port St. Lucie, Winter Springs, Tallahassee, North Miami, Sanford and others) | lien-search request services (fee per parcel), no published list; recorded utility liens are in the clerks' official records indexes, where loaded. |
+| NY | NYC water-only lien-sale notices | already in `ny.nyc.tax_lien_sale` (above). |
+| CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
+| LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |

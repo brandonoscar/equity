@@ -1,0 +1,70 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "QCD",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 4AFB38"
+   ],
+   "grantors": [
+    "TESTOWNER BC4D1A",
+    "TESTOWNER 1F2FB1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00315"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 000B2A",
+    "TESTOWNER 46C3BD"
+   ],
+   "grantors": [
+    "TESTOWNER 8BB740 CO",
+    "TESTOWNER C7CF59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00314"
+  },
+  {
+   "code": "DOT",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER 725478",
+    "TESTOWNER 555081"
+   ],
+   "grantors": [
+    "TESTOWNER FBE4B6 LTD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00313"
+  },
+  {
+   "code": "EAS",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 4D15B8"
+   ],
+   "grantors": [
+    "TESTOWNER 752ABA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00312"
+  }
+ ],
+ "rows_read": 8,
+ "to": "2025-06-06",
+ "total": 8
+}

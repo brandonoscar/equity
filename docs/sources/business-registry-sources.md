@@ -161,10 +161,22 @@ bulk data or offers none.
   terms apply.
 
 ### Connecticut (loaded; UCC verified)
-- The registry has 5 datasets. A filing-history dataset `ah3s-bes7` also exists.
+- The registry has 5 datasets. A filing-history dataset `ah3s-bes7` also exists (filing
+  number, type such as "Amend Name", dates; no names).
+- **Name Change History `enwv-52we`** (Public Domain, checked 2026-12-15): 97,251 rows for
+  80,356 entities, `unique_key` (the Business Master id), `business_name_old`,
+  `business_name_new`, `name_change_date`; no filing id. Loaded as `ct.sos.name_changes`
+  (`equity.adapters.name_changes`).
 - **UCC `xfev-8smz`.** 851,348 rows with debtor name and address (individual or business),
   secured party name and address, lien status, lapse and accept dates. Public Domain. The UCC
   rows hold debtor names that can be joined to judgment debtors.
+- Loaded as `ct.sots.liens`: original filings, and for UCC financing statements (OFS) every
+  later filing on them (amendment, continuation, correction, assignment, partial release,
+  release, termination, subordination; 234,691 rows, 173,719 amendments on 2026-12-15), each
+  linked to its original by `id_lien_flng_nbr`. `dt_lapse` is the lien's current lapse date on every row
+  (continuations counted). Most continuations since 2015 are printed as AMENDMENT. No
+  collateral column. Liens more than a year past lapse, and terminated filings, leave the
+  dataset.
 
 ### Colorado UCC (verified)
 - `wffy-3uut` filings: 2.6M rows.
@@ -173,12 +185,23 @@ bulk data or offers none.
 - All three are Public Domain and updated daily. Join them on `fileid`.
 - Also available: `qpft-q492` (entities with true name) and `casm-dbbj` (entity transaction
   history).
+- **`casm-dbbj` Business Entity Transaction History** (Public Domain, checked 2026-12-15):
+  every filing (`entityid`, `transactionid`, `historydes`, `comment`, `receiveddate`,
+  `effectivedate`, `name`). 287,247 rows (237,111 entities) change or correct the entity name;
+  the old name is printed only on 'Entity Name Change' rows (to 2004) and in "Change of entity
+  name from ..." comments. Loaded as `co.sos.name_changes` (`equity.adapters.name_changes`).
+  robots.txt (data.colorado.gov, data.ct.gov): `User-agent: *`, Crawl-delay 1, /resource/
+  and /api/views/ allowed; no rule names Claude.
 
 ### Oregon UCC (verified)
 - `snfi-f79b` new UCC filings from the last month (about 5.3k rows): party type, entity name,
-  address, image link.
-- `2kf7-i54h` all current secured parties.
-- Public Domain, monthly.
+  address, image link. Amendment rows (335 for November 2026) name their original filing but
+  not their kind (continuation, termination or change).
+- `2kf7-i54h` all current secured parties (218,737 rows on 2026-12-15): file number, filing
+  date, lapse date as continued, secured party and address. No debtor. A file number
+  '<original>-<n>' is the amendment that added that secured party.
+- Public Domain, monthly. Both are loaded as `or.sos.ucc` (polled weekly in append mode); no
+  collateral text in either (the image link is the scanned filing).
 - Note: the loaded entity set `tckn-sxa6` has only REGISTERED AGENT, AUTHORIZED REPRESENTATIVE,
   PRINCIPAL PLACE OF BUSINESS and MAILING ADDRESS rows. It has no members or managers.
 

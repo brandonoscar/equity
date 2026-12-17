@@ -15,6 +15,7 @@ link_from:
   page: https://www.pbctax.gov/services/property-tax/tax-certificates
   pattern: 'County_Certs_PBCTax[^"/]*\.xlsx$'
 year_dates: [tax_year]
+excel_dates: [sale_date]   # an Excel day number (43982 = 2020-05-31)
 date_field: tax_year
 uid: [sale_year, certificate_number]
 doc_type: TAX_LIEN_STATE
@@ -24,6 +25,11 @@ positive_amount: true
 parties:
   - {role: creditor, const: Palm Beach County (county-held tax certificate), person_names: false}
 parcel: {kind: pin, field: pin, county_fips: "12099", strip: "-"}   # = fl.statewide.parcels PARCEL_ID
+# Stages: the certificate struck off to the county at the sale (no bidder), on its printed
+# sale_date (face amount, certificate number, tax year).
+tax_sale_events:
+  - {stage: struck_off, date: sale_date, tax_year: tax_year, amount: face_amount,
+     certificate: certificate_number}
 terms:
   url: https://www.pbctax.gov/services/property-tax/tax-certificates
   summary: "Palm Beach County Tax Collector Tax Certificates page, the county-held certificate list as a free spreadsheet, no login; no license or use restriction stated. pbctax.gov/robots.txt disallows only /wp-json/ and REST routes."

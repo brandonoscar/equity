@@ -12,6 +12,8 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-09 | Build under a site's "personal or informational use" terms when nothing in them forbids automated access. | `ut.utah.recorder_index` |
 | 2026-12-11 | Search-form postbacks (an ordinary form POST, no account) and disclaimer click-throughs (accepting a page of terms with a button, no login) are allowed. | Every recorder and court search adapter added on or after this date |
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
+| 2026-12-15 | A bare copyright footer ("Copyright ... All rights reserved") is not a bar. Terms that ban automated access, scraping, data mining or mass downloading still are. | `nj.union.recorder_index`, `or.ossa.sheriff_sales`, Nebraska Deeds Online |
+| 2026-12-15 | Utah County's recorder index starts at 2014-01-01 (`first_day: 2014-01-01`), replacing its 2016-12-10 start. | `ut.utah.recorder_index` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -34,9 +36,15 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 
 Each is a `TODO(Brandon)` in the config or a source held out of the build.
 
-- **Copyright and use-limiting notices.** Union County NJ's index footer says "All rights
-  reserved". Oregon sheriff sales (`or.ossa.sheriff_sales`) carry the same notice and are held by
-  `terms_approved: null`.
+- **Statutory redistribution limits.** Three Virginia circuit clerks on Tyler Self-Service
+  (Hanover, Rockingham, Harrisonburg) pass every technical check; Rockingham's disclaimer cites
+  Va. Code 17.1-293 (data "is not to be sold or posted on any other website or in any way
+  redistributed to any third party").
+- **Bot management that serves no challenge.** USLandRecords (Neumo i2, about 25 offices) sets
+  Cloudflare Bot Management cookies and script on every page but served no challenge in 31
+  requests. Compiled Technologies (OH, WV) fingerprints the browser (FingerprintJS2) and posts
+  the hash to the server: a loader would have to send an invented device id. Neither is built
+  until the owner says whether these count as bot walls.
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to
@@ -47,3 +55,53 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   Digital Archives).
 - **Writing for permission or buying bulk data** where terms ban robots but offer a paid or written
   route (Indiana statewide judgments, Erie County NY table index from early 2027).
+
+## Rechecked since the sweep
+
+- **Bergen County NJ BrowserView** (`bclrs.co.bergen.nj.us/BrowserView/`): not built. Its
+  `api/search/clientinfo` read 2026-12-15 has `useRecaptchaV3: 1`, `enableServerRecaptcha: 1`
+  and `maxSearchCountBeforeExpired: 5` (a reCAPTCHA v3 check after five searches); the sweep saw
+  reCAPTCHA off on 2026-12-11. robots.txt is 404. The generic BrowserView adapter
+  (`src/equity/adapters/newvision_browserview.py`) raises on these flags, so a Bergen config
+  would refuse every run until the county turns them off.
+- **Bay and St. Johns FL LandmarkWeb** (`records2.baycoclerk.com/Recording`,
+  `apps.stjohnsclerk.com/Landmark`): not built. Both disclaimers are warranty and liability text
+  only, and neither robots.txt bars the search (Bay 404; St. Johns' redirects to the clerk site,
+  which disallows WordPress admin and a bot-trap path). But the record-date search page, read
+  2026-12-15 after the disclaimer, loads reCAPTCHA: Bay `ReCaptchaSiteKeyV3Active = 'True'` with
+  `api.js?render=<key>`, St. Johns a reCAPTCHA v2 widget with a real `data-sitekey` on every
+  search form (as `src/equity/adapters/landmarkweb.py` recorded on 2026-12-11).
+- **Pecos and Upshur TX Tyler Self-Service**: not built. Their disclaimer pages now load
+  reCAPTCHA (`recaptcha/api.js`, a `g-recaptcha` widget and `data-sitekey`, read 2026-12-15); the
+  sweep listed both among the no-CAPTCHA Tyler hosts.
+- **Rankin County MS DuProcess** (`www2.rankincounty.org/DUPROCESSWEBINQUIRY`): not built. Its
+  robots.txt answered HTTP 500 on 2026-12-15; RFC 9309 treats an unreachable robots.txt as
+  "disallow all", and `PoliteClient` refuses. Recheck before any build.
+- **Sarpy County NE**: the Register of Deeds moved to Tyler Self-Service
+  (`sarpycountyne-web.tylerhost.net/web/`; robots 404; indemnity-only disclaimer; no CAPTCHA on
+  the disclaimer, 2026-12-15), but its anonymous menu is empty ("No menu items are set") and
+  every `search/DOCSEARCH...` address redirects to the home page: search appears to need an
+  account, so it is not built. The old RODLookup (`apps.sarpy.gov/RODLookup/`) still answers
+  but is now titled "Historical" and reads "Indexed Thru: 3/11/2026": a closed archive (Daily
+  Filings postback after a "Continue" click). Building it would load history only.
+- **Sacramento Superior Court (CA) dockets**: not built. Civil, probate and small-claims cases
+  moved from the Public Case Access System to a Journal Technologies portal
+  (`prod-portal-sacramento-ca.journaltech.com/public-portal/`), whose Terms of Use read "To
+  perform a search, you must have an online account" and whose searches (including "Public
+  Reports (Filings) Search", by filing date and case type, 5-day window) redirect to a login
+  with a math CAPTCHA; the terms add "Automated data mining above a Court determined threshold
+  is not an activity that is supported by this system". The old system's "Historical" filing-
+  date search covers civil cases filed 1936-1995 only and loads reCAPTCHA (read 2026-12-15).
+- **Iowa Courts Online** (`www.iowacourts.state.ia.us/ESAWebApp`): not built. The anonymous
+  statewide trial-court search takes a name, case ID or citation only (no filing-date search)
+  and carries a reCAPTCHA v2 widget; Advanced Case Search redirects to a login (2026-12-15). The
+  court's main site (`www.iowacourts.gov`) serves a Cloudflare-managed robots.txt that disallows
+  ClaudeBot, anthropic-ai and Claude-Web.
+- **Fort Bend, Kimble, Polk and Washington TX Tyler Self-Service** (`<county>countytx-web.tylerhost.net`,
+  search `DOCSEARCH144S1`): not built. robots.txt is 404, no CAPTCHA, and the disclaimers are
+  indemnity text only, but none holds a usable real-property index (2026-12-15, 5-year
+  recording-date searches, the site's maximum range): Fort Bend holds 52 documents, all
+  recorded 2026-08-20 to 2026-12-04 under placeholder names (a test instance); Kimble holds 2
+  deeds and Polk 2 placeholder documents; Washington holds only assumed names and their
+  withdrawals. Weekday date searches return 0 at all four, while the same flow returns results
+  for Taylor. Their real-property indexes are on some other platform, not yet looked for.

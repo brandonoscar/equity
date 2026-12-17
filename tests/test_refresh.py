@@ -107,6 +107,34 @@ def test_every_source_named_in_refresh_yaml_is_registered() -> None:
     assert named <= ids
 
 
+def test_publisher_updates_cover_every_unscheduled_recorder_and_registry() -> None:
+    """Every recorder index and business registry (equity.county_coverage groups) that no rule
+    schedules states its publisher's cadence, or null; every listed id is registered."""
+    from equity.county_coverage import group_of, recorder_ids, registry_rows
+
+    listed = refresh.publisher_updates()
+    rows = registry_rows()
+    ids = {str(r["source_id"]) for r in rows}
+    assert set(listed) <= ids
+    rec, rule_list = recorder_ids(ids), refresh.rules()
+    needed = {str(r["source_id"]) for r in rows
+              if group_of(str(r["source_id"]), str(r["kind"]), None, rec)
+              in ("recorder", "business")
+              and refresh.rule_for(str(r["source_id"]), rule_list) is None}  # fmt: skip
+    assert needed - set(listed) == set()
+    assert listed["fl.hernando.or"] == 168 and listed["ut.utah.recorder_index"] is None
+    assert listed["il.cook.recorder_mortgages_2011"] == refresh.FIXED
+
+
+@pytest.mark.parametrize("value", [0, -24, "weekly", True])
+def test_bad_publisher_updates_are_refused(tmp_path: Path, value: object) -> None:
+    (tmp_path / "refresh.yaml").write_text(
+        json.dumps({"rules": [], "publisher_updates": {"a.b": value}})
+    )
+    with pytest.raises(ValueError, match=r"publisher_updates a\.b"):
+        refresh.publisher_updates(tmp_path)
+
+
 @pytest.mark.parametrize(
     ("rule", "problem"),
     [({"match": ["a"], "every_hours": 1, "mode": "sometimes"}, "mode must be"),

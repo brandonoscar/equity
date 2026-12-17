@@ -28,6 +28,10 @@ parties:
   - {role: creditor, const: Parish of East Baton Rouge}
 parcel: {kind: pin, field: assessment_num, county_fips: "22033"}   # = la.eastbatonrouge.parcels ASSESSMENT_NUM
 extra_pii: [physical_address]
+# Stages: adjudicated to the Parish, as the list shows it when read (status AJ). The tax sale
+# prints only its year, not a day.
+tax_sale_events:
+  - {stage: adjudicated, date: listed, status: status}
 terms:
   url: https://data.brla.gov/d/shrr-fsqq
   summary: "Open Data BR (data.brla.gov, Socrata), East Baton Rouge Parish Assessor, free, no login. Dataset license: Public Domain. robots.txt allows /resource/ (Crawl-delay: 1)."

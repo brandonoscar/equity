@@ -305,6 +305,24 @@ def test_business_hit_and_its_people(cat: duckdb.DuckDBPyConnection) -> None:
     assert show_business(cat, "oh.sos.business:business:none") is None
 
 
+def test_role_last_seen_shows_beside_the_role(cat: duckdb.DuckDBPyConnection) -> None:
+    from datetime import date
+
+    from equity.search import show, show_business
+
+    ref = "oh.sos.business:business:B7"
+    b = show_business(cat, ref)
+    assert b is not None and [p["role_valid_to"] for p in b["people"]] == [None]
+    row = cat.execute("SELECT party_id FROM business_roles WHERE sos_id = 'B7'").fetchone()
+    assert row is not None
+    cat.execute("INSERT INTO role_last_seen VALUES ('oh.sos.business', 'B7', ?, 'member', "
+                "DATE '2026-10-01')", [row[0]])  # fmt: skip
+    b = show_business(cat, ref)
+    assert b is not None and [p["role_valid_to"] for p in b["people"]] == [date(2026, 10, 1)]
+    e = show(cat, f"oh.sos.business:{row[0]}")
+    assert e is not None and [x["role_valid_to"] for x in e.businesses] == [date(2026, 10, 1)]
+
+
 def test_network_walks_parcels_documents_names_and_addresses(
     cat: duckdb.DuckDBPyConnection,
 ) -> None:
@@ -1270,6 +1288,96 @@ def test_priority_stack_lists_each_mortgages_assignment_chain(
         ("a1", ["TESTBANK ONE NA"], ["TESTBANK TWO NA"]),
         ("a2", ["TESTBANK TWO NA"], [])]  # fmt: skip
     assert docs["m2"]["assignments"] == []
+
+
+def test_priority_stack_lists_a_land_contract_with_vendor_and_vendee(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    """A recorded land contract is kind land_contract: its vendor (grantor) the secured party,
+    its vendee (grantee) the debtor side. With no stated amount it is listed ahead of later
+    liens and leaves their equity as it was; with a stated amount it is subtracted like a
+    mortgage at its principal."""
+    from equity.forensic import priority_stack
+
+    d = "oh.cuyahoga.liens"
+    forensic.execute("INSERT INTO instruments VALUES (?, 'lc1', 'LAND_CONTRACT', "
+                     "'LAND CONTRACT', DATE '2024-02-01', NULL, NULL)", [d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+                     "VALUES (?, 'lc1', '39049-010-1')", [d])  # fmt: skip
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES (?, 'v1', 'TESTOWNER VENDOR', 'unknown', "
+                     "name_key('TESTOWNER VENDOR')), (?, 'v2', 'TESTOWNER VENDEE', 'unknown', "
+                     "name_key('TESTOWNER VENDEE'))", [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parties VALUES (?, 'lc1', 'v1', 'grantor'), "
+                     "(?, 'lc1', 'v2', 'grantee')", [d, d])  # fmt: skip
+    s = priority_stack(forensic, "39049-010-1", "i1")
+    docs = {x["instrument_uid"]: x for x in s["encumbrances"]}
+    assert [x["instrument_uid"] for x in s["encumbrances"]] == ["m0", "lc1", "i1", "m2"]
+    assert (docs["lc1"]["kind"], docs["m0"]["kind"], docs["i1"]["kind"]) == (
+        "land_contract", "mortgage", "debt")  # fmt: skip
+    assert (docs["lc1"]["secured_party"], docs["lc1"]["debtor_side"]) == (
+        ["TESTOWNER VENDOR"], ["TESTOWNER VENDEE"])  # fmt: skip
+    assert "secured_party" not in docs["m0"]
+    pos = s["position"]
+    assert (pos["rank"], pos["senior"]) == (3, ["m0", "lc1"])
+    assert pos["senior_amount_unknown"] == []
+    assert pos["senior_land_contracts_amount_unstated"] == ["lc1"]
+    assert pos["equity_behind_lien"] == 80000.0  # unchanged: no balance is guessed
+    # A stated amount is subtracted like a mortgage's principal.
+    forensic.execute("UPDATE instruments SET amount = 25000 WHERE instrument_uid = 'lc1'")
+    pos = priority_stack(forensic, "39049-010-1", "i1")["position"]
+    assert pos["senior_land_contracts_amount_unstated"] == []
+    assert (pos["senior_amount_known"], pos["equity_behind_lien"]) == (125000.0, 55000.0)
+
+
+def test_stack_csv_holder_vesting_release_and_renewal(
+    forensic: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    """The stack CSV's holder of record (latest assignment's assignee), vesting by the deed
+    chain on each recording date, release status and renewal links: what the records state,
+    blank where none is loaded."""
+    import csv
+
+    from equity.forensic import priority_stack, write_stack_csv
+
+    d = "oh.cuyahoga.liens"
+    out = tmp_path / "stack.csv"
+    write_stack_csv(priority_stack(forensic, "39049-010-1"), out)
+    with out.open() as f:
+        rows = {r["instrument_uid"]: r for r in csv.DictReader(f)}
+    # nothing assigned, renewed or released yet; this source links no release to anything
+    assert {r["holder_of_record"] for r in rows.values()} == {""}
+    assert {r["release_status"] for r in rows.values()} == {"source_links_no_releases"}
+    assert rows["m2"]["vesting_at_recording"] == "ACME HOLDINGS LLC"  # deed dd1 of 2025-09-01
+    assert rows["i1"]["vesting_at_recording"] == ""  # recorded before the first deed loaded
+    forensic.execute("""INSERT INTO instruments VALUES
+        (?, 'a1', 'ASSIGNMENT', 'ASGN', DATE '2021-01-10', NULL, NULL),
+        (?, 'a2', 'ASSIGNMENT', 'ASGN', DATE '2022-05-01', NULL, NULL),
+        (?, 'rr1', 'JUDGMENT_LIEN', 'RE-RECORDED JL', DATE '2026-02-01', NULL, NULL),
+        (?, 'pr1', 'RELEASE', 'PARTIAL REL', DATE '2026-03-01', NULL, NULL)""",
+                     [d, d, d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_refs VALUES (?, 'a1', 'm0', 'assigns'), "
+                     "(?, 'a2', 'm2', 'assigns'), (?, 'rr1', 'i1', 're_records'), "
+                     "(?, 'pr1', 'm2', 'partial_release')", [d, d, d, d])  # fmt: skip
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES (?, 'b1', 'TESTBANK ONE NA', 'org', name_key('TESTBANK ONE NA')), "
+                     "(?, 'b2', 'TESTBANK TWO NA', 'org', name_key('TESTBANK TWO NA'))",
+                     [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parties VALUES (?, 'a1', 'b1', 'assignor'), "
+                     "(?, 'a1', 'b2', 'assignee'), (?, 'a2', 'b1', 'assignor')",
+                     [d, d, d])  # fmt: skip
+    write_stack_csv(priority_stack(forensic, "39049-010-1"), out)
+    with out.open() as f:
+        rows = {r["instrument_uid"]: r for r in csv.DictReader(f)}
+    got = {u: (r["holder_of_record"], r["assignments"], r["release_status"],
+               r["partial_releases"], r["renewal_links"]) for u, r in rows.items()}  # fmt: skip
+    assert got == {
+        "m0": ("TESTBANK TWO NA", "1", "no_release_linked", "", ""),
+        # the latest assignment names no assignee: blank, never the lender of record
+        "m2": ("", "1", "partial_release_recorded", "pr1", ""),
+        "i1": ("", "0", "no_release_linked", "", "by re_records rr1 2026-02-01"),
+    }
+    assert "TESTCREDITOR FUNDING LLC (creditor)" in rows["i1"]["parties"]
 
 
 def test_transfer_badges_and_entity_ring(

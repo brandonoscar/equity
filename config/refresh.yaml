@@ -1,14 +1,17 @@
 # How often each loaded source is fetched again (equity.refresh). First matching rule wins;
 # `match` and `exclude` are shell patterns on source_id. A source no rule matches is loaded
 # once and never refreshed on a schedule (statewide parcel layers, recorder indexes, business
-# registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
+# registries: big, slow-changing, refreshed by hand; after a hand rebuild of a registry run
+# `python -m equity.registry_history snapshot <id>` then `... lake`, so roles it no longer lists
+# keep their last-seen day). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
 # by re-planning it by hand. ky.fayette.recorder_index (one search POST per recording day) is
 # the same, and so is oh.hamilton.recorder_index (a form search and one or two grid pages a day,
 # about 4 seconds) with the other AcclaimWeb counties on the same platform adapter (sc.horry,
 # ms.desoto, fl.santa_rosa, fl.duval .recorder_index: about 10 seconds a day at one request
-# every 2 seconds).
+# every 2 seconds). The 61 Nebraska Deeds Online counties (ne.*.recorder_index) are the same:
+# one search per 7-day window plus a page per 20 rows, 3 seconds apart, all on one host.
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -23,11 +26,15 @@ rules:
   - match: ["us.*.rss"]
     every_hours: 2
     mode: append
-  # Oregon UCC: the dataset holds only last month's filings and is replaced monthly, so it is
-  # polled daily in append mode (each poll a new part, rows already stored dropped): no month
-  # is lost when the next one replaces it. Listed before the weekly "*.ucc" rebuild rule.
+  # Oregon UCC: the filings dataset holds only last month's filings and is replaced monthly,
+  # so it is polled in append mode (each poll a new part, rows already stored dropped): no
+  # month is lost when the next one replaces it. Each poll also reads the current secured-party
+  # list (about 214k rows, also monthly; a filing's row is stored again only when its lapse
+  # date or parties change, e.g. after a continuation), so the poll is weekly, not daily: a
+  # monthly list is up for about 30 days, so a weekly poll still sees every one.
+  # Listed before the weekly "*.ucc" rebuild rule.
   - match: [or.sos.ucc]
-    every_hours: 24
+    every_hours: 168
     mode: append
   # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
   # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
@@ -94,12 +101,16 @@ rules:
   # address (Sedgwick KS real estate and personal property, North Bergen NJ, Gwinnett GA
   # excess funds, Dallas TX excess funds, a new file monthly, Fort Bend TX excess proceeds,
   # Clayton GA excess funds, Worcester MD excess proceeds, Pasco FL tax deed surplus,
-  # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily): a weekly
-  # dated snapshot.
+  # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
+  # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
+  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change):
+  # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
-            fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds]
+            fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
+            tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
+            fl.osceola.excess_funds, fl.volusia.excess_funds]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -139,9 +150,6 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
-    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
-    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
-    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
@@ -267,13 +275,24 @@ rules:
   - match: ["va.dpor.*", ca.dre.licensees]
     every_hours: 168
     mode: rebuild
+  # California CSLB License Master and Personnel files (updated daily on the portal): read
+  # weekly. The downloads stop after 150 s from some networks; the adapter then refuses the
+  # partial file (complete_rows), so a failed week keeps the last full load.
+  - match: [ca.cslb.license_master, ca.cslb.personnel]
+    every_hours: 168
+    mode: rebuild
+  # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
+  # authority status, insurance on file and policy cancellations change daily; read weekly.
+  - match: [us.fmcsa.licensing_insurance]
+    every_hours: 168
+    mode: rebuild
   # Yearly lists: Boston tax takings (one ~670 KB PDF per parcel), the DC tax lien sale
   # (July-August) and Jefferson KY delinquent tangible bills (June).
   - match: [ma.boston.tax_takings, dc.otr.tax_lien_sale, ky.jefferson.delinquent_tangible_bills]
     every_hours: 8760
     mode: rebuild
   # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
-  - match: [us.courtlistener.bankruptcy_dockets]
+  - match: [us.courtlistener.bankruptcy_dockets, us.courtlistener.judgment_registrations]
     every_hours: 2208
     mode: rebuild
   # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
@@ -311,11 +330,30 @@ rules:
             ga.fulton.vendor_payments]
     every_hours: 720
     mode: rebuild
+  # Special-assessment and utility-lien rolls (debt kinds special_assessment, utility_lien):
+  # levied once a tax year and corrected through it. The LA County secured-roll layer is
+  # updated weekly but is 2.4M rows (about 2,430 pages at one a second), so monthly; the
+  # Clermont County auditor's assessments (one dataset, split in two) monthly with it. Listed
+  # before the weekly "*liens" / "*delinquent*" rule.
+  - match: [ca.los_angeles.special_assessment_liens, oh.clermont.special_assessments,
+            oh.clermont.delinquent_utility_assessments]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Environmental liens and orders (P36). EPA's ICIS-FE&C case download is rebuilt weekly
+  # (Last-Modified 2026-12-12), so its administrative penalty orders are checked weekly. The
+  # Iowa DNR UST Fund lien list is a three-row PDF updated a few times a year ('Updated
+  # 10/23/2026'): monthly. Listed before the generic weekly "*liens" rule.
+  - match: [us.epa.echo.administrative_orders]
+    every_hours: 168
+    mode: rebuild
+  - match: [ia.dnr.ust_liens]
+    every_hours: 720
+    mode: rebuild
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
@@ -327,3 +365,188 @@ rules:
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]
     every_hours: 168
     mode: rebuild
+
+# How often the publisher adds to or replaces each recorder index, recorded-transfer file and
+# business registry that no rule above schedules (P31). This is what the publisher does, not a
+# schedule: equity.refresh never reads it to start a build (a recorder index is one partition
+# per recording day, so a rebuild would fetch every day again; these are refreshed by hand, as
+# the header says). equity.county_coverage shows it beside each source's refresh rule.
+#
+#   <source_id>: <hours>   the publisher's stated cadence (24 daily, 168 weekly, 720 monthly),
+#                          cited in a comment with the page or the repo note that states it
+#   <source_id>: fixed     a closed extract: the dataset covers fixed years and is not added to
+#   <source_id>: null      the publisher states no cadence (not guessed)
+#
+# Every recorder index and business registry without a rule (equity.county_coverage groups
+# "recorder" and "business") is listed here (tests/test_refresh.py), and so are the recorded
+# transfer files gaps.md counts as deeds.
+publisher_updates:
+  # -- Recorder and clerk indexes ------------------------------------------------------------
+  # One index file per recording day (config/recorders/fl.hillsborough.or.yaml):
+  # https://publicrec.hillsclerk.com/OfficialRecords/DailyIndexes/
+  fl.hillsborough.or: 24
+  # Weekly Official Records index files: https://subscriber.hernandoclerk.com/
+  # (config/recorders/fl.hernando.or.yaml)
+  fl.hernando.or: 168
+  # The current-year ORI file runs "from January 1 through last Sunday":
+  # https://apps.putnam-fl.com/bocc/putsubs/main.php (config/recorders/fl.putnam.or.yaml)
+  fl.putnam.or: 168
+  # Searched one recording day at a time; the sites show how far the index is released or
+  # verified ("Released through date", verifyDate) but state no posting cadence.
+  ca.orange.recorder_index: null
+  ca.san_mateo.recorder_index: null
+  de.sussex.recorder_index: null
+  fl.duval.recorder_index: null
+  fl.indian_river.recorder_index: null
+  fl.martin.recorder_index: null
+  fl.santa_rosa.recorder_index: null
+  fl.wakulla.recorder_index: null
+  ky.fayette.recorder_index: null
+  ms.desoto.recorder_index: null
+  nj.union.recorder_index: null
+  ny.erie.clerk_index: null
+  oh.hamilton.recorder_index: null
+  sc.horry.recorder_index: null
+  tx.aransas.recorder_index: null
+  tx.burnet.recorder_index: null
+  tx.calhoun.recorder_index: null
+  tx.carson.recorder_index: null
+  tx.colorado.recorder_index: null
+  tx.dallam.recorder_index: null
+  tx.delta.recorder_index: null
+  tx.donley.recorder_index: null
+  tx.harris.clerk.rp: null
+  tx.mclennan.recorder_index: null
+  tx.somervell.recorder_index: null
+  tx.taylor.recorder_index: null
+  tx.williamson.recorder_index: null
+  ut.utah.recorder_index: null
+  # NYC ACRIS and Philadelphia real estate transfers (open-data tables): no cadence recorded.
+  ny.nyc.acris.real: null
+  ny.nyc.acris.personal: null
+  pa.philadelphia.rtt: null
+  # Nebraska and Tyler Self-Service recorder scaffolds (config/recorders/ne.*, tx.* and the
+  # AZ, CO, ID, MI, NY and WA counties): no cadence checked yet.
+  az.yuma.recorder_index: null
+  co.montrose.recorder_index: null
+  id.ada.recorder_index: null
+  id.blaine.recorder_index: null
+  id.teton.recorder_index: null
+  id.valley.recorder_index: null
+  mi.wexford.recorder_index: null
+  ne.adams.recorder_index: null
+  ne.antelope.recorder_index: null
+  ne.banner.recorder_index: null
+  ne.boone.recorder_index: null
+  ne.box_butte.recorder_index: null
+  ne.boyd.recorder_index: null
+  ne.brown.recorder_index: null
+  ne.burt.recorder_index: null
+  ne.butler.recorder_index: null
+  ne.cass.recorder_index: null
+  ne.cedar.recorder_index: null
+  ne.chase.recorder_index: null
+  ne.clay.recorder_index: null
+  ne.colfax.recorder_index: null
+  ne.cuming.recorder_index: null
+  ne.dakota.recorder_index: null
+  ne.dawes.recorder_index: null
+  ne.dawson.recorder_index: null
+  ne.fillmore.recorder_index: null
+  ne.frontier.recorder_index: null
+  ne.furnas.recorder_index: null
+  ne.gage.recorder_index: null
+  ne.garden.recorder_index: null
+  ne.garfield.recorder_index: null
+  ne.gosper.recorder_index: null
+  ne.greeley.recorder_index: null
+  ne.hall.recorder_index: null
+  ne.hamilton.recorder_index: null
+  ne.harlan.recorder_index: null
+  ne.hitchcock.recorder_index: null
+  ne.howard.recorder_index: null
+  ne.jefferson.recorder_index: null
+  ne.johnson.recorder_index: null
+  ne.kearney.recorder_index: null
+  ne.keith.recorder_index: null
+  ne.knox.recorder_index: null
+  ne.madison.recorder_index: null
+  ne.merrick.recorder_index: null
+  ne.nance.recorder_index: null
+  ne.nemaha.recorder_index: null
+  ne.nuckolls.recorder_index: null
+  ne.pawnee.recorder_index: null
+  ne.perkins.recorder_index: null
+  ne.phelps.recorder_index: null
+  ne.pierce.recorder_index: null
+  ne.platte.recorder_index: null
+  ne.red_willow.recorder_index: null
+  ne.rock.recorder_index: null
+  ne.saline.recorder_index: null
+  ne.saunders.recorder_index: null
+  ne.scotts_bluff.recorder_index: null
+  ne.seward.recorder_index: null
+  ne.sioux.recorder_index: null
+  ne.stanton.recorder_index: null
+  ne.thayer.recorder_index: null
+  ne.thurston.recorder_index: null
+  ne.valley.recorder_index: null
+  ne.washington.recorder_index: null
+  ne.wayne.recorder_index: null
+  ne.webster.recorder_index: null
+  ne.york.recorder_index: null
+  ny.orleans.recorder_index: null
+  tx.andrews.recorder_index: null
+  tx.ector.recorder_index: null
+  tx.kaufman.recorder_index: null
+  tx.lamar.recorder_index: null
+  tx.mills.recorder_index: null
+  tx.navarro.recorder_index: null
+  tx.palo_pinto.recorder_index: null
+  tx.randall.recorder_index: null
+  tx.rockwall.recorder_index: null
+  tx.winkler.recorder_index: null
+  tx.wood.recorder_index: null
+  wa.garfield.recorder_index: null
+  wa.lincoln.recorder_index: null
+  # -- Recorded-transfer and sales files -------------------------------------------------------
+  # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
+  # https://data.illinois.gov/d/it54-y4c6
+  il.ptax.transfers: 168
+  # Cook County Assessor parcel sales ('updated 2026-11' when read; no cadence stated) and the
+  # Maryland SDAT transfers (no cadence recorded).
+  il.cook.sales: null
+  md.sdat.transfers_1: null
+  md.sdat.transfers_2: null
+  md.sdat.transfers_3: null
+  # Indiana sales disclosures: one zip per year on www.stats.indiana.edu/topic/sdf.asp; how
+  # often a year's zip is replaced is not stated.
+  in.dlgf.sales_disclosures: null
+  # Cook County Recorder open-data extracts, one dataset per recording year (2011 to 2015).
+  il.cook.recorder_foreclosures_2011: fixed
+  il.cook.recorder_foreclosures_2012: fixed
+  il.cook.recorder_mortgages_2011: fixed
+  il.cook.recorder_mortgages_2012: fixed
+  il.cook.recorder_mortgages_2013_2015: fixed
+  il.cook.recorder_quitclaims_2011: fixed
+  il.cook.recorder_quitclaims_2012: fixed
+  il.cook.recorder_quitclaims_2013_2015: fixed
+  # -- Business registries (docs/sources/business-registry-sources.md, "Format / frequency") --
+  # Socrata, daily (verified): https://data.colorado.gov/Business/Business-Entities-in-Colorado/4ykn-tg5h
+  co.sos.business: 24
+  # Socrata, daily (verified):
+  # https://data.ct.gov/Business/Connecticut-Business-Registry-Business-Master/n7gp-d28j
+  ct.sos.business: 24
+  # Iowa Data Hub dataset 554, "refreshed monthly": https://data.iowa.gov/catalog/dataset/554
+  ia.sos.business: 720
+  # "Active entities as of the last business day of the month": https://data.ny.gov/d/n9v6-gdp6
+  ny.sos.business: 720
+  # Weekly export of new entities; the index keeps the last 31 weeks:
+  # https://business.sos.ri.gov/corp/WeeklyCorpExport/WeeklyCorpExportList.asp
+  ri.sos.business: 168
+  # DC DLCP ArcGIS layers: the research table says "about daily", which is not a stated
+  # cadence. Oregon tckn-sxa6: none recorded. Pennsylvania xvd7-5r2c: "weekly" from third
+  # parties, unverified (the host was blocked when checked).
+  dc.dlcp.business: null
+  or.sos.business: null
+  pa.dos.business: null

@@ -173,3 +173,92 @@ def test_run_with_no_court_cases_in_the_lake_writes_nothing(
              INST_TYPES)  # fmt: skip
     assert case_links.run(lake, log=lambda _: None) == {"zz.rec": 0}
     assert not (lake / "zz.rec" / "instrument_case").exists()
+
+
+HERNANDO = case_links.parse({"sources": {"zz.her": {
+    "pattern": r"(?P<type>CA|CC|SC)\s*-\s*(?P<year>\d{4})\s*-\s*(?P<num>\d{1,6})",
+    "format": "{yy}{num:0>6}{type}", "court_ids": ["zz.her.civil"],
+    "court_suffix": "[A-Z]{4}"}}})["zz.her"]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("text", "number"),
+    [
+        ("CA-2024-0028", "24000028CA"),
+        ("cc-2025-1234", "25001234CC"),
+        ("SC - 2023 - 456", "23000456SC"),
+        ("CA-2024-0028 | L9 BLK1 UN1 SUBTEST S T R", "24000028CA"),  # one whole line of several
+        ("CF-2024-0028", None),  # criminal: not a civil type the court source loads
+        ("L9 BLK1 UN1 SUBTEST S T R", None),
+        ("CA-2024-0028 SEE CA-2024-0029", None),
+    ],
+)
+def test_hernando_case_number(text: str, number: str | None) -> None:
+    assert case_links.case_number(text, HERNANDO) == number
+
+
+def test_court_suffix_is_removed_before_comparing() -> None:
+    # Synthetic case numbers, not keys.
+    court = "26001374CAAXMX"  # pragma: allowlist secret
+    recorded = "26001374CA"  # pragma: allowlist secret
+    assert case_links.court_number(court, HERNANDO) == recorded
+    assert case_links.court_number(recorded, HERNANDO) == recorded  # nothing to remove
+    assert case_links.court_number("26-CC-034906", SPEC) == "26-CC-034906"  # no suffix rule
+    with pytest.raises(ValueError, match="court_suffix"):
+        case_links.parse({"sources": {"zz.rec": {"pattern": r"(?P<year>\d\d)-(?P<num>\d+)",
+                                                 "format": "{yy}", "court_ids": ["c"],
+                                                 "court_suffix": "("}}})  # fmt: skip
+
+
+def test_hernando_judgments_and_satisfactions_link_to_the_civil_case() -> None:
+    def rec(n: str, text: str, doc_type: str, raw: str) -> dict[str, Any]:
+        return _inst(n, text, raw=raw) | {"doc_type": doc_type, "source_id": "zz.her"}
+
+    instruments = [
+        rec("1", "CA-2024-0028", "JUDGMENT_LIEN", "JUDGMENT1"),
+        rec("2", "CA-2024-0028 | L1 BLK2 SUBTEST", "RELEASE", "SATISFACTION"),
+        rec("3", "CC-2024-0028", "RELEASE", "SATISFACTION"),  # another type: no such case
+        rec("4", "CA-2024-0028", "DEED", "DEED"),  # a deed is not read
+    ]
+    cases = [_case("a", "24000028CAAXMX", court="zz.her.civil")]
+    got = list(case_links.links(instruments, cases, HERNANDO, {"JUDGMENT": "certified_copy"}, ON))
+    assert [(r["instrument_uid"], r["case_uid"], r["case_number_norm"]) for r in got] == [
+        ("zz.rec:1", "case:a", "24000028CA"),
+        ("zz.rec:2", "case:a", "24000028CA"),
+    ]
+    assert got[1]["case_number_text"] == "CA-2024-0028 | L1 BLK2 SUBTEST"
+
+
+def test_release_assignment_and_extension_documents_link_by_printed_number() -> None:
+    def rec(n: str, doc_type: str) -> dict[str, Any]:
+        return _inst(n, "26CC034906", raw=doc_type[:3]) | {"doc_type": doc_type}
+
+    instruments = [rec(str(n), t) for n, t in enumerate(
+        ("RELEASE", "PARTIAL_RELEASE", "ASSIGNMENT", "EXTENSION", "MORTGAGE"))]  # fmt: skip
+    got = list(case_links.links(instruments, [_case("a", "26-CC-034906")], SPEC, {}, ON))
+    assert [r["instrument_uid"] for r in got] == ["zz.rec:0", "zz.rec:1", "zz.rec:2", "zz.rec:3"]
+
+
+def test_numbers_lists_what_is_read_with_no_court_case_loaded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(case_links, "load", lambda config_dir=None: {"zz.rec": HERNANDO})
+    monkeypatch.setattr(judgment_filings, "load", lambda config_dir=None: {"zz.rec": CODES})
+    lake = tmp_path / "lake"
+    _parquet(lake / "zz.rec" / "instrument" / "00000.parquet",
+             [_inst("1", "CA-2024-0028"), _inst("2", "L1 BLK2")], INST_TYPES)  # fmt: skip
+    assert case_links.numbers(lake) == [
+        ("zz.rec", "zz.rec:1", "JUD", date(2026, 6, 1), "CA-2024-0028", "24000028CA")
+    ]
+    assert case_links.run(lake, log=lambda _: None) == {"zz.rec": 0}  # links wait on cases
+    assert case_links.main(["numbers", "--lake", str(lake)]) == 0
+    assert "zz.rec:1\tJUD\t2026-06-01\tCA-2024-0028\t24000028CA" in capsys.readouterr().out
+    with pytest.raises(SystemExit, match="not in config"):
+        case_links.numbers(lake, ["zz.nope"])
+
+
+def test_the_shipped_hernando_spec() -> None:
+    spec = case_links.load()["fl.hernando.or"]
+    assert case_links.case_number("CA-2024-0028", spec) == "24000028CA"
+    assert case_links.court_number("24000028CAAXMX", spec) == "24000028CA"
+    assert spec.court_ids == ("fl.5th_circuit.hernando.civil",)

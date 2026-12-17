@@ -79,7 +79,8 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              use code is residential under config/derived_facts.yaml
                              residential_land_use (a parcel is residential when any listed
                              source's code for it matches); counted only over parcels with a
-                             code from a listed source, no row when there are none
+                             code from a listed source that its code table defines (see
+                             parcel_land_use below), no row when there are none
   homestead_exemption_parcels  of those, parcels whose latest assessment year with a homestead
                              value says homestead; no row unless every one has a value
   homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
@@ -220,6 +221,17 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              instrument it cites (related, when it cites one); rule_id ends
                              with cites_none, cites_loaded (the cited instrument is in the
                              run's sources) or cites_unloaded. Matched releases get no row
+  days_to_surplus_deadline   per forced_sale: the surplus claim deadline the source prints
+                             (deadline_basis document) minus as_of
+  winning_bid_minus_debt     per forced_sale naming the lien it enforced: the winning bid
+                             minus that lien's lien_status amount, else its principal
+  surplus_minus_junior_liens per forced_sale naming the enforced lien, its parcel and its
+                             date: the surplus minus the amounts of the lien_status liens on
+                             the parcel recorded after the enforced lien and on or before the
+                             sale and not released on or before it; no row when one of them
+                             states no amount
+  junior_liens_without_surplus_claim  per such sale whose source prints surplus claims: the
+                             junior liens no printed claim rests on (surplus_claim.basis_uid)
 
 Not computed yet, for want of data (see NOT_YET).
 
@@ -228,7 +240,12 @@ mortgages (the records are complete to then), so a re-run on the same lake gives
 rows. run_id: rule, version, as_of and a digest of the sources the run reads. row_id: a
 digest of the run, rule, fact, subject, related record and text value.
 
-Output: derived_fact.parquet in the run's derived folder (git-ignored: it names parties by id).
+Output: derived_fact.parquet in the run's derived folder (git-ignored: it names parties by id),
+and parcel_land_use.parquet: each parcel linked to a person at confirmed level, with each
+listed owner source's land use code that its code table defines (config/derived_facts.yaml
+residential_land_use): the code, residential yes/no under that table, manufactured_home yes
+where the table defines the code as a manufactured or mobile home (else null, never no), and
+the table's citation. A code the table does not define has no row (unknown).
 """
 
 from __future__ import annotations
@@ -236,6 +253,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -253,28 +271,34 @@ from equity.matching.resolve import (
 )
 
 RULE_ID = "derived_facts"
-RULE_VERSION = "1"
-TABLES = ("derived_fact",)
+# 2: residential land use per owner source from code tables (published / manufactured_home),
+# parcel_land_use output.
+RULE_VERSION = "2"
+TABLES = ("derived_fact", "parcel_land_use")
 CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
-    "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
-    "days_to_surplus_deadline": "forced_sale is not loaded",
-    "winning_bid_minus_debt": "forced_sale is not loaded",
     "index_document_mismatch": "no document images or OCR text are loaded",
 }
 
 V = "VARCHAR"
 CASE_COLS = {"case_uid": V, "filed_on": "DATE", "jurisdiction": V}
-PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V}
+PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V,
+               "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
              "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid_to": "DATE"}
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
 ADDR_COLS = {"address_id": V, "line1": V, "zip5": V}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+SALE_COLS = {"sale_uid": V, "source_id": V, "sale_type": V, "parcel_uid": V,
+             "foreclosed_uid": V, "scheduled_on": "DATE", "held_on": "DATE",
+             "winning_bid": "DOUBLE", "surplus_amount": "DOUBLE",
+             "surplus_claim_deadline": "DATE", "deadline_basis": V,
+             "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+SURPLUS_CLAIM_COLS = {"sale_uid": V, "source_id": V, "basis_uid": V,
+                      "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 SITUS_COLS = {"parcel_uid": V, "situs_address_id": V, "superseded_at": "TIMESTAMPTZ"}
 GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lon": "DOUBLE",
             "lat": "DOUBLE"}  # fmt: skip
@@ -290,11 +314,53 @@ QOZ_COLS = {"geo_type": V, "geoid": V, "measure": V, "value": "DOUBLE", "vintage
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
+@dataclass(frozen=True)
+class LandUseTable:
+    """One owner source's reading of its land use codes (full-match regular expressions):
+    which codes are dwellings, which the publisher defines as manufactured or mobile homes,
+    which codes the cited table defines at all (None: every code), and the table cited."""
+
+    residential: str
+    manufactured_home: str | None = None
+    published: str | None = None
+    table: str | None = None
+
+
+LAND_USE_KEYS = {"residential", "manufactured_home", "published", "table"}
+
+
+def land_use_tables(config_dir: Path | None = None) -> dict[str, LandUseTable]:
+    """Owner source -> LandUseTable from config/derived_facts.yaml residential_land_use. An
+    entry is a pattern (every code classified) or a mapping with residential and table, and
+    optionally manufactured_home and published."""
+    data = _load(CONFIG, config_dir)
+    out: dict[str, LandUseTable] = {}
+    for key, v in (data.get("residential_land_use") or {}).items():
+        src = str(key)
+        if isinstance(v, str):
+            out[src] = LandUseTable(v)
+            continue
+        if not isinstance(v, dict):
+            raise ValueError(f"{CONFIG}: residential_land_use.{src} must be a pattern or a mapping")
+        unknown = sorted(set(v) - LAND_USE_KEYS)
+        if unknown:
+            raise ValueError(f"{CONFIG}: residential_land_use.{src}: unknown keys {unknown}")
+        if not isinstance(v.get("residential"), str) or not isinstance(v.get("table"), str):
+            raise ValueError(
+                f"{CONFIG}: residential_land_use.{src} needs residential and table (its code table)"
+            )
+        opt = {k: str(v[k]) if v.get(k) is not None else None
+               for k in ("manufactured_home", "published")}  # fmt: skip
+        out[src] = LandUseTable(str(v["residential"]), opt["manufactured_home"],
+                                opt["published"], str(v["table"]))  # fmt: skip
+    return out
+
+
 def classifications(config_dir: Path | None = None) -> tuple[dict[str, str], dict[str, str]]:
     """(owner source -> residential land use code pattern, deed source -> name order) from
     config/derived_facts.yaml. Patterns are full-match regular expressions."""
     data = _load(CONFIG, config_dir)
-    res = {str(k): str(v) for k, v in (data.get("residential_land_use") or {}).items()}
+    res = {k: t.residential for k, t in land_use_tables(config_dir).items()}
     order = {str(k): str(v) for k, v in (data.get("deed_name_order") or {}).items()}
     bad = sorted(k for k, v in order.items() if v not in NAME_ORDERS)
     if bad:
@@ -1324,13 +1390,28 @@ SELECT DISTINCT so.person_id, m.parcel_uid
 FROM match_subject m JOIN subject_of so ON so.subject = m.subject
 WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL;
 {company_lots}
+-- Each listed owner source's current land use code of those parcels, read with its code
+-- table; a code the table does not define (published) has no row: its land use is unknown.
+CREATE OR REPLACE TEMP TABLE parcel_land_use AS
+WITH c AS (
+    SELECT DISTINCT p.parcel_uid, p.source_id, trim(p.land_use_code) AS land_use_code
+    FROM df_parcel p
+    WHERE p.superseded_at IS NULL AND trim(coalesce(p.land_use_code, '')) <> ''
+      AND p.parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+)
+SELECT c.parcel_uid, c.source_id, c.land_use_code,
+       regexp_full_match(c.land_use_code, r.pattern) AS residential,
+       CASE WHEN r.manufactured IS NOT NULL
+                 AND regexp_full_match(c.land_use_code, r.manufactured) THEN true
+       END AS manufactured_home,
+       r.code_table
+FROM c JOIN df_res r ON r.source_id = c.source_id
+WHERE r.published IS NULL OR regexp_full_match(c.land_use_code, r.published)
+ORDER BY c.parcel_uid, c.source_id, c.land_use_code;
 CREATE OR REPLACE TEMP TABLE df_land AS
-SELECT p.parcel_uid, bool_or(regexp_full_match(trim(p.land_use_code), r.pattern))
-           AS residential
-FROM df_parcel p JOIN df_res r ON r.source_id = p.source_id
-WHERE trim(coalesce(p.land_use_code, '')) <> ''
-  AND p.parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
-GROUP BY p.parcel_uid;
+SELECT parcel_uid, bool_or(residential) AS residential
+FROM parcel_land_use
+GROUP BY parcel_uid;
 CREATE OR REPLACE TEMP TABLE df_home AS
 SELECT parcel_uid, arg_max(homestead, tax_year) AS homestead FROM o_assess
 WHERE homestead IS NOT NULL AND tax_year IS NOT NULL
@@ -1627,6 +1708,84 @@ SELECT 'derived_facts.name_frequency_in_state' AS rule_id, 'party' AS subject_ki
 FROM df_subject_party s JOIN df_name_count n USING (who);
 """
 
+# Forced sales the run's sources list (forced_sale; today the surplus lists of
+# equity.adapters.liens). Each sale is one row of facts: its claim deadline where the source
+# prints one (deadline_basis 'document'; a deadline from a rule set is never used), its winning
+# bid minus the amount of the lien or judgment it enforced, and, where the sale names that
+# lien, its parcel and its date, the liens of record junior to it: on the parcel, recorded
+# after the enforced lien and on or before the sale, and not released by a release recorded on
+# or before the sale (a lien whose release is not loaded counts). The junior amounts are
+# subtracted from the surplus only when every junior lien states one.
+SALE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale AS
+SELECT sale_uid, any_value(source_id) AS source_id, any_value(parcel_uid) AS parcel_uid,
+       any_value(foreclosed_uid) AS foreclosed_uid,
+       any_value(coalesce(held_on, scheduled_on)) AS sale_on,
+       any_value(winning_bid) AS winning_bid, any_value(surplus_amount) AS surplus_amount,
+       any_value(surplus_claim_deadline) FILTER (WHERE deadline_basis = 'document')
+           AS deadline
+FROM df_sale_v WHERE superseded_at IS NULL AND sale_uid IS NOT NULL
+GROUP BY sale_uid;
+CREATE OR REPLACE TEMP TABLE df_sale_inst AS
+SELECT instrument_uid, min(recorded_on) AS recorded_on, max(principal_amount) AS amount
+FROM ({insts}) GROUP BY instrument_uid;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.days_to_surplus_deadline.document' AS rule_id, 'sale' AS subject_kind,
+       sale_uid AS subject_id, 'days_to_surplus_deadline' AS fact,
+       date_diff('day', {as_of}, deadline) AS value_num, [sale_uid] AS citations
+FROM df_sale WHERE deadline IS NOT NULL AND {as_of} IS NOT NULL;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.winning_bid_minus_debt' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'winning_bid_minus_debt' AS fact,
+       s.winning_bid - coalesce({lien_amount}, i.amount) AS value_num,
+       [s.sale_uid, s.foreclosed_uid] AS citations
+FROM df_sale s LEFT JOIN df_sale_inst i ON i.instrument_uid = s.foreclosed_uid
+WHERE s.winning_bid IS NOT NULL AND coalesce({lien_amount}, i.amount) IS NOT NULL;
+"""
+
+JUNIOR_SQL = """
+CREATE OR REPLACE TEMP TABLE df_sale_ok AS
+SELECT s.*, f.recorded_on AS foreclosed_on
+FROM df_sale s JOIN df_sale_inst f ON f.instrument_uid = s.foreclosed_uid
+WHERE s.parcel_uid IS NOT NULL AND s.sale_on IS NOT NULL AND f.recorded_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_junior AS
+SELECT DISTINCT s.sale_uid, l.lien_uid, l.amount
+FROM df_sale_ok s
+JOIN lien_status l ON l.parcel_uid = s.parcel_uid
+JOIN df_sale_inst i ON i.instrument_uid = l.lien_uid
+LEFT JOIN df_sale_inst r ON r.instrument_uid = l.release_uid
+WHERE l.lien_uid NOT IN (s.sale_uid, s.foreclosed_uid)
+  AND i.recorded_on > s.foreclosed_on AND i.recorded_on <= s.sale_on
+  AND NOT (l.status = 'release_matched' AND coalesce(r.recorded_on <= s.sale_on, true));
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.surplus_minus_junior_liens' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'surplus_minus_junior_liens' AS fact,
+       s.surplus_amount - coalesce(sum(j.amount), 0) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.surplus_amount IS NOT NULL
+GROUP BY s.sale_uid, s.foreclosed_uid, s.surplus_amount
+HAVING count(j.lien_uid) = count(j.amount);
+-- Only for sales whose list prints surplus claims (a surplus_claim row from the same source).
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.junior_liens_without_surplus_claim' AS rule_id, 'sale' AS subject_kind,
+       s.sale_uid AS subject_id, 'instrument' AS related_kind, s.foreclosed_uid AS related_id,
+       'junior_liens_without_surplus_claim' AS fact,
+       count(j.lien_uid) FILTER (WHERE NOT EXISTS (
+           SELECT 1 FROM df_sclaim c
+           WHERE c.sale_uid = s.sale_uid AND c.basis_uid = j.lien_uid)) AS value_num,
+       list_concat([s.sale_uid, s.foreclosed_uid],
+                   coalesce(list(j.lien_uid ORDER BY j.lien_uid)
+                            FILTER (WHERE j.lien_uid IS NOT NULL), [])) AS citations
+FROM df_sale_ok s LEFT JOIN df_junior j ON j.sale_uid = s.sale_uid
+WHERE s.source_id IN (SELECT source_id FROM df_sclaim WHERE source_id IS NOT NULL)
+GROUP BY s.sale_uid, s.foreclosed_uid;
+"""
+
 FINAL_SQL = """
 CREATE OR REPLACE TEMP TABLE derived_fact AS
 SELECT substr(sha256($run_id || '|' || rule_id || '|' || fact || '|' || subject_kind || ':'
@@ -1670,6 +1829,25 @@ def _release_unmatched(con: duckdb.DuckDBPyConnection, mortgages: bool) -> None:
     con.execute(RELEASE_UNMATCHED_SQL.format(insts=insts, refs=refs, matched=matched))
 
 
+def _sales(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], mortgages: bool,
+           on: str) -> None:  # fmt: skip
+    """The forced-sale facts (SALE_SQL, JUNIOR_SQL) over the sources' forced_sale rows."""
+    _view(con, "df_sale_v", lake, sorted(set(sources)), "forced_sale", SALE_COLS)
+    _view(con, "df_sclaim_v", lake, sorted(set(sources)), "surplus_claim", SURPLUS_CLAIM_COLS)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_sclaim AS SELECT DISTINCT sale_uid, "
+                "source_id, basis_uid FROM df_sclaim_v WHERE superseded_at IS NULL")  # fmt: skip
+    cols = "instrument_uid, recorded_on, principal_amount"
+    insts = f"SELECT {cols} FROM d_inst"  # noqa: S608 - constants
+    if mortgages:
+        insts += f" UNION ALL SELECT {cols} FROM m_inst"  # noqa: S608 - constants
+    liens = _table_exists(con, "lien_status")
+    lien_amount = ("(SELECT max(amount) FROM lien_status x WHERE x.lien_uid = s.foreclosed_uid)"
+                   if liens else "NULL::DOUBLE")  # fmt: skip
+    con.execute(SALE_SQL.format(insts=insts, as_of=on, lien_amount=lien_amount))
+    if liens:
+        con.execute(JUNIOR_SQL)
+
+
 def compute(
     con: duckdb.DuckDBPyConnection,
     lake: Path,
@@ -1685,6 +1863,7 @@ def compute(
     (entities, transfers, equity, lien_status) for the given sources. `sources` is every
     source the run reads (for name_frequency_in_state and the run id)."""
     residential, name_order = classifications(config_dir)
+    tables = land_use_tables(config_dir)
     attrs, _restricted = kind_attributes()
     kinds = debt_kinds()
     con.execute(ROWS_SQL)
@@ -1778,9 +1957,12 @@ def compute(
         con.executemany("INSERT INTO df_obligor_pat VALUES (?, ?, ?)", pats)
     con.execute(OBLIGOR_SQL)
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
-    con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
+    con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR, "
+                "manufactured VARCHAR, published VARCHAR, code_table VARCHAR)")  # fmt: skip
     if residential:
-        con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
+        con.executemany("INSERT INTO df_res VALUES (?, ?, ?, ?, ?)", [
+            (src, pat, *_extras(tables.get(src), pat)) for src, pat in sorted(residential.items())
+        ])  # fmt: skip
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
     if _table_exists(con, "owners"):
@@ -1818,12 +2000,21 @@ def compute(
     if not deeds:
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
     con.execute(OWNER_SOURCES_SQL)
+    _sales(con, lake, sources, mortgages, on)
     _view(con, "df_all_party", lake, sorted(set(sources)), "party")
     con.execute(NAME_FREQUENCY_SQL)
     con.execute(
         FINAL_SQL,
         {"run_id": run_id(as_of, sources), "version": RULE_VERSION, "as_of": as_of},
     )
+
+
+def _extras(table: LandUseTable | None, pattern: str) -> tuple[str | None, str | None, str | None]:
+    """(manufactured_home, published, table) of a source's code table, when the table is the
+    one whose residential pattern is used; nothing otherwise."""
+    if table is None or table.residential != pattern:
+        return None, None, None
+    return table.manufactured_home, table.published, table.table
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:

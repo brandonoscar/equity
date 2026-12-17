@@ -68,7 +68,7 @@ codes:
   "AJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
   "ASN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "AST": {desc: "APPOINTMENT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
-  "BOND": {desc: "BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {desc: "BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "CBS": {desc: "COASTAL BOUNDARY SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "CEM": {desc: "UNKNOWN/ ABANDONED CEMETERY", doc_type: OTHER, grantors: other, grantees: other}
   "CFD": {desc: "CONTRACT FOR DEED", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
@@ -101,7 +101,7 @@ codes:
   "PRS": {desc: "PERSONAL PROPERTY/CHATTAL", doc_type: OTHER, grantors: other, grantees: other}
   "PUBNOTICE": {desc: "PUBLIC NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
-  "RES": {desc: "SUBDIVISION RESTRICTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {desc: "SUBDIVISION RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RJL": {desc: "RELEASE OF JUDGMENT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
   "SDBA": {desc: "STATE DBA", doc_type: OTHER, grantors: other, grantees: other}
   "SK": {desc: "SKIPPED OR FILED IN ERROR BY CLERK", doc_type: OTHER, grantors: other, grantees: other}

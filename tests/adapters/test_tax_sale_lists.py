@@ -347,9 +347,52 @@ def test_excess_funds_rows_are_forced_sales_with_surplus_held() -> None:
 
 def test_a_surplus_list_needs_a_known_sale_type_and_holder(tmp_path: Path) -> None:
     for bad in ({"sale_type": "auction", "holder": "county"},
-                {"sale_type": "tax_deed", "holder": "bank"}):  # fmt: skip
+                {"sale_type": "tax_deed", "holder": "bank"},
+                {"sale_type": "tax_deed", "holder": "clerk", "deadline": "x"}):  # fmt: skip
         with pytest.raises(LienConfigError, match="surplus needs"):
             load_lien_config(_cfg(tmp_path, surplus=bad))
+
+
+def test_osceola_excess_funds_fixture_reads_regions_and_sale_dates() -> None:
+    out = _fixture_rows("fl.osceola.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert len({r["instrument_uid"] for r in inst}) == 25  # deed + certificate
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 25 and all(p.startswith("12097-") for p in lots)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert len(sales) == 25 and all(s["held_on"] is not None for s in sales)  # the sale date
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "clerk", "held")
+    }
+    lot_of = {r["instrument_uid"]: r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(s["parcel_uid"] == lot_of[s["sale_uid"]] for s in sales)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}  # the Clerk only
+
+
+def test_volusia_excess_funds_fixture_and_a_deposit_paid_out(tmp_path: Path) -> None:
+    out = _fixture_rows("fl.volusia.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert len({r["instrument_uid"] for r in inst}) == 25  # certificate + date received
+    assert not [r for t, r in out if t == "instrument_parcel"]  # no parcel printed
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "clerk", "held")
+    }
+    paid = [r for t, r in out if t == "instrument_fact" and r["fact"] == "paid_amount"]
+    assert paid and all(r["value_num"] > 0 for r in paid)
+    # a deposit paid out in full: the amount paid printed, no remaining balance
+    path = FIX / "fl.volusia.excess_funds" / "limit-25.json"
+    data = json.loads(path.read_text())
+    data["rows"] = [{**data["rows"][0], "amount_paid": "970.00", "remaining_balance": None}]
+    cls = lien_adapter_for(load_lien_config(LIENS_DIR / "fl.volusia.excess_funds.yaml"))
+    body = json.dumps(data).encode()
+    fetched = Fetched("fl.volusia.excess_funds", "file:///x", AT, 200, body, "application/json")
+    rows = [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
+    (sale,) = [r for t, r in rows if t == "forced_sale"]
+    assert (sale["surplus_status"], sale["surplus_amount"]) == ("paid", Decimal(0))
 
 
 def test_dallas_excess_funds_fixture_reads_columns_and_dates() -> None:
@@ -378,6 +421,80 @@ def test_fort_bend_excess_proceeds_fixture_reads_wrapped_blocks() -> None:
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
         ("tax_deed", "court_registry")
     }
+
+
+def test_tom_green_excess_funds_fixture_reads_case_numbers_by_region() -> None:
+    out = _fixture_rows("tx.tom_green.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} >= {"2023-06-19", "2025-03-17"}  # M/D/YY sales
+    assert len({r["instrument_uid"] for r in inst}) == 15  # case + sale date + excess
+    rows = json.loads((FIX / "tx.tom_green.excess_funds" / "limit-15.json").read_text())["rows"]
+    assert rows[0]["case_number"] == "C-20-0109-TAX"  # its runs joined with no space
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "court_registry", "held")
+    }
+
+
+def test_young_excess_proceeds_fixture_reads_the_updated_date() -> None:
+    out = _fixture_rows("tx.young.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert len({r["instrument_uid"] for r in inst}) == 15  # T05312 holds two deposits
+    rows = json.loads((FIX / "tx.young.excess_proceeds" / "limit-15.json").read_text())["rows"]
+    assert {r["updated"] for r in rows} == {"2026-11-02"}  # 'Updated 11/02/2026', split runs
+    assert {r["cause_number"] for r in rows} >= {"T04814", "T05312"}
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
+
+
+def test_matagorda_excess_proceeds_fixture_holds_the_balance_after_withdrawals() -> None:
+    out = _fixture_rows("tx.matagorda.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert len({r["instrument_uid"] for r in inst}) == 25
+    rows = json.loads((FIX / "tx.matagorda.excess_proceeds" / "limit-25.json").read_text())
+    by_cause = {r["cause_number"]: r for r in rows["rows"]}
+    # a partial payout: the amount held is the balance printed under the excess
+    assert (by_cause["T16,714"]["excess_funds"], by_cause["T16,714"]["amount_held"]) == (
+        "$14,315.31", "$13,013.92")  # fmt: skip
+    assert by_cause["T16,832"]["sale_date"] is None  # no sale date printed: dated by payment
+    held = {r["principal_amount"] for r in inst}
+    assert Decimal("13013.92") in held and Decimal("14315.31") not in held
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
+
+
+def test_link_from_pick_latest_takes_the_latest_month(tmp_path: Path) -> None:
+    """A page listing one file per month in no date order (this year's months, then last
+    year's): pick: latest takes the latest 'Month YYYY' in the link, ignoring links without
+    one."""
+    from equity.adapters.liens import month_period
+
+    from .test_liens import _client
+
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
+               parcel=None, county_fips="48321", released_on=None, date_field="d", uid="n",
+               link_from={"page": "https://d.test/clerk", "pick": "latest",
+                          "pattern": r"List - ([A-Z][a-z]+ [0-9]{4})\.csv$"},
+               parties=[{"role": "other", "name": "n"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = (
+        b"<a href='/u/List - January 2026.csv'>a</a><a href='/u/List - November 2026.csv'>"
+        b"b</a><a href='/u/List - December 2025.csv'>c</a><a href='/u/List - May.csv'>d</a>"
+    )
+    assert cls(_client({"d.test/clerk": page})).file_url() == (
+        "https://d.test/u/List%20-%20November%202026.csv"
+    )
+    with pytest.raises(LienConfigError, match="no link"):
+        cls(_client({"d.test/clerk": b"<a href='/u/List - May.csv'>d</a>"})).file_url()
+    assert str(month_period("Nov 2026")) == "2026-11-01" and month_period("May") is None
 
 
 def test_clayton_excess_funds_fixture_reads_short_dates_and_parcels() -> None:
@@ -487,3 +604,68 @@ def test_king_excess_funds_fixture_reads_a_foreclosure_year() -> None:
     assert "53033-1471700990" in lots  # major and minor, ten digits
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_indiana_sheriff_sale_lists_write_forced_sales() -> None:
+    """Each sale on the Morgan and Grant County IN lists is also a forced_sale: dated the sale
+    date as printed, cancelled where the list prints it, the judgment left on the instrument
+    it names (sale_uid = foreclosed_uid = the instrument), nothing the lists do not print."""
+    for sid, sale_type, cancelled in (("in.morgan.sheriff_sales", "mortgage_judicial", 5),
+                                      ("in.grant.sheriff_sales", "other", 0)):  # fmt: skip
+        assert lien_adapter_for(load_lien_config(LIENS_DIR / f"{sid}.yaml")).adapter_version == "2"
+        out = _fixture_rows(sid)
+        inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+        sales = [r for t, r in out if t == "forced_sale"]
+        assert len(sales) == len(inst) > 0
+        assert {r["sale_type"] for r in sales} == {sale_type}
+        assert sum(r["status"] == "cancelled" for r in sales) == cancelled
+        assert {r["status"] for r in sales} <= {"cancelled", "scheduled"}
+        for s in sales:
+            lien = inst[s["sale_uid"]]
+            assert s["foreclosed_uid"] == s["sale_uid"] and lien["doc_type"] == "EXECUTION"
+            assert s["scheduled_on"] == lien["recorded_on"] and lien["principal_amount"] > 0
+            assert s["held_on"] is s["opening_bid"] is s["case_uid"] is s["parcel_uid"] is None
+            assert s["surplus_amount"] is s["surplus_holder"] is s["winning_bid"] is None
+    rows = json.loads((FIX / "in.morgan.sheriff_sales" / "file-all.json").read_text())["rows"]
+    assert sum(r["sale_note"] == "CANCELLED" for r in rows) == 5
+
+
+def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> None:
+    sale = {"sale_type": "sheriff_execution", "date": "sold",
+            "status": {"field": "note", "map": {"CANCEL": "cancelled", "^RESET": "postponed"},
+                       "default": "scheduled"}}  # fmt: skip
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/s.csv", portal=None, dataset=None,
+               parcel=None, county_fips="18053", state="IN", released_on=None,
+               date_field="sold", uid="key", amount="due", forced_sale=sale,
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    assert cls.adapter_version == "1"  # no adapter_version in the config
+    rows = [
+        {"key": "a", "owner": "TESTOWNER A", "sold": "2027-01-26", "due": "10", "note": None},
+        {"key": "b", "owner": "TESTOWNER B", "sold": "2027-01-26", "due": "20",
+         "note": "Cancelled"},
+        {"key": "c", "owner": "TESTOWNER C", "sold": "2026-09-30", "due": "30",
+         "note": "RESET TO 1/26/2027"},
+        {"key": "c", "owner": "TESTOWNER C", "sold": "2027-01-26", "due": "30", "note": None},
+    ]  # fmt: skip
+    fetched = Fetched(cls.source_id, "https://d.test/s.csv", AT, 200,
+                      json.dumps({"rows": rows}).encode(), "application/json")  # fmt: skip
+    out = [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
+    inst = {r["instrument_uid"]: r["instrument_number"] for t, r in out if t == "instrument"}
+    got = {inst[r["sale_uid"]]: (r["status"], str(r["scheduled_on"]))
+           for t, r in out if t == "forced_sale"}  # fmt: skip
+    assert got == {"a": ("scheduled", "2027-01-26"), "b": ("cancelled", "2027-01-26"),
+                   "c": ("unknown", "2027-01-26")}  # fmt: skip
+    for bad in (
+        {**sale, "sale_type": "auction"},
+        {**sale, "date": None},
+        {**sale, "status": {"field": "note", "default": "pending"}},
+        {**sale, "status": {"field": "note", "map": {"X": "sold"}, "default": "held"}},
+        {**sale, "status": {"field": "note", "map": {"(": "held"}, "default": "held"}},
+    ):
+        with pytest.raises(LienConfigError, match="forced_sale"):
+            load_lien_config(_cfg(tmp_path, forced_sale=bad))
+    with pytest.raises(LienConfigError, match="forced_sale"):
+        load_lien_config(
+            _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
+        )

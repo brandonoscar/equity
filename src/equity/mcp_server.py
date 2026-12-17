@@ -40,9 +40,11 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {"ref": _STR}}},
     {"name": "parcel", "description": "A parcel by parcel_uid or county id: each source's "
      "record, value history, owners, recorded documents, net equity, tax delinquency, "
-     "house-price estimate; with as_of (YYYY-MM-DD) who owned it then.",
+     "house-price estimate, context (rental registry, short-term rental and permit "
+     "listings; the nearest parcels and their owners, `nearest` of them); with as_of "
+     "(YYYY-MM-DD) who owned it then.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
-         "parcel": _STR, "as_of": _STR}}},
+         "parcel": _STR, "as_of": _STR, "nearest": _INT}}},
     {"name": "grade", "description": "Identity grade (A/B/C/reject) of a debtor record and an "
      "owner record by the matcher's rules, with the evidence.",
      "inputSchema": {"type": "object", "required": ["debtor_ref", "owner_ref"],
@@ -72,14 +74,17 @@ TOOLS: list[dict[str, Any]] = [
      "per judgment (its best parcel, parcels_matched). DRAFT screens "
      "(config/judgment_screens.yaml) set aside national defendants (judgments against the "
      "name in many courts), stale judgments in states with no confirmed rule and government "
-     "debtors; include_screened keeps them, with the reasons in `screened`.",
+     "debtors; include_screened keeps them, with the reasons in `screened`. "
+     "Each row's amount_label is actual (amount_basis: where the source states it) or "
+     "unknown; with_totals returns {totals, rows}, the totals counting each claim once.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
          "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
          "hide_expired": {"type": "boolean"}, "include_screened": {"type": "boolean"},
-         "collect_grades": {"type": "array", "items": _STR}, "limit": _INT}}},
+         "collect_grades": {"type": "array", "items": _STR}, "limit": _INT,
+         "with_totals": {"type": "boolean"}}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
      "days left), draft state rules with cites, the proposed homestead exemption, each "
@@ -97,10 +102,13 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "lien_stack", "description": "Every encumbrance on a parcel by recording date, "
      "released or open; each open one's rank, amount ahead and equity behind it "
      "(delinquent property tax ahead at an unknown amount, owner share an equal split "
-     "assumed); with lien (an instrument_uid), its rank, what is senior and junior, "
-     "and the equity behind it net of only senior debt.",
+     "assumed; a land contract as kind land_contract, vendor as secured party, vendee "
+     "as debtor side, subtracted only at a stated amount); with lien (an instrument_uid), "
+     "its rank, what is senior and junior, and the equity behind it net of only senior "
+     "debt. With as_of (YYYY-MM-DD), the stack on that date: documents and releases "
+     "recorded on or before it.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
-         "parcel": _STR, "lien": _STR}}},
+         "parcel": _STR, "lien": _STR, "as_of": _STR}}},
     {"name": "transfer_badges", "description": "Deeds out by the debtor's name since 180 days "
      "before the first debt, each with the badges the records show (grantee run by the "
      "debtor, no consideration, quitclaim, debtor still listed...). Badges, not findings.",
@@ -170,7 +178,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return None if e is None else asdict(e)
         if name == "parcel":
             as_of = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
-            return s.show_parcel(con, str(a["parcel"]), as_of)
+            k = int(a["nearest"]) if a.get("nearest") else None
+            return s.show_parcel(con, str(a["parcel"]), as_of, k)
         if name == "grade":
             return s.grade_pair(con, str(a["debtor_ref"]), str(a["owner_ref"]))
         if name == "network":
@@ -178,7 +187,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
-            return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
+            rows = s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
                                min(int(a.get("limit") or 25), 200),
                                ("court_judgment",) if a.get("court_only") else None,
@@ -187,6 +196,11 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"),
                                include_screened=bool(a.get("include_screened")))  # fmt: skip
+            return (
+                {"totals": s.judgment_totals(con, rows), "rows": rows}
+                if a.get("with_totals")
+                else rows
+            )
         if name == "judgment":
             from equity.collect import judgment_sheet
 
@@ -198,7 +212,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
                                     int(a.get("limit") or 25))  # fmt: skip
         if name == "lien_stack":
-            return fx.priority_stack(con, str(a["parcel"]), a.get("lien"))
+            day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
+            return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)
         if name == "transfer_badges":
             return fx.transfer_badges(con, str(a["ref"]))
         if name == "entity_ring":

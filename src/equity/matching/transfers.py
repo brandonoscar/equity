@@ -22,6 +22,12 @@ recorded after the debt:
   grantee_same_name  a grantee has the debtor's own name (to a trust or a new entity form)
   nominee_llc        a grantee organization's registry lists a role holder with the debtor's
                      name (member, manager, officer, agent): the debtor still controls it
+  before_petition    the debtor (bankruptcy_flags: a name match, review) filed a bankruptcy
+                     petition days_before_petition days after the deed, at most rules.yaml
+                     transfer_flags.petition_lookback_days (11 U.S.C. 548(a)(1) reaches back
+                     two years, 730 days; the owner sets the number). NULL while that setting
+                     is unset or the run loads no bankruptcy source; false when no petition of
+                     the debtor was filed on or after the deed
 
 These are leads for a fraudulent-transfer review (e.g. the Uniform Voidable Transactions
 Act's badges of fraud), not findings: names alone are matched, and a sale may be genuine.
@@ -35,7 +41,11 @@ stays until its readers (equity.rules.score, matching.graph) move to those.
 
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   transfer_flags  debtor, debt (instrument, date), deed (instrument, date, source, price),
-                  parcel, grantees, the flags above, rule and decision
+                  parcel, grantees, the flags above, rule and decision; and the facts the
+                  before_petition badge reads: days_before_petition (the earliest petition of
+                  the debtor filed on or after the deed: its filed_on minus the deed's
+                  recording date, as derived_facts' deed_days_before_petition counts it) and
+                  petition_case_uid (that case; the lower case_uid on a tie)
 """
 
 from __future__ import annotations
@@ -54,6 +64,15 @@ def nominal_max(config_dir: Path | None = None) -> float | None:
         "nominal_consideration_max"
     )
     return None if value is None else float(value)
+
+
+def petition_lookback_days(config_dir: Path | None = None) -> int | None:
+    """rules.yaml transfer_flags.petition_lookback_days, or None while it is unset (absent
+    counts as unset: code never substitutes a default)."""
+    value = (_load("rules.yaml", config_dir).get("transfer_flags") or {}).get(
+        "petition_lookback_days"
+    )
+    return None if value is None else int(value)
 
 
 SQL = """
@@ -98,6 +117,8 @@ SELECT h.party_id AS debtor_party_id, h.debt_uid, h.debt_on, h.deed_uid,
        coalesce(g.grantee_org, false) AS grantee_org,
        coalesce(list_contains(g.name_keys, h.name_key), false) AS grantee_same_name,
        false AS nominee_llc, NULL::VARCHAR AS nominee_sos_id,
+       NULL::INTEGER AS days_before_petition, NULL::VARCHAR AS petition_case_uid,
+       NULL::BOOLEAN AS before_petition,
        m.debtor_party_id IS NOT NULL AS on_matched_parcel,
        CASE WHEN m.debtor_party_id IS NOT NULL THEN 'on_matched_parcel'
             ELSE 'same_county' END AS rule_id,
@@ -137,6 +158,25 @@ WHERE n.debtor_party_id = transfer_flags.debtor_party_id
   AND n.deed_uid = transfer_flags.deed_uid;
 """
 
+# The debtor's earliest bankruptcy petition (equity.matching.bankruptcy, run first) filed on or
+# after each flagged deed; the badge compares its distance with the owner's setting.
+PETITION_SQL = """
+CREATE TEMP TABLE petition_after_deed AS
+SELECT f.debtor_party_id, f.deed_uid,
+       min(date_diff('day', f.deed_on, b.filed_on)) AS days,
+       first(b.case_uid ORDER BY date_diff('day', f.deed_on, b.filed_on), b.case_uid)
+           AS case_uid
+FROM (SELECT DISTINCT debtor_party_id, deed_uid, deed_on FROM transfer_flags) f
+JOIN bankruptcy_flags b ON b.debtor_party_id = f.debtor_party_id
+WHERE b.filed_on IS NOT NULL AND b.filed_on >= f.deed_on
+GROUP BY f.debtor_party_id, f.deed_uid;
+UPDATE transfer_flags SET days_before_petition = p.days, petition_case_uid = p.case_uid
+FROM petition_after_deed p
+WHERE p.debtor_party_id = transfer_flags.debtor_party_id
+  AND p.deed_uid = transfer_flags.deed_uid;
+UPDATE transfer_flags SET before_petition = {before_petition};
+"""
+
 
 def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     row = con.execute(
@@ -162,6 +202,11 @@ def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> N
     con.execute("CREATE TEMP TABLE deed_lot" + rest)
     if _has(con, "company_people") and _has(con, "biz_by_key"):
         con.execute(NOMINEE_SQL)
+    if _has(con, "bankruptcy_flags"):
+        lookback = petition_lookback_days()
+        badge = ("NULL::BOOLEAN" if lookback is None
+                 else f"coalesce(days_before_petition <= {lookback:d}, false)")  # fmt: skip
+        con.execute(PETITION_SQL.format(before_petition=badge))
 
 
 TABLES = ("transfer_flags",)
@@ -184,4 +229,6 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "nominal_threshold_set": nominal_max() is not None,
         "to_organizations": one("SELECT count(*) FROM transfer_flags WHERE grantee_org"),
         "nominee_llc": one("SELECT count(*) FROM transfer_flags WHERE nominee_llc"),
+        "before_petition": one("SELECT count(*) FROM transfer_flags WHERE before_petition"),
+        "petition_lookback_set": petition_lookback_days() is not None,
     }

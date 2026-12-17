@@ -29,6 +29,10 @@ amount: face
 parties:
   - {role: creditor, const: Sarasota County (county-held tax certificate), person_names: false}
 parcel: {kind: pin, field: account, county_fips: "12115"}   # = fl.statewide.parcels PARCEL_ID
+# Stages: the certificate struck off to the county at the sale (no bidder), as the list shows it
+# when read (only the certificate year is printed, not a sale day), with the face amount.
+tax_sale_events:
+  - {stage: struck_off, date: listed, tax_year: tax_year, certificate: cert_no, amount: face}
 terms:
   url: https://sarasotataxcollector.gov/services/tax-services/property-tax/tax-cert-sale
   summary: "Sarasota County Tax Collector Tax Cert Sale page, the county-held certificate list as a free PDF, no login; no license or use restriction stated. sarasotataxcollector.gov/robots.txt has no rules for these paths."

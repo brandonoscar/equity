@@ -23,6 +23,9 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   owners           party_id -> parcel_uid (owner_snapshot)
   parcels          parcel_uid, situs_address_id, land use, zoning
   parcel_values    latest assessment per parcel and source
+  parcel_acres     the acreage a parcel's geometry source states (parcel_geometry.acres)
+  value_history    every current assessment year (appraised and assessed totals); with
+                   value_parts, ownership_sales and value_estimates it makes v_value_history
   addresses        address_id -> line1, city, state, zip5, street_key (content-addressed)
   instruments      recorded documents and debt-list items (doc_type, date, amount)
   instrument_parcels  which parcel a document is recorded against (deed, mortgage, lien)
@@ -30,6 +33,7 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   legal_descriptions  each recorded legal-description text (instrument or parcel) parsed by
                    equity.legal_desc into lot, block, subdivision, plat, section-township-range
   debtor_owner_candidates  v_debtor_owner_candidates stored by compact (fast to filter)
+  trust_facts      what each name prints about a trust (name, revocability, date), by compact
 
 name_key is the matcher's key (equity.matching.resolve): upper-case name words, letters and
 digits only, without JR/SR/AND/TR/..., de-duplicated and sorted. street_key is the matcher's
@@ -52,7 +56,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import legal_desc
+from equity import bankruptcy_facts, chain_of_title, docket_events, legal_desc, parcel_context
 from equity.matching import citations
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import street_macro
@@ -86,6 +90,8 @@ CREATE TABLE IF NOT EXISTS parcels (
 CREATE TABLE IF NOT EXISTS parcel_values (
     source_id VARCHAR, parcel_uid VARCHAR, tax_year INTEGER, appraised_total DOUBLE,
     assessed_value DOUBLE, homestead BOOLEAN);
+CREATE TABLE IF NOT EXISTS parcel_acres (
+    source_id VARCHAR, parcel_uid VARCHAR, acres DOUBLE);
 CREATE TABLE IF NOT EXISTS value_history (
     source_id VARCHAR, parcel_uid VARCHAR, tax_year INTEGER, appraised_total DOUBLE,
     assessed_value DOUBLE, valid_from DATE);
@@ -152,6 +158,10 @@ CREATE TABLE IF NOT EXISTS supplement_runs (source_id VARCHAR PRIMARY KEY, versi
     loaded_at TIMESTAMPTZ, counts VARCHAR);
 CREATE TABLE IF NOT EXISTS business_addresses (source_id VARCHAR, sos_id VARCHAR,
     principal_address_id VARCHAR, mailing_address_id VARCHAR);
+-- Registry roles with a valid_to: as the source prints it, or the last day a snapshot of a
+-- registry listed a role its latest snapshot does not (equity.registry_history).
+CREATE TABLE IF NOT EXISTS role_last_seen (source_id VARCHAR, sos_id VARCHAR, party_id VARCHAR,
+    role VARCHAR, valid_to DATE);
 CREATE TABLE IF NOT EXISTS assessment_ratios (source_id VARCHAR, geo_level VARCHAR,
     geo_id VARCHAR, geo_name VARCHAR, year INTEGER, property_class VARCHAR,
     ratio_kind VARCHAR, ratio_pct DOUBLE);
@@ -165,25 +175,111 @@ CREATE TABLE IF NOT EXISTS tax_delinquencies (source_id VARCHAR, parcel_uid VARC
     certificate_no VARCHAR, status_raw VARCHAR, times_listed INTEGER, observed_on DATE);
 CREATE TABLE IF NOT EXISTS docket_entries (source_id VARCHAR, case_uid VARCHAR,
     entry_no INTEGER, entry_date DATE, text VARCHAR);
+-- A bankruptcy case's dated events (bankruptcy_event): petition, dismissal, discharge,
+-- conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the
+-- CM/ECF entry prints them (equity.adapters.federal.ecf_rss).
+CREATE TABLE IF NOT EXISTS bankruptcy_events (source_id VARCHAR, case_uid VARCHAR,
+    event VARCHAR, event_date DATE, chapter_to VARCHAR);
 CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARCHAR,
     to_parcel_uid VARCHAR, link_type VARCHAR, detail VARCHAR);
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
     judgment_uid VARCHAR, principal DECIMAL(14,2), interest DECIMAL(14,2),
     costs DECIMAL(14,2), rate DECIMAL(9,6), lien_instrument_uid VARCHAR);
+-- Every court judgment by its own uid (judgments has one row per judgment but no uid), and
+-- every party a court source prints as owing one (judgment_obligor: role and liability as
+-- printed, docs/definitions.md). A judgment's amount is on the judgment, counted once.
+CREATE TABLE IF NOT EXISTS judgment_ids (source_id VARCHAR, case_uid VARCHAR,
+    judgment_uid VARCHAR, entered_on DATE, principal DECIMAL(14,2), judgment_type VARCHAR);
+CREATE TABLE IF NOT EXISTS judgment_obligors (source_id VARCHAR, judgment_uid VARCHAR,
+    party_id VARCHAR, role VARCHAR, liability VARCHAR, liable_amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
     parcel_uid VARCHAR, owner_type VARCHAR);
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
+-- A sale price a source states per ownership period (ownership_period.sale_price: an assessor's
+-- transfer history, such as WV ParcelWeb's), as given; rows with a price only.
+CREATE TABLE IF NOT EXISTS ownership_sales (source_id VARCHAR, parcel_uid VARCHAR,
+    party_id VARCHAR, valid_from DATE, sale_price DECIMAL(14,2), deed_book VARCHAR,
+    deed_page VARCHAR);
+-- Every value a source gives with its basis (value_estimate, V0025: assessed, appraised,
+-- market_estimate, sale_price, broker_opinion), as given, never adjusted.
+CREATE TABLE IF NOT EXISTS value_estimates (source_id VARCHAR, parcel_uid VARCHAR,
+    basis VARCHAR, provider VARCHAR, as_of DATE, value DECIMAL(14,2));
 -- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
 -- V0048): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
 CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
     fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);
+-- A parcel's tax-sale stages as a tax-sale list prints them (tax_sale_event, V0006; written by
+-- equity.adapters.tax_sale_events): status_raw starts with the stage, record_key is the list's row.
+CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
+    record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
+    amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
+-- from config/recorders/ by compact and pull: the chain's deed_subtype.
+CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
+    deed_subtype VARCHAR, label VARCHAR, config VARCHAR);
+-- Parcel context (equity.parcel_context): each parcel's current point (parcel_geometry: lon,
+-- lat in WGS84 and how the point was found), the number each listing of a listed source prints
+-- (registration, licence or permit number; config/parcel_context.yaml), and, stored by
+-- compact and pull, the property address of listings that name no parcel.
+CREATE TABLE IF NOT EXISTS parcel_points (source_id VARCHAR, parcel_uid VARCHAR, lon DOUBLE,
+    lat DOUBLE, location_method VARCHAR);
+CREATE TABLE IF NOT EXISTS listing_numbers (source_id VARCHAR, instrument_uid VARCHAR,
+    instrument_number VARCHAR);
+CREATE TABLE IF NOT EXISTS listing_sites (source_id VARCHAR, instrument_uid VARCHAR,
+    street_key VARCHAR, zip5 VARCHAR);
 """
 # Legal descriptions parsed by equity.legal_desc (its INDEX_COLUMNS), one row per piece.
 SCHEMA += ("CREATE TABLE IF NOT EXISTS legal_descriptions ("
            + ", ".join(f"{c} {t}" for c, t in legal_desc.INDEX_COLUMNS) + ");\n")  # fmt: skip
+
+# Every value the index holds for a parcel, one row per value with its basis (named after the
+# column it came from) and year, as the source gives it: never adjusted by an index or a ratio
+# (CLAUDE.md; the buyer's answers Q16). Per table the index may lack (an index built before
+# the table existed): (table, SELECT ...). Columns: parcel_uid, source_id, basis, value, year
+# (the tax year of a roll value, else the year of `dated`), year_of (tax_year, sale_date or
+# as_of), dated (a sale's or estimate's date; NULL for roll values), provider (a
+# value_estimate's provider), source_field (the lake column the value is). Totals of 0 or
+# less are missing (value_or_null); land and improvement values as given, 0 included; a sale
+# price only above 0. Deed prices (instrument.consideration) need the parcels per deed, so
+# equity.search.show_parcel adds them (one-lot deeds) and this view does not.
+VALUE_HISTORY_PARTS: tuple[tuple[str, str], ...] = (
+    ("value_history", "SELECT parcel_uid, source_id, 'appraised' AS basis, "
+                      "appraised_total::DOUBLE AS value, tax_year AS year, 'tax_year' AS year_of, "
+                      "NULL::DATE AS dated, NULL::VARCHAR AS provider, "
+                      "'parcel_assessment.appraised_total' AS source_field "
+                      "FROM value_history WHERE appraised_total IS NOT NULL"),
+    ("value_history", "SELECT parcel_uid, source_id, 'assessed', assessed_value::DOUBLE, "
+                      "tax_year, 'tax_year', NULL, NULL, 'parcel_assessment.assessed_value' "
+                      "FROM value_history WHERE assessed_value IS NOT NULL"),
+    ("value_parts", "SELECT parcel_uid, source_id, 'appraised_land', appraised_land::DOUBLE, "
+                    "tax_year, 'tax_year', NULL, NULL, 'parcel_assessment.appraised_land' "
+                    "FROM value_parts WHERE appraised_land IS NOT NULL"),
+    ("value_parts", "SELECT parcel_uid, source_id, 'appraised_improvement', "
+                    "appraised_bldg::DOUBLE, tax_year, 'tax_year', NULL, NULL, "
+                    "'parcel_assessment.appraised_bldg' "
+                    "FROM value_parts WHERE appraised_bldg IS NOT NULL"),
+    ("ownership_sales", "SELECT parcel_uid, source_id, 'sale_price', sale_price::DOUBLE, "
+                        "year(valid_from), 'sale_date', valid_from, NULL, "
+                        "'ownership_period.sale_price' FROM ownership_sales WHERE sale_price > 0"),
+    ("value_estimates", "SELECT parcel_uid, source_id, basis, value::DOUBLE, year(as_of), "
+                        "'as_of', as_of, provider, 'value_estimate.value' "
+                        "FROM value_estimates WHERE value IS NOT NULL"),
+)  # fmt: skip
+
+
+def value_history_sql(have: Iterable[str] | None = None) -> str:
+    """The union behind v_value_history, from the tables in `have` (all when None)."""
+    tables = None if have is None else set(have)
+    parts = [sql for t, sql in VALUE_HISTORY_PARTS if tables is None or t in tables]
+    empty = ("SELECT NULL::VARCHAR AS parcel_uid, NULL::VARCHAR AS source_id, "
+             "NULL::VARCHAR AS basis, NULL::DOUBLE AS value, NULL::INTEGER AS year, "
+             "NULL::VARCHAR AS year_of, NULL::DATE AS dated, NULL::VARCHAR AS provider, "
+             "NULL::VARCHAR AS source_field WHERE false")  # fmt: skip
+    return " UNION ALL ".join(parts) if parts else empty
+
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
 # matches: the matcher (equity.matching.resolve) decides links with address and ZIP rules.
@@ -212,6 +308,72 @@ SELECT cp.source_id, cp.party_id, cp.source_id || ':' || cp.party_id AS ref, n.r
        j.entered_on AS judgment_on, j.principal AS judgment_principal
 FROM case_parties cp JOIN cases c USING (source_id, case_uid)
 JOIN names n USING (source_id, party_id) LEFT JOIN judgments j USING (source_id, case_uid);
+-- Each party a court judgment is owed by (judgment_obligors), with its role and liability as
+-- the source prints them, the judgment's case, date and amount, and the case's creditors
+-- (role creditor, else plaintiff). Filter on party_id, name_key or case_uid.
+CREATE OR REPLACE VIEW v_judgment_obligors AS
+SELECT o.source_id, o.judgment_uid, j.case_uid, o.party_id,
+       o.source_id || ':' || o.party_id AS ref, n.raw_name, n.name_key, o.role, o.liability,
+       o.liable_amount, j.entered_on, j.principal, j.judgment_type,
+       (SELECT count(DISTINCT x.party_id) FROM judgment_obligors x
+         WHERE x.source_id = o.source_id AND x.judgment_uid = o.judgment_uid) AS obligors
+FROM judgment_obligors o
+LEFT JOIN judgment_ids j ON j.source_id = o.source_id AND j.judgment_uid = o.judgment_uid
+LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id;
+-- Several judgments of one creditor against one debtor, by name key (a saved search, not a
+-- conclusion: same name key is a lead, not proof of one person or one creditor). One row per
+-- (debtor name key, creditor name key, state): each court judgment counted once however many
+-- of its obligors or creditors share the keys. The debtors are a judgment's obligors
+-- (judgment_obligors), else, for a source that writes none, its case's debtor parties, or its
+-- defendants when the case names no debtor or creditor and the judgment's type runs against
+-- them (default, money, deficiency, consent: the matcher's rule); the creditors are the case's
+-- creditor parties, else its plaintiffs. total_amount sums the judgments that state an
+-- amount; two judgments of one case (e.g. a judgment and its amended judgment) can be one
+-- debt, so judgments lists each with its case to read. Filter on debtor_key or
+-- creditor_key, and judgment_count >= 2 for repeats.
+CREATE OR REPLACE VIEW v_creditor_debtor_judgments AS
+WITH jd AS (
+    SELECT source_id, case_uid, judgment_uid, entered_on, principal, judgment_type
+    FROM judgment_ids
+), has_obl AS (
+    SELECT DISTINCT source_id, judgment_uid FROM judgment_obligors
+), case_roles AS (
+    SELECT source_id, case_uid, bool_or(role IN ('debtor', 'creditor')) AS named
+    FROM case_parties GROUP BY ALL
+), deb AS (
+    SELECT o.source_id, o.judgment_uid, o.party_id FROM judgment_obligors o
+    UNION
+    SELECT jd.source_id, jd.judgment_uid, cp.party_id
+    FROM jd JOIN case_parties cp USING (source_id, case_uid)
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE NOT EXISTS (SELECT 1 FROM has_obl h WHERE h.source_id = jd.source_id
+                      AND h.judgment_uid = jd.judgment_uid)
+      AND (cp.role = 'debtor'
+           OR (cp.role = 'defendant' AND NOT cr.named
+               AND jd.judgment_type IN ('default', 'money', 'deficiency', 'consent')))
+), cred AS (
+    SELECT cp.source_id, cp.case_uid, cp.party_id FROM case_parties cp
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE cp.role = 'creditor' OR (cp.role = 'plaintiff' AND NOT cr.named)
+), pairs AS (
+    SELECT DISTINCT dn.name_key AS debtor_key, cn.name_key AS creditor_key, s.state,
+           jd.source_id, jd.judgment_uid, jd.case_uid, jd.entered_on, jd.principal
+    FROM jd JOIN deb d USING (source_id, judgment_uid)
+    JOIN cred c ON c.source_id = jd.source_id AND c.case_uid = jd.case_uid
+    JOIN names dn ON dn.source_id = d.source_id AND dn.party_id = d.party_id
+    JOIN names cn ON cn.source_id = c.source_id AND cn.party_id = c.party_id
+    JOIN sources s ON s.source_id = jd.source_id
+    WHERE dn.name_key <> '' AND cn.name_key <> ''
+)
+SELECT debtor_key, creditor_key, state, count(*) AS judgment_count,
+       count(DISTINCT source_id || ':' || case_uid) AS case_count,
+       sum(principal) AS total_amount,
+       count(*) FILTER (WHERE principal IS NULL) AS judgments_without_amount,
+       min(entered_on) AS first_entered, max(entered_on) AS last_entered,
+       list({'judgment_ref': source_id || ':' || judgment_uid,
+             'case_ref': source_id || ':' || case_uid, 'entered_on': entered_on,
+             'amount': principal} ORDER BY entered_on, judgment_uid) AS judgments
+FROM pairs GROUP BY debtor_key, creditor_key, state;
 -- One row per name and state: a name on a debt (lien, judgment, lis pendens...) that also
 -- owns parcels in the same state, with the debts and parcels behind it. Each side is
 -- aggregated before the join, so a common name cannot multiply rows. Name-only: these are
@@ -284,6 +446,9 @@ LEFT JOIN mm USING (name_key, state);
 -- debt; blanket_open_mortgages and blanket_open_principal say how much of a parcel's open
 -- principal is such a mortgage. Never add open_principal or equity_est across parcels: the
 -- leads table counts each mortgage once per debtor.
+-- Delinquent property tax is its own column
+-- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
+-- listings print no amount.
 CREATE OR REPLACE VIEW v_parcel_equity AS
 WITH covered AS (
     SELECT DISTINCT left(x.parcel_uid, 5) AS fips
@@ -317,6 +482,9 @@ WITH covered AS (
            sum(o.amount) FILTER (WHERE m.n_parcels > 1) AS blanket_open_principal
     FROM mort m LEFT JOIN open o USING (parcel_uid, source_id, instrument_uid)
     GROUP BY m.parcel_uid
+), dtax AS (
+    SELECT parcel_uid, count(DISTINCT (source_id, certificate_no)) AS listings
+    FROM tax_delinquencies GROUP BY parcel_uid
 )
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
@@ -325,9 +493,10 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
        coalesce(s.blanket_open_mortgages, 0) AS blanket_open_mortgages,
-       coalesce(s.blanket_open_principal, 0) AS blanket_open_principal
+       coalesce(s.blanket_open_principal, 0) AS blanket_open_principal,
+       coalesce(t.listings, 0) AS tax_delinquency_listings
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
-LEFT JOIN mstat s USING (parcel_uid);
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -378,6 +547,9 @@ SELECT b.parcel_uid,
 FROM base b LEFT JOIN at_situs a USING (parcel_uid) LEFT JOIN in_state st USING (parcel_uid)
 LEFT JOIN deeds d USING (parcel_uid);
 """
+# Every value of a parcel by basis, source and year (VALUE_HISTORY_PARTS; docs/definitions.md
+# "Value history"). Filter on parcel_uid.
+VIEWS += f"CREATE OR REPLACE VIEW v_value_history AS {value_history_sql()};\n"
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
 # keeps rows not superseded, False keeps only superseded ones (history).
@@ -452,6 +624,11 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
             "land_use_desc": "coalesce(land_use_desc, land_use_code)",
             "zoning": "zoning",
         },
+        True,
+    ),
+    "parcel_acres": (
+        "parcel_geometry",
+        {"source_id": "source_id", "parcel_uid": "parcel_uid", "acres": "acres"},
         True,
     ),
     "instruments": (
@@ -553,7 +730,7 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("instrument_parties", "party_id"), ("case_parties", "party_id"),
              ("business_roles", "party_id"), ("businesses", "name_key"),
              ("parcels", "parcel_uid"), ("parcel_values", "parcel_uid"),
-             ("instruments", "instrument_uid"),
+             ("parcel_acres", "parcel_uid"), ("instruments", "instrument_uid"),
     ("instrument_parcels", "parcel_uid"),
     ("instrument_refs", "to_uid"),
     ("owner_history", "parcel_uid"),
@@ -565,7 +742,12 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("legal_descriptions", "instrument_uid"),
-             ("instrument_facts", "instrument_uid"))  # fmt: skip
+             ("instrument_facts", "instrument_uid"),
+             ("bankruptcy_events", "case_uid"),
+             ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
+             ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
+             ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
+             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -801,9 +983,11 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
         con.execute("ALTER TABLE cases ADD COLUMN IF NOT EXISTS case_number_norm VARCHAR")
         sync_restricted(con)
+        bankruptcy_facts.sync_courts(con)  # the facts read it: today's config/courts.yaml
         _load_nicknames(con)
         con.execute(VIEWS)
         con.execute(CANDIDATES_MACRO)
+        con.execute(chain_of_title.MACROS)
     return con
 
 
@@ -1009,11 +1193,34 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "value_parts": ("parcel_assessment", ("source_id", "parcel_uid", "tax_year",
                     "appraised_land", "appraised_bldg", "tax_class"),
                     ("appraised_land", "appraised_bldg", "tax_class")),
+    "ownership_sales": ("ownership_period", ("source_id", "parcel_uid", "party_id", "valid_from",
+                        "sale_price", "deed_book", "deed_page"), ("sale_price",)),
+    "value_estimates": ("value_estimate", ("source_id", "parcel_uid", "basis", "provider",
+                        "as_of", "value"), ("value",)),
     "business_addresses": ("business", ("source_id", "sos_id", "principal_address_id",
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
+    "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
+                          "chapter_to"), ()),
+    "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
+                     "principal", "judgment_type"), ()),
+    "judgment_obligors": ("judgment_obligor", ("source_id", "judgment_uid", "party_id", "role",
+                          "liability", "liable_amount"), ()),
+    "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
+                        "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
+                      "location_method"), ("lon",)),
+    "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),
+                        ("instrument_number",)),
+    "role_last_seen": ("business_role", ("source_id", "sos_id", "party_id", "role", "valid_to"),
+                       ("valid_to",)),
 }  # fmt: skip
+# Supplements read from only some sources (the rest get no rows): the listing numbers of the
+# sources config/parcel_context.yaml lists.
+SUPPLEMENT_SOURCES: dict[str, Any] = {"listing_numbers": parcel_context.numbered_source}
+# A further condition on the lake rows, used when the lake table has the column it names.
+SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {"parcel_points": ("valid_to", "valid_to IS NULL")}
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
                       "value_parts")  # fmt: skip
@@ -1118,7 +1325,9 @@ def index_supplements(
                         counts[table] = n_legal
                     continue
                 lake, cols, keep = SUPPLEMENTS[table]
-                files = source.files(sid, lake) if lake in has else []
+                only = SUPPLEMENT_SOURCES.get(table)
+                files = source.files(sid, lake) if lake in has and (
+                    only is None or only(sid)) else []  # fmt: skip
                 if not files:
                     continue
                 present = _columns(con, files)
@@ -1128,6 +1337,9 @@ def index_supplements(
                 conds = ["superseded_at IS NULL"] if "superseded_at" in present else []
                 if filled:
                     conds.append("(" + " OR ".join(f"{c} IS NOT NULL" for c in filled) + ")")
+                col, cond = SUPPLEMENT_WHERE.get(table, ("", ""))
+                if col in present:
+                    conds.append(cond)
                 select = ", ".join(c if c in present else f"NULL AS {c}" for c in cols)
                 where = f" WHERE {' AND '.join(conds)}" if conds else ""
                 reader = "read_parquet(?, union_by_name = true)"
@@ -1564,6 +1776,25 @@ def _in_list(values: list[str]) -> str:
 DEBT_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS",
               "MECHANICS_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
               "COURT_ORDER")  # fmt: skip
+# senior_items (judgments_ranked, court_judgments): what is ahead of a judgment on its parcel,
+# one item per line, labelled by kind so each can be seen separately:
+#   mortgage                 an open MORTGAGE or DEED_OF_TRUST recorded on or before it
+#   tax_lien                 an open TAX_LIEN_STATE, whatever its date (senior by statute)
+#   recorded_debt            another open debt document recorded on or before it
+#   delinquent_property_tax  a tax delinquency listing on the parcel (tax_delinquencies): its
+#                            certificate, status as printed and first-seen date; the listings
+#                            print no amount, so it adds to senior_unknown (never a computed
+#                            amount, interest or penalty) and equity behind the lien stays
+#                            unknown, as in the stack (equity.forensic.priority_stack)
+# Code liens (STATUTORY_LIEN) keep their recording date's place: no approved rule in
+# config/rules.yaml puts them ahead of earlier liens (docs/search.md, "Net equity").
+SENIOR_KIND_SQL = ("CASE WHEN m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') THEN 'mortgage' "
+                   "WHEN m.doc_type = 'TAX_LIEN_STATE' THEN 'tax_lien' "
+                   "ELSE 'recorded_debt' END")  # fmt: skip
+SENIOR_ITEMS_SQL = ("list({'ref': ref, 'kind': kind, 'doc_type': doc_type, "
+                    "'recorded_on': recorded_on, 'observed_on': observed_on, "
+                    "'status_raw': status_raw, 'amount': amount} "
+                    "ORDER BY recorded_on NULLS LAST, ref)")  # fmt: skip
 # One ranked row per debtor_owner_candidates row: the identity grade by the matcher's rules
 # (the same order as equity.search.grade_pair, best pair wins), net equity over the owned
 # parcels, homestead, bankruptcy, transfers after the debt, and the debt's age. Ranked by
@@ -1614,14 +1845,20 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     GROUP BY ALL
+), dtax AS (  -- owned parcels listed delinquent for property tax (no amount printed)
+    SELECT DISTINCT t.parcel_uid FROM tax_delinquencies t
+    WHERE t.parcel_uid IN (SELECT parcel_uid FROM owned)
+      AND t.source_id NOT IN (SELECT source_id FROM restricted_sources)
 ), behind AS (  -- the best lien's equity behind it, net of only what is senior
     SELECT ld.lead_id, count(DISTINCT ld.instrument_uid) AS liens_on_owned_parcels,
-           -- only where the county's mortgages are in the index: elsewhere unknown, not gross
-           max(CASE WHEN coalesce(s.unknown, 0) = 0
+           -- only where the county's mortgages are in the index: elsewhere unknown, not gross;
+           -- delinquent property tax is ahead at an unknown amount: unknown too
+           max(CASE WHEN coalesce(s.unknown, 0) = 0 AND dt.parcel_uid IS NULL
                      AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
                     THEN pv.value - coalesce(s.known, 0) END) AS equity_behind_lien
     FROM lien_docs ld
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
+    LEFT JOIN dtax dt ON dt.parcel_uid = ld.parcel_uid
     LEFT JOIN (SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value
                FROM parcel_values GROUP BY parcel_uid) pv USING (parcel_uid)
     GROUP BY ld.lead_id
@@ -1701,9 +1938,11 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                 THEN sum(pe.value) FILTER (WHERE pe.equity_est IS NOT NULL)
                      - coalesce(any_value(t.known_principal), 0) END AS net_equity_known,
            CASE WHEN count(pe.parcel_uid) > 0
-                THEN coalesce(any_value(t.open_principal), 0) END AS open_mortgage_principal
+                THEN coalesce(any_value(t.open_principal), 0) END AS open_mortgage_principal,
+           count(dtax.parcel_uid) AS tax_delinquent_parcels  -- shown, never netted
     FROM lp LEFT JOIN parcel_equity pe USING (parcel_uid)
     LEFT JOIN lmt t USING (lead_id)
+    LEFT JOIN dtax USING (parcel_uid)
     GROUP BY lp.lead_id
 ), hv AS (
     SELECT owned.lead_id, bool_or(v.homestead) AS homestead_any,
@@ -1768,7 +2007,8 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        date_diff('day', c.last_debt_on, current_date) AS last_debt_age_days,
        c.parcels, c.parcel_value, hv.value_tax_year, eq.owned_parcels,
        eq.equity_known AS parcels_with_net_equity, eq.net_equity_known,
-       eq.open_mortgage_principal, coalesce(behind.liens_on_owned_parcels, 0)
+       eq.open_mortgage_principal, coalesce(eq.tax_delinquent_parcels, 0)
+         AS tax_delinquent_parcels, coalesce(behind.liens_on_owned_parcels, 0)
          AS liens_on_owned_parcels, behind.equity_behind_lien,
        coalesce(hv.homestead_any, false) AS homestead_any,
        coalesce(occ.owner_occupied_any, false) AS owner_occupied_any,
@@ -1871,12 +2111,10 @@ dp AS (
     FROM rec JOIN m_matches m ON m.debtor_party_id = rec.pid
     JOIN op ON op.lead_id = rec.lead_id AND op.pid = m.owner_party_id
     GROUP BY ALL
-), senior AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
-    SELECT p.lead_id, p.instrument_uid,
-           list({'ref': m.source_id || ':' || m.instrument_uid, 'doc_type': m.doc_type,
-                 'recorded_on': m.recorded_on, 'amount': m.amount}
-                ORDER BY m.recorded_on, m.instrument_uid) AS items,
-           sum(m.amount) AS known, count(*) FILTER (WHERE m.amount IS NULL) AS unknown
+), senior_rows AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
+    SELECT p.lead_id, p.instrument_uid, m.source_id || ':' || m.instrument_uid AS ref,
+           __SENIOR_KIND__ AS kind, m.doc_type, m.recorded_on,
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
     FROM on_parcel p JOIN jd USING (lead_id, instrument_uid)
     JOIN instrument_parcels mx ON mx.parcel_uid = p.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
@@ -1888,7 +2126,16 @@ dp AS (
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
-    GROUP BY ALL
+    UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
+    SELECT DISTINCT p.lead_id, p.instrument_uid, t.source_id || ':' || t.certificate_no,
+           'delinquent_property_tax', CAST(NULL AS VARCHAR), CAST(NULL AS DATE), t.observed_on,
+           t.status_raw, CAST(NULL AS DOUBLE)
+    FROM on_parcel p JOIN tax_delinquencies t ON t.parcel_uid = p.parcel_uid
+    WHERE t.source_id NOT IN (SELECT source_id FROM restricted_sources)
+), senior AS (
+    SELECT lead_id, instrument_uid, __SENIOR_ITEMS__ AS items,
+           sum(amount) AS known, count(*) FILTER (WHERE amount IS NULL) AS unknown
+    FROM senior_rows GROUP BY ALL
 ), pv AS (  -- the parcel's latest value: appraised, else assessed, with its year
     SELECT parcel_uid,
            arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value,
@@ -1973,6 +2220,8 @@ LEFT JOIN _j_sol sol ON sol.state = l.state
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES)).replace(
     "__GOV__", GOVERNMENT + "|\\bTAXING UNITS?\\b"
 )
+JUDGMENTS_SQL = JUDGMENTS_SQL.replace("__SENIOR_KIND__", SENIOR_KIND_SQL)
+JUDGMENTS_SQL = JUDGMENTS_SQL.replace("__SENIOR_ITEMS__", SENIOR_ITEMS_SQL)
 
 
 def _candidates_macro() -> str:
@@ -2003,6 +2252,13 @@ STORED_VIEWS = {
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
     "parcel_facts": ("v_parcel_facts", "left(parcel_uid, 2)", "parcel_uid",
                      "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
+    # Chain of title from the deed indexes (equity.chain_of_title): periods and facts.
+    "ownership_periods": ("ownership_periods_for(?)", None,
+                          "parcel_uid, source_id, valid_from, owner_seq",
+                          "SELECT DISTINCT left(parcel_uid, 2) FROM instrument_parcels"),
+    "chain_facts": ("chain_facts_for(?)", None, "parcel_uid, fact, subject_id, related_id",
+                    "SELECT DISTINCT left(parcel_uid, 2) FROM instrument_parcels UNION "
+                    "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
 }  # fmt: skip
 
 
@@ -2080,6 +2336,55 @@ def build_party_names(con: duckdb.DuckDBPyConnection) -> int:
     con.execute("CHECKPOINT")
     row = con.execute("SELECT count(*) FROM party_names").fetchone()
     return int(row[0]) if row else 0
+
+
+# Names that may print a trust (equity.matching.names.TRUST_MARK, any case): only these are
+# parsed by build_trust_facts; the parser decides.
+TRUST_PREFILTER = r"(?i)\b(TRUST|TRST|TRS?|TRUSTEES?|TTEES?)\b"
+TRUST_FACT_COLUMNS = {"source_id": "VARCHAR", "party_id": "VARCHAR", "fact": "VARCHAR",
+                      "value_text": "VARCHAR", "value_date": "DATE", "printed": "VARCHAR",
+                      "source_field": "VARCHAR", "rule_version": "VARCHAR"}  # fmt: skip
+
+
+def build_trust_facts(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """trust_facts: what each indexed name prints about a trust (equity.matching.names
+    .trust_facts: trust_name, trust_revocability, trust_date; docs/definitions.md "Trust
+    facts"), one row per fact with the field it was read from (party.raw_name) and the rule
+    version, sorted by party_id. Nothing is stored for a name that prints none. The rows are
+    written as JSON lines next to the index and loaded (a Python UDF would need numpy), then
+    swapped in: a failed run leaves the old table."""
+    from equity.matching.names import TRUST_FACTS_VERSION, trust_facts
+
+    work = _sort_work(con)
+    work.mkdir(parents=True, exist_ok=True)
+    path = work / "trust_facts.jsonl"
+    n = 0
+    cur = con.execute("SELECT source_id, party_id, raw_name FROM names "
+                      "WHERE regexp_matches(raw_name, ?)", [TRUST_PREFILTER])  # fmt: skip
+    with path.open("w") as out:
+        while rows := cur.fetchmany(100_000):
+            for sid, pid, raw in rows:
+                for f in trust_facts(raw):
+                    out.write(json.dumps({
+                        "source_id": sid, "party_id": pid, "fact": f["fact"],
+                        "value_text": f["value"],
+                        "value_date": f["value_date"].isoformat() if f["value_date"] else None,
+                        "printed": f["printed"], "source_field": "party.raw_name",
+                        "rule_version": TRUST_FACTS_VERSION}) + "\n")  # fmt: skip
+                    n += 1
+    cols = ", ".join(f"{c} {t}" for c, t in TRUST_FACT_COLUMNS.items())
+    con.execute(f"CREATE OR REPLACE TABLE _trust_facts_new ({cols})")
+    if n:
+        spec = "{" + ", ".join(f"'{c}': '{t}'" for c, t in TRUST_FACT_COLUMNS.items()) + "}"
+        con.execute(f"INSERT INTO _trust_facts_new SELECT * FROM read_json(?, "  # noqa: S608
+                    f"format = 'newline_delimited', columns = {spec}) "
+                    "ORDER BY party_id, source_id, fact", [str(path)])  # fmt: skip
+    path.unlink(missing_ok=True)
+    con.execute("DROP TABLE IF EXISTS trust_facts")
+    con.execute("ALTER TABLE _trust_facts_new RENAME TO trust_facts")
+    con.execute("CHECKPOINT")
+    log(f"trust_facts {n:,}")
+    return n
 
 
 def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
@@ -2244,6 +2549,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
     tables (and skips the rest of the work)."""
     sync_restricted(con)  # the candidates view reads it: today's restricted_kinds
+    chain_of_title.sync_subtypes(con)  # the chain reads it: today's recorder code tables
     null_zero_values(con)
     if only is not None:
         keys = dict(SORT_KEYS)
@@ -2277,6 +2583,18 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "party_names":
                 build_party_names(con)
                 continue
+            if table == "bankruptcy_facts":
+                bankruptcy_facts.store(con, log=print)
+                continue
+            if table == "trust_facts":
+                build_trust_facts(con, log=print)
+                continue
+            if table == "docket_events":
+                docket_events.store(con, log=print)
+                continue
+            if table == "listing_sites":
+                parcel_context.store(con, log=print)
+                continue
             if table in STORED_VIEWS:
                 store_view(con, table, log=print)
                 continue
@@ -2296,12 +2614,18 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
+    bankruptcy_facts.store(con)
+    docket_events.store(con)
+    parcel_context.store(con)
+    store_view(con, "ownership_periods")
+    store_view(con, "chain_facts")
     store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)
     store_judgments(con)
     _store_court_judgments(con)
     build_party_names(con)
+    build_trust_facts(con)
 
 
 SHARE_PREFIX = "_search_index"
@@ -2437,12 +2761,17 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
         f"{fetched} parts downloaded")  # fmt: skip
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
+    chain_of_title.sync_subtypes(con)
     for table in STORED_VIEWS:
         store_view(con, table)
+    bankruptcy_facts.store(con, log)
+    docket_events.store(con, log)
+    parcel_context.store(con, log)
     store_recorder_coverage(con)
     store_leads(con, log)
     store_judgments(con)
     _store_court_judgments(con)
+    build_trust_facts(con, log)
     con.close()
     tmp.replace(db)
     mark.write_bytes(raw)
@@ -2457,6 +2786,7 @@ def refresh(
     log: Any = print,
     source: Any = None,
     store: Any = None,
+    share: Any = None,
 ) -> int:
     """The unattended cycle: pull the shared index if there is no local one, build from the
     bucket (changed sources, matcher output, supplements, then the watchlist), and when
@@ -2473,12 +2803,16 @@ def refresh(
             return False
         return True
 
+    # store: the lake bucket the build reads; share: where the index export is pulled from
+    # and pushed to (config/index_store.yaml; the same store when a test passes one)
+    if share is None:
+        share = store if store is not None else (_index_store() if source is None else None)
     store = store if store is not None else (_store() if source is None else None)
-    if not db.exists() and store is not None:
+    if not db.exists() and share is not None:
         if not room("pull"):
             return 1
         try:
-            log(f"pulled {pull(store, db, Path('data/work/search_index_pull'), log)} sources")
+            log(f"pulled {pull(share, db, Path('data/work/search_index_pull'), log)} sources")
         except Exception as exc:  # no shared export yet: build from scratch instead
             log(f"no shared index to pull ({type(exc).__name__}); building from scratch")
     if not room("build"):
@@ -2502,14 +2836,14 @@ def refresh(
             compact(con)
     finally:
         con.close()
-    if changed and store is not None:
+    if changed and share is not None:
         ro = connect(db, read_only=True)
         try:
-            log(f"exported {export(ro, store, db.parent / 'search_index_export', log)} files")
+            log(f"exported {export(ro, share, db.parent / 'search_index_export', log)} files")
         finally:
             ro.close()
         # db is now the stored export: a later pull here need not download it again
-        manifest_path(db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
+        manifest_path(db).write_bytes(share.download(f"{SHARE_PREFIX}/manifest.json"))
     return 0
 
 
@@ -2520,6 +2854,32 @@ def status(con: duckdb.DuckDBPyConnection) -> str:
         c = con.execute(f"SELECT count(*) FROM {t}").fetchone()  # noqa: S608
         lines.append(f"  {t:20} {c[0] if c else 0:>14,}")
     return "\n".join(lines)
+
+
+def _index_store() -> Any:  # pragma: no cover - network
+    from equity.r2_store import index_store
+
+    return index_store()
+
+
+def copy_index(src: Any, dst: Any, log: Any = print) -> int:
+    """Copy the export at src to dst (moving it between stores), adding each part's SHA-256
+    to the manifest when it lacks them. The manifest goes last, so a pull from dst never sees
+    a manifest whose parts are not all there. Returns the number of parts copied."""
+    manifest = json.loads(src.download(f"{SHARE_PREFIX}/manifest.json"))
+    hashes: dict[str, str] = dict(manifest.get("sha256") or {})
+    n = 0
+    for t, files in manifest["tables"].items():
+        for name in files:
+            data = src.download(f"{SHARE_PREFIX}/{t}/{name}")
+            dst.upload(f"{SHARE_PREFIX}/{t}/{name}", data)
+            hashes[f"{t}/{name}"] = hashlib.sha256(data).hexdigest()
+            n += 1
+        log(f"copied {t}: {len(files)} parts")
+    manifest["sha256"] = hashes
+    dst.upload(f"{SHARE_PREFIX}/manifest.json",
+               json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
+    return n
 
 
 def _store() -> Any:  # pragma: no cover - network
@@ -2544,6 +2904,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     c.add_argument("--only", nargs="*", help="re-sort just these tables")
     sub.add_parser("status")
     sub.add_parser("export", help="upload the index to object storage (for other machines)")
+    sub.add_parser("copy-index", help="copy the export from the Supabase lake bucket to the "
+                   "store config/index_store.yaml names (once, when moving it)")  # fmt: skip
     p = sub.add_parser("pull", help="replace the local index with the exported one "
                        "(skipped when it already is that export)")  # fmt: skip
     p.add_argument("--cache", type=Path, help="keep parts here and reuse unchanged ones "
@@ -2555,8 +2917,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     args = ap.parse_args(argv)
     if args.cmd == "refresh":
         return refresh(args.db, args.workers, args.min_free_gb)
+    if args.cmd == "copy-index":
+        print(f"copied {copy_index(_store(), _index_store())} parts")
+        return 0
     if args.cmd == "pull":
-        n = pull(_store(), args.db, Path("data/work/search_index_pull"), cache=args.cache,
+        n = pull(_index_store(), args.db, Path("data/work/search_index_pull"), cache=args.cache,
                  force=args.force)  # fmt: skip
         print(f"pulled {n} sources into {args.db}")
         return 0
@@ -2579,7 +2944,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     elif args.cmd == "compact":
         compact(con, args.only)
     elif args.cmd == "export":
-        store = _store()
+        store = _index_store()
         print(f"uploaded {export(con, store, Path('data/work/search_index_export'))} files")
         manifest_path(args.db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
     print(status(con))

@@ -57,8 +57,9 @@ them nothing is sent.
 | `EQUITY_HEALTHCHECK_URL` | A Healthchecks ping URL (healthchecks.io or self-hosted): `start` when a run begins, `success` or `fail` when it ends. Set the check's period to 2 hours so a stalled schedule raises an alert. |
 
 `equity.watch` sends its own alert after each watchlist check when `EQUITY_NOTIFY_URL` is set in
-the shell that runs it: per changed entry, its position in the watchlist, its kind (name, ref,
-parcel) and the counts of new and gone items. No alert carries a name, an address, a label or
+the shell that runs it: per changed entry, its position in the watchlist (entries the `auto`
+block adds for open claims come after the hand-written ones), its kind (name, ref, parcel) and
+the counts of new and gone items. No alert carries a name, an address, a label or
 a watched entry's key; each send is written to the action log (host and counts). A public ntfy
 topic can be read by anyone who guesses its name: use a long random topic, a token, or a
 self-hosted server.

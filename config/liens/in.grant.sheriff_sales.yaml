@@ -15,6 +15,11 @@ county_fips: "18053"   # Grant County IN (Marion)
 # sale is listed again on its new date. No case number, plaintiff or parcel is printed, so a
 # sale is keyed by owner and address and dated by the sale date (the judgment date is not
 # published). One EXECUTION per sale; debt kind foreclosure (mostly mortgage foreclosures).
+# Each sale is also a forced_sale row (adapter_version 2): type other (the list does not say
+# which lien each decree forecloses), dated the sale date as printed, status cancelled where
+# '-CANCELLED' is printed, else scheduled (a '**' reset line is the sale on its new date).
+# The judgment stays the EXECUTION's amount; no opening bid, case number or parcel is printed.
+adapter_version: "2"
 api: pdf
 url: "https://www.in.gov/counties/grant/files/2027%20SHERIFF%20SALE%20LIST.pdf"
 link_from: {page: "https://www.in.gov/counties/grant/sheriff/sheriff-sale/", pattern: 'SHERIFF.{0,6}SALE.{0,6}LIST[^/]*\.pdf$'}
@@ -36,6 +41,10 @@ extra_pii: [address]   # the property street as printed (uid and address_split r
 doc_type: EXECUTION
 doc_type_raw: Grant County IN sheriff sale (judgment and decree of sale)
 amount: judgment
+forced_sale:
+  sale_type: other
+  date: date
+  status: {field: sale_note, map: {'CANCELL?ED': cancelled, '^RESET': postponed}, default: scheduled}
 parties:
   - role: debtor
     name: name

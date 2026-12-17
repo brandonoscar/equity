@@ -168,9 +168,10 @@ types:
   "DLF": {doc_type: DEED, party1: grantor, party2: grantee}
   "TAX": {doc_type: DEED, party1: grantor, party2: grantee}
   "FTL": {doc_type: DEED, party1: grantor, party2: grantee}
+  # transfer-on-death deeds (W book): not a transfer until a death
+  "TOD": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}
   # conveyances read as OTHER, not transfers of the whole fee (corrections, life estates,
-  # transfer-on-death, timber, minerals, boundary lines)
-  "TOD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  # timber, minerals, boundary lines)
   "LED": {doc_type: OTHER, party1: grantor, party2: grantee}
   "DLE": {doc_type: OTHER, party1: grantor, party2: grantee}
   "CLE": {doc_type: OTHER, party1: grantor, party2: grantee}

@@ -1,0 +1,174 @@
+{
+ "dataset": "77ey-nevf",
+ "rows": [
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 0EC746",
+   "parid": "112203J255.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER F075D0",
+   "parid": "112203J256.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER CB8DEB",
+   "parid": "112203J257.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 3E37FF",
+   "own2": "TESTOWNER 26D2B3",
+   "parid": "112203J258.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 993DED",
+   "parid": "112203J259.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER FF1A7A",
+   "parid": "112203J260.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 1F8347",
+   "parid": "112203J261.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 2890C4",
+   "parid": "112203J262.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 618DB7",
+   "parid": "112203J263.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 617ECD",
+   "parid": "112203J264.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 855EEF",
+   "own2": "TESTOWNER 6FC3A7",
+   "parid": "112203J265.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 17D114",
+   "own2": "TESTOWNER F20430",
+   "parid": "112203J266.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 3C0279",
+   "parid": "112203J267.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER 90CB49 LLC",
+   "parid": "112203J268.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "79.72",
+   "authority_code": "11",
+   "authority_description": "GOSHEN TWP",
+   "calcamt": "79.72",
+   "own1": "TESTOWNER A31153 LLC",
+   "parid": "112203J269.",
+   "projnam": "TIMBERRIDGE 1 LIGHT",
+   "projno": "20060",
+   "taxyr": "2016"
+  }
+ ],
+ "where": "(projnam NOT LIKE 'COUNTY DELQ UTIL%')"
+}

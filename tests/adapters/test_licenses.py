@@ -67,8 +67,14 @@ def test_every_config_loads_with_unique_prefixes() -> None:
     adapters = all_license_adapters()
     paths = sorted(LICENSE_DIR.glob("*.yaml"))
     assert len(adapters) == len(paths) >= 30
-    prefixes = Counter(c.config.id_prefix for c in adapters)
+    # A roles_for source shares the prefix of the source whose businesses its roles join.
+    prefixes = Counter(c.config.id_prefix for c in adapters if c.config.roles_for is None)
     assert max(prefixes.values()) == 1
+    by_id = {c.source_id: c for c in adapters}
+    for cls in adapters:
+        if cls.config.roles_for is not None:
+            owner = by_id[cls.config.roles_for].config
+            assert owner.roles_for is None and owner.id_prefix == cls.config.id_prefix
     for cls in adapters:
         assert cls.config.pii_fields, cls.source_id
         assert cls.config.state in cls.source_id.upper().split(".")[0]
@@ -96,7 +102,13 @@ def test_every_config_loads_with_unique_prefixes() -> None:
      ({"fetch": "csv", "urls": ["https://x.test/a.csv"], "overflow": {"sep": " "}}, "overflow"),
      ({"derived": {"x": {"join": []}}}, "needs join"),
      ({"derived": {"x": {"join": ["a"], "if": {"b": "c"}}}}, "derived 'x'"),
-     ({"cost_model": "cheap"}, "cost_model")],
+     ({"cost_model": "cheap"}, "cost_model"),
+     ({"roles_for": "zz.other"}, "roles only"),
+     ({"holders": [{"name": "x", "widths": [["first", 15]]}]}, "widths is"),
+     ({"holders": [{"name": "x", "widths": [["last", None], ["first", 15]]}]}, "widths is"),
+     ({"holders": [{"name": "x", "widths": {"last": 35}}]}, "widths is"),
+     ({"holders": [{"name": "x", "widths": [["last", 35]], "last_first": True}]},
+      "widths works")],
 )  # fmt: skip
 def test_bad_configs_are_refused(tmp_path: Path, change: dict[str, Any], problem: str) -> None:
     with pytest.raises(LicenseConfigError, match=problem):
@@ -417,6 +429,109 @@ def test_csv_header_row_names_the_columns(tmp_path: Path) -> None:
     assert names == {"ANN LEE", "BR CO"}  # the row without a key makes no license
 
 
+def test_complete_rows_refuses_a_file_cut_off_mid_row(tmp_path: Path) -> None:
+    """CSLB's download ends after 150 s with HTTP 200 and no error: a last row with fewer
+    cells than the header is a cut-off file, not data (`complete_rows: true`)."""
+    whole = b"num,holder,dba,occ\n7,ANN LEE,,X\n8,BO RAY,BR CO,Y\n"
+    cut = whole[:-9]  # '8,BO RAY,': two of four cells
+    cls = _csv_adapter(tmp_path, columns=None, complete_rows=True)
+    body = json.loads(cls(FakeFiles({CSV_URL: whole})).fetch(FetchRequest({})).content)  # type: ignore[arg-type]
+    assert [r["num"] for r in body["rows"]] == ["7", "8"]
+    with pytest.raises(RuntimeError, match="cut off"):
+        cls(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({}))  # type: ignore[arg-type]
+    body = json.loads(cls(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({"limit": "1"})).content)  # type: ignore[arg-type]
+    assert [r["num"] for r in body["rows"]] == ["7"]  # a fixture reads only the start
+    loose = _csv_adapter(tmp_path, columns=None)  # without the flag a short row still loads
+    assert (
+        len(json.loads(loose(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({})).content)["rows"])
+        == 2
+    )  # type: ignore[arg-type]
+
+
+def test_cslb_license_master_maps_the_licensee_and_current_name() -> None:
+    cls = next(c for c in all_license_adapters() if c.source_id == "ca.cslb.license_master")
+    assert cls.config.complete_rows and cls.config.id_prefix == "CA-CSLB:"
+    row = {"LicenseNo": "1", "BusinessName": "BAYSIDE ELECTRIC", "BUS-NAME-2": "M T INC",
+           "NAME-TP-2": "Current Name", "FullBusinessName": "M T INC DBA BAYSIDE ELECTRIC",
+           "BusinessType": "Corporation", "PrimaryStatus": "CLEAR", "IssueDate": "01/10/2015",
+           "MailingAddress": "1 A ST", "City": "BREA", "State": "CA",
+           "ZIPCode": "92821"}  # fmt: skip
+    sole = {**row, "LicenseNo": "2", "BusinessName": "LEE ANN Q", "BUS-NAME-2": "",
+            "NAME-TP-2": "", "FullBusinessName": "ANN Q LEE",
+            "BusinessType": "Sole Owner"}  # fmt: skip
+    rows = _norm(cls, {"rows": [row, sole]})
+    biz = {r["sos_id"]: r for tb, r in rows if tb == "business"}
+    assert biz["CA-CSLB:1"]["name"] == "BAYSIDE ELECTRIC"
+    assert (biz["CA-CSLB:1"]["status"], biz["CA-CSLB:1"]["formed_on"]) == (
+        "CLEAR",
+        date(2015, 1, 10),
+    )
+    assert biz["CA-CSLB:2"]["name"] == "LEE ANN Q"
+    parties = {r["party_id"]: r["raw_name"] for tb, r in rows if tb == "party"}
+    roles = sorted((r["sos_id"], r["title"], parties[r["party_id"]])
+                   for tb, r in rows if tb == "business_role")  # fmt: skip
+    assert roles == [("CA-CSLB:1", "CURRENT NAME", "M T INC"),
+                     ("CA-CSLB:1", "LICENSEE: Corporation", "M T INC DBA BAYSIDE ELECTRIC"),
+                     ("CA-CSLB:2", "LICENSEE: Sole Owner", "ANN Q LEE")]  # fmt: skip
+
+
+def _name(last: str, first: str, middle: str = "") -> str:
+    return (last.ljust(35) + first.ljust(15) + middle).rstrip()
+
+
+def test_cslb_personnel_writes_dated_roles_on_the_license_master_business() -> None:
+    """One row per person: parallel '|' pieces are one association each, dated; an AKA name
+    holds the same roles titled 'AKA: ...'; a fixed-width name is cut into parts; no business
+    row (the License Master writes it under the same CA-CSLB: id)."""
+    cls = next(c for c in all_license_adapters() if c.source_id == "ca.cslb.personnel")
+    assert cls.config.complete_rows and cls.config.roles_for == "ca.cslb.license_master"
+    officer = {"LIC-NO": "1", "Name-TP": "Principal", "Name": _name("LEE", "ANN PATRICIAJO", "Q"),
+               "EMP-Titl-CDE": "Officer| Responsible Managing Officer| Responsible Managing "
+                               "Officer", "CL-CDE": "| C57| HIC", "CL-CDE-STAT": "| N| N",
+               "ASSN-DT": "03/05/2003| 04/30/2003| 04/30/2003",
+               "DIS-ASSN-DT": "04/30/2003| 11/28/2011| 01/01/2004",
+               "SURETY-TP": "Qualifiers Bond", "BOND-NO": "77", "BOND-AMT": "12500"}  # fmt: skip
+    aka = {"LIC-NO": "1", "Name-TP": "Principal| AKA",
+           "Name": _name("RAY", "BO") + "| " + _name("KAY", "BO"),
+           "EMP-Titl-CDE": "Responsible Managing Employee", "CL-CDE": "B",
+           "ASSN-DT": "11/28/2011", "DIS-ASSN-DT": ""}  # fmt: skip
+    entity = {"LIC-NO": "2", "Name-TP": "Business", "Name": "BAYSIDE HOLDINGS LLC",
+              "EMP-Titl-CDE": "LLC Member", "ASSN-DT": "06/14/2024"}  # fmt: skip
+    rows = _norm(cls, {"rows": [officer, aka, entity]})
+    assert not [r for tb, r in rows if tb in ("business", "address")]
+    parties = {r["party_id"]: r for tb, r in rows if tb == "party"}
+    ann = next(p for p in parties.values() if p["last_name"] == "LEE")
+    assert (ann["raw_name"], ann["first_name"], ann["middle"]) == (
+        "LEE ANN PATRICIAJO Q", "ANN PATRICIAJO", "Q")  # fmt: skip
+    roles = sorted((r["sos_id"], parties[r["party_id"]]["raw_name"], r["title"],
+                    r["valid_from"], r["valid_to"])
+                   for tb, r in rows if tb == "business_role")  # fmt: skip
+    assert roles == [
+        ("CA-CSLB:1", "KAY BO", "AKA: Responsible Managing Employee: B", date(2011, 11, 28), None),
+        ("CA-CSLB:1", "LEE ANN PATRICIAJO Q", "Officer", date(2003, 3, 5), date(2003, 4, 30)),
+        # C57 and HIC from one day are one role row; the raw record keeps both.
+        ("CA-CSLB:1", "LEE ANN PATRICIAJO Q", "Responsible Managing Officer: C57",
+         date(2003, 4, 30), date(2011, 11, 28)),
+        ("CA-CSLB:1", "RAY BO", "Responsible Managing Employee: B", date(2011, 11, 28), None),
+        ("CA-CSLB:2", "BAYSIDE HOLDINGS LLC", "LLC Member", date(2024, 6, 14), None),
+    ]  # fmt: skip
+    keys = sorted(r["record_key"] for tb, r in rows if tb == "source_record")
+    assert keys == ["1", "2"]  # one record per license, every column of its rows kept raw
+
+
+def test_holder_pieces_cross_groups_and_filter() -> None:
+    spec = HolderSpec.parse({"name": "n", "each": [["t", "n"], ["a", "b"]],
+                             "unless": {"t": "AKA"}})  # fmt: skip
+    got = spec.pieces({"t": "P| AKA", "n": "X| Y", "a": "1| 2| 3", "b": "q", "z": "keep"})
+    assert [(p["n"], p["a"], p["b"], p["z"]) for p in got] == [
+        ("X", "1", "q", "keep"), ("X", "2", "", "keep"), ("X", "3", "", "keep")]  # fmt: skip
+    assert HolderSpec.parse({"name": "n"}).pieces({"n": "A| B"}) == [{"n": "A| B"}]
+    fixed = HolderSpec.parse({"name": "n", "widths": [["last", 5], ["first", 4]]})
+    parts = {"first_name": "BO", "middle": None, "last_name": "LEE", "suffix": None}
+    assert holder_of({"n": "LEE  BO  EXTRA"}, fixed) == ("LEE BO", parts)
+    assert holder_of({"n": "ACME INC"}, fixed) == ("ACME INC", dict.fromkeys(parts))
+
+
 def test_csv_byte_windows_cover_the_file_once(tmp_path: Path) -> None:
     data = b"num,holder,occ\n" + b"".join(b"%d,P%d,X\n" % (i, i) for i in range(1, 41))
     cls = _csv_adapter(tmp_path, columns=None, encoding="utf-8", chunk_bytes=50)
@@ -514,6 +629,10 @@ def test_fixtures_normalize_to_licenses_with_holders() -> None:
         for path in sorted((FIX / cls.source_id).glob("*.json")):
             f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "")
             tables = Counter(r.table for r in cls().normalize(f))
+            if cls.config.roles_for is not None:  # roles on another source's businesses
+                assert tables["business"] == 0 and tables["business_role"] > 0, cls.source_id
+                assert tables["party"] > 0, cls.source_id
+                continue
             assert tables["business"] > 0, cls.source_id
             assert tables["business_role"] >= tables["business"] * 0.5, cls.source_id
             assert tables["party"] > 0, cls.source_id

@@ -24,8 +24,8 @@
 # Not listed, for want of a citation in the index: fl.hernando.or (the legal column is lot /
 # block / subdivision only), ny.nyc.acris.* (ACRIS cites by document id and its adapter already
 # writes instrument_ref; it holds no money judgments: CPLR 5018 docketing is with the County
-# Clerk), ct.sots.liens (the loaded rows are original filings only; releases and continuations
-# are filtered out at fetch).
+# Clerk), ct.sots.liens (its adapter writes instrument_ref for UCC amendments by filing number;
+# the other liens' releases and amendments are filtered out at fetch).
 # TODO(Brandon): confirm that a satisfaction citing a judgment lien's book/page or clerk number
 # releases that judgment lien.
 sources:

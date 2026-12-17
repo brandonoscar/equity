@@ -7,14 +7,27 @@ county_fips: "41"   # statewide filing office; no county or parcel on the record
 # before, with the lien type, file number, filing and lapse dates and the party's mailing
 # address. The dataset is replaced each month, so it is polled in append mode
 # (config/refresh.yaml, append_polls): every month's filings stay in the lake.
-# Initial filings only: an amendment row does not say whether it terminates, continues or
-# changes the filing. Lien types: UCC financing statements and EFS (effective financing
+# Amendment rows (file_type AMENDMENT, file_number '<original>-<n>') are their own instruments
+# (`amendments` below), each linked to the filing in original_file_number. The row does not
+# say whether the amendment terminates, continues or changes the filing, so every one is a
+# MODIFICATION that `modifies` it; its lapse_date is the filing's (2026-12-15: the same date
+# as the current secured-party list prints for the filing).
+# Lapse dates: the "UCC Secured Parties List" (2kf7-i54h, Public Domain, 218,737 rows on
+# 2026-12-15, monthly) holds every current filing (lapse dates from 2026-12-01 on) with its
+# filing date, its lapse date as continued and its secured parties. It is read in the same
+# fetch (also_datasets) as rows of the same filing: the filing's maturity_date is the latest
+# lapse date its rows print, and an append poll stores a new row for a filing only when the
+# list changed it, so a continuation shows as a later maturity_date on the same instrument.
+# The list names no debtor. A filing terminated before its lapse date leaves the list and is
+# not marked: no termination is published. No collateral text is published (each row's
+# image_link points to the filing image on records.sos.state.or.us, not fetched).
+# Lien types: UCC financing statements and EFS (effective financing
 # statements) as FIXTURE_FILING, as in co.sos.ucc and ct.sots.liens; IRS federal tax liens as
-# TAX_LIEN_FEDERAL; the rest (RW, PF, ASL, TU: the dataset defines no codes) as OTHER with
-# the code kept in doc_type_raw. TODO(Brandon): confirm the RW, PF, ASL and TU codes.
+# TAX_LIEN_FEDERAL; the rest (RW, PF, ASL, TU, and CW, APL, IRS-X on the secured-party list:
+# the datasets define no codes) as OTHER with the code kept in doc_type_raw.
+# TODO(Brandon): confirm the RW, PF, ASL, TU, CW, APL and IRS-X codes.
 portal: https://data.oregon.gov
 dataset: snfi-f79b
-where: "file_type = 'INITIAL'"
 order_by: [file_number, party_type, ":id"]
 select: [lien_type, original_file_number, file_number, file_type, filing_date, lapse_date,
          party_type, entity_type, entity, mail_addr_1, mail_addr_2, city_descr, st_cd_txt,
@@ -32,6 +45,28 @@ doc_type:
     IRS: TAX_LIEN_FEDERAL
   default: OTHER
 doc_type_raw: {field: lien_type}
+amendments:
+  field: file_type
+  originals: [INITIAL]
+  uid: file_number              # '<original>-<n>'
+  original: original_file_number
+  default: [MODIFICATION, modifies]
+  roles: [creditor]
+also_datasets:
+  # UCC Secured Parties List: every current filing. A filenumber '<original>-<n>' (18,331
+  # rows on 2026-12-15) is the amendment that added that secured party, its lapse date the
+  # filing's: not read here (no original_file_number to link it by); amendments entered after
+  # the polls began come from snfi-f79b.
+  - dataset: 2kf7-i54h
+    where: "filenumber not like '%-%'"
+    order_by: [filenumber, secured_party, ":id"]
+    select: [lt_cd, filenumber, filing_date, lapse_date, secured_party, addr1, addr2, city,
+             state, postalcode, country]
+    rename: {lt_cd: lien_type, filenumber: file_number, filing_date: filing_date,
+             lapse_date: lapse_date, secured_party: entity, addr1: mail_addr_1,
+             addr2: mail_addr_2, city: city_descr, state: st_cd_txt, postalcode: zip_code_txt,
+             country: cntry_cd_txt}
+    const: {file_type: INITIAL, party_type: SP}
 parties:
   - role: debtor
     name: entity
@@ -45,7 +80,7 @@ parties:
               zip: zip_code_txt}
 terms:
   url: https://data.oregon.gov/d/snfi-f79b
-  summary: "Oregon Open Data (Socrata), Secretary of State, license Public Domain (read 2026-11-25), free, no login or app token, published monthly (previous month's filings only). No amounts. data.oregon.gov robots.txt allows /resource/."
-  checked_on: 2026-11-25
-  robots_checked_on: 2026-11-25
+  summary: "Oregon Open Data (Socrata), Secretary of State: snfi-f79b (filings entered last month) and 2kf7-i54h (current secured parties), both license Public Domain (read 2026-12-15), free, no login or app token, published monthly. No amounts or collateral text. data.oregon.gov robots.txt allows /resource/ (Crawl-delay 1)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
   cost_model: free

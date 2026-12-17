@@ -107,7 +107,8 @@ Config keys:
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
   us_short_dates      file apis: fields holding M/D/YY dates (a two-digit year), turned into
                       ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
-                      fetch (a list of past sales)
+                      fetch (a list of past sales); a M/D/YYYY date in the same field (a list
+                      that prints four-digit years on its newer rows) is read as printed
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
@@ -193,15 +194,52 @@ Config keys:
                       omit (text compared case-blind, numbers by value): an unchecked box or a
                       0.00 line on a declaration, so no row means the source left it unset
   surplus             a list of money left over from forced sales and held for claimants:
-                      {sale_type, holder, winning_bid (optional field)}: each row is also a
-                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
-                      the row's amount, surplus_status held, the first lot named); sale_type is
-                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      {sale_type, holder, winning_bid (optional field), held_on (optional
+                      field: the sale date the list prints), paid (optional field: the amount
+                      the list says was paid out)}: each row is also a forced_sale (sale_uid =
+                      the instrument uid, status held, surplus_amount = the row's amount,
+                      surplus_status held, or paid with surplus_amount 0 when the row's amount
+                      is blank or zero and its paid amount is above zero; the first lot named);
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], holder of
                       [forced_sale.surplus_holder]
+  forced_sale         a list of sales set to be held (a sheriff's sale list): {sale_type, date,
+                      status: {field, map: {regex: status}, default}}: each lien is also a
+                      forced_sale (sale_uid and foreclosed_uid = the instrument uid, whose
+                      amount is the judgment the list prints; the first lot named), dated
+                      scheduled_on = the latest `date` its rows print (a reset moves a sale
+                      later); status: the first map regex (case-blind) the rows' `field`
+                      matches, else default, and unknown when its rows disagree. No case,
+                      bid, buyer or surplus is written: the lists loaded print none.
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
+                      [forced_sale.status]; not with surplus
+  adapter_version     optional: the source's adapter version (default "1"), raised when a
+                      change to this module or the config changes the rows the source writes
+  tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
+                      when}]: the tax-sale stages the list prints, as tax_sale_event rows on
+                      the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
-                      means none (ct.sots.liens)
+                      means none (ct.sots.liens). When a filing's rows print different dates
+                      (its first entry and a later list of current filings), the latest
+                      is the filing's
+  amendments          optional {field, originals, uid, original, map, default, roles}: rows
+                      whose `field` value is not one of `originals` are filings on an earlier
+                      filing (a UCC amendment, continuation, assignment or termination): one
+                      instrument per `uid` value (the amendment's own number; instrument uid
+                      stable_id(source, 'amendment', number)), doc_type_raw the field's value
+                      as printed, doc_type and the instrument_ref type to the filing named in
+                      `original` (this source's lien uid) from map {VALUE: [DOC_TYPE,
+                      ref_type]} or default. No lapse date or amount. Only parties whose role
+                      is in `roles` are read from an amendment row (default [creditor]): a
+                      debtor party would make the amendment a debt in a run that counts every
+                      instrument of the source; the raw row keeps every name
+  also_datasets       socrata, single_partition only: [{dataset, select, order_by, where,
+                      rename: {their field: our field}, const: {field: value}}]: more datasets
+                      of the same portal read in the same fetch, their rows renamed into this
+                      config's fields (fields not renamed are dropped) and added to the
+                      dataset's rows (Oregon's current UCC secured-party list beside its
+                      monthly filings list)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -243,9 +281,12 @@ Config keys:
                       With `all: true` every matching link is a partition {file: key}, the
                       key being the pattern's first group (e.g. the month or fiscal year in
                       the file name): a source published as one file per period.
-                      pick: last takes the last matching link instead; then: [{pattern,
-                      pick}, ...] follows more hops (a dated folder in a dated folder: each
-                      hop's link is the next page)
+                      pick: last takes the last matching link instead, pick: latest the
+                      link whose key (the pattern's first group, a 'Month YYYY' period such
+                      as 'November 2026') is the latest month, for a page that lists one file
+                      per month in no date order; then: [{pattern, pick}, ...] follows more
+                      hops (a dated folder in a dated folder: each hop's link is the next
+                      page)
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -288,6 +329,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
+from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -306,7 +348,7 @@ from equity.adapters.state_parcels import (
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
-from equity.schema.enums import VOCABULARIES
+from equity.schema.enums import DOC_TYPES, REF_TYPES, VOCABULARIES
 from equity.schema.ids import stable_id
 
 LIENS_DIR = CONFIG_DIR / "liens"
@@ -346,6 +388,10 @@ BOROUGH_DIGIT = {"MANHATTAN": "1", "BRONX": "2", "BROOKLYN": "3", "QUEENS": "4",
                  "STATEN ISLAND": "5"}  # fmt: skip
 
 
+# An amendment whose filing type the config does not map: a change to the filing it names.
+AMENDMENT_DEFAULT = ("MODIFICATION", "modifies")
+
+
 class LienConfigError(ValueError):
     pass
 
@@ -375,6 +421,32 @@ def _fields(spec: Any) -> list[str]:
     if spec is None or isinstance(spec, dict):
         return []
     return [spec] if isinstance(spec, str) else [str(s) for s in spec]
+
+
+def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
+    """Config forced_sale: a known sale_type, a date field, known statuses, no surplus."""
+    if spec is None:
+        return
+    statuses = VOCABULARIES[("forced_sale", "status")]
+    status = spec.get("status") if isinstance(spec, dict) else None
+    if (
+        surplus
+        or not isinstance(spec, dict)
+        or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or not spec.get("date")
+        or not isinstance(status, dict)
+        or not status.get("field")
+        or status.get("default") not in statuses
+        or not all(v in statuses for v in (status.get("map") or {}).values())
+    ):
+        raise LienConfigError(f"{path.name}: forced_sale needs a known sale_type, a date, a "
+                              "status field with known statuses and a default, and no "
+                              "surplus")  # fmt: skip
+    for pattern in status.get("map") or {}:
+        try:
+            re.compile(str(pattern))
+        except re.error as e:
+            raise LienConfigError(f"{path.name}: forced_sale status {pattern!r}: {e}") from e
 
 
 def load_lien_config(path: Path) -> LienConfig:
@@ -411,9 +483,44 @@ def load_lien_config(path: Path) -> LienConfig:
     if surplus is not None and (
         surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
         or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+        or set(surplus) - {"sale_type", "holder", "winning_bid", "held_on", "paid"}
     ):
-        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder "
+                              "(and only winning_bid, held_on, paid)")  # fmt: skip
+    _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
+    if "tax_sale_events" in data:
+        try:
+            tax_sale_events.check(data["tax_sale_events"], data.get("year_dates") or (),
+                                  data.get("listed_on"))  # fmt: skip
+        except ValueError as e:
+            raise LienConfigError(f"{path.name}: {e}") from e
+    _check_amendments(path, data.get("amendments"))
+    also = data.get("also_datasets")
+    if also is not None and (
+        api != "socrata"
+        or not data.get("single_partition")
+        or not isinstance(also, list)
+        or not all(isinstance(a, dict) and a.get("dataset") and a.get("rename") for a in also)
+    ):
+        raise LienConfigError(f"{path.name}: also_datasets needs api socrata, single_partition "
+                              "and a dataset and rename on each")  # fmt: skip
     return LienConfig(data)
+
+
+def _check_amendments(path: Path, spec: Any) -> None:
+    if spec is None:
+        return
+    need = ("field", "originals", "uid", "original")
+    if not isinstance(spec, dict) or any(not spec.get(k) for k in need):
+        raise LienConfigError(f"{path.name}: amendments needs {list(need)}")
+    pairs = [*(spec.get("map") or {}).values(), spec.get("default") or AMENDMENT_DEFAULT]
+    for pair in pairs:
+        ok = (isinstance(pair, list | tuple) and len(pair) == 2 and pair[0] in DOC_TYPES
+              and pair[1] in REF_TYPES)  # fmt: skip
+        if not ok:
+            raise LienConfigError(f"{path.name}: amendments map {pair!r}: [doc_type, ref_type]")
+    if not isinstance(spec.get("roles") or [], list):
+        raise LienConfigError(f"{path.name}: amendments roles must be a list")
 
 
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
@@ -427,6 +534,14 @@ def _text(value: Any) -> str | None:
         return None
     s = " ".join(str(value).split())
     return s or None
+
+
+def rename_row(row: Mapping[str, Any], spec: Mapping[str, Any]) -> dict[str, Any]:
+    """An also_datasets row in the config's fields: `rename` {theirs: ours} (other fields
+    dropped), then `const` {field: value}."""
+    out = {str(ours): row[theirs] for theirs, ours in (spec.get("rename") or {}).items()
+           if theirs in row}  # fmt: skip
+    return {**out, **{str(k): v for k, v in (spec.get("const") or {}).items()}}
 
 
 def _party_applies(party: Mapping[str, Any], row: Mapping[str, Any]) -> bool:
@@ -848,6 +963,23 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return out
 
 
+MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", "august",
+               "september", "october", "november", "december")  # fmt: skip
+
+
+def month_period(text: str) -> date | None:
+    """A 'Month YYYY' period ('November 2026', 'Nov 2026') as the first day of that month,
+    or None when the text is not one."""
+    m = re.fullmatch(r"\s*([A-Za-z]{3,9})\.?\s+([0-9]{4})\s*", text)
+    if not m:
+        return None
+    name = m.group(1).lower()
+    for i, month in enumerate(MONTH_NAMES, start=1):
+        if name in (month, month[:3]):
+            return date(int(m.group(2)), i, 1)
+    return None
+
+
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
@@ -930,17 +1062,19 @@ def us_date(value: Any) -> str | None:
     return text_date(m.group(1)) if m else None
 
 
-US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2})")
+US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})")
 
 
 def us_short_date(value: Any, today: date) -> str | None:
     """'02/02/21' -> '2021-02-02': a two-digit year is 20YY, or 19YY when 20YY would be more
-    than a year after `today`; text that is not one such date (or not a real date) -> None."""
+    than a year after `today`; a four-digit year, printed by the same list on newer rows
+    ('09/23/2026'), is taken as printed; text that is not one such date (or not a real date)
+    -> None."""
     m = US_SHORT_DATE.fullmatch((_text(value) or "").strip())
     if not m:
         return None
-    year = 2000 + int(m[3])
-    if year > today.year + 1:
+    year = int(m[3]) if len(m[3]) == 4 else 2000 + int(m[3])
+    if len(m[3]) == 2 and year > today.year + 1:
         year -= 100
     try:
         return date(year, int(m[1]), int(m[2])).isoformat()
@@ -1306,8 +1440,8 @@ class LienAdapter(Adapter):
 
     def file_url(self, key: str | None = None) -> str:
         """The file to download: config url, or the link found on link_from.page (the first,
-        or the last with pick: last; with a key: the link for that key, link_from.all), then
-        each `then` hop's link on the page found before it."""
+        the last with pick: last, the latest month with pick: latest; with a key: the link for
+        that key, link_from.all), then each `then` hop's link on the page found before it."""
         spec = self.config.get("link_from")
         if not spec:
             return str(self.config["url"])
@@ -1316,6 +1450,9 @@ class LienAdapter(Adapter):
             links = self._links_on(url, str(hop["pattern"]))
             if i == 0 and key is not None and spec.get("all") and key != "all":
                 links = [(k, u) for k, u in links if k == key]
+            if hop.get("pick") == "latest":
+                dated = [(d, u) for d, u in ((month_period(k), u) for k, u in links) if d]
+                links = [("", max(dated, key=lambda du: du[0])[1])] if dated else []
             if not links:
                 raise LienConfigError(f"{self.source_id}: no link matching {hop['pattern']!r}")
             url = links[-1][1] if hop.get("pick") == "last" else links[0][1]
@@ -1635,10 +1772,30 @@ class LienAdapter(Adapter):
         rows, responses = fetch_all(self.client, q, max_pages=1 if limit else 10_000,
                                     sample=bool(limit))  # fmt: skip
         rows = self._enrich(rows)
-        body = canonical_json({"dataset": self.config["dataset"], "where": where, "rows": rows})
+        also = self.config.get("also_datasets") or []
+        for spec in also:
+            rows.extend(self._also_rows(spec, int(limit) if limit else None))
+        body = canonical_json(
+            {
+                "dataset": self.config["dataset"],
+                "where": where,
+                "rows": rows,
+                **({"also": [str(a["dataset"]) for a in also]} if also else {}),
+            }
+        )
         at = responses[-1].retrieved_at if responses else datetime.now(UTC)
         return Fetched(self.source_id, f"{q.url}?$where={where}", at, 200, body,
                        "application/json")  # fmt: skip
+
+    def _also_rows(self, spec: Mapping[str, Any], limit: int | None) -> list[dict[str, Any]]:
+        """Config also_datasets: one more dataset of the portal, its rows renamed into this
+        config's fields (others dropped) with `const` fields added."""
+        where = str(spec.get("where") or "1=1")
+        q = SocrataQuery(self.config["portal"], str(spec["dataset"]), where,
+                         tuple(spec.get("order_by") or [":id"]), limit or self.page_size,
+                         tuple(spec.get("select") or ()))  # fmt: skip
+        got, _ = fetch_all(self.client, q, max_pages=1 if limit else 10_000, sample=bool(limit))
+        return [rename_row(r, spec) for r in got]
 
     def _doc_type(self, row: Mapping[str, Any]) -> str:
         """A constant, or {field, map, default}: the row's value looked up in map."""
@@ -1742,13 +1899,20 @@ class LienAdapter(Adapter):
         parties and lots, the first amount and doc type in content order, any release date."""
         cfg = self.config
         groups: dict[str, list[Mapping[str, Any]]] = {}
+        amend = cfg.get("amendments")
+        amended: dict[str, list[Mapping[str, Any]]] = {}
         for raw in json.loads(fetched.content).get("rows") or []:
             row = self._derive(raw)
             if cfg.get("listed_on"):  # a current list with no per-row date: the fetch date
                 listed = cfg.get("list_date") or fetched.retrieved_at.date()
                 row = {**row, cfg["listed_on"]: str(listed)}
-            uid_raw = self._uid(row)
             due = _date(row.get(cfg["date_field"]))
+            if amend and self._is_amendment(row):
+                number = _text(row.get(amend["uid"]))
+                if number and due is not None:
+                    amended.setdefault(number, []).append(row)
+                continue
+            uid_raw = self._uid(row)
             grace = cfg.get("past_due_days")
             if (
                 grace is not None
@@ -1777,7 +1941,9 @@ class LienAdapter(Adapter):
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
-            lapse = _date(first.get(lapse_field)) if lapse_field else None
+            lapses = [d for d in (_date(r.get(lapse_field)) for r in rows) if d is not None
+                      ] if lapse_field else []  # fmt: skip
+            lapse = max(lapses) if lapses else None  # a later list's date when they differ
             if lapse is not None and lapse.year >= 9999:
                 lapse = None
             price_field = cfg.get("consideration")
@@ -1807,22 +1973,38 @@ class LienAdapter(Adapter):
                                method="index_parcel_id",
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
             yield from self._facts(ctx, uid, rows)
+            if cfg.get("tax_sale_events"):
+                read_on = fetched.retrieved_at.date()
+                listed = _date(str(cfg.get("list_date") or "")) or read_on
+                yield from tax_sale_events.events(
+                    ctx, cfg["tax_sale_events"], rows, [p for p, _c in lots if p], listed,
+                    read_on, _date, _amount)  # fmt: skip
             yield from self._parties(ctx, uid, rows)
             surplus = cfg.get("surplus")
             if surplus is not None:
                 bid_field = surplus.get("winning_bid")
                 bid = _amount(first.get(bid_field)) if bid_field else None
                 left = amount if amount is not None and amount >= 0 else None
+                held_field = surplus.get("held_on")
+                held_on = _date(first.get(held_field)) if held_field else None
+                # paid out in full: the list prints a payment and nothing left over
+                paid_field = surplus.get("paid")
+                paid = _amount(first.get(paid_field)) if paid_field else None
+                paid_out = bool(paid and paid > 0 and not left)
                 yield ctx.fact(
                     "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
                     parcel_uid=lots[0][0] if lots else None, case_uid=None,
                     foreclosed_uid=None, foreclosing_party_id=None, status="held",
-                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    scheduled_on=None, held_on=held_on, opening_bid=None, opening_bid_basis=None,
                     winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
-                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
-                    surplus_holder=surplus["holder"], surplus_status="held",
+                    buyer_party_id=None, redemption_deadline=None,
+                    surplus_amount=Decimal(0) if paid_out else left,
+                    surplus_holder=surplus["holder"],
+                    surplus_status="paid" if paid_out else "held",
                     surplus_claim_deadline=None, deadline_basis=None,
                 )  # fmt: skip
+            if cfg.get("forced_sale") is not None:
+                yield self._forced_sale(ctx, uid, rows, lots[0][0] if lots else None)
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
                          if d is not None and d >= recorded] if rel_field else []  # fmt: skip
@@ -1839,6 +2021,72 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+        for number in sorted(amended):
+            yield from self._amendment(fetched, number, amended[number])
+
+    def _forced_sale(
+        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]], lot: str | None
+    ) -> NormalizedRow:
+        """Config forced_sale: the sale the list sets, as the list prints it (module
+        docstring)."""
+        spec = self.config["forced_sale"]
+        dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
+        found = {self._sale_status(r) for r in rows}
+        return ctx.fact(
+            "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,
+            case_uid=None, foreclosed_uid=uid, foreclosing_party_id=None,
+            status=found.pop() if len(found) == 1 else "unknown",
+            scheduled_on=max(dates) if dates else None, held_on=None, opening_bid=None,
+            opening_bid_basis=None, winning_bid=None, credit_bid=None, buyer_party_id=None,
+            redemption_deadline=None, surplus_amount=None, surplus_holder=None,
+            surplus_status=None, surplus_claim_deadline=None, deadline_basis=None,
+        )  # fmt: skip
+
+    def _sale_status(self, row: Mapping[str, Any]) -> str:
+        """The status a row's printed text maps to (config forced_sale.status)."""
+        spec = self.config["forced_sale"]["status"]
+        text = _text(row.get(spec["field"])) or ""
+        for pattern, status in (spec.get("map") or {}).items():
+            if text and re.search(str(pattern), text, re.IGNORECASE):
+                return str(status)
+        return str(spec["default"])
+
+    def _is_amendment(self, row: Mapping[str, Any]) -> bool:
+        """Config amendments: the row's filing type is not one of the original types."""
+        spec = self.config["amendments"]
+        originals = {str(v).strip().upper() for v in spec["originals"]}
+        return str(row.get(spec["field"]) or "").strip().upper() not in originals
+
+    def _amendment(
+        self, fetched: Fetched, number: str, group: list[Mapping[str, Any]]
+    ) -> Iterator[NormalizedRow]:
+        """One filing on earlier filings (config amendments): an instrument with the filing
+        type as printed, a ref to each filing it names, and the parties of `roles`."""
+        spec = self.config["amendments"]
+        rows = sorted(group, key=canonical_json)
+        first = rows[0]
+        kind = _text(first.get(spec["field"])) or ""
+        mapping = {str(k).strip().upper(): v for k, v in (spec.get("map") or {}).items()}
+        doc_type, ref_type = mapping.get(kind.upper()) or spec.get("default") or AMENDMENT_DEFAULT
+        recorded = min(d for d in (_date(r.get(self.config["date_field"])) for r in rows) if d)
+        ctx = RecordContext(fetched, self._county(first), number, "amendment",
+                            rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
+        uid = stable_id(self.source_id, "amendment", number)
+        yield ctx.source_record()
+        yield ctx.fact(
+            "instrument", instrument_uid=uid, instrument_number=number, book_type=None,
+            book=None, page=None, doc_type_raw=kind or doc_type, doc_type=doc_type,
+            recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=None,
+            principal_amount=None, max_secured_amount=None, maturity_date=None,
+            amount_source=None, legal_desc_raw=None,
+        )  # fmt: skip
+        originals = sorted({o for o in (_text(r.get(spec["original"])) for r in rows) if o})
+        for original in originals:
+            yield ctx.fact("instrument_ref", from_uid=uid,
+                           to_uid=stable_id(self.source_id, "lien", original), ref_type=ref_type,
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
+        roles = {str(r) for r in spec.get("roles") or ["creditor"]}
+        yield from self._parties(ctx, uid, rows, roles)
 
     def _doc_type_raw(self, row: Mapping[str, Any]) -> str:
         """The configured label: a constant, a field's value, or a label followed by the
@@ -1954,13 +2202,18 @@ class LienAdapter(Adapter):
         return sum(found, Decimal(0)).quantize(Decimal("0.01")) if found else None
 
     def _parties(
-        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
+        self,
+        ctx: RecordContext,
+        uid: str,
+        rows: list[Mapping[str, Any]],
+        roles: set[str] | None = None,
     ) -> Iterator[NormalizedRow]:
+        """The config's parties on these rows (only those of `roles` when given)."""
         skip = {s.upper() for s in self.config.get("skip_names", [])}
         found: dict[str, dict[str, dict[str, Any] | None]] = {}
         for row in rows:
             for p in self.config["parties"]:
-                if not _party_applies(p, row):
+                if not _party_applies(p, row) or (roles is not None and p["role"] not in roles):
                     continue
                 raw = _text(p["const"]) if "const" in p else _join(row, p.get("name"))
                 spec = p.get("split")
@@ -2071,6 +2324,7 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
     return type("Liens_" + sid.replace(".", "_"), (LienAdapter,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
                  "append_polls": bool(cfg.get("append_polls")),
+                 "adapter_version": str(cfg.get("adapter_version") or "1"),
                  "__module__": __name__})  # fmt: skip
 
 

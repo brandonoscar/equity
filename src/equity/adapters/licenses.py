@@ -38,7 +38,10 @@ text in every dataset so ranges agree.
            case); `chunk_bytes` windows are then over the member's uncompressed bytes.
            `overflow: {into, sep}` repairs rows with more cells than the header (a tab
            typed inside a name, in a tab-delimited file): the surplus cells are joined back
-           into column `into` with `sep`.
+           into column `into` with `sep`. `complete_rows: true` refuses a whole-file read
+           whose last row has fewer cells than the header: a download cut off mid-row (a
+           server that ends the response after a time limit, as CSLB's did at 150 s) fails
+           the partition instead of loading part of the file.
 
 Every row becomes a dict of text keyed by column name, so the license mapping is the same
 for both. `derived: {column: {join: [columns], sep, when, unless}}` adds columns to each row
@@ -52,8 +55,18 @@ row) and `robots_checked_on` (default `checked_on`).
 
 Valid time (a convention, as for registries): a license runs from its first issue date (the
 retrieval date when none is published); a role runs from the same day unless the related
-dataset publishes its own start and end. Expiration dates stay in the raw record: the
-business table has no column for them.
+dataset, or the holder's `valid_from` / `valid_to` columns, publish its own start and end.
+Expiration dates stay in the raw record: the business table has no column for them.
+
+`roles_for: <source_id>` makes a file of the people on another license source's records
+(CSLB's personnel file names the officers and qualifiers of the License Master's licenses):
+no business row and no license address is written, and every role points at that source's
+business, `id_prefix` + the record key (the same prefix as that source's). Such a file's
+holders may print several entries in one cell: `each` lists groups of columns split on
+`each_sep` (default '|'), pieces taken in parallel within a group (the i-th title with the
+i-th date) and every combination across groups; `when` / `unless` keep or drop the pieces as
+in `derived`; `widths` reads a fixed-width name cell ([[last, 35], [first, 15], [middle,
+null]]: parts in order, null = the rest) into its parts.
 """
 
 from __future__ import annotations
@@ -223,8 +236,12 @@ def _one_line(
 class HolderSpec:
     """A person or company on a license: the first non-empty `name` column, else `parts`
     (first/middle/last/suffix columns) joined. `last_first` reads a one-column name printed
-    'LAST, FIRST MIDDLE' into parts. `split` cuts a one-column list of names ('ANN LEE, BO
-    RAY') into one holder each. `title_field` names a column holding the title."""
+    'LAST, FIRST MIDDLE' into parts; `widths` reads a fixed-width one ('LEE' padded to 35,
+    'ANN' padded to 15, then 'Q') into parts, the name then printed LAST FIRST MIDDLE with one
+    space between. `split` cuts a one-column list of names ('ANN LEE, BO RAY') into one holder
+    each. `title_field` names the column(s) holding the title (several: the non-empty values
+    joined with ': '). `valid_from` / `valid_to` name date columns bounding the role. `each`,
+    `each_sep`, `when` and `unless` cut a row into pieces (see the module doc)."""
 
     role: str = "other"
     title: str | None = None
@@ -232,9 +249,16 @@ class HolderSpec:
     parts: Mapping[str, str] | None = None
     last_first: bool = False
     address: AddressSpec | None = None
-    title_field: str | None = None
+    title_field: tuple[str, ...] = ()
     with_type: bool = True  # append the license type to the title
     split: str | None = None
+    widths: tuple[tuple[str, int | None], ...] = ()
+    valid_from: str | None = None
+    valid_to: str | None = None
+    each: tuple[tuple[str, ...], ...] = ()
+    each_sep: str = "|"
+    when: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    unless: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
     @staticmethod
     def parse(data: Mapping[str, Any]) -> HolderSpec:
@@ -248,12 +272,66 @@ class HolderSpec:
             raise LicenseConfigError("a holder needs name or parts")
         if data.get("split") and (parts or data.get("last_first")):
             raise LicenseConfigError("split works on name columns, without last_first")
+        widths = _widths(data.get("widths"))
+        if widths and (parts or data.get("last_first") or data.get("split")):
+            raise LicenseConfigError("widths works on name columns, without last_first or split")
         return HolderSpec(
             role=role, title=data.get("title"), name=_cols(data.get("name")),
             parts=dict(parts) if parts else None, last_first=bool(data.get("last_first")),
-            address=AddressSpec.parse(data.get("address")), title_field=data.get("title_field"),
+            address=AddressSpec.parse(data.get("address")),
+            title_field=_cols(data.get("title_field")),
             with_type=bool(data.get("with_type", True)), split=data.get("split"),
+            widths=widths, valid_from=data.get("valid_from"), valid_to=data.get("valid_to"),
+            each=tuple(_cols(g) for g in data.get("each") or ()),
+            each_sep=str(data.get("each_sep", "|")), when=_values(data.get("when")),
+            unless=_values(data.get("unless")),
         )  # fmt: skip
+
+    def pieces(self, row: Mapping[str, Any]) -> list[dict[str, Any]]:
+        """The row cut by `each` (one piece when there is none), kept by `when` / `unless`."""
+        out: list[dict[str, Any]] = [dict(row)]
+        for group in self.each:
+            cut: list[dict[str, Any]] = []
+            for r in out:
+                cells = {c: _raw(r.get(c)).split(self.each_sep) for c in group}
+                for i in range(max(len(v) for v in cells.values())):
+                    cut.append({**r, **{c: v[i].strip() if i < len(v) else ""
+                                        for c, v in cells.items()}})  # fmt: skip
+            out = cut
+
+        def cell(r: Mapping[str, Any], col: str) -> str:
+            return (_text(r.get(col)) or "").upper()
+
+        return [r for r in out
+                if all(cell(r, c) in vs for c, vs in self.when.items())
+                and not any(cell(r, c) in vs for c, vs in self.unless.items())]  # fmt: skip
+
+
+def _raw(value: Any) -> str:
+    """A cell as text with its spacing kept (fixed-width names), '' for none."""
+    return "" if value is None or isinstance(value, (dict, list)) else str(value)
+
+
+def _widths(data: Any) -> tuple[tuple[str, int | None], ...]:
+    if not data:
+        return ()
+    if not (isinstance(data, list) and all(isinstance(p, list) and len(p) == 2 for p in data)):
+        raise LicenseConfigError(f"widths is [[part, width], ...] in order: {data}")
+    items = tuple((str(k), v) for k, v in data)
+    keys = [k for k, _ in items]
+    sized = [v for _, v in items[:-1]]
+    rest = items[-1][1]
+    if (
+        set(keys) - set(PART_NAMES)
+        or "last" not in keys
+        or not all(isinstance(v, int) and v > 0 for v in sized)
+        or not (rest is None or (isinstance(rest, int) and rest > 0))
+    ):
+        raise LicenseConfigError(
+            f"widths is [[part, width], ...] over {PART_NAMES}, 'last' included, the last "
+            f"width may be null (the rest): {data}"
+        )
+    return items
 
 
 def names_someone(name: str) -> bool:
@@ -271,11 +349,32 @@ def holders_of(row: Mapping[str, Any], spec: HolderSpec) -> list[tuple[str, dict
     return [(p, got[1]) for p in parts]
 
 
+def _fixed(cell: str, widths: tuple[tuple[str, int | None], ...]) -> dict[str, str | None]:
+    """A fixed-width name cell cut into parts ({'last': ..., 'first': ...})."""
+    got: dict[str, str | None] = {}
+    at = 0
+    for part, width in widths:
+        end = None if width is None else at + width
+        got[part] = _text(cell[at:end])
+        if end is None:
+            break
+        at = end
+    return got
+
+
 def holder_of(row: Mapping[str, Any], spec: HolderSpec) -> tuple[str, dict[str, str | None]] | None:
     """(raw name, name parts) or None when the row names nobody."""
     none: dict[str, str | None] = dict.fromkeys(("first_name", "middle", "last_name", "suffix"))
     for col in spec.name:
         if (who := _text(row.get(col))) and names_someone(who):
+            if spec.widths and classify(who).party_kind != "org":
+                vals = _fixed(_raw(row.get(col)).strip(), spec.widths)
+                who = " ".join(v for k, _ in spec.widths if (v := vals.get(k))) or who
+                if vals.get("last"):
+                    return who, {"first_name": vals.get("first"), "middle": vals.get("middle"),
+                                 "last_name": vals.get("last"),
+                                 "suffix": vals.get("suffix")}  # fmt: skip
+                return who, none
             if spec.last_first and "," in who and classify(who).party_kind != "org":
                 last, _, rest = who.partition(",")
                 given = rest.split()
@@ -379,10 +478,12 @@ class LicenseConfig:
     zip_member: str | None = None
     overflow_into: str | None = None
     overflow_sep: str = " "
+    complete_rows: bool = False
     derived: Mapping[str, Derived] = field(default_factory=dict)
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
     robots_checked_on: date | None = None
+    roles_for: str | None = None  # another license source whose businesses these roles join
 
     @property
     def base_url(self) -> str:
@@ -402,7 +503,7 @@ _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_i
         "record_key", "id_prefix", "terms_url", "terms_summary", "checked_on", "license",
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
         "encoding", "chunk_bytes", "zip_member", "overflow", "derived", "cost_model",
-        "use_restrictions", "robots_checked_on"}  # fmt: skip
+        "use_restrictions", "robots_checked_on", "complete_rows", "roles_for"}  # fmt: skip
 FETCHES = {"socrata": "api", "csv": "bulk"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
 _LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
@@ -447,6 +548,9 @@ def load_license(path: Path) -> LicenseConfig:
     overflow = d.get("overflow") or {}
     if overflow and (set(overflow) - {"into", "sep"} or not overflow.get("into")):
         raise LicenseConfigError(f"{path.name}: overflow is {{into: column, sep: text}}")
+    if d.get("roles_for") and (lic or related):
+        raise LicenseConfigError(f"{path.name}: a roles_for source writes roles only: no "
+                                 "license fields and no related")  # fmt: skip
     if str(d.get("cost_model", "free")) not in COST_MODELS:
         raise LicenseConfigError(f"{path.name}: cost_model must be one of {sorted(COST_MODELS)}")
     return LicenseConfig(
@@ -467,11 +571,13 @@ def load_license(path: Path) -> LicenseConfig:
         zip_member=str(d["zip_member"]) if d.get("zip_member") else None,
         overflow_into=str(overflow["into"]) if overflow else None,
         overflow_sep=str(overflow.get("sep", " ")) if overflow else " ",
+        complete_rows=bool(d.get("complete_rows", False)),
         derived={str(k): Derived.parse(path.name, str(k), v)
                  for k, v in (d.get("derived") or {}).items()},
         cost_model=str(d.get("cost_model", "free")),
         use_restrictions=tuple(sorted(d.get("use_restrictions") or ())),
         robots_checked_on=d.get("robots_checked_on"),
+        roles_for=str(d["roles_for"]) if d.get("roles_for") else None,
     )  # fmt: skip
 
 
@@ -641,7 +747,9 @@ class LicenseAdapter(Adapter):
             header = list(c.columns) or [h.strip() for h in next(reader, [])]
         rows = []
         into = header.index(c.overflow_into) if c.overflow_into in header else None
+        last: list[str] = header
         for r in reader:
+            last = r
             if into is not None and len(r) > len(header):  # a delimiter typed inside a cell
                 extra = len(r) - len(header)
                 joined = c.overflow_sep.join(v.strip() for v in r[into : into + extra + 1])
@@ -650,6 +758,9 @@ class LicenseAdapter(Adapter):
                 rows.append(dict(zip(header, (v.strip() for v in r), strict=False)))
             if limit and len(rows) >= limit:
                 break
+        if c.complete_rows and not limit and window is None and len(last) < len(header):
+            raise RuntimeError(f"{url}: the file ends mid-row ({len(last)} of {len(header)} "
+                               "cells): the download was cut off")  # fmt: skip
         return rows
 
     def _fetch_file(self, request: FetchRequest) -> Fetched:
@@ -750,13 +861,19 @@ class LicenseAdapter(Adapter):
         valid_from = issued or observed
         holders: list[Holder] = []
         for spec in c.holders:
-            for r in rows:
+            for r in (piece for row in rows for piece in spec.pieces(row)):
+                start = parse_date(r.get(spec.valid_from)) if spec.valid_from else None
+                end = parse_date(r.get(spec.valid_to)) if spec.valid_to else None
                 for got in holders_of(r, spec):
-                    holders.append(self._holder(r, spec, got, ltype, None, None))
+                    holders.append(self._holder(r, spec, got, ltype, start, end))
         for rd in c.related:
             for r in related.get(rd.dataset, []):
                 for got in holders_of(r, rd.holder):
                     holders.append(self._related(r, rd, got, ltype))
+        sos_id = c.id_prefix + record_key
+        if c.roles_for is not None:  # the business row is the other source's
+            yield from self._roles(ctx, sos_id, record_key, observed, valid_from, holders)
+            return
         name = next(
             (n for col in c.name if (n := _text(first.get(col))) and names_someone(n)), None
         )
@@ -771,7 +888,6 @@ class LicenseAdapter(Adapter):
         for addr in (principal, mailing):
             if addr is not None:
                 yield NormalizedRow("address", addr)
-        sos_id = c.id_prefix + record_key
         yield ctx.fact(
             "business", sos_id=sos_id, name=name, org_form=classify(name).org_form,
             status=(_text(first.get(c.status)) if c.status else None) or c.status_value,
@@ -780,6 +896,18 @@ class LicenseAdapter(Adapter):
             mailing_address_id=None if mailing is None else mailing["address_id"],
             valid_from=valid_from, valid_to=None,
         )  # fmt: skip
+        yield from self._roles(ctx, sos_id, record_key, observed, valid_from, holders)
+
+    def _roles(
+        self,
+        ctx: RecordContext,
+        sos_id: str,
+        record_key: str,
+        observed: date,
+        valid_from: date,
+        holders: list[Holder],
+    ) -> Iterator[NormalizedRow]:
+        c = self.config
         seen: set[tuple[str, str, date]] = set()
         parties: set[str] = set()
 
@@ -832,7 +960,8 @@ class LicenseAdapter(Adapter):
         start: date | None,
         end: date | None,
     ) -> Holder:
-        title = (_text(row.get(spec.title_field)) if spec.title_field else None) or spec.title
+        named = [v for col in spec.title_field if (v := _text(row.get(col)))]
+        title = ": ".join(named) or spec.title
         if spec.with_type and ltype:
             title = f"{title}: {ltype}" if title else ltype
         return (spec.role, title, got[0], address_of(row, spec.address), got[1], start, end)

@@ -17,7 +17,8 @@ import duckdb
 import pytest
 import yaml
 
-from equity import facts, forensic, search, watch
+from equity import facts, forensic, search, title_report, watch
+from equity.rules import searches
 from equity.search_index import (
     FileSource,
     build,
@@ -115,8 +116,9 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         if len(rows) != 1:
             return [f"lead {x['name']} {x['state']}: {len(rows)} rows, want 1"]
         return _check_fields(f"lead {x['name']}", rows[0], x.get("fields", {}))
-    if kind == "stack":
-        s = forensic.priority_stack(con, x["parcel"], x.get("lien"))
+    if kind == "stack":  # with as_of: the stack on that date (recording dates)
+        on = date.fromisoformat(str(x["as_of"])) if x.get("as_of") else None
+        s = forensic.priority_stack(con, x["parcel"], x.get("lien"), on)
         out = []
         if "order" in x:
             order = [d["instrument_uid"] for d in s["encumbrances"]]
@@ -176,7 +178,14 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                 if not any(g in s for s in sheet["gaps"])]  # fmt: skip
         out += [f"facts: unexpected gap containing {g!r}" for g in x.get("gaps_exclude", [])
                 if any(g in s for s in sheet["gaps"])]  # fmt: skip
+        if "held_as_creditor" in x:  # [kind, ref, role, record_uid, amount], in order
+            got = [[h["kind"], h["ref"], h["role"], h["record_uid"], h["amount"]]
+                   for h in sheet["held_as_creditor"]]  # fmt: skip
+            if not _same(got, x["held_as_creditor"]):
+                out.append(f"facts.held_as_creditor: {got}, want {x['held_as_creditor']}")
         return out
+    if kind == "saved_search":  # a config/searches file over the scenario's derived run
+        return _check_saved_search(x, cfg.parent / "derived")
     if kind == "parcel":
         recs = search.show_parcel(con, x["parcel"])
         if not recs:
@@ -189,6 +198,20 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out
+    if kind == "show":  # one party's record (search --show), fields by dotted path
+        e = search.show(con, x["ref"])
+        if e is None:
+            return [f"show {x['ref']}: not found"]
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got: Any = asdict(e)
+            for part in path.split("."):
+                got = got.get(part) if isinstance(got, dict) else None
+            if not _same(got, want):
+                out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
+        return out
+    if kind == "chain":  # the deed chain (equity.chain_of_title) through --parcel and the report
+        return _check_chain(con, x)
     if kind == "name_flag":
         got = con.execute("SELECT name_flag(?)", [x["raw_name"]]).fetchone()
         return [] if got and got[0] == x["flag"] else [f"name_flag {x['raw_name']!r}: {got}"]
@@ -220,6 +243,79 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             return [f"timeline: {kinds} lacks the order {x['in_order']}"]
         return []
     raise AssertionError(f"unknown expectation {kind}")
+
+
+def _check_saved_search(x: dict[str, Any], derived: Path) -> list[str]:
+    """Run one saved search (its file's params, with the scenario's on top) on the run
+    `x['run']` and compare the `key` column of its rows, in order, and fields of some rows."""
+    name, key = x["name"], x.get("key", "claim_uid")
+    spec = searches.load(searches.SEARCH_DIR / f"{name}.yaml")
+    spec["params"] = {**spec["params"], **x.get("params", {})}
+    res = searches.run_search(spec, x["run"], derived)
+    if "skipped" in res:
+        return [f"saved search {name}: skipped ({res['skipped']})"]
+    path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
+    c = duckdb.connect()
+    cur = c.execute("SELECT * FROM read_parquet(?)", [path.as_posix()])
+    cols = [d[0] for d in cur.description]
+    rows = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+    c.close()
+    got = [r[key] for r in rows]
+    out = [] if got == x["rows"] else [f"saved search {name}: rows {got}, want {x['rows']}"]
+    by_key = {r[key]: r for r in rows}
+    for k, want in x.get("on", {}).items():
+        out += ([f"saved search {name}: no row {k}"] if k not in by_key
+                else _check_fields(f"saved search {name} {k}", by_key[k], want))  # fmt: skip
+    return out
+
+
+def _check_chain(con: duckdb.DuckDBPyConnection, x: dict[str, Any]) -> list[str]:
+    parcel = x["parcel"]
+    recs = search.show_parcel(con, parcel)
+    if not recs:
+        return [f"chain {parcel}: not found"]
+    chain = recs[0]["chain"]
+    out = [] if chain["available"] else [f"chain {parcel}: no chain in the index"]
+    for on, want in x.get("owners_on", {}).items():
+        past = search.show_parcel(con, parcel, date.fromisoformat(on))[0]["as_of"]
+        got = sorted(o["ref"] for o in past.get("chain_owners", []))
+        if got != sorted(want):
+            out.append(f"chain {parcel} owners on {on}: {got}, want {sorted(want)}")
+    if "sole_owner_windows" in x:
+        got = [[w["ref"], str(w["valid_from"]), str(w["valid_to"])]
+               for w in chain["sole_owner_windows"]]  # fmt: skip
+        if got != x["sole_owner_windows"]:
+            out.append(f"chain {parcel} sole owners: {got}")
+    by_deed = {p["opened_by"].split(":", 1)[1]: p for p in chain["periods"]}
+    for uid, want in x.get("subtypes", {}).items():
+        got = by_deed.get(uid, {}).get("deed_subtype")
+        if got != want:
+            out.append(f"chain {parcel} subtype of {uid}: {got!r}, want {want!r}")
+    by_party = {p["ref"].split(":", 1)[1]: p for p in chain["periods"]}
+    for pid, want in x.get("tenancy", {}).items():
+        got = by_party.get(pid, {}).get("tenancy")
+        if got != want:
+            out.append(f"chain {parcel} tenancy of {pid}: {got!r}, want {want!r}")
+    facts = {(f["fact"], f["subject_id"]): next((f[k] for k in ("value_bool", "value_num",
+             "value_text") if f[k] is not None), None) for f in chain["facts"]}  # fmt: skip
+    for fact, subjects in x.get("facts", {}).items():
+        for subject, want in subjects.items():
+            got = facts.get((fact, subject))
+            if not _same(got, want):
+                out.append(f"chain {parcel} {fact} of {subject}: {got!r}, want {want!r}")
+        extra = sorted(s for f, s in facts if f == fact and s not in subjects)
+        if extra:
+            out.append(f"chain {parcel} {fact}: unexpected rows for {extra}")
+    if "vesting_at" in x:
+        r = title_report.report(con, parcel)
+        assert r is not None
+        assert "Vested in (deed chain)" in title_report.markdown(r)
+        at = {e["instrument_uid"]: sorted(h["ref"] for h in e["vesting_at_recording"] or [])
+              for e in r["encumbrances"]}  # fmt: skip
+        for uid, want in x["vesting_at"].items():
+            if at.get(uid) != sorted(want):
+                out.append(f"chain {parcel} vesting at {uid}: {at.get(uid)}, want {want}")
+    return out
 
 
 @pytest.mark.parametrize("path", SCENARIOS, ids=[p.stem for p in SCENARIOS])

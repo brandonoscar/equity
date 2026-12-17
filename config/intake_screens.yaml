@@ -1,0 +1,141 @@
+# Screens the buyer's intake export applies to every claim (equity.intake_screen), from the
+# buyer's review of the first 1,000-row sheet (2026-12-15). Every rule is a pattern, a code
+# list or an exact name match: nothing is scored or guessed. A screened-out row is never lost:
+# `lead_export intake` writes it to intake_excluded_<date>.csv with the reason, and
+# `--keep <reason>` keeps a reason's rows in the main sheet, flagged.
+
+# Sources that are statistics files, not dockets: the FJC Integrated Database reports a case's
+# termination with an amount code in thousands (9999 = $9,999,000 or more) and has no docket
+# entries, so it can state neither the award nor a satisfaction. Their rows get no amount
+# (the code goes in Amount source) and the reason `statistics_only` until a docket confirms
+# them.
+statistics_sources:
+  - us.fjc.idb.civil_judgments
+  - us.fjc.idb.direct.civil_judgments
+# The IDB cuts each party name at about 30 characters; a name this long from those sources
+# is flagged `name_cut` (CourtListener's docket file gives the full name where it has one).
+name_cut_length: 29
+
+# Anonymous or placeholder defendants: "Schedule A" online-seller cases, Does, unknown
+# parties. No debtor to find. Matched on the debtor name, case-insensitive.
+placeholder_debtor:
+  - SCHEDULE\s+["']?A\b
+  - \bDOES?\s*(\d|[IVX]+\b|ONE\b)
+  - \bJOHN\s+DOE\b
+  - \bJANE\s+DOE\b
+  - \bUNKNOWN\b
+  - \bUNIDENTIFIED\b
+  - PARTNERSHIPS\s+AND\s+UNINCORPORATED
+  # The statistics file cuts names at about 30 characters: "THE PARTNERSHIPS AND UN, ET
+  # AL", "THE PARTNERSHIPS, UNINC", "THE PARTNERSHIPS IDENTI", "THE INDIVIDUALS, CORPOR".
+  - \bPARTNERSHIPS,?\s+(AND\s+)?UN
+  - \bPARTNERSHIPS\s+[IL]DENTI
+  - \bINDIVIDUALS?,?\s+(AND\s+)?(CORPOR|PARTNER|BUSINE|ENTI)
+  - \bTHE\s+ENTITIES\s+AND\s+INDIVI
+  - \bTHE\s+UNINCORPORATED\s+ASSOC
+  - \bTHE\s+DEFENDANTS?\b
+  - IDENTIFIED\s+ON
+  - \bVARIOUS\s+(DEFENDANTS|PARTIES)
+
+# Federal nature-of-suit codes for intellectual property: copyright 820, patent 830,
+# patent (ANDA) 835, trademark 840. Almost all money awards here are against anonymous
+# online sellers.
+ip_nature_of_suit: ["820", "830", "835", "840"]
+
+# The debtor column names the creditor's own side: the statistics file sometimes puts the
+# plaintiff (or its union) in both columns. Screened as `debtor_is_creditor_side` when a
+# debtor's org key equals a creditor's, or, in an employee-benefit case (these nature-of-suit
+# codes), when every debtor name is a union, fund or its trustees: those cases are a fund
+# collecting from an employer, so the fund is never the debtor.
+benefit_plan_nature_of_suit: ["791"]
+plan_side_debtor:
+  - '\bLOCAL\s+(UNION\s+)?(NO\.?\s*)?\d+'
+  - '\bUNION\b'
+  - '\bDISTRICT\s+COUNCIL\b'
+  - '\bFUNDS?\b'
+  - '\bTRUSTEES?\b'
+  - '\bPENSION\b'
+  - '\bWELFARE\b'
+  - '\bANNUITY\b'
+
+# Debtors that pay or can't be bought cheaply: an exact organization-name match (org key:
+# uppercased, punctuation dropped, a trailing entity form or NATIONAL ASSOCIATION removed)
+# against these registries in the lake. A source missing from the lake is reported as not
+# checked, never as passed.
+solvent_sources:
+  us.fdic.institutions: {label: FDIC-insured bank, status: active}
+  us.sec.insiders: {label: SEC reporting company (insider filings)}
+
+# Mega banks (the list below, former names included) are solvent debtors too: a judgment
+# against one is paid, so a debtor that matches it is screened as `solvent_debtor`.
+
+# Creditors that are mega banks (Brandon, 2026-12-15: "Drop big creditors too"): a mega bank
+# collects its own judgments, charges them off or sells them in pools, so a single judgment is
+# not on offer. The list (config/big_creditors.json, equity.big_creditors) is every active
+# FDIC-insured bank at or above this size, with its former names, its holding company and
+# every bank that merged into it, from the FDIC's public API. Assets in thousands of dollars:
+# 10,000,000 is $10 billion, the line federal rules draw for a large bank. Owner confirmed 2026-12-15.
+big_creditors:
+  min_assets_thousands: 10000000
+
+# Consumer debt: a creditor that is a card issuer, consumer lender or consumer debt buyer,
+# against a person. The buyer takes consumer debt only when it is very large.
+consumer_creditors:
+  - '\bAMERICAN\s+EXPRESS\b'
+  - '\bAMEX\b'
+  - '\bONEMAIN\b'
+  - '\bJEFFERSON\s+CAPITAL\b'
+  - '\bMIDLAND\s+(FUNDING|CREDIT)\b'
+  - '\bLVNV\b'
+  - '\bPORTFOLIO\s+RECOVERY\b'
+  - '\bCAVALRY\b'
+  - '\bCAPITAL\s+ONE\b'
+  - '\bDISCOVER\s+BANK\b'
+  - '\bSYNCHRONY\b'
+  - '\bCREDIT\s+ACCEPTANCE\b'
+  - '\bSANTANDER\s+CONSUMER\b'
+  - '\bWORLD\s+ACCEPTANCE\b'
+  - '\bUNIFUND\b'
+  - '\bVELOCITY\s+INVESTMENTS\b'
+  - '\bCACH\b'
+  - '\bASSET\s+ACCEPTANCE\b'
+  - '\bCROWN\s+ASSET\b'
+  - '\bPALISADES\s+COLLECTION\b'
+  - '\bNCB\s+MANAGEMENT\b'
+  - '\bBARCLAYS\s+BANK\s+DELAWARE\b'
+  - '\bCITIBANK\s+(SOUTH\s+DAKOTA|N\.?\s*A\.?)(\s|$)'
+  - '\bTD\s+BANK\s+USA\b'
+  - '\bCOMENITY\b'
+  - '\bSPRINGLEAF\b'
+  - '\bREGIONAL\s+(ACCEPTANCE|MANAGEMENT)\b'
+  - '\bLENDMARK\b'
+  - '\bMARINER\s+FINANCE\b'
+  - '\bSECURITY\s+FINANCE\b'
+# Below this amount a consumer claim is screened out (`consumer_below_minimum`). The buyer
+# said "only if very large" and named no figure; owner confirmed $100,000 on 2026-12-15.
+consumer_min_amount: 100000
+
+# A pulled docket whose entries say a class action was settled (equity.docket_pull kind
+# class_settlement) is `class_settlement`: the award is a settlement fund, not a debt.
+
+# A pulled docket with a satisfaction entry dated on or after its latest judgment entry is
+# `satisfied_after_judgment`: the judgment was paid (Brandon, 2026-12-16). A satisfaction before
+# the latest judgment (an earlier judgment's), a partial one or a motion for one is flagged
+# `satisfaction_entry`, never screened out.
+
+# A judgment past its state's enforcement period (config/sol.yaml judgment_enforceable_years,
+# counted only with its statute and confirmer; a federal court uses its state's) is flagged
+# `past_enforcement_period`, never screened out: renewals are not tracked, and the buyer
+# takes old judgments. A state with no confirmed period gets a note saying so, no flag.
+
+# Reasons screened out of the main sheet by default.
+exclude:
+  - placeholder_debtor
+  - ip_case
+  - solvent_debtor
+  - big_creditor
+  - consumer_below_minimum
+  - statistics_only
+  - debtor_is_creditor_side
+  - class_settlement
+  - satisfied_after_judgment

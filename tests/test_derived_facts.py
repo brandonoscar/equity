@@ -939,9 +939,9 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
     meta = con.execute(f"SELECT count(DISTINCT row_id), count(*), min(as_of), max(as_of), "
                        f"count(DISTINCT run_id), min(rule_version) FROM {path}"
                        ).fetchone()  # fmt: skip
-    assert meta == (len(expected), len(expected), AS_OF, AS_OF, 1, "1")
+    assert meta == (len(expected), len(expected), AS_OF, AS_OF, 1, derived_facts.RULE_VERSION)
     run_ids = con.execute(f"SELECT DISTINCT run_id FROM {path}").fetchall()
-    assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
+    assert run_ids[0][0].startswith(f"derived_facts@{derived_facts.RULE_VERSION}:2021-06-30:")
     facts = result["derived_facts"]
     assert isinstance(facts, dict)
     assert facts["derived_facts_by_fact"]["lien_age_days"] == 8
@@ -1033,6 +1033,188 @@ def test_the_repos_classifications_load() -> None:
                        ("R0", False), ("K1", False), ("O4", False)):  # fmt: skip
         row = con.execute("SELECT regexp_full_match(?, ?)", [code, nyc]).fetchone()
         assert row is not None and row[0] is want, code
+
+
+# Codes as each source prints them -> (residential, manufactured home); None = a code the
+# source's table does not define (unknown, no parcel_land_use row).
+LAND_USE_CASES: dict[str, list[tuple[str, tuple[bool, bool] | None]]] = {
+    "oh.franklin.parcels": [("510", (True, False)), ("511", (True, False)),
+                            ("520", (True, False)), ("550", (True, False)),
+                            ("560", (True, True)), ("402", (True, False)),
+                            ("500", (False, False)), ("599", (False, False)),
+                            ("101", (False, False)), ("540", None), ("580", None),
+                            ("640", None), ("710", None), ("999", None)],
+    "oh.statewide.parcels": [("510: Res-Single Family", (True, False)),
+                             ("560: Res-Mobile Home", (True, True)),
+                             ("500: Res-Vacant Land", (False, False)), ("999", None)],
+    "oh.cuyahoga.parcels": [("5100", (True, False)), ("5600", (True, True)),
+                            ("5000", (False, False))],
+    "in.marion.parcels": [("510", (True, False)), ("541", (True, True)),
+                          ("591", (True, True)), ("141", (True, True)), ("403", (True, False)),
+                          ("415", (False, False)), ("557", (False, False)),
+                          ("599", (False, False)), ("560", None), ("999", None)],
+    "fl.statewide.parcels": [("001", (True, False)), ("002", (True, True)),
+                             ("004", (True, False)), ("008", (True, False)),
+                             ("000", (False, False)), ("007", (False, False)),
+                             ("041", (False, False)), ("009", None)],
+    "tx.statewide.parcels": [("A1", (True, False)), ("A2P", (True, False)),
+                             ("B1", (True, False)), ("M1", (True, True)),
+                             ("C1", (False, False)), ("D2", (False, False)),
+                             ("F1", (False, False)), ("E", None), ("E1", None),
+                             ("C3", None)],
+    "nj.statewide.parcels": [("2", (True, False)), ("4C", (True, False)),
+                             ("1", (False, False)), ("15A", (False, False)), ("9", None)],
+    "wa.pierce.parcels": [("1101", (True, False)), ("1201", (True, False)),
+                          ("1400", (True, False)), ("1500", (False, False)),
+                          ("1600", (False, False)), ("9100", (False, False)),
+                          ("1800", None)],
+    "ma.statewide.parcels": [("101", (True, False)), ("1010", (True, False)),
+                             ("103", (True, True)), ("112", (True, False)),
+                             ("106", (False, False)), ("130", None), ("013", None)],
+    "mi.wayne.parcels": [("401", (True, False)), ("407", (True, False)),
+                         ("402", (False, False)), ("201", (False, False)),
+                         ("403", None)],
+    "ny.statewide.parcels": [("210", (True, False)), ("270", (True, True)),
+                             ("271", (True, True)), ("311", (False, False))],
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("source", sorted(LAND_USE_CASES))
+def test_land_use_code_tables(source: str) -> None:
+    table = derived_facts.land_use_tables()[source]
+    assert table.table and table.table.startswith("https://")
+    con = duckdb.connect()
+
+    def full(pattern: str | None, code: str) -> bool:
+        if pattern is None:
+            return False
+        row = con.execute("SELECT regexp_full_match(?, ?)", [code, pattern]).fetchone()
+        return bool(row and row[0])
+
+    for code, want in LAND_USE_CASES[source]:
+        if want is None:
+            assert table.published is not None and not full(table.published, code), code
+            continue
+        assert table.published is None or full(table.published, code), code
+        got = (full(table.residential, code), full(table.manufactured_home, code))
+        assert got == want, code
+
+
+def test_every_land_use_table_is_well_formed() -> None:
+    tables = derived_facts.land_use_tables()
+    con = duckdb.connect()
+    for source, t in tables.items():
+        for pattern in (t.residential, t.manufactured_home, t.published):
+            if pattern is not None:  # RE2 accepts it
+                con.execute("SELECT regexp_full_match('x', ?)", [pattern]).fetchone()
+        assert t.table is not None or source.startswith("ny.nyc."), source
+    # Every state with a published table is listed by its owner sources.
+    states = {s.split(".")[0] for s in tables}
+    assert states >= {"ny", "oh", "in", "fl", "tx", "nj", "wa", "ma", "mi"}
+
+
+@pytest.mark.parametrize(("entry", "error"), [
+    ({"residential": "1"}, "needs residential and table"),
+    ({"table": "https://x"}, "needs residential and table"),
+    ({"residential": "1", "table": "https://x", "homestead": "Y"}, "unknown keys"),
+    (["1"], "pattern or a mapping"),
+])  # fmt: skip
+def test_land_use_entries_are_checked(tmp_path: Path, entry: Any, error: str) -> None:
+    import yaml
+
+    (tmp_path / "derived_facts.yaml").write_text(
+        yaml.safe_dump({"residential_land_use": {"zz.parcels": entry}}), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=error):
+        derived_facts.land_use_tables(tmp_path)
+
+
+def test_parcel_land_use_reads_the_code_table(lake: Path, tmp_path: Path, config: None,
+                                              monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    url = "https://example.test/codes"
+    table = derived_facts.LandUseTable("2[0-9]{2}", manufactured_home="220",
+                                       published="2[0-9]{2}|411", table=url)  # fmt: skip
+    monkeypatch.setattr(derived_facts, "land_use_tables",
+                        lambda config_dir=None: {"zz.parcels": table})  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT * FROM '{out.as_posix()}/parcel_land_use.parquet' ORDER BY ALL")
+        .fetchall()
+    )
+    # 36061-4's 464 is not in the table: unknown, no row. 36061-5's 220 is the table's
+    # manufactured-home code; no other code is flagged either way (null, never no).
+    assert got == [("36047-3", "zz.parcels", "411", False, None, url),
+                   ("36061-1", "zz.parcels", "210", True, None, url),
+                   ("36061-2", "zz.parcels", "210", True, None, url),
+                   ("36061-5", "zz.parcels", "220", True, True, url)]  # fmt: skip
+    # ACME's only parcel has no known land use, so it has no residential count at all.
+    facts = _facts(out)
+    assert not [f for f in facts if f[0] == "residential_parcels_owned" and f[2] == "d2"]
+
+
+def test_homestead_assumed_residential(tmp_path: Path) -> None:
+    folder = tmp_path / "derived" / "zz"
+    folder.mkdir(parents=True)
+    con = duckdb.connect()
+
+    def table(name: str, sql: str) -> None:
+        con.execute(f"COPY ({sql}) TO '{(folder / (name + '.parquet')).as_posix()}' "
+                    "(FORMAT PARQUET)")  # fmt: skip
+
+    # TESTOWNER parcels: L1 a residence mailed at its situs with no homestead value; L2 the
+    # same but the roll says homestead no; L3 mailed elsewhere; L4 not residential; L5 a
+    # manufactured home owned through a debt naming a company too; L6 a manufactured home.
+    table(
+        "parcel_land_use",
+        """SELECT * FROM (VALUES
+        ('L1', 'zz.parcels', '510', true, NULL::BOOLEAN, 'u'),
+        ('L2', 'zz.parcels', '510', true, NULL, 'u'),
+        ('L3', 'zz.parcels', '510', true, NULL, 'u'),
+        ('L4', 'zz.parcels', '400', false, NULL, 'u'),
+        ('L5', 'zz.parcels', '560', true, true, 'u'),
+        ('L6', 'zz.parcels', '560', true, true, 'u'),
+        ('L6', 'zz.other', '599', false, NULL, 'v'))
+        t(parcel_uid, source_id, land_use_code, residential, manufactured_home, code_table)""",
+    )
+    table(
+        "derived_fact",
+        """SELECT * FROM (VALUES
+        ('homestead_exemption_on_parcel', 'parcel', 'L2', false),
+        ('owner_mailing_address_is_situs', 'parcel', 'L1', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L2', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L3', false),
+        ('owner_mailing_address_is_situs', 'parcel', 'L4', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L5', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L6', true))
+        t(fact, subject_kind, subject_id, value_bool)""",
+    )
+    table(
+        "matches",
+        """SELECT * FROM (VALUES
+        ('d1', 'i1', 'L1', 'auto'), ('d1', 'i1', 'L2', 'auto'), ('d1', 'i1', 'L3', 'auto'),
+        ('d1', 'i1', 'L4', 'auto'), ('d2', 'i2', 'L5', 'auto'), ('d3', 'i3', 'L6', 'auto'),
+        ('d3', 'i3', 'L1', 'review'))
+        t(debtor_party_id, instrument_uid, parcel_uid, decision)""",
+    )
+    table(
+        "claims",
+        """SELECT * FROM (VALUES
+        ('i1', ['person']), ('i2', ['org', 'person']), ('i3', ['person']))
+        t(claim_uid, debtor_party_kinds)""",
+    )
+    table(
+        "person_of",
+        """SELECT * FROM (VALUES ('d1', 'P1'), ('d2', 'P2'), ('d3', 'P3'))
+        t(party_id, person_id)""",
+    )
+    res = searches.run_search(_search("homestead_assumed_residential"), "zz", tmp_path / "derived")
+    assert res == {"search": "homestead_assumed_residential", "run": "ZZ", "rows": 2}
+    got = con.execute(f"SELECT * FROM '{(folder / 'searches').as_posix()}/"
+                      "homestead_assumed_residential.parquet'").fetchall()  # fmt: skip
+    assert got == [("P1", "L1", "zz.parcels 510", False),
+                   ("P3", "L6", "zz.other 599 | zz.parcels 560", True)]  # fmt: skip
 
 
 def test_not_yet_names_only_defined_facts() -> None:
@@ -1226,11 +1408,14 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "creditors_per_debtor": 0,  # one creditor of record per debtor
+        "days_left_bands": 0,  # run ZZ is no state with a clock in config/sol.yaml
+        "debtor_is_plaintiff": 0,  # no debtor is a judgment's creditor or plaintiff
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
         "debtor_holds_receivable": 0,  # no debtor is named as the one owed
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
+        "homestead_assumed_residential": 0,  # 36061-1, mailed at its situs, has a homestead
         "insider_lender": 2,
         "lapsed_ucc_filings": 0,  # no UCC filing in this lake
         "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
@@ -1247,8 +1432,10 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "paid_once_still_owes": 1,  # JOHN A SMITH: j1 satisfied, i1 unpaid
         "possible_successor_company": 3,
         "prepetition_lien_after_discharge": "missing bankruptcy_flags",  # no bk feed
+        "registered_agent_owns_parcels": 0,  # ACME's agent and member own no parcel
         "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
+        "seniors_likely_lower": 0,  # M0 is senior to i1 but young; M2's partial release is junior
         "split_title_debtor_parcels": 0,  # no life estate or tenancy in common
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
@@ -1256,6 +1443,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
         "unmatched_releases": 0,  # R1 is matched to M1
+        "surplus_with_junior_of_record": 0,  # no forced sale in this lake
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
@@ -1495,6 +1683,127 @@ def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: N
     ).fetchall()
     # counted: the same debtor's open u2 is an open claim (u3 is released, u4 names no one)
     assert found == [("u1", True, 1 if counted else 0)]
+
+
+def _ucc_lake_part(lake: Path, cfg: dict[str, Any], part: str,
+                   rows: list[dict[str, Any]], tmp: Path) -> None:  # fmt: skip
+    """Normalize rows with a lien config (equity.adapters.liens) and write the instrument
+    tables as one lake part, as a build would."""
+    from datetime import UTC, datetime
+    from decimal import Decimal
+
+    import yaml
+
+    from equity.adapters.base import Fetched
+    from equity.adapters.liens import lien_adapter_for, load_lien_config
+
+    path = tmp / f"{cfg['source_id']}.yaml"
+    path.write_text(yaml.safe_dump(cfg))
+    cls = lien_adapter_for(load_lien_config(path))
+    out = cls().normalize(Fetched(cls.source_id, "x", datetime(2021, 7, 1, tzinfo=UTC), 200,
+                                  json.dumps({"rows": rows}).encode(), ""))  # fmt: skip
+    tables: dict[str, list[dict[str, Any]]] = {}
+    for r in out:
+        if r.table in ("instrument", "instrument_party", "party", "instrument_ref"):
+            tables.setdefault(r.table, []).append({
+                k: (v.isoformat() if hasattr(v, "isoformat") else
+                    float(v) if isinstance(v, Decimal) else v)
+                for k, v in r.row.items() if not isinstance(v, dict | list)})  # fmt: skip
+    for table, got in tables.items():
+        _write(lake / cfg["source_id"] / table / f"{part}.parquet", got)
+
+
+def _ucc_cfg(source_id: str, kind: str, originals: list[str]) -> dict[str, Any]:
+    return {
+        "source_id": source_id, "state": "NY", "portal": "https://p.test", "dataset": "a-b",
+        "county_fips": "36", "date_field": "filed", "uid": "orig", "lapse_date": "lapse",
+        "doc_type": "FIXTURE_FILING", "doc_type_raw": {"field": kind},
+        "parties": [{"role": "debtor", "name": "debtor"},
+                    {"role": "creditor", "name": "secured"}],
+        "amendments": {"field": kind, "originals": originals, "uid": "number",
+                       "original": "orig",
+                       "map": {"CONTINUATION": ["EXTENSION", "extends"],
+                               "TERMINATION": ["RELEASE", "releases"],
+                               "ASSIGNMENT": ["ASSIGNMENT", "assigns"]}},
+        "terms": {"summary": "s", "checked_on": "2026-12-15", "cost_model": "free"},
+    }  # fmt: skip
+
+
+def test_ucc_continuations_move_the_lapse_date_and_terminations_release(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    """CT (zz.ct): every row of a lien prints its current lapse date, and its amendments are
+    their own instruments. OR (zz.or): the monthly list's first entry of a filing, then the
+    current secured-party list printing the lapse date as continued, as a later part."""
+    ct = _ucc_cfg("zz.ct", "kind", ["ORIG FIN STMT"])
+    acme = {"debtor": "ACME WIDGETS LLC", "secured": "OLD BANK"}
+    _ucc_lake_part(lake, ct, "0", [
+        # F1: filed 2010, continued in 2014 and amended in 2019; lapses 2025 as printed
+        {**acme, "orig": "F1", "number": "F1", "kind": "ORIG FIN STMT", "filed": "2010-01-04",
+         "lapse": "2025-01-04"},
+        {**acme, "orig": "F1", "number": "F1-C", "kind": "CONTINUATION", "filed": "2014-07-01",
+         "lapse": "2025-01-04"},
+        {**acme, "orig": "F1", "number": "F1-A", "kind": "AMENDMENT", "filed": "2019-07-01",
+         "lapse": "2025-01-04"},
+        # F2: terminated before its 2015 lapse date
+        {**acme, "orig": "F2", "number": "F2", "kind": "ORIG FIN STMT", "filed": "2010-02-01",
+         "lapse": "2015-02-01"},
+        {**acme, "orig": "F2", "number": "F2-T", "kind": "TERMINATION", "filed": "2014-06-01",
+         "lapse": "2015-02-01"},
+        # F3: assigned, never continued: past its 2015 lapse date
+        {**acme, "orig": "F3", "number": "F3", "kind": "ORIG FIN STMT", "filed": "2010-03-01",
+         "lapse": "2015-03-01"},
+        {**acme, "orig": "F3", "number": "F3-S", "kind": "ASSIGNMENT", "filed": "2012-01-01",
+         "lapse": "2015-03-01", "secured": "NEW BANK"},
+    ], tmp_path)  # fmt: skip
+    oregon = _ucc_cfg("zz.or", "file_type", ["INITIAL"])
+    beta = {"debtor": "BETA TOOLS INC", "secured": "LENDER NA"}
+    _ucc_lake_part(lake, oregon, "0", [  # the month each was filed
+        {**beta, "orig": "O1", "number": "O1", "file_type": "INITIAL", "filed": "2014-03-01",
+         "lapse": "2019-03-01"},
+        {**beta, "orig": "O2", "number": "O2", "file_type": "INITIAL", "filed": "2014-04-01",
+         "lapse": "2019-04-01"},
+    ], tmp_path)  # fmt: skip
+    _ucc_lake_part(lake, oregon, "1", [  # a later poll: O1 continued; O2 left the list
+        {"orig": "O1", "number": "O1", "file_type": "INITIAL", "filed": "2014-03-01",
+         "lapse": "2024-03-01", "secured": "LENDER NA"},
+        {"orig": "O1", "number": "O1-2", "file_type": "AMENDMENT", "filed": "2018-11-01",
+         "lapse": "2024-03-01", "secured": "LENDER NA"},
+    ], tmp_path)  # fmt: skip
+    from equity.schema.ids import stable_id
+
+    def uid(source: str, number: str) -> str:
+        return stable_id(source, "lien", number)
+
+    derived = tmp_path / "derived"
+    out = derived / "zz"
+    # CT counts every filing as a debt; OR only its tax liens.
+    run(lake, out, ["zz.debts", "zz.ct", "zz.or"], ["zz.parcels", "zz.parcels2"],
+        debtor_doc_types={"zz.or": ["TAX_LIEN_FEDERAL"]})  # fmt: skip
+    con = duckdb.connect()
+    got = {r[0]: r[1:] for r in con.execute(
+        "SELECT filing_uid, lapse_on, past_lapse_date, released, secured_party_names FROM "
+        f"'{out.as_posix()}/ucc_filings.parquet'").fetchall()}  # fmt: skip
+    assert got == {
+        uid("zz.ct", "F1"): (date(2025, 1, 4), False, False, ["OLD BANK"]),
+        uid("zz.ct", "F2"): (date(2015, 2, 1), True, True, ["OLD BANK"]),
+        uid("zz.ct", "F3"): (date(2015, 3, 1), True, False, ["OLD BANK"]),
+        uid("zz.or", "O1"): (date(2024, 3, 1), False, False, ["LENDER NA"]),
+        uid("zz.or", "O2"): (date(2019, 4, 1), True, False, ["LENDER NA"]),
+    }  # fmt: skip
+    # An amendment names no debtor, so it is never a debt, even where every filing is one.
+    claims = {r[0] for r in con.execute(
+        f"SELECT claim_uid FROM '{out.as_posix()}/claims.parquet'").fetchall()}  # fmt: skip
+    amended = {stable_id(s, "amendment", n) for s, n in (
+        ("zz.ct", "F1-C"), ("zz.ct", "F1-A"), ("zz.ct", "F2-T"), ("zz.ct", "F3-S"),
+        ("zz.or", "O1-2"))}  # fmt: skip
+    assert uid("zz.ct", "F1") in claims and not claims & amended
+    assert searches.main(["--run", "ZZ", "--derived", str(derived),
+                          "--search", "lapsed_ucc_filings"]) == 0  # fmt: skip
+    lapsed = {r[0] for r in con.execute(
+        f"SELECT filing_uid FROM '{out.as_posix()}/searches/lapsed_ucc_filings.parquet'"
+    ).fetchall()}  # fmt: skip
+    assert lapsed == {uid("zz.ct", "F3"), uid("zz.or", "O2")}
 
 
 def test_geocoded_parcels_get_a_tract_and_the_nearest_plant(lake: Path, tmp_path: Path,
@@ -1974,6 +2283,52 @@ def test_releases_matched_to_no_lien(lake: Path, tmp_path: Path, config: None) -
         duckdb.connect().execute(f"SELECT release_uid, cites, cited_uid FROM '{found}'").fetchall()
     )
     assert got == [("R3", "cites_unloaded", "GONE")]
+
+
+def test_a_forced_sales_surplus_deadline_bid_and_junior_liens(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # s1 enforces M0 (2018) on 36061-2 and was held 2021-04-01: M1 (released only after the
+    # sale) and M2 are junior; M3 was recorded after the sale. The list prints a claim on s1
+    # resting on M1. s2 names no enforced lien, and its deadline comes from a rule set.
+    _write(lake / "zz.debts" / "forced_sale" / "1.parquet", [
+        {"sale_uid": "s1", "source_id": "zz.debts", "sale_type": "mortgage_judicial",
+         "parcel_uid": "36061-2", "foreclosed_uid": "M0", "status": "held",
+         "held_on": "2021-04-01", "winning_bid": 300000.0, "surplus_amount": 250000.0,
+         "surplus_claim_deadline": "2021-07-01", "deadline_basis": "document"},
+        {"sale_uid": "s2", "source_id": "zz.debts", "sale_type": "tax_deed",
+         "parcel_uid": "36061-2", "status": "held", "held_on": "2021-04-01",
+         "surplus_amount": 900.0, "surplus_claim_deadline": "2021-07-01",
+         "deadline_basis": "rule_set"}])  # fmt: skip
+    _write(lake / "zz.debts" / "surplus_claim" / "1.parquet", [
+        {"sale_uid": "s1", "source_id": "zz.debts", "claimant_party_id": "p1",
+         "filed_on": "2021-05-01", "basis_uid": "M1", "result": "pending"}])  # fmt: skip
+    out = tmp_path / "derived" / "zz"
+    _run(lake, out)
+    sale = {f for f in _facts(out) if f[1] == "sale"}
+    path = (out / "derived_fact.parquet").as_posix()
+    got = duckdb.connect().execute(f"SELECT any_value(as_of) FROM '{path}'").fetchone()
+    assert got is not None
+    as_of = got[0]
+    rel = ("instrument", "M0")
+    assert sale == {
+        F("days_to_surplus_deadline", ("sale", "s1"), None, "days_to_surplus_deadline.document",
+          num=-_days("2021-07-01", as_of), cites=("s1",)),
+        F("winning_bid_minus_debt", ("sale", "s1"), rel, "winning_bid_minus_debt",
+          num=200000.0, cites=("s1", "M0")),
+        F("surplus_minus_junior_liens", ("sale", "s1"), rel, "surplus_minus_junior_liens",
+          num=50000.0, cites=("s1", "M0", "M1", "M2")),
+        F("junior_liens_without_surplus_claim", ("sale", "s1"), rel,
+          "junior_liens_without_surplus_claim", num=1.0, cites=("s1", "M0", "M1", "M2")),
+    }  # fmt: skip
+
+    # The saved search lists s1 while its printed deadline is far enough off (as_of, the
+    # latest recording in the run, is the day before it).
+    def found(days: int) -> int:
+        spec = {**_search("surplus_with_junior_of_record"), "params": {"min_days_left": days}}
+        return int(searches.run_search(spec, "ZZ", tmp_path / "derived")["rows"])
+
+    assert (found(1), found(2)) == (1, 0)
 
 
 def test_a_mortgage_recorded_the_same_day_as_the_deed_to_its_borrower(

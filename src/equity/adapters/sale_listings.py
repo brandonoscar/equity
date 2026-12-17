@@ -32,6 +32,13 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   Sold To), under an <h2> section heading.
   wp_listings     WordPress REST posts (wp-json/wp/v2/<post type>): each post's id, slug, link,
                   post date, rendered title and the taxonomy terms in its class_list.
+  label_tables    WordPress block tables of 'Label | value' rows, one sale a table (the San
+                  Bernardino County, CA Sheriff's property sales page): 'Sale Date & Time' (a
+                  struck <s> date is the old one), "Sheriff's No.", 'Court Case No.', then per
+                  property a 'Property' or 'Property #n' row (more lines on <br> or on rows with
+                  an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
+  volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
+                  columns by x position (see the function).
 
 No layout inference beyond these fixed markers: a page that changes its template yields no
 rows (the health check then reports 'no rows').
@@ -41,6 +48,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import itertools
 import json
 import re
 from collections.abc import Callable
@@ -777,6 +785,231 @@ def wp_listings(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# --- Volusia County, FL Clerk 'Tax Deed Surplus' workbook printed to PDF -------------------
+
+# Each money column by the x where its runs start (the figures are right-aligned under the
+# column heads); the owner name is printed from x 110 and the certificate from x 415.
+VOLUSIA_COLUMNS = (("deposit", 480.0), ("fee", 585.0), ("balance_after_fee", 645.0),
+                   ("refund_per_order", 730.0), ("amount_paid", 780.0), ("holds", 860.0),
+                   ("remaining_balance", 905.0), ("remit_to_state", 1005.0),
+                   ("_end", 1060.0))  # fmt: skip
+VOLUSIA_CERT = re.compile(r"^[0-9]{1,6}-[0-9]{2}$")
+NAME_X = (100.0, 415.0)
+
+
+def _volusia_cells(runs: list[Any]) -> dict[str, str]:
+    """A printed line's cells: received (a date left of the names), name, cert, and each money
+    column; a cell printed '-' (nothing) is left out."""
+    cells: dict[str, str] = {}
+    for t in runs:
+        text = _clean(t.text.replace("$", ""))
+        if not text or text == "-":
+            continue
+        if t.x < NAME_X[0]:
+            key = "received"
+        elif t.x < NAME_X[1]:
+            key = "name"
+        elif t.x < VOLUSIA_COLUMNS[0][1]:
+            key = "cert"
+        else:
+            spans = itertools.pairwise(VOLUSIA_COLUMNS)
+            key = next((k for (k, x0), (_n, x1) in spans if x0 <= t.x < x1), "")
+            if not key:
+                continue
+        cells[key] = _clean(f"{cells.get(key, '')} {text}")
+    return cells
+
+
+def volusia_surplus(content: bytes) -> list[dict[str, Any]]:
+    """One dict per deposit of surplus from a tax deed sale on the Volusia County, FL Clerk's
+    'TAX DEED SURPLUS' list (a workbook printed to PDF, 23 pages on 2026-12-15): received (ISO,
+    the date the surplus was received), cert (the tax certificate, '6912-20'), owners (the
+    property owner names, ' | '-joined, as printed), deposit, fee (FS 197.552),
+    balance_after_fee, refund_per_order, amount_paid, holds ('X' when marked),
+    remaining_balance, remit_to_state (ISO: the date the balance goes to the State as
+    unclaimed), and as_of (ISO, the balance date printed at the head of each page).
+
+    The workbook prints a long owner name on several lines, its last line on the deposit's
+    line and the others above it: a line holding only a name is the start of the next name.
+    More owners of the same certificate are printed on lines of their own below the deposit
+    (the certificate and '-' in every money column, sometimes the date): they are added to the
+    deposit's owners. Page heads (the clerk's account line, title, the fee formula, column
+    heads), the page number and print date, and the closing totals are not rows."""
+    out: list[dict[str, Any]] = []
+    pending: list[str] = []  # name lines above the line they belong to
+    as_of: str | None = None
+    for _page, runs in pdf_lines(content):
+        cells = _volusia_cells(runs)
+        texts = [t.text.strip() for t in runs]
+        # the account line at each page head: '680-2089008 | 10/31/2026 | 3,950,328.46'
+        if texts and re.fullmatch(r"[0-9]{3}-[0-9]{7}", texts[0]) and len(texts) >= 2:
+            as_of = first_date(texts[1]) or as_of
+            continue
+        if set(cells) == {"name"}:
+            pending.append(cells["name"])
+            continue
+        cert = cells.get("cert", "")
+        if not VOLUSIA_CERT.match(cert):
+            # a head, total or footer line; name lines above it run on to the next page's
+            # first deposit (no head line holds only a name)
+            continue
+        name = _clean(" ".join([*pending, cells.get("name", "")]))
+        pending = []
+        if "deposit" not in cells:  # another owner of a deposit listed above
+            row = next((r for r in reversed(out) if r["cert"] == cert), None)
+            if row is not None and name:
+                row["owners"] = f"{row['owners']} | {name}" if row["owners"] else name
+            continue
+        out.append({
+            "received": first_date(cells.get("received")),
+            "cert": cert,
+            "owners": name or None,
+            **{k: cells.get(k) for k, _x in VOLUSIA_COLUMNS[:-1]},
+        })  # fmt: skip
+    for r in out:
+        r["remit_to_state"] = first_date(r["remit_to_state"])
+        r["as_of"] = as_of
+    return out
+
+
+# --- San Bernardino County, CA Sheriff (WordPress block tables) ----------------------------
+
+
+class _LabelTables(HTMLParser):
+    """Each <table class="has-fixed-layout">: its rows, each row its cells, each cell a dict of
+    lines (text lines; <br> ends one), struck (the text inside <s>, <del> or <strike>) and
+    hrefs (the links inside it)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tables: list[list[list[dict[str, Any]]]] = []
+        self._table: list[list[dict[str, Any]]] | None = None
+        self._row: list[dict[str, Any]] | None = None
+        self._cell: dict[str, Any] | None = None
+        self._line: list[str] = []
+        self._struck = 0
+
+    def _flush(self) -> None:
+        text = _clean("".join(self._line))
+        self._line = []
+        if text and self._cell is not None:
+            self._cell["lines"].append(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = dict(attrs)
+        if tag == "table" and "has-fixed-layout" in (a.get("class") or "").split():
+            self._table = []
+        elif self._table is None:
+            return
+        elif tag == "tr":
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell, self._line = {"lines": [], "struck": "", "hrefs": []}, []
+        elif self._cell is None:
+            return
+        elif tag in ("s", "del", "strike"):
+            self._struck += 1
+        elif tag == "a" and a.get("href"):
+            self._cell["hrefs"].append(str(a["href"]))
+        elif tag == "br":
+            self._flush()
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "br" and self._cell is not None:
+            self._flush()
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._table is None:
+            return
+        if tag in ("s", "del", "strike") and self._struck:
+            self._struck -= 1
+        elif tag in ("td", "th") and self._cell is not None and self._row is not None:
+            self._flush()
+            self._row.append(self._cell)
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            self._table.append(self._row)
+            self._row = None
+        elif tag == "table":
+            self.tables.append(self._table)
+            self._table = None
+
+    def handle_data(self, data: str) -> None:
+        if self._cell is None:
+            return
+        if self._struck:
+            self._cell["struck"] = _clean(f"{self._cell['struck']} {data}")
+        else:
+            self._line.append(data)
+
+
+SB_APN = re.compile(r"^APN\s*[:#]?\s*(.+)$", re.IGNORECASE)
+SB_PROPERTY = re.compile(r"^property(?:_[0-9]+)?$")
+
+
+def _sb_property(lines: list[str], notice: str | None) -> dict[str, Any]:
+    printed = " ".join(m.group(1) for m in map(SB_APN.match, lines) if m)
+    apns = [a for a in re.split(r"[;,\s]+", printed) if re.match(r"[0-9]", a)]
+    text = _clean(" ".join(line for line in lines if not SB_APN.match(line))) or None
+    address = None
+    if text and re.match(r"[0-9]", text) and not re.search(r"\bVIN\b", text):
+        address = re.sub(r",?\s*\bCA\.?\s+([0-9]{5})\b", r", CA \1", text)
+    return {"property": text, "address": address, "apn": "; ".join(apns) or None,
+            "notice_url": notice}  # fmt: skip
+
+
+def label_tables(content: bytes) -> list[dict[str, Any]]:
+    """One dict per property of each sale table: sale_key (the sheriff's number and the
+    property's place in the table, '2026002827-2'), sheriff_no, case_number (as printed,
+    '25STCP01529/CIVRS2509553'), sale_date (ISO: the first date not struck out, else the struck
+    one), struck_date (ISO, the struck-out date), sale_text (the 'Sale Date & Time' cell without
+    its struck text: '01/19/2027 AT 10:00AM - rescheduled from 10/19/2026', 'POSTPONED DATE
+    TBD'), status ('POSTPONED' when the cell says so, else 'SCHEDULED'), property (its lines
+    other than the APN), address (the property when it starts with a house number and is not a
+    vehicle: 'street, CITY, CA ZIP'), apn ('; '-joined when several, as printed) and notice_url
+    (the property's 'Sale Notice' link)."""
+    p = _LabelTables()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    out: list[dict[str, Any]] = []
+    for table in p.tables:
+        head: dict[str, Any] = {}
+        props: list[tuple[list[str], str | None]] = []
+        last = ""
+        for row in table:
+            if len(row) < 2:
+                continue
+            label, cell = _key(" ".join(row[0]["lines"])), row[1]
+            text = _clean(" ".join(cell["lines"]))
+            if label.startswith("sale_date"):
+                struck = first_date(cell["struck"])
+                status = "POSTPONED" if "POSTPONE" in text.upper() else "SCHEDULED"
+                head.update(sale_date=first_date(text) or struck, struck_date=struck,
+                            sale_text=text or None, status=status)  # fmt: skip
+            elif label.startswith("sheriff"):
+                head["sheriff_no"] = text or None
+            elif label.startswith("court_case"):
+                head["case_number"] = text or None
+            elif SB_PROPERTY.match(label):
+                props.append((list(cell["lines"]), None))
+                last = "property"
+                continue
+            elif label == "" and last == "property" and props and cell["lines"]:
+                props[-1][0].extend(cell["lines"])
+                continue
+            elif label.startswith("sale_notice") and props and props[-1][1] is None:
+                props[-1] = (props[-1][0], cell["hrefs"][0] if cell["hrefs"] else None)
+            last = label
+        if not head.get("sheriff_no"):
+            continue
+        for n, (lines, notice) in enumerate(props, start=1):
+            out.append({"sale_key": f"{head['sheriff_no']}-{n}", "sheriff_no": None,
+                        "case_number": None, "sale_date": None, "struck_date": None,
+                        "sale_text": None, "status": None, **head,
+                        **_sb_property(lines, notice)})  # fmt: skip
+    return out
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -784,4 +1017,6 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "clark_sales": clark_sales,
     "accordion": accordion,
     "wp_listings": wp_listings,
+    "label_tables": label_tables,
+    "volusia_surplus": volusia_surplus,
 }

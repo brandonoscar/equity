@@ -1,0 +1,87 @@
+# CourtListener REST API v4 (courtlistener.com/help/api/rest/), read with an account token:
+# phase 2, Brandon's decision of 2026-12-15 (equity.docket_pull). The limits are his
+# account's, read off its profile page: 5 requests a minute, 50 an hour and 125 a day (the
+# API's 429 says "Rate limit exceeded: 5/min"). The client stays a little under each, and
+# counts requests in a ledger shared by every run on a machine.
+schema_version: 1
+api: https://www.courtlistener.com/api/rest/v4
+limits:
+  per_minute: 4
+  per_hour: 48
+  per_day: 120
+
+# What a docket entry is, matched case-insensitively on the entry's description and its
+# documents' short descriptions. Kinds are tried in this order and the first match wins; an
+# entry may match none. A kind names what the entry's text says, nothing more: an entry
+# listed as a judgment is one whose text says it is a judgment.
+entry_kinds:
+  # Only a partial satisfaction, or a motion that asks for one: the judgment is not paid.
+  - kind: partial_satisfaction
+    pattern: '\bpartial(?:ly)?\s+satisf(?:action|ied)\b'
+  - kind: satisfaction_motion
+    pattern: '\bmotion\b[^|.]{0,80}\bsatisfaction\b'
+  # A satisfaction of the judgment. "The Court is satisfied that ..." is not one (an order to
+  # seal read as a satisfaction, 2026-12-16), so the word alone does not count.
+  - kind: satisfaction
+    pattern: '\bsatisfaction (?:of|in full)\b|\b(?:notice|acknowledg\w*|certificate|release) of (?:full )?satisfaction\b|\bfull satisfaction\b|\bsatisfied in full\b|\b(?:judgment|debt)s? (?:(?:is|was|has been|have been) )?(?:fully |paid and )?satisfied\b'
+  # A class action settled: the money is a settlement fund, not a debt a creditor can sell.
+  - kind: class_settlement
+    pattern: '\bclass action settlement\b|\bclass settlement\b|\bsettlement class\b|\b(?:preliminary|final) approval of (?:the |a )?(?:proposed )?(?:class (?:action )?)?settlement\b'
+  # A judgment by its own heading ("CLERK'S JUDGMENT ...") wins over what its body goes on to
+  # mention (post-judgment interest, a writ, a motion), so it is tried right after satisfaction;
+  # it reads only the entry's own description.
+  - kind: judgment
+    entry_only: true  # a motion's attachment may be titled "Default Judgment"
+    pattern: '^\W*(?:(?:amended|final|default|clerk.?s|consent|summary|partial|agreed)\s+)*judgment\b(?!\s+(?:debtor|creditor)s?\b)'
+  - kind: assignment
+    pattern: '\bassignment of (?:the |this |said )?(?:judgment|claim|debt|interest|rights?)\b|\bassign(?:ed|s|ing) (?:the |its |all |said )?(?:(?:right, title and )?interest|judgment|claim|rights?)\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
+  - kind: bankruptcy
+    pattern: '\bbankruptcy\b|\bautomatic stay\b'
+  - kind: registration
+    pattern: '\bregist(?:er|ration|ered) (?:of )?(?:foreign )?judgment\b|\bcertif(?:ied|ication of) (?:copy of )?judgment\b|\babstract of judgment\b'
+  - kind: execution
+    pattern: '\bwrit\b|\bgarnish|\bexecution\b|\blevy\b'
+  - kind: post_judgment_discovery
+    pattern: '\bpost.?judgment\b|\bjudgment debtor\b|\bproceedings supplementary\b'
+  - kind: motion_for_judgment
+    pattern: '\bmotion\b.*\bjudgment\b'
+  - kind: judgment
+    pattern: '^\W*(?:(?:amended|final|default|clerk.?s|consent|summary|partial|agreed)\s+)*judgment\b|\bjudgment (?:is )?(?:entered|in favor)\b|\bentry of (?:default |final )?judgment\b'
+
+# A dollar amount, as written. Amounts are quoted from the text of entries and documents of
+# kind judgment, each with where it was read; none is chosen, summed or inferred.
+amount_pattern: '\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?\d+(?:\.\d{2})?'
+
+# The holder of record a docket names (equity.intake_docket.holder): the filer of the latest
+# entry whose text states that the judgment was assigned or the judgment creditor substituted
+# (`statement`, and not `not_statement`), among the entries a docket party filed. CM/ECF names
+# the filer in the entry's text ("NOTICE by <party> ...", "... Document filed by <party>",
+# "... by Creditor <party>"); a party counts as the filer when its name follows "by" (with one of
+# its own types, or one of `filer_types`, between them), matched exactly once case, spaces and
+# punctuation are set aside. The filer is the holder only when the docket gives it one of
+# `filer_types`: an original plaintiff filing a notice that it sold the judgment does not
+# name its buyer as a docket party, so the holder stays blank. Entries no docket party filed
+# (orders, clerk's notes) are passed over.
+# Party types seen on three dockets with a notice of assignment of judgment (2026-12-15): the
+# assignee typed "Miscellaneous Party" (N.D. Ind.) and "Creditor" (E.D. Pa.); in the third
+# (S.D.N.Y.) the original petitioner filed the notice. No docket of the three typed a party
+# "Assignee".
+# TODO(Brandon): confirm the filer types, in particular the generic "Miscellaneous Party" and
+# "Interested Party", which a court also gives garnishees' banks and intervenors (counted only
+# when the party itself filed the assignment entry).
+holder:
+  statement: '\bassignment\b[^.;]{0,40}\bjudge?ment\b|\bjudge?ment\b[^.;]{0,30}\bassigned\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
+  not_statement: '\b(?:objection|opposition|response|reply|deny|denied|denying|strike|striking|stricken|withdraw\w*|vacat\w*)\b'
+  filer_types:
+    - Assignee
+    - Creditor
+    - Judgment Creditor
+    - Successor
+    - Successor in Interest
+    - Substitute Plaintiff
+    - Substituted Plaintiff
+    - Miscellaneous Party
+    - Interested Party
+    - Intervenor
+    - Intervenor Plaintiff
+    - Movant

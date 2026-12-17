@@ -19,6 +19,9 @@ amount: Total_Due
 parties:
   - {role: creditor, const: Douglas County Treasurer}
 parcel: {kind: pin, field: State_Parcel_No, county_fips: "08035"}   # = co.statewide parcel_id
+# Stages: advertised for the tax lien sale, as the layer shows it when read (tax year, total due).
+tax_sale_events:
+  - {stage: offered, date: listed, tax_year: Tax_Year, amount: Total_Due}
 terms:
   url: https://www.arcgis.com/home/item.html?id=87f9905d9faf4ae3a7a385c0707717b5
   summary: "Douglas County CO GIS Services public ArcGIS Online layer, free, no login. licenseInfo (read 2026-11-25): informational only, no warranty, county not liable; licensed CC BY-SA 4.0 (attribution, share-alike)."

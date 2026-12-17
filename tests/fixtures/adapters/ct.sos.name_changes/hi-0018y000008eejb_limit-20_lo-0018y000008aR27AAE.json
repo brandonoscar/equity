@@ -1,0 +1,191 @@
+{
+ "master": [
+  {
+   "date_registration": "2023-02-27T00:00:00.000",
+   "id": "0018y000008aR27AAE"
+  },
+  {
+   "date_registration": "2023-02-28T00:00:00.000",
+   "id": "0018y000008ar5lAAA"
+  },
+  {
+   "date_registration": "2023-02-27T00:00:00.000",
+   "id": "0018y000008aR6FAAU"
+  },
+  {
+   "date_registration": "2023-02-28T00:00:00.000",
+   "id": "0018y000008arUWAAY"
+  },
+  {
+   "date_registration": "2023-02-28T00:00:00.000",
+   "id": "0018y000008asaJAAQ"
+  },
+  {
+   "date_registration": "2023-02-28T00:00:00.000",
+   "id": "0018y000008asPaAAI"
+  },
+  {
+   "date_registration": "2023-02-27T00:00:00.000",
+   "id": "0018y000008aTVqAAM"
+  },
+  {
+   "date_registration": "2023-02-27T00:00:00.000",
+   "id": "0018y000008aU74AAE"
+  },
+  {
+   "date_registration": "2023-02-27T00:00:00.000",
+   "id": "0018y000008aVwTAAU"
+  },
+  {
+   "date_registration": "2025-05-07T00:00:00.000",
+   "id": "0018y000008b4m2AAA"
+  },
+  {
+   "date_registration": "2023-03-01T00:00:00.000",
+   "id": "0018y000008bmjiAAA"
+  },
+  {
+   "date_registration": "2023-03-01T00:00:00.000",
+   "id": "0018y000008brFHAAY"
+  },
+  {
+   "date_registration": "2023-03-01T00:00:00.000",
+   "id": "0018y000008cbEUAAY"
+  },
+  {
+   "date_registration": "2023-03-01T00:00:00.000",
+   "id": "0018y000008cO84AAE"
+  },
+  {
+   "date_registration": "2023-03-01T00:00:00.000",
+   "id": "0018y000008d1eoAAA"
+  },
+  {
+   "date_registration": "2023-03-02T00:00:00.000",
+   "id": "0018y000008d9GdAAI"
+  }
+ ],
+ "rows": [
+  {
+   "business_name_new": "TESTOWNER 75694E CORP",
+   "business_name_old": "TESTOWNER 625F21 INC",
+   "name_change_date": "2026-04-02T00:00:00.000",
+   "unique_key": "0018y000008aR27AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER 625F21 INC",
+   "business_name_old": "TESTOWNER 75694E CORP",
+   "name_change_date": "2026-03-05T00:00:00.000",
+   "unique_key": "0018y000008aR27AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER 625F21 INC",
+   "business_name_old": "TESTOWNER 75694E CORP",
+   "name_change_date": "2026-05-05T00:00:00.000",
+   "unique_key": "0018y000008aR27AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER 75694E CORP",
+   "business_name_old": "TESTOWNER CA184D INC",
+   "name_change_date": "2025-08-25T00:00:00.000",
+   "unique_key": "0018y000008aR27AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER C532A0 LLC",
+   "business_name_old": "TESTOWNER 962D9A LLC",
+   "name_change_date": "2023-08-01T00:00:00.000",
+   "unique_key": "0018y000008ar5lAAA"
+  },
+  {
+   "business_name_new": "TESTOWNER B382B9 LLC",
+   "business_name_old": "TESTOWNER 7CE013 LLC",
+   "name_change_date": "2023-02-28T00:00:00.000",
+   "unique_key": "0018y000008aR6FAAU"
+  },
+  {
+   "business_name_new": "TESTOWNER 31743F LLC",
+   "business_name_old": "TESTOWNER 313F7A LLC",
+   "name_change_date": "2024-05-17T00:00:00.000",
+   "unique_key": "0018y000008arUWAAY"
+  },
+  {
+   "business_name_new": "TESTOWNER E1AD37 LLC",
+   "business_name_old": "TESTOWNER 857D59 LLC",
+   "name_change_date": "2024-04-24T00:00:00.000",
+   "unique_key": "0018y000008asaJAAQ"
+  },
+  {
+   "business_name_new": "TESTOWNER 487A82 LLC",
+   "business_name_old": "TESTOWNER 19B94E LLC",
+   "name_change_date": "2024-02-26T00:00:00.000",
+   "unique_key": "0018y000008asPaAAI"
+  },
+  {
+   "business_name_new": "TESTOWNER 4C0012",
+   "business_name_old": "TESTOWNER 95BA3E",
+   "name_change_date": "2023-02-28T00:00:00.000",
+   "unique_key": "0018y000008aTVqAAM"
+  },
+  {
+   "business_name_new": "TESTOWNER 7D77E1 LLC",
+   "business_name_old": "TESTOWNER 4C0012",
+   "name_change_date": "2023-03-02T00:00:00.000",
+   "unique_key": "0018y000008aTVqAAM"
+  },
+  {
+   "business_name_new": "TESTOWNER 9D8AD3 LLC",
+   "business_name_old": "TESTOWNER 092C17 LLC",
+   "name_change_date": "2023-12-19T00:00:00.000",
+   "unique_key": "0018y000008aU74AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER 868A9D LLC",
+   "business_name_old": "TESTOWNER B6B285 LLC",
+   "name_change_date": "2024-09-22T00:00:00.000",
+   "unique_key": "0018y000008aVwTAAU"
+  },
+  {
+   "business_name_new": "TESTOWNER A775D2 LLC",
+   "business_name_old": "TESTOWNER FC798D LLC",
+   "name_change_date": "2025-05-15T00:00:00.000",
+   "unique_key": "0018y000008b4m2AAA"
+  },
+  {
+   "business_name_new": "TESTOWNER 229DD2 LLC",
+   "business_name_old": "TESTOWNER 9B3578 LLC",
+   "name_change_date": "2023-11-22T00:00:00.000",
+   "unique_key": "0018y000008bmjiAAA"
+  },
+  {
+   "business_name_new": "TESTOWNER 2B9256 LLC",
+   "business_name_old": "TESTOWNER 44598B LLC",
+   "name_change_date": "2024-02-27T00:00:00.000",
+   "unique_key": "0018y000008brFHAAY"
+  },
+  {
+   "business_name_new": "TESTOWNER 80274D LLC",
+   "business_name_old": "TESTOWNER 9751FA LLC",
+   "name_change_date": "2024-03-12T00:00:00.000",
+   "unique_key": "0018y000008cbEUAAY"
+  },
+  {
+   "business_name_new": "TESTOWNER 4609F5 LLC",
+   "business_name_old": "TESTOWNER 71624A LLC",
+   "name_change_date": "2023-03-05T00:00:00.000",
+   "unique_key": "0018y000008cO84AAE"
+  },
+  {
+   "business_name_new": "TESTOWNER B66956 INC",
+   "business_name_old": "TESTOWNER 6D5999 INC",
+   "name_change_date": "2024-03-05T00:00:00.000",
+   "unique_key": "0018y000008d1eoAAA"
+  },
+  {
+   "business_name_new": "TESTOWNER 2C69CD LLC",
+   "business_name_old": "TESTOWNER 0F1A89 LLC",
+   "name_change_date": "2023-03-22T00:00:00.000",
+   "unique_key": "0018y000008d9GdAAI"
+  }
+ ],
+ "where": "unique_key IS NOT NULL AND unique_key >= '0018y000008aR27AAE' AND unique_key < '0018y000008eejb'"
+}
