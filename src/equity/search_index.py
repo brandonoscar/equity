@@ -752,7 +752,7 @@ LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "addres
                "instrument_party",
     "instrument_parcel",
     "instrument_ref", "court_case", "case_party", "judgment", "business",
-               "business_role", "data_issue")  # fmt: skip
+               "business_role", "data_issue", "parcel_geometry")  # fmt: skip
 
 
 # Legal-form words org_key drops (with STOP), so a registry name and a deed party compare.
@@ -1616,6 +1616,7 @@ NEEDED: dict[str, set[str]] = {
                  "superseded_at"},
     "business_role": {"source_id", "sos_id", "party_id", "role", "title", "superseded_at"},
     "data_issue": {"source_id", "source_record_id", "issue_code", "detail", "superseded_at"},
+    "parcel_geometry": {"source_id", "parcel_uid", "acres", "superseded_at"},
 }  # fmt: skip
 # Column SQL and row filters extract() applies, so the fetched copy holds only what the index
 # reads: legal text of releases only (equity.matching.citations reads nothing else), and only
