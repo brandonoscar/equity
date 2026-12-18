@@ -120,7 +120,7 @@ RULES: tuple[tuple[re.Pattern[str], Spec], ...] = tuple(
          Spec("RELEASE")),
         # Judgments, executions and their releases: roles from the CREDITOR / DEBTOR sides.
         (r"^ABSTRACT (OF )?" + _JUDG + r"$", Spec("ABSTRACT_OF_JUDGMENT")),
-        (r"^((STATE|IRS|FEDERAL) )?" + _JUDG + r"( ORDER| LIEN| ENTRY|/LN)?$",
+        (r"^((STATE|IRS|FEDERAL) )?" + _JUDG + r"( ORDER| LIEN| ENTRY|/LN|,? ABSTRACTS?)?$",
          Spec("COURT_ORDER")),
         (r"^(" + _REL + r"|SATISFACTION)( OF)? " + _JUDG + r"( LIEN)?$|^" + _JUDG + " "
          + _REL + r"$",
@@ -148,6 +148,8 @@ RULES: tuple[tuple[re.Pattern[str], Spec], ...] = tuple(
         (r"^(DEEDS?|DEED WITH (CONSIDERATION|PLAT)|CORRECTIVE DEED|QUIT ?CLAIM DEED"
          r"|SHERIFF'?S? DEED|AUDITOR'?S? DEED|SURVIVORSHIP DEED|(WARRANTY|WRNTY|WTY) DEED)$",
          Spec("DEED", "grantor", "grantee")),
+        # Read as a transfer-on-death deed (Cabell, Wayne index "DEATH DEED"; an owner TODO).
+        (r"^DEATH DEED$", Spec("TRANSFER_ON_DEATH_DEED", "grantor", "grantee")),
         (r"^TAX DEED$|^(DEPUTY )?COMMISSIONER'?S? DEED$|^DELINQUENT LAND DEED$",
          Spec("DEED", "grantor", "grantee")),
         (r"^(OIL (AND|&) GAS )?LEASE( AGREEMENT)?$|^MEMORANDUM OF LEASE$",

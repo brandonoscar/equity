@@ -34,13 +34,14 @@ LEX = Lexicon({}, {}, frozenset())
         ("LIS PENDENS NC", "LIS_PENDENS", ("other", "other")),
         ("DEED", "DEED", ("grantor", "grantee")),
         ("SHERIFF DEED", "DEED", ("grantor", "grantee")),
-        ("DEATH DEED", "OTHER", ("other", "other")),  # a deed, not a death record
         ("REVOCABLE TRANSFER ON DEATH DEED", "TRANSFER_ON_DEATH_DEED", ("grantor", "grantee")),
         ("SUBSTITUTION OF TRUSTEE", "SUBSTITUTE_TRUSTEE", ("other", "other")),
         ("TRUSTEE'S REPORT OF SALE", "TRUSTEE_REPORT", ("other", "other")),
         ("BINGO LICENSE", "OTHER", ("other", "other")),
         ("JUDGE NO FE", "COURT_ORDER", ("other", "other")),
         ("STATE JUDGEMENTS", "COURT_ORDER", ("other", "other")),
+        ("JUDGEMENTS, ABSTRACTS", "COURT_ORDER", ("other", "other")),
+        ("DEATH DEED", "TRANSFER_ON_DEATH_DEED", ("grantor", "grantee")),  # not a death record
         ("JUDG/LN NC", "COURT_ORDER", ("other", "other")),
         ("RELEASE LIEN NO FEE", "RELEASE", ("other", "other")),
         ("RELEASE LIENS STATE TAX", "RELEASE", ("other", "other")),
