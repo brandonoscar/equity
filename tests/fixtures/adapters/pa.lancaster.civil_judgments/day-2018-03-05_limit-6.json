@@ -1,0 +1,322 @@
+{
+ "cases": [
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606029,
+   "CaseNumber": "CI-18-01476",
+   "CategoryName": "CIVIL: CONTRACT",
+   "EnteredDate": "2018-03-05T02:17:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 2761.99,
+     "CaseJudgmentId": 627463,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 804971,
+       "Name": "TESTOWNER 63C4B0"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 713226,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 1EC1BC LLC"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 804971,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 63C4B0"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Credit Card"
+  },
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606032,
+   "CaseNumber": "CI-18-01479",
+   "CategoryName": "JUDGMENT - STATE (MUNICIPAL, FEDERAL, COMMONWEALTH OR CERTIFIED COPY)",
+   "EnteredDate": "2018-03-05T09:43:00.0000000",
+   "IsOpen": false,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 17792.81,
+     "CaseJudgmentId": 565303,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 804980,
+       "Name": "TESTOWNER D34CC7 INC"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2018-08-08T09:34:00.0000000"
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 507376,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER A76030"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 804980,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER D34CC7 INC"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606043,
+   "CaseNumber": "CI-18-01490",
+   "CategoryName": "CIVIL: REAL PROPERTY",
+   "EnteredDate": "2018-03-05T11:35:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 97339.93,
+     "CaseJudgmentId": 606917,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 574175,
+       "Name": "TESTOWNER 23906C"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 596374,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 4749D6"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 574175,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 23906C"
+    }
+   ],
+   "SubCategoryName": "Mortgage Foreclosure: Residential"
+  },
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606045,
+   "CaseNumber": "CI-18-01492",
+   "CategoryName": "CIVIL: CONTRACT",
+   "EnteredDate": "2018-03-05T11:44:00.0000000",
+   "IsOpen": false,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 45938.72,
+     "CaseJudgmentId": 606873,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 583926,
+       "Name": "TESTOWNER A744EF"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2022-12-09T09:15:00.0000000"
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 427254,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 60535D NA"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 583926,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER A744EF"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Other"
+  },
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606047,
+   "CaseNumber": "CI-18-01494",
+   "CategoryName": "CIVIL: REAL PROPERTY",
+   "EnteredDate": "2018-03-05T11:10:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 118953.91,
+     "CaseJudgmentId": 607008,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 805009,
+       "Name": "TESTOWNER B85D2C"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 84338,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 4749D6"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 805009,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER B85D2C"
+    }
+   ],
+   "SubCategoryName": "Mortgage Foreclosure: Residential"
+  },
+  {
+   "AgeDays": 3209,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 606060,
+   "CaseNumber": "CI-18-01507",
+   "CategoryName": "JUDGMENT - MDJ",
+   "EnteredDate": "2018-03-05T12:49:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 3132.81,
+     "CaseJudgmentId": 565304,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 805029,
+       "Name": "TESTOWNER 110E14"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 805028,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 334F49"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 805029,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 110E14"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2018-03-05",
+ "judgment_records": {
+  "606873": {
+   "Amount": 45938.72,
+   "DispositionCategoryName": "S - Satisfied",
+   "DispositionDate": "2022-12-09T09:15:00.0000000",
+   "FilingDate": "2018-04-30T11:15:00.0000000"
+  },
+  "606917": {
+   "Amount": 97339.93,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2018-05-01T11:20:00.0000000"
+  },
+  "607008": {
+   "Amount": 118953.91,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2018-05-02T11:28:00.0000000"
+  },
+  "627463": {
+   "Amount": 2761.99,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2018-05-21T02:38:00.0000000"
+  }
+ },
+ "listed": 40,
+ "pages": 1,
+ "total": 40
+}

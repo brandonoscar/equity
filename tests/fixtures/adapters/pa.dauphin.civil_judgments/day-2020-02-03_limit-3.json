@@ -1,0 +1,253 @@
+{
+ "cases": [
+  {
+   "AgeDays": 2509,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 245756,
+   "CaseNumber": "2020-CV-01359-NT",
+   "CategoryName": "MDJ Judgment",
+   "EnteredDate": "2020-02-03T00:00:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 3385.29,
+     "CaseJudgmentId": 292718,
+     "Creditors": [
+      {
+       "ContactId": 271286,
+       "Name": "TESTOWNER 922800"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 613519,
+       "Name": "TESTOWNER 1D9120"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2020-02-03T00:00:00.0000000"
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 271286,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 922800"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 613519,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 1D9120"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 2509,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 245737,
+   "CaseNumber": "2020-CV-01360-MF",
+   "CategoryName": "Civil: Real Property",
+   "EnteredDate": "2020-02-03T00:00:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 67040.03,
+     "CaseJudgmentId": 313245,
+     "Creditors": [
+      {
+       "ContactId": 239809,
+       "Name": "TESTOWNER BC06AB CORP"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 596838,
+       "Name": "TESTOWNER 0EC972"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2021-10-21T00:00:00.0000000"
+    },
+    {
+     "Amount": 67040.03,
+     "CaseJudgmentId": 313064,
+     "Creditors": [
+      {
+       "ContactId": 297254,
+       "Name": "TESTOWNER 28C85D CORP"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 596838,
+       "Name": "TESTOWNER 0EC972"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2021-10-21T00:00:00.0000000"
+    },
+    {
+     "Amount": 67040.03,
+     "CaseJudgmentId": 310934,
+     "Creditors": [
+      {
+       "ContactId": 297254,
+       "Name": "TESTOWNER 28C85D CORP"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 596838,
+       "Name": "TESTOWNER 0EC972"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2021-10-21T00:00:00.0000000"
+    },
+    {
+     "Amount": 67040.03,
+     "CaseJudgmentId": 310098,
+     "Creditors": [
+      {
+       "ContactId": 239809,
+       "Name": "TESTOWNER BC06AB CORP"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 596838,
+       "Name": "TESTOWNER 0EC972"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2021-10-21T00:00:00.0000000"
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 297254,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 28C85D CORP"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 596838,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 0EC972"
+    }
+   ],
+   "SubCategoryName": "Mortgage Foreclosure: Residential"
+  },
+  {
+   "AgeDays": 2509,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 245757,
+   "CaseNumber": "2020-CV-01361-CV",
+   "CategoryName": "Civil: Contract",
+   "EnteredDate": "2020-02-03T00:00:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 1204.53,
+     "CaseJudgmentId": 302897,
+     "Creditors": [
+      {
+       "ContactId": 34058,
+       "Name": "TESTOWNER A0C6E8"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 613520,
+       "Name": "TESTOWNER 764F8C"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": "2020-08-06T00:00:00.0000000"
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 34058,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER A0C6E8"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 613520,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 764F8C"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Credit Card"
+  }
+ ],
+ "day": "2020-02-03",
+ "judgment_records": {
+  "302897": {
+   "Amount": 1204.53,
+   "DispositionCategoryName": null,
+   "DispositionDate": "2020-08-06T00:00:00.0000000",
+   "FilingDate": "2020-08-06T09:59:00.0000000"
+  },
+  "310098": {
+   "Amount": 67040.03,
+   "DispositionCategoryName": null,
+   "DispositionDate": "2021-10-21T00:00:00.0000000",
+   "FilingDate": "2021-10-21T00:00:00.0000000"
+  },
+  "310934": {
+   "Amount": 67040.03,
+   "DispositionCategoryName": null,
+   "DispositionDate": "2021-10-21T00:00:00.0000000",
+   "FilingDate": "2021-10-21T00:00:00.0000000"
+  },
+  "313064": {
+   "Amount": 67040.03,
+   "DispositionCategoryName": null,
+   "DispositionDate": "2021-10-21T00:00:00.0000000",
+   "FilingDate": "2021-10-21T00:00:00.0000000"
+  },
+  "313245": {
+   "Amount": 67040.03,
+   "DispositionCategoryName": null,
+   "DispositionDate": "2021-10-21T00:00:00.0000000",
+   "FilingDate": "2021-10-21T00:00:00.0000000"
+  }
+ },
+ "listed": 35,
+ "pages": 1,
+ "total": 35
+}

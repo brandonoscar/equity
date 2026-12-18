@@ -1,0 +1,209 @@
+{
+ "cases": [
+  {
+   "AgeDays": 45,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 807941,
+   "CaseNumber": "2026-ML-000190",
+   "CategoryName": "Mechanics Lien Claim",
+   "EnteredDate": "2026-11-02T10:43:03.1300000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 5300.0,
+     "CaseJudgmentId": 888460,
+     "CreditorContactId": 1642009,
+     "CreditorCount": 1,
+     "CreditorName": "TESTOWNER F727D6 LLC",
+     "DebtorContactId": 596835,
+     "DebtorCount": 1,
+     "DebtorName": "TESTOWNER B19766",
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 1642009,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER F727D6 LLC"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": "TESTOWNER 10F043",
+     "ContactId": 596835,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER B19766"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 45,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 807934,
+   "CaseNumber": "2026-MT-005968",
+   "CategoryName": "Judgment: Municipal Tax Lien",
+   "EnteredDate": "2026-11-02T08:25:34.9870000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 961.28,
+     "CaseJudgmentId": 888450,
+     "CreditorContactId": 1463833,
+     "CreditorCount": 1,
+     "CreditorName": "TESTOWNER BFD69C",
+     "DebtorContactId": 1641971,
+     "DebtorCount": 1,
+     "DebtorName": "TESTOWNER 253AF7",
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 1463833,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER BFD69C"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 1641971,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 253AF7"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 45,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 807970,
+   "CaseNumber": "2026-MT-005969",
+   "CategoryName": "Judgment: Municipal Tax Lien",
+   "EnteredDate": "2026-11-02T15:54:32.4500000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 1163.0,
+     "CaseJudgmentId": 888475,
+     "CreditorContactId": 520947,
+     "CreditorCount": 1,
+     "CreditorName": "TESTOWNER 9BA27F",
+     "DebtorContactId": 1642087,
+     "DebtorCount": 1,
+     "DebtorName": "TESTOWNER 434256",
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    },
+    {
+     "Amount": 1163.0,
+     "CaseJudgmentId": 888474,
+     "CreditorContactId": 520947,
+     "CreditorCount": 1,
+     "CreditorName": "TESTOWNER 9BA27F",
+     "DebtorContactId": 1642086,
+     "DebtorCount": 1,
+     "DebtorName": "TESTOWNER D58E12",
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": "TESTOWNER 9BA27F",
+     "ContactId": 520947,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 9BA27F"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 1642086,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER D58E12"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 45,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 807971,
+   "CaseNumber": "2026-MT-005970",
+   "CategoryName": "Judgment: Municipal Tax Lien",
+   "EnteredDate": "2026-11-02T15:55:17.2800000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 1862.7,
+     "CaseJudgmentId": 888476,
+     "CreditorContactId": 520947,
+     "CreditorCount": 1,
+     "CreditorName": "TESTOWNER 9BA27F",
+     "DebtorContactId": 1580663,
+     "DebtorCount": 1,
+     "DebtorName": "TESTOWNER B4A9C2",
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": "TESTOWNER 9BA27F",
+     "ContactId": 520947,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 9BA27F"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 1580663,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER B4A9C2"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2026-11-02",
+ "judgment_records": {},
+ "listed": 60,
+ "pages": 1,
+ "total": 60
+}
