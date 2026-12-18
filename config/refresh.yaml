@@ -606,6 +606,8 @@ publisher_updates:
   nc.surry.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
+  # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
+  ny.dutchess.clerk_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

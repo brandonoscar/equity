@@ -35,6 +35,7 @@ from equity.adapters.death_records import (
 )
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
+from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
@@ -276,6 +277,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *missoula_research_adapters(),  # Missoula MT Land Records Research
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
+    *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

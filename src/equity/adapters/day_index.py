@@ -109,8 +109,8 @@ class DayIndexConfig:
 
 
 STATE_FIPS = {
-    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "OR": "41", "TN": "47",
-    "TX": "48",
+    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OR": "41",
+    "TN": "47", "TX": "48",
 }  # fmt: skip
 
 
@@ -319,11 +319,14 @@ class DayIndexAdapter(Adapter):
                 if hit:
                     yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
                                    detail=counts)  # fmt: skip
+        # A document once: by its key (the instrument uid's), which is its number unless the
+        # site numbers per type or keys by book and page.
         done: set[str] = set()
         for d in data["docs"]:
-            if d["code"] in self.config.excluded or d["number"] in done:
+            ident = str(d.get("key") or d["number"])
+            if d["code"] in self.config.excluded or ident in done:
                 continue
-            done.add(d["number"])
+            done.add(ident)
             yield from self._document(fetched, today, d)
 
     def _document(

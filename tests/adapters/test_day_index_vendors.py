@@ -22,6 +22,7 @@ from equity.adapters import ccs_asp as ccs
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
+from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
 from equity.adapters import helion_drr as hel
 from equity.adapters import missoula_research as mr
@@ -168,6 +169,7 @@ FACTORIES = (
     mr.missoula_research_adapters,
     ccs.ccs_asp_adapters,
     bp.burlington_press_adapters,
+    dc.dutchess_clerk_adapters,
 )
 
 
@@ -1376,3 +1378,96 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
     b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
     with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
         b.search(DAY)
+
+
+DC_BASE = "https://search.test/County-Clerk-Document-Search/"
+DC_IDS = {"DEED": "4", "TRANSCRIPT OF JUDGMENT": "19", "CLERK'S MINUTES": "5",
+          "CONVICTION": "12"}  # fmt: skip
+
+
+def _dc_row(kind: str, year: str, num: str, name: str, party: str, sat: str = "",
+            comment: str = "") -> str:  # fmt: skip
+    cells = [name, sat, "", kind, year, num, "", "", "Red Hook", party, "6/2/2025", comment,
+             "TESTOWNER OTHER", "", "", ""]  # fmt: skip
+    return "<tr>" + "".join(f'<td class="x">{c}</td>' for c in cells) + "</tr>"
+
+
+def _dc_page(rows: list[str], pages: int) -> str:
+    head = "".join(f'<th class="c"><span>{h}</span></th>' for h in dc._HEADER)
+    return (f'<input type="hidden" name="x" id="TotalPageCount" value="{pages}" />'
+            f'<table><thead><tr>{head.replace("class=\"c\"", "class=\"party-name\"", 1)}'
+            f"</tr></thead><tbody>{''.join(rows)}</tbody></table>")  # fmt: skip
+
+
+def _dc_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "19": CodeSpec("JUDGMENT_LIEN", "debtor", "creditor", None,
+                                     "Transcript of Judgment")}  # fmt: skip
+    a, site = _adapter(dc.DutchessClerk, handler, platform=dc.PLATFORM, base_url=DC_BASE,
+                       state="NY", county_fips="36027", codes=codes,
+                       excluded=frozenset({"12"}))  # fmt: skip
+    type(a).type_ids = DC_IDS
+    return a, site
+
+
+def test_dutchess_reads_every_page_and_merges_party_rows_by_type_year_and_number() -> None:
+    pages = {
+        "1": [_dc_row("Deed", "2025", "1472", "TESTOWNER ANN", "Grantor"),
+              _dc_row("Deed", "2025", "1472", "TESTOWNER BOB", "Grantee"),
+              _dc_row("Transcript of Judgment", "2025", "1472", "TESTOWNER ANN", "Debtor",
+                      sat="S"),
+              _dc_row("Clerk&#39;s Minutes", "2025", "52564", "TESTOWNER CAL", "Plaintiff",
+                      comment="Court: SUPREME;")],
+        "2": [_dc_row("Transcript of Judgment", "2025", "1472", "TESTOWNER BANK", "Creditor"),
+              _dc_row("Clerk&#39;s Minutes", "2025", "52565", "TESTOWNER DEE", "Defendant",
+                      comment="Court: SUPREME; Type: Divorce"),
+              _dc_row("Conviction", "2025", "9", "TESTOWNER EVE", "Defendant"),
+              _dc_row("Oath of Office", "2025", "3", "TESTOWNER FAY", "Person Name")],
+    }  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and url.startswith(DC_BASE + "Search.aspx?q=")
+        assert "startdate%253D06%25252F02%25252F2025%2526enddate%253D06%25252F02%25252F2025" in url
+        return 200, _dc_page(pages[form["page"]], 2)
+
+    a, site = _dc_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.cap) == (8, 8, 2, None)
+    docs = {d["key"]: d for d in found.docs}
+    # the deed and the transcript share a number: the type keeps them apart
+    assert docs["4-2025-1472"]["grantors"] == ["TESTOWNER ANN"]
+    assert docs["4-2025-1472"]["grantees"] == ["TESTOWNER BOB"]
+    tj = docs["19-2025-1472"]
+    assert (tj["grantors"], tj["grantees"], tj["satisfied"]) == (
+        ["TESTOWNER ANN"], ["TESTOWNER BANK"], ["TESTOWNER ANN"])  # fmt: skip
+    assert docs["5-2025-52564"]["legal"] == ["Red Hook", "Court: SUPREME;"]
+    assert "5-2025-52565" not in docs  # a divorce case is dropped
+    assert docs["12-2025-9"]["code"] == "12"  # an excluded type is recognised by its name
+    assert docs["Oath of Office-2025-3"]["grantors"] == ["TESTOWNER FAY"]
+    assert [c[2]["page"] for c in site.calls if "page" in c[2]] == ["1", "2"]
+    out = _norm(a, _body(found.docs, total=8, unit="party rows", read=8))
+    roles = {(p["instrument_uid"].split(":")[1], p["role"])
+             for p in _of(out, "instrument_party")}  # fmt: skip
+    assert {("19-2025-1472", "debtor"), ("19-2025-1472", "creditor")} <= roles
+    numbers = {r["instrument_number"] for r in _of(out, "instrument")}
+    assert "2025-9" not in numbers and "2025-1472" in numbers
+
+
+def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _dc_adapter(lambda m, u, f: (200, _dc_page([], 1)))
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.pages) == (0, [], 1)
+    b, _ = _dc_adapter(lambda m, u, f: (200, "<html>Server Error</html>"))
+    with pytest.raises(di.SearchRefused, match=r"page 1 .* not a results page"):
+        b.search(DAY)
+    row = _dc_row("Deed", "2025", "1", "TESTOWNER ANN", "Grantor")
+
+    def grows(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _dc_page([row], 2 if form["page"] == "1" else 3)
+
+    c, _ = _dc_adapter(grows)
+    with pytest.raises(di.SearchRefused, match="changed from 2 to 3 pages"):
+        c.search(DAY)
+    assert dc.parse_page(_dc_page([], 1).replace("Doc #", "Number")) is None
+    assert dc.criteria(date(2016, 12, 12)) == (
+        "startdate%253D12%25252F12%25252F2016%2526enddate%253D12%25252F12%25252F2016"
+    )
