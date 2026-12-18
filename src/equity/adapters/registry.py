@@ -19,6 +19,7 @@ from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.compiled_idx import compiled_idx_adapters
@@ -272,6 +273,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *missoula_research_adapters(),  # Missoula MT Land Records Research
+    *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

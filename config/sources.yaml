@@ -314,6 +314,12 @@ tn.shelby.recorder_index:
 mt.missoula.recorder_index:
   min_interval_s: 3.0
 
+# Courthouse Computer Systems ASP land index (src/equity/adapters/ccs_asp.py; Surry NC): a
+# count request and one page of up to 500 rows a day (about 170 rows); one request every 3
+# seconds.
+nc.surry.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

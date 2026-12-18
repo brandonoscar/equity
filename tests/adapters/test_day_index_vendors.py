@@ -17,6 +17,7 @@ import yaml
 from equity.adapters import bis_davidson as bd
 from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
+from equity.adapters import ccs_asp as ccs
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
@@ -164,6 +165,7 @@ FACTORIES = (
     mtw.mtcounty_webx_adapters,
     bd.bis_davidson_adapters,
     mr.missoula_research_adapters,
+    ccs.ccs_asp_adapters,
 )
 
 
@@ -1131,3 +1133,122 @@ def test_missoula_refuses_a_capped_day_when_the_lookup_names_no_codes(
     a, _ = _mr_adapter(handler)
     with pytest.raises(di.SearchRefused, match="names no codes"):
         a.search(DAY)
+
+
+CCS_BASE = "http://search.test/surryncnwpub/"
+CCS_SERVICE = CCS_BASE + "SearchService.asp?"
+
+
+def _ccs_count(rows: int, docs: int) -> str:
+    return (f"<SearchResponse><recordcount>{rows}</recordcount><primarySortField>DATE"
+            f"</primarySortField><doccount>{docs}</doccount></SearchResponse>")  # fmt: skip
+
+
+def _ccs_row(n: int, code: str, page: int, grantor: tuple[str, str], grantee: tuple[str, str],
+             cite: tuple[str, str, str] = ("", "", "")) -> str:  # fmt: skip
+    rki, rbk, rpg = cite
+    return (f"<r><sn>1</sn><ed>0</ed><im>I</im><da>06/02/2025</da><tm>08:24:00</tm>"
+            f"<or><![CDATA[{grantor[0]}]]></or><or1><![CDATA[{grantor[1]}]]></or1><or2></or2>"
+            f"<orc>I</orc><ee><![CDATA[{grantee[0]}]]></ee><ee1><![CDATA[{grantee[1]}]]></ee1>"
+            f"<eec>F</eec><ki><![CDATA[{code}]]></ki><bk><![CDATA[1934]]></bk>"
+            f"<pg><![CDATA[{page}]]></pg><de><![CDATA[LOT 1 TEST SUBDIVISION]]></de>"
+            f"<dn><![CDATA[{n}]]></dn><rki><![CDATA[{rki}]]></rki><rbk><![CDATA[{rbk}]]></rbk>"
+            f"<rpg><![CDATA[{rpg}]]></rpg><mo>$0.00</mo><it>1</it><ad>0</ad>"
+            f"<pk>1-{n}</pk></r>")  # fmt: skip
+
+
+def _ccs_page(rows: list[str]) -> str:
+    return "<GetPageResponse><PageResults>" + "".join(rows) + "</PageResults></GetPageResponse>"
+
+
+def _ccs_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "CAN": CodeSpec("RELEASE", "other", "other", "releases", "CAN"),
+             "PLAT": CodeSpec("OTHER", "other", "other", None, "PLAT")}  # fmt: skip
+    a, site = _adapter(ccs.CcsAsp, handler, platform=ccs.PLATFORM, base_url=CCS_BASE,
+                       codes=codes)  # fmt: skip
+    type(a).book_codes = {"PLAT": "PB"}
+    return a, site
+
+
+def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
+    bank = ("TESTOWNER BANK", "")
+    rows = [
+        _ccs_row(724990, "D/T", 990, ("TESTOWNER", "ANNE"), bank),
+        _ccs_row(724990, "D/T", 990, ("TESTOWNER", "BOB"), bank),
+        _ccs_row(724991, "CAN", 995, ("TESTOWNER", "ANNE"), bank, ("RBK", "1894", "0458")),
+        _ccs_row(724991, "CAN", 995, ("TESTOWNER", "ANNE"), ("TESTOWNER TRUSTEE", ""),
+                 ("RBK", "1934", "995")),
+        _ccs_row(724992, "PLAT", 118, ("TESTOWNER", "ANNE"), ("TESTOWNER", "ANNE")),
+    ]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and url.startswith(CCS_SERVICE)
+        if form["cmd"] == "search":
+            assert (form["fromdate"], form["todate"]) == ("06/02/2025", "06/02/2025")
+            assert form["maxrecordcount"] == "10000" and "last=&given=&" in url
+            return 200, _ccs_count(5, 3)
+        assert (form["cmd"], form["pagenumber"], form["recordsperpage"]) == (
+            "getpage", "1", "500")  # fmt: skip
+        return 200, _ccs_page(rows)
+
+    a, _ = _ccs_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        5, "party rows", 5, 10000, 2)  # fmt: skip
+    dot, can, plat = found.docs
+    assert (dot["number"], dot["key"], dot["filed"], dot["code"]) == (
+        "724990", "RBK-1934-990", "06/02/2025", "D/T")  # fmt: skip
+    assert dot["grantors"] == ["TESTOWNER, ANNE", "TESTOWNER, BOB"]
+    assert dot["grantees"] == ["TESTOWNER BANK"] and dot["legal"] == ["LOT 1 TEST SUBDIVISION"]
+    assert can["refs"] == ["RBK-1894-458"]  # its own book and page is not a ref
+    assert can["grantees"] == ["TESTOWNER BANK", "TESTOWNER TRUSTEE"]
+    assert plat["key"] == "PB-1934-118"
+    out = _norm(a, _body(found.docs))
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["724990"]["instrument_uid"] == "nc.testcounty.recorder_index:RBK-1934-990"
+    (ref,) = _of(out, "instrument_ref")
+    assert ref["from_uid"].endswith(":RBK-1934-995") and ref["ref_type"] == "releases"
+    assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
+
+
+def test_ccs_reads_every_page_and_marks_a_day_at_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ccs, "PAGE_SIZE", 2)
+    monkeypatch.setattr(ccs, "ANSWER_CAP", 5)
+    rows = [_ccs_row(n, "DEED", n, ("TESTOWNER", "ANNE"), ("TESTOWNER", "BOB"))
+            for n in range(1, 6)]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if form["cmd"] == "search":
+            assert form["maxrecordcount"] == "5"
+            return 200, _ccs_count(5, 5)
+        n = int(form["pagenumber"])
+        return 200, _ccs_page(rows[(n - 1) * 2 : n * 2])
+
+    a, _ = _ccs_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, len(found.docs)) == (5, 5, 4, 5)
+    out = _norm(a, _body(found.docs, total=5, unit="party rows", read=5, cap=5))
+    assert [r["issue_code"] for r in _of(out, "data_issue")] == ["search_capped"]
+    first, _ = _ccs_adapter(handler)
+    assert first.search(DAY, all_pages=False).pages == 2
+
+
+def test_ccs_reads_an_empty_day_and_refuses_other_answers() -> None:
+    def empty(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(0, 0)
+
+    a, _ = _ccs_adapter(empty)
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.pages) == (0, [], 1)
+    b, _ = _ccs_adapter(lambda m, u, f: (200, "<html>An XML parsing error occured</html>"))
+    with pytest.raises(di.SearchRefused, match="not a count"):
+        b.search(DAY)
+
+    def bad_page(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(1, 1) if form["cmd"] == "search" else "<html>Session</html>"
+
+    c, _ = _ccs_adapter(bad_page)
+    with pytest.raises(di.SearchRefused, match=r"page 1 .* not a results page"):
+        c.search(DAY)
+    assert ccs.book_key("RBK", "0799", "523") == "RBK-799-523"
+    assert ccs.book_key("", "1934", "x") is None and ccs.parse_counts("<x/>") is None
