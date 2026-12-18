@@ -260,6 +260,7 @@ sources:
   wa.whatcom.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.clatsop.recorder_index: recorded_judgment_or_lien   # Clatsop County Records (GraphQL)
   mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula County Land Research (JSON)
+  sc.greenwood.recorder_index: recorded_judgment_or_lien   # Greenwood County Document Search (JSON)
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search

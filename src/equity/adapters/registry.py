@@ -99,6 +99,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
 from equity.adapters.hi.maui_owners import MauiOwners
@@ -271,6 +272,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
     *missoula_research_adapters(),  # Missoula County MT Land Research documents (JSON)
+    *greenwood_docsearch_adapters(),  # Greenwood County SC Register of Deeds (JSON)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)

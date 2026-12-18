@@ -599,6 +599,8 @@ publisher_updates:
   or.clatsop.recorder_index: null
   # Missoula County Land Research (MT): no cadence checked yet.
   mt.missoula.recorder_index: null
+  # Greenwood County Document Search (SC): no cadence checked yet.
+  sc.greenwood.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.

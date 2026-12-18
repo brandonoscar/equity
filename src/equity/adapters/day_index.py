@@ -63,7 +63,8 @@ TEST_LEGAL = "LOT 1 TEST SUBDIVISION"
 # Names that mark the creditor side of a tax lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
     "us_government": re.compile(
-        r"\bUNITED STATES\b|\bUSA\b|INTERNAL REVENUE|\bIRS\b|DEPARTMENT OF THE TREASURY"
+        r"\bUNITED STATES\b|\bUSA\b|\bU\.? ?S\.? ?(?:OF )?AMERICA\b|INTERNAL REVENUE|\bIRS\b"
+        r"|DEPARTMENT OF THE TREASURY"
     ),
     "texas_state": re.compile(
         r"COMPTROLLER|\bSTATE OF TEXAS\b|\bTEXAS,? STATE OF\b|TEXAS WORKFORCE COMMISSION"

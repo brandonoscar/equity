@@ -1,0 +1,114 @@
+# Greenwood County, SC: Register of Deeds documents in the county's Document Search
+# (https://www.greenwoodsc.gov/docsearchrod/), read through its JSON endpoint by
+# src/equity/adapters/greenwood_docsearch.py (platform: greenwood_docsearch).
+#
+# Codes are the site's document type names (53 seen in 111 sampled weekdays, 2016-12 to
+# 2026-11: one a month plus 13 weeks of 2025; 4,426 documents, at most 88 a day). A type not
+# listed here is kept as OTHER with an unknown_doc_code data_issue.
+#
+# Volume and party direction (names classified by kind, never printed): Deed 1,210 (702 with a
+# consideration amount), Satisfaction 817, Mortgage 748, Power of Attorney 428, Assignment Mb
+# 203, SC Tax Satisfaction 142, Plat 119, SC Tax Lien 116, Modification 57, Foreclosure 34,
+# Notice of Lien 19, Fed Tax Lien 14. The "from" side is the borrower on Mortgage (person 675
+# of 748) and Satisfaction (749 of 817), the taxpayer on SC Tax Lien (the "to" side is the SC
+# Department of Revenue or Employment and Workforce, 114 of 116) and Fed Tax Lien (the "to"
+# side is "U S OF AMERICA"); the "to" side of Notice of Lien is an owners' association.
+# Tax lien books carry the lien amount at the end of the legal text ("Individual $1,234.56"),
+# loaded as the principal amount.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - SC: judgments, lis pendens, mechanics liens and claim and delivery are filed with the
+#    Clerk of Court (the site points to the SC Courts Case Records Search), not here; that
+#    index answered 400 to this project's declared user agent (held, not worked around).
+#  - Foreclosure (Mortgage book; legal text "Foreclosure <case number>" or "Order ...") is
+#    LIS_PENDENS other/other: they are foreclosure filings and master-in-equity orders by
+#    court case number. Order (Deed book) is COURT_ORDER.
+#  - Satisfaction is RELEASE borrower/lender (the index lists the mortgage's parties); Fed
+#    Release and Fed Satisfaction are RELEASE with the government side as creditor.
+#  - Notice of Lien (owners' associations' claims of lien) is HOA_LIEN debtor/creditor.
+#  - Assignment Mb lists the mortgage's borrower on the "from" side, so assignments keep
+#    other/other.
+#  - exclude_codes and exclude_patterns: death certificates and conservator filings are
+#    dropped before anything is stored.
+platform: greenwood_docsearch
+source_id: sc.greenwood.recorder_index
+name: "Greenwood County SC recorded documents (Document Search)"
+state: SC
+county_name: Greenwood
+county_fips: "45047"
+base_url: https://www.greenwoodsc.gov/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: []
+terms:
+  url: https://www.greenwoodsc.gov/docsearchrod/
+  summary: "Greenwood County Document Search disclaimer (read 2026-12-18): no warranty of accuracy or completeness, for reference only; asks visitors to report a social security or account number seen in a document; points to the SC Courts Case Records Search for judgments, lis pendens, mechanics liens and claim and delivery. Agree/Disagree click-through, no login or CAPTCHA, no clause on automated access. robots.txt disallows /arcgis/, /aspnet_client/, /ERG/, /GreenwoodJS/ and test folders, not /docsearchrod/. isValidIP is sent false, as for any public visitor; the visitor's address is never looked up. One request per 300 documents, spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Greenwood County makes no warranty or guarantee concerning the accuracy or completeness of this information. This information is for reference only."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: disclaimer click-throughs and search-form posts are allowed when there is no login and no CAPTCHA"
+consideration_doc_types: [DEED, LAND_CONTRACT]
+amount_doc_types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+codes:
+  "Affidavit Db": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "Affidavit Mb": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "Agreement Db": {doc_type: OTHER, grantors: other, grantees: other}
+  "Agreement Mb": {doc_type: OTHER, grantors: other, grantees: other}
+  "Amendment Db": {doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment Db": {doc_type: ASSIGNMENT, grantors: other, grantees: other}
+  "Assignment Mb": {doc_type: ASSIGNMENT, grantors: other, grantees: other}
+  "Assignmentrents": {doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "Bond Fortitl": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "Bylaws": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "Cancellation": {doc_type: OTHER, grantors: other, grantees: other}
+  "Contract": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "Corrected Deed": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "Corrected Mortgage": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Deed": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "Disclosure": {doc_type: OTHER, grantors: other, grantees: other}
+  "Easement": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "Fed Release": {doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "Fed Satisfaction": {doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "Fed Tax Lien": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "Fed Tax Other": {doc_type: OTHER, grantors: other, grantees: other}
+  "Foreclosure": {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "Lease": {doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "Mh Retirement": {doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "Modification": {doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "Mortgage": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Notice Combining Parcels": {doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Lien": {doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+  "Order": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "Other Deed": {doc_type: OTHER, grantors: other, grantees: other}
+  "Other Mortgage": {doc_type: OTHER, grantors: other, grantees: other}
+  "Part Release": {doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "Plat": {doc_type: OTHER, grantors: other, grantees: other}
+  "Pledge of Rea": {doc_type: OTHER, grantors: other, grantees: other}
+  "Power of Attorney": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "Project Comm": {doc_type: OTHER, grantors: other, grantees: other}
+  "Release": {doc_type: RELEASE, grantors: other, grantees: other}
+  "Release Db": {doc_type: RELEASE, grantors: other, grantees: other}
+  "Restriction": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "Revoc-Poa": {doc_type: OTHER, grantors: other, grantees: other}
+  "Right of Way": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "Satisfaction": {doc_type: RELEASE, grantors: borrower, grantees: lender}
+  "SC Tax Lien": {doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "SC Tax Satisfaction": {doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  "Subordination": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "Termination": {doc_type: OTHER, grantors: other, grantees: other}
+  "Trust": {doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "Ucc Amendment": {doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc Continuation": {doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc Termination": {doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  - "Conservator"
+  - "Death Certificate"
+exclude_patterns:
+  - "marriage|divorce|birth|death certificate"
+  - "military|DD.?214|discharge"
+  - "guardian|conservator|adoption|paternity|child support"
+  - "medical|hospital|long term care|health"
