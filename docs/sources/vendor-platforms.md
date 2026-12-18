@@ -137,6 +137,13 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   permitted by law." robots.txt is 404, no CAPTCHA; the index runs from 1988-04-04. Held with
   Pasco: the owner's answer on Pasco decides both. The disclaimer was not accepted and the
   search was not probed.
+- **Hinds MS robots.** The county site (co.hinds.ms.us/pgs/newindex.asp) links the Chancery
+  Clerk's General Index, sectional indexes, Judgment Roll and circuit and county civil cases, all
+  under /pgs/apps/, which robots.txt disallows (with a 10-second crawl delay). Its one exception,
+  "Allow: pgs/apps/gindex.asp", has no leading slash, so standard parsers (Python's robotparser,
+  which PoliteClient uses) ignore it, and the query page gindex_query.asp would stay disallowed
+  either way. Not probed (checked 2026-12-18). Only the county fixing robots.txt, or giving
+  written permission, would open it; the disclaimer itself is about accuracy only.
 - **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
   (access-rulings.md); the current index is on Tyler behind an account.
 - **Skagit WA terms.** The county-built recording search (classic.skagitcountywa.gov/search/Recording)
