@@ -118,6 +118,19 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   (RL, CA, TJT, NPI, PERM/FILE, TRUST/SALE, TERM.SALE and others) load as OTHER until named;
   LIENS and RIGHT/LIEN stay OTHER; DD 214 is excluded as military. Montana judgment liens are
   docketed with the district court clerk (MCA 25-9-301), so JUDGMENT stays a court order.
+- **Pasco FL terms.** The Clerk's disclaimers page (pascoclerk.com/124, read 2026-12-18) says
+  the site "is intended for personal use of the public for informational purposes only. The User
+  is prohibited from reproducing, publishing on-line, selling, reselling, or otherwise
+  disseminating data or information accessed pursuant to this disclaimer agreement, except as
+  permitted by law." The 2026-12-09 ruling covers personal-use terms that say nothing of
+  automation; this one also bars reproducing the data, so it is the owner's call. Technically it
+  is a number walk: the name search needs a name, but the instrument list
+  (`appdot-public-sup-svcs-results-or-instrument-list-v2.asp`, a self-submitting form POST)
+  shows 100 documents an answer from a starting instrument number, in order, with both parties,
+  date, type, book, page and legal (about 1,500 answers a year). robots.txt on app.pascoclerk.com
+  is 404; no login, no CAPTCHA. Not built.
+- **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
+  (access-rulings.md); the current index is on Tyler behind an account.
 - **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
   nylandrecords and Delta counties would need the office's own bulk export or a records
   request; Judici sells civil dispositions (above). Nothing was sent.
