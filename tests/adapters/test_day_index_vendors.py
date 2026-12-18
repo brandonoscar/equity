@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 import yaml
 
+from equity.adapters import bis_davidson as bd
 from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
 from equity.adapters import computer_arts as ca
@@ -160,6 +161,7 @@ FACTORIES = (
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
     mtw.mtcounty_webx_adapters,
+    bd.bis_davidson_adapters,
 )
 
 
@@ -875,3 +877,143 @@ def test_mtcounty_webx_passes_only_whole_answers_as_ok() -> None:
     assert not mtw.is_answer(b"<html><h1>Internal Server Error</h1></html>")
     wrapped = mtw.answers_as_ok(lambda u, h, t: (500, b"<h1>Internal Server Error</h1>", "x"))
     assert wrapped("https://webx.test/", {}, 1.0)[0] == 500
+
+
+# --- BIS The Lookup, Tennessee form ---------------------------------------------------------
+
+BD_BASE = "https://search.test/search/"
+
+
+def _bd_menu(codes: list[str]) -> str:
+    cats = '<input type="checkbox" name="instType[ALL]" value="ALL" checked="checked"/>'
+    cats += '<input type="checkbox" name="instType[$k][WD]" value="WD"\n id="WD" checked/>'
+    types = "".join(f'<input type="checkbox" name="instDocType[$k][{c}]" value="{c}"/> {c}'
+                    for c in codes)  # fmt: skip
+    return ('<html><form method="post" target="content_frame" action="content.php?random=42" '
+            f'id="davidson_form" name="davidson_form">{cats}{types}</form></html>')  # fmt: skip
+
+
+def _bd_row(n: int, code: str, refs: tuple[str, ...] = ()) -> str:
+    cell = f'<td id="{n}" onclick="loadDetailsScreen(\'{n}\');">'
+    xref = "".join(f"<a href='javascript: x(\"{r}\")'>{r}-TD</a><br/>" for r in refs)
+    return (f'<tr id="{n}" class="row">{cell}{n}</td>{cell}2025/06/02</td>'
+            f"{cell}TESTOWNER ANNE<br/><br/>TESTOWNER BOB<br/><br/></td>"
+            f"{cell}TESTOWNER BANK<br/><br/></td>{cell}{code.lower()}</td>"
+            f"{cell}LOT 1 TEST SUBDIVISION<br/>SEC 2<br/><br/></td>"
+            f"<td>{xref}<a href='javascript: x(\"{n}\")'>{n}-{code}</a></td>"
+            f"<td>100.00</td><td>TIFF</td></tr>")  # fmt: skip
+
+
+def _bd_answer(rows: list[str]) -> str:
+    head = '<tr id="showHideChecks"><td><input type="checkbox"/></td></tr>'
+    empty = "" if rows else "No results found."
+    return (
+        f'<html><div id="content_container" class="content_container">{empty}'
+        f'<table id="results">{head}{"".join(rows)}</table></div>{_bd_menu([])}</html>'
+    )
+
+
+def _bd_adapter(handler: Handler, codes: list[str]) -> tuple[di.DayIndexAdapter, FakeSite]:
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url == BD_BASE:
+            return 200, '<html><iframe src="content.php?state=tn&county=testcounty"></html>'
+        if method == "GET":
+            assert url == BD_BASE + "content.php?state=tn&county=testcounty"
+            return 200, _bd_menu(codes)
+        assert url == BD_BASE + "content.php?random=42"
+        return handler(method, url, form)
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=bd.PLATFORM, base_url=BD_BASE, state="TN",
+                                 county_fips="47157")  # fmt: skip
+    cls = type("T", (bd.BisDavidson,), {"source_id": config.source_id, "config": config,
+                                        "county_key": "testcounty"})  # fmt: skip
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), fake
+
+
+def test_bis_davidson_reads_the_day_with_every_category() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert form["start_date"] == form["end_date"] == "06/02/2025"
+        assert form["searchType"] == "davidson" and form["InstGroupSelect"] == "DocType"
+        assert form["instType[ALL]"] == "ALL" and form["instType[$k][WD]"] == "WD"
+        assert form["instDocType[ALL]"] == "ALL" and form["instDocType[$k][D/T]"] == "D/T"
+        assert form["both_last_name"] == "" and "grantor_last_name" in form
+        return 200, _bd_answer([_bd_row(25000001, "D/T", ("25000001", "24999999")),
+                                _bd_row(25000002, "DEED")])  # fmt: skip
+
+    a, _ = _bd_adapter(handler, ["D/T", "DEED", "MARR"])
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        2, "documents", 2, None, 1)  # fmt: skip
+    dot, deed = found.docs
+    assert (dot["number"], dot["filed"], dot["code"]) == ("25000001", "06/02/2025", "D/T")
+    assert dot["grantors"] == ["TESTOWNER ANNE", "TESTOWNER BOB"]
+    assert dot["grantees"] == ["TESTOWNER BANK"]
+    assert dot["legal"] == ["LOT 1 TEST SUBDIVISION", "SEC 2"]
+    assert dot["refs"] == ["24999999"] and deed["refs"] == []  # its own number is not a ref
+    assert (dot["book"], dot["page"]) == (None, None)
+
+
+def test_bis_davidson_splits_a_capped_day_by_halves_of_the_types(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bd, "ANSWER_CAP", 2)
+    rows = {"A": [1], "B": [2, 3], "C": [4, 5], "MARR": [6]}
+    asked: list[tuple[str, ...]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        types = tuple(
+            k[len("instDocType[$k][") : -1] for k in form if k.startswith("instDocType[$k]")
+        )
+        if "instDocType[ALL]" not in form:
+            asked.append(types)
+        numbers = sorted(n for t in types for n in rows[t])
+        return 200, _bd_answer([_bd_row(n, "D/T") for n in numbers[:2]])
+
+    a, _ = _bd_adapter(handler, ["A", "B", "C", "MARR"])
+    found = a.search(DAY)
+    # The whole list is cut at 2: its halves (the excluded type left out) are searched, and
+    # the half that is cut again is split down to single types; C alone still reaches 2.
+    assert asked == [("A",), ("B", "C"), ("B",), ("C",)]
+    assert sorted(int(d["number"]) for d in found.docs) == [1, 2, 3, 4, 5]
+    assert (found.total, found.cap, found.pages) == (5, 2, 5)
+    first, _ = _bd_adapter(handler, ["A", "B", "C", "MARR"])
+    assert first.search(DAY, all_pages=False).pages == 1  # fixtures read one answer
+
+
+def test_bis_davidson_reads_an_empty_day_and_refuses_other_pages() -> None:
+    a, _ = _bd_adapter(lambda m, u, f: (200, _bd_answer([])), ["D/T"])
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.cap) == (0, [], None)
+    b, _ = _bd_adapter(lambda m, u, f: (200, "<html><p>Search</p></html>"), ["D/T"])
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+    c, _ = _bd_adapter(lambda m, u, f: (200, _bd_answer([]).replace("No results found.", "")),
+                       ["D/T"])  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        c.search(DAY)
+    d, _ = _bd_adapter(lambda m, u, f: (200, ""), [])
+    with pytest.raises(di.SearchRefused, match="no type form"):
+        d.search(DAY)
+
+
+def test_bis_davidson_config_needs_a_county_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=bd.PLATFORM, state="TN", county_fips="47157", county_key="Shelby 1")
+    monkeypatch.setattr(bd, "platform_configs", lambda _p: [raw])
+    with pytest.raises(ValueError, match="county_key must be a-z"):
+        bd.bis_davidson_adapters()
+    raw["county_key"] = "shelby"
+    (cls,) = bd.bis_davidson_adapters()
+    assert cls.county_key == "shelby"  # type: ignore[attr-defined]
+
+
+def test_tennessee_state_is_the_creditor_on_a_state_tax_lien() -> None:
+    spec = CodeSpec("TAX_LIEN_STATE", "other", "other", None, "TNTX")
+    roles = di.side_roles("tennessee_state", spec, ["TESTOWNER ANNE"],
+                          ["TENNESSEE DEPARTMENT OF REVENUE"])  # fmt: skip
+    assert roles == ("debtor", "creditor")
+    assert di.side_roles("tennessee_state", spec, ["TESTOWNER ANNE"], ["TESTOWNER BANK"]) == (
+        "other", "other")  # fmt: skip

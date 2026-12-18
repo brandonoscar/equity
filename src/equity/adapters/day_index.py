@@ -75,6 +75,10 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
         r"|N(?:ORTH)?\.? ?C(?:AROLINA)?\.? DEP(?:ARTMEN)?T OF REVENUE"
         r"|EMPLOYMENT SECURITY COMMISSION|DIVISION OF EMPLOYMENT SECURITY"
     ),
+    "tennessee_state": re.compile(
+        r"\bSTATE OF TENNESSEE\b|\bTENNESSEE,? STATE OF\b|TENNESSEE DEP(?:ARTMEN)?T OF REVENUE"
+        r"|TENNESSEE DEP(?:ARTMEN)?T OF LABOR"
+    ),
 }
 
 # Fields of a document: what every vendor's parser returns for one instrument.
@@ -103,7 +107,9 @@ class DayIndexConfig:
     terms: Mapping[str, Any]
 
 
-STATE_FIPS = {"ID": "16", "MS": "28", "MT": "30", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
+STATE_FIPS = {
+    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NV": "32", "OR": "41", "TN": "47", "TX": "48",
+}  # fmt: skip
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:

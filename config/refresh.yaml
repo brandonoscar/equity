@@ -598,6 +598,8 @@ publisher_updates:
   nc.forsyth.recorder_index: null
   # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
+  # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
+  tn.shelby.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

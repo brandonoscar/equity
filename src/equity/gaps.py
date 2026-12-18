@@ -26,6 +26,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.bis_davidson import PLATFORM as BIS_DAVIDSON_PLATFORM
 from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
@@ -86,7 +87,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT).
+# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -98,6 +99,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
+        BIS_DAVIDSON_PLATFORM,
     )
     for d in platform_configs(platform)
 )
