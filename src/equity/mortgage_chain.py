@@ -224,7 +224,12 @@ def _loose(con: duckdb.DuckDBPyConnection) -> None:
 
 def _same_parties(con: duckdb.DuckDBPyConnection, cites_any: str) -> None:
     """mc_uncited (uncited documents naming a borrower and a lender of the loan, not already in
-    mc_loose for it) and mc_sib (other mortgages naming both)."""
+    mc_loose for it) and mc_sib (other mortgages naming both).
+
+    The borrower's documents are gathered first and the lender is then a semi-join on (loan,
+    name): joined freely, the planner can pair each lender with every document naming it before
+    narrowing to the loan, and on fl.duval (a bank lending on thousands of loans and named on
+    60,000+ documents) that ran to billions of rows and filled the disk."""
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE mc_doc AS
         SELECT i.instrument_uid, i.doc_type, i.recorded_on, i.instrument_number,
@@ -232,16 +237,21 @@ def _same_parties(con: duckdb.DuckDBPyConnection, cites_any: str) -> None:
         FROM mc_inst i
         WHERE i.doc_type IN ({_in(LOAN_TYPES)})
            OR (i.doc_type IN ({_in(UNCITED_TYPES)}) AND NOT ({cites_any}));
-        CREATE OR REPLACE TEMP TABLE mc_pair AS
-        SELECT DISTINCT b.loan_uid, d.instrument_uid, d.doc_type, d.recorded_on,
-               d.instrument_number, d.is_loan
+        CREATE OR REPLACE TEMP TABLE mc_bdoc AS
+        SELECT DISTINCT b.loan_uid, b.k AS bk, nb.role AS brole, d.instrument_uid, d.doc_type,
+               d.recorded_on, d.instrument_number, d.is_loan
         FROM mc_bk b
         JOIN mc_names nb ON nb.k = b.k
-        JOIN mc_doc d ON d.instrument_uid = nb.instrument_uid AND d.instrument_uid <> b.loan_uid
-        JOIN mc_lk lk ON lk.loan_uid = b.loan_uid AND lk.k <> b.k
-        JOIN mc_names nl ON nl.instrument_uid = d.instrument_uid AND nl.k = lk.k
-        WHERE NOT d.is_loan OR (nb.role IN ({_in(BORROWER_ROLES)})
-                                AND nl.role IN ({_in(LENDER_ROLES)}));
+        JOIN mc_doc d ON d.instrument_uid = nb.instrument_uid AND d.instrument_uid <> b.loan_uid;
+        CREATE OR REPLACE TEMP TABLE mc_pair AS
+        SELECT DISTINCT x.loan_uid, x.instrument_uid, x.doc_type, x.recorded_on,
+               x.instrument_number, x.is_loan
+        FROM mc_bdoc x
+        JOIN mc_names nl ON nl.instrument_uid = x.instrument_uid AND nl.k <> x.bk
+        WHERE EXISTS (SELECT 1 FROM mc_lk lk WHERE lk.loan_uid = x.loan_uid AND lk.k = nl.k)
+          AND (NOT x.is_loan OR (x.brole IN ({_in(BORROWER_ROLES)})
+                                 AND nl.role IN ({_in(LENDER_ROLES)})));
+        DROP TABLE mc_bdoc;
         CREATE OR REPLACE TEMP TABLE mc_uncited AS
         SELECT p.* FROM mc_pair p JOIN mc_loan l ON l.instrument_uid = p.loan_uid
         WHERE NOT p.is_loan AND p.recorded_on >= l.recorded_on
