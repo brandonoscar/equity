@@ -25,6 +25,7 @@ from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
+from equity.adapters import greenwood_docsearch as gw
 from equity.adapters import helion_drr as hel
 from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
@@ -1567,3 +1568,83 @@ def test_clatsop_splits_a_capped_window_and_refuses_other_answers() -> None:
     with pytest.raises(di.SearchRefused, match="not instruments"):
         c.search(DAY)
     assert cr.parse_answer("<html>") is None and cr.filed_on(None) is None
+
+
+# -- Greenwood SC Register of Deeds Document Search -------------------------------------------
+
+GW_BASE = "https://docs.test/"
+
+
+def _gw_doc(n: int, kind: str, volume: str, book_page: str, frm: str, to: str = "",
+            related: tuple[tuple[str, str, str], ...] = ()) -> dict[str, Any]:  # fmt: skip
+    return {"instrumentNumber": str(n), "documentType": kind, "volume": volume,
+            "bookPage": book_page, "recorded": "6/2/2025", "amount": "$1,000",
+            "legalDescription": "LOT 1 TEST SUBDIVISION",
+            "fromNames": [{"name": frm}], "toNames": [{"name": to}] if to else [],
+            "related": [{"volume": v, "bookPage": bp_, "recorded": when}
+                        for v, bp_, when in related]}  # fmt: skip
+
+
+def _gw_answer(total: int, docs: list[dict[str, Any]]) -> str:
+    return json.dumps({"totRec": total, "details": docs, "errMsg": ""})
+
+
+def _gw_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "Satisfaction": CodeSpec("RELEASE", "other", "other", "releases",
+                                               "Satisfaction")}  # fmt: skip
+    return _adapter(gw.GreenwoodDocsearch, handler, platform=gw.PLATFORM, base_url=GW_BASE,
+                    state="SC", county_fips="45047", codes=codes,
+                    excluded=frozenset({"Death Certificate"}))  # fmt: skip
+
+
+def test_greenwood_reads_every_page_and_keys_documents_by_volume_book_and_page(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(gw, "PAGE_SIZE", 2)
+    asked: list[dict[str, Any]] = []
+    docs = [
+        _gw_doc(1, "D/T", "Mortgage", "1689-0120", "TESTOWNER", "TESTOWNER BANK"),
+        _gw_doc(2, "Satisfaction", "Mortgage", "1689-121", "TESTOWNER BANK", "TESTOWNER",
+                related=(("Mortgage", "1500-7", "1/5/2019"), ("Mortgage", "1700-1", "7/1/2025"))),
+        _gw_doc(3, "Death Certificate", "Deed", "1689-122", "TESTOWNER"),
+    ]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert (method, url) == ("POST", GW_BASE + "asp/webAPI")
+        body = json.loads(form["json"])
+        asked.append(body)
+        at = body["offsetRows"]
+        return 200, _gw_answer(3, docs[at : at + body["fetchRows"]])
+
+    a, _ = _gw_adapter(handler)
+    found = a.search(DAY)
+    assert [(b["offsetRows"], b["fetchRows"]) for b in asked] == [(0, 2), (2, 2)]
+    first = asked[0]
+    assert (first["action"], first["searchType"], first["txt"]) == ("getResults", "Name", "")
+    assert (first["fromDate"], first["toDate"]) == ("06/02/2025", "06/02/2025")
+    assert all(first[k] for k in ("deeds", "mortgages", "plats", "taxLiens"))
+    assert (found.total, found.read, found.cap, found.pages) == (3, 3, None, 2)
+    by_key = {d["key"]: d for d in found.docs}
+    assert set(by_key) == {"MORTGAGE-1689-120", "MORTGAGE-1689-121"}  # the certificate is dropped
+    sat = by_key["MORTGAGE-1689-121"]
+    assert (sat["number"], sat["book"], sat["page"]) == ("2", "1689", "121")
+    assert sat["refs"] == ["MORTGAGE-1500-7"]  # the later related document cites this one
+    out = _norm(a, _body(found.docs, total=3, unit="documents", read=3))
+    refs = [(r["from_uid"].rsplit(":", 1)[-1], r["to_uid"].rsplit(":", 1)[-1], r["ref_type"])
+            for r in _of(out, "instrument_ref")]  # fmt: skip
+    assert refs == [("MORTGAGE-1689-121", "MORTGAGE-1500-7", "releases")]
+    roles = {p["role"] for p in _of(out, "instrument_party")
+             if p["instrument_uid"].endswith("MORTGAGE-1689-120")}  # fmt: skip
+    assert roles == {"borrower", "lender"}
+
+
+def test_greenwood_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _gw_adapter(lambda m, u, f: (200, _gw_answer(0, [])))
+    empty = a.search(DAY)
+    assert (empty.total, empty.docs, empty.pages) == (0, [], 1)
+    b, _ = _gw_adapter(lambda m, u, f: (200, '{"totRec": 0, "details": [], "errMsg": "x"}'))
+    with pytest.raises(di.SearchRefused, match="not a result"):
+        b.search(DAY)
+    assert gw.parse_answer("<html>") is None and gw.parse_answer("[]") is None
+    assert gw.book_key("Plat", "B-7") is None and gw.book_key("SCTaxLien", "3-04") == (
+        "SCTAXLIEN-3-4")  # fmt: skip

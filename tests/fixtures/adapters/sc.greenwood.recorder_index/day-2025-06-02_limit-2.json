@@ -1,0 +1,375 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": "12",
+   "book_type": "FedTaxLien",
+   "code": "Fed Release",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 2E03D3"
+   ],
+   "grantors": [
+    "TESTOWNER 12C69D",
+    "TESTOWNER 7D8036"
+   ],
+   "key": "FEDTAXLIEN-12-257",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202590000014",
+   "page": "257",
+   "refs": [
+    "FEDTAXLIEN-12-201"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "164",
+   "book_type": "Plat",
+   "code": "Plat",
+   "filed": "6/2/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 23720A INC"
+   ],
+   "key": "PLAT-164-129",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003999",
+   "page": "129",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "164",
+   "book_type": "Plat",
+   "code": "Plat",
+   "filed": "6/2/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 337C08"
+   ],
+   "key": "PLAT-164-130",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004004",
+   "page": "130",
+   "refs": []
+  },
+  {
+   "amount": "$60,000",
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Deed",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER A2D051"
+   ],
+   "grantors": [
+    "TESTOWNER 1C808F"
+   ],
+   "key": "DEED-1657-1109",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003991",
+   "page": "1109",
+   "refs": [
+    "PLAT-133-42"
+   ]
+  },
+  {
+   "amount": "$125,000",
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Deed",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER EE95CA"
+   ],
+   "grantors": [
+    "TESTOWNER B93751"
+   ],
+   "key": "DEED-1657-1113",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003996",
+   "page": "1113",
+   "refs": [
+    "PLAT-11-86"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Disclosure",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER D5C792"
+   ],
+   "grantors": [
+    "TESTOWNER C0FDA3"
+   ],
+   "key": "DEED-1657-1126",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004002",
+   "page": "1126",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Revoc-Poa",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER B6A9D4"
+   ],
+   "grantors": [
+    "TESTOWNER 25CDAD"
+   ],
+   "key": "DEED-1657-1139",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004007",
+   "page": "1139",
+   "refs": [
+    "DEED-1637-3193"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Power of Attorney",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 847866",
+    "TESTOWNER CEB270"
+   ],
+   "grantors": [
+    "TESTOWNER A3DBFA",
+    "TESTOWNER B6B6A0"
+   ],
+   "key": "DEED-1657-1140",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004009",
+   "page": "1140",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Easement",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 70A12B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F0CB22 LLC"
+   ],
+   "key": "DEED-1657-1178",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004016",
+   "page": "1178",
+   "refs": [
+    "DEED-1638-1579"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1657",
+   "book_type": "Deed",
+   "code": "Power of Attorney",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 6C368D"
+   ],
+   "grantors": [
+    "TESTOWNER 0942DA"
+   ],
+   "key": "DEED-1657-1191",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004018",
+   "page": "1191",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Satisfaction",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 0BBC74"
+   ],
+   "grantors": [
+    "TESTOWNER 7D16E1"
+   ],
+   "key": "MORTGAGE-3114-2981",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003990",
+   "page": "2981",
+   "refs": [
+    "MORTGAGE-2064-128"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Mortgage",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER B85780 LLC",
+    "TESTOWNER BA5418"
+   ],
+   "grantors": [
+    "TESTOWNER A2D051"
+   ],
+   "key": "MORTGAGE-3114-2992",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003992",
+   "page": "2992",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Mortgage",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 889D60 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 3BCFC8"
+   ],
+   "key": "MORTGAGE-3114-3007",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003993",
+   "page": "3007",
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Assignment Mb",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 2E39C0 LLC",
+    "TESTOWNER C45F46 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 17C479",
+    "TESTOWNER AB1B6A"
+   ],
+   "key": "MORTGAGE-3114-3027",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500003995",
+   "page": "3027",
+   "refs": [
+    "MORTGAGE-3076-1037"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Ucc Continuation",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 3935E6"
+   ],
+   "grantors": [
+    "TESTOWNER 3248DD LLC"
+   ],
+   "key": "MORTGAGE-3114-3049",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004005",
+   "page": "3049",
+   "refs": [
+    "MORTGAGE-3075-1576"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Satisfaction",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER C74F50"
+   ],
+   "grantors": [
+    "TESTOWNER 871928",
+    "TESTOWNER 2493B8"
+   ],
+   "key": "MORTGAGE-3114-3058",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004008",
+   "page": "3058",
+   "refs": [
+    "MORTGAGE-2888-179"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "3114",
+   "book_type": "Mortgage",
+   "code": "Release",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 88AE4B"
+   ],
+   "grantors": [
+    "TESTOWNER E32254",
+    "TESTOWNER 1CB3D4"
+   ],
+   "key": "MORTGAGE-3114-3081",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202500004017",
+   "page": "3081",
+   "refs": [
+    "MORTGAGE-2612-49"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 31,
+ "total": 31,
+ "unit": "documents"
+}

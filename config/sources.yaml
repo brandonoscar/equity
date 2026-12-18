@@ -337,6 +337,11 @@ ny.dutchess.clerk_index:
 or.clatsop.recorder_index:
   min_interval_s: 2.0
 
+# Greenwood County SC Register of Deeds Document Search (src/equity/adapters/
+# greenwood_docsearch.py): one JSON post a day, 300 documents a page.
+sc.greenwood.recorder_index:
+  min_interval_s: 2.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

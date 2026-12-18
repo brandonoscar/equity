@@ -1,0 +1,95 @@
+# Greenwood County, SC: Register of Deeds Document Search (county-built React page over a JSON service) (https://www.greenwoodsc.gov/docsearchrod/). Read by the generic adapter
+# src/equity/adapters/greenwood_docsearch.py (platform: greenwood_docsearch).
+#
+# Drafted on 2026-12-18 from the 46 document types seen on 30 days sampled from 2016-12-12 to 2026-10-06 (the service publishes no type list; a type not seen yet loads as OTHER with an unknown_doc_code issue), with party directions read from those days. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 21, excluded 1, lexicon 20, lexicon_neutral 1, rule 3.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each document lists its from names (grantor side) and to names
+#    (grantee side). Mortgages and satisfactions run from the borrower to the lender;
+#    an SC Tax Lien runs from the taxpayer to the Department of Revenue;
+#  - related documents recorded on or before a document are its citations (refs),
+#    written as instrument_ref where the code has a ref;
+#  - Death Certificate is excluded, and the adapter drops any type whose name says
+#    death, marriage, military discharge or birth, before anything is stored.
+#  - South Carolina: judgments, lis pendens and mechanics' liens are filed with the Clerk
+#    of Court, not here (the page points to the state court index). SC Tax Lien (a state
+#    tax lien, the Department of Revenue named on the to side) is TAX_LIEN_STATE
+#    debtor/creditor; Fed Tax Lien names no IRS party on either side, so it keeps
+#    other/other; no judgment_filings.yaml entry. Notice of Lien, Foreclosure and Other
+#    Mortgage stay OTHER until read: owner's call.
+#  - hand-corrected after drafting: the deeds, mortgages, satisfactions and releases,
+#    assignments, modification, subordination, the tax liens and their releases, the
+#    UCC filings and the other typed codes.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: greenwood_docsearch
+source_id: sc.greenwood.recorder_index
+name: "Greenwood County SC recorder index (Register of Deeds Document Search)"
+state: SC
+county_name: Greenwood
+county_fips: "45047"
+base_url: https://www.greenwoodsc.gov/docsearchrod/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.greenwoodsc.gov/docsearchrod/
+  summary: "Greenwood County's Register of Deeds Document Search needs no login and shows no CAPTCHA; robots.txt on www.greenwoodsc.gov disallows only GIS, script and test paths, not /docsearchrod/. The page opens a disclaimer of warranty (Agree / Disagree, nothing is posted); nothing in it forbids automation (owner rulings 2026-12-09 and 2026-12-11). The adapter posts the page's own Name search with a blank name and one recording day to asp/webAPI, 300 documents a page; document images are not read. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Disclaimer: Greenwood County makes no warranty or guarantee concerning the accuracy or completeness of this information. This information is for reference only. Help us fight identity theft! If you see a social security# or account#, email us to have it removed. Use the Case Records Search for Judgments, Lis Pendens, Mechanics Liens, and Claim & Delivery. [Disagree] [Agree]"
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "Affidavit Db": {name: "Affidavit Db", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "Agreement Db": {name: "Agreement Db", doc_type: OTHER, grantors: other, grantees: other}
+  "Agreement Mb": {name: "Agreement Mb", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment Db": {name: "Assignment Db", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment Mb": {name: "Assignment Mb", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Assignmentrents": {name: "Assignmentrents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "Bylaws": {name: "Bylaws", doc_type: OTHER, grantors: other, grantees: other}
+  "Cancellation": {name: "Cancellation", doc_type: OTHER, grantors: other, grantees: other}
+  "Conservator": {name: "Conservator", doc_type: OTHER, grantors: other, grantees: other}
+  "Contract": {name: "Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "Corrected Deed": {name: "Corrected Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "Corrected Mortgage": {name: "Corrected Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Deed": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "Disclosure": {name: "Disclosure", doc_type: OTHER, grantors: other, grantees: other}
+  "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Fed Release": {name: "Fed Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Fed Satisfaction": {name: "Fed Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Fed Tax Lien": {name: "Fed Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "Foreclosure": {name: "Foreclosure", doc_type: OTHER, grantors: other, grantees: other}
+  "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "Mh Retirement": {name: "Mh Retirement", doc_type: OTHER, grantors: other, grantees: other}
+  "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Notice Combining Parcels": {name: "Notice Combining Parcels", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Lien": {name: "Notice of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Order": {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "Other Deed": {name: "Other Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Other Mortgage": {name: "Other Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "Part Release": {name: "Part Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "Plat": {name: "Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "Power of Attorney": {name: "Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "Project Comm": {name: "Project Comm", doc_type: OTHER, grantors: other, grantees: other}
+  "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Restriction": {name: "Restriction", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "Revoc-Poa": {name: "Revoc-Poa", doc_type: OTHER, grantors: other, grantees: other}
+  "Right of Way": {name: "Right of Way", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SC Tax Lien": {name: "SC Tax Lien", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "SC Tax Satisfaction": {name: "SC Tax Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Satisfaction": {name: "Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Subordination": {name: "Subordination", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "Trust": {name: "Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc": {name: "Ucc", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "Ucc Assignment": {name: "Ucc Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Ucc Continuation": {name: "Ucc Continuation", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
+  "Ucc Termination": {name: "Ucc Termination", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+exclude_codes:
+  "Death Certificate": "Death Certificate"
