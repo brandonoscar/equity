@@ -1,0 +1,112 @@
+# Elko County (NV) Recorder, LandmarkWeb official-records search
+# (records.elkocountynv.net/Landmark). Read by src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-17: record-date searches returned 554 documents on 2026-12-01 (522 of
+# them mining claim location certificates), 22 on 2026-12-08 and 112 on 2016-12-12 (the search
+# offers "Show first 200 / 700 / 3000 / 5000 records"). No reCAPTCHA on the search page.
+#
+# The grid's Doc Type column holds the description. Only descriptions seen on those days and
+# in a 2026-09-01..12-15 search for judgments, liens, lis pendens, reconveyances and releases
+# are mapped (with roles), plus a few whose name says what they are (roles other); any other
+# loads as OTHER with the description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Records have no book or page (book types O, TR and MG), only a 6-digit document number that
+# runs on across years (719290 in 2016-12, 872811 in 2026-12), so they are keyed
+# inst-<number>. DocLinks cite those numbers ("845123"; more behind "_PLUS_"), hence
+# doc_links: instrument. The legal column is mostly empty and an APN ("999-999-999") shows up
+# only now and then in the comments column, so there is no parcel_pattern. The extra columns
+# (consideration: an amount, section / township / range, comments) are kept in the source
+# record only.
+#
+# Directions, read from the rows: deeds direct = grantor; deeds of trust direct = borrower,
+# reverse = lender; judgments direct = creditor (a bank, a debt buyer, a hospital), reverse =
+# debtor; satisfactions of judgment direct = the creditor; liens and their releases direct =
+# lienor (most often one owners' association), reverse = owner; federal tax liens and their
+# releases direct = taxpayer, reverse = the IRS (16 of 16); full reconveyances and
+# substitutions with reconveyance direct = the borrower, reverse = the beneficiary; lis
+# pendens direct = plaintiff.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT is JUDGMENT_LIEN. In Nevada a judgment is a lien on real property in the county
+#    once its abstract (or a certified transcript) is recorded (NRS 17.150); whether these rows
+#    are that is not checked here. JUDGMENT/ORDER (2 rows, creditor side unclear) is left OTHER.
+#  - LIEN is STATUTORY_LIEN: it holds association assessment liens and others, which the index
+#    does not tell apart (HOA_LIEN would fit most). HOSPITAL LIEN (NRS 108.590, a lien for a patient's care) is STATUTORY_LIEN
+#    too: decide whether to load it at all (it shows that someone was treated).
+#  - RELEASE (any release; the direct side mixes creditors and owners) has roles other.
+#  - The consideration column is not read as an amount.
+#  - MING LOC CERTIFICATE (mining claim locations, most rows) loads as OTHER.
+#  - exclude: vital records (death, marriage), divorces, dissolutions, annulments, adoptions,
+#    paternity, guardianships and military discharges are not loaded at all (data
+#    minimization).
+source_id: nv.elko.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-17 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "32007"
+base_url: https://records.elkocountynv.net/Landmark
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 5000
+page_size: 500
+parcel_pattern: null
+doc_links: instrument
+exclude: [ADMIT PATERNITY, ADOPTION, ANNULMENT, CERT OF DEATH, CERT/DISSOLUTION, DISSOLUTION,
+          DIVORCE DECREE, GUARDIANSHIP, MARRIAGE CERTIFICATE, MARRIAGE CORRECTION,
+          MILITARY DISCHARGE]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  QUITCLAIM DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DEED/CORECT/RE-RECORD: {doc_type: DEED, direct: other, reverse: other}
+  DEED EFECTIV ON DEATH: {doc_type: TRANSFER_ON_DEATH_DEED, direct: other, reverse: other}
+  DEED OF TRUST: {doc_type: DEED_OF_TRUST, direct: borrower, reverse: lender}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  SATISFACTN/JUDGMENT: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  RELEASE/LIEN: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  HOSPITAL LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  RELEASE/FED TAX LIEN: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  RELEASE/LIS PENDENS: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  FULL RECONVEYANCE: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  SUB/TRUSTE>RECONVEYANCE: {doc_type: RELEASE, direct: debtor, reverse: creditor,
+                            ref: releases}
+  RECONVEYANCE: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  PARTIAL RECONVEYANCE: {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  SUB/TRUSTEE: {doc_type: SUBSTITUTE_TRUSTEE, direct: other, reverse: other}
+  ASSIGN D/T: {doc_type: ASSIGNMENT, direct: other, reverse: other, ref: assigns}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: other, reverse: other}
+  SUBORDN AGREEMENT: {doc_type: SUBORDINATION, direct: other, reverse: other}
+  MOD OF AGREEMENT: {doc_type: MODIFICATION, direct: other, reverse: other}
+  NOTICE OF DEFAULT: {doc_type: NOTICE_OF_DEFAULT, direct: other, reverse: other}
+  NOTICE OF SALE: {doc_type: NOTICE_OF_SALE, direct: other, reverse: other}
+  EXECUTION: {doc_type: EXECUTION, direct: other, reverse: other}
+  UCC FINAN STATEMENT: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  EASEMENT: {doc_type: EASEMENT, direct: other, reverse: other}
+  MING LOC CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+  MINING LOCATION MAP: {doc_type: OTHER, direct: other, reverse: other}
+  LETTER: {doc_type: OTHER, direct: other, reverse: other}
+  DECLAR/TRUST: {doc_type: OTHER, direct: other, reverse: other}
+  AFF TERM JT TENANCY: {doc_type: OTHER, direct: other, reverse: other}
+  RANGE LAND DISCLOSURE: {doc_type: OTHER, direct: other, reverse: other}
+  RECORD/SURVEY MAP: {doc_type: OTHER, direct: other, reverse: other}
+  TREAS REDEMPTION DEED: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMPLETION: {doc_type: OTHER, direct: other, reverse: other}
+  MING LOC CERT AMENDED: {doc_type: OTHER, direct: other, reverse: other}
+  MING LOC MAP AMENDED: {doc_type: OTHER, direct: other, reverse: other}
+  RIGHT TO RANCH AND FARM: {doc_type: OTHER, direct: other, reverse: other}
+  RESCIS/NOT/DEFAULT: {doc_type: OTHER, direct: other, reverse: other}
+  FORCLOS MEDIATION: {doc_type: OTHER, direct: other, reverse: other}
+  DEATH OF TRUSTEE: {doc_type: OTHER, direct: other, reverse: other}
+  DEATH OF GRANTOR: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://records.elkocountynv.net/Landmark
+  summary: "Elko County Recorder LandmarkWeb search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'Ensure that the information contained in this electronic search system is accurate. Elko County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download. records.elkocountynv.net/robots.txt: 404 (no rules), re-read 2026-12-17. One request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

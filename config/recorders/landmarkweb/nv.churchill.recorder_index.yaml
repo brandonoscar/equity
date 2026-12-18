@@ -1,0 +1,100 @@
+# Churchill County (NV) Recorder, LandmarkWeb official-records search
+# (landmark.churchillcounty.org/landmarkweb, LandmarkWeb 1.5.144.0). Read by
+# src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-17: record-date searches returned 23 documents on 2026-12-01, 73 on
+# 2026-12-08 (63 of them mining claim location certificates) and 19 on 2016-12-12 (the search
+# offers "Show first 200 / 500 / 3000 / 5000 records"). No reCAPTCHA on the search page.
+#
+# The grid's Doc Type column holds the description. Only descriptions seen on those days and
+# in a 2026-09-01..12-15 search for judgments, liens, lis pendens, reconveyances and releases
+# are mapped (with roles), plus a few whose name says what they are (roles other); any other
+# loads as OTHER with the description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Records have no book or page, only a 6-digit document number that runs on across years
+# (458197 in 2016-12, 522693 in 2026-12), so they are keyed inst-<number>. No DocLinks, so
+# releases carry no ref. The legal column holds section / township / range or parcel-map text;
+# an APN shows up only now and then, so there is no parcel_pattern. The extra columns
+# (acknowledgement date, comments: sometimes an amount) are kept in the source record only.
+#
+# Directions, read from the rows: deeds direct = grantor; deeds of trust direct = borrower,
+# reverse = lender; judgments and default judgments direct = the court and the defendant,
+# reverse = the creditor (a bank, a debt buyer); satisfactions of judgment direct = the court
+# and the debtor, reverse = the creditor; CERTIFICATE-TAX LIEN direct = NEVADA STATE TAXATION
+# (all 18 in that search), reverse = taxpayer; federal tax liens and their releases direct =
+# the IRS; mechanic's liens direct = claimant; releases of lien direct = lienor; full
+# reconveyances name only the borrower (reverse); substitutions and reconveyances direct = the
+# beneficiary; lis pendens direct = the court and the plaintiff.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT and DEFAULT JUDGMENT are JUDGMENT_LIEN. In Nevada a judgment is a lien on real
+#    property in the county once its abstract (or a certified transcript) is recorded (NRS
+#    17.150); whether these rows are that is not checked here. The court's own name sits on
+#    the debtor side beside the defendant and loads with role debtor.
+#  - CERTIFICATE-TAX LIEN (the Department of Taxation's certificate) is TAX_LIEN_STATE.
+#  - MINING CERTIFICATE LOC (mining claim locations, most rows) loads as OTHER.
+#  - exclude: vital records (birth, death, marriage, baptism), divorces, guardianships, name
+#    changes and discharge papers (military) are not loaded at all (data minimization).
+source_id: nv.churchill.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-17 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "32001"
+base_url: https://landmark.churchillcounty.org/landmarkweb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 5000
+page_size: 500
+parcel_pattern: null
+exclude: [AFFIDAVIT MARRIAGE CORREC, Amended Marriage Certificate, BIRTH ANNOUNCEMENT,
+          BIRTH CERT AFFIDAVIT, BIRTH CERTIFICATE, CERTIFICATE OF BAPTISM, DEATH CERTIFICATE,
+          DISCHARGE PAPER, DIVORCE, LETTERS OF GUARDIANSHIP, MARRIAGE CERTIFICATE,
+          NOTICE OF NAME CHANGE, ORDER/GUARDIAN]
+doc_types:
+  GRANT DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  QUITCLAIM DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  WARRANTY DEED: {doc_type: DEED, direct: other, reverse: other}
+  DEED UPON DEATH: {doc_type: TRANSFER_ON_DEATH_DEED, direct: other, reverse: other}
+  DEED OF TRUST: {doc_type: DEED_OF_TRUST, direct: borrower, reverse: lender}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  DEFAULT JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  SATISFACTION JUDGMENT: {doc_type: RELEASE, direct: debtor, reverse: creditor}
+  CERTIFICATE-TAX LIEN: {doc_type: TAX_LIEN_STATE, direct: creditor, reverse: debtor}
+  NOTICE/FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: creditor, reverse: debtor}
+  RELEASE FED TAX LIEN: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  MECHANIC'S LIEN: {doc_type: MECHANICS_LIEN, direct: creditor, reverse: debtor}
+  RELEASE OF LIEN: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: other, reverse: other}
+  HOSPITAL LIEN: {doc_type: STATUTORY_LIEN, direct: other, reverse: other}
+  NOTICE LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  FULL RECONVEYANCE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  SUB & RECONVEYANCE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  PARTIAL RECONVEYANCE: {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  SUBSTITUTION OF TRUSTEE: {doc_type: SUBSTITUTE_TRUSTEE, direct: other, reverse: other}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: other, reverse: other}
+  ASSIGN DEED TRUST: {doc_type: ASSIGNMENT, direct: other, reverse: other}
+  FINANCING STATEMENT: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  FIN STATEMENT TERMINATION: {doc_type: RELEASE, direct: other, reverse: other}
+  NOTICE DEFAULT: {doc_type: NOTICE_OF_DEFAULT, direct: other, reverse: other}
+  NOTICE TRUSTEE'S SALE: {doc_type: NOTICE_OF_SALE, direct: other, reverse: other}
+  MODIFICATION AGREEMENT: {doc_type: MODIFICATION, direct: other, reverse: other}
+  SUBORDINATION AGREEMENT: {doc_type: SUBORDINATION, direct: other, reverse: other}
+  EASEMENT: {doc_type: EASEMENT, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  MINING CERTIFICATE LOC: {doc_type: OTHER, direct: other, reverse: other}
+  MINING LODE MAP: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+  RESOLUTION: {doc_type: OTHER, direct: other, reverse: other}
+  LETTER: {doc_type: OTHER, direct: other, reverse: other}
+  DEATH OF GRANTOR AFFIDAVI: {doc_type: OTHER, direct: other, reverse: other}
+  TERM/DEATH J/T: {doc_type: OTHER, direct: other, reverse: other}
+  AGREE ADD/ADV: {doc_type: OTHER, direct: other, reverse: other}
+  CEMETERY RECEIPT: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://landmark.churchillcounty.org/landmarkweb
+  summary: "Churchill County Recorder LandmarkWeb search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'Ensure that the information contained in this electronic search system is accurate. Churchill County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download. landmark.churchillcounty.org/robots.txt: 404 (no rules), re-read 2026-12-17. One request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

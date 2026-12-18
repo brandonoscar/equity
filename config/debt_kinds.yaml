@@ -258,6 +258,24 @@ sources:
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
   fl.wakulla.recorder_index: recorded_judgment_or_lien
+  fl.okeechobee.recorder_index: recorded_judgment_or_lien
+  nh.merrimack.recorder_index: recorded_judgment_or_lien
+  nv.churchill.recorder_index: recorded_judgment_or_lien
+  nv.elko.recorder_index: recorded_judgment_or_lien
+  co.eagle.recorder_index: recorded_judgment_or_lien
+  co.grand.recorder_index: recorded_judgment_or_lien
+  wa.chelan.recorder_index: recorded_judgment_or_lien
+  wa.douglas.recorder_index: recorded_judgment_or_lien
+  fl.osceola.recorder_index: recorded_judgment_or_lien
+  ca.modoc.recorder_index: recorded_judgment_or_lien
+  ca.siskiyou.recorder_index: recorded_judgment_or_lien
+  fl.brevard.recorder_index: recorded_judgment_or_lien
+  fl.highlands.recorder_index: recorded_judgment_or_lien
+  nj.hudson.recorder_index: recorded_judgment_or_lien
+  sc.pickens.recorder_index: recorded_judgment_or_lien
+  pa.dauphin.recorder_index: recorded_judgment_or_lien
+  ca.nevada.recorder_index: recorded_judgment_or_lien
+  wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien

@@ -7,7 +7,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from collections.abc import Mapping
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs
@@ -46,7 +46,30 @@ COUNTIES = {
     "ms.desoto.recorder_index": ("28033", "telerik"),
     "fl.santa_rosa.recorder_index": ("12113", "telerik"),
     "fl.duval.recorder_index": ("12031", "kendo"),
+    "fl.brevard.recorder_index": ("12009", "telerik"),
+    "fl.highlands.recorder_index": ("12055", "kendo"),
+    "nj.hudson.recorder_index": ("34017", "telerik"),
+    "sc.pickens.recorder_index": ("45077", "telerik"),
+    "pa.dauphin.recorder_index": ("42043", "kendo"),
+    "ca.nevada.recorder_index": ("06057", "kendo"),
+    "co.eagle.recorder_index": ("08037", "telerik"),
+    "co.grand.recorder_index": ("08049", "kendo"),
+    "wa.chelan.recorder_index": ("53007", "telerik"),
+    "wa.douglas.recorder_index": ("53017", "kendo"),
+    "wa.pend_oreille.recorder_index": ("53051", "telerik"),
 }
+# The fixture and health day: 2026-12-01, except where the county releases its index about 120
+# days late (index_lag_days 120).
+SAMPLE_DAYS = {
+    "wa.chelan.recorder_index": date(2026, 9, 1),
+    "wa.douglas.recorder_index": date(2026, 9, 1),
+}
+
+
+def _day(sid: str) -> date:
+    return SAMPLE_DAYS.get(sid, date(2026, 12, 1))
+
+
 FORM = (
     '<html><form id="schfrm"><input name="RecordDate"></form>'
     "<div>Released through date: 12/09/2026</div></html>"
@@ -121,7 +144,7 @@ class FakeAcclaim:
                 self.accepted = False
                 link = f'<a href="/AcclaimWeb/{cfg.disclaimer_path}">Disclaimer</a>'
                 return 200, link.encode(), "text/html"
-            assert self.accepted
+            assert self.accepted or cfg.disclaimer_url is None
             if self.search_page is not None:
                 return 200, self.search_page.encode(), "text/html"
             return 200, f'<div id="{cfg.results_marker}"></div>'.encode(), "text/html"
@@ -177,7 +200,8 @@ def test_county_configs(sid: str) -> None:
     assert cfg.source_id == sid and cfg.county == fips
     assert cfg.first_day == date(2016, 12, 11)  # owner decision 2026-12-11: 10 years
     assert cfg.min_interval_s >= 2 and cfg.index_lag_days >= 7 and cfg.page_size == 500
-    assert cfg.disclaimer_url == cfg.base_url + "search/Disclaimer"
+    # Kendo 2025 hosts (Highlands, Dauphin) show no disclaimer.
+    assert cfg.disclaimer_url in (None, cfg.base_url + "search/Disclaimer")
     assert {s.doc_type for s in cfg.types.values()} <= set(DOC_TYPES)
     assert {r for s in cfg.types.values() for r in (s.party1, s.party2)} <= ROLES
     assert cfg.consideration_doc_types | cfg.amount_doc_types <= set(DOC_TYPES)
@@ -191,13 +215,16 @@ def test_county_configs(sid: str) -> None:
 
 
 def test_registry_has_one_adapter_per_county_config() -> None:
+    # Every county YAML has its adapter (counties configured elsewhere included).
     paths = acclaim.config_files()
-    sids = {load_config(p.relative_to(p.parents[1]).as_posix()).source_id for p in paths}
-    assert sids == set(COUNTIES) | {"oh.hamilton.recorder_index"}
-    for sid in COUNTIES:
+    sids = [load_config(p.relative_to(p.parents[1]).as_posix()).source_id for p in paths]
+    assert len(sids) == len(set(sids))
+    assert set(COUNTIES) | {"oh.hamilton.recorder_index"} <= set(sids)
+    for sid in sids:
         cls = by_source_id(sid)
-        assert issubclass(cls, AcclaimRecorderIndex) and cls.source_id == sid
-        assert cls.config_file == f"recorders/{sid}.yaml" and cls in REGISTRY
+        assert issubclass(cls, AcclaimRecorderIndex) and cls.source_id == sid and cls in REGISTRY
+        if sid != "oh.hamilton.recorder_index":
+            assert cls.config_file == f"recorders/{sid}.yaml"
     assert by_source_id("oh.hamilton.recorder_index") is HamiltonRecorderIndex
     assert HamiltonRecorderIndex.fixture_placeholders() == frozenset({"VOID"})
 
@@ -222,6 +249,16 @@ def test_load_config_refuses_bad_configs(tmp_path: Path) -> None:
                  .replace("  book_type: BookType\n", ""), "book_type_keys needs"),
         "case": (src.replace("amount_doc_types: []", "amount_doc_types: []\n"
                              "exclude_case_patterns: ['DR']"), "needs a case_number column"),
+        "case_from": (src.replace("amount_doc_types: []", "amount_doc_types: []\n"
+                                  "case_number_pattern: 'CASE (.+)'"),
+                      "needs a case_number column"),
+        "note": (src.replace("  item_id: TransactionItemId", "  type_note: Comments\n"
+                             "  item_id: TransactionItemId"), "type_notes go together"),
+        "notes": (src.replace("amount_doc_types: []", "amount_doc_types: []\n"
+                              "type_notes: [RELEASE]"), "type_notes go together"),
+        "books": (src.replace("amount_doc_types: []", "amount_doc_types: []\n"
+                              "exclude_book_types: [MARR]")
+                  .replace("  book_type: BookType\n", ""), "exclude_book_types needs"),
         "platform": (src.replace("platform: acclaim", "platform: other"), "platform is not"),
         "doc_key": (src.replace("doc_key: instrument", "doc_key: parcel"), "doc_key"),
     }  # fmt: skip
@@ -237,9 +274,10 @@ def test_partitions_need_the_owner_first_day(sid: str) -> None:
     a = _adapter(sid, first_day=None)
     with pytest.raises(RuntimeError, match="first_day is not set"):
         list(a.partitions())
-    a = _adapter(sid, first_day=date(2026, 12, 2))
-    assert list(a.partitions()) == [{"day": "2026-12-02"}, {"day": "2026-12-03"},
-                                    {"day": "2026-12-04"}]  # fmt: skip
+    last = AT.date() - timedelta(days=_cfg(sid).index_lag_days)  # 2026-12-04 at 7 days
+    a = _adapter(sid, first_day=last - timedelta(days=2))
+    assert list(a.partitions()) == [{"day": (last - timedelta(days=n)).isoformat()}
+                                    for n in (2, 1, 0)]  # fmt: skip
     assert next(iter(_adapter(sid).partitions())) == {"day": "2016-12-11"}
 
 
@@ -502,13 +540,14 @@ def test_record_time() -> None:
 @pytest.mark.parametrize("sid", sorted(COUNTIES))
 def test_health(sid: str) -> None:
     cfg = _cfg(sid)
+    on = _day(sid).strftime("%Y/%m/%d")
     rows = [_raw(cfg, item_id=n, instrument=f"2026{n:06d}", book_type="OR",
-                 book_page=f"1/{n}", doc_type="DEED", recorded="2026/12/01")
+                 book_page=f"1/{n}", doc_type="DEED", recorded=on)
             for n in range(cfg.health_min_total + 1)]  # fmt: skip
     t = FakeAcclaim(cfg, rows)
     report = _adapter(sid, t).health()
     assert report.ok, report
-    assert cfg.health_day == date(2026, 12, 1)
+    assert cfg.health_day == _day(sid)
     report = _adapter(sid, FakeAcclaim(cfg, rows[:3])).health()
     assert not report.ok
 
@@ -554,22 +593,350 @@ def test_fixture_is_scrubbed_and_loads(sid: str) -> None:
     for path in files:
         data = json.loads(path.read_text())
         assert data["released_through"] and data["missing"] == 0, path.name
-        assert data["day"] == "2026-12-01" and data["rows"], path.name
+        assert data["day"] == _day(sid).isoformat() and data["rows"], path.name
         for r in data["rows"]:
             assert set(r) == set(cfg.columns), path.name
             for col in ("party1", "party2"):
                 names = r[col].split(cfg.name_separator) if cfg.name_separator else [r[col]]
-                assert all(not n or n.startswith("TESTOWNER ") for n in names), path.name
-            assert r["legal"] in ("", "LOT 1 TEST SUBDIVISION"), path.name
-            assert not cfg.excluded(r["doc_type"], r.get("book_type")), r["doc_type"]
+                assert all(not n or n.startswith("TESTOWNER ")
+                           or acclaim.type_key(n) in cfg.placeholder_names
+                           for n in names), path.name  # fmt: skip
+            assert r.get("legal", "") in ("", "LOT 1 TEST SUBDIVISION"), path.name
+            assert r.get("type_note", "") in cfg.type_notes | {""}, path.name
+            keys = (r["doc_type"], r.get("book_type"), r.get("type_note"))
+            assert not cfg.excluded(*keys), r["doc_type"]
             assert not cfg.excluded_case(r.get("case_number")), r.get("case_number")
-            assert cfg.spec(r["doc_type"], r.get("book_type")) is not None, r["doc_type"]
+            assert cfg.spec(*keys) is not None, r["doc_type"]
         f = Fetched(sid, path.as_uri(), AT, 200, path.read_bytes(), "")
         out = [(r.table, dict(r.row)) for r in cls().normalize(f)]
         assert "unknown_doc_code" not in _issues(out), path.name
         instruments = _of(out, "instrument")
         assert len(instruments) == len(acclaim.documents(data["rows"], cfg.doc_key))
-        assert all(i["recorded_on"] == date(2026, 12, 1) for i in instruments)
+        assert all(i["recorded_on"] == _day(sid) for i in instruments)
         assert {"instrument", "instrument_party", "party", "source_record"} <= {t for t, _ in out}
         if "parcel" in cfg.columns:
             assert _of(out, "instrument_parcel"), path.name
+
+
+def test_brevard_drops_criminal_and_family_cases_and_keeps_civil_judgments() -> None:
+    sid = "fl.brevard.recorder_index"
+    cfg = _cfg(sid)
+
+    def row(n: int, doc_type: str, p1: str, p2: str, case: str = "", amount: float = 0.0
+            ) -> dict[str, Any]:  # fmt: skip
+        return _raw(cfg, item_id=n, instrument=f"202624355{n}", book_type="OR",
+                    book_page=f"10512/{n}", doc_type=doc_type, party1=p1, party2=p2,
+                    case_number=case, consideration=amount,
+                    recorded=_ms(2026, 12, 1, 15, 0, n))  # fmt: skip
+
+    rows = [
+        row(1, "JUDGMENT", "TESTOWNER FUNDING LLC", "TESTOWNER A", "05-2026-SC-012345-XXSC-BC"),
+        row(2, "JUDGMENT", "TESTOWNER STATE", "TESTOWNER B", "05-2026-CF-012345-AXXX-BC"),
+        row(3, "SATISFACTION", "TESTOWNER STATE", "TESTOWNER B", "05-2025-CT-012345-AXXX-XX"),
+        row(4, "ORDER", "TESTOWNER C", "TESTOWNER D", "05-2026-DR-012345-XXDR-BC"),
+        row(5, "IV-D COURT DOC", "TESTOWNER C", "TESTOWNER D"),
+        row(6, "LIEN", "TESTOWNER CITY", "TESTOWNER E"),
+        row(7, "MORTGAGE", "TESTOWNER E", "TESTOWNER BANK NA", amount=300000.0),
+        row(8, "DEED", "TESTOWNER F", "TESTOWNER E", amount=400000.0),
+        row(9, "NOTICE", "TESTOWNER G", "PUBLIC"),
+    ]  # fmt: skip
+    body, out = _fetch_norm(sid, rows)
+    assert body["excluded"] == 4 and body["rows"][0]["recorded"] == "2026/12/01 10:00:01"
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert {k: v["doc_type"] for k, v in inst.items()} == {
+        "2026243551": "JUDGMENT_LIEN", "2026243556": "STATUTORY_LIEN",
+        "2026243557": "MORTGAGE", "2026243558": "DEED", "2026243559": "OTHER"}  # fmt: skip
+    assert _roles(out, f"{sid}:2026243551") == {"creditor": ["TESTOWNER FUNDING LLC"],
+                                                "debtor": ["TESTOWNER A"]}  # fmt: skip
+    assert _roles(out, f"{sid}:2026243556") == {"creditor": ["TESTOWNER CITY"],
+                                                "debtor": ["TESTOWNER E"]}  # fmt: skip
+    assert inst["2026243557"]["principal_amount"] == 300000.0
+    assert inst["2026243558"]["consideration"] == 400000.0
+    assert _roles(out, f"{sid}:2026243559") == {"other": ["TESTOWNER G"]}  # PUBLIC: a marker
+    assert not _issues(out)
+
+
+def test_kendo_2025_without_a_disclaimer_reads_case_numbers_from_the_remarks() -> None:
+    # Highlands (FL): no disclaimer, Date=MM/DD/YYYY, an unsorted grid (a sorted one answers
+    # HTTP 500 on an empty day); the case number is in Comments ('CASE # 26-000123-TT/...').
+    sid = "fl.highlands.recorder_index"
+    cfg = _cfg(sid)
+    assert cfg.disclaimer_url is None and cfg.columns["case_number"] == cfg.columns["legal"]
+
+    def row(n: int, code: str, comments: str, p1: str = "TESTOWNER BANK NA",
+            p2: str = "TESTOWNER A") -> dict[str, Any]:  # fmt: skip
+        return _raw(cfg, item_id=n, instrument=f"23391{n:02d}", book_type="OR",
+                    book_page=f"3201/{n}", doc_type=code, party1=p1, party2=p2,
+                    legal=comments)  # fmt: skip
+
+    rows = [
+        row(1, "FJ", "CASE # 26-000123-GCAXMX/LOT 5 TEST"),
+        row(2, "FJ", "CASE # 26-000124-CF-000001-CFAXMX"),
+        row(3, "J", "CASE # 26-000125-TT"),
+        row(4, "J", "CASE # CF 24-000126"),
+        row(5, "FJ", "CASE # 26-000127-FCAXMX"),
+        row(6, "SJ", "CASE #25-000128-SPAXMX"),
+        row(7, "SM", "OR BK 3100 PG 12", "TESTOWNER CREDIT UNION", "TESTOWNER B"),
+        row(8, "D", "LOT 9 TEST", "TESTOWNER C", "ESTATE"),
+        row(9, "DC", "", "TESTOWNER D", ""),
+    ]
+    t = FakeAcclaim(cfg, rows)
+    f = _adapter(sid, t).fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert t.gets == [cfg.form_url] and [u for u, _ in t.posts] == [cfg.search_url, cfg.grid_url]
+    assert t.posts[0][1] == {"Date": "12/01/2026"}
+    assert t.posts[1][1]["sort"] == "" and t.posts[1][1]["isFromDocDetail"] == "false"
+    assert body["excluded"] == 5
+    assert [r["case_number"] for r in body["rows"]] == ["26-000123-GCAXMX", "25-000128-SPAXMX",
+                                                         "", ""]  # fmt: skip
+    out = [(r.table, dict(r.row)) for r in _adapter(sid).normalize(f)]
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert {k: v["doc_type"] for k, v in inst.items()} == {
+        "2339101": "JUDGMENT_LIEN", "2339106": "RELEASE", "2339107": "RELEASE",
+        "2339108": "DEED"}  # fmt: skip
+    assert inst["2339101"]["recorded_seq"] == 2026 * 10**7 + 2339101
+    assert _roles(out, f"{sid}:2339101") == {"creditor": ["TESTOWNER BANK NA"],
+                                             "debtor": ["TESTOWNER A"]}  # fmt: skip
+    assert _roles(out, f"{sid}:2339107") == {"lender": ["TESTOWNER CREDIT UNION"],
+                                             "borrower": ["TESTOWNER B"]}  # fmt: skip
+    assert _roles(out, f"{sid}:2339108") == {"grantor": ["TESTOWNER C"]}  # ESTATE: a marker
+    assert not _issues(out)
+
+
+def test_a_remark_tells_a_lien_from_its_release() -> None:
+    # Hudson (NJ) indexes a federal lien and its release under one type, FEDERAL LIENS; the
+    # clerk writes RELEASE, WITHDRAWAL ... into Comments. Other remarks are not stored.
+    sid = "nj.hudson.recorder_index"
+    cfg = _cfg(sid)
+    assert cfg.keys("FEDERAL LIENS", "FTL", "release") == ("FEDERAL LIENS [RELEASE]",
+                                                           "FEDERAL LIENS")  # fmt: skip
+
+    def row(n: int, desc: str, note: str, p1: str = "TESTOWNER A", p2: str = "") -> dict[str, Any]:
+        return _raw(cfg, item_id=n, instrument=f"2026120102001{n:04d}", book_type="FTL",
+                    book_page="", doc_type=desc, party1=p1, party2=p2, type_note=note,
+                    recorded=_ms(2026, 12, 1, 15, 0, n))  # fmt: skip
+
+    rows = [
+        row(1, "FEDERAL LIENS", ""),
+        row(2, "FEDERAL LIENS", "release"),
+        row(3, "FEDERAL LIENS", " WITHDRAWAL "),
+        row(4, "FEDERAL LIENS", "APT 4B"),
+        row(5, "LIS PENDENS", "DISCHARGE", "TESTOWNER B", "TESTOWNER BANK NA"),
+        row(6, "LIS PENDENS", "FORECLOSE 12 TEST ST", "TESTOWNER C", "TESTOWNER BANK NA"),
+        row(7, "LIS PENDENS", "NOTING NOT NEEDED", "TESTOWNER D", "TESTOWNER BANK NA"),
+        row(8, "SATISFACTION", "", "TESTOWNER E", "TESTOWNER BANK NA"),
+    ]
+    body, out = _fetch_norm(sid, rows)
+    assert [r["type_note"] for r in body["rows"]] == [
+        "",
+        "RELEASE",
+        "WITHDRAWAL",
+        "",
+        "DISCHARGE",
+        "",
+        "NOTING NOT NEEDED",
+        "",
+    ]
+    kinds = {r["instrument_number"][-1]: r["doc_type"] for r in _of(out, "instrument")}
+    assert kinds == {"1": "TAX_LIEN_FEDERAL", "2": "RELEASE", "3": "RELEASE",
+                     "4": "TAX_LIEN_FEDERAL", "5": "RELEASE", "6": "LIS_PENDENS", "7": "OTHER",
+                     "8": "RELEASE"}  # fmt: skip
+    uid = f"{sid}:2026120102001000"
+    assert _roles(out, uid + "2") == {"debtor": ["TESTOWNER A"]}
+    assert _roles(out, uid + "8") == {"borrower": ["TESTOWNER E"],
+                                      "lender": ["TESTOWNER BANK NA"]}  # fmt: skip
+    assert not _issues(out)
+
+
+def test_pickens_lists_the_owner_first_and_ties_part_of_a_parcel() -> None:
+    sid = "sc.pickens.recorder_index"
+    cfg = _cfg(sid)
+
+    def row(n: int, code: str, book: str, p1: str, p2: str, parcel: str = "") -> dict[str, Any]:
+        return _raw(cfg, item_id=n, instrument=f"20261772{n}", book_type=book,
+                    book_page=f"3120/{n}", doc_type=code, party1=p1, party2=p2, parcel=parcel,
+                    recorded=_ms(2026, 12, 1, 16, 0, n))  # fmt: skip
+
+    rows = [
+        row(1, "DEED", "DE", "TESTOWNER A", "TESTOWNER B", "4123-45-67-8901 P/O"),
+        row(2, "L/FED TAX", "LN", "TESTOWNER B", "TESTOWNER IRS"),
+        row(3, "M/SAT", "MTG", "TESTOWNER B", "TESTOWNER BANK NA", "4123-45-67-8902"),
+        row(4, "L/MECH", "LN", "TESTOWNER B", "TESTOWNER ROOFING LLC", "4123-45-67-8902"),
+        row(5, "D/DEATH", "DE", "TESTOWNER C", ""),
+        row(6, "L/NOTICE LFR", "LN", "TESTOWNER D", "TESTOWNER UNITED STATES"),
+    ]
+    body, out = _fetch_norm(sid, rows)
+    assert body["excluded"] == 2
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert {k: v["doc_type"] for k, v in inst.items()} == {
+        "202617721": "DEED", "202617722": "TAX_LIEN_FEDERAL", "202617723": "RELEASE",
+        "202617724": "MECHANICS_LIEN"}  # fmt: skip
+    assert _roles(out, f"{sid}:202617722") == {"debtor": ["TESTOWNER B"],
+                                               "creditor": ["TESTOWNER IRS"]}  # fmt: skip
+    assert _roles(out, f"{sid}:202617723") == {"borrower": ["TESTOWNER B"],
+                                               "lender": ["TESTOWNER BANK NA"]}  # fmt: skip
+    parcels = {p["instrument_uid"].split(":")[1]: p["parcel_uid"]
+               for p in _of(out, "instrument_parcel")}  # fmt: skip
+    assert parcels == {"202617721": "45077-4123-45-67-8901",
+                       "202617723": "45077-4123-45-67-8902",
+                       "202617724": "45077-4123-45-67-8902"}  # fmt: skip
+
+
+def test_dauphin_verified_through_lender_first_satisfactions_and_upi_parcels() -> None:
+    sid = "pa.dauphin.recorder_index"
+    cfg = _cfg(sid)
+    form = ('<html><form id="Search"></form><span>Verified through: 12/09/2026 | Last CFN: '
+            "20260030462</span></html>")  # fmt: skip
+
+    def row(n: int, code: str, p1: str, p2: str, amount: float = 0.0, upi: str = ""
+            ) -> dict[str, Any]:  # fmt: skip
+        return _raw(
+            cfg,
+            item_id=n,
+            instrument=f"2026002805{n}",
+            book_type="OR",
+            book_page="",
+            doc_type=code,
+            party1=p1,
+            party2=p2,
+            consideration=amount,
+            parcel=upi,
+        )
+
+    rows = [
+        row(1, "DEED", "TESTOWNER A", "TESTOWNER B", 250000.0, "35-040-061-000-0000"),
+        row(2, "MTG", "TESTOWNER B", "TESTOWNER BANK NA", 200000.0, "35-040-061-000-0000"),
+        row(3, "SATP", "TESTOWNER MERS INC", "TESTOWNER C", upi="62-022-033-000-0000"),
+        row(4, "NAME CHANGE", "TESTOWNER D", "TESTOWNER E"),
+    ]
+    t = FakeAcclaim(cfg, rows, form=form)
+    a = _adapter(sid, t)
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert body["released_through"] == "2026-12-09" and body["excluded"] == 1
+    out = [(r.table, dict(r.row)) for r in a.normalize(f)]
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["20260028051"]["consideration"] == 250000.0
+    assert inst["20260028052"]["principal_amount"] == 200000.0
+    assert inst["20260028053"]["doc_type"] == "RELEASE"
+    assert _roles(out, f"{sid}:20260028053") == {"lender": ["TESTOWNER MERS INC"],
+                                                 "borrower": ["TESTOWNER C"]}  # fmt: skip
+    assert {p["parcel_uid"] for p in _of(out, "instrument_parcel")} == {
+        "42043-35-040-061-000-0000",
+        "42043-62-022-033-000-0000",
+    }
+    with pytest.raises(RuntimeError, match="after the released-through date"):
+        _adapter(sid, FakeAcclaim(cfg, rows, form=form)).fetch(FetchRequest({"day": "2026-12-10"}))
+
+
+def test_pend_oreille_reads_past_a_stale_released_through_date_and_drops_a_book() -> None:
+    # Pend Oreille (WA): the form has said 'Released through date: 09/29/2021' for years while
+    # the county keeps indexing (every later row marked U); the MARR book is never loaded.
+    sid = "wa.pend_oreille.recorder_index"
+    cfg = _cfg(sid)
+    assert not cfg.trust_released_through and cfg.exclude_book_types == {"MARR"}
+    form = ('<html><form id="schfrm"><input name="RecordDate"></form>'
+            "<div>Released through date: 09/29/2021 | Released through</div></html>")  # fmt: skip
+
+    def row(n: int, code: str, p1: str, p2: str, book: str = "OR", parcel: str | None = None
+            ) -> dict[str, Any]:  # fmt: skip
+        return _raw(cfg, item_id=n, instrument=f"202603636{n:02d}", book_type=book,
+                    doc_type=code, party1=p1, party2=p2, parcel=parcel, unverified="U",
+                    recorded=_ms(2026, 12, 1, 17, 12, n))  # fmt: skip
+
+    rows = [
+        row(1, "DOT", "TESTOWNER A", "TESTOWNER CREDIT UNION", parcel="PTN OF 453021310001"),
+        row(2, "FR", "TESTOWNER TITLE CO", "TESTOWNER B"),
+        row(3, "JUDGE", "TESTOWNER C", "TESTOWNER BANK NA", parcel="453021310002"),
+        row(4, "VOID", "VOID", "VOID"),
+        row(5, "LI", "TESTOWNER D", "TESTOWNER DEPARTMENT"),
+        row(6, "MARR", "TESTOWNER E", "TESTOWNER F", book="MARR"),
+        row(7, "AF", "TESTOWNER G", "TESTOWNER H", book="MARR"),
+    ]
+    a = _adapter(sid, FakeAcclaim(cfg, rows, form=form))
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert body["released_through"] == "2021-09-29" and body["excluded"] == 3
+    assert {r["doc_type"] for r in body["rows"]} == {"DOT", "FR", "JUDGE", "VOID"}
+    out = [(r.table, dict(r.row)) for r in a.normalize(f)]
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert {k: v["doc_type"] for k, v in inst.items()} == {
+        "20260363601": "DEED_OF_TRUST", "20260363602": "RELEASE", "20260363603": "COURT_ORDER",
+        "20260363604": "OTHER"}  # fmt: skip
+    assert inst["20260363601"]["recorded_seq"] == 2026 * 10_000_000 + 363601
+    assert _roles(out, f"{sid}:20260363602") == {"trustee": ["TESTOWNER TITLE CO"],
+                                                 "borrower": ["TESTOWNER B"]}  # fmt: skip
+    assert _roles(out, f"{sid}:20260363603") == {"other": ["TESTOWNER C", "TESTOWNER BANK NA"]}
+    assert _roles(out, f"{sid}:20260363604") == {}  # 'VOID' names nobody
+    assert {p["parcel_uid"] for p in _of(out, "instrument_parcel")} == {
+        "53051-453021310001", "53051-453021310002"}  # fmt: skip
+    assert "index_unverified" in _issues(out)
+    # A config that trusts the date refuses the same day.
+    with pytest.raises(RuntimeError, match="after the released-through date"):
+        _adapter(sid, FakeAcclaim(cfg, rows, form=form), trust_released_through=True).fetch(
+            FetchRequest({"day": "2026-12-01"})
+        )
+    # Without the book rule, an affidavit in the marriage book would load.
+    body = json.loads(
+        _adapter(sid, FakeAcclaim(cfg, rows, form=form), exclude_book_types=frozenset())
+        .fetch(FetchRequest({"day": "2026-12-01"}))
+        .content
+    )
+    assert body["excluded"] == 2 and "AF" in {r["doc_type"] for r in body["rows"]}
+
+
+def test_kendo_2023_captcha_variable_and_one_row_per_party_pair() -> None:
+    # Nevada (CA): the page sets 'var isCaptchaApplicable = false;' and the shared script runs
+    # the reCAPTCHA only when it is true; one grid row per Direct/Indirect pair.
+    sid = "ca.nevada.recorder_index"
+    cfg = _cfg(sid)
+
+    def row(n: int, inst: str, desc: str, p1: str, p2: str, apn: str = "") -> dict[str, Any]:
+        return _raw(cfg, item_id=n, instrument=inst, book_type="OR", book_page="",
+                    doc_type=desc, party1=p1, party2=p2, parcel=apn)  # fmt: skip
+
+    rows = [
+        row(1, "20260018124", "Abstract of Judgement", "TESTOWNER A", "TESTOWNER BANK NA",
+            "012345678"),
+        row(2, "20260018125", "Trust Deed", "TESTOWNER B", "TESTOWNER LENDER INC", "012345679"),
+        row(3, "20260018125", "Trust Deed", "TESTOWNER C", "TESTOWNER LENDER INC", "012345679"),
+        row(4, "20260018126", "State Release of Judgment", "TESTOWNER STATE", "TESTOWNER A"),
+        row(5, "20260018127", "Notice of Support Judgement", "TESTOWNER D", "TESTOWNER COUNTY"),
+    ]  # fmt: skip
+    form = FORM + "<script> var isCaptchaApplicable = false; </script>"
+    t = FakeAcclaim(cfg, rows, form=form)
+    a = _adapter(sid, t)
+    f = a.fetch(FetchRequest({"day": "2026-12-01"}))
+    body = json.loads(f.content)
+    assert t.posts[1][1] == {"captcha": "", "RecordDate": "12/1/2026",
+                             "X-Requested-With": "XMLHttpRequest"}  # fmt: skip
+    assert t.posts[2][1]["sort"] == "" and body["excluded"] == 1
+    out = [(r.table, dict(r.row)) for r in a.normalize(f)]
+    inst = {r["instrument_number"]: r["doc_type"] for r in _of(out, "instrument")}
+    assert inst == {"20260018124": "ABSTRACT_OF_JUDGMENT", "20260018125": "DEED_OF_TRUST",
+                    "20260018126": "RELEASE"}  # fmt: skip
+    assert _roles(out, f"{sid}:20260018124") == {"debtor": ["TESTOWNER A"],
+                                                 "creditor": ["TESTOWNER BANK NA"]}  # fmt: skip
+    assert _roles(out, f"{sid}:20260018125") == {"borrower": ["TESTOWNER B", "TESTOWNER C"],
+                                                 "lender": ["TESTOWNER LENDER INC"]}  # fmt: skip
+    assert _roles(out, f"{sid}:20260018126") == {"creditor": ["TESTOWNER STATE"],
+                                                 "debtor": ["TESTOWNER A"]}  # fmt: skip
+    assert [p["parcel_uid"] for p in _of(out, "instrument_parcel")] == [
+        "06057-012345678",
+        "06057-012345679",
+    ]
+    on = FORM + "<script>var isCaptchaApplicable = true;</script>"
+    with pytest.raises(CaptchaRequired):
+        _adapter(sid, FakeAcclaim(cfg, rows, form=on)).fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_captcha_switches_and_released_dates() -> None:
+    assert not acclaim.captcha_required("<script> var isCaptchaApplicable = false; </script>")
+    assert acclaim.captcha_required("<script>var isCaptchaApplicable = true;</script>")
+    assert acclaim.captcha_required("var isCaptchaApplicable='True';")
+    assert not acclaim.captcha_required("if (isCaptchaApplicable == true) { submit(); }")
+    assert not acclaim.captcha_required("if (false === true) { grecaptcha.execute(); }")
+    assert acclaim.captcha_required("if (true === true) { grecaptcha.execute(); }")
+    assert acclaim.released_through("Released through date: 12/9/2026 |") == date(2026, 12, 9)
+    assert acclaim.released_through("Verified through: 12/16/2026 | Last CFN") == date(2026, 12, 16)
+    assert acclaim.released_through("As of 12/17/2026") is None

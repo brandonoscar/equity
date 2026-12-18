@@ -1,0 +1,107 @@
+# Okeechobee County (FL) Clerk of the Circuit Court, LandmarkWeb Official Records search
+# (pioneer.okeechobeelandmark.com/LandmarkWebLive). Read by src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-17: record-date searches returned 53 documents on 2026-12-01, 99 on
+# 2026-12-02, 51 on 2026-12-08 and 64 on 2016-12-12 (the search offers "Show first 200 / 700 /
+# 3000 / 5000 records"). No reCAPTCHA on the search page (ReCaptchaSiteKeyV3Active is empty and
+# no section carries a site key).
+#
+# The grid's Doc Type column holds the description. Only descriptions seen on those days and in
+# a 2026-10-01..12-15 search for judgments, liens, lis pendens, satisfactions and releases are
+# mapped (with roles), plus a few whose name says what they are (roles other); any other loads
+# as OTHER with the description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Directions, read from the rows: deeds direct = grantor; mortgages direct = borrower, reverse
+# = lender; civil judgments and certified copies of court judgments direct = creditor (credit
+# unions, debt buyers, card issuers, the Clerk for costs), reverse = debtor; liens direct =
+# lienor (code enforcement, the Department of Revenue, the IRS, contractors), reverse = debtor;
+# satisfactions and releases direct = the releasing creditor; assignments direct = assignor.
+# FINANCING STATEMENT/UCC holds statements and their terminations alike, so its roles are
+# other. TERMINATION here is a notice of commencement's termination.
+#
+# Older records carry a book and page (official records book "O"); later ones only the
+# 10-digit, year-prefixed clerk file number. The switch came between 2018-06-01 (all 34 with a
+# book) and 2020-06-01 (none of 72). DocLinks cite either ("O 8123 / 456" or "2026001234"; more
+# behind "_PLUS_"), hence doc_links: instrument. A link citing a booked record by its file
+# number does not meet that record's key (its book and page): at most 8 of about 530 sampled
+# links.
+#
+# The legal column starts with the parcel id as the clerk writes it ("1-15-37-35-0A00-00001-
+# A000"); the Property Appraiser and the Florida DOR roll write it without dashes, so
+# parcel_strip removes them (9 of 10 sampled ids matched the statewide cadastral, CO_NO 57).
+# Court records carry the case number instead ("47 2026 CA 000123", "2026 000123 SC").
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CIVIL JUDGMENT and CERTIFIED COPY OF COURT JUDGMENT are JUDGMENT_LIEN. In Florida a
+#    recorded certified copy of a judgment is a lien on the debtor's real property in the
+#    county (Fla. Stat. 55.10) only if it meets that statute's requirements (e.g. the
+#    creditor's address). We do not check that here.
+#  - exclude_legal drops any row whose legal line is a criminal, juvenile, family-law, mental
+#    health or guardianship case number (CF, MM, CT, MO, CO, CJ, DP, DR, MH, GA). In
+#    2026-10-01..12-15 that was about half the CERTIFIED COPY OF COURT JUDGMENT rows (CF 24,
+#    MM 24, CT 7: costs and fines judgments, the State's; Martin excludes those as a doc type),
+#    a few satisfactions of them and one DR lis pendens. Civil (CA, CC, SC) and probate (CP)
+#    case numbers stay.
+#  - JUDGMENT is excluded: of 38 rows, 32 were DR (family law) and 2 CJ (juvenile) cases; one
+#    was a CA (civil) case and is lost with them. COURT PAPER (DR cases) is excluded too.
+#  - PARTIAL RELEASE refs the record it acts on only when the row has exactly one parcel id.
+#  - exclude: criminal and juvenile judgments and papers, domestic-relations copies and
+#    satisfactions, vital records and military discharges are not loaded at all (data
+#    minimization).
+source_id: fl.okeechobee.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-17 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12093"
+base_url: https://pioneer.okeechobeelandmark.com/LandmarkWebLive
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 5000
+page_size: 500
+parcel_pattern: '^\d-\d{2}-\d{2}-\d{2}-[0-9A-Z]{4}-\d{5}-[0-9A-Z]{4}$'
+parcel_strip: "-"
+doc_links: instrument
+exclude_legal: '^(?:\d{2,4}\s+)?(?:\d{3,7}\s+)?(?:CF|MM|CT|MO|CO|CJ|DP|DR|MH|GA)(?:\s+\d|\s*$)'
+exclude: [ARCHIVED MARRIAGES, CERTIFIED COPY OF DOMESTIC RELATION CASE,
+          CERTIFIED COPY OF JUVENILE JUDGMENT, COURT PAPER, COURT PAPER CRIMINAL,
+          COURT PAPER JUVENILE, CRIMINAL JUDGMENT, DEATH CERTIFICATE, DOMESTIC SATISFACTION,
+          JUDGMENT, JUVENILE SATISFACTION, MARRIAGE LICENSE, MARRIAGE RECORD,
+          MILITARY DISCHARGE/SEPARATION, ORDER CRIMINAL]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE MANUAL: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE NO DOCS: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE NO INTANGIBLE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  CIVIL JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  CERTIFIED COPY OF COURT JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor,
+                                     reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor,
+                    ref: partial_release}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  MODIFICATION: {doc_type: MODIFICATION, direct: other, reverse: other, ref: modifies}
+  FINANCING STATEMENT/UCC: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  ORDER CIVIL: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  EASEMENT: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  RESTRICTION: {doc_type: RESTRICTIVE_COVENANT, direct: other, reverse: other}
+  AGREEMENT AND/OR CONTRACT FOR DEED: {doc_type: LAND_CONTRACT, direct: other, reverse: other}
+  TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  PROBATE DOCUMENT: {doc_type: OTHER, direct: other, reverse: other}
+  COURT PAPER CIVIL: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://pioneer.okeechobeelandmark.com/LandmarkWebLive
+  summary: "Okeechobee County Clerk LandmarkWeb Official Records search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'Okeechobee County Clerk's Office presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. Okeechobee County Clerk's Office makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... Okeechobee County Clerk's Office shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download (the footer is a bare vendor copyright line). Access to public records is governed by Fla. Stat. ch. 119. pioneer.okeechobeelandmark.com/robots.txt: 404 (no rules), re-read 2026-12-17. One request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

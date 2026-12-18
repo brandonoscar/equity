@@ -1,0 +1,248 @@
+# Chelan County (WA) Auditor, AcclaimWeb official public records index
+# (acclaim.co.chelan.wa.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation (2012). A guest accepts the
+# disclaimer (an agent/user login exists and is never used) and searches by Record Date. One
+# recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N},
+#                                              ordered by instrument number, up to 500 rows a
+#                                              page (the X-Requested-With form field is
+#                                              required)
+# Grid row: InstrumentNumber (the Auditor File Number, a 7-digit county-wide sequence:
+# 2449373 on 2016-12-12, 2626506 on 2026-09-01), RecordDate ('/Date(ms)/', converted to
+# Pacific time), BookPage (survey and plat book/page only), DocType (the type CODE, e.g. DT,
+# FULLREC, APPT; the form's list gives the descriptions, quoted below), DirectName,
+# IndirectName (one name each: the first party of each side), DocLegalDescription, U
+# (unverified), TransactionItemId. No consideration, parcel id, book type or case number. An
+# instrument indexed under two types is two rows (40 of 3,890 rows read): one document.
+# recorded_seq = year * 10^7 + the file number.
+#
+# Volume (live, 2026-12-17): 92 rows on 2026-09-01, 99 on 2016-12-12; Sundays (2016-12-11,
+# 2026-11-15) echo the search form (an empty day). The form showed "Released through date:
+# 09/10/2026": the index is verified about 3 months behind recording (2026-12-01 answers 36
+# rows, every one marked U). A 2-month Document Type search (all types) and 2-year searches
+# for the debt types read 3,890 rows: D 661, DT 570, FULLREC 456, APPT 366, GOVREL 336,
+# GOVLIEN 252, REL 160, MA 138, MC 114, EASE 83, ASMTDT 58, FTL 53, LIEN 51, JUDGE 43, NTS 21,
+# LP 12.
+#
+# Party direction (read on those rows; names classified by kind, never printed): Direct is
+# the borrower on DT (person > lender 407 of 570) and MTG; the trustee (a title company) on
+# FULLREC (368 of 456) and PTREC, the borrower Indirect; the lender on APPT (lender > title
+# company 317 of 366: appointment of successor trustee) and ASMTDT (lender > lender); the
+# debtor on FTL (> United States, all 53), LIEN (owner > contractor or claimant on most of 51)
+# and JUDGE (person > lender 14, person > person 7 of 43); the releasing creditor on FTLR
+# (United States > debtor), FTLPR and REL (lender, contractor, United States or county >
+# owner); the defendant (owner) on LP; the grantor on D and TOD. On NTS (notice of trustee
+# sale) the Indirect is the borrower (lender or trustee > owner 16 of 21). PTREL and ASMT are
+# mixed.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - WA: which recorded documents are judgment liens under WA law is not settled here (no
+#    judgment_filings.yaml entry; a WA judgment is a lien from entry in its own county,
+#    RCW 4.56.190-.200). JUDGE (NOTICE OF JUDGMENT) is COURT_ORDER (debtor, creditor), as
+#    wa.garfield maps JUDGMENT; the grid has no case number, so a family-court judgment filed
+#    as JUDGE could not be told apart.
+#  - Not loaded at all (data minimization, a person rather than property or debt): GOVLIEN
+#    (LIEN - GOVERNMENT) and GOVREL (RELEASE OF LIEN - GOVERNMENT): 235 of 252 GOVLIEN and
+#    321 of 336 GOVREL rows read name the Department of Social and Health Services (child
+#    support or benefit recovery); the rest (Employment Security 7, a city 5, Revenue 1,
+#    Ecology 1, other 3 liens) are dropped with them, since the type cannot tell them apart. Also WAGELIEN, WAGEASMT, WAGEREL (wage
+#    liens and assignments), DC (death certificates), MA and MC (marriage), NC (name change),
+#    WILL, CPA (community property agreements), SEALED, PS (process server registrations),
+#    OATH, and the unused file numbers of the military-discharge and marriage series.
+#  - FULLREC and PTREC are RELEASE and PARTIAL_RELEASE with the trustee (not the lender) as
+#    Direct; APPT is SUBSTITUTE_TRUSTEE (lender, trustee). NTS and NTSCOM are NOTICE_OF_SALE
+#    (other, borrower); NOD (notice of discontinuance of a trustee's sale) is OTHER.
+#  - LIEN is STATUTORY_LIEN (debtor, creditor), mostly construction liens; LIENWWS (water/
+#    sewer district) is STATUTORY_LIEN other/other (none in the rows read).
+#  - index_lag_days 120: a day is planned once it is 120 days old, past the ~3-month
+#    released-through lag seen on 2026-12-17; fetch() still refuses any day after the
+#    released-through date.
+
+platform: acclaim
+source_id: wa.chelan.recorder_index
+county_fips: "53007"
+base_url: https://acclaim.co.chelan.wa.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+  # A day with no documents (2016-12-11 and 2026-11-15 read 2026-12-17) comes back as the
+  # search form with the date filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: InstrumentNumber-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: America/Los_Angeles
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^(\\d+)$"
+type_suffixes: []
+# 'PUBLIC' / 'THE PUBLIC' as the Indirect of plats, surveys and dedications names nobody.
+placeholder_names: [PUBLIC, THE PUBLIC]
+consideration_doc_types: []
+amount_doc_types: []
+exclude_case_patterns: []
+# Sample day used by health(): a weekday before the released-through date with the common
+# types (92 documents).
+health: {day: 2026-09-01, min_total: 40}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 09/10/2026" on 2026-12-17, 98 days back); fetch() refuses a day after the
+# released-through date.
+index_lag_days: 120
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - GOVLIEN      # LIEN - GOVERNMENT
+  - GOVREL       # RELEASE OF LIEN - GOVERNMENT
+  - WAGELIEN     # WAGE LIEN
+  - WAGEASMT     # WAGE ASSIGNMENT
+  - WAGEREL      # RELEASE OF WAGE LINE
+  - DC           # DEATH CERTIFICATE
+  - MA           # MARRIAGE APPLICATION
+  - MC           # MARRIAGE CERTIFICATION
+  - NC           # NAME CHANGE
+  - WILL         # WILL
+  - CPA          # COMMUNITY PROPERTY AGREEMENT
+  - SEALED       # SEALED
+  - PS           # PROCESS SERVER
+  - OATH         # OATH
+  - UAFN - MILITARY  # UNUSED AUDITOR FILE NUMBER (military discharge series)
+  - UAFN-MA      # UNUSED AUDITOR FILE NUMBER (marriage series)
+# code: {doc_type, party1: role, party2: role}  (the form's description in the comment)
+types:
+  # judgments
+  "JUDGE": {doc_type: COURT_ORDER, party1: debtor, party2: creditor}            # NOTICE OF JUDGMENT
+  # liens and their releases
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}          # LIEN
+  "LIENWWS": {doc_type: STATUTORY_LIEN, party1: other, party2: other}           # LIEN - WATER/SEWER DIST
+  "RELWS": {doc_type: RELEASE, party1: other, party2: other}                    # RELEASE OF LIEN - WATER/SEWER DIST
+  "FTL": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}         # FED TAX LIEN NOTICE
+  "FTLR": {doc_type: RELEASE, party1: creditor, party2: debtor}                 # FED TAX LIEN REL
+  "FTLPR": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}        # FED TAX LIEN PT REL
+  "REL": {doc_type: RELEASE, party1: creditor, party2: debtor}                  # RELEASE
+  "PTREL": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}            # PARTIAL RELEASE
+  "LP": {doc_type: LIS_PENDENS, party1: other, party2: other}                   # LIS PENDENS
+  # deeds of trust, mortgages and trustee's sales
+  "DT": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}             # DEED OF TRUST
+  "MTG": {doc_type: MORTGAGE, party1: borrower, party2: lender}                 # MORTGAGE
+  "FULLREC": {doc_type: RELEASE, party1: trustee, party2: borrower}             # FULL RECONVEYANCE
+  "PTREC": {doc_type: PARTIAL_RELEASE, party1: trustee, party2: borrower}       # PARTIAL RECONVEYANCE
+  "APPT": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}       # APPOINTMENT
+  "ASMTDT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}          # ASSIGNMENT OF DEED OF TRUST
+  "SUBAGMT": {doc_type: SUBORDINATION, party1: other, party2: other}            # SUBORDINATION AGREEMENT
+  "NTS": {doc_type: NOTICE_OF_SALE, party1: other, party2: borrower}            # NOTICE OF TRUSTEE SALE
+  "NTSCOM": {doc_type: NOTICE_OF_SALE, party1: other, party2: borrower}         # NOTICE OF TRUSTEE SALE - COMMERCIAL LOAN
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}           # UCC
+  # conveyances
+  "D": {doc_type: DEED, party1: grantor, party2: grantee}                       # DEED
+  "TOD": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}   # TRANSFER ON DEATH DEED
+  "CONT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}           # REAL ESTATE CONTRACT
+  # other documents with a known kind
+  "EASE": {doc_type: EASEMENT, party1: other, party2: other}                    # EASEMENT
+  "COVEN": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}       # COVENANTS
+  "HMSTD": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}      # HOMESTEAD
+  "POA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}            # POWER OF ATTORNEY
+  "AFFD": {doc_type: AFFIDAVIT, party1: other, party2: other}                   # AFFIDAVIT
+  "AC": {doc_type: AFFIDAVIT, party1: other, party2: other}                     # AFFIDIVIT CORRECTION
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}                      # LEASE
+  "SUBLEASE": {doc_type: LEASE, party1: other, party2: other}                   # SUBLEASE
+  "OGL": {doc_type: LEASE, party1: other, party2: other}                        # OIL/GAS LEASE
+  "LOB": {doc_type: LEASE, party1: other, party2: other}                        # LEASE WITH OPTION TO BUY
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - ADD          # ADDENDUM
+  - AGENT        # AGENT TO RECEIVE CLAIMS
+  - AGMT         # AGREEMENT
+  - AGMTNR       # AGREEMENT NON REAL ESTATE
+  - AMND         # AMENDMENT
+  - ARTINC       # ARTICLES OF INCORPORATION
+  - ASMT         # ASSIGNMENT (mixed direction)
+  - ASMTCD       # ASSIGNMENT CONTRACT & DEED
+  - ASMTSUB      # ASSIGNMENT SUBLEASE
+  - ASMP         # ASSUMPTION
+  - BLA          # BOUNDARY ADJUSTMENT
+  - BOND         # BOND
+  - BUDGET       # ANNUAL BUDGET
+  - BYLAWS       # BY-LAWS
+  - CE           # CERTIFICATE EXEMPTION
+  - CERT         # CERTIFICATE
+  - DEC          # DECLARATION
+  - DECPAY       # DECLARATION OF PAYMENT
+  - DF           # DECLARATION FORFEITURE C/D
+  - DMI          # DORMANT MINERAL INTEREST
+  - GOOBS        # GOING OUT OF BUSINESS SALE
+  - INAGMT       # INTERLOCAL AGMT
+  - IRS          # IRS MISC RECORDING
+  - LANDUSE      # LAND USE
+  - LCR          # LAND CORNER RECORD
+  - MHA          # MANUFACTURED HOME APPLICATION
+  - MISC         # MISCELLANEOUS
+  - MM           # MINING MISC
+  - NIF          # NOTICE INTENT FORFEIT
+  - NL           # NOTICE OF LOCATION
+  - NOD          # NOTICE OF DISCONTINUANCE
+  - NOT          # NOTICE
+  - NOTASG       # NOT ASSIGNED
+  - OBJECTDEC    # OBJECTION TO DECLARATION OF PMT
+  - OPT          # OPTION
+  - ORD          # ORDINANCE
+  - PA           # PLAT ALTERATION
+  - PAT          # PATENT
+  - PL           # PROOF OF LABOR
+  - PLAT         # PLAT
+  - RAST         # RESIGNATION OF TRUSTEE
+  - RES          # RESOLUTION
+  - REV          # REVOCATION
+  - SP           # SHORT PLAT
+  - SURVEY       # SURVEY REGULAR/PLATTED
+  - TRUST        # TRUST
+  - UAFN         # UNUSED AUDITOR FILE NUMBER
+  - UAFN - MINING
+  - UAFN-PLAT
+  - UAFN-SP
+  - UAFN-SV
+  - UAFN-UCC
+  - UCCA         # UCC ASSIGNMENT
+  - UCCC         # UCC CONTINUATION
+  - UCCM         # UCC AMENDMENT
+  - UCCP         # UCC PARTIAL RELEASE
+  - UCCR         # UCC RELEASE
+  - UCCT         # UCC TERMINATION
+  - VAC          # VACATION
+  - WATER        # WATER
+terms:
+  url: https://acclaim.co.chelan.wa.us/AcclaimWeb/
+  summary: "Chelan County Auditor AcclaimWeb official public records (Harris Recording Solutions): guest search after a disclaimer click-through; an agent/user login exists and is never used. Disclaimer, read in full 2026-12-17: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Footer: 'Copyright 2026 (c) Acclaim, is a registered trademark of HARRIS RECORDING SOLUTIONS' (a copyright footer, no use terms). No automation, robot, scraping, data-mining, bulk or redistribution clause; no reCAPTCHA, Cloudflare or other challenge on the pages (acclaim.captcha_required false on the form). acclaim.co.chelan.wa.us/robots.txt: HTTP 404, no robots file (RFC 9309: no restrictions; read 2026-12-17). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

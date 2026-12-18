@@ -1,0 +1,291 @@
+# Pend Oreille County (WA) Auditor, AcclaimWeb official public records index
+# (aptitudeweb.pendoreille.org/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation (2012). A guest accepts the
+# disclaimer ("Public access does not require a login"; a support login exists and is never
+# used) and searches by Record Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N}, up
+#                                              to 500 rows a page (the X-Requested-With form
+#                                              field is required)
+# Grid row: InstrumentNumber (the Auditor File Number: the year and a 7-digit county-wide
+# sequence, 20160326940 on 2016-12-12, 20260363737 on 2026-12-14), RecordDate ('/Date(ms)/',
+# converted to Pacific time), BookType (OR official records, SURV, SHORT and PLAT surveys and
+# plats, MARR marriage certificates), BookPage (survey and plat book/page only), DocType (the
+# type CODE, e.g. DOT, FR, SUBTR; the form's list gives the descriptions, quoted below),
+# DirectName, IndirectName (one name each: the first party of each side), ParcelNumber (the
+# 12-digit APN, e.g. 453021310001 = range 45, township 30, section 21, ...; null on 53 of the
+# 208 day rows read: releases, liens, surveys, vital records), DocLegalDescription, U (unverified),
+# TransactionItemId. No consideration or case number. Every instrument read was one row.
+# recorded_seq = year * 10^7 + the 7-digit sequence.
+#
+# Released-through date (why trust_released_through is false): the form says "Released
+# through date: 09/29/2021" (read 2026-12-17), yet every weekday read through 2026-12-14 has
+# rows (5 to 21 a day), all marked U (unverified), as are the rows of 2021-09-28; the rows of
+# 2016-12-12 are not marked. The county keeps indexing and has stopped verifying (or stopped
+# moving the date). fetch() therefore reads days after the released-through date, and each
+# unverified entry's U flag gives its document an index_unverified data_issue.
+#
+# Volume (live, 2026-12-17): 13 rows on 2026-12-01, 5 to 21 on the 13 other weekdays of
+# 2026-11-16..2026-12-14 read, 34 on 2021-09-28, 10 on 2016-12-12; Sunday 2026-12-06 echoes
+# the search form (an empty day). Types on those 208 rows: D 45, FR 29, SUBTR 26, DOT 24,
+# RECONV 14, AF 7, SURV 7, TOD 5, LI 5, ASN 4, REL DSHS 4, MARR 3, MOD 3, others 1 or 2. The
+# Document Type search allows at most 366 days and fails (HTTP 500) for all types at once;
+# one-year searches (2025-12-15..2026-12-14) by type read: REL DSHS 97, LI 63, MARR 62,
+# UCC 19, MHTE 20, LIEN 20, RELEAS 19, JUDGE 15, SAT 12, PAREL 8, LIS 7, REL/GOV 7, CPA 7,
+# REL/WS 6, SUBAG 3, IRS 3, REIRS 3, RE/MT 3, NOTS 2, WRITEX 1, UCC2 1, DD214 1, DISSO 1;
+# none of ABSTJG, JDGSUM, FEDLIEN, LIEN/GOV, RE/LI, SATLI, SATJU, RELJDG, ESD/LI, ES/REL,
+# RELESD, LIEN/WS, SHLEVY, SHERF, EXCUT, TAX, TXDEED, ASDOT, QCD, WD, PARREC, PRECON, DSHPRE,
+# PHYSLI, NOTFOR, RE/CT, WILL, GUARD, DISCH or HOME. Every one-year search also returns the
+# year's 5 VOID entries (DirectName and IndirectName 'VOID').
+#
+# Party direction (read on the 578 distinct rows above; names classified by kind, never
+# printed): Direct is the borrower on DOT (person > lender, MERS or housing finance 19 of 24,
+# person > person 5) and MT (person > HUD 1); the trustee (a title company, trustee service or
+# credit union as trustee) on FR and RECONV (organization > person 26 of 43, person > person
+# 13), the borrower Indirect; the lender or MERS on SUBTR (Direct an organization on all 26,
+# Indirect a title company or trustee service) and AP/TE (2 of 2); the assignor on ASN and
+# AS/MT (lender or MERS > servicer or MERS, 5 of 5); the debtor on IRS (person > IRS, 3 of 3),
+# LIEN (owner > town, LLC, contractor or DSHS 11, person > person 5, an organization Direct 4
+# of 20) and UCC/UCC2 (person > lender or finance company 15, organization > organization 4,
+# person > person 1 of 20); the releasing creditor on REIRS (IRS > person, 3 of 3), REL/WS
+# (town or district > owner, every row read), RE/MT (HUD > person, 3 of 3), SAT (organization
+# > person 7, person > person 3, organization > organization 1, person > organization 1 of 12)
+# and RELEAS (organization > person 10, person > person 4, person > organization 3,
+# organization > organization 2 of 19); the grantor on D (person > person 30, organization >
+# person 7, person > organization 5, organization > organization 2 of 45), PEREPD and TOD.
+# JUDGE is mixed (person > person 7, person > organization 4, organization > person 3,
+# organization > organization 1 of 15); LIS (person > person 6 of 7), PAREL, NOTS and MOD are
+# mixed or person > person.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - WA: which recorded documents are judgment liens under WA law is not settled here (no
+#    judgment_filings.yaml entry; a WA judgment is a lien from entry in its own county,
+#    RCW 4.56.190-.200). JUDGE (JUDGMENT) is COURT_ORDER with both parties other, because its
+#    direction is mixed on the rows read (the creditor is Direct on some, the debtor on
+#    others); the grid has no case number, so a family-court judgment filed as JUDGE could not
+#    be told apart. ABSTJG (JUDGMENT), JDGSUM, DEFJDG, DFJUD, CONJDT, STPJDG, PDJDNT,
+#    ASJUDG, SATJU, RELJDG and PRJUD had no rows in a year and are left unmapped (OTHER with an
+#    unknown_doc_code data_issue if one turns up).
+#  - Not loaded at all (data minimization, a person rather than property or debt):
+#    the MARR book (marriage certificates; exclude_book_types), and the types LI (DSHS LIEN:
+#    child support or benefit recovery, 62 of 63 rows name the Department of Social and Health
+#    Services), REL DSHS and DSHPRE (its releases; 97 of 97 REL DSHS rows name DSHS), LI/COR
+#    (LIEN CORRECTION, the LI series), LIEN/GOV and REL/GOV (government lien and its release:
+#    3 of the 7 REL/GOV rows read name DSHS, 4 a city; the type cannot tell them apart, as
+#    Chelan's GOVLIEN/GOVREL); vital records (MARR, RERMAR, BIRTH, BRTHRG, DEATH), family
+#    records (DSMAR, DISSO, DCDISS, CHGCUS, GUARD, TMPGRD, NAMCH, the community and separate
+#    property agreements CPA, AGCOMM, AFCOMM, AMDCPA, CORCPA, REVCPA, RVCPA, RCPA, RESCPA,
+#    SEPPAG, and wills WILL, SUPLWT, AFWILL, LVGWIL), military discharges (DD214, DD256N, and
+#    DISCH (DISCHARGE), no rows in a year, excluded as the likely older discharge series),
+#    ABCITZ (abandoned citizenship), OATH and APTOAT (oaths of office), PROCESS SERVERS.
+#    Ask: LIEN (generic) names DSHS as the creditor on 3 of 20 rows read; it is loaded as a
+#    STATUTORY_LIEN (most are construction and utility liens) and the type cannot tell them
+#    apart. ESD/LI, ES/REL and RELESD (Employment Security liens and releases: employers'
+#    unpaid taxes or a person's benefit overpayment) had no rows in a year and are left
+#    unmapped.
+#  - FR and RECONV are RELEASE with the trustee (not the lender) as Direct; SUBTR and AP/TE are
+#    SUBSTITUTE_TRUSTEE (lender, trustee). NOTS (notice of trustee sale) is NOTICE_OF_SALE
+#    other/other (mixed on 2 rows). MHTE (mobile home title elimination) is
+#    AFFIDAVIT_OF_AFFIXATION (owner > 'THE PUBLIC' or 'PUBLIC' on 19 of 20).
+#  - Mapped by analogy (same description as a type read, no rows of their own): FEDLIEN as IRS
+#    (both 'FEDERAL TX LIEN'), NOTLP as LIS, DOT2 as DOT, PARREC and PRECON as FR (partial),
+#    ASDOT as ASN, and the deed codes QCD, WD, BARSD, GRANT, PRDEED, EXE DE, SHERF and TXDEED as
+#    D (grantor, grantee).
+#  - Parcel: 12 digits, optionally 'PTN OF ' (part of the parcel, 1 row). 4-, 5- and 11-digit
+#    numbers (7 of 208 rows) and '9999- <APN>' (1) load with an unparsable_parcel_number
+#    data_issue. There is no Pend Oreille parcel source yet; the parcel_uid is '53051-<APN>'.
+#  - index_lag_days 7: rows appear within days of recording (2026-12-14 read on 2026-12-17).
+
+platform: acclaim
+source_id: wa.pend_oreille.recorder_index
+county_fips: "53051"
+base_url: https://aptitudeweb.pendoreille.org/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+  # A day with no documents (Sunday 2026-12-06, read 2026-12-17) comes back as the search
+  # form with the date filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: America/Los_Angeles
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d{7})$"
+type_suffixes: []
+# 'PUBLIC' / 'THE PUBLIC' as the Indirect of affidavits, oaths, notices and title
+# eliminations, and 'VOID' on both sides of a voided file number, name nobody.
+placeholder_names: [PUBLIC, THE PUBLIC, VOID]
+consideration_doc_types: []
+amount_doc_types: []
+exclude_case_patterns: []
+# The form's "Released through date: 09/29/2021" has not moved while rows marked U keep
+# coming (see the comment above): fetch() reads days after it.
+trust_released_through: false
+# Sample day used by health(): a recent weekday (13 documents).
+health: {day: 2026-12-01, min_total: 5}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+min_interval_s: 3.0
+index_lag_days: 7
+page_size: 500
+parcel:
+  pattern: "^(?:PTN OF )?(\\d{12})$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_book_types:
+  - MARR         # marriage certificates
+exclude_types:
+  - LI           # DSHS LIEN
+  - REL DSHS     # RELEASE DSH
+  - DSHPRE       # DSH PARTIAL REL
+  - LI/COR       # LIEN CORRECTION
+  - LIEN/GOV     # GOVERMENT LIEN
+  - REL/GOV      # GOV RELEASE/LIEN
+  - MARR         # CERT MARRIAGE
+  - RERMAR       # RE-RECORD MARR
+  - BIRTH        # BIRTH CERT
+  - BRTHRG       # BIRTH REGISTRAT
+  - DEATH        # DEATH CERTIFICA
+  - DSMAR        # DISS MARRIAGE
+  - DISSO        # DISSOLUTION
+  - DCDISS       # DECREE OF DISSO
+  - CHGCUS       # CHANGE CUSTODY
+  - GUARD        # GUARDIANSHIP
+  - TMPGRD       # TEMP GUARDIANSP
+  - NAMCH        # NAME CHANGE
+  - CPA          # COMM PROP AGMT
+  - AGCOMM       # COMM PROP AG
+  - AFCOMM       # AFF COMMPROP AG
+  - AMDCPA       # AMEND CPA
+  - CORCPA       # CORRECTED/CPA
+  - REVCPA       # REVOKE CPA
+  - RVCPA        # REVOKE CPA
+  - RCPA         # REV COM PRO AGT
+  - RESCPA       # RESICISSION
+  - SEPPAG       # SEPARATE PRPAGR
+  - WILL         # WILL
+  - SUPLWT       # SUPP LAST WILL
+  - AFWILL       # AFF OF WILL
+  - LVGWIL       # LIVING WILL
+  - DD214        # DD214
+  - DD256N       # DD256N
+  - DISCH        # DISCHARGE
+  - ABCITZ       # ABAN CITIZENSHP
+  - OATH         # OATH OF OFFICE
+  - APTOAT       # APPOINT & OATH
+  - PROCESS SERVERS  # PROCESS SERVERS
+# code: {doc_type, party1: role, party2: role}  (the form's description in the comment)
+types:
+  # judgments
+  "JUDGE": {doc_type: COURT_ORDER, party1: other, party2: other}                # JUDGMENT
+  "WRITEX": {doc_type: EXECUTION, party1: other, party2: other}                 # WRIT/EXECUTION
+  # liens and their releases
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}          # LIEN
+  "LIEN/WS": {doc_type: STATUTORY_LIEN, party1: other, party2: other}           # WATER/SEWER LIEN
+  "REL/WS": {doc_type: RELEASE, party1: creditor, party2: debtor}               # WATER/SEWER RELEASE OF LIEN
+  "IRS": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}         # FEDERAL TX LIEN
+  "FEDLIEN": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}     # FEDERAL TX LIEN
+  "REIRS": {doc_type: RELEASE, party1: creditor, party2: debtor}                # REL FED TX LIEN
+  "RELEAS": {doc_type: RELEASE, party1: creditor, party2: debtor}               # RELEASE
+  "SAT": {doc_type: RELEASE, party1: creditor, party2: debtor}                  # SATISFACTION
+  "PAREL": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}            # PARTIAL RELEASE
+  "LIS": {doc_type: LIS_PENDENS, party1: other, party2: other}                  # LIS PENDENS
+  "NOTLP": {doc_type: LIS_PENDENS, party1: other, party2: other}                # NOTICE LIS PEND
+  # deeds of trust, mortgages and trustee's sales
+  "DOT": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}            # DEED OF TRUST
+  "DOT2": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}           # DEEDOFTRST(2ND)
+  "MT": {doc_type: MORTGAGE, party1: borrower, party2: lender}                  # MORTGAGE
+  "RE/MT": {doc_type: RELEASE, party1: lender, party2: borrower}                # REL MORTGAGE
+  "FR": {doc_type: RELEASE, party1: trustee, party2: borrower}                  # FULL RECONVEY
+  "RECONV": {doc_type: RELEASE, party1: trustee, party2: borrower}              # RECONVEYANCE
+  "PARREC": {doc_type: PARTIAL_RELEASE, party1: trustee, party2: borrower}      # PART RECONVEY
+  "PRECON": {doc_type: PARTIAL_RELEASE, party1: trustee, party2: borrower}      # PARTIALRECONVEY
+  "SUBTR": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}      # SUBSTITUTION TR
+  "AP/TE": {doc_type: SUBSTITUTE_TRUSTEE, party1: lender, party2: trustee}      # APPOINT/TRUSTEE
+  "ASN": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}             # ASSIGNMENT
+  "ASDOT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}           # ASSIGNMENT DOT
+  "AS/MT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}           # ASSIGN MORTGAGE
+  "ASRNT": {doc_type: ASSIGNMENT_OF_RENTS, party1: other, party2: other}        # ASSIGN OF RENTS
+  "MOD": {doc_type: MODIFICATION, party1: other, party2: other}                 # MODIFICATION
+  "MODDOT": {doc_type: MODIFICATION, party1: other, party2: other}              # MODIFY DOT
+  "SUBAG": {doc_type: SUBORDINATION, party1: other, party2: other}              # SUBORDINATION
+  "NOTS": {doc_type: NOTICE_OF_SALE, party1: other, party2: other}              # NOTE/TRUSTEE SA
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}           # UCC FINANCING STMT
+  "UCC2": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}          # FIXTURE FILING
+  # conveyances
+  "D": {doc_type: DEED, party1: grantor, party2: grantee}                       # DEED
+  "QCD": {doc_type: DEED, party1: grantor, party2: grantee}                     # QUIT CLAIM DEED
+  "WD": {doc_type: DEED, party1: grantor, party2: grantee}                      # WARRANTY DEED
+  "BARSD": {doc_type: DEED, party1: grantor, party2: grantee}                   # BARGAIN&SALEDEE
+  "GRANT": {doc_type: DEED, party1: grantor, party2: grantee}                   # GRANT DEED
+  "PEREPD": {doc_type: DEED, party1: grantor, party2: grantee}                  # PERS REP DEED
+  "PRDEED": {doc_type: DEED, party1: grantor, party2: grantee}                  # PERS REPRE DEED
+  "EXE DE": {doc_type: DEED, party1: grantor, party2: grantee}                  # EXECUTOR'S DEED
+  "SHERF": {doc_type: DEED, party1: grantor, party2: grantee}                   # SHERIFFS DEED
+  "TXDEED": {doc_type: DEED, party1: grantor, party2: grantee}                  # TAX FRCLSRE DEE
+  "TOD": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}   # TRANSFER ON DEATH DEED
+  "RE/CT": {doc_type: LAND_CONTRACT, party1: other, party2: other}              # REAL EST CONTR
+  # other documents with a known kind
+  "EASE": {doc_type: EASEMENT, party1: other, party2: other}                    # EASEMENT
+  "COVEN": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}       # RESTRICT COVEN
+  "CCR": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}         # COVENANTS, CONDITIONS & RESTRICTIONS
+  "HOME": {doc_type: HOMESTEAD_DECLARATION, party1: other, party2: other}       # HOME DECLARE
+  "POA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}            # POWER/ATTORNEY
+  "AF": {doc_type: AFFIDAVIT, party1: other, party2: other}                     # AFFIDAVIT
+  "AFDETH": {doc_type: AFFIDAVIT, party1: other, party2: other}                 # AFF OF DEATH
+  "MHTE": {doc_type: AFFIDAVIT_OF_AFFIXATION, party1: other, party2: other}     # MOBILE HOME TITLE ELIMINATION
+  "MHAFIX": {doc_type: AFFIDAVIT_OF_AFFIXATION, party1: other, party2: other}   # MH AFFID AFFIX
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}                      # LEASE
+  "LS": {doc_type: LEASE, party1: other, party2: other}                         # LEASE
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - AG           # AGREEMENT
+  - AS/CT        # ASMT CONTRACT
+  - CLMDMG       # CLAIM DAMAGES
+  - CT           # CONTRACT
+  - LETTR        # LETTER
+  - NOTC         # NOTICE
+  - PLAT         # LONG PLAT
+  - REMOV        # REMOV/CLAS/DESG (current-use classification removal)
+  - REVOK        # REVOCATION/REMOVAL
+  - SHORT        # SHORT PLAT SURV
+  - SURV         # SURVEY
+  - VOID         # a voided file number
+  - VOIDED       # VOID
+terms:
+  url: https://aptitudeweb.pendoreille.org/AcclaimWeb/
+  summary: "Pend Oreille County Auditor AcclaimWeb official public records (Harris Recording Solutions): guest search after a disclaimer click-through; the page says 'Public access does not require a login. Please accept the disclaimer to continue to the public search area' (a support login exists and is never used). Disclaimer, read in full 2026-12-17: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. The user is advised to search on all possible spelling variations of proper names, in order to maximize search results. The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Footer: 'Copyright 2026 (c) Acclaim, is a registered trademark of HARRIS RECORDING SOLUTIONS' (a copyright footer, no use terms). No automation, robot, scraping, data-mining, bulk or redistribution clause; no reCAPTCHA, Cloudflare or other challenge on the pages (acclaim.captcha_required false on the form and every search page). aptitudeweb.pendoreille.org/robots.txt: HTTP 404, no robots file (RFC 9309: no restrictions; read 2026-12-17). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"
