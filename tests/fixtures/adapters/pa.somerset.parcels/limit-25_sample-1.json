@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "ASSTOT": 56870,
+   "BLDVAL": 0,
+   "CITY": "HARRISBURG",
+   "DEEDBP": " 504/23#1",
+   "FID": 1,
+   "LNDUSE": "EXS",
+   "LNDVAL": 113740,
+   "LOCAT": " ",
+   "MADDR": "TESTOWNER 88AB61",
+   "MAPNUM": "S21-004-023-00",
+   "NAME1": "TESTOWNER C3E626",
+   "NAME2": " ",
+   "PFXZIP": "17101",
+   "STATE": "PA",
+   "TOTVAL": 113740
+  },
+  {
+   "ASSTOT": 19260,
+   "BLDVAL": 31670,
+   "CITY": "CONFLUENCE",
+   "DEEDBP": "2270/182",
+   "FID": 2,
+   "LNDUSE": "RRE",
+   "LNDVAL": 6830,
+   "LOCAT": "TESTOWNER FB708C",
+   "MADDR": "TESTOWNER 5FF370",
+   "MAPNUM": "S13-015-059-00",
+   "NAME1": "TESTOWNER 94045C",
+   "NAME2": " ",
+   "PFXZIP": "15424",
+   "STATE": "PA",
+   "TOTVAL": 38500
+  },
+  {
+   "ASSTOT": 4910,
+   "BLDVAL": 360,
+   "CITY": "SOMERSET",
+   "DEEDBP": "562/322",
+   "FID": 3,
+   "LNDUSE": "EXR",
+   "LNDVAL": 9450,
+   "LOCAT": "TESTOWNER 425998",
+   "MADDR": "TESTOWNER BE10FA",
+   "MAPNUM": "S41-039-101-00",
+   "NAME1": "TESTOWNER C16116",
+   "NAME2": "TESTOWNER 8EB732",
+   "PFXZIP": "15501",
+   "STATE": "PA",
+   "TOTVAL": 9810
+  },
+  {
+   "ASSTOT": 2450,
+   "BLDVAL": 170,
+   "CITY": "JOHNSTOWN",
+   "DEEDBP": "734/567",
+   "FID": 4,
+   "LNDUSE": "RRE",
+   "LNDVAL": 4710,
+   "LOCAT": "TESTOWNER 21FC12",
+   "MADDR": "TESTOWNER 92665C",
+   "MAPNUM": "S12-012-005-00",
+   "NAME1": "TESTOWNER A80115",
+   "NAME2": " ",
+   "PFXZIP": "15905",
+   "STATE": "PA",
+   "TOTVAL": 4880
+  },
+  {
+   "ASSTOT": 360,
+   "BLDVAL": 0,
+   "CITY": "MEYERSDALE",
+   "DEEDBP": "1770/67",
+   "FID": 5,
+   "LNDUSE": "LL1",
+   "LNDVAL": 710,
+   "LOCAT": "TESTOWNER 9634C4",
+   "MADDR": "TESTOWNER F3FD22",
+   "MAPNUM": "S23-018-030-00",
+   "NAME1": "TESTOWNER 2CEC04",
+   "NAME2": " ",
+   "PFXZIP": "15552",
+   "STATE": "PA",
+   "TOTVAL": 710
+  },
+  {
+   "ASSTOT": 360,
+   "BLDVAL": 0,
+   "CITY": "CHAMPION",
+   "DEEDBP": "2084/76",
+   "FID": 6,
+   "LNDUSE": "LL1",
+   "LNDVAL": 720,
+   "LOCAT": "TESTOWNER 8EEF93",
+   "MADDR": "TESTOWNER 4B6F75",
+   "MAPNUM": "S21-059-055-00",
+   "NAME1": "TESTOWNER AF1764 LLC",
+   "NAME2": " ",
+   "PFXZIP": "15622",
+   "STATE": "PA",
+   "TOTVAL": 720
+  },
+  {
+   "ASSTOT": 47460,
+   "BLDVAL": 70110,
+   "CITY": "PITTSBURGH",
+   "DEEDBP": "2541/901",
+   "FID": 7,
+   "LNDUSE": "RTN",
+   "LNDVAL": 24790,
+   "LOCAT": "TESTOWNER E77AA0",
+   "MADDR": "TESTOWNER 73D8D1",
+   "MAPNUM": "S20-036-007-00",
+   "NAME1": "TESTOWNER C36B8D",
+   "NAME2": " ",
+   "PFXZIP": "15238",
+   "STATE": "PA",
+   "TOTVAL": 94900
+  },
+  {
+   "ASSTOT": 30960,
+   "BLDVAL": 49970,
+   "CITY": "WINDBER",
+   "DEEDBP": "686/295",
+   "FID": 8,
+   "LNDUSE": "RRE",
+   "LNDVAL": 11930,
+   "LOCAT": "TESTOWNER 9C123B",
+   "MADDR": "TESTOWNER 12D4F1",
+   "MAPNUM": "S33-018-244-00",
+   "NAME1": "TESTOWNER 4EB00D",
+   "NAME2": " ",
+   "PFXZIP": "15963",
+   "STATE": "PA",
+   "TOTVAL": 61900
+  },
+  {
+   "ASSTOT": 50660,
+   "BLDVAL": 88730,
+   "CITY": "JOHNSTOWN",
+   "DEEDBP": "2504/92",
+   "FID": 9,
+   "LNDUSE": "RRE",
+   "LNDVAL": 12570,
+   "LOCAT": "TESTOWNER C9C584",
+   "MADDR": "TESTOWNER 987D98",
+   "MAPNUM": "S12-092-011-00",
+   "NAME1": "TESTOWNER 81DB3A",
+   "NAME2": "TESTOWNER A75B9B",
+   "PFXZIP": "15905",
+   "STATE": "PA",
+   "TOTVAL": 101300
+  },
+  {
+   "ASSTOT": 53900,
+   "BLDVAL": 77620,
+   "CITY": "FRIEDENS",
+   "DEEDBP": "1807/257",
+   "FID": 10,
+   "LNDUSE": "AAO",
+   "LNDVAL": 30180,
+   "LOCAT": "TESTOWNER 853514",
+   "MADDR": "TESTOWNER C815A6",
+   "MAPNUM": "S24-006-054-00",
+   "NAME1": "TESTOWNER 3F0481",
+   "NAME2": " ",
+   "PFXZIP": "15541",
+   "STATE": "PA",
+   "TOTVAL": 107800
+  },
+  {
+   "ASSTOT": 20300,
+   "BLDVAL": 35960,
+   "CITY": "NEW BALTIMORE",
+   "DEEDBP": "2539/772",
+   "FID": 11,
+   "LNDUSE": "RRE",
+   "LNDVAL": 4640,
+   "LOCAT": "TESTOWNER 0DC4CB",
+   "MADDR": "TESTOWNER C98FA3",
+   "MAPNUM": "S29-016-010-00",
+   "NAME1": "TESTOWNER E7EA8A",
+   "NAME2": " ",
+   "PFXZIP": "15553",
+   "STATE": "PA",
+   "TOTVAL": 40600
+  },
+  {
+   "ASSTOT": 24510,
+   "BLDVAL": 41430,
+   "CITY": "FRIEDENS",
+   "DEEDBP": "2378/204",
+   "FID": 12,
+   "LNDUSE": "RRE",
+   "LNDVAL": 7570,
+   "LOCAT": "TESTOWNER 1F1916",
+   "MADDR": "TESTOWNER 904804",
+   "MAPNUM": "S42-072-061-00",
+   "NAME1": "TESTOWNER 9B2320",
+   "NAME2": " ",
+   "PFXZIP": "15541",
+   "STATE": "PA",
+   "TOTVAL": 49000
+  },
+  {
+   "ASSTOT": 33880,
+   "BLDVAL": 59060,
+   "CITY": "WINDBER",
+   "DEEDBP": "903/334",
+   "FID": 13,
+   "LNDUSE": "RRE",
+   "LNDVAL": 8690,
+   "LOCAT": "TESTOWNER B4E177",
+   "MADDR": "TESTOWNER 5D617F",
+   "MAPNUM": "S50-025-516-00",
+   "NAME1": "TESTOWNER 6F4629",
+   "NAME2": " ",
+   "PFXZIP": "15963",
+   "STATE": "PA",
+   "TOTVAL": 67750
+  },
+  {
+   "ASSTOT": 46960,
+   "BLDVAL": 76190,
+   "CITY": "HIDDEN VALLEY",
+   "DEEDBP": "2380/151",
+   "FID": 14,
+   "LNDUSE": "RTN",
+   "LNDVAL": 17710,
+   "LOCAT": "TESTOWNER 96DE4E",
+   "MADDR": "TESTOWNER 5C0C04",
+   "MAPNUM": "S20-032-004-00",
+   "NAME1": "TESTOWNER 01DA99",
+   "NAME2": " ",
+   "PFXZIP": "15502",
+   "STATE": "PA",
+   "TOTVAL": 93900
+  },
+  {
+   "ASSTOT": 1400,
+   "BLDVAL": 0,
+   "CITY": "BOOTHWYN",
+   "DEEDBP": "2966/965",
+   "FID": 15,
+   "LNDUSE": "VVO",
+   "LNDVAL": 2800,
+   "LOCAT": "TESTOWNER 1DC140",
+   "MADDR": "TESTOWNER 385ED9",
+   "MAPNUM": "S03-006-066-00",
+   "NAME1": "TESTOWNER 59D393",
+   "NAME2": " ",
+   "PFXZIP": "19061",
+   "STATE": "PA",
+   "TOTVAL": 2800
+  },
+  {
+   "ASSTOT": 33800,
+   "BLDVAL": 49640,
+   "CITY": "SOMERSET",
+   "DEEDBP": "691/178",
+   "FID": 16,
+   "LNDUSE": "RRE",
+   "LNDVAL": 17960,
+   "LOCAT": "TESTOWNER F596D4",
+   "MADDR": "TESTOWNER BD7790",
+   "MAPNUM": "S41-039-107-00",
+   "NAME1": "TESTOWNER 745826",
+   "NAME2": " ",
+   "PFXZIP": "15501",
+   "STATE": "PA",
+   "TOTVAL": 67600
+  },
+  {
+   "ASSTOT": 7410,
+   "BLDVAL": 0,
+   "CITY": "HARRISBURG",
+   "DEEDBP": "322/60",
+   "FID": 17,
+   "LNDUSE": "EXS",
+   "LNDVAL": 14810,
+   "LOCAT": " ",
+   "MADDR": "TESTOWNER 57C56D",
+   "MAPNUM": "S42-021-053-00",
+   "NAME1": "TESTOWNER 22152B",
+   "NAME2": " ",
+   "PFXZIP": "17106",
+   "STATE": "PA",
+   "TOTVAL": 14810
+  },
+  {
+   "ASSTOT": 15310,
+   "BLDVAL": 19970,
+   "CITY": "WINDBER",
+   "DEEDBP": "2872/229",
+   "FID": 18,
+   "LNDUSE": "RRE",
+   "LNDVAL": 10630,
+   "LOCAT": "TESTOWNER F79B6C",
+   "MADDR": "TESTOWNER 1E0BC7",
+   "MAPNUM": "S33-018-071-01",
+   "NAME1": "TESTOWNER 304509",
+   "NAME2": " ",
+   "PFXZIP": "15963",
+   "STATE": "PA",
+   "TOTVAL": 30600
+  },
+  {
+   "ASSTOT": 600,
+   "BLDVAL": 0,
+   "CITY": "CENTRAL CITY",
+   "DEEDBP": "2701/485",
+   "FID": 19,
+   "LNDUSE": "EXL",
+   "LNDVAL": 1190,
+   "LOCAT": "TESTOWNER 905AFE",
+   "MADDR": "TESTOWNER 1ABB08",
+   "MAPNUM": "S19-036-242-00",
+   "NAME1": "TESTOWNER 3B8A94",
+   "NAME2": " ",
+   "PFXZIP": "15926",
+   "STATE": "PA",
+   "TOTVAL": 1190
+  },
+  {
+   "ASSTOT": 14660,
+   "BLDVAL": 20390,
+   "CITY": "JOHNSTOWN",
+   "DEEDBP": "2045/122",
+   "FID": 20,
+   "LNDUSE": "RRE",
+   "LNDVAL": 8910,
+   "LOCAT": "TESTOWNER 67EE33",
+   "MADDR": "TESTOWNER 4A1741",
+   "MAPNUM": "S21-009-218-00",
+   "NAME1": "TESTOWNER 7618ED",
+   "NAME2": " ",
+   "PFXZIP": "15905",
+   "STATE": "PA",
+   "TOTVAL": 29300
+  },
+  {
+   "ASSTOT": 23980,
+   "BLDVAL": 0,
+   "CITY": "STOYSTOWN",
+   "DEEDBP": "2176/167",
+   "FID": 21,
+   "LNDUSE": "VVB",
+   "LNDVAL": 47950,
+   "LOCAT": "TESTOWNER A50A2C",
+   "MADDR": "TESTOWNER AAC8FA",
+   "MAPNUM": "S39-009-077-00",
+   "NAME1": "TESTOWNER E9C83A LLC",
+   "NAME2": " ",
+   "PFXZIP": "15563",
+   "STATE": "PA",
+   "TOTVAL": 47950
+  },
+  {
+   "ASSTOT": 10690,
+   "BLDVAL": 20880,
+   "CITY": "REINHOLD",
+   "DEEDBP": "3192/386",
+   "FID": 22,
+   "LNDUSE": "RRE",
+   "LNDVAL": 500,
+   "LOCAT": "TESTOWNER 9A9EF1",
+   "MADDR": "TESTOWNER 99898B",
+   "MAPNUM": "S12-019-003-00",
+   "NAME1": "TESTOWNER 546803",
+   "NAME2": " ",
+   "PFXZIP": "17569",
+   "STATE": "PA",
+   "TOTVAL": 21380
+  },
+  {
+   "ASSTOT": 690,
+   "BLDVAL": 0,
+   "CITY": "BOSWELL",
+   "DEEDBP": "1437/646",
+   "FID": 23,
+   "LNDUSE": "LL1",
+   "LNDVAL": 1380,
+   "LOCAT": "TESTOWNER 0ED820",
+   "MADDR": "TESTOWNER 78E3FF",
+   "MAPNUM": "S07-025-047-00",
+   "NAME1": "TESTOWNER E20783",
+   "NAME2": " ",
+   "PFXZIP": "15531",
+   "STATE": "PA",
+   "TOTVAL": 1380
+  },
+  {
+   "ASSTOT": 5560,
+   "BLDVAL": 0,
+   "CITY": "SOMERSET",
+   "DEEDBP": "853/216",
+   "FID": 24,
+   "LNDUSE": "LL1",
+   "LNDVAL": 11120,
+   "LOCAT": " ",
+   "MADDR": "TESTOWNER 3F4956",
+   "MAPNUM": "S42-007-030-00",
+   "NAME1": "TESTOWNER 0B7C13",
+   "NAME2": " ",
+   "PFXZIP": "15501",
+   "STATE": "PA",
+   "TOTVAL": 11120
+  },
+  {
+   "ASSTOT": 22360,
+   "BLDVAL": 37950,
+   "CITY": "STOYSTOWN",
+   "DEEDBP": "1624/939",
+   "FID": 25,
+   "LNDUSE": "RRE",
+   "LNDVAL": 6750,
+   "LOCAT": "TESTOWNER F99595",
+   "MADDR": "TESTOWNER FCA041",
+   "MAPNUM": "S21-038-030-00",
+   "NAME1": "TESTOWNER C77DF3",
+   "NAME2": " ",
+   "PFXZIP": "15563",
+   "STATE": "PA",
+   "TOTVAL": 44700
+  }
+ ],
+ "layer": "https://services7.arcgis.com/3t8a8pNihhGS6bDO/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.082529,
+    40.2121993
+   ]
+  },
+  {
+   "centroid": [
+    -79.3619993,
+    39.8107596
+   ]
+  },
+  {
+   "centroid": [
+    -79.0863,
+    40.0055481
+   ]
+  },
+  {
+   "centroid": [
+    -79.0022454,
+    40.2829377
+   ]
+  },
+  {
+   "centroid": [
+    -78.915067,
+    39.7807672
+   ]
+  },
+  {
+   "centroid": [
+    -79.1380725,
+    40.1747342
+   ]
+  },
+  {
+   "centroid": [
+    -79.2516152,
+    40.0523549
+   ]
+  },
+  {
+   "centroid": [
+    -78.8420338,
+    40.2440531
+   ]
+  },
+  {
+   "centroid": [
+    -78.9799562,
+    40.2723882
+   ]
+  },
+  {
+   "centroid": [
+    -79.0237932,
+    40.086267
+   ]
+  },
+  {
+   "centroid": [
+    -78.7691239,
+    39.9839787
+   ]
+  },
+  {
+   "centroid": [
+    -78.9876635,
+    40.0515499
+   ]
+  },
+  {
+   "centroid": [
+    -78.8335713,
+    40.2398225
+   ]
+  },
+  {
+   "centroid": [
+    -79.2525281,
+    40.0535173
+   ]
+  },
+  {
+   "centroid": [
+    -78.7877583,
+    39.9429554
+   ]
+  },
+  {
+   "centroid": [
+    -79.08476,
+    40.0060411
+   ]
+  },
+  {
+   "centroid": [
+    -79.0760444,
+    40.0171125
+   ]
+  },
+  {
+   "centroid": [
+    -78.8484363,
+    40.2414999
+   ]
+  },
+  {
+   "centroid": [
+    -78.8652036,
+    40.0448919
+   ]
+  },
+  {
+   "centroid": [
+    -79.0492471,
+    40.1786087
+   ]
+  },
+  {
+   "centroid": [
+    -78.8907722,
+    40.1076203
+   ]
+  },
+  {
+   "centroid": [
+    -78.9743789,
+    40.2492893
+   ]
+  },
+  {
+   "centroid": [
+    -79.0234239,
+    40.1604938
+   ]
+  },
+  {
+   "centroid": [
+    -79.0643897,
+    40.0342607
+   ]
+  },
+  {
+   "centroid": [
+    -79.0385489,
+    40.145894
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,32 @@
+source_id: pa.potter.parcels
+state: PA
+# Potter County (PA) tax parcels with the assessment record (TaxParcel/TaxParcels, 17,700 rows on
+# 2026-12-18; owner on 17,099): owner, mailing address, property address, current
+# land / improvement values (not mapped) and total assessed value (mapped), deed book and page.
+layer_url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "105"}
+fields:
+  parcel_id: Map_Number    # '310-003 -016'
+  owner1: Owner_Name_1
+  mail_line1: Owner_Address_1
+  mail_city: Owner_City
+  mail_state: Owner_State
+  mail_zip: Owner_Zip
+  situs_line1: Situs_Complete   # street only
+  situs_state: {const: PA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: Current_Total_Value
+  land_use_code: Land_Use_Code
+  deed_book: Deed_Book     # filled on 6,823 rows
+  deed_page: Deed_Page
+value_basis: "Current_Land_Value / Current_Improvement_Value / Current_Total_Value = the county's current assessed values (not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book / Deed_Page = recorder book and page of the last deed where given; SALE_DEED_REFERENCE (instrument number) and Sale_Date (1900-01-01 placeholder on many rows) are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+  summary: "Potter County (PA) GIS ArcGIS Server, service TaxParcel/TaxParcels. Public REST, no login, token or fee; 17,700 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). maps.pottercountypa.net/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

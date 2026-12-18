@@ -1,0 +1,23 @@
+source_id: ga.camden.parcels
+state: GA
+# Camden County (GA) Board of Commissioners ArcGIS Online item '2025 Tax Parcels' (owner
+# mtmazih_ccboc; 'Tax Parcels for 2026. Updated 11/16/2026. This update was to update ownership
+# and legal description information.'), layer 'Owenrship_Parcels' (33,459 rows on 2026-12-18,
+# data edited 2026-11-16; LASTNAME empty on 75): owner name only. The layer has no mailing
+# address, property address or value.
+layer_url: https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/2025_Tax_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "039"}
+fields:
+  parcel_id: Name        # tax parcel number '108A   006A' (whitespace removed in the key; GISParcel is the same without spaces)
+  owner1: LASTNAME       # the full owner string despite the name
+value_basis: "The layer has no value fields, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=230a16dd7474476a8b6672fe214a2413
+  summary: "Camden County (GA) Board of Commissioners ArcGIS Online item '2025 Tax Parcels' (owner mtmazih_ccboc), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

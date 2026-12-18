@@ -1,0 +1,35 @@
+source_id: pa.clearfield.parcels
+state: PA
+# Clearfield County (PA) parcels with assessment attributes as published by the North Central
+# Pennsylvania Regional Planning & Development Commission (ArcGIS Online item clearfieldparcel,
+# 69,274 rows; data last edited 2020-08-24; owner on 68,198): owner, mailing address, situs,
+# assessed values, last deed book-page. The copy has not been refreshed since August 2020.
+layer_url: https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/clearfieldparcel/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  # PIN = district + ward + map + block + parcel ('00720040001119A'); map_1 drops the district
+  # and is not unique countywide.
+  parcel_id: PIN
+  owner1: full_name
+  mail_line1: address
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip            # '15801-'
+  situs_line1: situs
+  situs_state: {const: PA}
+  tax_year: {const: "2020"}   # data last edited 2020-08-24: the 2020 roll values
+  assessed_value: prop_val
+  deed_ref: deed           # '1495-578' book-page
+deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
+value_basis: "land_val / tot_bld_va / prop_val = Clearfield County assessed land, total building and total property values (base-year assessed values, not market value). The copy was last edited 2020-08-24 and has no roll-year field, so tax_year is the constant 2020, not the retrieval year. deed = last deed book-page, split by deed_ref_pattern; doc_number (instrument numbers mixed with book-page forms), sale_date, sale_amoun and grantor are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dc750eaaa53f4942b9e98b0e5d821d2a
+  summary: "ArcGIS Online org 'North Central Pa Regional Planning & Development' (urlKey NorthCentral, a regional council of governments serving Cameron, Clearfield, Elk, Jefferson, McKean and Potter counties), item 'clearfieldparcel', public hosted feature service, no login, token or fee; 69,274 rows, created and last edited 2020-08-24. No licenseInfo or use restriction on the item (read 2026-12-18). The county's own server (clearfieldco.org) answered HTTP 500 on 2026-12-18. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

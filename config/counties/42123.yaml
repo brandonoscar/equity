@@ -1,0 +1,24 @@
+source_id: pa.warren.parcels
+state: PA
+# Warren County (PA) parcels as published by the Northwest PA Commission (regional planning
+# council; ArcGIS Online item Warren_Parcels, 31,245 rows; data last edited 2022-05-12; owner on
+# 30,868): owner and property location only. No mailing address and no values.
+layer_url: https://services7.arcgis.com/6h8O0NpKpUyHiCti/arcgis/rest/services/Warren_Parcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "123"}
+fields:
+  parcel_id: PIN           # 'YV-004-742200'; a parcel in several polygons repeats it
+  owner1: OWNER
+  situs_line1: LOCATION
+  situs_state: {const: PA}
+  land_use_code: PROP_TYPE
+value_basis: "No value fields in this layer (owner, location, property type, municipality and acreage only). The copy was last edited 2022-05-12."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ad6b4abd4fb54983942dab1e34bc0f81
+  summary: "ArcGIS Online org 'NORTHWEST PA COMMISSION' (urlKey NWPA-COMMISSION, the regional planning council for Clarion, Crawford, Erie, Forest, Lawrence, Venango and Warren counties), item 'Warren_Parcels', public hosted feature service, no login, token or fee; 31,245 rows, data last edited 2022-05-12. No licenseInfo or use restriction on the item (read 2026-12-18). The PASDA copy ('Warren County Tax Parcels 202003') has no owner. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: pa.indiana.parcels
+state: PA
+# Indiana County (PA) parcels with the assessment record as republished on PASDA ('Indiana County
+# - Parcels 202311'; EXPORT_DAT 2021-05-05 on sampled rows; 43,993 rows on 2026-12-18; owner on
+# 43,545): owner, care-of, mailing address, property address. Values are not mapped (below).
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: PARCEL_ID     # '39-001-130.00..-000'
+  owner1: LAST_NAME        # the whole owner name, 'LAST, FIRST M' (FIRST_NAME is empty)
+  mail_line1: ADDRESS_1
+  mail_line2: ADDRESS_2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: COMBINED_S
+  situs_state: {const: PA}
+  land_use_code: LAND_USE_C
+value_basis: "Values are not mapped: the layer carries both OLD_MV_* and NEW_MV_* (old and new market values of the county's reassessment) and NEW_FMV_* / NEW_C_G_* figures, with an export date (EXPORT_DAT, 2021-05-05) and no roll-year field saying which set a given tax year used. DEED_REF ('1141-000027', '2013-245296') mixes book-page and year-instrument forms and is not mapped; SALE_DATE / SALE_PRICE are not mapped."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5
+  summary: "Indiana County PA parcels (copyright 'Indiana County, Pennsylvania') served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 43,993 polygons on 2026-12-18. No licence or use-restriction text on the service or layer (read 2026-12-18). mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,35 @@
+source_id: mi.roscommon.parcels
+state: MI
+# Roscommon County (MI) '2025 Parcel Layer' with tax data added (ArcGIS Online item owner
+# Roscomapper2, the county org behind the Roscommon County Map and Parcels App; 34,433 rows on
+# 2026-12-18, data last edited 2025-03-21; owner on 34,414, F2024_SEV above 0 on 32,262): owner,
+# owner mailing address, property address, class, 2024 SEV. The county's newer
+# 2027_Parcel_Layer202696 carries only PIN, an ownership category and acres, so this layer is used.
+# OWNERSHIP is a category ('PRIVATE', 'STATE'...), not a name, and is not mapped; OwnerName is.
+layer_url: https://services3.arcgis.com/rAGekBpQuVeYptc1/arcgis/rest/services/Parcels_2025_layer_TAX_ADDED_shp/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "143"}
+fields:
+  tax_year: {const: 2024}
+  parcel_id: PIN         # '002-028-006-0020'
+  owner1: OwnerName
+  mail_line1: Owner_Addr
+  mail_city: Owner_City
+  mail_state: Owner_Stat
+  mail_zip: Owner_Zip
+  situs_line1: Property_A
+  situs_city: Property_C
+  situs_state: {const: MI}
+  situs_zip: Property_Z
+  land_use_code: Class
+  assessed_value: F2024_SEV
+value_basis: "F2024_SEV = the 2024 state equalized value (Michigan: 50% of true cash value, MCL 211.27a), so tax_year is the const 2024 from the field name. No taxable value, exemption or deed fields. legalDescr is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9b8f5162c9ca44ae98cbadb1150b2581
+  summary: "Roscommon County ArcGIS Online org (items by Roscomapper2: Roscommon County Map, Roscommon Parcels App, Roscommon County Parcel Map, voting districts, county roads) item '2025 Parcel Layer', public hosted feature service, no login, token or fee. The item's description and summary are unfilled template text; no licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

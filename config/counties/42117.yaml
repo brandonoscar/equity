@@ -1,0 +1,38 @@
+source_id: pa.tioga.parcels
+state: PA
+# Tioga County (PA) parcel fabric joined to the assessment (CAMA) record
+# (01_Parcel_Fabric_CAMA_Lines_REG, 27,289 rows on 2026-12-18; owner on 27,137): owner, mailing
+# address, location, appraised land / building / total values, homestead flag, last deed.
+layer_url: https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0
+order_by: OBJECTID_1
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "117"}
+fields:
+  parcel_id: REM_GIS_ID    # '01-01.00-000'; a parcel published as several polygons repeats it
+  owner1: SLH_OWN_NAME
+  owner2: SLH_CO_OWN_NAME
+  mail_line1: SLH_OWN_ADDR
+  mail_line2: SLH_OWN_ADDR2
+  mail_city: SLH_CITY
+  mail_state: SLH_STT
+  mail_zip: SLH_ZIP
+  situs_line1: LOCATION    # street only
+  situs_state: {const: PA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_value: LANDVAL
+  bldg_value: BLDGVAL
+  total_value: TOTVAL
+  homestead: {lookup: [HOM_ACCEPTED], codes: {"1": "Y"}}
+  land_use_code: LND_USE_CODE
+  land_use_desc: LND_USE_DESC
+  deed_ref: SLH_BOOK_PG    # '1234/0567' book/page; 9-digit instrument numbers do not match
+deed_ref_pattern: '^(?P<book>\d{1,5})/(?P<page>\d{1,5})$'
+value_basis: "LANDVAL / BLDGVAL / TOTVAL = the CAMA's appraised land, building and total values (equal to PRC_TTL_APPRAIS_*); the PRC_TTL_ASSESS_* assessed parts are not mapped. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. HOM_ACCEPTED = 1 when the homestead application was accepted (mapped Y); 0 and blank give no flag. SLH_BOOK_PG holds the last deed as book/page ('1234/0567', split by deed_ref_pattern) or an instrument number (not mapped); '0000/0000' is no reference."
+terms:
+  url: https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0
+  summary: "Tioga County (PA) GIS ArcGIS Server, service 01_Parcel_Fabric_CAMA_Lines_REG ('Parcel Fabric CAMA Lines Publishing'). Public REST, no login, token or fee; 27,289 rows on 2026-12-18. REM_INET_SUPPRESS (the CAMA's internet-suppress flag) is 0 on every row. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). tiogagis.tiogacountypa.us/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

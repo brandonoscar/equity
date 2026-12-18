@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "City": "BROOKS",
+   "OBJECTID": 1,
+   "PARCEL_NO": "0402  019",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 994E1B",
+   "street_number": "TESTOWNER 12F9C3",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 2,
+   "PARCEL_NO": "0402  093",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 66D6AA",
+   "street_number": "TESTOWNER 3B996A",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 3,
+   "PARCEL_NO": "0402  021",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER FF578D",
+   "street_number": "TESTOWNER B09817",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 4,
+   "PARCEL_NO": "0402  094",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER FF578D",
+   "street_number": "TESTOWNER 1A1C55",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 5,
+   "PARCEL_NO": "0402  024",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 279231",
+   "street_number": "TESTOWNER 54AE38",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": " ",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 6,
+   "PARCEL_NO": "0402  020",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 279231",
+   "street_number": "TESTOWNER D9B9F3",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": " ",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 7,
+   "PARCEL_NO": "0402  054",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 994E1B",
+   "street_number": "TESTOWNER BADA3D",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 8,
+   "PARCEL_NO": "0402  008",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 994E1B",
+   "street_number": "TESTOWNER 0AA002",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 9,
+   "PARCEL_NO": "0402  040",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "",
+   "street_number": "",
+   "street_prefix": "",
+   "street_suffix": "",
+   "street_type": "",
+   "unit_number": "",
+   "unit_type": ""
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 10,
+   "PARCEL_NO": "0402  041",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 994E1B",
+   "street_number": "TESTOWNER 36DDEC",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 11,
+   "PARCEL_NO": "0402  042",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 994E1B",
+   "street_number": "TESTOWNER AA52D9",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 12,
+   "PARCEL_NO": "0402  006",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 279231",
+   "street_number": "TESTOWNER 39D1A0",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": " ",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 13,
+   "PARCEL_NO": "0402  025",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 66D6AA",
+   "street_number": "TESTOWNER F971FB",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 14,
+   "PARCEL_NO": "0403  025",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "",
+   "street_number": "",
+   "street_prefix": "",
+   "street_suffix": "",
+   "street_type": "",
+   "unit_number": "",
+   "unit_type": ""
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 15,
+   "PARCEL_NO": "0403  004",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "",
+   "street_number": "",
+   "street_prefix": "",
+   "street_suffix": "",
+   "street_type": "",
+   "unit_number": "",
+   "unit_type": ""
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 16,
+   "PARCEL_NO": "0403  051",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "",
+   "street_number": "",
+   "street_prefix": "",
+   "street_suffix": "",
+   "street_type": "",
+   "unit_number": "",
+   "unit_type": ""
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 17,
+   "PARCEL_NO": "0402  022",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 279231",
+   "street_number": "TESTOWNER E52AD1",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": " ",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 18,
+   "PARCEL_NO": "0403  028",
+   "ZipCode": "30205",
+   "Zoning": "R-40",
+   "street_name": "TESTOWNER DD14D2",
+   "street_number": "TESTOWNER 266757",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 19,
+   "PARCEL_NO": "0402  039",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 66D6AA",
+   "street_number": "TESTOWNER 4A7C5C",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 20,
+   "PARCEL_NO": "0402  007",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 66D6AA",
+   "street_number": "TESTOWNER 1F8305",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 21,
+   "PARCEL_NO": "0402  026",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER 66D6AA",
+   "street_number": "TESTOWNER 3D355D",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 22,
+   "PARCEL_NO": "0402  044",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER FF578D",
+   "street_number": "TESTOWNER 9591C3",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 23,
+   "PARCEL_NO": "0403  026",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER DD14D2",
+   "street_number": "TESTOWNER ABE98E",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 24,
+   "PARCEL_NO": "0404  004",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "",
+   "street_number": "",
+   "street_prefix": "",
+   "street_suffix": "",
+   "street_type": "",
+   "unit_number": "",
+   "unit_type": ""
+  },
+  {
+   "City": "BROOKS",
+   "OBJECTID": 25,
+   "PARCEL_NO": "0402  045",
+   "ZipCode": "30205",
+   "Zoning": "A-R",
+   "street_name": "TESTOWNER FF578D",
+   "street_number": "TESTOWNER FCAA35",
+   "street_prefix": "",
+   "street_suffix": " ",
+   "street_type": "TESTOWNER 93A4FF",
+   "unit_number": "",
+   "unit_type": " "
+  }
+ ],
+ "layer": "https://services5.arcgis.com/Hg5aLg4LtSINzVWa/arcgis/rest/services/Parcels_Data_SAGES/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.4883167,
+    33.2576893
+   ]
+  },
+  {
+   "centroid": [
+    -84.473596,
+    33.2574282
+   ]
+  },
+  {
+   "centroid": [
+    -84.4888362,
+    33.2582556
+   ]
+  },
+  {
+   "centroid": [
+    -84.4873269,
+    33.2580736
+   ]
+  },
+  {
+   "centroid": [
+    -84.4897971,
+    33.2584416
+   ]
+  },
+  {
+   "centroid": [
+    -84.4888307,
+    33.2586634
+   ]
+  },
+  {
+   "centroid": [
+    -84.4794947,
+    33.2579985
+   ]
+  },
+  {
+   "centroid": [
+    -84.4818807,
+    33.258139
+   ]
+  },
+  {
+   "centroid": [
+    -84.4831972,
+    33.2583492
+   ]
+  },
+  {
+   "centroid": [
+    -84.4846773,
+    33.258322
+   ]
+  },
+  {
+   "centroid": [
+    -84.4861184,
+    33.2582908
+   ]
+  },
+  {
+   "centroid": [
+    -84.4888994,
+    33.259163
+   ]
+  },
+  {
+   "centroid": [
+    -84.4724249,
+    33.2582
+   ]
+  },
+  {
+   "centroid": [
+    -84.4595417,
+    33.2580601
+   ]
+  },
+  {
+   "centroid": [
+    -84.4531485,
+    33.258068
+   ]
+  },
+  {
+   "centroid": [
+    -84.456041,
+    33.2585138
+   ]
+  },
+  {
+   "centroid": [
+    -84.4898895,
+    33.2592724
+   ]
+  },
+  {
+   "centroid": [
+    -84.4687528,
+    33.2589848
+   ]
+  },
+  {
+   "centroid": [
+    -84.4729093,
+    33.2596501
+   ]
+  },
+  {
+   "centroid": [
+    -84.4743692,
+    33.2589848
+   ]
+  },
+  {
+   "centroid": [
+    -84.4764491,
+    33.2586959
+   ]
+  },
+  {
+   "centroid": [
+    -84.48475,
+    33.2597854
+   ]
+  },
+  {
+   "centroid": [
+    -84.4689954,
+    33.260363
+   ]
+  },
+  {
+   "centroid": [
+    -84.4375335,
+    33.258897
+   ]
+  },
+  {
+   "centroid": [
+    -84.4832143,
+    33.2599718
+   ]
+  }
+ ],
+ "where": "1=1"
+}

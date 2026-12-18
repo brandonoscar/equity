@@ -1,0 +1,33 @@
+source_id: pa.fayette.parcels
+state: PA
+# Fayette County (PA) parcels as copied by the Pennsylvania Department of Agriculture's AgMaps
+# org (PA_AgMaps_Admin) from Fayette County's own GIS server on 2023-09-14 (77,806 rows; owner on
+# 77,529): owner, mailing address, physical address, assessed land / building / total values (total mapped),
+# record book and page of the last deed.
+layer_url: https://services5.arcgis.com/n3KaqXoFYDuIhfyz/arcgis/rest/services/Fayette_County_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "051"}
+fields:
+  parcel_id: taxidnum      # '01-01-0001'
+  owner1: OWN1
+  owner2: OWN2             # second owner or a 'C/O' line
+  mail_line1: ADDR_MAILI
+  # ADDR_MAI_1 is 'CITY  ST' in one string (CITYNAME / STATE are empty) and ZIP1 the ZIP:
+  # joined they read 'CITY ST 15012' for the city-state-ZIP parser.
+  mail_city_state_zip: {join: [ADDR_MAI_1, ZIP1]}
+  situs_line1: [ADDR_PHYSI, ADDR_PHY_1, ADDR_PHY_2]   # house number, street, suffix
+  situs_state: {const: PA}
+  tax_year: {const: "2023"}   # the copy's extract date (2023-09-14): the 2023 roll values
+  assessed_value: ASSESSED_T
+  deed_ref: BOOK           # 'RB3483-1' (record book 3483, page 1); PAGE is empty
+deed_ref_pattern: '^RB(?P<book>\d+)-(?P<page>\d+)$'
+value_basis: "ASSESSED_L / ASSESSED_B / ASSESSED_T = Fayette County assessed land, building and total values (not market value) in the county's extract that PA AgMaps copied on 2023-09-14; there is no roll-year field, so tax_year is the constant 2023 (the year of that extract), not the retrieval year: the copy is not refreshed. BOOK = last deed record book and page ('RB3483-1'), split by deed_ref_pattern. SALEDATE / PRICE are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=460d482b135e456086575f4b1bae66db
+  summary: "ArcGIS Online item 'Fayette County Parcels' owned by PA_AgMaps_Admin (Pennsylvania Department of Agriculture AgMaps), public hosted feature service, no login, token or fee; 77,806 rows, created 2023-09-14. Item description: 'Downloaded directly from Fayette County's open source GIS server' (the county's public GeoServer WFS, which the ArcGIS adapter cannot read). No licenseInfo or use restriction on the item (read 2026-12-18). A state agency's public copy of the county's own open data, not a private republication. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

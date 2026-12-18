@@ -1,0 +1,35 @@
+source_id: mi.hillsdale.parcels
+state: MI
+# Hillsdale County (MI) county parcels exported 2024-10-31 (ArcGIS Online item 'County Parcels _
+# 20241031', owner m.word_HillsdaleMI, in the county org that also holds the Hillsdale County
+# Equalization field maps, drains and roads; 33,531 rows on 2026-12-18, data last edited
+# 2024-11-01; Parcel_No on every row, owner and property address on 33,352): owner(s), owner
+# mailing address, property address, class, liber/page of the last deed. No value fields. A
+# dated snapshot: point layer_url at a newer export when the County publishes one.
+# The taxpayer block (taxpay*) is blank on sampled rows and is not mapped; ownercareo is not.
+layer_url: https://services.arcgis.com/OeX2IGuO6RXdWbJX/arcgis/rest/services/County_Parcels___20241031/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  parcel_id: Parcel_No   # '08 055 001 002'
+  owner1: ownername1
+  owner2: ownername2
+  mail_line1: ownerstree
+  mail_city: ownercity
+  mail_state: ownerstate
+  mail_zip: ownerzip
+  situs_line1: propstre_1   # house number + street ('3681 N ... RD'); no number where none is assigned
+  situs_city: propcity
+  situs_state: propstate
+  situs_zip: propzip
+  land_use_code: propclass
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted. liberpage (last deed, '1330/765') has no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e2b7ee2e2633420e8d36a223d07a841d
+  summary: "Hillsdale County ArcGIS Online org (items by a.myers_hillsdalemi, m.word_HillsdaleMI and nwheeler: County Parcels, Hillsdale_Parcels, Photos_HillsdaleCountyEQ, HCDC_Drains, Weather Sirens) item 'County Parcels _ 20241031', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

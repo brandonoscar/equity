@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 0800C4",
+   "Owneraddre": "TESTOWNER 222F52",
+   "Propaddr": "TESTOWNER 33AF3C",
+   "Propertycl": "101",
+   "Sev": 257400,
+   "pnum": "001-001-013-00"
+  },
+  {
+   "OBJECTID": 2,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 3BD026",
+   "Owneraddre": "TESTOWNER 05D996",
+   "Propaddr": "",
+   "Propertycl": "102",
+   "Sev": 57000,
+   "pnum": "001-001-010-00"
+  },
+  {
+   "OBJECTID": 3,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 390212",
+   "Owneraddre": "TESTOWNER EECBAC",
+   "Propaddr": "TESTOWNER A995E0",
+   "Propertycl": "401",
+   "Sev": 254900,
+   "pnum": "001-001-019-00"
+  },
+  {
+   "OBJECTID": 4,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 0AE29E",
+   "Owneraddre": "TESTOWNER D822BC",
+   "Propaddr": "TESTOWNER 856815",
+   "Propertycl": "401",
+   "Sev": 102000,
+   "pnum": "001-001-022-00"
+  },
+  {
+   "OBJECTID": 5,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER BA701A",
+   "Owneraddre": "TESTOWNER 1DFB2B",
+   "Propaddr": "",
+   "Propertycl": "402",
+   "Sev": 13000,
+   "pnum": "001-001-012-00"
+  },
+  {
+   "OBJECTID": 6,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER BA701A",
+   "Owneraddre": "TESTOWNER 1DFB2B",
+   "Propaddr": "TESTOWNER 248DFA",
+   "Propertycl": "401",
+   "Sev": 231300,
+   "pnum": "001-001-004-10"
+  },
+  {
+   "OBJECTID": 7,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER BA701A",
+   "Owneraddre": "TESTOWNER 1DFB2B",
+   "Propaddr": "",
+   "Propertycl": "402",
+   "Sev": 30400,
+   "pnum": "001-001-005-00"
+  },
+  {
+   "OBJECTID": 8,
+   "OwneName2": "TESTOWNER 70261A",
+   "OwnerName": "TESTOWNER 890CA0",
+   "Owneraddre": "TESTOWNER F0D062",
+   "Propaddr": "TESTOWNER 01EAB2",
+   "Propertycl": "401",
+   "Sev": 78600,
+   "pnum": "001-001-003-00"
+  },
+  {
+   "OBJECTID": 9,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER A572FF",
+   "Owneraddre": "TESTOWNER 0C35BD",
+   "Propaddr": "TESTOWNER F42E9F",
+   "Propertycl": "102",
+   "Sev": 10600,
+   "pnum": "001-001-001-33"
+  },
+  {
+   "OBJECTID": 10,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 7013F3",
+   "Owneraddre": "TESTOWNER ACBF49",
+   "Propaddr": "TESTOWNER B13340",
+   "Propertycl": "401",
+   "Sev": 93900,
+   "pnum": "001-001-004-00"
+  },
+  {
+   "OBJECTID": 11,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 07CB63",
+   "Owneraddre": "TESTOWNER E8E189",
+   "Propaddr": "TESTOWNER 99FE4F",
+   "Propertycl": "401",
+   "Sev": 90200,
+   "pnum": "001-001-008-00"
+  },
+  {
+   "OBJECTID": 12,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 28DD03",
+   "Owneraddre": "TESTOWNER 8D204F",
+   "Propaddr": "TESTOWNER D03CB5",
+   "Propertycl": "401",
+   "Sev": 112000,
+   "pnum": "001-001-009-00"
+  },
+  {
+   "OBJECTID": 13,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 07CB63",
+   "Owneraddre": "TESTOWNER E8E189",
+   "Propaddr": "",
+   "Propertycl": "402",
+   "Sev": 40900,
+   "pnum": "001-001-007-05"
+  },
+  {
+   "OBJECTID": 14,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER A30D38",
+   "Owneraddre": "TESTOWNER 9F7ECA",
+   "Propaddr": "TESTOWNER 1B20BA",
+   "Propertycl": "101",
+   "Sev": 169200,
+   "pnum": "001-001-001-10"
+  },
+  {
+   "OBJECTID": 15,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 1ACB93",
+   "Owneraddre": "TESTOWNER 2EA4CC",
+   "Propaddr": "",
+   "Propertycl": "402",
+   "Sev": 99500,
+   "pnum": "001-010-020-00"
+  },
+  {
+   "OBJECTID": 16,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 367BF6",
+   "Owneraddre": "TESTOWNER E3D396",
+   "Propaddr": "",
+   "Propertycl": "102",
+   "Sev": 124000,
+   "pnum": "001-010-022-00"
+  },
+  {
+   "OBJECTID": 17,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 61DE1B",
+   "Owneraddre": "",
+   "Propaddr": "TESTOWNER 970B20",
+   "Propertycl": "402",
+   "Sev": 0,
+   "pnum": "001-010-019-50"
+  },
+  {
+   "OBJECTID": 18,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 367BF6",
+   "Owneraddre": "TESTOWNER E3D396",
+   "Propaddr": "TESTOWNER E4DB2B",
+   "Propertycl": "101",
+   "Sev": 276900,
+   "pnum": "001-010-019-01"
+  },
+  {
+   "OBJECTID": 19,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 362140",
+   "Owneraddre": "TESTOWNER CF687F",
+   "Propaddr": "TESTOWNER 5B351F",
+   "Propertycl": "401",
+   "Sev": 114000,
+   "pnum": "001-010-018-00"
+  },
+  {
+   "OBJECTID": 20,
+   "OwneName2": "TESTOWNER 5DF3DF",
+   "OwnerName": "TESTOWNER 0CF3E9",
+   "Owneraddre": "TESTOWNER A7E21C",
+   "Propaddr": "",
+   "Propertycl": "402",
+   "Sev": 13800,
+   "pnum": "001-010-017-60"
+  },
+  {
+   "OBJECTID": 21,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER E533E2",
+   "Owneraddre": "TESTOWNER FFB69B",
+   "Propaddr": "TESTOWNER 0CFCDA",
+   "Propertycl": "401",
+   "Sev": 227400,
+   "pnum": "001-010-017-50"
+  },
+  {
+   "OBJECTID": 22,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 901E7E",
+   "Owneraddre": "TESTOWNER C708D0",
+   "Propaddr": "TESTOWNER 602F21",
+   "Propertycl": "201",
+   "Sev": 494100,
+   "pnum": "001-015-045-45"
+  },
+  {
+   "OBJECTID": 23,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 2C85CE",
+   "Owneraddre": "TESTOWNER B364C7",
+   "Propaddr": "TESTOWNER 94ACDC",
+   "Propertycl": "401",
+   "Sev": 69000,
+   "pnum": "001-015-044-00"
+  },
+  {
+   "OBJECTID": 24,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER C9924D",
+   "Owneraddre": "TESTOWNER A94C7E",
+   "Propaddr": "TESTOWNER AA153E",
+   "Propertycl": "401",
+   "Sev": 17500,
+   "pnum": "001-015-043-00"
+  },
+  {
+   "OBJECTID": 25,
+   "OwneName2": "",
+   "OwnerName": "TESTOWNER 4F48BD",
+   "Owneraddre": "TESTOWNER 956D74",
+   "Propaddr": "TESTOWNER 61CEA6",
+   "Propertycl": "401",
+   "Sev": 111400,
+   "pnum": "001-015-041-00"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/eojfSqF7rM94Z7MZ/arcgis/rest/services/Parcels_2026/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -86.2946969,
+    43.9828222
+   ]
+  },
+  {
+   "centroid": [
+    -86.297593,
+    43.9857629
+   ]
+  },
+  {
+   "centroid": [
+    -86.2882457,
+    43.9801983
+   ]
+  },
+  {
+   "centroid": [
+    -86.2838243,
+    43.9783507
+   ]
+  },
+  {
+   "centroid": [
+    -86.2916382,
+    43.9850115
+   ]
+  },
+  {
+   "centroid": [
+    -86.2872909,
+    43.9855829
+   ]
+  },
+  {
+   "centroid": [
+    -86.2850872,
+    43.9842421
+   ]
+  },
+  {
+   "centroid": [
+    -86.2806296,
+    43.9870058
+   ]
+  },
+  {
+   "centroid": [
+    -86.2815566,
+    43.9879445
+   ]
+  },
+  {
+   "centroid": [
+    -86.2807099,
+    43.9848511
+   ]
+  },
+  {
+   "centroid": [
+    -86.2971465,
+    43.9907833
+   ]
+  },
+  {
+   "centroid": [
+    -86.29936,
+    43.9907815
+   ]
+  },
+  {
+   "centroid": [
+    -86.295797,
+    43.989348
+   ]
+  },
+  {
+   "centroid": [
+    -86.2863719,
+    43.98922
+   ]
+  },
+  {
+   "centroid": [
+    -86.3250847,
+    43.9680273
+   ]
+  },
+  {
+   "centroid": [
+    -86.3246016,
+    43.9645141
+   ]
+  },
+  {
+   "centroid": [
+    -86.3299793,
+    43.9631118
+   ]
+  },
+  {
+   "centroid": [
+    -86.3346853,
+    43.9645892
+   ]
+  },
+  {
+   "centroid": [
+    -86.3392488,
+    43.9666747
+   ]
+  },
+  {
+   "centroid": [
+    -86.3320923,
+    43.9678137
+   ]
+  },
+  {
+   "centroid": [
+    -86.3389107,
+    43.9677818
+   ]
+  },
+  {
+   "centroid": [
+    -86.3353892,
+    43.9530879
+   ]
+  },
+  {
+   "centroid": [
+    -86.3303392,
+    43.9519537
+   ]
+  },
+  {
+   "centroid": [
+    -86.3299567,
+    43.9535225
+   ]
+  },
+  {
+   "centroid": [
+    -86.3306618,
+    43.9540569
+   ]
+  }
+ ],
+ "where": "1=1"
+}

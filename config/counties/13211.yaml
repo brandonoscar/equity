@@ -1,0 +1,34 @@
+source_id: ga.morgan.parcels
+state: GA
+# Morgan County (GA) ArcGIS Online item 'Parcels_Wingap' (owner kwalker1960, in the organization
+# that publishes Morgan's cloudpermit_parcels, address points, CUVA and yearly sales layers;
+# 12,976 rows on 2026-12-18, last edited 2026-10-30; Owner blank on 54): parcels joined to the
+# Tax Assessors' WinGAP file: owner name, owner mailing address, current fair market value.
+layer_url: https://services9.arcgis.com/mr2xH531NAL4tt7e/arcgis/rest/services/Parcels_Wingap/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "211"}
+fields:
+  parcel_id: PARCEL_NO   # '037    050' (whitespace removed in the key)
+  owner1: Owner          # all owners in one string
+  # WinGAP owner lines: Owner_Add1 (filled on 10,454 rows) is the street on some rows and a
+  # second owner or c/o line on others, with the street in Owner_Add2 / Owner_Add3. The first
+  # line is the first of Owner_Add2, Owner_Add1; Owner_Add3 is the second line.
+  mail_line1: {first_of: [Owner_Add2, Owner_Add1]}
+  mail_line2: Owner_Add3
+  mail_city: Owner_City
+  mail_state: Owner_Stat
+  mail_zip: Owner_Zip
+  total_value: CURR_VAL
+  tax_year: {as_retrieved: true}
+  land_use_code: DIGCLASS  # digest class ('R', 'A', 'C', 'E', ...)
+extra_pii: [Owner_Add1, Owner_Add2]   # first_of street lines: pseudonymized in fixtures
+value_basis: "CURR_VAL = current value from the Tax Assessors' WinGAP file (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer). LV_CALC (never above CURR_VAL) and FMVRES / FMVCOM / FMVACC are not mapped: the layer does not define them. The layer has no roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. The site address (Location_A, e.g. '1181 BRANCH RD', with Location_C/S/Z) is not mapped: it starts with house number 0 on 2,631 rows, which would put a false house number on the line."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4f00220b1002485db9b84e826ab605c4
+  summary: "ArcGIS Online item 'Parcels_Wingap' (owner kwalker1960), public hosted feature service, no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no resale, redistribution or mailing-list clause. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,36 @@
+source_id: pa.somerset.parcels
+state: PA
+# Somerset County (PA) surface parcels from the Tax Assessment Office (ArcGIS Online item
+# 'Parcels', layer 'JP'; 57,360 rows on 2026-12-18, data last edited 2026-12-11; owner on 55,708):
+# owner, care-of and mailing address, property location, market and assessed values, last deed.
+layer_url: https://services7.arcgis.com/3t8a8pNihhGS6bDO/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "111"}
+fields:
+  parcel_id: MAPNUM        # 'S21-004-023-00'
+  owner1: NAME1
+  owner2: NAME2
+  mail_line1: MADDR        # CAREOF (care-of line, blank on most rows) is not mapped
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: PFXZIP
+  situs_line1: LOCAT       # street only
+  situs_state: {const: PA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_value: LNDVAL
+  bldg_value: BLDVAL
+  total_value: TOTVAL
+  assessed_value: ASSTOT
+  land_use_code: LNDUSE
+  deed_ref: DEEDBP         # '2270/182' book/page; '504/23#1' forms do not match and stay empty
+deed_ref_pattern: '^\s*(?P<book>\d+)/(?P<page>\d+)$'
+value_basis: "LNDVAL / BLDVAL / TOTVAL = the Assessment Office's land, building and total values; ASSTOT = total assessed value (half of TOTVAL on sampled rows; ASSLND / ASSBLD not mapped). No roll-year field (DATEUPDATE is empty), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DEEDBP = last deed book/page, split by deed_ref_pattern. Grantor, sale price and sale date (SMTH/SDAY/SYR) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=de4c90ac04e44205b1990351e819311e
+  summary: "Somerset County (PA) ArcGIS Online item 'Parcels' (owner 2SomCo; 'Surface Parcels from the Tax Assessment Office'), public hosted feature service, no login, token or fee; data last edited 2026-12-11. Item description: 'derived from current and historical records in the Tax Assessment Office and the Recorder of Deeds.' licenseInfo (read 2026-12-18): 'a temporary GIS Viewer', data from various sources 'which may contain errors', maps provided 'As-Is' without warranties, not for exact measurement; no resale, redistribution, commercial-use or mailing-list clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

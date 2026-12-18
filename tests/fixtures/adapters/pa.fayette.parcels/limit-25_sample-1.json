@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ADDR_MAILI": "TESTOWNER 832BD4",
+   "ADDR_MAI_1": "BELLE VERNON PA",
+   "ADDR_PHYSI": "TESTOWNER ECE0F8",
+   "ADDR_PHY_1": "TESTOWNER 4459FE",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 27360,
+   "BOOK": "RB3483-1",
+   "FID": 1,
+   "OWN1": "TESTOWNER F1B547",
+   "OWN2": " ",
+   "ZIP1": "15012",
+   "taxidnum": "01-01-0001"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 84D01B",
+   "ADDR_MAI_1": "BELLE VERNON  PA",
+   "ADDR_PHYSI": "TESTOWNER 538CFC",
+   "ADDR_PHY_1": "TESTOWNER 4459FE",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 79330,
+   "BOOK": "RB998-20",
+   "FID": 2,
+   "OWN1": "TESTOWNER F2E3DD",
+   "OWN2": "TESTOWNER D05E5D",
+   "ZIP1": "15012",
+   "taxidnum": "01-01-0002"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER EF2602",
+   "ADDR_MAI_1": "BELLE VERNON PA",
+   "ADDR_PHYSI": "TESTOWNER 869367",
+   "ADDR_PHY_1": "TESTOWNER 4459FE",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 53870,
+   "BOOK": "RB3307-1",
+   "FID": 3,
+   "OWN1": "TESTOWNER D2D56A",
+   "OWN2": " ",
+   "ZIP1": "15012",
+   "taxidnum": "01-01-0003"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 096BD3",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER B37123",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 35220,
+   "BOOK": "RB3122-1",
+   "FID": 4,
+   "OWN1": "TESTOWNER 8DF85E",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0049"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER C228E0",
+   "ADDR_MAI_1": "BROWNSVILLE  PA",
+   "ADDR_PHYSI": "TESTOWNER 52E5FE",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 38110,
+   "BOOK": "RB2909-1",
+   "FID": 5,
+   "OWN1": "TESTOWNER 678E46",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0050"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 3C51E5",
+   "ADDR_MAI_1": "CLEARWATER FL",
+   "ADDR_PHYSI": "TESTOWNER 5538E9",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 31740,
+   "BOOK": "RB3468-9",
+   "FID": 6,
+   "OWN1": "TESTOWNER 819B1D",
+   "OWN2": "TESTOWNER DADA72",
+   "ZIP1": "33755",
+   "taxidnum": "02-06-0051"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 5B8F6C",
+   "ADDR_MAI_1": "PHILADELPHIA PA",
+   "ADDR_PHYSI": "TESTOWNER A18062",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 26240,
+   "BOOK": "RB3335-9",
+   "FID": 7,
+   "OWN1": "TESTOWNER 955C89 LLC",
+   "OWN2": "TESTOWNER E4CF43",
+   "ZIP1": "19103",
+   "taxidnum": "02-06-0052"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER CDD7A7",
+   "ADDR_MAI_1": "UNIONTOWN  PA",
+   "ADDR_PHYSI": "TESTOWNER 3BD3D7",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 2340,
+   "BOOK": "DB1309-2",
+   "FID": 8,
+   "OWN1": "TESTOWNER 89EA9F",
+   "OWN2": " ",
+   "ZIP1": "15401",
+   "taxidnum": "02-06-0053"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 335F77",
+   "ADDR_MAI_1": "BENTLEYVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 3AEA54",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 23670,
+   "BOOK": "RB3395-1",
+   "FID": 9,
+   "OWN1": "TESTOWNER 8DF810",
+   "OWN2": " ",
+   "ZIP1": "15314",
+   "taxidnum": "02-06-0054"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 429D09",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 964488",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 58450,
+   "BOOK": "DB4-391",
+   "FID": 10,
+   "OWN1": "TESTOWNER 061384",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0055"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER BB384C",
+   "ADDR_MAI_1": "NEW ALBANY OH",
+   "ADDR_PHYSI": "TESTOWNER 325875",
+   "ADDR_PHY_1": "TESTOWNER 1A7402",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 2900,
+   "BOOK": "RB3536-5",
+   "FID": 11,
+   "OWN1": "TESTOWNER 849FB9 LLC",
+   "OWN2": " ",
+   "ZIP1": "43054",
+   "taxidnum": "02-06-0056"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 9E0463",
+   "ADDR_MAI_1": "HAGERSTOWN MD",
+   "ADDR_PHYSI": "TESTOWNER 2E2352",
+   "ADDR_PHY_1": "TESTOWNER 1A7402",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 30000,
+   "BOOK": "RB3393-2",
+   "FID": 12,
+   "OWN1": "TESTOWNER 711EC7 LLC",
+   "OWN2": " ",
+   "ZIP1": "21742",
+   "taxidnum": "02-06-0057"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 93B0F5",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": " ",
+   "ADDR_PHY_1": "TESTOWNER B748E4",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 1620,
+   "BOOK": "RB3213-1",
+   "FID": 13,
+   "OWN1": "TESTOWNER 7BDF0B",
+   "OWN2": "TESTOWNER 540EFE",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0058"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER A1CFC3",
+   "ADDR_MAI_1": "BROWNSVILLE  PA",
+   "ADDR_PHYSI": "TESTOWNER 5DBDAC",
+   "ADDR_PHY_1": "TESTOWNER 1A7402",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 25260,
+   "BOOK": "RB3161-1",
+   "FID": 14,
+   "OWN1": "TESTOWNER F000DA",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0059"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER CC7B37",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 3BDC08",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 2900,
+   "BOOK": "RB3362-2",
+   "FID": 15,
+   "OWN1": "TESTOWNER 5F1F8A",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0061"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER AA32A8",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 3F5260",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 26870,
+   "BOOK": "RB3351-1",
+   "FID": 16,
+   "OWN1": "TESTOWNER 9CB65E",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0062"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 441A77",
+   "ADDR_MAI_1": "MONROEVILLE  PA",
+   "ADDR_PHYSI": "TESTOWNER AD5C20",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 35680,
+   "BOOK": "RB3465-1",
+   "FID": 17,
+   "OWN1": "TESTOWNER 7D429B LLC",
+   "OWN2": " ",
+   "ZIP1": "15146",
+   "taxidnum": "02-06-0063"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER BB30E6",
+   "ADDR_MAI_1": "BROWNSVILLE  PA",
+   "ADDR_PHYSI": "TESTOWNER 11CCAE",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 32090,
+   "BOOK": "RB2482-2",
+   "FID": 18,
+   "OWN1": "TESTOWNER DFE4C0",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0064"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER BB30E6",
+   "ADDR_MAI_1": "BROWNSVILLE  PA",
+   "ADDR_PHYSI": "TESTOWNER 278496",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 1940,
+   "BOOK": "RB2704-1",
+   "FID": 19,
+   "OWN1": "TESTOWNER DFE4C0",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0065"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 149B50",
+   "ADDR_MAI_1": "UNIONTOWN PA",
+   "ADDR_PHYSI": "TESTOWNER 7D63EB",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 350,
+   "BOOK": "RB3466-5",
+   "FID": 20,
+   "OWN1": "TESTOWNER F44583",
+   "OWN2": " ",
+   "ZIP1": "15401",
+   "taxidnum": "02-06-0066"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER D9BF8D",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 37FE9E",
+   "ADDR_PHY_1": "TESTOWNER D808D5",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 19670,
+   "BOOK": "RB3326-6",
+   "FID": 21,
+   "OWN1": "TESTOWNER 04EF65",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0067"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER BDD581",
+   "ADDR_MAI_1": "BROWNSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER C79F9F",
+   "ADDR_PHY_1": "TESTOWNER B9BDE0",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 34430,
+   "BOOK": "RB3383-1",
+   "FID": 22,
+   "OWN1": "TESTOWNER F0BB90",
+   "OWN2": " ",
+   "ZIP1": "15417",
+   "taxidnum": "02-06-0068"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER DCC078",
+   "ADDR_MAI_1": "VANDERBILT  PA",
+   "ADDR_PHYSI": "TESTOWNER 8250A4",
+   "ADDR_PHY_1": "TESTOWNER B9BDE0",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 38520,
+   "BOOK": "RB2951-4",
+   "FID": 23,
+   "OWN1": "TESTOWNER 385FF2",
+   "OWN2": " ",
+   "ZIP1": "15486",
+   "taxidnum": "02-06-0069"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER F2C913",
+   "ADDR_MAI_1": "CHARLEROI PA",
+   "ADDR_PHYSI": "TESTOWNER DD635E",
+   "ADDR_PHY_1": "TESTOWNER 4459FE",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 74640,
+   "BOOK": "RB3361-1",
+   "FID": 24,
+   "OWN1": "TESTOWNER 1BF4F6",
+   "OWN2": " ",
+   "ZIP1": "15022",
+   "taxidnum": "01-01-0004"
+  },
+  {
+   "ADDR_MAILI": "TESTOWNER 047860",
+   "ADDR_MAI_1": "CONNELLSVILLE PA",
+   "ADDR_PHYSI": "TESTOWNER 7D84FA",
+   "ADDR_PHY_1": "TESTOWNER B9BDE0",
+   "ADDR_PHY_2": "TESTOWNER 5D8D44",
+   "ASSESSED_T": 3770,
+   "BOOK": "RB3470-8",
+   "FID": 25,
+   "OWN1": "TESTOWNER 89458C",
+   "OWN2": " ",
+   "ZIP1": "15425",
+   "taxidnum": "02-06-0070"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/n3KaqXoFYDuIhfyz/arcgis/rest/services/Fayette_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.8698225,
+    40.127662
+   ]
+  },
+  {
+   "centroid": [
+    -79.8696658,
+    40.1276125
+   ]
+  },
+  {
+   "centroid": [
+    -79.8694759,
+    40.1275369
+   ]
+  },
+  {
+   "centroid": [
+    -79.8884302,
+    40.0196485
+   ]
+  },
+  {
+   "centroid": [
+    -79.8883376,
+    40.019711
+   ]
+  },
+  {
+   "centroid": [
+    -79.8882554,
+    40.0197746
+   ]
+  },
+  {
+   "centroid": [
+    -79.8881628,
+    40.0198327
+   ]
+  },
+  {
+   "centroid": [
+    -79.8880407,
+    40.0198987
+   ]
+  },
+  {
+   "centroid": [
+    -79.8879329,
+    40.0199916
+   ]
+  },
+  {
+   "centroid": [
+    -79.8878146,
+    40.0200781
+   ]
+  },
+  {
+   "centroid": [
+    -79.8876495,
+    40.0203306
+   ]
+  },
+  {
+   "centroid": [
+    -79.887574,
+    40.0202522
+   ]
+  },
+  {
+   "centroid": [
+    -79.8875421,
+    40.0201301
+   ]
+  },
+  {
+   "centroid": [
+    -79.887391,
+    40.020234
+   ]
+  },
+  {
+   "centroid": [
+    -79.8872423,
+    40.019994
+   ]
+  },
+  {
+   "centroid": [
+    -79.8875188,
+    40.019802
+   ]
+  },
+  {
+   "centroid": [
+    -79.8876513,
+    40.0197049
+   ]
+  },
+  {
+   "centroid": [
+    -79.8877407,
+    40.0196432
+   ]
+  },
+  {
+   "centroid": [
+    -79.8878254,
+    40.0195634
+   ]
+  },
+  {
+   "centroid": [
+    -79.887949,
+    40.0195308
+   ]
+  },
+  {
+   "centroid": [
+    -79.8880436,
+    40.0194777
+   ]
+  },
+  {
+   "centroid": [
+    -79.8878949,
+    40.0193626
+   ]
+  },
+  {
+   "centroid": [
+    -79.8876467,
+    40.0192769
+   ]
+  },
+  {
+   "centroid": [
+    -79.869237,
+    40.1274359
+   ]
+  },
+  {
+   "centroid": [
+    -79.8877544,
+    40.0191736
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,45 @@
+source_id: al.limestone.parcels
+state: AL
+# Limestone County (AL) Revenue tax parcels joined to the CAMA roll, on the County's own public
+# ArcGIS Server set up by its mapping contractor KCS (gis.limestonecounty-al.gov, service
+# Limestone_Parcels, copyrightText 'KCS'). Two layers with the same columns and no shared PID
+# (the county is part way through a remap): 0 'Limestone Parcels' (22,244 rows on 2026-12-18,
+# OwnerName on 22,023) and 1 'Limestone ReMap Parcels' (47,263 rows, OwnerName on 46,638);
+# RecordYear 2027 on almost every row: owner, owner mailing address, property address,
+# appraised values, deed book/page. Same layer schema as al.elmore.parcels.
+# OwnerName2 is filled on 1,256 rows of layer 0, 508 of them a care-of line ('C/O ...'), so it
+# is not mapped as owner2.
+layers:
+  - https://gis.limestonecounty-al.gov/arcgis/rest/services/Limestone_Parcels/MapServer/0
+  - https://gis.limestonecounty-al.gov/arcgis/rest/services/Limestone_Parcels/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "083"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PID         # '1706130000122000'; ParcelNo is the spaced display form
+  owner1: OwnerName
+  mail_line1: MailAddress1
+  mail_line2: MailAddress2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: PropertyAddr1   # filled on 19,834 + rows; no '0 <street>' lines
+  situs_city: PropertyCity
+  situs_state: {const: AL}
+  situs_zip: PropertyZip
+  land_value: TotalLandValue
+  bldg_value: TotalImpValue
+  total_value: TotalValue
+  deed_book: Book1       # the most recent of two book/page pairs ('G' / '336')
+  deed_page: Page1
+extra_pii: [OwnerName2]
+value_basis: "TotalLandValue / TotalImpValue / TotalValue = Revenue Commission appraised (market) land, improvement and total value (land + improvement = total on sampled rows); the layers have no assessed-value field. RecordYear is 2027 on almost every row, but the layer does not say whether RecordYear is the tax year the values belong to (Alabama lien date is Oct 1), so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. AssessmentClass (Alabama tax class) is not mapped (a tax class, not a land use). Book1 / Page1 have no recording date, so no instrument is written; Book2 / Page2, ForestAcreage, TIFDist and the subdivision / lot / block fields are not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://gis.limestonecounty-al.gov/arcgis/rest/services/Limestone_Parcels/MapServer
+  summary: "Limestone County (AL) public ArcGIS Server (gis.limestonecounty-al.gov), service Limestone_Parcels ('Limestone County Alabama Parcel data map service', copyrightText 'KCS', keywords 'Limestone,Alabama,Revenue,GIS,Parcels'), public, no login, token or fee. No license, use-constraint, redistribution or disclaimer text in any public service or layer metadata on the server (read 2026-12-18). gis.limestonecounty-al.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

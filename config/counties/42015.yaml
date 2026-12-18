@@ -1,0 +1,26 @@
+source_id: pa.bradford.parcels
+state: PA
+# Bradford County (PA) tax parcels with the assessment record ('TaxParcels12042026', Parcel
+# MapServer layer 2; 35,020 rows on 2026-12-18; owner on 34,995): owner, mailing address,
+# municipality, land use.
+layer_url: https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  parcel_id: ParcelJoin    # 16-digit district-map-number key, e.g. '1809800016000000'
+  owner1: NAME
+  mail_line1: ADDRESS
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE        # numeric: ZIPs with a leading zero lose it and are not mapped
+  land_use_code: LANDUSE
+value_basis: "No value fields in this layer (PRICE / ZSALEPRICE are sale prices, not mapped). Instrument (the last sale's recorder instrument number, filled on 28,572 rows) is not mapped: its only date is ZSALEDATE, the sale date, which is not documented as the recording date. DEEDBOOK / DEEDPAGE mix older book-page references with instrument numbers and page '0', so they are not mapped either. No situs address in this layer (MUNIC only)."
+terms:
+  url: https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2
+  summary: "Bradford County (PA) GIS ArcGIS Server (bcmaps.bradfordco.org), service Parcel, layer 'TaxParcels12042026'. Public REST, no login, token or fee; 35,020 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). bcmaps.bradfordco.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

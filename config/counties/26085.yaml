@@ -1,0 +1,34 @@
+source_id: mi.lake.parcels
+state: MI
+# Lake County (MI) 2026 parcels, the layer behind the County's public 'Lake County Parcel Viewer'
+# (ArcGIS Online item owner ggates_lakecounty; snippet 'Lake County 2026 Parcels'; 27,206 rows on
+# 2026-12-18, data last edited 2026-12-08; PARCELID and OWNERNAME on 27,195, PROPADDRESS on
+# 16,733, STATEEQVALUE above 0 on 24,705): owner, owner mailing address, property address,
+# class, SEV, taxable value, principal residence exemption.
+# PROPADDRESS is the street line; the layer has no situs city or ZIP.
+layer_url: https://services6.arcgis.com/077PZZsPIOhJKfvk/arcgis/rest/services/Parcels2026_View/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "085"}
+fields:
+  tax_year: {const: 2026}
+  parcel_id: PARCELID    # '02-503-003-00'
+  owner1: OWNERNAME
+  mail_line1: OWNERADDRESS
+  mail_city: OWNERCITY
+  mail_state: OWNERSTATE
+  mail_zip: OWNERZIP
+  situs_line1: PROPADDRESS
+  situs_state: {const: MI}
+  land_use_code: PROPCLASS
+  assessed_value: STATEEQVALUE
+  homestead: PREPERCENTAGE
+value_basis: "STATEEQVALUE = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); TAXVALUE (taxable value, capped under Proposal A) is not mapped. PREPERCENTAGE = principal residence exemption share (> 0 = exempt), mapped as homestead. tax_year is the const 2026: the item is 'Lake County 2026 Parcels' (service Parcels2026_View, last edited 2026-12-08, after the 2026 March Board of Review); point layer_url at the County's 2027 view and bump the const when it is published. LEGALDESC is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aa2ca55614ab478f90b212bcf916525a
+  summary: "Lake County (MI) ArcGIS Online org (item owner ggates_lakecounty, whose public items are the Lake County Parcel Viewer, streets, townships, imagery and trails) item 'Parcels2026_View', public hosted feature view, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

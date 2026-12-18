@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": "1407 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER C1CEFC",
+   "OBJECTID": 1,
+   "PARCEL_NO": "001    001A",
+   "STATE": "GA",
+   "ZIP": "30529"
+  },
+  {
+   "ADDRESS2": "6597 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 7C9417",
+   "OBJECTID": 2,
+   "PARCEL_NO": "001    002",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "5868 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER AEE863",
+   "OBJECTID": 3,
+   "PARCEL_NO": "001    002A",
+   "STATE": "GA",
+   "ZIP": "30529"
+  },
+  {
+   "ADDRESS2": "7202 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "WINDER",
+   "DIGCLASS": "A",
+   "LASTNAME": "TESTOWNER ADA7D4",
+   "OBJECTID": 4,
+   "PARCEL_NO": "001    003",
+   "STATE": "GA",
+   "ZIP": "30680"
+  },
+  {
+   "ADDRESS2": "4609 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "A",
+   "LASTNAME": "TESTOWNER 9680BB",
+   "OBJECTID": 5,
+   "PARCEL_NO": "001    003A",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "2273 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "A",
+   "LASTNAME": "TESTOWNER 1DF8D2",
+   "OBJECTID": 6,
+   "PARCEL_NO": "001    003A1",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "2396 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "A",
+   "LASTNAME": "TESTOWNER 2F093E",
+   "OBJECTID": 7,
+   "PARCEL_NO": "001    003B",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "1274 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "A",
+   "LASTNAME": "TESTOWNER 31ABC3",
+   "OBJECTID": 8,
+   "PARCEL_NO": "001    003C",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "6204 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "BUFORD",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 0E17CF",
+   "OBJECTID": 9,
+   "PARCEL_NO": "001    004 1",
+   "STATE": "GA",
+   "ZIP": "30518"
+  },
+  {
+   "ADDRESS2": "8992 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER AFFEC6",
+   "OBJECTID": 10,
+   "PARCEL_NO": "001    004A",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "7110 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "FLOVILLA",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 83C143",
+   "OBJECTID": 11,
+   "PARCEL_NO": "001    004B",
+   "STATE": "GA",
+   "ZIP": "30216"
+  },
+  {
+   "ADDRESS2": "2831 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 26EF30",
+   "OBJECTID": 12,
+   "PARCEL_NO": "001    008A",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "7983 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 1D7A34",
+   "OBJECTID": 13,
+   "PARCEL_NO": "001    011",
+   "STATE": "GA",
+   "ZIP": "305304449"
+  },
+  {
+   "ADDRESS2": "7941 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 90A48C",
+   "OBJECTID": 14,
+   "PARCEL_NO": "001    011A",
+   "STATE": "GA",
+   "ZIP": "30529"
+  },
+  {
+   "ADDRESS2": "5921 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER AAA13F",
+   "OBJECTID": 15,
+   "PARCEL_NO": "001    011B",
+   "STATE": "GA",
+   "ZIP": "305304449"
+  },
+  {
+   "ADDRESS2": "1252 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER FE7718",
+   "OBJECTID": 16,
+   "PARCEL_NO": "001    012",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "1483 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER E689B9",
+   "OBJECTID": 17,
+   "PARCEL_NO": "001    014A",
+   "STATE": "GA",
+   "ZIP": "305304485"
+  },
+  {
+   "ADDRESS2": "7789 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 73AC6B",
+   "OBJECTID": 18,
+   "PARCEL_NO": "001    014B",
+   "STATE": "GA",
+   "ZIP": "305304485"
+  },
+  {
+   "ADDRESS2": "3841 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "ILA",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER CEE364",
+   "OBJECTID": 19,
+   "PARCEL_NO": "001    014F",
+   "STATE": "GA",
+   "ZIP": "306470232"
+  },
+  {
+   "ADDRESS2": "4478 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 4CDDD4",
+   "OBJECTID": 20,
+   "PARCEL_NO": "001    014H",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "6296 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 99FD86",
+   "OBJECTID": 21,
+   "PARCEL_NO": "001    015",
+   "STATE": "GA",
+   "ZIP": "30529"
+  },
+  {
+   "ADDRESS2": "5839 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER E35208",
+   "OBJECTID": 22,
+   "PARCEL_NO": "001    016",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": " ",
+   "ADDRESS3": " ",
+   "CITY": "JEFFERSON",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER AD85D2",
+   "OBJECTID": 23,
+   "PARCEL_NO": "001    017",
+   "STATE": "GA",
+   "ZIP": "30549"
+  },
+  {
+   "ADDRESS2": "5131 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER 76B9A3",
+   "OBJECTID": 24,
+   "PARCEL_NO": "001    018",
+   "STATE": "GA",
+   "ZIP": "30530"
+  },
+  {
+   "ADDRESS2": "8122 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "COMMERCE",
+   "DIGCLASS": "R",
+   "LASTNAME": "TESTOWNER AEE2BF",
+   "OBJECTID": 25,
+   "PARCEL_NO": "001    020",
+   "STATE": "GA",
+   "ZIP": "30530"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/jackson_baselayers/FeatureServer/9",
+ "shapes": [
+  {
+   "centroid": [
+    -83.4074288,
+    34.189773
+   ]
+  },
+  {
+   "centroid": [
+    -83.4056349,
+    34.1903808
+   ]
+  },
+  {
+   "centroid": [
+    -83.4053559,
+    34.1908643
+   ]
+  },
+  {
+   "centroid": [
+    -83.4036298,
+    34.1921467
+   ]
+  },
+  {
+   "centroid": [
+    -83.4008531,
+    34.193856
+   ]
+  },
+  {
+   "centroid": [
+    -83.4003728,
+    34.192981
+   ]
+  },
+  {
+   "centroid": [
+    -83.4020406,
+    34.1922759
+   ]
+  },
+  {
+   "centroid": [
+    -83.4042504,
+    34.1917136
+   ]
+  },
+  {
+   "centroid": [
+    -83.4013547,
+    34.1955552
+   ]
+  },
+  {
+   "centroid": [
+    -83.3993548,
+    34.1937569
+   ]
+  },
+  {
+   "centroid": [
+    -83.4003514,
+    34.1950567
+   ]
+  },
+  {
+   "centroid": [
+    -83.405435,
+    34.1816801
+   ]
+  },
+  {
+   "centroid": [
+    -83.4026494,
+    34.1873144
+   ]
+  },
+  {
+   "centroid": [
+    -83.4018209,
+    34.1877491
+   ]
+  },
+  {
+   "centroid": [
+    -83.4032736,
+    34.1881099
+   ]
+  },
+  {
+   "centroid": [
+    -83.4023821,
+    34.1862637
+   ]
+  },
+  {
+   "centroid": [
+    -83.3994991,
+    34.1919406
+   ]
+  },
+  {
+   "centroid": [
+    -83.3989658,
+    34.192757
+   ]
+  },
+  {
+   "centroid": [
+    -83.40065,
+    34.1902924
+   ]
+  },
+  {
+   "centroid": [
+    -83.3992363,
+    34.19024
+   ]
+  },
+  {
+   "centroid": [
+    -83.4000694,
+    34.1908441
+   ]
+  },
+  {
+   "centroid": [
+    -83.3981784,
+    34.1912049
+   ]
+  },
+  {
+   "centroid": [
+    -83.3980068,
+    34.1905292
+   ]
+  },
+  {
+   "centroid": [
+    -83.3978971,
+    34.190006
+   ]
+  },
+  {
+   "centroid": [
+    -83.4006311,
+    34.187295
+   ]
+  }
+ ],
+ "where": "1=1"
+}

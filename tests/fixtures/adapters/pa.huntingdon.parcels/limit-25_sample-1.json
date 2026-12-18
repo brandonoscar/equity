@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956715,
+   "Owner_Name": "TESTOWNER DBD098 INC",
+   "Property_A": "TESTOWNER C7A5C1",
+   "TAXIDNUM": "17-02-01.2",
+   "Total_Valu": 40560
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956716,
+   "Owner_Name": "TESTOWNER CB7559",
+   "Property_A": "TESTOWNER F4C541",
+   "TAXIDNUM": "28-01-26.1",
+   "Total_Valu": 25280
+  },
+  {
+   "Homestead": 2010,
+   "OBJECTID": 14956717,
+   "Owner_Name": "TESTOWNER A859EA",
+   "Property_A": "TESTOWNER 241705",
+   "TAXIDNUM": "52-07-05.3",
+   "Total_Valu": 26800
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956718,
+   "Owner_Name": "TESTOWNER 33A7C0",
+   "Property_A": "TESTOWNER 96D01B",
+   "TAXIDNUM": "14-14-09",
+   "Total_Valu": 13920
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956719,
+   "Owner_Name": "TESTOWNER 3A72A8",
+   "Property_A": " ",
+   "TAXIDNUM": "14-10-01",
+   "Total_Valu": 5840
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956720,
+   "Owner_Name": "TESTOWNER BE8305",
+   "Property_A": "TESTOWNER E0900E",
+   "TAXIDNUM": "22-08-03",
+   "Total_Valu": 12000
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956721,
+   "Owner_Name": "TESTOWNER 0E06BA",
+   "Property_A": "TESTOWNER FBC62A",
+   "TAXIDNUM": "22-08-05",
+   "Total_Valu": 66800
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956722,
+   "Owner_Name": "TESTOWNER E7A692",
+   "Property_A": "TESTOWNER B7D100",
+   "TAXIDNUM": "22-13-03",
+   "Total_Valu": 12480
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956723,
+   "Owner_Name": "TESTOWNER 92683A",
+   "Property_A": "TESTOWNER 5102A7",
+   "TAXIDNUM": "25-05-14",
+   "Total_Valu": 18320
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956724,
+   "Owner_Name": " ",
+   "Property_A": " ",
+   "TAXIDNUM": "25-05-08",
+   "Total_Valu": 0
+  },
+  {
+   "Homestead": 2010,
+   "OBJECTID": 14956725,
+   "Owner_Name": "TESTOWNER 8805C5",
+   "Property_A": "TESTOWNER 2786BC",
+   "TAXIDNUM": "04-10-31",
+   "Total_Valu": 14480
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956726,
+   "Owner_Name": "TESTOWNER 1804C4 CO",
+   "Property_A": " ",
+   "TAXIDNUM": "04-12-49",
+   "Total_Valu": 1200
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956727,
+   "Owner_Name": "TESTOWNER A00EDB CORP",
+   "Property_A": " ",
+   "TAXIDNUM": "04-12-54",
+   "Total_Valu": 2160
+  },
+  {
+   "Homestead": 2010,
+   "OBJECTID": 14956728,
+   "Owner_Name": "TESTOWNER 8DA61E",
+   "Property_A": "TESTOWNER B1FA18",
+   "TAXIDNUM": "04-12-19",
+   "Total_Valu": 15120
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956729,
+   "Owner_Name": "TESTOWNER 8A00D0",
+   "Property_A": " ",
+   "TAXIDNUM": "04-07-02",
+   "Total_Valu": 20480
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956730,
+   "Owner_Name": "TESTOWNER E9B2D3",
+   "Property_A": "TESTOWNER C6705D",
+   "TAXIDNUM": "34-05-32.1",
+   "Total_Valu": 27040
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956731,
+   "Owner_Name": "TESTOWNER 446F26",
+   "Property_A": "TESTOWNER 2DE6DB",
+   "TAXIDNUM": "34-03-03",
+   "Total_Valu": 28320
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956732,
+   "Owner_Name": "TESTOWNER 886A1C",
+   "Property_A": "TESTOWNER 1995A7",
+   "TAXIDNUM": "34-05-11",
+   "Total_Valu": 2960
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956733,
+   "Owner_Name": "TESTOWNER 4E501B",
+   "Property_A": "TESTOWNER 181D8D",
+   "TAXIDNUM": "34-08-47.2",
+   "Total_Valu": 39360
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956734,
+   "Owner_Name": "TESTOWNER ED29DC",
+   "Property_A": " ",
+   "TAXIDNUM": "36-01-04.1",
+   "Total_Valu": 320
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956735,
+   "Owner_Name": "TESTOWNER C50519",
+   "Property_A": " ",
+   "TAXIDNUM": "23-02-07",
+   "Total_Valu": 8560
+  },
+  {
+   "Homestead": 2010,
+   "OBJECTID": 14956736,
+   "Owner_Name": "TESTOWNER 7A8D53",
+   "Property_A": "TESTOWNER BE7B82",
+   "TAXIDNUM": "23-05-15",
+   "Total_Valu": 20800
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956737,
+   "Owner_Name": "TESTOWNER A06F70",
+   "Property_A": "TESTOWNER 202790",
+   "TAXIDNUM": "38-08-23.1",
+   "Total_Valu": 25760
+  },
+  {
+   "Homestead": 2018,
+   "OBJECTID": 14956738,
+   "Owner_Name": "TESTOWNER 3E9EB3",
+   "Property_A": "TESTOWNER 94FC1F",
+   "TAXIDNUM": "51-11-71",
+   "Total_Valu": 11600
+  },
+  {
+   "Homestead": 0,
+   "OBJECTID": 14956739,
+   "Owner_Name": "TESTOWNER E94F5C CO",
+   "Property_A": " ",
+   "TAXIDNUM": "51-08-05",
+   "Total_Valu": 1360
+  }
+ ],
+ "layer": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -77.997555,
+    40.4909716
+   ]
+  },
+  {
+   "centroid": [
+    -77.9275014,
+    40.4386759
+   ]
+  },
+  {
+   "centroid": [
+    -78.0721391,
+    40.7145277
+   ]
+  },
+  {
+   "centroid": [
+    -78.1033781,
+    40.6364522
+   ]
+  },
+  {
+   "centroid": [
+    -78.0126191,
+    40.6814295
+   ]
+  },
+  {
+   "centroid": [
+    -77.8775653,
+    40.6952521
+   ]
+  },
+  {
+   "centroid": [
+    -77.8665913,
+    40.6956915
+   ]
+  },
+  {
+   "centroid": [
+    -77.8795532,
+    40.6806935
+   ]
+  },
+  {
+   "centroid": [
+    -78.0257487,
+    40.6032306
+   ]
+  },
+  {
+   "centroid": [
+    -78.0582573,
+    40.6018286
+   ]
+  },
+  {
+   "centroid": [
+    -77.9203501,
+    40.4501036
+   ]
+  },
+  {
+   "centroid": [
+    -77.917911,
+    40.4334997
+   ]
+  },
+  {
+   "centroid": [
+    -77.9212436,
+    40.4289227
+   ]
+  },
+  {
+   "centroid": [
+    -77.9298667,
+    40.4366956
+   ]
+  },
+  {
+   "centroid": [
+    -77.9051491,
+    40.4853149
+   ]
+  },
+  {
+   "centroid": [
+    -77.9603105,
+    40.5464621
+   ]
+  },
+  {
+   "centroid": [
+    -77.9254243,
+    40.579745
+   ]
+  },
+  {
+   "centroid": [
+    -77.9622861,
+    40.5565853
+   ]
+  },
+  {
+   "centroid": [
+    -77.9727128,
+    40.5268114
+   ]
+  },
+  {
+   "centroid": [
+    -78.1350672,
+    40.4449984
+   ]
+  },
+  {
+   "centroid": [
+    -78.0034673,
+    40.4577088
+   ]
+  },
+  {
+   "centroid": [
+    -78.0634208,
+    40.4401545
+   ]
+  },
+  {
+   "centroid": [
+    -78.1111026,
+    40.5414964
+   ]
+  },
+  {
+   "centroid": [
+    -78.0794525,
+    40.4546249
+   ]
+  },
+  {
+   "centroid": [
+    -78.0895948,
+    40.4500909
+   ]
+  }
+ ],
+ "where": "1=1"
+}
