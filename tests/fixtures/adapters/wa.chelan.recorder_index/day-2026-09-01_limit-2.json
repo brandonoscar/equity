@@ -1,0 +1,229 @@
+{
+ "day": "2026-09-01",
+ "excluded": 13,
+ "missing": 0,
+ "released_through": "2026-09-10",
+ "rows": [
+  {
+   "book_page": "79/90",
+   "doc_type": "SURVEY",
+   "instrument": "2626506",
+   "item_id": 1786607,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 9EF6BB",
+   "party2": "TESTOWNER 4E9BEB",
+   "recorded": "2026/09/01 09:03:03",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "APPT",
+   "instrument": "2626507",
+   "item_id": 1786608,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER AC194F NA",
+   "party2": "TESTOWNER C3C0FF",
+   "recorded": "2026/09/01 09:09:18",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "FULLREC",
+   "instrument": "2626508",
+   "item_id": 1786609,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER C3C0FF",
+   "party2": "TESTOWNER 38FA1A",
+   "recorded": "2026/09/01 09:09:19",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "APPT",
+   "instrument": "2626509",
+   "item_id": 1786611,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 794F87 INC",
+   "party2": "TESTOWNER B8F9CF LLC",
+   "recorded": "2026/09/01 09:10:20",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "FULLREC",
+   "instrument": "2626510",
+   "item_id": 1786612,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER B8F9CF LLC",
+   "party2": "TESTOWNER 529657",
+   "recorded": "2026/09/01 09:10:21",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "ASMTDT",
+   "instrument": "2626515",
+   "item_id": 1786621,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER AC194F NA",
+   "party2": "TESTOWNER 19E485 CORP",
+   "recorded": "2026/09/01 09:13:02",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "ASMTDT",
+   "instrument": "2626516",
+   "item_id": 1786623,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER AC194F NA",
+   "party2": "TESTOWNER 19E485 CORP",
+   "recorded": "2026/09/01 09:13:34",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "DT",
+   "instrument": "2626517",
+   "item_id": 1786625,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 2F4B50",
+   "party2": "TESTOWNER CAC84E LLC",
+   "recorded": "2026/09/01 09:13:57",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "AFFD",
+   "instrument": "2626518",
+   "item_id": 1786627,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER D2B056",
+   "party2": "TESTOWNER A8A281",
+   "recorded": "2026/09/01 09:14:59",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "D",
+   "instrument": "2626519",
+   "item_id": 1786628,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER D39BB2",
+   "party2": "TESTOWNER 550F1B",
+   "recorded": "2026/09/01 09:15:00",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "DT",
+   "instrument": "2626520",
+   "item_id": 1786629,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 6288BC",
+   "party2": "TESTOWNER 0C4ADE LLC",
+   "recorded": "2026/09/01 09:15:01",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "D",
+   "instrument": "2626521",
+   "item_id": 1786631,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 77835D LLC",
+   "party2": "TESTOWNER C7D573",
+   "recorded": "2026/09/01 09:34:16",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "AGMT",
+   "instrument": "2626524",
+   "item_id": 1786636,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER AA3977",
+   "party2": "TESTOWNER DE930D INC",
+   "recorded": "2026/09/01 09:34:43",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "EASE",
+   "instrument": "2626529",
+   "item_id": 1786670,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 89288F LLC",
+   "party2": "TESTOWNER 89288F LLC",
+   "recorded": "2026/09/01 10:30:24",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "NTSCOM",
+   "instrument": "2626530",
+   "item_id": 1786645,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 29A2C2 CO",
+   "party2": "TESTOWNER 91C790",
+   "recorded": "2026/09/01 10:31:43",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "UCC",
+   "instrument": "2626540",
+   "item_id": 1786665,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 72BB1F LLC",
+   "party2": "TESTOWNER 790038 CO",
+   "recorded": "2026/09/01 10:47:44",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "AGMT",
+   "instrument": "2626543",
+   "item_id": 1786677,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER D9C3DB",
+   "party2": "TESTOWNER D9C3DB",
+   "recorded": "2026/09/01 10:51:35",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "NOT",
+   "instrument": "2626555",
+   "item_id": 1786686,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER E212D9",
+   "party2": "TESTOWNER 0B4945",
+   "recorded": "2026/09/01 12:13:38",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "NOT",
+   "instrument": "2626556",
+   "item_id": 1786690,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER E212D9",
+   "party2": "TESTOWNER E5A77B",
+   "recorded": "2026/09/01 12:14:00",
+   "unverified": false
+  },
+  {
+   "book_page": "",
+   "doc_type": "WATER",
+   "instrument": "2626572",
+   "item_id": 1786755,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 1BCACA",
+   "party2": "TESTOWNER 89454D LLC",
+   "recorded": "2026/09/01 14:05:19",
+   "unverified": false
+  }
+ ],
+ "total": 92
+}

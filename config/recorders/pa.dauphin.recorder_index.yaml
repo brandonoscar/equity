@@ -1,0 +1,172 @@
+# Dauphin County (PA) Recorder of Deeds, AcclaimWeb land records index
+# (deeds.dauphincounty.gov/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions Acclaim, Kendo 2025 generation (the same as
+# oh.hamilton.recorder_index): "Welcome, Guest", no disclaimer, no login. One recording day is:
+#   GET  Search/SearchTypeRecordDate   the form (read once per adapter: CAPTCHA switch, the
+#                                      "Verified through" date)
+#   POST Search/SearchTypeRecordDate   Date=MM/DD/YYYY (a form postback; the session cookie
+#                                      holds the search)
+#   POST Search/GetSearchResults       Kendo grid JSON {"Data": [...], "Total": N}, up to 500
+#                                      rows a page
+# The grid is read UNSORTED (sort=""): on a day with no documents (Sunday 2026-12-06, read
+# 2026-12-17) a grid POST with any sort answers HTTP 500, while sort="" answers {"Data": [],
+# "Total": 0}. Unsorted rows come in TransactionItemId order (every sample day).
+#
+# Grid row: InstrumentNumber (20260028053: year + sequence), RecordDate (2026/12/01), BookType
+# (OR), BookPage (blank since the county went to instrument numbers), DocType (a CODE: DEED,
+# MTG, SATP, ASG MTG ...; the doc type list gives 'SATISFACTION PIECE (SATP)'), DirectName,
+# IndirectName, Consideration (deed price, mortgage amount), ParcelNumber (the UPI
+# '35-040-061-000-0000' on 131 of 141 rows of 2026-12-01), Comments (the municipality, not
+# kept), DocLink (a referenced document, not kept), U, TransactionItemId. No legal description
+# or case number. The form shows "Verified through: 12/16/2026" (not "Released through date").
+#
+# reCAPTCHA v3 is loaded on the page, but the search button's captcha branch is rendered
+# switched off ("if (false === true) { grecaptcha.execute(); }", read 2026-12-17); the adapter
+# stops (CaptchaRequired) the moment it is on.
+#
+# Volume (live, 2026-12-17): 141 rows on 2026-12-01, 7 sample days 2026-11-17..12-09 between
+# 106 and 141 rows; verified through 12/16/2026. Every calendar day is one partition (about 3
+# requests a day at one every 3 s).
+#
+# Party direction (read on the sample days and on doc-type searches 2025-01-01..2026-12-10):
+# DEED: grantor, grantee. MTG: borrower, lender. SATP (satisfaction piece), DIS (discharge of
+# mortgage), DISC, REL MTG: the lender (or MERS) first, then the borrower. ASG MTG: assignor,
+# assignee. ASG R & L: the borrower, then the lender. UCC: the debtor, then the secured party.
+# REL, TERM, MOD, PRA, AGR are mixed (other). CLEAN GRN TRM: the county tax office, then the
+# owner. Consideration is the deed price and the mortgage amount (189 of 189 deeds, 261 of 261
+# mortgages in the sample).
+#
+# Parcel numbers: the UPI, municipality-map-block-lot-unit. No Dauphin parcel source is loaded
+# yet; parcel_uid is 42043-<UPI as written> so a future parcel source keyed by UPI joins on it.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - No judgments or liens: Pennsylvania judgments and most liens are docketed with the
+#    Prothonotary, not the Recorder. JUD, LIEN, SAT, FORCLSR, MDJ, BNKRPT, DECREE, CLAIM all
+#    answered 0 rows on a doc-type search 2025-01-01..2026-12-10; LIS PEND 12. JUD is COURT_ORDER
+#    and LIEN is left unmapped (an unknown_doc_code data_issue flags any that appear).
+#  - Not loaded at all: NAME CHANGE and NAME ADD CHG (personal name changes). DECREE (could be a
+#    divorce decree) is left unmapped.
+#  - The UPI parcel_uid has no parcel source to join yet.
+
+platform: acclaim
+source_id: pa.dauphin.recorder_index
+county_fips: "42043"
+base_url: https://deeds.dauphincounty.gov/AcclaimWeb/
+# No disclaimer on this host; the form is the Record Date search itself.
+disclaimer: null
+form: Search/SearchTypeRecordDate
+form_marker: null
+search:
+  path: Search/SearchTypeRecordDate
+  fields: {Date: "{mm}/{dd}/{yyyy}"}
+  results_marker: SearchResultGrid
+grid:
+  path: Search/GetSearchResults
+  fields: {sort: "", page: "{page}", pageSize: "{size}", group: "", filter: "",
+           isFromDocDetail: "false"}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  unverified: U
+  consideration: Consideration
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: [DEED]
+amount_doc_types: [MORTGAGE]
+# Sample day used by health(): a weekday with every common type (141 documents).
+health: {day: 2026-12-01, min_total: 50}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Verified through:
+# 12/16/2026" on 2026-12-17); fetch() refuses a day after that date.
+index_lag_days: 7
+page_size: 500
+# The UPI as written ('35-040-061-000-0000'): parcel_uid 42043-<UPI>.
+parcel:
+  pattern: "^(\\d{2}-\\d{3}-\\d{3}-\\d{3}-\\d{4})$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - NAME CHANGE
+  - NAME ADD CHG
+# code: {doc_type, party1: role, party2: role}
+types:
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CORR DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED HBG": {doc_type: DEED, party1: grantor, party2: grantee}
+  "EAS": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "DEED EAS": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "DEED/EASEMENT": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "R/W": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "RW": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  # mortgages, their satisfactions (lender first), assignments and changes
+  "MTG": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "CORR MTG": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "SATP": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "CORR SATP": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "DIS": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "DISC": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "REL MTG": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "REL": {doc_type: RELEASE, party1: other, party2: other}
+  "TERM": {doc_type: RELEASE, party1: other, party2: other}
+  "ASG MTG": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "CORR ASG MTG": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "ASG R & L": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "MOD": {doc_type: MODIFICATION, party1: other, party2: other}
+  "SUBORD": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "SUBORD MTG": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "POSTPONE": {doc_type: SUBORDINATION, party1: other, party2: other}
+  # court papers, lis pendens, financing statements
+  "JUD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "COURT ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "LIS PEND": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "AFF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "MEM LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "RESTRIC COV": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "DEED RESTRIC": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - AGR            # AGREEMENT
+  - AGREEMENT      # MORTGAGE AGREEMENT
+  - CLEAN GRN      # CLEAN & GREEN (preferential assessment)
+  - CLEAN GRN TRM  # CLEAN & GREEN TERM
+  - DEC            # DECLARATION
+  - DECL           # DECLARATION
+  - HWY            # HIGHWAY PLAN
+  - NOTARY         # NOTARY (commission)
+  - PLAN           # PLAN
+  - PRA            # PRAECIPE
+  - SALE/AGR       # SALES AGREEMENT
+  - UCC-3          # UCC-3 (amendment, continuation or termination)
+terms:
+  url: https://deeds.dauphincounty.gov/AcclaimWeb/
+  summary: "Dauphin County Recorder of Deeds AcclaimWeb land records (Harris Recording Solutions, 2025 release): 'Welcome, Guest' search with no disclaimer and no login (an optional Login link and a paid Record Notification Service exist and are never used). The pages carry no terms of use, only the footer 'Copyright 1999 - 2026. Harris Recording Solutions. All Rights Reserved.' (read 2026-12-17); no automation, robot, scraping, data-mining, bulk or redistribution clause. reCAPTCHA v3 is loaded but switched off for the Record Date search ('if (false === true) { grecaptcha.execute(); }'); no Cloudflare or other challenge. deeds.dauphincounty.gov/robots.txt: HTTP 404, no robots file (read 2026-12-17). Pennsylvania recorded documents are public records (Right-to-Know Law, 65 P.S. 67.101 et seq.). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

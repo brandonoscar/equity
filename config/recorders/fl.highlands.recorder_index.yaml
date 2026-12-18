@@ -1,0 +1,218 @@
+# Highlands County (FL) Clerk of the Circuit Court, AcclaimWeb official records index
+# (acclaim.highlandsclerkfl.gov/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions Acclaim, Kendo 2025 generation (the same as
+# oh.hamilton.recorder_index): "Welcome, Guest", no disclaimer, no login. One recording day is:
+#   GET  Search/SearchTypeRecordDate   the form (read once per adapter: CAPTCHA switch, the
+#                                      "Released through date")
+#   POST Search/SearchTypeRecordDate   Date=MM/DD/YYYY (a form postback; the session cookie
+#                                      holds the search)
+#   POST Search/GetSearchResults       Kendo grid JSON {"Data": [...], "Total": N}, up to 500
+#                                      rows a page
+# The grid is read UNSORTED (sort=""): on a day with no documents (Sunday 2026-12-06, read
+# 2026-12-17) the results page shows "No search results found" and a grid POST with any sort
+# answers HTTP 500, while sort="" answers {"Data": [], "Total": 0}. Unsorted rows come in
+# TransactionItemId order (every sample day, read 2026-12-17).
+#
+# Grid row: InstrumentNumber (2339130: a 7-digit county-wide sequence), RecordDate
+# (2026/12/01), BookType (OR), BookPage, DocType (a CODE: D, M, SM, FJ, J ...; the doc type list
+# gives 'FINAL JUDGMENT (FJ)'), DirectName, IndirectName, Comments (the legal description, or
+# 'CASE # 26-000123-GCAXMX/...' on court papers), U (unverified), TransactionItemId. No
+# consideration, case-number or parcel column: the case number is read out of Comments
+# (case_number_pattern).
+#
+# reCAPTCHA v3 is loaded on the page, but the search button's captcha branch is rendered
+# switched off ("if (false === true) { grecaptcha.execute(); }", read 2026-12-17). The adapter
+# reads that switch on the form and on every result page and stops (raises CaptchaRequired) the
+# moment it is on or a page asks for a CAPTCHA: it never attempts one.
+#
+# Volume (live, 2026-12-17): 271 rows on 2026-12-01, 306 on 12-02, 231 on 12-03, 265 on
+# 12-09; released through 12/16/2026. Every calendar day is one partition (about 3 requests a
+# day at one every 3 s).
+#
+# Party direction (read on 7 sample days, 2026-11-17..12-09): Direct is the creditor on FJ
+# (civil final judgments: banks, debt buyers; STATE OF FLORIDA on criminal ones), J (almost all
+# criminal: TT/CF/MM case numbers) and SJ (satisfaction of judgment), the lienor on LI (City of
+# Sebring and other code-enforcement liens), RL (release of lien), FTL and RTL (the IRS), the
+# contractor on CL (claim of lien), the lender on SM and PRM (satisfaction and partial release
+# of mortgage: MERS, credit unions, banks), the plaintiff on LP, the Clerk on TD (tax deed),
+# the grantor on D, the borrower on M, the assignor on AM, the debtor on FS.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - FJ, J and SJ map as JUDGMENT_LIEN / RELEASE (creditor, debtor); Fla. Stat. 55.10 conditions
+#    are not checked. Documents whose case number (read out of Comments) is criminal (CF, MM,
+#    TT, CT), family (FC, DR, DP), juvenile (CJ) or mental-health (MH) are not loaded at all: 98
+#    of 99 J and 32 of 86 FJ rows in the sample. A J or FJ without a 'CASE #' in Comments is
+#    kept (1 of 86 FJ).
+#  - Not loaded at all: DC (death certificate), ADC (affidavit & death certificate), MC, MCC,
+#    MCN, MCO, AML (marriage), MD (military discharge), FJD (final judgment of divorce), INM
+#    (injunction for minor). GDN (guardianship) is kept as OTHER.
+#  - LI (city liens) is STATUTORY_LIEN; TL (TAX LIEN, not seen) is TAX_LIEN_STATE and AJ, PRJ,
+#    PRL (not seen) are mapped by analogy with the seen types' direction.
+#  - TRN (TRANSCRIPT, 1 row): a transcript of a judgment from another court? Loaded as OTHER.
+#  - NTD (TAX DEED NO BID), TDR (TAX DEED NOA RELEASE), TDPP are OTHER; CT (CERTIFICATE OF
+#    TITLE) and TD (TAX DEED) are DEED.
+#  - NCT (notice of commencement termination), REL and FST are RELEASE with no direction.
+
+platform: acclaim
+source_id: fl.highlands.recorder_index
+county_fips: "12055"
+base_url: https://acclaim.highlandsclerkfl.gov/AcclaimWeb/
+# No disclaimer on this host; the form is the Record Date search itself.
+disclaimer: null
+form: Search/SearchTypeRecordDate
+form_marker: null
+search:
+  path: Search/SearchTypeRecordDate
+  fields: {Date: "{mm}/{dd}/{yyyy}"}
+  results_marker: SearchResultGrid
+grid:
+  path: Search/GetSearchResults
+  fields: {sort: "", page: "{page}", pageSize: "{size}", group: "", filter: "",
+           isFromDocDetail: "false"}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  legal: Comments
+  unverified: U
+  case_number: Comments
+  item_id: TransactionItemId
+# The case number written into Comments: 'CASE # 26-000123-GCAXMX/LOT 1 ...' -> '26-000123-GCAXMX'.
+case_number_pattern: "(?i)\\bCASE\\s*#\\s*([A-Z0-9][A-Z0-9 -]*)"
+timezone: null
+name_separator: null
+doc_key: instrument
+# A county-wide sequence (2339130), not restarted each year: it runs in recording order.
+recorded_seq_pattern: "^(\\d{1,7})$"
+type_suffixes: []
+# Indirect names that are index markers, not parties (the kind of document written as Party 2).
+placeholder_names: [ESTATE, AFFIDAVIT, NOTICE OF COMMENCEMENT, DECLARATION OF COVENANTS,
+                    PROOF OF PUBLICATION, NOTICE, DECLARATION OF DOMICILE, TRUST, BANKRUPTCY]
+consideration_doc_types: []
+amount_doc_types: []
+# Criminal (CF, MM, TT, CT), family (FC, DR, DP), juvenile (CJ) and mental-health (MH) case
+# numbers, in the shapes seen: '26-000123-TT', 'CF 24-000123', '26-000123-CF-000123-CFAXMX',
+# '26-000123-FCAXMX'. Civil (SP, CC, GC, CA, SC), probate (PC) and code-enforcement (CE, E)
+# cases are kept.
+exclude_case_patterns:
+  - "(?:^|[^A-Z])(?:CF|MM|TT|CT|FC|DR|DP|CJ|MH)(?:AX[A-Z]{2})?(?![A-Z])"
+# Sample day used by health(): a weekday with every common type (271 documents).
+health: {day: 2026-12-01, min_total: 100}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/16/2026" on 2026-12-17); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - DC
+  - ADC
+  - MC
+  - MCC
+  - MCN
+  - MCO
+  - AML
+  - MD
+  - FJD
+  - INM
+# code: {doc_type, party1: role, party2: role}
+types:
+  # judgments and court papers
+  "FJ": {doc_type: JUDGMENT_LIEN, party1: creditor, party2: debtor}      # FINAL JUDGMENT
+  "J": {doc_type: JUDGMENT_LIEN, party1: creditor, party2: debtor}       # JUDGMENT
+  "SJ": {doc_type: RELEASE, party1: creditor, party2: debtor}            # SATISFACTION OF JUDGMENT
+  "PRJ": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}   # PARTIAL RELEASE OF JUDGMENT
+  "AJ": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}       # ASSIGN OF JUDGMENT
+  "O": {doc_type: COURT_ORDER, party1: other, party2: other}             # ORDER
+  "ODS": {doc_type: COURT_ORDER, party1: other, party2: other}           # ORDER OF DISMISSAL
+  # conveyances
+  "D": {doc_type: DEED, party1: grantor, party2: grantee}                # DEED
+  "DA": {doc_type: DEED, party1: grantor, party2: grantee}               # DEED W/ASSUMPTION
+  "TD": {doc_type: DEED, party1: grantor, party2: grantee}               # TAX DEED
+  "CT": {doc_type: DEED, party1: grantor, party2: grantee}               # CERTIFICATE OF TITLE
+  "AD": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}      # AGREEMENT FOR DEED
+  "EAS": {doc_type: EASEMENT, party1: grantor, party2: grantee}          # EASEMENT
+  # mortgages, assignments, modifications
+  "M": {doc_type: MORTGAGE, party1: borrower, party2: lender}            # MORTGAGE
+  "MOD": {doc_type: MODIFICATION, party1: other, party2: other}          # MODIFICATION
+  "AM": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}       # ASSIGN OF MORTGAGE
+  "ASG": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}      # ASSIGNMENT
+  "SUB": {doc_type: SUBORDINATION, party1: other, party2: other}         # SUBORDINATION AGREEMENT
+  # satisfactions and releases
+  "SM": {doc_type: RELEASE, party1: lender, party2: borrower}            # SATISFACTION OF MORTGAGE
+  "PRM": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}   # PARTIAL RELEASE OF MORTGAGE
+  "S": {doc_type: RELEASE, party1: creditor, party2: debtor}             # SATISFACTION
+  "REL": {doc_type: RELEASE, party1: other, party2: other}               # RELEASE
+  "PR": {doc_type: PARTIAL_RELEASE, party1: other, party2: other}        # PARTIAL RELEASE
+  "NCT": {doc_type: RELEASE, party1: other, party2: other}               # NOTICE OF COMMENCEMENT TERMINATION
+  # liens, lis pendens, financing statements
+  "LI": {doc_type: STATUTORY_LIEN, party1: creditor, party2: debtor}     # LIEN
+  "RL": {doc_type: RELEASE, party1: creditor, party2: debtor}            # RELEASE OF LIEN
+  "PRL": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}   # PARTIAL RELEASE OF LIEN
+  "CL": {doc_type: MECHANICS_LIEN, party1: creditor, party2: debtor}     # CLAIM OF LIEN
+  "FTL": {doc_type: TAX_LIEN_FEDERAL, party1: creditor, party2: debtor}  # FEDERAL TAX LIEN
+  "RTL": {doc_type: RELEASE, party1: creditor, party2: debtor}           # RELEASE OF TAX LIEN
+  "TL": {doc_type: TAX_LIEN_STATE, party1: creditor, party2: debtor}     # TAX LIEN
+  "LP": {doc_type: LIS_PENDENS, party1: other, party2: other}            # LIS PENDENS
+  "FS": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}     # FINANCING STATEMENT
+  "FST": {doc_type: RELEASE, party1: other, party2: other}               # FINANCING STATEMENT TERMINATION
+  # other documents with a known kind
+  "NC": {doc_type: OTHER, party1: owner, party2: other}                  # NOTICE OF COMMENCEMENT
+  "AFF": {doc_type: AFFIDAVIT, party1: other, party2: other}             # AFFIDAVIT
+  "PA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}      # POWER OF ATTORNEY
+  "ALE": {doc_type: LEASE, party1: other, party2: other}                 # ASSIGN OF LEASE
+  "LEA": {doc_type: LEASE, party1: other, party2: other}                 # LEASE
+  "DAC": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}  # DECLARATION OF COVENANTS
+  "RES": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}  # RESTRICTIONS
+  "DOH": {doc_type: HOMESTEAD_DECLARATION, party1: owner, party2: other} # DESIGNATION OF HOMESTEAD
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - A      # AGREEMENT
+  - AMD    # AMENDMENT
+  - BKR    # BANKRUPTCY
+  - BND    # BOND
+  - CER    # CERTIFICATE
+  - COM    # COMMISSION
+  - CON    # CONSENT
+  - DOM    # DECLARATION OF DOMICLE
+  - DSC    # DISCLAIMER
+  - DSM    # DISMISSAL
+  - DSP    # DISPOSITION
+  - FSC    # FINANCING STATEMENT CONTINUATION
+  - FSD    # FINANCING STATEMENT AMENDED
+  - GDN    # GUARDIANSHIP
+  - L      # LETTERS
+  - LFA    # LIMITED FUTURE ADVANCES
+  - LWT    # LAST WILL & TESTAMENT
+  - N      # NOTICE
+  - ND     # NOTICE OF DISMISSAL
+  - NTD    # TAX DEED NO BID
+  - PET    # PETITION
+  - PLT    # PLAT
+  - REV    # REVOCATION
+  - ROD    # REPORT OF DISTRIBUTION
+  - RSL    # RESOLUTION
+  - TDN    # TAX DEED NOTICE
+  - TDPP   # TAX DEED PROOF OF PUBLICATION
+  - TDR    # TAX DEED NOA RELEASE
+  - TRN    # TRANSCRIPT
+terms:
+  url: https://acclaim.highlandsclerkfl.gov/AcclaimWeb/
+  summary: "Highlands County Clerk of the Circuit Court AcclaimWeb official records (Harris Recording Solutions, 2025 release): 'Welcome, Guest' search with no disclaimer and no login (an optional Login link exists and is never used). The pages carry no terms of use, only the footer 'Copyright 1999 - 2026. Harris Recording Solutions. All Rights Reserved.' (read 2026-12-17); no automation, robot, scraping, data-mining, bulk or redistribution clause. reCAPTCHA v3 is loaded but switched off for the Record Date search ('if (false === true) { grecaptcha.execute(); }'); no Cloudflare or other challenge. acclaim.highlandsclerkfl.gov/robots.txt: HTTP 404, no robots file (read 2026-12-17). Florida official records are public (Fla. Stat. ch. 119, 28.222). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

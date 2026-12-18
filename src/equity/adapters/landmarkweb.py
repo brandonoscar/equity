@@ -25,8 +25,16 @@ data_issue (never seen: 66 to 246 documents on 2026-12-01 in the enabled countie
 A grid row carries: verified/provisional status, direct and reverse names, record date, doc
 type (the county's description), book type, book, page, instrument (clerk file) number,
 legal (free text; some counties put the parcel id first), and in some counties DocLinks (the
-book / page of the record a satisfaction, release or assignment acts on). No amounts.
-Column order differs by county, so columns are mapped by the header row's `column` names.
+book / page, or in counties that key records by instrument number that number, of the record a
+satisfaction, release or assignment acts on). No amounts. Column order differs by county, so
+columns are mapped by the header row's `column` names.
+
+Per-county config options beyond the doc-type map: parcel_pattern (a legal line that is a
+parcel id) and parcel_strip (characters the parcel roll leaves out, e.g. Okeechobee's dashes);
+doc_links: instrument (DocLinks also cite instrument numbers); legal_ref (a legal line that cites
+the book and page a release acts on, as Merrimack NH's discharges do); exclude_legal (a legal
+line, e.g. a criminal or family-law case number, that keeps a row out, as the exclude list does
+for doc types).
 
 Any CAPTCHA (reCAPTCHA v2 or v3, hCaptcha, Turnstile), bot challenge or block page raises
 AccessBlocked: it is never attempted (owner ruling 2026-12-11). Bay and St. Johns FL load
@@ -81,6 +89,16 @@ HEADER_TH = re.compile(r"<th\b([^>]*\bclass=\"[^\"]*\bheaderrow\b[^\"]*\"[^>]*)>
 ATTR_COLUMN = re.compile(r"\bcolumn=\"([^\"]*)\"")
 ATTR_CLASS = re.compile(r"\bclass=\"([^\"]*)\"")
 DOC_LINK = re.compile(r"^([A-Z]{1,4})?\s*(\d+)\s*/\s*(\d+)$")
+# A DocLink citing an instrument number, alone ("2026012345") or followed by that record's book
+# type, book and page ("20260012345 RE 0 / 0"); read only where the config says doc_links:
+# instrument.
+INSTRUMENT_LINK = re.compile(r"^(\d+)(?:\s+[A-Z]{1,4}\s+\d+\s*/\s*\d+)?$")
+# A DocLink with a book type and no book or page (Okeechobee's 2016 rows): it cites nothing.
+EMPTY_LINK = re.compile(r"^[A-Z]{1,4}$")
+# The grid shows the DocLinks before this marker and hides the rest behind a "+" button (the
+# results page's own script splits on it).
+MORE_LINKS = re.compile(r",|_PLUS_")
+DOC_LINK_MODES = frozenset({"book_page", "instrument"})
 ROW_ID = re.compile(r"^doc_(\d+)")
 # Columns that are only screen furniture (row number, viewed eye, add-to-list, image count,
 # the hidden duplicate of DocLinks) are not kept.
@@ -162,12 +180,45 @@ class CountyConfig:
     exclude: frozenset[str]
     doc_types: Mapping[str, DocSpec]
     terms: Mapping[str, Any]
+    parcel_strip: str = ""
+    instrument_links: bool = False
+    legal_ref: re.Pattern[str] | None = None
+    legal_ref_book_type: str = ""
+    exclude_legal: re.Pattern[str] | None = None
 
     def spec(self, doc_type: str) -> DocSpec | None:
         return self.doc_types.get(doc_key(doc_type))
 
     def excluded(self, doc_type: str) -> bool:
         return doc_key(doc_type) in self.exclude
+
+    def excluded_row(self, row: Mapping[str, Any]) -> bool:
+        """An excluded doc type, or a legal line exclude_legal matches (e.g. a criminal or
+        family-law case number on a doc type that also holds civil judgments)."""
+        if self.excluded(str(row.get("documenttype", ""))):
+            return True
+        pattern = self.exclude_legal
+        return pattern is not None and any(pattern.match(x) for x in row.get("legal", []))
+
+    def parcel_id(self, part: str) -> str | None:
+        """A legal line that is a parcel id -> the id as the parcel roll spells it."""
+        if self.parcel_pattern is None or not self.parcel_pattern.match(part):
+            return None
+        return norm_parcel_id(part.translate(str.maketrans("", "", self.parcel_strip)))
+
+    def link_target(self, link: str) -> str | None:
+        """A DocLink -> the record key it cites (book / page, or an instrument number where
+        doc_links: instrument), else None."""
+        m = DOC_LINK.match(link)
+        if m is not None:
+            return book_key(m.group(1) or "", m.group(2), m.group(3))
+        n = INSTRUMENT_LINK.match(link) if self.instrument_links else None
+        return None if n is None else f"inst-{n.group(1)}"
+
+    def legal_cite(self, part: str) -> str | None:
+        """A legal line citing a book and page (legal_ref) -> that record's key."""
+        m = None if self.legal_ref is None else self.legal_ref.match(part)
+        return None if m is None else book_key(self.legal_ref_book_type, m.group(1), m.group(2))
 
 
 def doc_key(text: str) -> str:
@@ -210,6 +261,14 @@ def load_config(path: Path, sources_dir: Path | None = None) -> CountyConfig:
     interval = float(source_params(sid, sources_dir)["min_interval_s"])
     if interval < 2.0:
         raise ValueError(f"{sid}: min_interval_s must be at least 2 (config/sources.yaml)")
+    links = str(d.get("doc_links", "book_page"))
+    if links not in DOC_LINK_MODES:
+        raise ValueError(f"{sid}: doc_links must be one of {sorted(DOC_LINK_MODES)}")
+    ref = d.get("legal_ref")
+    legal_ref = None if ref is None else re.compile(str(ref["pattern"]))
+    if legal_ref is not None and legal_ref.groups != 2:
+        raise ValueError(f"{sid}: legal_ref pattern must capture book and page")
+    ex_legal = d.get("exclude_legal")
     return CountyConfig(
         source_id=sid,
         enabled=bool(d.get("enabled", False)),
@@ -223,6 +282,11 @@ def load_config(path: Path, sources_dir: Path | None = None) -> CountyConfig:
         exclude=exclude,
         doc_types=specs,
         terms=dict(d["terms"]),
+        parcel_strip=str(d.get("parcel_strip") or ""),
+        instrument_links=links == "instrument",
+        legal_ref=legal_ref,
+        legal_ref_book_type="" if ref is None else str(ref["book_type"]),
+        exclude_legal=None if ex_legal is None else re.compile(str(ex_legal)),
     )
 
 
@@ -272,7 +336,7 @@ def parse_row(columns: list[str], cells: Mapping[str, Any]) -> dict[str, Any]:
             row["parties"] += [{"side": NAME_COLUMNS[col], "name": p} for p in parts]
         elif col in LIST_COLUMNS:
             if col == "documentlinks":
-                parts = [x.strip() for p in parts for x in p.split(",") if x.strip()]
+                parts = [x.strip() for p in parts for x in MORE_LINKS.split(p) if x.strip()]
             if parts:
                 row[col] = parts
         elif col == "docid":
@@ -461,7 +525,7 @@ class LandmarkWebRecorder(Adapter):
                 if attempt == 2:
                     raise RuntimeError(f"{self.source_id}: search failed twice for {day}") from exc
         rows = [parse_row(columns, cells) for cells in grid]
-        rows = [r for r in rows if not self.config.excluded(r.get("documenttype", ""))]
+        rows = [r for r in rows if not self.config.excluded_row(r)]
         limit = request.params.get("limit")
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
@@ -487,17 +551,19 @@ class LandmarkWebRecorder(Adapter):
     @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:
         """Names become pseudonyms; free-text legal lines (lot, subdivision, case or lien
-        numbers) become a test lot; a parcel id keeps its shape with other digits; location
-        columns (town, lot, subdivision ...) become TEST."""
+        numbers) become a test lot; a parcel id keeps its shape with other digits; a book / page
+        citation (legal_ref) is kept, as DocLinks are; location columns (town, lot, subdivision
+        ...) become TEST."""
         from equity.adapters.record import pseudonym  # the recorder imports the registry
 
-        pattern = load_config(cls.config_path).parcel_pattern
+        cfg = load_config(cls.config_path)
         data = json.loads(content)
         for r in data["rows"]:
             for p in r["parties"]:
                 p["name"] = pseudonym("name", p["name"])
             if r.get("legal"):
-                r["legal"] = [_fake_like(x) if pattern is not None and pattern.match(x)
+                r["legal"] = [_fake_like(x) if cfg.parcel_id(x) is not None
+                              else x if cfg.legal_cite(x) is not None
                               else "Lot 1 - TEST SUBDIVISION" for x in r["legal"]]  # fmt: skip
             for col in [c for c in r if c not in FIXTURE_KEEP | {"parties", "legal"}]:
                 r[col] = "TEST"
@@ -518,7 +584,7 @@ class LandmarkWebRecorder(Adapter):
                                    "record_count": data["record_count"]})  # fmt: skip
         done: set[str] = set()
         for row in data["rows"]:
-            if self.config.excluded(row.get("documenttype", "")):
+            if self.config.excluded_row(row):
                 continue
             key = record_key(row)
             ident = key or f"doc-{row.get('doc_id', '')}"
@@ -559,9 +625,14 @@ class LandmarkWebRecorder(Adapter):
             yield issue("unverified_index_row", "instrument", status=row.get("status"))
         parcels: list[str] = []
         legal: list[str] = []
+        cited: list[str] = []  # book / page citations in the legal column (legal_ref)
         for part in row.get("legal", []):
-            if cfg.parcel_pattern is not None and cfg.parcel_pattern.match(part):
-                parcels.append(f"{cfg.county_fips}-{norm_parcel_id(part)}")
+            pid = cfg.parcel_id(part)
+            cite = None if spec.ref is None else cfg.legal_cite(part)
+            if pid is not None:
+                parcels.append(f"{cfg.county_fips}-{pid}")
+            elif cite is not None:
+                cited.append(cite)
             else:
                 legal.append(part)
         number = row.get("instrumentnumber") or None
@@ -593,15 +664,17 @@ class LandmarkWebRecorder(Adapter):
                            evidence={"parcel_id": puid.split("-", 1)[1]})  # fmt: skip
         if spec.ref is None:
             return
-        for link in dict.fromkeys(row.get("documentlinks", [])):
-            m = DOC_LINK.match(link)
-            target = None if m is None else book_key(m.group(1) or "", m.group(2), m.group(3))
+        # DocLinks, in order (an unparsable one is a data_issue), then legal_ref citations.
+        links = [x for x in dict.fromkeys(row.get("documentlinks", [])) if not EMPTY_LINK.match(x)]
+        done: set[str] = set()
+        for link, target in [(x, cfg.link_target(x)) for x in links] + [(c, c) for c in cited]:
             if target is None:
                 yield issue("unparsable_doc_link", "instrument_ref", link=link)
                 continue
             to_uid = f"{self.source_id}:{target}"
-            if to_uid == uid:
+            if to_uid == uid or to_uid in done:
                 continue
+            done.add(to_uid)
             scope = None
             if spec.ref == "partial_release":
                 if len(set(parcels)) != 1:

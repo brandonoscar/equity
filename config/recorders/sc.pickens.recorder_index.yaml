@@ -1,0 +1,189 @@
+# Pickens County (SC) Register of Deeds, AcclaimWeb land records index
+# (www.pickensscrod.us/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation (2012), the same as
+# fl.santa_rosa.recorder_index. A guest accepts the disclaimer (an optional login exists and is
+# never used) and searches by Record Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults?Length=6           Telerik JSON {"data": [...], "total": N},
+#                                              ordered by TransactionItemId, up to 500 rows a
+#                                              page
+# Grid row: InstrumentNumber (202617723: year + sequence), RecordDate ('/Date(ms)/', converted
+# to Eastern time), BookType (DE deeds, MTG mortgages, LN liens, PL plats), BookPage, DocType (a
+# CODE: DEED, MTG, M/SAT, L/MECH ...; the doc type list gives '(M/SAT) MORTGAGE SATISFACTION'),
+# DirectName, IndirectName, ParcelNumber (the tax map number '4123-45-67-8901', sometimes with
+# ' P/O', part of), Comments (legal description), U, TransactionItemId. No consideration or case
+# number.
+#
+# Volume (live, 2026-12-17): 108 rows on 2026-12-01, 7 sample days 2026-11-17..12-09 between 40
+# and 110 rows; released through 12/16/2026. A day with no documents (Sunday 2026-12-06)
+# answers the search form with the date filled in and no grid. Every calendar day is one
+# partition (about 4 requests a day at one every 3 s).
+#
+# Party direction (read on the sample days and on doc-type searches 2026-06..12): Party 1 is the
+# owner or debtor side throughout. DEED: grantor, grantee. MTG: borrower, lender. M/SAT,
+# M/PTREL and D/SAT (satisfactions) ALSO list the borrower first and the lender second.
+# L/FED TAX and LN/REL: the taxpayer, then the IRS. L/MECH and L/MECH REL: the owner, then the
+# contractor. LIEN and L/LIEN NOTICE: the owner, then the homeowners association; L/HSAT
+# (homeowners lien satisfaction) the same. M/ASSGN and L/MECH SAT are mixed (other).
+#
+# Parcel numbers: ParcelNumber is the PIN that sc.pickens.parcels keys parcels by (its PIN,
+# config/counties/45077.yaml: '4123-45-67-8901'), so parcel_uid is 45077-<PIN>. A ' P/O' (part
+# of the parcel) suffix ties the document to the whole parcel (the evidence keeps the number as
+# written). Blank numbers name no parcel; other shapes load no parcel and a data_issue.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - No judgments: South Carolina judgments are entered with the Clerk of Court, not recorded
+#    here. The liens here are federal tax, state tax, mechanics and HOA liens.
+#  - Not loaded at all: D/DEATH (death certificate), L/MENTAL (mental health lien), L/NOTICE LFR
+#    (notice of lien for a federal criminal fine or restitution), SEALED. D/CONSERV
+#    (conservatorship) is kept as OTHER.
+#  - LIEN (mostly homeowners associations) is STATUTORY_LIEN, L/LIEN NOTICE is HOA_LIEN.
+#    L/SC TAX and L/TAX (tax execution) are TAX_LIEN_STATE by analogy (not seen).
+#  - A ' P/O' parcel number ties the document to the whole parcel: right, or load no parcel?
+
+platform: acclaim
+source_id: sc.pickens.recorder_index
+county_fips: "45077"
+base_url: https://www.pickensscrod.us/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+  # A day with no documents (Sunday 2026-12-06, read 2026-12-17) comes back as the search form
+  # with the date filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  legal: Comments
+  unverified: U
+  item_id: TransactionItemId
+timezone: America/New_York
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday with every common type (108 documents).
+health: {day: 2026-12-01, min_total: 40}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/16/2026" on 2026-12-17); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# The tax map number, with an optional ' P/O' (part of): parcel_uid 45077-<PIN>.
+parcel:
+  pattern: "^(\\d{4}-\\d{2}-\\d{2}-\\d{4})(?: P/O)?$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - D/DEATH
+  - L/MENTAL
+  - L/NOTICE LFR
+  - SEALED
+# code: {doc_type, party1: role, party2: role}
+types:
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "D/DIST": {doc_type: DEED, party1: grantor, party2: grantee}                 # DEED OF DISTRIBUTION
+  "D/FORECLOSE": {doc_type: DEED, party1: grantor, party2: grantee}            # DEED FORECLOSURE
+  "D/EASE": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "D/EASE NO FEE": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "D/EASE/ROW": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "D/EASE/ROW NO FEE": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "D/ROW": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  # mortgages (borrower first), their satisfactions, assignments and changes
+  "MTG": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MTG NO FEE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "M/SAT": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "M/SAT NO FEE": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "M/REL": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "M/CANCEL": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "D/SAT": {doc_type: RELEASE, party1: borrower, party2: lender}               # DEED SATISFACTION
+  "M/PTREL": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "M/PART SAT": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "M/MOD": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "M/EXT": {doc_type: EXTENSION, party1: borrower, party2: lender}
+  "M/EXT MOD": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "M/ASSGN": {doc_type: ASSIGNMENT, party1: other, party2: other}
+  "M/SUBORD": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "D/ASSN LEASE AND RENTS": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "M/MH AFF AFFX": {doc_type: AFFIDAVIT_OF_AFFIXATION, party1: owner, party2: other}
+  # liens (debtor first) and their releases
+  "L/FED TAX": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "LN/REL": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "L/SC TAX": {doc_type: TAX_LIEN_STATE, party1: debtor, party2: creditor}
+  "L/TAX": {doc_type: TAX_LIEN_STATE, party1: debtor, party2: creditor}
+  "L/MECH": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "L/MECH NO FEE": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "L/MECH REL": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "L/MECH SAT": {doc_type: RELEASE, party1: other, party2: other}
+  "L/MECH LIEN SAT": {doc_type: RELEASE, party1: other, party2: other}
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "L/LIEN NOTICE": {doc_type: HOA_LIEN, party1: debtor, party2: creditor}
+  "L/LIEN NOTICE NO FEE": {doc_type: HOA_LIEN, party1: debtor, party2: creditor}
+  "L/HSAT": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "L/REL": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "L/REL NO FEE": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "L/PTREL": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "L/WITHDRAW": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  # financing statements (debtor first)
+  "M/UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "M/UCC TERM": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "UCC TERM": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "D/AFF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "M/AFF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "D/POA": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "D/COURT ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "D/LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "D/REST": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "D/RESTRICT": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - D/AGREE          # DEED AGREEMENT
+  - D/BUILD          # OWNER BUILDER DISCLOSURE
+  - D/CANCEL         # DEED CANCELLATION
+  - D/CONSERV        # DEED CONSERVATORSHIP
+  - D/MEMO           # DEED MEMORANDUM
+  - D/MH T RETIRE    # MOBILE HOME RETIREMENT OF TITLE
+  - D/REVO POA       # REVOCATION OF POWER OF ATTORNEY
+  - M/AGREE          # MORTGAGE AGREEMENT
+  - M/UCC CONT       # MORTGAGE UCC CONTINUATION
+  - PLAT
+terms:
+  url: https://www.pickensscrod.us/AcclaimWeb/
+  summary: "Pickens County Register of Deeds AcclaimWeb land records (Harris Recording Solutions): guest search after a disclaimer click-through; an optional login exists and is never used. Disclaimer, read in full 2026-12-17: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining, bulk or redistribution clause; no reCAPTCHA, Cloudflare or other challenge on the pages. www.pickensscrod.us/robots.txt: HTTP 302 to the AcclaimWeb home page (HTML, no robots rules: RFC 9309 parses it as no rules, allowed; read 2026-12-17). South Carolina land records are public (S.C. Code 30-4-30). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

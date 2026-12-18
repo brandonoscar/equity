@@ -1,0 +1,417 @@
+{
+ "capped": false,
+ "columns": [
+  "number",
+  "eye",
+  "list",
+  "status",
+  "placeholder",
+  "directname",
+  "reversename",
+  "recorddate",
+  "acknowledgementdate",
+  "documenttype",
+  "booktype",
+  "book",
+  "page",
+  "instrumentnumber",
+  "comments",
+  "legal",
+  "lot",
+  "block",
+  "section",
+  "township",
+  "range",
+  "comment",
+  "imagecount",
+  "docid",
+  "doclinks"
+ ],
+ "day": "2026-12-07",
+ "record_count": 5000,
+ "records_total": 17,
+ "rows": [
+  {
+   "booktype": "OR",
+   "comments": "TEST",
+   "doc_id": "528766",
+   "documenttype": "DEED OF TRUST",
+   "instrumentnumber": "522753",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "lot": "TEST",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 4968A4",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 83A015",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "comment": "TEST",
+   "doc_id": "528767",
+   "documenttype": "QUITCLAIM DEED",
+   "instrumentnumber": "522754",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 2DEA63",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7704A4",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 10F1B1",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 7985E2",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528769",
+   "documenttype": "SUB & RECONVEYANCE",
+   "instrumentnumber": "522755",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 0E3958",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 90BC1D CO",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 0D06A9",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528770",
+   "documenttype": "SUB & RECONVEYANCE",
+   "instrumentnumber": "522756",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 0E3958",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 050E3F CO",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F5953C",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER ED98F7",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528771",
+   "documenttype": "CEMETERY RECEIPT",
+   "instrumentnumber": "522757",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER D0F928",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 6612A1",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528772",
+   "documenttype": "CEMETERY RECEIPT",
+   "instrumentnumber": "522758",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER D0F928",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 723CDB",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 7497BB",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528774",
+   "documenttype": "CERTIFICATE-TAX LIEN",
+   "instrumentnumber": "522759",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9165DC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0146DD INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528775",
+   "documenttype": "CERTIFICATE-TAX LIEN",
+   "instrumentnumber": "522760",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9165DC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 682526",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "comment": "TEST",
+   "doc_id": "528777",
+   "documenttype": "RELEASE OF LIEN",
+   "instrumentnumber": "522762",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION",
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER FBB311",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 902C7F",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 78E094",
+     "side": "reverse"
+    }
+   ],
+   "range": "TEST",
+   "recorddate": "12/07/2026",
+   "section": "TEST",
+   "status": "V",
+   "township": "TEST"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528778",
+   "documenttype": "JUDGMENT",
+   "instrumentnumber": "522763",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER FF641E",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 9FBF5E",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 982D02",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528781",
+   "documenttype": "JUDGMENT",
+   "instrumentnumber": "522766",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER FF641E",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 219899",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 982D02",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528784",
+   "documenttype": "GRANT DEED",
+   "instrumentnumber": "522767",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 92A59B",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 37C6A8",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F2BAC5",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "range": "TEST",
+   "recorddate": "12/07/2026",
+   "section": "TEST",
+   "status": "V",
+   "township": "TEST"
+  },
+  {
+   "booktype": "OR",
+   "doc_id": "528782",
+   "documenttype": "GRANT DEED",
+   "instrumentnumber": "522768",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "lot": "TEST",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER E840F8",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7C25C3",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 53512A",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER C762C9",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "OR",
+   "comments": "TEST",
+   "doc_id": "528783",
+   "documenttype": "DEED OF TRUST",
+   "instrumentnumber": "522769",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "lot": "TEST",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 53512A",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C762C9",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 67615A",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 713B83",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/07/2026",
+   "status": "V"
+  }
+ ]
+}

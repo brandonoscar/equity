@@ -21,18 +21,24 @@ day is, as a guest, never logged in:
 Each grid row is one index entry: an instrument number (some counties show none and key by
 book type, book and page), recording date, book/page, document type (a description, or a code
 in older instances), the Direct (Party 1) and Indirect (Party 2) name, and per county a parcel
-number, a legal description, a consideration or a case number. Rows sharing a document key
-are entries of one document and load as one instrument. A type is looked up by its grid text
-(and, where the config says so, first as 'CODE (BOOK)': one code can mean different things in
-different books); each config maps types only to DOC_TYPES, and an unknown type loads as
-OTHER with its raw text kept and a data_issue. The consideration is the price on
-consideration_doc_types and principal_amount on amount_doc_types. The fetched body keeps the
-configured columns only; documents of excluded types (child support, vital and family
-records) or with excluded case numbers (family and criminal cases) are dropped before
-anything is stored.
+number, a legal description, a consideration or a case number (its own column, or read out of
+another column by the config's case_number_pattern). Rows sharing a document key are entries
+of one document and load as one instrument. A type is looked up by its grid text (and, where
+the config says so, first as 'CODE (BOOK)': one code can mean different things in different
+books; and first as 'TYPE [NOTE]' where the county writes the kind of filing in a remarks
+column, 'FEDERAL LIENS [RELEASE]', and the note is one of the config's type_notes); each
+config maps types only to DOC_TYPES, and an unknown type loads as OTHER with its raw text kept
+and a data_issue. The consideration is the price on consideration_doc_types and
+principal_amount on amount_doc_types. The fetched body keeps the configured columns only;
+documents of excluded types (child support, vital and family records), in excluded books
+(marriage certificates) or with excluded case numbers (family and criminal cases) are dropped
+before anything is stored.
 
-A page that switches a reCAPTCHA on or asks for a CAPTCHA raises CaptchaRequired and the build
-stops: a CAPTCHA is never attempted. A day after the form's "Released through date" is refused.
+A page that switches a reCAPTCHA on (the search button's 'if (x === true) {
+grecaptcha.execute() }' or Kendo 2023's 'var isCaptchaApplicable = true') or asks for a
+CAPTCHA raises CaptchaRequired and the build stops: a CAPTCHA is never attempted. A day after
+the form's "Released through date" (some counties: "Verified through") is refused, unless the
+config says that date is stale (trust_released_through: false).
 """
 
 from __future__ import annotations
@@ -65,7 +71,7 @@ PII_FIELDS: tuple[str, ...] = ("party1", "party2")
 # Stored-row keys the adapter understands (the YAML maps each to the county's grid field).
 COLUMNS = frozenset({"instrument", "recorded", "book_type", "book_page", "doc_type", "party1",
                      "party2", "parcel", "legal", "series8", "unverified", "status", "item_id",
-                     "consideration", "case_number"})  # fmt: skip
+                     "consideration", "case_number", "type_note"})  # fmt: skip
 REQUIRED_COLUMNS = frozenset({"recorded", "book_page", "doc_type", "party1", "party2", "item_id"})
 DOC_KEYS = ("instrument", "book_page")
 
@@ -74,6 +80,9 @@ DOC_KEYS = ("instrument", "book_page")
 _CAPTCHA_SWITCH = re.compile(
     r"if\s*\(\s*(\w+)\s*===\s*true\s*\)\s*\{\s*grecaptcha\.execute\(\s*\)", re.I
 )
+# Kendo 2023 pages set the switch in a variable that the shared AcclaimSearchPages.js reads
+# ('var isCaptchaApplicable = false;' while the captcha is off).
+_CAPTCHA_VAR = re.compile(r"\bisCaptchaApplicable\s*=(?!=)\s*[\"']?(\w+)", re.I)
 # A page that asks for a CAPTCHA outright (a v2 widget or a refusal message).
 _CAPTCHA_ASK = re.compile(
     r"class=[\"'][^\"']*\bg-recaptcha\b|"
@@ -81,7 +90,10 @@ _CAPTCHA_ASK = re.compile(
     r"verify\s+(?:that\s+)?you\s+are\s+(?:a\s+)?human",
     re.I,
 )
-_RELEASED = re.compile(r"Released through date:\s*(\d{1,2})/(\d{1,2})/(\d{4})", re.I)
+# 'Released through date: 12/09/2026'; Dauphin (PA) writes 'Verified through: 12/16/2026'.
+_RELEASED = re.compile(
+    r"(?:Released through date|Verified through):\s*(\d{1,2})/(\d{1,2})/(\d{4})", re.I
+)
 _TAG = re.compile(r"<[^>]+>")
 # ASP.NET's JSON date (Telerik grids): milliseconds since 1970 UTC, converted from the server's
 # local time; '/Date(1796133997000)/'.
@@ -152,6 +164,21 @@ class AcclaimConfig:
     health_day: date
     health_min_total: int
     terms: Mapping[str, Any]
+    # The case number read out of its configured column (group 1), where the county writes it
+    # into the remarks ('CASE # 26-123-CF/LOT 1'): the stored case_number is that group, or ''.
+    case_number_pattern: re.Pattern[str] | None = None
+    # The remarks a county writes as the kind of filing ('RELEASE' on a FEDERAL LIENS entry):
+    # the stored type_note is the column's text when it is one of these, else '' (other
+    # remarks, addresses and units, are never stored there).
+    type_notes: frozenset[str] = frozenset()
+    # False where the form's released-through date has stopped moving while the county keeps
+    # indexing (Pend Oreille, WA: 'Released through date: 09/29/2021', rows through 2026 marked
+    # unverified): fetch() then reads days after it, and each unverified entry's U flag gives
+    # its document an index_unverified data_issue.
+    trust_released_through: bool = True
+    # Book types whose entries are not loaded at all (Pend Oreille's MARR book of marriage
+    # certificates), whatever their doc type.
+    exclude_book_types: frozenset[str] = frozenset()
 
     @property
     def form_url(self) -> str:
@@ -169,25 +196,36 @@ class AcclaimConfig:
     def disclaimer_url(self) -> str | None:
         return None if self.disclaimer_path is None else self.base_url + self.disclaimer_path
 
-    def keys(self, description: str, book_type: str | None = None) -> tuple[str, ...]:
+    def keys(
+        self, description: str, book_type: str | None = None, note: str | None = None
+    ) -> tuple[str, ...]:
         base = type_keys(description, self.type_suffixes)
-        if not self.book_type_keys or not book_type or not book_type.strip():
-            return base
-        book = type_key(book_type)
-        return tuple(f"{k} ({book})" for k in base) + base
+        if self.book_type_keys and book_type and book_type.strip():
+            book = type_key(book_type)
+            base = tuple(f"{k} ({book})" for k in base) + base
+        if note and note.strip():
+            noted = type_key(note)
+            base = tuple(f"{k} [{noted}]" for k in base) + base
+        return base
 
-    def spec(self, description: str, book_type: str | None = None) -> DocSpec | None:
+    def spec(
+        self, description: str, book_type: str | None = None, note: str | None = None
+    ) -> DocSpec | None:
         """The mapping of a grid type; OTHER for a known type kept as other; None for a type
         the config does not know."""
-        for key in self.keys(description, book_type):
+        for key in self.keys(description, book_type, note):
             if key in self.types:
                 return self.types[key]
             if key in self.other_types:
                 return OTHER
         return None
 
-    def excluded(self, description: str, book_type: str | None = None) -> bool:
-        return any(key in self.exclude_types for key in self.keys(description, book_type))
+    def excluded(
+        self, description: str, book_type: str | None = None, note: str | None = None
+    ) -> bool:
+        if book_type and type_key(book_type) in self.exclude_book_types:
+            return True
+        return any(key in self.exclude_types for key in self.keys(description, book_type, note))
 
     def excluded_case(self, number: Any) -> bool:
         text = "" if number is None else str(number).upper()
@@ -276,8 +314,16 @@ def load_config(relpath: str) -> AcclaimConfig:
     if book_keys and "book_type" not in columns:
         raise ValueError(f"config/{relpath}: book_type_keys needs a book_type column")
     case_patterns = d.get("exclude_case_patterns") or ()
-    if case_patterns and "case_number" not in columns:
-        raise ValueError(f"config/{relpath}: exclude_case_patterns needs a case_number column")
+    case_from = d.get("case_number_pattern")
+    if (case_patterns or case_from) and "case_number" not in columns:
+        raise ValueError(f"config/{relpath}: exclude_case_patterns or case_number_pattern "
+                         "needs a case_number column")  # fmt: skip
+    books = frozenset(type_key(b) for b in d.get("exclude_book_types") or ())
+    if books and "book_type" not in columns:
+        raise ValueError(f"config/{relpath}: exclude_book_types needs a book_type column")
+    notes = frozenset(type_key(n) for n in d.get("type_notes") or ())
+    if bool(notes) != ("type_note" in columns):
+        raise ValueError(f"config/{relpath}: a type_note column and type_notes go together")
     return AcclaimConfig(
         source_id=str(d["source_id"]),
         county=str(d["county_fips"]),
@@ -318,12 +364,19 @@ def load_config(relpath: str) -> AcclaimConfig:
         health_day=date.fromisoformat(str(health["day"])),
         health_min_total=int(health["min_total"]),
         terms=d["terms"],
+        case_number_pattern=None if case_from is None else re.compile(str(case_from)),
+        type_notes=notes,
+        trust_released_through=bool(d.get("trust_released_through", True)),
+        exclude_book_types=books,
     )
 
 
 def captcha_required(page: str) -> bool:
     """True when the page switches its reCAPTCHA on for the search, or asks for one."""
     if _CAPTCHA_ASK.search(page):
+        return True
+    switch = _CAPTCHA_VAR.search(page)
+    if switch is not None and switch.group(1).lower() != "false":
         return True
     m = _CAPTCHA_SWITCH.search(page)
     if m is None:
@@ -398,6 +451,12 @@ def grid_row(raw: Mapping[str, Any], cfg: AcclaimConfig) -> dict[str, Any]:
             out[key] = _amount(raw.get(field))
         elif key == "recorded":
             out[key] = record_time(raw.get(field), cfg.timezone)
+        elif key == "case_number" and cfg.case_number_pattern is not None:
+            m = cfg.case_number_pattern.search(s(field))
+            out[key] = "" if m is None else " ".join(m.group(1).split())
+        elif key == "type_note":
+            note = type_key(s(field))
+            out[key] = note if note in cfg.type_notes else ""
         else:
             out[key] = s(field)
     return out
@@ -666,7 +725,7 @@ class AcclaimRecorderIndex(Adapter):
         cfg = self.config
         day = date.fromisoformat(request.params["day"])
         released = released_through(self._search_form())
-        if released is not None and day > released:
+        if released is not None and day > released and cfg.trust_released_through:
             raise RuntimeError(
                 f"{self.source_id}: {day} is after the released-through date {released}"
             )
@@ -702,11 +761,11 @@ class AcclaimRecorderIndex(Adapter):
         )
 
     def _excluded(self, doc: Sequence[Mapping[str, Any]]) -> bool:
-        """A document is dropped when any of its entries has an excluded type or case
-        number."""
+        """A document is dropped when any of its entries has an excluded type, book type or
+        case number."""
         cfg = self.config
         return any(
-            cfg.excluded(r["doc_type"], r.get("book_type"))
+            cfg.excluded(r["doc_type"], r.get("book_type"), r.get("type_note"))
             or cfg.excluded_case(r.get("case_number"))
             for r in doc
         )
@@ -800,13 +859,13 @@ class AcclaimRecorderIndex(Adapter):
         if recorded_on > today:
             yield issue("recorded_after_retrieval", "instrument", recorded=str(recorded_on))
             return
-        spec = cfg.spec(r["doc_type"], r.get("book_type"))
+        spec = cfg.spec(r["doc_type"], r.get("book_type"), r.get("type_note"))
         if spec is None:
             yield issue("unknown_doc_code", "instrument", doc_type=r["doc_type"])
             spec = OTHER
         mapped = {
             (s or OTHER).doc_type
-            for s in (cfg.spec(e["doc_type"], e.get("book_type")) for e in doc)
+            for s in (cfg.spec(e["doc_type"], e.get("book_type"), e.get("type_note")) for e in doc)
         }
         if len(mapped) > 1:
             yield issue(

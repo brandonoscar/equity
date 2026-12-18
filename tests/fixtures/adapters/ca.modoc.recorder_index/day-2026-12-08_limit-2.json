@@ -1,0 +1,265 @@
+{
+ "day": "2026-12-08",
+ "partial": true,
+ "rows": [
+  {
+   "docid": "210852",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER 975544",
+    "TESTOWNER A1F365"
+   ],
+   "grantors": [
+    "TESTOWNER 6F0671"
+   ],
+   "number": "20260002834",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "210853",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER 4BC6A7",
+    "TESTOWNER 2BC244"
+   ],
+   "grantors": [
+    "TESTOWNER C47C56"
+   ],
+   "number": "20260002835",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "210851",
+   "found_by": [
+    "1",
+    "21",
+    "6"
+   ],
+   "grantees": [
+    "TESTOWNER 5493E0",
+    "TESTOWNER 7250EA",
+    "TESTOWNER 3A2F64"
+   ],
+   "grantors": [
+    "TESTOWNER 5B2728",
+    "TESTOWNER 8D3E84"
+   ],
+   "number": "20260002833",
+   "recorded": "12/8/2026",
+   "types": [
+    "Q.C. DEED"
+   ]
+  },
+  {
+   "docid": "210850",
+   "found_by": [
+    "92",
+    "51",
+    "93",
+    "37",
+    "4",
+    "16",
+    "10",
+    "33",
+    "36",
+    "57",
+    "7",
+    "11"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 386C43",
+    "TESTOWNER AB22B9",
+    "TESTOWNER 955E5F"
+   ],
+   "number": "20260002832",
+   "recorded": "12/8/2026",
+   "types": [
+    "NT DFLT"
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "codes": [
+    "12"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "140"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "25"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "44"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "49",
+    "28",
+    "8",
+    "63"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "133"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "2"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "3"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "38",
+    "102"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "5"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "32"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "14"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "9"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "1",
+    "21",
+    "6"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 3,
+   "status": "ok",
+   "total": 3
+  },
+  {
+   "codes": [
+    "92",
+    "51",
+    "93",
+    "37",
+    "4",
+    "16",
+    "10",
+    "33",
+    "36",
+    "57",
+    "7",
+    "11"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  }
+ ]
+}

@@ -1,0 +1,610 @@
+{
+ "day": "2026-12-08",
+ "partial": true,
+ "rows": [
+  {
+   "docid": "797832",
+   "found_by": [
+    "1"
+   ],
+   "grantees": [
+    "TESTOWNER 598CAD"
+   ],
+   "grantors": [
+    "TESTOWNER 5BFD63"
+   ],
+   "number": "2026-0008206",
+   "recorded": "12/8/2026",
+   "types": [
+    "JUDGEMENT"
+   ]
+  },
+  {
+   "docid": "797833",
+   "found_by": [
+    "1"
+   ],
+   "grantees": [
+    "TESTOWNER B25B12"
+   ],
+   "grantors": [
+    "TESTOWNER F80150"
+   ],
+   "number": "2026-0008207",
+   "recorded": "12/8/2026",
+   "types": [
+    "JUDGEMENT"
+   ]
+  },
+  {
+   "docid": "797849",
+   "found_by": [
+    "24"
+   ],
+   "grantees": [
+    "TESTOWNER 618028"
+   ],
+   "grantors": [
+    "TESTOWNER 36A3FD"
+   ],
+   "number": "2026-0008217",
+   "recorded": "12/8/2026",
+   "types": [
+    "LIEN TAX OTHER"
+   ]
+  },
+  {
+   "docid": "797850",
+   "found_by": [
+    "24"
+   ],
+   "grantees": [
+    "TESTOWNER 618028"
+   ],
+   "grantors": [
+    "TESTOWNER 7EAA33"
+   ],
+   "number": "2026-0008218",
+   "recorded": "12/8/2026",
+   "types": [
+    "LIEN TAX OTHER"
+   ]
+  },
+  {
+   "docid": "797825",
+   "found_by": [
+    "7",
+    "35",
+    "147",
+    "148",
+    "169"
+   ],
+   "grantees": [
+    "TESTOWNER 8EA4A5"
+   ],
+   "grantors": [
+    "TESTOWNER 2C036B",
+    "TESTOWNER 3D257A"
+   ],
+   "number": "2026-0008199",
+   "recorded": "12/8/2026",
+   "types": [
+    "ASSIGN RENTS"
+   ]
+  },
+  {
+   "docid": "797837",
+   "found_by": [
+    "7",
+    "35",
+    "147",
+    "148",
+    "169"
+   ],
+   "grantees": [
+    "TESTOWNER CF4B13",
+    "TESTOWNER 4A7F9E",
+    "TESTOWNER 6C0C94",
+    "TESTOWNER 906ED7"
+   ],
+   "grantors": [
+    "TESTOWNER 02FC08",
+    "TESTOWNER C1CD74"
+   ],
+   "number": "2026-0008211",
+   "recorded": "12/8/2026",
+   "types": [
+    "ASSIGN RENTS"
+   ]
+  },
+  {
+   "docid": "797824",
+   "found_by": [
+    "7",
+    "35",
+    "147",
+    "148",
+    "169"
+   ],
+   "grantees": [
+    "TESTOWNER B61E6A"
+   ],
+   "grantors": [
+    "TESTOWNER 1D36CD",
+    "TESTOWNER 11E9F2"
+   ],
+   "number": "2026-0008198",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED OF TRUST"
+   ]
+  },
+  {
+   "docid": "797848",
+   "found_by": [
+    "7",
+    "35",
+    "147",
+    "148",
+    "169"
+   ],
+   "grantees": [
+    "TESTOWNER AA9676"
+   ],
+   "grantors": [
+    "TESTOWNER 76C1EF"
+   ],
+   "number": "2026-0008228",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED OF TRUST"
+   ]
+  },
+  {
+   "docid": "797847",
+   "found_by": [
+    "19",
+    "160"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 4223EB",
+    "TESTOWNER 605555"
+   ],
+   "number": "2026-0008227",
+   "recorded": "12/8/2026",
+   "types": [
+    "RECON"
+   ]
+  },
+  {
+   "docid": "797831",
+   "found_by": [
+    "37"
+   ],
+   "grantees": [
+    "TESTOWNER C81AF4"
+   ],
+   "grantors": [
+    "TESTOWNER A798D3",
+    "TESTOWNER CFF8FD",
+    "TESTOWNER F2C522 CO"
+   ],
+   "number": "2026-0008205",
+   "recorded": "12/8/2026",
+   "types": [
+    "ASSIGN TD"
+   ]
+  },
+  {
+   "docid": "797846",
+   "found_by": [
+    "51"
+   ],
+   "grantees": [
+    "TESTOWNER ACD2CF"
+   ],
+   "grantors": [
+    "TESTOWNER 4223EB",
+    "TESTOWNER 605555",
+    "TESTOWNER BCCD89 INC"
+   ],
+   "number": "2026-0008226",
+   "recorded": "12/8/2026",
+   "types": [
+    "SUBSTITUTION TRUSTEE"
+   ]
+  },
+  {
+   "docid": "797817",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER 97ED53"
+   ],
+   "grantors": [
+    "TESTOWNER 5C1343"
+   ],
+   "number": "2026-0008191",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "797818",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER 636ED9",
+    "TESTOWNER 5D1147",
+    "TESTOWNER 4C042F"
+   ],
+   "grantors": [
+    "TESTOWNER 91BCFF"
+   ],
+   "number": "2026-0008192",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "797841",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER B3235B",
+    "TESTOWNER 424336",
+    "TESTOWNER 92B4EF"
+   ],
+   "grantors": [
+    "TESTOWNER C4BFA2"
+   ],
+   "number": "2026-0008215",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED-QUITCLAIM"
+   ]
+  },
+  {
+   "docid": "797827",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER BBC06B",
+    "TESTOWNER 9497A7"
+   ],
+   "grantors": [
+    "TESTOWNER BBC06B",
+    "TESTOWNER 24318A",
+    "TESTOWNER 083DEC"
+   ],
+   "number": "2026-0008202",
+   "recorded": "12/8/2026",
+   "types": [
+    "DEED-TAX"
+   ]
+  },
+  {
+   "docid": "797842",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER 30C2A5",
+    "TESTOWNER 598628"
+   ],
+   "grantors": [
+    "TESTOWNER EF9446",
+    "TESTOWNER 3F7FE3"
+   ],
+   "number": "2026-0008216",
+   "recorded": "12/8/2026",
+   "types": [
+    "TRUSTEES DEED"
+   ]
+  },
+  {
+   "docid": "797843",
+   "found_by": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "grantees": [
+    "TESTOWNER 186C49",
+    "TESTOWNER 418F50",
+    "TESTOWNER A83610",
+    "TESTOWNER 1DA8FA",
+    "TESTOWNER 72BB8C",
+    "TESTOWNER 75116C",
+    "TESTOWNER CF885C",
+    "TESTOWNER EE1D5C"
+   ],
+   "grantors": [
+    "TESTOWNER 2A9D2A",
+    "TESTOWNER 7EEF1D",
+    "TESTOWNER F01091"
+   ],
+   "number": "2026-0008220",
+   "recorded": "12/8/2026",
+   "types": [
+    "TRUSTEES DEED"
+   ]
+  },
+  {
+   "docid": "797844",
+   "found_by": [
+    "60",
+    "115",
+    "16",
+    "40",
+    "101",
+    "65",
+    "102",
+    "140",
+    "180",
+    "84",
+    "67"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 329B36"
+   ],
+   "number": "2026-0008221",
+   "recorded": "12/8/2026",
+   "types": [
+    "NOTICE DEFAULT"
+   ]
+  },
+  {
+   "docid": "797845",
+   "found_by": [
+    "60",
+    "115",
+    "16",
+    "40",
+    "101",
+    "65",
+    "102",
+    "140",
+    "180",
+    "84",
+    "67"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 483030",
+    "TESTOWNER 5FFA64"
+   ],
+   "number": "2026-0008222",
+   "recorded": "12/8/2026",
+   "types": [
+    "NOTICE TRUSTEES SALE"
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "codes": [
+    "1"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 4,
+   "status": "ok",
+   "total": 4
+  },
+  {
+   "codes": [
+    "23"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "24"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 2,
+   "status": "ok",
+   "total": 2
+  },
+  {
+   "codes": [
+    "45",
+    "168"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "11"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "187"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "44",
+    "94",
+    "93",
+    "46"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "134"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "7",
+    "35",
+    "147",
+    "148",
+    "169"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 4,
+   "status": "ok",
+   "total": 4
+  },
+  {
+   "codes": [
+    "119"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "36"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "19",
+    "160"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "41",
+    "179"
+   ],
+   "excluded": 0,
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "37"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "51"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "6",
+    "31",
+    "32",
+    "33",
+    "22"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 14,
+   "status": "ok",
+   "total": 14
+  },
+  {
+   "codes": [
+    "60",
+    "115",
+    "16",
+    "40",
+    "101",
+    "65",
+    "102",
+    "140",
+    "180",
+    "84",
+    "67"
+   ],
+   "excluded": 0,
+   "pages": 1,
+   "rows": 2,
+   "status": "ok",
+   "total": 2
+  }
+ ]
+}

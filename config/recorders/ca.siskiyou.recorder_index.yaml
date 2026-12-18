@@ -1,0 +1,151 @@
+# Siskiyou County (CA) Assessor-Recorder: the recorded-document index behind the public
+# search site (RecorderWorks, https://recorder.co.siskiyou.ca.us/RecorderWorksInternet/,
+# reached from the county's Online Services page through its recorder portal,
+# recorder.co.siskiyou.ca.us/PortalInternet; the host's root shows an IIS default page). Read
+# by src/equity/adapters/recorderworks.py (one generic adapter for every RecorderWorks
+# county; this file is one county).
+#
+# Same platform as config/recorders/ca.san_mateo.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA on the search
+# page or in a search answer (2026-12-17). Siskiyou's type codes are numbers. Index from
+# 1928; read 2026-12-17: 169 type codes, indexed through 2026-12-16. A small county: about
+# 10 judgments, 10 tax liens and 80 trust deeds a month. A search that finds more than 275
+# documents answers "Your search results have exceeded 275 records" and the adapter stops
+# with a server message (a single day is far below that). No amounts, no APN, no citation of
+# the released document: instruments join to people by name only.
+#
+# Party direction read on 2026 results (TODO(Brandon): confirm every mapping):
+#  - JUDGEMENT (1) is JUDGMENT_LIEN: Siskiyou has no abstract-of-judgment code for private
+#    creditors (only ABSTRACT GOVERNMENT, 186), so its abstracts are indexed as JUDGEMENT.
+#    grantor = the debtor (148 of 167 grantor names people), grantee = the creditor (banks,
+#    debt buyers: 120 in 2026). 46 of 91 judgments from 2026-05-01 were person to person
+#    (2 with a surname on both sides), so the code may also hold recorded judgments that are
+#    not abstracts (a California judgment is a lien only through its abstract, CCP
+#    697.310). Say if it should be COURT_ORDER as San Mateo's and Orange's JUDGEMENT are.
+#  - LIEN TAX FEDERAL: grantor = the taxpayer, grantee = "U S A INTERNAL REVENUE".
+#  - LIEN TAX OTHER is TAX_LIEN_STATE: grantor = the taxpayer, grantee = CDTFA or the
+#    Franchise Tax Board, or the county tax collector (often by the collector's own name):
+#    state and county tax liens share the code.
+#  - LIEN (45): grantor = the debtor, grantee = an association or a city: STATUTORY_LIEN.
+#  - LIEN RELEASE, LIEN RELEASES-FED (IRS), LIEN RELEASES-GOV'T: grantor = the creditor (the
+#    tax collector, CDTFA, the IRS), grantee = the debtor. SATISFACTION JUDGEMENT: no
+#    grantor, grantee a person (2 seen): mapped creditor -> debtor like the releases.
+#  - DEED OF TRUST family: grantor = borrower, grantee = lender. Most trust-deed result rows
+#    show "ASSIGN RENTS" (57 of 63, 2026-11-20..12-12): that code (42) is left out of this
+#    file so those rows take the trust-deed search's mapping.
+#  - RECON: grantor = the borrower (96 of 97 grantor names people or trusts), no grantee:
+#    the reverse of San Mateo's and Orange's reconveyances.
+#  - ASSIGN TD: grantor = assignor (lenders, with the borrowers also listed: 18 of 41
+#    grantor names people), grantee = assignee.
+#  - SUBSTITUTION TRUSTEE keeps neutral roles: grantors people (20) and lenders (14),
+#    grantees title companies and trustees.
+#  - Not seen in the samples (mapped by name, direction as the codes above): LIEN-GOV/COU,
+#    LIEN MECHANICS, RENEW COU TAX LIEN, PARTIAL RELEASE, CONST TD, TD/ASSIGN, CONST
+#    TD/ASSIGN, TD/REQUEST NOTE, MORTGAGE, AMEND TD, SUB TR/RECON (a substitution and full
+#    reconveyance: RELEASE), PARTIAL RECON, SUB-TRUSTEE/PAR-RECON, SATISFACTION MORTGAGE,
+#    MODIFICATION, NOTICE OF LEVY, DECREE QUIET TITLE, LIS PENDENS, HOMESTEAD.
+#  - Child-support records: JUDGEMENT-GOV'T CHILD SUPPORT (172) and SUBSTITUTION PAYEE
+#    CHILD SUPPORT (183) are never searched, nor ABSTRACT GOVERNMENT (186) and its
+#    satisfaction (185), none recorded in 2026 (say if they are not support abstracts).
+#    Rows naming a child-support agency are dropped unstored (exclude_parties).
+platform: recorderworks
+source_id: ca.siskiyou.recorder_index
+name: Siskiyou County Assessor-Recorder (CA)
+county_fips: "06093"
+base_url: https://recorder.co.siskiyou.ca.us/RecorderWorksInternet/
+# First recording day to load. The index reaches back to 1928.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (the index ran one
+# day behind on 2026-12-17 and says the latest day "may only include partial of the
+# documents recorded"; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests (a landing page, an options post and ~19 searches a day).
+min_interval_s: 3.0
+rows_per_page: 100
+skip_names: []
+# Rows naming a party that matches are dropped as they are read, never stored.
+exclude_parties: ["CHILD SUPPORT"]
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices and orders, mixes doc types. About 19 searches a day.
+search_groups:
+  - ["1"]                                 # JUDGMENT_LIEN debtor -> creditor
+  - ["23"]                                # TAX_LIEN_FEDERAL
+  - ["24"]                                # TAX_LIEN_STATE
+  - ["45", "168"]                         # STATUTORY_LIEN
+  - ["11"]                                # MECHANICS_LIEN
+  - ["187"]                               # EXTENSION debtor -> creditor
+  - ["44", "94", "93", "46"]              # RELEASE creditor -> debtor
+  - ["134"]                               # PARTIAL_RELEASE creditor -> debtor
+  - ["7", "35", "147", "148", "169"]      # DEED_OF_TRUST
+  - ["119"]                               # MORTGAGE
+  - ["36"]                                # MODIFICATION borrower -> lender
+  - ["19", "160"]                         # RELEASE borrower -> lender
+  - ["41", "179"]                         # PARTIAL_RELEASE borrower -> lender
+  - ["37"]                                # ASSIGNMENT
+  - ["51"]                                # SUBSTITUTE_TRUSTEE (neutral roles)
+  - ["6", "31", "32", "33", "22"]         # DEED
+  - ["60", "115", "16", "40", "101", "65", "102", "140", "180", "84", "67"]
+# Codes never searched (data minimization or no use here): child-support judgments and payee
+# substitutions (172, 183), government abstracts and their satisfactions (186, 185), births,
+# deaths, marriages and burial permits (29, 30, 27, 200-203), military discharges (12),
+# transfer-on-death deeds and their revocations (206, 207), postponed property tax liens
+# (122: a senior-citizen program), orders and decrees of distribution (59, 48), letters,
+# small-estate affidavits, maps, UCC filings, and every other code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments and levies
+  "1": {name: "JUDGEMENT", doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  "44": {name: "SATISFACTION JUDGEMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "180": {name: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "84": {name: "DECREE QUIET TITLE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  # tax and other liens, and their releases
+  "23": {name: "LIEN TAX FEDERAL", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "24": {name: "LIEN TAX OTHER", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "187": {name: "RENEW COU TAX LIEN", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "45": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "168": {name: "LIEN-GOV/COU", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "11": {name: "LIEN MECHANICS", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "94": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "93": {name: "LIEN RELEASES-FED (IRS)", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "46": {name: "LIEN RELEASES-GOV'T", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "134": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  # trust deeds and mortgages
+  "7": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "35": {name: "CONST TD", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "147": {name: "TD/ASSIGN", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "148": {name: "CONST TD/ASSIGN", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "169": {name: "TD/REQUEST NOTE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "119": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "36": {name: "AMEND TD", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "102": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: other, grantees: other}
+  "65": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "19": {name: "RECON", doc_type: RELEASE, grantors: borrower, grantees: lender}
+  "160": {name: "SUB TR/RECON", doc_type: RELEASE, grantors: borrower, grantees: lender}
+  "140": {name: "SATISFACTION MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other}
+  "41": {name: "PARTIAL RECON", doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "179": {name: "SUB-TRUSTEE/PAR-RECON", doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "37": {name: "ASSIGN TD", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "51": {name: "SUBSTITUTION TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  # deeds
+  "6": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "31": {name: "DEED-GIFT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "32": {name: "DEED-QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "33": {name: "DEED-TAX", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "22": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens, foreclosure notices and homesteads
+  "60": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "115": {name: "WITHDRAW LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "16": {name: "NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "40": {name: "CANCEL DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "101": {name: "NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "67": {name: "HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+terms:
+  url: https://www.siskiyoucounty.gov/283/Online-Services
+  summary: "Siskiyou County Assessor-Recorder RecorderWorks index (recorder.co.siskiyou.ca.us/RecorderWorksInternet/): free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-17; the adapter raises if one appears). The county's Online Services page puts a click-through disclaimer before the RecorderWorks button: 'This site is provided as a service to our customers. All data contained herein is subject to change without notice. By using these services, in any form, the user agrees to indemnify and hold harmless Siskiyou County and anyone involved in storing, retrieving, or displaying this information for any damage of any type that may be caused by retrieving this information over the Internet. Users should remember that the index is a guide to the information contained within the documents referenced and should not be relied upon in making any decision or determination regarding the underlying document ... If you choose to accept the conditions stated above, please click the RecorderWorks button below.' No clause on automated access, scraping, data mining or redistribution found; the county site footer carries a bare copyright notice. robots.txt: recorder.co.siskiyou.ca.us/robots.txt is a 404 (no restrictions); siskiyoucounty.gov/robots.txt (the county site, not the index host) disallows only CMS paths for '*' with Crawl-delay 10 and names AI crawlers (ClaudeBot, GPTBot ...) only to keep them off CMS, calendar and RSS pages. Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
