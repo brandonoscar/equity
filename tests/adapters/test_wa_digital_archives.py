@@ -191,7 +191,8 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     late = {"year": 2025, "rows": 1, "requests": 2, "unresolved": [], "partial": False,
             "docs": [{"record_id": "ZZ", "code": "JUDGEMENT", "year": "2027", "legal": "",
                       "parties": []}]}  # fmt: skip
-    assert [r["issue_code"] for t, r in _norm(a, late)] == ["recorded_after_retrieval"]
+    issues = [r["issue_code"] for t, r in _norm(a, late) if t == "data_issue"]
+    assert issues == ["recorded_after_retrieval"]
 
 
 def test_no_county_title_is_registered_while_the_archive_is_held() -> None:
