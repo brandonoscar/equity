@@ -612,6 +612,8 @@ publisher_updates:
   or.clatsop.recorder_index: null
   # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
   sc.greenwood.recorder_index: null
+  # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
+  wa.cowlitz.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

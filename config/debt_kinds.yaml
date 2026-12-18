@@ -284,6 +284,7 @@ sources:
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
   or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
   sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
+  wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien

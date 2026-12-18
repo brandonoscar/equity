@@ -27,6 +27,7 @@ from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
 from equity.adapters import greenwood_docsearch as gw
 from equity.adapters import helion_drr as hel
+from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
@@ -175,6 +176,8 @@ FACTORIES = (
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
     cr.clatsop_records_adapters,
+    gw.greenwood_docsearch_adapters,
+    lf.laserfiche_weblink_adapters,
 )
 
 
@@ -1648,3 +1651,91 @@ def test_greenwood_reads_an_empty_day_and_refuses_other_answers() -> None:
     assert gw.parse_answer("<html>") is None and gw.parse_answer("[]") is None
     assert gw.book_key("Plat", "B-7") is None and gw.book_key("SCTaxLien", "3-04") == (
         "SCTAXLIEN-3-4")  # fmt: skip
+
+
+# -- Laserfiche WebLink (Cowlitz WA Auditor's Public Record Search) ---------------------------
+
+LF_BASE = "https://weblink.test/WL/"
+LF_FIELDS = {"number": "AFN", "date": "Rec Date", "type": "Doc Type", "type_desc": "Type Desc",
+             "grantor": "Grantor", "grantee": "Grantee", "related": "Related AFN",
+             "parcel": "Parcel", "section": "Sec", "township": "Twp", "range": "Rng"}  # fmt: skip
+
+
+def _lf_entry(n: int, kind: str, frm: str, to: str, related: str = "",
+              desc: str = "") -> dict[str, Any]:  # fmt: skip
+    fields = {"AFN": str(n), "Rec Date": "6/2/2025", "Doc Type": kind, "Type Desc": desc,
+              "Grantor": frm, "Grantee": to, "Related AFN": related, "Parcel": "12345",
+              "Sec": "1", "Twp": "8", "Rng": "2W"}  # fmt: skip
+    return {"name": f"{n}-0", "entryId": n,
+            "metadata": [{"name": k, "values": [v]} for k, v in fields.items() if v]}  # fmt: skip
+
+
+def _lf_answer(hits: int, entries: list[dict[str, Any]]) -> str:
+    return json.dumps({"data": {"hitCount": hits, "results": entries, "failed": False,
+                                "errMsg": None}})  # fmt: skip
+
+
+def _lf_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "RECON": CodeSpec("RELEASE", "other", "other", "releases", "RECON")}
+    a, _ = _adapter(lf.LaserficheWeblink, handler, platform=lf.PLATFORM, base_url=LF_BASE,
+                    state="WA", county_fips="53015", codes=codes,
+                    excluded=frozenset({"MARRC"}))  # fmt: skip
+    cls = type("L", (type(a),), {"repository": "REPO", "template": "AUD - Recorded Documents",
+                                 "fields": LF_FIELDS})  # fmt: skip
+    site = FakeSite(handler)
+    client = PoliteClient(min_interval_s=0, retries=0, transport=site.get,
+                          post_transport=site.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), site
+
+
+def test_laserfiche_searches_the_template_by_day_and_splits_joined_parties(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(lf, "PAGE_SIZE", 2)
+    asked: list[dict[str, Any]] = []
+    entries = [
+        _lf_entry(3800571, "D/T", "TESTOWNER ANN B, TESTOWNER CARL", "TESTOWNER BANK, N.A."),
+        _lf_entry(3800572, "RECON", "TESTOWNER TRUST CO", "TESTOWNER ANN B",
+                  related="3700001, 3900001"),
+        _lf_entry(3800573, "DC", "TESTOWNER ANN B", "", desc="Death Certificate"),
+    ]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert (method, url) == ("POST", LF_BASE + "SearchService.aspx/GetSearchListing")
+        body = json.loads(form["json"])
+        asked.append(body)
+        return 200, _lf_answer(3, entries[body["startIdx"] : body["endIdx"]])
+
+    a, _ = _lf_adapter(handler)
+    found = a.search(DAY)
+    assert [(b["startIdx"], b["endIdx"]) for b in asked] == [(0, 2), (2, 4)]
+    assert asked[0]["repoName"] == "REPO" and asked[0]["getNewListing"] is True
+    assert asked[0]["searchSyn"] == '{[AUD - Recorded Documents]:[Rec Date]="6/2/2025"}'
+    assert (found.total, found.read, found.cap, found.pages) == (3, 3, None, 2)
+    by_number = {d["number"]: d for d in found.docs}
+    assert set(by_number) == {"3800571", "3800572"}  # the death certificate is dropped
+    dot = by_number["3800571"]
+    assert dot["grantors"] == ["TESTOWNER ANN B", "TESTOWNER CARL"]
+    assert dot["grantees"] == ["TESTOWNER BANK, N.A."]  # a suffix stays with its name
+    assert dot["legal"] == ["PARCEL 12345", "S1 T8 R2W"] and dot["filed"] == "6/2/2025"
+    assert by_number["3800572"]["refs"] == ["3700001"]  # only the earlier number
+    out = _norm(a, _body(found.docs, total=3, read=3))
+    refs = [(r["from_uid"].rsplit(":", 1)[-1], r["to_uid"].rsplit(":", 1)[-1], r["ref_type"])
+            for r in _of(out, "instrument_ref")]  # fmt: skip
+    assert refs == [("3800572", "3700001", "releases")]
+    roles = sorted(p["role"] for p in _of(out, "instrument_party")
+                   if p["instrument_uid"].endswith(":3800571"))  # fmt: skip
+    assert roles == ["borrower", "borrower", "lender"]
+
+
+def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
+    a, _ = _lf_adapter(lambda m, u, f: (200, _lf_answer(0, [])))
+    empty = a.search(DAY)
+    assert (empty.total, empty.docs, empty.pages) == (0, [], 1)
+    failed = json.dumps({"data": {"hitCount": 0, "results": [], "failed": True}})
+    b, _ = _lf_adapter(lambda m, u, f: (200, failed))
+    with pytest.raises(di.SearchRefused, match="not a listing"):
+        b.search(DAY)
+    assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
+    assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]

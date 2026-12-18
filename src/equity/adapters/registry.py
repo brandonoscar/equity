@@ -115,6 +115,7 @@ from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
+from equity.adapters.laserfiche_weblink import laserfiche_weblink_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
@@ -283,6 +284,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
     *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
+    *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
