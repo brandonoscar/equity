@@ -248,6 +248,60 @@ ms.copiah.recorder_index:
 ms.lowndes.recorder_index:
   min_interval_s: 3.0
 
+# Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
+# county per host; a day costs 3-4 requests to open the search plus one per 500 documents.
+
+nv.esmeralda.recorder_index:
+  min_interval_s: 3.0
+
+or.benton.recorder_index:
+  min_interval_s: 3.0
+
+or.harney.recorder_index:
+  min_interval_s: 3.0
+
+or.klamath.recorder_index:
+  min_interval_s: 3.0
+
+or.lincoln.recorder_index:
+  min_interval_s: 3.0
+
+or.malheur.recorder_index:
+  min_interval_s: 3.0
+
+or.polk.recorder_index:
+  min_interval_s: 3.0
+
+or.tillamook.recorder_index:
+  min_interval_s: 3.0
+
+or.umatilla.recorder_index:
+  min_interval_s: 3.0
+
+or.wasco.recorder_index:
+  min_interval_s: 3.0
+
+or.wheeler.recorder_index:
+  min_interval_s: 3.0
+
+or.yamhill.recorder_index:
+  min_interval_s: 3.0
+
+# Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
+# one detail page per document a day, on a small county server: one request every 3 seconds.
+id.washington.recorder_index:
+  min_interval_s: 3.0
+
+# BIS name-pick register of deeds search (src/equity/adapters/bis_namepick.py; Forsyth NC): three
+# requests a day, the last about 1 MB; one request every 3 seconds.
+nc.forsyth.recorder_index:
+  min_interval_s: 3.0
+
+# mtcounty.com Document Search (src/equity/adapters/mtcounty_webx.py; Lincoln MT): one search a
+# day plus a detail page per release or assignment; one request every 3 seconds.
+mt.lincoln.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

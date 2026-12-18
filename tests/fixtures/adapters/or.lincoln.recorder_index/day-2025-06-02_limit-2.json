@@ -1,0 +1,503 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E86979"
+   ],
+   "grantors": [
+    "TESTOWNER A82EDC"
+   ],
+   "legal": [],
+   "number": "2025-003586",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 098DC6"
+   ],
+   "grantors": [
+    "TESTOWNER FB1521",
+    "TESTOWNER 2AF367"
+   ],
+   "legal": [],
+   "number": "2025-003585",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BE807C"
+   ],
+   "grantors": [
+    "TESTOWNER 9D274D"
+   ],
+   "legal": [],
+   "number": "2025-003584",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9D274D"
+   ],
+   "grantors": [
+    "TESTOWNER BE807C"
+   ],
+   "legal": [],
+   "number": "2025-003583",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 942747 NA"
+   ],
+   "grantors": [
+    "TESTOWNER C415CC",
+    "TESTOWNER E0F326"
+   ],
+   "legal": [],
+   "number": "2025-003582",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8527D7"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-003580",
+   "page": null,
+   "refs": [
+    "2012-003982"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A946BD"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-003579",
+   "page": null,
+   "refs": [
+    "2016-001765"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4788EB"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-003578",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F4F759",
+    "TESTOWNER 497FBC",
+    "TESTOWNER 56DBE0"
+   ],
+   "grantors": [
+    "TESTOWNER 715248"
+   ],
+   "legal": [],
+   "number": "2025-003577",
+   "page": null,
+   "refs": [
+    "2022-005582"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1957D4",
+    "TESTOWNER E24810"
+   ],
+   "grantors": [
+    "TESTOWNER 6EB0E8",
+    "TESTOWNER 0B9765"
+   ],
+   "legal": [],
+   "number": "2025-003576",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CONSTRUCTION LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 85AA8B",
+    "TESTOWNER A5E1DE"
+   ],
+   "grantors": [
+    "TESTOWNER 734595 LLC",
+    "TESTOWNER F08F6A INC"
+   ],
+   "legal": [],
+   "number": "2025-003575",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2A1A15"
+   ],
+   "grantors": [
+    "TESTOWNER 507F7A"
+   ],
+   "legal": [],
+   "number": "2025-003574",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY (RECORD IF OWNS PROPERTY IN LINCOLN COUNTY)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 57DD4F"
+   ],
+   "grantors": [
+    "TESTOWNER C2D68E"
+   ],
+   "legal": [],
+   "number": "2025-003571",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY (RECORD IF OWNS PROPERTY IN LINCOLN COUNTY)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 57DD4F"
+   ],
+   "grantors": [
+    "TESTOWNER EBBD78"
+   ],
+   "legal": [],
+   "number": "2025-003570",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CORRECTION WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B18381"
+   ],
+   "grantors": [
+    "TESTOWNER 471E63"
+   ],
+   "legal": [],
+   "number": "2025-003569",
+   "page": null,
+   "refs": [
+    "2025-002817"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5F5225 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER A86353"
+   ],
+   "legal": [],
+   "number": "2025-003564",
+   "page": null,
+   "refs": [
+    "2021-010204"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5F5225 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER A86353"
+   ],
+   "legal": [],
+   "number": "2025-003563",
+   "page": null,
+   "refs": [
+    "2015-000880"
+   ]
+  },
+  {
+   "book": null,
+   "code": "BARGAIN & SALE DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5AC0A5",
+    "TESTOWNER 9CBD93"
+   ],
+   "grantors": [
+    "TESTOWNER 0ECE0E",
+    "TESTOWNER FB8D37"
+   ],
+   "legal": [],
+   "number": "2025-003562",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 777958",
+    "TESTOWNER 2C93A4",
+    "TESTOWNER 58227C",
+    "TESTOWNER 0199E0",
+    "TESTOWNER 2499D6",
+    "TESTOWNER D82EC7",
+    "TESTOWNER 43EE32"
+   ],
+   "grantors": [
+    "TESTOWNER 3028F5",
+    "TESTOWNER 777958"
+   ],
+   "legal": [],
+   "number": "2025-003556",
+   "page": null,
+   "refs": [
+    "2016-000332"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 777958",
+    "TESTOWNER 1F3FAE",
+    "TESTOWNER 2E37C1"
+   ],
+   "grantors": [
+    "TESTOWNER 3028F5",
+    "TESTOWNER 777958"
+   ],
+   "legal": [],
+   "number": "2025-003555",
+   "page": null,
+   "refs": [
+    "2009-011186"
+   ]
+  },
+  {
+   "book": null,
+   "code": "BARGAIN & SALE DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 951AE4 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 65BCD0"
+   ],
+   "legal": [],
+   "number": "2025-003547",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E0E820 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 30C900"
+   ],
+   "legal": [],
+   "number": "2025-003545",
+   "page": null,
+   "refs": [
+    "2023-004051"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 40EED7"
+   ],
+   "grantors": [
+    "TESTOWNER E87B5A"
+   ],
+   "legal": [],
+   "number": "2025-003544",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A990A3",
+    "TESTOWNER AD6280"
+   ],
+   "grantors": [
+    "TESTOWNER B92141"
+   ],
+   "legal": [],
+   "number": "2025-003543",
+   "page": null,
+   "refs": [
+    "1972-004106"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CORRECTION BARGAIN & SALE DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2F7189",
+    "TESTOWNER 0AA709"
+   ],
+   "grantors": [
+    "TESTOWNER 2F7189",
+    "TESTOWNER 0AA709"
+   ],
+   "legal": [],
+   "number": "2025-003541",
+   "page": null,
+   "refs": [
+    "2025-003077"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CORRECTION BARGAIN & SALE DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 536BF1"
+   ],
+   "grantors": [
+    "TESTOWNER 2F7189",
+    "TESTOWNER 0AA709"
+   ],
+   "legal": [],
+   "number": "2025-003540",
+   "page": null,
+   "refs": [
+    "2025-003076"
+   ]
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D105E9",
+    "TESTOWNER 3B35AA"
+   ],
+   "grantors": [
+    "TESTOWNER A77913",
+    "TESTOWNER F4787A"
+   ],
+   "legal": [],
+   "number": "2025-003539",
+   "page": null,
+   "refs": [
+    "2004-009029"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIANT'S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D133AB"
+   ],
+   "grantors": [
+    "TESTOWNER 69F74E",
+    "TESTOWNER FD4037"
+   ],
+   "legal": [],
+   "number": "2025-003538",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CORRECTION TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9A3A6C LLC",
+    "TESTOWNER 3028F5"
+   ],
+   "grantors": [
+    "TESTOWNER F2F50F",
+    "TESTOWNER B511B6"
+   ],
+   "legal": [],
+   "number": "2025-003537",
+   "page": null,
+   "refs": [
+    "2025-000385"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 50,
+ "total": 57,
+ "unit": "documents"
+}

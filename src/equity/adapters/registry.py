@@ -16,10 +16,12 @@ from equity.adapters.assessment_ratios import (
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
 from equity.adapters.bis_lookup import bis_lookup_adapters
+from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.compiled_idx import compiled_idx_adapters
+from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
@@ -95,6 +97,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
 from equity.adapters.hi.maui_owners import MauiOwners
 from equity.adapters.ia.polk_parcels import PolkCountyParcels
@@ -110,6 +113,7 @@ from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
+from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
@@ -260,6 +264,10 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
+    *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
+    *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
+    *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
+    *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

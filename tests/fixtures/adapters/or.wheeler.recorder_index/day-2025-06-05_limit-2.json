@@ -1,0 +1,71 @@
+{
+ "cap": null,
+ "day": "2025-06-05",
+ "docs": [
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 5B1F8B",
+    "TESTOWNER D390E4",
+    "TESTOWNER 456A60"
+   ],
+   "grantors": [
+    "TESTOWNER EF5881"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000141",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 5B1F8B",
+    "TESTOWNER D390E4",
+    "TESTOWNER 456A60"
+   ],
+   "grantors": [
+    "TESTOWNER EF5881"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-000140",
+   "page": null,
+   "refs": [
+    "1939-025890"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYANCE",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 70BB9C",
+    "TESTOWNER BBB33A INC"
+   ],
+   "grantors": [
+    "TESTOWNER BCF47C",
+    "TESTOWNER F282E7"
+   ],
+   "legal": [],
+   "number": "2025-000139",
+   "page": null,
+   "refs": [
+    "2024-000222"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 3,
+ "total": 3,
+ "unit": "documents"
+}

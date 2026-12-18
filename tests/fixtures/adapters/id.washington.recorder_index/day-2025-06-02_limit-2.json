@@ -1,0 +1,229 @@
+{
+ "cap": 1000,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER C4059D",
+    "TESTOWNER 60FA0B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264316",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4E86AF",
+    "TESTOWNER F0FAB7"
+   ],
+   "grantors": [
+    "TESTOWNER DF5BBB",
+    "TESTOWNER A01DED"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264317",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "CORNERSTONE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0700BA"
+   ],
+   "grantors": [
+    "TESTOWNER 64DBED",
+    "TESTOWNER 12FDE8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264318",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "SURVEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 502E38"
+   ],
+   "grantors": [
+    "TESTOWNER A6B6AB LLC",
+    "TESTOWNER 10E198"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264319",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "ABSTRACT OF JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FE0603"
+   ],
+   "grantors": [
+    "TESTOWNER C4AD5B INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264320",
+   "page": null,
+   "refs": [
+    "241242"
+   ],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9C3675",
+    "TESTOWNER 6169E8"
+   ],
+   "grantors": [
+    "TESTOWNER 59CAD8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264321",
+   "page": null,
+   "refs": [
+    "252042"
+   ],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - RELEASE OF",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 59CAD8"
+   ],
+   "grantors": [
+    "TESTOWNER 9C3675",
+    "TESTOWNER 6169E8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264322",
+   "page": null,
+   "refs": [
+    "252042"
+   ],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE - RESCISSION OF DEF NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 24F2B5 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER BEEBCC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264323",
+   "page": null,
+   "refs": [
+    "263392",
+    "249502"
+   ],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "LEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 352D09 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4FB197"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264325",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "LEASE - ASSIGNMENT OF",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EE8D0E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 352D09 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264326",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  },
+  {
+   "book": null,
+   "code": "OATHS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0700BA"
+   ],
+   "grantors": [
+    "TESTOWNER FBDE78"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "264327",
+   "page": null,
+   "refs": [],
+   "unsided": 0
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 12,
+ "total": 12,
+ "unit": "documents"
+}
