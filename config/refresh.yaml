@@ -595,6 +595,10 @@ publisher_updates:
   or.wheeler.recorder_index: null
   or.yamhill.recorder_index: null
   wa.whatcom.recorder_index: null
+  # Clatsop County Records (OR): no cadence checked yet.
+  or.clatsop.recorder_index: null
+  # Missoula County Land Research (MT): no cadence checked yet.
+  mt.missoula.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.

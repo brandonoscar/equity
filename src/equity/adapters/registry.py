@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.compiled_idx import compiled_idx_adapters
@@ -114,6 +115,7 @@ from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
+from equity.adapters.missoula_research import missoula_research_adapters
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
@@ -267,6 +269,8 @@ _ALL: tuple[type[Adapter], ...] = (
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
+    *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
+    *missoula_research_adapters(),  # Missoula County MT Land Research documents (JSON)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)

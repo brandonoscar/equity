@@ -41,6 +41,7 @@ from equity.adapters.recorder_platform import (
     code_specs,
     day_partitions,
     digits,
+    money,
     optional_day,
     party_rows,
     platform_configs,
@@ -50,6 +51,7 @@ from equity.adapters.recorder_platform import (
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import source_params
 from equity.geo import counties_in
+from equity.schema.enums import DOC_TYPES
 
 # The least spacing between two requests to one host (owner rule: at least 2 s); each
 # county's own is min_interval_s in config/sources.yaml.
@@ -102,6 +104,17 @@ class DayIndexConfig:
     creditor_sides: Mapping[str, str]
     excluded: frozenset[str]
     terms: Mapping[str, Any]
+    # Where a vendor's document carries one `amount` (Clatsop's consideration_amount): the
+    # price on these doc types, the amount secured or owed (principal_amount) on
+    # amount_doc_types; on any other type it stays in the source record only.
+    consideration_doc_types: frozenset[str] = frozenset()
+    amount_doc_types: frozenset[str] = frozenset()
+    # Type names dropped by pattern as well as by key (a county whose type list is read off
+    # its rows, not a lookup: a vital or medical type not yet seen is still dropped).
+    exclude_patterns: tuple[re.Pattern[str], ...] = ()
+
+    def is_excluded(self, code: str) -> bool:
+        return code in self.excluded or any(p.search(code) for p in self.exclude_patterns)
 
 
 def _is_county(state: str, fips: str) -> bool:
@@ -126,6 +139,16 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     fips = str(d["county_fips"])
     if not _is_county(state, fips):
         raise ValueError(f"{where}: county_fips {fips} is not a county of {state}")
+    consideration = frozenset(str(t) for t in d.get("consideration_doc_types") or ())
+    amounts = frozenset(str(t) for t in d.get("amount_doc_types") or ())
+    odd = sorted((consideration | amounts) - set(DOC_TYPES))
+    if odd or consideration & amounts:
+        raise ValueError(f"{where}: amount doc types unknown or listed twice: "
+                         f"{odd or sorted(consideration & amounts)}")  # fmt: skip
+    patterns = tuple(re.compile(str(x), re.I) for x in d.get("exclude_patterns") or ())
+    caught = sorted(c for c in codes if any(p.search(c) for p in patterns))
+    if caught:
+        raise ValueError(f"{where}: codes both mapped and excluded by a pattern: {caught}")
     base = str(d["base_url"])
     if not base.startswith(("https://", "http://")) or not base.endswith("/"):
         raise ValueError(f"{where}: base_url must be an http(s) URL ending in /")
@@ -144,6 +167,9 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         creditor_sides=sides,
         excluded=excluded,
         terms=d["terms"],
+        consideration_doc_types=consideration,
+        amount_doc_types=amounts,
+        exclude_patterns=patterns,
     )
 
 
@@ -264,7 +290,7 @@ class DayIndexAdapter(Adapter):
         limit = request.params.get("limit")
         self.new_session()
         found = self.search(day, all_pages=limit is None)
-        kept = [d for d in found.docs if d["code"] not in cfg.excluded]
+        kept = [d for d in found.docs if not cfg.is_excluded(str(d["code"]))]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             capped = []
@@ -316,7 +342,7 @@ class DayIndexAdapter(Adapter):
                                    detail=counts)  # fmt: skip
         done: set[str] = set()
         for d in data["docs"]:
-            if d["code"] in self.config.excluded or d["number"] in done:
+            if self.config.is_excluded(str(d["code"])) or d["number"] in done:
                 continue
             done.add(d["number"])
             yield from self._document(fetched, today, d)
@@ -350,6 +376,9 @@ class DayIndexAdapter(Adapter):
             raw = spec.name or code
         uid = f"{self.source_id}:{number}"
         legal = [str(x) for x in d["legal"] or ()]
+        value = money(d.get("amount"))
+        price = value if spec.doc_type in cfg.consideration_doc_types else None
+        principal = value if spec.doc_type in cfg.amount_doc_types else None
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
         yield ctx.fact(
@@ -364,11 +393,11 @@ class DayIndexAdapter(Adapter):
             recorded_on=recorded_on,
             recorded_seq=digits(number),
             executed_on=None,
-            consideration=None,
-            principal_amount=None,
+            consideration=price,
+            principal_amount=principal,
             max_secured_amount=None,
             maturity_date=None,
-            amount_source=None,
+            amount_source=None if price is None and principal is None else "index",
             legal_desc_raw=" | ".join(legal) or None,
         )
         if spec.ref:

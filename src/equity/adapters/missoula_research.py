@@ -1,0 +1,111 @@
+"""Missoula County (MT) Clerk and Recorder documents in the county's Land Research site
+(gis.missoulacounty.us/Research/): one config, config/recorders/mt.missoula.recorder_index.yaml
+(platform: missoula_research).
+
+The site's "Document Search (By Advanced)" page asks the county's JSON API, with no login,
+CAPTCHA or click-through (the page footer says the data is informational, with no clause on
+automated access; robots.txt answers 404):
+
+    GET <base>ResearchAPI/api/ResearchAPI/GetRecordsByAdvanced/
+        ?recname=&docCode=&startdate=MMDDYYYY&enddate=MMDDYYYY
+
+A blank name and type answer every document filed in the range, at most 500 (the page says
+"Limited to 500 results"), so one recording day is one request. A document gives its number
+(DocumentTitle, 202506949: year and a sequence), filing date, type code (DT, WD, FTL, ...;
+the names are the API's recorder.DocumentType lookup), book type, book and page, page count,
+every grantor and every grantee ("|"-separated), the county tax ids of its parcels, a legal
+summary and the book/page of related documents (kept in the source record; the index's
+instrument refs are by number, so they are not loaded as refs).
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping
+from datetime import date
+from typing import Any
+
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
+from equity.adapters.day_index import platform_adapters as _platform_adapters
+
+PLATFORM = "missoula_research"
+CAP = 500  # documents in one answer, at most
+API = "ResearchAPI/api/ResearchAPI/GetRecordsByAdvanced/"
+
+
+def _clean(value: Any) -> str:
+    return " ".join(str(value or "").split())
+
+
+def _names(value: Any) -> list[str]:
+    return list(dict.fromkeys(n for n in (_clean(p) for p in str(value or "").split("|")) if n))
+
+
+def tax_ids(value: Any) -> list[str]:
+    """The county tax ids of a document's Parcel field ('0418044008|0419340005'); entries
+    that are not a number (the site's notes) are left out."""
+    return list(dict.fromkeys(p for p in (_clean(x) for x in str(value or "").split("|"))
+                              if p.isdigit()))  # fmt: skip
+
+
+def us_filed(value: Any) -> str:
+    """'2025-06-02' -> '06/02/2025'; anything else -> ''."""
+    raw = _clean(value)[:10]
+    try:
+        return date.fromisoformat(raw).strftime("%m/%d/%Y")
+    except ValueError:
+        return ""
+
+
+def parse_doc(r: Mapping[str, Any]) -> dict[str, Any]:
+    """One API document as the day index's fields."""
+    legal = [x for x in (_clean(r.get("DocumentLegalSummary")), _clean(r.get("LegalRemarks")))
+             if x]  # fmt: skip
+    legal += [f"Tax ID {t}" for t in tax_ids(r.get("Parcel"))]
+    related = [
+        f"{_clean(x.get('Book'))} {_clean(x.get('Volume'))}/{_clean(x.get('Page'))}"
+        for x in r.get("RelatedDocuments") or ()
+        if isinstance(x, Mapping) and _clean(x.get("Volume")) and _clean(x.get("Page"))
+    ]
+    return {
+        "number": _clean(r.get("DocumentTitle")),
+        "filed": us_filed(r.get("DateFiled")),
+        "code": _clean(r.get("DocumentType")),
+        "book": _clean(r.get("Book")) or None,
+        "page": _clean(r.get("Page")) or None,
+        "legal": legal,
+        "grantors": _names(r.get("Grantor")),
+        "grantees": _names(r.get("Grantee")),
+        "related": related,
+    }
+
+
+class MissoulaResearch(DayIndexAdapter):
+    """Missoula Land Research documents: one class per config with platform:
+    missoula_research."""
+
+    access_method = "api"
+
+    @property
+    def search_url(self) -> str:
+        return self.config.base_url + API
+
+    def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        us = day.strftime("%m%d%Y")
+        url = self.search_url
+        params = {"recname": "", "docCode": "", "startdate": us, "enddate": us}
+        text = self.page(url, self.client.get(url, params))
+        try:
+            rows = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise SearchRefused(f"{self.source_id}: the answer to {day} is not JSON") from exc
+        if not isinstance(rows, list):
+            raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
+        docs = [parse_doc(r) for r in rows if isinstance(r, Mapping)]
+        return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=CAP, pages=1,
+                         docs=docs)  # fmt: skip
+
+
+def missoula_research_adapters() -> tuple[type[DayIndexAdapter], ...]:
+    """One adapter class per config/recorders/*.yaml with platform: missoula_research."""
+    return _platform_adapters(PLATFORM, MissoulaResearch, "MissoulaResearch_")
