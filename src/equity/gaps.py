@@ -28,6 +28,7 @@ from pathlib import Path
 
 from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
+from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
@@ -90,6 +91,8 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
     )
     for d in platform_configs(platform)
 )
+# Plus each Compiled Technologies IDX county (config/recorders/oh.*, wv.*: platform compiled_idx).
+INSTRUMENT_SOURCES += tuple(str(d["source_id"]) for d in platform_configs(COMPILED_IDX_PLATFORM))
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (
