@@ -176,6 +176,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 )
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
@@ -267,6 +268,7 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)

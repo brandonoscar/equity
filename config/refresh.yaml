@@ -420,6 +420,7 @@ publisher_updates:
   nj.union.recorder_index: null
   ny.erie.clerk_index: null
   oh.hamilton.recorder_index: null
+  pa.chester.recorder_index: null
   sc.horry.recorder_index: null
   tx.aransas.recorder_index: null
   tx.burnet.recorder_index: null

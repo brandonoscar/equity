@@ -8,7 +8,7 @@
 # 2026-11-02, 2026-11-04, 2026-11-05 (1261 rows, at most 938 a day), index sides:
 # GRANTOR, GRANTEE, CREDITOR, DEBTOR, DIRECT, REVERSE, GROOM, BRIDE, DECEASED, INFANT.
 # How each type was mapped:
-#   default 90, excluded 7, idx_rule 14, idx_rule_checked 2, lexicon 24, lexicon_unsampled 1, ne_rule 1, ne_rule_neutral 1, rule 6
+#   default 89, excluded 7, idx_rule 15, idx_rule_checked 2, lexicon 24, lexicon_unsampled 1, ne_rule 1, ne_rule_neutral 1, rule 6
 # (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
 # lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
 # OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
@@ -19,7 +19,7 @@
 #    trust or mortgage code); GRANTOR / GRANTEE roles as above;
 #  - WV: which clerk entries are judgment liens is the owner's call; judgments load
 #    as COURT_ORDER (an abstract as ABSTRACT_OF_JUDGMENT) and no judgment_filings.yaml
-#    entry is made. Judgment types on this county's list: EXECUTIONS
+#    entry is made. Judgment types on this county's list: EXECUTIONS; JUDGEMENTS, ABSTRACTS
 #  - exclude_codes: vital, family, child-support, criminal, medical and military
 #    records are dropped before anything is stored (the adapter also drops any row on
 #    a GROOM, BRIDE, DECEASED or INFANT side).
@@ -120,7 +120,7 @@ codes:
   "FOREIGN WILL": {name: "FOREIGN WILL", doc_type: OTHER, grantors: other, grantees: other}
   "GENERAL ELECTION RECORD": {name: "GENERAL ELECTION RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
-  "JUDGEMENTS, ABSTRACTS": {name: "JUDGEMENTS, ABSTRACTS", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEMENTS, ABSTRACTS": {name: "JUDGEMENTS, ABSTRACTS", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LIEN AFFIDAVIT": {name: "LIEN AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}

@@ -8,7 +8,7 @@
 # 2026-11-02..2026-11-13 (761 rows), index sides:
 # GRANTOR, GRANTEE, CREDITOR, DEBTOR, GROOM, BRIDE, DECEASED, INFANT, PERSONAL REP.
 # How each type was mapped:
-#   default 72, excluded 8, idx_rule 18, idx_rule_checked 2, lexicon 28, lexicon_unsampled 1, ne_rule 3, ne_rule_neutral 1, rule 1
+#   default 71, excluded 8, idx_rule 19, idx_rule_checked 2, lexicon 28, lexicon_unsampled 1, ne_rule 3, ne_rule_neutral 1, rule 1
 # (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
 # lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
 # OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
@@ -81,7 +81,7 @@ codes:
   "COUNTY COMMISSION RECORD": {name: "COUNTY COMMISSION RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "COURT/ORDER": {name: "COURT/ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "DEATH ARCHIVE": {name: "DEATH ARCHIVE", doc_type: OTHER, grantors: other, grantees: other}
-  "DEATH DEED": {name: "DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEATH DEED": {name: "DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DELINQUENT LAND": {name: "DELINQUENT LAND", doc_type: OTHER, grantors: other, grantees: other}

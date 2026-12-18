@@ -95,6 +95,13 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
+# Pennsylvania recorder index on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
+# per county in config/recorders/). A day costs 4 requests to open the session (once), one search
+# post and one request per further 100 results.
+
+pa.chester.recorder_index:
+  min_interval_s: 4.0
+
 # County clerk and recorder official records indexes on Tyler Technologies Self-Service
 # (Texas, Arizona, Colorado, Idaho, Michigan, New York, Washington)
 # (src/equity/adapters/tyler_selfservice.py, one config per county in config/recorders/).
