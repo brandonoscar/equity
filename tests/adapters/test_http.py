@@ -56,6 +56,15 @@ def test_robots_disallow_blocks_request() -> None:
     assert net.calls.count("https://a.test/robots.txt") == 1  # cached per origin
 
 
+def test_robots_with_a_byte_order_mark_is_still_obeyed() -> None:
+    # A UTF-8 BOM before "User-agent: *" made robotparser drop the group and allow everything.
+    bom = b"\xef\xbb\xbfUser-agent: *\nDisallow: /\n"
+    net = FakeNet({"https://bom.test/robots.txt": (200, bom), "https://bom.test/": (200, b"ok")})
+    with pytest.raises(AccessDenied):
+        client(net, FakeClock()).get("https://bom.test/TermsOfUse.aspx")
+    assert net.calls == ["https://bom.test/robots.txt"]
+
+
 # RFC 9309 section 2.3.1: 4xx (including 401/403) = unavailable = no restrictions;
 # 5xx = unreachable = complete disallow.
 @pytest.mark.parametrize(

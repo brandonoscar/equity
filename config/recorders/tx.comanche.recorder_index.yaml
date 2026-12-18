@@ -1,0 +1,98 @@
+# Comanche County, TX: county clerk official public records index on eDocTec PublicRecords (https://www.edoctecinc.com/ComanchePublicRecords/). Read by the generic adapter
+# src/equity/adapters/edoctec_records.py (platform: edoctec_records).
+#
+# Drafted on 2026-12-17 from the document type names in live rows of three months (January, June and October 2025); the site has no type list. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 16, excluded 1, lexicon 43, rule 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row says Grantor or Grantee; in live rows deeds of trust run
+#    from people to organizations and abstracts of judgment from organizations to
+#    people, as the reviewed Texas Tyler configs map them;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: edoctec_records
+source_id: tx.comanche.recorder_index
+name: "Comanche County TX Clerk official public records index (eDocTec)"
+state: TX
+county_name: Comanche
+county_fips: "48093"
+base_url: https://www.edoctecinc.com/ComanchePublicRecords/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.edoctecinc.com/ComanchePublicRecords/Home/Index
+  summary: "eDocTec PublicRecords shows no terms of use, disclaimer or click-through on the search page, and its user guide covers only accounts, carts and orders (read 2026-12-17); terms.html answers 404. Index search by date is free and works without logging in (an account is needed only to buy images); no CAPTCHA. robots.txt is 404 on both hosts (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml); seven counties share www.edoctecinc.com."
+  quote: "(none shown: no disclaimer or terms on the search page or the user guide)"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT OF JUDGMENT": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT & AGREEMENT": {name: "AFFIDAVIT & AGREEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HEIRSHIP": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HEIRSHIP W/ WILL ATTACHED": {name: "AFFIDAVIT OF HEIRSHIP W/ WILL ATTACHED", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF OSSF (AEROBIC SEPTIC)": {name: "AFFIDAVIT OF OSSF (AEROBIC SEPTIC)", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT TO DEED OF TRUST": {name: "AMENDMENT TO DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AMENDMENT TO LEASE AGREEMENT": {name: "AMENDMENT TO LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT SUB TRUSTEE": {name: "APPOINTMENT SUB TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN DEED/TRUST": {name: "ASSIGN DEED/TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMED NAME CERTIFICATE": {name: "ASSUMED NAME CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "C/C OF STATEMENT OF OWNERSHIP & LOCATION": {name: "C/C OF STATEMENT OF OWNERSHIP & LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATION OF TRUST": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFIED COPY PROBATE": {name: "CERTIFIED COPY PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHILD SUPPORT LIEN": {name: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
+  "CORRECTION INSTRUMENT": {name: "CORRECTION INSTRUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED (CORRECTION)": {name: "DEED (CORRECTION)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED OF TRUST CORRECTION": {name: "DEED OF TRUST CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION HOMESTEAD AFF NON": {name: "DESIGNATION HOMESTEAD AFF NON", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DESIGNATION OF HOMESTEAD": {name: "DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECHANICS LIEN CONTRACT": {name: "MECHANICS LIEN CONTRACT", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MEMORANDUM OF AGREEMENT": {name: "MEMORANDUM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL AND ROYALTY DEED": {name: "MINERAL AND ROYALTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MODIFICATION & EXTENSION": {name: "MODIFICATION & EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION AGREEMENT": {name: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MODIFICATION OF NOTE AND DEED OF TRUST": {name: "MODIFICATION OF NOTE AND DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "POSSESSION AFFIDAVIT": {name: "POSSESSION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POWER OF ATTORNEY/CERTIFICATION": {name: "POWER OF ATTORNEY/CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REL CHILD SUPPORT LIEN": {name: "REL CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "REL OF LIS PENDEN": {name: "REL OF LIS PENDEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF JUDGMENT LIEN": {name: "RELEASE OF JUDGMENT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE OF LIEN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE OF RIGHT OF FIRST REFUSAL TO PURCHASE": {name: "RELEASE OF RIGHT OF FIRST REFUSAL TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF STATE TAX LIEN": {name: "RELEASE OF STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
+  "RELINQUISHMENT OF RIGHTS": {name: "RELINQUISHMENT OF RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "REMOVAL TRUSTEE & APPOINT SUBST TRUSTEE": {name: "REMOVAL TRUSTEE & APPOINT SUBST TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCABLE LIVING TRUST AGREEMT": {name: "REVOCABLE LIVING TRUST AGREEMT", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "TAX LIEN CONTRACT": {name: "TAX LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER": {name: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER TAX LIEN": {name: "TRANSFER TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC F/S CONTINUATION": {name: "UCC F/S CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC F/S TERMINATION": {name: "UCC F/S TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINANCIAL STATEMENT": {name: "UCC FINANCIAL STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UTILITY EASEMENT & RIGHT OF WAY": {name: "UTILITY EASEMENT & RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "WATER PERMIT": {name: "WATER PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "C/C DIVORCE": "C/C DIVORCE"

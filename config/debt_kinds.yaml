@@ -222,6 +222,23 @@ sources:
   wv.wayne.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   wv.wirt.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   wv.wood.recorder_index: recorded_judgment_or_lien   # Compiled IDX
+  nc.avery.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  nc.columbus.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  nc.mcdowell.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  nc.robeson.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  nc.transylvania.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  nc.yancey.recorder_index: recorded_judgment_or_lien   # BIS The Lookup
+  tx.camp.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.comanche.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.coryell.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.falls.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.hardeman.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.lampasas.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.llano.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.mitchell.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.washington.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  ms.copiah.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
+  ms.lowndes.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
