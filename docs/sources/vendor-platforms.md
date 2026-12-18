@@ -175,7 +175,7 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   91 KB of ViewState) whose script accepts a date range with no name, 246 document types, sort by
   file number, and a cross-page postback to Results.aspx with paging. One date-only postback
   answered "No query parameters provided"; the postback needs a browser trace before it can be built.
-- **Latah ID undated index.** A number walk of api.latah.id.us/web/GetRecords would load every Latah document's type and parties (about 50,000 numbers since 2016, one request each), but the index has no recording date. Load it with recorded dates left empty (instrument order only), or skip it? Not built until you decide.
+- **Latah ID undated index.** A number walk of api.latah.id.us/web/GetRecords would load every Latah document's type and parties (one request per number; which number starts 2016-12-11 cannot be told, since no row carries a date), but the index has no recording date. Load it with recorded dates left empty (instrument order only), or skip it? Not built until you decide.
 - **Missoula MT liens.** Montana dockets judgment liens with the district court clerk (MCA 25-9-301), so JUD (Judgment) stays COURT_ORDER and gets no judgment_filings.yaml entry; ATT (attachments and writs), CTL (county tax lien), LM (liens miscellaneous) and NRL stay OTHER until you rule. FTL (13 in 2025 H1) names the IRS on the grantor side; ML (26) names the claimant on the grantor side.
 - **Shelby TN court decrees.** CRTD (COURT DECREE) is the largest type, 222 of 728 documents on
   2025-06-02: people on the grantor side, 30 distinct organizations (banks, debt buyers, finance
