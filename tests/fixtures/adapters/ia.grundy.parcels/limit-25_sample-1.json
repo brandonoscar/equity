@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "2455 TEST ST",
+   "CLASS": "A",
+   "OBJECTID": 1,
+   "PARCELID": "871718300002"
+  },
+  {
+   "ADDRESS": "869 TEST ST",
+   "CLASS": "A",
+   "OBJECTID": 2,
+   "PARCELID": "861723100002"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 3,
+   "PARCELID": "871707400006"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 4,
+   "PARCELID": "881710100006"
+  },
+  {
+   "ADDRESS": "3125 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 5,
+   "PARCELID": "891614105003"
+  },
+  {
+   "ADDRESS": "6210 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 6,
+   "PARCELID": "881505151010"
+  },
+  {
+   "ADDRESS": "113 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 7,
+   "PARCELID": "881505156011"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 8,
+   "PARCELID": "881626100003"
+  },
+  {
+   "ADDRESS": "9035 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 9,
+   "PARCELID": "871528233002"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 10,
+   "PARCELID": "891833200001"
+  },
+  {
+   "ADDRESS": "2445 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 11,
+   "PARCELID": "871712453002"
+  },
+  {
+   "ADDRESS": "711 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 12,
+   "PARCELID": "891524100002"
+  },
+  {
+   "ADDRESS": "5901 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 13,
+   "PARCELID": "891625200004"
+  },
+  {
+   "ADDRESS": "2335 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 14,
+   "PARCELID": "891601100001"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 15,
+   "PARCELID": "891622100008"
+  },
+  {
+   "ADDRESS": "1525 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 16,
+   "PARCELID": "871528261007"
+  },
+  {
+   "ADDRESS": "3259 TEST ST",
+   "CLASS": "A, AD",
+   "OBJECTID": 17,
+   "PARCELID": "881813200001"
+  },
+  {
+   "ADDRESS": "7712 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 18,
+   "PARCELID": "881505153015"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 19,
+   "PARCELID": "891607300006"
+  },
+  {
+   "ADDRESS": "8629 TEST ST",
+   "CLASS": "R",
+   "OBJECTID": 20,
+   "PARCELID": "871528281005"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 21,
+   "PARCELID": "881607300002"
+  },
+  {
+   "ADDRESS": "5825 TEST ST",
+   "CLASS": "A",
+   "OBJECTID": 22,
+   "PARCELID": "891817300001"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 23,
+   "PARCELID": "871805200002"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 24,
+   "PARCELID": "891823300001"
+  },
+  {
+   "ADDRESS": "",
+   "CLASS": "A",
+   "OBJECTID": 25,
+   "PARCELID": "891509300001"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/OByJ3xhDbxAXgMbp/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.8805568,
+    42.3433534
+   ]
+  },
+  {
+   "centroid": [
+    -92.8016988,
+    42.2499539
+   ]
+  },
+  {
+   "centroid": [
+    -92.871854,
+    42.3591743
+   ]
+  },
+  {
+   "centroid": [
+    -92.8198374,
+    42.4525074
+   ]
+  },
+  {
+   "centroid": [
+    -92.7098193,
+    42.5260719
+   ]
+  },
+  {
+   "centroid": [
+    -92.6311644,
+    42.4664444
+   ]
+  },
+  {
+   "centroid": [
+    -92.6309758,
+    42.4644225
+   ]
+  },
+  {
+   "centroid": [
+    -92.6856642,
+    42.4076809
+   ]
+  },
+  {
+   "centroid": [
+    -92.5957226,
+    42.3233939
+   ]
+  },
+  {
+   "centroid": [
+    -92.9725203,
+    42.4814781
+   ]
+  },
+  {
+   "centroid": [
+    -92.7749585,
+    42.3573506
+   ]
+  },
+  {
+   "centroid": [
+    -92.5654165,
+    42.5126201
+   ]
+  },
+  {
+   "centroid": [
+    -92.6733346,
+    42.4929009
+   ]
+  },
+  {
+   "centroid": [
+    -92.6919651,
+    42.555327
+   ]
+  },
+  {
+   "centroid": [
+    -92.7238014,
+    42.5067408
+   ]
+  },
+  {
+   "centroid": [
+    -92.5973835,
+    42.3193899
+   ]
+  },
+  {
+   "centroid": [
+    -92.8937148,
+    42.4378442
+   ]
+  },
+  {
+   "centroid": [
+    -92.6301453,
+    42.4654432
+   ]
+  },
+  {
+   "centroid": [
+    -92.7850855,
+    42.5318753
+   ]
+  },
+  {
+   "centroid": [
+    -92.593604,
+    42.3197667
+   ]
+  },
+  {
+   "centroid": [
+    -92.7637326,
+    42.4452653
+   ]
+  },
+  {
+   "centroid": [
+    -93.001704,
+    42.5180266
+   ]
+  },
+  {
+   "centroid": [
+    -92.9663679,
+    42.3794004
+   ]
+  },
+  {
+   "centroid": [
+    -92.9427067,
+    42.505079
+   ]
+  },
+  {
+   "centroid": [
+    -92.6305954,
+    42.5317192
+   ]
+  }
+ ],
+ "where": "1=1"
+}

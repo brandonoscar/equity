@@ -1,0 +1,36 @@
+source_id: ky.laurel.parcels
+state: KY
+# Laurel County (London) ArcGIS Online item 'Parcels', 'Laurel County KY Parcel Outlines'
+# (owner donaldrmcfadden, the account that also publishes the county's 2025 aerials, magisterial
+# and school districts and London zoning; 33,020 rows on 2026-12-18): PVA owner, mailing
+# address, property location, class, land and improvement values, deed book-page and the last
+# two sales. Sale fields, Description (legal description), AltId and Account are not mapped.
+layer_url: https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "125"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_ID   # '063-00-00-009.25'
+  owner1: Owner
+  mail_line1: MailAddr1
+  mail_line2: MailAddr2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: Location
+  situs_state: {const: KY}
+  land_use_desc: PropClass   # 'COMMERCIAL (40)', 'FARM (20)'
+  land_value: LandValue
+  bldg_value: ImprValue
+  deed_ref: Deed             # 'book-page', '634-497'
+deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
+value_basis: "LandValue / ImprValue = PVA assessed land and improvement values (Kentucky assesses at fair cash value; farm land at agricultural value). TotalValue is not mapped: on 2,000 rows read 2026-12-18 it equals LandValue + ImprValue - Exemption (the homestead, disability or full exemption amount), a taxable value, not a parcel value. Exemption is not mapped as a homestead flag because fully exempt parcels (class EXEMPT) carry it too. FarmFairCash is not mapped. No tax-year field: tax_year is {as_retrieved: true}."
+terms:
+  url: https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Laurel County ArcGIS Online account (donaldrmcfadden: county aerials, districts, roads, London zoning), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty; none of the account's 8 public items carries a licence or use restriction (read 2026-12-18). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

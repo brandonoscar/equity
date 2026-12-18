@@ -1,0 +1,36 @@
+source_id: mo.macon.parcels
+state: MO
+# Macon County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Macon_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (13,864 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. ATTENTION (care-of) is not mapped.
+layer_url: https://maconcountygis.integritygis.com/Geocortex/Essentials/REST/sites/Macon_County_MO/map/mapservices/0/rest/services/x/MapServer/5
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "121"}
+fields:
+  parcel_id: PARCELPIN
+  owner1: DEED_HOLDER
+  mail_line1: MAILTO_ADD
+  mail_line2: MAILTO_ADD2
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: SITUS_ADDRESS
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: ZIP_CODE
+  tax_year: PRIOR_YEAR
+  total_value: PY_TOTAL_VAL
+  assessed_value: PY_TOTAL_ASSESSED_VAL
+value_basis: "PY_TOTAL_VAL = the Assessor's total appraised value (market value; agricultural land at its productive value) and PY_TOTAL_ASSESSED_VAL = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised) for roll year PRIOR_YEAR (2026 on sampled rows). Class splits, sale fields and RESOCC are not mapped."
+terms:
+  url: https://maconcountygis.integritygis.com/Geocortex/Essentials/REST/sites/Macon_County_MO
+  summary: "Macon County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Macon_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. maconcountygis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
