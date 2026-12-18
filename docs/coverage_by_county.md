@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1521). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1529). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -38,28 +38,28 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
-| MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
-| NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
+| NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
+| NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
-| NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
-| OR | 36 | 17 | 28 | 9 | parcels (9), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
+| OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 19 | 62 | 6 | parcels (15), recorder (3), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 14 | 27 | 0 | parcels (13), recorder (2), sales (8), tax (3), other (1) | — |
+| SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
-| TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
+| TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 47 | 85 | 23 | parcels (8), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 16 | 32 | 11 | parcels (8), recorder (5), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 17 | 33 | 11 | parcels (8), recorder (6), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -787,6 +787,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | (state) | 30 | Parcels / owners | `mt.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 30 | Other | `mt.bogc.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Lincoln County | 30053 | Recorder index | `mt.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Missoula County | 30063 | Recorder index | `mt.missoula.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## NC
 
@@ -813,6 +814,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | Pitt County | 37147 | Tax | `nc.pitt.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Randolph County | 37151 | Tax | `nc.randolph.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Robeson County | 37155 | Recorder index | `nc.robeson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Surry County | 37171 | Recorder index | `nc.surry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Swain County | 37173 | Parcels / owners | `nc.swain.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Transylvania County | 37175 | Recorder index | `nc.transylvania.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wake County | 37183 | Other | `nc.raleigh.building_permits` | arcgis | free | by hand |  |  |  |  |  |
@@ -925,6 +927,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | (state) | 34 | Other | `nj.treasury.unclaimed_owners` | bulk | free | by hand |  |  |  |  |  |
 | Atlantic County | 34001 | Court cases | `nj.atlantic.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Bergen County | 34003 | Court cases | `nj.bergen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Burlington County | 34005 | Recorder index | `nj.burlington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Burlington County | 34005 | Court cases | `nj.burlington.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Camden County | 34007 | Court cases | `nj.camden.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Cape May County | 34009 | Court cases | `nj.cape_may.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1039,6 +1042,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | Albany County | 36001 | Tax | `ny.dtf.top100_businesses` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Albany County | 36001 | Tax | `ny.dtf.top100_individuals` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Albany County | 36001 | Liens / other debts | `ny.dtf.child_support_warrants` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Dutchess County | 36027 | Recorder index | `ny.dutchess.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Recorder index | `ny.erie.clerk_index` | api | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Tax | `ny.erie.in_rem_delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Nassau County | 36059 | Tax | `ny.nassau.delinquent_general_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1189,6 +1193,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | (state) | 41 | Other | `or.olcc.liquor` | api | free | by hand |  |  |  |  |  |
 | (state) | 41 | Other | `or.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | Benton County | 41003 | Recorder index | `or.benton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Clatsop County | 41007 | Recorder index | `or.clatsop.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Deschutes County | 41017 | Parcels / owners | `or.deschutes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Deschutes County | 41017 | Court cases | `or.deschutes.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Harney County | 41025 | Recorder index | `or.harney.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1320,6 +1325,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | Georgetown County | 45043 | Sales / transfers | `sc.georgetown.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Parcels / owners | `sc.greenville.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Sales / transfers | `sc.greenville.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Greenwood County | 45047 | Recorder index | `sc.greenwood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Parcels / owners | `sc.horry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Recorder index | `sc.horry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Tax | `sc.horry.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1366,6 +1372,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | Hamilton County | 47065 | Tax | `tn.hamilton.personal_property_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Rutherford County | 47149 | Parcels / owners | `tn.rutherford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rutherford County | 47149 | Sales / transfers | `tn.rutherford.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Shelby County | 47157 | Recorder index | `tn.shelby.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Washington County | 47179 | Parcels / owners | `tn.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 47179 | Sales / transfers | `tn.washington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 47187 | Parcels / owners | `tn.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1585,6 +1592,7 @@ Cost model as the source rows state it: free (1521). Adapters never log in or pa
 | Benton County | 53005 | Sales / transfers | `wa.benton.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | Chelan County | 53007 | Recorder index | `wa.chelan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 53011 | Other | `wa.clark.taxlot_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Cowlitz County | 53015 | Recorder index | `wa.cowlitz.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Douglas County | 53017 | Recorder index | `wa.douglas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Garfield County | 53023 | Recorder index | `wa.garfield.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grant County | 53025 | Parcels / owners | `wa.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |

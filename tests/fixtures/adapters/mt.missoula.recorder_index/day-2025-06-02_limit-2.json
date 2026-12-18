@@ -1,0 +1,807 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "SA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A7D374 INC",
+    "TESTOWNER AE909E LLC",
+    "TESTOWNER 64DC39 LLC",
+    "TESTOWNER 3AF66D",
+    "TESTOWNER AB2840"
+   ],
+   "grantors": [
+    "TESTOWNER 570E08 LLP"
+   ],
+   "key": "MICRO-1112-1337",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506949",
+   "page": "1337",
+   "refs": [
+    "MICRO-1109-1351"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D02F2"
+   ],
+   "grantors": [
+    "TESTOWNER 3F00A3 INC",
+    "TESTOWNER 3830DF"
+   ],
+   "key": "MICRO-1112-1335",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506947",
+   "page": "1335",
+   "refs": [
+    "MICRO-799-523"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "DT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3AF66D",
+    "TESTOWNER AB2840",
+    "TESTOWNER CE1032"
+   ],
+   "grantors": [
+    "TESTOWNER AE909E LLC"
+   ],
+   "key": "MICRO-1112-1336",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506948",
+   "page": "1336",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 33053F",
+    "TESTOWNER 117E81"
+   ],
+   "grantors": [
+    "TESTOWNER 5143A7"
+   ],
+   "key": "MICRO-1112-1339",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506951",
+   "page": "1339",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "DT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 12167C LLC",
+    "TESTOWNER 7E0B1A",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 33053F",
+    "TESTOWNER 117E81"
+   ],
+   "key": "MICRO-1112-1340",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506952",
+   "page": "1340",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "SA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A7D374 INC",
+    "TESTOWNER AE909E LLC",
+    "TESTOWNER 64DC39 LLC",
+    "TESTOWNER 3AF66D",
+    "TESTOWNER AB2840"
+   ],
+   "grantors": [
+    "TESTOWNER 570E08 LLP"
+   ],
+   "key": "MICRO-1112-1345",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506957",
+   "page": "1345",
+   "refs": [
+    "MICRO-1109-1349"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3CF0F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 413A33"
+   ],
+   "key": "MICRO-1112-1341",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506953",
+   "page": "1341",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 05F76A",
+    "TESTOWNER 0AACAD"
+   ],
+   "grantors": [
+    "TESTOWNER 3BDE07"
+   ],
+   "key": "MICRO-1112-1348",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506960",
+   "page": "1348",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CAN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 413A33",
+    "TESTOWNER 39B391"
+   ],
+   "grantors": [
+    "TESTOWNER A88EF8",
+    "TESTOWNER 8EBBA3"
+   ],
+   "key": "MICRO-1112-1296",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506908",
+   "page": "1296",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "QCD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A4A13B"
+   ],
+   "grantors": [
+    "TESTOWNER 165AD5"
+   ],
+   "key": "MICRO-1112-1295",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506907",
+   "page": "1295",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "MUC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4A645A",
+    "TESTOWNER 7BE67C"
+   ],
+   "grantors": [
+    "TESTOWNER 7BE67C"
+   ],
+   "key": "MICRO-1112-1273",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506885",
+   "page": "1273",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "FR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8BD646",
+    "TESTOWNER 8A40CD",
+    "TESTOWNER B0E5F3"
+   ],
+   "grantors": [
+    "TESTOWNER B27658"
+   ],
+   "key": "MICRO-1112-1293",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506905",
+   "page": "1293",
+   "refs": [
+    "MICRO-1085-1122"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "FR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F0DC11",
+    "TESTOWNER F77DA9"
+   ],
+   "grantors": [
+    "TESTOWNER 60DC6A INC",
+    "TESTOWNER 5F3058 INC"
+   ],
+   "key": "MICRO-1112-1300",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506912",
+   "page": "1300",
+   "refs": [
+    "MICRO-1068-15"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "BD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8CD5D4",
+    "TESTOWNER 253A46",
+    "TESTOWNER 3CB988"
+   ],
+   "grantors": [
+    "TESTOWNER 827C3F"
+   ],
+   "key": "MICRO-1112-1297",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506909",
+   "page": "1297",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "QCD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3E8271",
+    "TESTOWNER A30405"
+   ],
+   "grantors": [
+    "TESTOWNER 151675"
+   ],
+   "key": "MICRO-1112-1298",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506910",
+   "page": "1298",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "MUC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7DF90B",
+    "TESTOWNER 9E5923",
+    "TESTOWNER 479D4D"
+   ],
+   "grantors": [
+    "TESTOWNER 9E5923",
+    "TESTOWNER 479D4D"
+   ],
+   "key": "MICRO-1112-1303",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506915",
+   "page": "1303",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CCA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 071DB5",
+    "TESTOWNER A90E6D"
+   ],
+   "grantors": [
+    "TESTOWNER 3BDE07"
+   ],
+   "key": "MICRO-1112-1277",
+   "legal": [],
+   "number": "202506889",
+   "page": "1277",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9BABAD"
+   ],
+   "grantors": [
+    "TESTOWNER 3236A3 LLC"
+   ],
+   "key": "MICRO-1112-1304",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506916",
+   "page": "1304",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "AC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER BC8A46"
+   ],
+   "key": "MICRO-1112-1301",
+   "legal": [],
+   "number": "202506913",
+   "page": "1301",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 826FD7",
+    "TESTOWNER C16154"
+   ],
+   "grantors": [
+    "TESTOWNER CC0EE0"
+   ],
+   "key": "MICRO-1112-1275",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506887",
+   "page": "1275",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "PA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C05B58"
+   ],
+   "grantors": [
+    "TESTOWNER A6AC1B"
+   ],
+   "key": "MICRO-1112-1271",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506883",
+   "page": "1271",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "AR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D16D0"
+   ],
+   "grantors": [
+    "TESTOWNER A95A43 LLC"
+   ],
+   "key": "MICRO-1112-1270",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506882",
+   "page": "1270",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "E",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C1F5E6",
+    "TESTOWNER B31EF2"
+   ],
+   "grantors": [
+    "TESTOWNER 3C93F1"
+   ],
+   "key": "MICRO-1112-1321",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506933",
+   "page": "1321",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "L",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D6896"
+   ],
+   "grantors": [
+    "TESTOWNER 2D6896"
+   ],
+   "key": "MICRO-1112-1322",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506934",
+   "page": "1322",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER FBB41B INC"
+   ],
+   "key": "MICRO-1112-1325",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506937",
+   "page": "1325",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER FBB41B INC"
+   ],
+   "key": "MICRO-1112-1326",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506938",
+   "page": "1326",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CRE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC",
+    "TESTOWNER 39FE7A",
+    "TESTOWNER 2EBF8B",
+    "TESTOWNER 6CECF2"
+   ],
+   "grantors": [
+    "TESTOWNER 413A33"
+   ],
+   "key": "MICRO-1112-1327",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506939",
+   "page": "1327",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CCA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 22AF24 CO",
+    "TESTOWNER ECE49F"
+   ],
+   "grantors": [
+    "TESTOWNER 3BDE07"
+   ],
+   "key": "MICRO-1112-1333",
+   "legal": [],
+   "number": "202506945",
+   "page": "1333",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "PA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 176FB8"
+   ],
+   "grantors": [
+    "TESTOWNER 92F6C1"
+   ],
+   "key": "MICRO-1112-1311",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506923",
+   "page": "1311",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "AS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD",
+    "TESTOWNER 76364C"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER EB9E9F INC"
+   ],
+   "key": "MICRO-1112-1290",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506902",
+   "page": "1290",
+   "refs": [
+    "MICRO-966-932"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "TI",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EA168F LLC",
+    "TESTOWNER DD6445"
+   ],
+   "grantors": [
+    "TESTOWNER F2A1BD"
+   ],
+   "key": "MICRO-1112-1289",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506901",
+   "page": "1289",
+   "refs": []
+  },
+  {
+   "book": "40",
+   "book_type": "PLAT",
+   "code": "PL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 30B2C4",
+    "TESTOWNER 362432"
+   ],
+   "key": "PLAT-40-70",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "PLAT004670",
+   "page": "70",
+   "refs": [
+    "MICRO-1112-1278",
+    "MICRO-1112-1279",
+    "MICRO-1112-1280",
+    "MICRO-1112-1281",
+    "MICRO-1112-1282"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "SPA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B7D751",
+    "PUBLIC",
+    "TESTOWNER 2610CC"
+   ],
+   "grantors": [
+    "TESTOWNER 0A9992"
+   ],
+   "key": "MICRO-1112-1279",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506891",
+   "page": "1279",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CTP",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 30B2C4"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 298A6B LLC",
+    "TESTOWNER 362432"
+   ],
+   "key": "MICRO-1112-1280",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506892",
+   "page": "1280",
+   "refs": [
+    "MICRO-1048-896"
+   ]
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "SAC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC",
+    "TESTOWNER 362432"
+   ],
+   "grantors": [
+    "TESTOWNER 3BDE07"
+   ],
+   "key": "MICRO-1112-1278",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506890",
+   "page": "1278",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "CRE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC",
+    "TESTOWNER D2A762",
+    "TESTOWNER 006F65"
+   ],
+   "grantors": [
+    "TESTOWNER 413A33"
+   ],
+   "key": "MICRO-1112-1330",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506942",
+   "page": "1330",
+   "refs": []
+  },
+  {
+   "book": "1112",
+   "book_type": "MICRO",
+   "code": "STR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B27658",
+    "TESTOWNER EA9DA7",
+    "TESTOWNER 7F4E41"
+   ],
+   "grantors": [
+    "TESTOWNER B27658",
+    "TESTOWNER 2D02F2"
+   ],
+   "key": "MICRO-1112-1294",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506906",
+   "page": "1294",
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 82,
+ "total": 82,
+ "unit": "documents"
+}

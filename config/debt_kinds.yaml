@@ -258,6 +258,10 @@ sources:
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
+  tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
+  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
+  nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index
+  nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
@@ -281,6 +285,10 @@ sources:
   ca.nevada.recorder_index: recorded_judgment_or_lien
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
+  ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
+  sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
+  wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien

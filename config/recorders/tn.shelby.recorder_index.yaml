@@ -1,0 +1,154 @@
+# Shelby County, TN: register of deeds index on Business Information Systems' The Lookup (Tennessee form) (https://search.register.shelby.tn.us/search/). Read by the generic adapter
+# src/equity/adapters/bis_davidson.py (platform: bis_davidson).
+#
+# Drafted on 2026-12-18 from the 105 document types the search menu names (code and name), with party directions read from the 728 documents recorded on 2025-06-02. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 72, excluded 3, lexicon 18, lexicon_neutral 3, rule 7, rule_neutral 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row lists grantors and grantees; on 2025-06-02 TD and MTG run
+#    from people to lenders (borrower/lender), REL from lenders (kept other/other);
+#  - SSR (social security removal), DISC and MRR (military) are excluded.
+#  - TN: judgment liens are made by recording a certified copy of the judgment with the
+#    register (T.C.A. 25-5-101). CRTD (COURT DECREE) looks like those: on 2025-06-02, 222
+#    documents, grantor side people (224 of 226 names), grantee side 30 distinct
+#    organizations (banks, debt buyers, finance companies), no legal description. Kept
+#    COURT_ORDER with other/other roles and no judgment_filings.yaml entry: owner's call.
+#  - tax liens and their releases name the State (TENNESSEE DEPARTMENT OF REVENUE, of LABOR)
+#    or the IRS on one side (the grantee side on liens): creditor_side picks it.
+#  - LIEN, NCTS (notice of county tax sale), AMD (amended trust deed), ASMP, CHAT and the
+#    UCC and real-estate combo filings stay OTHER until their documents are read.
+#  - hand-corrected after drafting: TNTX, TXRL, TXPRL, IRS, IRSR, IRSP (creditor_side,
+#    other/other roles), APPT (substitution of trustee), SUBA (subordination), CRTD.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: bis_davidson
+source_id: tn.shelby.recorder_index
+name: "Shelby County TN Register of Deeds index (BIS The Lookup)"
+state: TN
+county_name: Shelby
+county_fips: "47157"
+base_url: https://search.register.shelby.tn.us/search/
+# The menu is content.php?state=tn&county=<county_key>.
+county_key: shelby
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://search.register.shelby.tn.us/search/
+  summary: "The Shelby County Register of Deeds search (Business Information Systems' The Lookup) shows no disclaimer, terms, login, fee or CAPTCHA; robots.txt (HTTP 200) disallows /courtrecords/, /imgView.php, /js/, /forms/ and other paths outside /search/ and blocks only GPTBot by name; /search/ is allowed. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the frame page opens the search menu directly. The 4-page Online Access Manual (ShelbyCountyAccessGuide.pdf) explains the searches and states no terms; the register's site (register.shelby.tn.us) links the search and has no terms page.)"
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "AFFH": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AL": {name: "ANNUAL LOBBYING EXPENDITURE REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMD": {name: "AMENDED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "AOA": {name: "AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
+  "AOR": {name: "AFFIDAVIT OF RECISSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "APPT": {name: "APPOINTMENT OF SUBSTITUTE TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "ASGN": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASMP": {name: "MORTGAGE ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASRL": {name: "ASSIGNMENT OF RENTS & LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "CA": {name: "CERTIFICATE OF ANNUAL TRAINING", doc_type: OTHER, grantors: other, grantees: other}
+  "CFD": {name: "CAMPAIGN FINANCIAL DISCLOSURE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CHAM": {name: "CHARTER AMENDMENT IN STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHAMO": {name: "CHARTER AMENDMENT OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHAR": {name: "CHARTER IN STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHAT": {name: "CHATTEL", doc_type: OTHER, grantors: other, grantees: other}
+  "CHM": {name: "CHARTER MERGER IN STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHMO": {name: "CHARTER MERGER OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHNC": {name: "CHARTER NAME CHANGE IN STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHNCO": {name: "CHARTER NAME CHANGE OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHOS": {name: "CHARTER OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CI": {name: "CONFLICT OF INTEREST DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "COF": {name: "CERTIFICATE OF FITNESS", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTR": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CRTD": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DI": {name: "DISCLOSURE OF INTEREST STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DSCL": {name: "DISCLAIMER REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "EF": {name: "ETHICS FORMS", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FS": {name: "UCC1", doc_type: OTHER, grantors: other, grantees: other}
+  "FSAM": {name: "UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSAS": {name: "UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSC": {name: "UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FSFLF": {name: "UCC FRAUDELENT LIEN FILING AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSPR": {name: "UCC PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "FSSPP": {name: "UCC SECURED PARTY PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "FST": {name: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "GD": {name: "GRATUITY DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "IRS": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "IRSA": {name: "FEDERAL TAX AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IRSC": {name: "INTERNAL REVENUE CERTIFICATE OF NONATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IRSP": {name: "FEDERAL TAX PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "IRSR": {name: "FEDERAL TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, creditor_side: us_government}
+  "IRSSA": {name: "INTERNAL REVENUE SUBORDINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IRSW": {name: "INTERNAL REVENUE WITHDRAWAL NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LLC": {name: "LTD LIABILITY IN/ST", doc_type: OTHER, grantors: other, grantees: other}
+  "LLCO": {name: "LTD LIABILITY OUT/ST", doc_type: OTHER, grantors: other, grantees: other}
+  "LR": {name: "LOBBYIST REGISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LTD": {name: "LTD PARTNERSHIP IN/ST", doc_type: OTHER, grantors: other, grantees: other}
+  "LTDA": {name: "LIMITED PARTNERSHIP AMENDMENT IN/ST", doc_type: OTHER, grantors: other, grantees: other}
+  "LTDO": {name: "LTD PARTNERSHIP OUT STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MLQ": {name: "METH LAB QUARANTINE", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MTG": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NCTS": {name: "NOTICE OF COUNTY TAX SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NFI": {name: "NOTICE OF FEDERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "NOC": {name: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "PAR": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POWER OF ATTY", doc_type: OTHER, grantors: other, grantees: other}
+  "PRT": {name: "PARTNERSHIP AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PS": {name: "PROHIBITED SOURCE GIFT DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "QC": {name: "QUIT CLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RC2": {name: "REAL ESTATE COMBO", doc_type: OTHER, grantors: other, grantees: other}
+  "RCAMEND": {name: "REAL ESTATE COMBO AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RCASG": {name: "REAL COMBO ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
+  "RCCO": {name: "REAL COMBO CONT", doc_type: OTHER, grantors: other, grantees: other}
+  "RCFS": {name: "REAL COMBO FIN STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RCT": {name: "REAL COMBO TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RFS": {name: "UCC REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSAM": {name: "UCC AMEND REAL EST", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSAS": {name: "UCC ASSIGN REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSC": {name: "UCC CONT REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSFLF": {name: "UCC FRAUDELENT LIEN FILING AFFIDAVIT REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSP": {name: "UCC PARTIAL REL REAL EST", doc_type: OTHER, grantors: other, grantees: other}
+  "RFSSPP": {name: "UCC SECURED PARTY PETITION REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RFST": {name: "UCC TERM REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ROD": {name: "REVOCATION OF DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ROQ": {name: "RELEASE ORDER OF QUARANTINE", doc_type: OTHER, grantors: other, grantees: other}
+  "SC": {name: "SWORN COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "SOSM": {name: "SEC. OF STATE MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "SRES": {name: "SUB RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "SREV": {name: "SUB REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STR": {name: "SUB TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SUBA": {name: "SUBORDINATION AGMT", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUBC": {name: "SUBSTITUTION OF COLLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SURR": {name: "CHARTER SURRENDER IN STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SURRO": {name: "CHARTER SURRENDER OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TD": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TNTX": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: tennessee_state}
+  "TRANSFER": {name: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "TRDD": {name: "TRUSTEE DIS/ABANDON", doc_type: OTHER, grantors: other, grantees: other}
+  "TXPRL": {name: "STATE TAX PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: tennessee_state}
+  "TXRL": {name: "STATE TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, creditor_side: tennessee_state}
+  "UC2": {name: "UCC COMBO", doc_type: OTHER, grantors: other, grantees: other}
+  "UUD": {name: "UNDERGROUND UTILITY DAMAGE PREVENTION ACT", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WD/TD": {name: "WARRANTY/TRUST COMBO", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "DISC": "MILITARY DISCHARGE"
+  "MRR": "MILITARY REMOVAL/REDACTION"
+  "SSR": "SOCIAL SECURITY REMOVAL"

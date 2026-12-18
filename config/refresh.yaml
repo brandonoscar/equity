@@ -599,6 +599,22 @@ publisher_updates:
   nc.forsyth.recorder_index: null
   # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
+  # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
+  tn.shelby.recorder_index: null
+  # Missoula County Land Records Research (MT): no cadence checked yet.
+  mt.missoula.recorder_index: null
+  # Courthouse Computer Systems ASP land index (Surry NC): no cadence checked yet.
+  nc.surry.recorder_index: null
+  # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
+  nj.burlington.recorder_index: null
+  # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
+  ny.dutchess.clerk_index: null
+  # Clatsop County Records search (OR): daily partitions; no cadence checked yet.
+  or.clatsop.recorder_index: null
+  # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
+  sc.greenwood.recorder_index: null
+  # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
+  wa.cowlitz.recorder_index: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6
