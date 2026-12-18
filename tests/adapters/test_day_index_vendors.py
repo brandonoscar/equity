@@ -22,6 +22,7 @@ from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import edoctec_records as edt
 from equity.adapters import helion_drr as hel
+from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
@@ -162,6 +163,7 @@ FACTORIES = (
     bnp.bis_namepick_adapters,
     mtw.mtcounty_webx_adapters,
     bd.bis_davidson_adapters,
+    mr.missoula_research_adapters,
 )
 
 
@@ -1017,3 +1019,115 @@ def test_tennessee_state_is_the_creditor_on_a_state_tax_lien() -> None:
     assert roles == ("debtor", "creditor")
     assert di.side_roles("tennessee_state", spec, ["TESTOWNER ANNE"], ["TESTOWNER BANK"]) == (
         "other", "other")  # fmt: skip
+
+
+# --- Missoula County MT Land Records Research ------------------------------------------------
+
+MR_BASE = "https://search.test/ResearchAPI/"
+MR_ANSWER = MR_BASE + "api/ResearchAPI/GetRecordsByAdvanced/"
+MR_LOOKUP = MR_BASE + "api/ResearchAPI/GetLookup/?lookupName=recorder.DocumentType"
+
+
+def _mr_row(
+    n: int, code: str, page: int, cites: tuple[tuple[str, int], ...] = ()
+) -> dict[str, Any]:
+    related = [{"Book": "MICRO", "Volume": b, "Page": str(p), "Link": f"ByBookPage?bkpg={b}|{p}"}
+               for b, p in cites]  # fmt: skip
+    related.append({"Book": None, "Volume": None, "Page": None, "Link": "ByBookPage?bkpg=|"})
+    return {"DocumentTitle": str(n), "DocumentNumber": None, "DateFiled": "2025-06-02",
+            "DateFiledDT": "2025-06-02T09:00:00", "DocumentType": code, "BookType": "MICRO",
+            "Book": "1112", "Page": str(page), "Grantor": "TESTOWNER ANNE|TESTOWNER BOB",
+            "Grantee": "TESTOWNER BANK", "DocumentLegalSummary": "LOT 1 TEST SUBDIVISION|SEC 2",
+            "LegalRemarks": "", "Parcel": "", "RelatedDocuments": related,
+            "RelatedDocumentNumbers": "", "Error": None}  # fmt: skip
+
+
+def _mr_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "FR": CodeSpec("RELEASE", "other", "other", "releases", "FR")}
+    return _adapter(mr.MissoulaResearch, handler, platform=mr.PLATFORM, base_url=MR_BASE,
+                    state="MT", county_fips="30063", codes=codes)  # fmt: skip
+
+
+def test_missoula_reads_the_day_and_keys_documents_by_book_and_page() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and url.startswith(MR_ANSWER + "?")
+        assert form == {"startdate": "06022025", "enddate": "06022025"}  # blanks dropped
+        assert "recname=&docCode=&" in url
+        return 200, json.dumps(
+            [
+                _mr_row(202506881, "D/T", 1270),
+                _mr_row(202506899, "FR", 1287, (("1096", 393), ("1112", 1287))),
+            ]
+        )
+
+    a, _ = _mr_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        2, "documents", 2, None, 1)  # fmt: skip
+    dot, rel = found.docs
+    assert (dot["number"], dot["key"], dot["filed"], dot["code"]) == (
+        "202506881", "MICRO-1112-1270", "06/02/2025", "D/T")  # fmt: skip
+    assert dot["grantors"] == ["TESTOWNER ANNE", "TESTOWNER BOB"]
+    assert dot["legal"] == ["LOT 1 TEST SUBDIVISION", "SEC 2"]
+    assert rel["refs"] == ["MICRO-1096-393"]  # its own book and page is not a ref
+    out = _norm(a, _body(found.docs))
+    (inst, _) = _of(out, "instrument")
+    assert inst["instrument_uid"] == "nc.testcounty.recorder_index:MICRO-1112-1270"
+    assert (inst["instrument_number"], inst["book_type"], inst["book"], inst["page"]) == (
+        "202506881", "MICRO", "1112", "1270")  # fmt: skip
+    (ref,) = _of(out, "instrument_ref")
+    assert ref["from_uid"].endswith(":MICRO-1112-1287") and ref["ref_type"] == "releases"
+    assert ref["to_uid"] == "nc.testcounty.recorder_index:MICRO-1096-393"
+
+
+def test_missoula_searches_a_capped_day_one_type_at_a_time(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(mr, "ANSWER_CAP", 2)
+    rows = {"D/T": [1, 2], "DEED": [3], "MARR": [4]}
+    asked: list[str] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url == MR_LOOKUP:
+            keys = ["", "D/T", "DEED", "MARR"]
+            elements = [{"key": k, "value": k.title()} for k in keys]
+            return 200, json.dumps({"Lookup": {"LookupElement": elements}})
+        code = form.get("docCode", "")
+        asked.append(code)
+        numbers = sorted(n for c, ns in rows.items() if code in ("", c) for n in ns)
+        return 200, json.dumps([_mr_row(n, "D/T", 1000 + n) for n in numbers[:2]])
+
+    a, _ = _mr_adapter(handler)
+    found = a.search(DAY)
+    assert asked == ["", "D/T", "DEED"]  # the blank choice and the excluded type left out
+    assert sorted(int(d["number"]) for d in found.docs) == [1, 2, 3]
+    assert (found.total, found.cap, found.pages) == (3, 2, 4)  # D/T alone still reaches 2
+    first, _ = _mr_adapter(handler)
+    assert first.search(DAY, all_pages=False).pages == 1
+
+
+def test_missoula_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _mr_adapter(lambda m, u, f: (200, "[]"))
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.cap) == (0, [], None)
+    for body in ("<html>Search</html>", '{"Message": "error"}', '[{"Error": "timeout"}]'):
+        b, _ = _mr_adapter(lambda m, u, f, body=body: (200, body))
+        with pytest.raises(di.SearchRefused, match="not a document list"):
+            b.search(DAY)
+    assert mr.book_key("MICRO", "0799", "523") == "MICRO-799-523"
+    assert mr.book_key("MICRO", None, "1") is None and mr.lookup_codes("nope") == []
+
+
+def test_missoula_refuses_a_capped_day_when_the_lookup_names_no_codes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(mr, "ANSWER_CAP", 1)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url == MR_LOOKUP:
+            return 200, "{}"
+        return 200, json.dumps([_mr_row(1, "D/T", 1001)])
+
+    a, _ = _mr_adapter(handler)
+    with pytest.raises(di.SearchRefused, match="names no codes"):
+        a.search(DAY)

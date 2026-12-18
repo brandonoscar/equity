@@ -34,6 +34,7 @@ from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
+from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
@@ -87,7 +88,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN).
+# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -100,6 +101,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
         BIS_DAVIDSON_PLATFORM,
+        MISSOULA_PLATFORM,
     )
     for d in platform_configs(platform)
 )

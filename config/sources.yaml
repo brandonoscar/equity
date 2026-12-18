@@ -308,6 +308,12 @@ mt.lincoln.recorder_index:
 tn.shelby.recorder_index:
   min_interval_s: 3.0
 
+# Missoula County MT Land Records Research (src/equity/adapters/missoula_research.py): one
+# JSON request a day (about 50 KB; one per type on a day over the 500-document cap); one
+# request every 3 seconds.
+mt.missoula.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

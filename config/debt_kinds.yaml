@@ -255,6 +255,7 @@ sources:
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
+  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
