@@ -297,6 +297,11 @@ id.washington.recorder_index:
 nc.forsyth.recorder_index:
   min_interval_s: 3.0
 
+# mtcounty.com Document Search (src/equity/adapters/mtcounty_webx.py; Lincoln MT): one search a
+# day plus a detail page per release or assignment; one request every 3 seconds.
+mt.lincoln.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

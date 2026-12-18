@@ -7,7 +7,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
 | 1 | `money_judgments` Money judgments | yes | 97 | 17 | 3 | — |
-| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 152 | 20 | 1 | — |
+| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 153 | 21 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 291 | 44 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
@@ -16,7 +16,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 98 | 11 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 260 | 37 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 261 | 38 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 92 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
@@ -47,7 +47,7 @@ A recorded mortgage or deed of trust with no recorded release, older than the ow
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `open_mortgage_older_than` | open_mortgage_age | ok | `az.yuma.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `co.montrose.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index` and 140 more | AZ, CA, CO, DE, FL, ID, IL, MI, MS, NC, NE, NV, NY, OH, OR, PA, SC, TX, UT, WA |
+| `open_mortgage_older_than` | open_mortgage_age | ok | `az.yuma.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `co.montrose.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index` and 141 more | AZ, CA, CO, DE, FL, ID, IL, MI, MS, MT, NC, NE, NV, NY, OH, OR, PA, SC, TX, UT, WA |
 
 "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 
@@ -143,7 +143,7 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.statewide.last_sale`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.dor.sdf` and 93 more | AL, AZ, CO, CT, DC, FL, GA, IA, IL, IN, KY, LA, MA, MD, MI, MN, NE, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.montrose.recorder_index` and 245 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, NC, NE, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.montrose.recorder_index` and 246 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, MT, NC, NE, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 

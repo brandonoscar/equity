@@ -1,6 +1,6 @@
-"""BIS "The Lookup" (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS) and Helion
-Digital Research Room (OR, NV): the shared day-index base and the vendor parsers. Offline,
-pseudonymous."""
+"""BIS "The Lookup" and name-pick (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS),
+Helion Digital Research Room (OR, NV), Computer Arts (ID) and mtcounty.com Document Search (MT):
+the shared day-index base and the vendor parsers. Offline, pseudonymous."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import edoctec_records as edt
 from equity.adapters import helion_drr as hel
+from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
@@ -158,6 +159,7 @@ FACTORIES = (
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
+    mtw.mtcounty_webx_adapters,
 )
 
 
@@ -767,3 +769,109 @@ def test_bis_namepick_reads_an_empty_day_without_a_listing() -> None:
     a, _ = _adapter(bnp.BisNamePick, handler, base_url=BNP_BASE)
     found = a.search(DAY)
     assert (found.total, found.read, found.pages, found.docs) == (0, 0, 0, [])
+
+
+# --- mtcounty.com Document Search (Lincoln MT) ------------------------------------------------
+
+MTW_BASE = "https://webx.test/"
+MTW_CODES = {**CODES, "SAT/MORT": CodeSpec("RELEASE", "other", "other", "releases", "SAT/MORT")}
+_MTW_HEAD = (
+    "<html><body><table><tr><th>Document #</th><th>Document Date</th><th>Receipt Date</th>"
+    "<th>Document Type</th><th>Grantor</th><th>Grantee</th><th>Legal</th></tr>"
+)
+_MTW_END = '<tr><td colspan="7"><hr /></td></tr>\r\n  <!---</div>--->\r\n  </table>\r\n  '
+
+
+def _mtw_row(n: int, kind: str, grantors: list[str], grantees: list[str]) -> str:
+    link = f'<a href="./bmsrdl.php?customer_id=188&doc_numb={n}&func=webdoc2">{n}</td>'
+    names = ["".join(f"{x}   \n" for x in side) for side in (grantors, grantees)]
+    return (f'<tr><td class="docColumn">{link}<td>05-29-2025</td><td>06-02-2025</td>'
+            f"<td>{kind}</td><td>{names[0]}</td><td>{names[1]}</td>"
+            "<td>LOT 1 TEST SUBDIVISION\nN 40'\n</td></tr>")  # fmt: skip
+
+
+def _mtw_day(rows: list[str]) -> str:
+    if not rows:
+        return ("<html><body><div>No records returned for this search, please click the Doc "
+                "Search menu item to search again.</div></div>\r\n </table>\r\n")  # fmt: skip
+    return _MTW_HEAD + "".join(rows) + _MTW_END
+
+
+def _mtw_detail(n: int, refs: list[int]) -> str:
+    cited = "".join(f"{r}<br>" for r in refs)
+    return (f'<html><ul><li class="listDetail doc"><span>Document #</span> <span>{n}</span></li>'
+            '<li class="listDetail doc"><span>Book</span> <span>410</span></li>'
+            '<li class="listDetail doc"><span>Page</span> <span>337</span></li></ul>'
+            '<li><span class="lableText heading">Reference from Other Document (to)</span></li>'
+            f"\n  <li>{cited}  </li>"
+            '<li><span class="lableText heading">Reference from Other Document (from)<span></li>'
+            "<li>999999<br>TESTOWNER NOTE</li></html>")  # fmt: skip
+
+
+def _mtw_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    site = FakeSite(handler)
+    config = dataclasses.replace(CONFIG, platform=mtw.PLATFORM, base_url=MTW_BASE, state="MT",
+                                 county_fips="30053", codes=MTW_CODES)  # fmt: skip
+    cls = type("T", (mtw.MtcountyWebx,), {"source_id": config.source_id, "config": config,
+                                          "customer_id": "188"})  # fmt: skip
+    client = PoliteClient(min_interval_s=0, retries=0, transport=mtw.answers_as_ok(site.get),
+                          post_transport=site.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), site
+
+
+def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url.startswith(MTW_BASE + "bmsrdl.php?customer_id=188&")
+        if form.get("func") == "webdoc2":
+            return 200, _mtw_detail(int(form["doc_numb"]), [313548])
+        assert form["LDSTARTDATE"] == form["LDENDDATE"] == "06/02/2025"
+        assert form["body_include"] == "doc_search_list"
+        return 500, _mtw_day([
+            _mtw_row(101, "DEED", ["TESTOWNER, ANNE", "TESTOWNER, BOB"], ["TESTOWNER, CAROL"]),
+            _mtw_row(102, "SAT/MORT", ["TESTOWNER BANK"], ["TESTOWNER, ANNE"]),
+            _mtw_row(103, "MARR", ["TESTOWNER, DAN"], ["TESTOWNER, EVE"]),
+        ])  # fmt: skip
+
+    a, site = _mtw_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap) == (3, "documents", 3, None)
+    deed, sat = found.docs  # the excluded type is dropped
+    assert deed["grantors"] == ["TESTOWNER, ANNE", "TESTOWNER, BOB"]
+    assert deed["grantees"] == ["TESTOWNER, CAROL"] and deed["filed"] == "06/02/2025"
+    assert deed["legal"] == ["LOT 1 TEST SUBDIVISION", "N 40'"]
+    assert (deed["book"], deed["page"], deed["refs"]) == (None, None, [])
+    assert (sat["book"], sat["page"], sat["refs"]) == ("410", "337", ["313548"])
+    read = [f.get("doc_numb") for _m, _u, f in site.calls if f.get("func") == "webdoc2"]
+    assert read == ["102"]  # only the type with a ref is opened
+    assert a.search_url == MTW_BASE + "bmsrdl.php?customer_id=188"
+
+
+def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> None:
+    a, _ = _mtw_adapter(lambda m, u, f: (500, _mtw_day([])))
+    assert (a.search(DAY).total, a.search(DAY).docs) == (0, [])
+    whole = _mtw_day([_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])])
+    b, _ = _mtw_adapter(lambda m, u, f: (500, whole[: len(whole) // 2]))
+    with pytest.raises(RuntimeError, match="HTTP 500"):  # a cut page stays a server error
+        b.search(DAY)
+    c, _ = _mtw_adapter(lambda m, u, f: (200, "<html><p>Search</p></html>"))
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        c.search(DAY)
+
+    def no_detail(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if form.get("func") == "webdoc2":
+            return 200, "<html><p>nothing</p></html>"
+        return 500, _mtw_day([_mtw_row(7, "SAT/MORT", ["TESTOWNER BANK"], ["TESTOWNER, A"])])
+
+    d, _ = _mtw_adapter(no_detail)
+    with pytest.raises(di.SearchRefused, match="no detail page for 7"):
+        d.search(DAY)
+
+
+def test_mtcounty_webx_passes_only_whole_answers_as_ok() -> None:
+    whole = _mtw_day([_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])])
+    assert mtw.is_answer(whole.encode()) and mtw.is_answer(_mtw_day([]).encode())
+    assert not mtw.is_answer(whole[:-40].encode())
+    assert not mtw.is_answer(b"<html><h1>Internal Server Error</h1></html>")
+    wrapped = mtw.answers_as_ok(lambda u, h, t: (500, b"<h1>Internal Server Error</h1>", "x"))
+    assert wrapped("https://webx.test/", {}, 1.0)[0] == 500
