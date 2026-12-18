@@ -21,6 +21,14 @@
 #   fl.putnam.or (oriyear.zip, 2026): "OR 1804 PG 1610" (SAT 4,235 party rows, REL 2,624, ASG
 #     1,620, PR 112), "CLERK #201654006278", "CLERK # 202254014328 & 202254015645".
 #     Not used: "SEE INSTRUMENT", "NSC" and legal descriptions (no record cited).
+#   fl.santa_rosa.recorder_index (Acclaim legal column, all years, read 2026-12-18): releases,
+#     assignments, partial releases and modifications cite "OR 1238 PG 610" (106,391 rows),
+#     "OR 1853/1768" (36,757), "OR BK 1704/215", "OR BKS 1760/311", "CLK #200006545" (293).
+#     Releases cite at all only from 1984 to mid-2003; before and after, the column holds a
+#     legal description. Not used: a bare "826/154" (lot/block reads the same, "HOLLEY BY THE
+#     SEA 14/307"), "OR 667 503", "OR 1468 P G44"; mortgage_chain lists such texts as
+#     loose_text. "CLK #9715130" (1997, year and 5 digits) does not match the stored
+#     "970015130" form and links nothing.
 # Not listed, for want of a citation in the index: fl.hernando.or (the legal column is lot /
 # block / subdivision only), ny.nyc.acris.* (ACRIS cites by document id and its adapter already
 # writes instrument_ref; it holds no money judgments: CPLR 5018 docketing is with the County
@@ -38,4 +46,9 @@ sources:
     field: legal_desc_raw
     book_page: "\\bOR\\s*(\\d+)\\s*PG\\s*(\\d+)"
     instrument: "(?:\\bCLERK\\s*#?|&)\\s*#?\\s*(\\d{6,})"
+    ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}
+  fl.santa_rosa.recorder_index:
+    field: legal_desc_raw
+    book_page: "\\bOR\\s*(?:BKS?\\s*)?(\\d+)\\s*(?:PG\\s*|/\\s*)(\\d+)"
+    instrument: "\\bCLK\\s*#?\\s*(\\d{6,})"
     ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}

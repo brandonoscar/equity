@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import duckdb
@@ -11,6 +12,7 @@ from equity.matching import claim_events
 
 HILLS = "fl.hillsborough.or"
 PUTNAM = "fl.putnam.or"
+SANTA_ROSA = "fl.santa_rosa.recorder_index"
 COURT = "xx.test.court"
 
 
@@ -34,8 +36,26 @@ def _inst(rows: list[tuple[str, str, str, str, str | None, str | None, str | Non
 
 def test_citations_config_loads() -> None:
     rules = claim_events.citations()
-    assert set(rules) == {HILLS, PUTNAM}
+    assert set(rules) == {HILLS, PUTNAM, SANTA_ROSA}
     assert all(set(c.ref_types.values()) <= claim_events.CITE_REF_TYPES for c in rules.values())
+
+
+def test_santa_rosa_citations() -> None:
+    """fl.santa_rosa.recorder_index cites "OR 1238 PG 610", "OR 1853/1768", "OR BK 1704/215";
+    a bare "14/307" reads the same as a lot and block and is not a citation."""
+    c = claim_events.citations()[SANTA_ROSA]
+    assert c.book_page is not None and c.instrument is not None
+    texts = {
+        "OR 1238 PG 610": [("1238", "610")],
+        "OR 1853/1768": [("1853", "1768")],
+        "OR BK 1704/215": [("1704", "215")],
+        "SUBDIVISION 8/9 OR BKS 1760/311": [("1760", "311")],
+        "SUBDIVISION 14/307": [],
+        "HARBOR 12/3": [],
+    }
+    for text, cited in texts.items():
+        assert re.findall(c.book_page, text) == cited, text
+    assert re.findall(c.instrument, "CLK #200006545 2/24/2000") == ["200006545"]
 
 
 @pytest.mark.parametrize(
