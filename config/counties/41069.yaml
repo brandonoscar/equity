@@ -1,0 +1,35 @@
+source_id: or.wheeler.parcels
+state: OR
+# Wheeler County (OR) tax lots on Harney County GIS's ArcGIS Online organization: Wheeler County
+# 'contracts with Harney County and Harney County GIS to provide GIS and Mapping support' (the
+# Wheeler County Assessor's page, read 2026-12-18, which links the 'Wheeler County' map built on
+# this layer). Item 'Wheeler01_TL' (6433dd9919ce446a979d1f7029f20aee, updated 2026-10-26),
+# layer 0 'TaxLot' (2,675 rows on 2026-12-18; YEAR 2026, ACCOUNT_ID and OWNER on 2,656): owner,
+# mailing address, property class per tax account. NO VALUES AND NO SITUS in the layer.
+# One row per taxlot; an account over several taxlots repeats (up to 4 rows); the lowest
+# OBJECTID row is used. 19 taxlots with no account are skipped.
+# Not mapped: AGENT and IN_CARE_OF (care-of names), COMMENTS (the Assessor's legal description
+# with recording references), INST_ID_1 / INST_ID_2 (year and number of the last instrument,
+# e.g. 2026 / 27; no recording date, so no deed instrument is written).
+layer_url: https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Wheeler01_TL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "069"}
+fields:
+  parcel_id: ACCOUNT_ID  # tax account (1920); MAPTAXLOT '12253600-00100' is the map/taxlot
+  owner1: OWNER
+  mail_line1: M_ADDRESS
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_Zip
+  land_use_code: PROPERTY_CLASS
+extra_pii: [AGENT, IN_CARE_OF, COMMENTS]
+value_basis: "The layer has no value, situs or deed-date fields, so no assessment facts are emitted. YEAR (2026 on every account row) is undocumented and not mapped."
+terms:
+  url: https://www.wheelercountyoregon.com/county-assessor
+  summary: "Wheeler County (OR) data published by its contracted GIS provider, Harney County GIS (ArcGIS Online org 'Harney County', item owner harneycounty), public hosted feature service, no login, token or fee; item description and accessInformation 'Wheeler', no licenseInfo (read 2026-12-18). The Wheeler County Assessor's page (read 2026-12-18) labels the layer 'Tax Lot Overlay (Assessment Purposes Only)', says the office 'does not provide public boundary lines', and offers the GIS shapefile for purchase ('email us to purchase a copy of Wheeler County's GIS Shapefile'); no terms of use, resale, redistribution or automated-access clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

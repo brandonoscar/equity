@@ -1,0 +1,44 @@
+source_id: or.polk.parcels
+state: OR
+# Polk County (OR) ArcGIS Server 'Klop_core/Acct_35' (maps.co.polk.or.us; ArcGIS Online item
+# 0ed9d751cfab4078bd0d18d51d05f05f 'Taxlots', 'A feature layer containing the official,
+# authoritative boundaries of all taxlots in the county', org 'Polk County, Oregon'), layer 0
+# (36,413 rows on 2026-12-18, item updated 2026-11-06): taxlots joined to the Assessor's
+# primary account: owner, mailing address, situs, assessed land / improvement / total value,
+# property class, last instrument. One row per taxlot and every account number appears once;
+# 1,006 taxlots with no account (no owner) are skipped.
+# (Klop_core/Taxlots/FeatureServer, with the same fields, answered 0 rows on 2026-12-18.)
+# Not mapped: AcctTable_AgentName and AcctTable_In_Care_Of (care-of names, 1,585 rows),
+# AcctTable_MailAdd2 (empty on every row).
+layer_url: https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Acct_35/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 20000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+use_restrictions: [internal_use_only, no_redistribution]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: AcctTable_PrimAccNum  # '162036' primary tax account; TaxlotTemp_MapTaxlot is the map/taxlot
+  owner1: AcctTable_OwnerLine1
+  mail_line1: AcctTable_MailAdd1
+  mail_city: AcctTable_MailCity
+  mail_state: AcctTable_MailState
+  mail_zip: AcctTable_MailZip
+  situs_line1: AcctTable_SiteAddNam   # street line only (28,288 rows)
+  situs_city: AcctTable_SiteAddCty
+  situs_state: {const: OR}
+  situs_zip: AcctTable_SiteZip
+  land_value: AcctTable_AstLndVal
+  bldg_value: AcctTable_AstImpVal
+  assessed_value: AcctTable_AstValue
+  land_use_code: AcctTable_PrpClass
+  land_use_desc: AcctTable_PrpClsDsc
+extra_pii: [AcctTable_AgentName, AcctTable_In_Care_Of, AcctTable_MailAdd2]
+value_basis: "AcctTable_AstLndVal / AcctTable_AstImpVal / AcctTable_AstValue = the account's assessed ('Ast') land, improvement and total value as the layer publishes them (land + improvement = total on sampled rows). The item says 'Data dictionary forthcoming', so the fields are undocumented; specially assessed farm tracts carry land values of a few hundred dollars an acre, which reads as Oregon assessed value (Measure 50 / special assessment), not real market value; no RMV field is published. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. The last instrument (AcctTable_InstYear, InstMonth, InstId '2020-16131', InstType 'WARRANTY DEED') has no day, so no deed instrument is written; AcctTable_Sales_Price is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0ed9d751cfab4078bd0d18d51d05f05f
+  summary: "Polk County, Oregon's own ArcGIS Server (maps.co.polk.or.us/arcserv2), query only, no login, token or fee. The item's licenseInfo is Polk County's 'On-Line Data License Agreement' (read 2026-12-18): a licence 'for the sole purpose of permitting the USER to use the PRODUCT in its lawful business activity'; the user 'shall not use the PRODUCT on behalf of any other person or organization ... unless authorized in writing' and 'shall not disclose, lease, sell, distribute, or assign the PRODUCT without prior written consent of Polk County'; read-only Internet access for others is allowed with the County disclaimer ('The information provided by Polk County, Oregon has been developed to support county business. This product is for informational purposes and may not have been prepared for, or be suitable for legal, engineering, or surveying purposes. Polk County is not responsible for possible errors, omissions, misuse, or misinterpretation.'). Nothing in it bans automated access. Recorded as internal_use_only and no_redistribution (the project keeps the data internal). maps.co.polk.or.us/robots.txt redirects (302) to /polkmap/robots.txt, which answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

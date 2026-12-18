@@ -1,0 +1,32 @@
+source_id: nv.elko.parcels
+state: NV
+# Elko County (NV) parcels as served to the county's public Parcel Viewer (gis.elkocountynv.net,
+# 'Map Disclaimer: Assessment Information'), county ArcGIS Server Reference/Parcels layer 0
+# (45,494 rows on 2026-12-18; PANAME 'Owner' filled on 45,451; YPNO empty on 1 row, skipped;
+# 16 YPNO values on two rows, lowest OBJECTID used): assessed owner and parcel location. No owner
+# mailing address and no value fields in this layer.
+# ADDRESS is not mapped: 25,520 rows read '0 <street>' (no house number; '0 MAIN ST' alone is on
+# 280 parcels) and 12,238 carry a section/township/range description instead of a street
+# ('0 SEC .. TWP .. RGE ..'), which would make one shared address for hundreds of unrelated
+# parcels. PTOWN (filled on 12,231 rows), PSUBDV, PZONE1, PCONYR, PBEDS / PBATHS and PACRES are
+# not mapped; YLDUSE (land use) is a double ('120.0') and is not mapped. BkPgLink is a link to
+# the Assessor's map-book PDF, not a deed reference.
+# The same server's CentralSquare/DATA MapServer layer 1 (45,494 rows) adds the mailing address
+# (PMADD1/PMADD2/PMCTST/PZIP), legal owner and an email column; it backs the county's 911/CAD
+# vendor, not the public viewer, and is not used.
+layer_url: https://gis.elkocountynv.net/server/rest/services/Reference/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  parcel_id: YPNO        # '001083004' / '01013E008' (9-character APN)
+  owner1: PANAME         # 'LAST, FIRST & SPOUSE' as one string
+value_basis: "No value fields in this layer (owner, site address, town, subdivision, zoning, land use, construction year, bedrooms, baths, acres and PAPPYR only); the Assessor's values are on its record search (elko-search.gsacorp.io), not in the GIS."
+terms:
+  url: https://gis.elkocountynv.net/
+  summary: "Elko County, NV public ArcGIS Server (gis.elkocountynv.net/server, service Reference/Parcels), the layer the county's Parcel Viewer reads; anonymous REST queries, no login, token or fee (the server's Hosted folder asks for a token and is not used). The viewer's disclaimer (read 2026-12-18): 'The assessment information on this website is provided as a public service by Elko County, NV. The information contained can change daily and is updated by multiple sources and not subject to independent verification. Therefore, Elko County gives no warranty, expressed or implied, as to content, accuracy, reliability or completeness of the data and assumes no responsibility for the same. Information on this website is not intended for the purpose of boundary resolution or location.' No resale, redistribution, commercial-use or mailing-list clause. The service has no copyrightText or description. gis.elkocountynv.net/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,38 @@
+source_id: ca.nevada.parcels
+state: CA
+# Nevada County (CA) 'Parcel Information' (county GIS open-data layer, Assessor roll joined to
+# the parcel polygons; 64,406 rows on 2026-12-18, last parcel update 2026-12-02): the 9-digit
+# APN, Assessor land / improvement / gross roll values with the roll year, use code, zoning,
+# year built and the owner's MAILING address. NO OWNER NAMES ("Owner name is not included",
+# layer description) and NO SITUS: the situs address is a separate layer
+# (Open_Data_Layers_Nevada_County/FeatureServer/100) that this adapter does not join.
+# parcel_id is APNSeven, the 9-digit APN ('001130002'), so parcel_uid 06057-<9 digits> joins
+# ca.nevada.recorder_index's ParcelNumber; the 12-digit APN is APNSeven + '000' on every row
+# (0 rows end otherwise on 2026-12-18). 230 rows have no APNSeven and no roll data (retired or
+# pending polygons) and are skipped. Parcels with several owners are overlapping polygons with
+# the same APN (64,176 rows for 64,123 APNs): the lowest OBJECTID is kept.
+layer_url: https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County_1/FeatureServer/200
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true; returnCentroid true
+min_interval_s: 1.0
+county: {constant: "057"}
+fields:
+  parcel_id: APNSeven      # '001130002' (9 digits)
+  mail_line1: MailingAddress
+  # 'GRASS VALLEY, CA' + '95945'
+  mail_city_state_zip: {join: [MailingCityState, MailingZip]}
+  land_value: TotalLandValue
+  bldg_value: TotalImproveValue
+  assessed_value: GrossRollValue
+  tax_year: RollYear       # '2026' on 60,037 rows; 'na' (4,139) or blank (230) = no values
+  land_use_code: UseCode
+  zoning: ZONING
+  year_built: YearBuilt    # text; blank on land
+value_basis: "NO OWNER NAMES and no situs in this layer. TotalLandValue / TotalImproveValue = the Assessor's enrolled land and improvement values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value). GrossRollValue = land + improvements + business personal property + business fixtures, before exemptions, mapped as assessed_value; on 2026-12-18 only 262 of 64,406 rows carried business personal property or fixtures, so on the rest it equals land + improvements. NetRollValue (gross less ExemptionValue) is not mapped, so a homeowners' or other exemption never lowers the value. tax_year = RollYear ('2026' on every row with values on 2026-12-18), read as the lien-date year (January 1, 2026; the 2026-27 roll), as for the other California configs; rows with RollYear 'na' or blank write no assessment. Homestead is NOT mapped: ExemptionCode E01 carries 7,000 on 22,691 of its 23,169 rows (the California homeowners' exemption amount), but no published Nevada County code table for E01 was found, so the code is left unmapped (owner decision). SquareFeetOnRecord, the floor / porch / guest-house areas, bedrooms, baths, TotalUnits, BusinessPersonalPropVal, BusinessFixturesVal, ExemptionCode / ExemptionValue, Status, TaxAreaCode, the district columns and REPORT_URL are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f06e50a475c417bb4b39a47c4811cae
+  summary: "County of Nevada (CA) GIS, ArcGIS Online item 'Parcel Information' (owner CountyofNevada, credits 'Nevada County GIS'), served from the county's own ArcGIS Server (maps.nevadacountyca.gov, service copyright 'Nevada County GIS', 'to be made available for the Nevada County Open Data Portal'); public, no login, token or fee. Item licence (read 2026-12-18): 'This work is licensed under a Creative Commons Attribution 4.0 International License.' No resale, redistribution or mailing-list clause. Layer description: 'Owner name is not included. The parcel geometry provides a rough representation of parcels in relation to one another and to district boundaries.' maps.nevadacountyca.gov/robots.txt answers 404 (RFC 9309: no rules) on 2026-12-18."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

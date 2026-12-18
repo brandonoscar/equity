@@ -1,0 +1,42 @@
+source_id: pa.dauphin.parcels
+state: PA
+# Dauphin County (PA) Tax Roll Table, a periodic extract of the Tax Assessment database on the
+# county's open-data portal (DC_TaxRoll.csv; 173,721 rows on 2026-12-18, data modified
+# 2026-12-04): one row per owner relationship (OWNER 114,405, COOWNER 55,686, MAILTO 2,816,
+# OTHER 763, EXECUTOR 42, others under 10). Only the OWNER rows are read (filter below): owner
+# name, owner mailing address, site address (street only), property use code.
+# 12 parcels carry two OWNER rows; the lowest OBJECTID is used. COOWNER rows (second owners) are
+# not read, so owner2 is not mapped.
+# The county's polygon layer DC_Parcels (117,832 rows) carries the same roll joined in, but with
+# the text '0' in every empty column (first_name '0' on 19,678 rows, suffix on 107,941, address2
+# on 108,860, prefix_dir on 95,806), which would put '0' into owner names and address lines; this
+# table leaves them null, so it is used instead. It has no geometry, so no parcel location.
+layer_url: https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/Tax_Roll_Table/FeatureServer/0
+order_by: OBJECTID
+filter: "relationship = 'OWNER'"
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "043"}
+use_restrictions: [attribution_required]   # GIS General Public License s.18 (terms below)
+fields:
+  parcel_id: property_id     # '01-001-020' (= PID on DC_Parcels)
+  # Individuals: last, first, middle initial, suffix in four columns; entities (org_indi_flag
+  # 'O') carry the whole name in last_name with the others null.
+  owner1: {join: [last_name, first_name, middle_initial, suffix]}
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state_code
+  mail_zip: zip_code         # '17112    ' (padded); the first five digits are read
+  # The county keeps no city or ZIP for site addresses (dataset description).
+  situs_line1: [house_number, house_number_suffix, prefix_directional, street_name,
+                street_suffix, post_directional]
+  situs_state: {const: PA}
+  land_use_code: py_used_code   # 'R03'; code table: Tax_Assessment_Land_Use_Codes on the portal
+value_basis: "land / building = assessed land and building values (Dauphin County assesses at 100% of 2001 base-year market value, so values are in 2001 dollars, per the county Board of Assessment Appeals FAQ). Not mapped: they are assessed components and the table has no total assessed column (there are no assessed-component canonical columns, and a sum is not computed here), and it has no tax-year field. cleangrn (Clean and Green, Act 319) and acres are not mapped. No last-deed reference in the table."
+terms:
+  url: https://data-dauphinco.opendata.arcgis.com/maps/d00e2041f34f4d9883341fdfea796e2c_0
+  summary: "Dauphin County, PA open-data portal (ArcGIS Hub, publisher 'Dauphin County, PA'), item 'Tax Roll Table', public hosted feature service, no login, token or fee. Description: 'a periodic extract from the Dauphin County Tax Assessment database and may not reflect the most current information on file.' License field: 'The information contained in these maps should not be relied upon as a determination of property ownership or market value. No warranties, expressed or implied ... Information is updated periodically and may not reflect the data currently on file with Dauphin County', and links the County of Dauphin GIS General Public License (gis.dauphincounty.org/dauphingisgeneralpubliclicense.pdf, read 2026-12-18): a revocable, limited, non-exclusive licence to 'install, use, modify and/or convey the GIS Data'; derivative works and incorporation into another product are permitted if the licence terms pass to recipients; no fee may be charged on conveyance of the data itself; 'any dissemination or publication ... shall include an acknowledgement of \"Dauphin County\" and its role in providing the GIS Data'; discrepancies found must be reported to the county within 10 days. No ban on automated access, resale clause or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); gis.dauphincounty.org/robots.txt answers 404."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

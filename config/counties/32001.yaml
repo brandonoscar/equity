@@ -1,0 +1,42 @@
+source_id: nv.churchill.parcels
+state: NV
+# Churchill County (NV) Assessor roll as published nightly by the county GIS (hosted table
+# 'GIS_Nightly_Export', dbo._gis_nightly_export, ArcGIS Online item owner GISchurchill; 13,848
+# rows on 2026-12-18, data last edited 2026-12-18 11:01 UTC, one row per parcel_number, all with
+# last_year_assessed 2027): assessed owner, owner mailing address, physical address, use code,
+# Nevada taxable and assessed values. A table: no geometry, so no parcel location (the county's
+# polygon layer Churchill_County_Tax_Parcels, 14,145 rows, carries only the APN and a site
+# address, no owner or value).
+# legal_name equals assess_name on every row (0 rows differ on 2026-12-18): assess_name is mapped.
+# mcity is city and state in one string ('FALLON, NV') with no ZIP, so it cannot go through
+# mail_city_state_zip and is not mapped; mzip is the mailing ZIP (+4). Loc1 / Dir / street_name /
+# unit are the parts of phys_addr (Loc1 is '0' where there is no house number, which phys_addr
+# leaves out), so phys_addr is the situs line.
+layer_url: https://services2.arcgis.com/uPb1UC2HwTkBAlth/arcgis/rest/services/GIS_Nightly_Export/FeatureServer/0
+order_by: exportid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: parcel_number   # '00101102' (8-digit APN; the polygon layer prints it 010-592-29)
+  owner1: assess_name
+  mail_line1: address1
+  mail_line2: address2
+  mail_zip: mzip
+  situs_line1: phys_addr
+  situs_city: city
+  situs_state: {const: NV}
+  situs_zip: zip_code
+  land_use_code: py_use_code
+  land_value: TV_land
+  bldg_value: TV_improvement
+  total_value: TV_net
+  assessed_value: AV_net
+  tax_year: last_year_assessed
+value_basis: "TV_land / TV_improvement / TV_net = Assessor taxable values (Nevada: land at market, improvements at replacement cost less depreciation; TV_land + TV_improvement = TV_net on every row with a value). AV_net = net assessed value, 35% of taxable (NRS 361.225; AV_land + AV_improvement = AV_net, not mapped separately). 12,357 of 13,848 rows carry values above 0; the rest (exempt and public land) are published as 0 and recorded as 0, as for Washoe. last_year_assessed = the roll year, 2027 on every row, read like Lyon's YYEAR (2027 = the 2027-28 fiscal year roll); valid_from follows the project default (Jan 1 of that year). deed_number (the recorder's document number of the last deed) has no recording date in the table, so no instrument is written; reappraisal_year, building and exemption-reason columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=51a86edf0b964a69abcfe74a3600fc34
+  summary: "Churchill County, NV ArcGIS Online organization (item owner GISchurchill, the same account that publishes the county's Tax Parcel and Zoning Finder), hosted table 'GIS_Nightly_Export', item access 'public', no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. The Assessor's page (churchillcountynv.gov/88/Assessor) links its free record search on churchillnv.devnetwedge.com and states no terms of use. (The Nevada Division of Water Resources' statewide copy of county parcels says it 'cannot be shared outside the department as directed by NRS 250' and is not used.) services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

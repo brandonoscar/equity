@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "APNSeven": "001130002",
+   "GrossRollValue": 131284,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405453,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 131284,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001130004",
+   "GrossRollValue": 194086,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405454,
+   "RollYear": "2026",
+   "TotalImproveValue": 2785,
+   "TotalLandValue": 191301,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001130007",
+   "GrossRollValue": 58761,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405455,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 58761,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001170013",
+   "GrossRollValue": null,
+   "MailingAddress": null,
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191405456,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000",
+   "YearBuilt": null,
+   "ZONING": "OS"
+  },
+  {
+   "APNSeven": "001170054",
+   "GrossRollValue": null,
+   "MailingAddress": "8764 TEST ST",
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191405457,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001130001",
+   "GrossRollValue": null,
+   "MailingAddress": "5688 TEST ST",
+   "MailingCityState": "CONCORD, CA",
+   "MailingZip": "94520",
+   "OBJECTID": 191405458,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "2000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001170035",
+   "GrossRollValue": 504900,
+   "MailingAddress": "5796 TEST ST",
+   "MailingCityState": "SAN DIEGO, CA",
+   "MailingZip": "92115",
+   "OBJECTID": 191405459,
+   "RollYear": "2026",
+   "TotalImproveValue": 20400,
+   "TotalLandValue": 484500,
+   "UseCode": "1050",
+   "YearBuilt": "1969",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001190004",
+   "GrossRollValue": 577628,
+   "MailingAddress": "1964 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405460,
+   "RollYear": "2026",
+   "TotalImproveValue": 478074,
+   "TotalLandValue": 99554,
+   "UseCode": "0100",
+   "YearBuilt": "1999",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001200014",
+   "GrossRollValue": 994381,
+   "MailingAddress": "2733 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405461,
+   "RollYear": "2026",
+   "TotalImproveValue": 710274,
+   "TotalLandValue": 284107,
+   "UseCode": "0150",
+   "YearBuilt": "1980",
+   "ZONING": "AG-30"
+  },
+  {
+   "APNSeven": "001200025",
+   "GrossRollValue": 517998,
+   "MailingAddress": "8267 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405462,
+   "RollYear": "2026",
+   "TotalImproveValue": 306693,
+   "TotalLandValue": 211305,
+   "UseCode": "0100",
+   "YearBuilt": "1964",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001200028",
+   "GrossRollValue": 1076263,
+   "MailingAddress": "4859 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405463,
+   "RollYear": "2026",
+   "TotalImproveValue": 807541,
+   "TotalLandValue": 268722,
+   "UseCode": "0150",
+   "YearBuilt": "2000",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001220021",
+   "GrossRollValue": 450840,
+   "MailingAddress": "5666 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405464,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 450840,
+   "UseCode": "1050",
+   "YearBuilt": null,
+   "ZONING": "AG-10"
+  },
+  {
+   "APNSeven": "001220027",
+   "GrossRollValue": 816738,
+   "MailingAddress": "5666 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405465,
+   "RollYear": "2026",
+   "TotalImproveValue": 571065,
+   "TotalLandValue": 245673,
+   "UseCode": "0150",
+   "YearBuilt": "1980",
+   "ZONING": "AG-10"
+  },
+  {
+   "APNSeven": "001230031",
+   "GrossRollValue": 351900,
+   "MailingAddress": "7048 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191405466,
+   "RollYear": "2026",
+   "TotalImproveValue": 20400,
+   "TotalLandValue": 331500,
+   "UseCode": "1050",
+   "YearBuilt": "2009",
+   "ZONING": "AG-10"
+  },
+  {
+   "APNSeven": "001271006",
+   "GrossRollValue": 407584,
+   "MailingAddress": "1529 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405467,
+   "RollYear": "2026",
+   "TotalImproveValue": 133246,
+   "TotalLandValue": 274338,
+   "UseCode": "0100",
+   "YearBuilt": "1982",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001210022",
+   "GrossRollValue": 464300,
+   "MailingAddress": "497 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191405468,
+   "RollYear": "2026",
+   "TotalImproveValue": 284600,
+   "TotalLandValue": 179700,
+   "UseCode": "0100",
+   "YearBuilt": "1985",
+   "ZONING": "AG-30"
+  },
+  {
+   "APNSeven": "001251039",
+   "GrossRollValue": 364083,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191405469,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 364083,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001251041",
+   "GrossRollValue": 241495,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191405470,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 241495,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001291004",
+   "GrossRollValue": 272755,
+   "MailingAddress": "6307 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405471,
+   "RollYear": "2026",
+   "TotalImproveValue": 188019,
+   "TotalLandValue": 84736,
+   "UseCode": "0100",
+   "YearBuilt": "2000",
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001291024",
+   "GrossRollValue": 2215238,
+   "MailingAddress": "7389 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405472,
+   "RollYear": "2026",
+   "TotalImproveValue": 1455560,
+   "TotalLandValue": 759678,
+   "UseCode": "0100",
+   "YearBuilt": "1993",
+   "ZONING": "AG-10"
+  },
+  {
+   "APNSeven": "001010028",
+   "GrossRollValue": 1199520,
+   "MailingAddress": "5387 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191405473,
+   "RollYear": "2026",
+   "TotalImproveValue": 199920,
+   "TotalLandValue": 999600,
+   "UseCode": "1050",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001010030",
+   "GrossRollValue": 239700,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191405474,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 239700,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001170019",
+   "GrossRollValue": null,
+   "MailingAddress": "998 TEST ST",
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191405475,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001170038",
+   "GrossRollValue": 234600,
+   "MailingAddress": "8939 TEST ST",
+   "MailingCityState": "OAKLAND, CA",
+   "MailingZip": "94602",
+   "OBJECTID": 191405476,
+   "RollYear": "2026",
+   "TotalImproveValue": 14076,
+   "TotalLandValue": 220524,
+   "UseCode": "1000",
+   "YearBuilt": null,
+   "ZONING": "AG-40"
+  },
+  {
+   "APNSeven": "001170039",
+   "GrossRollValue": 372613,
+   "MailingAddress": "6424 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191405477,
+   "RollYear": "2026",
+   "TotalImproveValue": 299314,
+   "TotalLandValue": 73299,
+   "UseCode": "0150",
+   "YearBuilt": "2013",
+   "ZONING": "AG-40"
+  }
+ ],
+ "layer": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County_1/FeatureServer/200",
+ "shapes": [
+  {
+   "centroid": [
+    -121.1914894,
+    39.3278219
+   ]
+  },
+  {
+   "centroid": [
+    -121.1979248,
+    39.3195535
+   ]
+  },
+  {
+   "centroid": [
+    -121.1999181,
+    39.3210468
+   ]
+  },
+  {
+   "centroid": [
+    -121.1963428,
+    39.2928505
+   ]
+  },
+  {
+   "centroid": [
+    -121.2391933,
+    39.2828181
+   ]
+  },
+  {
+   "centroid": [
+    -121.1965087,
+    39.3265425
+   ]
+  },
+  {
+   "centroid": [
+    -121.1912032,
+    39.2992048
+   ]
+  },
+  {
+   "centroid": [
+    -121.2109853,
+    39.288378
+   ]
+  },
+  {
+   "centroid": [
+    -121.1997319,
+    39.2768833
+   ]
+  },
+  {
+   "centroid": [
+    -121.1954944,
+    39.2815067
+   ]
+  },
+  {
+   "centroid": [
+    -121.1913334,
+    39.2797703
+   ]
+  },
+  {
+   "centroid": [
+    -121.1989755,
+    39.2711638
+   ]
+  },
+  {
+   "centroid": [
+    -121.2007754,
+    39.2668108
+   ]
+  },
+  {
+   "centroid": [
+    -121.2046282,
+    39.2594399
+   ]
+  },
+  {
+   "centroid": [
+    -121.2448532,
+    39.2645421
+   ]
+  },
+  {
+   "centroid": [
+    -121.2144596,
+    39.2787906
+   ]
+  },
+  {
+   "centroid": [
+    -121.2366689,
+    39.27574
+   ]
+  },
+  {
+   "centroid": [
+    -121.2282798,
+    39.2653533
+   ]
+  },
+  {
+   "centroid": [
+    -121.2324014,
+    39.2585766
+   ]
+  },
+  {
+   "centroid": [
+    -121.2295593,
+    39.2598392
+   ]
+  },
+  {
+   "centroid": [
+    -121.2469057,
+    39.2785318
+   ]
+  },
+  {
+   "centroid": [
+    -121.2581018,
+    39.2746714
+   ]
+  },
+  {
+   "centroid": [
+    -121.2308647,
+    39.2821688
+   ]
+  },
+  {
+   "centroid": [
+    -121.1933227,
+    39.3063856
+   ]
+  },
+  {
+   "centroid": [
+    -121.1983193,
+    39.3098799
+   ]
+  }
+ ],
+ "where": "1=1"
+}

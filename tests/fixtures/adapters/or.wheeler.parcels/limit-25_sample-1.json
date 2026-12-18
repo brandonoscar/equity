@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "ACCOUNT_ID": 1920,
+   "M_ADDRESS": "569 TEST ST",
+   "M_CITY": "SALEM",
+   "M_STATE": "OR",
+   "M_Zip": "97305",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER D62B32",
+   "PROPERTY_CLASS": 450
+  },
+  {
+   "ACCOUNT_ID": 1917,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 550
+  },
+  {
+   "ACCOUNT_ID": 1853,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 580
+  },
+  {
+   "ACCOUNT_ID": 1858,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 400
+  },
+  {
+   "ACCOUNT_ID": 1869,
+   "M_ADDRESS": "5461 TEST ST",
+   "M_CITY": "WINDSOR",
+   "M_STATE": "CA",
+   "M_Zip": "95492",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER F15D17",
+   "PROPERTY_CLASS": 581
+  },
+  {
+   "ACCOUNT_ID": 1850,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1852,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1851,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 2509,
+   "M_ADDRESS": "2339 TEST ST",
+   "M_CITY": "MITCHELL",
+   "M_STATE": "OR",
+   "M_Zip": "97750",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER FFF261",
+   "PROPERTY_CLASS": 970
+  },
+  {
+   "ACCOUNT_ID": 1848,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1866,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1867,
+   "M_ADDRESS": "3293 TEST ST",
+   "M_CITY": "BOISE",
+   "M_STATE": "ID",
+   "M_Zip": "83706",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 0E4A1F LLC",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1868,
+   "M_ADDRESS": "2249 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER 680461",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 2516,
+   "M_ADDRESS": "3750 TEST ST",
+   "M_CITY": "PRINEVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97754",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER 3483C4",
+   "PROPERTY_CLASS": 970
+  },
+  {
+   "ACCOUNT_ID": 2515,
+   "M_ADDRESS": "3750 TEST ST",
+   "M_CITY": "PRINEVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97754",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER 3483C4",
+   "PROPERTY_CLASS": 970
+  },
+  {
+   "ACCOUNT_ID": 1877,
+   "M_ADDRESS": "374 TEST ST",
+   "M_CITY": "PRINEVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97754",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER 3C207B",
+   "PROPERTY_CLASS": 601
+  },
+  {
+   "ACCOUNT_ID": 2513,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER CD2662",
+   "PROPERTY_CLASS": 550
+  },
+  {
+   "ACCOUNT_ID": 2514,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER 93C6E7",
+   "PROPERTY_CLASS": 550
+  },
+  {
+   "ACCOUNT_ID": 1874,
+   "M_ADDRESS": "6891 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 25AE9E",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCOUNT_ID": 2512,
+   "M_ADDRESS": "4849 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 93C6E7",
+   "PROPERTY_CLASS": 550
+  },
+  {
+   "ACCOUNT_ID": 1873,
+   "M_ADDRESS": "4551 TEST ST",
+   "M_CITY": "LONG BEACH",
+   "M_STATE": "CA",
+   "M_Zip": "90805",
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER 2BF3FD",
+   "PROPERTY_CLASS": 800
+  },
+  {
+   "ACCOUNT_ID": 1876,
+   "M_ADDRESS": "4251 TEST ST",
+   "M_CITY": "DAYVILLE",
+   "M_STATE": "OR",
+   "M_Zip": "97825",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 415286",
+   "PROPERTY_CLASS": 851
+  },
+  {
+   "ACCOUNT_ID": 2499,
+   "M_ADDRESS": "2339 TEST ST",
+   "M_CITY": "MITCHELL",
+   "M_STATE": "OR",
+   "M_Zip": "97750",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 213278",
+   "PROPERTY_CLASS": 930
+  },
+  {
+   "ACCOUNT_ID": 1844,
+   "M_ADDRESS": "3293 TEST ST",
+   "M_CITY": "BOISE",
+   "M_STATE": "ID",
+   "M_Zip": "83706",
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER 0E4A1F LLC",
+   "PROPERTY_CLASS": 600
+  },
+  {
+   "ACCOUNT_ID": 1845,
+   "M_ADDRESS": "3293 TEST ST",
+   "M_CITY": "BOISE",
+   "M_STATE": "ID",
+   "M_Zip": "83706",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 0E4A1F LLC",
+   "PROPERTY_CLASS": 580
+  }
+ ],
+ "layer": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Wheeler01_TL/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -119.6547034,
+    44.4881726
+   ]
+  },
+  {
+   "centroid": [
+    -119.6717006,
+    44.487899
+   ]
+  },
+  {
+   "centroid": [
+    -119.7147946,
+    44.4351601
+   ]
+  },
+  {
+   "centroid": [
+    -119.7262917,
+    44.434233
+   ]
+  },
+  {
+   "centroid": [
+    -119.6816294,
+    44.4248943
+   ]
+  },
+  {
+   "centroid": [
+    -119.699742,
+    44.4260986
+   ]
+  },
+  {
+   "centroid": [
+    -119.7071191,
+    44.4315012
+   ]
+  },
+  {
+   "centroid": [
+    -119.7124547,
+    44.4286005
+   ]
+  },
+  {
+   "centroid": [
+    -119.7275535,
+    44.4315055
+   ]
+  },
+  {
+   "centroid": [
+    -119.7265781,
+    44.4242392
+   ]
+  },
+  {
+   "centroid": [
+    -119.7465488,
+    44.4269543
+   ]
+  },
+  {
+   "centroid": [
+    -119.7543462,
+    44.4288165
+   ]
+  },
+  {
+   "centroid": [
+    -119.6917801,
+    44.4205565
+   ]
+  },
+  {
+   "centroid": [
+    -119.7168465,
+    44.3496647
+   ]
+  },
+  {
+   "centroid": [
+    -119.8390925,
+    44.3516477
+   ]
+  },
+  {
+   "centroid": [
+    -119.7928824,
+    44.3111178
+   ]
+  },
+  {
+   "centroid": [
+    -119.6816667,
+    44.4758128
+   ]
+  },
+  {
+   "centroid": [
+    -119.6835789,
+    44.4758237
+   ]
+  },
+  {
+   "centroid": [
+    -119.6899028,
+    44.4731482
+   ]
+  },
+  {
+   "centroid": [
+    -119.681628,
+    44.4740333
+   ]
+  },
+  {
+   "centroid": [
+    -119.6835416,
+    44.4740446
+   ]
+  },
+  {
+   "centroid": [
+    -119.6885095,
+    44.4668127
+   ]
+  },
+  {
+   "centroid": [
+    -119.8111804,
+    44.4697766
+   ]
+  },
+  {
+   "centroid": [
+    -119.8643534,
+    44.4569286
+   ]
+  },
+  {
+   "centroid": [
+    -119.7785659,
+    44.4533025
+   ]
+  }
+ ],
+ "where": "1=1"
+}

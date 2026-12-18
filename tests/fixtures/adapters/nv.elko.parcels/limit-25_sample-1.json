@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PANAME": "TESTOWNER 76CE20",
+   "YPNO": "017003006"
+  },
+  {
+   "OBJECTID": 2,
+   "PANAME": "TESTOWNER 2D1C21",
+   "YPNO": "037024005"
+  },
+  {
+   "OBJECTID": 3,
+   "PANAME": "TESTOWNER 12C6AF",
+   "YPNO": "037024004"
+  },
+  {
+   "OBJECTID": 4,
+   "PANAME": "TESTOWNER F80B3C",
+   "YPNO": "034040008"
+  },
+  {
+   "OBJECTID": 5,
+   "PANAME": "TESTOWNER ABFF77",
+   "YPNO": "010747065"
+  },
+  {
+   "OBJECTID": 6,
+   "PANAME": "TESTOWNER D48A8F",
+   "YPNO": "010747063"
+  },
+  {
+   "OBJECTID": 7,
+   "PANAME": "TESTOWNER 83D1AF",
+   "YPNO": "010747064"
+  },
+  {
+   "OBJECTID": 8,
+   "PANAME": "TESTOWNER 2135E9",
+   "YPNO": "012040005"
+  },
+  {
+   "OBJECTID": 9,
+   "PANAME": "TESTOWNER D50272",
+   "YPNO": "012040004"
+  },
+  {
+   "OBJECTID": 10,
+   "PANAME": "TESTOWNER 740F57",
+   "YPNO": "012039005"
+  },
+  {
+   "OBJECTID": 11,
+   "PANAME": "TESTOWNER 12BD77",
+   "YPNO": "025016002"
+  },
+  {
+   "OBJECTID": 12,
+   "PANAME": "TESTOWNER B16E9D",
+   "YPNO": "032006026"
+  },
+  {
+   "OBJECTID": 13,
+   "PANAME": "TESTOWNER 2B5810",
+   "YPNO": "032006025"
+  },
+  {
+   "OBJECTID": 14,
+   "PANAME": "TESTOWNER C66AE0 LLC",
+   "YPNO": "01016G003"
+  },
+  {
+   "OBJECTID": 15,
+   "PANAME": "TESTOWNER C5A599",
+   "YPNO": "063026016"
+  },
+  {
+   "OBJECTID": 16,
+   "PANAME": "TESTOWNER 1EF771 LLC",
+   "YPNO": "007340021"
+  },
+  {
+   "OBJECTID": 17,
+   "PANAME": "TESTOWNER AC737C",
+   "YPNO": "007340008"
+  },
+  {
+   "OBJECTID": 18,
+   "PANAME": "TESTOWNER E0D303",
+   "YPNO": "019005004"
+  },
+  {
+   "OBJECTID": 19,
+   "PANAME": "TESTOWNER 70D505",
+   "YPNO": "019005008"
+  },
+  {
+   "OBJECTID": 20,
+   "PANAME": "TESTOWNER 6B3DC4",
+   "YPNO": "003743002"
+  },
+  {
+   "OBJECTID": 21,
+   "PANAME": "TESTOWNER C038BC",
+   "YPNO": "011107008"
+  },
+  {
+   "OBJECTID": 22,
+   "PANAME": "TESTOWNER F3351F",
+   "YPNO": "011107023"
+  },
+  {
+   "OBJECTID": 23,
+   "PANAME": "TESTOWNER F3351F",
+   "YPNO": "011107002"
+  },
+  {
+   "OBJECTID": 24,
+   "PANAME": "TESTOWNER A5DB20",
+   "YPNO": "002625008"
+  },
+  {
+   "OBJECTID": 25,
+   "PANAME": "TESTOWNER 4BEEE8",
+   "YPNO": "063013010"
+  }
+ ],
+ "layer": "https://gis.elkocountynv.net/server/rest/services/Reference/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -115.6145472,
+    41.0129446
+   ]
+  },
+  {
+   "centroid": [
+    -115.7808506,
+    40.8736416
+   ]
+  },
+  {
+   "centroid": [
+    -115.7808425,
+    40.8744593
+   ]
+  },
+  {
+   "centroid": [
+    -115.6608278,
+    40.9565765
+   ]
+  },
+  {
+   "centroid": [
+    -114.0864564,
+    40.7300559
+   ]
+  },
+  {
+   "centroid": [
+    -114.0867593,
+    40.7300711
+   ]
+  },
+  {
+   "centroid": [
+    -114.0866068,
+    40.730056
+   ]
+  },
+  {
+   "centroid": [
+    -115.6193704,
+    40.9710517
+   ]
+  },
+  {
+   "centroid": [
+    -115.620735,
+    40.9710526
+   ]
+  },
+  {
+   "centroid": [
+    -115.6172524,
+    40.9710507
+   ]
+  },
+  {
+   "centroid": [
+    -115.5655621,
+    40.9765778
+   ]
+  },
+  {
+   "centroid": [
+    -115.7171517,
+    40.8537779
+   ]
+  },
+  {
+   "centroid": [
+    -115.7171526,
+    40.8533291
+   ]
+  },
+  {
+   "centroid": [
+    -114.3599535,
+    41.4123534
+   ]
+  },
+  {
+   "centroid": [
+    -115.568412,
+    41.001824
+   ]
+  },
+  {
+   "centroid": [
+    -115.274954,
+    41.0640883
+   ]
+  },
+  {
+   "centroid": [
+    -115.2748963,
+    41.0557053
+   ]
+  },
+  {
+   "centroid": [
+    -115.4135181,
+    41.0384296
+   ]
+  },
+  {
+   "centroid": [
+    -115.4099939,
+    41.0375916
+   ]
+  },
+  {
+   "centroid": [
+    -115.4312801,
+    41.8728057
+   ]
+  },
+  {
+   "centroid": [
+    -114.2826437,
+    41.223039
+   ]
+  },
+  {
+   "centroid": [
+    -114.2900142,
+    41.2223654
+   ]
+  },
+  {
+   "centroid": [
+    -114.289974,
+    41.2232027
+   ]
+  },
+  {
+   "centroid": [
+    -114.9733465,
+    41.1078641
+   ]
+  },
+  {
+   "centroid": [
+    -115.581291,
+    41.0073191
+   ]
+  }
+ ],
+ "where": "1=1"
+}

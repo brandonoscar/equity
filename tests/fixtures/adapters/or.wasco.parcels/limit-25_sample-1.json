@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "AccountNum": 6873,
+   "MailingAddress1": "2905 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "SEATTLE",
+   "MailingState": "Washington",
+   "MailingZIP": "98101",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 409AF4 LLC"
+  },
+  {
+   "AccountNum": 160,
+   "MailingAddress1": "7617 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "MOSIER",
+   "MailingState": "Oregon",
+   "MailingZIP": "97040",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER FBD40D"
+  },
+  {
+   "AccountNum": 190,
+   "MailingAddress1": "6744 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PORTLAND",
+   "MailingState": "Oregon",
+   "MailingZIP": "97225",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 3BD691"
+  },
+  {
+   "AccountNum": 190,
+   "MailingAddress1": "6744 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PORTLAND",
+   "MailingState": "Oregon",
+   "MailingZIP": "97225",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 32E8A8"
+  },
+  {
+   "AccountNum": 190,
+   "MailingAddress1": "6744 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PORTLAND",
+   "MailingState": "Oregon",
+   "MailingZIP": "97225",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 419583"
+  },
+  {
+   "AccountNum": 182,
+   "MailingAddress1": "6642 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "BEAVERCREEK",
+   "MailingState": "Oregon",
+   "MailingZIP": "97004",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER AE471F LLC"
+  },
+  {
+   "AccountNum": 6893,
+   "MailingAddress1": "6104 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "MT HOOD PARKDALE",
+   "MailingState": "Oregon",
+   "MailingZIP": "97041",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 7C7B4E"
+  },
+  {
+   "AccountNum": 6890,
+   "MailingAddress1": "2905 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "SEATTLE",
+   "MailingState": "Washington",
+   "MailingZIP": "98101",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 409AF4 LLC"
+  },
+  {
+   "AccountNum": 6930,
+   "MailingAddress1": "2325 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "BORING",
+   "MailingState": "Oregon",
+   "MailingZIP": "97009",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 9A6A4F"
+  },
+  {
+   "AccountNum": 6932,
+   "MailingAddress1": "6642 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "BEAVERCREEK",
+   "MailingState": "Oregon",
+   "MailingZIP": "97004",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER AE471F LLC"
+  },
+  {
+   "AccountNum": 6916,
+   "MailingAddress1": "9014 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 3FDC5D"
+  },
+  {
+   "AccountNum": 6909,
+   "MailingAddress1": "8751 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PORTLAND",
+   "MailingState": "Oregon",
+   "MailingZIP": "97225",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER DB89F2"
+  },
+  {
+   "AccountNum": 6909,
+   "MailingAddress1": "8751 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PORTLAND",
+   "MailingState": "Oregon",
+   "MailingZIP": "97225",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 139CB9"
+  },
+  {
+   "AccountNum": 6957,
+   "MailingAddress1": "8306 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "DUFUR",
+   "MailingState": "Oregon",
+   "MailingZIP": "97021",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER B74518"
+  },
+  {
+   "AccountNum": 6955,
+   "MailingAddress1": "8306 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "DUFUR",
+   "MailingState": "Oregon",
+   "MailingZIP": "97021",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER B74518"
+  },
+  {
+   "AccountNum": 664,
+   "MailingAddress1": "7282 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 50DE95 INC"
+  },
+  {
+   "AccountNum": 17915,
+   "MailingAddress1": "8772 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER C390F3"
+  },
+  {
+   "AccountNum": 16935,
+   "MailingAddress1": "7009 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "BINGEN",
+   "MailingState": "Washington",
+   "MailingZIP": "98605",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 8323DA LLC"
+  },
+  {
+   "AccountNum": 15979,
+   "MailingAddress1": "470 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PASCO",
+   "MailingState": "Washington",
+   "MailingZIP": "99301",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER EC8E0B"
+  },
+  {
+   "AccountNum": 15979,
+   "MailingAddress1": "470 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PASCO",
+   "MailingState": "Washington",
+   "MailingZIP": "99301",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 84E6C5"
+  },
+  {
+   "AccountNum": 15979,
+   "MailingAddress1": "470 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PASCO",
+   "MailingState": "Washington",
+   "MailingZIP": "99301",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 0771E0"
+  },
+  {
+   "AccountNum": 7020,
+   "MailingAddress1": "2910 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 0ACC12"
+  },
+  {
+   "AccountNum": 947,
+   "MailingAddress1": "6646 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 1D2A99 LLC"
+  },
+  {
+   "AccountNum": 7250,
+   "MailingAddress1": "8030 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 009955"
+  },
+  {
+   "AccountNum": 15650,
+   "MailingAddress1": "350 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "THE DALLES",
+   "MailingState": "Oregon",
+   "MailingZIP": "97058",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 150ABD"
+  }
+ ],
+ "layer": "https://public.co.wasco.or.us/gisserver/rest/services/Mailing_Lists/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.4314312,
+    45.5695363
+   ]
+  },
+  {
+   "centroid": [
+    -121.3816965,
+    45.6019835
+   ]
+  },
+  {
+   "centroid": [
+    -121.3969819,
+    45.5864773
+   ]
+  },
+  {
+   "centroid": [
+    -121.3969819,
+    45.5864773
+   ]
+  },
+  {
+   "centroid": [
+    -121.3969819,
+    45.5864773
+   ]
+  },
+  {
+   "centroid": [
+    -121.3920093,
+    45.5686418
+   ]
+  },
+  {
+   "centroid": [
+    -121.4074549,
+    45.5650176
+   ]
+  },
+  {
+   "centroid": [
+    -121.4023856,
+    45.5722979
+   ]
+  },
+  {
+   "centroid": [
+    -121.3826208,
+    45.5532935
+   ]
+  },
+  {
+   "centroid": [
+    -121.3971318,
+    45.5613356
+   ]
+  },
+  {
+   "centroid": [
+    -121.4227098,
+    45.5357554
+   ]
+  },
+  {
+   "centroid": [
+    -121.4227138,
+    45.5321411
+   ]
+  },
+  {
+   "centroid": [
+    -121.4227138,
+    45.5321411
+   ]
+  },
+  {
+   "centroid": [
+    -121.3867177,
+    45.5332963
+   ]
+  },
+  {
+   "centroid": [
+    -121.3841664,
+    45.5287589
+   ]
+  },
+  {
+   "centroid": [
+    -121.2920313,
+    45.5959316
+   ]
+  },
+  {
+   "centroid": [
+    -121.2679549,
+    45.5710693
+   ]
+  },
+  {
+   "centroid": [
+    -121.2631273,
+    45.5561779
+   ]
+  },
+  {
+   "centroid": [
+    -121.299217,
+    45.5374021
+   ]
+  },
+  {
+   "centroid": [
+    -121.299217,
+    45.5374021
+   ]
+  },
+  {
+   "centroid": [
+    -121.299217,
+    45.5374021
+   ]
+  },
+  {
+   "centroid": [
+    -121.332057,
+    45.5319012
+   ]
+  },
+  {
+   "centroid": [
+    -121.3361459,
+    45.5863479
+   ]
+  },
+  {
+   "centroid": [
+    -121.2568518,
+    45.6047392
+   ]
+  },
+  {
+   "centroid": [
+    -121.2722187,
+    45.5961056
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,733 @@
+{
+ "attributes": [
+  {
+   "AV_TOTAL": 62160,
+   "Accnum": 48073,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 4AFC52",
+   "M_ADDRESS": "8128 TEST ST",
+   "M_CITY": "KASILOF",
+   "M_STATE": "AK",
+   "M_ZIP": "99610-0884",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 995ECF",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 109,
+   "RMV_IMPR": 23530,
+   "RMV_LAND": 38630,
+   "RMV_TOTAL": 62160,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 93990,
+   "Accnum": 48068,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER ED9C17",
+   "M_ADDRESS": "8166 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8037",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER C5AFC8 LLC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 409,
+   "RMV_IMPR": 61403,
+   "RMV_LAND": 50560,
+   "RMV_TOTAL": 111963,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 262222,
+   "Accnum": 48072,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 7071FF",
+   "M_ADDRESS": "8166 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8037",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER C5AFC8 LLC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 493230,
+   "RMV_LAND": 99490,
+   "RMV_TOTAL": 592720,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 327533,
+   "Accnum": 48279,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER A5F2F9",
+   "M_ADDRESS": "3745 TEST ST",
+   "M_CITY": "DENIO",
+   "M_STATE": "NV",
+   "M_ZIP": "89404-0248",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER FADBC2",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 390515,
+   "RMV_LAND": 1015820,
+   "RMV_TOTAL": 1406335,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 180955,
+   "Accnum": 48070,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 320AAF",
+   "M_ADDRESS": "1068 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8011",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER 9D480D",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 306114,
+   "RMV_LAND": 416680,
+   "RMV_TOTAL": 722794,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 74018,
+   "Accnum": 48069,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 3513E7",
+   "M_ADDRESS": "293 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8036",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER B29E43",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 141773,
+   "RMV_LAND": 46910,
+   "RMV_TOTAL": 188683,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 167253,
+   "Accnum": 48174,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 768F5E",
+   "M_ADDRESS": "7980 TEST ST",
+   "M_CITY": "DENIO",
+   "M_STATE": "NV",
+   "M_ZIP": "89404-0115",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER 79B095",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 204491,
+   "RMV_LAND": 1017840,
+   "RMV_TOTAL": 1222331,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 907E8D",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 242985,
+   "Accnum": 48006,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 602B91",
+   "M_ADDRESS": "573 TEST ST",
+   "M_CITY": "WESTFALL",
+   "M_STATE": "OR",
+   "M_ZIP": "97920-0157",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 57B2DB",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 187750,
+   "RMV_LAND": 930540,
+   "RMV_TOTAL": 1118290,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 518896,
+   "Accnum": 48252,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 432796",
+   "M_ADDRESS": "7266 TEST ST",
+   "M_CITY": "WOODBURN",
+   "M_STATE": "OR",
+   "M_ZIP": "97071-8792",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER A4BCDA",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 959802,
+   "RMV_LAND": 1582790,
+   "RMV_TOTAL": 2542592,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 153645,
+   "Accnum": 48162,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER BD8D13",
+   "M_ADDRESS": "8387 TEST ST",
+   "M_CITY": "RENO",
+   "M_STATE": "NV",
+   "M_ZIP": "89519-2944",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 010DBD LLC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 368009,
+   "RMV_LAND": 220460,
+   "RMV_TOTAL": 588469,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 907E8D",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 115090,
+   "Accnum": 48254,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 374A56",
+   "M_ADDRESS": "5621 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-2607",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER C47E8E",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 311146,
+   "RMV_LAND": 150420,
+   "RMV_TOTAL": 461566,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 907E8D",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 134192,
+   "Accnum": 48064,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 1096BC",
+   "M_ADDRESS": "3368 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8010",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER 98EE3E",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 309279,
+   "RMV_LAND": 299000,
+   "RMV_TOTAL": 608279,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 370604,
+   "Accnum": 59477,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 63C00F",
+   "M_ADDRESS": "8207 TEST ST",
+   "M_CITY": "DENIO",
+   "M_STATE": "NV",
+   "M_ZIP": "89404-0022",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER C27118",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 1127150,
+   "RMV_LAND": 233800,
+   "RMV_TOTAL": 1360950,
+   "STATE": null,
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 72140,
+   "Accnum": 48061,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 40B190",
+   "M_ADDRESS": "7266 TEST ST",
+   "M_CITY": "WOODBURN",
+   "M_STATE": "OR",
+   "M_ZIP": "97071-8792",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER A4BCDA",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 41889,
+   "RMV_LAND": 661060,
+   "RMV_TOTAL": 702949,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 67573,
+   "Accnum": 48158,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 809C14",
+   "M_ADDRESS": "7980 TEST ST",
+   "M_CITY": "DENIO",
+   "M_STATE": "NV",
+   "M_ZIP": "89404-0115",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER 79B095",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 54423,
+   "RMV_LAND": 242920,
+   "RMV_TOTAL": 297343,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 60531,
+   "Accnum": 48155,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER F1A217",
+   "M_ADDRESS": "754 TEST ST",
+   "M_CITY": "STERLING",
+   "M_STATE": "AK",
+   "M_ZIP": "99672-9114",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER 1C22F4",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 10081,
+   "RMV_LAND": 509690,
+   "RMV_TOTAL": 519771,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 590393,
+   "Accnum": 48149,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 323374",
+   "M_ADDRESS": "7379 TEST ST",
+   "M_CITY": "BEND",
+   "M_STATE": "OR",
+   "M_ZIP": "97703-6914",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 389ED6",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 654271,
+   "RMV_LAND": 1078080,
+   "RMV_TOTAL": 1732351,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 324264,
+   "Accnum": 48239,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 3EFCF2",
+   "M_ADDRESS": "3252 TEST ST",
+   "M_CITY": "LINCOLN",
+   "M_STATE": "CA",
+   "M_ZIP": "95648-9308",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER 45F913",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 547225,
+   "RMV_LAND": 722420,
+   "RMV_TOTAL": 1269645,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 9523,
+   "Accnum": 48171,
+   "CITY": "BURNS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 40158C",
+   "M_ADDRESS": "4288 TEST ST",
+   "M_CITY": "WINNEMUCCA",
+   "M_STATE": "NV",
+   "M_ZIP": "89445-9540",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 1E7451",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 254,
+   "RMV_LAND": 382740,
+   "RMV_TOTAL": 382994,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 36962D",
+   "STREET_TYPE": null,
+   "UNIT_NUMBER": null,
+   "ZIP": 97720
+  },
+  {
+   "AV_TOTAL": 687169,
+   "Accnum": 48226,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER C25088",
+   "M_ADDRESS": "3025 TEST ST",
+   "M_CITY": "SAN FRANCISCO",
+   "M_STATE": "CA",
+   "M_ZIP": "94111-3727",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER BA79AF LLC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 1341702,
+   "RMV_LAND": 1082120,
+   "RMV_TOTAL": 2423822,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 91724,
+   "Accnum": 48224,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 479619",
+   "M_ADDRESS": "7379 TEST ST",
+   "M_CITY": "BEND",
+   "M_STATE": "OR",
+   "M_ZIP": "97703-6914",
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER 389ED6",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 20060,
+   "RMV_LAND": 513670,
+   "RMV_TOTAL": 533730,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 309588,
+   "Accnum": 48170,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 8A4DFE",
+   "M_ADDRESS": "3693 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8004",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 4AC0CC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 517828,
+   "RMV_LAND": 719360,
+   "RMV_TOTAL": 1237188,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 173415,
+   "Accnum": 48169,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 04531D",
+   "M_ADDRESS": "3693 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8004",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 4AC0CC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 559,
+   "RMV_IMPR": 218744,
+   "RMV_LAND": 564360,
+   "RMV_TOTAL": 783104,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 96104,
+   "Accnum": 48168,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 6411EA",
+   "M_ADDRESS": "3693 TEST ST",
+   "M_CITY": "FIELDS",
+   "M_STATE": "OR",
+   "M_ZIP": "97710-8004",
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER 4AC0CC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 107377,
+   "RMV_LAND": 246890,
+   "RMV_TOTAL": 354267,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER 1426E4",
+   "STREET_TYPE": "TESTOWNER 7782FD",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  },
+  {
+   "AV_TOTAL": 635954,
+   "Accnum": 48221,
+   "CITY": "FIELDS",
+   "DIRECTION": null,
+   "HOUSE_NUMBER": "TESTOWNER 7E52B4",
+   "M_ADDRESS": "3025 TEST ST",
+   "M_CITY": "SAN FRANCISCO",
+   "M_STATE": "CA",
+   "M_ZIP": "94111-3727",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER BA79AF LLC",
+   "PLAN_ZONE": "EFRU-1",
+   "PROPERTY_CLASS": 551,
+   "RMV_IMPR": 811196,
+   "RMV_LAND": 1342340,
+   "RMV_TOTAL": 2153536,
+   "STATE": "OR",
+   "STREET_NAME": "TESTOWNER DFDAA8",
+   "STREET_TYPE": "TESTOWNER 442DDA",
+   "UNIT_NUMBER": null,
+   "ZIP": 97710
+  }
+ ],
+ "layer": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/02_arcgis_online_Address_and_Tax_Lots/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -118.6344681,
+    41.9938356
+   ]
+  },
+  {
+   "centroid": [
+    -118.6363305,
+    41.9941429
+   ]
+  },
+  {
+   "centroid": [
+    -118.6363313,
+    41.9993209
+   ]
+  },
+  {
+   "centroid": [
+    -118.629115,
+    41.9978483
+   ]
+  },
+  {
+   "centroid": [
+    -118.6130381,
+    42.0187034
+   ]
+  },
+  {
+   "centroid": [
+    -118.6226815,
+    42.0223139
+   ]
+  },
+  {
+   "centroid": [
+    -118.4119579,
+    42.0129805
+   ]
+  },
+  {
+   "centroid": [
+    -118.8023394,
+    42.0377068
+   ]
+  },
+  {
+   "centroid": [
+    -118.5902035,
+    42.0607042
+   ]
+  },
+  {
+   "centroid": [
+    -118.4550093,
+    42.0525914
+   ]
+  },
+  {
+   "centroid": [
+    -118.4782095,
+    42.0586095
+   ]
+  },
+  {
+   "centroid": [
+    -118.5889195,
+    42.0802152
+   ]
+  },
+  {
+   "centroid": [
+    -118.5658398,
+    42.091822
+   ]
+  },
+  {
+   "centroid": [
+    -118.5901499,
+    42.120628
+   ]
+  },
+  {
+   "centroid": [
+    -118.5362935,
+    42.1479914
+   ]
+  },
+  {
+   "centroid": [
+    -118.5287621,
+    42.1423657
+   ]
+  },
+  {
+   "centroid": [
+    -118.5343301,
+    42.1673939
+   ]
+  },
+  {
+   "centroid": [
+    -118.5149555,
+    42.1579964
+   ]
+  },
+  {
+   "centroid": [
+    -118.3363648,
+    42.1588856
+   ]
+  },
+  {
+   "centroid": [
+    -118.5777865,
+    42.1713297
+   ]
+  },
+  {
+   "centroid": [
+    -118.5689092,
+    42.1685323
+   ]
+  },
+  {
+   "centroid": [
+    -118.414424,
+    42.1866269
+   ]
+  },
+  {
+   "centroid": [
+    -118.3777622,
+    42.1834199
+   ]
+  },
+  {
+   "centroid": [
+    -118.3526444,
+    42.189456
+   ]
+  },
+  {
+   "centroid": [
+    -118.5822265,
+    42.1830267
+   ]
+  }
+ ],
+ "where": "1=1"
+}
