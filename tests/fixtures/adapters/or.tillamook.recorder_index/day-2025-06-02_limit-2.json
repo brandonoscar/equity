@@ -1,0 +1,368 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 777958",
+    "TESTOWNER 9D8283",
+    "TESTOWNER D5F8F1"
+   ],
+   "grantors": [
+    "TESTOWNER 0BD0FF INC",
+    "TESTOWNER ADD829",
+    "TESTOWNER 74C954 LLC",
+    "TESTOWNER 777958"
+   ],
+   "legal": [],
+   "number": "2025-002229",
+   "page": null,
+   "refs": [
+    "2023-004348"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 777958",
+    "TESTOWNER 648607",
+    "TESTOWNER 3773F5"
+   ],
+   "grantors": [
+    "TESTOWNER 0BD0FF INC",
+    "TESTOWNER ADD829",
+    "TESTOWNER B8F445 INC",
+    "TESTOWNER 777958"
+   ],
+   "legal": [],
+   "number": "2025-002228",
+   "page": null,
+   "refs": [
+    "2021-003130"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DISTRAINT WARRANT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D760D3 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-002227",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4BF0B8",
+    "TESTOWNER FACC3F"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-002226",
+   "page": null,
+   "refs": [
+    "2022-004116"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CF7185",
+    "TESTOWNER 46BE53",
+    "TESTOWNER 8CF5DA",
+    "TESTOWNER 6A9990",
+    "TESTOWNER 8B2441"
+   ],
+   "grantors": [
+    "TESTOWNER F1F5CE"
+   ],
+   "legal": [],
+   "number": "2025-002225",
+   "page": null,
+   "refs": [
+    "2016-000898"
+   ]
+  },
+  {
+   "book": null,
+   "code": "UCC FIXTURE FILING",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0F8433",
+    "TESTOWNER 069883"
+   ],
+   "grantors": [
+    "TESTOWNER A81C59",
+    "TESTOWNER 17983E",
+    "TESTOWNER 622E7A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002222",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0BD0FF INC",
+    "TESTOWNER ADD829",
+    "TESTOWNER 2C43FF"
+   ],
+   "grantors": [
+    "TESTOWNER FBB6DE",
+    "TESTOWNER 1F4B24"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002220",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FBB6DE",
+    "TESTOWNER 1F4B24"
+   ],
+   "grantors": [
+    "TESTOWNER 9904DD",
+    "TESTOWNER 9FFBC6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002219",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6E3E13"
+   ],
+   "grantors": [
+    "TESTOWNER 0FA61B"
+   ],
+   "legal": [],
+   "number": "2025-002218",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1C01B2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 0A4626",
+    "TESTOWNER EE79BE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002216",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "BARGAIN & SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 17DE84",
+    "TESTOWNER 495DC9"
+   ],
+   "grantors": [
+    "TESTOWNER 142FD1",
+    "TESTOWNER EF2043"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002214",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "BARGAIN & SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6D8CCC",
+    "TESTOWNER CF26EC",
+    "TESTOWNER 5801F9"
+   ],
+   "grantors": [
+    "TESTOWNER C70333",
+    "TESTOWNER F335C5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002213",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PERSONAL REP DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3B9FBA",
+    "TESTOWNER 85C0EB",
+    "TESTOWNER 55A6D2"
+   ],
+   "grantors": [
+    "TESTOWNER ED0E49",
+    "TESTOWNER 4F743E",
+    "TESTOWNER C4EF99"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002212",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 09770F"
+   ],
+   "grantors": [
+    "TESTOWNER 182E5F"
+   ],
+   "legal": [],
+   "number": "2025-002211",
+   "page": null,
+   "refs": [
+    "2016-006507"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 298D60"
+   ],
+   "grantors": [
+    "TESTOWNER 182E5F"
+   ],
+   "legal": [],
+   "number": "2025-002210",
+   "page": null,
+   "refs": [
+    "2013-007369"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGN OF RENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4462B7"
+   ],
+   "grantors": [
+    "TESTOWNER FE8484",
+    "TESTOWNER 1E99F9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002207",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4462B7"
+   ],
+   "grantors": [
+    "TESTOWNER FE8484",
+    "TESTOWNER 1E99F9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002206",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUITCLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4A750C",
+    "TESTOWNER 191574",
+    "TESTOWNER 46B6EE"
+   ],
+   "grantors": [
+    "TESTOWNER 191574"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-002204",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RERECORD APPL RECORDING MANUFACTURED HOME AS REAL PROPERTY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DBF285"
+   ],
+   "grantors": [
+    "TESTOWNER 0CEE52",
+    "TESTOWNER 83CEB2"
+   ],
+   "legal": [],
+   "number": "2025-002201",
+   "page": null,
+   "refs": [
+    "2025-002082"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 35,
+ "total": 35,
+ "unit": "documents"
+}

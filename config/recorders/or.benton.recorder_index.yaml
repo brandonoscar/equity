@@ -1,0 +1,278 @@
+# Benton County, OR: county clerk / recorder index on Helion Software's Digital Research Room (https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic/). Read by the generic adapter
+# src/equity/adapters/helion_drr.py (platform: helion_drr).
+#
+# Drafted on 2026-12-17 from the county's type list (the advanced search's document subtypes, by name: its result rows print the type by name alone). Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 204, excluded 2, lexicon 19, lexicon_neutral 1, lexicon_neutral_release_neutral 1, rule 11.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: DIRECT names are the grantor side, INDIRECT the grantee side; in
+#    live rows (Polk, Yamhill, 2025-06-02) deeds of trust run from people to
+#    organizations (borrower/lender); reconveyances and releases name people and
+#    organizations on both sides, so releases keep other/other roles;
+#  - OR: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - a document with several titles is loaded under its first type.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: helion_drr
+source_id: or.benton.recorder_index
+name: "Benton County OR recorder index (Helion Digital Research Room)"
+state: OR
+county_name: Benton
+county_fips: "41003"
+base_url: https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic/
+  summary: "Benton County's Digital Research Room shows no disclaimer or terms; no clause on automated access, robots, scraping or bulk download. The index search needs no login (sign-in is for purchases); no CAPTCHA on the disclaimer or search. robots.txt allows the search path. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the search opens directly. The footer reads \"© 2000-2026 Helion Software, All rights reserved\".)"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ACCEPTANCE OF SERVICE": {name: "ACCEPTANCE OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF ANNUAL COMPLIANCE": {name: "AFFIDAVIT OF ANNUAL COMPLIANCE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMPLIANCE - SB 628": {name: "AFFIDAVIT OF COMPLIANCE - SB 628", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF ERRONEOUS RECORDING": {name: "AFFIDAVIT OF ERRONEOUS RECORDING", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF MAILING - TRUSTEE'S NOTICE OF SALE": {name: "AFFIDAVIT OF MAILING - TRUSTEE'S NOTICE OF SALE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AMBULANCE LIEN": {name: "AMBULANCE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMBULANCE LIEN SATISFACTION": {name: "AMBULANCE LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES OF INCORPORATION": {name: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF CONSTRUCTION LIEN": {name: "ASSIGNMENT OF CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSOCIATION STATEMENT OF INFORMATION": {name: "ASSOCIATION STATEMENT OF INFORMATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ATTORNEYS LIEN": {name: "ATTORNEYS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ATTORNEYS LIEN AGREEMENT": {name: "ATTORNEYS LIEN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ATTORNEYS LIEN SATISFACTION": {name: "ATTORNEYS LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY DOCUMENT": {name: "BANKRUPTCY DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF COMPLIANCE": {name: "CERTIFICATE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CHATTEL - CHATTEL": {name: "CHATTEL - CHATTEL", doc_type: OTHER, grantors: other, grantees: other}
+  "CHATTEL - LIEN PARTIAL SATISFACTION": {name: "CHATTEL - LIEN PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CHATTEL - LIEN SATISFACTION": {name: "CHATTEL - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CHATTEL - LIEN STATEMENT OF ACCOUNT": {name: "CHATTEL - LIEN STATEMENT OF ACCOUNT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERK - LIEN DEPT. OF ENVIRONMENTAL QUALITY SATISFACTION": {name: "CLERK - LIEN DEPT. OF ENVIRONMENTAL QUALITY SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN DEPT OF ENVIRONMENTAL QUALITY JUDGMENT": {name: "CLERKS - LIEN DEPT OF ENVIRONMENTAL QUALITY JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN DEPT OF REVENUE DISTRAINT WARRANT PARTIAL RELEASE": {name: "CLERKS - LIEN DEPT OF REVENUE DISTRAINT WARRANT PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN DEPT OF REVENUE DISTRAINT WARRANT SATISFACTION": {name: "CLERKS - LIEN DEPT OF REVENUE DISTRAINT WARRANT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN DEPT. OF REVENUE DISCHARGE OF PROPERTY": {name: "CLERKS - LIEN DEPT. OF REVENUE DISCHARGE OF PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN DISTRAINT WARRANT": {name: "CLERKS - LIEN DISTRAINT WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN MISCELLANEOUS": {name: "CLERKS - LIEN MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN ORDER FOR RENEWAL": {name: "CLERKS - LIEN ORDER FOR RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN OREGON EMPLOYMENT": {name: "CLERKS - LIEN OREGON EMPLOYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN OREGON EMPLOYMENT PARTIAL SATISFACTION": {name: "CLERKS - LIEN OREGON EMPLOYMENT PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN OREGON EMPLOYMENT SATISFACTION": {name: "CLERKS - LIEN OREGON EMPLOYMENT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN OREGON-PUBLIC UTILITY COMMISSION SATISFACTION": {name: "CLERKS - LIEN OREGON-PUBLIC UTILITY COMMISSION SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN OREGON-PUBLIC UTILITY COMMISSION WARRANT": {name: "CLERKS - LIEN OREGON-PUBLIC UTILITY COMMISSION WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN PERSONAL PROPERTY SATISFACTION": {name: "CLERKS - LIEN PERSONAL PROPERTY SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN PERSONAL PROPERTY WARRANT": {name: "CLERKS - LIEN PERSONAL PROPERTY WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN TRANSCRIPT OF JUDGEMENT": {name: "CLERKS - LIEN TRANSCRIPT OF JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS - LIEN TRANSCRIPT OF JUDGEMENT SATISFACTION": {name: "CLERKS - LIEN TRANSCRIPT OF JUDGEMENT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS LIEN RECORD": {name: "CLERKS LIEN RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS-LIEN MISC SAT": {name: "CLERKS-LIEN MISC SAT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLERKS-LIEN RECORD ABSTRACT": {name: "CLERKS-LIEN RECORD ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN": {name: "CONSTRUCTION - LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN AFFIDAVIT OF POSTING": {name: "CONSTRUCTION - LIEN AFFIDAVIT OF POSTING", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN BOND": {name: "CONSTRUCTION - LIEN BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN CANCELLATION": {name: "CONSTRUCTION - LIEN CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN COMPLETION NOTICE": {name: "CONSTRUCTION - LIEN COMPLETION NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN PARTIAL RELEASE": {name: "CONSTRUCTION - LIEN PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN PARTIAL SATISFACTION SAIF LIEN": {name: "CONSTRUCTION - LIEN PARTIAL SATISFACTION SAIF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN SAIF LIEN": {name: "CONSTRUCTION - LIEN SAIF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN SAIF SATISFACTION": {name: "CONSTRUCTION - LIEN SAIF SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN SATISFACTION": {name: "CONSTRUCTION - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN": {name: "CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION LIEN - BOND AFFIDAVIT": {name: "CONSTRUCTION LIEN - BOND AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT RECISSION": {name: "CONTRACT RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "COOPERATIVE CONTRACT": {name: "COOPERATIVE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "DE - DEED CREATING ESTATE BY THE ENTIRETY": {name: "DE - DEED CREATING ESTATE BY THE ENTIRETY", doc_type: OTHER, grantors: other, grantees: other}
+  "DE - IRREVOCABLE PETITION FOR PUBLIC IMPROVEMENTS": {name: "DE - IRREVOCABLE PETITION FOR PUBLIC IMPROVEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DE - NOTICE OF NON-COMPLIANCE": {name: "DE - NOTICE OF NON-COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DE - RELEASE AND NOTICE OF COMPLIANCE": {name: "DE - RELEASE AND NOTICE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DE-CEMETERY DEED": {name: "DE-CEMETERY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DE-CERTIFICATE OF PARTNERSHIP": {name: "DE-CERTIFICATE OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "DE-NOVATION": {name: "DE-NOVATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION FOR CEMETERY PURPOSES": {name: "DECLARATION FOR CEMETERY PURPOSES", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED - ABSTRACT": {name: "DEED - ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - AFFIDAVIT": {name: "DEED - AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - AFFIDAVIT OF MAILING": {name: "DEED - AFFIDAVIT OF MAILING", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - AGREEMENT": {name: "DEED - AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - APPLICATION TO EXEMPT / UNEXEMPT MANUFACTURED STRUCTURE": {name: "DEED - APPLICATION TO EXEMPT / UNEXEMPT MANUFACTURED STRUCTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - ASSIGNMENT": {name: "DEED - ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - ASSIGNMENT OF LEASE": {name: "DEED - ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - BY-LAWS DECLARATIONS": {name: "DEED - BY-LAWS DECLARATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CERTIFICATE OF MERGER": {name: "DEED - CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CERTIFICATE OF REDEMPTION": {name: "DEED - CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CERTIFICATE OF SALE": {name: "DEED - CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CONTRACT": {name: "DEED - CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CONTRACT ASSIGNMENT": {name: "DEED - CONTRACT ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - CONTRACT MEMORANDUM": {name: "DEED - CONTRACT MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - COURT RECORDS": {name: "DEED - COURT RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - COVENANTS AND RESTRICTIONS": {name: "DEED - COVENANTS AND RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED - DECLARATION OF DEDICATION": {name: "DEED - DECLARATION OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - DECLARATION OF TRUST DOCUMENTS": {name: "DEED - DECLARATION OF TRUST DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - DEED RESTRICTION": {name: "DEED - DEED RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED - DEVELOPMENT DECISIONS": {name: "DEED - DEVELOPMENT DECISIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - DEVELOPMENT PLAN": {name: "DEED - DEVELOPMENT PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - DISCLAIMER": {name: "DEED - DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - EASEMENT RECORDS": {name: "DEED - EASEMENT RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - ESTOPPEL DEED": {name: "DEED - ESTOPPEL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - INTERIOR CORNER MONUMENTATION": {name: "DEED - INTERIOR CORNER MONUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LAND PATENT": {name: "DEED - LAND PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LEASE RECORDS": {name: "DEED - LEASE RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LICENSE": {name: "DEED - LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LIEU OF FORECLOSURE": {name: "DEED - LIEU OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LOT CONSOLIDATION": {name: "DEED - LOT CONSOLIDATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - LOT LINE ADJUSTMENT": {name: "DEED - LOT LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - MINOR LAND PARTITION": {name: "DEED - MINOR LAND PARTITION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - MISCELLANEOUS CODES": {name: "DEED - MISCELLANEOUS CODES", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - OPTION RECORDS": {name: "DEED - OPTION RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - ORDER": {name: "DEED - ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - ORDINANCE": {name: "DEED - ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - PETITION FOR IMPROVEMENTS AND WAIVER OF REMONSTRANCE": {name: "DEED - PETITION FOR IMPROVEMENTS AND WAIVER OF REMONSTRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - POWER OF ATTORNEY": {name: "DEED - POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - REVOCATION OF POWER OF ATTORNEY": {name: "DEED - REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - RIGHT OF REFUSAL RECORDS": {name: "DEED - RIGHT OF REFUSAL RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - SHERIFF": {name: "DEED - SHERIFF", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - TRUSTEES DEED": {name: "DEED - TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - WAIVER OF RIGHT OF NON-REMONSTRANCE": {name: "DEED - WAIVER OF RIGHT OF NON-REMONSTRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - WAIVER OF RIGHT OF REMONSTRANCE": {name: "DEED - WAIVER OF RIGHT OF REMONSTRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED- COVENANT": {name: "DEED- COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED-BARGAIN AND SALE": {name: "DEED-BARGAIN AND SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED-COURT RECORDS TRANSFER": {name: "DEED-COURT RECORDS TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED-PERSONAL REPRESENTATIVES DEED": {name: "DEED-PERSONAL REPRESENTATIVES DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED-QUIT CLAIM DEED": {name: "DEED-QUIT CLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED-WARRANTY DEED": {name: "DEED-WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DISTRAINT WARRANT - DHS": {name: "DISTRAINT WARRANT - DHS", doc_type: OTHER, grantors: other, grantees: other}
+  "EXEMPTION AFFIDAVIT": {name: "EXEMPTION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "HEIRSHIP AFFIDAVIT": {name: "HEIRSHIP AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME OWNERS ASSOC SAT": {name: "HOME OWNERS ASSOC SAT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME OWNERS ASSOCIATION LIEN": {name: "HOME OWNERS ASSOCIATION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOMEOWNER'S ASSOC LIEN": {name: "HOMEOWNER'S ASSOC LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOMEOWNERS ASSOC LIEN": {name: "HOMEOWNERS ASSOC LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOMEOWNERS ASSOC SATISFACTION": {name: "HOMEOWNERS ASSOC SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL - LIEN": {name: "HOSPITAL - LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL - LIEN SATISFACTION": {name: "HOSPITAL - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "IRREVOCABLE PETITION": {name: "IRREVOCABLE PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN TRANSCRIPT OF JUDGEMENT PARTIAL SATISFACTION": {name: "LIEN TRANSCRIPT OF JUDGEMENT PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "LONG TERM CARE - LIEN SATISFACTION": {name: "LONG TERM CARE - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "LONG TERM CARE NOTICE OF LIEN": {name: "LONG TERM CARE NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MAJOR LAND PARTITION": {name: "MAJOR LAND PARTITION", doc_type: OTHER, grantors: other, grantees: other}
+  "MASTER ASSIGNMENT": {name: "MASTER ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF AGREEMENT": {name: "MEMORANDUM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF ASSIGNMENT": {name: "MEMORANDUM OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINES": {name: "MINES", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC - MISCELLANEOUS RECORDINGS": {name: "MISC - MISCELLANEOUS RECORDINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE - AFFIDAVIT OF MAILING - NOTICE OF FORECLOSURE": {name: "MORTGAGE - AFFIDAVIT OF MAILING - NOTICE OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - AFFIDAVIT OF NON-OCCUPANCY": {name: "MORTGAGE - AFFIDAVIT OF NON-OCCUPANCY", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - AFFIDAVIT OF PUBLICATION": {name: "MORTGAGE - AFFIDAVIT OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - AGREEMENT": {name: "MORTGAGE - AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - AMENDED NOTICE OF DEFAULT & ELECTION TO SELL": {name: "MORTGAGE - AMENDED NOTICE OF DEFAULT & ELECTION TO SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "MORTGAGE - APPOINTMENT OF SUCCESSOR TRUSTEE": {name: "MORTGAGE - APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT OF LEASES & RENTS": {name: "MORTGAGE - ASSIGNMENT OF LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT OF MORTGAGE": {name: "MORTGAGE - ASSIGNMENT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT OF RENTS": {name: "MORTGAGE - ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT OF TRUST DEED": {name: "MORTGAGE - ASSIGNMENT OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSUMPTION AGREEMENT": {name: "MORTGAGE - ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - DEED OF RECONVEYANCE": {name: "MORTGAGE - DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - DEED OF TRUST": {name: "MORTGAGE - DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - DEED OF TRUST ASSIGNMENT": {name: "MORTGAGE - DEED OF TRUST ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - DEFAULT & ASSIGNMENT": {name: "MORTGAGE - DEFAULT & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - EXTENSION OF MORTGAGE OR TRUST DEED": {name: "MORTGAGE - EXTENSION OF MORTGAGE OR TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - FULL RECONVEYANCE": {name: "MORTGAGE - FULL RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - INDENTURE OF TRUST": {name: "MORTGAGE - INDENTURE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - INDENTURE OF TRUST SATISFACTION": {name: "MORTGAGE - INDENTURE OF TRUST SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MASTER FORM": {name: "MORTGAGE - MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MISCELLANEOUS": {name: "MORTGAGE - MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MODIFICATION": {name: "MORTGAGE - MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MORTGAGE ADDENDUM": {name: "MORTGAGE - MORTGAGE ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MORTGAGE AND ASSIGNMENT": {name: "MORTGAGE - MORTGAGE AND ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NON-ASSUMPTION AGREEMENT": {name: "MORTGAGE - NON-ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTE": {name: "MORTGAGE - NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF DEFAULT & ELECTION TO SELL": {name: "MORTGAGE - NOTICE OF DEFAULT & ELECTION TO SELL", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF LIS PENDENS": {name: "MORTGAGE - NOTICE OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF LIS PENDENS RELEASE": {name: "MORTGAGE - NOTICE OF LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF SALE": {name: "MORTGAGE - NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - NOTICE OF TAX-DEFERRED PROPERTIES": {name: "MORTGAGE - NOTICE OF TAX-DEFERRED PROPERTIES", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - PARTIAL RECONVEYANCE": {name: "MORTGAGE - PARTIAL RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - PARTIAL RELEASE": {name: "MORTGAGE - PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - PARTIAL SATISFACTION - PARTIAL RELEASE": {name: "MORTGAGE - PARTIAL SATISFACTION - PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - PROOF OF SERVICE": {name: "MORTGAGE - PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE": {name: "MORTGAGE - RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE OF ASSIGNMENT OF LEASES & RENTS": {name: "MORTGAGE - RELEASE OF ASSIGNMENT OF LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE OF ASSIGNMENT OF RENTS": {name: "MORTGAGE - RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE OF TAX LIEN FOR SENIOR CITIZEN'S TAX DEFERRAL": {name: "MORTGAGE - RELEASE OF TAX LIEN FOR SENIOR CITIZEN'S TAX DEFERRAL", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE TAX DEFERRED PROPERTIES": {name: "MORTGAGE - RELEASE TAX DEFERRED PROPERTIES", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - REQUEST FOR COPIES OF NOTICE OF DEFAULT": {name: "MORTGAGE - REQUEST FOR COPIES OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RESCISSION DEFAULT": {name: "MORTGAGE - RESCISSION DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RESIGNATION OF TRUSTEE & APPOINTMENT": {name: "MORTGAGE - RESIGNATION OF TRUSTEE & APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SATISFACTION AND REASSIGNMENT": {name: "MORTGAGE - SATISFACTION AND REASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SATISFACTION OF MORTGAGE": {name: "MORTGAGE - SATISFACTION OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SUBORDINATION AGREEMENT": {name: "MORTGAGE - SUBORDINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SUBSTITUTION OF TRUSTEE": {name: "MORTGAGE - SUBSTITUTION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SUPPLEMENTAL INDENTURE": {name: "MORTGAGE - SUPPLEMENTAL INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - TRUST DEED": {name: "MORTGAGE - TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - TRUST DEED ADDENDUM": {name: "MORTGAGE - TRUST DEED ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC AMENDMENT": {name: "MORTGAGE - UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC ASSIGNMENT": {name: "MORTGAGE - UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC CONTINUATION": {name: "MORTGAGE - UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC FIXTURE FILING DOCUMENTS": {name: "MORTGAGE - UCC FIXTURE FILING DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC RELEASE": {name: "MORTGAGE - UCC RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - UCC TERMINATION": {name: "MORTGAGE - UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - WAIVER & CONSENT": {name: "MORTGAGE - WAIVER & CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - WEATHERIZATION": {name: "MORTGAGE - WEATHERIZATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - WEATHERIZATION SATISFACTION": {name: "MORTGAGE - WEATHERIZATION SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE-MUNICIPAL LIEN": {name: "MORTGAGE-MUNICIPAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE-SATISFACTION OF MUNICIPAL LIEN": {name: "MORTGAGE-SATISFACTION OF MUNICIPAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE-SECURITY AGREEMENT": {name: "MORTGAGE-SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTARIAL RECORDS": {name: "NOTARIAL RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DEFAULT ON CONTRACT": {name: "NOTICE OF DEFAULT ON CONTRACT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTICE OF FORECLOSURE": {name: "NOTICE OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF SUBSTITUTE SERVICE": {name: "NOTICE OF SUBSTITUTE SERVICE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER OR JUDGEMENT": {name: "ORDER OR JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTITION PLAT": {name: "PARTITION PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMANENT FILING": {name: "PERMANENT FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF CCNR": {name: "RELEASE OF CCNR", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST FOR NOTICE": {name: "REQUEST FOR NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF ASSIGNMENT OF RENTS": {name: "SATISFACTION OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF DISTRAINT WARRANT - DHS": {name: "SATISFACTION OF DISTRAINT WARRANT - DHS", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF LIEN RECORD ABSTRACT": {name: "SATISFACTION OF LIEN RECORD ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SUBDIVISIONS": {name: "SUBDIVISIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH": {name: "TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN": {name: "US - CERTIFICATE OF NONATTACHMENT OF FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "US - CERTIFICATE OF RELEASE OF LIEN": {name: "US - CERTIFICATE OF RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "US - CORRECTION OF ORIGINAL NOTICE": {name: "US - CORRECTION OF ORIGINAL NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "US - NOTICE OF LIEN FOR FINE": {name: "US - NOTICE OF LIEN FOR FINE", doc_type: OTHER, grantors: other, grantees: other}
+  "US - TAX LIEN CERTIFICATE OF DISCHARGE OF PROPERTY": {name: "US - TAX LIEN CERTIFICATE OF DISCHARGE OF PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "US - TAX LIEN CERTIFICATE OF RELEASE": {name: "US - TAX LIEN CERTIFICATE OF RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "US - TAX LIEN PARTIAL SATISFACTION": {name: "US - TAX LIEN PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "US - TAX LIEN RE-FILING": {name: "US - TAX LIEN RE-FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "US - TAX LIEN SUBORDINATION": {name: "US - TAX LIEN SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "US TAX LIEN": {name: "US TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "VOID": {name: "VOID", doc_type: OTHER, grantors: other, grantees: other}
+  "WRITS OF EXECUTION": {name: "WRITS OF EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "WRITS OF EXECUTION SATISFACTION": {name: "WRITS OF EXECUTION SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "MARRIAGE AUTHORITY": "MARRIAGE AUTHORITY"
+  "MORTGAGE - NON-MILITARY SERVICE": "MORTGAGE - NON-MILITARY SERVICE"

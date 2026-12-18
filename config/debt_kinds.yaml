@@ -243,6 +243,21 @@ sources:
   tx.washington.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   ms.copiah.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   ms.lowndes.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
+  nv.esmeralda.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.benton.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.harney.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.klamath.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.lincoln.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.malheur.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.polk.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.tillamook.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.umatilla.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.wasco.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.wheeler.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.yamhill.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
+  nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
+  mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien

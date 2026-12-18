@@ -1,0 +1,254 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "D OF T",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 198628 INC",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER 2546F3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001817",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ST WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 25186D"
+   ],
+   "grantors": [
+    "TESTOWNER 09BAC3",
+    "TESTOWNER 2CC3AB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001816",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "B&S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 508E02 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER FDD52B",
+    "TESTOWNER DD1FA8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001815",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ST WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 64BF8D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 83C2AD INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001814",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MEMO CONTR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8E4080"
+   ],
+   "grantors": [
+    "TESTOWNER 053620"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001813",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AAEE53"
+   ],
+   "grantors": [
+    "TESTOWNER 053620"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001812",
+   "page": null,
+   "refs": [
+    "2019-000823"
+   ]
+  },
+  {
+   "book": null,
+   "code": "B&S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 82828B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 5BC28C",
+    "TESTOWNER 4E3D82"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001811",
+   "page": null,
+   "refs": [
+    "2025-001289"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED INLIEU FORCL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7270DB"
+   ],
+   "grantors": [
+    "TESTOWNER C90BBC",
+    "TESTOWNER E683AD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001810",
+   "page": null,
+   "refs": [
+    "2023-002800",
+    "2023-002801"
+   ]
+  },
+  {
+   "book": null,
+   "code": "D OF T",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AA1C67 CORP",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER 0484BF",
+    "TESTOWNER 032530"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001809",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUB TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3C0FF",
+    "TESTOWNER 709E29"
+   ],
+   "grantors": [
+    "TESTOWNER C19A4D",
+    "TESTOWNER C3C0FF"
+   ],
+   "legal": [],
+   "number": "2025-001807",
+   "page": null,
+   "refs": [
+    "2015-001158"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUB TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1A15DA",
+    "TESTOWNER 94949E"
+   ],
+   "grantors": [
+    "TESTOWNER 836379",
+    "TESTOWNER 1A15DA"
+   ],
+   "legal": [],
+   "number": "2025-001806",
+   "page": null,
+   "refs": [
+    "2020-002007"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B4AA2D LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F1CF88",
+    "TESTOWNER 9D480C",
+    "TESTOWNER FEF1FE",
+    "TESTOWNER 731D0E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001803",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TERMINATION OF REQUEST FOR NOTIFICATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E54B49"
+   ],
+   "grantors": [
+    "TESTOWNER 9B2A37",
+    "TESTOWNER A2FE40"
+   ],
+   "legal": [],
+   "number": "2025-001802",
+   "page": null,
+   "refs": [
+    "2016-000454"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 16,
+ "total": 16,
+ "unit": "documents"
+}

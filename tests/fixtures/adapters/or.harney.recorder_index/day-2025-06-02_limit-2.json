@@ -1,0 +1,92 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SATISFACTION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E82B4A"
+   ],
+   "grantors": [
+    "TESTOWNER D1793D",
+    "TESTOWNER 5CC3C2"
+   ],
+   "legal": [],
+   "number": "2025-000429",
+   "page": null,
+   "refs": [
+    "2022-000590"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SATISFACTION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E82B4A"
+   ],
+   "grantors": [
+    "TESTOWNER FD714A",
+    "TESTOWNER 86828A LLC"
+   ],
+   "legal": [],
+   "number": "2025-000428",
+   "page": null,
+   "refs": [
+    "2022-001548"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LIEN RECORD ABSTRACT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9EF02A"
+   ],
+   "grantors": [
+    "TESTOWNER 154029"
+   ],
+   "legal": [],
+   "number": "2025-000427",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SIMPLE ESTATE AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C87960"
+   ],
+   "grantors": [
+    "TESTOWNER 9124C2"
+   ],
+   "legal": [],
+   "number": "2025-000426",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUITCLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9D9173"
+   ],
+   "grantors": [
+    "TESTOWNER B7EEC9"
+   ],
+   "legal": [],
+   "number": "2025-000425",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 5,
+ "total": 5,
+ "unit": "documents"
+}

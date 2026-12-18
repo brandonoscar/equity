@@ -1,0 +1,352 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "EMP DEPT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2B7B48"
+   ],
+   "grantors": [
+    "TESTOWNER FB1521",
+    "TESTOWNER F3B05D"
+   ],
+   "legal": [],
+   "number": "2025-001342",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "EMP DEPT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 93404E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER FB1521",
+    "TESTOWNER F3B05D"
+   ],
+   "legal": [],
+   "number": "2025-001341",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "INSTRUMENT PRESENTED POLITICAL SUBDIVISION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6D3A58"
+   ],
+   "grantors": [
+    "TESTOWNER 175A12",
+    "TESTOWNER 9239E2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001340",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "INSTRUMENT PRESENTED POLITICAL SUBDIVISION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6D3A58"
+   ],
+   "grantors": [
+    "TESTOWNER 4F6209",
+    "TESTOWNER 1F1565"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001339",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "COUNTY LIEN RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 28650E"
+   ],
+   "grantors": [
+    "TESTOWNER FFE126"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001335",
+   "page": null,
+   "refs": [
+    "2023-001418"
+   ]
+  },
+  {
+   "book": null,
+   "code": "COUNTY LIEN RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C8AD30"
+   ],
+   "grantors": [
+    "TESTOWNER FFE126"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001334",
+   "page": null,
+   "refs": [
+    "2024-001467"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7DD7F3",
+    "TESTOWNER 175A76"
+   ],
+   "grantors": [
+    "TESTOWNER 1A15DA"
+   ],
+   "legal": [],
+   "number": "2025-001333",
+   "page": null,
+   "refs": [
+    "2021-004855"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1A15DA"
+   ],
+   "grantors": [
+    "TESTOWNER 79BB1F",
+    "TESTOWNER 2C17A7"
+   ],
+   "legal": [],
+   "number": "2025-001332",
+   "page": null,
+   "refs": [
+    "2021-004855"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A545B9"
+   ],
+   "grantors": [
+    "TESTOWNER 5EB748",
+    "TESTOWNER F203B6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001331",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5EB748",
+    "TESTOWNER F203B6"
+   ],
+   "grantors": [
+    "TESTOWNER F2A9A3",
+    "TESTOWNER 4D2195"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001330",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 15D298"
+   ],
+   "grantors": [
+    "TESTOWNER E4E3A0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001329",
+   "page": null,
+   "refs": [
+    "1992-003311"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 198628 INC",
+    "TESTOWNER 79BB1F"
+   ],
+   "grantors": [
+    "TESTOWNER 1E9472",
+    "TESTOWNER A6EA47"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001327",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER 79BB1F"
+   ],
+   "grantors": [
+    "TESTOWNER BBF692"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001325",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3C0FF",
+    "TESTOWNER E41CFF",
+    "TESTOWNER 3713C4"
+   ],
+   "grantors": [
+    "TESTOWNER 488DE7 NA",
+    "TESTOWNER C3C0FF"
+   ],
+   "legal": [],
+   "number": "2025-001322",
+   "page": null,
+   "refs": [
+    "2015-002373"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEFAULT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AD8A95"
+   ],
+   "grantors": [
+    "TESTOWNER 35DE0A",
+    "TESTOWNER BAB8D2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001320",
+   "page": null,
+   "refs": [
+    "1995-001146",
+    "2006-002440",
+    "2011-003958"
+   ]
+  },
+  {
+   "book": null,
+   "code": "APPOINT SUCCESSOR TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO",
+    "TESTOWNER 0800AA",
+    "TESTOWNER 3F711A"
+   ],
+   "grantors": [
+    "TESTOWNER 79BB1F",
+    "TESTOWNER 78D10B LLC",
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [],
+   "number": "2025-001319",
+   "page": null,
+   "refs": [
+    "2024-002125"
+   ]
+  },
+  {
+   "book": null,
+   "code": "APPOINT SUCCESSOR TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO",
+    "TESTOWNER 94DB50",
+    "TESTOWNER 6432C0"
+   ],
+   "grantors": [
+    "TESTOWNER 79BB1F",
+    "TESTOWNER 395BA6 INC",
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [],
+   "number": "2025-001318",
+   "page": null,
+   "refs": [
+    "2020-001442"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9AAB36 LLC",
+    "TESTOWNER 79BB1F"
+   ],
+   "grantors": [
+    "TESTOWNER 7B2FE2",
+    "TESTOWNER 4E7FCB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-001317",
+   "page": null,
+   "refs": [
+    "1998-001094",
+    "2019-000461"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 27,
+ "total": 27,
+ "unit": "documents"
+}

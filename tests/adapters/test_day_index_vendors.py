@@ -1,5 +1,6 @@
-"""BIS "The Lookup" (NC), eDocTec PublicRecords (TX) and DuProcess Web Inquiry (MS): the shared
-day-index base and the three vendor parsers. Offline, pseudonymous."""
+"""BIS "The Lookup" and name-pick (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS),
+Helion Digital Research Room (OR, NV), Computer Arts (ID) and mtcounty.com Document Search (MT):
+the shared day-index base and the vendor parsers. Offline, pseudonymous."""
 
 from __future__ import annotations
 
@@ -14,9 +15,13 @@ import pytest
 import yaml
 
 from equity.adapters import bis_lookup as bis
+from equity.adapters import bis_namepick as bnp
+from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import edoctec_records as edt
+from equity.adapters import helion_drr as hel
+from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
@@ -147,7 +152,15 @@ def test_load_config_and_its_checks() -> None:
             di.load_config(_raw(**over))
 
 
-FACTORIES = (bis.bis_lookup_adapters, edt.edoctec_records_adapters, dup.duprocess_adapters)
+FACTORIES = (
+    bis.bis_lookup_adapters,
+    edt.edoctec_records_adapters,
+    dup.duprocess_adapters,
+    hel.helion_drr_adapters,
+    ca.computer_arts_adapters,
+    bnp.bis_namepick_adapters,
+    mtw.mtcounty_webx_adapters,
+)
 
 
 def test_committed_configs_are_registered_and_wired() -> None:
@@ -443,3 +456,422 @@ def test_duprocess_stops_where_the_county_requires_a_login() -> None:
     with pytest.raises(di.ChallengeError, match="requires a login"):
         a.search(DAY)
     assert not any("Criteria" in c for c in calls)
+
+
+# --- Helion Digital Research Room ---------------------------------------------------------
+
+HEL_BASE = "https://x.test/DigitalResearchRoom/"
+HEL_ANTIFORGERY = '<input name="__RequestVerificationToken" type="hidden" value="tok" />'
+HEL_DISCLAIMER = (
+    '<form action="/DigitalResearchRoom/Disclaimer" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="ReturnUrl" type="hidden" value="/DigitalResearchRoom/" />'
+    '<input name="Agreed" type="hidden" value="True" /></form>'
+)
+HEL_HOME = (
+    '<form action="/DigitalResearchRoom/" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="Criteria.Filter.LastName" type="text" value="" /></form>'
+    '<form action="/DigitalResearchRoom/" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input name="Filter.CurrentViewType" type="hidden" value="Document" />'
+    '<input name="Criteria.Filter.RecordingDateStart" type="text" value="" />'
+    '<input name="Criteria.Filter.RecordingDateEnd" type="text" value="" /></form>'
+)
+HEL_MORE = (
+    '<form action="/DigitalResearchRoom/RecordingSearch/NextResults" method="post">'
+    + HEL_ANTIFORGERY
+    + '<input type="hidden" value="77" name="SearchId" /><input type="hidden" value="51"'
+    ' name="Start" /><input type="hidden" value="50" name="NumberToShow" /></form>'
+)
+
+
+def _hel_block(n: int, kind: str = "DOT: DEED OF TRUST", ref: str = "") -> str:
+    refs = (
+        '<strong class="bold-light">References:</strong></p><ul><li><a class="reference-link"'
+        f' href="#">{ref}</a></li></ul>'
+        if ref
+        else ""
+    )
+    return (
+        '<table class="table search-result"><div class="container row-header">'
+        f'<a class="recording-link" href="#">2025-{4000 + n:06d}</a>'
+        '<p><strong class="bold-light">Date Recorded:</strong> 06/02/2025 04:08 PM </p>'
+        f'<p><strong class="bold-light">Doc Type:</strong> {kind} </p>{refs}</div>'
+        f'<li class="result-subline"><strong class="bold-light">DIRECT:</strong>TESTOWNER G{n}</li>'
+        '<li class="result-subline"><strong class="bold-light">INDIRECT:</strong>TESTOWNER'
+        f' E{n}</li><span class="bold-light" aria-hidden="true">Sub</span> <span'
+        ' class="visually-hidden">Subdivision</span> <span>TEST SUBDIVISION</span>'
+        ' <span class="visually-hidden">Lot</span> <span>1</span></table>'
+    )
+
+
+def test_helion_search_agrees_then_pages_by_500() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        path = urlsplit(url).path
+        if path.endswith("/Disclaimer"):
+            return 200, HEL_DISCLAIMER
+        if path.endswith("/NextResults"):
+            assert (form["SearchId"], form["Start"], form["NumberToShow"]) == ("77", "1", "500")
+            return 200, "60 Results Found" + "".join(_hel_block(n) for n in range(60))
+        if method == "POST":
+            return 200, (
+                "60 Results Found Displaying results 1 - 50"
+                + "".join(_hel_block(n) for n in range(50))
+                + HEL_MORE
+            )
+        return 200, HEL_HOME
+
+    a, site = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                       county_fips="41053")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.cap) == (60, 60, 2, None)
+    agreed = [f for m, u, f in site.calls if m == "POST" and u.endswith("/Disclaimer")]
+    assert agreed == [{"__RequestVerificationToken": "tok", "ReturnUrl": "/DigitalResearchRoom/",
+                       "Agreed": "True"}]  # fmt: skip
+    search = [
+        f for m, u, f in site.calls if m == "POST" and u == "https://x.test/DigitalResearchRoom/"
+    ]
+    assert search[0]["Criteria.Filter.RecordingDateStart"] == "06/02/2025"
+    assert search[0]["Criteria.Filter.RecordingDateEnd"] == "06/02/2025"
+    assert "Criteria.Filter.LastName" not in search[0]
+    d = found.docs[0]
+    assert (d["number"], d["filed"], d["code"]) == ("2025-004000", "06/02/2025", "DOT")
+    assert d["grantors"] == ["TESTOWNER G0"] and d["grantees"] == ["TESTOWNER E0"]
+    assert d["legal"] == ["Subdivision TEST SUBDIVISION Lot 1"]
+
+
+def test_helion_reads_the_name_only_layout_and_a_site_without_disclaimer() -> None:
+    block = (
+        '<div class="table search-result"><a class="recording-link" href="#">2025-005119</a>'
+        '<span class="bold-light">Date Recorded:</span> 06/02/2025 03:50 PM'
+        '<span class="bold-light">Doc Type: </span> <span>DEED OF TRUST</span>'
+        '<div class="result-subline"><span class="bold-light">DIRECT:</span> TESTOWNER A </div>'
+        '<div class="result-subline"><span class="bold-light">INDIRECT:</span> TESTOWNER B </div>'
+        '<span class="result-subline"><span class="bold-light">Sub</span> <span>TEST'
+        ' SUBDIVISION</span></span><span class="result-subline"><span class="bold-light">Sct'
+        "</span> <span>21</span></span></div>"
+    )
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "POST":
+            return 200, "1 Results Found" + block
+        return 200, HEL_HOME  # the disclaimer URL lands on the search page
+
+    a, site = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                       county_fips="41071")  # fmt: skip
+    d = a.search(DAY).docs[0]
+    assert (d["code"], d["filed"], d["grantors"], d["grantees"]) == (
+        "DEED OF TRUST", "06/02/2025", ["TESTOWNER A"], ["TESTOWNER B"])  # fmt: skip
+    assert d["legal"] == ["Sub TEST SUBDIVISION Sct 21"]
+    assert not any(u.endswith("/Disclaimer") for m, u, _ in site.calls if m == "POST")
+
+
+def test_helion_refuses_an_answer_without_a_count() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, HEL_HOME if m == "GET" else "oops"),
+                    base_url=HEL_BASE, state="OR", county_fips="41053")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no result count"):
+        a.search(DAY)
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, "<html></html>"), base_url=HEL_BASE,
+                    state="OR", county_fips="41053")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no recording-date form"):
+        a.search(DAY)
+
+
+def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> None:
+    codes = {**CODES, "DR": CodeSpec("RELEASE", "other", "other", "releases", "DR")}
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, ""), codes=codes, state="OR",
+                    county_fips="41053", base_url=HEL_BASE)  # fmt: skip
+    rel = dict(_doc("2025-004001", "DR", ["TESTOWNER A"], ["TESTOWNER B"]),
+               refs=["2023-009317", "2023-009317", "2025-004001"])  # fmt: skip
+    dot = dict(_doc("2025-004002", "D/T", ["TESTOWNER A"], ["TESTOWNER B"]), refs=["2020-1"])
+    refs = _of(_norm(a, _body([rel, dot])), "instrument_ref")
+    assert [(r["from_uid"], r["to_uid"], r["ref_type"]) for r in refs] == [
+        ("nc.testcounty.recorder_index:2025-004001",
+         "nc.testcounty.recorder_index:2023-009317", "releases")]  # fmt: skip
+
+
+def test_helion_reads_an_empty_day() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, (HEL_HOME if method == "GET" else "<p>No matching results found</p>")
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR", county_fips="41069")
+    found = a.search(DAY)
+    assert (found.total, found.read, found.docs) == (0, 0, [])
+
+
+# --- Computer Arts --------------------------------------------------------------------------
+
+CA_BASE = "https://rec.test/"
+
+
+def _ca_row(n: int, kind: str, desc: str = "LOT 1 TEST SUBDIVISION") -> str:
+    return (f"<tr><td>{n}</td><td>06/02/2025</td><td>1</td><td>TESTOWNER SUBMITTER</td><td>"
+            f"</td><td>{kind}</td><td>{desc}</td></tr>")  # fmt: skip
+
+
+def _ca_day(rows: list[str]) -> str:
+    body = "".join(rows) or (
+        '<tr><td colspan="6"> No records were found for the search critera: </td></tr>'
+    )
+    return f"<table><thead><tr><th>Instrument#</th></tr></thead><tbody>{body}</tbody></table>"
+
+
+def _ca_detail(n: int, kind: str, desc: str, names: list[tuple[str, str]]) -> str:
+    rows = "".join(f"<tr><td>{name}</td><td>{side}</td></tr>" for name, side in names)
+    return (f'<input id="INNUMB" name="INNUMB" readonly="readonly" type="text" value="{n}" />'
+            f'<textarea id="FullType" name="FullType"> 310 {kind} </textarea>'
+            f'<textarea id="INDES1" name="INDES1" rows="2"> {desc} </textarea>'
+            '<input id="FullSection" name="FullSection" type="text" value=" / / / " />'
+            "<h3>Grantors / Grantees</h3><table><thead><tr><th>Name</th><th>Type</th></tr>"
+            f"</thead><tbody>{rows}</tbody></table>")  # fmt: skip
+
+
+def test_computer_arts_searches_the_day_then_reads_each_kept_document() -> None:
+    details = {
+        "101": _ca_detail(101, "D/T", "LOT 1 TEST SUBDIVISION",
+                          [("TESTOWNER ANNE", "R - Grantor"), ("TESTOWNER BANK", "E - Grantee"),
+                           ("TESTOWNER NOTARY", "N - Notary")]),
+        "102": _ca_detail(102, "DEED", "RELEASE OF #000099 / #000098",
+                          [("TESTOWNER BOB", "R - Grantor"), ("TESTOWNER CAROL", "E - Grantee")]),
+    }  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "/Home/InstDetails/" in url:
+            return 200, details[url.rsplit("/", 1)[1]]
+        assert form["FromDate"] == form["ToDate"] == "2025-06-02" and "NameSearch=&" in url
+        return 200, _ca_day([_ca_row(101, "D/T"), _ca_row(102, "DEED", "X"),
+                             _ca_row(103, "MARR")])  # fmt: skip
+
+    a, site = _adapter(ca.ComputerArts, handler, base_url=CA_BASE, state="ID",
+                       county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap) == (3, "documents", 3, ca.CAP)
+    assert [d["number"] for d in found.docs] == ["101", "102"]  # the excluded type is not read
+    assert not any(u.endswith("/103") for _m, u, _f in site.calls)
+    first, second = found.docs
+    assert (first["grantors"], first["grantees"], first["unsided"]) == (
+        ["TESTOWNER ANNE"],
+        ["TESTOWNER BANK"],
+        1,
+    )
+    assert first["legal"] == ["LOT 1 TEST SUBDIVISION"] and first["refs"] == []
+    assert second["refs"] == ["000099", "000098"]
+    assert (second["book"], second["page"]) == (None, None)
+
+
+def test_computer_arts_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _adapter(ca.ComputerArts, lambda m, u, f: (200, _ca_day([])), base_url=CA_BASE,
+                    state="ID", county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.docs) == (0, [])
+    b, _ = _adapter(ca.ComputerArts, lambda m, u, f: (200, "<p>Server Error</p>"),
+                    base_url=CA_BASE, state="ID", county_fips="16087")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+
+    def no_detail(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, ("<p>nothing</p>" if "InstDetails" in url else _ca_day([_ca_row(5, "DEED")]))
+
+    c, _ = _adapter(ca.ComputerArts, no_detail, base_url=CA_BASE, state="ID",
+                    county_fips="16087")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no detail page for 5"):
+        c.search(DAY)
+
+
+# --- BIS name-pick (Forsyth) ----------------------------------------------------------------
+
+BNP_BASE = "https://deeds.test/"
+
+
+def _bnp_pick(picks: list[tuple[int, int]]) -> str:
+    boxes = "".join(f"<input type = 'checkbox' value = '{e}' name = 'entityID[{e}]' id='{e}' "
+                    f"onchange=\"updateRecCount('{n}','{e}')\">" for e, n in picks)  # fmt: skip
+    return (f"<script>var totalReturned = '{sum(n for _, n in picks)}';</script>"
+            f"<p>{len(picks)} Names Found / &nbsp;Records Found</p><form name='frm'>{boxes}"
+            "</form>")  # fmt: skip
+
+
+def _bnp_group(name: str, side: str, rows: list[tuple[int, str, str]]) -> str:
+    out = (f"<tr><td colspan = 7 bgcolor = '#CCCCCC'>\n <b>{name} ({side}) </b></td></tr>"
+           "<tr><td width = '10%'><b>Date</td></tr>")  # fmt: skip
+    for n, kind, ref in rows:
+        cite = f'<a href="forsythDetailScreen.php?inst_num={ref}">RE 1 2</a>' if ref else " &nbsp;"
+        out += (f'<tr bgcolor="#FFFFFF">\n<td>\n<a href="forsythDetailScreen.php?inst_num={n}">'
+                f"\n06/02/2025</a></td><td>RE-003866-002557 &nbsp;</td><td>{kind} &nbsp;</td>"
+                f"<td>LOT 1 TEST SUBDIVISION &nbsp;</td><td>TESTOWNER OTHER &nbsp;</td>"
+                f"<td>{cite}</td><td>Img</td></tr>")  # fmt: skip
+    return out
+
+
+def test_bis_namepick_batches_stay_under_the_display_cap() -> None:
+    assert bnp.batches([("1", 1500), ("2", 400), ("3", 200), ("4", 2500), ("5", 1)]) == [
+        ["1", "2"],
+        ["3"],
+        ["4"],
+        ["5"],
+    ]
+
+
+def test_bis_namepick_picks_every_name_then_merges_the_listing() -> None:
+    listing = (_bnp_group("TESTOWNER ANNE", "Grantor", [(2025000001, "DEED OF TRUST", 0)])
+               + _bnp_group("TESTOWNER BANK", "Grantee", [(2025000001, "DEED OF TRUST", 0)])
+               + _bnp_group("TESTOWNER BOB", "Grantor", [(2025000002, "SATISFACTION",
+                                                          2006005415)]))  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("testNameSearch.php?Accept=Accept"):
+            return 200, "<form></form>"
+        if url.endswith("testNamePick.php"):
+            assert form["start_date"] == form["end_date"] == "06/02/2025"
+            assert form["last_name"] == "" and form["instType[ALL]"] == "ALL"
+            return 200, _bnp_pick([(11, 1), (12, 1), (13, 1)])
+        assert url.endswith("testNameDisplay.php")
+        assert sorted(k for k in form if k.startswith("entityID")) == [
+            "entityID[11]",
+            "entityID[12]",
+            "entityID[13]",
+        ]
+        return 200, f"<table>{listing}</table>"
+
+    a, _ = _adapter(bnp.BisNamePick, handler, base_url=BNP_BASE)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.pages) == (3, "party rows", 3, 1)
+    first, second = found.docs
+    assert first["number"] == "2025000001" and first["code"] == "DEED OF TRUST"
+    assert (first["grantors"], first["grantees"]) == (["TESTOWNER ANNE"], ["TESTOWNER BANK"])
+    assert (first["book"], first["page"], first["refs"]) == ("3866", "2557", [])
+    assert second["refs"] == ["2006005415"] and second["grantees"] == []
+
+
+def test_bis_namepick_refuses_missing_counts_and_short_listings() -> None:
+    a, _ = _adapter(bnp.BisNamePick, lambda m, u, f: (200, "<p>Error</p>"), base_url=BNP_BASE)
+    with pytest.raises(di.SearchRefused, match="no name count"):
+        a.search(DAY)
+
+    def short(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("NamePick.php"):
+            return 200, _bnp_pick([(11, 2)])
+        return 200, _bnp_group("TESTOWNER ANNE", "Grantor", [(1, "DEED", 0)])
+
+    b, _ = _adapter(bnp.BisNamePick, short, base_url=BNP_BASE)
+    with pytest.raises(di.SearchRefused, match="1 records read, the site counts 2"):
+        b.search(DAY)
+
+
+def test_bis_namepick_reads_an_empty_day_without_a_listing() -> None:
+    empty = "<p>0 Names Found / &nbsp;Records Found</p><script>var totalReturned = '';</script>"
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert not url.endswith("NameDisplay.php")
+        return 200, empty if url.endswith("NamePick.php") else "<form></form>"
+
+    a, _ = _adapter(bnp.BisNamePick, handler, base_url=BNP_BASE)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.docs) == (0, 0, 0, [])
+
+
+# --- mtcounty.com Document Search (Lincoln MT) ------------------------------------------------
+
+MTW_BASE = "https://webx.test/"
+MTW_CODES = {**CODES, "SAT/MORT": CodeSpec("RELEASE", "other", "other", "releases", "SAT/MORT")}
+_MTW_HEAD = (
+    "<html><body><table><tr><th>Document #</th><th>Document Date</th><th>Receipt Date</th>"
+    "<th>Document Type</th><th>Grantor</th><th>Grantee</th><th>Legal</th></tr>"
+)
+_MTW_END = '<tr><td colspan="7"><hr /></td></tr>\r\n  <!---</div>--->\r\n  </table>\r\n  '
+
+
+def _mtw_row(n: int, kind: str, grantors: list[str], grantees: list[str]) -> str:
+    link = f'<a href="./bmsrdl.php?customer_id=188&doc_numb={n}&func=webdoc2">{n}</td>'
+    names = ["".join(f"{x}   \n" for x in side) for side in (grantors, grantees)]
+    return (f'<tr><td class="docColumn">{link}<td>05-29-2025</td><td>06-02-2025</td>'
+            f"<td>{kind}</td><td>{names[0]}</td><td>{names[1]}</td>"
+            "<td>LOT 1 TEST SUBDIVISION\nN 40'\n</td></tr>")  # fmt: skip
+
+
+def _mtw_day(rows: list[str]) -> str:
+    if not rows:
+        return ("<html><body><div>No records returned for this search, please click the Doc "
+                "Search menu item to search again.</div></div>\r\n </table>\r\n")  # fmt: skip
+    return _MTW_HEAD + "".join(rows) + _MTW_END
+
+
+def _mtw_detail(n: int, refs: list[int]) -> str:
+    cited = "".join(f"{r}<br>" for r in refs)
+    return (f'<html><ul><li class="listDetail doc"><span>Document #</span> <span>{n}</span></li>'
+            '<li class="listDetail doc"><span>Book</span> <span>410</span></li>'
+            '<li class="listDetail doc"><span>Page</span> <span>337</span></li></ul>'
+            '<li><span class="lableText heading">Reference from Other Document (to)</span></li>'
+            f"\n  <li>{cited}  </li>"
+            '<li><span class="lableText heading">Reference from Other Document (from)<span></li>'
+            "<li>999999<br>TESTOWNER NOTE</li></html>")  # fmt: skip
+
+
+def _mtw_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    site = FakeSite(handler)
+    config = dataclasses.replace(CONFIG, platform=mtw.PLATFORM, base_url=MTW_BASE, state="MT",
+                                 county_fips="30053", codes=MTW_CODES)  # fmt: skip
+    cls = type("T", (mtw.MtcountyWebx,), {"source_id": config.source_id, "config": config,
+                                          "customer_id": "188"})  # fmt: skip
+    client = PoliteClient(min_interval_s=0, retries=0, transport=mtw.answers_as_ok(site.get),
+                          post_transport=site.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), site
+
+
+def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url.startswith(MTW_BASE + "bmsrdl.php?customer_id=188&")
+        if form.get("func") == "webdoc2":
+            return 200, _mtw_detail(int(form["doc_numb"]), [313548])
+        assert form["LDSTARTDATE"] == form["LDENDDATE"] == "06/02/2025"
+        assert form["body_include"] == "doc_search_list"
+        return 500, _mtw_day([
+            _mtw_row(101, "DEED", ["TESTOWNER, ANNE", "TESTOWNER, BOB"], ["TESTOWNER, CAROL"]),
+            _mtw_row(102, "SAT/MORT", ["TESTOWNER BANK"], ["TESTOWNER, ANNE"]),
+            _mtw_row(103, "MARR", ["TESTOWNER, DAN"], ["TESTOWNER, EVE"]),
+        ])  # fmt: skip
+
+    a, site = _mtw_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap) == (3, "documents", 3, None)
+    deed, sat = found.docs  # the excluded type is dropped
+    assert deed["grantors"] == ["TESTOWNER, ANNE", "TESTOWNER, BOB"]
+    assert deed["grantees"] == ["TESTOWNER, CAROL"] and deed["filed"] == "06/02/2025"
+    assert deed["legal"] == ["LOT 1 TEST SUBDIVISION", "N 40'"]
+    assert (deed["book"], deed["page"], deed["refs"]) == (None, None, [])
+    assert (sat["book"], sat["page"], sat["refs"]) == ("410", "337", ["313548"])
+    read = [f.get("doc_numb") for _m, _u, f in site.calls if f.get("func") == "webdoc2"]
+    assert read == ["102"]  # only the type with a ref is opened
+    assert a.search_url == MTW_BASE + "bmsrdl.php?customer_id=188"
+
+
+def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> None:
+    a, _ = _mtw_adapter(lambda m, u, f: (500, _mtw_day([])))
+    assert (a.search(DAY).total, a.search(DAY).docs) == (0, [])
+    whole = _mtw_day([_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])])
+    b, _ = _mtw_adapter(lambda m, u, f: (500, whole[: len(whole) // 2]))
+    with pytest.raises(RuntimeError, match="HTTP 500"):  # a cut page stays a server error
+        b.search(DAY)
+    c, _ = _mtw_adapter(lambda m, u, f: (200, "<html><p>Search</p></html>"))
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        c.search(DAY)
+
+    def no_detail(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if form.get("func") == "webdoc2":
+            return 200, "<html><p>nothing</p></html>"
+        return 500, _mtw_day([_mtw_row(7, "SAT/MORT", ["TESTOWNER BANK"], ["TESTOWNER, A"])])
+
+    d, _ = _mtw_adapter(no_detail)
+    with pytest.raises(di.SearchRefused, match="no detail page for 7"):
+        d.search(DAY)
+
+
+def test_mtcounty_webx_passes_only_whole_answers_as_ok() -> None:
+    whole = _mtw_day([_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])])
+    assert mtw.is_answer(whole.encode()) and mtw.is_answer(_mtw_day([]).encode())
+    assert not mtw.is_answer(whole[:-40].encode())
+    assert not mtw.is_answer(b"<html><h1>Internal Server Error</h1></html>")
+    wrapped = mtw.answers_as_ok(lambda u, h, t: (500, b"<h1>Internal Server Error</h1>", "x"))
+    assert wrapped("https://webx.test/", {}, 1.0)[0] == 500
