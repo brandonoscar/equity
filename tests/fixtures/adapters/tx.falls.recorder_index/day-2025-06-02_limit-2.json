@@ -1,0 +1,292 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "459",
+   "code": "AFFIDAVIT",
+   "filed": "06/03/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER DFAD76"
+   ],
+   "legal": [],
+   "number": "2025-00019850",
+   "page": "780"
+  },
+  {
+   "book": "459",
+   "code": "HOSPITAL LIEN",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 3F4543"
+   ],
+   "grantors": [
+    "TESTOWNER F57466"
+   ],
+   "legal": [],
+   "number": "2025-00019849",
+   "page": "779"
+  },
+  {
+   "book": "459",
+   "code": "APPOINT SUB TRUSTEE",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 359276 LLC",
+    "TESTOWNER 4187D8",
+    "TESTOWNER 95846F",
+    "TESTOWNER 9E81C8",
+    "TESTOWNER A62C44",
+    "TESTOWNER C9930D",
+    "TESTOWNER 73BB4E",
+    "TESTOWNER 2CE71D"
+   ],
+   "grantors": [
+    "TESTOWNER 3714A4",
+    "TESTOWNER 1CBC66"
+   ],
+   "legal": [],
+   "number": "2025-00019848",
+   "page": "774"
+  },
+  {
+   "book": "459",
+   "code": "HOSPITAL LIEN",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 3F4543"
+   ],
+   "grantors": [
+    "TESTOWNER CB18A0"
+   ],
+   "legal": [],
+   "number": "2025-00019842",
+   "page": "768"
+  },
+  {
+   "book": "459",
+   "code": "GIFT DEED",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 460ED6"
+   ],
+   "grantors": [
+    "TESTOWNER FDCFDA",
+    "TESTOWNER AA7E5C"
+   ],
+   "legal": [],
+   "number": "2025-00019840",
+   "page": "764"
+  },
+  {
+   "book": "459",
+   "code": "WARRANTY DEED",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 514D07"
+   ],
+   "grantors": [
+    "TESTOWNER 774A14",
+    "TESTOWNER 258DD6"
+   ],
+   "legal": [],
+   "number": "2025-00019841",
+   "page": "766"
+  },
+  {
+   "book": "459",
+   "code": "REL OF LIEN",
+   "filed": "06/03/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 108730 CORP"
+   ],
+   "legal": [],
+   "number": "2025-00019839",
+   "page": "762"
+  },
+  {
+   "book": "459",
+   "code": "REL OF LIEN",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 75FD95",
+    "TESTOWNER EEFBE0"
+   ],
+   "grantors": [
+    "TESTOWNER B33855 INC",
+    "TESTOWNER ECCD08"
+   ],
+   "legal": [],
+   "number": "2025-00019838",
+   "page": "760"
+  },
+  {
+   "book": "459",
+   "code": "DEED OF TRUST",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 21C087 NA"
+   ],
+   "grantors": [
+    "TESTOWNER 3CFE70",
+    "TESTOWNER 789C9C"
+   ],
+   "legal": [],
+   "number": "2025-00019836",
+   "page": "746"
+  },
+  {
+   "book": "459",
+   "code": "HOME EQUITY COMPLIANCE CERT & AGR",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 656FA3 NA"
+   ],
+   "grantors": [
+    "TESTOWNER 3CFE70",
+    "TESTOWNER 789C9C"
+   ],
+   "legal": [],
+   "number": "2025-00019837",
+   "page": "755"
+  },
+  {
+   "book": "459",
+   "code": "AFDT HEIRSHIP",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 5002E7",
+    "TESTOWNER 42E66C"
+   ],
+   "legal": [],
+   "number": "2025-00019835",
+   "page": "744"
+  },
+  {
+   "book": "459",
+   "code": "NOTICE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E10BC3"
+   ],
+   "grantors": [
+    "TESTOWNER 3ACBD6"
+   ],
+   "legal": [],
+   "number": "2025-00019834",
+   "page": "741"
+  },
+  {
+   "book": "459",
+   "code": "PARTIAL RELEASE OF LIENS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 176CFE",
+    "TESTOWNER 800C4E"
+   ],
+   "grantors": [
+    "TESTOWNER E564E6"
+   ],
+   "legal": [],
+   "number": "2025-00019833",
+   "page": "738"
+  },
+  {
+   "book": "459",
+   "code": "RIGHT OF WAY EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1628B8"
+   ],
+   "grantors": [
+    "TESTOWNER B3C742"
+   ],
+   "legal": [],
+   "number": "2025-00019832",
+   "page": "736"
+  },
+  {
+   "book": "459",
+   "code": "EXTENSION R/E NOTE & LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 98CD62"
+   ],
+   "grantors": [
+    "TESTOWNER 56A5E6",
+    "TESTOWNER 89C3B7",
+    "TESTOWNER 34955E",
+    "TESTOWNER 09056F"
+   ],
+   "legal": [],
+   "number": "2025-00019829",
+   "page": "726"
+  },
+  {
+   "book": "459",
+   "code": "EXTENSION R/E NOTE & LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 98CD62"
+   ],
+   "grantors": [
+    "TESTOWNER 2B6D28",
+    "TESTOWNER 798729",
+    "TESTOWNER 4B18EA"
+   ],
+   "legal": [],
+   "number": "2025-00019830",
+   "page": "729"
+  },
+  {
+   "book": "459",
+   "code": "TEXAS HOME EQUITY AFFIDAVIT & AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 479D53"
+   ],
+   "grantors": [
+    "TESTOWNER CD55AC",
+    "TESTOWNER E0388F"
+   ],
+   "legal": [],
+   "number": "2025-00019827",
+   "page": "703"
+  },
+  {
+   "book": "459",
+   "code": "TX HO EQUITY SEC INS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 771AFF"
+   ],
+   "grantors": [
+    "TESTOWNER E0388F",
+    "TESTOWNER CD55AC"
+   ],
+   "legal": [],
+   "number": "2025-00019828",
+   "page": "709"
+  },
+  {
+   "book": "459",
+   "code": "AFDT TO PUBLIC",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 0C6128"
+   ],
+   "legal": [],
+   "number": "2025-00019826",
+   "page": "702"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 71,
+ "total": 71,
+ "unit": "party rows"
+}

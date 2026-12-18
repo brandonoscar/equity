@@ -49,9 +49,22 @@ def test_kinds_first_match_wins() -> None:
     assert dp.kind_of(["DEFAULT JUDGMENT in favor of plaintiff"], cfg) == "judgment"
     assert dp.kind_of(["Clerk's Judgment"], cfg) == "judgment"
     assert dp.kind_of(["SATISFACTION of Judgment"], cfg) == "satisfaction"
+    for paid in ("Acknowledgment of Satisfaction", "Judgment satisfied in full",
+                 "NOTICE that the judgment has been fully satisfied"):  # fmt: skip
+        assert dp.kind_of([paid], cfg) == "satisfaction", paid
+    seal = ("ORDER granting 83 Letter Motion to Seal.    After review, the Court is satisfied "
+            "that sealing the exhibits is proper")  # fmt: skip
+    assert dp.kind_of([seal], cfg) != "satisfaction"
+    assert dp.kind_of(["PARTIAL SATISFACTION of Judgment"], cfg) == "partial_satisfaction"
+    ask = "MOTION for Entry of Satisfaction of Judgment by Defendant"
+    assert dp.kind_of([ask], cfg) == "satisfaction_motion"
     assert dp.kind_of(["Motion for post-judgment discovery"], cfg) == "post_judgment_discovery"
     assert dp.kind_of(["WRIT of Garnishment issued"], cfg) == "execution"
     assert dp.kind_of(["Notice of Assignment of Judgment"], cfg) == "assignment"
+    settled = "Unopposed MOTION for Settlement (Preliminary Approval of Class Action Settlement)"
+    assert dp.kind_of([settled], cfg, own=settled) == "class_settlement"
+    final = "ORDER that the Motion for Final Approval of the Settlement Agreement is APPROVED"
+    assert dp.kind_of([final], cfg, own=final) == "class_settlement"
     heading = "CLERK'S JUDGMENT re: 39 Order. Post-judgment interest at the statutory rate."
     assert dp.kind_of([heading], cfg, own=heading) == "judgment"
     motion = "MOTION for Default Judgment as to TESTOWNER LLC"

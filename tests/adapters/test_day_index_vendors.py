@@ -1,0 +1,445 @@
+"""BIS "The Lookup" (NC), eDocTec PublicRecords (TX) and DuProcess Web Inquiry (MS): the shared
+day-index base and the three vendor parsers. Offline, pseudonymous."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from collections.abc import Callable, Mapping
+from datetime import UTC, date, datetime
+from typing import Any
+from urllib.parse import parse_qs, urlsplit
+
+import pytest
+import yaml
+
+from equity.adapters import bis_lookup as bis
+from equity.adapters import day_index as di
+from equity.adapters import duprocess as dup
+from equity.adapters import edoctec_records as edt
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.http import PoliteClient
+from equity.adapters.recorder_platform import ChallengeError, CodeSpec
+from equity.adapters.registry import REGISTRY
+from equity.adapters.rows import canonical_json
+from equity.config import CONFIG_DIR, source_params
+
+AT = datetime(2026, 12, 17, 12, tzinfo=UTC)
+DAY = date(2025, 6, 2)
+TERMS = {"url": "https://x.test/", "summary": "test", "checked_on": "x",
+         "robots_checked_on": "x", "cost_model": "free"}  # fmt: skip
+CODES = {
+    "D/T": CodeSpec("DEED_OF_TRUST", "borrower", "lender", None, "D/T"),
+    "DEED": CodeSpec("DEED", "grantor", "grantee", None, "DEED"),
+    "FTL": CodeSpec("TAX_LIEN_FEDERAL", "other", "other", None, "FTL"),
+}
+CONFIG = di.DayIndexConfig(
+    platform=bis.PLATFORM,
+    source_id="nc.testcounty.recorder_index",
+    name="Test County NC Register of Deeds",
+    state="NC",
+    county_name="Test",
+    county_fips="37011",
+    base_url="https://search.test/",
+    first_day=date(2026, 12, 1),
+    index_lag_days=7,
+    skip_names=frozenset({"PUBLIC"}),
+    codes=CODES,
+    creditor_sides={"FTL": "us_government"},
+    excluded=frozenset({"MARR"}),
+    terms=TERMS,
+)
+
+Handler = Callable[[str, str, dict[str, str]], tuple[int, str]]
+
+
+class FakeSite:
+    """Answers (method, url, form) with a handler; robots.txt is 404."""
+
+    def __init__(self, handler: Handler) -> None:
+        self.handler = handler
+        self.calls: list[tuple[str, str, dict[str, str]]] = []
+
+    def _answer(self, method: str, url: str, form: dict[str, str]) -> tuple[int, bytes, str]:
+        self.calls.append((method, url, form))
+        if url.endswith("/robots.txt"):
+            return 404, b"", "text/html"
+        status, body = self.handler(method, url, form)
+        return status, body.encode(), "text/html"
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        query = {k: v[0] for k, v in parse_qs(urlsplit(url).query).items()}
+        return self._answer("GET", url, query)
+
+    def post(self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+             ) -> tuple[int, bytes, str]:  # fmt: skip
+        form = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        return self._answer("POST", url, form)
+
+
+def _adapter(base: type[di.DayIndexAdapter], handler: Handler, **cfg: Any
+             ) -> tuple[di.DayIndexAdapter, FakeSite]:  # fmt: skip
+    site = FakeSite(handler)
+    config = dataclasses.replace(CONFIG, **cfg)
+    cls = type("T", (base,), {"source_id": config.source_id, "config": config})
+    client = PoliteClient(min_interval_s=0, retries=0, transport=site.get,
+                          post_transport=site.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), site
+
+
+def _norm(a: di.DayIndexAdapter, body: Mapping[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    f = Fetched(a.source_id, "https://search.test/", AT, 200, canonical_json(body),
+                "application/json")  # fmt: skip
+    return [(r.table, dict(r.row)) for r in a.normalize(f)]
+
+
+def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any]]:
+    return [r for t, r in out if t == table]
+
+
+def _doc(number: str, code: str, grantors: list[str], grantees: list[str]) -> dict[str, Any]:
+    return {"number": number, "filed": "06/02/2025", "code": code, "book": "1378",
+            "page": "589", "legal": ["LOT 1 TEST SUBDIVISION"], "grantors": grantors,
+            "grantees": grantees}  # fmt: skip
+
+
+def _body(docs: list[dict[str, Any]], **over: Any) -> dict[str, Any]:
+    b = {"day": "2025-06-02", "total": len(docs), "unit": "documents", "read": len(docs),
+         "cap": None, "pages": 1, "partial": False, "docs": docs}  # fmt: skip
+    b.update(over)
+    return b
+
+
+# --- config -------------------------------------------------------------------------------
+
+
+def _raw(**over: Any) -> dict[str, Any]:
+    d: dict[str, Any] = {
+        "platform": bis.PLATFORM, "source_id": "nc.testcounty.recorder_index", "name": "x",
+        "state": "NC", "county_name": "Test", "county_fips": "37011",
+        "base_url": "https://search.test/", "first_day": "2016-12-11", "index_lag_days": 14,
+        "terms": TERMS,
+        "codes": {"D/T": {"name": "D/T", "doc_type": "DEED_OF_TRUST", "grantors": "borrower",
+                          "grantees": "lender"}},
+        "exclude_codes": {"MARR": "MARR"},
+    }  # fmt: skip
+    d.update(over)
+    return d
+
+
+def test_load_config_and_its_checks() -> None:
+    cfg = di.load_config(_raw())
+    assert cfg.first_day == date(2016, 12, 11) and cfg.excluded == frozenset({"MARR"})
+    assert cfg.codes["D/T"].doc_type == "DEED_OF_TRUST"
+    bad: list[dict[str, Any]] = [
+        {"county_fips": "48001"},
+        {"state": "ZZ"},
+        {"base_url": "https://search.test"},
+        {"base_url": "ftp://search.test/"},
+        {"exclude_codes": {"D/T": "D/T"}},
+        {"codes": {"X": {"doc_type": "NOPE", "grantors": "other", "grantees": "other"}}},
+        {"codes": {"X": {"doc_type": "OTHER", "grantors": "other", "grantees": "other",
+                         "creditor_side": "nowhere"}}},
+    ]  # fmt: skip
+    for over in bad:
+        with pytest.raises(ValueError, match=r"config/recorders/nc\.testcounty"):
+            di.load_config(_raw(**over))
+
+
+FACTORIES = (bis.bis_lookup_adapters, edt.edoctec_records_adapters, dup.duprocess_adapters)
+
+
+def test_committed_configs_are_registered_and_wired() -> None:
+    debt_kinds = yaml.safe_load((CONFIG_DIR / "debt_kinds.yaml").read_text())
+    refresh = yaml.safe_load((CONFIG_DIR / "refresh.yaml").read_text())
+    kinds = json.dumps(debt_kinds)
+    sources = json.dumps(refresh)
+    registered = {c.source_id for c in REGISTRY}
+    for factory in FACTORIES:
+        classes = factory()
+        assert classes, factory.__name__
+        for cls in classes:
+            cfg = cls.config
+            assert cls.source_id in registered
+            assert cfg.first_day == date(2016, 12, 11), cls.source_id  # owner decision
+            assert float(source_params(cls.source_id)["min_interval_s"]) >= di.MIN_INTERVAL_S
+            assert f'"{cls.source_id}"' in kinds and f'"{cls.source_id}"' in sources
+            assert cfg.terms["summary"] and cfg.terms["checked_on"]
+            assert all(spec.name for spec in cfg.codes.values()), cls.source_id
+
+
+def test_partitions_are_days_and_need_first_day() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""))
+    days = [p["day"] for p in a.partitions()]
+    assert days[0] == "2026-12-01" and days[-1] == "2026-12-10"
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""), first_day=None)
+    with pytest.raises(RuntimeError, match="first_day"):
+        list(a.partitions())
+
+
+# --- normalize ----------------------------------------------------------------------------
+
+
+def test_normalize_instrument_parties_and_roles() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""))
+    out = _norm(a, _body([
+        _doc("2025002629", "D/T", ["TESTOWNER A", "TESTOWNER B"], ["TESTOWNER BANK", "PUBLIC"]),
+        _doc("2025002630", "FTL", ["UNITED STATES OF AMERICA"], ["TESTOWNER C"]),
+        _doc("2025002631", "MARR", ["TESTOWNER D"], ["TESTOWNER E"]),
+        _doc("2025002632", "ZZNEW", ["TESTOWNER F"], []),
+        _doc("2025002629", "D/T", ["TESTOWNER A"], []),
+    ]))  # fmt: skip
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert set(inst) == {"2025002629", "2025002630", "2025002632"}  # excluded, dupe dropped
+    dt = inst["2025002629"]
+    assert dt["instrument_uid"] == "nc.testcounty.recorder_index:2025002629"
+    assert (dt["doc_type"], dt["book"], dt["page"]) == ("DEED_OF_TRUST", "1378", "589")
+    assert dt["recorded_on"] == DAY and dt["legal_desc_raw"] == "LOT 1 TEST SUBDIVISION"
+    assert inst["2025002632"]["doc_type"] == "OTHER"
+    assert inst["2025002632"]["doc_type_raw"] == "ZZNEW"
+    roles = {(p["instrument_uid"][-4:], p["role"]) for p in _of(out, "instrument_party")}
+    assert ("2629", "borrower") in roles and ("2629", "lender") in roles
+    assert ("2630", "creditor") in roles and ("2630", "debtor") in roles
+    names = {p["raw_name"] for p in _of(out, "party")}
+    assert "PUBLIC" not in names
+    issues = {r["issue_code"] for r in _of(out, "data_issue")}
+    assert issues == {"unknown_doc_code"}
+
+
+def test_normalize_flags_short_and_capped_days() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""))
+    docs = [_doc("1", "DEED", ["TESTOWNER A"], ["TESTOWNER B"])]
+    out = _norm(a, _body(docs, total=1000, read=999, cap=1000, unit="party rows"))
+    issues = {r["issue_code"] for r in _of(out, "data_issue")}
+    assert issues == {"search_rows_missing", "search_capped"}
+    out = _norm(a, _body(docs, total=5, read=1, partial=True))
+    assert not _of(out, "data_issue")
+
+
+def test_normalize_refuses_future_and_undated_documents() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""))
+    future = dict(_doc("9", "DEED", ["TESTOWNER A"], []), filed="01/01/2027")
+    undated = dict(_doc("8", "DEED", ["TESTOWNER A"], []), filed="")
+    out = _norm(a, _body([future, undated]))
+    assert not _of(out, "instrument")
+    issues = sorted(r["issue_code"] for r in _of(out, "data_issue"))
+    assert issues == ["missing_doc_type_or_recorded_date", "recorded_after_retrieval"]
+
+
+def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, ""))
+    body = _body([_doc("1", "DEED", ["ANN LEE", "PUBLIC"], ["BOB RAY"])])
+    body["docs"][0]["legal"] = ["LT 4 MAPLE RIDGE"]
+    out = json.loads(type(a).scrub_fixture(canonical_json(body)))
+    d = out["docs"][0]
+    assert d["grantors"][0].startswith("TESTOWNER") and d["grantors"][1] == "PUBLIC"
+    assert d["grantees"][0].startswith("TESTOWNER") and d["legal"] == [di.TEST_LEGAL]
+
+
+# --- BIS ----------------------------------------------------------------------------------
+
+
+def _bis_row(number: str, code: str, side: str, name: str) -> str:
+    return (
+        f'<tr id="{number}" class="">\n<td><font class="invisibleText">20250602</font><br/>'
+        f"<a href=\"javascript: loadDetailsScreen('{number}');\" onclick=\"changeColor('l');\""
+        f' id="link_{number}">\n 06/02/2025&nbsp;\n</a></td>'
+        f'<td class="summary" id="{number}">RB 1378  589  &nbsp; </td>'
+        f'<td class="summary" id="{number}">{code}&nbsp;</td>'
+        f'<td class="summary" id="{number}">\n PD:LOT 1 TEST SUBDIVISION\n &nbsp;</td>'
+        f'<td class="summary" id="{number}">   {side}&nbsp;</td>'
+        f'<td class="summary" id="{number}">{name}</td>'
+        f'<td class="summary"\n id="{number}">TESTOWNER REVERSE</td>'
+        "<td><a href=\"javascript:loadDetailsScreen('2026004287');\">SAT 1417 903 (1)</a></td>"
+        "<td></td></tr>"
+    )
+
+
+BIS_MENU = ('<form method="post" action="content.php?4445084" name="name_form" '
+            'id="name_form"><input name="last_name"/></form>')  # fmt: skip
+
+
+def _bis_answer(total: int) -> str:
+    rows = (_bis_row("2025002629", "D/T", "GRANTOR", "TESTOWNER A")
+            + _bis_row("2025002629", "D/T", "GRANTEE", "TESTOWNER BANK")
+            + _bis_row("2025002630", "DEED", "GRANTEE", "TESTOWNER C"))  # fmt: skip
+    return f"<table id='results'>{rows}</table><script>\n\tvar totalRecords = {total}\n</script>"
+
+
+def test_bis_search_reads_the_day_and_merges_party_rows() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("index.php") and method == "GET":
+            return 200, "<form action='index.php'><input type='submit' name='Accept'></form>"
+        if url.endswith("index.php"):
+            assert form == {"Accept": "Accept"}
+            return 200, BIS_MENU
+        assert url == "https://search.test/content.php?4445084"
+        assert form["start_date"] == form["end_date"] == "06/02/2025"
+        assert form["last_name"] == "" and form["instType[ALL]"] == "ALL"
+        return 200, _bis_answer(3)
+
+    a, site = _adapter(bis.BisLookup, handler)
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert (body["total"], body["read"], body["cap"]) == (3, 3, bis.ANSWER_CAP)
+    docs = {d["number"]: d for d in body["docs"]}
+    assert docs["2025002629"]["grantors"] == ["TESTOWNER A"]
+    assert docs["2025002629"]["grantees"] == ["TESTOWNER BANK"]
+    assert docs["2025002629"]["legal"] == ["PD:LOT 1 TEST SUBDIVISION"]
+    assert docs["2025002630"]["grantors"] == [] and docs["2025002630"]["book"] == "1378"
+    assert [c[0] for c in site.calls if not c[1].endswith("robots.txt")] == ["GET", "POST",
+                                                                             "POST"]  # fmt: skip
+
+
+def test_bis_refuses_a_challenge_and_a_missing_count() -> None:
+    a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, '<div class="g-recaptcha"></div>'))
+    with pytest.raises(ChallengeError):
+        a.search(DAY)
+
+    def no_count(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, BIS_MENU if "index.php" in url else "<table></table>"
+
+    a, _ = _adapter(bis.BisLookup, no_count)
+    with pytest.raises(di.SearchRefused):
+        a.search(DAY)
+
+
+# --- eDocTec ------------------------------------------------------------------------------
+
+EDT_FORM = (
+    '<form action="/TestPublicRecords/" method="post">'
+    '<input name="__RequestVerificationToken" type="hidden" value="tok&amp;1" /></form>'
+)
+
+
+def _edt_row(number: str, side: str, name: str, code: str) -> str:
+    return (f"<tr>\n<td>{number}</td><td>06/02/2025</td><td>1161</td><td>248</td>"
+            f"<td>{side}</td><td>\n<strong>{name}</strong>\n</td><td>{code}</td><td>2</td>"
+            "<td><span>x.DI</span></td><td></td></tr>")  # fmt: skip
+
+
+def _edt_page(rows: list[str], docs: int, records: int) -> str:
+    return (
+        f"<h5>{docs} Documents</h5><span>{records} Total Records</span><table><tr><th>"
+        "Instrument No</th></tr>" + "".join(rows) + "</table>"
+    )
+
+
+def test_edoctec_search_pages_and_counts() -> None:
+    rows = [_edt_row(f"25-{1270 + i // 2}", "Grantor" if i % 2 else "Grantee",
+                     f"TESTOWNER {i}", "RELEASE OF LIEN") for i in range(260)]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET" and url.endswith("Home/Index"):
+            return 200, EDT_FORM
+        if method == "POST":
+            assert form["__RequestVerificationToken"] == "tok&1"
+            assert (form["DateFrom"], form["DateTo"]) == ("2025-06-02", "2025-06-03")
+            assert form["FullName"] == "" and form["PageSize"] == "200"
+            return 200, _edt_page(rows[:200], 130, 260)
+        assert url.endswith("Home/PagedSearch?page=2")
+        return 200, _edt_page(rows[200:], 130, 260)
+
+    a, _ = _adapter(edt.EdoctecRecords, handler, base_url="https://x.test/TestPublicRecords/",
+                    state="TX", county_fips="48093")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, len(found.docs)) == (260, 260, 2, 130)
+    d = found.docs[0]
+    assert d["number"] == "25-1270" and d["code"] == "RELEASE OF LIEN"
+    assert d["grantees"] == ["TESTOWNER 0"] and d["grantors"] == ["TESTOWNER 1"]
+
+
+def test_edoctec_refuses_a_document_count_it_cannot_match() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, EDT_FORM
+        return 200, _edt_page([_edt_row("25-1", "Grantor", "TESTOWNER A", "DEED")], 2, 1)
+
+    a, _ = _adapter(edt.EdoctecRecords, handler, base_url="https://x.test/T/", state="TX",
+                    county_fips="48093")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="counts 2"):
+        a.search(DAY)
+
+
+# --- DuProcess ----------------------------------------------------------------------------
+
+
+def _dup_row(n: int, kind: str) -> dict[str, Any]:
+    return {"gin": 1835313 + n, "inst_num": str(124400 + n), "file_date": "6/2/2025 10:13:16 AM",
+            "book_reel": "22L", "page": str(711 + n), "instrument_type": kind,
+            "from_party": f"TESTOWNER G{n}", "to_party": f"TESTOWNER E{n}",
+            "subdivision_name": "TEST SUBDIVISION", "lot_from": "1", "block": "",
+            "legal_section": "09", "legal_township": "01N", "legal_range": "02W",
+            "real_estate_id": "1-056 -09-012.02", "status_user": "CLERK USER"}  # fmt: skip
+
+
+_OPEN = json.dumps(json.dumps({"is_required": "false"}))
+
+
+def test_duprocess_search_and_criteria() -> None:
+    seen: list[dict[str, Any]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if "isLoginRequired" in url:
+            return 200, _OPEN
+        crit = json.loads(form["criteria_array"])
+        seen.append(crit[0])
+        if "CriteriaSearchCount" in url:
+            return 200, json.dumps(json.dumps({"Count": 2, "Max": 3000}))
+        return 200, json.dumps([_dup_row(0, "Deed Of Trust"), _dup_row(1, "WARRANTY DEED")])
+
+    a, _ = _adapter(dup.DuProcess, handler, base_url="https://x.test/DuProcessWebInquiry/",
+                    state="MS", county_fips="28029")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.cap, found.read) == (2, 3000, 2)
+    assert seen[0]["file_date_start"] == seen[0]["file_date_end"] == "06/02/2025"
+    assert seen[0]["full_name"] == "" and seen[0]["name_direction"] is True
+    d = found.docs[0]
+    assert (d["number"], d["filed"], d["code"]) == ("124400", "6/2/2025", "DEED OF TRUST")
+    assert d["grantors"] == ["TESTOWNER G0"] and d["grantees"] == ["TESTOWNER E0"]
+    assert d["legal"] == ["TEST SUBDIVISION LOT 1", "S09 T01N R02W", "PARCEL 1-056 -09-012.02"]
+    assert "CLERK USER" not in json.dumps(found.docs)
+
+
+def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> None:
+    calls: list[str] = []
+
+    def empty(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        calls.append(url)
+        if "isLoginRequired" in url:
+            return 200, _OPEN
+        return 200, json.dumps({"Count": 0, "Max": 3000})
+
+    a, _ = _adapter(dup.DuProcess, empty, base_url="https://x.test/D/", state="MS",
+                    county_fips="28029")  # fmt: skip
+    assert a.search(DAY).docs == [] and not any("CriteriaSearch?" in c for c in calls)
+    a, _ = _adapter(dup.DuProcess, lambda m, u, f: (200, _OPEN if "isLogin" in u else '"{}"'),
+                    base_url="https://x.test/D/", state="MS", county_fips="28029")  # fmt: skip
+    with pytest.raises(di.SearchRefused):
+        a.search(DAY)
+    a, _ = _adapter(dup.DuProcess, lambda m, u, f: (200, '"{}"'), base_url="https://x.test/D/",
+                    state="MS", county_fips="28029")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="isLoginRequired"):
+        a.search(DAY)
+
+
+def test_duprocess_numbers_a_row_without_inst_num_by_its_record_id() -> None:
+    rows = [dict(_dup_row(0, "DEED"), inst_num="0"), dict(_dup_row(1, "DEED"), inst_num="")]
+    rows.append(dict(_dup_row(2, "DEED"), inst_num="0", gin=0))
+    assert [d["number"] for d in dup.parse_rows(rows)] == ["GIN 1835313", "GIN 1835314", ""]
+
+
+def test_duprocess_stops_where_the_county_requires_a_login() -> None:
+    calls: list[str] = []
+
+    def gated(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        calls.append(url)
+        if "isLoginRequired" in url:
+            return 200, json.dumps(json.dumps({"is_required": "true"}))
+        return 200, json.dumps({"Count": 5, "Max": 3000})
+
+    a, _ = _adapter(dup.DuProcess, gated, base_url="https://x.test/D/", state="MS",
+                    county_fips="28029")  # fmt: skip
+    with pytest.raises(di.ChallengeError, match="requires a login"):
+        a.search(DAY)
+    assert not any("Criteria" in c for c in calls)

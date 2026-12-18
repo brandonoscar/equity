@@ -279,6 +279,8 @@ INTAKE_FIELDS: dict[str, str] = {
     "the document or record that says so (equity.matching.holders)",
     "assignment_count": "how many assignments of record (statements of one assignment merged)",
     "holder_of_record": "the assignees of the latest assignment of record, when it names them; "
+    "for a statistics-file row with a pulled docket, the filer of the latest docket entry "
+    "stating an assignment, when the docket types it as a holder (equity.intake_docket.holder); "
     "blank when no assignment is loaded (the creditor may have sold it in a record not loaded)",
     "creditor_class": "government: the source's creditors are all government "
     "(config/debt_kinds.yaml) or every creditor name matches the public "
@@ -507,11 +509,12 @@ def _companies(con: duckdb.DuckDBPyConnection) -> defaultdict[str, dict[str, lis
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
     min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
-    mortgage_sources: list[str] | None = None,
+    mortgage_sources: list[str] | None = None, unstated: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:  # fmt: skip
     """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
     With `lake`, the claims' assignments are read from their sources' stored rows, and the
-    lenders of the mortgages ahead from `mortgage_sources`."""
+    lenders of the mortgages ahead from `mortgage_sources`. A lien ahead from an `unstated`
+    source (a statistics file) is listed with no amount, not subtracted."""
     cols, data = _query(con, sql_summary, "", False, min_amount, county)
     claims = _claims(con)
     attrs, restricted = kind_attributes()
@@ -523,7 +526,7 @@ def intake_rows(
     if lake is not None and sources:
         holders.build(con, lake, sources, "intake_assignment")
         assigned = holders.by_claim(con, "intake_assignment")
-    liens_ahead.build(con, assigned=set(assigned))
+    liens_ahead.build(con, assigned=set(assigned), unstated=unstated)
     if lake is not None and mortgage_sources:
         liens_ahead.lenders(con, lake, mortgage_sources)
     ahead = liens_ahead.by_claim(con)
@@ -643,6 +646,8 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
                   solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
                   dockets: dict[str, dict[str, Any]] | None = None,
                   big: big_creditors.BigCreditors | None = None,
+                  as_of: dt.date | None = None,
+                  periods: dict[str, dict[str, Any]] | None = None,
                   ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
     """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
     carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
@@ -650,8 +655,16 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
 
     A statistics-file row whose pulled docket (`dockets`, equity.intake_docket) holds a
     judgment entry is filled from the docket and is no longer statistics_only; its docket's
-    defendants are screened in place of the file's cut names. `fjc_figure` keeps the file's
+    defendants are screened in place of the file's cut names. Any pulled docket's full party
+    names are screened again; one that holds no judgment is flagged docket_no_judgment (or
+    docket_none_held), and one whose entries say a class action settled is class_settlement.
+    A docket satisfied on or after its latest judgment entry is satisfied_after_judgment; any
+    other satisfaction entry (earlier, partial, a motion) is flagged satisfaction_entry.
+    Every judgment's entry date is checked against its state's confirmed enforcement period
+    (`periods`, config/sol.yaml): flagged, never screened out. `fjc_figure` keeps the file's
     figure, which ranks the docket queue."""
+    as_of = as_of or dt.datetime.now(dt.UTC).date()
+    periods = intake_screen.enforcement_periods() if periods is None else periods
     kept, out = [], []
     for r in rows:
         stats = r["source_id"] in screens.statistics_sources
@@ -669,6 +682,35 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
             v.amount, v.amount_source = docket_amount
         elif facts is not None:
             v.notes.append(f"docket pulled ({facts.get('status')}): no judgment entry held")
+            none = facts.get("status") != "found" or not facts.get("entries_held")
+            v.flags.append("docket_none_held" if none else "docket_no_judgment")
+        if facts is not None:
+            debtors, creditors = intake_docket.sides(facts)
+            nos = str(r.get("nature_of_suit") or "")
+            again = intake_screen.name_checks(debtors, creditors, nos, screens, solvent, big)
+            for x in again.reasons:
+                if x not in v.reasons:
+                    v.reasons.append(x)
+                    v.notes.extend(f"docket names: {n}" for n in again.notes)
+            v.flags.extend(x for x in again.flags if x not in v.flags)
+            done = intake_docket.paid(facts)
+            if done:
+                v.reasons.append("satisfied_after_judgment")
+                v.notes.append("satisfied on or after the latest judgment entry: " + "; ".join(
+                    f"#{e['entry'] or '?'} {e['date']}" for e in done))  # fmt: skip
+            if intake_docket.unpaid_satisfactions(facts):
+                v.flags.append("satisfaction_entry")  # read it: an earlier or partial one
+            settled = intake_docket.class_settlement(facts)
+            if settled:
+                v.reasons.append("class_settlement")
+                v.notes.append("class action settled: " + "; ".join(
+                    f"#{e['entry'] or '?'} {e['date']}" for e in settled))  # fmt: skip
+        if r.get("entry_date"):  # set for court judgments only
+            state = r.get("state") or intake_docket.federal_state(r)
+            age = intake_screen.enforcement_flag(state, r["entry_date"], as_of, periods)
+            if age:  # an unset period is a note only: most states have none yet
+                v.flags.extend(x for x in (age[0],) if x == "past_enforcement_period")
+                v.notes.append(age[1])
         r["amount"], r["amount_source"] = v.amount, v.amount_source
         if "consumer_creditor" in v.flags and r["claim_class"] is None:
             r["claim_class"] = "consumer"
@@ -748,7 +790,9 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     con, sql_summary = _open(folder, lake, registry or [], log)
     if mortgage_sources is None:
         mortgage_sources = list(STATES.get(run.upper(), {}).get("mortgages", []))
-    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake, mortgage_sources)
+    rows = intake_rows(
+        con, folder, sql_summary, min_amount, county, lake, mortgage_sources, sc.statistics_sources
+    )
     solvent = intake_screen.solvent_names(lake, sc)
     big = big_creditors.load(cut_at=sc.name_cut_length)
     kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets), big)

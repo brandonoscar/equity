@@ -76,15 +76,39 @@ def test_several_amounts_are_quoted_and_none_is_chosen() -> None:
     assert kept[0]["amount_source"] == "docket judgment text states: $900,000 (a); $400 (b)"
 
 
-def test_a_satisfaction_entry_is_reported_with_its_date() -> None:
-    events = [
-        *_facts()["events"],
-        {"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"},
-    ]
-    kept, _ = lead_export.apply_screens(
-        [_row()], SC, Solvent(), dockets={"flmd_8_1302776": _facts(events=events)}
+def _with(*extra: dict[str, object]) -> dict[str, object]:
+    return _facts(events=[*_facts()["events"], *extra])
+
+
+def test_a_judgment_satisfied_after_it_was_entered_is_screened_out() -> None:
+    facts = _with({"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"})
+    kept, out = lead_export.apply_screens(
+        [_row()], SC, Solvent(), dockets={"flmd_8_1302776": facts}
     )
-    assert (kept[0]["satisfaction"], kept[0]["satisfaction_date"]) == ("satisfied", "2019-05-15")
+    assert kept == [] and out[0]["excluded_because"] == "satisfied_after_judgment"
+    assert (out[0]["satisfaction"], out[0]["satisfaction_date"]) == ("satisfied", "2019-05-15")
+    assert "#90 2019-05-15" in out[0]["notes"]
+
+
+def test_an_earlier_judgments_satisfaction_is_flagged_not_screened() -> None:
+    facts = _with(
+        {"kind": "satisfaction", "entry": 60, "date": "2015-01-02", "text": "x"},
+        {"kind": "partial_satisfaction", "entry": 88, "date": "2018-02-02", "text": "x"},
+        {"kind": "satisfaction_motion", "entry": 89, "date": "2018-03-03", "text": "x"},
+    )
+    kept, _ = lead_export.apply_screens([_row()], SC, Solvent(), dockets={"flmd_8_1302776": facts})
+    assert kept[0]["satisfaction"] is None  # never "satisfied" for want of this judgment's
+    assert "satisfaction_entry" in kept[0]["lead_flags"]
+    assert "#60 2015-01-02" in kept[0]["notes"] and "#88 2018-02-02" in kept[0]["notes"]
+
+
+def test_an_undated_judgment_cannot_be_shown_paid() -> None:
+    facts = _facts(events=[
+        {"kind": "judgment", "entry": 70, "date": None, "text": "JUDGMENT"},
+        {"kind": "satisfaction", "entry": 90, "date": "2019-05-15", "text": "x"},
+    ])  # fmt: skip
+    assert intake_docket.paid(facts) == []
+    assert [e["entry"] for e in intake_docket.unpaid_satisfactions(facts)] == [90]
 
 
 def test_a_docket_without_a_judgment_entry_stays_in_the_queue() -> None:
@@ -149,3 +173,122 @@ def test_review_grade_parcels_are_listed_but_never_linked() -> None:
         "t(instrument_uid, parcel_uid, rule_id, decision)"
     )
     assert lead_export._review_parcels(con) == {"c1": ["39005-P1 (person_name_zip)"]}
+
+
+def _party(name: str, *types: str) -> dict[str, Any]:
+    return {"name": name, "types": list(types), "attorneys": []}
+
+
+def _assigned(entry: int, date: str, text: str) -> dict[str, Any]:
+    return {"kind": "assignment", "entry": entry, "date": date, "text": text}
+
+
+PARTIES = [
+    _party("Testbank", "Plaintiff"),
+    _party("Testowner Development, Inc.", "Defendant"),
+    _party("Testbuyer Fund 1, LLC", "Miscellaneous Party"),
+    _party("Testcapital LLC", "Creditor"),
+    _party("Testcapital LLC II", "Creditor"),
+]
+
+
+def _holder(*events: dict[str, Any]) -> tuple[list[str], Any, list[str]]:
+    return intake_docket.holder({"parties": PARTIES, "events": list(events)})
+
+
+def test_the_filer_of_a_notice_of_assignment_is_the_holder() -> None:
+    names, entry, types = _holder(
+        _assigned(
+            15,
+            "2024-05-01",
+            "NOTICE by Testbuyer Fund 1, LLC - Notice of Assignment of "
+            "Judgment (Testlawyer, Two) (Entered: 05/01/2024)",
+        )
+    )
+    assert names == ["Testbuyer Fund 1, LLC"] and entry["entry"] == 15
+    assert types == ["Miscellaneous Party"]
+
+
+def test_the_filer_is_matched_through_its_role_and_punctuation() -> None:
+    names, _, types = _holder(
+        _assigned(
+            53,
+            "2022-02-01",
+            "NOTICE of Assignment of Judgment by Creditor TESTCAPITAL "
+            "LLC, assignee of Testbank (Attachments: # 1 Exhibit)",
+        )
+    )
+    assert names == ["Testcapital LLC"] and types == ["Creditor"]
+
+
+def test_a_longer_party_name_wins_over_one_it_contains() -> None:
+    names, _, _ = _holder(
+        _assigned(
+            60,
+            "2023-01-01",
+            "NOTICE of Assignment of Judgment. Document filed by Testcapital LLC II.",
+        )
+    )
+    assert names == ["Testcapital LLC II"]
+
+
+def test_the_original_creditor_filing_that_it_sold_names_no_holder() -> None:
+    names, entry, _ = _holder(
+        _assigned(
+            20,
+            "2025-03-01",
+            "NOTICE of Assignment of Judgment re: 19 Clerk's Judgment. Document filed by Testbank.",
+        )
+    )
+    assert names == [] and entry["entry"] == 20
+
+
+def test_the_latest_party_filed_statement_names_the_holder() -> None:
+    first = _assigned(15, "2020-01-01", "NOTICE of Assignment of Judgment by Testcapital LLC")
+    later = _assigned(30, "2024-06-01", "NOTICE by Testbuyer Fund 1, LLC of assignment of judgment")
+    order = _assigned(
+        31, "2024-07-01", "ORDER re 30 Notice of Assignment of Judgment. Signed by Judge Testjudge."
+    )
+    objection = _assigned(
+        32,
+        "2024-08-01",
+        "OBJECTION by Testowner Development, Inc. to 30 Notice of Assignment of Judgment",
+    )
+    assert _holder(first, later, order, objection)[0] == ["Testbuyer Fund 1, LLC"]
+    # The original creditor's later notice that it sold the judgment leaves the holder blank:
+    # the earlier assignee is not reported, it may have been sold since.
+    resold = _assigned(40, "2025-01-01", "NOTICE of Assignment of Judgment by Testbank")
+    assert _holder(first, later, resold)[0] == []
+
+
+def test_entries_that_do_not_state_an_assignment_name_no_holder() -> None:
+    judge = _assigned(
+        5, "2019-01-01", "NOTICE of Assignment to Magistrate Judge by Testcapital LLC"
+    )
+    no_filer = _assigned(85, "2017-03-01", "Notice of assignment of judgment to Testbuyer LLC")
+    assert _holder(judge, no_filer) == ([], None, [])
+
+
+def test_a_pulled_dockets_assignee_fills_the_holder_column() -> None:
+    events = [
+        *_facts()["events"],
+        _assigned(
+            86,
+            "2017-04-01",
+            "NOTICE by Testbuyer Fund 1, LLC re 70 Judgment NOTICE OF ASSIGNMENT OF JUDGMENT",
+        ),
+    ]
+    facts = _facts(
+        parties=[*_facts()["parties"], _party("Testbuyer Fund 1, LLC", "Creditor")], events=events
+    )
+    kept, _ = lead_export.apply_screens([_row()], SC, Solvent(), dockets={"flmd_8_1302776": facts})
+    assert kept[0]["holder_of_record"] == "Testbuyer Fund 1, LLC"
+    assert (
+        "holder of record: filer of docket entry #86 2017-04-01, a docket party typed "
+        "Creditor" in kept[0]["notes"]
+    )
+    # The base docket's assignment names no filer: the column stays blank.
+    kept, _ = lead_export.apply_screens(
+        [_row()], SC, Solvent(), dockets={"flmd_8_1302776": _facts()}
+    )
+    assert not kept[0].get("holder_of_record")

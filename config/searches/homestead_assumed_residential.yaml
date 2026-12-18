@@ -1,0 +1,42 @@
+# Parcels a reader may assume are the owner's home although the roll states no homestead
+# (docs/definitions.md "Searches"). Nothing is stored: the assumption lives only here. A parcel
+# is listed for a person behind the run's debts when
+#   - a listed owner source's code table reads its land use as residential (parcel_land_use,
+#     config/derived_facts.yaml residential_land_use);
+#   - no assessment year gives it a homestead value at all (no homestead_exemption_on_parcel
+#     row: unknown, which is not "no");
+#   - a roll owner of it has the parcel's own situs as mailing address
+#     (owner_mailing_address_is_situs yes);
+#   - it is owned by a person: an auto match ties it directly (not through a company) to a
+#     debt whose debtors of record are people and include no organization (claims
+#     debtor_party_kinds).
+# Whether the owner lives there, and what a homestead would protect, is the reader's call.
+name: homestead_assumed_residential
+description: Residential parcels with no homestead value whose owner, a person, is mailed at the parcel
+requires: [derived_fact, parcel_land_use, matches, claims, person_of]
+sql: |
+  WITH land AS (
+      SELECT parcel_uid, bool_or(residential) AS residential,
+             coalesce(bool_or(manufactured_home), false) AS manufactured_home,
+             string_agg(DISTINCT source_id || ' ' || land_use_code, ' | '
+                        ORDER BY source_id || ' ' || land_use_code) AS land_use_codes
+      FROM parcel_land_use GROUP BY parcel_uid
+  ), known AS (
+      SELECT DISTINCT subject_id AS parcel_uid FROM derived_fact
+      WHERE fact = 'homestead_exemption_on_parcel' AND subject_kind = 'parcel'
+  ), at_home AS (
+      SELECT DISTINCT subject_id AS parcel_uid FROM derived_fact
+      WHERE fact = 'owner_mailing_address_is_situs' AND subject_kind = 'parcel' AND value_bool
+  ), person_owned AS (
+      SELECT DISTINCT po.person_id, m.parcel_uid
+      FROM matches m JOIN claims c ON c.claim_uid = m.instrument_uid
+      JOIN person_of po ON po.party_id = m.debtor_party_id
+      WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL
+        AND list_contains(c.debtor_party_kinds, 'person')
+        AND NOT list_contains(c.debtor_party_kinds, 'org')
+  )
+  SELECT o.person_id, o.parcel_uid, l.land_use_codes, l.manufactured_home
+  FROM person_owned o JOIN land l USING (parcel_uid)
+  JOIN at_home h USING (parcel_uid)
+  WHERE l.residential AND o.parcel_uid NOT IN (SELECT parcel_uid FROM known)
+  ORDER BY o.person_id, o.parcel_uid

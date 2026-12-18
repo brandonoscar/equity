@@ -1,0 +1,133 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "QCD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 41059B"
+   ],
+   "grantors": [
+    "TESTOWNER 567484"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00810"
+  },
+  {
+   "code": "WD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 8048C7 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 8F1481",
+    "TESTOWNER E3BBF5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00809"
+  },
+  {
+   "code": "TED",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 8D5659",
+    "TESTOWNER 999E12"
+   ],
+   "grantors": [
+    "TESTOWNER AEAB09",
+    "TESTOWNER 0006D8",
+    "TESTOWNER 0C96A8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00808"
+  },
+  {
+   "code": "AFF",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER AAEE53"
+   ],
+   "grantors": [
+    "TESTOWNER AEAB09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00807"
+  },
+  {
+   "code": "DOT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER CFEA16",
+    "TESTOWNER 6064BE"
+   ],
+   "grantors": [
+    "TESTOWNER 91B820",
+    "TESTOWNER 3DA46D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00806"
+  },
+  {
+   "code": "DOR",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 822C92",
+    "TESTOWNER 36DB24"
+   ],
+   "grantors": [
+    "TESTOWNER 887BA4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00804"
+  },
+  {
+   "code": "PR",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER BD090A",
+    "TESTOWNER 754177"
+   ],
+   "grantors": [
+    "TESTOWNER BB57F4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00793"
+  },
+  {
+   "code": "UFS",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER 8DD198"
+   ],
+   "grantors": [
+    "TESTOWNER AEFB78",
+    "TESTOWNER 31596B",
+    "TESTOWNER E80FE5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-00792"
+  }
+ ],
+ "rows_read": 20,
+ "to": "2025-06-06",
+ "total": 39
+}

@@ -1,0 +1,146 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "0",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8E4E38"
+   ],
+   "grantors": [
+    "TESTOWNER BD9FEF"
+   ],
+   "legal": [],
+   "number": "206694",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "WARRANTY DEED WITH VENDOR'S LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 421674"
+   ],
+   "grantors": [
+    "TESTOWNER 061086",
+    "TESTOWNER 10A819"
+   ],
+   "legal": [],
+   "number": "206693",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "SUBSTITUTE TRUSTEE'S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 796742"
+   ],
+   "grantors": [
+    "TESTOWNER BC5714"
+   ],
+   "legal": [],
+   "number": "206692",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C90EA7"
+   ],
+   "grantors": [
+    "TESTOWNER 1CA59A"
+   ],
+   "legal": [],
+   "number": "206691",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F113E3",
+    "TESTOWNER ACF95E"
+   ],
+   "grantors": [
+    "TESTOWNER 1CE5B1"
+   ],
+   "legal": [],
+   "number": "206690",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "HOSPITAL LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BFBCE8"
+   ],
+   "grantors": [
+    "TESTOWNER DCD117"
+   ],
+   "legal": [],
+   "number": "206689",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "ABSTRACT JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 941A6D"
+   ],
+   "grantors": [
+    "TESTOWNER F2F311"
+   ],
+   "legal": [],
+   "number": "206687",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "UCC1",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5DD129 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 518B61"
+   ],
+   "legal": [],
+   "number": "206685",
+   "page": "0"
+  },
+  {
+   "book": "0",
+   "code": "GENERAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F0F46B",
+    "TESTOWNER 168E23"
+   ],
+   "grantors": [
+    "TESTOWNER 979883",
+    "TESTOWNER 021FD7",
+    "TESTOWNER C9C1A6",
+    "TESTOWNER 2AAD7D",
+    "TESTOWNER 7E676F",
+    "TESTOWNER 98F3B5",
+    "TESTOWNER A652F5"
+   ],
+   "legal": [],
+   "number": "206684",
+   "page": "0"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 31,
+ "total": 31,
+ "unit": "party rows"
+}

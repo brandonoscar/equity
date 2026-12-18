@@ -1,0 +1,155 @@
+{
+ "cap": 3000,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "22L",
+   "code": "TAX RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 09D360"
+   ],
+   "grantors": [
+    "TESTOWNER BC13D2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124400",
+   "page": "711"
+  },
+  {
+   "book": "22L",
+   "code": "TAX RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 09D360"
+   ],
+   "grantors": [
+    "TESTOWNER BC13D2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124401",
+   "page": "712"
+  },
+  {
+   "book": "22L",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER D0D53F"
+   ],
+   "grantors": [
+    "TESTOWNER 647176"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124406",
+   "page": "717"
+  },
+  {
+   "book": "878",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER C6E4D3"
+   ],
+   "grantors": [
+    "TESTOWNER 88D9F8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124407",
+   "page": "100"
+  },
+  {
+   "book": "878",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER C6E4D3"
+   ],
+   "grantors": [
+    "TESTOWNER 786AA5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124408",
+   "page": "125"
+  },
+  {
+   "book": "878",
+   "code": "MODIFICATION DT",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 6837D3"
+   ],
+   "grantors": [
+    "TESTOWNER CC44C3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124409",
+   "page": "138"
+  },
+  {
+   "book": "22L",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 78B3DB LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7C7915 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124410",
+   "page": "720"
+  },
+  {
+   "book": "22L",
+   "code": "SPECIAL WARRANT DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 6A40B9"
+   ],
+   "grantors": [
+    "TESTOWNER AFC0A7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "124413",
+   "page": "727"
+  },
+  {
+   "book": "878",
+   "code": "RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 53B970"
+   ],
+   "grantors": [
+    "TESTOWNER E57676 LLC"
+   ],
+   "legal": [],
+   "number": "124414",
+   "page": "154"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 14,
+ "total": 14,
+ "unit": "documents"
+}

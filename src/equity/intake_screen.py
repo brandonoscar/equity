@@ -13,6 +13,7 @@ reason, so nothing is dropped unseen.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -28,8 +29,10 @@ if TYPE_CHECKING:
     from equity.big_creditors import BigCreditors
 
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "intake_screens.yaml"
+SOL = CONFIG.with_name("sol.yaml")
 REASONS = ("placeholder_debtor", "ip_case", "solvent_debtor", "big_creditor",
-           "consumer_below_minimum", "statistics_only")  # fmt: skip
+           "consumer_below_minimum", "statistics_only", "debtor_is_creditor_side",
+           "class_settlement", "satisfied_after_judgment")  # fmt: skip
 _NA = re.compile(r"\s+(NATIONAL ASSOCIATION|N A|NA)$")
 _AMP = re.compile(r"\s+&\s+")
 _ET_AL = re.compile(r"\s+ET\s+AL$")
@@ -46,6 +49,8 @@ class Screens:
     consumer_min_amount: float
     exclude: frozenset[str]
     big_creditor_min_assets: int = 10_000_000
+    benefit_plan_nature_of_suit: frozenset[str] = frozenset()
+    plan_side: re.Pattern[str] | None = None
 
 
 def _any(patterns: Iterable[str]) -> re.Pattern[str]:
@@ -67,6 +72,10 @@ def load(path: Path = CONFIG) -> Screens:
         consumer_min_amount=float(d["consumer_min_amount"]),
         exclude=exclude,
         big_creditor_min_assets=int(d["big_creditors"]["min_assets_thousands"]),
+        benefit_plan_nature_of_suit=frozenset(
+            str(x) for x in d.get("benefit_plan_nature_of_suit") or []
+        ),
+        plan_side=_any(d["plan_side_debtor"]) if d.get("plan_side_debtor") else None,
     )
 
 
@@ -82,6 +91,47 @@ def org_key(name: str) -> str:
         if c != phrase and c.endswith(" " + phrase):
             return c[: -len(phrase) - 1].strip()
     return c
+
+
+def enforcement_periods(path: Path = SOL) -> dict[str, dict[str, Any]]:
+    """config/sol.yaml judgment periods by state, only where the statute and the confirmer are
+    filled in (as the matcher's gate reads them)."""
+    states = (yaml.safe_load(path.read_text()) or {}).get("states") or {}
+    return {
+        str(k).upper(): dict(v)
+        for k, v in states.items()
+        if v
+        and v.get("judgment_enforceable_years") is not None
+        and v.get("statute")
+        and v.get("confirmed_by")
+    }
+
+
+def enforcement_flag(
+    state: str | None, entered: Any, as_of: dt.date, periods: dict[str, dict[str, Any]]
+) -> tuple[str, str] | None:
+    """('past_enforcement_period' | 'enforcement_period_not_set', note) for a judgment's entry
+    date (intake shows the second as a note only), or None while it is inside its state's
+    period (or has no date). Renewals are not tracked, so 'past' reads "past the period unless
+    renewed"."""
+    try:
+        on = dt.date.fromisoformat(str(entered)[:10])
+    except ValueError:
+        return None
+    rule = periods.get((state or "").upper())
+    if rule is None:
+        return "enforcement_period_not_set", f"no confirmed judgment period for {state or '?'}"
+    years = int(rule["judgment_enforceable_years"])
+    try:
+        until = on.replace(year=on.year + years)
+    except ValueError:  # 29 February
+        until = on.replace(year=on.year + years, day=28)
+    if until >= as_of:
+        return None
+    renew = "; renewable" if rule.get("renewable") else ""
+    return ("past_enforcement_period",
+            f"entered {on}; {state} judgments enforceable {years} years ({rule['statute']})"
+            f"{renew}: past {until} unless renewed")  # fmt: skip
 
 
 @dataclass
@@ -136,6 +186,56 @@ def _names(text: Any) -> list[str]:
     return [x for x in str(text or "").split("; ") if x]
 
 
+def name_checks(
+    debtors: list[str],
+    creditors: list[str],
+    nature_of_suit: str,
+    screens: Screens,
+    solvent: Solvent,
+    big: BigCreditors | None = None,
+) -> Verdict:
+    """The screens that read party names: solvent debtor (registries, and mega banks with their
+    former names), mega-bank creditor, and a debtor column that names the creditor's own side.
+    Run on the source's names and again on a pulled docket's full names."""
+    reasons: list[str] = []
+    flags: list[str] = []
+    notes: list[str] = []
+    hits = sorted({f"{d} ({solvent.keys[k]})" for d in debtors
+                   if (k := org_key(d)) and k in solvent.keys})  # fmt: skip
+    if big is not None:
+        hits += sorted({f"{d} ({label})" for d in debtors if (label := big.match(d))})
+    if hits:
+        reasons.append("solvent_debtor")
+        notes.append("registry match " + "; ".join(hits))
+    if big is not None:
+        won = sorted({f"{c} ({label})" for c in creditors if (label := big.match(c))})
+        if won:
+            reasons.append("big_creditor")
+            notes.append("creditor match " + "; ".join(won))
+        maybe = sorted({f"{c} ({label})" for c in creditors if (label := big.shared(c))})
+        if maybe and not won:
+            flags.append("maybe_big_creditor")
+            notes.append("creditor name also used by a smaller bank, not screened: check which "
+                         "bank won it: " + "; ".join(maybe))  # fmt: skip
+    own = {org_key(c) for c in creditors} - {""}
+    same = sorted({d for d in debtors if org_key(d) in own})
+    plan = (
+        nature_of_suit in screens.benefit_plan_nature_of_suit
+        and screens.plan_side is not None
+        and bool(debtors)
+        and all(screens.plan_side.search(d) for d in debtors)
+    )
+    if same or plan:
+        reasons.append("debtor_is_creditor_side")
+        why = (
+            f"debtor {'; '.join(same)} is also a creditor"
+            if same
+            else "every debtor is a union, fund or its trustees in an employee-benefit case"
+        )
+        notes.append(why + ": the debtor column names the creditor's side")
+    return Verdict(reasons, flags, None, None, notes)
+
+
 def screen(
     row: dict[str, Any], screens: Screens, solvent: Solvent, big: BigCreditors | None = None
 ) -> Verdict:
@@ -153,21 +253,11 @@ def screen(
         reasons.append("placeholder_debtor")
     if str(row.get("nature_of_suit") or "") in screens.ip_nature_of_suit:
         reasons.append("ip_case")
-    hits = sorted({f"{d} ({solvent.keys[k]})" for d in debtors
-                   if (k := org_key(d)) and k in solvent.keys})  # fmt: skip
-    if hits:
-        reasons.append("solvent_debtor")
-        notes.append("registry match " + "; ".join(hits))
-    if big is not None:
-        won = sorted({f"{c} ({label})" for c in creditors if (label := big.match(c))})
-        if won:
-            reasons.append("big_creditor")
-            notes.append("creditor match " + "; ".join(won))
-        maybe = sorted({f"{c} ({label})" for c in creditors if (label := big.shared(c))})
-        if maybe and not won:
-            flags.append("maybe_big_creditor")
-            notes.append("creditor name also used by a smaller bank, not screened: check which "
-                         "bank won it: " + "; ".join(maybe))  # fmt: skip
+    names = name_checks(debtors, creditors, str(row.get("nature_of_suit") or ""),
+                        screens, solvent, big)  # fmt: skip
+    reasons += names.reasons
+    flags += names.flags
+    notes += names.notes
     consumer = row.get("debtor_kind") == "person" and any(
         screens.consumer_creditors.search(c) for c in creditors)  # fmt: skip
     if consumer:

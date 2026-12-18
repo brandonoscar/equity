@@ -437,7 +437,8 @@ EXTRA_SOURCES = ("wv.statewide.delinquent", "ny.nyc.acris.real", "ny.nyc.dof.con
                  "us.federalregister.loan_sales", "us.fhfa.hpi_zip5", "us.fhfa.hpi_tract",
                  "ny.orpts.residential_assessment_ratios", "ny.orpts.equalization_rates",
                  "ct.opm.equalized_grand_list",
-                 "us.sba.chargeoffs", "ny.sos.name_history")  # fmt: skip
+                 "us.sba.chargeoffs", "ny.sos.name_history", "co.sos.name_changes",
+                 "ct.sos.name_changes")  # fmt: skip
 
 
 def match_run_sources() -> set[str]:

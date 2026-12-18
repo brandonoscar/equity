@@ -1,0 +1,254 @@
+{
+ "cap": 1000,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "2025",
+   "code": "LEASEHOLD DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 4C613A LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4C27C4 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061397",
+   "page": "4209"
+  },
+  {
+   "book": "2025",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 2B7771"
+   ],
+   "grantors": [
+    "TESTOWNER 4C613A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061398",
+   "page": "11861"
+  },
+  {
+   "book": "2025",
+   "code": "ASSIGN RENTS DT BOOK-MORT",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER E03C4C"
+   ],
+   "grantors": [
+    "TESTOWNER 4C613A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061399",
+   "page": "11878"
+  },
+  {
+   "book": "2025",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER EFD446"
+   ],
+   "grantors": [
+    "TESTOWNER 27C066"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061400",
+   "page": "4215"
+  },
+  {
+   "book": "2025",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 2B7771"
+   ],
+   "grantors": [
+    "TESTOWNER 075ACA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061401",
+   "page": "11889"
+  },
+  {
+   "book": "2025",
+   "code": "RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER A71FB8"
+   ],
+   "grantors": [
+    "TESTOWNER F7673E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061402",
+   "page": "11908"
+  },
+  {
+   "book": "2025",
+   "code": "CANCELLATION",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER D3C00E"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061403",
+   "page": "11911"
+  },
+  {
+   "book": "2025",
+   "code": "ASSIGN DEED OF TRUST-MORT",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER B203C9"
+   ],
+   "grantors": [
+    "TESTOWNER 34DF25"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061404",
+   "page": "11912"
+  },
+  {
+   "book": "2025",
+   "code": "QUITCLAIM DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 2A76CA"
+   ],
+   "grantors": [
+    "TESTOWNER 359E62"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061406",
+   "page": "4222"
+  },
+  {
+   "book": "2025",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 1AF573 CO"
+   ],
+   "grantors": [
+    "TESTOWNER E1B27C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061407",
+   "page": "4226"
+  },
+  {
+   "book": "2025",
+   "code": "RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 54403B"
+   ],
+   "grantors": [
+    "TESTOWNER C7CF59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061408",
+   "page": "11931"
+  },
+  {
+   "book": "2025",
+   "code": "POWER OF ATTORNEY",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 4DCEA6"
+   ],
+   "grantors": [
+    "TESTOWNER 8DB24D"
+   ],
+   "legal": [],
+   "number": "GIN 1061410",
+   "page": "2521"
+  },
+  {
+   "book": "2025",
+   "code": "PARTIAL RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 048075"
+   ],
+   "grantors": [
+    "TESTOWNER 57527D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061413",
+   "page": "11949"
+  },
+  {
+   "book": "2025",
+   "code": "TAX RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 76673C"
+   ],
+   "grantors": [
+    "TESTOWNER 7F64ED"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061418",
+   "page": "2525"
+  },
+  {
+   "book": "2025",
+   "code": "TAX RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER FC25CE"
+   ],
+   "grantors": [
+    "TESTOWNER 7F64ED"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "GIN 1061419",
+   "page": "2526"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 32,
+ "total": 32,
+ "unit": "documents"
+}

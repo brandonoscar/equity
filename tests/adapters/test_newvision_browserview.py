@@ -355,6 +355,38 @@ def test_normalize_issues() -> None:
     assert _of(later, "instrument") == []
 
 
+def test_documents_sharing_a_file_number_keep_their_own_keys() -> None:
+    body = {
+        "day": "2026-12-01",
+        "verify_date": None,
+        "searches": [],
+        "details": {},
+        "rows": [
+            _row(31, "104", "*", "DOE JANE", "2026000009"),
+            _row(31, "104", "", "TEST BANK NA", "2026000009"),
+            _row(32, "104", "*", "DOE JOHN", "2026000009"),
+            dict(_row(33, "104", "*", "DOE JOHN", "2026000009"), book=None),
+            _row(34, "104", "*", "DOE JANE", "2026000010"),
+        ],
+    }
+    out = _norm(body)
+    uids = sorted(i["instrument_uid"] for i in _of(out, "instrument"))
+    assert uids == [
+        f"{SID}:2026000009:104:386-8031",
+        f"{SID}:2026000009:104:386-8032",
+        f"{SID}:2026000009:doc-33",
+        f"{SID}:2026000010",
+    ]
+    assert {i["instrument_number"] for i in _of(out, "instrument")} == {
+        "2026000009",
+        "2026000010",
+    }
+    shared = [i for i in _of(out, "data_issue") if i["issue_code"] == "file_number_shared"]
+    assert sorted(i["detail"]["doc_id"] for i in shared) == ["31", "32", "33"]
+    records = [r["source_record_id"] for r in _of(out, "source_record")]
+    assert len(records) == len(set(records))
+
+
 def test_doc_key() -> None:
     assert doc_key("2026227329", "100", 386, 8471) == "2026227329"
     assert doc_key("", "104", 322, 1102) == "104:322-1102"

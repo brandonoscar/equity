@@ -1,0 +1,113 @@
+# Vendor platforms: which ones one adapter can load
+
+Most county recorders and many clerks publish through a handful of vendors, so one generic
+adapter plus a YAML config per county is the way to scale. This page records, per vendor, how
+many counties the county coverage survey (`config/county_record_sources/<ST>.yaml` on the
+`claude/bold-ritchie-anlm7o` branch, also the "County records coverage" artifact) lists with a
+free search on it, and whether the owner's access rulings
+([access-rulings.md](access-rulings.md)) let a loader use it.
+
+Checked 2026-12-15 from this container with plain HTTP (user agent
+`equity-records-bot/0.1`, 2 s or more between requests): robots.txt, the terms or disclaimer
+text, CAPTCHA and bot-wall markers, whether a login is needed, and whether the search takes a
+recording date (or a document type) with no name, which is what makes a bulk load possible.
+Raw probe responses were kept out of the repository (they hold real names).
+
+## Verdicts
+
+| Platform | Counties in the survey | Verdict | Why |
+|---|---|---|---|
+| Tyler Self-Service (`*.tylerhost.net/web/`) | 85 | **Built**, 12 + 11 + 10 counties | Disclaimer click-through, then a search by recording date. Of the 73 not first configured: 32 put a CAPTCHA on the disclaimer, 13 offer no public land-records search (menu has only marriage or vital records), 7 did not answer, 2 are Virginia (held, below) and 21 passed. All 21 are configured: 11 in Texas, and Yuma AZ, Montrose CO, Ada, Blaine, Teton and Valley ID, Wexford MI, Orleans NY, Garfield and Lincoln WA, whose lien directions are neutral until sampled (below). Garfield's result rows print the parties' names where the document type goes: its config reads them with `row_layout: parties_heading` (below). |
+| LandmarkWeb, AcclaimWeb, RecorderWorks, NewVision BrowserView | 22, 21, 5, 1 | Built (`landmarkweb.py`, `acclaim.py`, `recorderworks.py`, `newvision_browserview.py`) | More counties can be added per config; not surveyed again here. |
+| Nebraska Deeds Online (MIPS, `nebraskadeedsonline.us`) | 61 (NE) | **Built** (`ne.<county>.recorder_index`) | No robots.txt (404), no login, no CAPTCHA or CDN. A date-range search with every type box ticked and no name returns the window's instruments, 20 a page: number, filing date, legal, grantor and grantee columns, type code; a detail page adds remarks (e.g. a reconveyance citing its deed of trust, not read). Each county's codes and names come from its own type list (`equity.adapters.nebraska_deeds_scaffold`). Tax lien notices name only the taxpayer. Its footer reads "Copyright 2009 MIPS Inc. All rights reserved": not a bar under the 2026-12-15 ruling. |
+| USLandRecords / Neumo i2 (`i2*.uslandrecords.com`) | 29 | Owner's call | Date search with no name (all types, 100 rows a page) and no login, robots.txt 404. Every host sends Cloudflare Bot Management cookies and script (no challenge was served in 31 requests); the result list has no names, so names cost one request per document. Terms differ by office: Nassau NY bans "automated data search and programs" (out). TexasLandRecords.com is now only a portal to these i2 sites, and its own terms say not to access the service "by any means other than through the interface". |
+| Compiled Technologies IDX (OH, WV) | 61 rows (~30 counties) | Owner's call | No robots.txt, login or terms on most hosts; a date-range search with no name works (one row per party pair, WV judgment rows carry amounts). Each page fingerprints the browser (FingerprintJS2) and posts the hash to `Default.aspx/setsession`: a loader would have to send an invented device id. Harrison and Monongalia WV sit behind a reCAPTCHA slider and Gallia OH behind Cloudflare (out). |
+| Fidlar AVA / Direct Search | 76 rows (~70 counties) | **Out** | Every search sends a reCAPTCHA v3 token (`FidlarCaptchaSolution` header); the vendor's FAQ says the CAPTCHA is "to prevent data mining". |
+| GovOS / Kofile PublicSearch (`*.publicsearch.us`) | 116 rows | **Out** | robots.txt disallows `/` and names Claude crawlers; the search answers 403 with a challenge. |
+| OKCountyRecords (KellPro) | 66 (OK) | **Out** | Home page answers 403 with a challenge page. |
+| Kofile CountyFusion | 63 rows | **Out** | Search is behind a guest login. |
+| Cott Systems | 47 rows | **Out** | "Sign in as Guest" plus reCAPTCHA. |
+| SearchIQS | 52 rows | **Out** | "Search as Guest" session. |
+| Courthouse Computer Systems (NC, OH, SC) | 34 | **Out** | Cloudflare challenge. |
+| Ingenuity probate (AL) | 50 | **Out** | Site terms prohibit bots, scrapers and other automated tools. |
+| LGS Online, MyFloridaCounty, Landex, iDocMarket | 32, 22, 30, 20 | **Out** | robots.txt disallows `/`. |
+| GMD Solutions (IA) | 9 | **Out** | robots.txt disallows `/drupal/BasicShell` (the search), citing crawler load. |
+| SCLandRecords (Avenu Insights) | 12 (SC) | **Out** | Account login, and the login page bans data mining, robots and spiders. |
+| Civitek Florida OCRS (clerk case search) | 31 (FL) | **Out** | Cloudflare Turnstile on the search page; the person search also needs a name. |
+| Judici (IL circuit clerks) | 82 (IL) | **Out** | The case search sits under `/courts/cases/`, which robots.txt disallows. Judici sells a "Civil Dispositions" subscription (judgments by period, with amounts): a paid, phase 3 route. |
+| BIS "The Lookup" (checked 2026-12-17; `search.<county>deeds.com`, `*.bislandrecords.com`) | 12 (NC) | **Built**, 6 counties (`bis_lookup.py`) | Disclaimer "Accept" POST, then the name form with both names blank and one recording day: one row per searched party (book, page, type code, legal, side), with `var totalRecords` as the day's total (the answer stops at 1000 rows, so a full day is flagged). The disclaimers limit liability and do not mention automation. Avery, Columbus, McDowell, Robeson, Transylvania and Yancey are configured. Bertie, Clay, Haywood, Macon and Mitchell answer robots.txt `Disallow: /` (out); Forsyth runs a different search page, not probed. Satisfactions name lenders on both sides, so they load as releases with neutral roles. |
+| BIS Online Record System (SC) | 6 (SC) | **Out** | robots.txt disallows `/` on all six (Abbeville, Barnwell, Florence, Georgetown, Laurens, York). |
+| eDocTec PublicRecords (`edoctecinc.com/<County>PublicRecords/`, `mclennan.edoctec.com`) | 9 (TX) | **Built**, 9 counties (`edoctec_records.py`) | ASP.NET MVC form (anti-forgery token) searched by a date range with no name: "N Documents" and "M Total Records" are printed, 200 rows a page, and the adapter refuses a day whose merged documents differ from N. No disclaimer or terms page (terms.html is 404), robots.txt allows. Seven counties share one host and two another, so they wait 5 s and should run one at a time. Abstracts of judgment name the creditor as grantor in the live rows. |
+| DuProcess Web Inquiry (`<host>/DuProcessWebInquiry/`) | 17 probed (MS) | **Built**, 2 counties (`duprocess.py`) | A JSON API behind the page: a count call ("Count", "Max") and a list call for one file date, no name. The page first asks `Account/isLoginRequired`; 14 counties answer true and show a login (out, and the adapter checks it before every search). Copiah and Lowndes answer false and carry a "Disclaimer and User Agreement" with no automation clause. The list gives only the first grantor and grantee of each instrument. Forrest, Pike and Tate answer 403, Pearl River 404, Rankin's robots.txt 500, Noxubee did not answer, Madison's API answers an HTML page (out). Marion runs a newer single-page app whose disclaimer could not be read (held). |
+| Delta Computer Systems (`deltacomputersystems.com`) | 4 (MS) | **Out** | Terms ban automated access, scraping and bots. |
+| EagleWeb (Tyler) | 23 (CA, CO, MI, MT, NC, PA, UT, WA) | **Out** | Search needs a guest login. |
+| Logan Systems | 27 (NC 18, VA 9) | **Out** | Blazor app over a SignalR socket: no HTTP search to call; Albemarle's robots.txt disallows. |
+| masslandrecords.com, nylandrecords.com | 8 (MA), 2 (NY) | **Out** | Challenge page on the search. |
+| crmspublic.com, arcountyrecords.com | 3 (MS), 2 (AR) | **Out** | robots.txt disallows the search; arcountyrecords' robots.txt names Claude. |
+| NJ county clerks (NewVision SearchNG, PRESS) | 9 (NJ) | **Out** here | Atlantic, Camden, Mercer, Ocean and Bergen offer BrowserView (another session's platform) or a desktop client; Burlington and Passaic need a guest login or disallow in robots.txt; Monmouth answers 403, Cape May's robots.txt 503, Essex did not answer. |
+| Helion DigitalResearchRoom, Mediciland | 9 (OR 7, NV, WA), 2 (UT) | Not finished | Script-built pages behind a disclaimer; no gate found, the search route is not yet traced. |
+| theCountyRecorder.com | 6 (AZ) | Not finished | ASP.NET disclaimer for informational use, no automation clause; the date search is not yet traced. |
+| Computer Arts | 2 (ID) | Not finished | A date-only GET answers (about 12 documents a day) but prints no total, so completeness would rest on instrument-number continuity. |
+| landweb.dll, LandShark, landTract (MI) | 5 (MI) | Not finished | Stateful IntraWeb and similar apps; not traced. |
+| Tyler Self-Service, Virginia circuit clerks | 3 | Owner's call | Hanover, Rockingham and Harrisonburg pass every technical check, but Rockingham's disclaimer cites Va. Code 17.1-293: data "is not to be sold or posted on any other website or in any way redistributed to any third party". |
+
+## Clerk judgment searches (first pass, 2026-12-17)
+
+From the survey's free-search court sites (TN 67, WV 34, FL 30, CA 28, TX 23 rows read), by
+page markers, robots.txt and one county per cluster; no adapter came out of it.
+
+| Platform | Rows | Verdict | Why |
+|---|---|---|---|
+| Local Government Corporation court records (`<county>.tncrtinfo.com`) | 64 (TN) | **Out** | robots.txt is `Disallow: /` (Bedford read; the file starts with a byte-order mark, which hid the rule from Python's robots parser until `http.py` was fixed), and the search sits behind a "check the box" CAPTCHA. |
+| Compiled Technologies IDX (WV) | 29 | Owner's call | The Compiled Technologies platform in the verdicts table (browser fingerprint); Harrison, Monongalia and Wetzel show a reCAPTCHA (out). |
+| eDocTec PublicRecords (TX) | 7 | Built above | The county clerk's records search; abstracts of judgment load through the recorder adapter. |
+| California superior courts | 28 | **Out** | 18 load reCAPTCHA, one a Cloudflare challenge, the rest need an account (Sacramento, Placer) or search by name or case only. |
+| Florida clerks | 30 | **Out** for now | Most carry reCAPTCHA, Turnstile or a Cloudflare challenge; the rest need a login (Alachua, Lake, Polk, Sarasota) or were not traced. |
+
+## Owner decisions from the 2026-12-17 pass
+
+- **DuProcess logins.** 14 Mississippi counties answer `isLoginRequired: true` while their
+  search API still answers without one. Read as a login gate (out); a few count calls were sent
+  to them before the flag was found, and nothing from them was kept.
+- **One host, many counties.** Seven eDocTec counties share `www.edoctecinc.com`, two share
+  `mclennan.edoctec.com`: 5 s apart each, and they should not run in parallel.
+- **Types that are guesses.** Yancey NC's `MI` is excluded as a military discharge; NC
+  satisfactions (`SAT`, `SF`, `SATIS`) load as releases with neutral roles; DuProcess releases
+  read lender to borrower from live rows. Each config's TODO header lists them.
+- **Judgment liens in NC and MS.** No `judgment_filings.yaml` entry: which recorded documents
+  are judgment liens there is the owner's call. Texas abstracts on eDocTec are listed.
+- **Thin rows.** DuProcess lists only the first grantor and grantee per instrument; the parcel
+  id it prints stays in the legal text (no instrument-to-parcel link yet).
+- **Held.** Marion MS (new app, disclaimer not readable), Forsyth NC (other BIS page), Helion,
+  theCountyRecorder, Computer Arts, Mediciland and the Michigan apps (rows above).
+- **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
+  nylandrecords and Delta counties would need the office's own bulk export or a records
+  request; Judici sells civil dispositions (above). Nothing was sent.
+
+## Adding a Tyler Self-Service county
+
+`uv run python -m equity.adapters.tyler_scaffold --state TX --county <Name> --fips <5 digits>
+--url <any URL on the county's tylerhost site>` reads the site (robots.txt, disclaimer, menu,
+search forms, the form's document type list), stops on a CAPTCHA, robots rule or terms clause,
+prints the disclaimer, and drafts the config: each type is mapped by its description from the
+reviewed configs, then by fixed patterns, else OTHER. Read the printed disclaimer, then run it
+again with `--read-terms --write`. Then wire the source in `config/sources.yaml`,
+`config/debt_kinds.yaml`, `config/judgment_filings.yaml` (Texas abstracts) and
+`src/equity/gaps.py`, record its fixture
+(`uv run python -m equity.adapters.record <source_id> day=2025-06-02 limit=1`), and regenerate
+`docs/coverage.md` and `docs/gaps.md`.
+
+Outside Texas the draft learns only from the Texas configs and keeps no direction Texas alone
+showed: a creditor side comes only from the United States' name, and judgments, abstracts (a
+transcript of judgment included), state and local liens and any release that names no mortgage
+or deed of trust are other/other. Which recorded documents are judgment liens in that state is
+left open: no `judgment_filings.yaml` entry until the owner settles it.
+
+A county whose result rows read "number • grantors • grantees", with no type column (Garfield
+WA), takes `row_layout: parties_heading`. The adapter then reads each row's type from its
+document page (one more request a row), and puts a heading with one group of names, which
+could be either side, to the search form's Grantor and then Grantee name field for the same
+day; neither listing the row keeps the names with role other and a `party_side_unknown` issue.
+Before setting it, check the side order on a few rows with those two fields. The fixture
+recorder refuses any row whose heading names no configured type, so a county laid out this way
+and missed is never written as a fixture.

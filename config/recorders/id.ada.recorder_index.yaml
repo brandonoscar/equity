@@ -1,0 +1,208 @@
+# Ada, ID: Ada County Clerk official records index on Tyler Technologies
+# Self-Service (https://adacountyid-web.tylerhost.net/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-16 from the
+# site's own lists: search DOCSEARCH278S3 (of 2 search form(s)
+# linked from the records menu) and its 164 document types
+# (POST search/documentTypes/DOCSEARCH278S3).
+# How each type was mapped: default 116, excluded 1, lexicon 22, lexicon_conflict 1, lexicon_neutral 1, rule 21, rule_neutral 2 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - ID: which recorded documents are judgment liens under ID law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: id.ada.recorder_index
+name: Ada County Clerk official public records index (Tyler Self-Service)
+state: ID
+county_name: Ada
+fips: "16001"
+base_url: https://adacountyid-web.tylerhost.net/web/
+search_id: DOCSEARCH278S3
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://adacountyid-web.tylerhost.net/web/user/disclaimer
+  summary: "Ada County Clerk disclaimer (read in full 2026-12-16): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "101": {desc: "WARRANTY/QUITCLAIM DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "103": {desc: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "105": {desc: "TRUSTEE SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "106": {desc: "PROBATE DEED/DECREE OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "107": {desc: "SHERIFF'S/MARSHALL'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "108": {desc: "TAX DEED/IRRIGATION DISTRICT", doc_type: OTHER, grantors: other, grantees: other}
+  "109": {desc: "REDEMPTION DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "110": {desc: "PATENT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "111": {desc: "ALL OTHER DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "112": {desc: "DISCLAIMER OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "116": {desc: "AFFIDAVIT CORRECTING LEGAL ON DEED", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "117": {desc: "CERTIFICATE OF COMPLETION IC 39-720", doc_type: OTHER, grantors: other, grantees: other}
+  "122": {desc: "MISCELLANEOUS DEED DOCUMENTS/ADU", doc_type: OTHER, grantors: other, grantees: other}
+  "123": {desc: "ORDER DETERMINING HEIRS", doc_type: OTHER, grantors: other, grantees: other}
+  "150": {desc: "WRONG COUNTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "201": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "208": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "209": {desc: "REQUEST OF COPIES/NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "210": {desc: "AFFIDAVIT OF POSTING/SERVICE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "211": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "212": {desc: "AFFIDAVIT OF MAILING", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "213": {desc: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "214": {desc: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "215": {desc: "SUBORDINATION OF DEED OF TRUST", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "217": {desc: "MEMO OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "218": {desc: "AFFIDAVIT OF COMPLIANCE WITH I.C. SECTION 45-1506C", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "220": {desc: "REINSTATED DEED OF TRUST/RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "221": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "222": {desc: "MISCELLANEOUS DOCUMENTS TO DEED OF TRUST/ AGREEMENT OF INDEMNITY", doc_type: OTHER, grantors: other, grantees: other}
+  "223": {desc: "APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "224": {desc: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "225": {desc: "ASSIGNMENT OF RENTS/LEASES/INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "226": {desc: "ASSIGNMENT OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "227": {desc: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "228": {desc: "ASSIGNMENT OF ASSIGNMENTS LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "250": {desc: "DEED OF RECONVEYANCE", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "251": {desc: "PARTIAL DEED OF RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "252": {desc: "RELEASE/PARTIAL OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "253": {desc: "RESCISSION OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "301": {desc: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "303": {desc: "NOTICE OF LIEN PENDING", doc_type: OTHER, grantors: other, grantees: other}
+  "306": {desc: "LIEN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "308": {desc: "ADA COUNTY WELFARE LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "309": {desc: "SATISFACTION OF LIEN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "310": {desc: "FEDERAL TAX LIENS", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "320": {desc: "HOSPITAL LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "321": {desc: "PHYSICIANS LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "322": {desc: "MISCELLANEOUS LIEN DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "329": {desc: "JUDGMENT FOR DISMISSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "330": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "331": {desc: "NOTICE OF LEVY/WRIT OF EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
+  "332": {desc: "NOTICE OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "333": {desc: "ABSTRACT JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "334": {desc: "ASSESSMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "335": {desc: "ASSIGNMENT OF JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "336": {desc: "LID ASSESSMENT LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "338": {desc: "WATER DISTRICT DELINQUENCY", doc_type: OTHER, grantors: other, grantees: other}
+  "350": {desc: "SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "351": {desc: "SATISFACTION OF BOISE CITY LIEN PENDING", doc_type: OTHER, grantors: other, grantees: other}
+  "352": {desc: "SATISFACTION OF ABSTRACT JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "353": {desc: "REDEMPTION CERTIFICATES", doc_type: OTHER, grantors: other, grantees: other}
+  "354": {desc: "SATISFACTION OF WRIT OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "355": {desc: "PARTIAL SATISFACTION OF LIEN JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "357": {desc: "SATISFACTION OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "359": {desc: "WITHDRAWAL OF IRS LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "360": {desc: "RESCISSION/REVOCATION OF LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "403": {desc: "DECLARATION OF CONVENANTS & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "404": {desc: "VACATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "405": {desc: "BY-LAWS (CONDOS)", doc_type: OTHER, grantors: other, grantees: other}
+  "406": {desc: "CENTRAL DISTRICT HEATH DEPARTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "407": {desc: "HEALTH & SAFETY/LAND REMEDIATION ACT", doc_type: OTHER, grantors: other, grantees: other}
+  "409": {desc: "RIGHT OF WAY PLAT/SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "411": {desc: "AFFIDAVIT OF CHANGES TO PLAT/SURVEY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "412": {desc: "CORNER PERPETUATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "415": {desc: "AMENDED COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "416": {desc: "MISCELLANEOUS PLAT & SURVEY DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "417": {desc: "MISCELLANEOUS DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "502": {desc: "AMENDED COMMUNITY PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "504": {desc: "REVOCATION OF COMMUNITY PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "505": {desc: "AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "509": {desc: "RIGHT OF WAY APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "510": {desc: "EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "511": {desc: "AMENDED EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "512": {desc: "LEASE/AMENDED LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "513": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "514": {desc: "AMENDMENTS TO MISCELLANEOUS AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "515": {desc: "ASSIGNMENTS OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "519": {desc: "ASSIGNMENT OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "520": {desc: "ASSIGNMENT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "521": {desc: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "522": {desc: "MISCELLANEOUS AGREEMENTS, CONTRACTS, LEASES, EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "523": {desc: "CONTRACTS/AMENDED CONTRACTS", doc_type: OTHER, grantors: other, grantees: other}
+  "525": {desc: "RELEASE/PARTIAL RELEASE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "550": {desc: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "551": {desc: "PARTIAL RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "552": {desc: "RELEASE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "553": {desc: "RELEASE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "554": {desc: "RELEASE OF ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "601": {desc: "UCC1", doc_type: OTHER, grantors: other, grantees: other}
+  "602": {desc: "UCC3 (TERMINATION)", doc_type: OTHER, grantors: other, grantees: other}
+  "603": {desc: "UCC3 (AMENDMENT)", doc_type: OTHER, grantors: other, grantees: other}
+  "604": {desc: "UCC3 (CONTINUATION)", doc_type: OTHER, grantors: other, grantees: other}
+  "605": {desc: "UCC3 (ASSIGNMENT)", doc_type: OTHER, grantors: other, grantees: other}
+  "606": {desc: "UCC (RELEASE/PARTIAL RELEASE)", doc_type: OTHER, grantors: other, grantees: other}
+  "608": {desc: "BULK TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "730": {desc: "FIRM NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "731": {desc: "ART/INC", doc_type: OTHER, grantors: other, grantees: other}
+  "732": {desc: "ARTS/INC AMEND", doc_type: OTHER, grantors: other, grantees: other}
+  "733": {desc: "GENERAL PTRS", doc_type: OTHER, grantors: other, grantees: other}
+  "734": {desc: "LTD PTRS", doc_type: OTHER, grantors: other, grantees: other}
+  "800": {desc: "APPEALS", doc_type: OTHER, grantors: other, grantees: other}
+  "801": {desc: "ZONING", doc_type: OTHER, grantors: other, grantees: other}
+  "803": {desc: "LEGISLATIVE DISTRICT BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "902": {desc: "CERTIFICATE OF SALE OF SEIZED PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "903": {desc: "NOTICE OF INTENT TO CERTIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "904": {desc: "RELEASE OF NOTICE OF INTENT", doc_type: OTHER, grantors: other, grantees: other}
+  "906": {desc: "ORDER OF INCLUSION/EXCLUSION", doc_type: OTHER, grantors: other, grantees: other}
+  "907": {desc: "RELEASE OF PROMISSORY", doc_type: OTHER, grantors: other, grantees: other}
+  "908": {desc: "MISCELLANEOUS AFFIDAVITS/ACCESSORY DWELLING", doc_type: OTHER, grantors: other, grantees: other}
+  "910": {desc: "PROBATE ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "911": {desc: "AFFIDAVIT IN LIEU OF PROBATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "912": {desc: "CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "913": {desc: "EAGLE CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "914": {desc: "GARDEN CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "915": {desc: "KUNA CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "916": {desc: "MERIDIAN CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "917": {desc: "STAR CITY ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "921": {desc: "BOISE CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "922": {desc: "EAGLE CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "923": {desc: "GARDEN CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "924": {desc: "KUNA CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "925": {desc: "MERIDIAN CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "926": {desc: "STAR CITY ORDINANCE/RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "927": {desc: "COMMUNITY INFRASTRUCTURE DISTRICT (CID)", doc_type: OTHER, grantors: other, grantees: other}
+  "928": {desc: "ADA COUNTY ORDINANCE/RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "929": {desc: "FLOOD CONTROL DISTRICT", doc_type: OTHER, grantors: other, grantees: other}
+  "931": {desc: "SEWER ORDINANCES", doc_type: OTHER, grantors: other, grantees: other}
+  "941": {desc: "FIRE DISTRICTS", doc_type: OTHER, grantors: other, grantees: other}
+  "950": {desc: "ADA COUNTY HIGHWAY DISTRICT ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "951": {desc: "WESTERN ADA RECREATION DISTRICT ORDINANCE/RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "955": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "956": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "959": {desc: "AFFIDAVIT REGARDING TRUST", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "961": {desc: "DECLARATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "962": {desc: "POWERS OF TRUSTEE TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "963": {desc: "REVOCATION OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "965": {desc: "ABDANDONMENT OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "966": {desc: "AMENDMENT OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "967": {desc: "REVOCATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "968": {desc: "STATEMENT OF INTENT", doc_type: OTHER, grantors: other, grantees: other}
+  "969": {desc: "REVERSAL DECLARATION OF MFG. HOME", doc_type: OTHER, grantors: other, grantees: other}
+  "971": {desc: "LOCATION NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "972": {desc: "AFFIDAVIT OF ASSESSMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "973": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "975": {desc: "LAPSED IRS LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "980": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "981": {desc: "ELECTIVE OFFICIALS", doc_type: OTHER, grantors: other, grantees: other}
+  "983": {desc: "APPOINTMENT/REVOCATION OF DEPUTY", doc_type: OTHER, grantors: other, grantees: other}
+  "984": {desc: "ELECTED OFFICAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "985": {desc: "APPOINTMENT/REVOCATION OF COURT INTERPRETER", doc_type: OTHER, grantors: other, grantees: other}
+  "986": {desc: "APPOINTMENT/REVOCATION OF COURT REPORTER", doc_type: OTHER, grantors: other, grantees: other}
+  "990": {desc: "ADA COUNTY FILED DECLARATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "216": "AFFIDAVIT OF NON-MILITARY SERVICE"

@@ -1,0 +1,54 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "0",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AECF85"
+   ],
+   "grantors": [
+    "TESTOWNER 62B3C6",
+    "TESTOWNER 083578"
+   ],
+   "legal": [],
+   "number": "DI25-70639",
+   "page": "0"
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4DCC1F"
+   ],
+   "grantors": [
+    "TESTOWNER CE9D98 LLC"
+   ],
+   "legal": [],
+   "number": "DI25-70638",
+   "page": null
+  },
+  {
+   "book": "0",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 536910"
+   ],
+   "grantors": [
+    "TESTOWNER 976EAC"
+   ],
+   "legal": [],
+   "number": "DI25-70637",
+   "page": "0"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 9,
+ "total": 9,
+ "unit": "party rows"
+}

@@ -73,6 +73,20 @@ never mixed, and no value is adjusted, converted or indexed. `acres` is the acre
 geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
 parcel geometry is re-indexed).
 
+`context` (`equity.parcel_context`, `docs/definitions.md` "Parcel context") is what loaded
+listings and parcel points say around the parcel, never a ranking input: `listings` by kind
+(`rental_registry`, `short_term_rental`, `building_permit`; which sources are which:
+`config/parcel_context.yaml`), each with its count, the sources searched in the parcel's
+county, first and last date as printed, listings per year, the sum of printed job values, and
+the listings with their number, date column and parties (a party with an owner's name key is
+marked: a lead); `nearest`, the `k` nearest other parcels by point with distance and owners
+(`--nearest K`, default 5, out to 2,000 m); and `not_computed` (adjacency and a landlocked
+check: no parcel polygons or road layer are loaded). `--show` adds `listings_same_name`:
+permits and registrations anywhere naming the same name key (leads). The address table the
+`situs_address` listings come from, `listing_sites`, is stored by `compact` and `pull`
+(`compact --only listing_sites` rebuilds just it); the points and numbers are supplements,
+loaded by the next `build`.
+
 `values_by_year` is the parcel's whole value history, newest year first: one row per value
 with its `basis` (`appraised`, `assessed`, `appraised_land`, `appraised_improvement`,
 `sale_price`, or a `value_estimate`'s own basis), `source_id`, `year` and `year_of` (`tax_year`
@@ -283,7 +297,10 @@ only that table, and never re-indexes the core tables.
 | `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; a building permit's or rental registration's status, work class, square feet and units; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
 | `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
+| `role_last_seen` | registry roles with a `valid_to`: as the source prints it, or the last day a registry snapshot listed a role its latest snapshot does not (`equity.registry_history`, `docs/definitions.md`) | `--show` (`role_valid_to` beside a business role) |
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
+| `parcel_points` | each parcel's current point (`parcel_geometry` lon, lat, `location_method`) | `--parcel` `context.nearest` |
+| `listing_numbers` | the number a listing prints (registration, licence, permit), for the sources `config/parcel_context.yaml` lists only | `--parcel` `context.listings`, `--show` `listings_same_name` |
 
 ## Forensic tracing
 
@@ -292,7 +309,7 @@ lists facts and named signs and never concludes fraud, alter ego or identity:
 
 | Command | What |
 |---|---|
-| `--stack <parcel> [--lien <instrument_uid>]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior, delinquent property tax at an unknown amount). With `--csv PATH`, one row per open position: rank, amounts ahead, equity behind, the parties as printed, `holder_of_record` (the assignees of the latest recorded assignment, `equity.matching.holders` rule; blank when none is loaded or the latest names none, never the creditor of record), `assignments`, `vesting_at_recording` (who the deed chain vests the parcel in on its recording date, with the tenancy printed; blank before the first loaded deed or with no chain built), `release_status` (`partial_release_recorded`, `no_release_linked`, or `source_links_no_releases` when its source links no release to any document), `partial_releases`, and `renewal_links` (`extends` / `re_records` references, `by` a later document or `of` an earlier one). The owner share is the stack's equal split of owners of record (`owner_share_basis`): the index stores no stated shares |
+| `--stack <parcel> [--lien <instrument_uid>] [--as-of DATE]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior, delinquent property tax at an unknown amount). With `--csv PATH`, one row per open position: rank, amounts ahead, equity behind, the parties as printed, `holder_of_record` (the assignees of the latest recorded assignment, `equity.matching.holders` rule; blank when none is loaded or the latest names none, never the creditor of record), `assignments`, `vesting_at_recording` (who the deed chain vests the parcel in on its recording date, with the tenancy printed; blank before the first loaded deed or with no chain built), `release_status` (`partial_release_recorded`, `no_release_linked`, or `source_links_no_releases` when its source links no release to any document), `partial_releases`, and `renewal_links` (`extends` / `re_records` references, `by` a later document or `of` an earlier one). The owner share is the stack's equal split of owners of record (`owner_share_basis`): the index stores no stated shares. With `--as-of`, the stack on that date (below) |
 | `--badges <ref>` | deeds out by the debtor's name from 180 days before the first debt, each with badges: same-name or name-word grantee, grantee organization, grantee run by the debtor (registry role), grantee at the debtor's address, no or nominal consideration (`rules.yaml` threshold, only when set), quitclaim, debtor still listed after, timing; and `facts`: the objective transfer facts of docs/definitions.md (`deed_consideration`, `deed_days_after_judgment`, `grantee_shares_mailing_address`, `grantor_holds_grantee_registry_role`, `grantee_company_age_days`), with no threshold applied |
 | `--ring <ref>` | businesses the name holds a role in, their parcels, formation after the first debt, deeds from the debtor into them (organizations compared by `org_key`: punctuation and legal form ignored) |
 | `--timeline <ref>` | one dated list: documents, cases, judgments, bankruptcy events, business formations, deeds and mortgages on owned parcels |
@@ -303,6 +320,47 @@ The `leads` table carries `equity_behind_lien` (the debtor's own lien on an owne
 value minus only what is senior to it) and ranks on it where known. The `forensic-trace`
 skill and the `asset-trace` workflow (gather, investigate, a skeptic per finding, dossier
 under `data/derived/forensic/`) build on these; the `equity-tools` MCP server exposes them.
+
+## Title report and claim package as of a date
+
+`uv run python -m equity.title_report <parcel> --as-of YYYY-MM-DD` and
+`uv run python -m equity.claim_package <judgment_ref> --as-of YYYY-MM-DD` (and
+`equity.forensic --stack <parcel> --as-of`, MCP `lien_stack` with `as_of`) cut the lien stack
+to the date. The same code builds today's stack (`forensic.priority_stack`); without a date
+its output, the title report and the claim package are unchanged
+(`tests/e2e/test_as_of.py` holds them to a copy written before the cut existed).
+
+**The as-of rule.** Valid time is the recording date the source prints (a court case's filing
+and closing dates; a docket entry's date). A document counts on the date when it was recorded
+on or before it; one recorded the same day counts (the index has no time of day). A document
+with no recording date loaded is left out and counted (`undated_left_out`). Precisely:
+
+| On the date | Rule |
+|---|---|
+| encumbrances | mortgages, deeds of trust and debts recorded against the parcel on or before the date |
+| released | only when a release or satisfaction pointing at it (`instrument_refs` `releases`, `satisfies_judgment`) is loaded with a recording date on or before the date. A release recorded later is shown (`release_recorded_on`) and not counted; a release with no recording date, and the undated `(satisfied)` mark some sources print in the document type, are flagged (`release_without_date`) and not counted |
+| assignments | those recorded on or before the date; in the claim package, later assignments and releases of the judgment are listed apart (`assignments_after_as_of`, `releases_after_as_of`) |
+| value | the latest tax year up to the date's year, current or superseded (`value_history`), appraised else assessed, with its basis and year; never adjusted |
+| owners | snapshot owners in force on the date (`owners_as_of`), else the grantees of the last deed recorded by then; the deed chain's holders on the date; the owner share is an equal split of those names |
+| mortgages open | mortgages and deeds of trust in the cut stack with no release counted (`mortgages_open`: refs, principal stated, how many state none) |
+| tax delinquency | listings observed on or before the date (a listing says nothing about earlier dates) |
+| suits pending | a court case filed on or before the date with no disposition (`closed_on`) on or before it, naming a holder on the date by exact `name_key` in the parcel's state in a debtor or defendant role (a lead, not identity); a lis pendens on the parcel recorded on or before the date with no release counted |
+| funds preserved | rows of the surplus/excess-funds lists (`surplus_funds` sources in `config/opportunity_categories.yaml`) recorded against the parcel on or before the date, as the list states them; garnishment answers (`docket_events` `garnishment_answer`, `garnishment_answer_nothing_held`) docketed on or before the date in those court cases |
+
+**No transaction-time history.** The index loads the current lake rows of documents, parties,
+parcel links, references and cases (`superseded_at IS NULL`); it keeps no record of when such
+a row was loaded, corrected or replaced (the lake's `retrieved_at` is not indexed, and
+superseded rows are dropped). Only owner snapshots keep their replaced versions
+(`owner_history`, used by `owners_as_of`). An as-of report is therefore today's records cut
+by their recording dates, not what the records showed on that date: a document recorded by
+then but loaded later is counted, and a row the source has since corrected shows only its
+correction.
+
+**Not loaded, so not shown** (each report lists them under `not_loaded`): registry-of-court
+deposits (no source); surplus claims and whether a surplus was claimed, paid or escheated
+(`forced_sale`, `surplus_claim` are lake tables only); garnishment rows (`judgment_event`) and
+garnishment answers outside courts with a `docket_events` table; the lis pendens to case links
+(`instrument_case`), so a case is tied to the parcel only by a holder's name.
 
 ## Judgments and their collectability
 

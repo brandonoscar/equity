@@ -39,7 +39,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import duckdb
 
@@ -120,13 +120,24 @@ def wkb_rings(wkb: bytes | bytearray | memoryview | None) -> tuple[Ring, ...] | 
     return tuple(rings) or None
 
 
-class NearestIndex:
+class Located(Protocol):
+    """A point with a row id (a well; equity.substation_distance's substations)."""
+
+    @property
+    def row_id(self) -> str: ...
+    @property
+    def lon(self) -> float: ...
+    @property
+    def lat(self) -> float: ...
+
+
+class NearestIndex[P: Located]:
     """Nearest point by great-circle distance, over a uniform grid in degrees. Longitude is
     scaled by the cosine of the latitude farthest from the equator, so the grid distance is
     never more than the true one and the search can stop once a ring of cells is farther away
     than the best distance found."""
 
-    def __init__(self, wells: Sequence[Well]) -> None:
+    def __init__(self, wells: Sequence[P]) -> None:
         self.wells = sorted(wells, key=lambda w: w.row_id)
         if not self.wells:
             raise ValueError("no wells")
@@ -146,7 +157,7 @@ class NearestIndex:
     def _cell(self, x: float, y: float) -> tuple[int, int]:
         return int((x - self.x0) // self.cell), int((y - self.y0) // self.cell)
 
-    def nearest(self, lon: float, lat: float) -> tuple[Well, float]:
+    def nearest(self, lon: float, lat: float) -> tuple[P, float]:
         cx, cy = self._cell(lon * self.kx, lat)
         best: tuple[float, str, int] | None = None
         # rings beyond the grid on every side hold nothing

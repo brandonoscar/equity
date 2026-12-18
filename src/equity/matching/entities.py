@@ -12,7 +12,8 @@ role, title) and the role holders' `party` and `address` rows.
               in that state. A key shared by more than one entity id (a dissolved entity and a
               newer one of the same name) is kept for every id and flagged `ambiguous`.
               Every name an entity has carried keys it (name-history sources such as
-              ny.sos.name_history add former and assumed names), so an old name still
+              ny.sos.name_history, co.sos.name_changes and ct.sos.name_changes add the
+              other names an entity filed under), so an old name still
               reaches the entity; the current name is what the outputs show.
 
 Registries a run reads: its state's SOS registry (STATES "registries"), plus, optionally,
@@ -88,12 +89,17 @@ def attach(
 SQL = """
 CREATE TEMP TABLE biz AS
 SELECT sos_id,
-       -- The registry's current name; a name-history row only when nothing else names it.
-       arg_max(name, CASE WHEN status IN ('former name', 'active name') THEN 0 ELSE 1 END)
+       -- The registry's current name; a name-history row only when nothing else names it
+       -- (ny.sos.name_history; co/ct.sos.name_changes, equity.adapters.name_changes).
+       arg_max(name, CASE WHEN status IN ('former name', 'active name', 'name change: new name',
+                                          'name change: old name') THEN 0 ELSE 1 END)
            AS business_name,
-       arg_max(status, CASE WHEN status IN ('former name', 'active name') THEN 0 ELSE 1 END)
-           AS status,
-       org_key(arg_max(name, CASE WHEN status IN ('former name', 'active name') THEN 0
+       arg_max(status, CASE WHEN status IN ('former name', 'active name',
+                                            'name change: new name', 'name change: old name')
+                            THEN 0 ELSE 1 END) AS status,
+       org_key(arg_max(name, CASE WHEN status IN ('former name', 'active name',
+                                                  'name change: new name',
+                                                  'name change: old name') THEN 0
                                   ELSE 1 END)) AS org_key
 FROM r_business WHERE sos_id IS NOT NULL AND name IS NOT NULL GROUP BY sos_id;
 -- Every name an entity has carried (current, former, assumed) keys it, so a deed or a debt in

@@ -1,0 +1,66 @@
+# McDowell County, NC: register of deeds index on Business Information Systems' "The Lookup" (https://search.mcdowelldeeds.com/). Read by the generic adapter
+# src/equity/adapters/bis_lookup.py (platform: bis_lookup).
+#
+# Drafted on 2026-12-17 from the codes seen in live rows of three months (January, June and October 2025) or, for a county whose month search answered nothing, eight single days; the site lists codes with no names, so each code was read as the North Carolina register of deeds abbreviation it stands for (equity.adapters.tyler_scaffold rules on that name), and a code not read loads as OTHER. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 3, lexicon 20, lexicon_neutral 3, rule 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row says whether its name is the grantor or the grantee;
+#    on deeds of trust the grantee side is mostly organizations (lenders) and the
+#    grantor side people, so D/T is borrower/lender (trustees also index as grantees);
+#  - NC: which recorded documents are judgment liens is not settled here (NC judgments
+#    are docketed by the clerk of superior court); no judgment_filings.yaml entry.
+#  - satisfactions and cancellations keep other/other roles: live rows name
+#    organizations on both sides about equally.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: bis_lookup
+source_id: nc.mcdowell.recorder_index
+name: "McDowell County NC Register of Deeds index (BIS The Lookup)"
+state: NC
+county_name: McDowell
+county_fips: "37111"
+base_url: https://search.mcdowelldeeds.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://search.mcdowelldeeds.com/index.php
+  summary: "McDowell County Register of Deeds disclaimer (read in full 2026-12-17): accuracy, pending records, liability and a warning against modifying the data; no clause on automated access, robots, scraping, data mining or bulk download. Accepted by posting the form's Accept button. Index search is free and works without logging in; no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER This web site is provided as a public service for access to McDowell County Property records. The records include index and document information. Searchers should be aware of the following issues: That there are always records being processed that are not yet available on this system or the in house system or in the permanent index. That the accuracy of a results is dependent on the method and criteria of the inputs by the searcher. Although records are secure should there be any modification in these records it is without the knowledge of the register of deeds, the county, and web site provider. Modification of data, records, documents or the web site itself is punishable by federal law and those involved or aware of such activity or attempts shall be prosecuted to the maximum extent of the law and subject to civil penalties. Information available on this web site is collected, maintained, and provided solely for the convenience of the public users. Every effort is made to assure that this information is accurate but the Register of Deeds does not certify the authenticity of the information contained on this web site. The Register of Deeds shall under no circumstance be responsible for any errors or omissions which may occur in these records, nor liable for any actions taken as a result of reliance upon any information contained within this web site from whatever source, or any other consequence from such reliance. Should you find any irregularities in the Online Record Search when compared to the official records located in the Register of Deeds office please notify us. Notice: Recent website updates may require a browser refresh. If you experience search issues or unexpected results, press Ctrl + F5 to perform a hard refresh and ensure you are using the latest version of the website."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "A/N": {name: "A/N", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFT": {name: "AFFT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGMT": {name: "AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANA": {name: "ANA", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGMT": {name: "ASGMT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "D/T": {name: "D/T", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DECL": {name: "DECL", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "ESMT": {name: "ESMT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "JGMT": {name: "JGMT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMO": {name: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIF": {name: "MODIF", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "NOTCE": {name: "NOTCE", doc_type: OTHER, grantors: other, grantees: other}
+  "NT": {name: "NT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "P/A": {name: "P/A", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "P/REL": {name: "P/REL", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "R/W": {name: "R/W", doc_type: EASEMENT, grantors: other, grantees: other}
+  "REL/D": {name: "REL/D", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "REVOC": {name: "REVOC", doc_type: OTHER, grantors: other, grantees: other}
+  "S/INS": {name: "S/INS", doc_type: OTHER, grantors: other, grantees: other}
+  "S/TR": {name: "S/TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "SATIS": {name: "SATIS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ADMT": {name: "UCC ADMT", doc_type: OTHER, grantors: other, grantees: other}

@@ -1,0 +1,98 @@
+# Lampasas County, TX: county clerk official public records index on eDocTec PublicRecords (https://mclennan.edoctec.com/LampasasPublicRecords/). Read by the generic adapter
+# src/equity/adapters/edoctec_records.py (platform: edoctec_records).
+#
+# Drafted on 2026-12-17 from the document type names in live rows of three months (January, June and October 2025); the site has no type list. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 12, excluded 1, lexicon 47, rule 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row says Grantor or Grantee; in live rows deeds of trust run
+#    from people to organizations and abstracts of judgment from organizations to
+#    people, as the reviewed Texas Tyler configs map them;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: edoctec_records
+source_id: tx.lampasas.recorder_index
+name: "Lampasas County TX Clerk official public records index (eDocTec)"
+state: TX
+county_name: Lampasas
+county_fips: "48281"
+base_url: https://mclennan.edoctec.com/LampasasPublicRecords/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://mclennan.edoctec.com/LampasasPublicRecords/Home/Index
+  summary: "eDocTec PublicRecords shows no terms of use, disclaimer or click-through on the search page, and its user guide covers only accounts, carts and orders (read 2026-12-17); terms.html answers 404. Index search by date is free and works without logging in (an account is needed only to buy images); no CAPTCHA. robots.txt is 404 on both hosts (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml); seven counties share www.edoctecinc.com."
+  quote: "(none shown: no disclaimer or terms on the search page or the user guide)"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT JUDGMENT": {name: "ABSTRACT JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT OF SUBSTITUTE TRUSTEE": {name: "APPOINTMENT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMPTION": {name: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION OF TRANSFER ON DEATH DEED": {name: "CANCELLATION OF TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CERTIFICATION OF POWER OF ATTORNEY": {name: "CERTIFICATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATION OF TRUST": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFIED COPY OF JUDGMENT": {name: "CERTIFIED COPY OF JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "CERTIFIED COPY PROBATE": {name: "CERTIFIED COPY PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT FOR SALE": {name: "CONTRACT FOR SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION INSTRUMENT": {name: "CORRECTION INSTRUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEDICATION": {name: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED IN LIEU OF FORECLOSURE": {name: "DEED IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED TRUST SECURE ASSUMPTION": {name: "DEED TRUST SECURE ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EXECUTORS DEED": {name: "EXECUTORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EXTENSION AGREEMENT": {name: "EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "FIELD NOTES": {name: "FIELD NOTES", doc_type: OTHER, grantors: other, grantees: other}
+  "GENERAL WARRANTY DEED": {name: "GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GIFT DEED": {name: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HOME EQUITY DEED OF TRUST": {name: "HOME EQUITY DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "LADYBIRD DEED": {name: "LADYBIRD DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIFE ESTATE DEED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECHANIC'S LIEN CONTRACT": {name: "MECHANIC'S LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION AND EXTENSION AGREEMENT": {name: "MODIFICATION AND EXTENSION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NO DOCUMENT RECORDED": {name: "NO DOCUMENT RECORDED", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL CLAIM MORTGAGE": {name: "PARTIAL CLAIM MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTITION DEED": {name: "PARTITION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RESIDENTIAL CONSTRUCTION CONTRACT AND LIEN": {name: "RESIDENTIAL CONSTRUCTION CONTRACT AND LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIONS": {name: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIDER": {name: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "STATEMENT OF OWNERSHIP": {name: "STATEMENT OF OWNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATE LIEN DEED OF TRUST": {name: "SUBORDINATE LIEN DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBSTITUTE TRUSTEE'S DEED": {name: "SUBSTITUTE TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SUPPLEMENTAL DEED OF TRUST": {name: "SUPPLEMENTAL DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER": {name: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "UCC1": {name: "UCC1", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3": {name: "UCC3", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WARRANTY DEED WITH VENDOR'S LIEN": {name: "WARRANTY DEED WITH VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
+exclude_codes:
+  "CERTIFIED COPY OF DIVORCE DECREE": "CERTIFIED COPY OF DIVORCE DECREE"

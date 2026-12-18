@@ -1,0 +1,322 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 30,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 166408 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4017E1",
+      "TESTOWNER DA5ED4"
+     ]
+    },
+    "Legal Description": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "WARRANTY, QUIT CLAIM, CORPORATION DEEDS",
+   "docid": "DOC310S28",
+   "number": "712538",
+   "related": null,
+   "stamp": "06/02/2025 08:27 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C3C0FF"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 488DE7 NA"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SUBSTITUTIONS & APPOINTMENTS OF SUCCESSOR TRUSTEE",
+   "docid": "DOC310S31",
+   "number": "712541",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEEDS OF TRUST, MORTGAGES, ASSIGNMENT OF RENTS, NOTES",
+     "number": "645085",
+     "recorded": "07/20/2017"
+    }
+   ],
+   "stamp": "06/02/2025 09:46 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 92F0DD",
+      "TESTOWNER A2FBC6"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90EDF3"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "RECONVEYANCES, RELEASES & SATISFACTIONS",
+   "docid": "DOC310S32",
+   "number": "712542",
+   "related": null,
+   "stamp": "06/02/2025 09:46 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 51C686",
+      "TESTOWNER 018CD7",
+      "TESTOWNER 54AB57"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1FD44A",
+      "TESTOWNER 711AA1"
+     ]
+    },
+    "Legal Description": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "DEEDS OF TRUST, MORTGAGES, ASSIGNMENT OF RENTS, NOTES",
+   "docid": "DOC310S35",
+   "number": "712545",
+   "related": null,
+   "stamp": "06/02/2025 11:49 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 18F588",
+      "TESTOWNER 7E523F",
+      "TESTOWNER A38968"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 9DE6A3",
+      "TESTOWNER 8A17F3",
+      "TESTOWNER A38968"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Notes": {
+     "count": 1,
+     "values": [
+      "AFFIDAVIT OF CHANGE OF TRUSTEE"
+     ]
+    }
+   },
+   "desc": "MISCELLANEOUS AFFIDAVITS",
+   "docid": "DOC310S36",
+   "number": "712546",
+   "related": null,
+   "stamp": "06/02/2025 11:57 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 47E95B LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 954376"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "PARTIAL RECONVEYANCES & SATISFACTIONS",
+   "docid": "DOC310S37",
+   "number": "712547",
+   "related": null,
+   "stamp": "06/02/2025 01:16 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER EC88E7"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3FFFAF LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "ABSTRACT JUDGMENT",
+   "docid": "DOC310S53",
+   "number": "712560",
+   "related": null,
+   "stamp": "06/02/2025 03:05 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49A732"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER EA0DCE LLC",
+      "TESTOWNER C3C13E"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SATISFACTION OF JUDGMENT",
+   "docid": "DOC310S54",
+   "number": "712561",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEFAULT JUDGMENT",
+     "number": "664847",
+     "recorded": "11/14/2019"
+    }
+   ],
+   "stamp": "06/02/2025 03:09 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A93C1C"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 30C2D7",
+      "TESTOWNER 47D426"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 1,
+     "values": [
+      "POWER OF ATTORNEY AND NOMINATION OF CONSERVATOR OF ESTATE FOR KATHLEEN N CARR"
+     ]
+    }
+   },
+   "desc": "POWER OF ATTORNEY",
+   "docid": "DOC310S61",
+   "number": "712567",
+   "related": null,
+   "stamp": "06/02/2025 05:17 PM",
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH278S3",
+ "total": 30
+}

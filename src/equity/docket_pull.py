@@ -79,6 +79,9 @@ class Config:
     per_day: int
     kinds: tuple[Kind, ...]
     amount: re.Pattern[str]
+    holder_statement: re.Pattern[str]
+    holder_not: re.Pattern[str]
+    holder_types: tuple[str, ...]
 
 
 @cache
@@ -94,6 +97,9 @@ def load(path: Path = CONFIG) -> Config:
             for k in d["entry_kinds"]
         ),
         amount=re.compile(d["amount_pattern"]),
+        holder_statement=re.compile(d["holder"]["statement"], re.I),
+        holder_not=re.compile(d["holder"]["not_statement"], re.I),
+        holder_types=tuple(str(x) for x in d["holder"]["filer_types"]),
     )
 
 
@@ -406,7 +412,7 @@ def summary_row(f: Mapping[str, Any]) -> dict[str, str]:
     lawyers = [
         f"{a['name']}"
         for p in f.get("parties") or []
-        if any("plaintiff" in t.lower() for t in p["types"])
+        if any(t.strip().lower() == "plaintiff" for t in p["types"])
         for a in p["attorneys"]
     ]
     row["plaintiff_attorneys"] = "; ".join(dict.fromkeys(lawyers))

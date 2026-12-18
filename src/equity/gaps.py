@@ -26,6 +26,11 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
+from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
+from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
+from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
+from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
 from equity.config import CONFIG_DIR
@@ -36,24 +41,41 @@ LOCAL_ZONING = Path(__file__).resolve().parents[2] / "config" / "zoning" / "loca
 
 # Source-id prefixes for the non-parcel layers. A source counts for its state's two-letter
 # prefix; us.* federal court feeds name their district (us.flmb -> FL).
-INSTRUMENT_SOURCES = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
-                      "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
-                      "il.cook.recorder_", "ut.utah.recorder_index", "md.sdat.",
-                      "in.dlgf.sales_disclosures", "tx.harris.clerk.rp", "ky.fayette.recorder_",
-                      "nj.union.recorder_index", "tx.aransas.recorder_index",
-                      "tx.burnet.recorder_index", "tx.calhoun.recorder_index",
-                      "tx.carson.recorder_index", "tx.colorado.recorder_index",
-                      "tx.dallam.recorder_index", "tx.delta.recorder_index",
-                      "tx.donley.recorder_index", "tx.mclennan.recorder_index",
-                      "tx.somervell.recorder_index", "tx.taylor.recorder_index",
-                      "tx.williamson.recorder_index", "de.sussex.recorder_index",
-                      "pa.chester.recorder_index",
-                      "fl.indian_river.recorder_index", "fl.martin.recorder_index",
-                      "fl.wakulla.recorder_index", "ny.erie.clerk_index",
-                      "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
-                      "oh.hamilton.recorder_index", "sc.horry.recorder_index",
-                      "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
-                      "fl.duval.recorder_index")  # fmt: skip
+_LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
+           "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
+           "il.cook.recorder_", "ut.utah.recorder_index", "md.sdat.",
+           "in.dlgf.sales_disclosures", "tx.harris.clerk.rp", "ky.fayette.recorder_",
+           "nj.union.recorder_index", "tx.aransas.recorder_index",
+           "tx.burnet.recorder_index", "tx.calhoun.recorder_index",
+           "tx.carson.recorder_index", "tx.colorado.recorder_index",
+           "tx.dallam.recorder_index", "tx.delta.recorder_index",
+           "tx.donley.recorder_index", "tx.mclennan.recorder_index",
+           "tx.somervell.recorder_index", "tx.taylor.recorder_index",
+           "tx.williamson.recorder_index", "tx.andrews.recorder_index",
+           "tx.ector.recorder_index", "tx.kaufman.recorder_index",
+           "tx.lamar.recorder_index", "tx.mills.recorder_index",
+           "tx.navarro.recorder_index", "tx.palo_pinto.recorder_index",
+           "tx.randall.recorder_index", "tx.rockwall.recorder_index",
+           "tx.winkler.recorder_index", "tx.wood.recorder_index",
+           "az.yuma.recorder_index", "co.montrose.recorder_index",
+           "id.ada.recorder_index", "id.blaine.recorder_index",
+           "id.teton.recorder_index", "id.valley.recorder_index",
+           "mi.wexford.recorder_index", "ny.orleans.recorder_index",
+           "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
+           "de.sussex.recorder_index", "pa.chester.recorder_index",
+           "fl.indian_river.recorder_index", "fl.martin.recorder_index",
+           "fl.wakulla.recorder_index", "ny.erie.clerk_index",
+           "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
+           "oh.hamilton.recorder_index", "sc.horry.recorder_index",
+           "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
+           "fl.duval.recorder_index")  # fmt: skip
+# Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
+# the day-index vendors (BIS The Lookup NC, eDocTec TX, DuProcess MS).
+INSTRUMENT_SOURCES = _LISTED + tuple(
+    str(d["source_id"])
+    for platform in (NEBRASKA_PLATFORM, BIS_PLATFORM, EDOCTEC_PLATFORM, DUPROCESS_PLATFORM)
+    for d in platform_configs(platform)
+)
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (

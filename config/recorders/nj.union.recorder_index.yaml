@@ -157,17 +157,15 @@ types:
     label: NUB Amendment
     docs: {}
     parties: {Owner: debtor, Claimant: creditor}
-# terms_approved: null holds the source (partitions refuse; no refresh schedule) until the owner
-# rules on the copyright notice below; set it to true to allow the build.
-terms_approved: null
-# TODO(Brandon): the index footer reads "This Index is copyrighted 1997-2026. County of Union,
-# New Jersey -- Union County Clerk. All rights reserved." What that notice means for loading the
-# index's entries into a private records graph is still an open owner question (the search
-# postbacks themselves are allowed: owner_decision below).
+# The index footer reads "This Index is copyrighted 1997-2026. County of Union, New Jersey --
+# Union County Clerk. All rights reserved." Owner ruling 2026-12-15: a bare copyright footer is
+# not a bar (docs/sources/access-rulings.md). Anything but true holds the source (partitions
+# refuse).
+terms_approved: true
 terms:
   url: https://clerk.ucnj.org/UCPA/DocIndex?s=terms
-  summary: "Union County NJ Clerk's Office Public Land Records (UCPA), public search pages, no login, CAPTCHA, account, click-through or fee (a session cookie from the form page only). Terms of Use, re-read 2026-12-11: 'You may perform up to 150 searches per hour and 500 searches per day. Exceeding this will result in your being denied access to the web site.' The adapter enforces this: searches are spaced at least 30 s apart (at most 120 an hour) and capped at 450 in any 24 hours across runs (a ledger under data/work), a search being every request to /UCPA/DateResults (each post, each further results page and each retry); a day's searches are not started unless the whole day fits. The index footer reads 'This Index is copyrighted 1997-2026. County of Union, New Jersey -- Union County Clerk. All rights reserved.' and 'The Land Document Index that you can search by is provided as a public service for your convenience.' TODO(Brandon): owner decision on the copyright notice before a build (what 'All rights reserved' on the index means for loading its entries into a private records graph). clerk.ucnj.org/robots.txt answers 404 (no rules, re-checked 2026-12-11)."
+  summary: "Union County NJ Clerk's Office Public Land Records (UCPA), public search pages, no login, CAPTCHA, account, click-through or fee (a session cookie from the form page only). Terms of Use, re-read 2026-12-11: 'You may perform up to 150 searches per hour and 500 searches per day. Exceeding this will result in your being denied access to the web site.' The adapter enforces this: searches are spaced at least 30 s apart (at most 120 an hour) and capped at 450 in any 24 hours across runs (a ledger under data/work), a search being every request to /UCPA/DateResults (each post, each further results page and each retry); a day's searches are not started unless the whole day fits. The index footer reads 'This Index is copyrighted 1997-2026. County of Union, New Jersey -- Union County Clerk. All rights reserved.' and 'The Land Document Index that you can search by is provided as a public service for your convenience.' Owner ruling 2026-12-15: a bare copyright footer is not a bar. clerk.ucnj.org/robots.txt answers 404 (no rules, re-checked 2026-12-11)."
   checked_on: 2026-12-11
   robots_checked_on: 2026-12-11
   cost_model: free
-  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-15: a bare copyright footer is not a bar"

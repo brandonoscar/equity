@@ -307,6 +307,18 @@ coverage and what is not loaded: `docs/sources/wells-minerals.md`.
 | `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
 | `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
 
+### Substations and the PJM queue (`facility`, `rule_output`; P39)
+Context for a developer-sale screen only, never a ranking signal: no near / far label is
+stored and no score reads these rows. Sources, licences and access: `docs/sources/substations-pjm.md`.
+OSM rows carry the attribution "© OpenStreetMap contributors, ODbL 1.0".
+
+| Column / fact | Definition |
+|---|---|
+| `facility` with `facility_kind = 'substation'` | one OpenStreetMap element (node, way or relation) tagged `power=substation`, as the Overpass API returned it for a state query (`us.osm.power_substations`); `facility_uid` = `osm:<type>/<id>` (the OSM element), `facility_name` and `operator_name` = its `name` and `operator` tags, `sector` = its `substation` tag (OSM's own type: transmission, distribution, minor_distribution, industrial, traction, converter, ...), `latitude` / `longitude` = the node's coordinates or, for a way or relation, the centre of its bounding box as Overpass returns it (`out center`; not an area-weighted centroid), rounded to 7 decimals, empty when none is printed; `valid_from` = the UTC date of the answer's `timestamp_osm_base` (the date of the extract); `jurisdiction` = the state FIPS of the query that returned it (the first alphabetically when two did); `county_fips` empty. Every other tag (voltage, ref, ...) is in the raw record only |
+| `facility` with `facility_kind = 'interconnection_request'` | one request in PJM's interconnection queue export (`us.pjm.interconnection_queue`), as PJM prints it: `facility_uid` = `pjm-queue:<queue number>`, `facility_name` = the project name, `county_fips` = the FIPS code of the county PJM names in its state (empty when PJM names several counties or a name the Census county list does not hold), `sector` = PJM's fuel, `capacity_mw` = PJM's "MW Energy" (the energy injection the request asks for), `valid_from` = PJM's submitted date (the saved file's date when none is printed), `valid_to` = PJM's withdrawal date when printed and not before `valid_from`. PJM's status, in-service dates, transmission owner and other MW columns are in the raw record only |
+| `parcel_substation_distance` (`rule_output.rule_id`) | derived (v1, `equity.substation_distance`), one row per parcel `parcel_geometry` point and substation source, `subject_kind` parcel: `result.nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m from the parcel point to the nearest current substation point of the source, rounded to 0.1 m, searching every state the source loaded (`substations_searched`, `state_fips_searched`; substations deduplicated by `facility_uid`, latest `valid_from`); ties to the lower facility row id; coordinates compared as stored, no datum shift. The row cites the substation (`nearest_facility_row_id`, `nearest_facility_uid` = the OSM element, `nearest_substation_tag`) and `extract_date` (that substation's `valid_from`). A parcel whose state the source did not load gets no row. `point_method` is the parcel point's `location_method` |
+| `pjm_queue_county_count` (`rule_output.rule_id`) | derived (v1, `equity.substation_distance`), one row per county and queue source when at least one request of the loaded file names the county, `subject_kind` county: `requests` = the requests (deduplicated by `facility_uid`) whose `county_fips` is the county; `with_withdrawal_date` / `without_withdrawal_date` = of those, how many PJM prints a withdrawal date for and how many it does not; `mw_energy_without_withdrawal_date` = the sum of MW Energy of the latter (`without_withdrawal_date_no_mw` of them print none); `without_withdrawal_date_by_fuel` = the latter per fuel as printed. A request without a withdrawal date is not thereby "active": PJM's status words are not stored as a column (proposed DDL in the source doc). Requests naming several counties are in no county's count |
+
 ### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0050)
 Loan records as the FFIEC HMDA Data Browser publishes them (originated loans, loan-term columns
 only; `docs/sources/hmda.md` lists what is never loaded). The file names no borrower and no
@@ -365,6 +377,84 @@ printed on that snapshot date; `previous_amount` the source's snapshot just befo
 listing was on it; `amount_change` the difference of the two printed amounts. `on_list` is
 false on the first snapshot a listing is missing from after being on the one before; nothing
 says why it dropped. Balances between snapshots are not estimated.
+
+### Registry role history (`business_role.valid_to`; `equity.registry_history`)
+
+Rule `registry_history.last_seen` v1. A business registry build replaces the last one, so the
+lake holds only the roles the latest build read. After each build of a registry
+(`registry_history.registry_sources()`: `config/business/*.yaml` and `dc.dlcp.business`),
+`snapshot` keeps a dated copy of its `business_role` rows and their holders' `party` rows
+(`_snapshots/<date>/`; `equity.refresh finish` does it for a registry with a refresh rule, by
+hand otherwise). With two or more snapshots, `lake` writes
+`<source>/business_role/role_history.parquet` and `<source>/party/role_history.parquet`.
+
+| Column | Definition |
+|---|---|
+| role | (`sos_id`, `party_id`, `role`) of the registry; `party_id` is fixed by source, entity id, role and cleaned printed name, so a holder whose printed name changed is another party |
+| rows written | each role some snapshot listed and the latest snapshot does not, as the last snapshot that listed it had the row (title, `valid_from`, provenance of that build's fetch), with its holder's party row when the latest snapshot lists that holder in no role |
+| `valid_to` | the day the last snapshot listing the role read it from the registry (`retrieved_at`, UTC date), unless the registry printed one. It is the last day the role was seen listed, not the day it ended: the role ended, if it did, between that day and the next snapshot, and nothing says why it is no longer listed. With fewer than two snapshots nothing is written |
+
+The search index loads every `business_role` row with a `valid_to` as the supplement
+`role_last_seen`; `--show` prints it as `role_valid_to` beside the role.
+
+### Business name changes (`co.sos.name_changes`, `ct.sos.name_changes`; `equity.adapters.name_changes`)
+
+A name change as the state's open-data filing history prints it, stored as `business` rows
+keyed by the registry's own entity id (the `sos_id` of `co.sos.business` / `ct.sos.business`),
+so every name an entity filed under reaches it. Colorado: the Business Entity Transaction
+History filings whose type changes or corrects the entity name (Entity Name Change, Statements
+of Change or Correction of the entity or true name) or whose comment says "change of entity
+name", "changed entity name" or "correction of entity name"; the new name is the filing's
+`name`, the old name is printed only on Entity Name Change rows (the comment) and in comments
+"Change of entity name from <old>"; the filing id (`transactionid`) is in `record_key`
+(`<entity id>@<transaction id>`). Connecticut: the Business Registry Name Change History (old
+name, new name, date; no filing id: `record_key` is `<entity id>@<date>`).
+
+| Column | Definition |
+|---|---|
+| `status` `name change: new name` | `name` = the new name as printed; `valid_from` = the date the name took effect (CO `effectivedate`, else `receiveddate`; CT `name_change_date`); `status_date` = the filing date (CO `receiveddate`; CT the change date); `valid_to` empty. One row per entity and day: of several changes the same day the last in filing order is kept |
+| `status` `name change: old name` | for an entity's earliest listed change that prints the old name: `name` = the old name as printed, `valid_to` = the change date, `valid_from` = the formation date the state's master registry prints for the entity (CO `entityformdate`, CT `date_registration`, read for the same ids): the name before the earliest change listed is read as the name since formation. No row when no formation date is printed or it is not before the change |
+| data issues | `name_change_missing_fields` (no id, new name or date), `name_change_after_read` (dated after the day read: a future effective date, not stored), `name_change_same_day` (a change replaced by a later one the same day; detail holds its names), `name_change_old_name_differs` (a later change's printed old name is not the previous change's new name, case ignored; detail holds both as printed) |
+
+An entity's name history is its rows ordered by `valid_from`; a change is the step from one
+row's name to the next. Nothing says why a name changed. The match run's registries list
+(`equity.matching.resolve` `STATES`) does not read these two sources yet; the search index
+has their names (`businesses`, `--show` `aka`) but not their dates.
+
+### Forced sales from sale lists (`forced_sale`; config `surplus` or `forced_sale`)
+
+A lien source's list can also write one `forced_sale` row per lien (`equity.adapters.liens`).
+A surplus list (`surplus`) writes the sale whose surplus is held (status `held`, the row's
+amount as `surplus_amount`), or paid out (`surplus_status` `paid`, `surplus_amount` 0) when the
+row's amount is blank or zero and the amount the list says was paid out is above zero; its
+`held_on` is the sale date the list prints, where the config names that field. A sale list (`forced_sale`, today the Indiana sheriff's sale lists
+of Morgan and Grant counties) writes the sale the list sets, as it prints it:
+
+| Column | Definition |
+|---|---|
+| `sale_uid`, `foreclosed_uid` | the list's own instrument (an `EXECUTION`), whose `principal_amount` is the judgment amount the list prints. The judgment is not copied into the sale |
+| `sale_type` | the config's, from what the list says of its sales: `mortgage_judicial` where the list says each sale is under a mortgage foreclosure judgment (Morgan County IN); `other` where it says only judgment and decree of sale (Grant County IN). Never read from a party's name |
+| `scheduled_on` | the sale date the list prints; the latest one when its rows print several (a reset sale listed again on its new date) |
+| `status` | the list's printed status text mapped by the config: `cancelled` where it prints CANCELLED, `postponed` for a RESET line, otherwise `scheduled` (a list of sales set to be held); `unknown` when the lien's rows map to different statuses. A sale that has dropped off the list is not marked held: the lists do not say |
+| `parcel_uid`, `case_uid`, `opening_bid`, `winning_bid`, `held_on`, surplus columns | only what the list prints; the Indiana lists print no parcel, case number, bid, buyer or surplus, so these are empty |
+
+### Land contracts in the lien stack (`equity.forensic.priority_stack`)
+
+A recorded land contract (doc type `LAND_CONTRACT`: contract for deed, agreement for deed,
+installment land contract, memorandum of land contract, as each source's code table maps it)
+is listed in a parcel's lien stack (`--stack`, MCP `lien_stack`, the title report's
+encumbrances) beside the mortgages and debts.
+
+| Field | Definition |
+|---|---|
+| `kind` | `land_contract` for a `LAND_CONTRACT`; `mortgage` for a mortgage or deed of trust; `debt` for the other debt types |
+| `secured_party` | the contract's vendor: the names its record gives in role `grantor`, as printed |
+| `debtor_side` | the contract's vendee: the names its record gives in role `grantee`, as printed |
+| amount ahead | a land contract ahead of a lien counts at the amount its record states (`principal_amount`, else `max_secured_amount`), like a mortgage at its principal; never its price (`consideration`) and never a computed balance |
+| `land_contracts_ahead_amount_unstated` | land contracts ahead of the lien whose record states no amount: listed, not subtracted, and they do not make the equity unknown (`amount_ahead_unknown` keeps the other unknown items) |
+
+The search index's lead and judgment tables (`senior_items`, `equity_behind_lien`) and the
+matcher are unchanged: `config/doc_types.yaml` does not list `LAND_CONTRACT` as a lien.
 
 ### Document types added in V0051
 
@@ -463,7 +553,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 ### People and companies
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
-| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
+| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in); residential is the publisher's code read with its code table (`config/derived_facts.yaml` `residential_land_use`, each parcel's reading in the run's `parcel_land_use.parquet`, manufactured homes flagged where the table defines them); a code the table does not define is unknown and not counted |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
 | `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
@@ -594,6 +684,55 @@ owner" or "long tenure" are saved searches over them.
 | `owner_mailing_in_state` | yes/no | yes when an owner's address is in the state of the parcel's source; no when owner addresses with a state are known and none is; empty otherwise |
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
+
+### Parcel context (search `--parcel` `context`; `equity.parcel_context`, rule version 1)
+What loaded listings and parcel points say around one parcel. Context only: never a ranking
+input, and no label ("rental", "active", "busy", "risky"). Computed when `--parcel` asks, from
+the index's rows; nothing is written to the lake (no migration). Which sources are which kind
+of listing is a written list, `config/parcel_context.yaml` (`listing_kinds`); a source not
+listed gives no context rows.
+
+| Kind | Definition |
+|---|---|
+| `rental_registry` | a city's register of long-term rental properties: the registration, licence or certificate it requires before a dwelling is let (Boulder rental licences, Detroit rental registrations, Syracuse rental registry) |
+| `short_term_rental` | a city's licence, permit or registration for short-term (transient) rental of a dwelling |
+| `building_permit` | a permit or permit application for work on a property (building, construction, trade, electrical, demolition, board-up, landmark, development) as the city, county or appraisal district publishes it |
+
+| Fact | Value | Definition |
+|---|---|---|
+| listing on a parcel (`basis`) | `parcel_link` / `situs_address` | `parcel_link`: the listing's source ties it to the parcel by the source's own parcel id (`instrument_parcels`). `situs_address`: the source names no parcel, and the listing's `CITED PROPERTY` party (the property address as printed) has the same `street_key` and ZIP as one of the parcel's situs addresses (index table `listing_sites`, stored by `compact` and `pull`). A listing tied both ways counts once, as `parcel_link` |
+| `listings` | number | the listings of the kind on the parcel |
+| `sources_searched` | list | the listed sources of the kind that are in the index and whose config `county_fips` is the parcel's county (the first five characters of `parcel_uid`). A kind is absent when no source of it is searched and none is found: absent is "not covered", not "not listed" |
+| `sources_found` | list | the sources the listings come from (a source with no county in its config, or a parcel link in another county, can be found without being searched) |
+| `instrument_number` | text | the registration, licence or permit number the listing prints (the lake `instrument.instrument_number`: the config's `uid` field(s); index supplement `listing_numbers`, kept for listed sources only) |
+| `dated_on`, `date_field`, `fetch_day` | date, text, yes/no | the listing's date as the source prints it in the config's `date_field` (issue, filing, entry, expiration date: the column name is given, its meaning is the source's). `fetch_day` is yes when the source prints no date and the list is dated the day it was fetched (`date_field` = `listed_on`) |
+| `first_dated_on`, `last_dated_on`, `by_year` | date, date, counts | the earliest and latest `dated_on` of the kind's listings, and the number of listings per calendar year of `dated_on` |
+| `job_value_total`, `job_value_listings` | number, number | the sum of the listings' printed job value (`instrument.consideration`: the column the config maps as `consideration`, the source's valuation, estimated or revised project cost or job value, as printed, not adjusted), and how many listings print one. Listings printing none are not counted; empty when none prints one |
+| `parties[].owner_name_key` | yes/no | yes when the listing party's name key (two or more words, no name flag) equals the name key of an owner of record of the same parcel (any source): a same-name lead, never identity |
+| `owner_name_key_listings` | number | listings of the kind with at least one such party |
+| `rows`, `rows_left_out` | list, number | the listings newest first (by `dated_on`, then ref), at most `max_listed` (setting, 50); the counts and sums cover all of them |
+| `facts` | as printed | the listing's `instrument_fact` rows (permit status, work class, square feet, units), as the source gives them |
+
+`--show` lists `listings_same_name`: listings of any listed source, on any parcel, naming a
+party with the record's name key (two or more words, no name flag), each with its parcels;
+`basis` `same_name_key`. A lead to read, never a match.
+
+Nearest parcels (`nearest`): from the parcel points the index keeps (supplement
+`parcel_points`: each current `parcel_geometry` row's lon, lat and `location_method`), for each
+point of the subject parcel the `k` other parcels (setting, 5; `--nearest K`) whose nearest
+point is closest by great-circle (haversine) distance on a sphere of radius 6,371,008.8 m
+(`distance_m`, rounded to 0.1 m; ties to the lower `parcel_uid`), searched out to `max_m`
+meters (setting, 2,000; `searched_m` is the radius reached). A parcel with several points
+(several sources) is as near as its nearest point (`point_source_id`, `point_method`). Points
+are compared as stored, with no datum shift; no search crosses the antimeridian. Fewer than
+`k` come back when fewer lie within `max_m`. `owners` are the neighbours' owners of record as
+printed, with refs. A point is the publisher's or the ring centroid (`docs/sources/parcel-geometry.md`),
+not the parcel's edge: nearest by point is not adjacency.
+
+Not computed (`not_computed` says so on every parcel): **adjacency** (parcels sharing a
+boundary) needs parcel polygons, and no parcel config keeps them (`keep_polygon`), so the
+index stores none; a **landlocked** check needs parcel polygons and a road layer, and neither
+is loaded.
 
 ### Value history (search index `v_value_history`; `--parcel` `values_by_year`)
 Every value the index holds for a parcel, one row per value, as the source gives it: never
@@ -741,7 +880,8 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | Deed out shortly before a petition | the `before_petition` badge on `transfer_flags` (`equity.matching.transfers`): a deed the debtor granted after the debt, with `days_before_petition` (the debtor's earliest name-matched petition filed on or after the deed: its filing date minus the deed's recording date, as `deed_days_before_petition` counts it; `petition_case_uid` is that case) at most `rules.yaml` `transfer_flags.petition_lookback_days` (the owner's setting; 11 U.S.C. 548(a)(1) reaches back two years). Unknown while the setting is unset or the run loads no bankruptcy source; never a default |
-| More than one home | `residential_parcels_owned > 1` |
+| More than one home | `residential_parcels_owned > 1` (`more_than_one_home`; residential land use read per owner source from its publisher's code table, `config/derived_facts.yaml` `residential_land_use`: NY, OH, IN, FL, TX, NJ, WA, MA, MI) |
+| Homestead assumed, residential | a residential parcel (`parcel_land_use`) with no `homestead_exemption_on_parcel` value at all, `owner_mailing_address_is_situs` yes, tied by an auto match to a debt whose debtors of record are people only; manufactured homes shown (`homestead_assumed_residential`; the assumption is the search's, nothing is stored) |
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
