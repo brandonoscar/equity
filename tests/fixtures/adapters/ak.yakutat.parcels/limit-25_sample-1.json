@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4191,
+   "ParcelID": "40401",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": "TESTOWNER ED5676",
+   "ImprovedValue": null,
+   "LandValue": 9538000,
+   "Landuse": "V - Vacant Land",
+   "MailingAddress": null,
+   "OBJECTID": 4192,
+   "ParcelID": "21301",
+   "PhysicalAddress": null,
+   "SecondOwner": "TESTOWNER 8B8664",
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 9538000,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4193,
+   "ParcelID": "40201",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4194,
+   "ParcelID": "40202",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4195,
+   "ParcelID": "40303",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4196,
+   "ParcelID": "40304",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4197,
+   "ParcelID": "40101",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Park",
+   "MailingAddress": null,
+   "OBJECTID": 4198,
+   "ParcelID": "40801",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4199,
+   "ParcelID": "40802",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4200,
+   "ParcelID": "40701",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4201,
+   "ParcelID": "40503",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": "National Forest",
+   "MailingAddress": null,
+   "OBJECTID": 4202,
+   "ParcelID": "40504",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4203,
+   "ParcelID": "33301",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": "YAKUTAT",
+   "FirstOwner": "TESTOWNER 2F11A9",
+   "ImprovedValue": null,
+   "LandValue": 119500,
+   "Landuse": "V - Vacant Land",
+   "MailingAddress": "1896 TEST ST",
+   "OBJECTID": 4204,
+   "ParcelID": "30903",
+   "PhysicalAddress": "7992 TEST ST",
+   "SecondOwner": "TESTOWNER BF99E1",
+   "State": "AK",
+   "TaxYear": 2026,
+   "TotalValue": 119500,
+   "Zip": "99689",
+   "Zoning": "I"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4205,
+   "ParcelID": "30901",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "I"
+  },
+  {
+   "City": "YAKUTAT",
+   "FirstOwner": "TESTOWNER 2F11A9",
+   "ImprovedValue": 1045000,
+   "LandValue": 644900,
+   "Landuse": "C - Commercial",
+   "MailingAddress": null,
+   "OBJECTID": 4206,
+   "ParcelID": "30902",
+   "PhysicalAddress": "917 TEST ST",
+   "SecondOwner": "TESTOWNER BF99E1",
+   "State": "AK",
+   "TaxYear": 2026,
+   "TotalValue": 1689900,
+   "Zip": "99689",
+   "Zoning": "I"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4207,
+   "ParcelID": "31824",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "CO"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4208,
+   "ParcelID": "30402",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4209,
+   "ParcelID": "30411",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4210,
+   "ParcelID": "30416",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "CO"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4211,
+   "ParcelID": "30423",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "CO"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4212,
+   "ParcelID": "31825",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "CO"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4213,
+   "ParcelID": "30419",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4214,
+   "ParcelID": "30420",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  },
+  {
+   "City": null,
+   "FirstOwner": null,
+   "ImprovedValue": null,
+   "LandValue": 0,
+   "Landuse": null,
+   "MailingAddress": null,
+   "OBJECTID": 4215,
+   "ParcelID": "30421",
+   "PhysicalAddress": null,
+   "SecondOwner": null,
+   "State": null,
+   "TaxYear": 2026,
+   "TotalValue": 0,
+   "Zip": null,
+   "Zoning": "H"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/gRKiTtxkoTx0gERB/arcgis/rest/services/ParcelsOnline/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -138.6717207,
+    59.6851789
+   ]
+  },
+  {
+   "centroid": [
+    -139.1805147,
+    59.9784109
+   ]
+  },
+  {
+   "centroid": [
+    -138.9132768,
+    59.8395101
+   ]
+  },
+  {
+   "centroid": [
+    -138.8194712,
+    59.875652
+   ]
+  },
+  {
+   "centroid": [
+    -139.1537288,
+    59.7399624
+   ]
+  },
+  {
+   "centroid": [
+    -139.0238667,
+    59.7044753
+   ]
+  },
+  {
+   "centroid": [
+    -139.1510734,
+    59.9096339
+   ]
+  },
+  {
+   "centroid": [
+    -138.0727873,
+    59.4547418
+   ]
+  },
+  {
+   "centroid": [
+    -138.1580175,
+    59.4882833
+   ]
+  },
+  {
+   "centroid": [
+    -138.3802839,
+    59.5209366
+   ]
+  },
+  {
+   "centroid": [
+    -139.1446567,
+    59.4774999
+   ]
+  },
+  {
+   "centroid": [
+    -138.9399682,
+    59.5703136
+   ]
+  },
+  {
+   "centroid": [
+    -139.3080597,
+    59.5031201
+   ]
+  },
+  {
+   "centroid": [
+    -139.736796,
+    59.5462218
+   ]
+  },
+  {
+   "centroid": [
+    -139.7444028,
+    59.5449264
+   ]
+  },
+  {
+   "centroid": [
+    -139.7383318,
+    59.5459174
+   ]
+  },
+  {
+   "centroid": [
+    -139.7465284,
+    59.5622309
+   ]
+  },
+  {
+   "centroid": [
+    -139.6600499,
+    59.6258
+   ]
+  },
+  {
+   "centroid": [
+    -139.7055053,
+    59.6122948
+   ]
+  },
+  {
+   "centroid": [
+    -139.7677504,
+    59.5583642
+   ]
+  },
+  {
+   "centroid": [
+    -139.7252193,
+    59.5657359
+   ]
+  },
+  {
+   "centroid": [
+    -139.745861,
+    59.5669952
+   ]
+  },
+  {
+   "centroid": [
+    -139.7261667,
+    59.5697986
+   ]
+  },
+  {
+   "centroid": [
+    -139.7242624,
+    59.5707744
+   ]
+  },
+  {
+   "centroid": [
+    -139.7378452,
+    59.5706135
+   ]
+  }
+ ],
+ "where": "(ParcelID IS NOT NULL AND ParcelID NOT LIKE '%9999') AND (1=1)"
+}

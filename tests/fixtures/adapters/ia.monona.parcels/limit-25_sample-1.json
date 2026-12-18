@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "GIS_Parcel_Number": "824220100001",
+   "OBJECTID": 1,
+   "TSC_Deeded_Book": "136",
+   "TSC_Deeded_Date": 1415836800000,
+   "TSC_Deeded_Page": "47",
+   "TSC_Owner1": "TESTOWNER 549616",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824324425001",
+   "OBJECTID": 2,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": 1661212800000,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER FA064D LLC",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424300001",
+   "OBJECTID": 3,
+   "TSC_Deeded_Book": "108",
+   "TSC_Deeded_Date": 737251200000,
+   "TSC_Deeded_Page": "27",
+   "TSC_Owner1": "TESTOWNER 5A762E",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424275002",
+   "OBJECTID": 4,
+   "TSC_Deeded_Book": "141",
+   "TSC_Deeded_Date": 1513900800000,
+   "TSC_Deeded_Page": "122",
+   "TSC_Owner1": "TESTOWNER 455949",
+   "TSC_Property_Class": "R"
+  },
+  {
+   "GIS_Parcel_Number": "824223100002",
+   "OBJECTID": 5,
+   "TSC_Deeded_Book": "120",
+   "TSC_Deeded_Date": 1046822400000,
+   "TSC_Deeded_Page": "1",
+   "TSC_Owner1": "TESTOWNER F67AFA",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824223125001",
+   "OBJECTID": 6,
+   "TSC_Deeded_Book": "120",
+   "TSC_Deeded_Date": 1046822400000,
+   "TSC_Deeded_Page": "1",
+   "TSC_Owner1": "TESTOWNER F67AFA",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824422275002",
+   "OBJECTID": 7,
+   "TSC_Deeded_Book": "99",
+   "TSC_Deeded_Date": 527904000000,
+   "TSC_Deeded_Page": "11",
+   "TSC_Owner1": "TESTOWNER 49F2D4",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424175002",
+   "OBJECTID": 8,
+   "TSC_Deeded_Book": "138",
+   "TSC_Deeded_Date": 1457913600000,
+   "TSC_Deeded_Page": "143",
+   "TSC_Owner1": "TESTOWNER EB47A9",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424250001",
+   "OBJECTID": 9,
+   "TSC_Deeded_Book": "106",
+   "TSC_Deeded_Date": 712195200000,
+   "TSC_Deeded_Page": "225",
+   "TSC_Owner1": "TESTOWNER 728693",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824322300001",
+   "OBJECTID": 10,
+   "TSC_Deeded_Book": "116",
+   "TSC_Deeded_Date": 953856000000,
+   "TSC_Deeded_Page": "216",
+   "TSC_Owner1": "TESTOWNER 70A2B8",
+   "TSC_Property_Class": "A, AD"
+  },
+  {
+   "GIS_Parcel_Number": "824221275002",
+   "OBJECTID": 11,
+   "TSC_Deeded_Book": "129",
+   "TSC_Deeded_Date": 1302048000000,
+   "TSC_Deeded_Page": "148",
+   "TSC_Owner1": "TESTOWNER 64D151",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424425001",
+   "OBJECTID": 12,
+   "TSC_Deeded_Book": "138",
+   "TSC_Deeded_Date": 1457913600000,
+   "TSC_Deeded_Page": "143",
+   "TSC_Owner1": "TESTOWNER EB47A9",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824224125001",
+   "OBJECTID": 13,
+   "TSC_Deeded_Book": "111",
+   "TSC_Deeded_Date": 829699200000,
+   "TSC_Deeded_Page": "193",
+   "TSC_Owner1": "TESTOWNER FD2970",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824221100001",
+   "OBJECTID": 14,
+   "TSC_Deeded_Book": "135",
+   "TSC_Deeded_Date": 1407974400000,
+   "TSC_Deeded_Page": "139",
+   "TSC_Owner1": "TESTOWNER 7D79F2 LLC",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824219200001",
+   "OBJECTID": 15,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": 1617753600000,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER 3346DE",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824427375001",
+   "OBJECTID": 16,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": 1675123200000,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER 6B477F",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824215375002",
+   "OBJECTID": 17,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": 1598832000000,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER A3C601",
+   "TSC_Property_Class": "R"
+  },
+  {
+   "GIS_Parcel_Number": "824422150001",
+   "OBJECTID": 18,
+   "TSC_Deeded_Book": "101",
+   "TSC_Deeded_Date": 592531200000,
+   "TSC_Deeded_Page": "209",
+   "TSC_Owner1": "TESTOWNER 49F2D4",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824324250003",
+   "OBJECTID": 19,
+   "TSC_Deeded_Book": "121",
+   "TSC_Deeded_Date": 1080691200000,
+   "TSC_Deeded_Page": "78",
+   "TSC_Owner1": "TESTOWNER 021237",
+   "TSC_Property_Class": "A, AD"
+  },
+  {
+   "GIS_Parcel_Number": "824422300001",
+   "OBJECTID": 20,
+   "TSC_Deeded_Book": "99",
+   "TSC_Deeded_Date": 527904000000,
+   "TSC_Deeded_Page": "11",
+   "TSC_Owner1": "TESTOWNER 49F2D4",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824323150004",
+   "OBJECTID": 21,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": 1651708800000,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER A32EDA",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824320275003",
+   "OBJECTID": 22,
+   "TSC_Deeded_Book": "119",
+   "TSC_Deeded_Date": 1029369600000,
+   "TSC_Deeded_Page": "111",
+   "TSC_Owner1": "TESTOWNER 4BB450",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824424150001",
+   "OBJECTID": 23,
+   "TSC_Deeded_Book": "138",
+   "TSC_Deeded_Date": 1457913600000,
+   "TSC_Deeded_Page": "143",
+   "TSC_Owner1": "TESTOWNER EB47A9",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824324100001",
+   "OBJECTID": 24,
+   "TSC_Deeded_Book": null,
+   "TSC_Deeded_Date": null,
+   "TSC_Deeded_Page": null,
+   "TSC_Owner1": "TESTOWNER 54A2D1",
+   "TSC_Property_Class": "A"
+  },
+  {
+   "GIS_Parcel_Number": "824324125001",
+   "OBJECTID": 25,
+   "TSC_Deeded_Book": "136",
+   "TSC_Deeded_Date": 1414368000000,
+   "TSC_Deeded_Page": "34",
+   "TSC_Owner1": "TESTOWNER 54A2D1",
+   "TSC_Property_Class": "A"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Monona/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.7521633,
+    41.9047623
+   ]
+  },
+  {
+   "centroid": [
+    -95.7964445,
+    41.8975713
+   ]
+  },
+  {
+   "centroid": [
+    -95.9195794,
+    41.8966139
+   ]
+  },
+  {
+   "centroid": [
+    -95.917226,
+    41.9003728
+   ]
+  },
+  {
+   "centroid": [
+    -95.6942815,
+    41.9047948
+   ]
+  },
+  {
+   "centroid": [
+    -95.6989887,
+    41.9047839
+   ]
+  },
+  {
+   "centroid": [
+    -95.9567033,
+    41.9006172
+   ]
+  },
+  {
+   "centroid": [
+    -95.9077871,
+    41.9013991
+   ]
+  },
+  {
+   "centroid": [
+    -95.921895,
+    41.9018378
+   ]
+  },
+  {
+   "centroid": [
+    -95.8400705,
+    41.8977707
+   ]
+  },
+  {
+   "centroid": [
+    -95.7436335,
+    41.9009154
+   ]
+  },
+  {
+   "centroid": [
+    -95.9127229,
+    41.8978716
+   ]
+  },
+  {
+   "centroid": [
+    -95.6796989,
+    41.9048589
+   ]
+  },
+  {
+   "centroid": [
+    -95.7328133,
+    41.9049624
+   ]
+  },
+  {
+   "centroid": [
+    -95.7812262,
+    41.90477
+   ]
+  },
+  {
+   "centroid": [
+    -95.9565527,
+    41.8798662
+   ]
+  },
+  {
+   "centroid": [
+    -95.7251677,
+    41.9073493
+   ]
+  },
+  {
+   "centroid": [
+    -95.9515167,
+    41.9014607
+   ]
+  },
+  {
+   "centroid": [
+    -95.8056295,
+    41.9006927
+   ]
+  },
+  {
+   "centroid": [
+    -95.9567181,
+    41.8977187
+   ]
+  },
+  {
+   "centroid": [
+    -95.8155911,
+    41.9024152
+   ]
+  },
+  {
+   "centroid": [
+    -95.8804213,
+    41.9029073
+   ]
+  },
+  {
+   "centroid": [
+    -95.9126434,
+    41.9014654
+   ]
+  },
+  {
+   "centroid": [
+    -95.7914733,
+    41.9047701
+   ]
+  },
+  {
+   "centroid": [
+    -95.7964664,
+    41.9048457
+   ]
+  }
+ ],
+ "where": "1=1"
+}

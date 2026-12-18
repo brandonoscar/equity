@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PARCELID": "046-412-24",
+   "Z1": "SP",
+   "address1": "2821 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 4C6665",
+   "improv_value": 75031,
+   "land_value": 6378,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7072",
+   "net_assessed_value": 81409,
+   "phys_addr": "TESTOWNER 6F351A",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 2,
+   "PARCELID": "045-612-20",
+   "Z1": "VR-8",
+   "address1": "7107 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 9D11C1",
+   "improv_value": 78409,
+   "land_value": 5003,
+   "last_year_assessed": 2027,
+   "mzip": "89061-0180",
+   "net_assessed_value": 83412,
+   "phys_addr": "TESTOWNER FBEB13",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 3,
+   "PARCELID": "046-262-09",
+   "Z1": "SP",
+   "address1": "484 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER C08D1C",
+   "improv_value": 71740,
+   "land_value": 5853,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7096",
+   "net_assessed_value": 77593,
+   "phys_addr": "TESTOWNER 852F6E",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 4,
+   "PARCELID": "045-612-19",
+   "Z1": "VR-8",
+   "address1": "4801 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER A6EB18",
+   "improv_value": 69152,
+   "land_value": 5003,
+   "last_year_assessed": 2027,
+   "mzip": "89061-0180",
+   "net_assessed_value": 74155,
+   "phys_addr": "TESTOWNER BB5400",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELID": "044-082-15",
+   "Z1": "RE-1",
+   "address1": "6779 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 860872",
+   "improv_value": 737,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "89048-6231",
+   "net_assessed_value": 5368,
+   "phys_addr": "TESTOWNER 1C7772",
+   "py_use_code": 280
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELID": "045-612-18",
+   "Z1": "VR-8",
+   "address1": "7999 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER BD1CA8",
+   "improv_value": 74403,
+   "land_value": 5003,
+   "last_year_assessed": 2027,
+   "mzip": "89061-0180",
+   "net_assessed_value": 79406,
+   "phys_addr": "TESTOWNER 8BD947",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELID": "046-411-38",
+   "Z1": "SP",
+   "address1": "3853 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER A09F9B LLC",
+   "improv_value": 62977,
+   "land_value": 4878,
+   "last_year_assessed": 2027,
+   "mzip": "92831-2012",
+   "net_assessed_value": 67855,
+   "phys_addr": "TESTOWNER ECAB64",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELID": "045-612-17",
+   "Z1": "VR-8",
+   "address1": "4217 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER F8C548",
+   "improv_value": 99955,
+   "land_value": 5003,
+   "last_year_assessed": 2027,
+   "mzip": "89061-0180",
+   "net_assessed_value": 104958,
+   "phys_addr": "TESTOWNER 76FB38",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELID": "044-011-17",
+   "Z1": "RE-1",
+   "address1": "4407 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER A89062",
+   "improv_value": 0,
+   "land_value": 7452,
+   "last_year_assessed": 2027,
+   "mzip": "95624-3049",
+   "net_assessed_value": 7452,
+   "phys_addr": "TESTOWNER 2D3668",
+   "py_use_code": 120
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELID": "044-551-24",
+   "Z1": "RH-4.5",
+   "address1": "3048 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER F89AA1",
+   "improv_value": 1068,
+   "land_value": 6319,
+   "last_year_assessed": 2027,
+   "mzip": "89110-1726",
+   "net_assessed_value": 7387,
+   "phys_addr": "TESTOWNER DB5ABA",
+   "py_use_code": 280
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELID": "046-421-60",
+   "Z1": "SP",
+   "address1": "5673 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 212AA8",
+   "improv_value": 129486,
+   "land_value": 7880,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7044",
+   "net_assessed_value": 137366,
+   "phys_addr": "TESTOWNER DD4C3E",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 12,
+   "PARCELID": "045-612-16",
+   "Z1": "VR-8",
+   "address1": "8942 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 048097",
+   "improv_value": 70089,
+   "land_value": 5003,
+   "last_year_assessed": 2027,
+   "mzip": "89061-0180",
+   "net_assessed_value": 75092,
+   "phys_addr": "TESTOWNER 7CA796",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELID": "046-283-17",
+   "Z1": "SP",
+   "address1": "1513 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER B6D873",
+   "improv_value": 84041,
+   "land_value": 4202,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7104",
+   "net_assessed_value": 88243,
+   "phys_addr": "TESTOWNER F1A00E",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 14,
+   "PARCELID": "044-091-09",
+   "Z1": "RE-1",
+   "address1": "5401 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 6E31B5",
+   "improv_value": 1929,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "96740-3202",
+   "net_assessed_value": 6560,
+   "phys_addr": "TESTOWNER 684173",
+   "py_use_code": 280
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELID": "046-392-20",
+   "Z1": "SP",
+   "address1": "3118 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 82B1C3",
+   "improv_value": 86667,
+   "land_value": 7504,
+   "last_year_assessed": 2027,
+   "mzip": "89048-5499",
+   "net_assessed_value": 94171,
+   "phys_addr": "TESTOWNER C256B4",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELID": "044-092-07",
+   "Z1": "RE-1",
+   "address1": "1852 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 583452",
+   "improv_value": 26336,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "89048-6811",
+   "net_assessed_value": 30967,
+   "phys_addr": "TESTOWNER E8E8F2",
+   "py_use_code": 220
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELID": "046-281-27",
+   "Z1": "SP",
+   "address1": "345 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER F9F544",
+   "improv_value": 77503,
+   "land_value": 6389,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7091",
+   "net_assessed_value": 83892,
+   "phys_addr": "TESTOWNER CA10CF",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELID": "044-092-24",
+   "Z1": "RE-1",
+   "address1": "2574 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER D31752",
+   "improv_value": 19149,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "92025-4327",
+   "net_assessed_value": 23780,
+   "phys_addr": "TESTOWNER BEF99E",
+   "py_use_code": 236
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELID": "046-412-25",
+   "Z1": "SP",
+   "address1": "5803 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER E94BCB",
+   "improv_value": 79462,
+   "land_value": 5253,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7066",
+   "net_assessed_value": 84715,
+   "phys_addr": "TESTOWNER BB80EB",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 20,
+   "PARCELID": "046-271-13",
+   "Z1": "SP",
+   "address1": "5944 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER EDE4FC",
+   "improv_value": 101772,
+   "land_value": 7072,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7111",
+   "net_assessed_value": 108844,
+   "phys_addr": "TESTOWNER C25989",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELID": "044-101-01",
+   "Z1": "RE-1",
+   "address1": "6882 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 62CE55",
+   "improv_value": 11527,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "89031-1555",
+   "net_assessed_value": 16158,
+   "phys_addr": "TESTOWNER 62570B",
+   "py_use_code": 230
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELID": "046-261-39",
+   "Z1": "SP",
+   "address1": "7246 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER EE398C",
+   "improv_value": 85154,
+   "land_value": 7463,
+   "last_year_assessed": 2027,
+   "mzip": "89084-2463",
+   "net_assessed_value": 92617,
+   "phys_addr": "TESTOWNER 1A1BD6",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELID": "044-101-10",
+   "Z1": "RE-1",
+   "address1": "3201 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 9C9DBD",
+   "improv_value": 10328,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "89048-6836",
+   "net_assessed_value": 14959,
+   "phys_addr": "TESTOWNER 49C94E",
+   "py_use_code": 230
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELID": "046-402-04",
+   "Z1": "SP",
+   "address1": "4365 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 32F5D5",
+   "improv_value": 97273,
+   "land_value": 8630,
+   "last_year_assessed": 2027,
+   "mzip": "89061-7029",
+   "net_assessed_value": 105903,
+   "phys_addr": "TESTOWNER BAB26D",
+   "py_use_code": 200
+  },
+  {
+   "OBJECTID": 25,
+   "PARCELID": "044-102-01",
+   "Z1": "RE-1",
+   "address1": "4016 TEST ST",
+   "address2": "",
+   "assess_name": "TESTOWNER 8066CC",
+   "improv_value": 5902,
+   "land_value": 4631,
+   "last_year_assessed": 2027,
+   "mzip": "89048-6629",
+   "net_assessed_value": 10533,
+   "phys_addr": "TESTOWNER 389DDB",
+   "py_use_code": 236
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Nye/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -115.9139495,
+    36.1494248
+   ]
+  },
+  {
+   "centroid": [
+    -115.946394,
+    36.1378597
+   ]
+  },
+  {
+   "centroid": [
+    -115.9399244,
+    36.1496031
+   ]
+  },
+  {
+   "centroid": [
+    -115.9466548,
+    36.1378623
+   ]
+  },
+  {
+   "centroid": [
+    -115.9756142,
+    36.1497376
+   ]
+  },
+  {
+   "centroid": [
+    -115.9469156,
+    36.137865
+   ]
+  },
+  {
+   "centroid": [
+    -115.9134906,
+    36.1495165
+   ]
+  },
+  {
+   "centroid": [
+    -115.9471764,
+    36.1378677
+   ]
+  },
+  {
+   "centroid": [
+    -115.9744233,
+    36.1497368
+   ]
+  },
+  {
+   "centroid": [
+    -115.9735146,
+    36.13777
+   ]
+  },
+  {
+   "centroid": [
+    -115.9184723,
+    36.1494465
+   ]
+  },
+  {
+   "centroid": [
+    -115.9474371,
+    36.1378704
+   ]
+  },
+  {
+   "centroid": [
+    -115.9324169,
+    36.1496061
+   ]
+  },
+  {
+   "centroid": [
+    -115.973354,
+    36.1497366
+   ]
+  },
+  {
+   "centroid": [
+    -115.9071003,
+    36.1493755
+   ]
+  },
+  {
+   "centroid": [
+    -115.97214,
+    36.1497366
+   ]
+  },
+  {
+   "centroid": [
+    -115.9312013,
+    36.1495761
+   ]
+  },
+  {
+   "centroid": [
+    -115.9711236,
+    36.1497364
+   ]
+  },
+  {
+   "centroid": [
+    -115.914149,
+    36.1494603
+   ]
+  },
+  {
+   "centroid": [
+    -115.9367949,
+    36.1496257
+   ]
+  },
+  {
+   "centroid": [
+    -115.9699032,
+    36.1497362
+   ]
+  },
+  {
+   "centroid": [
+    -115.937826,
+    36.1496364
+   ]
+  },
+  {
+   "centroid": [
+    -115.9688864,
+    36.1497361
+   ]
+  },
+  {
+   "centroid": [
+    -115.9112844,
+    36.1494764
+   ]
+  },
+  {
+   "centroid": [
+    -115.9676669,
+    36.149736
+   ]
+  }
+ ],
+ "where": "1=1"
+}

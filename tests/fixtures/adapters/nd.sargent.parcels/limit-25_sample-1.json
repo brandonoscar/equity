@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Deed_Holder1": "TESTOWNER 5EF173",
+   "Deed_Holder2": "TESTOWNER C03D68",
+   "MailTo_Address1": "9011 TEST ST",
+   "MailTo_Address2": "3130 TEST ST",
+   "MailTo_City": "OAKES",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58474",
+   "OBJECTID": 1,
+   "PARCCLASS": "AG",
+   "PARCEL": "206162000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER BFF743",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "2188 TEST ST",
+   "MailTo_Address2": "6265 TEST ST",
+   "MailTo_City": "WEST FARGO",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58078",
+   "OBJECTID": 2,
+   "PARCCLASS": "AG",
+   "PARCEL": "237141000"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 3,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Highway 11"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER BFF743",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "2188 TEST ST",
+   "MailTo_Address2": "6265 TEST ST",
+   "MailTo_City": "WEST FARGO",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58078",
+   "OBJECTID": 4,
+   "PARCCLASS": "AG",
+   "PARCEL": "237142000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 5EF173",
+   "Deed_Holder2": "TESTOWNER C03D68",
+   "MailTo_Address1": "9011 TEST ST",
+   "MailTo_Address2": "3130 TEST ST",
+   "MailTo_City": "OAKES",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58474",
+   "OBJECTID": 5,
+   "PARCCLASS": "AG",
+   "PARCEL": "206160000"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 6,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Highway 13"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 7,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Highway 11"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 2404A5",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "3252 TEST ST",
+   "MailTo_City": "MILNOR",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58060",
+   "OBJECTID": 8,
+   "PARCCLASS": "AG",
+   "PARCEL": "247294000"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 9,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Highway 13"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 10,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Highway 11"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 6217D6",
+   "Deed_Holder2": "TESTOWNER C1BF69",
+   "MailTo_Address1": "3982 TEST ST",
+   "MailTo_Address2": "8294 TEST ST",
+   "MailTo_City": "MILNOR",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58060",
+   "OBJECTID": 11,
+   "PARCCLASS": "AG",
+   "PARCEL": "247174000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER EBDD6A",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "9011 TEST ST",
+   "MailTo_Address2": "3014 TEST ST",
+   "MailTo_City": "GWINNER",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58040",
+   "OBJECTID": 12,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "237144001"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 13,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "CR 2"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER F652ED",
+   "Deed_Holder2": "TESTOWNER ECCB53",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "4719 TEST ST",
+   "MailTo_City": "MILNOR",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58060",
+   "OBJECTID": 14,
+   "PARCCLASS": "AG",
+   "PARCEL": "247176000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 0BF6D4",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "3014 TEST ST",
+   "MailTo_City": "GWINNER",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58040",
+   "OBJECTID": 15,
+   "PARCCLASS": "AG",
+   "PARCEL": "237144002"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 16,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Railroad"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 17,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "Railroad"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 5EF173",
+   "Deed_Holder2": "TESTOWNER C03D68",
+   "MailTo_Address1": "9011 TEST ST",
+   "MailTo_Address2": "3130 TEST ST",
+   "MailTo_City": "OAKES",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58474",
+   "OBJECTID": 18,
+   "PARCCLASS": "AG",
+   "PARCEL": "206158001"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 19,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "CR 2"
+  },
+  {
+   "Deed_Holder1": "",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "",
+   "MailTo_Address2": "",
+   "MailTo_City": "",
+   "MailTo_State": "",
+   "MailTo_Zip": "",
+   "OBJECTID": 20,
+   "PARCCLASS": "OMIT",
+   "PARCEL": "CR 2"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 53E7F9",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "3219 TEST ST",
+   "MailTo_Address2": "5670 TEST ST",
+   "MailTo_City": "OAKES",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58474",
+   "OBJECTID": 21,
+   "PARCCLASS": "AG",
+   "PARCEL": "206161000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER BC7441",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "6800 TEST ST",
+   "MailTo_Address2": "6515 TEST ST",
+   "MailTo_City": "FARGO",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58104",
+   "OBJECTID": 22,
+   "PARCCLASS": "AG",
+   "PARCEL": "206164000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER F426B0",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "7938 TEST ST",
+   "MailTo_Address2": "3325 TEST ST",
+   "MailTo_City": "FARGO",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58102",
+   "OBJECTID": 23,
+   "PARCCLASS": "AG",
+   "PARCEL": "206165000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER BC7441",
+   "Deed_Holder2": "",
+   "MailTo_Address1": "6800 TEST ST",
+   "MailTo_Address2": "6515 TEST ST",
+   "MailTo_City": "FARGO",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58104",
+   "OBJECTID": 24,
+   "PARCCLASS": "AG",
+   "PARCEL": "206163000"
+  },
+  {
+   "Deed_Holder1": "TESTOWNER 203F66",
+   "Deed_Holder2": "TESTOWNER 1C2957",
+   "MailTo_Address1": "9011 TEST ST",
+   "MailTo_Address2": "7423 TEST ST",
+   "MailTo_City": "COGSWELL",
+   "MailTo_State": "ND",
+   "MailTo_Zip": "58017",
+   "OBJECTID": 25,
+   "PARCCLASS": "AG",
+   "PARCEL": "206166000"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Sargent/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.9130363,
+    46.1134865
+   ]
+  },
+  {
+   "centroid": [
+    -97.7420596,
+    46.2218612
+   ]
+  },
+  {
+   "centroid": [
+    -97.9130607,
+    46.1099508
+   ]
+  },
+  {
+   "centroid": [
+    -97.7521359,
+    46.2218594
+   ]
+  },
+  {
+   "centroid": [
+    -97.9194872,
+    46.1135115
+   ]
+  },
+  {
+   "centroid": [
+    -97.7520909,
+    46.2253676
+   ]
+  },
+  {
+   "centroid": [
+    -97.9195864,
+    46.1099899
+   ]
+  },
+  {
+   "centroid": [
+    -97.546472,
+    46.2164935
+   ]
+  },
+  {
+   "centroid": [
+    -97.7421767,
+    46.2253578
+   ]
+  },
+  {
+   "centroid": [
+    -97.9073197,
+    46.1099633
+   ]
+  },
+  {
+   "centroid": [
+    -97.5118147,
+    46.2791707
+   ]
+  },
+  {
+   "centroid": [
+    -97.7404746,
+    46.2121393
+   ]
+  },
+  {
+   "centroid": [
+    -97.9049953,
+    46.1219908
+   ]
+  },
+  {
+   "centroid": [
+    -97.5222322,
+    46.2792073
+   ]
+  },
+  {
+   "centroid": [
+    -97.7380725,
+    46.2121267
+   ]
+  },
+  {
+   "centroid": [
+    -97.9107929,
+    46.1178375
+   ]
+  },
+  {
+   "centroid": [
+    -97.9194705,
+    46.1189935
+   ]
+  },
+  {
+   "centroid": [
+    -97.9118653,
+    46.1174693
+   ]
+  },
+  {
+   "centroid": [
+    -97.9042968,
+    46.11403
+   ]
+  },
+  {
+   "centroid": [
+    -97.9041767,
+    46.1136103
+   ]
+  },
+  {
+   "centroid": [
+    -97.9079963,
+    46.1134679
+   ]
+  },
+  {
+   "centroid": [
+    -97.8909687,
+    46.1206401
+   ]
+  },
+  {
+   "centroid": [
+    -97.8857726,
+    46.1206194
+   ]
+  },
+  {
+   "centroid": [
+    -97.8987614,
+    46.1206711
+   ]
+  },
+  {
+   "centroid": [
+    -97.8883654,
+    46.1134489
+   ]
+  }
+ ],
+ "where": "1=1"
+}

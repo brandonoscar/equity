@@ -1,0 +1,1216 @@
+{
+ "attributes": [
+  {
+   "ADD_L_OWNE": "TESTOWNER F0CAA9",
+   "BOOK": "122",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 217971.0,
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER 6D2D3C",
+   "OWNER_CITY": "TOLSTOY",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 3E5877",
+   "OWNER_ZIP": "57475-",
+   "PAGE": "1027",
+   "PROPERTY_A": " ",
+   "RECORD": "4892",
+   "TOTAL_TV": 217971.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "124",
+   "BUILD_TV": 555.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 393930.0,
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER 6FFB48",
+   "OWNER_CITY": "BOWDLE",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 080987",
+   "OWNER_ZIP": "57428-",
+   "PAGE": "428",
+   "PROPERTY_A": " ",
+   "RECORD": "4903",
+   "TOTAL_TV": 394485.0
+  },
+  {
+   "ADD_L_OWNE": "TESTOWNER 6C0F69",
+   "BOOK": "125",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 328812.0,
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER E60DEC",
+   "OWNER_CITY": "ABERDEEN",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER FCF71E",
+   "OWNER_ZIP": "57401",
+   "PAGE": "829",
+   "PROPERTY_A": " ",
+   "RECORD": "2279",
+   "TOTAL_TV": 328812.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": " ",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 398707.0,
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 7FDCFE",
+   "OWNER_CITY": "MINA",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER CF85BD",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "0",
+   "PROPERTY_A": "TESTOWNER EAB273",
+   "RECORD": "2306",
+   "TOTAL_TV": 398707.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "122",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 365008.0,
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER FF0055 LP",
+   "OWNER_CITY": "WARNER",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER B0C0AA",
+   "OWNER_ZIP": "57479-",
+   "PAGE": "225",
+   "PROPERTY_A": "TESTOWNER D91848",
+   "RECORD": "2234",
+   "TOTAL_TV": 365008.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "124",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 364106.0,
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER 9A9578",
+   "OWNER_CITY": "MANSFIELD",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER EC459B",
+   "OWNER_ZIP": "57460-",
+   "PAGE": "300",
+   "PROPERTY_A": " ",
+   "RECORD": "2319",
+   "TOTAL_TV": 364106.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "124",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 368222.0,
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER 859C94",
+   "OWNER_CITY": "MANSFIELD",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 01F55C",
+   "OWNER_ZIP": "57460-",
+   "PAGE": "993",
+   "PROPERTY_A": " ",
+   "RECORD": "2324",
+   "TOTAL_TV": 368222.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": " ",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 342466.0,
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER 0A9AB7",
+   "OWNER_CITY": "ABERDEEN",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 802B24",
+   "OWNER_ZIP": "57401-",
+   "PAGE": "0",
+   "PROPERTY_A": "TESTOWNER 3EC0DD",
+   "RECORD": "2385",
+   "TOTAL_TV": 342466.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "122",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 339182.0,
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER EE3ABA LP",
+   "OWNER_CITY": "ABERDEEN",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 6CC5EE",
+   "OWNER_ZIP": "57401-",
+   "PAGE": "1007",
+   "PROPERTY_A": " ",
+   "RECORD": "2392",
+   "TOTAL_TV": 339182.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "123",
+   "BUILD_TV": 14535.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 300849.0,
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER E470C5",
+   "OWNER_CITY": "ABERDEEN",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER B005C9",
+   "OWNER_ZIP": "57401-",
+   "PAGE": "514",
+   "PROPERTY_A": "TESTOWNER 018612",
+   "RECORD": "2246",
+   "TOTAL_TV": 315384.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "122",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 413661.0,
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER 83B127",
+   "OWNER_CITY": "ABERDEEN",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 975523",
+   "OWNER_ZIP": "57401-",
+   "PAGE": "241",
+   "PROPERTY_A": " ",
+   "RECORD": "5350",
+   "TOTAL_TV": 413661.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "123",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 136381.0,
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER CC822A",
+   "OWNER_CITY": "CRESBARD",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER CC4307",
+   "OWNER_ZIP": "57435-",
+   "PAGE": "678",
+   "PROPERTY_A": "TESTOWNER A933A6",
+   "RECORD": "5359",
+   "TOTAL_TV": 136381.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "123",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 362005.0,
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER 8BAAFC",
+   "OWNER_CITY": "HORACE",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "ND",
+   "OWNER_STRE": "TESTOWNER 6F817F",
+   "OWNER_ZIP": "58047-",
+   "PAGE": "366",
+   "PROPERTY_A": " ",
+   "RECORD": "5371",
+   "TOTAL_TV": 362005.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "126",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 398147.0,
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER EAAB23",
+   "OWNER_CITY": "VALDOSTA",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "GA",
+   "OWNER_STRE": "TESTOWNER 8F900B",
+   "OWNER_ZIP": "31602",
+   "PAGE": "688",
+   "PROPERTY_A": " ",
+   "RECORD": "5307",
+   "TOTAL_TV": 398147.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": " ",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 386914.0,
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER 4C93FE INC",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER C8D125",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "0",
+   "PROPERTY_A": " ",
+   "RECORD": "5383",
+   "TOTAL_TV": 386914.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "121",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 349658.0,
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER 466B03",
+   "OWNER_CITY": "CRESBARD",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER AE454F",
+   "OWNER_ZIP": "57435-",
+   "PAGE": "640",
+   "PROPERTY_A": "TESTOWNER 9A8279",
+   "RECORD": "5392",
+   "TOTAL_TV": 349658.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "126",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 367565.0,
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER 42F060",
+   "OWNER_CITY": "CRESBARD",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 17E652",
+   "OWNER_ZIP": "57435-",
+   "PAGE": "262",
+   "PROPERTY_A": "TESTOWNER 0E418F",
+   "RECORD": "5400",
+   "TOTAL_TV": 367565.0
+  },
+  {
+   "ADD_L_OWNE": "TESTOWNER 1776A4",
+   "BOOK": "126",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 418903.0,
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER 134258",
+   "OWNER_CITY": "HENDERSON",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "NV",
+   "OWNER_STRE": "TESTOWNER 785276",
+   "OWNER_ZIP": "89012",
+   "PAGE": "315",
+   "PROPERTY_A": " ",
+   "RECORD": "5407",
+   "TOTAL_TV": 418903.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "126",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 291768.0,
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER A0987E INC",
+   "OWNER_CITY": "FAULKTON",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER EA40C8",
+   "OWNER_ZIP": "57438-5306",
+   "PAGE": "458",
+   "PROPERTY_A": " ",
+   "RECORD": "5417",
+   "TOTAL_TV": 291768.0
+  },
+  {
+   "ADD_L_OWNE": "TESTOWNER B7A49C",
+   "BOOK": "123",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 366778.0,
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER D3BA3F",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 299CB3",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "327",
+   "PROPERTY_A": " ",
+   "RECORD": "5420",
+   "TOTAL_TV": 366778.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": " ",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 383380.0,
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER 4C93FE INC",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER C8D125",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "0",
+   "PROPERTY_A": " ",
+   "RECORD": "5316",
+   "TOTAL_TV": 383380.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "126",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 411229.0,
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER 25BA42",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 3F3410",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "356",
+   "PROPERTY_A": " ",
+   "RECORD": "5323",
+   "TOTAL_TV": 411229.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": " ",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 317505.0,
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER 4C93FE INC",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER C8D125",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "0",
+   "PROPERTY_A": " ",
+   "RECORD": "5335",
+   "TOTAL_TV": 317505.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "126",
+   "BUILD_TV": 460.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 367287.0,
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 56AE4D",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 879136",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "113",
+   "PROPERTY_A": " ",
+   "RECORD": "6784",
+   "TOTAL_TV": 367747.0
+  },
+  {
+   "ADD_L_OWNE": " ",
+   "BOOK": "124",
+   "BUILD_TV": 0.0,
+   "LAND_CODE": "A",
+   "LAND_TV": 363482.0,
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER E0237B",
+   "OWNER_CITY": "IPSWICH",
+   "OWNER_OCCU": " ",
+   "OWNER_ST": "SD",
+   "OWNER_STRE": "TESTOWNER 7D8758",
+   "OWNER_ZIP": "57451-",
+   "PAGE": "860",
+   "PROPERTY_A": "TESTOWNER 9E7AA6",
+   "RECORD": "6803",
+   "TOTAL_TV": 363482.0
+  }
+ ],
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Edmunds/edmundsmapnetpro/MapServer/2",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -99.6575448,
+      45.252954
+     ],
+     [
+      -99.6678604,
+      45.2529644
+     ],
+     [
+      -99.6678984,
+      45.2602586
+     ],
+     [
+      -99.6575538,
+      45.2602431
+     ],
+     [
+      -99.6575448,
+      45.252954
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -99.6165454,
+      45.2529462
+     ],
+     [
+      -99.6165076,
+      45.260197
+     ],
+     [
+      -99.6061977,
+      45.2601682
+     ],
+     [
+      -99.606256,
+      45.2529078
+     ],
+     [
+      -99.6165454,
+      45.2529462
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.7427195,
+      45.301781
+     ],
+     [
+      -98.7531669,
+      45.3018506
+     ],
+     [
+      -98.7531364,
+      45.3091064
+     ],
+     [
+      -98.7427328,
+      45.3090441
+     ],
+     [
+      -98.7427195,
+      45.301781
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8253604,
+      45.2952751
+     ],
+     [
+      -98.8356061,
+      45.295336
+     ],
+     [
+      -98.8355965,
+      45.3025741
+     ],
+     [
+      -98.8253175,
+      45.3025266
+     ],
+     [
+      -98.8253604,
+      45.2952751
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.7530528,
+      45.3235763
+     ],
+     [
+      -98.7529989,
+      45.3309035
+     ],
+     [
+      -98.742742,
+      45.3308263
+     ],
+     [
+      -98.7427441,
+      45.3234485
+     ],
+     [
+      -98.7530528,
+      45.3235763
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.7944387,
+      45.280541
+     ],
+     [
+      -98.7841276,
+      45.2804575
+     ],
+     [
+      -98.7841569,
+      45.2733284
+     ],
+     [
+      -98.7841571,
+      45.2732818
+     ],
+     [
+      -98.7841575,
+      45.2731913
+     ],
+     [
+      -98.7944941,
+      45.2732868
+     ],
+     [
+      -98.7944387,
+      45.280541
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.7428834,
+      45.280059
+     ],
+     [
+      -98.7531616,
+      45.2801341
+     ],
+     [
+      -98.7531112,
+      45.2846594
+     ],
+     [
+      -98.7530811,
+      45.2873636
+     ],
+     [
+      -98.7427163,
+      45.2872974
+     ],
+     [
+      -98.7428834,
+      45.280059
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8151683,
+      45.272458
+     ],
+     [
+      -98.8151661,
+      45.272458
+     ],
+     [
+      -98.8139532,
+      45.2724506
+     ],
+     [
+      -98.813941,
+      45.2734379
+     ],
+     [
+      -98.8048308,
+      45.2733814
+     ],
+     [
+      -98.8048826,
+      45.2661329
+     ],
+     [
+      -98.8152025,
+      45.2661991
+     ],
+     [
+      -98.8151683,
+      45.272458
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8357771,
+      45.2590933
+     ],
+     [
+      -98.8357569,
+      45.266331
+     ],
+     [
+      -98.8255224,
+      45.2662643
+     ],
+     [
+      -98.8255498,
+      45.2590202
+     ],
+     [
+      -98.8357771,
+      45.2590933
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.7942952,
+      45.3167743
+     ],
+     [
+      -98.7968904,
+      45.3167911
+     ],
+     [
+      -98.7981881,
+      45.3167995
+     ],
+     [
+      -98.7994857,
+      45.3168079
+     ],
+     [
+      -98.8020809,
+      45.3168245
+     ],
+     [
+      -98.8033786,
+      45.3168329
+     ],
+     [
+      -98.8046762,
+      45.3168412
+     ],
+     [
+      -98.8045559,
+      45.3240834
+     ],
+     [
+      -98.7942155,
+      45.3240077
+     ],
+     [
+      -98.7942952,
+      45.3167743
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8558264,
+      45.2954538
+     ],
+     [
+      -98.8660733,
+      45.2955124
+     ],
+     [
+      -98.8660698,
+      45.3027472
+     ],
+     [
+      -98.8557925,
+      45.3026836
+     ],
+     [
+      -98.8558264,
+      45.2954538
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9072777,
+      45.2955842
+     ],
+     [
+      -98.8968892,
+      45.2955612
+     ],
+     [
+      -98.8968957,
+      45.2937452
+     ],
+     [
+      -98.8969154,
+      45.2882971
+     ],
+     [
+      -98.90734,
+      45.2883192
+     ],
+     [
+      -98.9072777,
+      45.2955842
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9585673,
+      45.2956254
+     ],
+     [
+      -98.9631599,
+      45.2955875
+     ],
+     [
+      -98.9665916,
+      45.2955591
+     ],
+     [
+      -98.96691,
+      45.2990216
+     ],
+     [
+      -98.9674305,
+      45.2997483
+     ],
+     [
+      -98.9688193,
+      45.2997393
+     ],
+     [
+      -98.9688317,
+      45.2955405
+     ],
+     [
+      -98.9689599,
+      45.2955394
+     ],
+     [
+      -98.9689475,
+      45.2997395
+     ],
+     [
+      -98.9689386,
+      45.302755
+     ],
+     [
+      -98.9585128,
+      45.302864
+     ],
+     [
+      -98.9585673,
+      45.2956254
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8763093,
+      45.3172412
+     ],
+     [
+      -98.8866461,
+      45.3172563
+     ],
+     [
+      -98.886497,
+      45.3245039
+     ],
+     [
+      -98.8761834,
+      45.3244499
+     ],
+     [
+      -98.8763093,
+      45.3172412
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9176755,
+      45.2811305
+     ],
+     [
+      -98.9279528,
+      45.2811781
+     ],
+     [
+      -98.9279555,
+      45.2884501
+     ],
+     [
+      -98.9176477,
+      45.2883851
+     ],
+     [
+      -98.9176755,
+      45.2811305
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8763159,
+      45.2737812
+     ],
+     [
+      -98.886524,
+      45.2737719
+     ],
+     [
+      -98.8865148,
+      45.2777831
+     ],
+     [
+      -98.8858687,
+      45.2777824
+     ],
+     [
+      -98.8857573,
+      45.2777823
+     ],
+     [
+      -98.8857559,
+      45.2783896
+     ],
+     [
+      -98.8858673,
+      45.2783897
+     ],
+     [
+      -98.8865134,
+      45.2783905
+     ],
+     [
+      -98.8865074,
+      45.281023
+     ],
+     [
+      -98.8762998,
+      45.2810288
+     ],
+     [
+      -98.8763159,
+      45.2737812
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8662112,
+      45.2665472
+     ],
+     [
+      -98.8560325,
+      45.266472
+     ],
+     [
+      -98.8561144,
+      45.2592353
+     ],
+     [
+      -98.8663147,
+      45.2593048
+     ],
+     [
+      -98.8662112,
+      45.2665472
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.8970944,
+      45.2665693
+     ],
+     [
+      -98.9075238,
+      45.2665918
+     ],
+     [
+      -98.9074565,
+      45.2738446
+     ],
+     [
+      -98.8969903,
+      45.2738087
+     ],
+     [
+      -98.8970944,
+      45.2665693
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9280405,
+      45.2593999
+     ],
+     [
+      -98.9383856,
+      45.2594331
+     ],
+     [
+      -98.9383208,
+      45.2666764
+     ],
+     [
+      -98.9279953,
+      45.2666531
+     ],
+     [
+      -98.9280405,
+      45.2593999
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9589815,
+      45.2594365
+     ],
+     [
+      -98.9693432,
+      45.2594065
+     ],
+     [
+      -98.969342,
+      45.259497
+     ],
+     [
+      -98.9692474,
+      45.2666254
+     ],
+     [
+      -98.9588897,
+      45.2666627
+     ],
+     [
+      -98.9589815,
+      45.2594365
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9173161,
+      45.3246203
+     ],
+     [
+      -98.9070266,
+      45.3245515
+     ],
+     [
+      -98.9071871,
+      45.3173245
+     ],
+     [
+      -98.9174557,
+      45.3173645
+     ],
+     [
+      -98.9173161,
+      45.3246203
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9688571,
+      45.3244751
+     ],
+     [
+      -98.9583652,
+      45.3245992
+     ],
+     [
+      -98.9584283,
+      45.3173472
+     ],
+     [
+      -98.9688966,
+      45.317215
+     ],
+     [
+      -98.9688571,
+      45.3244751
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9175593,
+      45.3028729
+     ],
+     [
+      -98.9279033,
+      45.3028957
+     ],
+     [
+      -98.9278138,
+      45.3101496
+     ],
+     [
+      -98.9175075,
+      45.3101187
+     ],
+     [
+      -98.9175593,
+      45.3028729
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -98.9896228,
+      45.2956613
+     ],
+     [
+      -98.9792913,
+      45.2956008
+     ],
+     [
+      -98.9793314,
+      45.2883699
+     ],
+     [
+      -98.9896817,
+      45.2884149
+     ],
+     [
+      -98.9896228,
+      45.2956613
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -99.0513089,
+      45.2957869
+     ],
+     [
+      -99.0564271,
+      45.2957898
+     ],
+     [
+      -99.0615454,
+      45.2957924
+     ],
+     [
+      -99.0614841,
+      45.3030448
+     ],
+     [
+      -99.0512324,
+      45.3030413
+     ],
+     [
+      -99.0513089,
+      45.2957869
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,33 @@
+source_id: nv.humboldt.parcels
+state: NV
+# Humboldt County (NV) 'SidwellParcels' (ArcGIS Online item owner funinaround, in the
+# humboldtnv org that runs the County's 'Humboldt County Parcels App' on
+# humboldtnv.maps.arcgis.com; snippet 'Parcels for web maps'; 18,012 rows on 2026-12-18, data
+# last edited 2026-10-31): the County parcel fabric joined to the Assessor's roll extract (the
+# Lyon County schema): assessed owner, owner mailing ZIP, land use, 2026 net assessed value.
+# PANAME ('Assessed Owner') is filled on 17,796 rows; PLNAME (legal owner) differs from it on
+# 7,626 rows and is not mapped. The mailing street and city columns (PMADD1, PMADD2, PMCTST)
+# are blank on every row (2026-12-18), so the mailing address is the ZIP alone (PZIP, a ZIP on
+# 17,786 rows). The physical-address columns are blank too (PLOC_ 0 and PLOCNM blank on every
+# row): no situs is mapped; PTOWN (the town alone) is not mapped. The older layer
+# HCNV_MasterParcels (edited 2022-03) is not used.
+layer_url: https://services7.arcgis.com/cbx6hozJyAREK9DB/arcgis/rest/services/SidwellParcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "013"}
+fields:
+  parcel_id: Name        # '13033202' (8-digit APN; PIN is the Sidwell map pin)
+  owner1: PANAME
+  mail_zip: PZIP
+  land_use_code: YLDUSE
+  assessed_value: YNETV
+  tax_year: YYEAR
+value_basis: "YNETV = Nevada net assessed value (35% of taxable value, NRS 361.225), the column Lyon County's roll calls 'Net Assessed Value'; 15,973 of 18,012 rows above 0. YLANDV + YIMPRV = YNETV on 12,976 of those rows only (the rest carry personal-property or agricultural parts), so the land and improvement parts are not mapped. YYEAR is the roll year (2026 on 17,978 rows, 2027 on 22, 0 on 12; a 0 year writes no assessment), read like Lyon's; valid_from follows the project default (Jan 1 of that year). YEXMP (exemptions), YPERPV and YAGLNV are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a9608576e33b41bb822177ee60604c75
+  summary: "Humboldt County (NV) ArcGIS Online organization humboldtnv (item 'SidwellParcels', owner funinaround, whose items are the County's parcels app, address points, road centerlines and Winnemucca city limits), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services7.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

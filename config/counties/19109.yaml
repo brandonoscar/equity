@@ -1,0 +1,25 @@
+source_id: ia.kossuth.parcels
+state: IA
+# Kossuth County (IA) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Kossuth_Parcels; 26,142
+# rows on 2026-12-18, last edited 2026-12-04).
+# Owner names only. PROPERTYADDRESS is mostly a township or place name without a house number
+# and is not mapped; the recorded book/page pairs (RECORDED_*_1/2) have no dates and are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Kossuth_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "109"}
+fields:
+  parcel_id: PARCELID       # '2522300007' style
+  owner1: PRIMARYNAME1
+  owner2: PRIMARYNAME2
+  land_use_code: CLASS
+value_basis: "No value field (TAX is the tax amount), so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e87b5b9091b748e59fb57a02e5c8f1de
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Kossuth_Parcels', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item b4458e468acb4108b2a113342b4b3e4a) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

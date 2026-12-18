@@ -1,0 +1,31 @@
+source_id: il.franklin.parcels
+state: IL
+# Franklin County (IL) tax parcels with the county's DEVNET wEdge roll columns joined (county
+# ArcGIS Online org 'Franklin County GIS', item 'Parcel_Franklin', synced for the county's
+# Sidwell-hosted parcel site; 31,519 rows on 2026-12-18, data last edited 2026-11-30;
+# owner1_nam on 30,447): owner name, tax-bill (mail-to) address, property street address (on
+# 20,747 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_add* and
+# owner2_* are not.
+layer_url: https://services7.arcgis.com/gb3yKpyyBmugDAn1/arcgis/rest/services/Parcel_Franklin/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "055"}
+fields:
+  parcel_id: parcel_num   # '10-29-484-009' style (PIN holds the same number without dashes)
+  owner1: owner1_nam
+  mail_line1: mailto_add
+  mail_line2: mailto_a_1
+  mail_city_state_zip: mailto_csz   # 'ROYALTON IL 62983'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: assessed_l, farm_land, farm_build, non_farm_l and non_farm_b (assessed values) and tax_billed are present with no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=97fd8a2bef294f97b8ee03e1489bad28
+  summary: "Franklin County (IL) ArcGIS Online org 'Franklin County GIS' (urlKey franklincountyil), item 'Parcel_Franklin', public hosted feature service, no login, token or fee. The item's licenseInfo and accessInformation are empty and the layer has no copyrightText (read 2026-12-18); no licence, redistribution, commercial-use or consent clause found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

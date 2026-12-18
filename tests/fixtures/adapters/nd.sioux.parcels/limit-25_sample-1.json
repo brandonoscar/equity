@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_1": "5906 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 318,
+   "Owner_Name_1": "TESTOWNER 6D621B",
+   "PARCEL": "02025000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "18400",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 319,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02028000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "22100",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 320,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02027000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "18900",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 321,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02029000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "9800",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 322,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02031000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "21000",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 323,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02030000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "16100",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 324,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02032000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "18600",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 325,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02033000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "19900",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "5906 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 326,
+   "Owner_Name_1": "TESTOWNER 6D621B",
+   "PARCEL": "02035000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "19100",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "5906 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 327,
+   "Owner_Name_1": "TESTOWNER 6D621B",
+   "PARCEL": "02036000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "16500",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "7109 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 328,
+   "Owner_Name_1": "TESTOWNER 77B2B3",
+   "PARCEL": "02038000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "20200",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 329,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02039000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "23600",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 330,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02040000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "21400",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 331,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02041000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "20700",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 332,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02044000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "21500",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 333,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02043000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "10200",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 334,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02045000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "20700",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "1981 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 335,
+   "Owner_Name_1": "TESTOWNER 4A2EDF",
+   "PARCEL": "02046000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "15200",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 336,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02047000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "41400",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 337,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02048000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "29100",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 338,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02049000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "34200",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 339,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02051000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "21900",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 340,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02052000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "21000",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 341,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02057000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "57200",
+   "Zip_Code": "58568"
+  },
+  {
+   "Address_1": "9090 TEST ST",
+   "Address_2": "",
+   "City": "SELFRIDGE",
+   "OBJECTID": 342,
+   "Owner_Name_1": "TESTOWNER 3BD5EA",
+   "PARCEL": "02058000",
+   "ST": "ND",
+   "Tax_Year": 2026,
+   "Total_Value": "27100",
+   "Zip_Code": "58568"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_SiouxND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -100.9542436,
+    46.1934069
+   ]
+  },
+  {
+   "centroid": [
+    -100.9855526,
+    46.1934456
+   ]
+  },
+  {
+   "centroid": [
+    -100.9957751,
+    46.1934385
+   ]
+  },
+  {
+   "centroid": [
+    -100.9855628,
+    46.1844035
+   ]
+  },
+  {
+   "centroid": [
+    -100.9855968,
+    46.17899
+   ]
+  },
+  {
+   "centroid": [
+    -100.9966916,
+    46.1783592
+   ]
+  },
+  {
+   "centroid": [
+    -100.9647154,
+    46.1862005
+   ]
+  },
+  {
+   "centroid": [
+    -100.9751455,
+    46.1862078
+   ]
+  },
+  {
+   "centroid": [
+    -100.9542601,
+    46.186181
+   ]
+  },
+  {
+   "centroid": [
+    -100.9542842,
+    46.1789663
+   ]
+  },
+  {
+   "centroid": [
+    -100.9230758,
+    46.1860873
+   ]
+  },
+  {
+   "centroid": [
+    -100.9334414,
+    46.1861186
+   ]
+  },
+  {
+   "centroid": [
+    -100.9334963,
+    46.1788944
+   ]
+  },
+  {
+   "centroid": [
+    -100.9231221,
+    46.1788609
+   ]
+  },
+  {
+   "centroid": [
+    -100.9022984,
+    46.1788082
+   ]
+  },
+  {
+   "centroid": [
+    -100.9127152,
+    46.180639
+   ]
+  },
+  {
+   "centroid": [
+    -100.891883,
+    46.1860235
+   ]
+  },
+  {
+   "centroid": [
+    -100.8927552,
+    46.179397
+   ]
+  },
+  {
+   "centroid": [
+    -100.9543587,
+    46.1645218
+   ]
+  },
+  {
+   "centroid": [
+    -100.9647682,
+    46.1717635
+   ]
+  },
+  {
+   "centroid": [
+    -100.9752295,
+    46.171772
+   ]
+  },
+  {
+   "centroid": [
+    -100.9856645,
+    46.1717793
+   ]
+  },
+  {
+   "centroid": [
+    -100.9959135,
+    46.1717811
+   ]
+  },
+  {
+   "centroid": [
+    -100.9958893,
+    46.1500736
+   ]
+  },
+  {
+   "centroid": [
+    -100.9856281,
+    46.1500743
+   ]
+  }
+ ],
+ "where": "(Tax_Year > 0) AND (1=1)"
+}

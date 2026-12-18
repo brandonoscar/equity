@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER EE61BE",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER E87D77",
+   "OBJECTID_1": 1,
+   "Parcel_ID": "R-052-001-544",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER EE61BE",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER E87D77",
+   "OBJECTID_1": 2,
+   "Parcel_ID": "R-052-001-545",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 2E73E8",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4AAF81",
+   "OBJECTID_1": 3,
+   "Parcel_ID": "R-054-012-824",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 349A3E",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 8A5FB5",
+   "OBJECTID_1": 4,
+   "Parcel_ID": "R-052-001-520",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 349A3E",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 8A5FB5",
+   "OBJECTID_1": 5,
+   "Parcel_ID": "R-052-001-521",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 349A3E",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 8A5FB5",
+   "OBJECTID_1": 6,
+   "Parcel_ID": "R-052-001-523",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E82887",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 55C9AF",
+   "OBJECTID_1": 9,
+   "Parcel_ID": "R-052-007-075",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 1D3873",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 67AE58",
+   "OBJECTID_1": 10,
+   "Parcel_ID": "R-052-006-528",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": null,
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER D06374",
+   "OBJECTID_1": 11,
+   "Parcel_ID": "R-054-023-093",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 0F353E",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 6FC04C",
+   "OBJECTID_1": 12,
+   "Parcel_ID": "R-054-031-867",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 524F0D",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 6FC04C",
+   "OBJECTID_1": 13,
+   "Parcel_ID": "R-054-031-122",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E94AD4",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 8F5BA1",
+   "OBJECTID_1": 14,
+   "Parcel_ID": "R-050-025-937",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 15,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 16,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 17,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 18,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 19,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 20,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 21,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 22,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 23,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 24,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 25,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER E6ED23",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 4DA203",
+   "OBJECTID_1": 26,
+   "Parcel_ID": "R-050-025-606",
+   "Street_Name": "TESTOWNER 079C4D"
+  },
+  {
+   "Building_Number": null,
+   "First_Name": "TESTOWNER 4C2AFD",
+   "LUCDesc": "Traditional Use",
+   "Land_Use_Code": "TRU ",
+   "Last_Name": "TESTOWNER 6A383F",
+   "OBJECTID_1": 27,
+   "Parcel_ID": "R-050-025-604",
+   "Street_Name": "TESTOWNER 079C4D"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/Y7pceKxvo6htl90x/arcgis/rest/services/OpenGov_NSB02_feature01/FeatureServer/291",
+ "shapes": [
+  {
+   "centroid": [
+    -157.0595939,
+    71.1238728
+   ]
+  },
+  {
+   "centroid": [
+    -157.0447727,
+    71.1101201
+   ]
+  },
+  {
+   "centroid": [
+    -141.8619459,
+    69.8118501
+   ]
+  },
+  {
+   "centroid": [
+    -156.9292691,
+    71.12042
+   ]
+  },
+  {
+   "centroid": [
+    -157.0865652,
+    71.140201
+   ]
+  },
+  {
+   "centroid": [
+    -156.687752,
+    71.20705
+   ]
+  },
+  {
+   "centroid": [
+    -155.0397865,
+    70.7640539
+   ]
+  },
+  {
+   "centroid": [
+    -156.2391019,
+    70.9183083
+   ]
+  },
+  {
+   "centroid": [
+    -145.2475704,
+    68.7606989
+   ]
+  },
+  {
+   "centroid": [
+    -145.6224988,
+    68.5259444
+   ]
+  },
+  {
+   "centroid": [
+    -145.0031942,
+    68.5945735
+   ]
+  },
+  {
+   "centroid": [
+    -166.213275,
+    68.369282
+   ]
+  },
+  {
+   "centroid": [
+    -166.7476465,
+    68.3523573
+   ]
+  },
+  {
+   "centroid": [
+    -166.743306,
+    68.3538405
+   ]
+  },
+  {
+   "centroid": [
+    -166.7389602,
+    68.353186
+   ]
+  },
+  {
+   "centroid": [
+    -166.7404652,
+    68.3532939
+   ]
+  },
+  {
+   "centroid": [
+    -166.7419699,
+    68.3534019
+   ]
+  },
+  {
+   "centroid": [
+    -166.7434746,
+    68.3535098
+   ]
+  },
+  {
+   "centroid": [
+    -166.746484,
+    68.3537257
+   ]
+  },
+  {
+   "centroid": [
+    -166.747988,
+    68.3538336
+   ]
+  },
+  {
+   "centroid": [
+    -166.7407608,
+    68.3525499
+   ]
+  },
+  {
+   "centroid": [
+    -166.7436445,
+    68.3527568
+   ]
+  },
+  {
+   "centroid": [
+    -166.7450869,
+    68.3528596
+   ]
+  },
+  {
+   "centroid": [
+    -166.7484062,
+    68.3530984
+   ]
+  },
+  {
+   "centroid": [
+    -166.6091602,
+    68.3444316
+   ]
+  }
+ ],
+ "where": "(Parcel_ID IS NOT NULL AND Parcel_ID <> '') AND (1=1)"
+}

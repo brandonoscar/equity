@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "City": "WASHBURN",
+   "Land_Value": "128800",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 48A263",
+   "Owner_Address": "8163 TEST ST",
+   "PIN": "10001601237000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 128800,
+   "Zip": 58577
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER FDFAB5",
+   "Owner_Address": "4618 TEST ST",
+   "PIN": "82000100057000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 7700,
+   "Zip": 58579
+  },
+  {
+   "City": "WASHBURN",
+   "Land_Value": "111600",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 99ED67",
+   "Owner_Address": "3718 TEST ST",
+   "PIN": "10001601238000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 111600,
+   "Zip": 58577
+  },
+  {
+   "City": "MANDAN",
+   "Land_Value": "0",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 191F2D",
+   "Owner_Address": "1183 TEST ST",
+   "PIN": "82000100058000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 42600,
+   "Zip": 58554
+  },
+  {
+   "City": "WASHBURN",
+   "Land_Value": "101400",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 6176B1",
+   "Owner_Address": "7052 TEST ST",
+   "PIN": "10001701242000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 101400,
+   "Zip": 58577
+  },
+  {
+   "City": "FERGUS FALLS",
+   "Land_Value": "0",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 03B677 CO",
+   "Owner_Address": "627 TEST ST",
+   "PIN": "82000100050000",
+   "State": "MN",
+   "TaxRollYear": "2026",
+   "Total_Value": 0,
+   "Zip": 56538
+  },
+  {
+   "City": "BISMARCK",
+   "Land_Value": "35400",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 8B8218",
+   "Owner_Address": "6799 TEST ST",
+   "PIN": "10001701243010",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 35400,
+   "Zip": 58503
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 168037",
+   "Owner_Address": "6950 TEST ST",
+   "PIN": "82110100012000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 141000,
+   "Zip": 58579
+  },
+  {
+   "City": "BISMARCK",
+   "Land_Value": "35400",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 8B8218",
+   "Owner_Address": "6799 TEST ST",
+   "PIN": "10001701243010",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 35400,
+   "Zip": 58503
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 59D5B9",
+   "Owner_Address": "694 TEST ST",
+   "PIN": "82000100051000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 7300,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 5645FE",
+   "Owner_Address": "3583 TEST ST",
+   "PIN": "82000100055000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 220700,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER EBC945",
+   "Owner_Address": "2134 TEST ST",
+   "PIN": "82000100067000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 259800,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER C7368E",
+   "Owner_Address": "4496 TEST ST",
+   "PIN": "82000100068000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 80400,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 663222 LLC",
+   "Owner_Address": "3583 TEST ST",
+   "PIN": "82000100069000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 59000,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 898896",
+   "Owner_Address": "3583 TEST ST",
+   "PIN": "82000100070000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 7200,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 1AF1C5",
+   "Owner_Address": "1658 TEST ST",
+   "PIN": "82000100071000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 290300,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 0A4BF6",
+   "Owner_Address": "834 TEST ST",
+   "PIN": "82000100075000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 140700,
+   "Zip": 58579
+  },
+  {
+   "City": "BISMARCK",
+   "Land_Value": "68700",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER E4CE07",
+   "Owner_Address": "3825 TEST ST",
+   "PIN": "04001100510000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 68700,
+   "Zip": 58503
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER EB8187",
+   "Owner_Address": "7615 TEST ST",
+   "PIN": "82000100076000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 156200,
+   "Zip": 58579
+  },
+  {
+   "City": "FARGO",
+   "Land_Value": "0",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 5A222B",
+   "Owner_Address": "2758 TEST ST",
+   "PIN": "82000100077000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 131300,
+   "Zip": 58103
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 1BCA51",
+   "Owner_Address": "6821 TEST ST",
+   "PIN": "82000100078000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 154600,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER B0CC67",
+   "Owner_Address": "8528 TEST ST",
+   "PIN": "82000100079000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 152800,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER F9F25C",
+   "Owner_Address": "898 TEST ST",
+   "PIN": "82000100083000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 138300,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 6ACC0E",
+   "Owner_Address": "385 TEST ST",
+   "PIN": "82000100084000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 92800,
+   "Zip": 58579
+  },
+  {
+   "City": "WILTON",
+   "Land_Value": "0",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 0ED7EE",
+   "Owner_Address": "5660 TEST ST",
+   "PIN": "82000100085000",
+   "State": "ND",
+   "TaxRollYear": "2026",
+   "Total_Value": 120800,
+   "Zip": 58579
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Temp_Parcels_Mclean/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -100.9982693,
+    47.3750044
+   ]
+  },
+  {
+   "centroid": [
+    -100.7832068,
+    47.1572593
+   ]
+  },
+  {
+   "centroid": [
+    -101.0089554,
+    47.3750246
+   ]
+  },
+  {
+   "centroid": [
+    -100.7829764,
+    47.1572892
+   ]
+  },
+  {
+   "centroid": [
+    -101.0196451,
+    47.3750356
+   ]
+  },
+  {
+   "centroid": [
+    -100.7824974,
+    47.1573514
+   ]
+  },
+  {
+   "centroid": [
+    -101.030101,
+    47.3777645
+   ]
+  },
+  {
+   "centroid": [
+    -100.7923491,
+    47.1573569
+   ]
+  },
+  {
+   "centroid": [
+    -101.0355508,
+    47.3777674
+   ]
+  },
+  {
+   "centroid": [
+    -100.7822982,
+    47.1573773
+   ]
+  },
+  {
+   "centroid": [
+    -100.7814832,
+    47.1573739
+   ]
+  },
+  {
+   "centroid": [
+    -100.7848244,
+    47.1573788
+   ]
+  },
+  {
+   "centroid": [
+    -100.7852381,
+    47.1573859
+   ]
+  },
+  {
+   "centroid": [
+    -100.7854391,
+    47.1573855
+   ]
+  },
+  {
+   "centroid": [
+    -100.78564,
+    47.1573852
+   ]
+  },
+  {
+   "centroid": [
+    -100.7859415,
+    47.1573846
+   ]
+  },
+  {
+   "centroid": [
+    -100.7865082,
+    47.1573837
+   ]
+  },
+  {
+   "centroid": [
+    -100.9130109,
+    47.3128985
+   ]
+  },
+  {
+   "centroid": [
+    -100.7867092,
+    47.1573833
+   ]
+  },
+  {
+   "centroid": [
+    -100.7869103,
+    47.1573829
+   ]
+  },
+  {
+   "centroid": [
+    -100.7871515,
+    47.1573825
+   ]
+  },
+  {
+   "centroid": [
+    -100.787453,
+    47.157382
+   ]
+  },
+  {
+   "centroid": [
+    -100.7880785,
+    47.1573809
+   ]
+  },
+  {
+   "centroid": [
+    -100.7884772,
+    47.1573802
+   ]
+  },
+  {
+   "centroid": [
+    -100.7888759,
+    47.1573794
+   ]
+  }
+ ],
+ "where": "1=1"
+}

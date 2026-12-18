@@ -1,0 +1,40 @@
+source_id: nm.lea.parcels
+state: NM
+# Lea County (Lovington) 'Owner Parcels' hosted feature service (ArcGIS Online org 'Lea County', item
+# owner leacounty, 'Owner Parcels for Lea County Portico application'), layer 22 'OwnerParcel'
+# (44,036 rows for 40,858 UPCs on 2026-12-18, GONAM filled on 42,415, data last edited
+# 2026-12-14): Assessor owner name, mailing address, situs, land / improvement / full and taxable
+# values with their tax year, and the last deed's book/page.
+# A UPC drawn as several polygons (or carrying several accounts) repeats; the lowest OBJECTID row
+# is used. GOCON (care-of line) is not mapped. The situs (GANUM, GADIR, GSTNAM) is filled on
+# 26,845 rows; Location is a copy of it and is not mapped.
+layer_url: https://services3.arcgis.com/haQkIWW9RWRd8Arf/arcgis/rest/services/Owner_Parcels/FeatureServer/22
+order_by: OBJECTID_12_13_14_15_16
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "025"}
+fields:
+  parcel_id: PARCELCODE  # the 13-digit uniform parcel code (UPC); GONUM is the owner number
+  owner1: GONAM
+  mail_line1: GOAD1
+  mail_line2: GOAD2
+  mail_city: GOCIT
+  mail_state: GOST
+  mail_zip: GOZP5
+  situs_line1: [GANUM, GADIR, GSTNAM]
+  situs_state: {const: NM}
+  land_value: GTVALL
+  bldg_value: GTVALI
+  total_value: GTFULL
+  assessed_value: GTTXBL
+  tax_year: GTYRC        # 2026 on all but 97 rows (0 there: no assessment written)
+  deed_book: GPBK
+  deed_page: GPPG
+value_basis: "GTVALL / GTVALI = Assessor land and improvement full value, GTFULL = total full value (New Mexico full value, the Assessor's current and correct value; GTVALL + GTVALI = GTFULL on sampled rows where the other class columns GTVALC/GTVALP/GTVALH/GTVALO are 0, those columns are not mapped separately). GTTXBL = taxable value (one third of full value, NMSA 7-37-3). GTEXMP / GTNET (exemptions, net taxable) are not mapped. GTYRC = the tax year of the values (2026). GPBK / GPPG = book and page of the last deed; its recording date GPRDAT is a YYYYMMDD number (0 when absent), which the adapter does not read, so no instrument row is written; GPTYP is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=81d63e72b31a4d099b7c71b6ae4d9cbd
+  summary: "Lea County, NM ArcGIS Online organization (org name 'Lea County', item owner leacounty), public hosted feature service 'Owner Parcels' behind the county's Portico parcel application; no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

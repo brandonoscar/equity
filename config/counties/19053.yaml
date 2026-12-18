@@ -1,0 +1,35 @@
+source_id: ia.decatur.parcels
+state: IA
+# Decatur County (IA) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_Decatur; 16,095
+# rows on 2026-12-18, last edited 2026-06-05).
+# Owner name, mailing address, situs and full values; the deed book and page (no date) go on the
+# owner rows.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Decatur/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN            # '1520300001' style
+  owner1: OwnerName
+  mail_line1: MailLine1
+  mail_line2: MailLine2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailPostalCode
+  situs_line1: [SitusStreetNumber, SitusPreDirection, SitusStreetName, SitusStreetType, SitusPostDirection]
+  land_value: FullLandValue
+  total_value: FullTotalValue
+  deed_book: DeededBook
+  deed_page: DeededPage
+  land_use_code: PropertyClass
+value_basis: "FullLandValue and FullTotalValue = the assessor's full (100%) values before exemptions (Assessed* equal them where no exemption applies); no roll-year field, so they are recorded as observed on the retrieval date (layer last edited 2026-06-05)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5b26950945304235b89ded8f98824edc
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_Decatur', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item ad3a9de6ab2b49e3935e107ffdd35ee8) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

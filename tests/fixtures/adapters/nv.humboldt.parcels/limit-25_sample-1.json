@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Name": "16068102",
+   "PANAME": "TESTOWNER 26F348",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 156749,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 2,
+   "Name": "16068101",
+   "PANAME": "TESTOWNER F1ADDE",
+   "PZIP": "89445-4253",
+   "YLDUSE": 200,
+   "YNETV": 191026,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 3,
+   "Name": "16068103",
+   "PANAME": "TESTOWNER 6E20DF",
+   "PZIP": "89445-4251",
+   "YLDUSE": 200,
+   "YNETV": 157661,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 4,
+   "Name": "16068104",
+   "PANAME": "TESTOWNER 0CC427",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 171615,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 5,
+   "Name": "16068105",
+   "PANAME": "TESTOWNER 7156E8",
+   "PZIP": "89445-4163",
+   "YLDUSE": 200,
+   "YNETV": 178758,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 6,
+   "Name": "16068106",
+   "PANAME": "TESTOWNER ED4666",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 158681,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 7,
+   "Name": "16068107",
+   "PANAME": "TESTOWNER 7F9CC8",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 127552,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 8,
+   "Name": "16068108",
+   "PANAME": "TESTOWNER 98665B",
+   "PZIP": "89445-4163",
+   "YLDUSE": 200,
+   "YNETV": 146803,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 9,
+   "Name": "16068109",
+   "PANAME": "TESTOWNER 9EBCA1 LLC",
+   "PZIP": "89801",
+   "YLDUSE": 200,
+   "YNETV": 162525,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 10,
+   "Name": "16068110",
+   "PANAME": "TESTOWNER 7ADDC0",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 139903,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 11,
+   "Name": "16068111",
+   "PANAME": "TESTOWNER 624B3F",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 159919,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 12,
+   "Name": "16068112",
+   "PANAME": "TESTOWNER CB0BC8",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 141838,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 13,
+   "Name": "16068301",
+   "PANAME": "TESTOWNER 9EBCA1 LLC",
+   "PZIP": "89801",
+   "YLDUSE": 280,
+   "YNETV": 9680,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 14,
+   "Name": "16068302",
+   "PANAME": "TESTOWNER 320DFA",
+   "PZIP": "89445-4251",
+   "YLDUSE": 200,
+   "YNETV": 206673,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 15,
+   "Name": "16068201",
+   "PANAME": "TESTOWNER 912AEA",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 165458,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 16,
+   "Name": "16068303",
+   "PANAME": "TESTOWNER 199388",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 165454,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 17,
+   "Name": "16068304",
+   "PANAME": "TESTOWNER 350421",
+   "PZIP": "89445-2715",
+   "YLDUSE": 200,
+   "YNETV": 132098,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 18,
+   "Name": "16068305",
+   "PANAME": "TESTOWNER 3D9525",
+   "PZIP": "89446-1225",
+   "YLDUSE": 200,
+   "YNETV": 180283,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 19,
+   "Name": "16068306",
+   "PANAME": "TESTOWNER 9EBCA1 LLC",
+   "PZIP": "89801-2723",
+   "YLDUSE": 200,
+   "YNETV": 147509,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 20,
+   "Name": "16068307",
+   "PANAME": "TESTOWNER 85F245",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 159326,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 21,
+   "Name": "16068308",
+   "PANAME": "TESTOWNER C65706",
+   "PZIP": "89445",
+   "YLDUSE": 200,
+   "YNETV": 148640,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 22,
+   "Name": "16068309",
+   "PANAME": "TESTOWNER 589E24",
+   "PZIP": "89445-4163",
+   "YLDUSE": 200,
+   "YNETV": 117978,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 23,
+   "Name": "16068310",
+   "PANAME": "TESTOWNER 9EBCA1 LLC",
+   "PZIP": "89801",
+   "YLDUSE": 200,
+   "YNETV": 164158,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 24,
+   "Name": "16068311",
+   "PANAME": "TESTOWNER 1A7147 LLC",
+   "PZIP": "89801",
+   "YLDUSE": 200,
+   "YNETV": 160594,
+   "YYEAR": 2026
+  },
+  {
+   "FID": 25,
+   "Name": "16067303",
+   "PANAME": "TESTOWNER ED9F44",
+   "PZIP": "89445-3646",
+   "YLDUSE": 200,
+   "YNETV": 113034,
+   "YYEAR": 2026
+  }
+ ],
+ "layer": "https://services7.arcgis.com/cbx6hozJyAREK9DB/arcgis/rest/services/SidwellParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -117.7109281,
+    40.96048
+   ]
+  },
+  {
+   "centroid": [
+    -117.7114494,
+    40.9604816
+   ]
+  },
+  {
+   "centroid": [
+    -117.7106164,
+    40.9604806
+   ]
+  },
+  {
+   "centroid": [
+    -117.7103219,
+    40.9604825
+   ]
+  },
+  {
+   "centroid": [
+    -117.710033,
+    40.9604824
+   ]
+  },
+  {
+   "centroid": [
+    -117.7097504,
+    40.9604829
+   ]
+  },
+  {
+   "centroid": [
+    -117.7094654,
+    40.9604828
+   ]
+  },
+  {
+   "centroid": [
+    -117.7091798,
+    40.9604865
+   ]
+  },
+  {
+   "centroid": [
+    -117.7088947,
+    40.9604883
+   ]
+  },
+  {
+   "centroid": [
+    -117.7086049,
+    40.960492
+   ]
+  },
+  {
+   "centroid": [
+    -117.7083157,
+    40.9604946
+   ]
+  },
+  {
+   "centroid": [
+    -117.7080268,
+    40.9604955
+   ]
+  },
+  {
+   "centroid": [
+    -117.7109146,
+    40.9600485
+   ]
+  },
+  {
+   "centroid": [
+    -117.7105687,
+    40.9600499
+   ]
+  },
+  {
+   "centroid": [
+    -117.7114619,
+    40.9600477
+   ]
+  },
+  {
+   "centroid": [
+    -117.7102372,
+    40.9600507
+   ]
+  },
+  {
+   "centroid": [
+    -117.7099407,
+    40.9600514
+   ]
+  },
+  {
+   "centroid": [
+    -117.7096442,
+    40.9600522
+   ]
+  },
+  {
+   "centroid": [
+    -117.7093478,
+    40.9600529
+   ]
+  },
+  {
+   "centroid": [
+    -117.7090513,
+    40.9600536
+   ]
+  },
+  {
+   "centroid": [
+    -117.7087553,
+    40.9600557
+   ]
+  },
+  {
+   "centroid": [
+    -117.7084598,
+    40.9600581
+   ]
+  },
+  {
+   "centroid": [
+    -117.7081635,
+    40.9600604
+   ]
+  },
+  {
+   "centroid": [
+    -117.7078667,
+    40.9600628
+   ]
+  },
+  {
+   "centroid": [
+    -117.7077519,
+    40.961431
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,39 @@
+source_id: ca.napa.parcels
+state: CA
+# Napa County (CA) 'Napa County Public Parcels' (ArcGIS Online item owner Napa_County_GIS, the
+# County's GIS org; layer 1, 51,296 rows on 2026-12-18, all asmt_status ACTIVE, data edited
+# 2026-12-18): APN, situs, ZIP, use code, the Assessor's land / structure / total values, the
+# current recorded document number and date. NO owner names or mailing addresses.
+# FullSitusAddress1 is 'LINE, CITY ST' with no ZIP; StreetAddr (the line) and Zip are mapped.
+# Jurisdiction ('Napa', 'Unincorporated') is not a postal city and is not mapped.
+# HomeOwnersExemption is above 0 on only 454 of 51,296 rows (2026-12-18), far fewer than the
+# owner-occupied homes in the county, so it is not read as a homestead flag (not mapped).
+# Building, revision and creating-document columns are not mapped.
+layer_url: https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "055"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ASMTWithDash  # '009-171-015-000' (ASMT '009171015000')
+  situs_line1: StreetAddr
+  situs_state: {const: CA}
+  situs_zip: Zip
+  land_value: CurrentMarketLandValue
+  bldg_value: CurrentStructuralImprValue
+  assessed_value: TotalLandImprValue
+  land_use_code: Landuse1
+  land_use_desc: LandUseDescription
+  zoning: Zoning
+  deed_number: CurrentDocumentNumber   # '2026-0006424'
+  deed_date: {date_of: CurrentDocumentDate}
+deed_label: "Assessor's current document"
+value_basis: "CurrentMarketLandValue / CurrentStructuralImprValue / TotalLandImprValue = the Assessor's land, structure and total land + improvement values (land + structure = total on sampled rows; 49,010 of 51,296 rows above 0). The layer names them 'current market' values and documents them no further; on California's secured roll the enrolled value is the Proposition 13 assessed value (base-year value plus at most 2% a year, or a lower Prop 8 value), so the total is mapped as assessed_value, never adjusted. NetAssessedValues (after exemptions), fixtures, growing improvements and personal property are not mapped. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (the item notes parcels 'may not reflect a recent boundary change or current assessment'). CurrentDocumentNumber / CurrentDocumentDate = the parcel's current recorded document, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eef5363332e04774a6f52dfd40a04062
+  summary: "Napa County GIS's ArcGIS Online organization (item 'Napa County Public Parcels', owner Napa_County_GIS), public hosted feature service, no login, token or fee. Item licence (read 2026-12-18): 'Open Data. The Napa County Public Parcels layer is open and made available under the Public Domain Dedication and License version v1.0' (ODC PDDL); disclaimer that boundaries are approximate and not legally sufficient. No owner names are in this layer. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -6,28 +6,28 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1732). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1831). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
-| AK | 30 | 5 | 7 | 1 | parcels (5), tax (1), other (1) | court (1) |
+| AK | 30 | 13 | 15 | 5 | parcels (13), tax (1), other (1) | parcels (4), court (1) |
 | AL | 67 | 27 | 32 | 1 | parcels (26), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CA | 58 | 23 | 56 | 10 | parcels (12), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CO | 64 | 20 | 28 | 11 | parcels (8), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 60 | 75 | 0 | parcels (60), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 13 | 20 | 3 | parcels (13), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
+| IA | 99 | 18 | 25 | 3 | parcels (18), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
-| IL | 102 | 10 | 43 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
-| IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
+| IL | 102 | 34 | 67 | 6 | parcels (34), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
+| IN | 92 | 10 | 16 | 3 | parcels (4), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 17 | 21 | 1 | parcels (16), court (1), tax (4) | other (1) |
 | KY | 120 | 12 | 24 | 1 | parcels (11), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 17 | 36 | 0 | parcels (16), sales (2), court (2), tax (2), liens (1), other (13) | — |
@@ -40,22 +40,22 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
 | NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
-| NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
+| ND | 53 | 18 | 18 | 2 | parcels (18) | parcels (1), other (1) |
+| NE | 93 | 64 | 69 | 4 | parcels (6), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
-| NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
+| NM | 33 | 10 | 11 | 1 | parcels (9), tax (1), other (1) | tax (1) |
+| NV | 17 | 12 | 23 | 0 | parcels (9), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
-| OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
+| OK | 77 | 8 | 10 | 5 | parcels (7), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 17 | 28 | 9 | parcels (9), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 41 | 86 | 6 | parcels (40), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
-| SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
+| SD | 66 | 15 | 15 | 1 | parcels (15) | tax (1) |
 | TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 47 | 85 | 23 | parcels (8), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 48 | 86 | 23 | parcels (9), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 40 | 63 | 4 | parcels (39), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -76,14 +76,26 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 02 | Parcels / owners | `ak.ketchikan.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 02 | Parcels / owners | `ak.kodiak.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 02 | Parcels / owners | `ak.lakepen.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 02 | Parcels / owners | `ak.valdez.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 02 | Court cases | `ak.courts.general_civil_filed` | bulk | free | every 24 h, append |  |  |  |  |  |
 | Anchorage Municipality | 02020 | Parcels / owners | `ak.anchorage.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Bristol Bay Borough | 02060 | Parcels / owners | `ak.bristolbay.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Dillingham Census Area | 02070 | Parcels / owners | `ak.dillingham.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairbanks North Star Borough | 02090 | Parcels / owners | `ak.fairbanks_north_star.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairbanks North Star Borough | 02090 | Tax | `ak.fairbanks_north_star.tax_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Haines Borough | 02100 | Parcels / owners | `ak.haines.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Juneau City and Borough | 02110 | Parcels / owners | `ak.juneau.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Parcels / owners | `ak.kenai_peninsula.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Other | `ak.kenai_peninsula.land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Matanuska-Susitna Borough | 02170 | Parcels / owners | `ak.matanuska_susitna.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Nome Census Area | 02180 | Parcels / owners | `ak.nome.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| North Slope Borough | 02185 | Parcels / owners | `ak.northslope.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Petersburg Borough | 02195 | Parcels / owners | `ak.petersburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wrangell City and Borough | 02275 | Parcels / owners | `ak.wrangell.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Yakutat City and Borough | 02282 | Parcels / owners | `ak.yakutat.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## AL
 
@@ -209,7 +221,10 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_tenant_buyouts` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_violations` | api | free | by hand |  |  |  |  |  |
 | Marin County | 06041 | Other | `ca.marin.building_permits` | api | free | by hand |  |  |  |  |  |
+| Mendocino County | 06045 | Parcels / owners | `ca.mendocino.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Modoc County | 06049 | Recorder index | `ca.modoc.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Monterey County | 06053 | Parcels / owners | `ca.monterey.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Napa County | 06055 | Parcels / owners | `ca.napa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
@@ -234,9 +249,13 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_active` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_expired` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_under_inspection` | bulk | free | by hand |  |  |  |  |  |
+| Santa Cruz County | 06087 | Parcels / owners | `ca.santacruz.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Siskiyou County | 06093 | Recorder index | `ca.siskiyou.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Solano County | 06095 | Parcels / owners | `ca.solano.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Sonoma County | 06097 | Parcels / owners | `ca.sonoma.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sonoma County | 06097 | Tax | `ca.sonoma.defaulted_tax` | api | free | every 24 h, listing |  |  |  |  |  |
 | Stanislaus County | 06099 | Other | `ca.stanislaus.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Yolo County | 06113 | Parcels / owners | `ca.yolo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CO
 
@@ -258,22 +277,29 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Boulder County | 08013 | Other | `co.boulder.rental_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.voter_file` | bulk | free | by hand |  |  |  |  |  |
 | Chaffee County | 08015 | Parcels / owners | `co.chaffee.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cheyenne County | 08017 | Parcels / owners | `co.cheyenne.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Costilla County | 08023 | Parcels / owners | `co.costilla.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Sales / transfers | `co.denver.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.commercial_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.residential_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.short_term_rentals` | api | free | by hand |  |  |  |  |  |
+| Dolores County | 08033 | Parcels / owners | `co.dolores.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 08035 | Sales / transfers | `co.douglas.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 08035 | Court cases | `co.douglas.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Douglas County | 08035 | Tax | `co.douglas.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Eagle County | 08037 | Recorder index | `co.eagle.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | El Paso County | 08041 | Other | `co.el_paso.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Grand County | 08049 | Recorder index | `co.grand.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Kit Carson County | 08063 | Parcels / owners | `co.kitcarson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 08065 | Tax | `co.lake.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Larimer County | 08069 | Court cases | `co.larimer.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Logan County | 08075 | Parcels / owners | `co.logan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Rio Grande County | 08105 | Parcels / owners | `co.riogrande.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Weld County | 08123 | Sales / transfers | `co.weld.property_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Yuma County | 08125 | Parcels / owners | `co.yuma.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CT
 
@@ -481,14 +507,19 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Buchanan County | 19019 | Parcels / owners | `ia.buchanan.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Crawford County | 19047 | Parcels / owners | `ia.crawford.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Decatur County | 19053 | Parcels / owners | `ia.decatur.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grundy County | 19075 | Parcels / owners | `ia.grundy.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Parcels / owners | `ia.johnson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Court cases | `ia.johnson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Kossuth County | 19109 | Parcels / owners | `ia.kossuth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lee County | 19111 | Parcels / owners | `ia.lee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Linn County | 19113 | Parcels / owners | `ia.linn.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Linn County | 19113 | Tax | `ia.linn.tax_sale_certificates` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Marshall County | 19127 | Parcels / owners | `ia.marshall.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mitchell County | 19131 | Parcels / owners | `ia.mitchell.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Monona County | 19133 | Parcels / owners | `ia.monona.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Polk County | 19153 | Parcels / owners | `ia.polk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Polk County | 19153 | Court cases | `ia.polk.sheriff_writs` | html | free | every 24 h, append |  |  |  |  |  |
 | Pottawattamie County | 19155 | Parcels / owners | `ia.pottawattamie.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -525,6 +556,9 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | (state) | 17 | Other | `il.idph.asbestos_workers` | api | free | by hand |  |  |  |  |  |
 | (state) | 17 | Other | `il.idph.lead_inspectors` | api | free | by hand |  |  |  |  |  |
 | Adams County | 17001 | Parcels / owners | `il.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Boone County | 17007 | Parcels / owners | `il.boone.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clay County | 17025 | Parcels / owners | `il.clay.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clinton County | 17027 | Parcels / owners | `il.clinton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cook County | 17031 | Parcels / owners | `il.cook.parcels` | api | free | by hand |  |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2011` | api | free | by hand | fixed extract |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2012` | api | free | by hand | fixed extract |  |  |  |  |
@@ -558,13 +592,34 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Cook County | 17031 | Other | `il.cook.me_indigent_cremations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.me_unclaimed_persons` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.registered_businesses` | api | free | by hand |  |  |  |  |  |
+| De Witt County | 17039 | Parcels / owners | `il.dewitt.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Douglas County | 17041 | Parcels / owners | `il.douglas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | DuPage County | 17043 | Parcels / owners | `il.dupage.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Franklin County | 17055 | Parcels / owners | `il.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Grundy County | 17063 | Parcels / owners | `il.grundy.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hamilton County | 17065 | Parcels / owners | `il.hamilton.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hancock County | 17067 | Parcels / owners | `il.hancock.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Henry County | 17073 | Parcels / owners | `il.henry.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Jefferson County | 17081 | Parcels / owners | `il.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kane County | 17089 | Parcels / owners | `il.kane.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| LaSalle County | 17099 | Parcels / owners | `il.lasalle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 17097 | Parcels / owners | `il.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 17097 | Court cases | `il.lake.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Macon County | 17115 | Parcels / owners | `il.macon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 17119 | Parcels / owners | `il.madison.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Marshall County | 17123 | Parcels / owners | `il.marshall.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| McDonough County | 17109 | Parcels / owners | `il.mcdonough.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McHenry County | 17111 | Parcels / owners | `il.mchenry.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mercer County | 17131 | Parcels / owners | `il.mercer.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Monroe County | 17133 | Parcels / owners | `il.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Morgan County | 17137 | Parcels / owners | `il.morgan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Peoria County | 17143 | Parcels / owners | `il.peoria.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Putnam County | 17155 | Parcels / owners | `il.putnam.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Randolph County | 17157 | Parcels / owners | `il.randolph.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| St. Clair County | 17163 | Parcels / owners | `il.stclair.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Stark County | 17175 | Parcels / owners | `il.stark.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Washington County | 17189 | Parcels / owners | `il.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| White County | 17193 | Parcels / owners | `il.white.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whiteside County | 17195 | Parcels / owners | `il.whiteside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Winnebago County | 17201 | Parcels / owners | `il.winnebago.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -585,6 +640,7 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Marion County | 18097 | Other | `in.indianapolis.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Monroe County | 18105 | Other | `in.bloomington.rental_permits` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Morgan County | 18109 | Court cases | `in.morgan.sheriff_sales` | html | free | every 168 h, append |  |  |  |  |  |
+| Porter County | 18127 | Parcels / owners | `in.porter.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Joseph County | 18141 | Tax | `in.st_joseph.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | St. Joseph County | 18141 | Other | `in.st_joseph.transfer_history` | arcgis | free | by hand |  |  |  |  |  |
 | Vanderburgh County | 18163 | Parcels / owners | `in.vanderburgh.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -992,6 +1048,24 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 38 | Parcels / owners | `nd.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 38 | Other | `nd.dmr.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Adams County | 38001 | Parcels / owners | `nd.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Benson County | 38005 | Parcels / owners | `nd.benson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Divide County | 38023 | Parcels / owners | `nd.divide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Dunn County | 38025 | Parcels / owners | `nd.dunn.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Golden Valley County | 38033 | Parcels / owners | `nd.goldenvalley.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Grant County | 38037 | Parcels / owners | `nd.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hettinger County | 38041 | Parcels / owners | `nd.hettinger.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| McHenry County | 38049 | Parcels / owners | `nd.mchenry.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| McIntosh County | 38051 | Parcels / owners | `nd.mcintosh.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| McLean County | 38055 | Parcels / owners | `nd.mclean.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mountrail County | 38061 | Parcels / owners | `nd.mountrail.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Oliver County | 38065 | Parcels / owners | `nd.oliver.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Ramsey County | 38071 | Parcels / owners | `nd.ramsey.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Renville County | 38075 | Parcels / owners | `nd.renville.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Rolette County | 38079 | Parcels / owners | `nd.rolette.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Sargent County | 38081 | Parcels / owners | `nd.sargent.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Sioux County | 38085 | Parcels / owners | `nd.sioux.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Steele County | 38091 | Parcels / owners | `nd.steele.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## NE
 
@@ -1062,6 +1136,7 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Seward County | 31159 | Recorder index | `ne.seward.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sioux County | 31165 | Recorder index | `ne.sioux.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Stanton County | 31167 | Recorder index | `ne.stanton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Thayer County | 31169 | Parcels / owners | `ne.thayer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Thayer County | 31169 | Recorder index | `ne.thayer.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 31173 | Recorder index | `ne.thurston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Valley County | 31175 | Recorder index | `ne.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1121,6 +1196,10 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Chaves County | 35005 | Parcels / owners | `nm.chaves.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Doña Ana County | 35013 | Parcels / owners | `nm.dona_ana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 35017 | Parcels / owners | `nm.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lea County | 35025 | Parcels / owners | `nm.lea.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Luna County | 35029 | Parcels / owners | `nm.luna.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Rio Arriba County | 35039 | Parcels / owners | `nm.rio_arriba.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| San Juan County | 35045 | Parcels / owners | `nm.san_juan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
@@ -1141,7 +1220,13 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Clark County | 32003 | Other | `nv.las_vegas.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
 | Elko County | 32007 | Recorder index | `nv.elko.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Esmeralda County | 32009 | Recorder index | `nv.esmeralda.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Humboldt County | 32013 | Parcels / owners | `nv.humboldt.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lander County | 32015 | Parcels / owners | `nv.lander.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lincoln County | 32017 | Parcels / owners | `nv.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lyon County | 32019 | Parcels / owners | `nv.lyon.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Nye County | 32023 | Parcels / owners | `nv.nye.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Pershing County | 32027 | Parcels / owners | `nv.pershing.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Storey County | 32029 | Parcels / owners | `nv.storey.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Parcels / owners | `nv.washoe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Sales / transfers | `nv.washoe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Other | `nv.washoe.excess_proceeds` | bulk | free | every 24 h, listing |  |  |  |  |  |
@@ -1337,10 +1422,14 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | (state) | 40 | Other | `ok.treasurer.unclaimed_property` | bulk | free | by hand |  |  |  |  |  |
 | Bryan County | 40013 | Court cases | `ok.bryan.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Canadian County | 40017 | Parcels / owners | `ok.canadian.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Creek County | 40037 | Parcels / owners | `ok.creek.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Oklahoma County | 40109 | Parcels / owners | `ok.oklahoma.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Oklahoma County | 40109 | Other | `ok.oklahoma.deed_filings` | arcgis | free | by hand |  |  |  |  |  |
+| Osage County | 40113 | Parcels / owners | `ok.osage.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Rogers County | 40131 | Parcels / owners | `ok.rogers.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tulsa County | 40143 | Parcels / owners | `ok.tulsa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tulsa County | 40143 | Sales / transfers | `ok.tulsa.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Wagoner County | 40145 | Parcels / owners | `ok.wagoner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## OR
 
@@ -1537,11 +1626,20 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 46 | Tax | `sd.dor.top_delinquent_business` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clark County | 46025 | Parcels / owners | `sd.clark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Parcels / owners | `sd.codington.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Deuel County | 46039 | Parcels / owners | `sd.deuel.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Edmunds County | 46045 | Parcels / owners | `sd.edmunds.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Grant County | 46051 | Parcels / owners | `sd.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hamlin County | 46057 | Parcels / owners | `sd.hamlin.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hand County | 46059 | Parcels / owners | `sd.hand.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Kingsbury County | 46077 | Parcels / owners | `sd.kingsbury.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 46083 | Parcels / owners | `sd.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Miner County | 46097 | Parcels / owners | `sd.miner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Minnehaha County | 46099 | Parcels / owners | `sd.minnehaha.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Moody County | 46101 | Parcels / owners | `sd.moody.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pennington County | 46103 | Parcels / owners | `sd.pennington.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Roberts County | 46109 | Parcels / owners | `sd.roberts.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## TN
 
@@ -1637,6 +1735,7 @@ Cost model as the source rows state it: free (1732). Adapters never log in or pa
 | Harris County | 48201 | Court cases | `tx.harris.jp.judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Harris County | 48201 | Court cases | `tx.harris.tax_judgments` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Harris County | 48201 | Tax | `tx.harris.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Jefferson County | 48245 | Parcels / owners | `tx.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kaufman County | 48257 | Recorder index | `tx.kaufman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lamar County | 48277 | Recorder index | `tx.lamar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lampasas County | 48281 | Recorder index | `tx.lampasas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
