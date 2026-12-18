@@ -1,0 +1,55 @@
+source_id: tx.austin.board_of_adjustment_cases
+state: TX
+county_fips: "48453"   # Travis County (City of Austin)
+# City of Austin "Board of Adjustment Cases" (datahub.austintexas.gov ykxk-t5y9, 3,304 cases on
+# 2026-12-18, updated daily): variances, sign review board variances and interpretations, with
+# the case's type and status, the zoning district, the kind of variance, residential or
+# commercial, and the application, hearing, status, issued and expiry dates. A land-use case:
+# an OTHER instrument dated by its application date, in no match run (V0059 facts). 1,124
+# cases (permits of 1987-1997 and some of 2018-2019) print no application date and are not
+# read.
+# The parcel: appraisal_id is mostly the Travis Central Appraisal District's 10-digit
+# geographic id (3,052 rows), looked up in Travis County's parcel layer for the TCAD property
+# id as for tx.austin.zoning_cases (ids naming two properties tie none); 'R' plus the
+# property id (36 rows) ties directly. On 2026-12-18, 93% of printed ids tied to a lake
+# parcel. Applicant, owner and other party names, addresses and phone numbers, and the
+# folder name and description, are not read.
+portal: https://datahub.austintexas.gov
+dataset: ykxk-t5y9
+order_by: [folderrsn DESC]   # newest case first (fixtures record recent cases)
+select: [folderrsn, permit_number, case_type, folder_type, sub_type, work_class, appraisal_id,
+         variance_type, zoning_district, status_current, status_date, applied_date,
+         hearing_date, issued_date, expires_date, web_link]
+date_field: applied_date
+single_partition: true
+uid: folderrsn
+doc_type: OTHER
+doc_type_raw: {field: [sub_type, case_type]}
+facts:
+  case_status: status_current
+  case_status_on: status_date
+  hearing_on: hearing_date
+  zoning_from: zoning_district
+  variance_type: variance_type
+  work_class: work_class
+parties: []
+enrich:
+  arcgis: https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer/0
+  key: geo_id
+  field: appraisal_id
+  columns: [PROP_ID]
+  unique: true
+  whole_layer: true
+parcel:
+  kind: pin
+  field: [PROP_ID, appraisal_id]
+  county_fips: "48453"
+  match: 'R?\d{1,7}'                    # a property id, bare or after 'R'; geo ids name no lot
+  rewrite: {pattern: '^R0*', replace: ''}   # 'R063380' -> '63380' (= tx.travis.parcels PROP_ID)
+terms:
+  url: https://datahub.austintexas.gov/d/ykxk-t5y9
+  summary: "City of Austin open data (Socrata), Development Services, dataset license Open Data Commons Attribution License (views API read 2026-12-18): credit the City of Austin. Free, no login. datahub.austintexas.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1). Parcel ids looked up in Travis County's tax maps ArcGIS Server (taxmaps.traviscountytx.gov Parcels MapServer 0: public, no login, no licence text; robots.txt 404, no rules, read 2026-12-18)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  use_restrictions: [attribution_required]
+  cost_model: free

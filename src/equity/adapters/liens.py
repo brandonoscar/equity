@@ -93,6 +93,14 @@ Config keys:
                       or layer, looked up by the row's field (e.g. owner by case); zfill: N
                       pads the row's value with leading zeros to N characters first (a list
                       that drops the zeros the other table keeps: '18359' -> '018359').
+                      whole_layer: true (arcgis): a lookup of more than ENRICH_LOOKUP_MAX
+                      keys reads the layer's key and columns whole once per process
+                      instead (order_by: the layer's object id field, default OBJECTID;
+                      page_size, default 2000), for a crosswalk used for much of a large
+                      layer. unique: true (arcgis,
+                      carto): a key whose rows give different column values adds nothing,
+                      so an id that names two lots ties none (a crosswalk where the other
+                      id is the parcel key).
                       socrata (also a list of specs): {socrata: portal, dataset, key, field,
                       columns}: every row of that dataset whose key is the row's field; each
                       column's distinct values joined with ' | ' (read with split: ' | '),
@@ -154,7 +162,8 @@ Config keys:
   uid                 field (or list of fields joined with '-') unique within the dataset
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
-  doc_type_raw        constant label, or {field: name}, or {label, flags: [fields]}: the label
+  doc_type_raw        constant label, or {field: name or [names]: the first filled}, or
+                      {label, flags: [fields]}: the label
                       followed by the names of the flag fields the row marks true
                       ('SF Rent Board eviction notice: nuisance, owner_move_in')
   amount              field holding the amount owed (principal_amount), or a list summed
@@ -166,7 +175,9 @@ Config keys:
   facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
                       one per fact the row fills (the first filled row of the lien in content
                       order); fact is one of VOCABULARIES[instrument_fact.fact]. Numeric facts
-                      (FACT_NUMBER) are stored as value_num, the rest as value_text, as given.
+                      (FACT_NUMBER) are stored as value_num, date facts (FACT_DATE) as
+                      value_date (a value that is not a date writes no row), the rest as
+                      value_text, as given.
                       {fact: {field, omit: [values]}} writes no row when the value is one of
                       omit (text compared case-blind, numbers by value): an unchecked box or a
                       0.00 line on a declaration, so no row means the source left it unset
@@ -241,7 +252,10 @@ Config keys:
                          '02-24227' as '224227' does), suffix (optional text appended, e.g.
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
-                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00')}
+                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00'),
+                         match (optional regex: after strip and zfill, an id that does not
+                         match it whole names no lot, e.g. a field that mixes the roll's
+                         property ids with another numbering)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -446,6 +460,19 @@ def load_lien_config(path: Path) -> LienConfig:
     kind = (data.get("parcel") or {}).get("kind")
     if kind not in (None, "nyc_bbl", "nyc_bbl10", "pin"):
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
+    pin_match = (data.get("parcel") or {}).get("match")
+    if pin_match is not None:
+        try:
+            re.compile(str(pin_match))
+        except re.error as e:
+            raise LienConfigError(f"{path.name}: parcel match is not a regex: {e}") from e
+    enrich = data.get("enrich")
+    for one in enrich if isinstance(enrich, list) else [enrich] if enrich else []:
+        flags = {k: one[k] for k in ("unique", "whole_layer") if k in one}
+        if any(not isinstance(v, bool) for v in flags.values()):
+            raise LienConfigError(f"{path.name}: enrich unique and whole_layer are true/false")
+        if flags.get("whole_layer") and not one.get("arcgis"):
+            raise LienConfigError(f"{path.name}: enrich whole_layer needs an arcgis layer")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
@@ -501,7 +528,8 @@ def _check_amendments(path: Path, spec: Any) -> None:
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
 FACT_NUMBER = frozenset({"penalty_imposed", "paid_amount", "outstanding_mortgage",
                          "parcels_in_sale", "square_feet", "dwelling_units", "units_added",
-                         "units_removed"})  # fmt: skip
+                         "units_removed", "lots_proposed", "units_proposed"})  # fmt: skip
+FACT_DATE = frozenset({"case_status_on", "case_approved_on", "hearing_on"})
 
 
 def _text(value: Any) -> str | None:
@@ -578,6 +606,8 @@ def _amount(value: Any) -> Decimal | None:
 ENRICH_LOOKUP_MAX = 2_000  # Socrata enrich: more keys than this read the whole table once
 # Socrata enrich tables read whole, by (portal, dataset): {key: [rows]} for this process.
 _SOCRATA_TABLES: dict[tuple[str, str], dict[str, list[dict[str, Any]]]] = {}
+# ArcGIS enrich layers read whole, by (layer, key, columns...): {key: [columns]}, sorted.
+_ARCGIS_TABLES: dict[tuple[str, ...], dict[str, list[dict[str, Any]]]] = {}
 DOLLARS = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)")
 
 
@@ -1389,17 +1419,53 @@ class LienAdapter(Adapter):
             return str(v).strip().zfill(width) if width else str(v)
 
         keys = sorted({look(r[field]) for r in rows if r.get(field) not in (None, "")})
-        found: dict[str, dict[str, Any]] = {}
+        hits: dict[str, list[dict[str, Any]]] = {}
         cols = [str(c) for c in spec["columns"]]
-        # ArcGIS Online answers 404 to a GET past ~2,000 characters: 50 keys per lookup there.
-        step = 50 if spec.get("arcgis") else 200
-        for i in range(0, len(keys), step):
-            # Table and column names come from repo config; keys are quoted with '' doubled.
-            quoted = ", ".join("'" + k.replace("'", "''") + "'" for k in keys[i : i + step])
-            for r in self._enrich_rows(spec, cols, quoted):
-                found.setdefault(str(r[spec["key"]]), {c: r.get(c) for c in cols})
+        if spec.get("arcgis") and spec.get("whole_layer") and len(keys) > ENRICH_LOOKUP_MAX:
+            hits = self._arcgis_table(spec, cols)
+        else:
+            # ArcGIS Online answers 404 to a GET past ~2,000 characters: 50 keys per lookup.
+            step = 50 if spec.get("arcgis") else 200
+            for i in range(0, len(keys), step):
+                # Table and column names come from repo config; keys quoted with '' doubled.
+                quoted = ", ".join("'" + k.replace("'", "''") + "'" for k in keys[i : i + step])
+                for r in self._enrich_rows(spec, cols, quoted):
+                    hits.setdefault(str(r[spec["key"]]), []).append({c: r.get(c) for c in cols})
+        found: dict[str, dict[str, Any]] = {}
+        for key, got in hits.items():
+            if spec.get("unique") and len({canonical_json(g) for g in got}) > 1:
+                continue  # the key names two different rows there: no tie
+            found[key] = got[0]  # first in key order (the query's order)
         empty = dict.fromkeys(cols)
         return [{**r, **found.get(look(r.get(field)), empty)} for r in rows]
+
+    def _arcgis_table(
+        self, spec: Mapping[str, Any], cols: list[str]
+    ) -> dict[str, list[dict[str, Any]]]:
+        """Every (key, columns) row of an enrich layer, read whole once per process, in key
+        then column order (as the keyed lookups return them)."""
+        layer, key = str(spec["arcgis"]), str(spec["key"])
+        cache = (layer, key, *cols)
+        table = _ARCGIS_TABLES.get(cache)
+        if table is None:
+            q = ArcGISQuery(layer, "1=1", (key, *cols), (str(spec.get("order_by", "OBJECTID")),),
+                            int(spec.get("page_size", 2000)))  # fmt: skip
+            feats, _ = arcgis_fetch_all(self.client, q)
+
+            def order(v: Any) -> tuple[int, float, str]:  # numbers as numbers, blanks last
+                if isinstance(v, int | float) and not isinstance(v, bool):
+                    return (0, float(v), "")
+                return (1, 0.0, str(v)) if v is not None else (2, 0.0, "")
+
+            got = sorted(((str(a.get(key)), {c: a.get(c) for c in cols})
+                          for a in (f.get("attributes") or {} for f in feats)
+                          if a.get(key) not in (None, "")),
+                         key=lambda kv: (kv[0], tuple(order(kv[1][c]) for c in cols)))  # fmt: skip
+            table = {}
+            for k, v in got:
+                table.setdefault(k, []).append(v)
+            _ARCGIS_TABLES[cache] = table
+        return table
 
     def _enrich_socrata(
         self, rows: list[dict[str, Any]], spec: Mapping[str, Any]
@@ -1715,6 +1781,8 @@ class LienAdapter(Adapter):
                 pin = "".join(ch for ch in pin if ch not in str(spec["strip"])) or None
             if pin and spec.get("zfill"):  # a folio read as a number lost its leading zero
                 pin = pin.zfill(int(spec["zfill"]))
+            if pin and spec.get("match") and not re.fullmatch(str(spec["match"]), pin):
+                return None, None  # another numbering in the same field: names no lot here
             if pin and spec.get("lstrip_zeros"):
                 pin = pin.lstrip("0") or None
             if pin and spec.get("suffix"):  # a PIN the owner layer keys with a suffix ('-000')
@@ -1965,7 +2033,8 @@ class LienAdapter(Adapter):
             label = str(spec.get("label") or "")
             return f"{label}: {', '.join(on)}" if on else label or self._doc_type(row)
         if isinstance(spec, dict):
-            return _text(row.get(spec["field"])) or self._doc_type(row)
+            filled = (_text(row.get(f)) for f in _fields(spec["field"]))
+            return next((t for t in filled if t), None) or self._doc_type(row)
         return str(spec) or self._doc_type(row)
 
     def _property(self, row: Mapping[str, Any]) -> tuple[str | None, dict[str, Any] | None]:
@@ -2001,6 +2070,11 @@ class LienAdapter(Adapter):
                     if any(_amount(o) == num for o in omit):
                         break
                     value: dict[str, Any] = {"value_num": num, "value_text": None}
+                elif fact in FACT_DATE:
+                    when = _date(r.get(field))
+                    if when is None:
+                        continue
+                    value = {"value_num": None, "value_text": None, "value_date": when}
                 else:
                     text = _text(r.get(field))
                     if text is None:
@@ -2009,7 +2083,7 @@ class LienAdapter(Adapter):
                         break
                     value = {"value_num": None, "value_text": text}
                 yield ctx.fact("instrument_fact", instrument_uid=uid, fact=fact,
-                               value_date=None, source_field=field, **value)  # fmt: skip
+                               source_field=field, **{"value_date": None, **value})  # fmt: skip
                 break
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:

@@ -1,0 +1,55 @@
+source_id: tx.austin.zoning_cases
+state: TX
+county_fips: "48453"   # Travis County (City of Austin; some cases lie in Williamson and Hays)
+# City of Austin "Zoning Cases" (datahub.austintexas.gov edir-dcnf, 6,981 cases on 2026-12-18,
+# updated as needed; Planning Department AMANDA folders): rezonings, neighborhood plan
+# amendments, historic zonings, PUDs, restrictive covenant changes and capital view corridor
+# cases, with the case number, type and status, the existing and proposed zoning districts,
+# the status, approval and final dates and the site. A land-use case: an OTHER instrument
+# dated by its application date, in no match run; the proposed district is what the case
+# asked for, not what council adopted (V0059 facts).
+# The parcel: tcad_id is mostly the Travis Central Appraisal District's 10-digit geographic id
+# (5,585 rows), which tx.travis.parcels does not key; Travis County's own parcel layer gives
+# each geographic id's TCAD property id (PROP_ID), read whole once per run (373,683 parcels,
+# ~190 pages), and an id naming two properties (88 of them on 2026-12-18) ties none. An id
+# printed as 'R' and the property id ('R322437', 218 rows) ties directly. On 2026-12-18, 89%
+# of printed ids tied to a lake parcel. Applicant, owner and agent names, addresses and phone
+# numbers, and the case name, are not read.
+portal: https://datahub.austintexas.gov
+dataset: edir-dcnf
+order_by: [folderrsn DESC]   # newest case first (fixtures record recent cases)
+select: [folderrsn, case_number, case_type, sub_type, work_type, detailed_status,
+         existing_zoning, proposed_zoning, gross_site_area_acres, site_address, related_cases,
+         status_date, application_start_date, approval_date, final_date, tcad_id, link]
+date_field: application_start_date
+single_partition: true
+uid: folderrsn
+doc_type: OTHER
+doc_type_raw: {field: [sub_type, case_type]}
+facts:
+  case_status: detailed_status
+  case_status_on: status_date
+  case_approved_on: approval_date
+  zoning_from: existing_zoning
+  zoning_requested: proposed_zoning
+parties: []
+enrich:
+  arcgis: https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer/0
+  key: geo_id
+  field: tcad_id
+  columns: [PROP_ID]
+  unique: true
+  whole_layer: true
+parcel:
+  kind: pin
+  field: [PROP_ID, tcad_id]
+  county_fips: "48453"
+  match: 'R?\d{1,7}'                    # a property id, bare or after 'R'; geo ids name no lot
+  rewrite: {pattern: '^R0*', replace: ''}   # 'R063380' -> '63380' (= tx.travis.parcels PROP_ID)
+extra_pii: [site_address]
+terms:
+  url: https://datahub.austintexas.gov/d/edir-dcnf
+  summary: "City of Austin open data (Socrata), Planning Department, dataset license Public Domain (views API read 2026-12-18), free, no login. datahub.austintexas.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1). Parcel ids looked up in Travis County's tax maps ArcGIS Server (taxmaps.traviscountytx.gov Parcels MapServer 0: public, no login, no licence text; robots.txt 404, no rules, read 2026-12-18)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
