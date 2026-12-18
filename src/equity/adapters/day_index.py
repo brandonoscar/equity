@@ -49,6 +49,7 @@ from equity.adapters.recorder_platform import (
 )
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import source_params
+from equity.geo import counties_in
 
 # The least spacing between two requests to one host (owner rule: at least 2 s); each
 # county's own is min_interval_s in config/sources.yaml.
@@ -103,7 +104,9 @@ class DayIndexConfig:
     terms: Mapping[str, Any]
 
 
-STATE_FIPS = {"ID": "16", "MS": "28", "MT": "30", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
+def _is_county(state: str, fips: str) -> bool:
+    """fips is a county (2020 census list) of state."""
+    return any(c.state == state and c.fips5 == fips for c in counties_in(state))
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
@@ -121,7 +124,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         raise ValueError(f"{where}: codes both mapped and excluded: {both}")
     state = str(d["state"])
     fips = str(d["county_fips"])
-    if state not in STATE_FIPS or not re.fullmatch(STATE_FIPS[state] + r"\d{3}", fips):
+    if not _is_county(state, fips):
         raise ValueError(f"{where}: county_fips {fips} is not a county of {state}")
     base = str(d["base_url"])
     if not base.startswith(("https://", "http://")) or not base.endswith("/"):

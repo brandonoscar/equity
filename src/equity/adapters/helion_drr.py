@@ -16,10 +16,10 @@ recording day:
 
 A document gives its number (2025-004114), the recording date, its type or types ("DOT: DEED OF
 TRUST", or by name alone on most counties' pages; a document with several titles lists each,
-the first is taken), every DIRECT party
-(the grantor side) and INDIRECT party (the grantee side), the legal fields (subdivision, lot,
-block, section, township, range, parcel number) and the numbers of the documents it cites
-(References: a reconveyance's deed of trust), loaded as instrument refs where the type has a
+the first is taken), every DIRECT or GRANTOR party (the grantor side) and INDIRECT or
+GRANTEE party (the grantee side), the legal fields (subdivision, lot, block, section,
+township, range, parcel number) and the numbers of the documents it cites (References: a
+reconveyance's deed of trust), loaded as instrument refs where the type has a
 ref. The codes and names come from the county's own type list (the advanced search); a code
 not in the config loads as OTHER.
 """
@@ -55,7 +55,10 @@ _DATE = re.compile(r"Date Recorded:\s*</(?:strong|span)>\s*(\d{1,2}/\d{1,2}/\d{4
 _TYPE = re.compile(
     r"Doc Types?:\s*</(?:strong|span)>\s*(?:</p>\s*<ul[^>]*>\s*<li[^>]*>|<span>)?\s*([^<]+)"
 )
-_PARTY = re.compile(r">(DIRECT|INDIRECT):\s*</(?:strong|span)>\s*([^<]*)<")
+# Parties as DIRECT / INDIRECT (Oregon) or GRANTOR / GRANTEE (Whatcom WA): the grantor side
+# first.
+_PARTY = re.compile(r">(DIRECT|INDIRECT|GRANTOR|GRANTEE):\s*</(?:strong|span)>\s*([^<]*)<")
+_GRANTOR_SIDE = ("DIRECT", "GRANTOR")
 _LEGAL = re.compile(
     r'<span class="(?:visually-hidden|bold-light)">([^<]+)</span>\s*<span>([^<]*)</span>', re.S
 )
@@ -107,7 +110,7 @@ def parse_docs(page: str) -> list[dict[str, Any]]:
         grantors: list[str] = []
         grantees: list[str] = []
         for side, name in _PARTY.findall(block):
-            names = grantors if side == "DIRECT" else grantees
+            names = grantors if side in _GRANTOR_SIDE else grantees
             n = _text(name)
             if n and n not in names:
                 names.append(n)
@@ -172,7 +175,9 @@ class HelionDrr(DayIndexAdapter):
         # Past the first 50: ask again from the first document 500 at a time, the largest
         # page the site offers, until the count is read.
         while all_pages and len(docs) < total and pages <= MAX_PAGES:
-            more = form_fields(answer, 'name="SearchId"')
+            # The NextResults form (its Start field), not a view form that also carries the
+            # SearchId (Whatcom's page sets "UpdateSearchView" first).
+            more = form_fields(answer, 'name="Start"')
             if more is None:
                 break
             next_action, next_fields = more

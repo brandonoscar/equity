@@ -1,0 +1,265 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SUBORDINATION AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2E313F"
+   ],
+   "grantors": [
+    "TESTOWNER 4E5C8F",
+    "TESTOWNER 2CDE4B",
+    "TESTOWNER 55ECD8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600139",
+   "page": null,
+   "refs": [
+    "2021-1002118"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9CADC5",
+    "TESTOWNER CB6A87"
+   ],
+   "grantors": [
+    "TESTOWNER 9D6629"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600138",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9D6629"
+   ],
+   "grantors": [
+    "TESTOWNER 9D6629",
+    "TESTOWNER 762E48"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600137",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 53A8C3"
+   ],
+   "grantors": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [],
+   "number": "2025-0600136",
+   "page": null,
+   "refs": [
+    "2019-0200135"
+   ]
+  },
+  {
+   "book": null,
+   "code": "PARTIAL RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C58635 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER DF0431 INC"
+   ],
+   "legal": [],
+   "number": "2025-0600130",
+   "page": null,
+   "refs": [
+    "2023-1100597",
+    "2025-0300061"
+   ]
+  },
+  {
+   "book": null,
+   "code": "APPOINTMENT OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DF0431 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 91CF8B"
+   ],
+   "legal": [],
+   "number": "2025-0600129",
+   "page": null,
+   "refs": [
+    "2023-1100597",
+    "2025-0300061"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF ASSIGNMENT OF RENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5F53F9",
+    "TESTOWNER A08783"
+   ],
+   "grantors": [
+    "TESTOWNER 30C900"
+   ],
+   "legal": [],
+   "number": "2025-0600126",
+   "page": null,
+   "refs": [
+    "2020-0201417"
+   ]
+  },
+  {
+   "book": null,
+   "code": "UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER B8188D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600123",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TERMINATION OF UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8499EA"
+   ],
+   "grantors": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600122",
+   "page": null,
+   "refs": [
+    "2025-0300270"
+   ]
+  },
+  {
+   "book": null,
+   "code": "JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 50DBF3 INC"
+   ],
+   "grantors": [
+    "TESTOWNER DF2560"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600119",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF RENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CDBE23"
+   ],
+   "grantors": [
+    "TESTOWNER 219BF7 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600111",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 46FC99",
+    "TESTOWNER 0D2A71 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600106",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1479F5",
+    "TESTOWNER 1C8331",
+    "TESTOWNER 08A62E"
+   ],
+   "grantors": [
+    "TESTOWNER 8A8B8B"
+   ],
+   "legal": [],
+   "number": "2025-0600103",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TERMINATION OF CONDOMINIUM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EF1827 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER EF1827 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-0600102",
+   "page": null,
+   "refs": [
+    "2024-1201279",
+    "2024-1201280",
+    "2025-0502429"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 50,
+ "total": 139,
+ "unit": "documents"
+}

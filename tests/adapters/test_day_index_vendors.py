@@ -875,3 +875,38 @@ def test_mtcounty_webx_passes_only_whole_answers_as_ok() -> None:
     assert not mtw.is_answer(b"<html><h1>Internal Server Error</h1></html>")
     wrapped = mtw.answers_as_ok(lambda u, h, t: (500, b"<h1>Internal Server Error</h1>", "x"))
     assert wrapped("https://webx.test/", {}, 1.0)[0] == 500
+
+
+def test_helion_reads_grantor_labels_and_pages_with_the_form_that_has_start() -> None:
+    update_view = (  # Whatcom WA: a view-switch form with SearchId comes before the pager
+        '<form action="/RecordingSearch/UpdateSearchView" method="post">'
+        + HEL_ANTIFORGERY
+        + '<input type="hidden" value="77" name="SearchId" />'
+        '<input type="hidden" value="Name" name="ViewType" /></form>'
+    )
+
+    def block(n: int) -> str:
+        return (
+            _hel_block(n, "DEED")
+            .replace("DIRECT:", "GRANTOR:", 1)
+            .replace("INDIRECT:", "GRANTEE:", 1)
+        )
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        path = urlsplit(url).path
+        if path.endswith("/NextResults"):
+            assert (form["SearchId"], form["Start"], form["NumberToShow"]) == ("77", "1", "500")
+            return 200, "60 Results Found" + "".join(block(n) for n in range(60))
+        if path.endswith("/UpdateSearchView"):
+            raise AssertionError("paged with the view-switch form")
+        if method == "POST":
+            return 200, (
+                "60 Results Found" + update_view + "".join(block(n) for n in range(50)) + HEL_MORE
+            )
+        return 200, HEL_HOME
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="WA", county_fips="53073")
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages) == (60, 60, 2)
+    d = found.docs[0]
+    assert d["grantors"] == ["TESTOWNER G0"] and d["grantees"] == ["TESTOWNER E0"]
