@@ -130,6 +130,13 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   shows 100 documents an answer from a starting instrument number, in order, with both parties,
   date, type, book, page and legal (about 1,500 answers a year). robots.txt on app.pascoclerk.com
   is 404; no login, no CAPTCHA. Not built.
+- **Volusia FL terms.** The Official Records inquiry (app02.clerk.org/or_m/) opens on a
+  click-through disclaimer (read 2026-12-18) with the same clause as Pasco: "The User (you) are
+  expressly prohibited from reproducing, publishing on-line, selling, reselling or otherwise
+  disseminating data or information accessed pursuant to this Disclaimer Agreement, except as
+  permitted by law." robots.txt is 404, no CAPTCHA; the index runs from 1988-04-04. Held with
+  Pasco: the owner's answer on Pasco decides both. The disclaimer was not accepted and the
+  search was not probed.
 - **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
   (access-rulings.md); the current index is on Tyler behind an account.
 - **Skagit WA terms.** The county-built recording search (classic.skagitcountywa.gov/search/Recording)
