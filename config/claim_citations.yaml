@@ -29,6 +29,14 @@
 #     SEA 14/307"), "OR 667 503", "OR 1468 P G44"; mortgage_chain lists such texts as
 #     loose_text. "CLK #9715130" (1997, year and 5 digits) does not match the stored
 #     "970015130" form and links nothing.
+#   fl.duval.recorder_index (Acclaim legal column, all years, read 2026-12-18): releases,
+#     assignments, partial releases and modifications cite "OR 9277 1217" (no PG), "O R 8355
+#     11", "L32 B17 BEACHWOOD UN2 OR 10598 478" (658,311 rows), and from about 2017 "OR BOOK
+#     18733 OR PAGE 1707" / "OR BOOK 12496 PAGE 2257" (which may name the vesting deed, not
+#     the mortgage: it ties only where that book and page are the cited record's own), and
+#     "CLK 2001131362", "CLK NO 2002281085", "INST #2003036821". Releases cite at all in 1988
+#     and 1994-2004 only (1989-1993 releases carry no text; from 2005, a legal description).
+#     Not used: plat references ("PLAT 57 PG 79", "PLAT BOOK 39 PLAT PAGE 2").
 # Not listed, for want of a citation in the index: fl.hernando.or (the legal column is lot /
 # block / subdivision only), ny.nyc.acris.* (ACRIS cites by document id and its adapter already
 # writes instrument_ref; it holds no money judgments: CPLR 5018 docketing is with the County
@@ -51,4 +59,9 @@ sources:
     field: legal_desc_raw
     book_page: "\\bOR\\s*(?:BKS?\\s*)?(\\d+)\\s*(?:PG\\s*|/\\s*)(\\d+)"
     instrument: "\\bCLK\\s*#?\\s*(\\d{6,})"
+    ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}
+  fl.duval.recorder_index:
+    field: legal_desc_raw
+    book_page: "\\bO\\s?R\\s*(?:BOOK\\s*|BKS?\\s*)?(\\d+)\\s*(?:(?:OR\\s*)?PAGES?\\s*|PGS?\\s*|/\\s*|\\s)\\s*(\\d+)"
+    instrument: "\\b(?:CLK|INST)\\s*(?:NO\\.?\\s*|#\\s*)?(\\d{6,})"
     ref_types: {RELEASE: releases, PARTIAL_RELEASE: partial_release, ASSIGNMENT: assigns}

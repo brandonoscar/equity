@@ -13,6 +13,7 @@ from equity.matching import claim_events
 HILLS = "fl.hillsborough.or"
 PUTNAM = "fl.putnam.or"
 SANTA_ROSA = "fl.santa_rosa.recorder_index"
+DUVAL = "fl.duval.recorder_index"
 COURT = "xx.test.court"
 
 
@@ -36,7 +37,7 @@ def _inst(rows: list[tuple[str, str, str, str, str | None, str | None, str | Non
 
 def test_citations_config_loads() -> None:
     rules = claim_events.citations()
-    assert set(rules) == {HILLS, PUTNAM, SANTA_ROSA}
+    assert set(rules) == {HILLS, PUTNAM, SANTA_ROSA, DUVAL}
     assert all(set(c.ref_types.values()) <= claim_events.CITE_REF_TYPES for c in rules.values())
 
 
@@ -56,6 +57,31 @@ def test_santa_rosa_citations() -> None:
     for text, cited in texts.items():
         assert re.findall(c.book_page, text) == cited, text
     assert re.findall(c.instrument, "CLK #200006545 2/24/2000") == ["200006545"]
+
+
+def test_duval_citations() -> None:
+    """fl.duval.recorder_index cites "OR 9277 1217", "O R 8355 11", "OR BOOK 18733 OR PAGE
+    1707"; plat references and "LOT 5 OR 6" are not citations."""
+    c = claim_events.citations()[DUVAL]
+    assert c.book_page is not None and c.instrument is not None
+    texts = {
+        "OR 9277 1217": [("9277", "1217")],
+        "O R 8355 11": [("8355", "11")],
+        "L32 B17 SUBDIVISION UN2 OR 10598 478": [("10598", "478")],
+        "OR BOOK 18733 OR PAGE 1707": [("18733", "1707")],
+        "U 346 CONDO OR BOOK 12496 PAGE 2257": [("12496", "2257")],
+        "PLAT 57 PG 79-79N": [],
+        "PLAT BOOK 39 PLAT PAGE 2 2A": [],
+        "L 5 OR 6 B 3": [],
+    }
+    for text, cited in texts.items():
+        assert re.findall(c.book_page, text) == cited, text
+    for text, number in {
+        "CLK NO 2002281085": "2002281085",
+        "INST #2003036821": "2003036821",
+        "OR 8150 2337 CLK 95154530": "95154530",
+    }.items():
+        assert re.findall(c.instrument, text) == [number], text
 
 
 @pytest.mark.parametrize(
