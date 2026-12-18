@@ -144,6 +144,15 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   which PoliteClient uses) ignore it, and the query page gindex_query.asp would stay disallowed
   either way. Not probed (checked 2026-12-18). Only the county fixing robots.txt, or giving
   written permission, would open it; the disclaimer itself is about accuracy only.
+- **Sacramento CA index.** The county's Online Index of Recorded Documents (since 1849) is an
+  AngularJS app at recordersdocumentindex.saccounty.gov (robots.txt 404) over a JSON API
+  (SearchService/api/: SearchConfiguration, Search/GetSearchResults). The disclaimer text and
+  the sign-on flag come from the SearchConfiguration call, and the search page first fetches
+  SearchConfiguration/GetSecureKey and sends its EncryptedKey and Password back as headers. To a
+  plain client both calls answer `null` (checked 2026-12-18), so the disclaimer could not be
+  read and nothing was searched. The app also ships a CAPTCHA service (where it applies is not
+  known). Held: a browser trace would show whether the public search needs only the disclaimer
+  or more; the key handshake is not worked around.
 - **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
   (access-rulings.md); the current index is on Tyler behind an account.
 - **Skagit WA terms.** The county-built recording search (classic.skagitcountywa.gov/search/Recording)
