@@ -272,3 +272,118 @@ fl.martin.recorder_index:
 
 fl.wakulla.recorder_index:
   min_interval_s: 3.0
+
+# Compiled Technologies IDX Search, Ohio recorders and West Virginia county clerks
+# (src/equity/adapters/compiled_idx.py, one config per county in config/recorders/).
+# Each county is its own host: a window costs a search (two callbacks) and one Excel
+# export, or for a PDF-only build (results: grid) one callback per 100-row page.
+oh.crawford.recorder_index:
+  min_interval_s: 2.5
+
+oh.meigs.recorder_index:
+  min_interval_s: 2.5
+
+oh.noble.recorder_index:
+  min_interval_s: 2.5
+
+wv.boone.recorder_index:
+  min_interval_s: 2.5
+
+wv.brooke.recorder_index:
+  min_interval_s: 2.5
+
+wv.cabell.recorder_index:
+  min_interval_s: 2.5
+
+wv.doddridge.recorder_index:
+  min_interval_s: 2.5
+
+wv.fayette.recorder_index:
+  min_interval_s: 2.5
+
+wv.gilmer.recorder_index:
+  min_interval_s: 2.5
+
+wv.grant.recorder_index:
+  min_interval_s: 2.5
+
+wv.greenbrier.recorder_index:
+  min_interval_s: 2.5
+
+wv.hancock.recorder_index:
+  min_interval_s: 2.5
+
+wv.jefferson.recorder_index:
+  min_interval_s: 2.5
+
+wv.lewis.recorder_index:
+  min_interval_s: 2.5
+
+wv.lincoln.recorder_index:
+  min_interval_s: 2.5
+
+wv.logan.recorder_index:
+  min_interval_s: 2.5
+
+wv.marion.recorder_index:
+  min_interval_s: 2.5
+
+wv.marshall.recorder_index:
+  min_interval_s: 2.5
+
+wv.mason.recorder_index:
+  min_interval_s: 2.5
+
+wv.mineral.recorder_index:
+  min_interval_s: 2.5
+
+wv.mingo.recorder_index:
+  min_interval_s: 2.5
+
+wv.nicholas.recorder_index:
+  min_interval_s: 2.5
+
+wv.ohio.recorder_index:
+  min_interval_s: 2.5
+
+wv.pendleton.recorder_index:
+  min_interval_s: 2.5
+
+wv.pleasants.recorder_index:
+  min_interval_s: 2.5
+
+wv.pocahontas.recorder_index:
+  min_interval_s: 2.5
+
+wv.preston.recorder_index:
+  min_interval_s: 2.5
+
+wv.randolph.recorder_index:
+  min_interval_s: 2.5
+
+wv.ritchie.recorder_index:
+  min_interval_s: 2.5
+
+wv.roane.recorder_index:
+  min_interval_s: 2.5
+
+wv.summers.recorder_index:
+  min_interval_s: 2.5
+
+wv.taylor.recorder_index:
+  min_interval_s: 2.5
+
+wv.tucker.recorder_index:
+  min_interval_s: 2.5
+
+wv.tyler.recorder_index:
+  min_interval_s: 2.5
+
+wv.wayne.recorder_index:
+  min_interval_s: 2.5
+
+wv.wirt.recorder_index:
+  min_interval_s: 2.5
+
+wv.wood.recorder_index:
+  min_interval_s: 2.5
