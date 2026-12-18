@@ -1,0 +1,206 @@
+# Mason County, WV: the county clerk's index on Compiled
+# Technologies IDX Search (http://129.71.206.28/Default.aspx).
+# Read by the generic adapter
+# src/equity/adapters/compiled_idx.py (platform: compiled_idx).
+#
+# Drafted by equity.adapters.compiled_idx_scaffold on 2026-12-17 from
+# the county's own type list (181 types) and a sample search of
+# 2026-11-02..2026-11-13 (495 rows), index sides:
+# GRANTOR, GRANTEE, CREDITOR, DEBTOR, DIRECT, REVERSE, GROOM, BRIDE, DECEASED, INFANT, PLANTIFF, DEFENDANT.
+# How each type was mapped:
+#   default 80, excluded 7, idx_rule 27, idx_rule_checked 1, lexicon 38, lexicon_unsampled 1, ne_rule 3, rule 2
+# (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
+# lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
+# OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
+# pooled sample, contradicted there (other/other), or too few rows to check).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CREDITOR and DEBTOR sides name their own roles (lender and borrower on a deed of
+#    trust or mortgage code); GRANTOR / GRANTEE roles as above;
+#  - WV: which clerk entries are judgment liens is the owner's call; judgments load
+#    as COURT_ORDER (an abstract as ABSTRACT_OF_JUDGMENT) and no judgment_filings.yaml
+#    entry is made. Judgment types on this county's list: EXECUTION; JUDGMENT LIEN; JUDGMENT LIEN NO FEE
+#  - exclude_codes: vital, family, child-support, criminal, medical and military
+#    records are dropped before anything is stored (the adapter also drops any row on
+#    a GROOM, BRIDE, DECEASED or INFANT side).
+platform: compiled_idx
+source_id: wv.mason.recorder_index
+name: Mason County WV Clerk index (Compiled Technologies IDX Search)
+county_name: Mason
+county_fips: "54053"
+base_url: http://129.71.206.28/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 2.5
+skip_names: ["PUBLIC", "THE PUBLIC", "UNKNOWN"]
+terms:
+  url: http://129.71.206.28/Default.aspx
+  summary: "The Mason County Clerk's IDX Search (Compiled Technologies) shows no terms of use, disclaimer or automated-access clause on its search page (checked 2026-12-17); compiled-technologies.com has no terms page and its robots.txt allows all. The index search is free and opens without a login; no CAPTCHA or bot challenge was served. robots.txt is not found (HTTP 404, an HTML page: RFC 9309, no restrictions). The page posts a browser fingerprint to Default.aspx/setsession: under the owner's 2026-12-17 ruling the adapter sends one fixed value, the SHA-256 of the project's declared user agent. Requests are spaced min_interval_s apart."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-17: owner allowed Compiled Technologies IDX although each page fingerprints the browser and posts a hash to Default.aspx/setsession, sending one fixed value derived from the declared user agent (never a real fingerprint, never rotated); every office gate (terms, robots.txt, logins, CAPTCHAs) still applies"
+codes:
+  "ADMIN QUALIFICATION": {name: "ADMIN QUALIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT LIEN": {name: "AGREEMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT UCC": {name: "AGREEMENT UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF O&G LEASE": {name: "AMENDMENT OF O&G LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANCILLARY AFFIDAVIT COMPLETE": {name: "ANCILLARY AFFIDAVIT COMPLETE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANCILLARY AFFIDAVIT INTESTATE": {name: "ANCILLARY AFFIDAVIT INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANCILLARY AFFIDAVIT TESTATE": {name: "ANCILLARY AFFIDAVIT TESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANCILLARY SETTLEMENT NO CHARGE": {name: "ANCILLARY SETTLEMENT NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT AFFIDAVIT": {name: "APPOINTMENT AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRAISEMENT": {name: "APPRAISEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRAISEMENT NO CHARGE": {name: "APPRAISEMENT NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSESSMENT": {name: "ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGMNT OF O&G LEASE": {name: "ASSIGMNT OF O&G LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT DEED": {name: "ASSIGNMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF LIEN": {name: "ASSIGNMENT OF LIEN", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASSIGNMENT UCC": {name: "ASSIGNMENT UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND NO FEE": {name: "BOND NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION DEED": {name: "CANCELLATION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CERTIFICATE OF CANCELLATION": {name: "CERTIFICATE OF CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF REDEMPTION": {name: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF SERVICE FOR ANCILLARY ADM": {name: "CERTIFICATE OF SERVICE FOR ANCILLARY ADM", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANCERY SUIT": {name: "CHANCERY SUIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE NAME": {name: "CHANGE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CHURCH TRUSTEES": {name: "CHURCH TRUSTEES", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERS REPORT": {name: "COMMISSIONERS REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMITTEE QUALIFICATION": {name: "COMMITTEE QUALIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "COMPENSATION LIEN": {name: "COMPENSATION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT BOND": {name: "CONTRACT BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPORATION": {name: "CORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION DEED": {name: "CORRECTION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "COURT ORDER": {name: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED NO FEE": {name: "DEED NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEFAULT": {name: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "DELINQUENT LAND": {name: "DELINQUENT LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEPOSITION/WILL": {name: "DEPOSITION/WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER NO FEE": {name: "DISCLAIMER NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER/WILL": {name: "DISCLAIMER/WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "DISTRIBUTEES": {name: "DISTRIBUTEES", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTATE BOND": {name: "ESTATE BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE CLAIM": {name: "ESTATE CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE CLAIM RELEASE": {name: "ESTATE CLAIM RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE FILE": {name: "ESTATE FILE", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTION": {name: "EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
+  "EXECUTOR QUAL": {name: "EXECUTOR QUAL", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "FIDUCIARY": {name: "FIDUCIARY", doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCING STATEMENTS": {name: "FINANCING STATEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING": {name: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT LIEN": {name: "JUDGMENT LIEN", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGMENT LIEN NO FEE": {name: "JUDGMENT LIEN NO FEE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "LIEN-DEED": {name: "LIEN-DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN-LIEN": {name: "LIEN-LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LIS PENDENS NO CHARGE": {name: "LIS PENDENS NO CHARGE", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MEMORANDUM OIL & GAS": {name: "MEMORANDUM OIL & GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC RECORDINGS": {name: "MISC RECORDINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS DEED": {name: "MISCELLANEOUS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIF-EXT OIL/GAS LEASE": {name: "MODIF-EXT OIL/GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH": {name: "OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH NO FEE": {name: "OATH NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS LEASE": {name: "OIL & GAS LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "OLD TRUST DEED": {name: "OLD TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDER APPT FID COMM": {name: "ORDER APPT FID COMM", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER APPT FID COMM NO CHARGE": {name: "ORDER APPT FID COMM NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER DEED": {name: "ORDER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER DEED NO FEE": {name: "ORDER DEED NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER LIEN": {name: "ORDER LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER LIEN NO CHARGE": {name: "ORDER LIEN NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER LIEN NO FEE": {name: "ORDER LIEN NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER SETTLEMENT": {name: "ORDER SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER STTLMNT NO FEE": {name: "ORDER STTLMNT NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER WILL": {name: "ORDER WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "OUT OF COUNTY SETTLEMENT": {name: "OUT OF COUNTY SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE DEED": {name: "PARTIAL RELEASE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE FEDERAL TAX LIEN": {name: "PARTIAL RELEASE FEDERAL TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE OIL & GAS LEASE": {name: "PARTIAL RELEASE OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE STATE TAX LIEN": {name: "PARTIAL RELEASE STATE TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE UCC": {name: "PARTIAL RELEASE UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTITION DEED": {name: "PARTITION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PAYMENT BOND": {name: "PAYMENT BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PERFORMANCE BOND": {name: "PERFORMANCE BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "POWER OF ATTORNEY NO CHARGE": {name: "POWER OF ATTORNEY NO CHARGE", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "QUALIFICATION": {name: "QUALIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RECISSION": {name: "RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "REDEMPTION FEE": {name: "REDEMPTION FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL EST TAX LIEN NO FEE": {name: "REL EST TAX LIEN NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL TAX LIEN NO FEE": {name: "REL TAX LIEN NO FEE", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE DEED": {name: "RELEASE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE ESTATE TAX LIEN": {name: "RELEASE ESTATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE FEDERAL TAX LIEN": {name: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE LIEN NO FEE": {name: "RELEASE LIEN NO FEE", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE OIL & GAS LEASE": {name: "RELEASE OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE TAX LIEN": {name: "RELEASE TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RENUNCIATION": {name: "RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESGNT & SUBST TRUSTEE": {name: "RESGNT & SUBST TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGN OF TRUSTEE": {name: "RESIGN OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOC OF POWER OF ATTY": {name: "REVOC OF POWER OF ATTY", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RIGHT OF WAY DEED": {name: "RIGHT OF WAY DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RIGHT OF WAY NO FEE": {name: "RIGHT OF WAY NO FEE", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SETTLEMENT": {name: "SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SETTLEMENT NO CHARGE": {name: "SETTLEMENT NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STATUTORY LIEN": {name: "STATUTORY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "SURRNDR OIL & GAS LEASE": {name: "SURRNDR OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX LIEN": {name: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN NO FEE": {name: "TAX LIEN NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION STATEMENTS": {name: "TERMINATION STATEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "TIMBER CONTRACT": {name: "TIMBER CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH": {name: "TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TRUSTEES REPORT": {name: "TRUSTEES REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER NO CHARGE": {name: "WAIVER NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL PROBATE": {name: "WILL PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL/MISC": {name: "WILL/MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL/MISC NO FEE": {name: "WILL/MISC NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "BIRTH": "BIRTH"
+  "BIRTH DEAD": "BIRTH DEAD"
+  "DEATH": "DEATH"
+  "DIVORCE": "DIVORCE"
+  "GUARDIAN QUAL": "GUARDIAN QUAL"
+  "MARRIAGE": "MARRIAGE"
+  "MINISTER QUALIFICATION": "MINISTER QUALIFICATION"

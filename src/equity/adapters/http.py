@@ -198,6 +198,13 @@ class PoliteClient:
         body = urllib.parse.urlencode(list(fields.items())).encode()
         return self._send(url, lambda hdrs: self.post_transport(url, hdrs, body, self.timeout_s))
 
+    def post_bytes(self, url: str, body: bytes, headers: Mapping[str, str]) -> Response:
+        """POST a raw body with extra headers (e.g. a JSON page method), under the same
+        robots.txt, spacing and retry rules as get()."""
+        return self._send(
+            url, lambda hdrs: self.post_transport(url, {**hdrs, **headers}, body, self.timeout_s)
+        )
+
     def post_multipart(
         self, url: str, fields: Mapping[str, str], files: Mapping[str, tuple[str, bytes]]
     ) -> Response:
