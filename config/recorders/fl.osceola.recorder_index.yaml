@@ -1,0 +1,150 @@
+# Osceola County (FL) Clerk of the Circuit Court and County Comptroller: the Official Records
+# index behind the public search site (NewVision Systems "BrowserView",
+# https://officialrecords.osceolaclerk.org/browserview/; the clerk's site links
+# /searchng_ssl/, which redirects there). Read by src/equity/adapters/newvision_browserview.py
+# (one generic adapter for every BrowserView county; this file is one county).
+#
+# Same platform and API as config/recorders/ny.erie.clerk_index.yaml (read its header). This
+# is an older BrowserView (2018 footer): clientinfo on 2026-12-17 reported authentication 0,
+# useRecaptcha 0, useRecaptchaV3 0 (no site key), encryptData 0, verifyDate 2026-12-15. The
+# optional login is for subscriptions; the index search needs none. Search rows mark the
+# direct party "D" and the reverse party "R" (direct_party_code below), carry no amount
+# (consid_1 absent: no consideration or principal) and status "V"; a search returns at most
+# 1,000 party rows. Read 2026-12-17: 100 codes. On 2026-12-09 the mortgage group returned 62
+# documents, the deed group 84 and the timeshare-deed group 98.
+#
+# Direction (read 2026-12-17 on 2026-09-01..12-11 results and 15 detail pages): as in the
+# other Florida clerk indexes (Hillsborough, Duval, Martin), the direct party is the side
+# holding the claim (judgment creditor, lienor, the holder giving a satisfaction or release,
+# the plaintiff of a lis pendens) and the reverse party the side owing it; on deeds and
+# mortgages the direct party is the grantor / borrower.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDG (about 42 a day) and JUDG CC (about 15 a day) are JUDGMENT_LIEN, as Hillsborough's
+#    JUD and CCJ: in Florida a recorded certified copy of a judgment is a lien on the
+#    debtor's real property in the county (Fla. Stat. 55.10) only if it meets that statute's
+#    requirements; we do not check that here. JUDG CC's detail page links the judgment it
+#    certifies (one 2026 JUDG CC linked a 1995 JUDG: a re-recording that extends the lien,
+#    55.10(2)), written as a re_records ref, so the two make one claim. CCJ was not seen.
+#  - F JUDG (4) and FOREIGN (13, Sep-Dec 2026) are foreign judgments recorded here
+#    (Fla. Stat. 55.501-55.509): JUDGMENT_LIEN, direct = the creditor; 4 of the 13 FOREIGN
+#    were person against person.
+#  - JUDG with the State of Florida as the direct party shows up now and then, and all 22
+#    SAT ORCT (Sep-Dec 2026) name "FLORIDA STATE OF" and link a JUDG: these look like
+#    satisfactions of court-cost or fine judgments from criminal cases. The index does not
+#    say; say if such judgments and satisfactions should be dropped.
+#  - FTL is TAX_LIEN_FEDERAL (direct = the IRS). TAX is TAX_LIEN_STATE (direct = the Florida
+#    Department of Revenue). LIEN is STATUTORY_LIEN: direct = the County Code Enforcement
+#    Board, an association or a contractor (construction liens are not told apart).
+#    TSLIEN (timeshare association liens) is HOA_LIEN.
+#  - SAT, SAT ORCT and REL are RELEASE creditor -> debtor with a releases ref: their detail
+#    pages link what they end (SAT: mortgages and DOR tax warrants; REL: mortgages and liens;
+#    SAT ORCT: judgments). About 70 detail requests a day (SAT ~41, REL ~16, JUDG CC ~15).
+#    PT REL, WAIVER and TSSAT load without a ref.
+#  - ASSN (direct = the assignor, often MERS, with the borrowers also listed direct; reverse
+#    = the assignee) and MOD load without a ref: their mortgage is matched by name. Say if the
+#    citation is worth about 10 more detail requests a day.
+#  - Timeshare deeds and mortgages (TSDEED about 96 a day, each with many owners) are loaded
+#    like any deed and mortgage: Florida timeshare estates are real property. Say if they
+#    should be dropped.
+#  - LP / LPCT / SLP (lis pendens; direct = the plaintiff) keep neutral roles, as Erie's.
+#  - Detail pages show an execution date of 1900-01-01 when the document has none; the
+#    adapter loads it as no date.
+platform: newvision_browserview
+source_id: fl.osceola.recorder_index
+name: Osceola County Clerk of the Circuit Court (FL)
+county_fips: "12097"
+base_url: https://officialrecords.osceolaclerk.org/browserview/
+# First recording day to load.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (verifyDate was
+# 2026-12-15 on 2026-12-17; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests to the host (one clientinfo, 9 searches and about 70 detail
+# requests a day: ~4 minutes a day, about 10 days of fetching for 10 years).
+min_interval_s: 3.0
+# Search rows mark the direct party "D" (the reverse party "R").
+direct_party_code: D
+# Doc status of a verified index entry (others load with an unverified_index_entry issue).
+verified_status: [V]
+skip_names: []
+# The search rows carry no amount.
+amount_doc_types: []
+consideration_doc_types: []
+# One search per group per day; every code below is in exactly one group.
+search_groups:
+  - [JUDG, JUDG CC, CCJ, F JUDG, FOREIGN]
+  - [FTL, TAX, LIEN, TSLIEN, TRANB, TRAN, CONTEST]
+  - [SAT, SAT ORCT, REL, PT REL, WAIVER, CANC]
+  - [LP, LPCT, SLP]
+  - [MTG, MTG1, MTG2, MTG3, MOD, ASSN, SUB]
+  - [DEED, AGR DEED, CERTITLE, EASE]
+  - [TSDEED, TSTRDEED, TSWD]
+  - [TSMTG, TSMTG1, TSMTG2, TSMOD, MOD TS, TSASSN, TSSAT]
+# Codes never searched, so never stored (data minimization): family law (FAMLAW, FAMILY,
+# MIN INJ), adoptions, marriage licenses (MARR LIC, DIS MARR, PMARR, LIC), domestic
+# partnerships (DPA, DPR, DPT), death certificates, military discharges, Medicaid liens
+# (MEDLIEN: a lien on an injured person's claim), probate (PROB, PROBATE), court and
+# administrative orders (ORD, ORD CC, ADMN), appointments, appeals, mandates, notices of
+# commencement and their terminations (NOT COMM, TERM: no lien), UCC filings, plats, maps,
+# surveys, ordinances, resolutions, vacations, condominium documents, and every other code.
+#
+# code: {doc_type, direct: role, reverse: role, ref: instrument_ref type of the detail page's
+# links}. A code with a ref costs one detail request per document.
+codes:
+  # judgments
+  JUDG: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  JUDG CC: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor, ref: re_records}
+  CCJ: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  F JUDG: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  FOREIGN: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  # tax and other liens
+  FTL: {doc_type: TAX_LIEN_FEDERAL, direct: creditor, reverse: debtor}
+  TAX: {doc_type: TAX_LIEN_STATE, direct: creditor, reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  TSLIEN: {doc_type: HOA_LIEN, direct: creditor, reverse: debtor}
+  TRANB: {doc_type: LIEN_RELEASE_BOND, direct: other, reverse: other}
+  TRAN: {doc_type: LIEN_RELEASE_BOND, direct: other, reverse: other}
+  CONTEST: {doc_type: OTHER, direct: other, reverse: other}
+  # satisfactions and releases
+  SAT: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  SAT ORCT: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  REL: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  PT REL: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor}
+  WAIVER: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  CANC: {doc_type: RELEASE, direct: other, reverse: other}
+  # lis pendens
+  LP: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  LPCT: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  SLP: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  # mortgages
+  MTG: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTG1: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTG2: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTG3: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MOD: {doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  ASSN: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  SUB: {doc_type: SUBORDINATION, direct: other, reverse: other}
+  # deeds
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  AGR DEED: {doc_type: LAND_CONTRACT, direct: grantor, reverse: grantee}
+  CERTITLE: {doc_type: DEED, direct: grantor, reverse: grantee}
+  EASE: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  # timeshares
+  TSDEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  TSTRDEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  TSWD: {doc_type: DEED, direct: grantor, reverse: grantee}
+  TSMTG: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  TSMTG1: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  TSMTG2: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  TSMOD: {doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  MOD TS: {doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  TSASSN: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  TSSAT: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+terms:
+  url: https://officialrecords.osceolaclerk.org/browserview/
+  summary: "Osceola County Clerk Official Records search (NewVision BrowserView): free index search with no login; clientinfo on 2026-12-17 reported authentication 0, freeAccessWithoutLogin 0, useRecaptcha 0, useRecaptchaV3 0 (no site key), encryptData 0 (the adapter raises if any CAPTCHA, login or encryption flag turns on). The site's help page: 'These instructions describe how to search, free of charge, the Osceola County Public Records database ... The county will limit the number of records that can be retrieved in one search.' The search page carries no disclaimer or terms of use, only a bare copyright footer ('(c) 2018 NewVision Systems Corporation. All rights reserved'); no clause on automated access, robots, scraping, data mining or redistribution found on the search site or the clerk's recording pages. robots.txt: officialrecords.osceolaclerk.org/robots.txt is a 404 (no restrictions); www.osceolaclerk.com/robots.txt disallows only /wp-admin/. Requests are spaced 3 s apart, one recording day at a time."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

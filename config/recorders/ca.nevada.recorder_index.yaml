@@ -1,0 +1,235 @@
+# Nevada County (CA) Clerk-Recorder, AcclaimWeb official records index
+# (recorder.mynevadacounty.com/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim).
+#
+# Harris Recording Solutions AcclaimWeb, Kendo grid generation (2023), the same as
+# fl.duval.recorder_index. A guest accepts the disclaimer (an optional login exists and is
+# never used) and searches by Record Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  captcha='' (the form's hidden field, empty while
+#                                              the captcha is off), RecordDate=M/D/YYYY
+#   POST Search/GridResults                    Kendo JSON {"Data": [...], "Total": N}, up to
+#                                              500 rows a page
+# The grid is read UNSORTED (sort=""): on a day with no documents (Sunday 2026-12-06, read
+# 2026-12-17) a grid POST with any sort answers HTTP 500 ("Invalid property or field -
+# 'TransactionItemId'"), while sort="" answers {"Data": [], "Total": 0}. Unsorted rows come in
+# TransactionItemId order (every sample day).
+#
+# reCAPTCHA v3 is loaded on the page, but the page sets 'var isCaptchaApplicable = false;' (read
+# 2026-12-17) and the shared AcclaimSearchPages.js calls grecaptcha.execute() only when it is
+# true. The adapter reads that variable on the form and on every result page and stops
+# (CaptchaRequired) the moment it is not false. The host is served through Cloudflare (Rocket
+# Loader); no challenge page, no challenge cookie, only the ASP.NET session cookie was seen.
+#
+# Grid row: InstrumentNumber (20260018124: year + sequence), RecordDate (2026/12/01), BookType
+# (OR, FBN fictitious business names, SURVEY ...), BookPage (blank), DocType (a numeric code),
+# DocTypeDescription (mixed case, 'Trust Deed'; keys below are upper-cased), DirectName,
+# IndirectName, ParcelNumber (the 9-digit APN on some rows), U, TransactionItemId. One row per
+# Direct/Indirect pair: a document with 3 grantors and 2 grantees has 6 rows (rows sharing an
+# instrument number load as one document). No legal description, consideration or case number.
+#
+# Volume (live, 2026-12-17): 104 rows on 2026-12-01, 7 sample days 2026-11-17..12-09 between 75
+# and 132 rows; released through 12/10/2026. Every calendar day is one partition (about 4
+# requests a day at one every 3 s).
+#
+# Party direction (read on the sample days and on doc-type searches 2026-06..12): Direct is the
+# debtor on ABSTRACT OF JUDGEMENT (banks, debt buyers and the State as creditors), FEDERAL LIEN
+# (the IRS second), STATE LIEN (EDD / Franchise Tax Board second), LIEN (county tax collector,
+# associations) and MECHANICS LIEN (the contractor second): the California convention, as in
+# ca.orange.recorder_index. Direct is the creditor on every release: RELEASE OF FEDERAL LIEN
+# (the IRS), STATE RELEASE OF JUDGMENT and RELEASE STATE LIEN (the State), RELEASE OF ABSTRACT OF
+# JUDGEMENT, RELEASE OF JUDGMENT, RELEASE OF LIEN, RELEASE OF MECHANICS LIEN, GOVERNMENT RELEASE
+# and SATISFACTION OF JUDGMENT GOV (the county tax collector). TRUST DEED: trustor (borrower),
+# beneficiary (lender). RECONVEYANCE: the trustee or lender, then the trustor. SUBSTITUTION OF
+# TRUSTEE: the beneficiary (MERS, banks), then the new trustee. TRUSTEE'S DEED: the trustee,
+# then the buyer. JUDGMENT (161) is person against person (other).
+#
+# Parcel numbers: the APN as 9 digits (123456789). No Nevada County (CA) parcel source is loaded
+# yet; parcel_uid is 06057-<9 digits> so a future parcel source keyed by APN joins on it.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - ABSTRACT OF JUDGEMENT is ABSTRACT_OF_JUDGMENT (debtor, creditor), as in
+#    ca.orange.recorder_index; JUDGMENT is COURT_ORDER.
+#  - Not loaded at all: NOTICE OF SUPPORT JUDGEMENT (child support; ca.orange loads its support
+#    judgments as ABSTRACT_OF_JUDGMENT), DECREE DISSOLUTION OF MARRIAGE, DECREE OF DIVORCE,
+#    JUDGMENT OF LEGAL SEPARATION, DECREE OF NAME CHANGE.
+#  - AFFIDAVIT OF DEATH (of a joint tenant or trustee, 24 rows on the sample days) is kept as
+#    AFFIDAVIT: it carries title, though it attaches a death certificate. Exclude it?
+#  - NOTICE OF SPECIAL TAX LIEN and CERTIFICATE OF DISCHARGE returned no rows in 2026 and are
+#    left unmapped.
+#  - The APN parcel_uid has no parcel source to join yet.
+
+platform: acclaim
+source_id: ca.nevada.recorder_index
+county_fips: "06057"
+base_url: https://recorder.mynevadacounty.com/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {captcha: "", RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults
+  fields: {sort: "", page: "{page}", pageSize: "{size}", group: "", filter: ""}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  unverified: U
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday with every common type (104 rows).
+health: {day: 2026-12-01, min_total: 40}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 3.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/10/2026" on 2026-12-17); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# The 9-digit APN: parcel_uid 06057-<APN>.
+parcel:
+  pattern: "^(\\d{9})$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - NOTICE OF SUPPORT JUDGEMENT
+  - DECREE DISSOLUTION OF MARRIAGE
+  - DECREE OF DIVORCE
+  - JUDGMENT OF LEGAL SEPARATION
+  - DECREE OF NAME CHANGE
+# description (upper-cased): {doc_type, party1: role, party2: role}
+types:
+  # judgments (debtor first) and their releases (creditor first)
+  "ABSTRACT OF JUDGEMENT": {doc_type: ABSTRACT_OF_JUDGMENT, party1: debtor, party2: creditor}
+  "RELEASE OF ABSTRACT OF JUDGEMENT": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL RELEASE OF JUDGEMENT": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "RELEASE OF JUDGMENT": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "STATE RELEASE OF JUDGMENT": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "SATISFACTION OF JUDGMENT GOV": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "JUDGMENT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "AMENDED JUDGEMENT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  # tax and other liens (debtor first) and their releases (creditor first)
+  "FEDERAL LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "RELEASE OF FEDERAL LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "WITHDRAWAL OF FEDERAL LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "WITHDRAWAL OF FEDERAL LIEN AFTER RELEASE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "STATE LIEN": {doc_type: TAX_LIEN_STATE, party1: debtor, party2: creditor}
+  "STATE LIEN OUT OF STATE": {doc_type: TAX_LIEN_STATE, party1: debtor, party2: creditor}
+  "RELEASE STATE LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL STATE RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "RELEASE OF LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL RELEASE OF LIEN": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "GOVERNMENT RELEASE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL GOVERNMENT RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "MECHANICS LIEN": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "RELEASE OF MECHANICS LIEN": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TRUSTEE'S DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED IN LIEU OF FORECLOSURE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "REVOCABLE TRANSFER ON DEATH": {doc_type: TRANSFER_ON_DEATH_DEED, party1: grantor, party2: grantee}
+  "EASEMENT DEED": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "EASEMENT AGREEMENT": {doc_type: EASEMENT, party1: grantor, party2: grantee}
+  "LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  # deeds of trust and their reconveyances, assignments and changes
+  "TRUST DEED": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "CONSTRUCTION TRUST DEED": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "RECONVEYANCE": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "PARTIAL RECONVEYANCE": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}
+  "ASSIGNMENT OF TRUST DEED": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "PARTIAL ASSIGNMENT OF TRUST DEED": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "MODIFICATION OF TRUST DEED": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "SUBORDINATION OF TRUST DEED": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "SUBORDINATION AGREEMENT": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "SUBSTITUTION OF TRUSTEE": {doc_type: SUBSTITUTE_TRUSTEE, party1: beneficiary, party2: trustee}
+  "ASSIGNMENT OF RENTS": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "ASSIGNMENT OF LEASE AND RENTS": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  # foreclosure notices and lis pendens
+  "NOTICE OF DEFAULT": {doc_type: NOTICE_OF_DEFAULT, party1: other, party2: other}
+  "NOTICE OF TRUSTEES SALE": {doc_type: NOTICE_OF_SALE, party1: other, party2: other}
+  "NOTICE OF LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "AMENDED LIS PENDENS": {doc_type: MODIFICATION, party1: other, party2: other}
+  "WITHDRAWAL OF LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  "RELEASE OF LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  "CANCELLATION OF LIS PENDENS": {doc_type: RELEASE, party1: other, party2: other}
+  # financing statements (debtor first)
+  "UCC FINANCE STATEMENT 2 PG OR LESS": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC FINANCE STATEMENT 3 OR MORE PAGES": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC TERMINATION 2 PG OR LESS": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "UCC TERMINATION 3 OR MORE PAGES": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF DEATH": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT SUCCESSOR TRUSTEE": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "DECLARATION OF RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "AMENDED DEC OF RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "HOMESTEAD": {doc_type: HOMESTEAD_DECLARATION, party1: owner, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - AGREEMENT
+  - ASSUMPTION OF TRUST DEED
+  - CERTIFICATE OF COMPLETION
+  - CONSENT OF LIENHOLDER
+  - FBN ABANDONMENT
+  - FBN PROOF OF PUBLICATION
+  - FBN STATEMENT
+  - FBN WITHDRAWAL
+  - LETTERS OF TESTAMENTARY
+  - LOT LINE ADJUSTMENT
+  - NEGATIVE DECLARATION
+  - NOTARY BOND
+  - NOTICE OF ADDITIONAL ADVANCE
+  - NOTICE OF COMPLETION
+  - NOTICE OF INTENT
+  - NOTICE OF INTENT TO HOLD A MINING CLAIM
+  - NOTICE OF SOLAR ENERGY CONTRACT
+  - NOTICE OF VIOLATION
+  - PERMIT
+  - PROOF OF LABOR ON A MINING CLAIM
+  - RELEASE
+  - RELEASE OF ASSIGNMENT OF RENTS
+  - REQUEST FOR NOTICE OF DEFAULT
+  - RESCISSION OF NOTICE OF DEFAULT
+  - REVOCATION REVOCABLE TRANSFER ON DEATH
+  - SECURITY AGREEMENT
+  - SUBORDINATION TO EASEMENT
+  - SURVEY MAP
+  - UCC AMENDED 2 PAGE OR LESS
+  - UCC AMENDMENT 3 OR MORE PAGES
+  - UCC CONTINUATION 2 PG OR LESS
+  - UCC CONTINUATION 3 OR MORE PAGES
+terms:
+  url: https://recorder.mynevadacounty.com/AcclaimWeb/
+  summary: "Nevada County (CA) Clerk-Recorder AcclaimWeb official records (Harris Recording Solutions): guest search after a disclaimer click-through; an optional login exists and is never used. Disclaimer, read in full 2026-12-17: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining, bulk or redistribution clause. reCAPTCHA v3 is loaded but switched off ('var isCaptchaApplicable = false;'); the host is behind Cloudflare, which served no challenge (read 2026-12-17). recorder.mynevadacounty.com/robots.txt: HTTP 404, no robots file (read 2026-12-17). California recorded documents are public records. The search is a form postback (one record date, then a JSON grid), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

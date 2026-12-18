@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 import shutil
 import urllib.parse
 from collections.abc import Mapping
@@ -40,8 +41,13 @@ AT = datetime(2026, 12, 11, 20, tzinfo=UTC)
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 CONFIG_DIR = Path(__file__).parents[2] / "config"
 ENABLED = ("de.sussex.recorder_index", "fl.indian_river.recorder_index",
-           "fl.martin.recorder_index", "fl.wakulla.recorder_index")  # fmt: skip
-STATE_FIPS = {"de": "10", "fl": "12"}
+           "fl.martin.recorder_index", "fl.okeechobee.recorder_index",
+           "fl.wakulla.recorder_index", "nh.merrimack.recorder_index",
+           "nv.churchill.recorder_index", "nv.elko.recorder_index")  # fmt: skip
+# Configs written but switched off, awaiting an owner decision (Larimer: its frequent-user
+# agreement).
+DISABLED = ("co.larimer.recorder_index",)
+STATE_FIPS = {"co": "08", "de": "10", "fl": "12", "nh": "33", "nv": "32"}
 SEP = "<div class='nameSeperator'></div>"
 SUSSEX = "de.sussex.recorder_index"
 BASE = "https://deeds.sussexcountyde.gov/LandmarkWeb"
@@ -181,15 +187,16 @@ def _issues(out: list[tuple[str, dict[str, Any]]]) -> list[str]:
 
 def test_every_county_config_is_valid_and_mapped_to_the_ontology() -> None:
     paths = config_paths()
-    assert [p.stem for p in paths] == sorted(ENABLED)
+    assert [p.stem for p in paths] == sorted(ENABLED + DISABLED)
     for path in paths:
         cfg = load_config(path)
         state = cfg.source_id.split(".")[0]
         assert cfg.county_fips.startswith(STATE_FIPS[state]), cfg.source_id
-        assert cfg.enabled
+        assert cfg.enabled == (cfg.source_id in ENABLED)
         assert cfg.first_day == date(2016, 12, 11)  # owner decision 2026-12-11: 10 years
         assert cfg.min_interval_s >= 2
-        assert cfg.record_count == 2000 and cfg.page_size == 500
+        # The largest "Show first N records" option each county offers.
+        assert cfg.record_count in (2000, 5000) and cfg.page_size == 500
         assert cfg.base_url.startswith("https://") and not cfg.base_url.endswith("/")
         for spec in cfg.doc_types.values():
             assert spec.doc_type in DOC_TYPES
@@ -232,6 +239,56 @@ def test_per_county_mapping() -> None:
     assert wakulla.excluded("ORDER-DOMESTIC") and wakulla.excluded("JUD")
     assert wakulla.spec("JUD1 W/PAYMENT") is None  # not seen: loads as OTHER
 
+    okee = load_config(CONFIG_DIR / "recorders/landmarkweb/fl.okeechobee.recorder_index.yaml")
+    assert okee.spec("CIVIL JUDGMENT") == m.DocSpec("JUDGMENT_LIEN", "creditor", "debtor")
+    assert okee.spec("CERTIFIED COPY OF COURT JUDGMENT") == m.DocSpec(
+        "JUDGMENT_LIEN", "creditor", "debtor")  # fmt: skip
+    assert okee.spec("SATISFACTION") == m.DocSpec("RELEASE", "creditor", "debtor", "releases")
+    assert okee.excluded("JUDGMENT") and okee.excluded("CRIMINAL JUDGMENT")
+    # The clerk writes the parcel id with dashes, the DOR roll without.
+    assert okee.parcel_id("1-15-37-35-0A00-00001-A000") == "11537350A0000001A000"
+    assert okee.parcel_id("47 2026 CA 000123") is None
+    assert okee.instrument_links and okee.exclude_legal is not None
+    # Criminal, juvenile and family-law case numbers keep a row out; civil ones do not.
+    for case in ("47 2026 CF 000123", "2026 000123 MM", "47 2026 DR 000123", "2026 CJ 12",
+                 "26 123 CF", "47 2026 CT 000123A"):  # fmt: skip
+        assert okee.excluded_row({"documenttype": "SATISFACTION", "legal": [case]}), case
+    civil = ("47 2026 CA 000123", "2026 000123 SC", "2026 000123 CC", "47 2026 CP 000123",
+             "1-15-37-35-0A00-00001-A000", "1234 NW 12TH CT",
+             "1234 DR MARTIN LUTHER KING")  # fmt: skip
+    for keep in civil:
+        assert not okee.excluded_row({"documenttype": "SATISFACTION", "legal": [keep]}), keep
+
+    merr = load_config(CONFIG_DIR / "recorders/landmarkweb/nh.merrimack.recorder_index.yaml")
+    assert merr.spec("JUDGMENT") == m.DocSpec("JUDGMENT_LIEN", "debtor", "creditor")
+    assert merr.spec("TAX LIEN") == m.DocSpec("TAX_LIEN_FEDERAL", "debtor", "creditor")
+    assert merr.spec("DISCH") == m.DocSpec("RELEASE", "debtor", "creditor", "releases")
+    assert merr.spec("NOTC OF DECISION") == m.DocSpec("OTHER", "other", "other")
+    assert merr.legal_cite("3812-1045") == "OPR-3812-1045" and merr.legal_cite("LOT 12") is None
+    assert merr.excluded("DEATH CTF") and merr.parcel_pattern is None
+
+    churchill = load_config(CONFIG_DIR / "recorders/landmarkweb/nv.churchill.recorder_index.yaml")
+    assert churchill.spec("JUDGMENT") == m.DocSpec("JUDGMENT_LIEN", "debtor", "creditor")
+    assert churchill.spec("CERTIFICATE-TAX LIEN") == m.DocSpec(
+        "TAX_LIEN_STATE", "creditor", "debtor")  # fmt: skip
+    assert churchill.excluded("Amended Marriage Certificate") and churchill.excluded("DIVORCE")
+    assert not churchill.instrument_links
+
+    elko = load_config(CONFIG_DIR / "recorders/landmarkweb/nv.elko.recorder_index.yaml")
+    assert elko.spec("JUDGMENT") == m.DocSpec("JUDGMENT_LIEN", "creditor", "debtor")
+    assert elko.spec("SATISFACTN/JUDGMENT") == m.DocSpec("RELEASE", "creditor", "debtor",
+                                                         "releases")  # fmt: skip
+    assert elko.spec("FEDERAL TAX LIEN") == m.DocSpec("TAX_LIEN_FEDERAL", "debtor", "creditor")
+    assert elko.excluded("MARRIAGE CERTIFICATE") and elko.excluded("ADOPTION")
+    assert elko.link_target("845123") == "inst-845123"
+
+    larimer = load_config(CONFIG_DIR / "recorders/landmarkweb/co.larimer.recorder_index.yaml")
+    assert not larimer.enabled  # the owner decides on the frequent-user agreement
+    assert larimer.spec("TRANSCRIPT OF JUDGMENT") == m.DocSpec("JUDGMENT_LIEN", "debtor",
+                                                               "creditor")  # fmt: skip
+    assert larimer.link_target("20260012345 RE 0 / 0") == "inst-20260012345"
+    assert larimer.excluded("CHILD SUPPORT LIEN")
+
 
 def _write_county(tmp_path: Path, sid: str = "zz.test.recorder_index", **over: Any) -> Path:
     d: dict[str, Any] = {
@@ -264,6 +321,8 @@ def _write_county(tmp_path: Path, sid: str = "zz.test.recorder_index", **over: A
         ({"platform": "tyler"}, "platform"),
         ({"county_fips": "9901"}, "county_fips"),
         ({"file": "other.name"}, "file name"),
+        ({"doc_links": "reception"}, "doc_links"),
+        ({"legal_ref": {"pattern": r"^(\d+)$", "book_type": "OPR"}}, "capture book and page"),
     ],
 )  # fmt: skip
 def test_load_config_rejects_what_it_cannot_trust(
@@ -345,6 +404,10 @@ def test_parse_row_keeps_the_index_fields() -> None:
     }  # fmt: skip
     two = parse_row(COLUMNS, _cells(9, 1, documentlinks="nobreak_O 1 / 2, O 3 / 4"))
     assert two["documentlinks"] == ["O 1 / 2", "O 3 / 4"]
+    # Links past the first few hide behind a "+" button: the grid joins them with _PLUS_.
+    more = parse_row(COLUMNS, _cells(9, 1, documentlinks="nobreak_2026001234,_PLUS_O 3 / 4"
+                                                         "_PLUS_2025000001"))  # fmt: skip
+    assert more["documentlinks"] == ["2026001234", "O 3 / 4", "2025000001"]
 
 
 # -- CAPTCHAs and bot walls ------------------------------------------------------------------
@@ -448,6 +511,14 @@ def test_disclaimer_session_then_record_date_search_and_paging() -> None:
     assert [p.rsplit("/", 1)[1] for _, p, _ in server.calls] == ["RecordDateSearch",
                                                                  "GetSearchResults",
                                                                  "GetSearchResults"]  # fmt: skip
+
+
+def test_fetch_leaves_out_rows_whose_legal_line_is_excluded() -> None:
+    a = _adapter(FakeServer(GRID))
+    a.config = dataclasses.replace(a.config, exclude_legal=re.compile(r"MTG \d+-\d+$"))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    # The satisfaction's second legal line matches; the death certificate is an excluded type.
+    assert [r["documenttype"] for r in body["rows"]] == ["MTG-M", "DEEDS-D"]
 
 
 def test_limit_keeps_n_rows_per_doc_type() -> None:
@@ -587,6 +658,72 @@ def test_an_instrument_number_keys_a_document_without_book_and_page() -> None:
     assert {r["role"] for r in _of(out, "instrument_party")} == {"creditor", "debtor"}
 
 
+OKEE = "fl.okeechobee.recorder_index"
+
+
+def test_instrument_doc_links_parcel_strip_and_excluded_case_numbers() -> None:
+    out = _norm(OKEE, _day(
+        _row("SATISFACTION", "", "", booktype="O", number="2026012345",
+             documentlinks=["2025001234", "O 812 / 456", "O", "see file"],
+             legal=["1-15-37-35-0A00-00001-A000"]),
+        _row("CERTIFIED COPY OF COURT JUDGMENT", "", "", booktype="O", number="2026012346",
+             legal=["47 2026 CF 000123"]),
+        _row("CIVIL JUDGMENT", "", "", booktype="O", number="2026012347",
+             legal=["2026 000123 SC"]),
+    ))  # fmt: skip
+    inst = {r["instrument_uid"].split(":")[1]: r for r in _of(out, "instrument")}
+    # The criminal costs judgment never loads (exclude_legal).
+    assert {k: r["doc_type"] for k, r in inst.items()} == {
+        "inst-2026012345": "RELEASE", "inst-2026012347": "JUDGMENT_LIEN"}  # fmt: skip
+    assert inst["inst-2026012347"]["legal_desc_raw"] == "2026 000123 SC"
+    refs = [(r["to_uid"].split(":")[1], r["ref_type"]) for r in _of(out, "instrument_ref")]
+    # A bare file number and a book / page both cite; a bare book type cites nothing.
+    assert refs == [("inst-2025001234", "releases"), ("O-812-456", "releases")]
+    assert _issues(out) == ["unparsable_doc_link"]
+    (link,) = _of(out, "instrument_parcel")
+    assert link["parcel_uid"] == "12093-11537350A0000001A000"  # dashes stripped, as the DOR roll
+    # A county keyed by book and page reads a bare number as no link at all.
+    sussex = load_config(CONFIG_DIR / "recorders/landmarkweb/de.sussex.recorder_index.yaml")
+    assert sussex.link_target("2025001234") is None
+
+
+def test_legal_ref_cites_the_discharged_book_and_page() -> None:
+    sid = "nh.merrimack.recorder_index"
+    owner = [{"side": "direct", "name": "TESTOWNER A"}]
+    out = _norm(sid, _day(
+        _row("DISCH", "3951", "2000", booktype="OPR", number="202600012345", parties=owner,
+             legal=["3812-1045"]),
+        _row("MORTGAGE", "3951", "2001", booktype="OPR", number="202600012346",
+             legal=["3812-1045", "LOT 1 TEST ACRES"]),
+        _row("DISCH", "3951", "2002", booktype="OPR", number="202600012347", parties=owner,
+             legal=["3951-2000", "3812-1045"]),
+    ))  # fmt: skip
+    inst = {r["instrument_uid"].split(":")[1]: r for r in _of(out, "instrument")}
+    assert inst["OPR-3951-2000"]["doc_type"] == "RELEASE"
+    assert inst["OPR-3951-2000"]["legal_desc_raw"] is None
+    # Only a doc type with a ref reads the line as a citation.
+    assert inst["OPR-3951-2001"]["legal_desc_raw"] == "3812-1045; LOT 1 TEST ACRES"
+    refs = [(r["from_uid"].split(":")[1], r["to_uid"].split(":")[1], r["ref_type"])
+            for r in _of(out, "instrument_ref")]  # fmt: skip
+    assert refs == [("OPR-3951-2000", "OPR-3812-1045", "releases"),
+                    ("OPR-3951-2002", "OPR-3951-2000", "releases"),
+                    ("OPR-3951-2002", "OPR-3812-1045", "releases")]  # fmt: skip
+    roles = {(r["instrument_uid"].split(":")[1], r["role"]) for r in _of(out, "instrument_party")}
+    assert ("OPR-3951-2000", "debtor") in roles
+    assert _issues(out) == []
+
+
+def test_a_second_index_row_of_the_same_document_loads_once() -> None:
+    # Merrimack indexes a document under a second type with a lettered instrument number.
+    sid = "nh.merrimack.recorder_index"
+    out = _norm(sid, _day(
+        _row("MORTGAGE", "3951", "2001", booktype="OPR", number="202600012346"),
+        _row("--", "3951", "2001", booktype="OPR", number="202600012346A"),
+    ))  # fmt: skip
+    (inst,) = _of(out, "instrument")
+    assert inst["doc_type"] == "MORTGAGE" and inst["instrument_number"] == "202600012346"
+
+
 # -- recorded fixtures -----------------------------------------------------------------------
 
 
@@ -600,14 +737,16 @@ def test_recorded_fixture_is_scrubbed_and_normalizes(source_id: str) -> None:
         assert all(p["name"].startswith("TESTOWNER") for p in row["parties"])
         for part in row.get("legal", []):
             parcel = cfg.parcel_pattern is not None and cfg.parcel_pattern.match(part)
-            assert part == "Lot 1 - TEST SUBDIVISION" or parcel
+            cite = cfg.legal_cite(part) is not None  # a book / page, as DocLinks are kept
+            assert part == "Lot 1 - TEST SUBDIVISION" or parcel or cite
         for col in set(row) - m.FIXTURE_KEEP - {"parties", "legal"}:
             assert row[col] == "TEST", (source_id, col)
-        assert not cfg.excluded(row["documenttype"])
+        assert not cfg.excluded_row(row)
     out = _norm(source_id, data)
     tables = {t for t, _ in out}
     assert {"instrument", "instrument_party", "party", "source_record"} <= tables
-    assert len(_of(out, "instrument")) == len(data["rows"])
+    # One instrument per document (a second index row of the same book / page loads once).
+    assert len(_of(out, "instrument")) == len({record_key(r) for r in data["rows"]})
     assert "unknown_doc_code" not in _issues(out)  # every doc type in the fixture is mapped
     if cfg.parcel_pattern is not None:
         assert all(r["parcel_uid"].startswith(cfg.county_fips + "-")
@@ -615,8 +754,9 @@ def test_recorded_fixture_is_scrubbed_and_normalizes(source_id: str) -> None:
         assert _of(out, "instrument_parcel")
 
 
-def test_fixture_refs_point_at_book_and_page_keys() -> None:
-    for sid in ("de.sussex.recorder_index", "fl.martin.recorder_index"):
+def test_fixture_refs_point_at_record_keys() -> None:
+    for sid in ("de.sussex.recorder_index", "fl.martin.recorder_index", OKEE,
+                "nh.merrimack.recorder_index", "nv.elko.recorder_index"):  # fmt: skip
         (path,) = sorted((FIXTURES / sid).glob("*.json"))
         out = _norm(sid, json.loads(path.read_text(encoding="utf-8")))
         refs = _of(out, "instrument_ref")
