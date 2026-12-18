@@ -1,0 +1,97 @@
+# Washington County, ID: county recorder index on Computer Arts' Recorded Documents site (https://recording.washingtoncountyid.gov/). Read by the generic adapter
+# src/equity/adapters/computer_arts.py (platform: computer_arts).
+#
+# Drafted on 2026-12-17 from the document types of 90 sampled recording days and the fixture day, 2016-12 to 2026-11 (the site lists only filter groups, not its types); types not yet seen load as OTHER. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 37, excluded 2, lexicon 9, lexicon_neutral 1, rule 2, rule_neutral 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: R names are the grantor side, E the grantee side; in live rows
+#    (2025-06-03/04) mortgages run from people to lenders (borrower/lender) and
+#    assignments from one lender to another; releases keep other/other roles;
+#  - ID: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - hand-corrected after drafting: releases and the judgment satisfaction (RELEASE, ref
+#    releases), assignments, substitutions of trustee, modifications, the federal tax lien
+#    (creditor_side), mechanics liens and the sheriff's deed.
+#  - LIEN - INDIGENT (a county lien for indigent medical care) is excluded as medical; a
+#    debt the owner may want back.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: computer_arts
+source_id: id.washington.recorder_index
+name: "Washington County ID recorder index (Computer Arts Recorded Documents)"
+state: ID
+county_name: Washington
+county_fips: "16087"
+base_url: https://recording.washingtoncountyid.gov/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://recording.washingtoncountyid.gov/
+  summary: "Washington County's Recorded Documents site shows no disclaimer or terms; its Search Instructions page explains the fields and has no clause on automated access, robots, scraping or bulk download. No login, no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the search opens directly. The footer reads \"© 2026 - Computer Arts, Inc.\")"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT OF JUDGMENT": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "ABSTRACT OF JUDGMENT - SATISFACTION": {name: "ABSTRACT OF JUDGMENT - SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF SURVIVORSHIP": {name: "AFFIDAVIT OF SURVIVORSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENTS": {name: "AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENTS-AMBULANCE": {name: "AGREEMENTS-AMBULANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENTS-COUNTY": {name: "AGREEMENTS-COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT - RELEASE OF": {name: "ASSIGNMENT - RELEASE OF", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF RIGHTS": {name: "ASSIGNMENT OF RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMUNITY PROPERTY AGREEMENT": {name: "COMMUNITY PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT - COUNTY": {name: "CONTRACT - COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT OF SALE": {name: "CONTRACT OF SALE", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CORNERSTONE": {name: "CORNERSTONE", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF CANDIDACY": {name: "DECLARATION OF CANDIDACY", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED - DECREE": {name: "DEED - DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - EASEMENT": {name: "DEED - EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - SHERIFF'S": {name: "DEED - SHERIFF'S", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE - ASSIGNMENT OF": {name: "LEASE - ASSIGNMENT OF", doc_type: OTHER, grantors: other, grantees: other}
+  "LETTERS - TESTAMENTARY": {name: "LETTERS - TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN - FEDERAL TAX": {name: "LIEN - FEDERAL TAX", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "LIEN - RELEASE OF": {name: "LIEN - RELEASE OF", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LIEN MECHANICS": {name: "LIEN MECHANICS", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "LIEN PARTIAL RELEASE": {name: "LIEN PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING - ASSESSMENT": {name: "MINING - ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING - LOCATOR": {name: "MINING - LOCATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC RECORDING": {name: "MISC RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE - AFFIDAVITS": {name: "MORTGAGE - AFFIDAVITS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - AFFIDAVITS AND RELEASES": {name: "MORTGAGE - AFFIDAVITS AND RELEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT OF": {name: "MORTGAGE - ASSIGNMENT OF", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "MORTGAGE - MISC NOTICE": {name: "MORTGAGE - MISC NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MODIFICATION": {name: "MORTGAGE - MODIFICATION", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE - NOTICE OF DEFAULT": {name: "MORTGAGE - NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "MORTGAGE - PARTIAL RELEASE OF": {name: "MORTGAGE - PARTIAL RELEASE OF", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - RELEASE OF": {name: "MORTGAGE - RELEASE OF", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "MORTGAGE - RESCISSION OF DEF NOTICE": {name: "MORTGAGE - RESCISSION OF DEF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - SUBSTITUTION OF TRUSTEE": {name: "MORTGAGE - SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "MORTGAGE FIXTURE - MODIFICATION": {name: "MORTGAGE FIXTURE - MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE FIXTURE FILING": {name: "MORTGAGE FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE FIXTURE FILING - RELEASE": {name: "MORTGAGE FIXTURE FILING - RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF ACTION": {name: "NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "OATHS": {name: "OATHS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCE - CITY": {name: "ORDINANCE - CITY", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINANCING STATEMENT": {name: "UCC FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINANCING STMT - RELEASE": {name: "UCC FINANCING STMT - RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINC STMT - MODIFICATION": {name: "UCC FINC STMT - MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "LIEN - INDIGENT": "LIEN - INDIGENT"
+  "DEATH CERTIFICATE": "DEATH CERTIFICATE"
+  "MARRIAGE LICENSE": "MARRIAGE LICENSE"

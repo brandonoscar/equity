@@ -1,0 +1,124 @@
+# Forsyth County, NC: register of deeds index on Business Information Systems' name-pick search (https://forsythdeeds.com/). Read by the generic adapter
+# src/equity/adapters/bis_namepick.py (platform: bis_namepick).
+#
+# Drafted on 2026-12-17 from the type names of 36 sampled recording days, 2016-12 to 2026-11 (the listing prints a type name; the search form's filter codes are not the names); types not yet seen load as OTHER. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 29, lexicon 46, lexicon_neutral 1, lexicon_neutral_release_neutral 1, rule 5.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each name's header says Grantor or Grantee; in live rows
+#    (2025-06-02) deeds of trust run from people to lenders (borrower/lender);
+#    satisfactions and releases keep other/other roles;
+#  - NC: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - hand-corrected after drafting: SATISFACTION loads as RELEASE (ref releases, neutral
+#    roles, as in the other NC configs); assignments and substitutions of trustee name
+#    people and lenders on the grantor side in live rows, so they keep neutral roles.
+#  - JUDGMENT and CONSENT JUDGMENT load as COURT_ORDER (judgment liens are the owner's call).
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization); SEPARATION AGREEMENT is a family record.
+platform: bis_namepick
+source_id: nc.forsyth.recorder_index
+name: "Forsyth County NC Register of Deeds index (BIS name-pick search)"
+state: NC
+county_name: Forsyth
+county_fips: "37067"
+base_url: https://forsythdeeds.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://forsythdeeds.com/disclaimer.php
+  summary: "Forsyth County's register of deeds search opens with a legal disclaimer (read in full 2026-12-17) on accuracy and liability, accepted with a button; no clause on automated access, robots, scraping or bulk download. No login, no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "LEGAL DISCLAIMER The information on this web site is furnished by the Forsyth County Register of Deeds Office as a public service, and must be accepted and used by the recipient with the understanding that the Forsyth County Register of Deeds Office makes no warranties, expressed or implied, concerning the accuracy, completeness, reliability, or suitability of this data. The official records of the Forsyth County Register of Deeds Office are maintained and located in the Winston-Salem, North Carolina office. Furthermore, the Forsyth County Register of Deeds Office assumes no responsibility or liability whatsoever associated with the use or misuse of this data. Accept Decline"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ADMINISTRATOR DEED": {name: "ADMINISTRATOR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT & AGREEMENT": {name: "AFFIDAVIT & AGREEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT & MEMORANDUM": {name: "AFFIDAVIT & MEMORANDUM", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIRMATION": {name: "AFFIRMATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT & WAIVER": {name: "AGREEMENT & WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT LEASE": {name: "ASSIGNMENT LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT RENT": {name: "ASSIGNMENT RENT", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMED NAME AMENDMENT": {name: "ASSUMED NAME AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMED NAME WITHDRAWAL": {name: "ASSUMED NAME WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION": {name: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION RELEASE": {name: "ASSUMPTION RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "BENEFICIARY & EXECUTORS DEED": {name: "BENEFICIARY & EXECUTORS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BUSINESS UNDER ASSUMED NAME": {name: "BUSINESS UNDER ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATION OF TRUST": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONER DEED": {name: "COMMISSIONER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT JUDGMENT": {name: "CONSENT JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPORATION": {name: "CORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEDICATION": {name: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF COMBINATION": {name: "DEED OF COMBINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF EASEMENT": {name: "DEED OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT & AGREEMENT": {name: "EASEMENT & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT & RELEASE": {name: "EASEMENT & RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT AGREEMENT": {name: "EASEMENT AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ENCROACHMENT": {name: "ENCROACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTORS DEED": {name: "EXECUTORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF ACTION": {name: "MEMORANDUM OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF AGREEMENT": {name: "MEMORANDUM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF CONTRACT": {name: "MEMORANDUM OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMORANDUM OF OPTION": {name: "MEMORANDUM OF OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF TRUST": {name: "MEMORANDUM OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION AGREEMENT": {name: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF FORECLOSURE": {name: "NOTICE OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTNERSHIP": {name: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "QUITCLAIM DEED": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REAFFIRMATION": {name: "REAFFIRMATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE & EASEMENT": {name: "RELEASE & EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE DEED": {name: "RELEASE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE RESTRICTIONS": {name: "RELEASE RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST FOR NOTICE": {name: "REQUEST FOR NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION POWER OF ATTORNEY": {name: "RESIGNATION POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIVE COVENANTS": {name: "RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION & POWER OF ATTORNEY": {name: "REVOCATION & POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF POWER OF ATTORNEY": {name: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "SUPPLEMENTAL D/T": {name: "SUPPLEMENTAL D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER & ASSIGNMENT": {name: "TRANSFER & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEE CERTIFICATION": {name: "TRUSTEE CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEE DEED": {name: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCC FIXTURE FILING": {name: "UCC FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "SEPARATION AGREEMENT": "SEPARATION AGREEMENT"

@@ -1,0 +1,71 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MINING MAP - LODE CLAIM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8E65D6"
+   ],
+   "grantors": [
+    "TESTOWNER 4B302E CORP"
+   ],
+   "legal": [],
+   "number": "2025-251961",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CERT OF LOCATION- LODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2D9EAB"
+   ],
+   "grantors": [
+    "TESTOWNER 4B302E CORP"
+   ],
+   "legal": [],
+   "number": "2025-251960",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CERT OF LOCATION- LODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CD980B"
+   ],
+   "grantors": [
+    "TESTOWNER 4B302E CORP"
+   ],
+   "legal": [],
+   "number": "2025-251959",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MINING MAP - LODE CLAIM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5C31BC"
+   ],
+   "grantors": [
+    "TESTOWNER 4B302E CORP"
+   ],
+   "legal": [],
+   "number": "2025-251952",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 29,
+ "total": 29,
+ "unit": "documents"
+}
