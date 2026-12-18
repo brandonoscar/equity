@@ -21,6 +21,7 @@ from equity.adapters.recorder_platform import ChallengeError
 from equity.adapters.recorderworks import (
     AjaxClient,
     RecorderWorks,
+    SessionExpired,
     load_config,
     parse_results,
     recorderworks_adapters,
@@ -368,6 +369,57 @@ def test_fetch_sets_page_size_searches_each_group_and_pages() -> None:
     dt = next(s for s in body["searches"] if s["codes"] == ["DT"])
     assert dt == {"codes": ["DT"], "status": "ok", "total": 2, "rows": 2, "pages": 2}
     assert body["rows"][3]["found_by"] == ["DT"]
+
+
+class Expiring(FakeSite):
+    """Drops the session the first `times` times it is asked for page `page` of `codes`."""
+
+    def __init__(self, codes: str, page: str, times: int, message: str) -> None:
+        super().__init__(per_page=1)
+        self.key = (codes, page)
+        self.times = times
+        self.message = message
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+        if self.times and (f.get("DocumentTypes"), f.get("PageNum", "1")) == self.key:
+            self.times -= 1
+            self.posts.append(f)
+            return 200, self.message.encode(), "text/html"
+        return super().post(url, headers, body, timeout)
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["Sorry, your session has expired.EndMessage:", "refreshPage:true"],
+)
+def test_expired_session_is_reopened_and_the_search_read_again_once(message: str) -> None:
+    # The DT search has two pages; the session drops on its second page.
+    site = Expiring("DT,", "2", 1, message)
+    a, _ = _adapter(site, rows_per_page=1)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [r["number"] for r in body["rows"]] == [
+        f"2026-00010{i}" for i in (1, 2, 3, 4, 5, 6, 7, 8)
+    ]
+    assert sum(p.get("setOptions") == "true" for p in site.posts) == 2
+    dt = [p for p in site.posts if p.get("DocumentTypes") == "DT,"]
+    assert [p.get("PageNum", "1") for p in dt] == ["1", "2", "1", "2"]
+    assert dt[2]["IsNewSearch"] == "true"
+    # Dropped twice in a row: the second drop is raised, not retried again.
+    a, _ = _adapter(Expiring("DT,", "2", 2, message), rows_per_page=1)
+    with pytest.raises(SessionExpired):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_other_server_messages_are_not_retried() -> None:
+    site = Expiring("AJ,AW,JS,", "1", 1, "Something else went wrong.EndMessage:")
+    a, _ = _adapter(site)
+    with pytest.raises(RuntimeError, match="Something else") as err:
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
+    assert not isinstance(err.value, SessionExpired)
+    assert sum(p.get("setOptions") == "true" for p in site.posts) == 1
 
 
 def test_too_large_search_is_split_code_by_code() -> None:

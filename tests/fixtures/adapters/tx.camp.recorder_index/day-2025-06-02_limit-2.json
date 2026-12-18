@@ -1,0 +1,150 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "573",
+   "code": "LIS PEND",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 159E99"
+   ],
+   "grantors": [
+    "TESTOWNER 89D054"
+   ],
+   "legal": [],
+   "number": "77900",
+   "page": "94"
+  },
+  {
+   "book": "573",
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EC6E4A",
+    "TESTOWNER 6975CE",
+    "TESTOWNER 6F3FA1"
+   ],
+   "grantors": [
+    "TESTOWNER 6975CE",
+    "TESTOWNER 6F3FA1",
+    "TESTOWNER 4EE31C"
+   ],
+   "legal": [],
+   "number": "77901",
+   "page": "99"
+  },
+  {
+   "book": "573",
+   "code": "ASSIGNMENT DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 189668"
+   ],
+   "grantors": [
+    "TESTOWNER E78FE9",
+    "TESTOWNER 0A830B",
+    "TESTOWNER 834FC7",
+    "TESTOWNER EAFD92 INC"
+   ],
+   "legal": [],
+   "number": "77899",
+   "page": "90"
+  },
+  {
+   "book": "573",
+   "code": "MINERAL DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 820A6A",
+    "TESTOWNER 8E5086",
+    "TESTOWNER B2625C",
+    "TESTOWNER 65618E"
+   ],
+   "grantors": [
+    "TESTOWNER FA9A65",
+    "TESTOWNER 4BDC59",
+    "TESTOWNER 0C7746"
+   ],
+   "legal": [],
+   "number": "77894",
+   "page": "56"
+  },
+  {
+   "book": "573",
+   "code": "PROBATE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EF80E0",
+    "TESTOWNER 58A1B4",
+    "TESTOWNER BD1829",
+    "TESTOWNER 06A9DB"
+   ],
+   "grantors": [
+    "TESTOWNER 9223BC",
+    "TESTOWNER E096AA",
+    "TESTOWNER A19BFD"
+   ],
+   "legal": [],
+   "number": "77896",
+   "page": "63"
+  },
+  {
+   "book": "573",
+   "code": "PROBATE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4D59C7",
+    "TESTOWNER 06A9DB"
+   ],
+   "grantors": [
+    "TESTOWNER 421054"
+   ],
+   "legal": [],
+   "number": "77897",
+   "page": "76"
+  },
+  {
+   "book": "573",
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3A9EE8",
+    "TESTOWNER 5B3899"
+   ],
+   "grantors": [
+    "TESTOWNER 924875"
+   ],
+   "legal": [],
+   "number": "77898",
+   "page": "86"
+  },
+  {
+   "book": "573",
+   "code": "ASSIGNMENT DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F794EE"
+   ],
+   "grantors": [
+    "TESTOWNER 00FABB",
+    "TESTOWNER C85A5A",
+    "TESTOWNER 0731A2",
+    "TESTOWNER E369A2",
+    "TESTOWNER E8091A",
+    "TESTOWNER 086BDD",
+    "TESTOWNER 3685DA",
+    "TESTOWNER 6C507E LLC",
+    "TESTOWNER 2EB5E7"
+   ],
+   "legal": [],
+   "number": "77895",
+   "page": "61"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 43,
+ "total": 43,
+ "unit": "party rows"
+}

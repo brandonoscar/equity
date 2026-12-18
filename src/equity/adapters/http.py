@@ -166,7 +166,10 @@ class PoliteClient:
             #   2xx: obey the file;  4xx "unavailable" (incl. 401/403): no restrictions;
             #   5xx or network error "unreachable": assume complete disallow.
             if 200 <= status < 300:
-                text = body.decode("utf-8", errors="replace")
+                # utf-8-sig drops a byte-order mark: robotparser does not, and would then
+                # skip a first "User-agent: *" line and with it the whole group (seen
+                # 2026-12-17 on a court-records host whose file is "Disallow: /").
+                text = body.decode("utf-8-sig", errors="replace")
                 rp.parse(text.splitlines())
                 self._robots_text[origin] = text
             elif 400 <= status < 500:

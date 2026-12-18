@@ -1,0 +1,147 @@
+# Mitchell County, TX: county clerk official public records index on eDocTec PublicRecords (https://www.edoctecinc.com/MitchellPublicRecords/). Read by the generic adapter
+# src/equity/adapters/edoctec_records.py (platform: edoctec_records).
+#
+# Drafted on 2026-12-17 from the document type names in live rows of three months (January, June and October 2025); the site has no type list. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 47, lexicon 55, lexicon_conflict 1, rule 9.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row says Grantor or Grantee; in live rows deeds of trust run
+#    from people to organizations and abstracts of judgment from organizations to
+#    people, as the reviewed Texas Tyler configs map them;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: edoctec_records
+source_id: tx.mitchell.recorder_index
+name: "Mitchell County TX Clerk official public records index (eDocTec)"
+state: TX
+county_name: Mitchell
+county_fips: "48335"
+base_url: https://www.edoctecinc.com/MitchellPublicRecords/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.edoctecinc.com/MitchellPublicRecords/Home/Index
+  summary: "eDocTec PublicRecords shows no terms of use, disclaimer or click-through on the search page, and its user guide covers only accounts, carts and orders (read 2026-12-17); terms.html answers 404. Index search by date is free and works without logging in (an account is needed only to buy images); no CAPTCHA. robots.txt is 404 on both hosts (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml); seven counties share www.edoctecinc.com."
+  quote: "(none shown: no disclaimer or terms on the search page or the user guide)"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT OF JUDGEMENT": {name: "ABSTRACT OF JUDGEMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT CLAIMING LIEN ON MIN INTEREST": {name: "AFFIDAVIT CLAIMING LIEN ON MIN INTEREST", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMMENCEMENT": {name: "AFFIDAVIT OF COMMENCEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF FACT": {name: "AFFIDAVIT OF FACT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF HEIRSHIP": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF IDENTITY": {name: "AFFIDAVIT OF IDENTITY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT/ LEASE EXTENSION": {name: "AFFIDAVIT/ LEASE EXTENSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT/STIPULATION OF INTERESTS": {name: "AGREEMENT/STIPULATION OF INTERESTS", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF EASEMENT": {name: "AMENDMENT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF RATIFICATION O&G LEASE": {name: "AMENDMENT OF RATIFICATION O&G LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT TO RIGHT OF WAY": {name: "AMENDMENT TO RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT TRUSTEE": {name: "APPOINTMENT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "ASGMT & BILL OF SALE": {name: "ASGMT & BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGMT OF LIEN/DT": {name: "ASGMT OF LIEN/DT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT AND CONVEYANCE": {name: "ASSIGNMENT AND CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF DEED OF TRUST": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF LEASES & RENTS": {name: "ASSIGNMENT OF LEASES & RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSIGNMENT OF OIL & GAS LEASE": {name: "ASSIGNMENT OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF OVERRIDING ROYALTY": {name: "ASSIGNMENT OF OVERRIDING ROYALTY", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT/CONVEYANCE/BILL OF SALE": {name: "ASSIGNMENT/CONVEYANCE/BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BLANKET CONVEYANCE": {name: "BLANKET CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "BLANKET MINERAL DEED": {name: "BLANKET MINERAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "C C PROBATE": {name: "C C PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CASH WARRANTY DEED": {name: "CASH WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CHILD SUPPORT LIEN": {name: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
+  "COLLATERAL ASSIGNMENT OF CONTRACTS": {name: "COLLATERAL ASSIGNMENT OF CONTRACTS", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "COR DEED": {name: "COR DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORPORATE ASSIGNMENT OF DEED OF TRUST": {name: "CORPORATE ASSIGNMENT OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR/WARRANTY DEED": {name: "CORR/WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED ASSIGNMENT OF LIEN": {name: "CORRECTED ASSIGNMENT OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED DEED OF TRUST": {name: "CORRECTED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED EXECUTORS DEED": {name: "CORRECTED EXECUTORS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED WITHOUT WARRANTY": {name: "DEED WITHOUT WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEPUTATION": {name: "DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION OF POOLED UNIT": {name: "DESIGNATION OF POOLED UNIT", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION/HOMESTEAD AFFIDAVIT": {name: "DESIGNATION/HOMESTEAD AFFIDAVIT", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEMENT & R/W": {name: "EASEMENT & R/W", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTOR'S DISTRIBUTION DEED": {name: "EXECUTOR'S DISTRIBUTION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTRS DEED": {name: "EXECUTRS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FEDERAL TAX LN": {name: "FEDERAL TAX LN", doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCING STMT": {name: "FINANCING STMT", doc_type: OTHER, grantors: other, grantees: other}
+  "GIFT DEED": {name: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GIFT WARRANTY DEED": {name: "GIFT WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HOME EQUITY AFFIDAVIT & AGREEMENT": {name: "HOME EQUITY AFFIDAVIT & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME EQUITY SECURITY INSTRUMENT": {name: "HOME EQUITY SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "HOMESTEAD DESIGNATION AFFIDAVIT": {name: "HOMESTEAD DESIGNATION AFFIDAVIT", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "INDEPENDENT EXECUTOR'S DEED": {name: "INDEPENDENT EXECUTOR'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE ASSIGNMENT": {name: "LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LIMITED POWER OF ATTORNEY": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "LOAN MODIFICATION AGREEMENT": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MEMORANDUM OF AGREEMENT": {name: "MEMORANDUM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMORANDUM OF OIL & GAS LEASE": {name: "MEMORANDUM OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF PIPELINE EASEMENT AGMT": {name: "MEMORANDUM OF PIPELINE EASEMENT AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF RIGHT-OF-WAY AGREEMENT": {name: "MEMORANDUM OF RIGHT-OF-WAY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL AND ROYALTY CONVEYANCE": {name: "MINERAL AND ROYALTY CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL AND ROYALTY DEED": {name: "MINERAL AND ROYALTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINERAL DISTRIBUTION DEED": {name: "MINERAL DISTRIBUTION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "NOTICE OF LIS PENDENS": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "NOTICE TO OPERATOR/REQ FOR STATE FUNDS": {name: "NOTICE TO OPERATOR/REQ FOR STATE FUNDS", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS ASSIGNMENT": {name: "OIL & GAS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS LEASE": {name: "OIL & GAS LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "PAID UP OIL & GAS LEASE": {name: "PAID UP OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL ASSIGMENT & BILL OF SALE": {name: "PARTIAL ASSIGMENT & BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL REL OF LIEN/DT": {name: "PARTIAL REL OF LIEN/DT", doc_type: OTHER, grantors: other, grantees: other}
+  "POOLING DESIGNATION": {name: "POOLING DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PUBLIC OFFICIAL BOND": {name: "PUBLIC OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PURCHASE MONEY DEED OF TRUST": {name: "PURCHASE MONEY DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "QUITCLAIM DEED": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QUITCLAIM MINERAL DEED": {name: "QUITCLAIM MINERAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RATIF OF LEASE": {name: "RATIF OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RATIFICATION AGREEMENT": {name: "RATIFICATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE CHILD SUPPORT LIEN": {name: "RELEASE CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "RELEASE OF LIEN/DT": {name: "RELEASE OF LIEN/DT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF LIS PENDENS": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OIL&GAS LEASE": {name: "RELEASE OIL&GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE/STATE TAX LIEN": {name: "RELEASE/STATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION OF TRUSTEE": {name: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF 1ST REFUSAL TO PURCHASE": {name: "RIGHT OF 1ST REFUSAL TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY EASEMENT": {name: "RIGHT OF WAY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SECURITY AGREEMENT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL W/D": {name: "SPECIAL W/D", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANTY DISTRIBUTION DEED": {name: "SPECIAL WARRANTY DISTRIBUTION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "STATEMENT OF OWNERSHIP & LOCATION": {name: "STATEMENT OF OWNERSHIP & LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB TRUSTEE DEED": {name: "SUB TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SURFACE USE AGREEMENT": {name: "SURFACE USE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX LIEN CONTRACT": {name: "TAX LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION FINANCING STATEMENT": {name: "TERMINATION FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER OF LIEN": {name: "TRANSFER OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER OF TAX LIEN": {name: "TRANSFER OF TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST AGREEMENT": {name: "TRUST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEE MINERAL DISTRIBUTION DEED": {name: "TRUSTEE MINERAL DISTRIBUTION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WARRANTY DEED W/VENDOR'S LIEN": {name: "WARRANTY DEED W/VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}

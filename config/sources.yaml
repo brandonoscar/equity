@@ -190,6 +190,64 @@ wa.garfield.recorder_index:
 wa.lincoln.recorder_index:
   min_interval_s: 3.0
 
+# Recorder indexes searched one recording day at a time with no name (src/equity/adapters/
+# day_index.py and its vendors bis_lookup.py (NC), edoctec_records.py (TX) and duprocess.py (MS);
+# one config per county in config/recorders/). min_interval_s: seconds between requests to the
+# county's site (the adapter refuses anything under 2). Seven eDocTec counties share
+# www.edoctecinc.com and two share mclennan.edoctec.com, so those wait 5 seconds: run them one at
+# a time. A day costs 2-3 requests to open the search plus one per page of results.
+
+nc.avery.recorder_index:
+  min_interval_s: 3.0
+
+nc.columbus.recorder_index:
+  min_interval_s: 3.0
+
+nc.mcdowell.recorder_index:
+  min_interval_s: 3.0
+
+nc.robeson.recorder_index:
+  min_interval_s: 3.0
+
+nc.transylvania.recorder_index:
+  min_interval_s: 3.0
+
+nc.yancey.recorder_index:
+  min_interval_s: 3.0
+
+tx.camp.recorder_index:
+  min_interval_s: 5.0
+
+tx.comanche.recorder_index:
+  min_interval_s: 5.0
+
+tx.coryell.recorder_index:
+  min_interval_s: 5.0
+
+tx.falls.recorder_index:
+  min_interval_s: 5.0
+
+tx.hardeman.recorder_index:
+  min_interval_s: 5.0
+
+tx.lampasas.recorder_index:
+  min_interval_s: 5.0
+
+tx.llano.recorder_index:
+  min_interval_s: 5.0
+
+tx.mitchell.recorder_index:
+  min_interval_s: 5.0
+
+tx.washington.recorder_index:
+  min_interval_s: 5.0
+
+ms.copiah.recorder_index:
+  min_interval_s: 3.0
+
+ms.lowndes.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

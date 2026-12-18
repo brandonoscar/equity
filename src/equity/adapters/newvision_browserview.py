@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from collections.abc import Iterator, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import Any, ClassVar
@@ -329,8 +329,16 @@ class NewVisionBrowserView(Adapter):
         docs: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
         for r in data["rows"]:
             docs[str(r["doc_id"])].append(r)
+        by_number: dict[str, int] = defaultdict(int)
+        for rows in docs.values():
+            cfn = str(rows[0].get("file_num") or "").strip()
+            if cfn:
+                by_number[cfn] += 1
+        shared = {cfn for cfn, n in by_number.items() if n > 1}
         for doc_id, rows in docs.items():
-            yield from self._document(fetched, today, doc_id, rows, data["details"].get(doc_id))
+            yield from self._document(
+                fetched, today, doc_id, rows, data["details"].get(doc_id), shared
+            )
 
     def _document(
         self,
@@ -339,11 +347,18 @@ class NewVisionBrowserView(Adapter):
         doc_id: str,
         rows: list[Mapping[str, Any]],
         detail: Mapping[str, Any] | None,
+        shared: Collection[str] = (),
     ) -> Iterator[NormalizedRow]:
         cfg = self.config
         first = rows[0]
         code = str(first.get("doc_type") or "").strip()
         key = doc_key(first.get("file_num"), code, first.get("book"), first.get("page"))
+        # The index can list two documents under one file number (seen on 2018-11-07, book
+        # 317 pages 4402 and 4404): each keeps its own key, its book and page or else its doc id.
+        shared_number = key if key in shared else None
+        if shared_number is not None:
+            where = doc_key("", code, first.get("book"), first.get("page")) or f"doc-{doc_id}"
+            key = f"{shared_number}:{where}"
         raw = {"rows": rows, "detail": detail}
         ctx = RecordContext(fetched, cfg.county_fips, key or f"doc-{doc_id}", "clerk_document",
                             raw)  # fmt: skip
@@ -353,6 +368,8 @@ class NewVisionBrowserView(Adapter):
             return ctx.fact("data_issue", issue_code=issue_code, target_table=table,
                             detail={"doc_id": doc_id, **detail})  # fmt: skip
 
+        if shared_number is not None:
+            yield issue("file_number_shared", "instrument", file_num=shared_number)
         recorded_on = iso_day(first.get("rec_date"))
         if not code or recorded_on is None or key is None:
             yield issue("missing_doc_type_or_recorded_date", "instrument", code=code,

@@ -370,7 +370,7 @@ def check_robots(status: int, text: str) -> None:
     if re.search(r"claude|anthropic", text, re.I):
         raise Refused(f"{BASE_URL}robots.txt names Claude crawlers")
     rp = urllib.robotparser.RobotFileParser()
-    rp.parse(text.splitlines())
+    rp.parse(text.lstrip("\ufeff").splitlines())  # a byte-order mark hides the first group
     for page in ("search.aspx", "results.aspx"):
         if not rp.can_fetch(USER_AGENT, BASE_URL + page):
             raise Refused(f"{BASE_URL}robots.txt disallows {page}")

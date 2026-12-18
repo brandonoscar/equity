@@ -1,0 +1,165 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "1161",
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 082C84",
+    "TESTOWNER 4837B7"
+   ],
+   "grantors": [
+    "TESTOWNER 5C25E5",
+    "TESTOWNER A86809",
+    "TESTOWNER 0BBDFE"
+   ],
+   "legal": [],
+   "number": "25-1271",
+   "page": "248"
+  },
+  {
+   "book": "1161",
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2DCB56",
+    "TESTOWNER 236AD7",
+    "TESTOWNER D6DD21"
+   ],
+   "grantors": [
+    "TESTOWNER 02BEBC",
+    "TESTOWNER E2DDCE"
+   ],
+   "legal": [],
+   "number": "25-1273",
+   "page": "250"
+  },
+  {
+   "book": "39",
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 451538"
+   ],
+   "grantors": [
+    "TESTOWNER 5EA4AB"
+   ],
+   "legal": [],
+   "number": "25-1272",
+   "page": "258"
+  },
+  {
+   "book": "1161",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 023892",
+    "TESTOWNER 62FF9A"
+   ],
+   "grantors": [
+    "TESTOWNER 737B91",
+    "TESTOWNER EBD6A2"
+   ],
+   "legal": [],
+   "number": "25-1265",
+   "page": "232"
+  },
+  {
+   "book": "540",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3EC48B",
+    "TESTOWNER 5A06EA"
+   ],
+   "grantors": [
+    "TESTOWNER 706E3E",
+    "TESTOWNER 62FF9A"
+   ],
+   "legal": [],
+   "number": "25-1266",
+   "page": "417"
+  },
+  {
+   "book": "1161",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D1A13E",
+    "TESTOWNER 48FFDD"
+   ],
+   "grantors": [
+    "TESTOWNER 0A3848"
+   ],
+   "legal": [],
+   "number": "25-1262",
+   "page": "227"
+  },
+  {
+   "book": "540",
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8ED78",
+    "TESTOWNER 5A06EA"
+   ],
+   "grantors": [
+    "TESTOWNER 5B97A8",
+    "TESTOWNER 01B3DC"
+   ],
+   "legal": [],
+   "number": "25-1264",
+   "page": "405"
+  },
+  {
+   "book": "1161",
+   "code": "RELEASE OF STATE TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3433FA",
+    "TESTOWNER EB0B3A"
+   ],
+   "grantors": [
+    "TESTOWNER 8BEF14"
+   ],
+   "legal": [],
+   "number": "25-1256",
+   "page": "217"
+  },
+  {
+   "book": "1161",
+   "code": "RELEASE OF STATE TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 48A753"
+   ],
+   "grantors": [
+    "TESTOWNER 8CD09E"
+   ],
+   "legal": [],
+   "number": "25-1257",
+   "page": "218"
+  },
+  {
+   "book": "1161",
+   "code": "AFFIDAVIT OF HEIRSHIP",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 08ADBF"
+   ],
+   "grantors": [
+    "TESTOWNER A5CF77"
+   ],
+   "legal": [],
+   "number": "25-1259",
+   "page": "221"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 62,
+ "total": 62,
+ "unit": "party rows"
+}

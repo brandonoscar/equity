@@ -73,6 +73,16 @@ sources:
   tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.wood.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  # eDocTec PublicRecords (Texas): abstracts of judgment as each county's type list names them.
+  tx.camp.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.comanche.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.coryell.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.falls.recorder_index: {ABSTRACT JUDGMENT: abstract}
+  tx.hardeman.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.lampasas.recorder_index: {ABSTRACT JUDGMENT: abstract}
+  tx.llano.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.mitchell.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
+  tx.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
   ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract,

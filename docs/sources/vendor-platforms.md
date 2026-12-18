@@ -35,7 +35,54 @@ Raw probe responses were kept out of the repository (they hold real names).
 | SCLandRecords (Avenu Insights) | 12 (SC) | **Out** | Account login, and the login page bans data mining, robots and spiders. |
 | Civitek Florida OCRS (clerk case search) | 31 (FL) | **Out** | Cloudflare Turnstile on the search page; the person search also needs a name. |
 | Judici (IL circuit clerks) | 82 (IL) | **Out** | The case search sits under `/courts/cases/`, which robots.txt disallows. Judici sells a "Civil Dispositions" subscription (judgments by period, with amounts): a paid, phase 3 route. |
+| BIS "The Lookup" (checked 2026-12-17; `search.<county>deeds.com`, `*.bislandrecords.com`) | 12 (NC) | **Built**, 6 counties (`bis_lookup.py`) | Disclaimer "Accept" POST, then the name form with both names blank and one recording day: one row per searched party (book, page, type code, legal, side), with `var totalRecords` as the day's total (the answer stops at 1000 rows, so a full day is flagged). The disclaimers limit liability and do not mention automation. Avery, Columbus, McDowell, Robeson, Transylvania and Yancey are configured. Bertie, Clay, Haywood, Macon and Mitchell answer robots.txt `Disallow: /` (out); Forsyth runs a different search page, not probed. Satisfactions name lenders on both sides, so they load as releases with neutral roles. |
+| BIS Online Record System (SC) | 6 (SC) | **Out** | robots.txt disallows `/` on all six (Abbeville, Barnwell, Florence, Georgetown, Laurens, York). |
+| eDocTec PublicRecords (`edoctecinc.com/<County>PublicRecords/`, `mclennan.edoctec.com`) | 9 (TX) | **Built**, 9 counties (`edoctec_records.py`) | ASP.NET MVC form (anti-forgery token) searched by a date range with no name: "N Documents" and "M Total Records" are printed, 200 rows a page, and the adapter refuses a day whose merged documents differ from N. No disclaimer or terms page (terms.html is 404), robots.txt allows. Seven counties share one host and two another, so they wait 5 s and should run one at a time. Abstracts of judgment name the creditor as grantor in the live rows. |
+| DuProcess Web Inquiry (`<host>/DuProcessWebInquiry/`) | 17 probed (MS) | **Built**, 2 counties (`duprocess.py`) | A JSON API behind the page: a count call ("Count", "Max") and a list call for one file date, no name. The page first asks `Account/isLoginRequired`; 14 counties answer true and show a login (out, and the adapter checks it before every search). Copiah and Lowndes answer false and carry a "Disclaimer and User Agreement" with no automation clause. The list gives only the first grantor and grantee of each instrument. Forrest, Pike and Tate answer 403, Pearl River 404, Rankin's robots.txt 500, Noxubee did not answer, Madison's API answers an HTML page (out). Marion runs a newer single-page app whose disclaimer could not be read (held). |
+| Delta Computer Systems (`deltacomputersystems.com`) | 4 (MS) | **Out** | Terms ban automated access, scraping and bots. |
+| EagleWeb (Tyler) | 23 (CA, CO, MI, MT, NC, PA, UT, WA) | **Out** | Search needs a guest login. |
+| Logan Systems | 27 (NC 18, VA 9) | **Out** | Blazor app over a SignalR socket: no HTTP search to call; Albemarle's robots.txt disallows. |
+| masslandrecords.com, nylandrecords.com | 8 (MA), 2 (NY) | **Out** | Challenge page on the search. |
+| crmspublic.com, arcountyrecords.com | 3 (MS), 2 (AR) | **Out** | robots.txt disallows the search; arcountyrecords' robots.txt names Claude. |
+| NJ county clerks (NewVision SearchNG, PRESS) | 9 (NJ) | **Out** here | Atlantic, Camden, Mercer, Ocean and Bergen offer BrowserView (another session's platform) or a desktop client; Burlington and Passaic need a guest login or disallow in robots.txt; Monmouth answers 403, Cape May's robots.txt 503, Essex did not answer. |
+| Helion DigitalResearchRoom, Mediciland | 9 (OR 7, NV, WA), 2 (UT) | Not finished | Script-built pages behind a disclaimer; no gate found, the search route is not yet traced. |
+| theCountyRecorder.com | 6 (AZ) | Not finished | ASP.NET disclaimer for informational use, no automation clause; the date search is not yet traced. |
+| Computer Arts | 2 (ID) | Not finished | A date-only GET answers (about 12 documents a day) but prints no total, so completeness would rest on instrument-number continuity. |
+| landweb.dll, LandShark, landTract (MI) | 5 (MI) | Not finished | Stateful IntraWeb and similar apps; not traced. |
 | Tyler Self-Service, Virginia circuit clerks | 3 | Owner's call | Hanover, Rockingham and Harrisonburg pass every technical check, but Rockingham's disclaimer cites Va. Code 17.1-293: data "is not to be sold or posted on any other website or in any way redistributed to any third party". |
+
+## Clerk judgment searches (first pass, 2026-12-17)
+
+From the survey's free-search court sites (TN 67, WV 34, FL 30, CA 28, TX 23 rows read), by
+page markers, robots.txt and one county per cluster; no adapter came out of it.
+
+| Platform | Rows | Verdict | Why |
+|---|---|---|---|
+| Local Government Corporation court records (`<county>.tncrtinfo.com`) | 64 (TN) | **Out** | robots.txt is `Disallow: /` (Bedford read; the file starts with a byte-order mark, which hid the rule from Python's robots parser until `http.py` was fixed), and the search sits behind a "check the box" CAPTCHA. |
+| Compiled Technologies IDX (WV) | 29 | Owner's call | The Compiled Technologies platform in the verdicts table (browser fingerprint); Harrison, Monongalia and Wetzel show a reCAPTCHA (out). |
+| eDocTec PublicRecords (TX) | 7 | Built above | The county clerk's records search; abstracts of judgment load through the recorder adapter. |
+| California superior courts | 28 | **Out** | 18 load reCAPTCHA, one a Cloudflare challenge, the rest need an account (Sacramento, Placer) or search by name or case only. |
+| Florida clerks | 30 | **Out** for now | Most carry reCAPTCHA, Turnstile or a Cloudflare challenge; the rest need a login (Alachua, Lake, Polk, Sarasota) or were not traced. |
+
+## Owner decisions from the 2026-12-17 pass
+
+- **DuProcess logins.** 14 Mississippi counties answer `isLoginRequired: true` while their
+  search API still answers without one. Read as a login gate (out); a few count calls were sent
+  to them before the flag was found, and nothing from them was kept.
+- **One host, many counties.** Seven eDocTec counties share `www.edoctecinc.com`, two share
+  `mclennan.edoctec.com`: 5 s apart each, and they should not run in parallel.
+- **Types that are guesses.** Yancey NC's `MI` is excluded as a military discharge; NC
+  satisfactions (`SAT`, `SF`, `SATIS`) load as releases with neutral roles; DuProcess releases
+  read lender to borrower from live rows. Each config's TODO header lists them.
+- **Judgment liens in NC and MS.** No `judgment_filings.yaml` entry: which recorded documents
+  are judgment liens there is the owner's call. Texas abstracts on eDocTec are listed.
+- **Thin rows.** DuProcess lists only the first grantor and grantee per instrument; the parcel
+  id it prints stays in the legal text (no instrument-to-parcel link yet).
+- **Held.** Marion MS (new app, disclaimer not readable), Forsyth NC (other BIS page), Helion,
+  theCountyRecorder, Computer Arts, Mediciland and the Michigan apps (rows above).
+- **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
+  nylandrecords and Delta counties would need the office's own bulk export or a records
+  request; Judici sells civil dispositions (above). Nothing was sent.
 
 ## Adding a Tyler Self-Service county
 
