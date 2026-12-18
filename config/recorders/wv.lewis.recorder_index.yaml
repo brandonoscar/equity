@@ -1,0 +1,201 @@
+# Lewis County, WV: the county clerk's index on Compiled
+# Technologies IDX Search (http://inquiry.lewiscountywv.org/Default.aspx).
+# Read by the generic adapter
+# src/equity/adapters/compiled_idx.py (platform: compiled_idx).
+#
+# Drafted by equity.adapters.compiled_idx_scaffold on 2026-12-17 from
+# the county's own type list (161 types) and a sample search of
+# 2026-11-02..2026-11-13 (723 rows), index sides:
+# GRANTOR, GRANTEE, CREDITOR, DEBTOR, GROOM, BRIDE, DECEASED, INFANT, ASSIGNOR, ASSIGNEE.
+# How each type was mapped:
+#   default 75, excluded 8, idx_rule 34, idx_rule_checked 4, lexicon 25, ne_rule_neutral 1, ne_rule_unsampled 1, rule 6
+# (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
+# lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
+# OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
+# pooled sample, contradicted there (other/other), or too few rows to check).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CREDITOR and DEBTOR sides name their own roles (lender and borrower on a deed of
+#    trust or mortgage code); GRANTOR / GRANTEE roles as above;
+#  - WV: which clerk entries are judgment liens is the owner's call; judgments load
+#    as COURT_ORDER (an abstract as ABSTRACT_OF_JUDGMENT) and no judgment_filings.yaml
+#    entry is made. Judgment types on this county's list: EXECUTION; EXECUTION BACK INDEXED DOCUMENT; EXECUTION N/F; JUDGMENT; JUDGMENT BACK INDEXED DOCUMENT; JUDGMENT NO FEE
+#  - exclude_codes: vital, family, child-support, criminal, medical and military
+#    records are dropped before anything is stored (the adapter also drops any row on
+#    a GROOM, BRIDE, DECEASED or INFANT side).
+platform: compiled_idx
+source_id: wv.lewis.recorder_index
+name: Lewis County WV Clerk index (Compiled Technologies IDX Search)
+county_name: Lewis
+county_fips: "54041"
+base_url: http://inquiry.lewiscountywv.org/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 2.5
+skip_names: ["PUBLIC", "THE PUBLIC", "UNKNOWN"]
+terms:
+  url: http://inquiry.lewiscountywv.org/Default.aspx
+  summary: "The Lewis County Clerk's IDX Search (Compiled Technologies) shows no terms of use, disclaimer or automated-access clause on its search page (checked 2026-12-17); compiled-technologies.com has no terms page and its robots.txt allows all. The index search is free and opens without a login; no CAPTCHA or bot challenge was served. robots.txt is not found (HTTP 404, an HTML page: RFC 9309, no restrictions). The page posts a browser fingerprint to Default.aspx/setsession: under the owner's 2026-12-17 ruling the adapter sends one fixed value, the SHA-256 of the project's declared user agent. Requests are spaced min_interval_s apart."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-17: owner allowed Compiled Technologies IDX although each page fingerprints the browser and posts a hash to Default.aspx/setsession, sending one fixed value derived from the declared user agent (never a real fingerprint, never rotated); every office gate (terms, robots.txt, logins, CAPTCHAs) still applies"
+codes:
+  "AFFIDAVIT OF NONPRODUCTION": {name: "AFFIDAVIT OF NONPRODUCTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT TO EXTEND LEASE": {name: "AFFIDAVIT TO EXTEND LEASE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT MISCELLANEOUS": {name: "AGREEMENT MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT MISCELLANEOUS NO FEE": {name: "AGREEMENT MISCELLANEOUS NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT NO FEE": {name: "AGREEMENT NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT-DEED BOOK": {name: "AGREEMENT-DEED BOOK", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF DEED OF TRUST": {name: "AMENDMENT OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "ANCILLARY AFFIDAVIT INTESTATE": {name: "ANCILLARY AFFIDAVIT INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANCILLARY AFFIDAVIT TESTATE": {name: "ANCILLARY AFFIDAVIT TESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNUAL R&D": {name: "ANNUAL R&D", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT AFFIDAVIT": {name: "APPOINTMENT AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRAISEMENT": {name: "APPRAISEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRAISEMENT-OUT OF COUNTY": {name: "APPRAISEMENT-OUT OF COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "APPRAISEMENT/AFFIDAVIT": {name: "APPRAISEMENT/AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN & AGREE OF LLC": {name: "ASSIGN & AGREE OF LLC", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASSIGNMENT BACK INDEXED DOCUMENT": {name: "ASSIGNMENT BACK INDEXED DOCUMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASSIGNMENT OF OIL AND GAS": {name: "ASSIGNMENT OF OIL AND GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASSIGNMENT OF WORKING INTEREST": {name: "ASSIGNMENT OF WORKING INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT, BILL OF SALE": {name: "ASSIGNMENT, BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND ENCUMBRANCE": {name: "BOND ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELATION OF TITLE": {name: "CANCELATION OF TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CEMETERY MARKER": {name: "CEMETERY MARKER", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT OF INCORPORATION": {name: "CERT OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT OF LIMITED PARTNERSHIP": {name: "CERT OF LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF CANCELLATION": {name: "CERTIFICATE OF CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF CERTIFICATION": {name: "CERTIFICATE OF CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF REDEMPTION": {name: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF SALE": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUE NAME": {name: "CERTIFICATE OF TRUE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE OF NAME": {name: "CHANGE OF NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE OF NAME NO FEE": {name: "CHANGE OF NAME NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHURCH TRUSTEE": {name: "CHURCH TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHURCH TRUSTEE BACK INDEXED DOCUMENT": {name: "CHURCH TRUSTEE BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CITY LIEN": {name: "CITY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "CITY LIEN BACK INDEXED DOCUMENT": {name: "CITY LIEN BACK INDEXED DOCUMENT", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "CONTINUATION BOND": {name: "CONTINUATION BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTIVE DEED": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRECTIVE DEED OF TRUST": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY SALE BOOK MISC": {name: "COUNTY SALE BOOK MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT & RESTRICTIONS": {name: "COVENANT & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED BACK INDEXED DOCUMENT": {name: "DEED BACK INDEXED DOCUMENT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED NO FEE": {name: "DEED NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED OF TRUST NO FEE": {name: "DEED OF TRUST NO FEE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED WITH PLAT": {name: "DEED WITH PLAT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED WITH PLAT NO FEE": {name: "DEED WITH PLAT NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCHARGE BACK INDEXED DOCUMENT": {name: "DISCHARGE BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DT BACK INDEXED DOCUMENT": {name: "DT BACK INDEXED DOCUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ELECTION RECORD": {name: "ELECTION RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "ELECTION RECORD BACK INDEXED DOCUMENT": {name: "ELECTION RECORD BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE CLAIM": {name: "ESTATE CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE DOCUMENT": {name: "ESTATE DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE LIEN": {name: "ESTATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTATE RELEASE": {name: "ESTATE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTION": {name: "EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
+  "EXECUTION BACK INDEXED DOCUMENT": {name: "EXECUTION BACK INDEXED DOCUMENT", doc_type: EXECUTION, grantors: other, grantees: other}
+  "EXECUTION N/F": {name: "EXECUTION N/F", doc_type: EXECUTION, grantors: other, grantees: other}
+  "FICTITIOUS NAME": {name: "FICTITIOUS NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "FID ORDER": {name: "FID ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY BACK INDEXED DOCUMENT": {name: "FIDUCIARY BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY BOND": {name: "FIDUCIARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY BOND NO FEE": {name: "FIDUCIARY BOND NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY COMMISSIONER ORDER": {name: "FIDUCIARY COMMISSIONER ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY RECORD": {name: "FIDUCIARY RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "FIN. STATEMENT (TDB)": {name: "FIN. STATEMENT (TDB)", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FIXTURE FILING": {name: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "HEIRSHIP AFFIDAVIT": {name: "HEIRSHIP AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "INVENTORY BACK INDEXED DOCUMENT": {name: "INVENTORY BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "INVENTORY DOC NO FEE": {name: "INVENTORY DOC NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "INVENTORY DOCUMENT": {name: "INVENTORY DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGMENT BACK INDEXED DOCUMENT": {name: "JUDGMENT BACK INDEXED DOCUMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JUDGMENT NO FEE": {name: "JUDGMENT NO FEE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "LEASE AMENDMENT": {name: "LEASE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE MODIFICATION": {name: "LEASE MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LIS PENDENS BACK INDEXED DOCUMENT": {name: "LIS PENDENS BACK INDEXED DOCUMENT", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LIS PENDENS NO FEE": {name: "LIS PENDENS NO FEE", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LODGED WILL": {name: "LODGED WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "MANUFACTURED HOME CERT AFFIX": {name: "MANUFACTURED HOME CERT AFFIX", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MECHANICS LIEN BACK INDEXED DOCUMENT": {name: "MECHANICS LIEN BACK INDEXED DOCUMENT", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MECHANICS LIEN NO FEE": {name: "MECHANICS LIEN NO FEE", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC RECORDS BACK INDEXED DOCUMENT": {name: "MISC RECORDS BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS RECORDS": {name: "MISCELLANEOUS RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS RECORDS NO FEE": {name: "MISCELLANEOUS RECORDS NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "NON PROBATE": {name: "NON PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF REDEMPTIONS": {name: "NOTICE OF REDEMPTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL BOND": {name: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL OATH OF OFFICE": {name: "OFFICIAL OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL OATH OF OFFICE BACK INDEXED DOCUMENT": {name: "OFFICIAL OATH OF OFFICE BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER BOOK": {name: "ORDER BOOK", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL ASSIGNMENT OF LEASE": {name: "PARTIAL ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PLAN SHEETS - RIGHT OF WAY": {name: "PLAN SHEETS - RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT IN DEED BOOK": {name: "PLAT IN DEED BOOK", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT IN FILE FOLDER": {name: "PLAT IN FILE FOLDER", doc_type: OTHER, grantors: other, grantees: other}
+  "POA DEED BK NF": {name: "POA DEED BK NF", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "POWER OF ATTORNEY BACK INDEXED DOCUMENT": {name: "POWER OF ATTORNEY BACK INDEXED DOCUMENT", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "POWER OF ATTORNEY NO FEE": {name: "POWER OF ATTORNEY NO FEE", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "PRIMARY PRECINCT RECORD BACK INDEXED DOCUMENT": {name: "PRIMARY PRECINCT RECORD BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RECORD OF DELINQUENT LAND": {name: "RECORD OF DELINQUENT LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE BACK INDEXED DOCUMENT": {name: "RELEASE BACK INDEXED DOCUMENT", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE NO FEE": {name: "RELEASE NO FEE", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE OF LEASE": {name: "RELEASE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REPORT OF SALE": {name: "REPORT OF SALE", doc_type: TRUSTEE_REPORT, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SALES LISTING FORM": {name: "SALES LISTING FORM", doc_type: OTHER, grantors: other, grantees: other}
+  "SETTLEMENT": {name: "SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SETTLEMENT FILED": {name: "SETTLEMENT FILED", doc_type: OTHER, grantors: other, grantees: other}
+  "SETTLEMENT OUT OF COUNTY": {name: "SETTLEMENT OUT OF COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE INTESTATE-OLD": {name: "SMALL ESTATE INTESTATE-OLD", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX LIEN": {name: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN NO FEE": {name: "TAX LIEN NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH": {name: "TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRANSFER ON DEATH REVOKE": {name: "TRANSFER ON DEATH REVOKE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEE REPORT OF SALE": {name: "TRUSTEE REPORT OF SALE", doc_type: TRUSTEE_REPORT, grantors: other, grantees: other}
+  "UCC BACK INDEXED DOCUMENT (UCC BOOK)": {name: "UCC BACK INDEXED DOCUMENT (UCC BOOK)", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FIN. STMT (UCC BOOK)": {name: "UCC FIN. STMT (UCC BOOK)", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER OF APPOINTMENT": {name: "WAIVER OF APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER OF FINAL SETTLEMENT": {name: "WAIVER OF FINAL SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL BACK INDEXED DOCUMENT": {name: "WILL BACK INDEXED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL PREV. LODGED": {name: "WILL PREV. LODGED", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL-OUT OF COUNTY": {name: "WILL-OUT OF COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "BIRTH": "BIRTH"
+  "BIRTH RECORD": "BIRTH RECORD"
+  "DEATH": "DEATH"
+  "DEATH OUT OF COUNTY": "DEATH OUT OF COUNTY"
+  "DEATH OUT OF COUNTY VITALS": "DEATH OUT OF COUNTY VITALS"
+  "DEATH RECORD": "DEATH RECORD"
+  "MARRIAGE LICENSE": "MARRIAGE LICENSE"
+  "MARRIAGE LICENSE BACK INDEXED DOCUMENT": "MARRIAGE LICENSE BACK INDEXED DOCUMENT"
