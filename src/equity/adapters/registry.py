@@ -180,6 +180,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -282,6 +283,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
     *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
+    *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

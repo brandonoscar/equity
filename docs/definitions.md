@@ -497,6 +497,23 @@ types (`RELEASE`, `PARTIAL_RELEASE`): lien status reads `RELEASE` to close a lie
 way is `EASEMENT` (V0051). None of these types is in `config/doc_types.yaml`, so none is a lien
 or an encumbrance in the temporal views.
 
+### Year-dated recorded documents (`instrument_year`, `instrument_year_party`; V0059)
+
+A recorded document whose index gives the year it was recorded but not the day, and no
+instrument number: the Washington State Archives' land-records index (platform
+`wa_digital_archives`). Such a document is not an `instrument`, whose `recorded_on` is a day;
+a made-up day would be a guess.
+
+| Column | Definition |
+|---|---|
+| `instrument_year.record_id` | the source's own id of the document (the archive's record link); the document's parties share it |
+| `instrument_year.recorded_year` | the calendar year the index says the document was recorded. A year, never a date: no ordering within a year, no "after the debt date" test unless the debt's whole year is earlier or later |
+| `instrument_year.doc_type` | the same vocabulary as `instrument.doc_type`, mapped from the index's type name in the county's `config/recorders/` file |
+| `instrument_year_party.role` | the same roles as `instrument_party.role`, mapped from the index's party label for that document type (or the title's default); a label naming two roles at once (`Beneficiary/Trustee`, `Borrower/Beneficiary`) is `other` |
+
+Nothing that reads `instrument` (lien status, priority, transfers, chain of title) sees these
+documents.
+
 ### Chain of title from the deed indexes (`ownership_period`; search index `ownership_periods`)
 Rule `chain_of_title.deed_chain` v1 (`equity.chain_of_title`). One chain per parcel and source:
 the source's DEED instruments tied to the parcel (`instrument_parcel`) with a recording date.
