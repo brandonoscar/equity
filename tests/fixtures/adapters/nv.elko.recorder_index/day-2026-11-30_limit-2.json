@@ -1,0 +1,969 @@
+{
+ "capped": false,
+ "columns": [
+  "number",
+  "eye",
+  "list",
+  "status",
+  "consideration",
+  "placeholder",
+  "directname",
+  "reversename",
+  "recorddate",
+  "sectiontownshiprangequarter",
+  "documenttype",
+  "booktype",
+  "book",
+  "page",
+  "instrumentnumber",
+  "documentlinks",
+  "comments",
+  "legal",
+  "section",
+  "township",
+  "range",
+  "imagecount",
+  "docid",
+  "doclinks"
+ ],
+ "day": "2026-11-30",
+ "record_count": 5000,
+ "records_total": 67,
+ "rows": [
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159549",
+   "documenttype": "DEED",
+   "instrumentnumber": "872742",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER F93C96",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C92E16 LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159550",
+   "documentlinks": [
+    "838178"
+   ],
+   "documenttype": "MOD OF AGREEMENT",
+   "instrumentnumber": "872743",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER BA7629",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F13AB4",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 8EA4A5",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159551",
+   "documentlinks": [
+    "854260"
+   ],
+   "documenttype": "SUB/TRUSTEE",
+   "instrumentnumber": "872744",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER DB0A44",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 12167C LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BF2DAC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 43DBA2",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159552",
+   "documentlinks": [
+    "853935"
+   ],
+   "documenttype": "RELEASE",
+   "instrumentnumber": "872745",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9780DD",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 32CAB6",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 42F4CF CORP",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER E1C171",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159553",
+   "documentlinks": [
+    "761267"
+   ],
+   "documenttype": "SUB/TRUSTE>RECONVEYANCE",
+   "instrumentnumber": "872746",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 6ED64A",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 712E9B CO",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 854EBC CO",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159554",
+   "documentlinks": [
+    "745783"
+   ],
+   "documenttype": "NOTICE OF SALE",
+   "instrumentnumber": "872747",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER F05E9C",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F7BCE4",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER E4C18D LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159555",
+   "documentlinks": [
+    "840897",
+    "872061"
+   ],
+   "documenttype": "RESCIS/NOT/DEFAULT",
+   "instrumentnumber": "872748",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 2EFA82",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BB5E98 CORP",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0C4ADE LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F62FE5",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159557",
+   "documentlinks": [
+    "498186"
+   ],
+   "documenttype": "SUB/TRUSTE>RECONVEYANCE",
+   "instrumentnumber": "872749",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 7047DF",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BAA3D1",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C3C0FF",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159558",
+   "documentlinks": [
+    "839332"
+   ],
+   "documenttype": "MOD OF AGREEMENT",
+   "instrumentnumber": "872750",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 45528F",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER E93C4A",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0C4ADE LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159560",
+   "documenttype": "RIGHT TO RANCH AND FARM",
+   "instrumentnumber": "872752",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER E6D6D7",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 6A5273",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159561",
+   "documentlinks": [
+    "646313"
+   ],
+   "documenttype": "ASSIGN D/T",
+   "instrumentnumber": "872753",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER AE6769",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 727AB5",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7A6F5A LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER DE4FFD",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159565",
+   "documenttype": "QUITCLAIM DEED",
+   "instrumentnumber": "872754",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 203E29",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 780718",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7034F6",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER B73C2B",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159566",
+   "documentlinks": [
+    "872294"
+   ],
+   "documenttype": "DEED/CORECT/RE-RECORD",
+   "instrumentnumber": "872755",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 960165",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7FFCC5",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 392F11",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159567",
+   "documentlinks": [
+    "866003"
+   ],
+   "documenttype": "RELEASE/LIEN",
+   "instrumentnumber": "872756",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9D2019 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 13D688",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER E63D08",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159569",
+   "documentlinks": [
+    "728128"
+   ],
+   "documenttype": "FORCLOS MEDIATION",
+   "instrumentnumber": "872757",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 68EAE4",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER DE31E9",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 03B3A5",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159570",
+   "documentlinks": [
+    "863513"
+   ],
+   "documenttype": "RELEASE/LIEN",
+   "instrumentnumber": "872758",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9D2019 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER E94335",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159571",
+   "documentlinks": [
+    "831736"
+   ],
+   "documenttype": "RECONVEYANCE",
+   "instrumentnumber": "872759",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER BEC706",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 5BD8B5",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0012FB CORP",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159572",
+   "documentlinks": [
+    "831737"
+   ],
+   "documenttype": "RECONVEYANCE",
+   "instrumentnumber": "872760",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 31EF3F",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER DD68D0",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0012FB CORP",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159573",
+   "documenttype": "DEED",
+   "instrumentnumber": "872761",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 7A1505",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 945C0D",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 06D3A6",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159578",
+   "documenttype": "JUDGMENT",
+   "instrumentnumber": "872762",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 9F3A1D",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER E634CE",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F1E8EF",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159575",
+   "documenttype": "DEED OF TRUST",
+   "instrumentnumber": "872764",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 6247EA",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 1923E0 LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F62FE5",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159576",
+   "documenttype": "RIGHT TO RANCH AND FARM",
+   "instrumentnumber": "872765",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 6247EA",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159577",
+   "documenttype": "RANGE LAND DISCLOSURE",
+   "instrumentnumber": "872766",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER BF628D",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 9D4B79",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 6247EA",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159579",
+   "documentlinks": [
+    "783924"
+   ],
+   "documenttype": "SATISFACTN/JUDGMENT",
+   "instrumentnumber": "872767",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER E1BC7C",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 88C913",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0FC618",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159580",
+   "documenttype": "QUITCLAIM DEED",
+   "instrumentnumber": "872768",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 73EEF7",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C116E0",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER D45C3E",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 3C7291",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159584",
+   "documenttype": "DEED OF TRUST",
+   "instrumentnumber": "872772",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 7F7D6C",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 430B03",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0C4ADE LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER F62FE5",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159585",
+   "documenttype": "RANGE LAND DISCLOSURE",
+   "instrumentnumber": "872773",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER FA2508",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER A5B190",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7F7D6C",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 430B03",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159591",
+   "documenttype": "LIEN",
+   "instrumentnumber": "872776",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 31FC07",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER B5092A LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "MG",
+   "consideration": "TEST",
+   "doc_id": "1159613",
+   "documentlinks": [
+    "863327"
+   ],
+   "documenttype": "MING LOC CERT AMENDED",
+   "instrumentnumber": "872783",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 988FCA",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BC7400 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "MG",
+   "consideration": "TEST",
+   "doc_id": "1159614",
+   "documentlinks": [
+    "863329"
+   ],
+   "documenttype": "MING LOC CERT AMENDED",
+   "instrumentnumber": "872784",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 489855",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BC7400 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "MG",
+   "comments": "TEST",
+   "consideration": "TEST",
+   "doc_id": "1159616",
+   "documenttype": "MING LOC MAP AMENDED",
+   "instrumentnumber": "872786",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 1C5528",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BC7400 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "MG",
+   "comments": "TEST",
+   "consideration": "TEST",
+   "doc_id": "1159620",
+   "documenttype": "MING LOC MAP AMENDED",
+   "instrumentnumber": "872790",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER CFE649",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BC7400 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159635",
+   "documentlinks": [
+    "442005"
+   ],
+   "documenttype": "DEATH OF TRUSTEE",
+   "instrumentnumber": "872801",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 7CDDFC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 3C0683",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F27B16",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 664539",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 6D129C",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "O",
+   "consideration": "TEST",
+   "doc_id": "1159644",
+   "documenttype": "DEATH OF TRUSTEE",
+   "instrumentnumber": "872804",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER E0A5D5",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 2D8DAC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER B99966",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 5C5293",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  },
+  {
+   "booktype": "TR",
+   "consideration": "TEST",
+   "doc_id": "1159652",
+   "documentlinks": [
+    "740117"
+   ],
+   "documenttype": "DEATH OF GRANTOR",
+   "instrumentnumber": "872810",
+   "page": "0000",
+   "parties": [
+    {
+     "name": "TESTOWNER 717D5E",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER DE1600",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "11/30/2026",
+   "status": "V"
+  }
+ ]
+}

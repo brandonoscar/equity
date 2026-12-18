@@ -397,6 +397,24 @@ publisher_updates:
   fl.martin.recorder_index: null
   fl.santa_rosa.recorder_index: null
   fl.wakulla.recorder_index: null
+  fl.okeechobee.recorder_index: null
+  nh.merrimack.recorder_index: null
+  nv.churchill.recorder_index: null
+  nv.elko.recorder_index: null
+  co.eagle.recorder_index: null
+  co.grand.recorder_index: null
+  wa.chelan.recorder_index: null
+  wa.douglas.recorder_index: null
+  fl.osceola.recorder_index: null
+  ca.modoc.recorder_index: null
+  ca.siskiyou.recorder_index: null
+  fl.brevard.recorder_index: null
+  fl.highlands.recorder_index: null
+  nj.hudson.recorder_index: null
+  sc.pickens.recorder_index: null
+  pa.dauphin.recorder_index: null
+  ca.nevada.recorder_index: null
+  wa.pend_oreille.recorder_index: null
   ky.fayette.recorder_index: null
   ms.desoto.recorder_index: null
   nj.union.recorder_index: null

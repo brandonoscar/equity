@@ -1,0 +1,147 @@
+# Contra Costa County (CA) Clerk-Recorder: the recorded-document index behind the public
+# search site (RecorderWorks, https://crsecurepayment.com/RW/, titled "Welcome to the Contra
+# Costa County Clerk-Recorder's Official Records Index", with the Clerk-Recorder's address and
+# a link to contracostavote.gov). Read by src/equity/adapters/recorderworks.py (one generic
+# adapter for every RecorderWorks county; this file is one county).
+#
+# Same platform as config/recorders/ca.san_mateo.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA on the search
+# page or in a search answer (2026-12-17). Contra Costa's type codes are numbers; its result
+# rows add a class to the party containers ("GrtContainer combinedResulItem"), which the
+# adapter reads since 2026-12-17. Index from 1986-01-01; read 2026-12-17: 296 type codes,
+# indexed through 2026-12-16 (one day behind). On 2026-12-08 a search of abstracts, liens,
+# mechanic's liens, releases and satisfactions found 78 documents and one of deeds, trust
+# deeds, reconveyances, substitutions, assignments and foreclosure notices 246. No amounts,
+# no APN, no citation of the released document: instruments join to people by name only.
+#
+# Party direction read on November-December 2026 results (TODO(Brandon): confirm every
+# mapping):
+#  - ABSTRACT JUDGMENT: grantor = the debtor (98 of 98 grantors people or businesses),
+#    grantee = the creditor (banks, debt buyers; 91 abstracts 2026-11-16..12-12).
+#  - LIEN (10) is STATUTORY_LIEN: grantor = the debtor, grantee = the agency. Of 400 liens
+#    2026-11-16..12-12 the grantees were the county tax collector (177), the Franchise Tax
+#    Board (147), CDTFA (34), EDD (14) and the IRS / Treasury (14): state, county and federal
+#    tax liens share the code, so none of the tax-lien types fits all of them.
+#  - RELEASE (13) and SATISFACTION (194): grantor = the creditor (tax collector, FTB, CDTFA,
+#    IRS, banks), grantee = the debtor (310 of 377 RELEASE grantee names people).
+#  - MECHANICS LIEN: grantor = the owner, grantee = the lienor.
+#  - DEED OF TRUST, MORTGAGE, MODIFICATION AGR / DT: grantor = borrower, grantee = lender.
+#    RECONVEYANCE: no grantor, grantee = the borrower.
+#  - SUBSTITUTION OF TRUSTEE keeps neutral roles: of 189 (2026-12-01..12-12) the grantors
+#    were people (294 names) and lenders (149), the grantees title companies (121) and
+#    lenders (43); the index does not say which grantor is the trustor.
+#  - ASSIGNMENT DEED TR and ASSIGNMENT: grantor = assignor (lenders, with the borrowers also
+#    listed among the grantors: 71 of 144 grantor names were people), grantee = assignee.
+#  - JUDGMENT (75) is COURT_ORDER, as San Mateo's and Orange's: a recorded judgment is not
+#    itself a money-judgment lien in California; the abstract is (CCP 697.310). One seen
+#    2026-12-01..12-12.
+#  - Not seen in the samples (mapped by name, direction as the codes above): GARBAGE LIEN,
+#    RELEASE LIEN, PARTIAL RELEASE, PARTIAL SATISFACTION, CONSTRUCTION DEED OF TRUST, AMENDED
+#    DEED TRUST, RELEASE OF MORTGAGE, PARTIAL RECONVEYANCE, AMENDED JUDGMENT, WRIT, NOTICE
+#    ATTACHMENT, NOTICE LEVY.
+#  - Child-support records: SUPPORT JUDGMENT / ORDER (130) and AMD CHILD SUPPORT ORDER (131)
+#    are never searched; the Department of Child Support Services' releases share RELEASE
+#    (4 of 284 in the sample), so rows naming a child-support agency are dropped unstored
+#    (exclude_parties).
+#  - The county site (contracostavote.gov) answers automated requests with an AWS WAF
+#    challenge, which was not attempted, so the county's own web terms were not read. Read
+#    them in a browser and confirm crsecurepayment.com is the county's own index host before
+#    the first build.
+#
+# HELD OUT (owner decision 2026-12-17): not registered until the owner has read the county's
+# terms in a browser and confirmed the index host (above). Then set enabled: true and record
+# a scrubbed fixture (tests/fixtures/adapters/ca.contra_costa.recorder_index/, one day).
+platform: recorderworks
+enabled: false
+source_id: ca.contra_costa.recorder_index
+name: Contra Costa County Clerk-Recorder (CA)
+county_fips: "06013"
+base_url: https://crsecurepayment.com/RW/
+# First recording day to load. The index reaches back to 1986.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (the index ran one
+# day behind on 2026-12-17; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests (a landing page, an options post and ~15-20 searches and pages
+# a day).
+min_interval_s: 3.0
+rows_per_page: 100
+skip_names: []
+# Rows naming a party that matches are dropped as they are read, never stored.
+exclude_parties: ["CHILD SUPPORT"]
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices and orders, mixes doc types. About 15 searches and their pages a day.
+search_groups:
+  - ["1"]                                 # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - ["10", "122"]                         # STATUTORY_LIEN
+  - ["121"]                               # MECHANICS_LIEN
+  - ["13", "191", "194"]                  # RELEASE creditor -> debtor
+  - ["193", "196"]                        # PARTIAL_RELEASE creditor -> debtor
+  - ["7", "101"]                          # DEED_OF_TRUST
+  - ["25"]                                # MORTGAGE
+  - ["50", "100"]                         # MODIFICATION borrower -> lender
+  - ["12", "28"]                          # RELEASE lender -> borrower
+  - ["181"]                               # PARTIAL_RELEASE lender -> borrower
+  - ["4", "60"]                           # ASSIGNMENT
+  - ["18"]                                # SUBSTITUTE_TRUSTEE (neutral roles)
+  - ["6", "90", "92", "93"]               # DEED
+  - ["170", "171", "168", "201", "167", "174", "56", "75", "76", "86", "129", "126", "251"]
+# Codes never searched (data minimization or no use here): support judgments and orders (130,
+# 131), annulments (83), military discharges (23), birth and death certificates from abroad
+# (410, 415), death affidavits (2, 42), transfer-on-death deeds (213), orders and decrees
+# (5, 70, 74), letters, maps, UCC filings, the pre-1986 "OB_" book types, and every other
+# code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments, writs and levies
+  "1": {name: "ABSTRACT JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "75": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "76": {name: "AMENDED JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "86": {name: "WRIT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "129": {name: "NOTICE ATTACHMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "126": {name: "NOTICE LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  # tax and other liens, and their releases
+  "10": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "122": {name: "GARBAGE LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "121": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "13": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "191": {name: "RELEASE LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "194": {name: "SATISFACTION", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "193": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "196": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  # trust deeds and mortgages
+  "7": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "101": {name: "CONSTRUCTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "25": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "50": {name: "MODIFICATION AGR / DT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "100": {name: "AMENDED DEED TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "56": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "12": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "28": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "181": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "4": {name: "ASSIGNMENT DEED TR", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "60": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "18": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  # deeds
+  "6": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "90": {name: "DEED (2015 & PRIOR)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "92": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "93": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens, foreclosure notices and homestead declarations
+  "170": {name: "NOTICE OF PENDING ACTION", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "171": {name: "AMENDED NOTICE OF PENDING ACTION", doc_type: MODIFICATION, grantors: other, grantees: other}
+  "168": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "201": {name: "RESCISSION NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "167": {name: "NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "174": {name: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "251": {name: "DECLARATION HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+terms:
+  url: https://crsecurepayment.com/RW/
+  summary: "Contra Costa County Clerk-Recorder RecorderWorks official records index (crsecurepayment.com/RW/, 'Welcome to the Contra Costa County Clerk-Recorder's Official Records Index', with the Clerk-Recorder's street address and a link to contracostavote.gov): free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-17; the adapter raises if one appears). The index site shows no disclaimer, terms of use or clause on automated access, robots, scraping or data mining. The county's recorder pages (contracostavote.gov/recorder/) answered with an AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge), which was not attempted, so the county's own web terms were not read (an open owner question). robots.txt: crsecurepayment.com/robots.txt is a 404 (no restrictions). Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

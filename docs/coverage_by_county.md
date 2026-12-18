@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1484). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1502). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,12 +16,12 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 14 | 46 | 10 | parcels (5), recorder (2), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 11 | 19 | 11 | parcels (1), recorder (1), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 19 | 37 | 11 | recorder (8), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -42,24 +42,24 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | NC | 100 | 17 | 23 | 2 | parcels (1), recorder (6), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
-| NH | 10 | 0 | 0 | 3 | — | parcels (2), other (1) |
-| NJ | 21 | 16 | 19 | 7 | parcels (1), recorder (1), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
+| NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
+| NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
-| NV | 17 | 3 | 14 | 0 | parcels (3), sales (2), court (2), tax (1), other (6) | — |
+| NV | 17 | 5 | 16 | 0 | parcels (3), recorder (2), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 9 | 17 | 9 | parcels (9), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 17 | 57 | 6 | parcels (15), recorder (2), sales (7), court (8), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 18 | 58 | 6 | parcels (15), recorder (3), sales (7), court (8), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 14 | 26 | 0 | parcels (13), recorder (1), sales (8), tax (3), other (1) | — |
+| SC | 46 | 14 | 27 | 0 | parcels (13), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 47 | 85 | 23 | parcels (8), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 13 | 29 | 11 | parcels (8), recorder (2), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 16 | 32 | 11 | parcels (8), recorder (5), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -199,6 +199,8 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_tenant_buyouts` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_violations` | api | free | by hand |  |  |  |  |  |
 | Marin County | 06041 | Other | `ca.marin.building_permits` | api | free | by hand |  |  |  |  |  |
+| Modoc County | 06049 | Recorder index | `ca.modoc.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -222,6 +224,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_active` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_expired` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_under_inspection` | bulk | free | by hand |  |  |  |  |  |
+| Siskiyou County | 06093 | Recorder index | `ca.siskiyou.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sonoma County | 06097 | Tax | `ca.sonoma.defaulted_tax` | api | free | every 24 h, listing |  |  |  |  |  |
 | Stanislaus County | 06099 | Other | `ca.stanislaus.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 
@@ -253,7 +256,9 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Douglas County | 08035 | Sales / transfers | `co.douglas.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 08035 | Court cases | `co.douglas.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Douglas County | 08035 | Tax | `co.douglas.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Eagle County | 08037 | Recorder index | `co.eagle.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | El Paso County | 08041 | Other | `co.el_paso.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Grand County | 08049 | Recorder index | `co.grand.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lake County | 08065 | Tax | `co.lake.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Larimer County | 08069 | Court cases | `co.larimer.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -324,12 +329,14 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | (state) | 12 | Other | `fl.fwc.commercial_licenses` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 12 | Other | `fl.fwc.recreational_licenses` | bulk | free | by hand |  |  |  |  |  |
 | Alachua County | 12001 | Tax | `fl.gainesville.business_tax_receipts` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Brevard County | 12009 | Recorder index | `fl.brevard.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Broward County | 12011 | Tax | `fl.broward.tax_certificates` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Citrus County | 12017 | Court cases | `fl.citrus.civil` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Duval County | 12031 | Recorder index | `fl.duval.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Duval County | 12031 | Court cases | `fl.duval.sheriff_writ_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Hernando County | 12053 | Recorder index | `fl.hernando.or` | bulk | free | by hand | every 168 h |  |  |  |  |
 | Hernando County | 12053 | Court cases | `fl.hernando.civil.filings` | bulk | free | by hand |  |  |  |  |  |
+| Highlands County | 12055 | Recorder index | `fl.highlands.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Hillsborough County | 12057 | Recorder index | `fl.hillsborough.or` | bulk | free | by hand | every 24 h |  |  |  |  |
 | Hillsborough County | 12057 | Court cases | `fl.hillsborough.civil.cases` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hillsborough County | 12057 | Court cases | `fl.hillsborough.civil.filings` | bulk | free | by hand |  |  |  |  |  |
@@ -346,11 +353,13 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Miami-Dade County | 12086 | Other | `fl.miami_dade.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Miami-Dade County | 12086 | Other | `fl.miami_dade.building_violations` | arcgis | free | by hand |  |  |  |  |  |
 | Miami-Dade County | 12086 | Other | `fl.miami_dade.code_violations` | arcgis | free | by hand |  |  |  |  |  |
+| Okeechobee County | 12093 | Recorder index | `fl.okeechobee.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 12095 | Tax | `fl.orange.tax_deed_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Orange County | 12095 | Tax | `fl.orlando.business_tax_receipts` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Orange County | 12095 | Other | `fl.orlando.code_enforcement_cases` | api | free | by hand |  |  |  |  |  |
 | Orange County | 12095 | Other | `fl.orlando.permit_applications` | api | free | by hand |  |  |  |  |  |
 | Orange County | 12095 | Other | `fl.orlando.short_term_rentals` | api | free | by hand |  |  |  |  |  |
+| Osceola County | 12097 | Recorder index | `fl.osceola.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 | Osceola County | 12097 | Other | `fl.osceola.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Palm Beach County | 12099 | Court cases | `fl.palm_beach.sheriff_writ_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Palm Beach County | 12099 | Tax | `fl.palm_beach.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -898,6 +907,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | (state) | 33 | Parcels / owners | `nh.nrpc.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Parcels / owners | `nh.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Other | `nh.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
+| Merrimack County | 33013 | Recorder index | `nh.merrimack.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## NJ
 
@@ -918,6 +928,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Cumberland County | 34011 | Court cases | `nj.cumberland.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Essex County | 34013 | Court cases | `nj.essex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Gloucester County | 34015 | Court cases | `nj.gloucester.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Hudson County | 34017 | Recorder index | `nj.hudson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Hudson County | 34017 | Court cases | `nj.hudson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Hudson County | 34017 | Tax | `nj.north_bergen.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hunterdon County | 34019 | Court cases | `nj.hunterdon.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -947,6 +958,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Churchill County | 32001 | Recorder index | `nv.churchill.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 32003 | Parcels / owners | `nv.clark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Sales / transfers | `nv.clark.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Court cases | `nv.clark.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -957,6 +969,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Clark County | 32003 | Other | `nv.las_vegas.building_permits_archive` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.code_enforcement` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
+| Elko County | 32007 | Recorder index | `nv.elko.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lyon County | 32019 | Parcels / owners | `nv.lyon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Parcels / owners | `nv.washoe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Sales / transfers | `nv.washoe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1225,6 +1238,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Cumberland County | 42041 | Parcels / owners | `pa.cumberland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cumberland County | 42041 | Sales / transfers | `pa.cumberland.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Cumberland County | 42041 | Tax | `pa.cumberland.tax_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Dauphin County | 42043 | Recorder index | `pa.dauphin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 42049 | Parcels / owners | `pa.erie.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Parcels / owners | `pa.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Sales / transfers | `pa.franklin.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1294,6 +1308,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Sales / transfers | `sc.lexington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Parcels / owners | `sc.pickens.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Pickens County | 45077 | Recorder index | `sc.pickens.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Richland County | 45079 | Other | `sc.columbia.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Parcels / owners | `sc.spartanburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Sales / transfers | `sc.spartanburg.last_deed` | arcgis | free | by hand |  |  |  |  |  |
@@ -1549,7 +1564,9 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | (state) | 53 | Other | `wa.lni.contractors` | api | free | by hand |  |  |  |  |  |
 | (state) | 53 | Other | `wa.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
 | Benton County | 53005 | Sales / transfers | `wa.benton.sales_history` | arcgis | free | by hand |  |  |  |  |  |
+| Chelan County | 53007 | Recorder index | `wa.chelan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 53011 | Other | `wa.clark.taxlot_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Douglas County | 53017 | Recorder index | `wa.douglas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Garfield County | 53023 | Recorder index | `wa.garfield.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grant County | 53025 | Parcels / owners | `wa.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 53025 | Sales / transfers | `wa.grant.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
@@ -1566,6 +1583,7 @@ Cost model as the source rows state it: free (1484). Adapters never log in or pa
 | Kitsap County | 53035 | Parcels / owners | `wa.kitsap.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kitsap County | 53035 | Other | `wa.kitsap.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lincoln County | 53043 | Recorder index | `wa.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pend Oreille County | 53051 | Recorder index | `wa.pend_oreille.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pierce County | 53053 | Parcels / owners | `wa.pierce.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Other | `wa.pierce.permits` | api | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Other | `wa.tacoma.code_violations` | arcgis | free | by hand |  |  |  |  |  |

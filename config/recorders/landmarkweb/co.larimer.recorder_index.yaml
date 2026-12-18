@@ -1,0 +1,117 @@
+# Larimer County (CO) Clerk and Recorder, LandmarkWeb grantor / grantee index
+# (records.larimer.org/landmarkweb, LandmarkWeb 1.5.93.0). Read by
+# src/equity/adapters/landmarkweb.py.
+#
+# NOT ENABLED (owner decision 2026-12-17: skip it for now, sign the frequent-user agreement
+# later). The landing page says "To view Watermarked Images you must
+# Register and login. To receive Un-watermarked images you must purchase the document and
+# download. If you intend to be a frequent user, you must sign an Agreement." The agreement
+# page (larimer.org/clerk/recording/easy-access/remote) answered with a Cloudflare challenge on
+# 2026-12-17 and was not attempted; published copies describe a paid Remote Access Licensing
+# Agreement (Pro-Searcher, FTP) and say anonymous searchers get the index data only. A daily
+# index load is frequent use, so the owner chose to leave this source off until the agreement
+# is signed rather than read the index anonymously every day. Nothing below needs a login.
+#
+# Read live on 2026-12-17: the 2026-12-01 record-date search returned 205 documents (the search
+# offers "Show first 100 / 500 / 1000 / 2000 records"). No reCAPTCHA on the record-date search
+# section.
+#
+# The grid's Doc Type column holds the description. Only descriptions seen on 2026-12-01 and in
+# a 2026-11-01..12-15 search for judgments, liens, lis pendens, satisfactions and releases are
+# mapped (with roles), plus a few whose name says what they are (roles other); any other loads
+# as OTHER with the description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Records have no book or page (book type RE), only an 11-digit, year-prefixed reception number
+# (keys inst-<number>). DocLinks cite reception numbers, alone or with the cited record's book
+# and page ("20260012345 RE 0 / 0", "123456 RE 1234 / 567" for older records), hence
+# doc_links: instrument. The legal column holds lot / block / subdivision text, no parcel id.
+#
+# Directions, read from the rows: deeds direct = grantor; deeds of trust direct = borrower,
+# reverse = lender; transcripts of judgment direct = debtor, reverse = creditor (with the case
+# number as a second reverse party); satisfactions of judgment direct = creditor (debt buyers,
+# card banks), reverse = debtor; TAX LIEN direct = taxpayer, reverse = the Colorado Department
+# of Labor and Employment; federal tax liens direct = taxpayer, reverse = UNITED STATES, their
+# releases the other way round; LIEN direct = owner, reverse = lienor (associations,
+# contractors); releases of deeds of trust direct = lender, reverse = borrower.
+#
+# TODO(Brandon): sign the frequent-user agreement (deferred 2026-12-17). Then confirm every
+# mapping and record a fixture before enabling. In
+# particular:
+#  - TRANSCRIPT OF JUDGMENT (280 rows in six weeks) and JUDGMENT are JUDGMENT_LIEN: in Colorado
+#    a recorded transcript of judgment is a lien on the debtor's real property in the county
+#    (C.R.S. 13-52-102); not checked here. The case number loads as a creditor-side party.
+#  - TAX LIEN is TAX_LIEN_STATE (a state agency's lien, mostly unemployment insurance).
+#  - LIEN is STATUTORY_LIEN: association assessment liens and others, not told apart.
+#  - DECREE is excluded: the one row seen read as a family decree. DISCHARGE (military
+#    discharges, DD-214) is excluded. LETTERS TESTAMENTARY/CONSERV/ADMIN mixes probate and
+#    conservatorship letters and is left OTHER: decide whether to load it.
+#  - exclude: vital records, marriage and civil union licenses, military documents and child
+#    support liens are not loaded at all (data minimization).
+source_id: co.larimer.recorder_index
+platform: landmarkweb
+# Live-checked on 2026-12-17; disabled until the owner signs the frequent-user agreement
+# (skipped for now, see above). No fixture recorded.
+enabled: false
+county_fips: "08069"
+base_url: https://records.larimer.org/landmarkweb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+doc_links: instrument
+exclude: [CHILD SUPPORT LIEN, CIVIL UNION LICENSE, "CIVIL UNION LICENSE - Prior to June 20, 2016",
+          COMMON LAW MARRIAGE, DEATH CERTIFICATE, DECREE, DISCHARGE, MARRIAGE LICENSE,
+          MILITARY DOCUMENTS, OUT-OF-COUNTY MARRIAGE/CIVIL UNION LICENSE,
+          VERIFICATION OF DEATH RECORD]
+doc_types:
+  WARRANTY DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  SPECIAL WARRANTY DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  QUIT CLAIM DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  BARGAIN AND SALE DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  PERSONAL REPRESENTATIVES DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DEED: {doc_type: DEED, direct: other, reverse: other}
+  BENEFICIARY DEED: {doc_type: TRANSFER_ON_DEATH_DEED, direct: grantor, reverse: grantee}
+  DEED OF TRUST: {doc_type: DEED_OF_TRUST, direct: borrower, reverse: lender}
+  RELEASE OF DEED OF TRUST: {doc_type: RELEASE, direct: creditor, reverse: debtor,
+                             ref: releases}
+  PARTIAL RELEASE OF DEED OF TRUST: {doc_type: PARTIAL_RELEASE, direct: creditor,
+                                     reverse: debtor}
+  ASSIGNMENT OF DEED OF TRUST/MORTGAGE: {doc_type: ASSIGNMENT, direct: assignor,
+                                         reverse: assignee, ref: assigns}
+  MODIFICATION/AMENDMENT/EXTENSION AGREEMENT: {doc_type: MODIFICATION, direct: borrower,
+                                               reverse: lender}
+  SUBSTITUTION OF TRUSTEE: {doc_type: SUBSTITUTE_TRUSTEE, direct: other, reverse: other}
+  SUBORDINATION AGREEMENT: {doc_type: SUBORDINATION, direct: other, reverse: other}
+  TRANSCRIPT OF JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  SATISFACTION OF JUDGMENT: {doc_type: RELEASE, direct: creditor, reverse: debtor,
+                             ref: releases}
+  TAX LIEN: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  RELEASE OF TAX LIEN: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  RELEASE OF FEDERAL TAX LIEN: {doc_type: RELEASE, direct: creditor, reverse: debtor,
+                                ref: releases}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  ERUCC DOCUMENTS: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  EASEMENT/ RIGHT OF WAY: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  DEED OF EASEMENT/ RIGHT OF WAY: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  COVENANTS: {doc_type: RESTRICTIVE_COVENANT, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  SUPPLEMENTAL AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  NOTICE OF INTENT TO FILE LIEN: {doc_type: OTHER, direct: other, reverse: other}
+  TRUST DOCUMENTS: {doc_type: OTHER, direct: other, reverse: other}
+  CORPORATE DOCUMENTS: {doc_type: OTHER, direct: other, reverse: other}
+  SURVEY: {doc_type: OTHER, direct: other, reverse: other}
+  RESOLUTION: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://records.larimer.org/landmarkweb
+  summary: "Larimer County Clerk and Recorder LandmarkWeb grantor / grantee index, no login for the index, no CAPTCHA on the record-date search. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'The information contained on this grantor/grantee index is deemed reliable but its accuracy cannot be guaranteed. Information from this site should not be relied upon or used as a substitute for title insurance. User acknowledges that, in using this information, he assumes the risk of error or waives any claims against Larimer County or the Clerk and Recorder which might arise from any errors contained herein. ...' The landing page adds: 'To view Watermarked Images you must Register and login. To receive Un-watermarked images you must purchase the document and download. If you intend to be a frequent user, you must sign an Agreement.' The agreement (a paid remote-access licence, per published copies) was not read: its page answered with a Cloudflare challenge. records.larimer.org/robots.txt: 404 (no rules), re-read 2026-12-17."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "pending: frequent-user agreement (see the header); 2026-12-11 ruling allows search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

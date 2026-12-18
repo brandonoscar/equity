@@ -1,9 +1,11 @@
-"""RecorderWorks recorder index (ca.san_mateo / ca.orange): ASP.NET Ajax search. Offline."""
+"""RecorderWorks recorder index (ca.san_mateo, ca.orange, ca.contra_costa, ca.modoc,
+ca.siskiyou): ASP.NET Ajax search. Offline."""
 
 from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -35,6 +37,9 @@ from equity.schema.load import load_rows
 
 SM = "ca.san_mateo.recorder_index"
 OC = "ca.orange.recorder_index"
+CC = "ca.contra_costa.recorder_index"
+MO = "ca.modoc.recorder_index"
+SK = "ca.siskiyou.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 LANDING = "<html><body><div id='searchByDocType'>Document Type</div></body></html>"
@@ -47,8 +52,10 @@ def _row(
     grantors: list[str],
     grantees: list[str],
     recorded: str = "12/1/2026",
+    extra_class: str = "",
 ) -> str:
     p = "".join
+    x = f" {extra_class}" if extra_class else ""
     return (
         '<tr id="row0" class="searchResultRow"><td id="CheckBoxTD"><input type="checkbox" '
         f'class="docnumCheckBoxes" value="{docid}" /></td><td><table><tr>'
@@ -58,11 +65,11 @@ def _row(
         '<input name="EntityTitleDocNum$docId" type="hidden" id="EntityTitleDocNum_docId" '
         f'class="EntityTitleDocId" value="{docid}" /></td></tr></table></td>'
         '<td id="docTypeGrtGrtee" colspan="4"><div class=\'docTypeGrtGrteeContainer\'>'
-        "<div class='GrtContainer' style='padding-left: 25px;'>"
+        f"<div class='GrtContainer{x}' style='padding-left: 25px;'>"
         + p(f"<p class='enableHighlight' >{g}</p>" for g in grantors)
-        + "</div><div class='GrteeContainer' style='padding-left: 25px;'>"
+        + f"</div><div class='GrteeContainer{x}' style='padding-left: 25px;'>"
         + p(f"<p class='enableHighlight'>{g}</p>" for g in grantees)
-        + f"</div><div class='DocTypeContainer'><p class='enableHighlight'>{doc_type}    </p>"
+        + f"</div><div class='DocTypeContainer{x}'><p class='enableHighlight'>{doc_type}    </p>"
         f'</div></div></td><td id="recDate" class="enableHighlight">{recorded}</td>'
         '<td id="numOfPages">3</td></tr>'
     )
@@ -174,9 +181,11 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
     return [r for t, r in out if t == table]
 
 
-@pytest.mark.parametrize(("sid", "fips"), [(SM, "06081"), (OC, "06059")])
+@pytest.mark.parametrize(
+    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (SK, "06093")]
+)
 def test_configs_and_registration(sid: str, fips: str) -> None:
-    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC}
+    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK}
     cls = by_source_id(sid)
     assert issubclass(cls, RecorderWorks)
     cfg = cls.config  # type: ignore[attr-defined]
@@ -194,6 +203,46 @@ def test_configs_and_registration(sid: str, fips: str) -> None:
     terms = cfg.terms
     assert terms["owner_decision"].startswith("2026-12-11")
     assert {"url", "summary", "checked_on", "robots_checked_on", "cost_model"} <= set(terms)
+
+
+def _config(sid: str) -> Any:
+    return load_config(yaml.safe_load((CONFIG_DIR / "recorders" / f"{sid}.yaml").read_text()))
+
+
+def test_a_held_config_is_checked_but_not_registered() -> None:
+    # Contra Costa is held out until the owner reads the county's terms (2026-12-17).
+    raw = yaml.safe_load((CONFIG_DIR / "recorders" / f"{CC}.yaml").read_text())
+    assert raw["enabled"] is False
+    assert _config(CC).county_fips == "06013"
+    assert CC not in {c.source_id for c in recorderworks_adapters()}
+    assert not (FIX / CC).exists()
+
+
+def test_county_mappings_and_exclusions() -> None:
+    cc, mo, sk = (_config(s) for s in (CC, MO, SK))
+    assert cc.codes["1"].mapping == ("ABSTRACT_OF_JUDGMENT", "debtor", "creditor")
+    assert cc.codes["10"].mapping == ("STATUTORY_LIEN", "debtor", "creditor")
+    assert cc.codes["12"].mapping == ("RELEASE", "lender", "borrower")
+    assert mo.codes["12"].mapping == ("ABSTRACT_OF_JUDGMENT", "debtor", "creditor")
+    assert sk.codes["1"].mapping == ("JUDGMENT_LIEN", "debtor", "creditor")
+    # Siskiyou's reconveyances name the borrower as grantor and no grantee.
+    assert sk.codes["19"].mapping == ("RELEASE", "borrower", "lender")
+    # Substitutions list borrowers and lenders alike as grantors: neutral roles.
+    for cfg, code in ((cc, "18"), (mo, "9"), (sk, "51")):
+        assert cfg.codes[code].mapping == ("SUBSTITUTE_TRUSTEE", "other", "other")
+    # "ASSIGNMENT OF RENTS" / "ASSIGN RENTS" shows on trust-deed rows: left unmapped so the
+    # trust-deed search's mapping applies.
+    assert "27" not in mo.codes and "42" not in sk.codes
+    # child-support, vital, military and transfer-on-death codes are never searched
+    for cfg, codes in (
+        (cc, ("130", "131", "83", "23", "410", "415", "213")),
+        (mo, ("137", "128", "41")),
+        (sk, ("172", "183", "185", "186", "27", "29", "30", "12", "206")),
+    ):
+        assert not set(codes) & set(cfg.codes)
+        assert cfg.exclude_parties is not None
+        assert cfg.exclude_parties.search("COUNTY DEPARTMENT OF CHILD SUPPORT SERVICES")
+        assert not cfg.exclude_parties.search("FRANCHISE TAX BOARD")
 
 
 def test_config_is_checked() -> None:
@@ -234,6 +283,46 @@ def test_parse_results() -> None:
         "grantees": ["TEST BANK NA"],
     }
     assert parse_results(EMPTY) == (0, [])
+
+
+def test_parse_results_reads_containers_with_extra_classes() -> None:
+    # Contra Costa's rows add a class after the container's own (2026-12-17).
+    row = _row(9, "2026-0137206", "LIEN", ["DOE JANE"], ["TEST TAX AGENCY"],
+               extra_class="combinedResulItem")  # fmt: skip
+    assert "GrtContainer combinedResulItem" in row
+    _, rows = parse_results(_answer(1, [row]))
+    assert rows[0]["types"] == ["LIEN"]
+    assert rows[0]["grantors"] == ["DOE JANE"] and rows[0]["grantees"] == ["TEST TAX AGENCY"]
+
+
+def test_rows_naming_an_excluded_party_are_dropped_unstored() -> None:
+    support = _row(9, "2026-000109", "RELEASE FROM JUDGEMENT LIEN",
+                   ["TEST COUNTY CHILD SUPPORT SERVICES"], ["DOE JANE"])  # fmt: skip
+    rows = {**ROWS, "JR": [*ROWS["JR"], support]}
+
+    class Site(FakeSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            f = {k: v[0] for k, v in parse_qs(body.decode()).items()}
+            if f.get("DocumentTypes") == "AQ,JR,FE,WX,RS,RL,MR,":
+                self.posts.append(f)
+                return 200, _answer(2, rows["JR"]).encode(), "text/html"
+            return super().post(url, headers, body, timeout)
+
+    a, _ = _adapter(Site(), exclude_parties=re.compile("(?:CHILD SUPPORT)", re.I))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert "2026-000109" not in {r["number"] for r in body["rows"]}
+    assert "CHILD SUPPORT" not in json.dumps(body)
+    jr = next(s for s in body["searches"] if "JR" in s["codes"])
+    assert jr["total"] == jr["rows"] == 2 and jr["excluded"] == 1
+    # the dropped row is not a missing row
+    assert "search_rows_missing" not in {i["issue_code"] for i in _of(_norm(body), "data_issue")}
+    # without the setting every row is kept and no count is written
+    a, _ = _adapter(Site())
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert "2026-000109" in {r["number"] for r in body["rows"]}
+    assert all("excluded" not in s for s in body["searches"])
 
 
 def test_captcha_on_the_landing_page_raises_before_any_search() -> None:
@@ -408,8 +497,11 @@ def test_normalize_issues_and_duplicates() -> None:
     assert _of(later, "instrument") == []
 
 
-@pytest.mark.parametrize("sid", [SM, OC])
-def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyConnection) -> None:
+# Small counties give fewer documents a day (Siskiyou, Modoc: limit=2 per type).
+@pytest.mark.parametrize(("sid", "min_docs"), [(SM, 20), (OC, 20), (SK, 15), (MO, 15)])
+def test_fixture_is_pseudonymized_and_loads(
+    sid: str, min_docs: int, empty_db: duckdb.DuckDBPyConnection
+) -> None:
     clock = fixed_clock(datetime(2026, 12, 11, 13, tzinfo=UTC))
     paths = sorted((FIX / sid).glob("*.json"))
     assert paths
@@ -447,7 +539,7 @@ def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyC
         for table, rows in by_table.items():
             load_rows(empty_db, table, rows, clock)
     n = empty_db.execute("SELECT count(*), count(DISTINCT doc_type) FROM instrument").fetchone()
-    assert n is not None and n[0] > 20 and n[1] > 5
+    assert n is not None and n[0] > min_docs and n[1] > 5
     debtors = empty_db.execute(
         "SELECT count(*) FROM instrument_party WHERE role = 'debtor'"
     ).fetchone()
