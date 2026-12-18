@@ -68,6 +68,10 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
+  pa.dauphin.civil_judgments: court_judgment
+  pa.lancaster.civil_judgments: court_judgment
+  pa.york.civil_judgments: court_judgment
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
   fl.duval.sheriff_writ_sales: court_judgment
