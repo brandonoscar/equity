@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1447). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1484). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1447). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 3 | 14 | 0 | parcels (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 22 | 77 | 3 | parcels (18), recorder (1), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 9 | 17 | 9 | parcels (9), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 17 | 57 | 6 | parcels (15), recorder (2), sales (7), court (8), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -61,7 +61,7 @@ Cost model as the source rows state it: free (1447). Adapters never log in or pa
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 13 | 29 | 11 | parcels (8), recorder (2), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
-| WV | 55 | 2 | 2 | 2 | parcels (1), tax (1) | parcels (1), tax (1) |
+| WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
 ## Federal and national sources
@@ -1068,6 +1068,7 @@ Cost model as the source rows state it: free (1447). Adapters never log in or pa
 | Clermont County | 39025 | Tax | `oh.clermont.special_assessments` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Tax | `oh.clermont.tax_delinquent` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Other | `oh.clermont.bor_appeals` | api | free | every 720 h, rebuild |  |  |  |  |  |
+| Crawford County | 39033 | Recorder index | `oh.crawford.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cuyahoga County | 39035 | Parcels / owners | `oh.cuyahoga.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cuyahoga County | 39035 | Sales / transfers | `oh.cuyahoga.last_transfer` | arcgis | free | by hand |  |  |  |  |  |
 | Cuyahoga County | 39035 | Sales / transfers | `oh.cuyahoga.parcel_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1126,6 +1127,8 @@ Cost model as the source rows state it: free (1447). Adapters never log in or pa
 | Mahoning County | 39099 | Other | `oh.youngstown.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Medina County | 39103 | Court cases | `oh.medina.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Medina County | 39103 | Tax | `oh.medina.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Meigs County | 39105 | Recorder index | `oh.meigs.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Noble County | 39121 | Recorder index | `oh.noble.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pickaway County | 39129 | Parcels / owners | `oh.pickaway.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stark County | 39151 | Parcels / owners | `oh.stark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stark County | 39151 | Sales / transfers | `oh.stark.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1591,8 +1594,42 @@ Cost model as the source rows state it: free (1447). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 54 | Parcels / owners | `wv.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 54 | Tax | `wv.statewide.delinquent` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Boone County | 54005 | Recorder index | `wv.boone.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Brooke County | 54009 | Recorder index | `wv.brooke.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Cabell County | 54011 | Recorder index | `wv.cabell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Doddridge County | 54017 | Recorder index | `wv.doddridge.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Fayette County | 54019 | Recorder index | `wv.fayette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Gilmer County | 54021 | Recorder index | `wv.gilmer.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Grant County | 54023 | Recorder index | `wv.grant.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Greenbrier County | 54025 | Recorder index | `wv.greenbrier.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Hancock County | 54029 | Recorder index | `wv.hancock.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Jefferson County | 54037 | Recorder index | `wv.jefferson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lewis County | 54041 | Recorder index | `wv.lewis.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lincoln County | 54043 | Recorder index | `wv.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Logan County | 54045 | Recorder index | `wv.logan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Marion County | 54049 | Recorder index | `wv.marion.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Marshall County | 54051 | Recorder index | `wv.marshall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mason County | 54053 | Recorder index | `wv.mason.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mercer County | 54055 | Tax | `wv.bluefield.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Mineral County | 54057 | Recorder index | `wv.mineral.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mingo County | 54059 | Recorder index | `wv.mingo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Monongalia County | 54061 | Parcels / owners | `wv.monongalia.assessor.parcelweb` | html | free | by hand |  |  |  |  |  |
+| Nicholas County | 54067 | Recorder index | `wv.nicholas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Ohio County | 54069 | Recorder index | `wv.ohio.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pendleton County | 54071 | Recorder index | `wv.pendleton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pleasants County | 54073 | Recorder index | `wv.pleasants.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pocahontas County | 54075 | Recorder index | `wv.pocahontas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Preston County | 54077 | Recorder index | `wv.preston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Randolph County | 54083 | Recorder index | `wv.randolph.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Ritchie County | 54085 | Recorder index | `wv.ritchie.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Roane County | 54087 | Recorder index | `wv.roane.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Summers County | 54089 | Recorder index | `wv.summers.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Taylor County | 54091 | Recorder index | `wv.taylor.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Tucker County | 54093 | Recorder index | `wv.tucker.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Tyler County | 54095 | Recorder index | `wv.tyler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wayne County | 54099 | Recorder index | `wv.wayne.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wirt County | 54105 | Recorder index | `wv.wirt.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wood County | 54107 | Recorder index | `wv.wood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## WY
 

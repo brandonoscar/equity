@@ -14,6 +14,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
 | 2026-12-15 | A bare copyright footer ("Copyright ... All rights reserved") is not a bar. Terms that ban automated access, scraping, data mining or mass downloading still are. | `nj.union.recorder_index`, `or.ossa.sheriff_sales`, Nebraska Deeds Online |
 | 2026-12-15 | Utah County's recorder index starts at 2014-01-01 (`first_day: 2014-01-01`), replacing its 2016-12-10 start. | `ut.utah.recorder_index` |
+| 2026-12-17 | Bot management that serves no challenge is not a bar. **USLandRecords / Neumo i2:** allowed although every host sets Cloudflare Bot Management cookies, so long as no challenge is served; keep cookies the way any client would. If a challenge appears (Turnstile, a "Just a moment" page, a JavaScript check), stop and raise it; never solve one. **Compiled Technologies IDX:** allowed although each page fingerprints the browser and posts a hash to `Default.aspx/setsession`; send one fixed synthetic value derived from the declared user agent (its SHA-256), never a real browser's fingerprint, never rotated or randomized, and keep the project's user agent on every request. The ruling lifts no other gate: each office's terms, robots.txt, logins and CAPTCHAs still apply. | `oh.*` and `wv.*` `recorder_index` on platform `compiled_idx`; i2 not built (below) |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -40,11 +41,26 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   (Hanover, Rockingham, Harrisonburg) pass every technical check; Rockingham's disclaimer cites
   Va. Code 17.1-293 (data "is not to be sold or posted on any other website or in any way
   redistributed to any third party").
-- **Bot management that serves no challenge.** USLandRecords (Neumo i2, about 25 offices) sets
-  Cloudflare Bot Management cookies and script on every page but served no challenge in 31
-  requests. Compiled Technologies (OH, WV) fingerprints the browser (FingerprintJS2) and posts
-  the hash to the server: a loader would have to send an invented device id. Neither is built
-  until the owner says whether these count as bot walls.
+- **USLandRecords / Neumo i2 now serves a challenge.** Under the 2026-12-17 ruling the build
+  stops at a challenge. Re-probed 2026-12-17 (one request per host, five hosts: `i2b` RI, `i2e`
+  Gloucester NJ, `i2g` Kent DE, `i2i` Bandera TX, `i2j` Upton TX): every `Default.aspx` answered
+  HTTP 403 with a Cloudflare `<title>Just a moment...</title>` page and set `__cf_bm`, and each
+  robots.txt is now Cloudflare's managed file, which disallows ClaudeBot, GPTBot and other named
+  crawlers by name. Not built, not retried. Whether TexasLandRecords.com's terms ("by any means
+  other than through the interface") govern the Texas i2 hosts stays open, but is moot while
+  the challenge is served.
+- **Compiled Technologies IDX hosts held out.** Not built under the 2026-12-17 ruling because
+  another gate applies: robots.txt disallows the search (Barbour, Calhoun, McDowell, Morgan,
+  Upshur, Wyoming WV); login (Hampshire, Kanawha, Mercer, Raleigh WV); paid subscription
+  (Berkeley WV); no recording-date search offered (Monroe, Wetzel WV, and Harrison and
+  Monongalia WV behind a reCAPTCHA slider); Cloudflare (Gallia OH).
+- **Judgment liens in Ohio and West Virginia.** The IDX indexes carry judgment types
+  (WV: JUDGMENT, JUDGEMENT, JUDGMENT NO FEE, STATE JUDGEMENTS, JUDG/LN, ABSTRACT OF EXECUTION,
+  EXECUTION, EXECUTION LIEN, IRS JUDGMNT, JUDGEMENT ORDER; Meigs OH: JUDGMENT, JUDGE ENTRY,
+  JUDGE RELEASE). They load as court orders, abstracts and executions with neutral party roles;
+  no `config/judgment_filings.yaml` entry was added for OH or WV until the owner says which of
+  them is a judgment lien on real property (WV: an abstract docketed in the clerk's judgment
+  lien docket, W. Va. Code 38-3-6 and 38-3-7).
 - **Statutory list certifications.** Douglas County KS asks the user to certify under K.S.A.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to
