@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "AgeDays": 1193,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 191101,
+   "CaseNumber": "CP-2023-21307",
+   "CategoryName": "District Justice Transcript Judgment",
+   "EnteredDate": "2023-09-11T09:04:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 2915.6,
+     "CaseJudgmentId": 117355,
+     "Creditors": [
+      {
+       "ContactId": 499068,
+       "Name": "TESTOWNER 5F0708"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 499069,
+       "Name": "TESTOWNER E50AF5"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 499068,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 5F0708"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 499069,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER E50AF5"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2023-09-11",
+ "judgment_records": {},
+ "listed": 31,
+ "pages": 1,
+ "total": 31
+}

@@ -1,0 +1,502 @@
+"""Pennsylvania prothonotaries on CountySuite (Teleosoft): judgments by the day their case opened.
+
+A county's CountySuite public case search (config/courts_state/pa.<county>.civil_judgments.yaml,
+platform countysuite) answers its own page's JSON API without a login, key or CAPTCHA:
+
+    POST <base>api/v2/Case/Search   {"StartDate": day, "EndDate": day, "OnlyWithJudgments": true,
+                                     "SearchText": "", "MaxRows": ..., "StartRow": ...}
+
+returns every unsealed case opened that day that has a judgment entered on it, with its number,
+caption, category (the county's own case type words), opened time, parties (plaintiff,
+defendant) and judgments: the amount, debtors, creditors and disposition (e.g. "S - Satisfied")
+with its date. Two answer shapes are read: v2 (Lancaster, Dauphin, Butler: judgment "Debtors" and
+"Creditors" lists) and v1 (York: one "DebtorName" and "CreditorName" with counts).
+
+When the judgment was entered is not in the search answer. A case whose category is itself the
+judgment filing (config opens_with_judgment: an MDJ transcript, a confession, a certified copy of
+a judgment or lien) gets its judgment the moment it opens, so the case's opened date is the
+judgment's. For any other kept case the adapter reads each judgment's own record,
+GET <base>api/Case/<case>/Judgment/<judgment>, and keeps only its FilingDate, Amount and
+disposition; the contact and address records that answer carries are not stored.
+
+Partitions: one per day the cases opened, first_day through index_lag_days ago. A judgment
+entered later on a case opened earlier appears in the earlier day's partition when that
+partition is fetched again (a refresh), not before.
+
+Left out (config): domestic relations (divorce, custody, support, protection from abuse;
+repo policy), criminal cost and fine judgments (TODO(Brandon), as in.hamilton), sealed cases and
+participants marked private.
+
+Rows per kept case: court_case (court pa.<county>.ccp; case_type the county's category,
+nature_of_suit its subcategory), party and case_party (plaintiffs, defendants, and each
+judgment's debtors and creditors), and per judgment: judgment (principal: the amount), judgment_
+detail (court level and entry method by category), judgment_obligor (each debtor),
+claim_holder (each creditor: the judgment's own creditors; when it names none, the case's
+plaintiffs, with a data_issue 'judgment_creditor_from_plaintiff'), judgment_lien_filing (in the
+county's judgment index: 42 Pa.C.S. 4303(a), a judgment of the Court of Common Pleas is a lien
+on the debtor's real property in the county once entered and indexed; the filing kind by
+category: an MDJ judgment arrives as a transcript, a judgment of another court or agency as a
+certified copy) and judgment_event for a disposition the config maps (satisfied, vacated);
+a disposition mapped to 'ignore' is a docket step, not an end of the judgment (Butler prints
+'JUDGMENT' and 'WRIT OF EXECUTION' there).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
+from datetime import UTC, date, timedelta
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from typing import Any, ClassVar
+
+import yaml
+
+from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.http import PoliteClient, Response
+from equity.adapters.rows import RecordContext, canonical_json
+from equity.config import CONFIG_DIR, source_params
+from equity.matching.orgs import classify, clean
+from equity.schema.ids import stable_id
+
+PLATFORM = "countysuite"
+COURTS_DIR = CONFIG_DIR / "courts_state"
+PAGE_SIZE = 500
+HEALTH_DAY = date(2026, 12, 1)
+# judgment_detail and judgment_lien_filing values a category may set (V0025/V0026 CHECKs).
+COURT_LEVELS = ("small_claims", "justice", "municipal", "county", "district", "circuit",
+                "superior", "administrative", "other")  # fmt: skip
+ENTRY_METHODS = ("default", "consent", "agreed", "summary", "trial", "arbitration_award",
+                 "confession", "other", "unknown")  # fmt: skip
+FILING_KINDS = ("docketed", "certified_copy", "transcript", "revival")
+JUDGMENT_TYPES = ("money", "deficiency", "default", "consent", "other")
+EVENTS = ("satisfied", "vacated", "partial_satisfaction", "ignore")
+# Participant categories -> case_party.role. "Appellant as Plaintiff" and the like (an MDJ
+# appeal) keep the side they stand on.
+ROLE_WORDS = (("plaintiff", "plaintiff"), ("defendant", "defendant"))
+
+
+@dataclass(frozen=True)
+class Category:
+    """How one of the county's case categories is read."""
+
+    opens_with_judgment: bool = False
+    court_level: str = "other"
+    entry_method: str = "unknown"
+    filing_kind: str = "docketed"
+    judgment_type: str = "money"
+
+
+@dataclass(frozen=True)
+class CountySuiteConfig:
+    path: Path
+    source_id: str
+    county: str
+    fips: str
+    base_url: str
+    first_day: date
+    index_lag_days: int
+    categories: Mapping[str, Category]
+    excluded: tuple[str, ...]
+    excluded_words: tuple[str, ...]
+    dispositions: Mapping[str, str]
+    terms: Mapping[str, Any]
+
+
+def load_config(path: Path) -> CountySuiteConfig:
+    d = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if d.get("platform") != PLATFORM:
+        raise ValueError(f"{path}: platform is not {PLATFORM}")
+    cats: dict[str, Category] = {}
+    for name, spec in (d.get("categories") or {}).items():
+        c = Category(**(spec or {}))
+        if c.court_level not in COURT_LEVELS or c.entry_method not in ENTRY_METHODS:
+            raise ValueError(f"{path}: {name!r}: unknown court_level or entry_method")
+        if c.filing_kind not in FILING_KINDS or c.judgment_type not in JUDGMENT_TYPES:
+            raise ValueError(f"{path}: {name!r}: unknown filing_kind or judgment_type")
+        cats[" ".join(str(name).split()).upper()] = c
+    disp = {
+        " ".join(str(k).split()).upper(): str(v) for k, v in (d.get("dispositions") or {}).items()
+    }
+    if any(v not in EVENTS for v in disp.values()):
+        raise ValueError(f"{path}: dispositions map to {EVENTS}")
+    fips = str(d["fips"])
+    if not re.fullmatch(r"42\d{3}", fips):
+        raise ValueError(f"{path}: fips is a Pennsylvania county code")
+    return CountySuiteConfig(
+        path=path, source_id=str(d["source_id"]), county=str(d["county"]), fips=fips,
+        base_url=str(d["base_url"]), first_day=date.fromisoformat(str(d["first_day"])),
+        index_lag_days=int(d["index_lag_days"]), categories=cats,
+        excluded=tuple(" ".join(str(x).split()).upper() for x in d.get("excluded") or ()),
+        excluded_words=tuple(str(x).upper() for x in d.get("excluded_words") or ()),
+        dispositions=disp, terms=d["terms"],
+    )  # fmt: skip
+
+
+def config_paths(directory: Path = COURTS_DIR) -> list[Path]:
+    rx = re.compile(rf"^platform:\s*{PLATFORM}\s*$", re.MULTILINE)
+    return sorted(p for p in directory.glob("*.yaml") if rx.search(p.read_text(encoding="utf-8")))
+
+
+# -- fields -------------------------------------------------------------------------------
+def text(v: Any) -> str:
+    return " ".join(str(v).split()) if v is not None else ""
+
+
+def key(v: Any) -> str:
+    return text(v).upper()
+
+
+def day_of(v: Any) -> date | None:
+    """'2026-12-01T16:10:00.0000000' -> date(2026, 12, 1); anything else -> None."""
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})T", text(v))
+    if m is None:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def money(v: Any) -> Decimal | None:
+    """A JSON amount as cents; missing or negative -> None."""
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        d = Decimal(str(v)).quantize(Decimal("0.01"))
+    except InvalidOperation:
+        return None
+    return d if d.is_finite() and d >= 0 else None
+
+
+def role_of(category: str) -> str:
+    low = category.lower()
+    for word, role in ROLE_WORDS:
+        if word in low:
+            return role
+    return "other"
+
+
+def judgment_names(j: Mapping[str, Any]) -> tuple[list[str], list[str], bool]:
+    """(debtors, creditors, cut): v2 lists, else v1 single names; cut when a v1 count says more
+    names exist than the answer prints."""
+    if "Debtors" in j or "Creditors" in j:
+        debtors = [text(x.get("Name")) for x in j.get("Debtors") or [] if text(x.get("Name"))]
+        creditors = [text(x.get("Name")) for x in j.get("Creditors") or [] if text(x.get("Name"))]
+        return debtors, creditors, False
+    debtors = [text(j.get("DebtorName"))] if text(j.get("DebtorName")) else []
+    creditors = [text(j.get("CreditorName"))] if text(j.get("CreditorName")) else []
+    cut = int(j.get("DebtorCount") or 0) > len(debtors) or int(j.get("CreditorCount") or 0) > len(
+        creditors
+    )
+    return debtors, creditors, cut
+
+
+class CountySuite(Adapter):
+    """Base class; adapter_for() makes one subclass per county config."""
+
+    source_id: ClassVar[str] = "countysuite.base"
+    adapter_version: ClassVar[str] = "1"
+    access_method: ClassVar[str] = "api"
+    pii_fields: ClassVar[tuple[str, ...]] = ("Name", "CompanyName", "CaseCaption", "DebtorName",
+                                             "CreditorName")  # fmt: skip
+    config: ClassVar[CountySuiteConfig]
+
+    def __init__(self, client: PoliteClient | None = None) -> None:
+        params = source_params(self.source_id)
+        self.client = client or PoliteClient(
+            min_interval_s=float(params["min_interval_s"]), timeout_s=120.0, retries=4,
+            backoff_s=10.0,
+        )  # fmt: skip
+
+    def source_row(self) -> Mapping[str, Any]:
+        t = self.config.terms
+        return {
+            "source_id": self.source_id, "kind": "court", "jurisdiction": self.config.fips,
+            "access_method": self.access_method, "base_url": self.config.base_url,
+            "terms_url": t["url"], "terms_summary": str(t["summary"]),
+            "terms_checked_on": t["checked_on"], "robots_checked_on": t["robots_checked_on"],
+            "cost_model": t["cost_model"],
+        }  # fmt: skip
+
+    # -- fetching -------------------------------------------------------------------------
+    def partitions(self) -> Iterator[dict[str, str]]:
+        """One partition per day cases opened, first_day through index_lag_days ago."""
+        last = self.client.now().astimezone(UTC).date() - timedelta(days=self.config.index_lag_days)
+        day = self.config.first_day
+        while day <= last:
+            yield {"day": day.isoformat()}
+            day += timedelta(days=1)
+
+    def _post(self, url: str, body: Mapping[str, Any]) -> Response:
+        data = json.dumps(body, sort_keys=True).encode()
+        return self.client._send(
+            url, lambda h: self.client.post_transport(
+                url, {**h, "Content-Type": "application/json"}, data, self.client.timeout_s),
+        )  # fmt: skip
+
+    def search(self, day: date, start: int) -> dict[str, Any]:
+        stamp = day.isoformat()
+        body = {
+            "SearchText": "", "SearchType": "Auto", "StartDate": f"{stamp}T00:00:00",
+            "EndDate": f"{stamp}T23:59:59", "RequestCategoryId": None, "ContactCategoryId": None,
+            "OnlyWithJudgments": True, "IncludeAttorneys": False, "UseLeadingWildcard": True,
+            "LimitToMostRecent": False, "MaxRows": PAGE_SIZE, "StartRow": start,
+        }  # fmt: skip
+        resp = self._post(self.config.base_url + "api/v2/Case/Search", body)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} searching {stamp}")
+        try:
+            data = json.loads(resp.content)
+        except ValueError as exc:
+            raise RuntimeError(f"{self.source_id}: search {stamp} is not JSON") from exc
+        if not isinstance(data, dict) or not isinstance(data.get("Items"), list):
+            raise RuntimeError(f"{self.source_id}: search {stamp} has no Items")
+        return data
+
+    def judgment_record(self, case_id: Any, judgment_id: Any) -> dict[str, Any]:
+        """A judgment's own record, cut to its filing date, amount and disposition."""
+        url = f"{self.config.base_url}api/Case/{int(case_id)}/Judgment/{int(judgment_id)}"
+        resp = self.client.get(url)
+        if resp.status != 200:
+            return {"error": f"HTTP {resp.status}"}
+        try:
+            d = json.loads(resp.content)
+        except ValueError:
+            return {"error": "not JSON"}
+        return {k: d.get(k) for k in ("FilingDate", "Amount", "DispositionCategoryName",
+                                      "DispositionDate")}  # fmt: skip
+
+    def excluded(self, category: str) -> bool:
+        k = key(category)
+        return k in self.config.excluded or any(w in k for w in self.config.excluded_words)
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        """params: day (cases opened that day); limit (fixtures: the first N kept cases)."""
+        p = request.params
+        day = date.fromisoformat(p["day"])
+        limit = int(p["limit"]) if p.get("limit") else None
+        first = self.search(day, 0)
+        total = int(first.get("TotalAvailable") or first.get("Total") or 0)
+        items: list[dict[str, Any]] = list(first["Items"])
+        pages = 1
+        for page in range(1, math.ceil(total / PAGE_SIZE)):
+            if limit is not None and len(items) >= limit:
+                break
+            more = self.search(day, page * PAGE_SIZE)["Items"]
+            pages += 1
+            items.extend(more)
+            if not more:
+                break
+        kept: list[dict[str, Any]] = []
+        for it in sorted(
+            items, key=lambda i: (text(i.get("CaseNumber")), int(i.get("CaseId") or 0))
+        ):
+            if it.get("IsSealed") or self.excluded(text(it.get("CategoryName"))):
+                continue
+            it = {**it, "Participants": [x for x in it.get("Participants") or []
+                                         if not x.get("IsPrivate")]}  # fmt: skip
+            kept.append(it)
+        if limit is not None:
+            kept = kept[:limit]
+        records: dict[str, dict[str, Any]] = {}
+        for it in kept:
+            cat = self.config.categories.get(key(it.get("CategoryName")), Category())
+            if cat.opens_with_judgment:
+                continue
+            for j in it.get("Judgments") or []:
+                jid = j.get("CaseJudgmentId")
+                if jid is not None:
+                    records[str(jid)] = self.judgment_record(it["CaseId"], jid)
+        url = f"{self.config.base_url}api/v2/Case/Search?day={day.isoformat()}"
+        if limit is not None:
+            url += f"&limit={limit}"
+        body = {"day": day.isoformat(), "total": total, "pages": pages, "listed": len(items),
+                "cases": kept, "judgment_records": records}  # fmt: skip
+        return Fetched(self.source_id, url, self.client.now(), 200, canonical_json(body),
+                       "application/json")  # fmt: skip
+
+    @classmethod
+    def scrub_fixture(cls, content: bytes) -> bytes:
+        from equity.adapters.record import pseudonym
+
+        data = json.loads(content)
+        for it in data.get("cases") or []:
+            names: dict[str, str] = {}
+
+            def swap(v: Any, names: dict[str, str] = names) -> Any:
+                if not isinstance(v, str) or not v.strip():
+                    return v
+                names.setdefault(v, pseudonym("name", v))
+                return names[v]
+
+            for x in it.get("Participants") or []:
+                x["Name"], x["CompanyName"] = swap(x.get("Name")), swap(x.get("CompanyName"))
+            for j in it.get("Judgments") or []:
+                for side in ("Debtors", "Creditors"):
+                    for x in j.get(side) or []:
+                        x["Name"] = swap(x.get("Name"))
+                for f in ("DebtorName", "CreditorName"):
+                    if f in j:
+                        j[f] = swap(j.get(f))
+            it["CaseCaption"] = "TESTOWNER V TESTOWNER"
+        return canonical_json(data)
+
+    def health(self) -> HealthReport:
+        try:
+            data = self.search(HEALTH_DAY, 0)
+        except (RuntimeError, OSError) as exc:
+            return HealthReport(self.source_id, False, self.client.now(), repr(exc))
+        n = len(data["Items"])
+        shape = tuple(sorted(data["Items"][0])) if n else ()
+        return HealthReport(self.source_id, n > 0, self.client.now(),
+                            f"{n} judgment cases opened {HEALTH_DAY}", shape)  # fmt: skip
+
+    # -- normalizing ----------------------------------------------------------------------
+    def case_uid(self, number: str) -> str:
+        return f"pa.{self.config.county.lower()}:{number}"
+
+    def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
+        data = json.loads(fetched.content)
+        records: Mapping[str, Mapping[str, Any]] = data.get("judgment_records") or {}
+        for it in data.get("cases") or []:
+            number = text(it.get("CaseNumber"))
+            if number:
+                yield from self._case(fetched, it, number, records)
+
+    def _case(self, fetched: Fetched, it: Mapping[str, Any], number: str,
+              records: Mapping[str, Mapping[str, Any]]) -> Iterator[NormalizedRow]:  # fmt: skip
+        cfg = self.config
+        uid = self.case_uid(number)
+        category = text(it.get("CategoryName"))
+        cat = cfg.categories.get(key(category), Category())
+        opened = day_of(it.get("EnteredDate"))
+        ctx = RecordContext(fetched, cfg.fips, number, "countysuite_case", it)
+        yield ctx.source_record()
+        yield ctx.fact(
+            "court_case", case_uid=uid, court_id=f"pa.{cfg.county.lower()}.ccp",
+            case_number_raw=number, case_number_norm=number, case_type=category or None,
+            nature_of_suit=text(it.get("SubCategoryName")) or None, filed_on=opened,
+            closed_on=None, status=("open" if it.get("IsOpen") else "closed"),
+        )  # fmt: skip
+        if key(category) not in cfg.categories:
+            yield ctx.fact("data_issue", issue_code="case_category_unmapped",
+                           target_table="court_case",
+                           detail={"case_uid": uid, "category": category})  # fmt: skip
+        parties: dict[tuple[str, str], str] = {}
+        plaintiffs: list[str] = []
+        for x in it.get("Participants") or []:
+            name = text(x.get("Name"))
+            role = role_of(text(x.get("Category")))
+            if name and clean(name) and not x.get("IsWithdrawn"):
+                parties.setdefault((role, clean(name)), name)
+                if role == "plaintiff":
+                    plaintiffs.append(name)
+        judgments: list[tuple[Mapping[str, Any], list[str], list[str], bool, bool]] = []
+        for j in it.get("Judgments") or []:
+            debtors, creditors, cut = judgment_names(j)
+            from_plaintiff = not creditors
+            if from_plaintiff:
+                creditors = list(dict.fromkeys(plaintiffs))
+            for n in debtors:
+                parties.setdefault(("debtor", clean(n)), n)
+            for n in creditors:
+                parties.setdefault(("creditor", clean(n)), n)
+            judgments.append((j, debtors, creditors, cut, from_plaintiff))
+        for (role, ck), name in sorted(parties.items()):
+            if ck:
+                yield from self._party(ctx, uid, role, name)
+        for j, debtors, creditors, cut, from_plaintiff in judgments:
+            yield from self._judgment(ctx, uid, cat, opened, j, debtors, creditors, cut,
+                                      from_plaintiff, records)  # fmt: skip
+
+    def _judgment(self, ctx: RecordContext, uid: str, cat: Category, opened: date | None,
+                  j: Mapping[str, Any], debtors: list[str], creditors: list[str], cut: bool,
+                  from_plaintiff: bool,
+                  records: Mapping[str, Mapping[str, Any]]) -> Iterator[NormalizedRow]:  # fmt: skip
+        cfg = self.config
+        jid_raw = j.get("CaseJudgmentId")
+        if jid_raw is None:
+            return
+        jid = f"{uid}:J{jid_raw}"
+        rec = records.get(str(jid_raw)) or {}
+        amount = money(rec.get("Amount")) if "Amount" in rec else money(j.get("Amount"))
+        entered = opened if cat.opens_with_judgment else day_of(rec.get("FilingDate"))
+        if entered is None:
+            yield ctx.fact("data_issue", issue_code="judgment_date_missing",
+                           target_table="judgment",
+                           detail={"judgment_uid": jid, "record": rec.get("error")})  # fmt: skip
+            return
+        if cut:
+            yield ctx.fact("data_issue", issue_code="judgment_names_cut", target_table="party",
+                           detail={"judgment_uid": jid})  # fmt: skip
+        if from_plaintiff and creditors:
+            yield ctx.fact("data_issue", issue_code="judgment_creditor_from_plaintiff",
+                           target_table="claim_holder", detail={"judgment_uid": jid})  # fmt: skip
+        yield ctx.fact(
+            "judgment", judgment_uid=jid, case_uid=uid, entered_on=entered,
+            principal=amount or None, interest=None, costs=None, rate=None,
+            judgment_type=cat.judgment_type, lien_instrument_uid=None,
+        )  # fmt: skip
+        yield ctx.fact(
+            "judgment_detail", judgment_uid=jid, entry_method=cat.entry_method,
+            court_level=cat.court_level, service_method=None, served_on=None,
+            defendant_appeared=None, defendant_represented=None, vacate_motion_on=None,
+            vacate_result=None, appeal_filed_on=None, appeal_result=None,
+        )  # fmt: skip
+        for name in sorted({clean(n): n for n in debtors if clean(n)}.values()):
+            yield ctx.fact("judgment_obligor", judgment_uid=jid,
+                           party_id=stable_id(self.source_id, uid, "debtor", clean(name)),
+                           role="principal", liability="unknown", liable_amount=None)  # fmt: skip
+        for name in sorted({clean(n): n for n in creditors if clean(n)}.values()):
+            yield ctx.fact(
+                "claim_holder", claim_uid=jid, claim_kind="judgment",
+                holder_party_id=stable_id(self.source_id, uid, "creditor", clean(name)),
+                holder_type="original_creditor", held_from=entered, via="original",
+                via_uid=None, attorney_party_id=None,
+            )  # fmt: skip
+        yield ctx.fact(
+            "judgment_lien_filing", judgment_uid=jid, county_fips=cfg.fips, venue="court",
+            filing_kind=cat.filing_kind, filed_on=entered, instrument_uid=None,
+            index_reference=f"{cfg.county} County Prothonotary {uid.split(':', 1)[1]}",
+        )  # fmt: skip
+        label = text(rec.get("DispositionCategoryName") if "DispositionCategoryName" in rec
+                     else j.get("DispositionCategoryName"))  # fmt: skip
+        when = day_of(rec.get("DispositionDate") if "DispositionDate" in rec
+                      else j.get("DispositionDate"))  # fmt: skip
+        if label:
+            event = cfg.dispositions.get(label.upper())
+            if event == "ignore":
+                return
+            if event is None or when is None:
+                yield ctx.fact("data_issue", issue_code="judgment_disposition_unmapped",
+                               target_table="judgment_event",
+                               detail={"judgment_uid": jid, "disposition": label,
+                                       "dated": when is not None})  # fmt: skip
+            else:
+                yield ctx.fact("judgment_event", judgment_uid=jid, event=event, event_date=when,
+                               amount=None)  # fmt: skip
+
+    def _party(self, ctx: RecordContext, uid: str, role: str, name: str) -> Iterator[NormalizedRow]:
+        nc = classify(name)
+        party_id = stable_id(self.source_id, uid, role, clean(name))
+        yield ctx.fact(
+            "party", party_id=party_id, raw_name=name, party_kind=nc.party_kind,
+            org_form=nc.org_form, org_name_norm=nc.org_name_norm, address_id=None,
+        )  # fmt: skip
+        yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
+
+
+def adapter_for(cfg: CountySuiteConfig) -> type[CountySuite]:
+    return type(
+        "CountySuite_" + cfg.source_id.replace(".", "_"),
+        (CountySuite,),
+        {"config": cfg, "source_id": cfg.source_id, "__module__": __name__},
+    )
+
+
+def all_countysuite_adapters(directory: Path = COURTS_DIR) -> list[type[CountySuite]]:
+    return [adapter_for(load_config(p)) for p in config_paths(directory)]

@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
+from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
@@ -248,6 +249,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FayetteRecorderIndex,
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
+    *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
