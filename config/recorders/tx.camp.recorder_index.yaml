@@ -1,0 +1,135 @@
+# Camp County, TX: county clerk official public records index on eDocTec PublicRecords (https://www.edoctecinc.com/CampPublicRecords/). Read by the generic adapter
+# src/equity/adapters/edoctec_records.py (platform: edoctec_records).
+#
+# Drafted on 2026-12-17 from the document type names in live rows of three months (January, June and October 2025); the site has no type list. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 38, excluded 1, lexicon 50, rule 10.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row says Grantor or Grantee; in live rows deeds of trust run
+#    from people to organizations and abstracts of judgment from organizations to
+#    people, as the reviewed Texas Tyler configs map them;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: edoctec_records
+source_id: tx.camp.recorder_index
+name: "Camp County TX Clerk official public records index (eDocTec)"
+state: TX
+county_name: Camp
+county_fips: "48063"
+base_url: https://www.edoctecinc.com/CampPublicRecords/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.edoctecinc.com/CampPublicRecords/Home/Index
+  summary: "eDocTec PublicRecords shows no terms of use, disclaimer or click-through on the search page, and its user guide covers only accounts, carts and orders (read 2026-12-17); terms.html answers 404. Index search by date is free and works without logging in (an account is needed only to buy images); no CAPTCHA. robots.txt is 404 on both hosts (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml); seven counties share www.edoctecinc.com."
+  quote: "(none shown: no disclaimer or terms on the search page or the user guide)"
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABSTRACT OF JUDGMENT": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AF NO CM": {name: "AF NO CM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF R/L": {name: "AFF R/L", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFID POSSESSION": {name: "AFFID POSSESSION", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT FACT": {name: "AFFIDAVIT FACT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT HEIRSHIP": {name: "AFFIDAVIT HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT IDENTITY": {name: "AFFIDAVIT IDENTITY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT LIEN": {name: "AFFIDAVIT LIEN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT NAME": {name: "AFFIDAVIT NAME", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMMENCEMENT": {name: "AFFIDAVIT OF COMMENCEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF COMPLETION": {name: "AFFIDAVIT OF COMPLETION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OWNERS": {name: "AFFIDAVIT OWNERS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT OF SUBSTITUTE TRUSTEE": {name: "APPOINTMENT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "ASSIGNMENT DEED OF TRUST": {name: "ASSIGNMENT DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF RENT": {name: "ASSIGNMENT OF RENT", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSIGNMENT/ CONVEYANCE": {name: "ASSIGNMENT/ CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUME NAME WITHDRAWAL": {name: "ASSUME NAME WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION WARRANTY DEED": {name: "ASSUMPTION WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "BILL SALE": {name: "BILL SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT RES": {name: "CERT RES", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION DEED TRUST": {name: "CONSTRUCTION DEED TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVEYANCE": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "COR ASGN": {name: "COR ASGN", doc_type: OTHER, grantors: other, grantees: other}
+  "COR SHTD": {name: "COR SHTD", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR DT": {name: "CORR DT", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR WD": {name: "CORR WD", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARAT": {name: "DECLARAT", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF TRUST": {name: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED OF TRUST SECURITY AGREEMENT": {name: "DEED OF TRUST SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED TRUST WITH POWER OF SALE": {name: "DEED TRUST WITH POWER OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED W/O WARRANTY": {name: "DEED W/O WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISTRIBU": {name: "DISTRIBU", doc_type: OTHER, grantors: other, grantees: other}
+  "EASMT AG": {name: "EASMT AG", doc_type: OTHER, grantors: other, grantees: other}
+  "EXTENSION": {name: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "EXTENSION AGREEMENT": {name: "EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FORC DEE": {name: "FORC DEE", doc_type: OTHER, grantors: other, grantees: other}
+  "FORECLOSURE AFFIDAVIT": {name: "FORECLOSURE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "GEN W/D WITH RESERVATION OF LIFE ESTATE": {name: "GEN W/D WITH RESERVATION OF LIFE ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "GENERAL WARRANTY DEED": {name: "GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GENERAL WARRANTY DEED WITH VENDOR'S LIEN": {name: "GENERAL WARRANTY DEED WITH VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GIFT DEED": {name: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HE CRT & AGR": {name: "HE CRT & AGR", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME EQUITY AFFIDAVIT & AGREEMENT": {name: "HOME EQUITY AFFIDAVIT & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOME EQUITY DEED TRUST": {name: "HOME EQUITY DEED TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "HOME EQUITY SECURITY INSTRUMENT": {name: "HOME EQUITY SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "HOMESTEAD AFFIDAVIT": {name: "HOMESTEAD AFFIDAVIT", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "LETTER": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PEND": {name: "LIS PEND", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO": {name: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO LEA": {name: "MEMO LEA", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO O/L": {name: "MEMO O/L", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MOD AGGR": {name: "MOD AGGR", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION & EXTENSION": {name: "MODIFICATION & EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION DEED OF TRUST": {name: "MODIFICATION DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "NON HOME STEAD": {name: "NON HOME STEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE CHILD SUPPORT LIEN": {name: "NOTICE CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
+  "OATH": {name: "OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "OWEL PAR": {name: "OWEL PAR", doc_type: OTHER, grantors: other, grantees: other}
+  "OWELTY LIEN DEED OF TRUST": {name: "OWELTY LIEN DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROBATE": {name: "PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE CHILD SUPPORT LIEN": {name: "RELEASE CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "RELEASE FEDERAL TAX LIEN": {name: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RELEASE HOSPITAL LIEN": {name: "RELEASE HOSPITAL LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE JUDGMENT": {name: "RELEASE JUDGMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE STATE TAX LIEN": {name: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
+  "REVOCABLE TRANSFER ON DEATH DEED": {name: "REVOCABLE TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY EASMENT": {name: "RIGHT OF WAY EASMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF TAX DEED": {name: "SHERIFF TAX DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SPECIAL WARRANTY DEED WITH VENDOR'S LIEN": {name: "SPECIAL WARRANTY DEED WITH VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "STATEMENT OF OWNERSHIP": {name: "STATEMENT OF OWNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTE TRUSTEE DEED": {name: "SUBSTITUTE TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TR PROPERTY": {name: "TR PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST CERTIFICATE": {name: "TRUST CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST/AF": {name: "TRUST/AF", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WARRANTY DEED/VENDOR'S LIEN": {name: "WARRANTY DEED/VENDOR'S LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WD/LF/ES": {name: "WD/LF/ES", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "DIVORCE DECREE": "DIVORCE DECREE"

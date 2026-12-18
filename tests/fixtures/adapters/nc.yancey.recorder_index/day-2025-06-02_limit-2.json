@@ -1,0 +1,137 @@
+{
+ "cap": 1000,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "936",
+   "code": "D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A9068A"
+   ],
+   "grantors": [
+    "TESTOWNER 84EB3C",
+    "TESTOWNER A9068A",
+    "TESTOWNER 5AAECD",
+    "TESTOWNER FB1874",
+    "TESTOWNER BEA905",
+    "TESTOWNER 993250",
+    "TESTOWNER 1F1FC5",
+    "TESTOWNER AEFC08",
+    "TESTOWNER BF29F2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025001215",
+   "page": "619"
+  },
+  {
+   "book": "936",
+   "code": "D",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3F2EF0"
+   ],
+   "grantors": [
+    "TESTOWNER 84EB3C",
+    "TESTOWNER A9068A",
+    "TESTOWNER 5AAECD",
+    "TESTOWNER FB1874",
+    "TESTOWNER BEA905",
+    "TESTOWNER 993250",
+    "TESTOWNER 1F1FC5",
+    "TESTOWNER AEFC08",
+    "TESTOWNER BF29F2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025001214",
+   "page": "614"
+  },
+  {
+   "book": "936",
+   "code": "CE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A9068A",
+    "TESTOWNER 69F960",
+    "TESTOWNER FB1874",
+    "TESTOWNER BEA905",
+    "TESTOWNER 993250",
+    "TESTOWNER AEFC08",
+    "TESTOWNER BF29F2"
+   ],
+   "grantors": [
+    "TESTOWNER A9068A",
+    "TESTOWNER FB1874",
+    "TESTOWNER BEA905",
+    "TESTOWNER 993250",
+    "TESTOWNER AEFC08",
+    "TESTOWNER BF29F2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025001213",
+   "page": "610"
+  },
+  {
+   "book": "936",
+   "code": "QD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 251EF8"
+   ],
+   "grantors": [
+    "TESTOWNER 26033B",
+    "TESTOWNER 468069"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025001212",
+   "page": "604"
+  },
+  {
+   "book": "936",
+   "code": "CN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 25AEAE"
+   ],
+   "grantors": [
+    "TESTOWNER 351321",
+    "TESTOWNER 8C7CA1",
+    "TESTOWNER 25AEAE",
+    "TESTOWNER 942747 NA"
+   ],
+   "legal": [],
+   "number": "2025001211",
+   "page": "603"
+  },
+  {
+   "book": "936",
+   "code": "CN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 24DF59"
+   ],
+   "grantors": [
+    "TESTOWNER 02C2E2",
+    "TESTOWNER 24DF59",
+    "TESTOWNER 46A35F",
+    "TESTOWNER 5F673F"
+   ],
+   "legal": [],
+   "number": "2025001208",
+   "page": "598"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 60,
+ "total": 60,
+ "unit": "party rows"
+}
