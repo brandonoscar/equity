@@ -58,6 +58,7 @@ from zoneinfo import ZoneInfo
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient
+from equity.adapters.recorder_platform import money
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR, doc_types
 from equity.matching.orgs import classify, clean
@@ -876,8 +877,8 @@ class AcclaimRecorderIndex(Adapter):
         legals = [e["legal"] for e in doc if e.get("legal")]
         series8 = [e["series8"] for e in doc if e.get("series8")]
         legal = legals[0] if legals else (f"8TH SERIES {series8[0]}" if series8 else None)
-        value = r.get("consideration")
-        value = value if isinstance(value, int | float) and value > 0 else None
+        # The grid's amount is a JSON number; the lake's money columns take a Decimal (0 is none).
+        value = money(r.get("consideration"))
         price = value if spec.doc_type in cfg.consideration_doc_types else None
         principal = value if spec.doc_type in cfg.amount_doc_types else None
         uid = self.instrument_uid(key)
