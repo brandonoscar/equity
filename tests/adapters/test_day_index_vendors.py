@@ -17,6 +17,7 @@ import yaml
 from equity.adapters import bis_davidson as bd
 from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
+from equity.adapters import burlington_press as bp
 from equity.adapters import ccs_asp as ccs
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
@@ -166,6 +167,7 @@ FACTORIES = (
     bd.bis_davidson_adapters,
     mr.missoula_research_adapters,
     ccs.ccs_asp_adapters,
+    bp.burlington_press_adapters,
 )
 
 
@@ -1252,3 +1254,125 @@ def test_ccs_reads_an_empty_day_and_refuses_other_answers() -> None:
         c.search(DAY)
     assert ccs.book_key("RBK", "0799", "523") == "RBK-799-523"
     assert ccs.book_key("", "1934", "x") is None and ccs.parse_counts("<x/>") is None
+
+
+BP_BASE = "https://search.test/Press/clerk/"
+BP_FORM = BP_BASE + "ClerkHome.aspx?op=basic"
+
+
+def _bp_form(types: tuple[str, ...] = ("DEED", "FTL", "CRIM")) -> str:
+    options = "".join(f'<option value="{t}">{t} NAME</option>' for t in types)
+    return ('<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="form" />'
+            '<select name="ctl00$ContentPlaceHolder1$ddlDocTypeTab2" id="x">'
+            f'<option value="">Select Document Type</option>{options}</select>')  # fmt: skip
+
+
+def _bp_row(n: int, name: str, direct: str, indirect: str, lot: str = "1") -> str:
+    cells = [name, direct, indirect, str(n), "6/2/2025", "TEST TWP", "100", lot, "",
+             "OR-13769", "4948", "View"]  # fmt: skip
+    return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def _bp_page(rows: list[str], pager: str = "<span>1</span>", state: str = "res") -> str:
+    names = (*bp._HEADER, "Town Name", "Block", "Lot", "Qualifier", "Book", "Page", "Action")
+    header = "".join(f"<td>{h}</td>" for h in names)
+    return (f'<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="{state}" />'
+            '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">'
+            f'<tr><td colspan="12">{pager}</td></tr><tr>{header}</tr>'
+            f'{"".join(rows)}</table>')  # fmt: skip
+
+
+def _bp_link(i: int, label: str) -> str:
+    target = f"ctl00$ContentPlaceHolder1$dgdDeedMort$ctl01$ctl{i:02d}"
+    return (f'<a href="javascript:__doPostBack(&#39;{target}&#39;,&#39;&#39;)">'
+            f'<font color="#0C1D5A">{label}</font></a>')  # fmt: skip
+
+
+def _bp_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
+                    state="NJ", county_fips="34005", excluded=frozenset({"CRIM"}))  # fmt: skip
+
+
+def test_burlington_searches_each_type_and_merges_pair_rows() -> None:
+    posted: list[dict[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url == BP_FORM
+        if method == "GET":
+            return 200, _bp_form()
+        posted.append(form)
+        if form.get("__EVENTTARGET"):
+            assert form["__VIEWSTATE"] == "res"  # paging posts the results page's fields
+            return 200, _bp_page([_bp_row(3, "DEED", "TESTOWNER CAL", "TESTOWNER DEE")],
+                                 pager=_bp_link(0, "1") + "<span>2</span>")  # fmt: skip
+        assert form["__VIEWSTATE"] == "form"  # every type posts the form page's own fields
+        code = form["ctl00$ContentPlaceHolder1$ddlDocTypeTab2"]
+        assert form["ctl00$ContentPlaceHolder1$ddlMunTab2"] == "COUNTY WIDE"
+        assert form["ctl00$ContentPlaceHolder1$txtFromTab2"] == "06/02/2025"
+        if code == "FTL":
+            return 200, "<html>form again: nothing found</html>"
+        rows = [_bp_row(1, "DEED", "TESTOWNER ANN", "TESTOWNER BOB"),
+                _bp_row(1, "DEED", "TESTOWNER ANN", "TESTOWNER BEA", lot="2")]  # fmt: skip
+        return 200, _bp_page(rows, pager="<span>1</span>" + _bp_link(1, "2"))
+
+    a, _ = _bp_adapter(handler)
+    found = a.search(DAY)
+    assert [f.get("ctl00$ContentPlaceHolder1$ddlDocTypeTab2") for f in posted] == [
+        "DEED", None, "FTL"]  # the excluded type is never asked  # fmt: skip
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        3, "party rows", 3, None, 4)  # fmt: skip
+    one, three = found.docs
+    assert (one["number"], one["filed"], one["code"], one["book_type"], one["book"]) == (
+        "1", "06/02/2025", "DEED", "OR", "13769")  # fmt: skip
+    assert one["grantors"] == ["TESTOWNER ANN"]
+    assert one["grantees"] == ["TESTOWNER BOB", "TESTOWNER BEA"]
+    assert one["legal"] == ["TEST TWP BLOCK 100 LOT 1", "TEST TWP BLOCK 100 LOT 2"]
+    assert three["number"] == "3"
+    out = _norm(a, _body(found.docs, unit="party rows", total=3, read=3))
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["1"]["instrument_uid"] == "nc.testcounty.recorder_index:1"
+    assert (inst["1"]["book_type"], inst["1"]["page"]) == ("OR", "4948")
+
+
+def test_burlington_splits_a_capped_range_and_marks_a_capped_day(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bp, "ANSWER_CAP", 2)
+    asked: list[tuple[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, _bp_form(("DEED",))
+        a_, b_ = form[bp._P + "txtFromTab2"], form[bp._P + "txtToTab2"]
+        asked.append((a_, b_))
+        rows = [_bp_row(n, "DEED", "TESTOWNER A", "TESTOWNER B") for n in (1, 2)]
+        if a_ != b_ or a_ == "06/01/2025":
+            return 200, _bp_page(rows)  # every range, and June 1 alone, reaches the cap
+        return 200, _bp_page(rows[:1])
+
+    a, _ = _bp_adapter(handler)
+    found = a.search_range(date(2025, 6, 1), date(2025, 6, 3))  # type: ignore[attr-defined]
+    assert asked == [("06/01/2025", "06/03/2025"), ("06/01/2025", "06/02/2025"),
+                     ("06/01/2025", "06/01/2025"), ("06/02/2025", "06/02/2025"),
+                     ("06/03/2025", "06/03/2025")]  # fmt: skip
+    assert (found.cap, found.read) == (2, 4)
+
+
+def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
+    assert list(bp.month_partitions(date(2016, 12, 11), date(2017, 2, 27))) == [
+        {"month": "2016-12"}, {"month": "2017-01"}]  # fmt: skip
+    assert str(bp.next_page("<span>9</span>" + _bp_link(9, "10") + _bp_link(10, "..."), 9)
+               ).endswith("ctl09")  # fmt: skip
+    assert str(bp.next_page("<span>10</span>" + _bp_link(10, "..."), 10)).endswith("ctl10")
+    # page 20 of 20: the only "..." comes before the marker and leads back
+    assert bp.next_page(_bp_link(0, "...") + _bp_link(1, "11") + "<span>20</span>", 20) is None
+    assert bp.next_page("<span>1</span>", 1) is None
+    a, _ = _bp_adapter(lambda m, u, f: (200, "<html>no form</html>"))
+    with pytest.raises(di.SearchRefused, match="names no document types"):
+        a.search(DAY)
+    bad = '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort"><tr></tr><tr><td>Odd</td></tr>' + (
+        "</table>"
+    )
+    b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
+    with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
+        b.search(DAY)

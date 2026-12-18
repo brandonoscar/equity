@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.co_ucc import ColoradoUCC
@@ -274,6 +275,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *missoula_research_adapters(),  # Missoula MT Land Records Research
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
+    *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

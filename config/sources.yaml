@@ -320,6 +320,13 @@ mt.missoula.recorder_index:
 nc.surry.recorder_index:
   min_interval_s: 3.0
 
+# Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
+# form GET and one search POST per document type (211), plus 100-row pages; the site notes a
+# limited number of concurrent connections, so one connection and one request every 3
+# seconds.
+nj.burlington.recorder_index:
+  min_interval_s: 3.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

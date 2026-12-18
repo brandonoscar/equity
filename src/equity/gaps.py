@@ -29,6 +29,7 @@ from pathlib import Path
 from equity.adapters.bis_davidson import PLATFORM as BIS_DAVIDSON_PLATFORM
 from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
+from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
@@ -90,7 +91,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
-# Computer Systems ASP NC).
+# Computer Systems ASP NC, Burlington NJ PRESS).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -105,6 +106,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_DAVIDSON_PLATFORM,
         MISSOULA_PLATFORM,
         CCS_ASP_PLATFORM,
+        BURLINGTON_PLATFORM,
     )
     for d in platform_configs(platform)
 )
