@@ -21,6 +21,7 @@ from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
+from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.compiled_idx import compiled_idx_adapters
@@ -278,6 +279,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
+    *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

@@ -282,6 +282,7 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien

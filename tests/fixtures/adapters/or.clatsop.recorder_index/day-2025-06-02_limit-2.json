@@ -1,0 +1,374 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "2144",
+   "consideration": 653000,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1E340A LLC"
+   ],
+   "grantors": [
+    "TESTOWNER A22071 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502736",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "341",
+   "consideration": 153000,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F3F0F6 CORP",
+    "TESTOWNER C7CF59",
+    "TESTOWNER C45F46 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 452658"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502735",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "803",
+   "consideration": 303000,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 452658"
+   ],
+   "grantors": [
+    "TESTOWNER 7E3542"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502734",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "341",
+   "consideration": 472500,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 847DCA LLC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER C45F46 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 3A8461",
+    "TESTOWNER E24E33"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502733",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "803",
+   "consideration": 525000,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3A8461",
+    "TESTOWNER E24E33"
+   ],
+   "grantors": [
+    "TESTOWNER FD53F0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502732",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "666",
+   "consideration": 500,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BC43CA",
+    "TESTOWNER 70929A",
+    "TESTOWNER 60D22B"
+   ],
+   "grantors": [
+    "TESTOWNER 491049"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502726",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "654",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AE7F81 CORP",
+    "TESTOWNER 83717C",
+    "TESTOWNER 1A1D1A LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 410BF6"
+   ],
+   "legal": [],
+   "number": "202502722",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "191",
+   "consideration": 750000,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FB9FBD",
+    "TESTOWNER AA22DB",
+    "TESTOWNER 667011",
+    "TESTOWNER E65950",
+    "TESTOWNER CA357E",
+    "TESTOWNER 657215",
+    "TESTOWNER 613F12",
+    "TESTOWNER 8B560A"
+   ],
+   "grantors": [
+    "TESTOWNER 574C84"
+   ],
+   "legal": [],
+   "number": "202502720",
+   "page": null,
+   "refs": [
+    "200909047"
+   ]
+  },
+  {
+   "book": null,
+   "code": "229",
+   "consideration": 0,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 70319C",
+    "TESTOWNER B5EBFA",
+    "TESTOWNER 370233"
+   ],
+   "grantors": [
+    "TESTOWNER 9CC68A",
+    "TESTOWNER 0C2A4A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502719",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "229",
+   "consideration": 0,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 565B22",
+    "TESTOWNER BB4940",
+    "TESTOWNER CA3B7E"
+   ],
+   "grantors": [
+    "TESTOWNER 695E54",
+    "TESTOWNER 323F2F",
+    "TESTOWNER 7961E3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502718",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "826",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 93E44B"
+   ],
+   "grantors": [
+    "TESTOWNER 7E6F73 LLC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER 28C965"
+   ],
+   "legal": [],
+   "number": "202502716",
+   "page": null,
+   "refs": [
+    "202207304"
+   ]
+  },
+  {
+   "book": null,
+   "code": "826",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B51697",
+    "TESTOWNER 0262C9"
+   ],
+   "grantors": [
+    "TESTOWNER 6C1647 INC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER 1E0423",
+    "TESTOWNER 28C965"
+   ],
+   "legal": [],
+   "number": "202502715",
+   "page": null,
+   "refs": [
+    "201906342"
+   ]
+  },
+  {
+   "book": null,
+   "code": "2616",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F1C8FE"
+   ],
+   "grantors": [
+    "TESTOWNER 868B09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502711",
+   "page": null,
+   "refs": [
+    "202401891"
+   ]
+  },
+  {
+   "book": null,
+   "code": "2152",
+   "consideration": 46680.75,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 737FCC"
+   ],
+   "grantors": [
+    "TESTOWNER 868B09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502710",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "2395",
+   "consideration": 5811.2,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F33199"
+   ],
+   "grantors": [
+    "TESTOWNER 232A19"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502705",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "2584",
+   "consideration": 613835.34,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER BF9882 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER B0E54E",
+    "TESTOWNER 073EE2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502703",
+   "page": null,
+   "refs": [
+    "202301131"
+   ]
+  },
+  {
+   "book": null,
+   "code": "2350",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FC9084 LLC",
+    "TESTOWNER 2EE553"
+   ],
+   "grantors": [
+    "TESTOWNER 15F3C2"
+   ],
+   "legal": [],
+   "number": "202502702",
+   "page": null,
+   "refs": [
+    "201404193"
+   ]
+  },
+  {
+   "book": null,
+   "code": "176",
+   "consideration": null,
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FC9084 LLC",
+    "TESTOWNER CF594C"
+   ],
+   "grantors": [
+    "TESTOWNER 2EE553"
+   ],
+   "legal": [],
+   "number": "202502701",
+   "page": null,
+   "refs": [
+    "201404193"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 153,
+ "total": 153,
+ "unit": "party rows"
+}

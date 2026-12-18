@@ -19,6 +19,7 @@ from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
 from equity.adapters import burlington_press as bp
 from equity.adapters import ccs_asp as ccs
+from equity.adapters import clatsop_records as cr
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
@@ -83,6 +84,8 @@ class FakeSite:
 
     def post(self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
              ) -> tuple[int, bytes, str]:  # fmt: skip
+        if body.startswith(b"{"):  # a JSON body reaches the handler as one "json" field
+            return self._answer("POST", url, {"json": body.decode()})
         form = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
         return self._answer("POST", url, form)
 
@@ -170,6 +173,7 @@ FACTORIES = (
     ccs.ccs_asp_adapters,
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
+    cr.clatsop_records_adapters,
 )
 
 
@@ -1471,3 +1475,95 @@ def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
     assert dc.criteria(date(2016, 12, 12)) == (
         "startdate%253D12%25252F12%25252F2016%2526enddate%253D12%25252F12%25252F2016"
     )
+
+
+CR_BASE = "https://search.test/"
+
+
+def _cr_row(n: int, kind: str, name: str, party: str, at: int = 1748855062000,
+            ref: str | None = None) -> dict[str, Any]:  # fmt: skip
+    return {"id": "1", "instrument_id": n, "instrument_type_id": kind,
+            "instrument_description": "Marriage License" if kind == "1011" else "Deed",
+            "recording_description": "", "recording_date": at, "lastname": name,
+            "firstname": "ANN" if party == "Direct" else "", "middlename": None,
+            "party_type": party, "book": "", "page": "", "original_instrument": ref,
+            "original_book": None, "original_page": None,
+            "consideration_amount": None}  # fmt: skip
+
+
+def _cr_answer(rows: list[dict[str, Any]]) -> str:
+    return json.dumps({"data": {"instruments": rows}})
+
+
+def _cr_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "826": CodeSpec("RELEASE", "other", "other", "releases", "826")}
+    return _adapter(cr.ClatsopRecords, handler, platform=cr.PLATFORM, base_url=CR_BASE,
+                    state="OR", county_fips="41007", codes=codes,
+                    excluded=frozenset({"1011"}))  # fmt: skip
+
+
+def test_clatsop_merges_party_rows_and_drops_sensitive_types() -> None:
+    asked: list[dict[str, Any]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert (method, url) == ("POST", CR_BASE + "api")
+        body = json.loads(form["json"])
+        assert body["operationName"] == "GetInstruments"
+        asked.append(body["variables"])
+        return 200, _cr_answer([
+            _cr_row(202502736, "D/T", "TESTOWNER", "Direct"),
+            _cr_row(202502736, "D/T", "TESTOWNER BANK", "Indirect"),
+            _cr_row(202502737, "826", "TESTOWNER TRUSTEE", "Direct", ref="200909047"),
+            _cr_row(202502738, "1011", "TESTOWNER", "Direct"),
+        ])  # fmt: skip
+
+    a, _ = _cr_adapter(handler)
+    found = a.search(DAY)
+    assert asked == [{"querytype": "ANY", "lastname": "%", "firstname": "", "description": "",
+                      "startdate": "2025-06-02T00:00:00",
+                      "enddate": "2025-06-02T23:59:59"}]  # fmt: skip
+    assert (found.total, found.cap, found.pages) == (4, None, 1)
+    docs = {d["number"]: d for d in found.docs}
+    assert set(docs) == {"202502736", "202502737"}  # the marriage license is dropped
+    dt = docs["202502736"]
+    assert (dt["grantors"], dt["grantees"], dt["filed"]) == (
+        ["TESTOWNER, ANN"], ["TESTOWNER BANK"], "06/02/2025")  # fmt: skip
+    out = _norm(a, _body(found.docs, total=4, unit="party rows", read=4))
+    refs = [(r["from_uid"][-9:], r["to_uid"][-9:], r["ref_type"])
+            for r in _of(out, "instrument_ref")]  # fmt: skip
+    assert refs == [("202502737", "200909047", "releases")]
+    roles = {p["role"] for p in _of(out, "instrument_party")
+             if p["instrument_uid"].endswith("202502736")}  # fmt: skip
+    assert roles == {"borrower", "lender"}
+
+
+def test_clatsop_splits_a_capped_window_and_refuses_other_answers() -> None:
+    windows: list[tuple[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        v = json.loads(form["json"])["variables"]
+        windows.append((v["startdate"], v["enddate"]))
+        n = (
+            cr.ANSWER_CAP
+            if v["enddate"] == "2025-06-02T23:59:59" and v["startdate"] == ("2025-06-02T00:00:00")
+            else 3
+        )
+        return 200, _cr_answer([_cr_row(i, "D/T", "TESTOWNER", "Direct") for i in range(n)])
+
+    a, _ = _cr_adapter(handler)
+    found = a.search(DAY)
+    assert windows == [("2025-06-02T00:00:00", "2025-06-02T23:59:59"),
+                       ("2025-06-02T00:00:00", "2025-06-02T11:59:59"),
+                       ("2025-06-02T12:00:00", "2025-06-02T23:59:59")]  # fmt: skip
+    assert (found.read, found.cap, found.pages) == (6, None, 3)
+
+    def always_full(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _cr_answer([_cr_row(1, "D/T", "TESTOWNER", "Direct")] * cr.ANSWER_CAP)
+
+    b, _ = _cr_adapter(always_full)
+    capped = b.search(DAY)
+    assert capped.cap == cr.ANSWER_CAP and capped.pages > 10
+    c, _ = _cr_adapter(lambda m, u, f: (200, '{"errors": [{"message": "x"}]}'))
+    with pytest.raises(di.SearchRefused, match="not instruments"):
+        c.search(DAY)
+    assert cr.parse_answer("<html>") is None and cr.filed_on(None) is None
