@@ -135,9 +135,21 @@ _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 # Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
 _BOOK_TYPE = re.compile(r"^BT:\s")
+# Book type, book and page heading the row, before the number (Cleveland OK):
+# "BT: RB B: 6809 P: 1221".
+_BT_BOOK_PAGE = re.compile(r"^BT:\s*(\S+)\s+B:\s*(\S+)\s+P:\s*(\S+)$")
 # Result row layouts: labelled columns under a "number • [book] type [• stamp]" heading
 # (most counties), or the parties in the heading and the type on the document page.
 LAYOUTS = ("columns", "parties_heading")
+# The order in which one recording's titles name its instrument (_title_rank).
+_TITLE_ORDER: tuple[frozenset[str], ...] = (
+    frozenset(("DEED_OF_TRUST", "MORTGAGE", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT",
+               "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE", "STATUTORY_LIEN", "MECHANICS_LIEN",
+               "HOA_LIEN")),
+    frozenset(("DEED", "TRANSFER_ON_DEATH_DEED", "LAND_CONTRACT")),
+    frozenset(("RELEASE", "PARTIAL_RELEASE")),
+    frozenset(("ASSIGNMENT", "SUBSTITUTE_TRUSTEE", "MODIFICATION", "SUBORDINATION")),
+)  # fmt: skip
 # The document page's index box: a "Document Type" divider, then the type.
 _DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*>(.*?)</li>', re.S)
 # The search form's name fields, by the column a resolved group of names goes to.
@@ -411,6 +423,9 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             names = {}
             parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
             parts = [p for p in parts if p]
+            # A book reference can lead the heading, before the number (Cleveland OK).
+            if len(parts) > 1 and _BT_BOOK_PAGE.match(parts[0]):
+                parts = [parts[1], parts[0], *parts[2:]]
         # The recorded stamp ends the heading in most counties and follows the number in
         # others (Ada ID, Yuma AZ); either way it is not part of the type.
         stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
@@ -507,11 +522,14 @@ def between_date(day: date) -> str:
 
 def book_page(row: Mapping[str, Any]) -> tuple[str | None, str | None, str | None]:
     """(book_type, book, page) from 'B: OR V: 2642 P: 198', 'V: 426 P: 442', the spelled-out
-    'Book: OR Volume: 2596 Page: 116' or a Book/Page column '1234/567'; zeros and blanks are
-    none."""
+    'Book: OR Volume: 2596 Page: 116', 'BT: RB B: 6809 P: 1221' or a Book/Page column
+    '1234/567'; zeros and blanks are none."""
     m = _VOLREF.match(row.get("volref") or "")
+    bt = _BT_BOOK_PAGE.match(row.get("volref") or "")
     if m is not None:
         kind, book, page = m.group(1), m.group(2), m.group(3)
+    elif bt is not None:
+        kind, book, page = bt.group(1), bt.group(2), bt.group(3)
     else:
         col = (row.get("cols") or {}).get("Book/Page") or {}
         vals = col.get("values") or []
@@ -793,13 +811,38 @@ class TylerSelfService(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-        done: set[str] = set()
+        groups: dict[str, list[Mapping[str, Any]]] = {}
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or self.cfg.key(r.get("desc") or "") in excluded:
-                continue
-            done.add(key)
+            if key and self.cfg.key(r.get("desc") or "") not in excluded:
+                groups.setdefault(key, []).append(r)
+        for key, same in groups.items():
+            # One recording listed once per title (San Luis Obispo: a deed of trust and its
+            # assignment of rents share a number): the title that encumbers, conveys or
+            # releases is the instrument, and the other titles are named in an issue.
+            r = min(same, key=lambda x: self._title_rank(x.get("desc") or ""))
             yield from self._row(fetched, day, today, key, r)
+            others = sorted(
+                {x.get("desc") or "" for x in same if x is not r} - {r.get("desc") or ""}
+            )
+            if others:
+                ctx = RecordContext(fetched, self.cfg.fips, key, "recorder_entry", dict(r))
+                yield ctx.fact(
+                    "data_issue",
+                    issue_code="multi_title_document",
+                    target_table="instrument",
+                    detail={"document": key, "kept": r.get("desc"), "other_titles": others},
+                )
+
+    def _title_rank(self, desc: str) -> int:
+        """Which of a document's titles names the instrument: a lien first, then a deed, a
+        release, an assignment, then any other (lower is first; ties keep the listed order)."""
+        spec = self.cfg.by_desc.get(self.cfg.key(desc))
+        doc_type = spec.doc_type if spec else "OTHER"
+        for rank, kinds in enumerate(_TITLE_ORDER):
+            if doc_type in kinds:
+                return rank
+        return len(_TITLE_ORDER)
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip

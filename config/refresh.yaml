@@ -561,6 +561,8 @@ publisher_updates:
   tx.wood.recorder_index: null
   wa.garfield.recorder_index: null
   wa.lincoln.recorder_index: null
+  ca.san_luis_obispo.recorder_index: null
+  ok.cleveland.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null
