@@ -131,6 +131,14 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   is 404; no login, no CAPTCHA. Not built.
 - **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
   (access-rulings.md); the current index is on Tyler behind an account.
+- **Skagit WA terms.** The county-built recording search (classic.skagitcountywa.gov/search/Recording)
+  says "By using this search, you are agreeing to Skagit County's terms and conditions", but the
+  linked terms page (/Departments/Home/draftTermsandConditions.htm#recordeddocs) is a 404 on both
+  the classic and www hosts (checked 2026-12-18), so the terms cannot be read and quoted. Held as
+  with Marion MS. Technically: robots.txt is 404, no login or CAPTCHA; an ASP.NET form (about
+  91 KB of ViewState) whose script accepts a date range with no name, 246 document types, sort by
+  file number, and a cross-page postback to Results.aspx with paging. One date-only postback
+  answered "No query parameters provided"; the postback needs a browser trace before it can be built.
 - **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
   nylandrecords and Delta counties would need the office's own bulk export or a records
   request; Judici sells civil dispositions (above). Nothing was sent.
