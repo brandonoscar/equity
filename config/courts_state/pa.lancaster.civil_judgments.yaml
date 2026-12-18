@@ -1,0 +1,52 @@
+# Lancaster County (PA) Prothonotary: judgments on the county's CountySuite public case search
+# (https://portal.lancaster.pa.countysuite-azuregov.us/courts.civil.publicsearch/). Read by src/equity/adapters/countysuite.py (see its docstring).
+#
+# The search page calls its own JSON API (POST api/v2/Case/Search, one day of cases opened, only
+# cases with a judgment); no login, key, CAPTCHA or fee (checked 2026-12-17). The portal shows
+# no terms of use or disclaimer.
+platform: countysuite
+source_id: pa.lancaster.civil_judgments
+county: Lancaster
+fips: "42071"
+base_url: https://portal.lancaster.pa.countysuite-azuregov.us/courts.civil.publicsearch/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+# The county's case categories (case_type) and how each is read. opens_with_judgment: the case
+# is the judgment's filing, so the judgment was entered when the case opened; any other category's
+# judgment date comes from the judgment's own record. Categories not listed are read like a civil
+# action, with a data_issue 'case_category_unmapped'. Mortgage foreclosure, tax and municipal
+# lien judgments: TODO(Brandon), judgment_type 'other' for the liens, 'money' for the rest.
+categories:
+  "JUDGMENT - MDJ": {opens_with_judgment: true, court_level: justice, filing_kind: transcript}
+  "JUDGMENT - STATE (MUNICIPAL, FEDERAL, COMMONWEALTH OR CERTIFIED COPY)": {opens_with_judgment: true, filing_kind: certified_copy}
+  "JUDGMENT - FEDERAL (MUNICIPAL, FEDERAL, COMMONWEALTH OR CERTIFIED COPY)": {opens_with_judgment: true, filing_kind: certified_copy}
+  "JUDGMENT - MUNICIPAL (MUNICIPAL, FEDERAL, COMMONWEALTH OR CERTIFIED COPY)": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "TAX LIEN (MUNICIPAL, FEDERAL, COMMONWEALTH OR CERTIFIED COPY)": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "COMMONWEALTH OF PA. LIEN": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "SCHOOL TAX LIEN": {opens_with_judgment: true, judgment_type: other}
+  "CONFESSION OF JUDGMENT - MONEY ONLY": {opens_with_judgment: true, entry_method: confession}
+  "WRIT OF REVIVAL": {filing_kind: revival}
+  "CIVIL: CONTRACT": {}
+  "CIVIL: CONTRACT - CREDIT CARD DIVERSION PROGRAM": {}
+  "CIVIL: REAL PROPERTY": {}
+  "CIVIL: TORT": {}
+  "APPEAL - MDJ": {}
+# Left out. Clerk of Courts (criminal) cost, fine and restitution judgments: TODO(Brandon), as
+# in.hamilton leaves criminal judgments out. Domestic relations by word (repo policy).
+excluded: ["CRIMINAL JUDGMENT"]
+excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "SEXUAL VIOLENCE"]
+# Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
+# Seen and not mapped: 'R - Removed' (a lien or judgment taken off the index; whether that is a
+# strike, a release or an error correction is not stated). TODO(Brandon): map it or leave it.
+dispositions:
+  "S - Satisfied": satisfied
+terms:
+  url: https://portal.lancaster.pa.countysuite-azuregov.us/courts.civil.publicsearch/
+  summary: "Lancaster County PA Prothonotary CountySuite public case search: the page's own JSON API (case search by opened date, only cases with judgments; a judgment's own record for its filing date), free, no login, CAPTCHA, key or account; the portal shows no terms of use or disclaimer. portal.lancaster.pa.countysuite-azuregov.us/robots.txt answers HTTP 404 (no rules). Domestic relations and criminal cost judgments are not read; sealed cases and participants marked private are skipped."
+  checked_on: 2026-12-17
+  robots_checked_on: 2026-12-17
+  cost_model: free
+# TODO(Brandon): the UJS Case Records Public Access Policy (204 Pa. Code 213.71-213.81) was not
+# reviewed against daily reads of a county's own portal.
