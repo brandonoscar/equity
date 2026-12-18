@@ -8,6 +8,7 @@ import dataclasses
 import json
 from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs
@@ -323,7 +324,9 @@ def test_kendo_record_date_day_with_book_page_keys_and_parcels() -> None:
     assert set(inst) == {f"{sid}:{k}" for k in ("D-5155-1", "MTG-5155-2", "LN-5155-3",
                                                  "LN-5155-4", "D-5155-7", "D-5155-8")}  # fmt: skip
     deed = inst[f"{sid}:D-5155-1"]
-    assert deed["doc_type"] == "DEED" and deed["consideration"] == 550000.0
+    assert deed["doc_type"] == "DEED" and deed["consideration"] == Decimal("550000.00")
+    # the loader refuses money passed as a float; the grid's JSON numbers load as Decimal
+    assert not any(isinstance(v, float) for _, r in out for v in r.values())
     assert deed["principal_amount"] is None and deed["amount_source"] == "index"
     assert deed["instrument_number"] is None and deed["book_type"] == "D"
     assert (deed["book"], deed["page"], deed["recorded_seq"]) == ("5155", "1", None)
