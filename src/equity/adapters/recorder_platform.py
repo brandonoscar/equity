@@ -199,10 +199,11 @@ def party_rows(
     uid: str,
     sides: Iterable[tuple[str, str, Iterable[str]]],
     skip_names: frozenset[str],
+    edge_table: str = "instrument_party",
 ) -> Iterator[NormalizedRow]:
-    """party + instrument_party rows for (side, role, names) triples. Placeholder names
-    (skip_names, e.g. 'SATISFACTION' or 'ENTRY NOT REQUIRED') name nobody and are dropped;
-    a name repeated in one role is kept once."""
+    """party + instrument_party (or edge_table) rows for (side, role, names) triples.
+    Placeholder names (skip_names, e.g. 'SATISFACTION' or 'ENTRY NOT REQUIRED') name nobody
+    and are dropped; a name repeated in one role is kept once."""
     seen: dict[str, set[str]] = defaultdict(set)
     for side, role, names in sides:
         for raw in names:
@@ -222,7 +223,7 @@ def party_rows(
                 address_id=None,
             )
             yield ctx.fact(
-                "instrument_party",
+                edge_table,
                 instrument_uid=uid,
                 party_id=party_id,
                 role=role,

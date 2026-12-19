@@ -1,0 +1,162 @@
+# Clatsop County, OR: Records search (county-built React page over a GraphQL API) (https://records.clatsopcounty.gov/). Read by the generic adapter
+# src/equity/adapters/clatsop_records.py (platform: clatsop_records).
+#
+# Drafted on 2026-12-18 from the 105 document types seen on 30 days sampled from 2016-12-12 to 2026-10-06 (the API publishes no type list; a type not seen yet loads as OTHER with an unknown_doc_code issue), with party directions read from 2025-06-02..06, 2024-05-24 and 2022-01-10. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 59, excluded 4, lexicon 23, lexicon_neutral 1, rule 18.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row names one party, Direct (grantor side) or Indirect
+#    (grantee side). Trust deeds run borrower -> lender; reconveyances name the trustee
+#    or lender Direct (other/other); distraint warrants and lien record abstracts name
+#    the state Direct and the taxpayer Indirect (creditor/debtor); the federal tax lien
+#    and its satisfaction pick the IRS side by name (creditor_side us_government);
+#  - original_instrument cites the instrument a release, assignment or modification acts
+#    on, by its number in this index: written as instrument_ref where the code has a ref;
+#  - Marriage License (1011), Marriage License Waiver (1111), Long Term Care Lien
+#    Certificate of Discharge (2205, medical) and the Senior Citizen or Disabled Citizens
+#    Tax Deferral-Release (773) are excluded, and the adapter drops any type whose name
+#    says marriage, military discharge, birth, death certificate, long term care or
+#    disabled, before anything is stored.
+#  - Oregon: a circuit court money judgment is a lien on real property only once entered
+#    in the register (ORS 18.150); a Lien Record Abstract (2200) is a judgment of the
+#    Department of Revenue or another agency and is typed TAX_LIEN_STATE creditor/debtor
+#    with the distraint warrant (2152) for now; no judgment_filings.yaml entry: owner's
+#    call. Warrant and Writ of Execution OED (2651), Lien - Unemployment Insurance (2642)
+#    and Lien - Workers Compensation (2643) are typed but keep other/other (direction not
+#    read). Lien or Notice of Lien (463), Assessment Lien by Ordinance (179), Condominium
+#    Unit Lien (2120) and Construction Lien (287) keep other/other.
+#  - hand-corrected after drafting: the trust deeds, reconveyances, substitutions,
+#    assignments, modifications, deeds, state and federal tax liens and their releases,
+#    lis pendens, writs, liens, UCC filings and the other typed codes; the rest are as
+#    map_type drafted them.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: clatsop_records
+source_id: or.clatsop.recorder_index
+name: "Clatsop County OR recorder index (Records search)"
+state: OR
+county_name: Clatsop
+county_fips: "41007"
+base_url: https://records.clatsopcounty.gov/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://records.clatsopcounty.gov/
+  summary: "Clatsop County's Records search (linked as 'Locate a Document' from clatsopcounty.gov/records) needs no login and shows no CAPTCHA; robots.txt is 404. The page's disclaimer is one of warranty and assumed risk; nothing in it forbids automation (owner rulings 2026-12-09 and 2026-12-11). The adapter sends the page's own GraphQL query (GetInstruments) with the page's own % wildcard for the name and a date window, one day at a time; document images are not read. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Every effort has been made to offer the most current and correct information possible on these pages. The information included on these pages has been compiled by County staff from a variety of sources, and is subject to change without notice. Clatsop County makes no warranties or representations whatsoever regarding the quality, content, completeness, accuracy or adequacy of such information and data. Clatsop County reserves the right to make changes at any time without notice. Original records may differ from the information on these pages. [...] Verification of information on source documents is recommended. By using this application, you assume all risks arising out of or associated with access to these pages, including but not limited to risks of damage to your computer, peripherals, software and data from any virus, software, file or other cause associated with access to this application. Clatsop County shall not be liable for any damages whatsoever arising out of any cause relating to use of this application, including but not limited to mistakes, omissions, deletions, errors, or defects in any information contained in these pages, or any failure to receive or delay in receiving information."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "1008": {name: "Void recording", doc_type: OTHER, grantors: other, grantees: other}
+  "108": {name: "Affiant's Deed (Small Estate)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "1105": {name: "Substitution of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "1109": {name: "Appointment of Trustee and Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "1113": {name: "Fulfillment Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "1160": {name: "Release of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "137": {name: "Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "167": {name: "Amendment to Deed of Trust", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "173": {name: "Application for Recording Manufactured Home as Real Property", doc_type: OTHER, grantors: other, grantees: other}
+  "176": {name: "Appointment of Successor Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "179": {name: "Assessment Lien by Ordinance", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "188": {name: "Assignment of Assignment of Rents", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "194": {name: "Assignment of Deed of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "2025": {name: "Discharge of Notice of Pendency of an Action", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "203": {name: "Assignment of Leases and Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "2030": {name: "IRS Lien Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, creditor_side: us_government}
+  "2062": {name: "Assignment of Sheriff's Certificate of Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "2064": {name: "License", doc_type: OTHER, grantors: other, grantees: other}
+  "2120": {name: "Condominium Unit Lien", doc_type: HOA_LIEN, grantors: other, grantees: other}
+  "214": {name: "Assignment of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "2144": {name: "Deed of Trust, Assignment of Rents, Security Agreement and Fixture Filing", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "2145": {name: "Deed of Trust, Line of Credit Mortgage", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "2152": {name: "Distraint Warrant for Collection of State Personal Income Taxes and Oregon Employment Department", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor}
+  "216": {name: "Assignment of Trust Deed", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "2164": {name: "Easement Agreement for Maintenance", doc_type: EASEMENT, grantors: other, grantees: other}
+  "218": {name: "Assignment of Trust Deed by Beneficiary or His Successor in Interest", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "2200": {name: "Lien Record Abstract", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor}
+  "2201": {name: "Lien Release of Construction Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "229": {name: "Bargain and Sale Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "2307": {name: "Hazardous Substances Certificate & Indemnity", doc_type: OTHER, grantors: other, grantees: other}
+  "2360": {name: "Release of Writ of Execution", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2386": {name: "Satisfaction of Distraint Warrant", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2531": {name: "Notice of Distraint Warrant Entry and Release Dept. of Revenue and Oregon Emp. Dept. only", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2580": {name: "Certificate of Compliance (AG Foreclosure Mediation)", doc_type: OTHER, grantors: other, grantees: other}
+  "2584": {name: "Modification of Deed of Trust", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "2609": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "2613": {name: "Deed of Trust Line of Credit, Security Agreement and Assignments of Rents and Leases", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "2616": {name: "Notice of Lien Release - Dept. of Revenue", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2617": {name: "Notice of Lien Release - Oregon Employment Dept.", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2642": {name: "Lien - Unemployment Insurance", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "2643": {name: "Lien - Workers Compensation", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "2651": {name: "Warrant and Writ of Execution Oregon Employment Department", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "2654": {name: "Request for Notice of Transfer or Encumbrance", doc_type: OTHER, grantors: other, grantees: other}
+  "269": {name: "Claiming Successor Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "2690": {name: "Release of Lien (WARRANT) from COUNTY TAX COLLECTOR", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "2692": {name: "Affidavit of Mailing", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "274": {name: "Completion Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "287": {name: "Construction Lien", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "311": {name: "Corporation Assignment of Deed of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "331": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "340": {name: "Deed of Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "341": {name: "Deed of Trust (or Trust Deed)", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "347": {name: "Deed of Trust Line of Credit", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "352": {name: "Deed of Trust (Oregon fixture filing, UCC)", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "369": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "404": {name: "UCC Financing Statement", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "406": {name: "UCC Financing Statement - AMENDMENT", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "408": {name: "UCC Financing Statement-CONTINUATION", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
+  "411": {name: "UCC Financing Statement - TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "416": {name: "Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "455": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "463": {name: "Lien or Notice of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "480": {name: "Line of Credit Deed of Trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "481": {name: "Line of Credit Instrument", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "486": {name: "Line of Credit Trust Deed", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "499": {name: "Memorandum of Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "501": {name: "Memorandum of Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "504": {name: "Memorandum of Sale Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "521": {name: "Modification of Mortgage", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "560": {name: "Notice of Default and Election to Sell", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "564": {name: "Notice of Distraint Warrant Entry and Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "566": {name: "Notice of Federal Tax Lien Under Internal Revenue Laws", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "575": {name: "Notice of Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "579": {name: "Notice of Pendency of an Action", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "614": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "631": {name: "Partial Satisfaction of Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "632": {name: "Partition Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "643": {name: "Personal Representative's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "654": {name: "Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "666": {name: "Quitclaim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "672": {name: "Reconveyance Without Waiver of Debt", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "687": {name: "Release of Assignment of Rents", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "693": {name: "Release of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "698": {name: "Release of Pendency of an Action", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "703": {name: "Release of Trust Deed", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "728": {name: "Restrictive Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "738": {name: "Right of First Refusal", doc_type: OTHER, grantors: other, grantees: other}
+  "759": {name: "Satisfaction of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "781": {name: "Sheriff's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "789": {name: "Special Warranty Deed; (statutory form)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "802": {name: "Statutory Special Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "803": {name: "Statutory Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "812": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "813": {name: "Subordination and Attornment Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "824": {name: "Substitution of Trustee and Deed of Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "825": {name: "Substitution of Trustee and Deed of Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "826": {name: "Substitution of Trustee and Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "847": {name: "Trust Deed (including security agreement and Assignment)", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "848": {name: "Trustee's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "874": {name: "Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "881": {name: "Writ of Execution (abstract of the writ or certified copy only)", doc_type: EXECUTION, grantors: other, grantees: other}
+exclude_codes:
+  "1011": "Marriage License"
+  "1111": "Marriage License Waiver"
+  "2205": "Long Term Care Lien Certificate of Discharge of Claim of Lien"
+  "773": "Senior Citizen or Disabled Citizens Tax Deferral-Release; (from Department of Revenue)"

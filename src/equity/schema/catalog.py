@@ -99,6 +99,9 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("instrument_parcel", ("instrument_uid", "parcel_uid")),
         FactTable("instrument_ref", ("from_uid", "to_uid", "ref_type")),
         FactTable("instrument_image", ("instrument_uid", "page_no")),
+        # Documents an index dates only by year (V0059): recorded_year is a year, not a date.
+        FactTable("instrument_year", ("instrument_uid",)),
+        FactTable("instrument_year_party", ("instrument_uid", "role", "seq")),
         FactTable(
             "court_case",
             ("case_uid",),

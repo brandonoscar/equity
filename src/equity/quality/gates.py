@@ -172,6 +172,8 @@ def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) ->
         ("instrument_parcel", "parcel_uid", "parcel", "parcel_uid"),
         ("instrument_ref", "from_uid", "instrument", "instrument_uid"),
         ("instrument_ref", "to_uid", "instrument", "instrument_uid"),
+        ("instrument_year_party", "instrument_uid", "instrument_year", "instrument_uid"),
+        ("instrument_year_party", "party_id", "party", "party_id"),
         ("ownership_period", "parcel_uid", "parcel", "parcel_uid"),
         ("ownership_period", "party_id", "party", "party_id"),
         ("owner_snapshot", "parcel_uid", "parcel", "parcel_uid"),

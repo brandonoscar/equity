@@ -15,9 +15,13 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.ccs_asp import ccs_asp_adapters
+from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.compiled_idx import compiled_idx_adapters
@@ -33,6 +37,7 @@ from equity.adapters.death_records import (
 )
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
+from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
@@ -98,6 +103,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
 from equity.adapters.hi.maui_owners import MauiOwners
@@ -110,10 +116,12 @@ from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
+from equity.adapters.laserfiche_weblink import laserfiche_weblink_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
+from equity.adapters.missoula_research import missoula_research_adapters
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
@@ -175,6 +183,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -272,6 +281,15 @@ _ALL: tuple[type[Adapter], ...] = (
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
+    *missoula_research_adapters(),  # Missoula MT Land Records Research
+    *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
+    *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
+    *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
+    *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
+    *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
+    *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
+    *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

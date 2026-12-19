@@ -1,0 +1,109 @@
+# Dutchess County, NY: County Clerk Document Search (county-built ASP.NET) (https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm). Read by the generic adapter
+# src/equity/adapters/dutchess_clerk.py (platform: dutchess_clerk).
+#
+# Drafted on 2026-12-18 from the 49 document types the search form lists (the DocumentTypeList value and name), with party types read from 2025-06-02 (5 pages, 445 party rows, 165 documents) and 2016-12-12. Each type was mapped with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
+# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
+# Texas): default 25, excluded 10, lexicon 12, rule 1, rule_neutral 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: each row names one party and its party type; Grantee, Mortgagee,
+#    Assignee, Creditor and Plaintiff go on the grantee side, every other party type
+#    (Grantor, Mortgagor, Assignor, Debtor, Defendant, Person or Business Name, Other) on
+#    the grantor side. On 2025-06-02 Mortgage runs Mortgagor -> Mortgagee
+#    (borrower/lender), Discharge keeps Mortgagor/Mortgagee (other/other), Transcript of
+#    Judgment names Debtor and Creditor (debtor/creditor);
+#  - the rows give no citation of the instrument a discharge or assignment acts on, so
+#    no instrument_ref rows are made;
+#  - criminal (Bail Bond, Conviction, Indictment, People Vs, Crime Victim Lien), family
+#    (Separation/Nuptial Agmt), medical (Hospital Lien, Notice of Medicaid Lien) and Gun
+#    Dealer records are excluded.
+#  - New York: a money judgment docketed with the County Clerk is a lien on the debtor's
+#    real property in the county (CPLR 5018, 5203), as in ny.erie.clerk_index. Transcript
+#    of Judgment, Clerk's Minutes Judgment (C) and Default Judgment are JUDGMENT_LIEN
+#    (debtor/creditor) as Erie types its judgment family; no judgment_filings.yaml entry
+#    is added (owner's call). Delinquent Taxes (and - Pok), Tax Sale, UCC Lien, Notice of
+#    Lien, Condo / Homeowners Association Lien, Attorney's, Garageman's, Lawyers Fund,
+#    Public Welfare, State Aide Grant, Surety Bond, Environmental and Health Department
+#    liens stay OTHER until read: owner's call.
+#  - Clerk's Minutes are the Supreme Court case index (Plaintiff/Defendant, comment
+#    "Court: SUPREME; Type: ..."): OTHER; cases whose Type is Divorce, Matrimonial,
+#    Custody or Adoption are dropped by the adapter before anything is stored.
+#  - Sat "S" marks a satisfied party; the adapter keeps those names in the record's
+#    `satisfied` (source_record only; no release is inferred).
+#  - hand-corrected after drafting: Deed, Mortgage, Discharge and Assignment of Mortgage,
+#    Building Loan, the judgment types, Federal Tax Lien, Mechanic's Lien, the tax and
+#    lien types above.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: dutchess_clerk
+source_id: ny.dutchess.clerk_index
+name: "Dutchess County NY clerk index (County Clerk Document Search)"
+state: NY
+county_name: Dutchess
+county_fips: "36027"
+base_url: https://apps.dutchessny.gov/County-Clerk-Document-Search/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm
+  summary: "The Dutchess County Clerk's Document Search needs no login and shows no CAPTCHA. The county's page asks the reader to accept a disclaimer of warranty before searching (its YES button is a plain link to the search); nothing in it forbids automation (owner rulings 2026-12-09 and 2026-12-11). robots.txt on www.dutchessny.gov disallows the old path's Ajax.ashx, ViewSQLReport.ashx (the printable report), StaffUserLogin.aspx and protected/; the adapter reads none of them, only the search's own GET result pages on apps.dutchessny.gov (robots.txt 404 there). Document images and copies (paid) are not read. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Disclaimer: The Dutchess County Clerk presents this application as a service to the public. All reasonable and expected quality assurance efforts are made to ensure that the information contained in this electronic search system is accurate. There is no warranty or guarantee concerning the accuracy, reliability and content of this site or of any other sites to which we link. The user is advised to search on all possible spelling variations of proper names, both given and surname, in order to maximize search results. The Dutchess County Clerk is not liable and shall be held harmless for any technological or systems related errors contained herein or for any damages in connection with the use of the information. No guaranty, expressed or implied, is warranted. [...] If you choose not to accept the conditions stated above, please exit this webpage. Please read the disclaimer above before using the Dutchess County Clerk Document Search. You must accept the disclaimer to access this application."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "1": {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "11": {name: "Assumed Name", doc_type: OTHER, grantors: other, grantees: other}
+  "13": {name: "Corporation", doc_type: OTHER, grantors: other, grantees: other}
+  "17": {name: "Clerk's Minutes Judgment (C)", doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  "18": {name: "Default Judgment", doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  "19": {name: "Transcript of Judgment", doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  "2": {name: "Assignment of Mortgage", doc_type: ASSIGNMENT, grantors: other, grantees: other}
+  "20": {name: "Notice of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "22": {name: "Building Loan", doc_type: OTHER, grantors: other, grantees: other}
+  "23": {name: "Condo / Homeowners Association Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "25": {name: "Garageman's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "26": {name: "Mechanic's Lien", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "27": {name: "Notice of Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "28": {name: "Notice of Environmental Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "29": {name: "Notice of Lending", doc_type: OTHER, grantors: other, grantees: other}
+  "3": {name: "Discharge of Mortgage", doc_type: RELEASE, grantors: other, grantees: other}
+  "31": {name: "Order of Appointing Receiver", doc_type: OTHER, grantors: other, grantees: other}
+  "32": {name: "Public Welfare Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "33": {name: "Stablekeeper's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "34": {name: "State Aide Grant Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "35": {name: "Uniform Commercial Code Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "36": {name: "Notice of Lien of Real Estate Broker", doc_type: OTHER, grantors: other, grantees: other}
+  "37": {name: "Surety Bond Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "38": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "39": {name: "Oath of Office", doc_type: OTHER, grantors: other, grantees: other}
+  "4": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "40": {name: "Partnerships", doc_type: OTHER, grantors: other, grantees: other}
+  "42": {name: "Tax Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "43": {name: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "47": {name: "Delinquent Taxes", doc_type: OTHER, grantors: other, grantees: other}
+  "48": {name: "Map", doc_type: OTHER, grantors: other, grantees: other}
+  "5": {name: "Clerk's Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "65": {name: "Attorney's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "70": {name: "Assignment of Proceeds", doc_type: OTHER, grantors: other, grantees: other}
+  "75": {name: "Assignment of Monies", doc_type: OTHER, grantors: other, grantees: other}
+  "77": {name: "Lawyers Fund Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "82": {name: "Notice of Health Department Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "85": {name: "Court and Trust Fund Register", doc_type: OTHER, grantors: other, grantees: other}
+  "87": {name: "Delinquent Taxes - Pok", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "10": "People Vs"
+  "12": "Conviction"
+  "14": "Gun Dealer"
+  "15": "Indictment"
+  "21": "Bail Bond (Criminal Surety Bond)"
+  "24": "Crime Victim Lien"
+  "30": "Notice of Medicaid Lien"
+  "46": "Separation/Nuptial Agmt"
+  "74": "Hospital Lien"
+  "84": "People Vs (IDV)"

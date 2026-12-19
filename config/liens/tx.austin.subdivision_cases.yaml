@@ -6,7 +6,7 @@ county_fips: "48453"   # Travis County (City of Austin and its ETJ; some cases l
 # vacations (City and joint City/County cases), with the case's type and status, the existing
 # zoning and land use, existing and proposed lots, proposed dwelling units, the site and the
 # status, approval and final dates. A land-use case: an OTHER instrument dated by its
-# application date, in no match run (V0059 facts).
+# application date, in no match run (V0060 facts).
 # The parcel, as for tx.austin.zoning_cases: TCAD geographic ids (6,679 rows) are looked up in
 # Travis County's parcel layer for the TCAD property id, ids naming two properties tie none,
 # and 'R' plus the property id (287 rows) ties directly. 8,413 cases print no id. On

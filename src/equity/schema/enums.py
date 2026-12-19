@@ -482,7 +482,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "dwelling_units",
         "units_added",
         "units_removed",
-        # V0059: what a land-use case (rezoning, site plan, plat, variance) says about itself.
+        # V0060: what a land-use case (rezoning, site plan, plat, variance) says about itself.
         "case_status",
         "case_status_on",
         "case_approved_on",

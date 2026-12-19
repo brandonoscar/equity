@@ -16,7 +16,8 @@ code on BIS, the type name on eDocTec and DuProcess). A key not in the map loads
 the key kept (an unknown_doc_code data_issue). Rows of excluded keys (vital, family, medical
 and military records) are dropped before anything is stored. Party roles come from the key's
 grantors and grantees, except that a key with creditor_side makes the side naming the
-government the creditor when exactly one side does. Instruments are <source_id>:<number>.
+government the creditor when exactly one side does. Instruments are <source_id>:<number>, or
+<source_id>:<key> when a site's documents carry one (a book and page others cite them by).
 """
 
 from __future__ import annotations
@@ -75,6 +76,10 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
         r"|N(?:ORTH)?\.? ?C(?:AROLINA)?\.? DEP(?:ARTMEN)?T OF REVENUE"
         r"|EMPLOYMENT SECURITY COMMISSION|DIVISION OF EMPLOYMENT SECURITY"
     ),
+    "tennessee_state": re.compile(
+        r"\bSTATE OF TENNESSEE\b|\bTENNESSEE,? STATE OF\b|TENNESSEE DEP(?:ARTMEN)?T OF REVENUE"
+        r"|TENNESSEE DEP(?:ARTMEN)?T OF LABOR"
+    ),
 }
 
 # Fields of a document: what every vendor's parser returns for one instrument.
@@ -103,7 +108,10 @@ class DayIndexConfig:
     terms: Mapping[str, Any]
 
 
-STATE_FIPS = {"ID": "16", "MS": "28", "MT": "30", "NC": "37", "NV": "32", "OR": "41", "TX": "48"}
+STATE_FIPS = {
+    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OR": "41",
+    "SC": "45", "TN": "47", "TX": "48", "WA": "53",
+}  # fmt: skip
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
@@ -311,11 +319,14 @@ class DayIndexAdapter(Adapter):
                 if hit:
                     yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
                                    detail=counts)  # fmt: skip
+        # A document once: by its key (the instrument uid's), which is its number unless the
+        # site numbers per type or keys by book and page.
         done: set[str] = set()
         for d in data["docs"]:
-            if d["code"] in self.config.excluded or d["number"] in done:
+            ident = str(d.get("key") or d["number"])
+            if d["code"] in self.config.excluded or ident in done:
                 continue
-            done.add(d["number"])
+            done.add(ident)
             yield from self._document(fetched, today, d)
 
     def _document(
@@ -345,7 +356,10 @@ class DayIndexAdapter(Adapter):
             spec, raw = OTHER, code
         else:
             raw = spec.name or code
-        uid = f"{self.source_id}:{number}"
+        # A site whose documents cite others by book and page keys them so ("key"); the
+        # recording number stays the instrument number.
+        key = str(d.get("key") or number).strip()
+        uid = f"{self.source_id}:{key}"
         legal = [str(x) for x in d["legal"] or ()]
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
@@ -353,7 +367,7 @@ class DayIndexAdapter(Adapter):
             "instrument",
             instrument_uid=uid,
             instrument_number=number,
-            book_type=None,
+            book_type=str(d["book_type"]).strip() if d.get("book_type") else None,
             book=book or None,
             page=page or None,
             doc_type_raw=raw,
@@ -370,9 +384,9 @@ class DayIndexAdapter(Adapter):
         )
         if spec.ref:
             # A document the index cites (Helion's References: a reconveyance's deed of
-            # trust), by its number in this same index.
+            # trust), by its number (or key) in this same index.
             for ref in dict.fromkeys(str(r).strip() for r in d.get("refs") or ()):
-                if ref and ref != number:
+                if ref and ref not in (number, key):
                     yield ctx.fact("instrument_ref", from_uid=uid, to_uid=f"{self.source_id}:{ref}",
                                    ref_type=spec.ref, scope_parcel_uid=None,
                                    method="index_xref")  # fmt: skip

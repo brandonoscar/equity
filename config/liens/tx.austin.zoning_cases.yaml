@@ -7,7 +7,7 @@ county_fips: "48453"   # Travis County (City of Austin; some cases lie in Willia
 # cases, with the case number, type and status, the existing and proposed zoning districts,
 # the status, approval and final dates and the site. A land-use case: an OTHER instrument
 # dated by its application date, in no match run; the proposed district is what the case
-# asked for, not what council adopted (V0059 facts).
+# asked for, not what council adopted (V0060 facts).
 # The parcel: tcad_id is mostly the Travis Central Appraisal District's 10-digit geographic id
 # (5,585 rows), which tx.travis.parcels does not key; Travis County's own parcel layer gives
 # each geographic id's TCAD property id (PROP_ID), read whole once per run (373,683 parcels,
