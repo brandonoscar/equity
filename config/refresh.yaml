@@ -212,6 +212,14 @@ rules:
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
     every_hours: 24
     mode: rebuild
+  # Austin land-use cases (zoning, site plans, subdivisions, Board of Adjustment): about 60-75
+  # new cases a month and status changes on open ones every business day; the four tables
+  # (about 50k rows) are read whole daily. Each rebuild also reads the Travis parcel layer's
+  # geo_id to PROP_ID crosswalk once (about 190 pages), shared by the four in one run.
+  - match: [tx.austin.zoning_cases, tx.austin.site_plan_cases, tx.austin.subdivision_cases,
+            tx.austin.board_of_adjustment_cases]
+    every_hours: 24
+    mode: rebuild
   # Midwest city and county feeds updated daily to monthly: permits, code cases, rental and
   # vacancy registries, sales and transfers (read weekly). One-time or retired extracts
   # (Cook Recorder 2011-2015, Kansas City permit listings, older Minneapolis and Lancaster
