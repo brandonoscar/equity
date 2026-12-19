@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1831). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1841). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -30,7 +30,7 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | IN | 92 | 10 | 16 | 3 | parcels (4), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 17 | 21 | 1 | parcels (16), court (1), tax (4) | other (1) |
 | KY | 120 | 12 | 24 | 1 | parcels (11), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
-| LA | 64 | 17 | 36 | 0 | parcels (16), sales (2), court (2), tax (2), liens (1), other (13) | — |
+| LA | 64 | 20 | 39 | 0 | parcels (19), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
@@ -49,7 +49,7 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 8 | 10 | 5 | parcels (7), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
-| OR | 36 | 17 | 28 | 9 | parcels (9), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
+| OR | 36 | 24 | 35 | 9 | parcels (16), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 41 | 86 | 6 | parcels (40), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
@@ -722,6 +722,7 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | East Baton Rouge Parish | 22033 | Other | `la.ebr.building_permits` | api | free | by hand |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Other | `la.ebr.registered_businesses` | api | free | by hand |  |  |  |  |  |
 | Iberville Parish | 22047 | Parcels / owners | `la.iberville.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Jefferson Davis Parish | 22053 | Parcels / owners | `la.jefferson_davis.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lafayette Parish | 22055 | Parcels / owners | `la.lafayette.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Livingston Parish | 22063 | Parcels / owners | `la.livingston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Livingston Parish | 22063 | Sales / transfers | `la.livingston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -740,8 +741,10 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | St. Bernard Parish | 22087 | Parcels / owners | `la.st_bernard.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Charles Parish | 22089 | Parcels / owners | `la.st_charles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. James Parish | 22093 | Parcels / owners | `la.st_james.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| St. Tammany Parish | 22103 | Parcels / owners | `la.st_tammany.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Parcels / owners | `la.tangipahoa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Sales / transfers | `la.tangipahoa.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Terrebonne Parish | 22109 | Parcels / owners | `la.terrebonne.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | West Baton Rouge Parish | 22121 | Parcels / owners | `la.west_baton_rouge.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | West Feliciana Parish | 22125 | Parcels / owners | `la.west_feliciana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -1444,10 +1447,15 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | (state) | 41 | Other | `or.olcc.cannabis` | api | free | by hand |  |  |  |  |  |
 | (state) | 41 | Other | `or.olcc.liquor` | api | free | by hand |  |  |  |  |  |
 | (state) | 41 | Other | `or.sos.notaries` | api | free | by hand |  |  |  |  |  |
+| Baker County | 41001 | Parcels / owners | `or.baker.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Benton County | 41003 | Recorder index | `or.benton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Clackamas County | 41005 | Parcels / owners | `or.clackamas.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Crook County | 41013 | Parcels / owners | `or.crook.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Deschutes County | 41017 | Parcels / owners | `or.deschutes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Deschutes County | 41017 | Court cases | `or.deschutes.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Gilliam County | 41021 | Parcels / owners | `or.gilliam.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Harney County | 41025 | Recorder index | `or.harney.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Hood River County | 41027 | Parcels / owners | `or.hood_river.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 41029 | Parcels / owners | `or.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 41029 | Sales / transfers | `or.jackson.latest_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Josephine County | 41033 | Parcels / owners | `or.josephine.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1456,6 +1464,7 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | Klamath County | 41035 | Parcels / owners | `or.klamath.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Klamath County | 41035 | Recorder index | `or.klamath.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Klamath County | 41035 | Sales / transfers | `or.klamath.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Lake County | 41037 | Parcels / owners | `or.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lane County | 41039 | Parcels / owners | `or.lane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 41041 | Recorder index | `or.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Malheur County | 41045 | Recorder index | `or.malheur.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1468,6 +1477,7 @@ Cost model as the source rows state it: free (1831). Adapters never log in or pa
 | Umatilla County | 41059 | Parcels / owners | `or.umatilla.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Umatilla County | 41059 | Recorder index | `or.umatilla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wasco County | 41065 | Recorder index | `or.wasco.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Washington County | 41067 | Parcels / owners | `or.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Wheeler County | 41069 | Recorder index | `or.wheeler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Yamhill County | 41071 | Parcels / owners | `or.yamhill.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Yamhill County | 41071 | Recorder index | `or.yamhill.recorder_index` | html | free | by hand | not stated |  |  |  |  |

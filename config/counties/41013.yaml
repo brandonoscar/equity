@@ -1,0 +1,39 @@
+source_id: or.crook.parcels
+state: OR
+# Crook County (OR) GIS server, map service 'Public/Crook_County_Taxlots' (gis.crookcountyor.gov),
+# layer 0 'Taxlots' (17,596 rows on 2026-12-18, 17,588 accounts): taxlot polygons joined to the
+# Assessor's account: owner, mailing address, situs, property class, zoning. One row per taxlot;
+# on 569 taxlots ACCT_FLAG is 'Multi' (several accounts on the taxlot) and the row carries one
+# account; an account on several rows keeps its lowest OBJECTID row. SITUS_ADDRESS is the
+# street line ('1234 NW MAIN ST'), empty on 5,987 rows; no situs city or ZIP.
+# NO VALUES in this layer. The County's 'OpenData/TaxlotandTables' service has a Values table
+# (layer 10: RMV_LAND, RMV_IMPR, RMV_TOTAL, AV_TOTAL, TAX_YEAR 2026, keyed by ACCOUNT) and an
+# Owners table (layer 5, every owner per account) that are not joined here; a second config on
+# the Values table would be needed. SUB_NAME / SUB_BLOCK / SUB_LOT and the link fields are not
+# mapped.
+layer_url: https://gis.crookcountyor.gov/server/rest/services/Public/Crook_County_Taxlots/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md (MapServer)
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "013"}
+extra_pii: [mail, M_COUNTRY]
+fields:
+  parcel_id: ACCOUNT     # tax account '20180'; MAPTAXLOT '1417000003000' is the map/taxlot
+  owner1: OWNER_NAME
+  mail_line1: M_ADDRESS
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_ZIP
+  situs_line1: SITUS_ADDRESS
+  situs_state: {const: OR}
+  land_use_code: PROP_CLASS   # Oregon property class, '550'
+  land_use_desc: PC_DESC      # 'Farm Zone EFU Unimp'
+  zoning: ZONE
+value_basis: "The Taxlots layer has no value fields, so no values, tax_year or assessment facts are mapped. Values (RMV land / improvements / total = Assessor's real market value; AV_TOTAL = Oregon assessed value; TAX_YEAR 2026) are in the separate table OpenData/TaxlotandTables/MapServer/10, keyed by ACCOUNT, not joined here. No deed fields (PATS_LINK / PSO_Link are links to the Clerk's search pages)."
+terms:
+  url: https://gis.crookcountyor.gov/server/rest/services/Public/Crook_County_Taxlots/MapServer
+  summary: "Crook County GIS ArcGIS Server, public map service (Map, Query, Data), no login, token or fee. Service and layer descriptions and copyrightText are empty (read 2026-12-18). The County's taxlot item licence text is a warranty disclaimer ('CROOK COUNTY MAKES NO WARRANTY OF ANY KIND, EXPRESSED OR IMPLIED...'), attribution 'Crook County GIS'; no resale, redistribution, commercial-use or automated-access clause found. gis.crookcountyor.gov/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

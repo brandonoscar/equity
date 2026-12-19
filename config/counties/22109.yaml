@@ -1,0 +1,40 @@
+source_id: la.terrebonne.parcels
+state: LA
+# Terrebonne Parish Consolidated Government GIS server (gis.tpcg.org), feature service
+# 'Assessor/Parcel_Join', layer 0 'sde.DBO.ParcelJoin' (55,547 rows on 2026-12-18, 49,537
+# assessment numbers; Owner_Name on 54,537): parcel polygons joined to the Assessor's roll:
+# owner, mailing address, physical address, assessed land / building / total value, last
+# conveyance book and page. A parcel in several polygons repeats; the lowest OBJECTID row wins.
+# ACCT_NUM ('R03C-25387') is ward + assessment number; ParcelNumber ('25387') is the assessment
+# number alone and is the key. Lot / Block / Legal_Description, Subdivision and the latitude /
+# longitude columns are not mapped.
+# Last conveyance: Book / Page (the Clerk of Court's conveyance book and page, space-padded) are
+# mapped as the deed reference on owner rows. SaleDate is not mapped: 4,709 rows carry a date
+# before 1950 and these are mostly January 1 of a year (1946-01-01 on 429 rows), a year-only
+# placeholder, not a recording date; DeedNumber is blank on sampled rows; SalesPrice is 0 on
+# sampled rows and Qualified is a sales-ratio flag (neither mapped).
+layer_url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "109"}
+extra_pii: [Legal_Description, Lot, Block]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelNumber   # assessment number '25387'
+  owner1: Owner_Name
+  mail_line1: Owner_Address
+  mail_city_state_zip: Owner_CityStateZipCode   # 'HOUMA LA 70360-    '
+  situs_line1: {join: [Address_Number, Street_Name]}   # '345 RUTH ST'; no site city or ZIP
+  situs_state: {const: LA}
+  assessed_value: Assessed_Value
+  deed_book: Book
+  deed_page: Page
+value_basis: "Assessed_Value = the Assessor's total assessed value (Louisiana assessed value: 10% of fair market value for land and residential improvements, 15% for other improvements); TotalLand + TotalBuilding = Assessed_Value on sampled rows (the assessed land and building parts, not mapped separately). No market value field. No roll-year field (last_edited_date is the edit stamp), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Book / Page = the last conveyance's book and page as the Assessor carries it (deed reference on owner rows; no instrument row, as no reliable recording date is mapped)."
+terms:
+  url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer
+  summary: "Terrebonne Parish Consolidated Government ArcGIS Server, 'Assessor' folder, public feature service, no login, token or fee. Service, layer and item-info descriptions, copyright and licence text are empty (read 2026-12-18); no use-constraint, resale, redistribution or automated-access text found. gis.tpcg.org/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
