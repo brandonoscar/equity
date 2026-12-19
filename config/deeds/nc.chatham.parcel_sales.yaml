@@ -1,0 +1,43 @@
+source_id: nc.chatham.parcel_sales
+state: NC
+county_fips: "37037"
+# Chatham County NC "Chatham - Parcel Sales" (county ArcGIS Server, Cadastral/
+# Chatham_PropertySales MapServer layer 0, weekly; 27,203 rows on 2026-12-19, sale years 2020
+# on, date_of_sale to 2026-12-10): one row per sale of a parcel sold since 2020 (several rows
+# for a parcel sold more than once), with the sale's deed book and page, document number,
+# sale type, gross selling price, valid-sale flag and the sale's grantor and grantee (the
+# parcel-level owner and address columns are not read). Loaded as DEED instruments
+# (grantor = seller, grantee = buyer) on 37037-<parcel_number> (= nc.statewide.parcels parno,
+# '0003228'). Sale types that are not conveyances on the published list (name changes,
+# splits, combinations, estate files, conversions, mergers, renunciations, 'OTHER') are
+# loaded as OTHER and court orders as COURT_ORDER, with the type kept as doc_type_raw.
+api: arcgis
+layer_url: https://gisservices.chathamcountync.gov/opendataagol/rest/services/Cadastral/Chatham_PropertySales/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, book, page, document_number, sale_type_desc, date_of_sale,
+         gross_selling_price, valid_sale_flag, grantor, grantee]
+date_field: date_of_sale
+partition: oid
+oid_window: 10000
+uid: [document_number, parcel_number]
+doc_type:
+  field: sale_type_desc
+  map: {"NAME CHANGE": OTHER, "CORPORATE NAME CHANGE": OTHER, "SPLIT": OTHER, "COMBINE": OTHER,
+        "ESTATE FILE": OTHER, "CONVERSION": OTHER, "CORPORATE MERGER": OTHER,
+        "RENUNCIATION OF INTEREST": OTHER, "OTHER": OTHER, "COURT ORDER": COURT_ORDER}
+  default: DEED
+doc_type_raw: {field: sale_type_desc}
+consideration: gross_selling_price
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: valid_sale_flag}
+parties:
+  - {role: grantor, name: grantor}
+  - {role: grantee, name: grantee}
+parcel: {kind: pin, field: parcel_number, county_fips: "37037"}   # = nc.statewide.parcels parno
+terms:
+  url: https://www.arcgis.com/home/item.html?id=23eab4d0327448d8bbaaf59a32a6606c
+  summary: "Chatham County NC public ArcGIS Server layer 'Chatham - Parcel Sales' (ArcGIS Online item owner Chatham01), free, no login, token or fee. Item licenseInfo (read 2026-12-19): 'Chatham County GIS shall not be held liable for any errors in these data. ... These data cannot be construed to be a legal document. ... Any resale of this data is strictly prohibited in accordance with North Carolina General Statute 132-10.' Use is allowed; resale is not. gisservices.chathamcountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
+  use_restrictions: [no_resale]

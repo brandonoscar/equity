@@ -1,0 +1,29 @@
+source_id: va.charlottesville.property_sales
+state: VA
+county_fips: "51540"
+# City of Charlottesville VA "Real Estate (Sales)" (city ArcGIS Server OpenData_2 MapServer
+# layer 3, updated daily from the Real Estate system; 66,471 rows on 2026-12-19, sale dates
+# 1900 to 2026-12-16): the transfer history of each parcel with the sale date, sale amount and
+# deed book:page ('2026:0139'; '0:0' where none was entered). No names. Loaded as DEED
+# instruments with no parties on 51540-<ParcelNumber> ('010004000'). No Charlottesville owner
+# layer is loaded yet, so no run reads it.
+api: arcgis
+layer_url: https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_2/MapServer/3
+order_by: [RecordID_Int]
+select: [RecordID_Int, ParcelNumber, SaleAmount, SaleDate, BookPage]
+date_field: SaleDate
+partition: oid
+oid_window: 20000
+uid: [BookPage, ParcelNumber, SaleDate]   # '0:0' repeats on a parcel: the date keeps them apart
+doc_type: DEED
+doc_type_raw: Charlottesville VA real estate sale
+consideration: SaleAmount
+parties: []   # no names in the table
+parcel: {kind: pin, field: ParcelNumber, county_fips: "51540"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=489adf140c174534a544136dc3e4cb90
+  summary: "City of Charlottesville VA open data 'Real Estate (Sales)' (ArcGIS Online item owner CharlottesvilleAdmin, city ArcGIS Server), free, no login, token or fee. Item licenseInfo (read 2026-12-19): 'This work is licensed under a Creative Commons Attribution 4.0 International License'; accessInformation: 'City of Charlottesville'. Attribute the City of Charlottesville. gisweb.charlottesville.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
+  use_restrictions: [attribution_required]

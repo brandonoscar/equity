@@ -1,0 +1,42 @@
+source_id: co.cheyenne.account_sales
+state: CO
+county_fips: "08017"
+# Cheyenne County CO Assessor "CheyenneCO_AccountSales" (ArcGIS Online, owner CheyenneCounty,
+# Sidwell sync weekly; 28,065 rows on 2026-12-19, sale dates to 2026-11-27): the sales on
+# each account with the reception number, book and page, deed code and description, sale
+# date, sale price, documentary fee, grantor and grantee. Loaded on 08017-<PARCELNO> as DEED
+# instruments (grantor = seller, grantee = buyer) unless the deed description names a
+# non-conveyance (court order, contract, bill of sale, will, trust agreement, plat, mobile
+# home, 'History', 'Unknown' or blank), loaded as COURT_ORDER, LAND_CONTRACT or OTHER with
+# the description kept. SALEDATE is ISO text ('2025-09-15 00:00:00'). Cheyenne County is not
+# in co.statewide.parcels (the county does not share its parcels publicly), so no run reads
+# it yet.
+api: arcgis
+layer_url: https://services6.arcgis.com/vhybbSS0snCEf2Qb/arcgis/rest/services/CheyenneCO_AccountSales/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELNO, ACCOUNTNO, RECEPTIONNO, BOOK, PAGE, DEEDCODE, DEEDDESCRIPTION,
+         SALEDATE, SALEPRICE, DOCUMENTFEE, GRANTOR, GRANTEE]
+date_field: SALEDATE
+date_is_text: true
+partition: oid
+oid_window: 10000
+uid: [RECEPTIONNO, PARCELNO, SALEDATE]
+doc_type:
+  field: DEEDDESCRIPTION
+  map: {"": OTHER, "HISTORY": OTHER, "UNKNOWN": OTHER, "COURT ORDER": COURT_ORDER,
+        "CONTRACT": LAND_CONTRACT, "BILL OF SALE": OTHER, "LAST WILL AND TESTAMENT": OTHER,
+        "TRUST AGREEMENT": OTHER, "MOBILE HOME SALE": OTHER, "MOBILE HOME": OTHER,
+        "PLAT": OTHER}
+  default: DEED
+doc_type_raw: {field: DEEDDESCRIPTION}
+consideration: SALEPRICE
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: PARCELNO, county_fips: "08017"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3cbf13aaf5f14eed89781149db26aae3
+  summary: "Cheyenne County CO public ArcGIS Online layer 'CheyenneCO_AccountSales' (owner CheyenneCounty), free, no login, token or fee. Item licenseInfo and accessInformation are empty and the description is a sync log (read 2026-12-19): no license grant, no use, resale or redistribution clause. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

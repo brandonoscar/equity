@@ -1,0 +1,30 @@
+source_id: oh.montgomery.qualified_sales
+state: OH
+county_fips: "39113"
+# Montgomery County OH Auditor "Tax Parcel Sales" public views (ArcGIS Online, owner
+# Mont_Co_Auditor): TaxParcelSales_public (29,016 rows, transfer dates 2020-01 to 2023-12) and
+# TaxParcelSales2025_public (24,274 rows, 2023-01 to 2026-06; read 2026-12-19): qualified
+# sales only, with the parcel, transfer date, sale amount, taxing district and the county's
+# assessed value and ratio. The grantor, grantee, liber, page, docname and recorddt columns
+# are empty on every row, so no party or instrument number is read. Loaded as DEED
+# instruments on 39113-<parcelid> ('O67 28804 0010' = oh.statewide.parcels LocalParcelID).
+# The two views overlap in 2023: a sale in both has the same uid and is loaded once.
+api: arcgis
+layer_urls:
+  - https://services8.arcgis.com/O6MENQVX63Jn4008/arcgis/rest/services/TaxParcelSales_public_4c6bae8992624c18b7c59a55221a9623/FeatureServer/0
+  - https://services8.arcgis.com/O6MENQVX63Jn4008/arcgis/rest/services/TaxParcelSales2025_public/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, parcelid, transdt, saleamnt, saleyear]
+date_field: transdt
+uid: [parcelid, transdt]
+doc_type: DEED
+doc_type_raw: Montgomery County OH Auditor qualified sale
+consideration: saleamnt
+parties: []   # grantor and grantee are published empty
+parcel: {kind: pin, field: parcelid, county_fips: "39113"}   # = oh.statewide.parcels LocalParcelID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d917f8c35b254ea0950ac0e4c9e1fe02
+  summary: "Montgomery County OH Auditor public ArcGIS Online views 'TaxParcelSales_public' (item 4ad1e6a59bd94321822c3857eec806ca) and 'TaxParcelSales2025_public' (item d917f8c35b254ea0950ac0e4c9e1fe02), free, no login, token or fee. The 2025 item's licenseInfo is empty; the older item's licenseInfo is Esri's Apache-2.0 solution-template text (the template's licence, not a county statement). Read 2026-12-19: no county licence, use, resale or redistribution clause. services8.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

@@ -1,0 +1,35 @@
+source_id: mn.wright.parcel_sales
+state: MN
+county_fips: "27171"
+# Wright County MN "Sales Most Recent" (ArcGIS Online, owner WrightCountySurveyorDept; 56,421
+# rows on 2026-12-19, sale dates 1900 to 2026-10-19): the assessor's sales with the parcel,
+# eCRV number, instrument type, sale date, price, adjusted price, buyer (OWN1) and seller
+# (OLDOWN), the county's validity code (SALEVAL) and the number of parcels in the sale
+# (NOPAR). Loaded as DEED instruments (grantor = seller, grantee = buyer) on
+# 27171-<PARID> (= mn.statewide.parcels county_pin, '101011005020'). The price is PRICE as
+# published (ADJPRICE is the county's adjustment and is not loaded).
+# INSTRTYP: WD 48k, LD, TD, CD, QC, PR, PD, SW, OT, OD, QD, C4, D2. TODO(Brandon): confirm the
+# codes (the layer does not define them); all are loaded as DEED with the code kept.
+api: arcgis
+layer_url: https://services2.arcgis.com/CiQCvRGImIxsaFnM/arcgis/rest/services/Sales_Most_Recent/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARID, TRANSNO, ECRV, INSTRTYP, SALEDT, PRICE, OWN1, OLDOWN, SALEVAL, NOPAR]
+date_field: SALEDT
+partition: oid
+oid_window: 10000
+uid: [ECRV, PARID, SALEDT]
+doc_type: DEED
+doc_type_raw: {field: INSTRTYP}
+consideration: PRICE
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: SALEVAL, parcels_in_sale: NOPAR}
+parties:
+  - {role: grantor, name: OLDOWN}
+  - {role: grantee, name: OWN1}
+parcel: {kind: pin, field: PARID, county_fips: "27171"}   # = mn.statewide.parcels county_pin
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bc77bfd1ccee4c10b46c8c7da7ae4893
+  summary: "Wright County MN public ArcGIS Online layer 'Sales Most Recent' (owner WrightCountySurveyorDept), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-19): no license grant, no use, resale or redistribution clause. services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

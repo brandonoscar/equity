@@ -1,0 +1,39 @@
+source_id: fl.hillsborough.property_sales
+state: FL
+county_fips: "12057"
+# Hillsborough County Property Appraiser "HCPA - <year> sales" (ArcGIS Online, one layer per
+# sale year, 2022 to 2026 year to date; 37,313 / 34,838 / 37,275 / 41,353 / 33,532 rows on
+# 2026-12-19): one row per parcel that sold in the year, with its last three sales (SALE1 to
+# SALE3: date, OR book and page, instrument number, price, qualified flag, deed code) and the
+# parcel's roll columns. SALE1 is the year's sale (every SALE1_DATE falls in the layer's year),
+# so only SALE1 is read: a parcel's earlier sale in the same year sits in its SALE2 and is not
+# loaded. The layers publish the current OWNER and mailing address, not the buyer, so no party
+# is read (fl.hillsborough.or names the grantors and grantees). Loaded as DEED instruments on
+# 12057-<STRAP>: STRAP ('172819ZZZ000000338800U') is fl.statewide.parcels PARCEL_ID.
+# SALE1_DEED codes (2025): WD, QC, DD, CD, TR, FD, PR, CT, TD, AG, GD, AA. TODO(Brandon):
+# confirm the codes (the layers do not define them); all are loaded as DEED with the code kept.
+api: arcgis
+layer_urls:
+  - https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCPA_2022_sales/FeatureServer/0
+  - https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCPA_2023_sales/FeatureServer/0
+  - https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCPA_2024_sales/FeatureServer/0
+  - https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCPA_2025_sales/FeatureServer/0
+  - https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCPA_2026_sales/FeatureServer/0
+order_by: [FID]
+select: [FID, FOLIO, STRAP, SALE1_DATE, SALE1_ORBK, SALE1_ORPG, SALE1_DOC, SALE1_PRC,
+         SALE1_QUAL, SALE1_DEED]
+date_field: SALE1_DATE
+uid: [SALE1_DOC, STRAP]
+doc_type: DEED
+doc_type_raw: {field: SALE1_DEED}
+consideration: SALE1_PRC
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_qualified: SALE1_QUAL}
+parties: []   # OWNER is the current owner, not the buyer of SALE1
+parcel: {kind: pin, field: STRAP, county_fips: "12057"}   # = fl.statewide.parcels PARCEL_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0bca713d00594d63b4fb3463db869033
+  summary: "Hillsborough County Property Appraiser yearly sales layers 'HCPA - 2022 sales' to 'HCPA - 2026 sales' (public ArcGIS Online items 473b4e3e..., 712334cf..., 7fc2590a..., 9e9528f2..., 0bca713d..., published under a Property Appraiser staff account, not an organisation account), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-19): no license grant, no use, resale or redistribution clause. Florida's public records law (ch. 119) is the backdrop. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

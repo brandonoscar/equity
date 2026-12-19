@@ -27,10 +27,12 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |
 | CO | `co.douglas.property_sales` | Douglas County | every sale | all years | 686,995 | seller, buyer | `CO` |
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
+| CO | `co.cheyenne.account_sales` (batch 3) | Cheyenne County | every sale | all years | 28,065 | seller, buyer | not read (Cheyenne is not in `co.statewide.parcels`) |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
+| FL | `fl.hillsborough.property_sales` (batch 3) | Hillsborough County | each parcel's latest sale in the year (5 yearly layers) | 2022 to 2026 | 37,313 + 34,838 + 37,275 + 41,353 + 33,532 | none (OWNER is the current owner) | `FL` |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
@@ -40,7 +42,10 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MI | `mi.detroit.property_sales` | Detroit | every sale | 2011 on | 545,455 | seller, buyer | `MI-DETROIT` |
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
+| MN | `mn.wright.parcel_sales` (batch 3) | Wright County | sales (eCRV number) | 1900 to 2026-10 | 56,421 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
+| NC | `nc.buncombe.property_sales` (batch 3) | Buncombe County | every sale (deed book/page) | 1807 to 2026-12 | 394,216 | seller, buyer | `NC` |
+| NC | `nc.chatham.parcel_sales` (batch 3) | Chatham County | every sale | 2020 on | 27,203 | seller, buyer | `NC` |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
@@ -50,12 +55,15 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | OH | `oh.cuyahoga.parcel_sales` | Cuyahoga County | every sale | 2021 on | 138,445 | none | `OH-COUNTIES` |
 | OH | `oh.clermont.property_sales` | Clermont County | every sale | 2016 on | 63,104 | seller, buyer | `OH`, `OH-COUNTIES` |
 | OH | `oh.franklin.transfers_010`, `_020_277`, `_410_610` | Franklin County | every transfer | 1980s on | 428,170 (one of three) | buyer | `OH-COUNTIES` |
+| OH | `oh.montgomery.qualified_sales` (batch 3) | Montgomery County | qualified sales | 2020-01 to 2026-06 | 29,016 + 24,274 (overlap in 2023) | none (published empty) | `OH` |
 | OH | `oh.stark.property_sales` | Stark County | every sale | 2001 on | 306,601 | seller, buyer | `OH-COUNTIES` |
 | OR | `or.jackson.latest_sales` | Jackson County | latest sale | 2002 on | 60,577 | seller, buyer | `OR` |
 | PA | `pa.philadelphia.rtt` | Philadelphia | every document (realty transfer tax) | per adapter | not counted | grantor, grantee | `PA` |
 | PA | `pa.allegheny.property_sales` | Allegheny County | every deed | 2012 on | 508,924 | none | `PA-ALLEGHENY` |
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
 | TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
+| TX | `tx.williamson.sales_history` (batch 3) | Williamson County (CAD) | every transfer, no price | 2003 to 2026-03 | 146,432 | none | `TX-COUNTIES` |
+| VA | `va.charlottesville.property_sales` (batch 3) | Charlottesville | every sale | 1900 to 2026-12 | 66,471 | none | not read (no Charlottesville owner layer) |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
 | VA | `va.virginia_beach.property_sales` | Virginia Beach | every sale | all years | 598,161 | none | `VA-COUNTIES` |
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |
@@ -64,6 +72,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
+| WI | `wi.outagamie.sales_history` (batch 3) | Outagamie County | every recorded sale | 1997 to 2026-12 | 41,029 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -341,3 +350,33 @@ instrument (same parcel and sale date).
 4. Whole-state files still missing: North Carolina and Georgia county sales files, Ohio
    county auditor transfer files beyond those loaded, and the phase 2 sources (WI eRETR, MN
    eCRV extract, NY SalesWeb) once the owner moves to phase 2.
+
+## Batch 3: county sales files (2026-12-19)
+
+Free county sales layers from the 2026-12-19 survey, added as config/deeds sources. Terms and
+robots.txt were re-read on 2026-12-19 (each config's `terms`). Key checks against the owner
+layer, from a live sample of both ids:
+
+| Source | Run | Key check |
+|---|---|---|
+| `nc.buncombe.property_sales` | `NC` | PINN without dashes ('8685-71-3969-00000' -> '868571396900000') = `nc.statewide.parcels` parno |
+| `nc.chatham.parcel_sales` | `NC` | parcel_number ('0003228') = `nc.statewide.parcels` parno |
+| `fl.hillsborough.property_sales` | `FL` | STRAP = `fl.statewide.parcels` PARCEL_ID (CO_NO 39) |
+| `mn.wright.parcel_sales` | `MN` | PARID = `mn.statewide.parcels` county_pin (12 digits) |
+| `oh.montgomery.qualified_sales` | `OH` | parcelid ('O67 28804 0010') = `oh.statewide.parcels` LocalParcelID (County 'Montgomery') |
+| `tx.williamson.sales_history` | `TX-COUNTIES` | propertyid = `tx.williamson.parcels` parcel_id, as `tx.williamson.cad_last_transfer` |
+
+Not wired: `wi.outagamie.sales_history` (PARCELID = `wi.statewide.parcels` PARCELID, but only
+the Milwaukee run reads that layer), `co.cheyenne.account_sales` (Cheyenne County is not in
+the public Colorado parcels layer) and `va.charlottesville.property_sales` (no Charlottesville
+owner layer).
+
+Checked and not added:
+
+| Candidate | Why not |
+|---|---|
+| Arlington VA Property Sale History (download.data.arlingtonva.us SalesHistory.txt) | The open-data notice the county catalog links (topics.arlingtonva.us/open-government-resources/terms/) now redirects to the site's A-Z index; the county website's Terms & Conditions (read 2026-12-19) allow download "for non commercial, personal use only" and bar selling or redistributing content. Owner decision. |
+| Yavapai AZ ASR Recent Sales 5 years | licenseInfo (read 2026-12-19): "Access is granted to public agencies, educational institutions, non-profit organizations and private individuals for non-commercial purpose. For commercial use of the data see Arizona Revised Statutes 39-121.03." |
+
+Code meanings TODO(Brandon): Hillsborough SALE1_DEED and Wright INSTRTYP codes are not defined
+in their layers; every code is loaded as `DEED` with the code kept as doc_type_raw.

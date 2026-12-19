@@ -2257,7 +2257,9 @@ STATES: dict[str, dict[str, Any]] = {
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
            # DOR's sale data file: every sale of the roll year in all 67 counties (prices,
            # no names), keyed <FIPS5>-<PARCEL_ID> as the NAL roll is.
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
+           # Hillsborough PA yearly sales layers (2022 on): price, OR instrument, by STRAP.
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf",
+                     "fl.hillsborough.property_sales"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -2312,7 +2314,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
-           "deeds": ["oh.clermont.property_sales"]},
+           # Montgomery qualified sales (price, no names), keyed as oh.statewide LocalParcelID.
+           "deeds": ["oh.clermont.property_sales", "oh.montgomery.qualified_sales"]},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
                                  "wi.milwaukee.foreclosure_sales"],
@@ -2328,6 +2331,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "nc.forsyth.tax_liens_2025", "nc.randolph.tax_liens_2025"],
                     "owners": ["nc.statewide.parcels", "nc.swain.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS,
+           # Buncombe and Chatham sales (grantor, grantee, book/page), keyed as parno.
+           "deeds": ["nc.buncombe.property_sales", "nc.chatham.parcel_sales"],
            "record_owners": ["nc.raleigh.building_permits"]},
     "AZ-COCHISE": {"debtors": ["az.cochise.tax_liens", "az.cochise.tax_deed_auction"],
                    "owners": ["az.cochise.parcels"],
@@ -2377,6 +2382,7 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
+                     "mn.wright.parcel_sales",
                      "mn.statewide.last_sale", "mn.minneapolis.property_sales",
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
@@ -2604,6 +2610,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["tx.collin.parcels", "tx.dallas_city.parcels",
                                "tx.montgomery.parcels", "tx.navarro.parcels",
                                "tx.williamson.parcels", "tx.travis.parcels"],
+                    # Williamson CAD transfer history (dates, no names or prices) by property id.
+                    "deeds": ["tx.williamson.sales_history"],
                     "record_owners": ["tx.collin.cad_building_permits"]},
     "MD-COUNTIES": {"debtors": ["md.mhic.guaranty_fund_awards",
                     "md.st_marys.tax_sale"], "courts": FEDERAL_COURTS,
