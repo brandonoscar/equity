@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_12": 1,
+   "class": "0029",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER BFE39C",
+   "mailto_csz": "TRIVOLI IL 615690000",
+   "owner1_nam": "TESTOWNER C09E84",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-100-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 2,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 5F3857",
+   "mailto_csz": "FAIRVIEW IL 614329636",
+   "owner1_nam": "TESTOWNER EC3E05",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-007",
+   "site_addre": "TESTOWNER E6CE58"
+  },
+  {
+   "OBJECTID_12": 3,
+   "class": "0080",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-009",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 4,
+   "class": "0080",
+   "mailto_a_1": "TESTOWNER DB7458",
+   "mailto_add": "TESTOWNER D7CCF1",
+   "mailto_csz": "EAST PEORIA IL 61611",
+   "owner1_nam": "TESTOWNER 43EE4B LLC",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-011",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 5,
+   "class": "0080",
+   "mailto_a_1": "TESTOWNER DB7458",
+   "mailto_add": "TESTOWNER D7CCF1",
+   "mailto_csz": "EAST PEORIA IL 61611",
+   "owner1_nam": "TESTOWNER 43EE4B LLC",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-012",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 6,
+   "class": "0080",
+   "mailto_a_1": "TESTOWNER DB7458",
+   "mailto_add": "TESTOWNER D7CCF1",
+   "mailto_csz": "EAST PEORIA IL 61611",
+   "owner1_nam": "TESTOWNER 43EE4B LLC",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-015",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 7,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-018",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 8,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-022",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 9,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-023",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 10,
+   "class": "0011",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 5D4683",
+   "mailto_csz": "METAMORA IL 61548",
+   "owner1_nam": "TESTOWNER 88833E",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-025",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 11,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-026",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 12,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-300-027",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 13,
+   "class": "0030",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7FD313",
+   "mailto_csz": "PEORIA IL 616040000",
+   "owner1_nam": "TESTOWNER 19D50A",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-002",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 14,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D06341",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER B41BD6",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 15,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D06341",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER B41BD6",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-004",
+   "site_addre": "TESTOWNER C99014"
+  },
+  {
+   "OBJECTID_12": 16,
+   "class": "0090",
+   "mailto_a_1": "TESTOWNER 758C2E",
+   "mailto_add": "TESTOWNER 329F9F",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 80FA91",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-005",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 17,
+   "class": "0030",
+   "mailto_a_1": "TESTOWNER 441C40",
+   "mailto_add": "TESTOWNER 6D0A87",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 63C530",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-006",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 18,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER 3B4DCA",
+   "mailto_add": "TESTOWNER A79C46",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 9FE5C5",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-011",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 19,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7BA60E",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 1E7768",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-012",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 20,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER 3B4DCA",
+   "mailto_add": "TESTOWNER A79C46",
+   "mailto_csz": "FARMINGTON IL 61531",
+   "owner1_nam": "TESTOWNER 9FE5C5",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-01-400-013",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 21,
+   "class": "0080",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER BFE39C",
+   "mailto_csz": "TRIVOLI IL 615690000",
+   "owner1_nam": "TESTOWNER 7CC3FC CO",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-02-200-006",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 22,
+   "class": "0029",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER BFE39C",
+   "mailto_csz": "TRIVOLI IL 615690000",
+   "owner1_nam": "TESTOWNER C09E84",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-02-200-010",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 23,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 2B03E4",
+   "mailto_csz": "FAIRVIEW IL 614320000",
+   "owner1_nam": "TESTOWNER 3C4316",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-02-200-011",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_12": 24,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER AE913A",
+   "mailto_csz": "FAIRVIEW IL 614320000",
+   "owner1_nam": "TESTOWNER 768B9C",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-02-300-004",
+   "site_addre": "TESTOWNER 21FF77"
+  },
+  {
+   "OBJECTID_12": 25,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 279182",
+   "mailto_csz": "GLASFORD IL 61533",
+   "owner1_nam": "TESTOWNER 1247C5",
+   "owner2_nam": " ",
+   "parcel_num": "04-03-02-300-006",
+   "site_addre": " "
+  }
+ ],
+ "layer": "https://services7.arcgis.com/O9Z7JkIFFJ6nOIIq/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.1102258,
+    40.7096368
+   ]
+  },
+  {
+   "centroid": [
+    -90.115635,
+    40.7053669
+   ]
+  },
+  {
+   "centroid": [
+    -90.1096538,
+    40.7027242
+   ]
+  },
+  {
+   "centroid": [
+    -90.1129643,
+    40.7051416
+   ]
+  },
+  {
+   "centroid": [
+    -90.1141252,
+    40.7049706
+   ]
+  },
+  {
+   "centroid": [
+    -90.1121573,
+    40.7042492
+   ]
+  },
+  {
+   "centroid": [
+    -90.1190071,
+    40.7004279
+   ]
+  },
+  {
+   "centroid": [
+    -90.1186693,
+    40.702029
+   ]
+  },
+  {
+   "centroid": [
+    -90.1126737,
+    40.7012363
+   ]
+  },
+  {
+   "centroid": [
+    -90.1191628,
+    40.7047993
+   ]
+  },
+  {
+   "centroid": [
+    -90.1168372,
+    40.7040314
+   ]
+  },
+  {
+   "centroid": [
+    -90.1106403,
+    40.7041405
+   ]
+  },
+  {
+   "centroid": [
+    -90.1014756,
+    40.7051132
+   ]
+  },
+  {
+   "centroid": [
+    -90.1010223,
+    40.7042776
+   ]
+  },
+  {
+   "centroid": [
+    -90.1010251,
+    40.704047
+   ]
+  },
+  {
+   "centroid": [
+    -90.1010274,
+    40.7038507
+   ]
+  },
+  {
+   "centroid": [
+    -90.1010308,
+    40.7035724
+   ]
+  },
+  {
+   "centroid": [
+    -90.1071079,
+    40.7044078
+   ]
+  },
+  {
+   "centroid": [
+    -90.1031576,
+    40.7014323
+   ]
+  },
+  {
+   "centroid": [
+    -90.1033706,
+    40.704118
+   ]
+  },
+  {
+   "centroid": [
+    -90.1225556,
+    40.7070712
+   ]
+  },
+  {
+   "centroid": [
+    -90.1217458,
+    40.7084173
+   ]
+  },
+  {
+   "centroid": [
+    -90.1249458,
+    40.7104087
+   ]
+  },
+  {
+   "centroid": [
+    -90.1383013,
+    40.7057258
+   ]
+  },
+  {
+   "centroid": [
+    -90.1370957,
+    40.6991218
+   ]
+  }
+ ],
+ "where": "1=1"
+}

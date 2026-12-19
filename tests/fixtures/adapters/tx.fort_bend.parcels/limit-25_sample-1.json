@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 219354,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER FF7B29",
+   "OADDR3": null,
+   "OBJECTID": 1,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER B3DE17",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100009",
+   "SITUS": "TESTOWNER 8161EE",
+   "TOTALVALUE": 249254,
+   "TOTSQFTLVG": 2320,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 173254,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER E7D622",
+   "OADDR3": null,
+   "OBJECTID": 2,
+   "OWNERCITY": "Compton",
+   "OWNERNAME": "TESTOWNER 117713",
+   "OWNERSTATE": "CA",
+   "OWNERZIP": "90220-6712",
+   "QUICKREFID": "R100000",
+   "SITUS": "TESTOWNER 2E452B",
+   "TOTALVALUE": 203154,
+   "TOTSQFTLVG": 2088,
+   "YEARBUILT": 1976
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 153468,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER FC5F50",
+   "OADDR3": null,
+   "OBJECTID": 3,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER FA8F1F LLC",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-4551",
+   "QUICKREFID": "R100001",
+   "SITUS": "TESTOWNER FA8A93",
+   "TOTALVALUE": 183368,
+   "TOTSQFTLVG": 1498,
+   "YEARBUILT": 1976
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 217732,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER B1AE44",
+   "OADDR3": null,
+   "OBJECTID": 4,
+   "OWNERCITY": "MISSOURI CITY",
+   "OWNERNAME": "TESTOWNER FFD563",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3312",
+   "QUICKREFID": "R100002",
+   "SITUS": "TESTOWNER 2CC32F",
+   "TOTALVALUE": 247632,
+   "TOTSQFTLVG": 2317,
+   "YEARBUILT": 1976
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 195454,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER DB9A76",
+   "OADDR3": null,
+   "OBJECTID": 5,
+   "OWNERCITY": "Sugar Land",
+   "OWNERNAME": "TESTOWNER 7102E1",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77479-7127",
+   "QUICKREFID": "R100003",
+   "SITUS": "TESTOWNER A2AF5E",
+   "TOTALVALUE": 225354,
+   "TOTSQFTLVG": 1802,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 245836,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER DABA93",
+   "OADDR3": null,
+   "OBJECTID": 6,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 0A54E7",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100004",
+   "SITUS": "TESTOWNER D4BE85",
+   "TOTALVALUE": 275736,
+   "TOTSQFTLVG": 2470,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 182408,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 0732BE",
+   "OADDR3": null,
+   "OBJECTID": 7,
+   "OWNERCITY": "Dallas",
+   "OWNERNAME": "TESTOWNER 0C1A94",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "75254-7022",
+   "QUICKREFID": "R100005",
+   "SITUS": "TESTOWNER F64B49",
+   "TOTALVALUE": 212308,
+   "TOTSQFTLVG": 1729,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 189803,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER CA4FB1",
+   "OADDR3": null,
+   "OBJECTID": 8,
+   "OWNERCITY": "MISSOURI CITY",
+   "OWNERNAME": "TESTOWNER 8F0176",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100006",
+   "SITUS": "TESTOWNER 17CABD",
+   "TOTALVALUE": 219703,
+   "TOTSQFTLVG": 1763,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 188982,
+   "LANDVALUE": 29900,
+   "OADDR1": null,
+   "OADDR3": null,
+   "OBJECTID": 9,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER D863BA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "QUICKREFID": "R100007",
+   "SITUS": "TESTOWNER 1C10BD",
+   "TOTALVALUE": 218882,
+   "TOTSQFTLVG": 1587,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 211634,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER FF7B29",
+   "OADDR3": null,
+   "OBJECTID": 10,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 16D70D LLC",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100008",
+   "SITUS": "TESTOWNER E94B06",
+   "TOTALVALUE": 241534,
+   "TOTSQFTLVG": 1994,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 364309,
+   "LANDVALUE": 99000,
+   "OADDR1": "TESTOWNER 023C6E",
+   "OADDR3": null,
+   "OBJECTID": 11,
+   "OWNERCITY": "Sugar Land",
+   "OWNERNAME": "TESTOWNER D1BBC2",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77498-5612",
+   "QUICKREFID": "R10001",
+   "SITUS": "TESTOWNER E36F24",
+   "TOTALVALUE": 463309,
+   "TOTSQFTLVG": 2076,
+   "YEARBUILT": 1992
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 217888,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 83D8CA",
+   "OADDR3": null,
+   "OBJECTID": 12,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER C8BFCA",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100010",
+   "SITUS": "TESTOWNER 4BF91B",
+   "TOTALVALUE": 247788,
+   "TOTSQFTLVG": 1493,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 199283,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER FBC399",
+   "OADDR3": null,
+   "OBJECTID": 13,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER B4BAF8",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100011",
+   "SITUS": "TESTOWNER 07E4DD",
+   "TOTALVALUE": 229183,
+   "TOTSQFTLVG": 2014,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 227307,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 73A37A",
+   "OADDR3": null,
+   "OBJECTID": 14,
+   "OWNERCITY": "MISSOURI CITY",
+   "OWNERNAME": "TESTOWNER C9282D",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100012",
+   "SITUS": "TESTOWNER 475DF7",
+   "TOTALVALUE": 257207,
+   "TOTSQFTLVG": 2320,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 172415,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 1B594D",
+   "OADDR3": null,
+   "OBJECTID": 15,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 6A0E59",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3310",
+   "QUICKREFID": "R100013",
+   "SITUS": "TESTOWNER 261249",
+   "TOTALVALUE": 202315,
+   "TOTSQFTLVG": 1474,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 225122,
+   "LANDVALUE": 29900,
+   "OADDR1": null,
+   "OADDR3": null,
+   "OBJECTID": 16,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER D863BA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "QUICKREFID": "R100021",
+   "SITUS": "TESTOWNER 24F3D4",
+   "TOTALVALUE": 255022,
+   "TOTSQFTLVG": 1740,
+   "YEARBUILT": 1976
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 200258,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 4F2CD2",
+   "OADDR3": null,
+   "OBJECTID": 17,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 1A8C8D",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3349",
+   "QUICKREFID": "R100032",
+   "SITUS": "TESTOWNER 113BC9",
+   "TOTALVALUE": 230158,
+   "TOTSQFTLVG": 2026,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 217447,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 035CA2",
+   "OADDR3": null,
+   "OBJECTID": 18,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 5758EF",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3349",
+   "QUICKREFID": "R100033",
+   "SITUS": "TESTOWNER ACB5DE",
+   "TOTALVALUE": 247347,
+   "TOTSQFTLVG": 2320,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 196046,
+   "LANDVALUE": 29900,
+   "OADDR1": null,
+   "OADDR3": null,
+   "OBJECTID": 19,
+   "OWNERCITY": null,
+   "OWNERNAME": "TESTOWNER D863BA",
+   "OWNERSTATE": null,
+   "OWNERZIP": null,
+   "QUICKREFID": "R100034",
+   "SITUS": "TESTOWNER 8FCCBD",
+   "TOTALVALUE": 225946,
+   "TOTSQFTLVG": 1802,
+   "YEARBUILT": 1974
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 210105,
+   "LANDVALUE": 32890,
+   "OADDR1": "TESTOWNER FB8646",
+   "OADDR3": null,
+   "OBJECTID": 20,
+   "OWNERCITY": "Conroe",
+   "OWNERNAME": "TESTOWNER 571C32",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77385",
+   "QUICKREFID": "R100014",
+   "SITUS": "TESTOWNER B71969",
+   "TOTALVALUE": 242995,
+   "TOTSQFTLVG": 2320,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 184798,
+   "LANDVALUE": 32890,
+   "OADDR1": "TESTOWNER D89F63",
+   "OADDR3": null,
+   "OBJECTID": 21,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER BF5D1A",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-4559",
+   "QUICKREFID": "R100015",
+   "SITUS": "TESTOWNER 05B744",
+   "TOTALVALUE": 217688,
+   "TOTSQFTLVG": 1950,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 230102,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER F71E50",
+   "OADDR3": null,
+   "OBJECTID": 22,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER A48D35",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3307",
+   "QUICKREFID": "R100016",
+   "SITUS": "TESTOWNER C17099",
+   "TOTALVALUE": 260002,
+   "TOTSQFTLVG": 2340,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 199749,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 7855F5",
+   "OADDR3": null,
+   "OBJECTID": 23,
+   "OWNERCITY": "MISSOURI CITY",
+   "OWNERNAME": "TESTOWNER 127A16",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3307",
+   "QUICKREFID": "R100017",
+   "SITUS": "TESTOWNER ABFAA0",
+   "TOTALVALUE": 229649,
+   "TOTSQFTLVG": 1802,
+   "YEARBUILT": 1975
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 141190,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 494080",
+   "OADDR3": null,
+   "OBJECTID": 24,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER A83BA0",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3351",
+   "QUICKREFID": "R100022",
+   "SITUS": "TESTOWNER 1500E5",
+   "TOTALVALUE": 171090,
+   "TOTSQFTLVG": 1540,
+   "YEARBUILT": 1976
+  },
+  {
+   "Building_SPTB_Code": "A1",
+   "IMPVALUE": 188562,
+   "LANDVALUE": 29900,
+   "OADDR1": "TESTOWNER 6F947A",
+   "OADDR3": null,
+   "OBJECTID": 25,
+   "OWNERCITY": "Missouri City",
+   "OWNERNAME": "TESTOWNER 639C2D",
+   "OWNERSTATE": "TX",
+   "OWNERZIP": "77459-3351",
+   "QUICKREFID": "R100023",
+   "SITUS": "TESTOWNER 0E58E9",
+   "TOTALVALUE": 218462,
+   "TOTSQFTLVG": 2355,
+   "YEARBUILT": 1976
+  }
+ ],
+ "layer": "https://services2.arcgis.com/D4saGHECICkCeoJm/arcgis/rest/services/FBCAD_Public_Data/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.5325418,
+    29.5776954
+   ]
+  },
+  {
+   "centroid": [
+    -95.5342749,
+    29.5776638
+   ]
+  },
+  {
+   "centroid": [
+    -95.5340815,
+    29.57767
+   ]
+  },
+  {
+   "centroid": [
+    -95.5338836,
+    29.5776725
+   ]
+  },
+  {
+   "centroid": [
+    -95.5336927,
+    29.5776764
+   ]
+  },
+  {
+   "centroid": [
+    -95.5334985,
+    29.5776758
+   ]
+  },
+  {
+   "centroid": [
+    -95.5333078,
+    29.5776816
+   ]
+  },
+  {
+   "centroid": [
+    -95.533118,
+    29.5776843
+   ]
+  },
+  {
+   "centroid": [
+    -95.5329189,
+    29.5776845
+   ]
+  },
+  {
+   "centroid": [
+    -95.532728,
+    29.5776906
+   ]
+  },
+  {
+   "centroid": [
+    -95.6319706,
+    29.6351339
+   ]
+  },
+  {
+   "centroid": [
+    -95.5323498,
+    29.5776944
+   ]
+  },
+  {
+   "centroid": [
+    -95.5321556,
+    29.5776986
+   ]
+  },
+  {
+   "centroid": [
+    -95.531964,
+    29.5777046
+   ]
+  },
+  {
+   "centroid": [
+    -95.531777,
+    29.5777245
+   ]
+  },
+  {
+   "centroid": [
+    -95.5352034,
+    29.5768159
+   ]
+  },
+  {
+   "centroid": [
+    -95.5330558,
+    29.576851
+   ]
+  },
+  {
+   "centroid": [
+    -95.5328614,
+    29.5768558
+   ]
+  },
+  {
+   "centroid": [
+    -95.5326667,
+    29.5768585
+   ]
+  },
+  {
+   "centroid": [
+    -95.5314934,
+    29.5777628
+   ]
+  },
+  {
+   "centroid": [
+    -95.5313569,
+    29.5775629
+   ]
+  },
+  {
+   "centroid": [
+    -95.5313893,
+    29.5773299
+   ]
+  },
+  {
+   "centroid": [
+    -95.5313979,
+    29.5771669
+   ]
+  },
+  {
+   "centroid": [
+    -95.5350078,
+    29.5768182
+   ]
+  },
+  {
+   "centroid": [
+    -95.5348137,
+    29.5768205
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,31 @@
+source_id: il.vermilion.parcels
+state: IL
+# Vermilion County (IL) tax parcels as published by the City of Danville GIS ('Tax Parcels
+# (Public)', hosted on gis.cityofdanville.org; 25,660 rows on 2026-12-18: 15,525 inside Danville
+# and 10,135 outside it, so the Danville area of the county, not the whole county; owner_name on
+# 25,044): owner name, owner mailing address, property address.
+layer_url: https://gis.cityofdanville.org/arcgis/rest/services/Hosted/Tax_Parcels_Public/FeatureServer/0
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "183"}
+fields:
+  parcel_id: parcel_id   # '23-12-345-678' style
+  owner1: owner_name
+  mail_line1: owner_address
+  mail_city: owner_city
+  mail_state: owner_state
+  mail_zip: owner_zip
+  situs_line1: site_address
+  situs_city: site_city
+  situs_state: {const: IL}
+  situs_zip: site_zip
+  land_use_code: class_code
+value_basis: "No value fields in the layer, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=34db341ab69548c897014c9c522f7df9
+  summary: "Public hosted feature service of the City of Danville, IL GIS (item 'Tax Parcels (Public)', owner DanvilleILGIS: 'Danville Illinois feature service containing polygons representing tax parcel properties in Vermilion County'), no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no licence, redistribution, commercial-use or consent clause found. gis.cityofdanville.org/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

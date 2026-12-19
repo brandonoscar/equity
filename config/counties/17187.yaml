@@ -1,0 +1,34 @@
+source_id: il.warren.parcels
+state: IL
+# Warren County (IL) tax parcels with the assessment roll joined, as published by the Warren County
+# assessment office in its ArcGIS Online org (item 'parcels', owner WARRENCOCCAOIL, layer
+# 'TaxParcel_Ownership'; 14,193 rows on 2026-12-18; data last edited 2023-03-31, so owners are as
+# of early 2023; Name1 on 14,127): owner name(s), owner mailing address, total assessed value with
+# its TaxYear (2023 on 14,127 rows).
+# SitusAddress1 holds the placeholder 'NO SITE ADDRESS' on 6,216 rows, so the property address is
+# not mapped. MailingAddress2 repeats 'CITY, ST ZIP' and is not mapped (MailingCity / State /
+# PostalCode are).
+layer_url: https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/parcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "187"}
+fields:
+  parcel_id: ParcelNumber   # '12-345-678-90' style (PARCELID is the 10-digit form)
+  owner1: Name1
+  owner2: Name2
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingPostalCode
+  land_use_code: StateCodeClass
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear
+value_basis: "TotalAssessedValue = total assessed value (non-farm land + non-farm improvements + farm land + farm improvements + mineral; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment) for the roll year in TaxYear (2023 on every row that has one, read 2026-12-18), at the assessment level in AssessmentLevelCode ('TA', the township assessor's level). Exemptions and equalization are not applied. Values are as published, not adjusted; the layer has not been updated since 2023-03-31."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1be3d50c37f449ffb4b511eabf0d298e
+  summary: "Public hosted feature service in the Warren County, IL assessment office's ArcGIS Online org (item 'parcels', owner WARRENCOCCAOIL, snippet 'Warren Co'), no login, token or fee; the county's parcel viewer links it as its downloadable data. Item licenseInfo and accessInformation empty (read 2026-12-18). The only licence text in the org is Esri's training-and-demonstration licence on an Esri sample 'Wetlands' item (another body's data, not the parcels). No licence, redistribution, commercial-use or consent clause on the parcel data. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

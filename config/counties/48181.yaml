@@ -1,0 +1,41 @@
+source_id: tx.grayson.parcels
+state: TX
+# Grayson Central Appraisal District 'GraysonWebService' Parcels (hosted feature layer in the
+# district's ArcGIS Online org, item owner graysoncad, data edited 2026-12-18 by graysoncad;
+# 93,882 rows on 2026-12-19, 1,101 of them parcel shapes with no property record and no
+# PropertyId, which are skipped): owner, owner mailing address, situs, land / improvement /
+# market value.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# AddressLine2 is the street line (82,839 rows); AddressLine1 (13,447 rows) is a care-of /
+# attention / second-owner line, kept as personal data only; AddressLine3 (6,203) is a unit or
+# overflow line. No row has IsConfidential = 1.
+layer_url: https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0
+order_by: ObjectID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "181"}
+fields:
+  tax_year: {as_retrieved: true}   # Year is 2027 (the district's working roll), see value_basis
+  parcel_id: PropertyId  # Grayson CAD property id (same value as prop_id_text)
+  owner1: OwnerName
+  mail_line1: AddressLine2
+  mail_line2: AddressLine3
+  mail_city: AddressCity
+  mail_state: AddressState
+  mail_zip: AddressZip
+  situs_line1: {join: [SitusNumber, SitusStreetPrefix, SitusStreet, SitusStreetSufix]}
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusZip
+  land_value: LandValue
+  bldg_value: ImprovementValue
+  total_value: MarketValue
+extra_pii: [AddressLine1, SitusDisplay]
+value_basis: "LandValue / ImprovementValue / MarketValue = Grayson CAD land, improvement and market value (land + improvement = market on sampled rows; MarketValue 0 on 2 rows). Year reads 2027 on every row on 2026-12-19: the district's working roll year, before the 2027 reappraisal, so the values are not 2027 appraisals and are not assigned to it; tax_year is {as_retrieved: true} (values recorded as observed on the retrieval date). No exemption field, so homestead is not mapped. The last deed (DeedDate as text 'MM/DD/YYYY', DeedNumber, DeedVolume, DeedPage) is not mapped: the adapter reads no such date form."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=651a0a80c38249208f1880e4435dda24
+  summary: "Grayson Central Appraisal District ArcGIS Online item 'GraysonWebService' (651a0a80c38249208f1880e4435dda24, owner graysoncad), public hosted feature layer, no login, token or fee; item licenseInfo empty, no use constraint, copyright or disclaimer on the item, service or layer (read 2026-12-19). The district's website (graysonappraisal.org, home page and its GIS / map / data pages read 2026-12-19) states no licence, resale, redistribution or commercial-use restriction for its data and has no /terms-and-conditions/ page. The layer schema is the district's vendor BIS Consultants', but it is published in the district's own org, not BIS's. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

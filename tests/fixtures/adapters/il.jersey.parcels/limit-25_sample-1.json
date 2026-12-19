@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "book1": "1481",
+   "class": 40,
+   "mailto_address1": "8038 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 15C9A2",
+   "owner2_name": "TESTOWNER 682478",
+   "page1": "54",
+   "parcel_number": "04-370-020-00",
+   "site_address": "952 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "book1": "283",
+   "class": 40,
+   "mailto_address1": "3028 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 35C23A",
+   "owner2_name": null,
+   "page1": "70",
+   "parcel_number": "04-370-014-00",
+   "site_address": "7096 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "book1": "1333",
+   "class": 40,
+   "mailto_address1": "6499 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 25D43F",
+   "owner2_name": null,
+   "page1": "77",
+   "parcel_number": "04-226-016-00",
+   "site_address": "2638 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "book1": "1160",
+   "class": 90,
+   "mailto_address1": "1115 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 7E1F61",
+   "owner2_name": null,
+   "page1": "249",
+   "parcel_number": "04-208-007-00",
+   "site_address": "459 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "book1": "919",
+   "class": 21,
+   "mailto_address1": "822 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "HOUSTON TX 77098",
+   "owner1_name": "TESTOWNER 4BDFDF",
+   "owner2_name": null,
+   "page1": "111",
+   "parcel_number": "04-030-003-10",
+   "site_address": "1174 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "8783 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER FB67B0",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-300-014-00",
+   "site_address": "6675 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "book1": "D3",
+   "class": 40,
+   "mailto_address1": "997 TEST ST",
+   "mailto_address2": "3490 TEST ST",
+   "mailto_csz": "BATCHTOWN IL 62006",
+   "owner1_name": "TESTOWNER CAE9C5",
+   "owner2_name": null,
+   "page1": "1771",
+   "parcel_number": "04-902-044-00",
+   "site_address": "4601 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "2506 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER EC2664",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-475-002-60",
+   "site_address": "2566 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "book1": "1656",
+   "class": 40,
+   "mailto_address1": "3844 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "PLACIDA FL 33946",
+   "owner1_name": "TESTOWNER F7A244",
+   "owner2_name": null,
+   "page1": "257",
+   "parcel_number": "04-300-013-00",
+   "site_address": "5948 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "5841 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 16304E",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-480-007-00",
+   "site_address": "9053 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "9082 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER F04489",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-680-013-00",
+   "site_address": "6901 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "book1": "1617",
+   "class": 40,
+   "mailto_address1": "7095 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 620520000",
+   "owner1_name": "TESTOWNER DB26D3",
+   "owner2_name": null,
+   "page1": "224",
+   "parcel_number": "04-680-014-00",
+   "site_address": "1636 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "122 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER FB1A37",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-208-090-04",
+   "site_address": "8638 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "3886 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER CFF156",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-208-090-03",
+   "site_address": "3944 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "6878 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER A7C924",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-191-002-02",
+   "site_address": "4543 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "8031 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 2ACE8F",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-601-001-50",
+   "site_address": "8719 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "4648 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER F5B92E",
+   "owner2_name": "TESTOWNER 395657",
+   "page1": null,
+   "parcel_number": "04-601-001-00",
+   "site_address": "6421 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "book1": "695",
+   "class": 40,
+   "mailto_address1": "4114 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 82F488",
+   "owner2_name": null,
+   "page1": "42",
+   "parcel_number": "04-191-002-01",
+   "site_address": "2031 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "book1": "D-8",
+   "class": 40,
+   "mailto_address1": "4870 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 620520000",
+   "owner1_name": "TESTOWNER 6E5FDC",
+   "owner2_name": null,
+   "page1": "2662",
+   "parcel_number": "04-142-016-00",
+   "site_address": "7871 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "book1": "D-6",
+   "class": 40,
+   "mailto_address1": "6960 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 620520000",
+   "owner1_name": "TESTOWNER 5E0190",
+   "owner2_name": null,
+   "page1": "1248",
+   "parcel_number": "04-142-015-00",
+   "site_address": "3286 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "670 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 8494B5",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-291-010-00",
+   "site_address": "4516 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "book1": "1217",
+   "class": 40,
+   "mailto_address1": "8407 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 620520000",
+   "owner1_name": "TESTOWNER 3CEBC0",
+   "owner2_name": null,
+   "page1": "115",
+   "parcel_number": "04-142-014-00",
+   "site_address": "4716 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "book1": null,
+   "class": 40,
+   "mailto_address1": "450 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER 8F0C57",
+   "owner2_name": null,
+   "page1": null,
+   "parcel_number": "04-142-013-00",
+   "site_address": "1507 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "book1": "2051",
+   "class": 40,
+   "mailto_address1": "6062 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 62052",
+   "owner1_name": "TESTOWNER F4E38C",
+   "owner2_name": null,
+   "page1": "101",
+   "parcel_number": "04-380-007-00",
+   "site_address": "1246 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "book1": "988",
+   "class": 40,
+   "mailto_address1": "1814 TEST ST",
+   "mailto_address2": null,
+   "mailto_csz": "JERSEYVILLE IL 620520000",
+   "owner1_name": "TESTOWNER D77B06",
+   "owner2_name": null,
+   "page1": "222",
+   "parcel_number": "04-142-010-00",
+   "site_address": "5900 TEST ST"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/4E4kKjeF2wUJQ8Fi/arcgis/rest/services/Parcel_JerseyIL/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.3190601,
+    39.1149188
+   ]
+  },
+  {
+   "centroid": [
+    -90.3195459,
+    39.1149355
+   ]
+  },
+  {
+   "centroid": [
+    -90.3647301,
+    39.1148372
+   ]
+  },
+  {
+   "centroid": [
+    -90.3295112,
+    39.1149455
+   ]
+  },
+  {
+   "centroid": [
+    -90.3624419,
+    39.1127833
+   ]
+  },
+  {
+   "centroid": [
+    -90.3199164,
+    39.1149861
+   ]
+  },
+  {
+   "centroid": [
+    -90.3209244,
+    39.1147728
+   ]
+  },
+  {
+   "centroid": [
+    -90.3355502,
+    39.11497
+   ]
+  },
+  {
+   "centroid": [
+    -90.3205223,
+    39.1149965
+   ]
+  },
+  {
+   "centroid": [
+    -90.3364766,
+    39.1149945
+   ]
+  },
+  {
+   "centroid": [
+    -90.3285045,
+    39.1151345
+   ]
+  },
+  {
+   "centroid": [
+    -90.3289043,
+    39.1151377
+   ]
+  },
+  {
+   "centroid": [
+    -90.3170865,
+    39.114735
+   ]
+  },
+  {
+   "centroid": [
+    -90.317532,
+    39.1147861
+   ]
+  },
+  {
+   "centroid": [
+    -90.3440753,
+    39.1218384
+   ]
+  },
+  {
+   "centroid": [
+    -90.3362634,
+    39.1219754
+   ]
+  },
+  {
+   "centroid": [
+    -90.3354381,
+    39.1219751
+   ]
+  },
+  {
+   "centroid": [
+    -90.3444632,
+    39.1218407
+   ]
+  },
+  {
+   "centroid": [
+    -90.3603227,
+    39.1217815
+   ]
+  },
+  {
+   "centroid": [
+    -90.3599526,
+    39.1217842
+   ]
+  },
+  {
+   "centroid": [
+    -90.3206529,
+    39.1219655
+   ]
+  },
+  {
+   "centroid": [
+    -90.3595825,
+    39.1217868
+   ]
+  },
+  {
+   "centroid": [
+    -90.3592124,
+    39.1217895
+   ]
+  },
+  {
+   "centroid": [
+    -90.3229215,
+    39.1219128
+   ]
+  },
+  {
+   "centroid": [
+    -90.3580938,
+    39.1217978
+   ]
+  }
+ ],
+ "where": "1=1"
+}

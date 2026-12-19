@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "AddressCity": null,
+   "AddressLine2": null,
+   "AddressLine3": null,
+   "AddressState": null,
+   "AddressZip": null,
+   "ImprovementValue": null,
+   "LandValue": null,
+   "MarketValue": null,
+   "ObjectID_1": 1,
+   "OwnerName": null,
+   "PropertyId": null,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": null,
+   "AddressLine2": null,
+   "AddressLine3": null,
+   "AddressState": null,
+   "AddressZip": null,
+   "ImprovementValue": null,
+   "LandValue": null,
+   "MarketValue": null,
+   "ObjectID_1": 2,
+   "OwnerName": null,
+   "PropertyId": null,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "1574 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "75090",
+   "ImprovementValue": 0,
+   "LandValue": 210000,
+   "MarketValue": 210000,
+   "ObjectID_1": 3,
+   "OwnerName": "TESTOWNER 144386",
+   "PropertyId": 484442,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER C58702",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "803 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75090",
+   "ImprovementValue": 359759,
+   "LandValue": 254400,
+   "MarketValue": 614159,
+   "ObjectID_1": 4,
+   "OwnerName": "TESTOWNER ED9F1E",
+   "PropertyId": 212993,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER E62981",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER DB3E39",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "1574 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "75090",
+   "ImprovementValue": 570143,
+   "LandValue": 377971,
+   "MarketValue": 948114,
+   "ObjectID_1": 5,
+   "OwnerName": "TESTOWNER 144386",
+   "PropertyId": 382436,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER AA887A",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER DB3E39",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "MESQUITE",
+   "AddressLine2": "8095 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "75181",
+   "ImprovementValue": 4577,
+   "LandValue": 40065,
+   "MarketValue": 44642,
+   "ObjectID_1": 6,
+   "OwnerName": "TESTOWNER 3DA956 LLC",
+   "PropertyId": 163388,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER B319E0",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER EAE9E6",
+   "SitusStreetPrefix": "TESTOWNER 3828DF",
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "MESQUITE",
+   "AddressLine2": "8095 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "75181",
+   "ImprovementValue": 4577,
+   "LandValue": 40065,
+   "MarketValue": 44642,
+   "ObjectID_1": 7,
+   "OwnerName": "TESTOWNER 3DA956 LLC",
+   "PropertyId": 163388,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER B319E0",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER EAE9E6",
+   "SitusStreetPrefix": "TESTOWNER 3828DF",
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "2790 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75092",
+   "ImprovementValue": 423640,
+   "LandValue": 66756,
+   "MarketValue": 490396,
+   "ObjectID_1": 8,
+   "OwnerName": "TESTOWNER 2FEA62",
+   "PropertyId": 119239,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER D79D8D",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 501E0E",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 3930E3",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "GORDONVILLE",
+   "AddressLine2": "3394 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76245",
+   "ImprovementValue": 0,
+   "LandValue": 175915,
+   "MarketValue": 175915,
+   "ObjectID_1": 9,
+   "OwnerName": "TESTOWNER 748790",
+   "PropertyId": 484440,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER CF888C",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "GORDONVILLE",
+   "AddressLine2": "4387 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76245",
+   "ImprovementValue": 379190,
+   "LandValue": 159933,
+   "MarketValue": 539123,
+   "ObjectID_1": 10,
+   "OwnerName": "TESTOWNER 5DD6C4",
+   "PropertyId": 108063,
+   "SitusCity": "GORDONVILLE",
+   "SitusNumber": "TESTOWNER 3FA1A3",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER CF888C",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "WHITESBORO",
+   "AddressLine2": "5306 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76273",
+   "ImprovementValue": 0,
+   "LandValue": 670823,
+   "MarketValue": 670823,
+   "ObjectID_1": 11,
+   "OwnerName": "TESTOWNER 429454",
+   "PropertyId": 484436,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "WHITESBORO",
+   "AddressLine2": "5306 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76273",
+   "ImprovementValue": 0,
+   "LandValue": 72824,
+   "MarketValue": 72824,
+   "ObjectID_1": 12,
+   "OwnerName": "TESTOWNER 429454",
+   "PropertyId": 123438,
+   "SitusCity": "WHITESBORO",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER F428DF",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": "76273"
+  },
+  {
+   "AddressCity": "WYLIE",
+   "AddressLine2": "6358 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75098",
+   "ImprovementValue": 2054479,
+   "LandValue": 614330,
+   "MarketValue": 2668809,
+   "ObjectID_1": 13,
+   "OwnerName": "TESTOWNER 82443E LLC",
+   "PropertyId": 436952,
+   "SitusCity": "WHITEWRIGHT",
+   "SitusNumber": "TESTOWNER 270BB4",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER A08FED",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": "75491"
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 101200,
+   "MarketValue": 101200,
+   "ObjectID_1": 14,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484519,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER F1A490",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER EC2F04",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 114912,
+   "MarketValue": 114912,
+   "ObjectID_1": 15,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484512,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER F2B0A9",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 200999",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 37119B",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 111508,
+   "MarketValue": 111508,
+   "ObjectID_1": 16,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484504,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER C17FCA",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 2CAB21",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 125028,
+   "MarketValue": 125028,
+   "ObjectID_1": 17,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484457,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER 688BA4",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER BF81BD",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 119988,
+   "MarketValue": 119988,
+   "ObjectID_1": 18,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484458,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER 83804F",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 2A16A9",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 73489C",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 109800,
+   "MarketValue": 109800,
+   "ObjectID_1": 19,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484515,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER FF5742",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 200999",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 654221",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 111508,
+   "MarketValue": 111508,
+   "ObjectID_1": 20,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484514,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER B37F1E",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 200999",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 654221",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 111508,
+   "MarketValue": 111508,
+   "ObjectID_1": 21,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484509,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER 0F48C1",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 02C144",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 111508,
+   "MarketValue": 111508,
+   "ObjectID_1": 22,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484502,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER AED608",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 2CAB21",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 106372,
+   "MarketValue": 106372,
+   "ObjectID_1": 23,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484499,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER C70F67",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 2CAB21",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 108088,
+   "MarketValue": 108088,
+   "ObjectID_1": 24,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484496,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER D1D375",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER BC2E4F",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 252D21",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "IRVING",
+   "AddressLine2": "4388 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75062",
+   "ImprovementValue": 0,
+   "LandValue": 126700,
+   "MarketValue": 126700,
+   "ObjectID_1": 25,
+   "OwnerName": "TESTOWNER 888EB7 LLC",
+   "PropertyId": 484488,
+   "SitusCity": "GUNTER",
+   "SitusNumber": "TESTOWNER 053577",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER EC2F04",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER C67311",
+   "SitusZip": null
+  }
+ ],
+ "layer": "https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.7001803,
+    33.4472581
+   ]
+  },
+  {
+   "centroid": [
+    -96.6980065,
+    33.4464038
+   ]
+  },
+  {
+   "centroid": [
+    -96.5488396,
+    33.6626911
+   ]
+  },
+  {
+   "centroid": [
+    -96.5497407,
+    33.6628628
+   ]
+  },
+  {
+   "centroid": [
+    -96.5477527,
+    33.6628672
+   ]
+  },
+  {
+   "centroid": [
+    -96.611134,
+    33.6338991
+   ]
+  },
+  {
+   "centroid": [
+    -96.611088,
+    33.6337429
+   ]
+  },
+  {
+   "centroid": [
+    -96.7073664,
+    33.6617726
+   ]
+  },
+  {
+   "centroid": [
+    -96.8408495,
+    33.8368019
+   ]
+  },
+  {
+   "centroid": [
+    -96.8401748,
+    33.8364058
+   ]
+  },
+  {
+   "centroid": [
+    -96.7482075,
+    33.6198745
+   ]
+  },
+  {
+   "centroid": [
+    -96.7447306,
+    33.6200116
+   ]
+  },
+  {
+   "centroid": [
+    -96.3970415,
+    33.4032809
+   ]
+  },
+  {
+   "centroid": [
+    -96.6995552,
+    33.4455172
+   ]
+  },
+  {
+   "centroid": [
+    -96.702066,
+    33.4449531
+   ]
+  },
+  {
+   "centroid": [
+    -96.7020859,
+    33.4474817
+   ]
+  },
+  {
+   "centroid": [
+    -96.6996794,
+    33.4468654
+   ]
+  },
+  {
+   "centroid": [
+    -96.6992763,
+    33.446865
+   ]
+  },
+  {
+   "centroid": [
+    -96.700644,
+    33.4448135
+   ]
+  },
+  {
+   "centroid": [
+    -96.7010349,
+    33.4448137
+   ]
+  },
+  {
+   "centroid": [
+    -96.7020828,
+    33.4458877
+   ]
+  },
+  {
+   "centroid": [
+    -96.7020861,
+    33.4481189
+   ]
+  },
+  {
+   "centroid": [
+    -96.7020887,
+    33.4490757
+   ]
+  },
+  {
+   "centroid": [
+    -96.7013053,
+    33.4497232
+   ]
+  },
+  {
+   "centroid": [
+    -96.6995045,
+    33.4482018
+   ]
+  }
+ ],
+ "where": "1=1"
+}
