@@ -411,6 +411,7 @@ publisher_updates:
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
   nj.hudson.recorder_index: null
+  nj.salem.recorder_index: null
   sc.pickens.recorder_index: null
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null

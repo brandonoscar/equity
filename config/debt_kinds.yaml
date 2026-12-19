@@ -280,6 +280,7 @@ sources:
   fl.brevard.recorder_index: recorded_judgment_or_lien
   fl.highlands.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
+  nj.salem.recorder_index: recorded_judgment_or_lien   # Salem NJ County Clerk BrowserView
   sc.pickens.recorder_index: recorded_judgment_or_lien
   pa.dauphin.recorder_index: recorded_judgment_or_lien
   ca.nevada.recorder_index: recorded_judgment_or_lien

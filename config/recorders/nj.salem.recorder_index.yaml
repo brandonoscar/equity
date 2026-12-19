@@ -1,0 +1,171 @@
+# Salem County (NJ) Clerk: the land-records index behind the public search site (NewVision
+# Systems "BrowserView", https://clerkrecordsng.salemcountynj.gov/publicsearch/; the host's
+# root redirects to /recordsng_web/). Read by src/equity/adapters/newvision_browserview.py
+# (one generic adapter for every BrowserView county; this file is one county).
+#
+# Same platform and API as config/recorders/ny.erie.clerk_index.yaml and
+# fl.osceola.recorder_index.yaml (read their headers). An older BrowserView build (no
+# applicationVersion in clientinfo): clientinfo on 2026-12-19 reported authentication 0,
+# encryptData 0, freeAccessWithoutLogin 0 (the same as Osceola and Erie: the optional login is
+# for image purchases), no useRecaptcha / useRecaptchaV3 / enableServerRecaptcha flag and no
+# reCAPTCHA site key, verifyDate 2026-12-16. api/document/doctypes lists 220 codes (read
+# 2026-12-19). Search rows mark the direct party "D" and the reverse party "R", carry status
+# "V", the town, and no amount (consid_1 absent; showConsiderationInHitlist 0). The rows also
+# carry block and lot fields, which this adapter does not keep (ROW_FIELDS).
+#
+# Volume (read 2026-12-19): 2026-10-01..11-30 had 51 tax sale certificates, 20 redemptions,
+# 25 lis pendens, 22 lis pendens discharges, 6 in-rem foreclosure complaints, 3 federal tax
+# liens, 3 construction liens and 5 federal tax lien releases; 2026-12-01..12-05 had 33 deeds,
+# 42 mortgages, 26 mortgage discharges, 10 assignments and 3 modifications. New Jersey money
+# judgments are docketed statewide by the Superior Court Clerk, not here: one judgment-family
+# document (a United States judgment lien, USJG) was recorded in November 2026.
+#
+# Direction (read 2026-12-19 on the samples above, party classes only): unlike the Florida
+# clerks, the direct party is the side that owns or owes and the reverse party the side
+# holding the claim, on releases too: FED and FEDR direct = the taxpayer, reverse = the
+# Internal Revenue Service (3 of 3, 5 of 5); USJG direct = the debtor, reverse = the United
+# States; CON and LCD direct = the owner, reverse = the lienor (contractors, homeowners
+# associations); TAX direct = the owner, reverse = the certificate holder (a person, an
+# investor or a municipality); LIS direct = the defendants, reverse = the plaintiff (a lender
+# in 23 of 25); MTG and MTGD direct = the borrower (32 of 42 people only), reverse = the
+# lender; DEED direct = the grantor, reverse = the grantee.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - USJG ("LIEN RESTITUTION OF ANTI-TERROR"; one seen, a United States Attorney judgment) is
+#    JUDGMENT_LIEN; JUDG and FJ/FJA/FJR (final judgments, mostly foreclosure and in-rem
+#    judgments) are COURT_ORDER with neutral roles, as Burlington's JUDG and FJD.
+#  - Tax sale certificates and their assignments, redemptions, discharges and cancellations
+#    (TAX, TAXA, TAXR, TAXD, TAXC) are OTHER with neutral roles, as Burlington's TSL and ATS.
+#    The index names the owner (direct) and the holder (reverse): say if TAX should load as a
+#    lien with debtor/creditor roles.
+#  - LIS, LISA, LSRE, COMP (lis pendens), INRE and IREM (in-rem tax foreclosure complaints)
+#    are LIS_PENDENS with neutral roles; LISD and LPPR (discharges) are RELEASE and
+#    PARTIAL_RELEASE with neutral roles.
+#  - LC ("LIEN CLAIM AGAINST PROPERTY": homeowners associations in the sample discharge) is
+#    STATUTORY_LIEN, as LN (notice of lien) and LIEN; NUB (notice of unpaid balance, N.J.S.A.
+#    2A:44A-20) is MECHANICS_LIEN with CON.
+#  - MTGA and MTAR (assignments) keep neutral roles: the direct side lists the borrowers and
+#    the assignor together.
+#  - Not searched, so never stored (data minimization or no use here): hospital, physician and
+#    dentist liens and their discharges (HOSP, RHOS, PHYLN, DISPHYLN: liens on an injury
+#    claim), physician registrations, trade names, church and religious-association filings,
+#    inheritance tax waivers, powers of attorney, trusts, UCC filings, maps, ordinances,
+#    resolutions, permits, leases, easements and every other code.
+platform: newvision_browserview
+source_id: nj.salem.recorder_index
+name: Salem County Clerk (NJ)
+county_fips: "34033"
+base_url: https://clerkrecordsng.salemcountynj.gov/publicsearch/
+# First recording day to load.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (verifyDate was
+# 2026-12-16 on 2026-12-19; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests to the host (one clientinfo and 8 searches a day, no detail
+# requests).
+min_interval_s: 3.0
+# Search rows mark the direct party "D" (the reverse party "R").
+direct_party_code: D
+# Doc status of a verified index entry (others load with an unverified_index_entry issue).
+verified_status: [V]
+skip_names: []
+# The search rows carry no amount.
+amount_doc_types: []
+consideration_doc_types: []
+# One search per group per day; every code below is in exactly one group.
+search_groups:
+  - [USJG, JUDG, FJ, FJA, FJR, JUDA, JUDR, WOE]
+  - [FED, FLRE, FEDA, FEDM, LIEN, CON, CONA, NUB, LN, LC, LCA]
+  - [FEDR, FDPR, FEDD, FEDW, COND, NUBD, LNDS, LCD, ROL, CLBD, CLBR]
+  - [LIS, LISA, LSRE, COMP, INRE, IREM, LISD, LPPR, NOF, NOFC, NOSS]
+  - [TAX, TAXA, TAXR, TAXD, TAXC]
+  - [MORT, MTG, RRMT, MTCR, MTGM, MTAM, MTGX, MTGA, MTAR, MTGS, MTGP]
+  - [MTGD, MREL, MDRE, MGDC, MTGC, RRMC, MTGR]
+  - [DEED, DNR, RRDE, DE C, MUNDEED]
+#
+# code: {name: the doc type list's name, doc_type, direct: role, reverse: role}
+codes:
+  # judgments
+  USJG: {name: "LIEN RESTITUTION OF ANTI-TERROR", doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  JUDG: {name: "JUDGMENT", doc_type: COURT_ORDER, direct: other, reverse: other}
+  FJ: {name: "FINAL JUDGMENT", doc_type: COURT_ORDER, direct: other, reverse: other}
+  FJA: {name: "AMENDED FINAL JUDGMENT", doc_type: COURT_ORDER, direct: other, reverse: other}
+  FJR: {name: "FINAL JUDGEMENT IN REM", doc_type: COURT_ORDER, direct: other, reverse: other}
+  JUDA: {name: "ASSIGNMENT OF JUDGMENT", doc_type: ASSIGNMENT, direct: other, reverse: other}
+  JUDR: {name: "RELEASE OF JUDGMENT", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  WOE: {name: "WARRANT OF EXECUTION", doc_type: EXECUTION, direct: other, reverse: other}
+  # tax and other liens
+  FED: {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  FLRE: {name: "FEDERAL TAX LIEN REFILED", doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  FEDA: {name: "FEDERAL LIEN ADJUSTMENT", doc_type: OTHER, direct: other, reverse: other}
+  FEDM: {name: "FEDERAL LIEN AMENDMENT", doc_type: OTHER, direct: other, reverse: other}
+  LIEN: {name: "US ATTORNEY GENERAL OFFICE", doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  CON: {name: "CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}
+  CONA: {name: "CONSTRUCTION LIEN AMENDMENT", doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}
+  NUB: {name: "NOTICE OF UNPAID BALANCE", doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}
+  LN: {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  LC: {name: "LIEN CLAIM AGAINST PROPERTY", doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  LCA: {name: "AMENDED LIEN CLAIM", doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  # releases of liens
+  FEDR: {name: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  FDPR: {name: "FEDERAL TAX PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, direct: debtor, reverse: creditor}
+  FEDD: {name: "FEDERAL TAX LIEN PROPERTY DISCHARGE", doc_type: PARTIAL_RELEASE, direct: debtor, reverse: creditor}
+  FEDW: {name: "FEDERAL TAX WITHDRAWAL", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  COND: {name: "CONSTRUCTION LIEN DISCHARGE", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  NUBD: {name: "DIS NOTICE UNPAID BALANCE", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  LNDS: {name: "NOTICE OF LIEN DISCHARGE", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  LCD: {name: "DISCHARGE OF LIEN CLAIM", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  ROL: {name: "RELEASE OF LIEN", doc_type: RELEASE, direct: debtor, reverse: creditor}
+  CLBD: {name: "DIS CONSTRUCTION LIEN BOND", doc_type: LIEN_RELEASE_BOND, direct: other, reverse: other}
+  CLBR: {name: "RELEASE CONSTRUCTION LIEN BOND", doc_type: LIEN_RELEASE_BOND, direct: other, reverse: other}
+  # lis pendens and foreclosure notices
+  LIS: {name: "LIS PENDENS", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  LISA: {name: "AMENDED LIS PENDENS", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  LSRE: {name: "RERECORD LIS PENDENS", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  COMP: {name: "IN COMPLAINT/LIS PENDENS", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  INRE: {name: "COMPLAINT IN REM/LIS PENDENS", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  IREM: {name: "MUNICIPAL IN REM COMPLAINT", doc_type: LIS_PENDENS, direct: other, reverse: other}
+  LISD: {name: "DISCHARGE OF LIS PENDENS", doc_type: RELEASE, direct: other, reverse: other}
+  LPPR: {name: "PARTIAL RELEASE LIS PENDENS", doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  NOF: {name: "NOTICE OF FORECLOSURE", doc_type: OTHER, direct: other, reverse: other}
+  NOFC: {name: "CANCELLATION OF NOTICE OF FORECLOSURE", doc_type: OTHER, direct: other, reverse: other}
+  NOSS: {name: "NOTICE OF SHERIFF SALE", doc_type: NOTICE_OF_SALE, direct: other, reverse: other}
+  # tax sale certificates
+  TAX: {name: "TAX SALE CERTIFICATE", doc_type: OTHER, direct: other, reverse: other}
+  TAXA: {name: "ASSIGNMENT OF TAX SALE", doc_type: OTHER, direct: other, reverse: other}
+  TAXR: {name: "REDEMPTION OF TAX SALE", doc_type: OTHER, direct: other, reverse: other}
+  TAXD: {name: "DISCHARGE OF TAX SALE CERT", doc_type: OTHER, direct: other, reverse: other}
+  TAXC: {name: "CANCEL TAX SALE", doc_type: OTHER, direct: other, reverse: other}
+  # mortgages
+  MORT: {name: "MORTGAGE", doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTG: {name: "MORTGAGE", doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  RRMT: {name: "RERECORD MORTGAGE", doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTCR: {name: "CORRECTIVE MORTGAGE", doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MTGM: {name: "MORTGAGE MODIFICATION", doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  MTAM: {name: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  MTGX: {name: "MORTGAGE EXTENSION AGREEMENT", doc_type: EXTENSION, direct: borrower, reverse: lender}
+  MTGA: {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, direct: other, reverse: other}
+  MTAR: {name: "RERECORD ASSIGNMENT", doc_type: ASSIGNMENT, direct: other, reverse: other}
+  MTGS: {name: "SUBORDINATION OF MORTGAGE", doc_type: SUBORDINATION, direct: other, reverse: other}
+  MTGP: {name: "POSTPONEMENT OF MORTGAGE", doc_type: SUBORDINATION, direct: other, reverse: other}
+  # mortgage discharges
+  MTGD: {name: "DISCHARGE OF MORTGAGE", doc_type: RELEASE, direct: borrower, reverse: lender}
+  MREL: {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, direct: borrower, reverse: lender}
+  MDRE: {name: "RERECORD DISCHARGE OF MORTGAGE", doc_type: RELEASE, direct: borrower, reverse: lender}
+  MGDC: {name: "CORRECTIVE MORTGAGE DISCHARGE", doc_type: RELEASE, direct: borrower, reverse: lender}
+  MTGC: {name: "CANCEL MORTGAGE", doc_type: RELEASE, direct: borrower, reverse: lender}
+  RRMC: {name: "RERECORD MTG CANCELLATION", doc_type: RELEASE, direct: borrower, reverse: lender}
+  MTGR: {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, direct: borrower, reverse: lender}
+  # deeds
+  DEED: {name: "DEED", doc_type: DEED, direct: grantor, reverse: grantee}
+  DNR: {name: "DEED-NON RESIDENT PAID TAX", doc_type: DEED, direct: grantor, reverse: grantee}
+  RRDE: {name: "RERECORD DEED", doc_type: DEED, direct: grantor, reverse: grantee}
+  DE C: {name: "CORRECTION DEED", doc_type: DEED, direct: grantor, reverse: grantee}
+  MUNDEED: {name: "MUNICIPAL DEED", doc_type: DEED, direct: grantor, reverse: grantee}
+terms:
+  url: https://salemcountyclerk.org/public-records-search/
+  summary: "Salem County Clerk land-records search (NewVision BrowserView, clerkrecordsng.salemcountynj.gov/publicsearch/): free index search with no login and no click-through; clientinfo on 2026-12-19 reported authentication 0, encryptData 0, no reCAPTCHA flag or site key (the adapter reads clientinfo before every fetch and raises if a CAPTCHA, a login or encrypted fields are switched on). The search page itself shows no terms (only a NewVision copyright line). The Clerk's Public Records Search page (salemcountyclerk.org, read 2026-12-19) links it and says it holds deeds recorded from January 1, 1941 and mortgages from 2003 (partial), with cancellations, discharges, releases, assignments, tax certificates and federal liens; its disclaimer, read in full: 'Data found on this site is strictly for informational purposes only. This site IS NOT to be considered accurate for the purpose of performing Title Searches. Title searches must be made in person at the County Clerk's Office in Salem. The Salem County Clerk's Office shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. ... The Office of County Clerk makes no warranty or guarantee concerning the accuracy or reliability of the content at this site. It is the responsibility of the user to assess the accuracy and reliability of the information.' No automation, scraping, bulk, redistribution or commercial-use clause. robots.txt: clerkrecordsng.salemcountynj.gov/robots.txt answers HTTP 404, no robots file (read 2026-12-19); salemcountyclerk.org/robots.txt (the information site, not the index host) disallows nothing with Crawl-delay 60. New Jersey land records are public (N.J.S.A. 47:1A-1). The search is a JSON POST, one recording day at a time, 3 s apart."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
