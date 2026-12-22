@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1933). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1935). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -26,7 +26,7 @@ Cost model as the source rows state it: free (1933). Adapters never log in or pa
 | HI | 5 | 4 | 7 | 1 | parcels (6), other (1) | parcels (1) |
 | IA | 99 | 20 | 27 | 3 | parcels (20), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
-| IL | 102 | 47 | 80 | 6 | parcels (47), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
+| IL | 102 | 48 | 81 | 6 | parcels (48), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 10 | 16 | 3 | parcels (4), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 22 | 26 | 1 | parcels (21), court (1), tax (4) | other (1) |
 | KY | 120 | 12 | 24 | 1 | parcels (11), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
@@ -52,7 +52,7 @@ Cost model as the source rows state it: free (1933). Adapters never log in or pa
 | OR | 36 | 25 | 36 | 9 | parcels (17), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 45 | 91 | 6 | parcels (45), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
+| SC | 46 | 19 | 32 | 0 | parcels (18), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 17 | 17 | 1 | parcels (17) | tax (1) |
 | TN | 95 | 8 | 18 | 2 | parcels (8), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 55 | 99 | 23 | parcels (22), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
@@ -639,6 +639,7 @@ Cost model as the source rows state it: free (1933). Adapters never log in or pa
 | LaSalle County | 17099 | Parcels / owners | `il.lasalle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 17097 | Parcels / owners | `il.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 17097 | Court cases | `il.lake.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Logan County | 17107 | Parcels / owners | `il.logan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Macon County | 17115 | Parcels / owners | `il.macon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 17119 | Parcels / owners | `il.madison.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Marshall County | 17123 | Parcels / owners | `il.marshall.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1677,6 +1678,7 @@ Cost model as the source rows state it: free (1933). Adapters never log in or pa
 | Georgetown County | 45043 | Sales / transfers | `sc.georgetown.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Parcels / owners | `sc.greenville.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Sales / transfers | `sc.greenville.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Hampton County | 45049 | Parcels / owners | `sc.hampton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Parcels / owners | `sc.horry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Recorder index | `sc.horry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Tax | `sc.horry.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
