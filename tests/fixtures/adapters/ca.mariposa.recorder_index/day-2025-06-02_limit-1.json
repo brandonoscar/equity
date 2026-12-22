@@ -1,0 +1,248 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 13,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 961A25"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F8A8D0"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FC6A89"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "GRANT DEED",
+   "docid": "DOCCB25153AAAAPDEED",
+   "number": "20251344",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7853DF"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DE29BB"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7E778B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "FINANCE STATEMENT/UCC 3",
+   "docid": "DOCCB25153AAAANUCC3",
+   "number": "20251342",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 393DB3"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 85A8E8"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOCCB25153AAAAMRECON",
+   "number": "20251341",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5726CB"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90BC1D CO"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5FEB39",
+      "TESTOWNER D36FEC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "SUBSTITUTION OF TRUSTEE",
+   "docid": "DOCCB25153AAAAKSUBTR",
+   "number": "20251339",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4D721F"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 0FF9F6",
+      "TESTOWNER A1487B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 19FCA1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT - CHANGE OF TRUSTEE",
+   "docid": "DOCCB25153AAAAFRTRU",
+   "number": "20251334",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E34753"
+     ]
+    },
+    "Grantee/Name 2": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5CFD9D"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 35D49B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT OF DEATH",
+   "docid": "DOCCB25153AAAAQAFDTH",
+   "number": "20251332",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH630S1",
+ "total": 13
+}

@@ -1,0 +1,403 @@
+# Mariposa, CA: Mariposa County Recorder's Office official records index on Tyler Technologies
+# Self-Service (https://mariposacountyca-web.tylerhost.net/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-22 from the
+# site's own lists: search DOCSEARCH630S1 (of 1 search form(s)
+# linked from the records menu) and its 355 document types
+# (POST search/documentTypes/DOCSEARCH630S1).
+# How each type was mapped: default 226, excluded 8, lexicon 96, lexicon_neutral 6, rule 16, rule_neutral 3 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - CA: which recorded documents are judgment liens under CA law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: ca.mariposa.recorder_index
+name: Mariposa County Recorder's Office official public records index (Tyler Self-Service)
+state: CA
+county_name: Mariposa
+fips: "06043"
+base_url: https://mariposacountyca-web.tylerhost.net/web/
+search_id: DOCSEARCH630S1
+date_field: RecordingDateID
+# Result rows here are "number • grantors • grantees" with no type column (checked
+# 2026-12-22: 6 of the 13 rows of 2025-06-02 printed names where the type goes; all 13
+# read their type from the document page). See src/equity/adapters/tyler_selfservice.py.
+row_layout: parties_heading
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://mariposacountyca-web.tylerhost.net/web/user/disclaimer
+  summary: "Mariposa County Recorder's Office disclaimer (read in full 2026-12-22): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AADM": {desc: "AMENDED ASSESSMENT DIAGRAM MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "AAGMT": {desc: "AMEND AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ABDHO": {desc: "ABANDON HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "ABJUD": {desc: "ABSTRACT OF JUDGEMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "ABSJ": {desc: "ABSTRACT OF SUPPORT JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ABSTR": {desc: "ABSTRACT OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "ACCE": {desc: "ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ACCRS": {desc: "AMEND CC&R'S", doc_type: OTHER, grantors: other, grantees: other}
+  "ADED": {desc: "ACCEPT DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ADIS": {desc: "ABANDONMENT OF DISTRICT", doc_type: OTHER, grantors: other, grantees: other}
+  "ADT": {desc: "ASSUMPTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "AFDTH": {desc: "AFFIDAVIT OF DEATH", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFCT": {desc: "AFFIDAVIT - CHANGE OF TRUSTEE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGMT": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AINC": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ALCX": {desc: "ALCOHOL TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "ALEA": {desc: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDDT": {desc: "AMEND DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AMDEC": {desc: "AMEND DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDLE": {desc: "AMEND LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDMI": {desc: "AMEND MINE LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMFS": {desc: "AMENDED FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMPAR": {desc: "AMEND PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEX": {desc: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AOS": {desc: "AGREEMENT OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPT": {desc: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APRO": {desc: "ASSIGNMENT OF PROCEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "APTAD": {desc: "APPOINT ADMINISTRATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "APTCO": {desc: "APPOINT CONSERVATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "APTEX": {desc: "APPOINT EXECUTOR", doc_type: OTHER, grantors: other, grantees: other}
+  "APTRE": {desc: "APPOINT RECEIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "AREI": {desc: "AGREEMENT TO REIMBURSE", doc_type: OTHER, grantors: other, grantees: other}
+  "AREN": {desc: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ARJ": {desc: "APPLICATION/RENEWAL JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTOR": {desc: "LTD LIABILITY/ARTICLE ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASDT": {desc: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASFS": {desc: "ASSIGNMENT OF FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIG": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASTR": {desc: "AFFIDAVIT OF SUCCESSOR TRUSTEE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ATRU": {desc: "APPOINTMENT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "BCON": {desc: "BUILDING CONTRACT/PLANS", doc_type: OTHER, grantors: other, grantees: other}
+  "BK": {desc: "BANKRUPTCY ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "BKVOL": {desc: "BANKRUPTY VOLUNTARY PET", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BRML": {desc: "BOND RELEASING MECHANIC'S LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "BSAL": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BT": {desc: "BULK TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "CACC": {desc: "CERTIFICATE OF ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CAGM": {desc: "CANCELLATION OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCL": {desc: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CANPS": {desc: "CANCEL NOTICE/POWER TO SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "CANTD": {desc: "CANCEL TAX DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CAUTH": {desc: "CERTIFICATE OF AUTHORITY", doc_type: OTHER, grantors: other, grantees: other}
+  "CCEC": {desc: "CERTIFICATE OF COMPLETION - ENERGY CONSERVATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CCOM": {desc: "CONDITIONAL COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CCOP": {desc: "CERTIFICATE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "CCRS": {desc: "CC&R'S", doc_type: OTHER, grantors: other, grantees: other}
+  "CDTR": {desc: "CONSTRUCTION DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTA": {desc: "CERTIFICATE OF AMENDMENT - ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CFST": {desc: "CONTINUATION FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CHAR": {desc: "CHARTER", doc_type: OTHER, grantors: other, grantees: other}
+  "CHARC": {desc: "CHARTER CITY, COUNTY & OTHER GOVERNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CITL": {desc: "CITY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CJDE": {desc: "CERTIFICATE OF JUDGEMENT DEBTOR", doc_type: OTHER, grantors: other, grantees: other}
+  "CLCO": {desc: "CONSERVATION LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLEA": {desc: "CANCELLATION/TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CLIE": {desc: "CERTIFICATE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CLLC": {desc: "CERTIFICATE OF LIEN BY LABOR COMMISSIONER", doc_type: OTHER, grantors: other, grantees: other}
+  "CNAC": {desc: "CANCELLATION OF NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CNAT": {desc: "CERTIFICATE OF NON-ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {desc: "CANCEL NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNSA": {desc: "CANCELLATION OF NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CNTA": {desc: "CERTIFICATE OF NO TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "CNVI": {desc: "CANCELLATION OF NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "COC": {desc: "CERTIFICATE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "COMAG": {desc: "COMMUNITY PROPERTY AGRMT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDO": {desc: "CONDOMINIUM PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONEA": {desc: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONS": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONT": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "COT": {desc: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "COTLI": {desc: "TAX LIEN-COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "COVEN": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CREC": {desc: "CANCELLATION OF DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CRED": {desc: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CRND": {desc: "CANCELLATION OF REQUEST FOR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CROS": {desc: "STATE CA RELEASE - OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CRRS": {desc: "STATE OF CA TAX LIEN RELEASE – CA RESIDENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CRTOD": {desc: "COURT ORDER DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "CSAL": {desc: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CSRP": {desc: "CONTRACT OF SALE OF REAL PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "CTDE": {desc: "CANCELLATION OF TAX DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CTFCO": {desc: "CERTIFICATE OF CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CTLI": {desc: "COUNTY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CTOS": {desc: "STATE CA TAX LIEN – OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CTRS": {desc: "STATE CA TAX LIEN – RESIDENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CTRU": {desc: "CERTIFICATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "DAES": {desc: "DECREE ASSIGNING ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "DAR": {desc: "DEED AND RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DCON": {desc: "DECREE OF CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DDIS": {desc: "DECREE OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECDT": {desc: "DECLARATION OF DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLA": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECR": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECRM": {desc: "DECLARATION OF ROAD MAINTENANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DECTR": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "DEDIC": {desc: "OFFER OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEPR": {desc: "DEPOSIT RECEIPT", doc_type: OTHER, grantors: other, grantees: other}
+  "DFC": {desc: "DESIGNATION OF FORECLOSURE COMMISSIONER", doc_type: OTHER, grantors: other, grantees: other}
+  "DHOM": {desc: "DECLARATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DISCL": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DISM": {desc: "REQUEST FOR DISMISSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "DQTI": {desc: "DECREE QUIETING TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "DSMA": {desc: "DECREE OF SEPARATE MAINTENANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DTAR": {desc: "DEED OF TRUST WITH ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DTIN": {desc: "DECREE TERMINATING INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "DTLI": {desc: "DELINQUENT TAX LIST", doc_type: OTHER, grantors: other, grantees: other}
+  "DTSR": {desc: "DEED OF TRUST WITH SPECIAL REQUEST FOR NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EMLI": {desc: "EXTENSION OF MECHANIC'S LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECT": {desc: "EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "FA": {desc: "FICTITIOUS ASSIGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FDT": {desc: "FICTITIOUS DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDIS": {desc: "FINAL DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXFI": {desc: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FLPA": {desc: "FEDERAL LAND PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FPDI": {desc: "FORMATION OF PUBLIC DISTRICT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSTA": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FTLI": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FTLR": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FTR": {desc: "FEDERAL TAX RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "GIFTD": {desc: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GLI": {desc: "GRANT OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "GUAR": {desc: "GUARANTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "HMSTD": {desc: "HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "IDPA": {desc: "INTERLOCUTORY DECREE OF PARTITION", doc_type: OTHER, grantors: other, grantees: other}
+  "INTEN": {desc: "INTENT TO HOLD", doc_type: OTHER, grantors: other, grantees: other}
+  "INVE": {desc: "INVENTORY", doc_type: OTHER, grantors: other, grantees: other}
+  "JDGTO": {desc: "JUDGMENT & ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "JLSE": {desc: "JUDGMENT OF LEGAL SEPARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "JNUL": {desc: "JUDGMENT OF NULLITY", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGE": {desc: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "JVEN": {desc: "JOINT VENTRUE", doc_type: OTHER, grantors: other, grantees: other}
+  "LADM": {desc: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LAGR": {desc: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
+  "LBON": {desc: "LIEN BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "LCON": {desc: "LETTERS OF CONSERVATORSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LICN": {desc: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LICO": {desc: "LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIFED": {desc: "TAX LIEN-FEDERAL", doc_type: OTHER, grantors: other, grantees: other}
+  "LIREN": {desc: "LIEN RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "LISL": {desc: "LIST OF LANDS", doc_type: OTHER, grantors: other, grantees: other}
+  "LISPE": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LLAD": {desc: "LOT LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LLIA": {desc: "LIMITED LIABILITY CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "LOCAT": {desc: "NOTICE OF MINING LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LRNF": {desc: "GOVERNMENT LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LTES": {desc: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "LTR": {desc: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
+  "MAPG": {desc: "MAPG", doc_type: OTHER, grantors: other, grantees: other}
+  "MBLA": {desc: "MODIFICATION OF BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "MECLI": {desc: "MECHANIC'S LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MERGE": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MINU": {desc: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MNAC": {desc: "MODIFICATION OF NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MOBHO": {desc: "INSTALL MOBILE HOME", doc_type: OTHER, grantors: other, grantees: other}
+  "MODDT": {desc: "MODIFY/ADV DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MODI": {desc: "MODIFICATION OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORD": {desc: "MODIFICATION OF ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "MORT": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MPCOR": {desc: "MAP CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTI": {desc: "MULTI TITLE NEW", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTI2": {desc: "MULTI TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "NACHG": {desc: "NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "NACT": {desc: "NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "NALI": {desc: "NOTICE OF ASSESSMENT LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "NB": {desc: "NOTARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "NCLA": {desc: "NOTICE OF CESSATION OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "NCOMP": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "NCOP": {desc: "NOTICE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ND": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NIFN": {desc: "NOTICE OF INTENT TO FILE A NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NIMO": {desc: "NOTICE OF INTENDED MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "NISA": {desc: "NOTICE OF INTENDED SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NLIE": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NLWA": {desc: "NOTICE OF LEVY & WRIT OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NLWE": {desc: "NOTICE OF LEVY & WRIT OF EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "NNCO": {desc: "NOTICE OF NON-COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "NNR": {desc: "NOTICE OF NON RESPONSIBILTY", doc_type: OTHER, grantors: other, grantees: other}
+  "NOND": {desc: "NONDENOMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NPAC": {desc: "NOTICE OF PENDING ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "NPSA": {desc: "NOTICE OF POWER OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NPTB": {desc: "NOTICE OF PENDENCY TREASURER'S BONDS", doc_type: OTHER, grantors: other, grantees: other}
+  "NRECS": {desc: "NOTICE OF RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "NRWAC": {desc: "NOTICE OF NON-RENEWAL WACT", doc_type: OTHER, grantors: other, grantees: other}
+  "NSAU": {desc: "NOTICE OF SALE AT AUCTION", doc_type: OTHER, grantors: other, grantees: other}
+  "NSSB": {desc: "NOTICE OF SUB-STANDARD BUILDING", doc_type: OTHER, grantors: other, grantees: other}
+  "NTSJ": {desc: "NOTICE OF SUPPORT JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NTTRS": {desc: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NVIO": {desc: "NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "OABA": {desc: "ORDER ABANDONING", doc_type: OTHER, grantors: other, grantees: other}
+  "OABO": {desc: "ORDER APPROVING BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OATR": {desc: "ORDER APPOINTING TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "OBON": {desc: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OCOM": {desc: "ORDER COMPROMISING", doc_type: OTHER, grantors: other, grantees: other}
+  "OCON": {desc: "ORDER CONVEYING", doc_type: OTHER, grantors: other, grantees: other}
+  "OCSP": {desc: "ORDER CONFIRMING SALE OF PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "ODBA": {desc: "ORDER DISCHARGING BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "ODTR": {desc: "ORDER DISCHARGING TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "OEDT": {desc: "ORDER TO EXECUTE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "OEXE": {desc: "ORDER OF EXEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "OFST": {desc: "OTHER FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTI": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTTP": {desc: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDI": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDSU": {desc: "ORDER - SUPPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORES": {desc: "ORDER OF RESTORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "OSEA": {desc: "OPEN SPACE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OVAC": {desc: "ORDER TO VACATE", doc_type: OTHER, grantors: other, grantees: other}
+  "OVLI": {desc: "ORDER VACATING LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PABM": {desc: "PROPOSED ASSESSMENT BOUNDARY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "PAGR": {desc: "PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTN": {desc: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PAT": {desc: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PBAN": {desc: "PETITION IN BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "PCAR": {desc: "PAYMENT OF CONTRACTUAL ASSESSMENT REQUIRED", doc_type: OTHER, grantors: other, grantees: other}
+  "PERM": {desc: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "PM": {desc: "PARCEL MAP (NOT ACTUAL MAP)", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PPUB": {desc: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "PRJU": {desc: "PARTIAL RELEASE OF JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRLI": {desc: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRMO": {desc: "PARTIAL RELEASE OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PROOF": {desc: "PROOF OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "PRTL": {desc: "PARTIAL RELEASE OF TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PTREC": {desc: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PTREL": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PTS": {desc: "POWER TO SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "QCD": {desc: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RABS": {desc: "RESOLUTION ABANDONING STREET", doc_type: OTHER, grantors: other, grantees: other}
+  "RACS": {desc: "RESOLUTION ACCEPTING STREET", doc_type: OTHER, grantors: other, grantees: other}
+  "RAGR": {desc: "RELEASE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RARE": {desc: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RCOLI": {desc: "RELEASE COUNTY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RCSL": {desc: "RELEASE OF CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "RDEED": {desc: "DEED REVOCATION/RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "RDT": {desc: "RIDER OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RDTR": {desc: "RELEASE OF DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RECL": {desc: "RECEIVER'S CERTIFICATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RECON": {desc: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEA": {desc: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELI": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELIS": {desc: "RELEASE LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REMLI": {desc: "REMOVAL OF INVALID LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "REMOV": {desc: "REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RENE": {desc: "RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "REOR": {desc: "REORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REPL": {desc: "REDEVELOPMENT PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "REPOA": {desc: "REVOKE POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "RESC": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESI": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOL": {desc: "RESOLUTION/ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESPS": {desc: "RESCISSION OF POWER TO SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTR": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REV": {desc: "REVOCATION/RECISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "RFELI": {desc: "RELEASE IRS", doc_type: OTHER, grantors: other, grantees: other}
+  "RFIE": {desc: "RELEASE FILED IN ERROR", doc_type: OTHER, grantors: other, grantees: other}
+  "RFRE": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RFST": {desc: "RELEASE FROM FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RJUDG": {desc: "RELEASE JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLEV": {desc: "RELEASE OF LEVY", doc_type: OTHER, grantors: other, grantees: other}
+  "RLI": {desc: "RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RLIG": {desc: "RELEASE OF LIEN GOVERNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RLOS": {desc: "RELEASE OF LIEN OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSLI": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RMLI": {desc: "RELEASE OF MECHANICS LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RMOR": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RND": {desc: "REQUEST NOTICE DELINQUENCY", doc_type: OTHER, grantors: other, grantees: other}
+  "RNMI": {desc: "REQUEST - NOTICE OF MINING", doc_type: OTHER, grantors: other, grantees: other}
+  "RNOD": {desc: "REQUEST NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "RNTD": {desc: "REQUEST FOR NOTICE OF TRUSTEE'S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RS": {desc: "RECORD OF SURVEY (NOT ACTUAL MAP)", doc_type: OTHER, grantors: other, grantees: other}
+  "RSCM": {desc: "RESTRICTIVE COVENANT MODIFICATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "RTDE": {desc: "RESCISSION OF TAX DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTLG": {desc: "RELEASE OF TAX LIEN GOVERNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RTLI": {desc: "RELEASE OF TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RTRD": {desc: "RESCISSION OF TRUSTEE'S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTRU": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RWAT": {desc: "RELEASE OF WRIT OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RWEX": {desc: "RELEASE OF WRIT OF EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RWMA": {desc: "RIGHT OF WAY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "SAGMT": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SATJU": {desc: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SDTR": {desc: "SUBORDINATION OF DEED OF TRUST", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SHMA": {desc: "STATE HIGHWAY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "SJUD": {desc: "SUBORDINATION JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SLIE": {desc: "SUBORDINATION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SRES": {desc: "SUBORDINATION RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "STAT": {desc: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "STDR": {desc: "SUBSTITUTION OF TRUSTEE & DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "STIP": {desc: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STLE": {desc: "STATE TAX LIEN EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
+  "STMA": {desc: "SUBDIVISION TRACT MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "STTLI": {desc: "TAX LIEN-STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBA": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBP": {desc: "SUBSTITUTION OF PAYEE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBPR": {desc: "SUBSTITUTION OF TRUSTEE AND PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "SUBTA": {desc: "SUBSTITUTION OF TRUSTEE AND ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBTR": {desc: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "SUCTR": {desc: "APPOINT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUPDT": {desc: "SUPPLEMENTAL DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "SUPTI": {desc: "SUPPLEMENTAL TRUST INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAXD": {desc: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TCON": {desc: "TIMBER CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "TDEE": {desc: "TRUSTEE'S DEED ON FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "TEPAR": {desc: "TERMINATE PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TFST": {desc: "TERMINATION OF FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TLIE": {desc: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TLOS": {desc: "TAX LIEN OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "TNSS": {desc: "TERMINATION OF NOTICE OF SUB-STANDARD BUILDING", doc_type: OTHER, grantors: other, grantees: other}
+  "TOD": {desc: "REVOCABLE TRANSFER DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "TRDD": {desc: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRXFE": {desc: "TRUST TRANSFER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC1": {desc: "FINANCE STATEMENT/UCC 1", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3": {desc: "FINANCE STATEMENT/UCC 3", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC5": {desc: "FINANCE STATEMENT/UCC 5", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WATER": {desc: "LICENSE-WATER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAVIE": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WITH": {desc: "WITHDRAWAL OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "ZD": {desc: "ZONE DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ZFORM": {desc: "ZONE FORMATION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "APTGD": "APPOINT GUARDIAN"
+  "CMAR": "CERTIFICATE OF MARRIAGE"
+  "DECM": "DECLARED MARRIAGE"
+  "DMAR": "DECLARATION OF MARRIAGE"
+  "IDDI": "INTERLOCUTORY DECREE OF DIVORCE"
+  "IDMA": "INTERLOCUTORY DISSOLUTION OF MARRIAGE"
+  "LGUA": "LETTERS OF GUARDIANSHIP"
+  "RBIR": "REPORT OF BIRTH"

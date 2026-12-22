@@ -128,6 +128,13 @@ sources:
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  id.adams.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.hamilton.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  wa.klickitat.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.mariposa.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.orange.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.panola.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.tioga.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online

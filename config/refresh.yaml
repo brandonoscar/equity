@@ -563,6 +563,13 @@ publisher_updates:
   tx.wood.recorder_index: null
   wa.garfield.recorder_index: null
   wa.lincoln.recorder_index: null
+  id.adams.recorder_index: null
+  tx.hamilton.recorder_index: null
+  wa.klickitat.recorder_index: null
+  ca.mariposa.recorder_index: null
+  tx.orange.recorder_index: null
+  tx.panola.recorder_index: null
+  ny.tioga.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null

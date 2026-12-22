@@ -1,0 +1,40 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 1,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4C0B79"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CC09CA"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Notes": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "Agreement, Community Property",
+   "docid": "DOC252S1",
+   "number": "146143",
+   "related": null,
+   "stamp": "06/02/2025 11:48 AM",
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH278S3",
+ "total": 1
+}

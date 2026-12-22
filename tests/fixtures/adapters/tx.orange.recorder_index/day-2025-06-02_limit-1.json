@@ -1,0 +1,527 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 104,
+ "pages": 2,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 76AD85 CO"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "ASSUMED NAME CERTIFICATE",
+   "docid": "DOCC28076",
+   "number": "22609",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 8368F7",
+      "TESTOWNER 85C2BC",
+      "TESTOWNER F82AE2",
+      "TESTOWNER B669BA",
+      "TESTOWNER 03767F INC"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 8368F7",
+      "TESTOWNER 85C2BC",
+      "TESTOWNER F82AE2",
+      "TESTOWNER B669BA",
+      "TESTOWNER 03767F INC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE",
+   "docid": "DOCC0555421NOT",
+   "number": "555421",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9515BF",
+      "TESTOWNER DC0173"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 15E573",
+      "TESTOWNER 051134",
+      "TESTOWNER 1DC95E",
+      "TESTOWNER B4C086",
+      "TESTOWNER 173B36"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "CORRECTION",
+   "docid": "DOCC0555338CORR",
+   "number": "555338",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 6,
+     "values": [
+      "TESTOWNER 0FE7A3",
+      "TESTOWNER 72D45D",
+      "TESTOWNER 351976",
+      "TESTOWNER 209AFC",
+      "TESTOWNER FF6E2E"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 114C1C",
+      "TESTOWNER 55CA25"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOCC0555340DOT",
+   "number": "555340",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER BBECFE",
+      "TESTOWNER DAFEF8"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER BF00F3",
+      "TESTOWNER F02002"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOCC0555365REL",
+   "number": "555365",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 3AE36C",
+      "TESTOWNER C7E241",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4F5EAE",
+      "TESTOWNER 35D94F"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 3AE36C",
+      "TESTOWNER C7E241",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4F5EAE",
+      "TESTOWNER 35D94F"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AGREEMENT",
+   "docid": "DOCC0555372AGREE",
+   "number": "555372",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3B123D",
+      "TESTOWNER AE8431"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D86F97",
+      "TESTOWNER E3E4A9"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOCC0555410DEED",
+   "number": "555410",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9DE3F0",
+      "TESTOWNER 0734DE"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9DE3F0",
+      "TESTOWNER 0734DE"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOCC0555391AFF",
+   "number": "555391",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 6,
+     "values": [
+      "TESTOWNER 427882",
+      "TESTOWNER 366D95",
+      "TESTOWNER FF6E2E",
+      "TESTOWNER 2925AC",
+      "TESTOWNER 822186"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 82F77D",
+      "TESTOWNER B9961B",
+      "TESTOWNER 1DC95E",
+      "TESTOWNER 7C50BB",
+      "TESTOWNER 173B36"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "SECURITY INSTRUMENT",
+   "docid": "DOCC0555337SI",
+   "number": "555337",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 835FBE",
+      "TESTOWNER 5A7490"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7757A1"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "FINANCING STATEMENT",
+   "docid": "DOCC0555341FS",
+   "number": "555341",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 8,
+     "values": [
+      "TESTOWNER B08BCF",
+      "TESTOWNER E69CFB",
+      "TESTOWNER B669BA",
+      "TESTOWNER 3864C2",
+      "TESTOWNER D60689"
+     ]
+    },
+    "Grantor": {
+     "count": 8,
+     "values": [
+      "TESTOWNER B08BCF",
+      "TESTOWNER E69CFB",
+      "TESTOWNER B669BA",
+      "TESTOWNER 3864C2",
+      "TESTOWNER D60689"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "CONTRACT",
+   "docid": "DOCC0555417CONT",
+   "number": "555417",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 3AE36C",
+      "TESTOWNER 09F4A8",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4401C5",
+      "TESTOWNER 2925AC"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 3AE36C",
+      "TESTOWNER 09F4A8",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4401C5",
+      "TESTOWNER 2925AC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "JUDGMENT",
+   "docid": "DOCC0555371J",
+   "number": "555371",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 5755CC",
+      "TESTOWNER F09950",
+      "TESTOWNER B669BA",
+      "TESTOWNER 443E50"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 5755CC",
+      "TESTOWNER F09950",
+      "TESTOWNER B669BA",
+      "TESTOWNER 443E50"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "TRANSFER",
+   "docid": "DOCC0555324TRANS",
+   "number": "555324",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 59ED35",
+      "TESTOWNER FE91E5",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4227C5",
+      "TESTOWNER 3635CD"
+     ]
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 59ED35",
+      "TESTOWNER FE91E5",
+      "TESTOWNER B669BA",
+      "TESTOWNER 4227C5",
+      "TESTOWNER 3635CD"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT",
+   "docid": "DOCC0555330AOJ",
+   "number": "555330",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH144S1",
+ "total": 104
+}

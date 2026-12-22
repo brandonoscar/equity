@@ -1,0 +1,437 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 14,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50F7E9"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C284E2",
+      "TESTOWNER 10E8DE"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "MODIFY/MODIFICATION",
+   "docid": "DOC246S227",
+   "number": "1168090",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 07CBA5",
+      "TESTOWNER 27512A",
+      "TESTOWNER 666248"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 696FEA",
+      "TESTOWNER 13A8F3"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC246S226",
+   "number": "1168089",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 59C89F",
+      "TESTOWNER 81F306"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0745A1"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "LIEN RELEASE-NO FEE",
+   "docid": "DOC246S225",
+   "number": "1168088",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0745A1"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6214FB"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Real Estate Excise #": {
+     "count": 1,
+     "values": [
+      "50,231.42"
+     ]
+    }
+   },
+   "desc": "DSHS LIEN",
+   "docid": "DOC246S224",
+   "number": "1168087",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 788074 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 974373",
+      "TESTOWNER F07607"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "UCC",
+   "docid": "DOC246S223",
+   "number": "1168086",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4E2040"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 3EF50B",
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 9B4673"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "ASSIGNMENT",
+   "docid": "DOC246S222",
+   "number": "1168085",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "1158442",
+     "recorded": "02/27/2023"
+    }
+   ],
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 12167C LLC",
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 9601F2"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E183FF",
+      "TESTOWNER 19B1F9"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC246S220",
+   "number": "1168083",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4A0F4A"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 8ED521",
+      "TESTOWNER C03CF3",
+      "TESTOWNER C5EAA1"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "REAL ESTATE CONTRACT",
+   "docid": "DOC246S218",
+   "number": "1168081",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 589121",
+      "TESTOWNER D8DAAD"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FFAC8C"
+     ]
+    },
+    "Legal": {
+     "count": 12,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "DECLARATION",
+   "docid": "DOC246S217",
+   "number": "1168080",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D0CD23",
+      "TESTOWNER E888A8"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1D3C45"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "NOTICE",
+   "docid": "DOC246S216",
+   "number": "1168079",
+   "related": null,
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8E001F",
+      "TESTOWNER B1D856"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER EC194B",
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "FULL RECONVEYANCE",
+   "docid": "DOC246S215",
+   "number": "1168078",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "1121217",
+     "recorded": "12/01/2016"
+    }
+   ],
+   "stamp": "06/02/2025",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1D8E05 CO"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER EC194B",
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER CBE5A4 CO"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Real Estate Excise #": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SUBSTITUTION OF TRUSTEE",
+   "docid": "DOC246S214",
+   "number": "1168077",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "1121217",
+     "recorded": "12/01/2016"
+    }
+   ],
+   "stamp": "06/02/2025",
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH197S6",
+ "total": 14
+}

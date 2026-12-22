@@ -73,6 +73,9 @@ sources:
   tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.wood.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.hamilton.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.orange.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.panola.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # eDocTec PublicRecords (Texas): abstracts of judgment as each county's type list names them.
   tx.camp.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.comanche.recorder_index: {ABSTRACT OF JUDGMENT: abstract}

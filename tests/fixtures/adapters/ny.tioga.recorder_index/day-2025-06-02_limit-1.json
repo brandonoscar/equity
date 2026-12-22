@@ -1,0 +1,414 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 39,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 36F7CF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F88FF3 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "EF CONTRACT",
+   "docid": "DOCC459027",
+   "number": "2025-00064483",
+   "related": null,
+   "stamp": "06/02/2025 03:29 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 877A86",
+      "TESTOWNER 393E51"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 05C2F1",
+      "TESTOWNER 37BF43"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "DEED MISC",
+   "docid": "DOCC458986",
+   "number": "2025-00001855",
+   "related": null,
+   "stamp": "06/02/2025 01:59 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 0ACAE8 NA",
+      "TESTOWNER 79BB1F",
+      "TESTOWNER C88DBE",
+      "TESTOWNER 9A5561"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 353246"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "MOD AGREEMENT",
+   "docid": "DOCC458985",
+   "number": "2025-00001854",
+   "related": null,
+   "stamp": "06/02/2025 01:56 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DA796E",
+      "TESTOWNER 2C2121"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 510CEA"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "FED TAX LIEN RELEASE",
+   "docid": "DOCC458983",
+   "number": "2025-00001853",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "LIE",
+     "number": "2018-00005524",
+     "recorded": "12/26/2018"
+    }
+   ],
+   "stamp": "06/02/2025 01:43 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3D2F6B NA"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER A26093",
+      "TESTOWNER E878ED"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOCC458976",
+   "number": "2025-00001851",
+   "related": null,
+   "stamp": "06/02/2025 11:11 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4902D2"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 31017E LLC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "ASSIGN OF RENTS",
+   "docid": "DOCC458975",
+   "number": "2025-00001850",
+   "related": null,
+   "stamp": "06/02/2025 10:54 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 31017E LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1EF238"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOCC458973",
+   "number": "2025-00001848",
+   "related": null,
+   "stamp": "06/02/2025 10:54 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 750334 INC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1C2AAB INC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "MORTGAGE DISCHARGE",
+   "docid": "DOCC458972",
+   "number": "2025-00001847",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "MTG",
+     "number": "2025-00001574",
+     "recorded": "05/09/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "MTG",
+     "number": "2019-00000254",
+     "recorded": "01/22/2019"
+    }
+   ],
+   "stamp": "06/02/2025 10:50 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9CD5FD"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FD7D53"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "INDIVIDUAL",
+   "docid": "DOCC458971",
+   "number": "2025-00001846",
+   "related": null,
+   "stamp": "06/02/2025 10:29 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 057E02"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6D515B",
+      "TESTOWNER 89C145"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "CREDIT LINE MORTGAGE",
+   "docid": "DOCC458967",
+   "number": "2025-00001842",
+   "related": null,
+   "stamp": "06/02/2025 09:00 AM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA7BCF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7BDAC3",
+      "TESTOWNER F4CA03"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "STATE TAX WARRANTS",
+   "docid": "DOCC459002",
+   "number": "2025-00001059",
+   "related": null,
+   "stamp": "06/02/2025 02:33 PM",
+   "volref": null
+  },
+  {
+   "cols": {
+    "Book Page": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA7BCF"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E7FEAF",
+      "TESTOWNER 59E5C1"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    }
+   },
+   "desc": "SATISFACTION",
+   "docid": "DOCC458995",
+   "number": "2025-00001053",
+   "related": null,
+   "stamp": "06/02/2025 02:23 PM",
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH859S5",
+ "total": 39
+}
