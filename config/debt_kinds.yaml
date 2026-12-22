@@ -238,6 +238,8 @@ sources:
   tx.falls.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
   tx.hardeman.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.houston.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms (frozen 2020)
+  tx.kerr.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms (frozen 2023)
   tx.lampasas.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.llano.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.mitchell.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords

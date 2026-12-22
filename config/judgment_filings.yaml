@@ -87,6 +87,11 @@ sources:
   tx.fayette.recorder_index: {ABSTRACT JUDGMENT: abstract, ABSTRACT JUDGEMENT ETC: abstract,
                               CC ABSTRACT JUDGMENT: abstract, AMENDED ABSTRACT JUDGMT: abstract,
                               CORR ABSTRACT JUDGMENT: abstract}
+  # Kerr and Houston (frozen 2023 and 2020): the abstract names in each type list.
+  tx.kerr.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ABSTRACT OF JUDGMENT-CORRECTION: abstract,
+                           ABSTRACT OF JUDGEMENT & ASSIGNMENT: abstract}
+  tx.houston.recorder_index: {ABSTRACT JUDGEMENT: abstract, CORRECTED ABSTRACT OF JUDGMENT: abstract,
+                              FIRST AMENDED ABSTRACT OF JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
   ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract,

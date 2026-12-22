@@ -20,29 +20,98 @@ A row is one document: its grantors and grantees (each side's names joined by ";
 instrument number (25-03487), the filing date, the type name (WARRANTY DEED, ABSTRACT
 JUDGMENT...), volume, page and the legal description. The site prints no count, so the
 adapter checks the paging itself: every page but the last holds exactly 30 rows, no number
-repeats, and a page past the last numbered link ("...") is followed too. The type names are
+repeats, and a page past the last numbered link ("...") is followed too. Every row must be
+dated inside the searched window (a site that ignored the dates would answer otherwise). A
+volume or page of 0 (Kerr's releases) cites nothing and is stored empty. The type names are
 the county clerk's, mapped by name in the config. No amount or parcel id.
 
-Kerr and Houston TX still answer on 24.173.220.152 with this app, but their indexes stopped
-updating (2023-02-13 and 2020-05-14) and a day search there returns no rows (only a whole
-recording year does): not configured (docs/sources/vendor-platforms.md).
+Frozen counties (Kerr and Houston on 24.173.220.152, plain HTTP): their databases stopped
+updating (home page "database was updated on 2/13/2023" and "5/14/2020") and their To date is
+exclusive, so a search with From = To answers an empty grid. Four optional config keys
+cover them:
+
+    last_day: 2023-02-13     the index's last recording day: the plan stops there and
+                             index_lag_days no longer applies (refresh.yaml: fixed)
+    window: month            one partition per calendar month (params month=YYYY-MM), clipped
+                             to first_day and last_day: a search is 3 requests plus one per
+                             further 30-row page, so Kerr is 75 parts of about 40 requests
+                             instead of 2,256 days of 3 to 4
+    filed_to: exclusive      the search posts the day after the window's last day as To
+    search_days: 7           a part is searched in chunks of this many days (Kerr records
+                             about 210 documents a week)
+
+One answer holds at most 500 documents (ANSWER_CAP): a chunk that answers 500 is searched
+again as two halves, down to one day, and a day still at the cap is stored with a
+search_capped data_issue. A month part is resumable like any lake part: an interrupted build
+starts again at the first month without a _parts marker.
 """
 
 from __future__ import annotations
 
 import html
 import re
-from datetime import date
+from collections import defaultdict
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
+from datetime import UTC, date, timedelta
 from typing import Any, ClassVar
 from urllib.parse import quote_plus
 
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
-from equity.adapters.day_index import platform_adapters as _platform_adapters
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
+from equity.adapters.recorder_platform import day_partitions, optional_day, platform_configs
+from equity.adapters.rows import canonical_json
 
 PLATFORM = "edoctec_webforms"
 PAGE_SIZE = 30
-# More pages than any county records in a day (Fayette: about 50 documents, 2 pages).
+# One answer holds at most 500 documents (17 pages; Kerr: June 1-30, 2022 and December
+# 11-31, 2016 both stopped at exactly 500, the last page 20 rows, inside the window).
+ANSWER_CAP = 500
+# A guard on the paging loop: more pages than one answer can hold.
 MAX_PAGES = 40
+WINDOWS = ("day", "month")
+
+
+@dataclass(frozen=True)
+class Mode:
+    """How a county's index is partitioned and searched (the optional config keys)."""
+
+    window: str = "day"
+    last_day: date | None = None
+    to_exclusive: bool = False
+    search_days: int | None = None
+
+
+def load_mode(d: Mapping[str, Any]) -> Mode:
+    where = f"config/recorders/{d['source_id']}.yaml"
+    window = str(d.get("window") or "day")
+    if window not in WINDOWS:
+        raise ValueError(f"{where}: window must be one of {WINDOWS}, not {window!r}")
+    filed_to = str(d.get("filed_to") or "inclusive")
+    if filed_to not in ("inclusive", "exclusive"):
+        raise ValueError(f"{where}: filed_to must be inclusive or exclusive, not {filed_to!r}")
+    last = optional_day(d.get("last_day"))
+    first = optional_day(d.get("first_day"))
+    if last is not None and first is not None and last < first:
+        raise ValueError(f"{where}: last_day {last} is before first_day {first}")
+    days = d.get("search_days")
+    if days is not None and (isinstance(days, bool) or not isinstance(days, int) or days < 1):
+        raise ValueError(f"{where}: search_days must be a whole number of days >= 1")
+    return Mode(window, last, filed_to == "exclusive", days)
+
+
+def month_partitions(first_day: date, end: date, frozen: bool) -> Iterator[dict[str, str]]:
+    """One partition per calendar month from first_day's through end's. A month that ends
+    after `end` is planned only when the index is frozen (end is its last day); otherwise it
+    is not complete yet."""
+    month = first_day.replace(day=1)
+    while month <= end:
+        nxt = (month + timedelta(days=32)).replace(day=1)
+        if nxt - timedelta(days=1) > end and not frozen:
+            return
+        yield {"month": month.strftime("%Y-%m")}
+        month = nxt
+
 
 _HIDDEN = re.compile(r"<input[^>]*type=\"hidden\"[^>]*>", re.I)
 _NAME = re.compile(r'name="([^"]+)"')
@@ -84,6 +153,12 @@ def hidden_fields(page: str) -> dict[str, str]:
     return out
 
 
+def _cite(cell: str) -> str | None:
+    """A volume or page; 0 (Kerr prints it on releases) cites nothing."""
+    t = _text(cell)
+    return None if t in ("", "0") else t
+
+
 def _names(cell: str) -> list[str]:
     seen: list[str] = []
     for n in _text(cell).split(";"):
@@ -108,8 +183,8 @@ def parse_rows(page: str) -> list[dict[str, Any]] | None:
             "number": _text(cells[3]),
             "filed": _text(cells[4]),
             "code": _text(cells[5]).upper(),
-            "book": _text(cells[6]) or None,
-            "page": _text(cells[7]) or None,
+            "book": _cite(cells[6]),
+            "page": _cite(cells[7]),
             "legal": [legal] if legal else [],
             "grantors": _names(cells[1]),
             "grantees": _names(cells[2]),
@@ -142,12 +217,101 @@ class EdoctecWebforms(DayIndexAdapter):
     """Base class: edoctec_webforms_adapters() makes one subclass per county config."""
 
     source_id: ClassVar[str] = PLATFORM
+    mode: ClassVar[Mode] = Mode()
 
     @property
     def search_url(self) -> str:
         return self.config.base_url + "SearchPartyNames.aspx"
 
+    def partitions(self) -> Iterator[dict[str, str]]:
+        cfg, mode = self.config, self.mode
+        end = self.client.now().astimezone(UTC).date() - timedelta(days=cfg.index_lag_days)
+        if mode.last_day is not None:
+            end = min(end, mode.last_day)
+        if mode.window == "day" or cfg.first_day is None:
+            yield from day_partitions(self.source_id, cfg.first_day, end, 0)
+            return
+        yield from month_partitions(cfg.first_day, end, frozen=end == mode.last_day)
+
+    def window_of(self, params: Mapping[str, str]) -> tuple[date, date]:
+        """The first and last recording day a partition searches."""
+        if "month" not in params:
+            day = date.fromisoformat(params["day"])
+            return day, day
+        first = date.fromisoformat(params["month"] + "-01")
+        last = (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+        if self.config.first_day is not None:
+            first = max(first, self.config.first_day)
+        if self.mode.last_day is not None:
+            last = min(last, self.mode.last_day)
+        if last < first:
+            raise ValueError(f"{self.source_id}: {params['month']} is outside the index")
+        return first, last
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        """params: day (YYYY-MM-DD) or month (YYYY-MM); limit (fixtures): read only the first
+        page and keep at most N documents of each type."""
+        if "month" not in request.params:
+            return super().fetch(request)
+        first, last = self.window_of(request.params)
+        limit = request.params.get("limit")
+        self.new_session()
+        found = self.search_range(first, last, all_pages=limit is None)
+        kept = [d for d in found.docs if d["code"] not in self.config.excluded]
+        if limit is not None:
+            seen: dict[str, int] = defaultdict(int)
+            capped = []
+            for d in kept:
+                seen[d["code"]] += 1
+                if seen[d["code"]] <= int(limit):
+                    capped.append(d)
+            kept = capped
+        body = {"day": first.isoformat(), "last": last.isoformat(), "total": found.total,
+                "unit": found.unit, "read": found.read, "cap": found.cap,
+                "pages": found.pages, "partial": limit is not None, "docs": kept}  # fmt: skip
+        return Fetched(
+            source_id=self.source_id,
+            request=f"{self.search_url}#from={first.isoformat()}&to={last.isoformat()}",
+            retrieved_at=self.client.now(),
+            http_status=200,
+            content=canonical_json(body),
+            content_type="application/json",
+        )
+
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        return self.search_range(day, day, all_pages)
+
+    def search_range(self, first: date, last: date, all_pages: bool = True) -> DaySearch:
+        """Every document recorded from `first` through `last` (all_pages False: the first
+        page only), searched in chunks of the config's search_days. A chunk that answers
+        ANSWER_CAP rows is searched again as two halves, down to one day; a day still at the
+        cap is kept and reported with the cap (normalize writes search_capped)."""
+        step = self.mode.search_days or (last - first).days + 1
+        todo: list[tuple[date, date]] = []
+        a = first
+        while a <= last:
+            b = min(last, a + timedelta(days=step - 1))
+            todo.append((a, b))
+            a = b + timedelta(days=1)
+        docs: list[dict[str, Any]] = []
+        pages, capped = 0, False
+        while todo:
+            a, b = todo.pop(0)
+            got, n = self._answer(a, b, all_pages)
+            pages += n
+            if all_pages and len(got) >= ANSWER_CAP:
+                if a < b:
+                    mid = a + timedelta(days=(b - a).days // 2)
+                    todo[:0] = [(a, mid), (mid + timedelta(days=1), b)]
+                    continue
+                capped = True
+            docs.extend(got)
+        return DaySearch(total=len(docs), unit="documents", read=len(docs),
+                         cap=ANSWER_CAP if capped else None, pages=pages,
+                         docs=docs)  # fmt: skip
+
+    def _answer(self, first: date, last: date, all_pages: bool) -> tuple[list[dict[str, Any]], int]:
+        """One search of [first, last]: its documents and the pages read."""
         base = self.config.base_url
         home = f"{base}HomePage.aspx?ID={quote_plus(self.config.county_name + ' County')}"
         self.page(home, self.client.get(home))
@@ -156,13 +320,14 @@ class EdoctecWebforms(DayIndexAdapter):
         state = hidden_fields(form)
         if "__VIEWSTATE" not in state or 'name="txtFiledFrom"' not in form:
             raise SearchRefused(f"{self.source_id}: the land records form did not answer")
-        when = day.strftime("%m/%d/%Y")
-        fields = {**state, **_FORM, "txtFiledFrom": when, "txtFiledTo": when,
-                  "imgBtnSearch.x": "10", "imgBtnSearch.y": "10"}  # fmt: skip
+        to = last + timedelta(days=1) if self.mode.to_exclusive else last
+        span = {"txtFiledFrom": first.strftime("%m/%d/%Y"), "txtFiledTo": to.strftime("%m/%d/%Y")}
+        what = str(first) if first == last else f"{first}..{last}"
+        fields = {**state, **_FORM, **span, "imgBtnSearch.x": "10", "imgBtnSearch.y": "10"}
         answer = self.page(url, self.client.post_form(url, fields))
         docs = parse_rows(answer)
         if docs is None:
-            raise SearchRefused(f"{self.source_id}: no results grid in the answer to {day}")
+            raise SearchRefused(f"{self.source_id}: no results grid in the answer to {what}")
         pages, seen = 1, {d["number"] for d in docs}
         while all_pages:
             target = next_page(answer)
@@ -170,13 +335,12 @@ class EdoctecWebforms(DayIndexAdapter):
                 break
             if len(docs) != pages * PAGE_SIZE:
                 raise SearchRefused(
-                    f"{self.source_id}: {day}: page {pages} is short "
+                    f"{self.source_id}: {what}: page {pages} is short "
                     f"({len(docs)} rows read), yet links a next page"
                 )
             if pages >= MAX_PAGES:
-                raise SearchRefused(f"{self.source_id}: {day}: more than {MAX_PAGES} pages")
-            fields = {**hidden_fields(answer), **_FORM, "txtFiledFrom": when,
-                      "txtFiledTo": when, "__EVENTTARGET": target,
+                raise SearchRefused(f"{self.source_id}: {what}: more than {MAX_PAGES} pages")
+            fields = {**hidden_fields(answer), **_FORM, **span, "__EVENTTARGET": target,
                       "__EVENTARGUMENT": ""}  # fmt: skip
             answer = self.page(url, self.client.post_form(url, fields))
             more = parse_rows(answer)
@@ -185,13 +349,26 @@ class EdoctecWebforms(DayIndexAdapter):
                 raise SearchRefused(f"{self.source_id}: results page {pages} has no rows")
             again = sorted(seen & {d["number"] for d in more})
             if again:
-                raise SearchRefused(f"{self.source_id}: {day}: page {pages} repeats {again[0]}")
+                raise SearchRefused(f"{self.source_id}: {what}: page {pages} repeats {again[0]}")
             seen |= {d["number"] for d in more}
             docs.extend(more)
-        return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=None,
-                         pages=pages, docs=docs)  # fmt: skip
+        for d in docs:
+            m, dd, y = (int(x) for x in d["filed"].split("/"))
+            if not first <= date(y, m, dd) <= last:
+                raise SearchRefused(f"{self.source_id}: {what}: {d['number']} is dated "
+                                    f"{d['filed']}, outside the search")  # fmt: skip
+        return docs, pages
 
 
 def edoctec_webforms_adapters() -> tuple[type[DayIndexAdapter], ...]:
-    """One adapter class per config/recorders/*.yaml with platform: edoctec_webforms."""
-    return _platform_adapters(PLATFORM, EdoctecWebforms, "EdoctecWebforms_")
+    """One adapter class per config/recorders/*.yaml with platform: edoctec_webforms. A frozen
+    index (last_day) is health-checked on its last day."""
+    out: list[type[DayIndexAdapter]] = []
+    for d in platform_configs(PLATFORM):
+        cfg, mode = load_config(d), load_mode(d)
+        attrs: dict[str, Any] = {"source_id": cfg.source_id, "config": cfg, "mode": mode}
+        if mode.last_day is not None:
+            attrs["health_day"] = mode.last_day
+        name = "EdoctecWebforms_" + cfg.source_id.replace(".", "_")
+        out.append(type(name, (EdoctecWebforms,), attrs))
+    return tuple(out)

@@ -576,6 +576,11 @@ publisher_updates:
   tx.falls.recorder_index: null
   tx.fayette.recorder_index: null
   tx.hardeman.recorder_index: null
+  # Frozen eDocTec WebForms indexes: the home pages read "database was updated on" 2/13/2023
+  # (Kerr) and 5/14/2020 (Houston), checked 2026-12-22; the counties moved to other vendors,
+  # so nothing is added (last_day in config/recorders/tx.kerr and tx.houston .recorder_index).
+  tx.houston.recorder_index: fixed
+  tx.kerr.recorder_index: fixed
   tx.lampasas.recorder_index: null
   tx.llano.recorder_index: null
   tx.mitchell.recorder_index: null

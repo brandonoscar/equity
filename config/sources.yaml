@@ -251,6 +251,14 @@ tx.falls.recorder_index:
 tx.fayette.recorder_index:
   min_interval_s: 5.0
 
+# The same app's frozen Kerr and Houston indexes, both on 24.173.220.152 (plain HTTP): 5
+# seconds, one at a time.
+tx.houston.recorder_index:
+  min_interval_s: 5.0
+
+tx.kerr.recorder_index:
+  min_interval_s: 5.0
+
 tx.hardeman.recorder_index:
   min_interval_s: 5.0
 

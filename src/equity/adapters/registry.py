@@ -277,7 +277,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
-    *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
+    *edoctec_webforms_adapters(),  # eDocTec WebForms county clerks (TX; Kerr, Houston frozen)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)

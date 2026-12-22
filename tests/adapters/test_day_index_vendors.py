@@ -404,12 +404,15 @@ EDW_FORM = (
 )
 
 
-def _edw_row(n: int, code: str = "WARRANTY DEED") -> str:
+def _edw_row(
+    n: int, code: str = "WARRANTY DEED", filed: str = "06/02/2025", book: str = "2177"
+) -> str:
     return (
         '<tr><td><a href="javascript:__doPostBack(&#39;dgrdLandRecords$_ctl3$_ctl0&#39;,'
         f'&#39;&#39;)">Detail</a></td><td>\n\nTESTOWNER G{n}; \n\nTESTOWNER H{n}</td>'
-        f"<td>TESTOWNER E{n}</td><td>25-{3487 + n:05d}</td><td>06/02/2025</td><td>{code}</td>"
-        f"<td>2177</td><td>{665 + n}</td><td>LOT 1 TEST SUBDIVISION</td></tr>"
+        f"<td>TESTOWNER E{n}</td><td>25-{3487 + n:05d}</td><td>{filed}</td><td>{code}</td>"
+        f"<td>{book}</td><td>{665 + n if book != '0' else 0}</td>"
+        "<td>LOT 1 TEST SUBDIVISION</td></tr>"
     )
 
 
@@ -510,6 +513,105 @@ def test_edoctec_webforms_refuses_short_pages_and_other_answers() -> None:
 
     empty = _edw_page([], _edw_pager(1, [(1, 0)]), "x")
     assert edw.parse_rows(empty) == [] and edw.next_page(empty) is None
+
+
+def _edw_frozen(
+    handler: Handler, mode: edw.Mode, **cfg: Any
+) -> tuple[edw.EdoctecWebforms, FakeSite]:
+    base = type("Frozen", (edw.EdoctecWebforms,), {"mode": mode})
+    cfg = {"base_url": "https://x.test/Kerr/", "state": "TX", "county_fips": "48265", **cfg}
+    a, site = _adapter(base, handler, **cfg)
+    assert isinstance(a, edw.EdoctecWebforms)
+    return a, site
+
+
+FROZEN = edw.Mode(window="month", last_day=date(2023, 2, 13), to_exclusive=True, search_days=7)
+
+
+def test_edoctec_webforms_mode_keys_and_their_checks() -> None:
+    d = {"source_id": "tx.test.recorder_index", "first_day": "2016-12-11"}
+    assert edw.load_mode(d) == edw.Mode()
+    got = edw.load_mode({**d, "window": "month", "last_day": "2023-02-13",
+                         "filed_to": "exclusive", "search_days": 7})  # fmt: skip
+    assert got == FROZEN
+    for bad, msg in (({"window": "year"}, "window must be"), ({"filed_to": "open"}, "filed_to"),
+                     ({"search_days": 0}, "search_days"), ({"search_days": True}, "search_days"),
+                     ({"last_day": "2016-01-01"}, "before first_day")):  # fmt: skip
+        with pytest.raises(ValueError, match=msg):
+            edw.load_mode({**d, **bad})
+
+
+def test_edoctec_webforms_frozen_plan_is_months_up_to_the_last_day() -> None:
+    a, _ = _edw_frozen(lambda m, u, f: (200, ""), FROZEN, first_day=date(2016, 12, 11))
+    assert [p["month"] for p in a.partitions()][:3] == ["2016-12", "2017-01", "2017-02"]
+    plan = list(a.partitions())
+    assert len(plan) == 75 and plan[-1] == {"month": "2023-02"}
+    assert a.window_of(plan[0]) == (date(2016, 12, 11), date(2016, 12, 31))
+    assert a.window_of(plan[-1]) == (date(2023, 2, 1), date(2023, 2, 13))
+    assert a.window_of({"day": "2020-01-02"}) == (date(2020, 1, 2), date(2020, 1, 2))
+    with pytest.raises(ValueError, match="outside the index"):
+        a.window_of({"month": "2023-03"})
+    # Not frozen: the month still under way (the lag reaches into it) is not planned.
+    live, _ = _edw_frozen(lambda m, u, f: (200, ""), edw.Mode(window="month"),
+                          first_day=date(2026, 10, 5))  # fmt: skip
+    assert [p["month"] for p in live.partitions()] == ["2026-10", "2026-11"]
+    # Day windows of a frozen index stop at its last day as well.
+    days, _ = _edw_frozen(lambda m, u, f: (200, ""), edw.Mode(last_day=date(2023, 2, 13)),
+                          first_day=date(2023, 2, 10))  # fmt: skip
+    assert [p["day"] for p in days.partitions()] == [
+        "2023-02-10", "2023-02-11", "2023-02-12", "2023-02-13"]  # fmt: skip
+
+
+def _edw_window_site(counts: dict[tuple[str, str], int], posts: list[tuple[str, str]],
+                     filed: str | None = None) -> Handler:  # fmt: skip
+    """A site answering each (From, To) with that many rows dated From (or `filed`)."""
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, EDW_FORM if "Search" in url else "home"
+        span = (form["txtFiledFrom"], form["txtFiledTo"])
+        posts.append(span)
+        start = 100 * len(posts)  # each answer its own numbers
+        rows = [
+            _edw_row(start + i, "DEED", filed or span[0], book="0") for i in range(counts[span])
+        ]
+        return 200, _edw_page(rows, _edw_pager(1, [(1, 0)]), "p")
+
+    return handler
+
+
+def test_edoctec_webforms_searches_weeks_and_halves_an_answer_at_the_cap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(edw, "ANSWER_CAP", 30)  # one full page stands for the 500-row cap
+    counts = {("02/01/2023", "02/08/2023"): 30, ("02/01/2023", "02/05/2023"): 12,
+              ("02/05/2023", "02/08/2023"): 5, ("02/08/2023", "02/14/2023"): 7}  # fmt: skip
+    posts: list[tuple[str, str]] = []
+    a, _ = _edw_frozen(_edw_window_site(counts, posts), FROZEN, first_day=date(2016, 12, 11))
+    f = a.fetch(FetchRequest({"month": "2023-02"}))
+    # To is the day after each window's last day; the capped week is searched again halved.
+    assert posts == [("02/01/2023", "02/08/2023"), ("02/01/2023", "02/05/2023"),
+                     ("02/05/2023", "02/08/2023"), ("02/08/2023", "02/14/2023")]  # fmt: skip
+    body = json.loads(f.content)
+    assert (body["day"], body["last"], body["total"], body["pages"], body["cap"]) == (
+        "2023-02-01", "2023-02-13", 24, 4, None)  # fmt: skip
+    assert f.request.endswith("#from=2023-02-01&to=2023-02-13")
+    assert body["docs"][0]["book"] is None and body["docs"][0]["page"] is None  # volume 0
+    rows = [(r.table, dict(r.row)) for r in a.normalize(f)]
+    assert len(_of(rows, "instrument")) == 24 and not _of(rows, "data_issue")
+    # One day still at the cap is kept, with the cap: normalize flags search_capped.
+    one = {("02/06/2023", "02/07/2023"): 30}
+    a, _ = _edw_frozen(_edw_window_site(one, []), FROZEN, first_day=date(2016, 12, 11))
+    found = a.search(date(2023, 2, 6))
+    assert (found.total, found.cap) == (30, 30)
+
+
+def test_edoctec_webforms_refuses_rows_dated_outside_the_search() -> None:
+    counts = {("02/06/2023", "02/07/2023"): 3}
+    a, _ = _edw_frozen(_edw_window_site(counts, [], filed="01/31/2023"), FROZEN,
+                       first_day=date(2016, 12, 11))  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="outside the search"):
+        a.search(date(2023, 2, 6))
 
 
 # --- DuProcess ----------------------------------------------------------------------------

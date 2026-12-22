@@ -1,0 +1,431 @@
+{
+ "cap": null,
+ "day": "2020-05-01",
+ "docs": [
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER C973A5"
+   ],
+   "grantors": [
+    "TESTOWNER 2296F2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001447",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "CERTIFIED COPY OF WILL",
+   "filed": "05/01/2020",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 4E92E3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001448",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "CERTIFIED COPY OF ORDER",
+   "filed": "05/01/2020",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER E51170"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001449",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DISTRIBUTION DEED",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER CDE597",
+    "TESTOWNER E0A8FC"
+   ],
+   "grantors": [
+    "TESTOWNER F0F11F",
+    "TESTOWNER 2ACC42"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001450",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER DDF0B1"
+   ],
+   "grantors": [
+    "TESTOWNER 3311CB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001451",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "ASSUMED NAME",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER F252F4"
+   ],
+   "grantors": [
+    "TESTOWNER C539DF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001452",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER 4E6547"
+   ],
+   "grantors": [
+    "TESTOWNER 03D868 CORP",
+    "TESTOWNER DFD24C",
+    "TESTOWNER 4623C6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001453",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER 0EB9C9",
+    "TESTOWNER BDFD1F"
+   ],
+   "grantors": [
+    "TESTOWNER DFD24C",
+    "TESTOWNER 4623C6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001454",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "MECHANIC'S LIEN CONTRACT",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER F5F914"
+   ],
+   "grantors": [
+    "TESTOWNER B7D2FE",
+    "TESTOWNER 653D82",
+    "TESTOWNER 3B1F68"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001455",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER 4564E0"
+   ],
+   "grantors": [
+    "TESTOWNER B7D2FE",
+    "TESTOWNER 653D82",
+    "TESTOWNER 3B1F68"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001456",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER F117AD",
+    "TESTOWNER 0AD054"
+   ],
+   "grantors": [
+    "TESTOWNER EB3F65",
+    "TESTOWNER A683DE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001457",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER FA614E"
+   ],
+   "grantors": [
+    "TESTOWNER 9A2FA2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001458",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "GENERAL WARRANTY DEED",
+   "filed": "05/01/2020",
+   "grantees": [
+    "TESTOWNER EAACC1",
+    "TESTOWNER 64A23A"
+   ],
+   "grantors": [
+    "TESTOWNER 25C5B2",
+    "TESTOWNER E3B6F0",
+    "TESTOWNER 07513C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001459",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "ASSUMED NAME",
+   "filed": "05/04/2020",
+   "grantees": [
+    "TESTOWNER D965BE"
+   ],
+   "grantors": [
+    "TESTOWNER 21B5BE",
+    "TESTOWNER A532C3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001460",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "STATE TAX LIEN",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 6D92DD LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 6FF650"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001467",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "GENERAL WARRANTY GIFT DEED",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 02414A",
+    "TESTOWNER 67FEE1",
+    "TESTOWNER 465BA7"
+   ],
+   "grantors": [
+    "TESTOWNER DD869E",
+    "TESTOWNER DF953B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001463",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "GENERAL WARRANTY GIFT DEED",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 02414A",
+    "TESTOWNER 67FEE1",
+    "TESTOWNER 465BA7"
+   ],
+   "grantors": [
+    "TESTOWNER DD869E",
+    "TESTOWNER DF953B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001464",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "SATISFACTION OF DEED OF TRUST",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 2CD20E",
+    "TESTOWNER 862EA9",
+    "TESTOWNER 100369"
+   ],
+   "grantors": [
+    "TESTOWNER 4564E0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001468",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF FACTS CONCERNING IDENTITY",
+   "filed": "05/05/2020",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 5E1DB9",
+    "TESTOWNER 5EA7CD",
+    "TESTOWNER 3C6AF3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001470",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF COMMENCEMENT",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER AAF9EB",
+    "TESTOWNER F8B37C"
+   ],
+   "grantors": [
+    "TESTOWNER B7D2FE",
+    "TESTOWNER 0D6489",
+    "TESTOWNER 3B1F68"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001471",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF COMPLETION & INDEMNITY",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 55D2EC"
+   ],
+   "grantors": [
+    "TESTOWNER 2B6112"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001473",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF COMPLETION & INDEMNITY",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 3163C4",
+    "TESTOWNER 57BF2E"
+   ],
+   "grantors": [
+    "TESTOWNER 59F449"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001472",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "STATUTORY DURABLE POWER OF ATTORNEY",
+   "filed": "05/05/2020",
+   "grantees": [
+    "TESTOWNER 144808",
+    "TESTOWNER A2D68D"
+   ],
+   "grantors": [
+    "TESTOWNER DB6E3E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001475",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "GENERAL WARRANTY DEED",
+   "filed": "05/06/2020",
+   "grantees": [
+    "TESTOWNER CA32F6"
+   ],
+   "grantors": [
+    "TESTOWNER 04D3E2",
+    "TESTOWNER F7986C",
+    "TESTOWNER 8F81B5",
+    "TESTOWNER 7C6667",
+    "TESTOWNER E42DA1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2001476",
+   "page": null
+  }
+ ],
+ "last": "2020-05-14",
+ "pages": 1,
+ "partial": true,
+ "read": 30,
+ "total": 30,
+ "unit": "documents"
+}

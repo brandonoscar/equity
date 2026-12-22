@@ -1,0 +1,625 @@
+{
+ "cap": null,
+ "day": "2023-02-01",
+ "docs": [
+  {
+   "book": null,
+   "code": "LIEN-RELEASE",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 0AA077"
+   ],
+   "grantors": [
+    "TESTOWNER E96679 LP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00561",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER C38237",
+    "TESTOWNER F07BC7",
+    "TESTOWNER 530554"
+   ],
+   "grantors": [
+    "TESTOWNER 106F60"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00562",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 234250"
+   ],
+   "grantors": [
+    "TESTOWNER A9EFA1",
+    "TESTOWNER CAD408",
+    "TESTOWNER 5C15BC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00563",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "D/T-DEED OF TRUST",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER FDF6E7",
+    "TESTOWNER 2ADA51",
+    "TESTOWNER DA7D0D"
+   ],
+   "grantors": [
+    "TESTOWNER 234250"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00564",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "ASSIGN-ASSIGNMENT ETC",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 2ADA51"
+   ],
+   "grantors": [
+    "TESTOWNER 03D868 CORP",
+    "TESTOWNER E643A4",
+    "TESTOWNER 7E2C54"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00565",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "HOME-EQUITY SECURITY INSTRUMENT",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER EB2CBF",
+    "TESTOWNER C5B567",
+    "TESTOWNER DA7D0D"
+   ],
+   "grantors": [
+    "TESTOWNER 0B9D2D",
+    "TESTOWNER CFA72C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00566",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT & AGREEMENT",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER EB2CBF",
+    "TESTOWNER C5B567"
+   ],
+   "grantors": [
+    "TESTOWNER 0B9D2D",
+    "TESTOWNER CFA72C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00567",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "CORR-CORRECTION",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 6A5723",
+    "TESTOWNER A8A5DD",
+    "TESTOWNER 90B7A8",
+    "TESTOWNER E3D8DD"
+   ],
+   "grantors": [
+    "TESTOWNER 7162CC",
+    "TESTOWNER 1D1D8D",
+    "TESTOWNER 6A5723",
+    "TESTOWNER A8A5DD",
+    "TESTOWNER 2A679B CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00568",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "HOME-EQUITY SECURITY INSTRUMENT",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER AED2E2 LLC",
+    "TESTOWNER DA7D0D"
+   ],
+   "grantors": [
+    "TESTOWNER 7B4F9A",
+    "TESTOWNER D8716D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00569",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT & AGREEMENT",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER AED2E2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7B4F9A",
+    "TESTOWNER D8716D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00570",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "HOME-HOMESTEAD DESIGNATION",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 0700BA"
+   ],
+   "grantors": [
+    "TESTOWNER 7B4F9A",
+    "TESTOWNER D8716D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00571",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED V/L",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 3E6498",
+    "TESTOWNER 60E220"
+   ],
+   "grantors": [
+    "TESTOWNER DE506B",
+    "TESTOWNER 7F5681",
+    "TESTOWNER 8F11BD",
+    "TESTOWNER 4F9F37",
+    "TESTOWNER 3E6498"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00572",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "D/T-DEED OF TRUST",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 6735E9",
+    "TESTOWNER DA7D0D"
+   ],
+   "grantors": [
+    "TESTOWNER 6E8872",
+    "TESTOWNER 3E6498",
+    "TESTOWNER E7DC3C",
+    "TESTOWNER 6A795F",
+    "TESTOWNER 57F3AF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00573",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "MECHANICS LIEN & ASSIGN",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 7A8F8E",
+    "TESTOWNER 0BB2A7 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 915587",
+    "TESTOWNER 6BBB93",
+    "TESTOWNER 804885",
+    "TESTOWNER 0BB2A7 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00574",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "D/T-RENEWAL & EXTENSION",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 7A8F8E"
+   ],
+   "grantors": [
+    "TESTOWNER 915587",
+    "TESTOWNER 6BBB93",
+    "TESTOWNER 804885"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00575",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 628C65",
+    "TESTOWNER 70BBF6"
+   ],
+   "grantors": [
+    "TESTOWNER 6DBC6C",
+    "TESTOWNER 4E6389",
+    "TESTOWNER DD02CA",
+    "TESTOWNER 05BCBC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00576",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "RELEASE-PARTIAL",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 83740F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 271B21"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00577",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "LIEN-RELEASE",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 83740F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 55D02B",
+    "TESTOWNER B6140E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00578",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT ETC",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 62B897 LTD"
+   ],
+   "grantors": [
+    "TESTOWNER 37B93C",
+    "TESTOWNER 04A2D0",
+    "TESTOWNER 62B897 LTD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00580",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "D/T-RENEWAL & EXTENSION",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER E96198"
+   ],
+   "grantors": [
+    "TESTOWNER E7267D",
+    "TESTOWNER C0F2EE",
+    "TESTOWNER B15A15",
+    "TESTOWNER E96198"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00581",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "TRUST ETC",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 6DBC6C",
+    "TESTOWNER 4E6389",
+    "TESTOWNER E4FFCE",
+    "TESTOWNER 9BFAE6",
+    "TESTOWNER 0AA091",
+    "TESTOWNER 57EAB7",
+    "TESTOWNER DD02CA",
+    "TESTOWNER 05BCBC"
+   ],
+   "grantors": [
+    "TESTOWNER DE83E8",
+    "TESTOWNER FF4AB5",
+    "TESTOWNER 46E5B0",
+    "TESTOWNER 56DB20"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00582",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT ETC",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER B2BF3A",
+    "TESTOWNER BDFD1F",
+    "TESTOWNER 3EB766"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 28CE20",
+    "TESTOWNER F35D59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00583",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 095D26",
+    "TESTOWNER 26E0C5"
+   ],
+   "grantors": [
+    "TESTOWNER AAA8F8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00585",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER DA0EB1",
+    "TESTOWNER CF6D9F"
+   ],
+   "grantors": [
+    "TESTOWNER 0E920B",
+    "TESTOWNER DA0EB1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00586",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "UCC-AMENDED",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER A01DAF",
+    "TESTOWNER C80508 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 836379",
+    "TESTOWNER 83A015"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00587",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "",
+   "filed": "02/03/2023",
+   "grantees": [
+    "TESTOWNER 264355",
+    "TESTOWNER 9ED9A3",
+    "TESTOWNER 3A8593",
+    "TESTOWNER FFF25E"
+   ],
+   "grantors": [
+    "TESTOWNER A7C5B1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00591",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "PLAT",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER 671101",
+    "TESTOWNER 49BA6D",
+    "TESTOWNER 23D42E",
+    "TESTOWNER 0700BA"
+   ],
+   "grantors": [
+    "TESTOWNER 671101",
+    "TESTOWNER 49BA6D",
+    "TESTOWNER 23D42E",
+    "TESTOWNER ECA5CC",
+    "TESTOWNER 682C13",
+    "TESTOWNER D3D2AA",
+    "TESTOWNER BC7C0C",
+    "TESTOWNER F69501",
+    "TESTOWNER FBD4E5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00680",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION AGREEMENT ETC",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER A3C6F2",
+    "TESTOWNER C87BE8 LTD",
+    "TESTOWNER B6EA78"
+   ],
+   "grantors": [
+    "TESTOWNER A3C6F2",
+    "TESTOWNER C87BE8 LTD",
+    "TESTOWNER B6EA78"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00682",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "RESCISSION",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER CA6F9A",
+    "TESTOWNER 13EC72",
+    "TESTOWNER CB23A5",
+    "TESTOWNER D0BBA0"
+   ],
+   "grantors": [
+    "TESTOWNER 291EBD",
+    "TESTOWNER 1BD581",
+    "TESTOWNER 09DEFA",
+    "TESTOWNER 9B6643"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00683",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER 53BC09",
+    "TESTOWNER B3D6B3",
+    "TESTOWNER 0E7957"
+   ],
+   "grantors": [
+    "TESTOWNER 9698E2",
+    "TESTOWNER A8AC26"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00693",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED V/L",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER 2813AD",
+    "TESTOWNER 797A5C"
+   ],
+   "grantors": [
+    "TESTOWNER 2BAD59 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00705",
+   "page": null
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION AGREEMENT ETC",
+   "filed": "02/08/2023",
+   "grantees": [
+    "TESTOWNER 52BA10 NA",
+    "TESTOWNER DDA675",
+    "TESTOWNER F8EBC1"
+   ],
+   "grantors": [
+    "TESTOWNER 52BA10 NA",
+    "TESTOWNER DDA675",
+    "TESTOWNER F8EBC1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "23-00710",
+   "page": null
+  }
+ ],
+ "last": "2023-02-13",
+ "pages": 2,
+ "partial": true,
+ "read": 60,
+ "total": 60,
+ "unit": "documents"
+}
