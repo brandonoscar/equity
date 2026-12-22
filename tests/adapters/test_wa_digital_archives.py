@@ -188,6 +188,9 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     with pytest.raises(di.SearchRefused, match="not a results table"):
         b.search_year(2025)
     assert wa.parse_results(_table([], 1, 0)) == wa.Answer(0, False, [])
+    none_found = (' <div class="noSearchResults"> <h6>No search results found.</h6> <p> Not '
+                  "finding what you are looking for? </p> </div>")  # fmt: skip
+    assert wa.parse_results(none_found) == wa.Answer(0, False, [])
     late = {"year": 2025, "rows": 1, "requests": 2, "unresolved": [], "partial": False,
             "docs": [{"record_id": "ZZ", "code": "JUDGEMENT", "year": "2027", "legal": "",
                       "parties": []}]}  # fmt: skip
@@ -198,6 +201,7 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
 def test_each_county_title_config_is_registered() -> None:
     ids = {c.source_id for c in REGISTRY if issubclass(c, wa.WADigitalArchives)}
     assert {"wa.adams.archive_land_records", "wa.klickitat.archive_land_records"} <= ids
+    assert len(ids) == 20 and "wa.cowlitz.archive_land_records" not in ids  # a daily source
     for cls in wa.wa_digital_archives_adapters():
         assert issubclass(cls, wa.WADigitalArchives) and cls.config.state == "WA"
         assert cls.config.base_url == f"https://{wa.ARCHIVE_HOST}/"

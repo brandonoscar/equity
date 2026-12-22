@@ -37,6 +37,7 @@ bot wall or host is still refused, and nothing is ever solved.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -84,6 +85,7 @@ _LINK_RECAPTCHA = re.compile(
     r"\}\);\s*\}\);\s*\}\s*</script>"
 )
 
+_NO_RESULTS = '<div class="noSearchResults">'
 _ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
 _CELL = re.compile(r"aria-label=\"(Last Name|First Name|Party Type|Doc Type|Year|County|"
                    r"Legal Description): ([^\"]*)\"")  # fmt: skip
@@ -116,9 +118,18 @@ def parse_results(text: str) -> Answer | None:
                      "code": cells.get("Doc Type", ""), "year": cells.get("Year", ""),
                      "legal": cells.get("Legal Description", "")})  # fmt: skip
     if m is None:
-        # An empty answer prints no count; anything else without one is not a results table.
-        return Answer(0, False, []) if not rows and "Search results" in text else None
+        # An empty answer prints no count (a bare table, or the "No search results found."
+        # notice the archive sends for a year a title has no records in); anything else
+        # without one is not a results table.
+        empty = "Search results" in text or _NO_RESULTS in text
+        return Answer(0, False, []) if not rows and empty else None
     return Answer(int(m.group(3).replace(",", "")), _CAPPED in text, rows)
+
+
+def fixture_record_id(record_id: str) -> str:
+    """A fixture's stand-in for an archive record id: stable, so a document's party rows still
+    share it, and hexadecimal, so no secrets scanner reads it as a key."""
+    return "TEST" + hashlib.sha256(record_id.encode()).hexdigest()[:16].upper()
 
 
 def party_name(last: str, first: str) -> str:
@@ -212,7 +223,7 @@ class WADigitalArchives(DayIndexAdapter):
         self, year: int, prefixes: tuple[str, ...] = ("",), max_pages: int | None = None
     ) -> dict[str, Any]:
         """Every party row of `year` under `prefixes`, splitting capped prefixes (prefixes and
-        max_pages narrow the read for fixtures)."""
+        max_pages narrow the read for fixtures: with max_pages a capped prefix is not split)."""
         rows: dict[tuple[str, ...], dict[str, str]] = {}
         queue, unresolved, requests = list(prefixes), [], 0
 
@@ -225,6 +236,9 @@ class WADigitalArchives(DayIndexAdapter):
             search_id, answer = self._ask(prefix, year, 1, None)
             requests += 2
             pages = 1
+            if (answer.capped or answer.total >= ANSWER_CAP) and max_pages is not None:
+                keep(answer.rows)  # a fixture keeps a capped prefix's first page, unsplit
+                continue
             if answer.capped or answer.total >= ANSWER_CAP:
                 # Rows come in ascending last-name order, so a capped answer begins with the
                 # names that are exactly the prefix (read on while a page holds only those).
@@ -306,6 +320,7 @@ class WADigitalArchives(DayIndexAdapter):
 
         data = json.loads(content)
         for d in data["docs"]:
+            d["record_id"] = fixture_record_id(d["record_id"])
             for p in d["parties"]:
                 if p["name"].strip().upper() not in cls.config.skip_names:
                     p["name"] = pseudonym("name", p["name"])
