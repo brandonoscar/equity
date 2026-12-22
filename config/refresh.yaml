@@ -20,6 +20,13 @@
 #   append   polled feed: each poll is a new part; rows already stored are dropped from it
 #
 # Every refresh writes _snapshots/<date>.json (row counts per table): the source's history.
+#
+# A rebuild whose main table (or another of 50 rows up) comes back empty, or with fewer than half its rows, does not replace
+# the stored one (equity.refresh.refusal). may_shrink lists sources (patterns) where the smaller
+# build is right and the owner accepts it. A sale list needs no entry: it may shrink, and an
+# empty one is believed after three empty reads over two days.
+may_shrink: []
+
 rules:
   # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
   # refresh workflow (every 6 hours; it was every 2 until bucket egress went over the plan).
