@@ -841,6 +841,70 @@ def test_parse_mmddyy_uses_the_configured_century_pivot() -> None:
         assert parse_mmddyy(bad, 40) is None
 
 
+def test_parse_yymmdd_uses_the_configured_century_pivot() -> None:
+    from equity.adapters.state_parcels import parse_yymmdd
+
+    assert parse_yymmdd("220929", 40) == date(2022, 9, 29)
+    assert parse_yymmdd("000511", 40) == date(2000, 5, 11)  # year 00 is a real year
+    assert parse_yymmdd("660817", 40) == date(1966, 8, 17)
+    assert parse_yymmdd("400101", 40) == date(1940, 1, 1)  # YY == pivot is 19YY
+    assert parse_yymmdd("391231", 40) == date(2039, 12, 31)
+    assert parse_yymmdd("660817", 70) == date(2066, 8, 17)  # the pivot, not the row, decides
+    assert parse_yymmdd("990101", 100) == date(2099, 1, 1)
+    assert parse_yymmdd("000101", 0) == date(1900, 1, 1)
+    for bad in ("000000", "221329", "220931", "220229", "220900", "22092", "2209290",
+                "22O929", "", " ", None, "NULL", "2022-09-29"):  # fmt: skip
+        assert parse_yymmdd(bad, 40) is None
+
+
+def test_parse_yyyymmdd() -> None:
+    from equity.adapters.state_parcels import parse_yyyymmdd
+
+    assert parse_yyyymmdd("20220929") == date(2022, 9, 29)
+    assert parse_yyyymmdd(20220929) == date(2022, 9, 29)
+    assert parse_yyyymmdd(20220929.0) == date(2022, 9, 29)
+    assert parse_yyyymmdd(" 19991222 ") == date(1999, 12, 22)
+    assert parse_yyyymmdd("20240229") == date(2024, 2, 29)
+    for bad in (
+        "00000000",
+        0,
+        "20221329",
+        "20220931",
+        "20230229",
+        "20220900",
+        "2022092",
+        "202209290",
+        "00010101",
+        "2022-09-29",
+        20220929.5,
+        True,
+        "",
+        None,
+        "NULL",
+    ):
+        assert parse_yyyymmdd(bad) is None
+
+
+def test_last_deed_book_page_with_yymmdd_and_yyyymmdd_dates(tmp_path: Path) -> None:
+    for spec, good, zeros in (({"yymmdd": "DD", "century_pivot": 40}, "220929", "000000"),
+                              ({"yyyymmdd": "DD"}, "20220929", "00000000")):  # fmt: skip
+        fields = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG", "deed_date": spec}
+        cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"})))
+        out = _rows(cls, [
+            {"OID": 1, "PID": "1", "BK": "1234", "PG": "56", "DD": good},
+            {"OID": 2, "PID": "2", "BK": "1234", "PG": "57", "DD": zeros},  # no date
+            {"OID": 3, "PID": "3", "BK": "1234", "PG": "58", "DD": None},
+        ])  # fmt: skip
+        (inst,) = [r for t, r in out if t == "instrument"]
+        assert (inst["book"], inst["page"], inst["recorded_on"]) == (
+            "1234",
+            "56",
+            date(2022, 9, 29),
+        )
+        (link,) = [r for t, r in out if t == "instrument_parcel"]
+        assert link["parcel_uid"] == "54061-1"
+
+
 def test_last_document_number_and_mmddyy_date_without_owners(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_type": "DT",
               "deed_date": {"mmddyy": "DD", "century_pivot": 40}}  # fmt: skip
@@ -910,6 +974,17 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
         ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D", "century_pivot": 140}}},
          "century_pivot"),
         ({"fields": {"parcel_id": "P", "deed_date": {"ymd": "D"}}}, "deed_date is a field"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yymmdd": "D"}}}, "century_pivot"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yymmdd": "D", "century_pivot": -1}}},
+         "century_pivot"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yymmdd": "D", "century_pivot": True}}},
+         "century_pivot"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yyyymmdd": "D", "century_pivot": 40}}},
+         "unknown keys"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yyyymmdd": ["D"]}}},
+         "deed_date is a field"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"yyyymmdd": "D", "date_of": "E"}}},
+         "deed_date is a field"),
         ({"fields": {"parcel_id": "P", "deed_type": "T"}, "deed_types": {"1": ["GIFT", "x"]}},
          "DOC_TYPE"),
         ({"fields": {"parcel_id": "P"}, "deed_types": {"1": ["DEED", "x"]}}, "fields.deed_type"),

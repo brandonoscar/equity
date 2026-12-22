@@ -41,6 +41,11 @@ The last recorded document (deed) of a parcel:
                          never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
                          '122019' as 2019-12-20 and '081766' as 1966-08-17). A date that does
                          not exist, or is later than the day the row was fetched, is no date.
+    {yyyymmdd: field}    eight-digit text or number YYYYMMDD ('20220929')
+    {yymmdd: field, century_pivot: P}
+                         six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
+                         For both, all zeros, placeholders and dates that do not exist are no
+                         date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
@@ -317,7 +322,7 @@ class StateConfig:
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
+                  for k in _DATE_FORMS if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -459,33 +464,73 @@ def _iso_date(name: str, value: Any) -> date | None:
         raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
 
 
+_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd")
+
+
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
-    if isinstance(spec, dict) and "date_of" in spec:
-        return
-    if isinstance(spec, dict) and "mmddyy" in spec:
+    forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
+    if len(forms) != 1 or not isinstance(spec[forms[0]], str):
+        raise StateConfigError(
+            f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, "
+            "{mmddyy, century_pivot} or {yymmdd, century_pivot}"
+        )
+    form = forms[0]
+    pivoted = form in ("mmddyy", "yymmdd")
+    allowed = {form, "century_pivot"} if pivoted else {form}
+    if set(spec) - allowed:
+        raise StateConfigError(
+            f"{name}: deed_date {form} has unknown keys {sorted(set(spec) - allowed)}"
+        )
+    if pivoted:
         pivot = spec.get("century_pivot")
-        if isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100:
-            return
-        raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
-    raise StateConfigError(
-        f"{name}: deed_date is a field, {{date_of}} or {{mmddyy, century_pivot}}"
-    )
+        if not (isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100):
+            raise StateConfigError(f"{name}: deed_date {form} needs century_pivot (0-100)")
+
+
+def _digits(value: Any, n: int) -> str | None:
+    """Exactly n digits from text or a whole number (20220929 or 20220929.0); else None."""
+    if isinstance(value, float) and not isinstance(value, bool) and value.is_integer():
+        value = int(value)
+    raw = _text(value)
+    return raw if raw is not None and re.fullmatch(rf"\d{{{n}}}", raw) else None
+
+
+def _ymd(year: int, month: int, day: int) -> date | None:
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return None
 
 
 def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
     """'122019' -> 2019-12-20 with century_pivot 40 (YY < pivot is 20YY, else 19YY). Anything
     but six digits naming a real date is None."""
-    raw = _text(text)
-    if raw is None or not re.fullmatch(r"\d{6}", raw):
+    raw = _digits(text, 6)
+    if raw is None:
         return None
     yy = int(raw[4:])
-    year = (2000 if yy < century_pivot else 1900) + yy
-    try:
-        return date(year, int(raw[:2]), int(raw[2:4]))
-    except ValueError:
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[:2]), int(raw[2:4]))
+
+
+def parse_yymmdd(text: Any, century_pivot: int) -> date | None:
+    """'220929' -> 2022-09-29 with century_pivot 40 (the mmddyy pivot rule). Anything but six
+    digits naming a real date is None."""
+    raw = _digits(text, 6)
+    if raw is None:
         return None
+    yy = int(raw[:2])
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[2:4]), int(raw[4:]))
+
+
+def parse_yyyymmdd(text: Any) -> date | None:
+    """'20220929' (or the number 20220929) -> 2022-09-29. Anything but eight digits naming a
+    real date (year 1000 or later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[:4]) < 1000:
+        return None
+    return _ymd(int(raw[:4]), int(raw[4:6]), int(raw[6:]))
 
 
 def _text(value: Any) -> str | None:
@@ -968,6 +1013,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
         if isinstance(spec, dict) and "mmddyy" in spec:
             return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
+        if isinstance(spec, dict) and "yymmdd" in spec:
+            return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
+        if isinstance(spec, dict) and "yyyymmdd" in spec:
+            return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
         return None
 
     def _last_deed(
