@@ -8,7 +8,10 @@ CAPTCHA: "Search by Case Number" for "2018-07" with "Only Cases with Judgments" 
 judgment of the cases numbered C-48-CV-2018-07000 to -07999, one row per debtor and creditor, with
 the case category, amount, the judgment's disposition and its date ("$950.10 (S - Satisfied -
 10/30/2023)"), the day the case opened and whether it is open. The page shows at most ROW_CAP
-cases a search; a block at the cap is searched again one digit longer.
+cases a search; a block at the cap is searched again one digit longer. So is a search the server
+never answers (in Northampton one case numbered 2021-0705x hangs every search that includes it), in
+a new session. A single number that is still not answered is left out and named in a data_issue
+'search_unanswered'; more than MAX_UNREAD of them is an outage and fails the block.
 
 The anonymous session is part of the page's address ((S(...)), printed in data-root-url); each
 block starts from the entry page and posts to that address, as a browser does.
@@ -77,6 +80,8 @@ from equity.config import source_params
 PLATFORM = "countysuite_listing"
 ROW_CAP = 2000  # "Returned 2000 of  Cases": the page lists no more cases than this
 IDS_PER_CALL = 50
+SEARCH_TIMEOUT_S = 90.0  # a full page of results takes about 30 s
+MAX_UNREAD = 5
 # Opening a case posts the results page's state back. Above this many characters the 100 numbers
 # around the case are searched again first, so the county is not sent a megabyte per case.
 BIG_STATE = 400_000
@@ -344,7 +349,13 @@ class CountySuiteListing(CountySuite):
             P + "chkJudgmentOnly": "on", "__EVENTTARGET": "", "__EVENTARGUMENT": "",
             P + "btnSearch.x": "8", P + "btnSearch.y": "8",
         }  # fmt: skip
-        resp = self.client.post_form(root + "Default.aspx", fields)
+        client = self.client
+        usual = client.retries, client.timeout_s
+        client.retries, client.timeout_s = min(1, usual[0]), min(SEARCH_TIMEOUT_S, usual[1])
+        try:
+            resp = client.post_form(root + "Default.aspx", fields)
+        finally:
+            client.retries, client.timeout_s = usual
         page = resp.content.decode("utf-8", errors="replace")
         if resp.status != 200:
             raise RuntimeError(f"{self.source_id}: HTTP {resp.status} searching {prefix}")
@@ -419,13 +430,24 @@ class CountySuiteListing(CountySuite):
         root, form = self._entry()
         cases: dict[str, dict[str, Any]] = {}
         capped: list[str] = []
+        unread: list[str] = []
         searches = opened = 0
         for category in self.config.request_categories:
             todo = [stem]
             while todo:
                 prefix = todo.pop(0)
-                page, rows, full = self._search(root, form, prefix, category)
                 searches += 1
+                try:
+                    page, rows, full = self._search(root, form, prefix, category)
+                except TimeoutError:
+                    if len(prefix) < len(stem) + 3:
+                        todo.extend(prefix + d for d in "0123456789")
+                    else:
+                        unread.append(prefix)
+                    if len(unread) > MAX_UNREAD:
+                        raise
+                    root, form = self._entry()  # the unanswered search holds the old session
+                    continue
                 if full and len(prefix) < len(stem) + 3:
                     todo.extend(prefix + d for d in "0123456789")
                     continue
@@ -444,7 +466,7 @@ class CountySuiteListing(CountySuite):
                 for n, g in groups.items():
                     cases[n] = case_record(g, entries.get(n), self.config.not_judgment_notes)
         body = {"day": stem, "searches": searches, "opened": opened, "capped": capped,
-                "cases": [cases[n] for n in sorted(cases)]}  # fmt: skip
+                "unread": unread, "cases": [cases[n] for n in sorted(cases)]}  # fmt: skip
         url = f"{self.config.base_url}Default.aspx?CaseNumber={self.config.case_prefix}-{stem}"
         if limit is not None:
             url += f"&limit={limit}"

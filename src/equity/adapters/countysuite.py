@@ -395,13 +395,15 @@ class CountySuite(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         data = json.loads(fetched.content)
         records: Mapping[str, Mapping[str, Any]] = data.get("judgment_records") or {}
-        if data.get("capped"):
-            day = {"day": data.get("day"), "capped": data["capped"]}
+        gaps = {"capped": "search_capped", "unread": "search_unanswered"}
+        day = {"day": data.get("day")} | {k: data[k] for k in gaps if data.get(k)}
+        if len(day) > 1:
             ctx = RecordContext(fetched, self.config.fips, f"day-{data.get('day')}",
                                 "countysuite_day", day)  # fmt: skip
             yield ctx.source_record()
-            yield ctx.fact("data_issue", issue_code="search_capped", target_table="court_case",
-                           detail=day)  # fmt: skip
+            for k in (k for k in gaps if k in day):
+                yield ctx.fact("data_issue", issue_code=gaps[k], target_table="court_case",
+                               detail={"day": day["day"], k: day[k]})  # fmt: skip
         for it in data.get("cases") or []:
             number = text(it.get("CaseNumber"))
             if number:

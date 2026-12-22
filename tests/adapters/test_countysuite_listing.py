@@ -274,6 +274,38 @@ def test_a_capped_block_is_searched_one_digit_longer() -> None:
     assert len(data["cases"]) == 3 and data["capped"] == []
 
 
+class Hangs(FakePortal):
+    """Never answers a search that would list one of the numbers in `stuck`."""
+
+    stuck: tuple[str, ...] = ()
+
+    def post(self, url: str, headers: Mapping[str, str], body: bytes,
+             timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+        form = dict(urllib.parse.parse_qsl(body.decode(), keep_blank_values=True))
+        prefix = form.get("ctl00$MainContent$txtSearchText", "")
+        if any(n.startswith(prefix) for n in self.stuck):
+            raise TimeoutError("The read operation timed out")
+        return super().post(url, headers, body, timeout)
+
+
+def test_a_search_never_answered_is_split_down_to_the_case_that_hangs_it() -> None:
+    portal = Hangs([_row("2018-00100", TAX, "ROE, R", "$5.00"),
+                    _row("2018-00123", TAX, "ROE, R", "$5.00")])  # fmt: skip
+    portal.stuck = ("2018-00123",)
+    data, t = _load(portal)
+    assert [c["CaseNumber"][-5:] for c in data["cases"]] == ["00100"]
+    assert data["unread"] == ["2018-00123"]
+    issues = [i for i in t["data_issue"] if i["issue_code"] == "search_unanswered"]
+    assert len(issues) == 1 and "2018-00123" in str(issues[0]["detail"])
+
+
+def test_an_outage_fails_the_block() -> None:
+    portal = Hangs([])
+    portal.stuck = tuple(f"2018-00{n:03d}" for n in range(cl.MAX_UNREAD + 1))
+    with pytest.raises(TimeoutError):
+        _load(portal)
+
+
 def test_debtors_with_different_dispositions_are_an_issue() -> None:
     group = [{"opened": "2018-01-26T00:00:00", "debtor": d, "creditor": "A", "amount": a}
              for d, a in (("X", "$5.00"), ("Y", "$5.00 (Satisfied - 01/02/2020)"))]  # fmt: skip
