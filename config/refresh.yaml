@@ -167,6 +167,11 @@ rules:
   - match: [pa.washington.civil_judgments]
     every_hours: 2160
     mode: rebuild
+  # Northern Bristol County (MA) registry liens: one partition per document type over the whole
+  # window or five years (about 5 hours in all), so a rebuild monthly picks up new documents.
+  - match: [ma.bristol_north.recorder_liens]
+    every_hours: 720
+    mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
   - match: [ky.jefferson.commissioner_sale_results]
     every_hours: 168

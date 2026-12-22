@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.bristol_north import bristol_north_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
@@ -287,6 +288,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *missoula_research_adapters(),  # Missoula MT Land Records Research
+    *bristol_north_adapters(),  # Northern Bristol MA Registry of Deeds (Taunton)
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search

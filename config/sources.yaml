@@ -351,6 +351,12 @@ mt.missoula.recorder_index:
 nc.surry.recorder_index:
   min_interval_s: 3.0
 
+# Northern Bristol County MA Registry of Deeds (src/equity/adapters/bristol_north.py): one
+# document type is 36 searches a span plus a request per further 20 rows, and the site takes 3
+# to 10 seconds to answer each; one request at a time, 2 seconds apart.
+ma.bristol_north.recorder_liens:
+  min_interval_s: 2.0
+
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
 # form GET and one search POST per document type (211), plus 100-row pages; the site notes a
 # limited number of concurrent connections, so one connection and one request every 3

@@ -264,6 +264,7 @@ sources:
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
   mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
   nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index
+  ma.bristol_north.recorder_liens: recorded_judgment_or_lien  # Northern Bristol MA registry
   nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
