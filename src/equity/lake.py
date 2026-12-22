@@ -63,15 +63,15 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
     the part. Invariant violations are written to out_dir/_quality/<part>.json and logged,
     so real data that breaks one is visible without stopping every build."""
     from equity.config import doc_types
-    from equity.quality.gates import invariant_violations, provenance_violations
+    from equity.quality.gates import (
+        filled_tables,
+        invariant_violations,
+        provenance_violations,
+    )
 
-    present = [
-        t for t in sorted(FACT_TABLES)
-        if (row := con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [t]
-        ).fetchone()) and row[0]
-        and (n := con.execute(f"SELECT count(*) FROM {t}").fetchone()) and n[0]  # noqa: S608
-    ]  # fmt: skip
+    names = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM information_schema.tables").fetchall()}  # fmt: skip
+    present = sorted(filled_tables(con, sorted(set(FACT_TABLES) & names)))
     hard = provenance_violations(con, present)
     soft = invariant_violations(con, doc_types())
     if soft or hard:
@@ -192,11 +192,25 @@ def export_source(work_db: Path, out_dir: Path) -> dict[str, int]:
     return counts
 
 
+# A build stops after this many partitions in a row fail with an adapter's skip_errors.
+MAX_SKIPS_IN_A_ROW = 3
+
+
+class PartitionsLeft(RuntimeError):
+    """The build read every partition it could; the ones named here failed and are asked again
+    by the next build."""
+
+
 def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
-    source never share domain keys, so per-partition loading equals a whole-source load.)"""
+    source never share domain keys, so per-partition loading equals a whole-source load.)
+
+    A partition that fails with one of the adapter's skip_errors (none by default) is left
+    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures stop it. A build with
+    partitions left ends in PartitionsLeft and writes no _counts.json, so it is never taken for
+    a finished source."""
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
@@ -213,6 +227,17 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         plan_path.write_text(json.dumps(requests, indent=1))
     if getattr(adapter, "single_store", False):
         return _build_single_store(source_id, adapter, requests, out, raw_dir)
+    # Every partition starts from a copy of one migrated, empty database: running all the
+    # migrations again cost 0.5 s of CPU a partition, a copy costs 0.04 s (run() still checks
+    # the migration checksums).
+    template = WORK / f"{source_id}-template.duckdb"
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
+    skip_errors: tuple[type[Exception], ...] = getattr(adapter, "skip_errors", ())
+    left: list[str] = []
+    in_a_row = 0
     for i, params in enumerate(requests):
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
@@ -220,13 +245,29 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
         work_db.unlink(missing_ok=True)
-        run(adapter, str(work_db), raw_dir, [params])
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)  # left by a build killed mid-part
+        shutil.copyfile(template, work_db)
+        try:
+            run(adapter, str(work_db), raw_dir, [params])
+        except skip_errors as e:
+            in_a_row += 1
+            if in_a_row >= MAX_SKIPS_IN_A_ROW:
+                raise
+            left.append(part)
+            work_db.unlink(missing_ok=True)
+            Path(str(work_db) + ".wal").unlink(missing_ok=True)
+            print(f"left {source_id} {part} {params}: {e}", flush=True)
+            continue
+        in_a_row = 0
         if getattr(adapter, "append_polls", False):
             drop_known(work_db, out)
         counts = export_part(work_db, out, part)
         marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
+    template.unlink(missing_ok=True)
+    if left:
+        raise PartitionsLeft(f"{source_id}: {len(left)} partitions left: {', '.join(left[:20])}")
     total: dict[str, int] = defaultdict(int)
     for m in done_dir.glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():

@@ -86,8 +86,16 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
 DOC_FIELDS = ("number", "filed", "code", "book", "page", "legal", "grantors", "grantees")
 
 
+# Seconds before a refused search is asked again, in a new session (_search_with_retry).
+RETRY_WAITS_S = (10.0, 30.0)
+
+
 class SearchRefused(RuntimeError):
     """The site answered a search with something other than a results page."""
+
+
+class ServerFault(RuntimeError):
+    """The site answered with a 5xx after the client's own retries."""
 
 
 @dataclass(frozen=True)
@@ -209,6 +217,9 @@ class DayIndexAdapter(Adapter):
     access_method: ClassVar[str] = "html"
     config: ClassVar[DayIndexConfig]
     pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees", "legal")
+    # What a lake build may leave for a later run instead of stopping (equity.lake.build): one
+    # day the site cannot answer. A challenge, a 403 or any other 4xx still stops the build.
+    skip_errors: ClassVar[tuple[type[Exception], ...]] = (SearchRefused, ServerFault)
     # A fixed day health() searches (a weekday the site has documents for).
     health_day: ClassVar[date] = date(2026, 12, 1)
 
@@ -254,12 +265,27 @@ class DayIndexAdapter(Adapter):
             raise ChallengeError(f"{self.source_id}: {url} carries a challenge ({marker}); "
                                  "not attempted")  # fmt: skip
         if resp.status != 200:
-            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} from {url}")
+            fault = ServerFault if resp.status >= 500 else RuntimeError
+            raise fault(f"{self.source_id}: HTTP {resp.status} from {url}")
         return text
 
     @abstractmethod
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         """Every document recorded on `day` (all_pages False: the first page only)."""
+
+    def _search_with_retry(self, day: date, all_pages: bool) -> DaySearch:
+        """search() in a new session. A site now and then answers a good search with a page
+        that holds no result count (a dropped session): that day is asked again in a fresh
+        session after each of RETRY_WAITS_S, then the refusal stands. A challenge or an HTTP
+        error is never retried here."""
+        for wait in RETRY_WAITS_S:
+            self.new_session()
+            try:
+                return self.search(day, all_pages=all_pages)
+            except SearchRefused:
+                self.client.sleep(wait)
+        self.new_session()
+        return self.search(day, all_pages=all_pages)
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): read only the first page and keep at
@@ -267,8 +293,7 @@ class DayIndexAdapter(Adapter):
         cfg = self.config
         day = date.fromisoformat(request.params["day"])
         limit = request.params.get("limit")
-        self.new_session()
-        found = self.search(day, all_pages=limit is None)
+        found = self._search_with_retry(day, all_pages=limit is None)
         kept = [d for d in found.docs if d["code"] not in cfg.excluded]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)

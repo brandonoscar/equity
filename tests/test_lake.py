@@ -58,6 +58,41 @@ def test_build_is_partitioned_and_resumable(
     assert con.execute("SELECT count(*) FROM parcel").fetchone() == (3,)
 
 
+def test_build_leaves_a_failed_partition_for_the_next_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from .test_ingest import Planned
+
+    class Refused(RuntimeError):
+        pass
+
+    down = {"now": True}
+
+    class Flaky(Planned):
+        skip_errors = (Refused,)
+
+        def fetch(self, request):  # type: ignore[no-untyped-def]
+            if down["now"] and request.params == first_params:
+                raise Refused("no answer")
+            return super().fetch(request)
+
+    first_params = next(iter(Planned().partitions()))
+    monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
+    monkeypatch.setattr(lake, "WORK", tmp_path / "work")
+    monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Flaky)
+    out = tmp_path / "lake" / "test.tiny"
+    with pytest.raises(lake.PartitionsLeft, match="1 partitions left: 00000"):
+        lake.build("test.tiny", raw_dir=tmp_path / "raw")
+    assert (out / "_parts" / "00001.json").exists()
+    assert not (out / "_counts.json").exists()
+    assert not list((tmp_path / "work").glob("*.duckdb*"))
+    monkeypatch.setattr(lake, "MAX_SKIPS_IN_A_ROW", 1)
+    with pytest.raises(Refused):
+        lake.build("test.tiny", raw_dir=tmp_path / "raw")
+    down["now"] = False
+    assert lake.build("test.tiny", raw_dir=tmp_path / "raw")["parcel"] == 3
+
+
 def test_plan_orders_by_priority() -> None:
     order = lake.plan(["zz.x.parcels", "fl.statewide.parcels", "wv.statewide.parcels",
                        "ga.fulton.parcels"])  # fmt: skip

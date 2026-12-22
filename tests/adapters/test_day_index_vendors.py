@@ -31,7 +31,7 @@ from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
-from equity.adapters.http import PoliteClient
+from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY
 from equity.adapters.rows import canonical_json
@@ -594,6 +594,62 @@ def test_helion_refuses_an_answer_without_a_count() -> None:
                     state="OR", county_fips="41053")  # fmt: skip
     with pytest.raises(di.SearchRefused, match="no recording-date form"):
         a.search(DAY)
+
+
+HEL_ONE = """<h1 aria-label="Document Details for 2025 dash 339">Document Details</h1>
+<strong class="recording-link label-document-number">2025-000339</strong>
+<p class="bold-dark-text">Recording Date</p> <p><span>06/02/2025 10:15:06 AM</span></p>
+<p class="bold-dark-text">Document Type</p> <div> <p>DOT: DEED OF TRUST</p></div>
+<h4 class="header-h5">DIRECT</h4> <ul class="x"> <li>TESTOWNER A</li><li>TESTOWNER A2</li></ul>
+<h4 class="header-h5">INDIRECT</h4> <ul class="x"><li>TESTOWNER &amp; B</li></ul>
+<h3>Legal Descriptions</h3> <table><tr><th>Section</th><th>Lot</th></tr>
+<tr><td>30</td><td></td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link" aria-label="x">2016-000288</strong>
+<h3>The following documents <i>make reference to</i> this document</h3>
+<strong class="label-reference-number recording-link" aria-label="x">2025-000400</strong>"""
+
+
+def test_helion_reads_a_day_whose_only_document_opens_its_own_page() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, HEL_HOME if m == "GET" else HEL_ONE),
+                    base_url=HEL_BASE, state="OR", county_fips="41053")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read) == (1, 1)
+    assert found.docs == [{
+        "number": "2025-000339", "filed": "06/02/2025", "code": "DOT", "book": None,
+        "page": None, "legal": ["Section 30"], "grantors": ["TESTOWNER A", "TESTOWNER A2"],
+        "grantees": ["TESTOWNER & B"], "refs": ["2016-000288"]}]  # fmt: skip
+    assert hel.parse_one(HEL_ONE.replace("Recording Date", "Date")) is None
+
+
+def test_a_refused_search_is_asked_again_in_a_new_session_then_stands() -> None:
+    answers = iter(["oops", "<p>No matching results found</p>"])
+    waits: list[float] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, (HEL_HOME if method == "GET" else next(answers, "oops"))
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                    county_fips="41053")  # fmt: skip
+    a.client.sleep = waits.append
+    params = FetchRequest({"day": DAY.isoformat()})
+    assert json.loads(a.fetch(params).content)["total"] == 0
+    assert waits.count(di.RETRY_WAITS_S[0]) == 1
+    with pytest.raises(di.SearchRefused):
+        a.fetch(params)
+    assert waits.count(di.RETRY_WAITS_S[1]) == 1
+
+
+def test_only_a_refusal_or_a_server_fault_may_be_skipped() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, ""), base_url=HEL_BASE, state="OR",
+                    county_fips="41053")  # fmt: skip
+    at = datetime(2026, 12, 22, tzinfo=UTC)
+    with pytest.raises(di.ServerFault):
+        a.page("https://x.test", Response("https://x.test", 500, b"", "text/html", at))
+    with pytest.raises(RuntimeError, match="HTTP 403") as stop:
+        a.page("https://x.test", Response("https://x.test", 403, b"", "text/html", at))
+    assert not isinstance(stop.value, a.skip_errors)
+    assert not issubclass(di.ChallengeError, a.skip_errors)
 
 
 def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> None:

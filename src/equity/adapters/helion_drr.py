@@ -14,6 +14,9 @@ recording day:
                                          and the first 50 documents, with a NextResults form
     POST RecordingSearch/NextResults     SearchId, Start=1, NumberToShow=500: the rest
 
+A day with exactly one document answers with that document's own page (Document Details)
+instead of a list; it is read as a one-document result.
+
 A document gives its number (2025-004114), the recording date, its type or types ("DOT: DEED OF
 TRUST", or by name alone on most counties' pages; a document with several titles lists each,
 the first is taken), every DIRECT party
@@ -61,6 +64,16 @@ _LEGAL = re.compile(
 )
 _REF = re.compile(r'class="reference-link"[^>]*>\s*([^<]+?)\s*</a>')
 _TAG = re.compile(r"<[^>]+>")
+# The one-document page: its number, then label and value paragraphs, party lists by side, a
+# table of legal descriptions, and the documents it cites (before those that cite it).
+_ONE_NUMBER = re.compile(r'class="recording-link label-document-number"[^>]*>\s*([^<]+?)\s*<')
+_ONE_DATE = re.compile(r">Recording Date</p>.*?<span>\s*(\d{1,2}/\d{1,2}/\d{4})", re.S)
+_ONE_TYPE = re.compile(r">Document Type</p>.*?<p>\s*([^<]+?)\s*</p>", re.S)
+_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT)\s*</h4>\s*<ul[^>]*>(.*?)</ul>", re.S)
+_ONE_ITEM = re.compile(r"<li[^>]*>(.*?)</li>", re.S)
+_ONE_TABLE = re.compile(r"Legal Descriptions</h3>\s*<table[^>]*>(.*?)</table>", re.S)
+_ONE_CITED = re.compile(r"are referenced in</i>(.*?)(?:make reference to|$)", re.S)
+_ONE_REF = re.compile(r'class="label-reference-number[^"]*"[^>]*>\s*([^<]+?)\s*<')
 
 
 def _text(fragment: str) -> str:
@@ -131,6 +144,39 @@ def parse_docs(page: str) -> list[dict[str, Any]]:
     return docs
 
 
+def parse_one(page: str) -> dict[str, Any] | None:
+    """The document of a Document Details page, in the shape of parse_docs(); None for any
+    other page or one without a number, a date or a type."""
+    number, filed, kind = (r.search(page) for r in (_ONE_NUMBER, _ONE_DATE, _ONE_TYPE))
+    if "Document Details" not in page or number is None or filed is None or kind is None:
+        return None
+    sides: dict[str, list[str]] = {"DIRECT": [], "INDIRECT": []}
+    for side, items in _ONE_SIDE.findall(page):
+        for item in _ONE_ITEM.findall(items):
+            n = _text(item)
+            if n and n not in sides[side]:
+                sides[side].append(n)
+    legal = []
+    for table in _ONE_TABLE.findall(page):
+        labels = [_text(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
+            cells = [_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+            legal += [f"{k} {v}" for k, v in zip(labels, cells, strict=False) if v]
+    cited = _ONE_CITED.search(page)
+    refs = _ONE_REF.findall(cited.group(1)) if cited else []
+    return {
+        "number": _text(number.group(1)),
+        "filed": filed.group(1),
+        "code": type_code(kind.group(1)),
+        "book": None,
+        "page": None,
+        "legal": [" ".join(legal)] if legal else [],
+        "grantors": sides["DIRECT"],
+        "grantees": sides["INDIRECT"],
+        "refs": list(dict.fromkeys(_text(r) for r in refs)),
+    }
+
+
 class HelionDrr(DayIndexAdapter):
     """Base class: helion_drr_adapters() makes one subclass per county config."""
 
@@ -166,7 +212,10 @@ class HelionDrr(DayIndexAdapter):
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
         if total is None:
-            raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
+            only = parse_one(answer)
+            if only is None:
+                raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
+            return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1, docs=[only])
         docs = parse_docs(answer)
         pages = 1
         # Past the first 50: ask again from the first document 500 at a time, the largest
