@@ -236,6 +236,7 @@ sources:
   tx.comanche.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.coryell.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.falls.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
+  tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
   tx.hardeman.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.lampasas.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   tx.llano.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords

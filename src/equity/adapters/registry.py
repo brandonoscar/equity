@@ -39,6 +39,7 @@ from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
+from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
@@ -276,6 +277,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)

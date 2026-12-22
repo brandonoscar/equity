@@ -83,6 +83,10 @@ sources:
   tx.llano.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.mitchell.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
   tx.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  # eDocTec WebForms (Texas): the abstract names in Fayette's type list.
+  tx.fayette.recorder_index: {ABSTRACT JUDGMENT: abstract, ABSTRACT JUDGEMENT ETC: abstract,
+                              CC ABSTRACT JUDGMENT: abstract, AMENDED ABSTRACT JUDGMT: abstract,
+                              CORR ABSTRACT JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
   ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract,

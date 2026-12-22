@@ -574,6 +574,7 @@ publisher_updates:
   tx.comanche.recorder_index: null
   tx.coryell.recorder_index: null
   tx.falls.recorder_index: null
+  tx.fayette.recorder_index: null
   tx.hardeman.recorder_index: null
   tx.lampasas.recorder_index: null
   tx.llano.recorder_index: null

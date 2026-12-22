@@ -1,6 +1,7 @@
-"""BIS "The Lookup" and name-pick (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS),
-Helion Digital Research Room (OR, NV), Computer Arts (ID) and mtcounty.com Document Search (MT):
-the shared day-index base and the vendor parsers. Offline, pseudonymous."""
+"""BIS "The Lookup" and name-pick (NC), eDocTec PublicRecords and WebForms (TX), DuProcess Web
+Inquiry (MS), Helion Digital Research Room (OR, NV), Computer Arts (ID) and mtcounty.com
+Document Search (MT): the shared day-index base and the vendor parsers. Offline,
+pseudonymous."""
 
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
+from equity.adapters import edoctec_webforms as edw
 from equity.adapters import greenwood_docsearch as gw
 from equity.adapters import helion_drr as hel
 from equity.adapters import laserfiche_weblink as lf
@@ -165,6 +167,7 @@ def test_load_config_and_its_checks() -> None:
 FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
+    edw.edoctec_webforms_adapters,
     dup.duprocess_adapters,
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
@@ -390,6 +393,123 @@ def test_edoctec_refuses_a_document_count_it_cannot_match() -> None:
                     county_fips="48093")  # fmt: skip
     with pytest.raises(di.SearchRefused, match="counts 2"):
         a.search(DAY)
+
+
+# --- eDocTec WebForms (Fayette TX) ----------------------------------------------------------
+
+EDW_FORM = (
+    '<form method="post"><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" '
+    'value="vs&amp;0" /><input type="hidden" name="__EVENTVALIDATION" value="ev0" />'
+    '<input name="txtFiledFrom" type="text" id="txtFiledFrom" /></form>'
+)
+
+
+def _edw_row(n: int, code: str = "WARRANTY DEED") -> str:
+    return (
+        '<tr><td><a href="javascript:__doPostBack(&#39;dgrdLandRecords$_ctl3$_ctl0&#39;,'
+        f'&#39;&#39;)">Detail</a></td><td>\n\nTESTOWNER G{n}; \n\nTESTOWNER H{n}</td>'
+        f"<td>TESTOWNER E{n}</td><td>25-{3487 + n:05d}</td><td>06/02/2025</td><td>{code}</td>"
+        f"<td>2177</td><td>{665 + n}</td><td>LOT 1 TEST SUBDIVISION</td></tr>"
+    )
+
+
+def _edw_pager(current: int, links: list[tuple[int | str, int]]) -> str:
+    parts = []
+    for label, ctl in links:
+        if label == current:
+            parts.append(f"<span>{label}</span>")
+        else:
+            parts.append(f'<a href="javascript:__doPostBack(&#39;dgrdLandRecords$_ctl{ctl}$_ctl1'
+                         f'&#39;,&#39;&#39;)"><font color="White">{label}</font></a>')  # fmt: skip
+    return f'<tr><td colspan="9">{"&nbsp;".join(parts)}</td></tr>'
+
+
+def _edw_page(rows: list[str], pager: str, state: str) -> str:
+    return (
+        f'<input type="hidden" name="__VIEWSTATE" value="{state}" />'
+        '<table id="dgrdLandRecords"><tr><td>Detail</td><td>Grantor</td><td>Grantee</td>'
+        "<td>Inst. Number</td><td>Date Filed</td><td>Doc Type</td><td>Volume</td><td>Page</td>"
+        "<td>Legal</td></tr>" + "".join(rows) + pager + "</table>"
+    )
+
+
+def test_edoctec_webforms_opens_the_county_and_follows_the_pager() -> None:
+    rows = [_edw_row(i) for i in range(65)]
+    posts: list[dict[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET" and "HomePage.aspx" in url:
+            assert form == {"ID": "Test County"}
+            return 200, "<html>home</html>"
+        if method == "GET":
+            assert url.endswith("/SearchPartyNames.aspx")
+            return 200, EDW_FORM
+        posts.append(form)
+        assert (form["txtFiledFrom"], form["txtFiledTo"]) == ("06/02/2025", "06/02/2025")
+        assert form["dropType"] == "0" and form["txtGrantorFullName"] == ""
+        if len(posts) == 1:
+            assert form["__VIEWSTATE"] == "vs&0" and "imgBtnSearch.x" in form
+            return 200, _edw_page(rows[:30], _edw_pager(1, [(1, 0), (2, 34), (3, 35)]), "p1")
+        if len(posts) == 2:
+            assert form["__EVENTTARGET"] == "dgrdLandRecords$_ctl34$_ctl1"
+            assert form["__VIEWSTATE"] == "p1"
+            return 200, _edw_page(rows[30:60], _edw_pager(2, [(1, 34), (2, 0), (3, 35)]), "p2")
+        assert form["__EVENTTARGET"] == "dgrdLandRecords$_ctl35$_ctl1"
+        return 200, _edw_page(rows[60:], _edw_pager(3, [(1, 34), (2, 35), (3, 0)]), "p3")
+
+    a, site = _adapter(edw.EdoctecWebforms, handler, base_url="https://x.test/Test/",
+                       state="TX", county_fips="48149")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, len(found.docs)) == (65, 65, 3, 65)
+    d = found.docs[0]
+    assert d["number"] == "25-03487" and d["code"] == "WARRANTY DEED"
+    assert d["grantors"] == ["TESTOWNER G0", "TESTOWNER H0"] and d["grantees"] == ["TESTOWNER E0"]
+    assert (d["book"], d["page"], d["legal"]) == ("2177", "665", ["LOT 1 TEST SUBDIVISION"])
+    methods = [m for m, u, _f in site.calls if not u.endswith("robots.txt")]
+    assert methods == ["GET", "GET", "POST", "POST", "POST"]
+
+
+def test_edoctec_webforms_follows_the_ellipsis_past_the_tenth_page() -> None:
+    labels: list[tuple[int | str, int]] = [(i, 2 + i) for i in range(1, 11)]
+    page = _edw_page([], _edw_pager(10, [*labels, ("...", 40)]), "x")
+    assert edw.next_page(page) == "dgrdLandRecords$_ctl40$_ctl1"
+    first = _edw_page([], _edw_pager(1, [("...", 30), *labels]), "x")
+    assert edw.next_page(first) == "dgrdLandRecords$_ctl4$_ctl1"
+    last = _edw_page([], _edw_pager(3, [(1, 3), (2, 4), (3, 0)]), "x")
+    assert edw.next_page(last) is None
+
+
+def test_edoctec_webforms_refuses_short_pages_and_other_answers() -> None:
+    def short(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, EDW_FORM if "Search" in url else "home"
+        return 200, _edw_page([_edw_row(0)], _edw_pager(1, [(1, 0), (2, 34)]), "p")
+
+    a, _ = _adapter(edw.EdoctecWebforms, short, base_url="https://x.test/T/", state="TX",
+                    county_fips="48149")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="page 1 is short"):
+        a.search(DAY)
+
+    def nogrid(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, EDW_FORM if "Search" in url else "home"
+        return 200, "<html>Land Records</html>"
+
+    a, _ = _adapter(edw.EdoctecWebforms, nogrid, base_url="https://x.test/T/", state="TX",
+                    county_fips="48149")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="no results grid"):
+        a.search(DAY)
+
+    def noform(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, "<html>home</html>"
+
+    a, _ = _adapter(edw.EdoctecWebforms, noform, base_url="https://x.test/T/", state="TX",
+                    county_fips="48149")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="form did not answer"):
+        a.search(DAY)
+
+    empty = _edw_page([], _edw_pager(1, [(1, 0)]), "x")
+    assert edw.parse_rows(empty) == [] and edw.next_page(empty) is None
 
 
 # --- DuProcess ----------------------------------------------------------------------------

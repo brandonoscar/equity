@@ -1,0 +1,436 @@
+{
+ "cap": null,
+ "day": "2026-12-01",
+ "docs": [
+  {
+   "book": "2239",
+   "code": "AFFD HEIRSHIP",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 892CA9",
+    "TESTOWNER EDC1D8",
+    "TESTOWNER 9996AE",
+    "TESTOWNER F599BB",
+    "TESTOWNER CDE682"
+   ],
+   "grantors": [
+    "TESTOWNER 892CA9",
+    "TESTOWNER EDC1D8",
+    "TESTOWNER 9996AE",
+    "TESTOWNER F599BB",
+    "TESTOWNER CDE682"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07551",
+   "page": "182"
+  },
+  {
+   "book": "2239",
+   "code": "SPEC WARRANTY GIFT DEED",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER CDE682"
+   ],
+   "grantors": [
+    "TESTOWNER F599BB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07552",
+   "page": "188"
+  },
+  {
+   "book": "2239",
+   "code": "TRUST AGREEMENT",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 4B900A",
+    "TESTOWNER 3758AC",
+    "TESTOWNER 463DBC",
+    "TESTOWNER D2E241",
+    "TESTOWNER EDC1D8",
+    "TESTOWNER 7654C3",
+    "TESTOWNER FAE77F"
+   ],
+   "grantors": [
+    "TESTOWNER 4B900A",
+    "TESTOWNER 3758AC",
+    "TESTOWNER 463DBC",
+    "TESTOWNER D2E241",
+    "TESTOWNER EDC1D8",
+    "TESTOWNER 7654C3",
+    "TESTOWNER FAE77F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07553",
+   "page": "191"
+  },
+  {
+   "book": "2239",
+   "code": "CERT OF TRUST",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER A79F1C",
+    "TESTOWNER 9C97B8",
+    "TESTOWNER 8EB5E7",
+    "TESTOWNER 8AA001",
+    "TESTOWNER 0A601C"
+   ],
+   "grantors": [
+    "TESTOWNER A79F1C",
+    "TESTOWNER 9C97B8",
+    "TESTOWNER 8EB5E7",
+    "TESTOWNER 8AA001",
+    "TESTOWNER 0A601C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07554",
+   "page": "196"
+  },
+  {
+   "book": "2239",
+   "code": "CC PROBATE",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER BD9B05"
+   ],
+   "grantors": [
+    "TESTOWNER BD9B05"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07555",
+   "page": "199"
+  },
+  {
+   "book": "2239",
+   "code": "RELEASE OF LIEN",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 27C011",
+    "TESTOWNER B9EA86"
+   ],
+   "grantors": [
+    "TESTOWNER E57676 LLC",
+    "TESTOWNER BCCD89 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07556",
+   "page": "213"
+  },
+  {
+   "book": "2239",
+   "code": "RELEASE OF LIEN",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER AA36EF",
+    "TESTOWNER A9D642"
+   ],
+   "grantors": [
+    "TESTOWNER 852D71 LP",
+    "TESTOWNER BCCD89 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07557",
+   "page": "215"
+  },
+  {
+   "book": "2239",
+   "code": "STATE TAX LIEN",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 9DB911 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1A1B92"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07560",
+   "page": "221"
+  },
+  {
+   "book": "2239",
+   "code": "SUBSTITUTE TRUSTEE DEED",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER AF06BC"
+   ],
+   "grantors": [
+    "TESTOWNER 74B45A",
+    "TESTOWNER 4EC7DB",
+    "TESTOWNER 719D65",
+    "TESTOWNER E004B8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07561",
+   "page": "222"
+  },
+  {
+   "book": "2239",
+   "code": "FORECLOSURE AFFD",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 4EC7DB",
+    "TESTOWNER 719D65",
+    "TESTOWNER AF06BC",
+    "TESTOWNER E004B8",
+    "TESTOWNER 74B45A"
+   ],
+   "grantors": [
+    "TESTOWNER 4EC7DB",
+    "TESTOWNER 719D65",
+    "TESTOWNER E004B8",
+    "TESTOWNER 74B45A",
+    "TESTOWNER AF06BC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07562",
+   "page": "225"
+  },
+  {
+   "book": "2239",
+   "code": "NOTICE TO PURCHASER",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER AAC4B5",
+    "TESTOWNER 11495C"
+   ],
+   "grantors": [
+    "TESTOWNER FB0806 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07563",
+   "page": "230"
+  },
+  {
+   "book": "2239",
+   "code": "WARRANTY DEED",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER AAC4B5",
+    "TESTOWNER 11495C"
+   ],
+   "grantors": [
+    "TESTOWNER FB0806 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07564",
+   "page": "236"
+  },
+  {
+   "book": "2239",
+   "code": "DEED OF TRUST",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 8DC051",
+    "TESTOWNER D0252C",
+    "TESTOWNER 78083F",
+    "TESTOWNER E02F21"
+   ],
+   "grantors": [
+    "TESTOWNER AAC4B5",
+    "TESTOWNER 11495C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07565",
+   "page": "242"
+  },
+  {
+   "book": "2239",
+   "code": "WARRANTY DEED",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER C80BC8 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER A3E13F",
+    "TESTOWNER 107F76"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07566",
+   "page": "252"
+  },
+  {
+   "book": "2239",
+   "code": "RELEASE",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 4611F7",
+    "TESTOWNER AC526B"
+   ],
+   "grantors": [
+    "TESTOWNER 25B6A0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07567",
+   "page": "255"
+  },
+  {
+   "book": "2239",
+   "code": "CC PROBATE",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 580AE0"
+   ],
+   "grantors": [
+    "TESTOWNER 580AE0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07568",
+   "page": "257"
+  },
+  {
+   "book": "2239",
+   "code": "CERTIFICATION AFFD",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER E4F1BB"
+   ],
+   "grantors": [
+    "TESTOWNER E4F1BB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07569",
+   "page": "267"
+  },
+  {
+   "book": "2239",
+   "code": "DISTRIBUTION DEED",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 7F426C"
+   ],
+   "grantors": [
+    "TESTOWNER 7F426C",
+    "TESTOWNER DADB73",
+    "TESTOWNER 97201C",
+    "TESTOWNER F47367"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07570",
+   "page": "268"
+  },
+  {
+   "book": "2239",
+   "code": "HOMESTEAD AFFIDAVIT ETC",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 55C113",
+    "TESTOWNER 7F426C",
+    "TESTOWNER 45EB78",
+    "TESTOWNER A05FAA"
+   ],
+   "grantors": [
+    "TESTOWNER 55C113",
+    "TESTOWNER A05FAA",
+    "TESTOWNER 45EB78",
+    "TESTOWNER 7F426C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07571",
+   "page": "274"
+  },
+  {
+   "book": "2239",
+   "code": "DEED OF TRUST",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER B9C46E",
+    "TESTOWNER 0E21FB",
+    "TESTOWNER F2A3F2 INC"
+   ],
+   "grantors": [
+    "TESTOWNER A05FAA",
+    "TESTOWNER 55C113",
+    "TESTOWNER 7F426C",
+    "TESTOWNER 45EB78"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07572",
+   "page": "280"
+  },
+  {
+   "book": "2239",
+   "code": "NOTICE TO PURCHASER",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 84DA41 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER D70FCB LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07573",
+   "page": "298"
+  },
+  {
+   "book": "2239",
+   "code": "AFFD HEIRSHIP",
+   "filed": "12/01/2026",
+   "grantees": [
+    "TESTOWNER 425C13",
+    "TESTOWNER 57364C",
+    "TESTOWNER 7002F0",
+    "TESTOWNER 3C8626",
+    "TESTOWNER C7603E"
+   ],
+   "grantors": [
+    "TESTOWNER 425C13",
+    "TESTOWNER 57364C",
+    "TESTOWNER 7002F0",
+    "TESTOWNER 3C8626",
+    "TESTOWNER C7603E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "26-07578",
+   "page": "325"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 29,
+ "total": 29,
+ "unit": "documents"
+}

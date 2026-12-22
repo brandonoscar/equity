@@ -246,6 +246,11 @@ tx.coryell.recorder_index:
 tx.falls.recorder_index:
   min_interval_s: 5.0
 
+# eDocTec's older WebForms site (edoctec_webforms.py), on mclennan.edoctec.com with two of the
+# edoctec_records counties: 5 seconds, one at a time with them.
+tx.fayette.recorder_index:
+  min_interval_s: 5.0
+
 tx.hardeman.recorder_index:
   min_interval_s: 5.0
 
