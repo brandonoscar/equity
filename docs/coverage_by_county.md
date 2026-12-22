@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1881). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1882). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -44,7 +44,7 @@ Cost model as the source rows state it: free (1881). Adapters never log in or pa
 | NE | 93 | 64 | 69 | 4 | parcels (6), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 10 | 11 | 1 | parcels (9), tax (1), other (1) | tax (1) |
+| NM | 33 | 11 | 12 | 1 | parcels (10), tax (1), other (1) | tax (1) |
 | NV | 17 | 14 | 25 | 0 | parcels (11), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
@@ -1229,6 +1229,7 @@ Cost model as the source rows state it: free (1881). Adapters never log in or pa
 | Doña Ana County | 35013 | Parcels / owners | `nm.dona_ana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 35017 | Parcels / owners | `nm.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lea County | 35025 | Parcels / owners | `nm.lea.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Los Alamos County | 35028 | Parcels / owners | `nm.los_alamos.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Luna County | 35029 | Parcels / owners | `nm.luna.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rio Arriba County | 35039 | Parcels / owners | `nm.rio_arriba.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Juan County | 35045 | Parcels / owners | `nm.san_juan.parcels` | arcgis | free | by hand |  |  |  |  |  |

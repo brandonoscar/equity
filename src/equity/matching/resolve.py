@@ -2811,7 +2811,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "nm.lea.parcels",
                       "nm.luna.parcels",
                       "nm.rio_arriba.parcels",
-                      "nm.san_juan.parcels"]},
+                      "nm.san_juan.parcels",
+                      "nm.los_alamos.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
