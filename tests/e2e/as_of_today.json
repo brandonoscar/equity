@@ -112,6 +112,7 @@
     "action gate (licensing, identifiers) not run",
     "bankruptcy check by the matcher not run (same-name count only)",
     "payment or vacatur after the source's last extract (re-pull before acting)",
+    "no bankruptcy case found with this name, but the state's courts are not all checked (no history loaded for flmb, flnb, flsb)",
     "the documents themselves (images) are not in the index: pull the judgment, any assignment and the abstract before acting"
    ],
    "7_net": {
@@ -174,8 +175,8 @@
       },
       {
        "check": "bankruptcy",
-       "fact": "no bankruptcy record with this name",
-       "status": "pass"
+       "fact": "no bankruptcy case found with this name, but the state's courts are not all checked (no history loaded for flmb, flnb, flsb)",
+       "status": "unknown"
       },
       {
        "check": "deceased",
@@ -188,7 +189,7 @@
        "status": "unknown"
       }
      ],
-     "grade": "C",
+     "grade": "D",
      "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
      "parcel_uid": "12017-0001",
      "rubric": "draft"

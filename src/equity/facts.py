@@ -76,6 +76,19 @@ def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | N
     return rows[0] if rows else None
 
 
+def bankruptcy_state(
+    cases: list[dict[str, Any]], flags: list[str] | None
+) -> tuple[int | None, int]:
+    """(an open bankruptcy, a discharge) from the debtor records' own bankruptcy cases and the
+    matcher's flags ("13 open", "closed"); open is None when neither names a bankruptcy."""
+    own = [c for c in cases if c.get("bankruptcy_chapter") or c.get("case_type") == "bk"]
+    linked = {str(f).split()[-1] for f in flags or [] if str(f).strip()}
+    ended = ("discharge_on", "dismissed_on", "closed_on")
+    is_open = "open" in linked or any(not any(c.get(k) for k in ended) for c in own)
+    discharged = "discharged" in linked or any(c.get("discharge_on") for c in own)
+    return (int(is_open) if own or linked else None), int(discharged)
+
+
 def fact_sheet(
     con: duckdb.DuckDBPyConnection,
     lead_id: int,
@@ -190,6 +203,7 @@ def fact_sheet(
     years_left = None
     if sol_years and first_debt:
         years_left = round(float(sol_years) - (as_of - first_debt).days / 365.25, 2)
+    bk_open, bk_discharged = bankruptcy_state(cases, lead["matcher_bankruptcy"])
     factors = {  # named as in config/scoring.yaml; None = unknown here, not zero
         "open_amount": sum(float(d["amount"]) for d in open_debts if d["amount"] is not None),
         "parcel_value": lead["parcel_value"],
@@ -199,10 +213,8 @@ def fact_sheet(
                                                               for c in cases)),
         "charged_off_loan": None,
         "tax_debt": int(any(d["doc_type"].startswith("TAX_LIEN") for d in open_debts)),
-        "bankruptcy_open": None if not cases and not lead["matcher_bankruptcy"] else int(any(
-            c.get("bankruptcy_chapter") and not (c.get("discharge_on") or c.get("dismissed_on"))
-            for c in cases)),
-        "bankruptcy_discharged": int(any(c.get("discharge_on") for c in cases)),
+        "bankruptcy_open": bk_open,
+        "bankruptcy_discharged": bk_discharged,
         "transfers_after_debt": lead["deeds_after_debt"],
         "nominee_transfer": None,
         "sol_years_left": years_left,
