@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import html
 import re
+from collections.abc import Mapping
 from datetime import date
 from typing import Any, ClassVar
 from urllib.parse import quote, urlencode
@@ -142,6 +143,11 @@ class DutchessClerk(DayIndexAdapter):
     pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees", "legal", "satisfied")
     # Type name (upper case) -> code, for the mapped and the excluded codes alike.
     type_ids: ClassVar[dict[str, str]] = {}
+
+    @classmethod
+    def record_id(cls, d: Mapping[str, Any]) -> str:
+        """Type, year and number: a deed and a mortgage of one day can both be 2017-26."""
+        return str(d["key"])
 
     @property
     def search_url(self) -> str:

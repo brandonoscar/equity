@@ -1458,6 +1458,12 @@ def test_dutchess_reads_every_page_and_merges_party_rows_by_type_year_and_number
     assert {("19-2025-1472", "debtor"), ("19-2025-1472", "creditor")} <= roles
     numbers = {r["instrument_number"] for r in _of(out, "instrument")}
     assert "2025-9" not in numbers and "2025-1472" in numbers
+    # the deed and the transcript also keep their own source record
+    records = [r["source_record_id"] for r in _of(out, "source_record")]
+    assert len(records) == len(set(records)) == 4
+    traced = {r["instrument_uid"].split(":")[1]: r["source_record_id"]
+              for r in _of(out, "instrument")}  # fmt: skip
+    assert traced["4-2025-1472"] != traced["19-2025-1472"]
 
 
 def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
