@@ -28,6 +28,10 @@ fields:
   bldg_value: improvval
   total_value: parval
   tax_year: {year_of: transfdate}
+  deed_ref: sourceref       # 'Deed Book/Page 003893/02370' (5.05M rows statewide, 2026-12-22)
+# Book and page without their leading zeros, as the registers' own indexes print them. All-zero
+# references and other forms (Robeson holds its parcel id here) do not match and stay empty.
+deed_ref_pattern: '^Deed Book/Page 0*(?P<book>[1-9][0-9]*)/0*(?P<page>[1-9][0-9]*)$'
 value_basis: "landval/improvval/parval = county-reported land, improvement and total parcel value; the per-row field parvaltype says which kind (statewide counts 2026-11-15: Assessed 4.43M, Market 1.08M, Appraised 0.33M, Taxable 48k, blank 56k); tax year = year of transfdate (ICDE transform date of the county extract), not a source tax-year field"
 terms:
   url: https://www.nconemap.gov/pages/terms

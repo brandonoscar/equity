@@ -597,6 +597,17 @@ def test_fixed_filter_and_deed_ref(tmp_path: Path) -> None:
     assert all("ROLL_YEAR" in u for u in seen)
 
 
+def test_nc_deed_ref_reads_only_a_full_book_and_page() -> None:
+    cfg = load_config(Path("config/states/nc.yaml"))
+    assert cfg.fields["deed_ref"] == "sourceref" and cfg.deed_ref_pattern is not None
+    a = adapter_for(cfg)()
+    got = [a._deed({"sourceref": ref}) for ref in (
+        "Deed Book/Page 003893/02370", "Deed Book/Page 003322/00044",
+        "Deed Book/Page 000000/00000", "Deed Book/Page 001841/00000",
+        "37155_931070971300", "", None)]  # fmt: skip
+    assert got == [("3893", "2370"), ("3322", "44"), *[(None, None)] * 5]
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
