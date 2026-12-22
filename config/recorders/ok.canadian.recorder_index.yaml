@@ -11,14 +11,14 @@
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party direction, sampled over 921 documents (2024-09-09 to 12, 2025-06-03, 2026-12-18):
 #    mortgages run from people to organizations; statements of judgment, state and federal
-#    tax liens and their releases, assessment liens and hospital liens from the creditor;
+#    tax liens and their releases and assessment liens from the creditor;
 #  - SJ (Statement of Judgement) is loaded as ABSTRACT_OF_JUDGMENT: the creditor files it
 #    with the county clerk to make a court judgment a lien on land, as an abstract does in
 #    Texas. No judgment_filings.yaml entry until you confirm it;
-#  - hospital and physician liens are OTHER (no DOC_TYPE fits), the provider as creditor;
 #  - the amount is a deed's price, or what a mortgage, lien or judgment secures or claims.
-#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
-#    before anything is stored (data minimization).
+#  - exclude_codes: vital, family, child-support (DHS judgments), guardianship, medical and
+#    military records are dropped before anything is stored (data minimization), as is every
+#    document in the military-discharge (D-) and physicians' (Y-) books: exclude_prefixes.
 platform: cogov_index
 source_id: ok.canadian.recorder_index
 name: "Canadian County OK Clerk land records index (cogov.net)"
@@ -113,7 +113,6 @@ codes:
   "D": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DD": {name: "Dedication", doc_type: OTHER, grantors: other, grantees: other}
   "DE": {name: "Decree", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "DG": {name: "Discharge", doc_type: OTHER, grantors: other, grantees: other}
   "DIS": {name: "Disclaimer", doc_type: OTHER, grantors: other, grantees: other}
   "DISP": {name: "Disposal", doc_type: OTHER, grantors: other, grantees: other}
   "DL": {name: "Declaration", doc_type: OTHER, grantors: other, grantees: other}
@@ -134,8 +133,6 @@ codes:
   "FS": {name: "Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
   "FTL": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "GRN": {name: "Grant", doc_type: OTHER, grantors: other, grantees: other}
-  "HL": {name: "Hospital Lien", doc_type: OTHER, grantors: creditor, grantees: debtor}
-  "JDHS": {name: "Judgment - DHS", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "JE": {name: "Journal Entry", doc_type: OTHER, grantors: other, grantees: other}
   "JNS": {name: "Judgement (Non-Statement)", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "JU": {name: "Judgement", doc_type: COURT_ORDER, grantors: other, grantees: other}
@@ -177,7 +174,6 @@ codes:
   "PE": {name: "Petition", doc_type: OTHER, grantors: other, grantees: other}
   "PF": {name: "Proof of Death & Heirship", doc_type: OTHER, grantors: other, grantees: other}
   "PFT": {name: "Partial Release of Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
-  "PHL": {name: "Physician's Lien", doc_type: OTHER, grantors: creditor, grantees: debtor}
   "PL": {name: "Plat", doc_type: OTHER, grantors: other, grantees: other}
   "PMT": {name: "Permit", doc_type: OTHER, grantors: other, grantees: other}
   "PO": {name: "Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
@@ -212,15 +208,12 @@ codes:
   "RD": {name: "Resale Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RDO": {name: "Rental Division Order", doc_type: OTHER, grantors: other, grantees: other}
   "RE": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "REP": {name: "Report of Physicians", doc_type: OTHER, grantors: other, grantees: other}
   "RESC": {name: "Rescission", doc_type: OTHER, grantors: other, grantees: other}
   "RET": {name: "Release of Estate Tax", doc_type: OTHER, grantors: other, grantees: other}
   "RF": {name: "Release of Fixture Filing", doc_type: OTHER, grantors: other, grantees: other}
   "RFN": {name: "Revocation Fictitious Name", doc_type: OTHER, grantors: other, grantees: other}
   "RFT": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
-  "RHL": {name: "Release of Hospital Lien", doc_type: OTHER, grantors: other, grantees: other}
   "RJ": {name: "Release of Judgement", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "RJDHS": {name: "Release Judgement - DHS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RJN": {name: "Release of Judgement (Non-Statement)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RL": {name: "Release of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RLP": {name: "Release of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
@@ -229,11 +222,9 @@ codes:
   "RMOG": {name: "Release of Mortgage of Oil & Gas", doc_type: OTHER, grantors: other, grantees: other}
   "RN": {name: "Release of Notice", doc_type: OTHER, grantors: other, grantees: other}
   "RNJ": {name: "Renewal of Judgement", doc_type: OTHER, grantors: other, grantees: other}
-  "RNJDHS": {name: "Renewal of Judgment - DHS", doc_type: OTHER, grantors: other, grantees: other}
   "RO": {name: "Release of Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
   "ROC": {name: "Report of Commissioner", doc_type: OTHER, grantors: other, grantees: other}
   "RPD": {name: "Repudiation", doc_type: OTHER, grantors: other, grantees: other}
-  "RPH": {name: "Release of Physicians Lien", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "Release of Personal Property Lien", doc_type: OTHER, grantors: other, grantees: other}
   "RPT": {name: "Report (Miscellaneous)", doc_type: OTHER, grantors: other, grantees: other}
   "RRM": {name: "Rescission of Release of Mortgage", doc_type: OTHER, grantors: other, grantees: other}
@@ -275,12 +266,22 @@ codes:
   "WI": {name: "Will", doc_type: OTHER, grantors: other, grantees: other}
   "WN": {name: "Withdrawn Instrument", doc_type: OTHER, grantors: other, grantees: other}
   "WSL": {name: "Withdrawal State Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+exclude_prefixes: ["D", "Y"]
 exclude_codes:
   "BC": "Birth Certificate"
   "DC": "Death Certificate"
+  "DG": "Discharge"
   "DV": "Decree of Divorce"
   "GD": "Guardian's Deed"
+  "HL": "Hospital Lien"
+  "JDHS": "Judgment - DHS"
   "MC": "Marriage Certificate"
   "MED": "Medical Lien"
   "MEL": "Medical License"
+  "PHL": "Physician's Lien"
+  "REP": "Report of Physicians"
+  "RHL": "Release of Hospital Lien"
+  "RJDHS": "Release Judgement - DHS"
   "RMED": "Release of Medical Lien"
+  "RNJDHS": "Renewal of Judgment - DHS"
+  "RPH": "Release of Physicians Lien"

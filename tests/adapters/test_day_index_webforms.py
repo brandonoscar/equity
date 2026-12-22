@@ -294,6 +294,17 @@ def test_amounts_load_as_price_or_principal_by_type() -> None:
     assert {r["executed_on"] for r in _rows(a, "instrument")} == {date(2025, 6, 2)}
 
 
+def test_canadian_drops_sensitive_codes_and_books_before_storing() -> None:
+    cfg = {c.source_id: c for c in cg.cogov_index_adapters()}["ok.canadian.recorder_index"]().config
+    for code in ("DG", "REP", "HL", "PHL", "JDHS", "MED", "DC"):
+        assert cfg.drops({"number": "R-2025-1", "code": code}), code
+    # The military-discharge and physicians' books go whatever the type, even an unknown one.
+    assert cfg.drops({"number": "D-2025-1", "code": "WD"})
+    assert cfg.drops({"number": "Y-2025-1", "code": "NEW"})
+    for number in ("R-2025-1", "M-2025-1", "2025-1", "DX-1"):
+        assert not cfg.drops({"number": number, "code": "WD"}), number
+
+
 def test_cogov_reads_an_empty_day_and_refuses_other_answers() -> None:
     a, _ = _adapter(cg.CogovIndex, _cg_site("<p>0</p> No records found."))
     assert a.search(DAY).docs == []

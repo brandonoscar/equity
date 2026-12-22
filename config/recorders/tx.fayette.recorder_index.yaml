@@ -386,7 +386,6 @@ codes:
   "CC JUDGMENT ETC": {name: "CC JUDGMENT ETC", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CC JUDGMENT POSSESSION": {name: "CC JUDGMENT POSSESSION", doc_type: OTHER, grantors: other, grantees: other}
   "CC LAND GRANT": {name: "CC LAND GRANT", doc_type: OTHER, grantors: other, grantees: other}
-  "CC LETTERS CONSERVATOR": {name: "CC LETTERS CONSERVATOR", doc_type: OTHER, grantors: other, grantees: other}
   "CC MANDATE": {name: "CC MANDATE", doc_type: OTHER, grantors: other, grantees: other}
   "CC MAP": {name: "CC MAP", doc_type: OTHER, grantors: other, grantees: other}
   "CC MEMO OGM LEASE": {name: "CC MEMO OGM LEASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -870,7 +869,6 @@ codes:
   "LIMIT MIN WARRANTY DEED": {name: "LIMIT MIN WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "LIMITATION AFFIDAVIT": {name: "LIMITATION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "LIVING WILL DECLARATION": {name: "LIVING WILL DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "MANAGEMENT TRUST": {name: "MANAGEMENT TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MAP": {name: "MAP", doc_type: OTHER, grantors: other, grantees: other}
   "MARITAL AFFIDAVIT": {name: "MARITAL AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -1484,8 +1482,10 @@ exclude_codes:
   "CC DIVORCE DECREE": "CC DIVORCE DECREE"
   "CC GUARDIAN'S DEED": "CC GUARDIAN'S DEED"
   "CC GUARDIANSHIP": "CC GUARDIANSHIP"
+  "CC LETTERS CONSERVATOR": "CC LETTERS CONSERVATOR"
   "CERT COPY CHILD CUSTODY ETC": "CERT COPY CHILD CUSTODY ETC"
   "DECLARATION OF GUARDIAN": "DECLARATION OF GUARDIAN"
   "DECREE OF DIVORCE": "DECREE OF DIVORCE"
   "GUARDIANS DEED": "GUARDIANS DEED"
+  "LIVING WILL DECLARATION": "LIVING WILL DECLARATION"
   "PROOF OF DEATH": "PROOF OF DEATH"

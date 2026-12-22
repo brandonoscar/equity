@@ -120,6 +120,15 @@ class DayIndexConfig:
     # Which title types a document that lists several: "first", or "first_typed" (the first
     # whose code maps to a doc_type other than OTHER). Read by vendors that list titles.
     title_rule: str = "first"
+    # Books dropped whole whatever a document's type: the letters its number starts with.
+    excluded_prefixes: frozenset[str] = frozenset()
+
+    def drops(self, d: Mapping[str, Any]) -> bool:
+        """Whether this document is left out before anything is stored."""
+        letters = re.match(r"[A-Z]*", str(d["number"]).strip().upper())
+        return d["code"] in self.excluded or (
+            letters is not None and letters.group() in self.excluded_prefixes
+        )
 
 
 STATE_FIPS = {
@@ -167,6 +176,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         excluded=excluded,
         terms=d["terms"],
         title_rule=title_rule,
+        excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
     )
 
 
@@ -287,7 +297,7 @@ class DayIndexAdapter(Adapter):
         limit = request.params.get("limit")
         self.new_session()
         found = self.search(day, all_pages=limit is None)
-        kept = [d for d in found.docs if d["code"] not in cfg.excluded]
+        kept = [d for d in found.docs if not cfg.drops(d)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             capped = []
@@ -342,7 +352,7 @@ class DayIndexAdapter(Adapter):
         done: set[str] = set()
         for d in data["docs"]:
             ident = str(d.get("key") or d["number"])
-            if d["code"] in self.config.excluded or ident in done:
+            if self.config.drops(d) or ident in done:
                 continue
             done.add(ident)
             yield from self._document(fetched, today, d)
