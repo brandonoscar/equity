@@ -13,9 +13,11 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping
+from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from typing import Any
 
 import yaml
@@ -116,7 +118,11 @@ def search_groups(raw: Iterable[Iterable[Any]], codes: Mapping[str, CodeSpec], w
     return groups
 
 
-_PLATFORM_LINE = re.compile(r"^platform: *([A-Za-z0-9_]+) *(?:#.*)?$", re.M)
+@lru_cache(maxsize=1024)
+def _parsed(text: str) -> Any:
+    """One parse per distinct file text: each platform reads every recorder config when the
+    registry loads, and parsing them again each time took most of a minute per process."""
+    return yaml.safe_load(text)
 
 
 def platform_configs(platform: str) -> list[dict[str, Any]]:
@@ -124,18 +130,12 @@ def platform_configs(platform: str) -> list[dict[str, Any]]:
     source_id must be its file name."""
     out = []
     for path in sorted(RECORDERS_DIR.glob("*.yaml")):
-        raw = path.read_text(encoding="utf-8")
-        # Parsing every config once per platform takes minutes; a file whose own top-level
-        # platform line names another one is skipped unparsed.
-        named = _PLATFORM_LINE.search(raw)
-        if named is not None and named.group(1) != platform:
-            continue
-        data = yaml.safe_load(raw)
+        data = _parsed(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("platform") != platform:
             continue
         if data.get("source_id") != path.stem:
             raise ValueError(f"{path}: source_id {data.get('source_id')!r} is not the file name")
-        out.append(data)
+        out.append(deepcopy(data))  # the caller's own: the parse is shared
     return out
 
 
