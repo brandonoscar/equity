@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1899). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1908). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -40,7 +40,7 @@ Cost model as the source rows state it: free (1899). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
 | NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 18 | 18 | 2 | parcels (18) | parcels (1), other (1) |
+| ND | 53 | 24 | 24 | 3 | parcels (24) | parcels (2), other (1) |
 | NE | 93 | 64 | 69 | 4 | parcels (6), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (1899). Adapters never log in or pa
 | PA | 67 | 45 | 91 | 6 | parcels (45), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
-| SD | 66 | 15 | 15 | 1 | parcels (15) | tax (1) |
+| SD | 66 | 17 | 17 | 1 | parcels (17) | tax (1) |
 | TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 52 | 95 | 23 | parcels (18), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
@@ -1083,18 +1083,23 @@ Cost model as the source rows state it: free (1899). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 38 | Parcels / owners | `nd.bismarck.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 38 | Parcels / owners | `nd.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 38 | Other | `nd.dmr.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Adams County | 38001 | Parcels / owners | `nd.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Benson County | 38005 | Parcels / owners | `nd.benson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Burleigh County | 38015 | Parcels / owners | `nd.burleigh.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cass County | 38017 | Parcels / owners | `nd.cass.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Divide County | 38023 | Parcels / owners | `nd.divide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dunn County | 38025 | Parcels / owners | `nd.dunn.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Golden Valley County | 38033 | Parcels / owners | `nd.goldenvalley.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Grand Forks County | 38035 | Parcels / owners | `nd.grandforks.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 38037 | Parcels / owners | `nd.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hettinger County | 38041 | Parcels / owners | `nd.hettinger.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McHenry County | 38049 | Parcels / owners | `nd.mchenry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McIntosh County | 38051 | Parcels / owners | `nd.mcintosh.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McLean County | 38055 | Parcels / owners | `nd.mclean.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Morton County | 38059 | Parcels / owners | `nd.morton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mountrail County | 38061 | Parcels / owners | `nd.mountrail.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Oliver County | 38065 | Parcels / owners | `nd.oliver.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ramsey County | 38071 | Parcels / owners | `nd.ramsey.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1103,6 +1108,8 @@ Cost model as the source rows state it: free (1899). Adapters never log in or pa
 | Sargent County | 38081 | Parcels / owners | `nd.sargent.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sioux County | 38085 | Parcels / owners | `nd.sioux.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Steele County | 38091 | Parcels / owners | `nd.steele.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Ward County | 38101 | Parcels / owners | `nd.ward.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Williams County | 38105 | Parcels / owners | `nd.williams.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## NE
 
@@ -1678,9 +1685,11 @@ Cost model as the source rows state it: free (1899). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 46 | Tax | `sd.dor.top_delinquent_business` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Brookings County | 46011 | Parcels / owners | `sd.brookings.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 46025 | Parcels / owners | `sd.clark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Parcels / owners | `sd.codington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Deuel County | 46039 | Parcels / owners | `sd.deuel.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Dewey County | 46041 | Parcels / owners | `sd.dewey.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Edmunds County | 46045 | Parcels / owners | `sd.edmunds.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 46051 | Parcels / owners | `sd.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hamlin County | 46057 | Parcels / owners | `sd.hamlin.parcels` | arcgis | free | by hand |  |  |  |  |  |
