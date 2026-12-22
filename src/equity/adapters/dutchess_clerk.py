@@ -17,6 +17,9 @@ one partition (a recording day) is read page by page:
          Business Name, Other), the recording date, a comment and the complement name. The
          hidden TotalPageCount gives the number of pages.
 
+A day with no records (Sunday 2016-12-11, read 2026-12-22) comes back with TotalPageCount 0,
+"No Results Found" and both searched dates filled in: loaded as an empty day.
+
 No cap was seen (2026-12-18: June 2025 as one range answered 107 pages), and a day holds
 about 450 rows. The site's robots.txt (on www.dutchessny.gov, where the search used to
 live) disallows its Ajax.ashx, ViewSQLReport.ashx (the printable report) and the staff
@@ -88,6 +91,19 @@ def parse_page(text: str) -> tuple[int, list[dict[str, str]]] | None:
     return int(pages.group(1)), rows
 
 
+def is_empty_day(text: str, day: date) -> bool:
+    """The site's own answer for a day without records: zero pages, its "No Results Found"
+    line, and the form showing this day as both dates."""
+    when = re.escape(day.strftime("%m/%d/%Y"))
+    pages = _PAGES.search(text)
+    return (
+        pages is not None and int(pages.group(1)) == 0
+        and '<p class="no-results">No Results Found</p>' in text
+        and all(re.search(rf'value="{when}" id="{box}"', text)
+                for box in ("StartDateTextBox", "EndDateTextBox"))
+    )  # fmt: skip
+
+
 def merge_rows(rows: list[dict[str, str]], type_ids: dict[str, str]) -> list[dict[str, Any]]:
     """Documents from the party rows: one per type, year and number, parties in row order on
     the side their party type gives."""
@@ -137,7 +153,10 @@ class DutchessClerk(DayIndexAdapter):
         n_pages, n = 1, 1
         while n <= n_pages:
             url = f"{self.search_url}?q={q}&page={n}"
-            parsed = parse_page(self.page(url, self.client.get(url)))
+            text = self.page(url, self.client.get(url))
+            if n == 1 and is_empty_day(text, day):
+                return DaySearch(total=0, unit="party rows", read=0, cap=None, pages=1, docs=[])
+            parsed = parse_page(text)
             if parsed is None:
                 raise SearchRefused(f"{self.source_id}: page {n} of {day} is not a results page")
             count, part = parsed

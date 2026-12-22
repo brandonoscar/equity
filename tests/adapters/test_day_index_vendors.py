@@ -1481,6 +1481,30 @@ def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
     )
 
 
+def _dc_empty(when: str, pages: int = 0) -> str:
+    # The live empty answer (2016-12-11, a Sunday): no Sat column, one blank row.
+    boxes = "".join(f'<input name="{b}" type="text" value="{when}" id="{b}" class="date" />'
+                    for b in ("StartDateTextBox", "EndDateTextBox"))  # fmt: skip
+    return (
+        f'{boxes}<input type="hidden" name="x" id="TotalPageCount" value="{pages}" />'
+        '<p class="no-results">No Results Found</p><table><thead><tr>'
+        '<th class="party-name"><span>Party Name</span></th><th><span>Type</span></th></tr>'
+        '</thead><tbody><tr><td class="party-name"></td><td></td></tr></tbody></table>'
+    )
+
+
+def test_dutchess_reads_the_sites_no_results_answer_for_this_day_only() -> None:
+    a, site = _dc_adapter(lambda m, u, f: (200, _dc_empty("06/02/2025")))
+    found = a.search(DAY)
+    assert (found.total, found.read, found.docs, found.pages) == (0, 0, [], 1)
+    assert len([c for c in site.calls if "page" in c[2]]) == 1
+    # another day's empty answer, or a page count that disagrees, is refused
+    for page in (_dc_empty("06/01/2025"), _dc_empty("06/02/2025", pages=3)):
+        b, _ = _dc_adapter(lambda m, u, f, page=page: (200, page))
+        with pytest.raises(di.SearchRefused, match="not a results page"):
+            b.search(DAY)
+
+
 CR_BASE = "https://search.test/"
 
 
