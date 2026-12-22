@@ -2387,12 +2387,15 @@ STATES: dict[str, dict[str, Any]] = {
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark
     # sheriff's sales name no one: owed by the owner of the APN (or address) they cite.
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
-                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales"],
+                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales",
+                    "nv.elko.delinquent_taxes", "nv.humboldt.delinquent_taxes",
+                    "nv.lander.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
                     # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
-                    "deeds": ["nv.clark.property_sales"],
+                    "deeds": ["nv.clark.property_sales", "nv.humboldt.property_sales",
+                              "nv.lander.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
     # yet: federal court judgments, the national debt lists (SBA 7(a)/504 and PPP charge-offs)

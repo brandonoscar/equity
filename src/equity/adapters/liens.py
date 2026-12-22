@@ -25,6 +25,11 @@ Config keys:
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
                       or the platform's home when `sites` is given)
+                      or gsa_export (+ url: a county's GSA Corp. records search, export: t (tax
+                      accounts) or s (sales), search: {form field: value}: one search read
+                      whole as CSV, equity.adapters.gsa_search). With date_fields: [first,
+                      last] (the form's date fields) one search per calendar year from
+                      first_day (YYYY-MM-DD); without, one partition
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -324,6 +329,8 @@ from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.gsa_search import SEARCH as GSA_SEARCH
+from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
@@ -348,10 +355,10 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
-            "listing": ("url", "parser")}  # fmt: skip
+            "listing": ("url", "parser"), "gsa_export": ("url", "export")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html"}  # fmt: skip
+          "listing": "html", "gsa_export": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -457,6 +464,11 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
         raise LienConfigError(f"{path.name}: partition oid needs api arcgis and layer_url")
+    if api == "gsa_export" and (
+        data["export"] not in GSA_SEARCH or ("date_fields" in data) != ("first_day" in data)
+    ):
+        raise LienConfigError(f"{path.name}: gsa_export needs export t or s, and "
+                              "date_fields and first_day together")  # fmt: skip
     kind = (data.get("parcel") or {}).get("kind")
     if kind not in (None, "nyc_bbl", "nyc_bbl10", "pin"):
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
@@ -1139,6 +1151,8 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
+        if client is None and self.api == "gsa_export":
+            client = session_client(ua)
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
@@ -1172,7 +1186,7 @@ class LienAdapter(Adapter):
             return f"{self.config['portal']}/datastore/{self.config['resource_id']}"
         if self.api == "arcgis":
             return str(self.config.get("layer_url") or self.config["layer_urls"][0])
-        if self.api in (*FILE_APIS, "listing"):
+        if self.api in (*FILE_APIS, "listing", "gsa_export"):
             return str(self.config["url"])
         if self.api == "carto":
             return f"{self.config['carto']}?table={self.config['table']}"
@@ -1223,6 +1237,14 @@ class LienAdapter(Adapter):
             return
         if self.api == "arcgis" and self.config.get("partition") == "oid":
             yield from self.oid_windows()
+            return
+        if self.api == "gsa_export" and not self.config.get("date_fields"):
+            yield {"file": "all"}
+            return
+        if self.api == "gsa_export":
+            start = date.fromisoformat(str(self.config["first_day"]))
+            for y in range(start.year, datetime.now(UTC).year + 1):
+                yield {"from": str(max(start, date(y, 1, 1))), "to": f"{y + 1}-01-01"}
             return
         first = int(self.config.get("first_year", 1990))
         last = datetime.now(UTC).year
@@ -1556,7 +1578,7 @@ class LienAdapter(Adapter):
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
-        elif self.api == "csv":
+        elif self.api in ("csv", "gsa_export"):
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
@@ -1672,6 +1694,8 @@ class LienAdapter(Adapter):
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
             return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
+        if self.api == "gsa_export":
+            return self._gsa_export(request.params)
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
             resp = self.client.get(url)
@@ -1724,6 +1748,27 @@ class LienAdapter(Adapter):
         )
         at = responses[-1].retrieved_at if responses else datetime.now(UTC)
         return Fetched(self.source_id, f"{q.url}?$where={where}", at, 200, body,
+                       "application/json")  # fmt: skip
+
+    def _gsa_export(self, params: Mapping[str, str]) -> Fetched:
+        """One search of a GSA records site, whole: the config's filters and, for a year's
+        partition, its first and last day. Only the `select` columns are kept."""
+        cfg, limit = self.config, params.get("limit")
+        search = {str(k): str(v) for k, v in (cfg.get("search") or {}).items()}
+        if cfg.get("date_fields") and "from" in params:
+            first, last = (str(f) for f in cfg["date_fields"])
+            end = date.fromisoformat(params["to"]) - timedelta(days=1)  # both days are included
+            search |= {first: params["from"], last: str(end)}
+        content = export_csv(self.client, self.base_url, str(cfg["export"]), search)
+        rows = self._file_rows(content) if content else []
+        keep = [str(f) for f in cfg.get("select") or ()]
+        absent = sorted(f for f in keep if rows and f not in rows[0])
+        if absent:
+            raise LienConfigError(f"{self.source_id}: the export has no column {absent}")
+        rows = [{f: r[f] for f in keep} for r in rows] if keep else rows
+        rows = rows[: int(limit)] if limit else rows
+        body = canonical_json({"url": self.base_url, "search": search, "rows": rows})
+        return Fetched(self.source_id, self.base_url, datetime.now(UTC), 200, body,
                        "application/json")  # fmt: skip
 
     def _also_rows(self, spec: Mapping[str, Any], limit: int | None) -> list[dict[str, Any]]:

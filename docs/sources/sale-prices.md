@@ -45,6 +45,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.humboldt.property_sales` | Humboldt County | every document in the assessor's history | 2016-12-11 on | 25,185 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.lander.property_sales` | Lander County | every document in the assessor's history | 2016-12-11 on | 8,828 | seller, buyer | `NV-COUNTIES` |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
 | OH | `oh.cuyahoga.last_transfer` | Cuyahoga County | latest transfer | all years | 560,993 | seller, buyer | `OH-COUNTIES` |
 | OH | `oh.cuyahoga.parcel_sales` | Cuyahoga County | every sale | 2021 on | 138,445 | none | `OH-COUNTIES` |
@@ -220,6 +222,8 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | Source | Run | Key check |
 |---|---|---|
 | `nv.clark.property_sales` | `NV-COUNTIES` | PARCEL is the 11-digit APN padded with spaces; `nv.clark.parcels` PARCEL the same digits (whitespace is removed from both) |
+| `nv.humboldt.property_sales` | `NV-COUNTIES` | Property ID without dashes = `nv.humboldt.parcels` Name (90 of 90 sampled) |
+| `nv.lander.property_sales` | `NV-COUNTIES` | Property ID = `nv.lander.parcels` dsp_strap (84 of 90 sampled) |
 | `co.weld.property_sales` | `CO` | PARCELNO = `co.statewide.parcels` parcel_id (12-digit Weld parcel number) |
 | `mn.minneapolis.property_sales` and its 2002-2016, 2014-2015 and 2017 layers | `MN` | PIN cut or padded to the 13-digit Hennepin PIN = `mn.metro.parcels` COUNTY_PIN |
 | `oh.cuyahoga.parcel_sales` | `OH-COUNTIES` | PARCEL_ID ('00101007') = `oh.cuyahoga.parcels` parcel_id |
