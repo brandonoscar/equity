@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 49 document types seen in names starting A, M, S and W in
 # 2017, 2020 and 2023 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 1, DEED 7, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, LAND_CONTRACT 1, LEASE 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 21, PARTIAL_RELEASE 1, RELEASE 3, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 1, DEED 7, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, LAND_CONTRACT 1, LEASE 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 20, PARTIAL_RELEASE 1, RELEASE 3, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -80,7 +80,7 @@ codes:
   "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other}
   "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "Removal Of Current Use Assessment": {name: "Removal Of Current Use Assessment", doc_type: OTHER, grantors: other, grantees: other}
-  "Restriction": {name: "Restriction", doc_type: OTHER, grantors: other, grantees: other}
+  "Restriction": {name: "Restriction", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Right Of First Refusal": {name: "Right Of First Refusal", doc_type: OTHER, grantors: other, grantees: other}
   "Satisfaction Of Mortgage": {name: "Satisfaction Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Sheriffs Deed": {name: "Sheriffs Deed", doc_type: DEED, grantors: other, grantees: other}

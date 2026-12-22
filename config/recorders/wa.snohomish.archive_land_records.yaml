@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 37 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 1, DEED_OF_TRUST 2, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 23, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 1, DEED_OF_TRUST 2, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 21, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 2.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -48,7 +48,7 @@ codes:
   "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "CERTIFICATE OF SALE": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "COVENANT-WATER USE": {name: "COVENANT-WATER USE", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT-WATER USE": {name: "COVENANT-WATER USE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CRITICAL AREA SITE PLAN": {name: "CRITICAL AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
@@ -62,7 +62,7 @@ codes:
   "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other}
   "NOTICE OF TRUSTEES SALE": {name: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
-  "NOTICE OF TRUSTEES SALE COMMERCIAL": {name: "NOTICE OF TRUSTEES SALE COMMERCIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEES SALE COMMERCIAL": {name: "NOTICE OF TRUSTEES SALE COMMERCIAL", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PARTIAL RELEASE LIS-PENDENS": {name: "PARTIAL RELEASE LIS-PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL SAT OF MORTGAGE": {name: "PARTIAL SAT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}

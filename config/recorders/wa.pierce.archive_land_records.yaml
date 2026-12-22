@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 60 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, DEED 6, DEED_OF_TRUST 2, EASEMENT 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 40, PARTIAL_RELEASE 1, RELEASE 2, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, DEED 6, DEED_OF_TRUST 2, EASEMENT 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 38, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 2, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -95,7 +95,7 @@ codes:
   "Assignment of Lease": {name: "Assignment of Lease", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Assignment of Mortgage": {name: "Assignment of Mortgage", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "BARGAIN AND SALE DEED": {name: "BARGAIN AND SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "Declaration of Covenant": {name: "Declaration of Covenant", doc_type: OTHER, grantors: other, grantees: other}
+  "Declaration of Covenant": {name: "Declaration of Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DECLARATION OF PAYMENT": {name: "DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
   "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
   "Deed of Trust": {name: "Deed of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
@@ -118,7 +118,7 @@ codes:
   "PARTIAL RELEASE MUNICIPALITY/STATE LIS PENDENS": {name: "PARTIAL RELEASE MUNICIPALITY/STATE LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE OF NOTICE": {name: "PARTIAL RELEASE OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "PAUPER NAME CHANGE": {name: "PAUPER NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
-  "Protect/Rest Covenants": {name: "Protect/Rest Covenants", doc_type: OTHER, grantors: other, grantees: other}
+  "Protect/Rest Covenants": {name: "Protect/Rest Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other}
   "Release of Asmt of Rents": {name: "Release of Asmt of Rents", doc_type: OTHER, grantors: other, grantees: other}
   "Release of Easement": {name: "Release of Easement", doc_type: OTHER, grantors: other, grantees: other}

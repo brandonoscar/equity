@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 124 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 4, ASSIGNMENT_OF_RENTS 1, COURT_ORDER 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, OTHER 101, PARTIAL_RELEASE 2, RELEASE 4, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 4, ASSIGNMENT_OF_RENTS 1, COURT_ORDER 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, OTHER 99, PARTIAL_RELEASE 2, RELEASE 4, RESTRICTIVE_COVENANT 2, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -106,7 +106,7 @@ codes:
   "CERTIFICATE OF SALE": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "COMMUNITY PROPERTY AGREEMENT": {name: "COMMUNITY PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
-  "DECLARATION OF COVENANT AND GRANT OF EASEMENT FOR": {name: "DECLARATION OF COVENANT AND GRANT OF EASEMENT FOR", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF COVENANT AND GRANT OF EASEMENT FOR": {name: "DECLARATION OF COVENANT AND GRANT OF EASEMENT FOR", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DECLARATION OF FORFEITURE": {name: "DECLARATION OF FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATION OF PAYMENT": {name: "DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: other, grantees: other}
@@ -171,7 +171,7 @@ codes:
   "REMOVAL CURRENT USE CLASSIFICATION": {name: "REMOVAL CURRENT USE CLASSIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "REQUEST": {name: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
   "RESIGNATION OF TRUSTEE": {name: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "RESTRICTIVE COVENANT": {name: "RESTRICTIVE COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIVE COVENANT": {name: "RESTRICTIVE COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION OF COMMUNITY PROPTY": {name: "REVOCATION OF COMMUNITY PROPTY", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION/TRANSFER ON DEATH": {name: "REVOCATION/TRANSFER ON DEATH", doc_type: OTHER, grantors: other, grantees: other}

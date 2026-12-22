@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 74 document types seen in names starting A, M, S and W in
 # 2017, 2019 and 2021 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 2, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 2, DEED 1, DEED_OF_TRUST 1, EASEMENT 3, EXECUTION 1, LEASE 2, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 40, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 3, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 2, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 2, DEED 1, DEED_OF_TRUST 1, EASEMENT 3, EXECUTION 1, LEASE 2, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 39, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 4, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -155,6 +155,6 @@ codes:
   "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "TITLE ELIMINATION": {name: "TITLE ELIMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
-  "UTILITY SERVICE COVENANT": {name: "UTILITY SERVICE COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "UTILITY SERVICE COVENANT": {name: "UTILITY SERVICE COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "VACATION": {name: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
   "WATER EASEMENT": {name: "WATER EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}

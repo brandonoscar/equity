@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-18 from the 53 document types seen in names starting A, M, S and W in 2016,
 # 2020 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 2, LAND_CONTRACT 1, LEASE 3, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 18, PARTIAL_RELEASE 3, RELEASE 7, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 2, LAND_CONTRACT 1, LEASE 3, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 17, PARTIAL_RELEASE 3, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -82,7 +82,7 @@ codes:
   "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Assignment Of Rents": {name: "Assignment Of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "Certificate/release Of Federal Tax Lien": {name: "Certificate/release Of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Covenant": {name: "Covenant", doc_type: OTHER, grantors: other, grantees: other}
+  "Covenant": {name: "Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Current Use Application/removal": {name: "Current Use Application/removal", doc_type: OTHER, grantors: other, grantees: other}
   "Declaration Of Forfeiture": {name: "Declaration Of Forfeiture", doc_type: OTHER, grantors: other, grantees: other}
   "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
