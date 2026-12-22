@@ -100,6 +100,55 @@ def type_code(raw: str) -> str:
     return _text(raw).rstrip(", ").split(":", 1)[0].strip().upper()
 
 
+_DETAIL_NUMBER = re.compile(r'class="recording-link label-document-number"[^>]*>\s*([^<]+?)\s*<')
+_DETAIL_FIELD = re.compile(
+    r'bold-dark-text[^"]*">\s*([A-Za-z ]+?)\s*</p>\s*</div>\s*<div[^>]*>(.*?)</div>', re.S
+)
+_DETAIL_SIDE = re.compile(
+    r"<h4[^>]*>\s*(DIRECT|INDIRECT|GRANTOR|GRANTEE)\s*</h4>\s*<ul[^>]*>(.*?)</ul>", re.S
+)
+_LI = re.compile(r"<li[^>]*>(.*?)</li>", re.S)
+_LEGAL_TABLE = re.compile(r"Legal Descriptions\s*</h3>\s*<table[^>]*>(.*?)</table>", re.S)
+_CELL = re.compile(r"<t([hd])[^>]*>(.*?)</t[hd]>", re.S)
+
+
+def parse_detail(page: str) -> dict[str, Any] | None:
+    """A day with one document: the site opens its detail page instead of the result list."""
+    number = _DETAIL_NUMBER.search(page)
+    if number is None or "Document Details" not in page:
+        return None
+    fields = {_text(k): _text(v) for k, v in _DETAIL_FIELD.findall(page)}
+    filed = re.search(r"\d{1,2}/\d{1,2}/\d{4}", fields.get("Recording Date", ""))
+    grantors: list[str] = []
+    grantees: list[str] = []
+    for side, items in _DETAIL_SIDE.findall(page):
+        names = grantors if side in _GRANTOR_SIDE else grantees
+        for item in _LI.findall(items):
+            n = _text(item)
+            if n and n not in names:
+                names.append(n)
+    legal = []
+    table = _LEGAL_TABLE.search(page)
+    if table is not None:
+        heads = [_text(v) for k, v in _CELL.findall(table.group(1)) if k == "h"]
+        cells = [_text(v) for k, v in _CELL.findall(table.group(1)) if k == "d"]
+        for i, v in enumerate(cells):
+            if v and heads:
+                legal.append(f"{heads[i % len(heads)]} {v}")
+    kind = fields.get("Document Type", "")
+    return {
+        "number": _text(number.group(1)),
+        "filed": filed.group(0) if filed else "",
+        "code": type_code(kind) if kind else "",
+        "book": None,
+        "page": None,
+        "legal": [" ".join(legal)] if legal else [],
+        "grantors": grantors,
+        "grantees": grantees,
+        "refs": list(dict.fromkeys(_text(r) for r in _REF.findall(page))),
+    }  # fmt: skip
+
+
 def parse_docs(page: str) -> list[dict[str, Any]]:
     """One dict per document block: number, filed, code, book, page, legal, parties, refs."""
     docs = []
@@ -168,6 +217,9 @@ class HelionDrr(DayIndexAdapter):
         url = self._origin() + action
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
+        if total is None and (single := parse_detail(answer)) is not None:
+            return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1,
+                             docs=[single])  # fmt: skip
         if total is None:
             raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
         docs = parse_docs(answer)

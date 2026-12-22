@@ -600,6 +600,38 @@ def test_helion_reads_an_empty_day() -> None:
     assert (found.total, found.read, found.docs) == (0, 0, [])
 
 
+HEL_DETAIL = (
+    "<h1>Document Details</h1>"
+    '<strong class="recording-link label-document-number">2019-000123</strong>'
+    '<div class="row"><div class="col"><p class="font-size-h5 bold-dark-text line-h">'
+    'Recording Date</p></div><div class="col"><p><span>02/17/2019 12:00:00 AM</span></p></div>'
+    '<div class="row"><div class="col"><p class="font-size-h5 bold-dark-text line-h">'
+    'Document Type</p></div><div class="col"><p>LIS PENDENS</p></div>'
+    '<h4 class="header-h5 bold-dark-text">GRANTOR</h4><ul class="list-unstyled">'
+    "<li>TESTOWNER A</li><li>TESTOWNER B</li></ul>"
+    '<h4 class="header-h5 bold-dark-text">GRANTEE</h4><ul class="list-unstyled">'
+    "<li>TESTOWNER C</li></ul>"
+    '<h3 class="header-h4">Legal Descriptions</h3><table class="table-condensed"><thead><tr>'
+    "<th>Section</th><th>Township</th><th>Range</th></tr></thead><tbody><tr><td>01</td>"
+    "<td>39</td><td>03E</td></tr></tbody></table>"
+)
+
+
+def test_helion_reads_a_day_with_one_document_as_its_detail_page() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, (HEL_HOME if method == "GET" else HEL_DETAIL)
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="WA", county_fips="53073")
+    found = a.search(DAY)
+    assert (found.total, found.read) == (1, 1)
+    doc = found.docs[0]
+    assert (doc["number"], doc["filed"]) == ("2019-000123", "02/17/2019")
+    assert doc["code"] == "LIS PENDENS"
+    assert (doc["grantors"], doc["grantees"]) == (["TESTOWNER A", "TESTOWNER B"], ["TESTOWNER C"])
+    assert doc["legal"] == ["Section 01 Township 39 Range 03E"]
+    assert hel.parse_detail("<p>oops</p>") is None
+
+
 # --- Computer Arts --------------------------------------------------------------------------
 
 CA_BASE = "https://rec.test/"
