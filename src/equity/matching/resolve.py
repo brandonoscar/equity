@@ -2212,7 +2212,7 @@ STATES: dict[str, dict[str, Any]] = {
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
                      "co.douglas.property_sales", "co.statewide.last_sale",
-                     "co.weld.property_sales"]},
+                     "co.washington.property_sales", "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -2257,7 +2257,9 @@ STATES: dict[str, dict[str, Any]] = {
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
            # DOR's sale data file: every sale of the roll year in all 67 counties (prices,
            # no names), keyed <FIPS5>-<PARCEL_ID> as the NAL roll is.
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf",
+                     "fl.franklin.property_sales", "fl.gilchrist.property_sales",
+                     "fl.suwannee.property_sales", "fl.wakulla.property_sales"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -2388,13 +2390,15 @@ STATES: dict[str, dict[str, Any]] = {
     # sheriff's sales name no one: owed by the owner of the APN (or address) they cite.
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
                     "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales",
-                    "nv.elko.delinquent_taxes", "nv.humboldt.delinquent_taxes",
+                    "nv.douglas.delinquent_taxes", "nv.elko.delinquent_taxes",
+                    "nv.eureka.delinquent_taxes", "nv.humboldt.delinquent_taxes",
                     "nv.lander.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
                     # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
-                    "deeds": ["nv.clark.property_sales", "nv.humboldt.property_sales",
+                    "deeds": ["nv.clark.property_sales", "nv.douglas.property_sales",
+                              "nv.eureka.property_sales", "nv.humboldt.property_sales",
                               "nv.lander.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1542). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1551). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,11 +17,11 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 14 | 22 | 11 | parcels (1), recorder (3), sales (5), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 25 | 45 | 11 | recorder (12), sales (4), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -45,7 +45,7 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
-| NV | 17 | 8 | 22 | 0 | parcels (3), recorder (3), sales (4), court (2), tax (4), other (6) | — |
+| NV | 17 | 10 | 26 | 0 | parcels (3), recorder (3), sales (6), court (2), tax (6), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
@@ -263,6 +263,7 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | Larimer County | 08069 | Court cases | `co.larimer.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Washington County | 08121 | Sales / transfers | `co.washington.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Weld County | 08123 | Sales / transfers | `co.weld.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CT
@@ -334,6 +335,8 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | Citrus County | 12017 | Court cases | `fl.citrus.civil` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Duval County | 12031 | Recorder index | `fl.duval.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Duval County | 12031 | Court cases | `fl.duval.sheriff_writ_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Franklin County | 12037 | Sales / transfers | `fl.franklin.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
+| Gilchrist County | 12041 | Sales / transfers | `fl.gilchrist.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Hernando County | 12053 | Recorder index | `fl.hernando.or` | bulk | free | by hand | every 168 h |  |  |  |  |
 | Hernando County | 12053 | Court cases | `fl.hernando.civil.filings` | bulk | free | by hand |  |  |  |  |  |
 | Highlands County | 12055 | Recorder index | `fl.highlands.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -367,8 +370,10 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | Putnam County | 12107 | Recorder index | `fl.putnam.or` | bulk | free | by hand | every 168 h |  |  |  |  |
 | Santa Rosa County | 12113 | Recorder index | `fl.santa_rosa.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarasota County | 12115 | Tax | `fl.sarasota.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Suwannee County | 12121 | Sales / transfers | `fl.suwannee.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Volusia County | 12127 | Other | `fl.volusia.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Wakulla County | 12129 | Recorder index | `fl.wakulla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wakulla County | 12129 | Sales / transfers | `fl.wakulla.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 
 ## GA
 
@@ -976,9 +981,13 @@ Cost model as the source rows state it: free (1542). Adapters never log in or pa
 | Clark County | 32003 | Other | `nv.las_vegas.building_permits_archive` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.code_enforcement` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
+| Douglas County | 32005 | Sales / transfers | `nv.douglas.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
+| Douglas County | 32005 | Tax | `nv.douglas.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Elko County | 32007 | Recorder index | `nv.elko.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Elko County | 32007 | Tax | `nv.elko.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Esmeralda County | 32009 | Recorder index | `nv.esmeralda.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Eureka County | 32011 | Sales / transfers | `nv.eureka.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
+| Eureka County | 32011 | Tax | `nv.eureka.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Humboldt County | 32013 | Sales / transfers | `nv.humboldt.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Humboldt County | 32013 | Tax | `nv.humboldt.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 | Lander County | 32015 | Sales / transfers | `nv.lander.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |

@@ -26,10 +26,12 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.adams.property_sales` | Adams County | every sale | 1901 on | 770,885 | seller, buyer | `CO` |
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |
 | CO | `co.douglas.property_sales` | Douglas County | every sale | all years | 686,995 | seller, buyer | `CO` |
+| CO | `co.washington.property_sales` | Washington County | every document in the assessor's history | 2016-12-11 on | 6,922 | seller, buyer | `CO` |
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
+| FL | `fl.franklin.property_sales` | Franklin County | every sale | 2016-12-11 on | 18,669 | seller, buyer | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
@@ -45,6 +47,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.douglas.property_sales` | Douglas County | every document in the assessor's history | 2016-12-11 on | 44,509 | seller, buyer | `NV-COUNTIES` |
 | NV | `nv.humboldt.property_sales` | Humboldt County | every document in the assessor's history | 2016-12-11 on | 25,185 | seller, buyer | `NV-COUNTIES` |
 | NV | `nv.lander.property_sales` | Lander County | every document in the assessor's history | 2016-12-11 on | 8,828 | seller, buyer | `NV-COUNTIES` |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
@@ -222,6 +225,9 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | Source | Run | Key check |
 |---|---|---|
 | `nv.clark.property_sales` | `NV-COUNTIES` | PARCEL is the 11-digit APN padded with spaces; `nv.clark.parcels` PARCEL the same digits (whitespace is removed from both) |
+| `nv.douglas.property_sales` | `NV-COUNTIES` | Property ID as printed; no Douglas parcel layer is loaded yet |
+| `co.washington.property_sales` | `CO` | Property ID = `co.statewide.parcels` parcel_id (73 of 80 sampled) |
+| `fl.franklin.property_sales` | `FL` | Property ID without dashes = `fl.statewide.parcels` PARCEL_ID (79 of 80 sampled) |
 | `nv.humboldt.property_sales` | `NV-COUNTIES` | Property ID without dashes = `nv.humboldt.parcels` Name (90 of 90 sampled) |
 | `nv.lander.property_sales` | `NV-COUNTIES` | Property ID = `nv.lander.parcels` dsp_strap (84 of 90 sampled) |
 | `co.weld.property_sales` | `CO` | PARCELNO = `co.statewide.parcels` parcel_id (12-digit Weld parcel number) |

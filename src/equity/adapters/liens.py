@@ -27,7 +27,8 @@ Config keys:
                       or the platform's home when `sites` is given)
                       or gsa_export (+ url: a county's GSA Corp. records search, export: t (tax
                       accounts) or s (sales), search: {form field: value}: one search read
-                      whole as CSV, equity.adapters.gsa_search). With date_fields: [first,
+                      whole as CSV, or from its results pages with read: pages,
+                      equity.adapters.gsa_search). With date_fields: [first,
                       last] (the form's date fields) one search per calendar year from
                       first_day (YYYY-MM-DD); without, one partition
   sites               listing: {key: county name | {county, urls}}: one site per county on one
@@ -271,6 +272,7 @@ Config keys:
                       does; the field must be in `select`
   skip_names          name values that are separators, not parties (e.g. AND/OR)
   extra_pii           more fields pseudonymized in recorded fixtures (e.g. an apartment address)
+  book_page           [book field, page field] of the recorded document, when the row has them
   link_from           file apis: {page, pattern}: the file's address changes with each issue
                       (a quarter in its name), so it is the first link on `page` whose href
                       matches the regex `pattern`; `url` is the fallback and the base_url.
@@ -1759,15 +1761,17 @@ class LienAdapter(Adapter):
             first, last = (str(f) for f in cfg["date_fields"])
             end = date.fromisoformat(params["to"]) - timedelta(days=1)  # both days are included
             search |= {first: params["from"], last: str(end)}
-        content = export_csv(self.client, self.base_url, str(cfg["export"]), search)
-        rows = self._file_rows(content) if content else []
+        found = export_csv(self.client, self.base_url, str(cfg["export"]), search,
+                             pages=cfg.get("read") == "pages")  # fmt: skip
+        rows = self._file_rows(found.content) if found.content else []
         keep = [str(f) for f in cfg.get("select") or ()]
         absent = sorted(f for f in keep if rows and f not in rows[0])
         if absent:
             raise LienConfigError(f"{self.source_id}: the export has no column {absent}")
         rows = [{f: r[f] for f in keep} for r in rows] if keep else rows
         rows = rows[: int(limit)] if limit else rows
-        body = canonical_json({"url": self.base_url, "search": search, "rows": rows})
+        hidden = {"hidden": found.hidden} if found.hidden else {}
+        body = canonical_json({"url": self.base_url, "search": search, "rows": rows, **hidden})
         return Fetched(self.source_id, self.base_url, datetime.now(UTC), 200, body,
                        "application/json")  # fmt: skip
 
@@ -1887,7 +1891,15 @@ class LienAdapter(Adapter):
         groups: dict[str, list[Mapping[str, Any]]] = {}
         amend = cfg.get("amendments")
         amended: dict[str, list[Mapping[str, Any]]] = {}
-        for raw in json.loads(fetched.content).get("rows") or []:
+        data = json.loads(fetched.content)
+        if data.get("hidden"):  # results the source counted and did not list (gsa_export)
+            gap = {"search": data["search"], "not_listed": data["hidden"]}
+            ctx = RecordContext(fetched, self._county({}), f"search-{stable_id(str(gap))}",
+                                "search", gap)  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="search_rows_missing",
+                           target_table="instrument", detail=gap)  # fmt: skip
+        for raw in data.get("rows") or []:
             row = self._derive(raw)
             if cfg.get("listed_on"):  # a current list with no per-row date: the fetch date
                 listed = cfg.get("list_date") or fetched.retrieved_at.date()
@@ -1936,13 +1948,14 @@ class LienAdapter(Adapter):
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
                 price = None
+            book, page = (_text(first.get(f)) for f in cfg.get("book_page") or ("", ""))
             premises, premises_row = self._property(first)
             yield ctx.source_record()
             if premises_row is not None:
                 yield NormalizedRow("address", premises_row)
             yield ctx.fact(
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
-                book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
+                book=book, page=page, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,

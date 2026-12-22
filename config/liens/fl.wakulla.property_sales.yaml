@@ -1,0 +1,47 @@
+source_id: fl.wakulla.property_sales
+state: FL
+county_fips: "12129"   # Wakulla County
+# Wakulla County Property Appraiser's sales by parcel, from the county's GSA records search
+# (Advanced Search for Sales), read from its results pages:
+# its CSV export is an empty file:
+# rows from 2016-12-11 on. One row per parcel and recorded document: number, date,
+# document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
+# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# date is the deed's or the recording's is not stated.
+# Documents are cited by Official Records book and page. fl.wakulla.recorder_index has
+# the clerk's own index, with no price or parcel. The state's sale qualification reason is kept in words. fl.dor.sdf has the state's
+# sales with no names.
+# The search counts a few sales it lists on no page (up to about 2%): each shortfall is a
+# data_issue search_rows_missing.
+# Left out: sale_note (free text) and the current owner's mailing address (not part of the sale).
+api: gsa_export
+url: https://wakullafl-search.gsacorp.io
+export: s
+read: pages
+date_fields: ["query[sale][dos_min]", "query[sale][dos_max]"]
+first_day: 2016-12-11
+select: [property_id, sale_date, sale_price, instrument_number, book, page, instrument_code,
+         instrument_description, reason_description, seller_name, buyer_name]
+date_field: sale_date
+uid: [instrument_number, book, page, property_id, sale_date, instrument_code]
+book_page: [book, page]
+doc_type:
+  field: instrument_code
+  map: {"WD": DEED, "QC": DEED, "CT": DEED, "CR": DEED, "PR": DEED, "LD": DEED, "TD": DEED,
+        "GD": DEED, "SA": COURT_ORDER, "OD": COURT_ORDER, "OR": COURT_ORDER}
+  default: OTHER
+doc_type_raw: {field: [instrument_description, instrument_code]}
+consideration: sale_price
+facts: {sale_validity: reason_description}
+parties:
+  - role: grantor
+    name: seller_name
+  - role: grantee
+    name: buyer_name
+parcel: {kind: pin, field: property_id, county_fips: "12129", strip: "-"}
+terms:
+  url: https://wakullafl-search.gsacorp.io/
+  summary: "Wakulla County FL property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages (footer: 'Copyright © 2023 Wakulla County. All rights reserved.')."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

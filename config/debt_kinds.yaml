@@ -399,7 +399,9 @@ sources:
   al.dor.state_held_tax_land: tax_delinquency       # bid in to the State at tax sale
   ky.jefferson.delinquent_tax_bills: tax_delinquency
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
+  nv.douglas.delinquent_taxes: tax_delinquency
   nv.elko.delinquent_taxes: tax_delinquency
+  nv.eureka.delinquent_taxes: tax_delinquency
   nv.humboldt.delinquent_taxes: tax_delinquency
   nv.lander.delinquent_taxes: tax_delinquency
   ny.albany.delinquent_parcels: tax_delinquency

@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 
 from equity.adapters.base import FetchRequest
-from equity.adapters.gsa_search import GsaSearchError, export_csv, search_form
+from equity.adapters.gsa_search import GsaSearchError, export_csv, sales_rows, search_form
 from equity.adapters.http import PoliteClient
 from equity.adapters.liens import LIENS_DIR, LienConfigError, lien_adapter_for, load_lien_config
 
@@ -126,7 +126,10 @@ def test_an_export_that_is_not_the_search_is_refused() -> None:
         export_csv(Site(TAX, "").client(), "https://x.test", "t", {})
     with pytest.raises(GsaSearchError, match="no field"):
         export_csv(Site(TAX, "").client(), "https://x.test", "t", {"query[nope]": "1"})
-    assert export_csv(Site(SALE, "No records found.").client(), "https://x.test", "s", {}) == b""
+    assert (
+        export_csv(Site(SALE, "No records found.").client(), "https://x.test", "s", {}).content
+        == b""
+    )
     with pytest.raises(GsaSearchError, match="no /search/tax form"):
         search_form("<html></html>", "t")
 
@@ -140,3 +143,111 @@ def test_a_missing_column_or_half_a_date_window_is_an_error(tmp_path: Any) -> No
     path.write_text(text.replace("first_day: 2016-12-11\n", ""))
     with pytest.raises(LienConfigError, match="first_day together"):
         load_lien_config(path)
+
+
+HEAD = (
+    "<thead><tr><th>Instrument /<br>Official Record</th><th>Sale Date</th><th>QU</th>"
+    "<th>Reason</th><th>Property ID</th><th>Price</th><th>Grantor /<br>Grantee</th></tr></thead>"
+)
+
+
+def _sale(number: str) -> str:
+    return (
+        f'<tr ><td><abbr title="Warranty Deed">WD</abbr> <a href="x">{number}</a></td>'
+        '<td>Jan 30, 2026</td><td><abbr title="Unqualified">U</abbr/</td>'
+        '<td><abbr title="Corrective">11</abbr/</td>'
+        '<td><a href="/p">19-10-14-0284-0002-0130</a> <span>[</span><a>GIS</a>]</td>'
+        '<td>$1,100</td><td><span title="Grantee">TESTOWNER B</span><br>'
+        '<span title="Grantor">TESTOWNER A &amp; C</span></td></tr>'
+    )
+
+
+def _results(numbers: list[str], pages: int = 2, count: int = 61) -> str:
+    rows = "".join(_sale(n) for n in numbers)
+    return f"({count} results, page 1 of {pages})<table>{HEAD}<tbody>{rows}</tbody></table>"
+
+
+class Paged(Site):
+    second: tuple[str, ...] = ("61",)
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("/search/adv/s/2"):
+            return 200, _results(list(self.second)).encode(), ""
+        return super().get(url, headers, timeout)
+
+
+FULL = [str(n) for n in range(1, 61)]
+
+
+def test_results_pages_are_read_when_the_export_is_empty() -> None:
+    site = Paged("", _results(FULL))
+    rows = _load("fl.gilchrist.property_sales", site, **{"from": "2026-01-01", "to": "2027-01-01"})
+    deeds = _of(rows, "instrument")
+    assert not _of(rows, "data_issue")
+    assert len(deeds) == 61 and {d["doc_type"] for d in deeds} == {"DEED"}
+    assert {d["consideration"] for d in deeds} == {Decimal("1100")}
+    assert {str(d["recorded_on"]) for d in deeds} == {"2026-01-30"}
+    assert {r["parcel_uid"] for r in _of(rows, "instrument_parcel")} == {"12041-191014028400020130"}
+    names = {(p["raw_name"]) for p in _of(rows, "party")}
+    assert names == {"TESTOWNER A & C", "TESTOWNER B"}
+    assert {f["value_text"] for f in _of(rows, "instrument_fact")} == {"Corrective"}
+
+
+def test_a_missing_page_row_or_a_changed_column_is_refused() -> None:
+    for shown, count, message in (
+        (FULL, 70, "pages hold 61 results, the search found 70"),
+        (FULL, 60, "pages hold 61 results, the search found 60"),
+        (FULL[:59], 61, "page 1 of 2 is not full"),
+    ):
+        site = Paged("", _results(shown, count=count))
+        with pytest.raises(GsaSearchError, match=message):
+            export_csv(site.client(), "https://x.test", "s", {}, pages=True)
+    with pytest.raises(GsaSearchError, match="columns changed"):
+        sales_rows(_results(["1"]).replace("Price", "Amount"))
+    with pytest.raises(GsaSearchError, match="without a table"):
+        sales_rows("<html></html>")
+
+
+def test_a_sale_the_site_counts_but_does_not_list_is_an_issue() -> None:
+    site = Paged("", _results(FULL, count=62))
+    rows = _load("fl.gilchrist.property_sales", site, **{"from": "2026-01-01", "to": "2027-01-01"})
+    (issue,) = _of(rows, "data_issue")
+    assert issue["issue_code"] == "search_rows_missing"
+    assert "'not_listed': 1" in str(issue["detail"]) or '"not_listed": 1' in str(issue["detail"])
+    assert len(_of(rows, "instrument")) == 61
+
+
+def test_an_empty_last_page_is_the_unlisted_sales() -> None:
+    class Empty(Paged):
+        def get(
+            self, url: str, headers: Mapping[str, str], timeout: float
+        ) -> tuple[int, bytes, str]:
+            if url.endswith("/s/2"):
+                return 200, b"<h3>Search Results</h3>", ""
+            return super().get(url, headers, timeout)
+
+    site = Empty("", _results(FULL, count=61))
+    found = export_csv(site.client(), "https://x.test", "s", {}, pages=True)
+    assert found.hidden == 1 and found.content.count(b"\n") == 61
+    site = Empty("", _results(FULL[:59], count=61))  # the short page is the last with rows
+    assert export_csv(site.client(), "https://x.test", "s", {}, pages=True).hidden == 2
+
+
+def test_a_page_row_can_cite_book_and_page() -> None:
+    (row,) = sales_rows(_results(["2500/9"]))
+    assert (row["Instrument Number"], row["Book"], row["Page"]) == ("", "2500", "9")
+
+
+def test_book_and_page_are_kept_when_there_is_no_instrument_number() -> None:
+    head = SALE.splitlines()[0].replace('"Sale Note"', "Book,Page")
+    row = (
+        '28-06S-01W-1051-0001-0020,2017-02-03,100,,WD,"Warranty Deed",01,"Qualified by Deed",'
+        '"TESTOWNER A","TESTOWNER B",1437,729\n'
+    )
+    site = Site(f"{head}\n{row}", "(1 result, page 1 of 1)")
+    rows = _load("fl.franklin.property_sales", site, **{"from": "2017-01-01", "to": "2018-01-01"})
+    (deed,) = _of(rows, "instrument")
+    assert (deed["book"], deed["page"], deed["doc_type"]) == ("1437", "729", "DEED")
+    assert [r["parcel_uid"] for r in _of(rows, "instrument_parcel")] == [
+        "12037-2806S01W105100010020"
+    ]
