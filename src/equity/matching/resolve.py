@@ -2719,7 +2719,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale"],
     "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
     "MD-COUNTIES": ["md.montgomery.last_sale"],
-    "MI-COUNTIES": ["mi.grand_traverse.last_sale"],
+    "MI-COUNTIES": ["mi.grand_traverse.last_sale", "mi.midland.parcel_sales"],
     "MI-DETROIT": ["mi.wayne.last_sale"],
     "NV-WASHOE": ["nv.washoe.last_sale"],
     "OH": ["oh.mahoning.last_sale"],

@@ -452,16 +452,13 @@ both ids:
 | `de.new_castle.property_sales` | `DE` | PARCELID ('0600400010') = `de.newcastle.parcels` PARCELNO (found) |
 | `az.coconino.property_sales` | `AZ-COUNTIES` | APN ('11357202') = `az.coconino.parcels` APN (found) |
 
-Not wired: `ok.creek.sales_history` (Assessor account number) and `mi.midland.parcel_sales`
-(ParcelNumber): the repo has no Creek or Midland owner layer yet.
+Wired: `mi.midland.parcel_sales` (ParcelNumber) joins `mi.midland.parcels` in `MI-COUNTIES`
+(13,200 of 13,355 sale parcels match). Not wired: `ok.creek.sales_history` is keyed by the
+Assessor account number, while `ok.creek.parcels` maps `parcelid` as its parcel id; every sale
+account matches the layer's `account` field, so wiring needs that layer's id changed first.
 
-Notes for the owner: the Ottawa licence (worldwide, commercial use allowed) requires the
-attribution "Data provided by Ottawa County, Michigan (Geospatial Insights & Solutions)"
-(`use_restrictions: [attribution_required]`). The Nassau Property Appraiser sells CAMA and GIS
-extract files on order; the free hosted SaleHistory layer read here is not one of them.
-Licking's layers are a live join to each parcel's last three transfers, so only the latest
-(T1) is read; earlier transfers of a parcel in an older layer are lost when it sells again.
-Ottawa publishes only arm's-length sales.
+Held, not added: Nassau FL sales history (the Property Appraiser sells its CAMA and GIS
+extracts) and Ottawa MI arm's-length sales (Ottawa sources wait on the owner).
 
 Checked and not added:
 
