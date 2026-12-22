@@ -80,6 +80,11 @@ pa.northampton.civil_judgments:
   min_interval_s: 2.0
 pa.northampton.suit_judgments:
   min_interval_s: 2.0
+# Washington County (PA) judgment index on C-Track (src/equity/adapters/ctrack_judgments.py): two
+# searches a week of entries, then one or two small requests per kept case (about 45,000 cases in
+# ten years). No rate is stated.
+pa.washington.civil_judgments:
+  min_interval_s: 1.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

@@ -1,0 +1,95 @@
+# Washington County (PA) Prothonotary: the judgment index of the county's C-Track public portal
+# (https://efile.ctrack.washingtoncourts.us/portal). Read by
+# src/equity/adapters/ctrack_judgments.py (see its docstring).
+#
+# The portal's own judgment search answers by entry date, back to the 1980s; no login (needed for
+# documents only), key, CAPTCHA or fee (checked 2026-12-22).
+platform: ctrack_judgments
+source_id: pa.washington.civil_judgments
+county: Washington
+fips: "42125"
+api_url: https://portal-api.ctrack.washingtoncourts.us/
+portal_url: https://efile.ctrack.washingtoncourts.us/portal/search
+court_uuid: 3d764b2a-2faa-4613-aac6-7da3b06325f4
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), as the other
+# Pennsylvania court sources. TODO(Brandon): confirm the window for judgments.
+first_day: 2016-12-11
+# How each case classification is read: the first prefix the county's words start with. A
+# classification no prefix matches is read like a civil action, with a data_issue
+# 'case_category_unmapped'. judgment_type is 'other' for liens and 'money' for the rest, as in the
+# CountySuite counties.
+case_classes:
+  "Civil NR - Municipal Lien": {filing_kind: certified_copy, judgment_type: other}
+  "Civil NR - Lien": {filing_kind: certified_copy, judgment_type: other}
+  "Civil NR - Judgment - MDJ/JP Transcript": {court_level: justice, filing_kind: transcript}
+  "Civil NR - Judgment - Confession of Judgment": {entry_method: confession}
+  "Civil NR - Judgment - Foreign Judgments": {filing_kind: certified_copy}
+  "Civil NR - Judgment - Transfer Judgment": {filing_kind: certified_copy}
+  "Civil NR": {}
+  "Civil - ": {}
+# What each index entry type is, with how the judgment was entered where the type says so.
+types:
+  judgment:
+    "Amount (AMT)": null
+    "Default Judgment (DEF)": default
+    "Consent Judgment (CON)": consent
+    "Consent Award (CAW)": consent
+    "Summary Judgment (SUM)": summary
+    "Judgment on Arbitration Award (JAA)": arbitration_award
+    "Judgment on Verdict (JVR)": trial
+    "Judgement on Decision (JDC)": trial
+    "Judgment on Order (JOR)": null
+    "Order for Judgment (ORD)": null
+    "Judgment (JDG)": null
+    "Final Judgment (FNJ)": null
+  assigned: ["Assignment of Judgment (ASM)"]
+  execution_issued: ["Writ of Execution (WEX)", "Execution (EXC)"]
+  revived: ["Writ of Revival (WRV)", "Revived Judgment (REV)", "Revival"]
+  # A new amount for a lien already indexed.
+  amended: ["Amended Lien (ALN)"]
+  # Not a judgment: waivers of lien, notices, writs on a municipal claim, possession, a judgment
+  # for the defendant (non pros), and awards, verdicts and requests before judgment is entered.
+  ignore:
+    - "Waiver or No Lien Agreement (WAV)"
+    - "Writ of Scire Facias (WSF)"
+    - "Amended Writ of Scire Facias (ASF)"
+    - "Scire Facias (SCF)"
+    - "Suggestion and Averment (SVG)"
+    - "Lis Pendens (LIS)"
+    - "Judgment of Non Pros (NON)"
+    - "Declaratory Judgment (DCL)"
+    - "Possession (POS)"
+    - "Writ of Possession (WPO)"
+    - "Ejectment (EJT)"
+    - "Ejectment/Possession (ETP)"
+    - "Reissued Writ (REI)"
+    - "Stipulation (STI)"
+    - "Praecipe for Judgment (PRJ)"
+    - "Arbtiration Award (ARB)"
+    - "Amended Arbitration Award (AAR)"
+    - "Verdict (VER)"
+    - "Amended Verdict (AVR)"
+    - "Molded Verdict (MVR)"
+    - "Decision (DEC)"
+    - "Miscellaneous (MIS)"
+    - "Limitation of Liens (LOL)"
+# Index statuses that end a judgment. Not ends: Active, Migrated, Assigned, Opened (the lien
+# stays while the case is defended), Release Revoked.
+end_statuses:
+  "Satisfied": satisfied
+  "Released": satisfied
+  "Released and Notice Withdrawn": satisfied
+  "Partially Satisfied": partial_satisfaction
+  "Vacated": vacated
+  "Entered in Error": vacated
+# Excluded by word. Family and orphans' court matters: repo policy. Criminal cost judgments:
+# TODO(Brandon), as in.hamilton leaves them out. A waiver of liens is not a debt.
+excluded_words: ["FAMILY", "ORPHANS", "REGISTER OF WILLS", "DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM", "MARRIAGE", "ADOPTION", "CRIMINAL COST", "WAIVER OF LIENS"]
+terms:
+  url: https://efile.ctrack.washingtoncourts.us/portal/search
+  summary: "Washington County PA C-Track public portal: the page's own judgment, case, party and docket searches (JSON), free, no login, CAPTCHA, key or account; a login is needed for documents, which are not read. The search page shows no terms of use or disclaimer. portal-api.ctrack.washingtoncourts.us/robots.txt answers HTTP 404 and the portal host answers its own page there (no rules). Family, orphans' court and criminal cost matters are not read; parties marked non-public are skipped."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+# TODO(Brandon): the UJS Case Records Public Access Policy (204 Pa. Code 213.71-213.81) was not
+# reviewed against reading a county's own portal by week.

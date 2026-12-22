@@ -29,6 +29,7 @@ from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.countysuite_listing import all_countysuite_listing_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
+from equity.adapters.ctrack_judgments import all_ctrack_judgment_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
     CookBurials,
@@ -270,6 +271,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_countysuite_listing_adapters(),  # the same on CountySuite's older ASP.NET search
+    *all_ctrack_judgment_adapters(),  # Pennsylvania prothonotary judgments on C-Track
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/
