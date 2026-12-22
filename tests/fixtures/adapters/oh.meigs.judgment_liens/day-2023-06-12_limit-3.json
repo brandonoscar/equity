@@ -1,0 +1,44 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "$6,628.01",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/12/2023",
+   "lien": {
+    "Court": "COUNTY",
+    "Rendered Date": "08/22/2018"
+   },
+   "number": "23-CJ-085",
+   "parties": [
+    {
+     "address": [
+      "2089 TEST ST",
+      "6297 TEST ST",
+      "COLUMBUS , OH 43218"
+     ],
+     "name": "TESTOWNER E43528 NA",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "7343 TEST ST",
+      "MIDDLEPORT , OH 45760"
+     ],
+     "name": "TESTOWNER 52CCEC",
+     "role": "debtor"
+    }
+   ],
+   "status": "Open",
+   "type": "CERTIFICATE OF JUDGMENT"
+  }
+ ],
+ "day": "2023-06-12",
+ "listed": 1
+}

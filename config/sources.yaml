@@ -75,6 +75,20 @@ pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
+# search per day filed (more over 25 parties) plus one page per case. No rate is stated.
+oh.allen.judgment_liens:
+  min_interval_s: 3.0
+oh.auglaize.judgment_liens:
+  min_interval_s: 3.0
+oh.meigs.judgment_liens:
+  min_interval_s: 3.0
+oh.washington.judgment_liens:
+  min_interval_s: 3.0
+# Ohio common pleas clerk on CaseLook (src/equity/adapters/caselook.py): one search per day filed
+# plus two pages per lien. No rate is stated.
+oh.crawford.judgment_liens:
+  min_interval_s: 2.0
 # Pennsylvania prothonotaries on the PSI viewer (src/equity/adapters/psi_prothonotary.py): one
 # search per day of cases opened plus one POST per case with a judgment. No rate is stated;
 # Cumberland's server drops connections now and then.

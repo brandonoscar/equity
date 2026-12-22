@@ -75,7 +75,7 @@ codes:
   "AST": {name: "Assessment Lien", doc_type: HOA_LIEN, grantors: creditor, grantees: debtor}
   "ASTR": {name: "Affidavit of Successor Trustee", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "ATL": {name: "Attorney's Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "ATODD": {name: "Affidavit of Transfer on Death Deed", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ATODD": {name: "Affidavit of Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
   "ATR": {name: "Affidavit of Trustee", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AU": {name: "Assignment of UCC", doc_type: OTHER, grantors: other, grantees: other}
   "BA": {name: "Bankruptcy", doc_type: OTHER, grantors: other, grantees: other}
