@@ -2426,7 +2426,7 @@ STATES: dict[str, dict[str, Any]] = {
                                      "nd.sargent.parcels",
                                      "nd.sioux.parcels",
                                      "nd.steele.parcels",
-                                     "nd.burleigh.parcels",
+                                     "nd.bismarck.parcels", "nd.burleigh.parcels",
                                      "nd.cass.parcels",
                                      "nd.grandforks.parcels",
                                      "nd.morton.parcels",
@@ -2441,7 +2441,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land"],
            "owners": ["mn.statewide.parcels", "mn.metro.parcels", "mn.beltrami.parcels",
                       "mn.carver.parcels", "mn.goodhue.parcels", "mn.kandiyohi.parcels",
-                      "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels"],
+                      "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels",
+                      "mn.clay.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
@@ -2914,7 +2915,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels", "wa.pierce.parcels"],
+                      "wa.kitsap.parcels", "wa.pierce.parcels",
+                      "wa.douglas.parcels"],
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},
@@ -2978,7 +2980,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "oh.lorain.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                                "oh.pickaway.parcels", "oh.stark.parcels", "oh.summit.parcels",
                                "oh.tuscarawas.parcels", "oh.wayne.parcels", "oh.delaware.parcels",
-                               "oh.union.parcels"],
+                               "oh.union.parcels",
+                               "oh.montgomery.parcels"],
                     "deeds": ["oh.cuyahoga.last_transfer", "oh.cuyahoga.parcel_sales",
                               "oh.clermont.property_sales", "oh.franklin.transfers_010",
                               "oh.franklin.transfers_020_277", "oh.franklin.transfers_410_610",
