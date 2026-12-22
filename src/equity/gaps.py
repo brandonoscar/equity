@@ -33,6 +33,7 @@ from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.cds_public_inquiry import PLATFORM as CDS_PUBLIC_INQUIRY_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
+from equity.adapters.cogov_index import PLATFORM as COGOV_INDEX_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
@@ -119,6 +120,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,
         CDS_PUBLIC_INQUIRY_PLATFORM,
+        COGOV_INDEX_PLATFORM,
     )
     for d in platform_configs(platform)
 )

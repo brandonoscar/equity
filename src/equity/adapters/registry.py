@@ -25,6 +25,7 @@ from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
+from equity.adapters.cogov_index import cogov_index_adapters
 from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
@@ -276,6 +277,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
+    *cogov_index_adapters(),  # Dimensional Concepts cogov clerk indexes (OK)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)

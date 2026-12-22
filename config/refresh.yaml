@@ -422,6 +422,8 @@ publisher_updates:
   # (LandmarkWeb, by recording day): neither site states a posting cadence.
   fl.gadsden.recorder_index: null
   fl.walton.recorder_index: null
+  # Canadian OK (Dimensional Concepts cogov index, by 7-day window): no publisher calendar.
+  ok.canadian.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
   pa.dauphin.recorder_index: null
