@@ -604,8 +604,13 @@ def test_nc_deed_ref_reads_only_a_full_book_and_page() -> None:
     got = [a._deed({"sourceref": ref}) for ref in (
         "Deed Book/Page 003893/02370", "Deed Book/Page 003322/00044",
         "Deed Book/Page 000000/00000", "Deed Book/Page 001841/00000",
-        "37155_931070971300", "", None)]  # fmt: skip
-    assert got == [("3893", "2370"), ("3322", "44"), *[(None, None)] * 5]
+        "Deed Book/Page 0/730", "Deed Book/Page /", "Deed Book/Page 0111DC/000236",
+        "Deed Book/Page 757/30", "Deed Book and Page 5050481", "Deed Book and Page 50504811",
+        "Deed Book and Page 5050000", "Deed Book and Page 0", "37155_931070971300", "",
+        None)]  # fmt: skip
+    none = (None, None)
+    assert got == [("3893", "2370"), ("3322", "44"), *[none] * 5, ("757", "30"),
+                   ("505", "481"), *[none] * 6]  # fmt: skip
 
 
 @pytest.mark.parametrize(
