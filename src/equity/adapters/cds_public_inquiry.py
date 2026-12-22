@@ -417,6 +417,12 @@ class PublicInquiry(Adapter):
             r["legal"] = TEST_LEGAL if r["legal"] else ""
         return canonical_json(data)
 
+    @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Values scrub_fixture writes that name nobody: the test legal description
+        (tests/test_fixture_privacy.py allows exactly these)."""
+        return frozenset({TEST_LEGAL})
+
     # --- rows -----------------------------------------------------------------------------
 
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
