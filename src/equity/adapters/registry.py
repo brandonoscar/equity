@@ -117,6 +117,7 @@ from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.missoula_research import missoula_research_adapters
+from equity.adapters.mn_ecrv import MnEcrv
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
@@ -204,6 +205,7 @@ _ALL: tuple[type[Adapter], ...] = (
     DCBusiness,
     BaltimoreCitationLiens,
     DouglasTaxLiens,
+    MnEcrv,  # Minnesota eCRV public search: every completed sale certificate (deeds)
     TexasStratMapParcels,
     *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
     CookCountyParcels,

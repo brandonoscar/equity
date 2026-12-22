@@ -322,6 +322,11 @@ mt.missoula.recorder_index:
 sc.greenwood.recorder_index:
   min_interval_s: 3.0
 
+# Minnesota eCRV public search (src/equity/adapters/mn_ecrv.py): one form post per county and
+# month (more when a month is over the site's maximum): one every 3 s.
+mn.statewide.ecrv:
+  min_interval_s: 3.0
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
