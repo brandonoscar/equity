@@ -332,7 +332,14 @@ from python_calamine import CalamineWorkbook
 from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
-from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.base import (
+    Adapter,
+    Fetched,
+    FetchRequest,
+    HealthReport,
+    NormalizedRow,
+    SourceColumns,
+)
 from equity.adapters.http import USER_AGENT, PoliteClient
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
@@ -399,6 +406,7 @@ class LienConfigError(ValueError):
 @dataclass(frozen=True)
 class LienConfig:
     data: Mapping[str, Any]
+    path: Path | None = None  # the YAML it was read from (None: built in code)
 
     def __getitem__(self, key: str) -> Any:
         return self.data[key]
@@ -415,6 +423,128 @@ class LienConfig:
             out |= set(_fields((p.get("address") or {}).get("line1")))
         out |= set(_fields((self.data.get("property_address") or {}).get("line1")))
         return tuple(sorted(out | set(self.data.get("extra_pii") or ())))
+
+
+# Row keys are the publisher's own columns (or its headers, normalized by _header) and every
+# row carries every column: the data contract checks all mapped columns (equity.contracts).
+DENSE_APIS = ("arcgis", "ckan", "carto", "xlsx", "csv", "html", "pdf", "xml")
+# Socrata's JSON leaves a row's null values out, so only the row keys are checked. Listing
+# rows are built by this module's parsers, not read from publisher columns: no contract.
+SPARSE_APIS = ("socrata",)
+
+
+def _names(spec: Any) -> list[str]:
+    """Field names in a str | list config value (dicts and constants name none)."""
+    if isinstance(spec, str):
+        return [spec] if spec else []
+    if isinstance(spec, list):
+        return [str(x) for x in spec if isinstance(x, str) and x]
+    return []
+
+
+def derived_fields(cfg: Mapping[str, Any]) -> set[str]:
+    """Fields this module (or equity.adapters.deeds) computes from others: they are not the
+    publisher's columns, so the data contract does not require them."""
+    out = {str(k) for k in (cfg.get("join_fields") or {})}
+    out |= {str(k) for k in (cfg.get("regex_fields") or {})}
+    out |= {str(k) for k in (cfg.get("const") or {})}
+    split = cfg.get("address_split")
+    if isinstance(split, Mapping):
+        out |= {f"{split.get('prefix', '')}{k}" for k in ("line1", "city", "state", "zip")}
+    note = cfg.get("split_note")
+    if isinstance(note, Mapping) and note.get("into"):
+        out.add(str(note["into"]))
+    if cfg.get("caption_field"):
+        out |= {"caption_plaintiff", "caption_defendant"}
+    for key in ("listed_on", "row_key"):
+        if isinstance(cfg.get(key), str):
+            out.add(str(cfg[key]))
+    for key in ("as_of", "prefix_date"):
+        spec = cfg.get(key)
+        if isinstance(spec, Mapping):
+            out.add(str(spec.get("field") if key == "as_of" else spec.get("name")))
+    enrich = cfg.get("enrich")
+    for one in enrich if isinstance(enrich, list) else [enrich] if enrich else []:
+        out |= {str(c) for c in one.get("columns") or ()}  # another table's columns
+    return out
+
+
+@dataclass(frozen=True)
+class LienColumns:
+    """What lien_source_columns finds: single columns, any-one-of groups (a config list,
+    whose parts may be blank or differ from file to file), and the row keys among them."""
+
+    singles: tuple[str, ...]
+    groups: tuple[tuple[str, ...], ...]
+    key_singles: tuple[str, ...]
+    key_groups: tuple[tuple[str, ...], ...]
+
+    @property
+    def columns(self) -> tuple[str, ...]:
+        grouped = {c for g in (*self.groups, *self.key_groups) for c in g}
+        return tuple(sorted({*self.singles, *grouped}))
+
+
+def lien_source_columns(cfg: Mapping[str, Any]) -> LienColumns:
+    """The publisher's columns a lien, deed or sale config reads. A field named alone must be
+    in every fetch with rows; of a list (party names [NAME, NAME_1], uid [case_number, case]),
+    one is enough, as the adapter reads them. Fields computed here (derived_fields) are not
+    the publisher's and are left out; a list holding one is not checked."""
+    refs: list[Any] = []
+    for key in ("date_field", "amount", "consideration", "instrument_number", "executed_on",
+                "released_on", "lapse_date", "satisfied_flag", "book", "page",
+                "county_name_field", "address_split", "caption_field", "uid"):  # fmt: skip
+        value = cfg.get(key)
+        refs.append(value.get("field") if isinstance(value, Mapping) else value)
+    for key in ("doc_type", "doc_type_raw"):
+        value = cfg.get(key)
+        if isinstance(value, Mapping):
+            refs += [value.get("field"), *_names(value.get("flags"))]
+    for party in cfg.get("parties") or ():
+        refs += [party.get("name"), *(str(k) for k in party.get("when") or {})]
+        address = party.get("address") or {}
+        refs += [address.get(key) for key in ("line1", "city", "state", "zip")]
+    prop = cfg.get("property_address") or {}
+    refs += [prop.get(key) for key in ("line1", "city", "state", "zip")]
+    parcel = cfg.get("parcel") or {}
+    refs += [parcel.get(key) for key in ("field", "borough", "block", "lot")]
+    for spec in (cfg.get("facts") or {}).values():
+        refs.append(spec.get("field") if isinstance(spec, Mapping) else spec)
+    for key, parts in (("surplus", ("winning_bid", "held_on", "paid")),
+                       ("forced_sale", ("date",)),
+                       ("amendments", ("field", "uid", "original"))):  # fmt: skip
+        spec = cfg.get(key) or {}
+        refs += [spec.get(part) for part in parts]
+    status = (cfg.get("forced_sale") or {}).get("status")
+    if isinstance(status, Mapping):
+        refs.append(status.get("field"))
+    for event in cfg.get("tax_sale_events") or ():
+        if event.get("date") != tax_sale_events.LISTED:
+            refs.append(event.get("date"))
+        refs += [event.get(part) for part in ("amount", "tax_year", "certificate", "status")]
+        refs += [str(k) for k in event.get("when") or {}]
+    derived = derived_fields(cfg)
+
+    def split(values: Iterable[Any]) -> tuple[set[str], set[tuple[str, ...]]]:
+        singles: set[str] = set()
+        groups: set[tuple[str, ...]] = set()
+        for value in values:
+            names = _names(value)
+            if len(names) == 1 or isinstance(value, str):
+                singles |= set(names) - derived
+            elif names and not set(names) & derived:
+                groups.add(tuple(sorted(set(names))))
+        return singles, groups
+
+    singles, groups = split(refs)
+    key_singles, key_groups = split([cfg.get("uid"), cfg.get("date_field")])
+    return LienColumns(
+        singles=tuple(sorted(singles)),
+        # A group with a column named alone is met whenever that column is there.
+        groups=tuple(sorted(g for g in groups if not set(g) & singles)),
+        key_singles=tuple(sorted(key_singles)),
+        key_groups=tuple(sorted(key_groups)),
+    )
 
 
 def _fields(spec: Any) -> list[str]:
@@ -504,7 +634,7 @@ def load_lien_config(path: Path) -> LienConfig:
     ):
         raise LienConfigError(f"{path.name}: also_datasets needs api socrata, single_partition "
                               "and a dataset and rename on each")  # fmt: skip
-    return LienConfig(data)
+    return LienConfig(data, path)
 
 
 def _check_amendments(path: Path, spec: Any) -> None:
@@ -1245,6 +1375,30 @@ class LienAdapter(Adapter):
         if api == "socrata":
             return (("socrata", f"{cfg['portal']}/api/views/{cfg['dataset']}.json"),)
         return None
+
+    @classmethod
+    def source_columns(cls) -> SourceColumns | None:
+        """None for a config built in code (its adapter fetches its own way) and for rows a
+        parser here builds rather than reads from publisher columns."""
+        api = str(cls.config.get("api", "socrata"))
+        path = cls.config.path
+        if path is None or api not in (*DENSE_APIS, *SPARSE_APIS) or cls.config.get("html_blocks"):
+            return None
+        found = lien_source_columns(cls.config.data)
+        try:
+            name = path.resolve().relative_to(CONFIG_DIR.parent).as_posix()
+        except ValueError:
+            name = path.as_posix()
+        return SourceColumns(config_path=name, columns=found.columns,
+                             required=found.key_singles, dense=api in DENSE_APIS,
+                             alternatives=found.groups,
+                             required_alternatives=found.key_groups)  # fmt: skip
+
+    def raw_rows(self, fetched: Fetched) -> list[Mapping[str, Any]] | None:
+        if self.source_columns() is None:
+            return None
+        rows = json.loads(fetched.content).get("rows")
+        return list(rows) if isinstance(rows, list) else None
 
     @property
     def held(self) -> bool:

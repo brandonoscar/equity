@@ -274,6 +274,8 @@ def api_adapter_for(cfg: ApiParcelConfig) -> type[ApiParcelAdapter]:
             "order_by": cfg.order,
             "pii_fields": base.pii_fields,
             "health_where": "1=1",
+            # Socrata's JSON leaves out a row's null values; CKAN records carry every field.
+            "dense_rows": cfg.api == "ckan",
             "__module__": __name__,
         },
     )

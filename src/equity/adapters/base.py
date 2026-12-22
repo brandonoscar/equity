@@ -53,6 +53,32 @@ class HealthReport:
     rows: int | None = None
 
 
+@dataclass(frozen=True)
+class SourceColumns:
+    """The publisher's columns a config-driven adapter reads, as its config names them: the
+    derived half of the source's data contract (equity.contracts)."""
+
+    config_path: str  # the config the columns were read from, for messages
+    columns: tuple[str, ...]  # every source column the config's mappings reference
+    # The columns every non-empty fetch must carry on at least one row even when the API
+    # leaves out empty values (Socrata's JSON omits a null): the row keys (parcel id, uid,
+    # date), without which no row is written.
+    required: tuple[str, ...]
+    # True when every fetched row carries every column the publisher sent (ArcGIS attributes,
+    # CSV and workbook headers, CKAN records): then every column is checked, not only the
+    # required ones.
+    dense: bool
+    # Groups of columns of which a fetch needs only one: a config list whose parts may be
+    # blank, or differ from file to file or layer to layer ('Case' in one year's workbook,
+    # 'Case Number' in the next). A column in a group is not required on its own.
+    alternatives: tuple[tuple[str, ...], ...] = ()
+    required_alternatives: tuple[tuple[str, ...], ...] = ()  # groups holding a row key
+    mapped: tuple[str, ...] = ()  # the config's canonical field names (parcel configs)
+    # Mapping entries the derivation could not read as columns or constants: a config form
+    # the contract does not know, so a column it reads would go unchecked.
+    unreadable: tuple[str, ...] = ()
+
+
 class Adapter(ABC):
     source_id: ClassVar[str]
     adapter_version: ClassVar[str]
@@ -79,6 +105,17 @@ class Adapter(ABC):
         """Every ArcGIS layer and Socrata dataset this source's rows come from, as (api, url),
         when their metadata alone says whether the source changed (equity.change_gate). None
         (the default): no such marker, so a due refresh always rebuilds."""
+        return None
+
+    @classmethod
+    def source_columns(cls) -> SourceColumns | None:
+        """The source columns the config reads (equity.contracts). None (the default): the
+        adapter's rows are not checked against a contract."""
+        return None
+
+    def raw_rows(self, fetched: Fetched) -> list[Mapping[str, Any]] | None:
+        """The publisher's records in a fetched body, keyed by source column, as the contract
+        checks them. None (the default): the body has no such records."""
         return None
 
 

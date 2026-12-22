@@ -1,0 +1,5 @@
+# Data contract override for config/states/nc.yaml (format: src/equity/contracts.py).
+# The derived contract already fails a build when a mapped column is missing from a fetch;
+# this pins the fields a lead needs, so a config edit that unmaps one fails the tests too.
+source_id: nc.statewide.parcels
+mapped: [parcel_id, owner1, mail_line1, total_value, tax_year]

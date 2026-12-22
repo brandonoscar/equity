@@ -21,7 +21,7 @@ from typing import Any
 
 import duckdb
 
-from equity import judgment_filings
+from equity import contracts, judgment_filings
 from equity.adapters.base import Adapter, Fetched, FetchRequest
 from equity.adapters.rows import fetch_id, fetch_log_row
 from equity.schema.bulk import load_bulk
@@ -48,6 +48,11 @@ def store_raw(fetched: Fetched, raw_dir: Path) -> Path:
 def load_fetched(
     con: duckdb.DuckDBPyConnection, adapter: Adapter, fetched: Fetched, raw_path: Path, clock: Clock
 ) -> LoadStats:
+    """Load one fetch. Its raw records are first checked against the source's data contract
+    (equity.contracts): a mapped column the publisher renamed or dropped raises ContractError
+    before any row is loaded, so a lake build stops instead of storing the source without it
+    (the raw response is already stored for a look)."""
+    contracts.enforce(adapter, fetched)
     stats = LoadStats()
     load_rows(con, "source", [dict(adapter.source_row())], clock, stats)
     log = fetch_log_row(fetched, type(adapter).__name__, adapter.adapter_version, str(raw_path))

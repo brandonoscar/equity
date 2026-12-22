@@ -77,7 +77,13 @@ import yaml
 
 from equity.adapters.arcgis import ArcGISQuery, fetch_all, get_json
 from equity.adapters.arcgis_adapter import ArcGISCountyAdapter
-from equity.adapters.base import Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.base import (
+    Fetched,
+    FetchRequest,
+    HealthReport,
+    NormalizedRow,
+    SourceColumns,
+)
 from equity.adapters.building import PARCEL_COLUMNS as BUILDING_COLUMNS
 from equity.adapters.building import parcel_facts
 from equity.adapters.http import PoliteClient
@@ -112,6 +118,13 @@ VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
 PII_CANONICAL = ("owner1", "owner2", "mail_line1", "mail_line2", "mail_full",
                  "situs_line1", "situs_full")  # fmt: skip
+# Mapping forms (config/states/README.md): dict keys naming a source column or a list of
+# them, keys giving a value without reading a column, and the options some forms take. A key
+# outside these is a form the data contract cannot read (equity.contracts).
+COLUMN_FORMS = ("year_of", "first_of", "nyc_bbl10", "present", "positive", "lookup", "join",
+                "date_of", "mmddyy")  # fmt: skip
+VALUE_FORMS = ("const", "as_retrieved")
+FORM_OPTIONS = ("codes", "century_pivot")
 _TRUE = {"Y", "YES", "T", "TRUE", "H", "HX", "HOMESTEAD", "ENROLLED"}
 _FALSE = {"N", "NO", "F", "FALSE", "NOT ENROLLED", "NON-HOMESTEAD", "NON HOMESTEAD", "NONHOMESTEAD"}
 
@@ -300,29 +313,40 @@ class StateConfig:
     @property
     def source_fields(self) -> tuple[str, ...]:
         names = {self.order_by}
-        names |= {v for v in self.fields.values() if isinstance(v, str)}
-        names |= {str(x) for v in self.fields.values() if isinstance(v, list) for x in v}
-        names |= {str(v["year_of"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "year_of" in v}  # fmt: skip
-        names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
-        names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
-        names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
-        names |= {str(v["present"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "present" in v}  # fmt: skip
-        names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
-        names |= {str(v["positive"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "positive" in v}  # fmt: skip
-        names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
-        for i in range(self.layer_count):
-            spec = self.county_spec(i)
-            if "field" in spec:
-                names.add(str(spec["field"]))
+        for spec in self.fields.values():
+            names |= set(spec_columns(spec))
+        return tuple(sorted(names | set(self.county_fields)))
+
+    @property
+    def county_fields(self) -> tuple[str, ...]:
+        """The column(s) each layer reads its county from (none for a constant county)."""
+        names = {str(s["field"]) for i in range(self.layer_count)
+                 if "field" in (s := self.county_spec(i))}  # fmt: skip
         return tuple(sorted(names))
+
+    @property
+    def key_fields(self) -> tuple[str, ...]:
+        """The columns no row is written without: the parcel id's, and the county's when
+        every layer reads it from the same column (else see county_fields)."""
+        counties = self.county_fields if len(self.county_fields) == 1 else ()
+        return tuple(sorted({*spec_columns(self.fields["parcel_id"]), *counties}))
+
+    @property
+    def unreadable_fields(self) -> tuple[str, ...]:
+        """`fields` entries that are neither a column, a list of columns, nor a known form:
+        the contract could not tell which column they read."""
+        known = {*COLUMN_FORMS, *VALUE_FORMS, *FORM_OPTIONS}
+        bad = []
+        for canonical, spec in sorted(self.fields.items()):
+            if isinstance(spec, str) and spec:
+                continue
+            if isinstance(spec, list) and spec and all(isinstance(x, str) for x in spec):
+                continue
+            if (isinstance(spec, dict) and not set(spec) - known
+                    and set(spec) & {*COLUMN_FORMS, *VALUE_FORMS}):  # fmt: skip
+                continue
+            bad.append(f"fields.{canonical}: {spec!r}")
+        return tuple(bad)
 
     @property
     def pii_fields(self) -> tuple[str, ...]:
@@ -334,6 +358,24 @@ class StateConfig:
             elif isinstance(spec, dict) and "join" in spec:
                 mapped |= {str(x) for x in spec["join"]}
         return tuple(sorted(mapped | set(self.extra_pii)))
+
+
+def spec_columns(spec: Any) -> tuple[str, ...]:
+    """The source columns one `fields` mapping reads: a column, a list of columns, or the
+    column(s) a COLUMN_FORMS dict names; () for a constant or an unknown form."""
+    if isinstance(spec, str):
+        return (spec,)
+    if isinstance(spec, list):
+        return tuple(str(x) for x in spec)
+    out: list[str] = []
+    if isinstance(spec, dict):
+        for key in COLUMN_FORMS:
+            value = spec.get(key)
+            if isinstance(value, list):
+                out.extend(str(x) for x in value)
+            elif value is not None:
+                out.append(str(value))
+    return tuple(out)
 
 
 def load_config(path: Path) -> StateConfig:
@@ -562,6 +604,23 @@ class StateParcelAdapter(ArcGISCountyAdapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.params = {"page_size": self.config.page_size}
         self.client = client or PoliteClient(min_interval_s=self.config.min_interval_s)
+
+    # Every fetched row carries every requested column (ArcGIS returns nulls as nulls).
+    dense_rows: ClassVar[bool] = True
+
+    @classmethod
+    def source_columns(cls) -> SourceColumns:
+        cfg = cls.config
+        # Layers that read the county from different columns: each fetch has its layer's.
+        layered = (cfg.county_fields,) if len(cfg.county_fields) > 1 else ()
+        return SourceColumns(config_path=_config_name(cfg.path), columns=cfg.source_fields,
+                             required=cfg.key_fields, dense=cls.dense_rows,
+                             alternatives=layered, required_alternatives=layered,
+                             mapped=tuple(sorted(cfg.fields)),
+                             unreadable=cfg.unreadable_fields)  # fmt: skip
+
+    def raw_rows(self, fetched: Fetched) -> list[Mapping[str, Any]]:
+        return list(self.attributes(fetched))
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -1045,6 +1104,14 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         if not (lines or city or zip5):
             return None
         return normalized_address(" ".join(lines), city, st, zip5)
+
+
+def _config_name(path: Path) -> str:
+    """A config path relative to the repository (as messages print it)."""
+    try:
+        return path.resolve().relative_to(CONFIG_DIR.parent).as_posix()
+    except ValueError:
+        return path.as_posix()
 
 
 def adapter_for(cfg: StateConfig) -> type[StateParcelAdapter]:
