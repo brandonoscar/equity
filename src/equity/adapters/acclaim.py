@@ -105,6 +105,11 @@ class CaptchaRequired(RuntimeError):
     """The site asks for a CAPTCHA (or has switched its CAPTCHA on): stop, never attempt it."""
 
 
+class DayRefused(RuntimeError):
+    """One day's answer cannot be read as that day (no grid, another day's rows, a total that
+    moved): nothing of it is kept, and a lake build leaves the day for its next run."""
+
+
 @dataclass(frozen=True)
 class DocSpec:
     doc_type: str
@@ -590,6 +595,8 @@ class AcclaimRecorderIndex(Adapter):
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
+    # A CAPTCHA, a refused request or a changed page still stops the build.
+    skip_errors: ClassVar[tuple[type[Exception], ...]] = (DayRefused,)
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config(self.config_file)
@@ -695,7 +702,7 @@ class AcclaimRecorderIndex(Adapter):
                 return True
         if cfg.empty_day_echoes_form and _echoes_day(page, cfg, fields):
             return False
-        raise RuntimeError(f"{self.source_id}: no results grid for {day}")
+        raise DayRefused(f"{self.source_id}: no results grid for {day}")
 
     def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
         fields = {
@@ -713,12 +720,12 @@ class AcclaimRecorderIndex(Adapter):
         for page_no in range(2, pages + 1):
             again, more = self._grid(page_no, size)
             if again != total:
-                raise RuntimeError(f"{self.source_id}: {day} total changed while paging")
+                raise DayRefused(f"{self.source_id}: {day} total changed while paging")
             rows.extend(more)
         for r in rows:
             on = record_day(r["recorded"])
             if on is not None and on != day:
-                raise RuntimeError(f"{self.source_id}: the grid for {day} holds a row of {on}")
+                raise DayRefused(f"{self.source_id}: the grid for {day} holds a row of {on}")
         return total, rows
 
     def fetch(self, request: FetchRequest) -> Fetched:

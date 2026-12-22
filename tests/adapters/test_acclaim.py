@@ -943,3 +943,10 @@ def test_captcha_switches_and_released_dates() -> None:
     assert acclaim.released_through("Released through date: 12/9/2026 |") == date(2026, 12, 9)
     assert acclaim.released_through("Verified through: 12/16/2026 | Last CFN") == date(2026, 12, 16)
     assert acclaim.released_through("As of 12/17/2026") is None
+
+
+def test_a_build_leaves_an_unreadable_day_but_never_a_captcha() -> None:
+    skip = acclaim.AcclaimRecorderIndex.skip_errors
+    assert issubclass(acclaim.DayRefused, skip)
+    assert not issubclass(acclaim.CaptchaRequired, skip)
+    assert not issubclass(RuntimeError, skip)

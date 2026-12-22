@@ -117,8 +117,8 @@ shows a bot check, so its terms could not be read, and nothing was built. Someon
 - **Some vital and military records had been stored.** About 200 rows (mostly West Virginia
   "out of county death" entries, a few death certificates and discharge papers) passed the
   exclusion list under unexpected names, and the first upload copied some to the private bucket.
-  The exclusion now applies to every one of these platforms, the local rows are gone, and the
-  corrected files replace the stored ones on the next uploads.
+  The exclusion now applies to every one of these platforms, the local rows are gone, and
+  the stored files in the seven affected counties were replaced and checked against them.
 - **Loading is about twice as fast**, and one bad day on a county site no longer stops the rest.
 
 ## Still open
