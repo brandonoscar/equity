@@ -1,0 +1,35 @@
+source_id: or.crook.taxlot_sales
+state: OR
+county_fips: "41013"
+# Crook County OR "Taxlots Sales" (county ArcGIS Server gis.crookcountyor.gov,
+# OpenData/TaxlotandTables layer 6; ArcGIS Online item in the Crook County, Oregon organisation;
+# 41,393 rows on 2026-12-22, sale dates 1975-01-17 to 2026-12-18): the assessor's sales with
+# grantor, grantee, price, deed book and number, and the sale id (one sale can cover several
+# accounts, a row each). Loaded as DEED instruments (grantor = GRANTOR_NAME, grantee =
+# GRANTEE_NAME; a grantee is filled on 19,507 rows, a grantor on 34,997); the placeholder
+# 'UNDETERMINED GRANTOR NAME' (6,396 rows, mostly older sales) is not a party. ACCOUNT is the
+# assessor account, the parcel id of or.crook.parcels (on the county-parcels branch, not yet on
+# this one, so the source is not wired into a run).
+api: arcgis
+layer_url: https://gis.crookcountyor.gov/server/rest/services/OpenData/TaxlotandTables/MapServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, ACCOUNT, MAPTAXLOT, SALE_ID, SALES_DATE, SALES_PRICE, GRANTOR_NAME,
+         GRANTEE_NAME, BOOK, NUMBER]
+date_field: SALES_DATE
+partition: oid                 # object ids 1 to 41,393
+oid_window: 10000
+uid: [SALE_ID, ACCOUNT]
+doc_type: DEED
+doc_type_raw: Crook County OR assessor sale
+consideration: SALES_PRICE
+skip_names: [UNDETERMINED GRANTOR NAME]
+parties:
+  - {role: grantor, name: GRANTOR_NAME}
+  - {role: grantee, name: GRANTEE_NAME}
+parcel: {kind: pin, field: ACCOUNT, county_fips: "41013"}   # = or.crook.parcels ACCOUNT
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c79f54155fab4e9082a3dca07c7948f7
+  summary: "Crook County OR item 'Taxlots Sales' (Crook County, Oregon ArcGIS organisation) on the county's own ArcGIS Server, public MapServer table, free, no login, token or fee. Item licenseInfo (read 2026-12-22) is a disclaimer only: no warranty, 'prepared for reference purposes only and should not be used ... for survey or engineering purposes', assessor data 'may not be current'; no license grant, use, resale or redistribution clause. gis.crookcountyor.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

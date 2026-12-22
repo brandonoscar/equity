@@ -2214,7 +2214,10 @@ STATES: dict[str, dict[str, Any]] = {
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
                      "co.douglas.property_sales", "co.statewide.last_sale",
-                     "co.weld.property_sales"]},
+                     "co.weld.property_sales",
+                     # Arapahoe assessor sales 2020-2024 (price, qualified flag, no names),
+                     # keyed as the state parcel number (co.statewide parcel_id).
+                     "co.arapahoe.assessor_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -2336,7 +2339,9 @@ STATES: dict[str, dict[str, Any]] = {
            # Buncombe and Chatham sales (grantor, grantee, book/page), keyed as parno; Pitt
            # sales (price, book/page, no names), its account number looked up to the parno PIN.
            "deeds": ["nc.buncombe.property_sales", "nc.chatham.parcel_sales",
-                     "nc.pitt.parcel_sales"],
+                     "nc.pitt.parcel_sales",
+                     # Wilson recent sales (grantor, deed book/page, deed type) by parno PIN.
+                     "nc.wilson.three_year_sales"],
            "record_owners": ["nc.raleigh.building_permits"]},
     "AZ-COCHISE": {"debtors": ["az.cochise.tax_liens", "az.cochise.tax_deed_auction"],
                    "owners": ["az.cochise.parcels"],
@@ -2534,7 +2539,9 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
                       "or.klamath.parcels", "or.umatilla.parcels"],
-           "deeds": ["or.jackson.latest_sales"]},
+           # Deschutes: each taxlot's two latest sales (seller, buyer, recording number), one
+           # source per slot, keyed as MAP_TAXLOT.
+           "deeds": ["or.jackson.latest_sales", "or.deschutes.sales_1", "or.deschutes.sales_2"]},
     "SC": {"debtors": ["sc.horry.delinquent_tax_sale", "sc.york.tax_sale",
                        "sc.beaufort.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
@@ -2619,7 +2626,10 @@ STATES: dict[str, dict[str, Any]] = {
                               "oh.stark.property_sales",
                               # Summit 2014-2020 sales (grantor, grantee, no instrument) by
                               # parcelid; Licking transfers 2022 on (names, instrument) by Parcel.
-                              "oh.summit.parcel_sales_2014_2020", "oh.licking.transfers"],
+                              "oh.summit.parcel_sales_2014_2020", "oh.licking.transfers",
+                              # Lake transfers 2018-2022 (price, instrument type, no names) by
+                              # the dashed PIN.
+                              "oh.lake.parcel_sales_2018_2022"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
     "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
                     "courts": FEDERAL_COURTS,

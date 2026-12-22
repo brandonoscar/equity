@@ -1,0 +1,37 @@
+source_id: or.deschutes.sales_1
+state: OR
+county_fips: "41017"
+# Deschutes County OR "Sales Table" (county ArcGIS Server maps.deschutes.org, OpenData/TablesFD
+# layer 9; ArcGIS Online item in the Deschutes County organisation; 109,682 taxlot rows on
+# 2026-12-22, one per taxlot): the assessor's (ORCATS) two most recent sales of each taxlot,
+# each with recording number ('2012-47203' in Book_Page), price, seller, buyer and the ratio-study
+# code and description ('33 CONFIRMED SALE', '08 GRANTOR/GRANTEE ARE THE SAME'). This config
+# reads sale 1, the latest (102,254 rows dated, 1928 to 2026; 37 carry a future year
+# such as 2044 or 4004 and are left out by the where); or.deschutes.sales_2 reads sale 2. A sale
+# moves from slot 1 to slot 2 when the taxlot sells again, so the same recording can sit in both
+# sources. Loaded as DEED instruments (grantor = Seller_1, grantee = Buyer_1). Taxlot is the
+# 13-character map-and-taxlot number, the same as or.deschutes.parcels MAP_TAXLOT.
+api: arcgis
+layer_url: https://maps.deschutes.org/arcgis/rest/services/OpenData/TablesFD/MapServer/9
+where: "Sales_Date_1 <= CURRENT_DATE"   # drops the 37 future-dated typos
+order_by: [OBJECTID]
+select: [OBJECTID, Taxlot, Book_Page_1, Reject_Code_1, Reject_Description_1, Total_Sales_Price_1,
+         Sales_Date_1, Seller_1, Buyer_1]
+date_field: Sales_Date_1
+partition: oid                 # object ids 1 to 109,682
+oid_window: 10000
+uid: [Taxlot, Book_Page_1, Sales_Date_1]
+doc_type: DEED
+doc_type_raw: Deschutes County OR assessor sale
+consideration: Total_Sales_Price_1
+facts: {sale_validity: Reject_Description_1}
+parties:
+  - {role: grantor, name: Seller_1}
+  - {role: grantee, name: Buyer_1}
+parcel: {kind: pin, field: Taxlot, county_fips: "41017"}   # = or.deschutes.parcels MAP_TAXLOT
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0e5089bd9f814b798ed26c077c24f6c7
+  summary: "Deschutes County OR item 'Sales Table' (Deschutes County ArcGIS organisation, owner DeschutesCo, tags Open Data) on the county's own ArcGIS Server, public MapServer table, free, no login, token or fee. Item licenseInfo (read 2026-12-22) is a warranty and liability disclaimer only ('Deschutes County makes no warranty ... shall assume no liability for any errors'); no license grant, use, resale or redistribution clause. maps.deschutes.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/Assessor_Sales_2025/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PIN": "2075-34-2-35-014",
+   "price": 325000,
+   "qu_flg": "Q",
+   "saledate": 1689292800000
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "2071-18-3-23-120",
+   "price": 323000,
+   "qu_flg": "Q",
+   "saledate": 1663286400000
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "2075-34-1-26-002",
+   "price": 1300000,
+   "qu_flg": "Q",
+   "saledate": 1713139200000
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "2075-34-2-35-021",
+   "price": 310000,
+   "qu_flg": "Q",
+   "saledate": 1699142400000
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "2075-34-2-35-030",
+   "price": 415000,
+   "qu_flg": "Q",
+   "saledate": 1693526400000
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "2073-32-2-28-013",
+   "price": 350000,
+   "qu_flg": "Q",
+   "saledate": 1658275200000
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "2071-18-4-11-014",
+   "price": 639900,
+   "qu_flg": "Q",
+   "saledate": 1717977600000
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "2071-18-1-24-008",
+   "price": 710000,
+   "qu_flg": "Q",
+   "saledate": 1677801600000
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "2071-29-4-16-002",
+   "price": 455000,
+   "qu_flg": "Q",
+   "saledate": 1664928000000
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "2075-34-2-35-001",
+   "price": 370000,
+   "qu_flg": "Q",
+   "saledate": 1660780800000
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "2075-34-2-35-025",
+   "price": 408800,
+   "qu_flg": "Q",
+   "saledate": 1703635200000
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "2071-19-4-15-002",
+   "price": 510000,
+   "qu_flg": "Q",
+   "saledate": 1664755200000
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "2075-33-3-09-017",
+   "price": 550000,
+   "qu_flg": "Q",
+   "saledate": 1661385600000
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "2075-22-1-17-003",
+   "price": 900000,
+   "qu_flg": "U",
+   "saledate": 1688083200000
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "2075-22-1-23-008",
+   "price": 871800,
+   "qu_flg": "Q",
+   "saledate": 1670284800000
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "2071-18-1-24-003",
+   "price": 572500,
+   "qu_flg": "Q",
+   "saledate": 1686700800000
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "2071-18-1-25-016",
+   "price": 533000,
+   "qu_flg": "U",
+   "saledate": 1719446400000
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "2075-22-1-25-007",
+   "price": 990000,
+   "qu_flg": "Q",
+   "saledate": 1679961600000
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "2075-22-1-24-020",
+   "price": 740000,
+   "qu_flg": "Q",
+   "saledate": 1663113600000
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "2075-22-1-27-002",
+   "price": 900000,
+   "qu_flg": "Q",
+   "saledate": 1713225600000
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "2075-22-1-27-012",
+   "price": 668500,
+   "qu_flg": "Q",
+   "saledate": 1708473600000
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "2075-33-3-13-009",
+   "price": 800000,
+   "qu_flg": "Q",
+   "saledate": 1695254400000
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "2075-22-1-32-021",
+   "price": 1025000,
+   "qu_flg": "Q",
+   "saledate": 1669766400000
+  },
+  {
+   "OBJECTID": 26,
+   "PIN": "2075-22-1-09-052",
+   "price": 1091530,
+   "qu_flg": "Q",
+   "saledate": 1717977600000
+  },
+  {
+   "OBJECTID": 27,
+   "PIN": "2075-33-4-06-045",
+   "price": 959000,
+   "qu_flg": "Q",
+   "saledate": 1657152000000
+  }
+ ],
+ "where": "1=1"
+}

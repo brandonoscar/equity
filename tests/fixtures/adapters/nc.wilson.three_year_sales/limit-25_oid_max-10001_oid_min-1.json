@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.wilson-co.com/arcgis/rest/services/Tax/Three_Year_Sales/MapServer/0",
+ "rows": [
+  {
+   "DeedBook": "3125",
+   "DeedPage": "316",
+   "GrantorName1": "TESTOWNER 5C4C54",
+   "GrantorName2": "TESTOWNER DFB565",
+   "OBJECTID_1": 1,
+   "PIN": "3713-88-9831.000",
+   "SaleDate": 1751328000000,
+   "SalesAmount": 450000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "2999",
+   "DeedPage": "300",
+   "GrantorName1": "TESTOWNER 47EC87",
+   "GrantorName2": "TESTOWNER 5F17AA",
+   "OBJECTID_1": 2,
+   "PIN": "3723-08-5711.000",
+   "SaleDate": 1672704000000,
+   "SalesAmount": 300000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "2731",
+   "DeedPage": "586",
+   "GrantorName1": "TESTOWNER E733E5",
+   "GrantorName2": "",
+   "OBJECTID_1": 3,
+   "PIN": "3735-48-6194.000",
+   "SaleDate": 1518048000000,
+   "SalesAmount": 74000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3082",
+   "DeedPage": "436",
+   "GrantorName1": "TESTOWNER 27315F",
+   "GrantorName2": "",
+   "OBJECTID_1": 4,
+   "PIN": "3745-47-3986.000",
+   "SaleDate": 1726790400000,
+   "SalesAmount": 0,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3067",
+   "DeedPage": "148",
+   "GrantorName1": "TESTOWNER D25A07",
+   "GrantorName2": "",
+   "OBJECTID_1": 5,
+   "PIN": "3755-27-3961.000",
+   "SaleDate": 1717372800000,
+   "SalesAmount": 83000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3183",
+   "DeedPage": "659",
+   "GrantorName1": "TESTOWNER 4674FC",
+   "GrantorName2": "TESTOWNER 16649A",
+   "OBJECTID_1": 6,
+   "PIN": "3735-87-1615.000",
+   "SaleDate": 1782950400000,
+   "SalesAmount": 233500,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3065",
+   "DeedPage": "413",
+   "GrantorName1": "TESTOWNER D00D4C",
+   "GrantorName2": "TESTOWNER 54EA96",
+   "OBJECTID_1": 7,
+   "PIN": "3735-87-6244.000",
+   "SaleDate": 1716940800000,
+   "SalesAmount": 52000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3175",
+   "DeedPage": "767",
+   "GrantorName1": "TESTOWNER A481F5 LLC",
+   "GrantorName2": "",
+   "OBJECTID_1": 8,
+   "PIN": "3715-15-8823.000",
+   "SaleDate": 1779062400000,
+   "SalesAmount": 239500,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "2755",
+   "DeedPage": "683",
+   "GrantorName1": "TESTOWNER A1A8FC",
+   "GrantorName2": "TESTOWNER 680A60",
+   "OBJECTID_1": 9,
+   "PIN": "3725-95-3289.000",
+   "SaleDate": 1535500800000,
+   "SalesAmount": 55000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3052",
+   "DeedPage": "725",
+   "GrantorName1": "TESTOWNER A16C2A",
+   "GrantorName2": "TESTOWNER DC57D4",
+   "OBJECTID_1": 10,
+   "PIN": "3755-74-3322.000",
+   "SaleDate": 1709078400000,
+   "SalesAmount": 135000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3056",
+   "DeedPage": "253",
+   "GrantorName1": "TESTOWNER 2B3348",
+   "GrantorName2": "",
+   "OBJECTID_1": 11,
+   "PIN": "3765-14-8273.000",
+   "SaleDate": 1711497600000,
+   "SalesAmount": 6000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3129",
+   "DeedPage": "92",
+   "GrantorName1": "TESTOWNER D7DCFC LLC",
+   "GrantorName2": "",
+   "OBJECTID_1": 12,
+   "PIN": "3755-74-1331.000",
+   "SaleDate": 1753315200000,
+   "SalesAmount": 235000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "2808",
+   "DeedPage": "378",
+   "GrantorName1": "TESTOWNER 22630E",
+   "GrantorName2": "TESTOWNER 4C3C3F",
+   "OBJECTID_1": 13,
+   "PIN": "3715-31-1959.000",
+   "SaleDate": 1572480000000,
+   "SalesAmount": 15500,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3045",
+   "DeedPage": "480",
+   "GrantorName1": "TESTOWNER 759DF7",
+   "GrantorName2": "",
+   "OBJECTID_1": 14,
+   "PIN": "3745-11-1911.000",
+   "SaleDate": 1703808000000,
+   "SalesAmount": 155000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3200",
+   "DeedPage": "360",
+   "GrantorName1": "TESTOWNER 8B7602",
+   "GrantorName2": "",
+   "OBJECTID_1": 15,
+   "PIN": "3715-01-5091.000",
+   "SaleDate": 1792108800000,
+   "SalesAmount": 160000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3172",
+   "DeedPage": "142",
+   "GrantorName1": "TESTOWNER 245C77",
+   "GrantorName2": "",
+   "OBJECTID_1": 16,
+   "PIN": "3735-71-9152.000",
+   "SaleDate": 1777248000000,
+   "SalesAmount": 190000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3055",
+   "DeedPage": "441",
+   "GrantorName1": "TESTOWNER 230CA9",
+   "GrantorName2": "TESTOWNER E6738E",
+   "OBJECTID_1": 17,
+   "PIN": "3735-70-5934.000",
+   "SaleDate": 1710979200000,
+   "SalesAmount": 30000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3073",
+   "DeedPage": "157",
+   "GrantorName1": "TESTOWNER C9360F",
+   "GrantorName2": "",
+   "OBJECTID_1": 18,
+   "PIN": "3735-70-0941.000",
+   "SaleDate": 1719878400000,
+   "SalesAmount": 0,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3100",
+   "DeedPage": "114",
+   "GrantorName1": "TESTOWNER D1B012",
+   "GrantorName2": "",
+   "OBJECTID_1": 19,
+   "PIN": "3735-60-3719.000",
+   "SaleDate": 1738195200000,
+   "SalesAmount": 40000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3070",
+   "DeedPage": "153",
+   "GrantorName1": "TESTOWNER CCCE14",
+   "GrantorName2": "TESTOWNER 1CE254",
+   "OBJECTID_1": 20,
+   "PIN": "3734-67-2818.000",
+   "SaleDate": 1719532800000,
+   "SalesAmount": 13500,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3038",
+   "DeedPage": "769",
+   "GrantorName1": "TESTOWNER 4C51E8 LLC",
+   "GrantorName2": "",
+   "OBJECTID_1": 21,
+   "PIN": "3704-77-5793.000",
+   "SaleDate": 1698883200000,
+   "SalesAmount": 225000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3177",
+   "DeedPage": "874",
+   "GrantorName1": "TESTOWNER 2D038D",
+   "GrantorName2": "",
+   "OBJECTID_1": 22,
+   "PIN": "3733-84-6237.000",
+   "SaleDate": 1779926400000,
+   "SalesAmount": 300000,
+   "SalesInstrumentDesc": "SPECIAL WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3026",
+   "DeedPage": "878",
+   "GrantorName1": "TESTOWNER 344382",
+   "GrantorName2": "TESTOWNER BD8C5C",
+   "OBJECTID_1": 23,
+   "PIN": "3724-00-6051.000",
+   "SaleDate": 1690848000000,
+   "SalesAmount": 90000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "2919",
+   "DeedPage": "167",
+   "GrantorName1": "TESTOWNER 183652",
+   "GrantorName2": "",
+   "OBJECTID_1": 24,
+   "PIN": "3723-19-9857.000",
+   "SaleDate": 1631145600000,
+   "SalesAmount": 210000,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  },
+  {
+   "DeedBook": "3201",
+   "DeedPage": "886",
+   "GrantorName1": "TESTOWNER 7A68BC",
+   "GrantorName2": "",
+   "OBJECTID_1": 25,
+   "PIN": "3723-19-0863.000",
+   "SaleDate": 1792972800000,
+   "SalesAmount": 183500,
+   "SalesInstrumentDesc": "WARRANTY DEED"
+  }
+ ],
+ "where": "(SaleDate <= CURRENT_DATE) AND OBJECTID_1 >= 1 AND OBJECTID_1 < 10001"
+}
