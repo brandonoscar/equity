@@ -2191,7 +2191,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "courts": FEDERAL_COURTS, "parcel_on_lien": True,
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
                                "ne.lancaster.parcels", "ne.sarpy.parcels",
-                               "ne.thayer.parcels"],
+                               "ne.thayer.parcels",
+                               "ne.adams.parcels"],
                     # Statewide last sales (prices, no names), keyed as these county rolls are;
                     # Lancaster's qualified sales 2013-2018.
                     "deeds": ["ne.statewide.last_sale",
@@ -2717,7 +2718,12 @@ STATES: dict[str, dict[str, Any]] = {
                       "ca.orange.parcels",
                       "ca.placer.parcels",
                       "ca.sacramento.parcels",
-                      "ca.sanjoaquin.parcels"],
+                      "ca.sanjoaquin.parcels",
+                      "ca.colusa.parcels",
+                      "ca.lake.parcels",
+                      "ca.marin.parcels",
+                      "ca.sanbenito.parcels",
+                      "ca.sutter.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "record_owners": ["ca.san_jose.building_permits_active",
                              "ca.san_jose.building_permits_expired",
@@ -2853,7 +2859,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "or.gilliam.parcels",
                       "or.hood_river.parcels",
                       "or.lake.parcels",
-                      "or.washington.parcels"],
+                      "or.washington.parcels",
+                      "or.columbia.parcels"],
            "deeds": ["or.jackson.latest_sales"]},
     "SC": {"debtors": ["sc.horry.delinquent_tax_sale", "sc.york.tax_sale",
                        "sc.beaufort.delinquent_taxes"],
@@ -3005,7 +3012,7 @@ STATES: dict[str, dict[str, Any]] = {
     # so the national debts and federal courts are what it links.
     "HI": {"debtors": [], "owners": ["hi.statewide.parcels", "hi.honolulu.owners",
                                      "hi.maui.parcels", "hi.maui.owners", "hi.kauai.parcels",
-                                     "hi.kauai.cpr_units"],
+                                     "hi.kauai.cpr_units", "hi.hawaii.parcels"],
            "courts": FEDERAL_COURTS},
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
     "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
