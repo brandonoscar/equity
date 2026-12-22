@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1925). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1926). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -41,7 +41,7 @@ Cost model as the source rows state it: free (1925). Adapters never log in or pa
 | MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
 | NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 24 | 24 | 3 | parcels (24) | parcels (2), other (1) |
-| NE | 93 | 64 | 70 | 4 | parcels (7), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
+| NE | 93 | 64 | 71 | 4 | parcels (8), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 11 | 12 | 1 | parcels (10), tax (1), other (1) | tax (1) |
@@ -1194,6 +1194,7 @@ Cost model as the source rows state it: free (1925). Adapters never log in or pa
 | Thayer County | 31169 | Recorder index | `ne.thayer.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 31173 | Recorder index | `ne.thurston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Valley County | 31175 | Recorder index | `ne.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Washington County | 31177 | Parcels / owners | `ne.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 31177 | Recorder index | `ne.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wayne County | 31179 | Recorder index | `ne.wayne.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Webster County | 31181 | Recorder index | `ne.webster.recorder_index` | html | free | by hand | not stated |  |  |  |  |

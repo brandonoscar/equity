@@ -2192,7 +2192,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
                                "ne.lancaster.parcels", "ne.sarpy.parcels",
                                "ne.thayer.parcels",
-                               "ne.adams.parcels"],
+                               "ne.adams.parcels",
+                               "ne.washington.parcels"],
                     # Statewide last sales (prices, no names), keyed as these county rolls are;
                     # Lancaster's qualified sales 2013-2018.
                     "deeds": ["ne.statewide.last_sale",
