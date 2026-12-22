@@ -172,15 +172,16 @@ from equity.adapters.tx.tarrant_taxroll import (
     TarrantPersonalPropertyDelinquent,
     TarrantTaxRollDelinquent,
 )
+from equity.adapters.tx.williamson_jp import WilliamsonJpCivil
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.ut_judgments import UtWeeklyJudgments
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
-from equity.adapters.ut_judgments import UtWeeklyJudgments
 from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
@@ -360,6 +361,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,

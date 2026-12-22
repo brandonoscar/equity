@@ -1,0 +1,54 @@
+# Williamson County (TX) Justice Courts: civil cases and their judgments from the county's
+# Tyler Odyssey Public Access (src/equity/adapters/tx/williamson_jp.py).
+source_id: tx.williamson.jp_civil_judgments
+base_url: https://judicialrecords.wilco.org/PublicAccess/
+county_fips: "48491"
+# The courts searched (Odyssey location NodeID -> name). The County Clerk, County Courts at Law
+# and District Clerk locations answer 0 cases to a civil filed-date search (checked 2026-12-22
+# on 2026-11-02..06), so only the four justice courts are read.
+courts:
+  "301": JP1
+  "302": JP2
+  "303": JP3
+  "304": JP4
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is read by filing date; a case's judgment comes weeks or months after filing, so a day
+# is read this many days after it (a judgment entered later than that is not seen).
+# TODO(Brandon): the lag. 150 days catches most default judgments on debt claims.
+index_lag_days: 150
+# Kept: the case types (as the search lists them) whose judgments award money. Other civil
+# types (driver's license hearings, occupational licenses) are counted, not read.
+# TODO(Brandon): evictions are kept, as for Harris JP; drop them here if they should not count.
+case_types:
+  Debt Claim: debt_claim
+  Small Claims: small_claims
+  Evictions: eviction
+# A disposition (name as the case page prints it) with "Judgment of $" becomes a judgment row:
+# judgment.judgment_type. Other dispositions (Dismissed..., Order of Nonsuit, Take Nothing
+# Judgment) are counted, not stored as judgments.
+judgment_types:
+  Default Judgment: default
+  Agreed Final Judgment: consent
+  Agreed Judgment: consent
+  Judgment: money
+  Final Judgment: money
+  Summary Judgment: money
+# judgment_detail.entry_method (court level: justice); a type not listed is unknown.
+entry_methods:
+  Default Judgment: default
+  Agreed Final Judgment: agreed
+  Agreed Judgment: agreed
+  Summary Judgment: summary
+# judgment_event, applied to the case's latest money judgment on or before the event's date:
+# dispositions and other events as the page prints them (seen in a sample of 2024 cases).
+disposition_events:
+  Amended Order Vacating Judgment: vacated
+  Order Vacating Judgment: vacated
+other_events:
+  Release of Judgment: satisfied
+terms:
+  url: https://judicialrecords.wilco.org/PublicAccess/default.aspx
+  summary: "Williamson County Records Inquiry (Tyler Odyssey Public Access): anonymous case search, no login, account, CAPTCHA or fee. The only notice is a disclaimer of warranty and liability (\"compiled and made available as a public service\"); no clause on automated access, scraping or bulk use (checked 2026-12-22). robots.txt is 404 on judicialrecords.wilco.org (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml) and sent as equity-records-bot."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -64,6 +64,7 @@ sources:
   tx.harris.district.civil_judgments: court_judgment
   wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
   ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
+  tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment
   fl.hillsborough.civil.cases: court_judgment
