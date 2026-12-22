@@ -134,7 +134,7 @@ rules:
             in.delaware.tax_sale, in.delaware.tax_sale_results, mn.dakota.sheriff_sales,
             mn.wright.tax_forfeited_land, mn.mille_lacs.tax_forfeited_land,
             mn.carlton.tax_forfeited_land_sale, co.douglas.tax_lien_sale,
-            co.saguache.tax_lien_sale, ut.box_elder.tax_sale, ak.kenai_peninsula.land_sale,
+            ut.box_elder.tax_sale, ak.kenai_peninsula.land_sale,
             ak.fairbanks_north_star.tax_foreclosures, ga.dekalb.surplus_property,
             ga.dekalb.excess_funds, nv.washoe.excess_proceeds, az.mohave.excess_proceeds, la.shreveport.adjudicated_property,
             nm.valencia.tax_auction, ks.linn.tax_sale, pa.cumberland.tax_sales, sc.york.tax_sale,
