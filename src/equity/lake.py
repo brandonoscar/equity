@@ -16,19 +16,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
 import time
 import urllib.parse
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.lake_sync import START_FAILED
+from equity.config import CONFIG_DIR
+from equity.lake_sync import START_FAILED, STOPPED
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -462,12 +466,63 @@ def _host(source_id: str) -> str:
 
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     """Unfinished sources grouped by the host they load from, in priority order: one group
-    per parallel loader, so each host still sees one build at a time."""
+    per parallel loader, so each host still sees one build at a time. The hosted recorders
+    (hosted_recorders) are slow sites that need little of a machine, so they share a few jobs."""
+    recorders = hosted_recorders()
     groups: dict[str, list[str]] = defaultdict(list)
-    for sid in plan(parcel_sources()):
-        if not (lake / sid / "_counts.json").exists():
+    for sid in plan([*parcel_sources(), *sorted(recorders.sources)]):
+        if (lake / sid / "_counts.json").exists() or (lake / sid / STOPPED).exists():
+            continue
+        if sid not in groups[_host(sid)]:
             groups[_host(sid)].append(sid)
-    return [{"host": h, "sources": " ".join(s)} for h, s in groups.items()]
+    out, packed = [], []
+    for host, sids in groups.items():
+        if sids and recorders.sources.issuperset(sids):
+            packed.append(sids)
+        elif sids:
+            out.append({"host": host, "sources": " ".join(sids), "parallel": "1",
+                        "push_every": "600"})  # fmt: skip
+    for n in range(min(recorders.jobs, len(packed))):
+        sids = [s for host_sids in packed[n :: recorders.jobs] for s in host_sids]
+        out.append({"host": f"recorders {n + 1}", "sources": " ".join(sids),
+                    "parallel": str(recorders.parallel),
+                    "push_every": str(recorders.push_every_s)})  # fmt: skip
+    return out
+
+
+@dataclass(frozen=True)
+class HostedRecorders:
+    sources: frozenset[str]
+    jobs: int
+    parallel: int
+    push_every_s: int
+
+
+def hosted_recorders() -> HostedRecorders:
+    """The recorder and docket backfills the hosted loader builds (config/hosted_recorders.yaml)."""
+    cfg = yaml.safe_load((CONFIG_DIR / "hosted_recorders.yaml").read_text())
+    return HostedRecorders(frozenset(cfg["sources"]), cfg["jobs"], cfg["parallel"],
+                           cfg["push_every_s"])  # fmt: skip
+
+
+_REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
+
+
+def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
+    """Mark a hosted recorder stopped when its site refused us (a CAPTCHA, a challenge, a login,
+    HTTP 401 or 403), so no later run tries it again until the owner says so. A site that is down
+    or a robots.txt that forbids the page leaves no mark: the first is worth retrying, and the
+    second is checked before any page is read."""
+    from equity.adapters.recorder_platform import ChallengeError
+
+    if source_id not in hosted_recorders().sources:
+        return
+    if not (isinstance(error, ChallengeError) or _REFUSED.search(str(error))):
+        return
+    note = {"at": system_clock().isoformat(), "error": type(error).__name__,
+            "message": str(error)[:300]}  # fmt: skip
+    (lake / source_id / STOPPED).write_text(json.dumps(note, sort_keys=True))
+    print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
 def plan(source_ids: list[str]) -> list[str]:
@@ -558,7 +613,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     when free disk drops below min_free_gb."""
     queue = plan(only or parcel_sources())
     queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
-             and not (LAKE / s / START_FAILED).exists()]  # fmt: skip
+             and not (LAKE / s / START_FAILED).exists()
+             and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
@@ -619,7 +675,11 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        try:
+            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        except Exception as e:
+            note_refusal(args.source_id, e, LAKE)
+            raise
     elif args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":

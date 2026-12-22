@@ -39,7 +39,11 @@ BUCKET = "lake"
 MAX_BYTES = 4_900_000_000
 # Small files that describe a source's build state; push also bundles them, with every
 # finished-part marker, into one _state.json per source so a fresh machine needs one download.
+# A hosted recorder the county's site refused (equity.lake.note_refusal): not built again until
+# the owner says so. Stored with the state, so every machine sees it.
+STOPPED = "_stopped.json"
 STATE_FILES = (
+    STOPPED,
     "_plan.json",
     "_counts.json",
     "_offloaded",

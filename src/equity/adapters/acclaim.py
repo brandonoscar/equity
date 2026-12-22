@@ -58,7 +58,7 @@ from zoneinfo import ZoneInfo
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient
-from equity.adapters.recorder_platform import money
+from equity.adapters.recorder_platform import ChallengeError, money
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR, doc_types
 from equity.matching.orgs import classify, clean
@@ -101,7 +101,7 @@ _TAG = re.compile(r"<[^>]+>")
 _MS_DATE = re.compile(r"^/Date\((-?\d+)\)/$")
 
 
-class CaptchaRequired(RuntimeError):
+class CaptchaRequired(ChallengeError):
     """The site asks for a CAPTCHA (or has switched its CAPTCHA on): stop, never attempt it."""
 
 

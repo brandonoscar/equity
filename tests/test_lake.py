@@ -238,10 +238,69 @@ def test_host_groups_list_unfinished_sources_by_host(
     monkeypatch.setattr(lake, "_host", hosts.__getitem__)
     (tmp_path / "zz.d.zoning").mkdir()
     (tmp_path / "zz.d.zoning" / "_counts.json").write_text("{}")  # finished: left out
+    monkeypatch.setattr(
+        lake, "hosted_recorders", lambda: lake.HostedRecorders(frozenset(), 4, 9, 9)
+    )
+    one = {"parallel": "1", "push_every": "600"}
     assert lake.host_groups(tmp_path) == [
-        {"host": "h1", "sources": "fl.a.parcels fl.b.parcels"},
-        {"host": "h2", "sources": "ny.c.parcels"},
+        {"host": "h1", "sources": "fl.a.parcels fl.b.parcels", **one},
+        {"host": "h2", "sources": "ny.c.parcels", **one},
     ]
+
+
+def test_recorders_share_jobs_but_a_site_never_spans_two(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hosts = {"fl.a.parcels": "h1", "fl.a.recorder_index": "h1", "ne.a.recorder_index": "ne",
+             "ne.b.recorder_index": "ne", "oh.a.recorder_index": "oh", "wv.a.recorder_index": "wv",
+             "wv.b.recorder_index": "down"}  # fmt: skip
+    recs = frozenset(s for s in hosts if s.endswith("recorder_index"))
+    monkeypatch.setattr(lake, "parcel_sources", lambda: ["fl.a.parcels"])
+    monkeypatch.setattr(lake, "_host", hosts.__getitem__)
+    monkeypatch.setattr(lake, "hosted_recorders", lambda: lake.HostedRecorders(recs, 2, 25, 1800))
+    (tmp_path / "wv.b.recorder_index").mkdir()
+    (tmp_path / "wv.b.recorder_index" / "_stopped.json").write_text("{}")  # refused: left out
+    groups = {g["host"]: g for g in lake.host_groups(tmp_path)}
+    # A recorder on a parcel source's host joins that host's own one-at-a-time job.
+    assert groups["h1"]["sources"].split() == ["fl.a.parcels", "fl.a.recorder_index"]
+    assert groups["h1"]["parallel"] == "1"
+    packed = [groups[f"recorders {n}"] for n in (1, 2)]
+    assert sorted(" ".join(g["sources"] for g in packed).split()) == [
+        "ne.a.recorder_index", "ne.b.recorder_index", "oh.a.recorder_index", "wv.a.recorder_index",
+    ]  # fmt: skip
+    assert sum("ne." in g["sources"] for g in packed) == 1
+    assert all(g["parallel"] == "25" and g["push_every"] == "1800" for g in packed)
+
+
+def test_the_hosted_recorder_list_names_known_sources_and_no_tyler_county() -> None:
+    from equity.adapters.registry import by_source_id
+    from equity.adapters.tyler_selfservice import TylerIndexBase
+
+    for sid in lake.hosted_recorders().sources:
+        assert not issubclass(by_source_id(sid), TylerIndexBase), sid
+
+
+def test_only_a_refusal_stops_a_hosted_recorder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.adapters.acclaim import CaptchaRequired
+    from equity.adapters.http import AccessDenied
+
+    recs = lake.HostedRecorders(frozenset({"wv.a.recorder_index"}), 2, 25, 1800)
+    monkeypatch.setattr(lake, "hosted_recorders", lambda: recs)
+    for sid in ("wv.a.recorder_index", "wv.other.recorder_index"):
+        (tmp_path / sid).mkdir()
+    mark = tmp_path / "wv.a.recorder_index" / "_stopped.json"
+    for passing in (RuntimeError("HTTP 503 from https://x"), TimeoutError("timed out"),
+                    AccessDenied("robots.txt disallows https://x")):  # fmt: skip
+        lake.note_refusal("wv.a.recorder_index", passing, tmp_path)
+        assert not mark.exists(), passing
+    lake.note_refusal("wv.other.recorder_index", RuntimeError("HTTP 403 from https://x"), tmp_path)
+    assert not (tmp_path / "wv.other.recorder_index" / "_stopped.json").exists()  # not listed
+    for refused in (CaptchaRequired("asks"), RuntimeError("HTTP 403 from https://x")):
+        mark.unlink(missing_ok=True)
+        lake.note_refusal("wv.a.recorder_index", refused, tmp_path)
+        assert mark.exists(), refused
 
 
 def test_export_splits_tables_too_big_for_storage(
