@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1868). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1875). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -24,11 +24,11 @@ Cost model as the source rows state it: free (1868). Adapters never log in or pa
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 60 | 75 | 0 | parcels (60), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 18 | 25 | 3 | parcels (18), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
+| IA | 99 | 20 | 27 | 3 | parcels (20), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 47 | 80 | 6 | parcels (47), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 10 | 16 | 3 | parcels (4), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
-| KS | 105 | 17 | 21 | 1 | parcels (16), court (1), tax (4) | other (1) |
+| KS | 105 | 22 | 26 | 1 | parcels (21), court (1), tax (4) | other (1) |
 | KY | 120 | 12 | 24 | 1 | parcels (11), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 20 | 39 | 0 | parcels (19), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
@@ -512,6 +512,7 @@ Cost model as the source rows state it: free (1868). Adapters never log in or pa
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Buchanan County | 19019 | Parcels / owners | `ia.buchanan.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cerro Gordo County | 19033 | Parcels / owners | `ia.cerro_gordo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Crawford County | 19047 | Parcels / owners | `ia.crawford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Decatur County | 19053 | Parcels / owners | `ia.decatur.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -533,6 +534,7 @@ Cost model as the source rows state it: free (1868). Adapters never log in or pa
 | Scott County | 19163 | Sales / transfers | `ia.scott.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Story County | 19169 | Parcels / owners | `ia.story.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Story County | 19169 | Court cases | `ia.story.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Winneshiek County | 19191 | Parcels / owners | `ia.winneshiek.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Woodbury County | 19193 | Parcels / owners | `ia.woodbury.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Woodbury County | 19193 | Sales / transfers | `ia.woodbury.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -672,6 +674,8 @@ Cost model as the source rows state it: free (1868). Adapters never log in or pa
 | (state) | 20 | Other | `ks.kgs.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Barber County | 20007 | Parcels / owners | `ks.barber.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 20015 | Parcels / owners | `ks.butler.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cherokee County | 20021 | Parcels / owners | `ks.cherokee.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Doniphan County | 20043 | Parcels / owners | `ks.doniphan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 20045 | Parcels / owners | `ks.douglas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ellis County | 20051 | Parcels / owners | `ks.ellis.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ellsworth County | 20053 | Parcels / owners | `ks.ellsworth.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -679,9 +683,12 @@ Cost model as the source rows state it: free (1868). Adapters never log in or pa
 | Franklin County | 20059 | Parcels / owners | `ks.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Geary County | 20061 | Parcels / owners | `ks.geary.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Harvey County | 20079 | Parcels / owners | `ks.harvey.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Labette County | 20099 | Parcels / owners | `ks.labette.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Leavenworth County | 20103 | Parcels / owners | `ks.leavenworth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Linn County | 20107 | Tax | `ks.linn.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Montgomery County | 20125 | Parcels / owners | `ks.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pawnee County | 20145 | Parcels / owners | `ks.pawnee.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Republic County | 20157 | Parcels / owners | `ks.republic.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Russell County | 20167 | Parcels / owners | `ks.russell.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Saline County | 20169 | Parcels / owners | `ks.saline.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sedgwick County | 20173 | Parcels / owners | `ks.sedgwick.parcels` | arcgis | free | by hand |  |  |  |  |  |
