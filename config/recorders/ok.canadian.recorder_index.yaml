@@ -198,7 +198,7 @@ codes:
   AF: {doc_type: AFFIDAVIT, grantor: other, grantee: other, name: "Affidavit"}
   AJ: {doc_type: AFFIDAVIT, grantor: other, grantee: other, name: "Affidavit of Joint/Life Tenant"}
   ASTR: {doc_type: AFFIDAVIT, grantor: other, grantee: other, name: "Affidavit of Successor Trustee"}
-  ATODD: {doc_type: AFFIDAVIT, grantor: other, grantee: other, name: "Affidavit of Transfer on Death Deed"}
+  ATODD: {doc_type: TRANSFER_ON_DEATH_DEED, grantor: grantor, grantee: grantee, name: "Affidavit of Transfer on Death Deed"}
   ATR: {doc_type: AFFIDAVIT, grantor: other, grantee: other, name: "Affidavit of Trustee"}
   AA: {doc_type: OTHER, grantor: other, grantee: other, name: "Assumption Agreement"}
   ADD: {doc_type: OTHER, grantor: other, grantee: other, name: "Addendum"}
