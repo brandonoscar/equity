@@ -100,7 +100,8 @@ TOOLS: list[dict[str, Any]] = [
      "leads), for scoring with the score-rubric skill.",
      "inputSchema": {"type": "object", "required": ["lead_id"], "properties": {"lead_id": _INT}}},
     {"name": "address", "description": "Parcels at a street address and parties whose address "
-     "it is (USPS-standardized street).",
+     "it is (USPS-standardized street), plus address_point: whether it is a National Address "
+     "Database point (yes / no / unknown_state; evidence only).",
      "inputSchema": {"type": "object", "required": ["address"], "properties": {
          "address": _STR, "zip": _STR, "city": _STR, "limit": _INT}}},
     {"name": "lien_stack", "description": "Every encumbrance on a parcel by recording date, "
@@ -218,8 +219,9 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "facts":
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":
-            return s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
-                                    int(a.get("limit") or 25))  # fmt: skip
+            found = s.address_search(con, str(a["address"]), a.get("zip"), a.get("city"),
+                                     int(a.get("limit") or 25))  # fmt: skip
+            return s.with_address_point(found, str(a["address"]), a.get("zip"), a.get("city"))
         if name == "lien_stack":
             day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
             return fx.priority_stack(con, str(a["parcel"]), a.get("lien"), day)

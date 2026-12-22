@@ -1484,6 +1484,25 @@ def address_search(
     return {"parcels": parcels, "parties": parties}
 
 
+def with_address_point(
+    out: dict[str, Any],
+    street: str,
+    zip5: str | None = None,
+    city: str | None = None,
+    db: Path | None = None,
+) -> dict[str, Any]:
+    """out plus address_point: whether the street address is a National Address Database point
+    (verified yes / no / unknown_state; docs/address-points.md). Evidence only: no parcel,
+    party or grade above depends on it."""
+    from equity import address_points
+
+    try:
+        ev = address_points.evidence(street, zip5, city, db=db or address_points.DB)
+    except duckdb.Error as e:  # e.g. the file is being rebuilt
+        ev = {"verified": "unknown_state", "error": str(e)}
+    return {**out, "address_point": ev}
+
+
 def judgments_from(con: duckdb.DuckDBPyConnection) -> str:
     """The judgment tables as one relation: judgments_ranked (recorded judgment liens of leads)
     and, when built, court_judgments (court cases matched to owners), by column name."""
@@ -2201,7 +2220,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             return 1
         out = asdict(out)
     elif args.address:
-        out = address_search(con, args.address, args.zip, args.city, args.limit)
+        out = with_address_point(
+            address_search(con, args.address, args.zip, args.city, args.limit),
+            args.address,
+            args.zip,
+            args.city,
+        )
     elif args.judgment:
         from equity.collect import judgment_sheet, print_sheet
 

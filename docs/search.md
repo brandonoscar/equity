@@ -145,7 +145,11 @@ is a candidate, not a match: linking is the matcher's job (address and ZIP rules
 
 Address search standardizes the street with the matcher's `street_norm` (USPS Publication 28
 words: STREET → ST and so on) and finds parcels at that situs and parties whose address it is,
-including addresses kept as one unsplit line.
+including addresses kept as one unsplit line. The output also carries `address_point`: whether
+the street address is a point in the US DOT National Address Database (`yes`, `no`, or
+`unknown_state` where no NAD state is built), with the point's NAD UUID, canonical spelling,
+county FIPS and coordinates. It is evidence only and changes no hit or grade; coverage, release
+and terms are in [address-points.md](address-points.md).
 
 ### Measured
 
