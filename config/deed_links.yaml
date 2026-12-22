@@ -1,0 +1,20 @@
+# Recorded deeds linked to parcels by the deed book and page the parcel roll prints for each
+# parcel (equity.deed_links, rule deed_link.book_page, table instrument_parcel, method
+# book_page_xref). Exact comparisons only; nothing is scored or guessed.
+#
+# recorders: {recorder source_id: spec}
+#   parcels    the parcel source whose owner_snapshot carries deed_book and deed_page
+#   doc_types  the recorded documents that can be a parcel's deed
+# A link needs: the same county, the same book and the same page (leading zeros ignored), the
+# only document of the recorder source at that book and page, and a recording date on or before
+# the day the parcel roll was read.
+#
+# Read 2026-12-22, Forsyth NC (37067), documents of 2016-12-12 .. 2017-01-30: all 7,136 have a
+# book and page of their own; 613 of the 613 parcels whose reference falls in a fully loaded
+# book find their document; in 655 of 658 deed and parcel pairs the deed's grantee shares a
+# name word with the parcel's owner (9 of 658 when deeds and parcels are paired at random).
+# Not listed: Robeson NC (37155), whose roll prints the parcel id, not the deed.
+recorders:
+  nc.forsyth.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]

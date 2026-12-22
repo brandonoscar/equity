@@ -681,6 +681,18 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
+Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
+`data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
+`book_page_xref`. A current instrument of a listed recorder source and doc_type links to a
+parcel when the parcel roll's current `owner_snapshot` row prints the same deed book and page
+(leading zeros ignored) in the same county, no other document of that source and county has
+that book and page, and the instrument was recorded on or before the day the roll was read.
+Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel_source_id`,
+`parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
+latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
+about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
+
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
 | Column | Definition |
