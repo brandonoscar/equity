@@ -1,0 +1,40 @@
+source_id: ga.columbia.parcels
+state: GA
+# Columbia County (GA) 'Parcels_Snapshot' service for the county's Maps Online viewer (county
+# ArcGIS Enterprise gis.columbiacountyga.gov, item owner ColumbiaCountyGA_Publisher: 'Parcel and
+# tax data to support mapping and visualization on Maps Online. This service is configured to
+# support content with public access.'; 69,012 rows, one per parcel, on 2026-12-22; tax data
+# updated daily): owner and co-owner, owner mailing address, property address, Tax Assessors'
+# land, improvement and total values, last deed book and page.
+layer_url: https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "073"}
+fields:
+  parcel_id: ParcelNum              # '074C060J', '051 2462' (whitespace removed in the key)
+  owner1: Tax_OwnerName1            # filled on 68,875 rows
+  owner2: Tax_OwnerName2
+  mail_line1: Tax_Mailing_Address1
+  mail_city: Tax_Mailing_City
+  mail_state: Tax_Mailing_State
+  mail_zip: Tax_Mailing_Zipcode
+  # Street line only (no situs city or ZIP field). 3,472 rows read '0 <road>' (unnumbered
+  # land); the 0 is kept as published.
+  situs_line1: Tax_Physical_Address
+  situs_state: {const: GA}
+  land_value: Tax_Land_Value
+  bldg_value: Tax_Improvement_Value
+  total_value: Tax_Total_Value
+  tax_year: {as_retrieved: true}
+  deed_book: Tax_Deed_Book          # '15934'
+  deed_page: Tax_Deed_Page          # '0104'
+  year_built: Tax_Actual_Year_Built # 0 on unimproved parcels (no year written)
+value_basis: "Tax_Land_Value / Tax_Improvement_Value / Tax_Total_Value = the Tax Assessors' current land, improvement and total values (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); Tax_Total_Value > 0 on 67,962 of 69,012 rows. The layer has no roll-year field (Tax_Last_Updated is the daily refresh time): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Tax_Deed_Book / Tax_Deed_Page = the last deed of record, written on the owner rows; Tax_Last_Sale_Date (MM/DD/YYYY text) is not a date form the adapter reads, so no deed instrument is written, and Tax_SaleAmount / Tax_SaleInstrument are not mapped. No homestead field is published. Building details (bedrooms, baths, finished area), conservation use, plat book and page and the legal description are not mapped."
+terms:
+  url: https://gis.columbiacountyga.gov/portal/home/item.html?id=a6a487ae33724041a40787d9c3ff3dcd
+  summary: "Columbia County (GA) GIS ArcGIS Enterprise portal item 'Parcels_Snapshot' (owner ColumbiaCountyGA_Publisher), access public, no login, token or fee; the same data backs the county's public Maps Online viewer (maps.columbiacountyga.gov), whose FAQ describes exporting search results to CSV. The item's licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-22); the county's Maps Online page carries no terms, licence or data-sale text; no resale, redistribution, commercial-use or mailing-list clause found. gis.columbiacountyga.gov/robots.txt redirects (302) to the portal home page, an HTML page and not a robots file (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

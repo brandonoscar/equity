@@ -2578,7 +2578,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.emanuel.parcels",
                       "ga.evans.parcels",
                       "ga.meriwether.parcels",
-                      "ga.toombs.parcels"]},
+                      "ga.toombs.parcels",
+                      "ga.columbia.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
@@ -2723,7 +2724,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ca.lake.parcels",
                       "ca.marin.parcels",
                       "ca.sanbenito.parcels",
-                      "ca.sutter.parcels"],
+                      "ca.sutter.parcels",
+                      "ca.santaclara.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "record_owners": ["ca.san_jose.building_permits_active",
                              "ca.san_jose.building_permits_expired",
