@@ -42,18 +42,27 @@ Facts (subject -> related, value):
                                     org_key: the role as the registry prints it (the reverse of
                                     the screen's bankruptcy_affiliates, which reads a person
                                     debtor's own company)
+  co_owner_in_bankruptcy            a parcel -> a bankruptcy case of the state whose debtor
+                                    has the name of one of the parcel's owners of record
+                                    (owners: an owner roll's current snapshot, in the state of
+                                    the roll) when the parcel has another owner of record by
+                                    name (two or more distinct name_keys among its owners; a
+                                    joint owner string printed as one party counts once): the
+                                    matching owner's name as printed. A lead that a co-owner
+                                    may be in bankruptcy, not proof; the action gate does not
+                                    read it
 as_of: the latest filing date among the state's bankruptcy cases, so a re-run on the same rows
 gives the same facts. Beyond derived_fact's columns each row carries state, match_key (the
 compared name key, without its org:/person: tag) and case_filed_on (the filing date of the
 bankruptcy case the fact is about: the subject case, else the related one). Ids: a case is
-its case_uid (global); any other subject or related id is a ref, source_id:party_id or
-source_id:instrument_uid, and a business source_id:business:sos_id
+its case_uid (global) and a parcel its parcel_uid; any other subject or related id is a ref,
+source_id:party_id or source_id:instrument_uid, and a business source_id:business:sos_id
 (equity.search.show_business). citations: the refs the fact reads.
 
 Where they live: the search index table bankruptcy_facts, built by store() in compact and
 pull in one national pass (each step narrowed to the names a bankruptcy debtor of the same
 state has before the next join, so the national tables are read once, not once a state).
-derived_fact checks its fact names against a list a migration fixes, so these five stay in
+derived_fact checks its fact names against a list a migration fixes, so these six stay in
 the index until a migration adds them.
 """
 
@@ -70,7 +79,8 @@ from equity.config import CONFIG_DIR
 
 RULE_VERSION = "1"
 FACTS = ("prior_bankruptcy_filings", "days_since_prior_bankruptcy_filing", "bankruptcy_trustee",
-         "holder_in_bankruptcy", "company_officer_in_bankruptcy")  # fmt: skip
+         "holder_in_bankruptcy", "company_officer_in_bankruptcy",
+         "co_owner_in_bankruptcy")  # fmt: skip
 # Debt document types (equity.search_index.DEBT_TYPES, repeated so this module stays free of it).
 DEBT_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS",
               "MECHANICS_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
@@ -233,6 +243,26 @@ def _steps() -> list[str]:
                h.mkey
         FROM debtor d JOIN firm f ON f.state = d.state AND f.okey = d.okey AND d.okey <> ''
         JOIN held h ON h.state = f.state AND h.source_id = f.source_id AND h.sos_id = f.sos_id""",  # noqa: S608 - only module constants are interpolated
+        # owners of record with a bankruptcy debtor's name in the roll's state, on parcels
+        f"""
+        CREATE OR REPLACE TEMP TABLE _bkf_coown AS
+        WITH o AS (
+            SELECT s.state, o.parcel_uid, o.source_id || ':' || o.party_id AS ref, n.raw_name,
+                   {key_n} AS mkey, coalesce(nullif(n.name_key, ''), o.source_id || ':'
+                                             || o.party_id) AS who
+            FROM owners o JOIN sources s ON s.source_id = o.source_id
+            JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
+            WHERE o.parcel_uid IS NOT NULL
+              AND (n.party_kind = 'org' OR n.name_key IN (SELECT person_key FROM _bkf_keys))
+        )
+        SELECT * FROM o WHERE (state, mkey) IN (SELECT (state, mkey) FROM _bkf_keys)""",  # noqa: S608 - only module constants are interpolated
+        # every owner of record of those parcels, by name (who), for the co-owner test
+        """
+        CREATE OR REPLACE TEMP TABLE _bkf_coown_all AS
+        SELECT DISTINCT o.parcel_uid, o.source_id || ':' || o.party_id AS ref,
+               coalesce(nullif(n.name_key, ''), o.source_id || ':' || o.party_id) AS who
+        FROM owners o LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id
+        WHERE o.parcel_uid IN (SELECT parcel_uid FROM _bkf_coown)""",
         # the facts
         f"""
         CREATE OR REPLACE TEMP TABLE _bkf_facts AS
@@ -280,11 +310,24 @@ def _steps() -> list[str]:
                    NULL::DATE, o.role_text, d.filed_on,
                    [o.debtor_ref, o.biz_ref, o.officer_ref, d.ref, d.case_ref]
             FROM _bkf_officer o JOIN _bkf_deb d ON d.state = o.state AND d.mkey = o.mkey
+        ), coown AS (  -- the matching owner records and the parcel's other owners by name
+            SELECT h.state, h.parcel_uid, h.mkey, min(h.raw_name) AS raw_name,
+                   list(DISTINCT h.ref ORDER BY h.ref) AS owner_refs,
+                   list(DISTINCT a.ref ORDER BY a.ref) AS other_refs
+            FROM _bkf_coown h JOIN _bkf_coown_all a
+              ON a.parcel_uid = h.parcel_uid AND a.who <> h.who
+            GROUP BY h.state, h.parcel_uid, h.mkey
+        ), f_coowner AS (
+            SELECT DISTINCT o.state, 'parcel', o.parcel_uid, 'case', d.case_uid,
+                   'co_owner_in_bankruptcy', o.mkey, NULL::DOUBLE, NULL::BOOLEAN, NULL::DATE,
+                   o.raw_name, d.filed_on,
+                   list_concat(o.owner_refs, o.other_refs, [d.ref, d.case_ref])
+            FROM coown o JOIN _bkf_deb d ON d.state = o.state AND d.mkey = o.mkey
         ), last AS (
             SELECT state, max(filed_on) AS as_of FROM _bkf_case GROUP BY state
         ), facts AS (
             FROM f_prior UNION ALL FROM f_days UNION ALL FROM f_trustee
-            UNION ALL FROM f_holder UNION ALL FROM f_officer
+            UNION ALL FROM f_holder UNION ALL FROM f_officer UNION ALL FROM f_coowner
         )
         SELECT f.state, f.subject_kind, f.subject_id, f.related_kind, f.related_id, f.fact,
                'bankruptcy_facts.' || f.fact
@@ -301,7 +344,7 @@ def _steps() -> list[str]:
 
 
 TEMP = ("_bkf_case", "_bkf_party", "_bkf_deb", "_bkf_keys", "_bkf_held", "_bkf_officer",
-        "_bkf_facts")  # fmt: skip
+        "_bkf_coown", "_bkf_coown_all", "_bkf_facts")  # fmt: skip
 
 
 def store(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:

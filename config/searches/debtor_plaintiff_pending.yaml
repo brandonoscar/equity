@@ -1,0 +1,66 @@
+# A debtor with open debts who is suing someone, before any judgment (docs/definitions.md
+# "Searches"; buyer's applied answers #65): a lead of the state (leads: debtor records that own
+# property, with open_debts > 0) whose name_key is the name of a plaintiff or petitioner on a
+# court case of the state that the index holds no judgment for (neither judgments nor
+# judgment_ids has its case), not a bankruptcy case, with no closing date, and whose status as
+# printed does not match closed_status_pattern (dismissed, settled, closed, disposed: the
+# pattern is the screen's, a setting). A claim the debtor may win is reachable only after a
+# judgment, by garnishment or assignment; this lists suits to watch, not money owed.
+# The match is by name only (same name_key in the state; a name with a name_flag takes no
+# part), so every row is a name-match lead to read against the docket (match_label).
+# Debtors with a judgment won are the debtor_is_plaintiff search (run) and --show's
+# held_as_creditor. Over the search index; state is required (null selects nothing).
+name: debtor_plaintiff_pending
+description: Debtors with open debts named as plaintiff on a court case with no judgment yet (name-match leads)
+over: index
+requires: [leads, names, sources, restricted_sources, case_parties, cases, judgments,
+           judgment_ids]
+params:
+  state: null
+  grades: [A, B, C]
+  min_open_debt_amount: 0
+  case_roles: [plaintiff, petitioner]
+  closed_status_pattern: '(?i)(dismiss|settl|closed|dispos|withdraw|transferred)'
+sql: |
+  WITH l AS (
+      SELECT lead_id, state, grade, debtor_name, name_key, open_debts, open_debt_amount,
+             debtor_refs
+      FROM leads
+      WHERE state = $state AND open_debts > 0 AND list_contains($grades, grade)
+        AND coalesce(open_debt_amount, 0) >= $min_open_debt_amount
+  ), p AS (
+      SELECT DISTINCT l.lead_id, cp.source_id, cp.case_uid,
+             cp.source_id || ':' || cp.party_id AS plaintiff_ref, n.raw_name AS plaintiff_name,
+             cp.role AS plaintiff_role
+      FROM l JOIN names n ON n.name_key = l.name_key
+      JOIN sources s ON s.source_id = n.source_id AND s.state = l.state
+      JOIN case_parties cp ON cp.source_id = n.source_id AND cp.party_id = n.party_id
+      WHERE n.name_flag IS NULL AND list_contains($case_roles, cp.role)
+        AND n.source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), c AS (
+      SELECT p.*, k.court_id, k.case_number, k.case_type, k.nature_of_suit, k.filed_on,
+             k.status AS case_status
+      FROM p JOIN cases k ON k.source_id = p.source_id AND k.case_uid = p.case_uid
+      WHERE coalesce(k.case_type, '') <> 'bk' AND k.closed_on IS NULL
+        AND NOT regexp_matches(coalesce(k.status, ''), $closed_status_pattern)
+        AND NOT EXISTS (SELECT 1 FROM judgments j WHERE j.case_uid = k.case_uid)
+        AND NOT EXISTS (SELECT 1 FROM judgment_ids j WHERE j.case_uid = k.case_uid)
+  ), d AS (
+      SELECT cp.source_id, cp.case_uid,
+             list(DISTINCT n.raw_name ORDER BY n.raw_name) AS defendant_names,
+             list(DISTINCT cp.source_id || ':' || cp.party_id
+                  ORDER BY cp.source_id || ':' || cp.party_id) AS defendant_refs
+      FROM case_parties cp JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
+      WHERE cp.role IN ('defendant', 'respondent')
+        AND (cp.source_id, cp.case_uid) IN (SELECT (source_id, case_uid) FROM c)
+      GROUP BY cp.source_id, cp.case_uid
+  )
+  SELECT l.lead_id, l.grade, l.debtor_name, l.name_key, l.open_debts,
+         l.open_debt_amount, l.debtor_refs, c.plaintiff_ref, c.plaintiff_name, c.plaintiff_role,
+         c.source_id || ':' || c.case_uid AS case_ref, c.case_uid, c.court_id, c.case_number,
+         c.case_type, c.nature_of_suit, c.filed_on, c.case_status, d.defendant_names,
+         d.defendant_refs, 'same_name_key' AS match_rule, 'name_match_lead' AS match_label
+  FROM c JOIN l USING (lead_id)
+  LEFT JOIN d ON d.source_id = c.source_id AND d.case_uid = c.case_uid
+  ORDER BY l.open_debt_amount DESC NULLS LAST, l.lead_id, c.filed_on DESC NULLS LAST, case_ref,
+           c.plaintiff_ref

@@ -601,7 +601,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
 | `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
 | `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
-| `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
+| `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044). Mortgages in the same gap are listed at index level, not as a fact: the stack's `mortgages_between_recordings` (`equity.forensic`, `docs/search.md` "Forensic tracing") |
 | `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
 | `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
 | `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
@@ -816,8 +816,9 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 | `bankruptcy_trustee` | case × party | text | the trustee as the RSS item prints it |
 | `holder_in_bankruptcy` | instrument or case × case | yes | a debt document or judgment case of the state names, as the party owed (document roles other than debtor, borrower, grantor; case plaintiff, creditor, petitioner), a name that is the debtor of a bankruptcy case of the state |
 | `company_officer_in_bankruptcy` | party × case | text (the role) | an organization debtor of the state (debt document debtor, borrower or grantor; judgment defendant) whose registered business (same `org_key`, same state) has a person in a role whose name is the debtor of a bankruptcy case of the state: the reverse of the screen's `bankruptcy_affiliates` |
+| `co_owner_in_bankruptcy` | parcel × case | text (the owner's name as printed) | a parcel with two or more owners of record by name (distinct name keys among its `owners`; a joint owner string printed as one party counts once), one of whom has the name of the debtor of a bankruptcy case of the roll's state; cites the matching owner records, the other owners, the debtor record and the case. A lead that a co-owner may be in bankruptcy, not proof; the action gate does not read it (`--parcel` and fact sheets show it) |
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
-`derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
+`derived_fact`'s CHECK list: moving them there needs a migration that adds the six.
 
 ### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
 A docket entry is classified only by what its text prints, by the keyword table of its court's
@@ -889,7 +890,11 @@ each computation in full). Points the one-line definitions above leave open:
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
 SELECT over a run's tables), run by `equity.rules.searches` into
-`data/derived/<run>/searches/<name>.parquet`. Examples of the buyer's screens, written as searches:
+`data/derived/<run>/searches/<name>.parquet`. A file with `over: index` is one SELECT over the
+search index instead (records no run carries: cases with no judgment, a mortgage's lender,
+scheduled forced sales), run by `uv run python -m equity.rules.searches --index --search
+<name> --param state=OH` into `data/derived/index/searches/<name>.parquet`; its `state` is
+required (null selects nothing). Examples of the buyer's screens, written as searches:
 | Screen | Search |
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |
@@ -930,5 +935,9 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline` ≥ `min_days_left` (setting, 1), with `surplus_minus_junior_liens` (`surplus_with_junior_of_record`) |
+| Tax debt beside value | over the search index: per parcel of `state`, open recorded tax liens (`TAX_LIEN_STATE`, `TAX_LIEN_FEDERAL`, no release pointing at them) with their stated amounts and refs, delinquent-tax listings (refs and last date seen; the lists print no amount) and the latest tax-sale stage that prints an amount, beside the parcel's latest-year value as the source gives it (appraised, else assessed, with `value_basis`, `value_tax_year`, `value_source_id`; never adjusted); `tax_lien_amount_to_value` only when every lien states an amount, no band on it (`tax_lien_vs_value`; `min_tax_lien_amount`, `include_listed_only` settings) |
+| Sale coming up, juniors of record | over the search index: a `forced_sales` row of `state` with status in `statuses` (setting: scheduled, postponed) and `scheduled_on` ≥ `as_of`, on a parcel the list names, with the open liens of record on that parcel (mortgages and debt documents; not lis pendens, not `TAX_LIEN_STATE`): recorded after the enforced lien where the list names it and its recording is loaded (`liens_basis` `junior_by_recording_date`; same day left out), else every open lien with `liens_basis` `order_unknown` (kept while `include_order_unknown`); the value as given, never adjusted. Recording order is not priority (`upcoming_sale_with_junior`) |
+| Debtor suing, no judgment yet | over the search index: a lead of `state` with `open_debts` > 0 (`grades`, `min_open_debt_amount` settings) whose name key is a plaintiff or petitioner (`case_roles`) on a non-bankruptcy court case with no judgment row, no closing date and a printed status not matching `closed_status_pattern` (setting: dismissed, settled, closed, disposed, withdrawn, transferred); every row a `name_match_lead` with the case, plaintiff and defendant refs (`debtor_plaintiff_pending`; a judgment won is `debtor_is_plaintiff`) |
+| Lender sued the mortgagor | over the search index: an unreleased mortgage or deed of trust of `state` whose lender (`lender_roles`) has the name of a plaintiff on a later-filed court case of the state that names, as defendant, a party with the borrower's name (`borrower_roles`); organizations by `org_key`, others by name key with no name flag; the lender of record only (assignees not read); computed when the search runs, every row a `name_match_lead` citing mortgage, lender, borrower, case, plaintiff and defendant (`lender_sued_mortgagor`) |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

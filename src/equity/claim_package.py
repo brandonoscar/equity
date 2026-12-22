@@ -18,7 +18,8 @@ under the eight questions:
                     on a court judgment, the role and liability the court prints for each
                     (judgment_obligor) and the date a partial satisfaction released that one
   4 what_defeats    release or satisfaction, vacatur, the enforcement clock, bankruptcy,
-                    homestead, transfers after the debt, death, the action gate
+                    homestead, transfers after the debt, mortgages the debtor granted between
+                    two recordings of the judgment (no lapse inferred), death, the action gate
   5 evidence        every ref the package cites
   6 first_step      what the loaded records do not show: each is a record to pull or a
                     question to resolve before acting (not advice)
@@ -303,7 +304,14 @@ def package(
     homestead = sheet["state_law"]["homestead"]
     property_ = sheet["property"]
 
+    # mortgages the debtor granted on a parcel of the claim between two recordings of this
+    # judgment (equity.forensic stack; no lapse inferred), for a recorded judgment only
+    between = [{"parcel_uid": m["parcel_uid"], **x}
+               for m in sheet["money"] if recorded and m.get("parcel_uid")
+               for x in (priority_stack(con, m["parcel_uid"], uid, cut).get("position") or {})
+               .get("mortgages_between_recordings", [])]  # fmt: skip
     refs = {ref} | {p["ref"] for p in parties} | {d["ref"] for d in pointing}
+    refs |= {x["ref"] for x in between}
     refs |= {o["ref"] for p in property_ for o in p["owners"]}
     refs |= {f"{d['source_id']}:{d['instrument_uid']}" for p in property_
              for d in p["documents"]}  # fmt: skip
@@ -393,6 +401,7 @@ def package(
             },
             "deeds_after_debt": flags.get("deeds_after_debt"),
             "last_deed_on": flags.get("last_deed_on"),
+            "mortgages_between_recordings": between,
             "deceased_flag": flags.get("deceased_flag"),
             "gate_eligible": flags.get("gate_eligible"),
             "gate_blocks": flags.get("gate_blocks"),
@@ -499,6 +508,12 @@ def markdown(p: dict[str, Any]) -> str:
         f"- Homestead on the parcel {h['on_parcel']}, owner-occupied {h['owner_occupied_any']}",
         f"- Deeds after the debt {beat['deeds_after_debt']} (last {beat['last_deed_on']});"
         f" deceased flag {beat['deceased_flag']}; action gate {beat['gate_eligible']}",
+    ]
+    lines += [
+        f"- Mortgage `{x['ref']}` {x['recorded_on']} on `{x['parcel_uid']}` by the "
+        f"debtor, between recordings `{x['after_recording']}` ({x['after_recorded_on']}) and "
+        f"`{x['before_recording']}` ({x['before_recorded_on']}); no lapse period applied"
+        for x in beat.get("mortgages_between_recordings", [])
     ]
     lines += ["", "## 5. Evidence", ""] + [f"- `{x}`" for x in q["5_evidence"]]
     lines += ["", "## 6. First step: what the records do not show", ""]
