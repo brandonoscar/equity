@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1875). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1881). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 | AL | 67 | 27 | 32 | 1 | parcels (26), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 23 | 56 | 10 | parcels (12), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CA | 58 | 25 | 60 | 10 | parcels (16), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 24 | 33 | 11 | parcels (13), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -45,7 +45,7 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 20 | 7 | parcels (1), recorder (2), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 10 | 11 | 1 | parcels (9), tax (1), other (1) | tax (1) |
-| NV | 17 | 12 | 23 | 0 | parcels (9), recorder (3), sales (2), court (2), tax (1), other (6) | — |
+| NV | 17 | 14 | 25 | 0 | parcels (11), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 7 | 36 | 51 | recorder (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 8 | 10 | 5 | parcels (7), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
@@ -226,10 +226,13 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 | Monterey County | 06053 | Parcels / owners | `ca.monterey.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Napa County | 06055 | Parcels / owners | `ca.napa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Orange County | 06059 | Parcels / owners | `ca.orange.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
+| Placer County | 06061 | Parcels / owners | `ca.placer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Other | `ca.corona.business_licenses` | api | free | by hand |  |  |  |  |  |
+| Sacramento County | 06067 | Parcels / owners | `ca.sacramento.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Court cases | `ca.sacramento.writs_of_possession` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Other | `ca.sacramento.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Other | `ca.sacramento.building_permits_archive` | arcgis | free | by hand |  |  |  |  |  |
@@ -245,6 +248,7 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 | San Francisco County | 06075 | Other | `ca.san_francisco.businesses` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_complaints` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_violations` | api | free | by hand |  |  |  |  |  |
+| San Joaquin County | 06077 | Parcels / owners | `ca.sanjoaquin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Mateo County | 06081 | Recorder index | `ca.san_mateo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_active` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_expired` | bulk | free | by hand |  |  |  |  |  |
@@ -1235,6 +1239,7 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Carson City | 32510 | Parcels / owners | `nv.carsoncity.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Churchill County | 32001 | Recorder index | `nv.churchill.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 32003 | Parcels / owners | `nv.clark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Sales / transfers | `nv.clark.property_sales` | arcgis | free | by hand |  |  |  |  |  |
@@ -1258,6 +1263,7 @@ Cost model as the source rows state it: free (1875). Adapters never log in or pa
 | Washoe County | 32031 | Parcels / owners | `nv.washoe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Sales / transfers | `nv.washoe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Other | `nv.washoe.excess_proceeds` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| White Pine County | 32033 | Parcels / owners | `nv.whitepine.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## NY
 
