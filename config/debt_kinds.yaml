@@ -72,6 +72,9 @@ sources:
   pa.dauphin.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
   pa.york.civil_judgments: court_judgment
+  pa.greene.civil_judgments: court_judgment
+  pa.bradford.civil_judgments: court_judgment    # PA prothonotaries on the PSI viewer
+  pa.cumberland.civil_judgments: court_judgment
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
   fl.duval.sheriff_writ_sales: court_judgment
@@ -255,6 +258,9 @@ sources:
   or.wasco.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.wheeler.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.yamhill.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  wa.whatcom.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  ok.canadian.recorder_index: recorded_judgment_or_lien   # cogov.net (Dimensional Concepts)
+  tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search

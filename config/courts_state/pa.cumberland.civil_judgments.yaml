@@ -1,0 +1,59 @@
+# Cumberland County (PA) Prothonotary: judgments on the county's PSI public case viewer
+# (https://onbaseweb.ccpa.net/psi/v/search/case). Read by src/equity/adapters/psi_prothonotary.py
+# (see its docstring).
+#
+# The viewer's own search lists every case opened on a day, and its case page reads its data from
+# one JSON call; no login (a sign-in link is optional), key, CAPTCHA or fee (checked 2026-12-22).
+platform: psi
+source_id: pa.cumberland.civil_judgments
+county: Cumberland
+fips: "42041"
+base_url: https://onbaseweb.ccpa.net/psi/v/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. The viewer holds cases opened since about January 2015. TODO(Brandon): confirm the window for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+health_day: 2025-06-03
+# How each case type is read: the first prefix the county's own words start with. A type no prefix
+# matches is read like a civil action, with a data_issue 'case_category_unmapped'. judgment_type
+# is 'other' for liens and 'money' for the rest, as in the CountySuite counties.
+case_types:
+  "JUDGMENT - MDJ": {court_level: justice, filing_kind: transcript}
+  "JUDGMENT": {}
+  "PRAECIPE JUDGMENT": {}
+  "Z - JUDGMENT": {}
+  "CONFESSION OF JUDGMENT": {entry_method: confession}
+  "EXEMPLIFIED RECORD": {filing_kind: certified_copy}
+  "CERTIFIED COPY OF LIEN": {filing_kind: certified_copy, judgment_type: other}
+  "FEDERAL TAX LIEN": {filing_kind: certified_copy, judgment_type: other}
+  "TAX LIEN": {judgment_type: other}
+  "MUNICIPAL LIEN": {judgment_type: other}
+  "ASSESSMENT LIEN": {judgment_type: other}
+  "AGREEMENT TO REVIVE": {filing_kind: revival}
+  "WRIT OF REVIVAL": {filing_kind: revival}
+  "SUGGESTION OF NONPAYMENT": {filing_kind: revival}
+  "COMPLAINT": {}
+  "CONTRACT": {}
+  "REAL PROPERTY": {}
+  "TORT": {}
+  "PROFESSIONAL LIABILITY": {}
+  "WRIT OF SUMMONS": {}
+  "C - WRIT OF SUMMONS": {}
+  "WRIT SUMMONS": {}
+  "WRIT OF SCIRE FACIAS": {}
+  "CIVIL APPEALS": {}
+  "APPEAL": {}
+  "NOTICE OF APPEAL": {}
+  "PETITION": {}
+# Excluded by word. Domestic relations, protection orders, mental health and juvenile matters:
+# repo policy. Criminal cost and fine judgments: TODO(Brandon), as in.hamilton leaves them out.
+# Stipulations against liens, mechanics lien claims and lis pendens are not judgments.
+excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM", "PFA", "ANNULMENT", "PATERNITY", "SEXUAL VIOLENCE", "MENTAL HEALTH", "ADOPTION", "MARRIAGE", "FAMILY COURT", "COSTS FINES", "STIPULATION VS LIENS", "WAIVER OF LIENS", "MECHANICS LIEN", "BROKERS LIEN", "LIS PENDENS", "EXPUNGED", "VOID CASE"]
+terms:
+  url: https://onbaseweb.ccpa.net/psi/v/search/case
+  summary: "Cumberland County PA Prothonotary PSI public case viewer: the page's own case search by opened date and its case data call, free, no login, CAPTCHA, key or account. The search page shows no terms of use or disclaimer. onbaseweb.ccpa.net/robots.txt answers HTTP 404 (no rules). Domestic relations, protection, mental health and criminal cost matters are not read; sealed cases are skipped."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+# TODO(Brandon): the UJS Case Records Public Access Policy (204 Pa. Code 213.71-213.81) was not
+# reviewed against daily reads of a county's own portal.

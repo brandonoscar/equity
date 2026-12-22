@@ -33,6 +33,7 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "adapters"
 COUNTIES = {
     "pa.butler.civil_judgments": "42019", "pa.dauphin.civil_judgments": "42043",
     "pa.lancaster.civil_judgments": "42071", "pa.york.civil_judgments": "42133",
+    "pa.greene.civil_judgments": "42059",
 }  # fmt: skip
 
 
@@ -106,7 +107,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
     return [r.row for r in rows if r.table == table]
 
 
-def test_four_counties_registered_with_configs_and_rates() -> None:
+def test_five_counties_registered_with_configs_and_rates() -> None:
     ids = {cls.source_id: cls for cls in all_countysuite_adapters()}
     assert set(ids) == set(COUNTIES)
     for sid, fips in COUNTIES.items():
@@ -117,7 +118,7 @@ def test_four_counties_registered_with_configs_and_rates() -> None:
         assert debt_kinds()[sid] == "court_judgment"
         raw = yaml.safe_load(cfg.path.read_text(encoding="utf-8"))
         assert raw["terms"]["cost_model"] == "free"
-    assert len(config_paths()) == 4
+    assert len(config_paths()) == 5
 
 
 def test_config_refuses_unknown_values(tmp_path: Path) -> None:

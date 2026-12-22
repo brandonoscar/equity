@@ -116,12 +116,21 @@ def search_groups(raw: Iterable[Iterable[Any]], codes: Mapping[str, CodeSpec], w
     return groups
 
 
+_PLATFORM_LINE = re.compile(r"^platform: *([A-Za-z0-9_]+) *(?:#.*)?$", re.M)
+
+
 def platform_configs(platform: str) -> list[dict[str, Any]]:
     """Every config/recorders/*.yaml whose `platform:` is this one, by file name. A config's
     source_id must be its file name."""
     out = []
     for path in sorted(RECORDERS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = path.read_text(encoding="utf-8")
+        # Parsing every config once per platform takes minutes; a file whose own top-level
+        # platform line names another one is skipped unparsed.
+        named = _PLATFORM_LINE.search(raw)
+        if named is not None and named.group(1) != platform:
+            continue
+        data = yaml.safe_load(raw)
         if not isinstance(data, dict) or data.get("platform") != platform:
             continue
         if data.get("source_id") != path.stem:

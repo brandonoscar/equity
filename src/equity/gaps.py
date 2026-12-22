@@ -32,11 +32,13 @@ from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
 from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
+from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
+from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
@@ -116,6 +118,8 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,
+        COGOV_PLATFORM,
+        EDOCTEC_WEBFORMS_PLATFORM,
     )
     for d in platform_configs(platform)
 )
