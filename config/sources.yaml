@@ -375,6 +375,10 @@ wy.fremont.recorder_index:
 # one day is two posts plus one detail per judgment of $30,000 or more.
 wa.courts.superior_judgments:
   min_interval_s: 3.0
+# Utah district court weekly Judgments Report (src/equity/adapters/ut_judgments.py): the
+# two latest weeks only; read at least every two weeks.
+ut.courts.weekly_judgments:
+  min_interval_s: 3.0
 
 # Clatsop County Records (src/equity/adapters/clatsop_records.py; OR): a public GraphQL search
 # that needs a name, so a day is 36 small searches (one per letter and digit): one every 3 s.

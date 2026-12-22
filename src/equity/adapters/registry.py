@@ -180,6 +180,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.ut_judgments import UtWeeklyJudgments
 from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
@@ -358,6 +359,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
+    UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
