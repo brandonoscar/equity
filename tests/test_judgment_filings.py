@@ -295,3 +295,18 @@ def test_the_shipped_citing_kinds_are_judgment_documents() -> None:
     assert cfg["ca.san_mateo.recorder_index"]["APPLIC FOR & RENEWAL OF JDGMT"] == "renewal"
     # A generic RENEWAL or ASSIGNMENT code (mortgages, leases too) is never listed.
     assert not {"RENEWAL", "ASSIGNMENT", "ASG"} & {r for c in cfg.values() for r in c}
+
+
+def test_the_2026_12_22_states_list_only_the_documents_that_make_the_lien() -> None:
+    cfg = judgment_filings.load()
+    assert cfg["id.ada.recorder_index"]["ABSTRACT JUDGMENT"] == "abstract"
+    assert cfg["ny.dutchess.clerk_index"]["TRANSCRIPT OF JUDGMENT"] == "transcript"
+    assert cfg["nv.esmeralda.recorder_index"]["JUDGMENT"] == "certified_copy"
+    assert cfg["or.malheur.recorder_index"]["CERTIFICATE OF EXTENSION OF JUDGMENT"] == "renewal"
+    assert cfg["tn.shelby.recorder_index"]["COURT DECREE"] == "certified_copy"
+    # A plain Idaho JUDGMENT may quiet title; only the abstract is the lien (I.C. 10-1110).
+    assert "JUDGMENT" not in cfg["id.blaine.recorder_index"]
+    # Oregon's LIEN RECORD ABSTRACT also titles Department of Revenue tax liens.
+    assert not any("LIEN RECORD ABSTRACT" in r for c in cfg.values() for r in c)
+    # A WA or NC judgment is a lien from entry or docketing in court, not from a recording.
+    assert not {s for s in cfg if s.startswith(("wa.", "nc."))} - {"wa.garfield.recorder_index"}
