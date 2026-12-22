@@ -8,6 +8,10 @@ Three pieces, all deterministic (fixed rules, no models), all under permissive l
 | `equity.search` | Name and address search over the catalog, every hit scored by a named rule and listed with its links | this repo |
 | `equity-search` MCP server (`.mcp.json`) | [mcp-server-motherduck](https://github.com/motherduckdb/mcp-server-motherduck) 1.1.1 over the search index, read-only, so any Claude session can run SQL against it | MIT |
 
+For plain SQL on the lake's own tables without pulling the index, attach the DuckLake catalog
+(`equity.lake_catalog`, [lake-catalog.md](lake-catalog.md)). It is a small metadata file over
+the bucket's Parquet parts. It does not include the index's derived tables (names, leads, ...).
+
 ## Build the catalog
 
 ```bash
