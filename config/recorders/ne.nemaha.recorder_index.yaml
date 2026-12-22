@@ -75,14 +75,14 @@ codes:
   "CONSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CONTRA": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CORCWD": {name: "CORRECTION CORP WTY", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORPQD": {name: "CORP QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORPRD": {name: "CORRECTIVE PR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORPWD": {name: "CORPORATE WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRDD": {name: "CORRECT DEED DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRQD": {name: "CORR QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRSU": {name: "CORRECTION SUB OF TR", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTION WARANTY D", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORSUB": {name: "CORRECT SUBSTITUTION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CORTRU": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -126,7 +126,7 @@ codes:
   "JUDPRO": {name: "JUDICIAL PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LETTER": {name: "LETTERS OF CONSERVATIVE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LISPNC": {name: "LIS PENDENS-NO CHG", doc_type: OTHER, grantors: other, grantees: other}
   "MARSD": {name: "MARSHALS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -152,7 +152,7 @@ codes:
   "NOTCOM": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTDEF": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTLIS": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NOTRSA": {name: "NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NUISAB": {name: "NUISANCE ABATEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -173,7 +173,7 @@ codes:
   "PROCOV": {name: "PROTECTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "PROMNT": {name: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "PRPUB": {name: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "PSATIS": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PSATIS": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PTDREC": {name: "PARTIAL DEED RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PTREL": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PTTERM": {name: "PARTIAL", doc_type: OTHER, grantors: other, grantees: other}
@@ -196,14 +196,14 @@ codes:
   "REVPOA": {name: "REVOCATION PWR ATTY", doc_type: OTHER, grantors: other, grantees: other}
   "REVTOD": {name: "REVOCATION OF DEATH TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "SATCL": {name: "SATISFACTION CONST LIEN", doc_type: RELEASE, grantors: other, grantees: other}
-  "SATIS": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATIS": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SECDOT": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "SECMTG": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SEVAGT": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SHEDNC": {name: "SHERIFF DEED-NO CHG", doc_type: OTHER, grantors: other, grantees: other}
   "SHERD": {name: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STCONT": {name: "STATE TAX LIEN CONT", doc_type: OTHER, grantors: other, grantees: other}
-  "STCORR": {name: "STATE TAX LIEN CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "STCORR": {name: "STATE TAX LIEN CORRECTION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STIPSE": {name: "STIPULATION OF SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "STOR": {name: "STIPULATED ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "STPREL": {name: "STATE TAX PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}

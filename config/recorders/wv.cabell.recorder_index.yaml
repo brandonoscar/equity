@@ -93,8 +93,8 @@ codes:
   "CHURCH TRUSTEE": {name: "CHURCH TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "CIRCUIT CLERK ORDERS": {name: "CIRCUIT CLERK ORDERS", doc_type: OTHER, grantors: other, grantees: other}
   "CITY OF HTGN DEED": {name: "CITY OF HTGN DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CITY OF HTGN LIEN": {name: "CITY OF HTGN LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "CITY OF HTGN RELEASE": {name: "CITY OF HTGN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CITY OF HTGN LIEN": {name: "CITY OF HTGN LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "CITY OF HTGN RELEASE": {name: "CITY OF HTGN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "COMM ANNUAL ACCOUNTING": {name: "COMM ANNUAL ACCOUNTING", doc_type: OTHER, grantors: other, grantees: other}
   "COMM FINAL ACCOUNTING": {name: "COMM FINAL ACCOUNTING", doc_type: OTHER, grantors: other, grantees: other}
   "COMMISSION MINUTES": {name: "COMMISSION MINUTES", doc_type: OTHER, grantors: other, grantees: other}

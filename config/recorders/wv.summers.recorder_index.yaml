@@ -70,7 +70,7 @@ codes:
   "CONTINUATION OF UCC": {name: "CONTINUATION OF UCC", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT BOND": {name: "CONTRACT BOND", doc_type: OTHER, grantors: other, grantees: other}
   "COURT ORDER DEED": {name: "COURT ORDER DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "COURT ORDER JUDGMENT": {name: "COURT ORDER JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT ORDER JUDGMENT": {name: "COURT ORDER JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "COURT RELEASE": {name: "COURT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEED NO CHARGE": {name: "DEED NO CHARGE", doc_type: DEED, grantors: grantor, grantees: grantee}

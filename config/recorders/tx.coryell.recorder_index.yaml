@@ -43,7 +43,7 @@ codes:
   "AFFIDAVIT OF NON-PRODUCTION": {name: "AFFIDAVIT OF NON-PRODUCTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED LEASE AGREEMENT": {name: "AMENDED LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "APPOINTMENT SUB TRUSTEE": {name: "APPOINTMENT SUB TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT SUB TRUSTEE": {name: "APPOINTMENT SUB TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSIGNMENT OF LEASES AND/OR RENTS": {name: "ASSIGNMENT OF LEASES AND/OR RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "ASSUMED NAME CERTIFICATE": {name: "ASSUMED NAME CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
@@ -106,7 +106,7 @@ codes:
   "MODIFICATIONS/EXTENSION": {name: "MODIFICATIONS/EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
   "NON HOMESTEAD AFFIDAVIT": {name: "NON HOMESTEAD AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PARTIAL RELEASE AJ": {name: "PARTIAL RELEASE AJ", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
@@ -115,7 +115,7 @@ codes:
   "POWER OF ATTORNEY AFFIDAVIT": {name: "POWER OF ATTORNEY AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "PROBATE": {name: "PROBATE", doc_type: OTHER, grantors: other, grantees: other}
   "PROMISSORY NOTE": {name: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
-  "PURCHASE MONEY D/T": {name: "PURCHASE MONEY D/T", doc_type: OTHER, grantors: other, grantees: other}
+  "PURCHASE MONEY D/T": {name: "PURCHASE MONEY D/T", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REAL ESTATE DEED OF TRUST": {name: "REAL ESTATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "REL CHILD SUPPORT LIEN": {name: "REL CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
@@ -157,7 +157,7 @@ codes:
   "UCC 3 AMENDMENT": {name: "UCC 3 AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "UCC 3 RELEASE": {name: "UCC 3 RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "UTILITY EASEMENT": {name: "UTILITY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "W/DEED & VENDOR/LIEN": {name: "W/DEED & VENDOR/LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "W/DEED & VENDOR/LIEN": {name: "W/DEED & VENDOR/LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WARRANTY DEED WITH RESERVED LIFE ESTATE": {name: "WARRANTY DEED WITH RESERVED LIFE ESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}

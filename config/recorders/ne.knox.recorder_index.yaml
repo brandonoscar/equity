@@ -71,7 +71,7 @@ codes:
   "CC": {name: "CERTIFIED COPIES", doc_type: OTHER, grantors: other, grantees: other}
   "CCDEC": {name: "CERTIFIED COPY DECREE", doc_type: OTHER, grantors: other, grantees: other}
   "CCJUDG": {name: "CERTIFIED COPY JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CEM": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
@@ -168,7 +168,7 @@ codes:
   "QCD": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RCL": {name: "RELEASE CONST LIEN", doc_type: RELEASE, grantors: other, grantees: other}
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
-  "RECD": {name: "RECEIVERS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RECD": {name: "RECEIVERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REFD": {name: "REFEREES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REL": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "REN": {name: "RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -185,12 +185,12 @@ codes:
   "ROE": {name: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "RRASSI": {name: "RERECORDED ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "RRFF": {name: "REL RIGHT FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "RSA": {name: "REL SEVERANCE AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SARENT": {name: "SATISFACTION OF ASSIGN OF RENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SBM": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SCHDIS": {name: "SCHEDULE OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}

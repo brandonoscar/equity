@@ -33,7 +33,7 @@ from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
-from equity.adapters.registry import REGISTRY
+from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.rows import canonical_json
 from equity.config import CONFIG_DIR, source_params
 
@@ -59,7 +59,7 @@ CONFIG = di.DayIndexConfig(
     skip_names=frozenset({"PUBLIC"}),
     codes=CODES,
     creditor_sides={"FTL": "us_government"},
-    excluded=frozenset({"MARR"}),
+    excluded={"MARR": "MARR"},
     terms=TERMS,
 )
 
@@ -145,7 +145,7 @@ def _raw(**over: Any) -> dict[str, Any]:
 
 def test_load_config_and_its_checks() -> None:
     cfg = di.load_config(_raw())
-    assert cfg.first_day == date(2016, 12, 11) and cfg.excluded == frozenset({"MARR"})
+    assert cfg.first_day == date(2016, 12, 11) and set(cfg.excluded) == {"MARR"}
     assert cfg.codes["D/T"].doc_type == "DEED_OF_TRUST"
     bad: list[dict[str, Any]] = [
         {"county_fips": "48001"},
@@ -600,14 +600,32 @@ HEL_ONE = """<h1 aria-label="Document Details for 2025 dash 339">Document Detail
 <strong class="recording-link label-document-number">2025-000339</strong>
 <p class="bold-dark-text">Recording Date</p> <p><span>06/02/2025 10:15:06 AM</span></p>
 <p class="bold-dark-text">Document Type</p> <div> <p>DOT: DEED OF TRUST</p></div>
-<h4 class="header-h5">DIRECT</h4> <ul class="x"> <li>TESTOWNER A</li><li>TESTOWNER A2</li></ul>
-<h4 class="header-h5">INDIRECT</h4> <ul class="x"><li>TESTOWNER &amp; B</li></ul>
+<div><h4 class="x">DIRECT</h4> <ul> <li>TESTOWNER A</li><li>TESTOWNER A2</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER &amp; B</li></ul></div>
 <h3>Legal Descriptions</h3> <table><tr><th>Section</th><th>Lot</th></tr>
 <tr><td>30</td><td></td></tr></table>
 <h3>The following documents <i>are referenced in</i> this document</h3>
 <strong class="label-reference-number recording-link" aria-label="x">2016-000288</strong>
 <h3>The following documents <i>make reference to</i> this document</h3>
 <strong class="label-reference-number recording-link" aria-label="x">2025-000400</strong>"""
+
+
+HEL_ONE_OLD = """<h2>Document Details</h2> <label>Document Number</label>
+<label class="recording-link label-document-number" style="top:1px;"> <span>2016-206170</span>
+</label> <label class="x">Recording Date</label> <p class="x"> 06/02/2025 03:25:00 PM </p>
+<label class="x">Document Type</label> <ul id="document-type-list"> <li>QUITCLAIM DEED</li></ul>
+<div><label>DIRECT</label> <p>TESTOWNER A</p> </div>
+<div><label>INDIRECT</label> <p>TESTOWNER B</p> </div>
+<h4>Legal Descriptions</h4> <table class="x"><tr><th>APN#</th></tr>
+<tr><td>000-001</td></tr></table>"""
+
+
+def test_helion_reads_the_older_layout_of_a_document_page() -> None:
+    d = hel.parse_one(HEL_ONE_OLD)
+    assert d is not None
+    assert (d["number"], d["filed"], d["code"]) == ("2016-206170", "06/02/2025", "QUITCLAIM DEED")
+    assert (d["grantors"], d["grantees"]) == (["TESTOWNER A"], ["TESTOWNER B"])
+    assert d["legal"] == ["APN# 000-001"]
 
 
 def test_helion_reads_a_day_whose_only_document_opens_its_own_page() -> None:
@@ -1356,7 +1374,7 @@ def _bp_link(i: int, label: str) -> str:
 
 def _bp_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
     return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
-                    state="NJ", county_fips="34005", excluded=frozenset({"CRIM"}))  # fmt: skip
+                    state="NJ", county_fips="34005", excluded={"CRIM": "CRIM"})  # fmt: skip
 
 
 def test_burlington_searches_each_type_and_merges_pair_rows() -> None:
@@ -1468,7 +1486,7 @@ def _dc_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
                                      "Transcript of Judgment")}  # fmt: skip
     a, site = _adapter(dc.DutchessClerk, handler, platform=dc.PLATFORM, base_url=DC_BASE,
                        state="NY", county_fips="36027", codes=codes,
-                       excluded=frozenset({"12"}))  # fmt: skip
+                       excluded={"12": "12"})  # fmt: skip
     type(a).type_ids = DC_IDS
     return a, site
 
@@ -1559,7 +1577,7 @@ def _cr_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
     codes = {**CODES, "826": CodeSpec("RELEASE", "other", "other", "releases", "826")}
     return _adapter(cr.ClatsopRecords, handler, platform=cr.PLATFORM, base_url=CR_BASE,
                     state="OR", county_fips="41007", codes=codes,
-                    excluded=frozenset({"1011"}))  # fmt: skip
+                    excluded={"1011": "1011"})  # fmt: skip
 
 
 def test_clatsop_merges_party_rows_and_drops_sensitive_types() -> None:
@@ -1653,7 +1671,7 @@ def _gw_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
                                                "Satisfaction")}  # fmt: skip
     return _adapter(gw.GreenwoodDocsearch, handler, platform=gw.PLATFORM, base_url=GW_BASE,
                     state="SC", county_fips="45047", codes=codes,
-                    excluded=frozenset({"Death Certificate"}))  # fmt: skip
+                    excluded={"Death Certificate": "Death Certificate"})  # fmt: skip
 
 
 def test_greenwood_reads_every_page_and_keys_documents_by_volume_book_and_page(
@@ -1735,7 +1753,7 @@ def _lf_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
     codes = {**CODES, "RECON": CodeSpec("RELEASE", "other", "other", "releases", "RECON")}
     a, _ = _adapter(lf.LaserficheWeblink, handler, platform=lf.PLATFORM, base_url=LF_BASE,
                     state="WA", county_fips="53015", codes=codes,
-                    excluded=frozenset({"MARRC"}))  # fmt: skip
+                    excluded={"MARRC": "MARRC"})  # fmt: skip
     cls = type("L", (type(a),), {"repository": "REPO", "template": "AUD - Recorded Documents",
                                  "fields": LF_FIELDS})  # fmt: skip
     site = FakeSite(handler)
@@ -1795,3 +1813,23 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+def test_helion_group_prefix_needs_the_printed_name_to_agree() -> None:
+    names = {"TD": "TRUST DEED", "W": "WITHDRAWAL", "DC": "DEATH CERTIFICATE", "DOT": "X"}
+    code = hel.type_code
+    assert code("M-TD: Trust Deed", names) == "TD"
+    assert code("D-W: WARRANTY", names) == "D-W"  # W is another type: never by the code alone
+    assert code("D-DC: Death Certificate", names) == "DC"
+    assert code("D-DC: Death Certificate", {}) == "DEATH CERTIFICATE"  # dropped by its name
+    assert code("DOT: DEED OF TRUST, ", names) == "DOT"
+    assert code("DEED OF TRUST", names) == "DEED OF TRUST"
+
+
+def test_unmapped_vital_and_military_types_are_dropped() -> None:
+    cfg = by_source_id("or.benton.recorder_index").config  # type: ignore[attr-defined]
+    for name in ("DEED - DEATH CERTIFICATE", "DD-214 DISCHARGE FROM ACTIVE DUTY",
+                 "DISCHARGE - MILITARY SEPARATION RECORD OR DD214", "SEARCH WARRANT"):  # fmt: skip
+        assert di.dropped(name, cfg), name
+    for name in ("REVOCATION OF TRANSFER ON DEATH DEED", "DEED-WARRANTY DEED", "A NEW DEED"):
+        assert not di.dropped(name, cfg), name

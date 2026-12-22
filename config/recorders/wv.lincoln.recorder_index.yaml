@@ -121,7 +121,7 @@ codes:
   "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LABOR LIEN": {name: "LABOR LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIS PENDENS NO FEE": {name: "LIS PENDENS NO FEE", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LOAD MODIFICATION AGREEMENT": {name: "LOAD MODIFICATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

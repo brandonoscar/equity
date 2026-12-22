@@ -41,7 +41,7 @@ codes:
   "2DOT": {name: "2ND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "AC": {name: "ACQUISITION CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "ACK": {name: "ACKNOWLEDGMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ACL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ACL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "ACON": {name: "ADDENDUM CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "ADOT": {name: "ADDENDUM,TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "AE": {name: "AMENDMENT TO EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -61,7 +61,7 @@ codes:
   "AOM": {name: "AFFIDAVIT OF MERGER", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AOO": {name: "ARTICLES OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
   "APP": {name: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "APSUTR": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APSUTR": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ARINC": {name: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASSI": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
@@ -78,7 +78,7 @@ codes:
   "CED": {name: "COUNTY EASEMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CEMD": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
-  "CJQD": {name: "CORP. JOINT QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CJQD": {name: "CORP. JOINT QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CJTD": {name: "CORP JOINT TENANCY WARR. DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "CLS": {name: "CANCELLATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -108,7 +108,7 @@ codes:
   "CTJTWD": {name: "CORRECTION TRUSTEE JTWD", doc_type: OTHER, grantors: other, grantees: other}
   "CWD": {name: "CORP WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DCOC": {name: "DECLARATION OF COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
-  "DECREE": {name: "COURT DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "DIDO": {name: "DISCLAIMER HOMESTEAD/DOT", doc_type: OTHER, grantors: other, grantees: other}
   "DISC": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DLOF": {name: "DEED IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -145,8 +145,8 @@ codes:
   "JTQD": {name: "JOINT TENANCY QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LPOA": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "LW": {name: "LAST WILL", doc_type: OTHER, grantors: other, grantees: other}
@@ -163,8 +163,8 @@ codes:
   "MOAG": {name: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MOR": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MTAF": {name: "MARKETABLE TITLE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
-  "MTD": {name: "MODIFICATION TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "MUND": {name: "MUNICIPAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MTD": {name: "MODIFICATION TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MUND": {name: "MUNICIPAL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "NCN": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "NLP": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NOA": {name: "NOTICE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -231,7 +231,7 @@ codes:
   "RTDD": {name: "REV. TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAJTD": {name: "SPECIAL ADMIN. J.T. DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

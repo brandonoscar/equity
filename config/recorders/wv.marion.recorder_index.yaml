@@ -65,7 +65,7 @@ codes:
   "APPRAISEMENT OUT OF COUNTY": {name: "APPRAISEMENT OUT OF COUNTY", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT DEED": {name: "ASSIGNMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT DEED NC": {name: "ASSIGNMENT DEED NC", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT TRUST BOOK": {name: "ASSIGNMENT TRUST BOOK", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT TRUST BOOK": {name: "ASSIGNMENT TRUST BOOK", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSIGNMENT TRUST NC": {name: "ASSIGNMENT TRUST NC", doc_type: OTHER, grantors: other, grantees: other}
   "ASSUMPTION": {name: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
   "CANCELLATION OF TITLE": {name: "CANCELLATION OF TITLE", doc_type: OTHER, grantors: other, grantees: other}
@@ -125,7 +125,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE NC": {name: "LEASE NC", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LICENSE": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PEND NC": {name: "LIS PEND NC", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIST PREP": {name: "LIST PREP", doc_type: OTHER, grantors: other, grantees: other}

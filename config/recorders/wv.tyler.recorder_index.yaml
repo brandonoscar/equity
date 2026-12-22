@@ -124,7 +124,7 @@ codes:
   "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LIEN AFFIDAVIT": {name: "LIEN AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
-  "LISPENDENS": {name: "LISPENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LISPENDENS": {name: "LISPENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "MEMORANDUM OF LIS PENDENS": {name: "MEMORANDUM OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "MEMORANDUM OF SUB TRUSTEE": {name: "MEMORANDUM OF SUB TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -134,7 +134,7 @@ codes:
   "MODIFICATION (LIEN INDEX)": {name: "MODIFICATION (LIEN INDEX)", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF BOND": {name: "NOTICE OF BOND", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "OATH TO OFFICE": {name: "OATH TO OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "OFFICIAL BOND": {name: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
   "OIL & GAS RECORDING": {name: "OIL & GAS RECORDING", doc_type: OTHER, grantors: other, grantees: other}

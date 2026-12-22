@@ -76,7 +76,7 @@ codes:
   "AFFTRA": {name: "AFFIDAVIT FOR TRANSFER", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AGTCRT": {name: "AGENTS CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "AMCONL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMCONL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "AMDCER": {name: "AMENDED CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "AMDCON": {name: "AMENDED CONTRACT NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "AMDEAS": {name: "AMENDMENT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -84,7 +84,7 @@ codes:
   "AMDOT": {name: "AMENDMENT DEED OF TR", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMDRES": {name: "AMENDED RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMMECH": {name: "AMENDED MECH LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMMECH": {name: "AMENDED MECH LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "AMMTGE": {name: "AMENDMENT TO MTGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMNNOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMPCOV": {name: "AMEND PROTECTIVE COV", doc_type: OTHER, grantors: other, grantees: other}
@@ -128,7 +128,7 @@ codes:
   "COASGT": {name: "CORRECTIVE ASSIGNMT", doc_type: OTHER, grantors: other, grantees: other}
   "COASMT": {name: "CORRECTIVE ASSGT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "COJTWD": {name: "CORRECTIVE JTWD", doc_type: OTHER, grantors: other, grantees: other}
-  "COLIEN": {name: "CORRECTIVE CONS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "COLIEN": {name: "CORRECTIVE CONS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "COLNRE": {name: "CONST LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "COLNWA": {name: "CONST LIEN WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "CONAGR": {name: "CONTRACT & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -136,7 +136,7 @@ codes:
   "CONDIS": {name: "CONSENT & DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "CONDOT": {name: "CONSTRUCTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CONEAS": {name: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CONFD": {name: "CONFIRMATION DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CONFD": {name: "CONFIRMATION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CONLIM": {name: "CONVEYANCE OF LEASEHOLD IMPROV", doc_type: OTHER, grantors: other, grantees: other}
   "CONSAS": {name: "CONSENT TO ASSUMPTION AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "CONSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -151,7 +151,7 @@ codes:
   "CORCLR": {name: "CORRECTIVE CNSTN LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "CORCWD": {name: "CORRECTION CORP WTY", doc_type: OTHER, grantors: other, grantees: other}
   "CORDER": {name: "CORRECTED ORDER", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COREAS": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORFST": {name: "CORRECTIVE FINANCE ST TERM", doc_type: OTHER, grantors: other, grantees: other}
   "CORJTW": {name: "CORP JOINT TENANCY WARRTY DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -166,7 +166,7 @@ codes:
   "CORRDD": {name: "CORRECT DEED DIST", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRQD": {name: "CORR QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRSU": {name: "CORRECTION SUB OF TR", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTION WARANTY D", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORSUB": {name: "CORRECT SUB OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CORSUR": {name: "CORRECTIVE SURVEY", doc_type: OTHER, grantors: other, grantees: other}
@@ -260,7 +260,7 @@ codes:
   "LETPR": {name: "LETTERS OF PERSONAL REPR", doc_type: OTHER, grantors: other, grantees: other}
   "LETT": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
   "LICEAS": {name: "LICENSE & EASEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LLCQCD": {name: "LLC QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LLCWTY": {name: "LIMITED LIABILITY CO WTY DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -311,7 +311,7 @@ codes:
   "NOTFOP": {name: "NOTICE OF FIRST OPTION", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTINT": {name: "NOTICE OF INTENTION", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTRSA": {name: "NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTSBD": {name: "NOTICE OF SURETY BOND", doc_type: OTHER, grantors: other, grantees: other}
   "NOTSPA": {name: "NOTICE OF SPECIAL ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -345,7 +345,7 @@ codes:
   "PROMNT": {name: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "PRPUB": {name: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
   "PRWTY": {name: "PERSONAL REP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "PSATIS": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PSATIS": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PTDEED": {name: "PARTITION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PTDREC": {name: "PARTIAL DEED RECON", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PTDRER": {name: "PART D RECON REFILE", doc_type: OTHER, grantors: other, grantees: other}
@@ -406,7 +406,7 @@ codes:
   "RIPURC": {name: "RIGHT TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "RTOWAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SATCL": {name: "SATISFACT CONST LIEN", doc_type: RELEASE, grantors: other, grantees: other}
-  "SATIS": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATIS": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SECAGR": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SECDOT": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "SECMTG": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}

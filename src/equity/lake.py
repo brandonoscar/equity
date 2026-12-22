@@ -305,11 +305,17 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             raise RuntimeError(f"{source_id} {part}: raw responses missing: {missing[:3]}")
         plans[part] = raws
     WORK.mkdir(parents=True, exist_ok=True)
+    template = WORK / f"{source_id}-replay-template.duckdb"  # as in build(): migrate once
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
     for part, raws in plans.items():
         work_db = WORK / f"{source_id}-{part}.duckdb"
         work_db.unlink(missing_ok=True)
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)
+        shutil.copyfile(template, work_db)
         con = connect(str(work_db))
-        migrate(con, system_clock)
         for raw in raws:
             meta = json.loads(raw.with_suffix(".json").read_text())
             with gzip.open(raw, "rb") as fh:
@@ -326,6 +332,10 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
+    template.unlink(missing_ok=True)
+    planned = json.loads((out / "_plan.json").read_text()) if (out / "_plan.json").exists() else []
+    if len(planned) > len(parts):  # still being built: _counts.json would call it finished
+        return {}
     total: dict[str, int] = defaultdict(int)
     for m in (out / "_parts").glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():

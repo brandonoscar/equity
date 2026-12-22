@@ -35,6 +35,7 @@ from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, N
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import (
+    ALWAYS_EXCLUDED,
     OTHER,
     ChallengeError,
     CodeSpec,
@@ -112,7 +113,7 @@ class DayIndexConfig:
     skip_names: frozenset[str]
     codes: Mapping[str, CodeSpec]
     creditor_sides: Mapping[str, str]
-    excluded: frozenset[str]
+    excluded: Mapping[str, str]  # key: its name
     terms: Mapping[str, Any]
 
 
@@ -131,8 +132,13 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     unknown = sorted(set(sides.values()) - set(CREDITOR_NAMES))
     if unknown:
         raise ValueError(f"{where}: creditor_side not one of {sorted(CREDITOR_NAMES)}: {unknown}")
-    excluded = frozenset(str(k) for k in d.get("exclude_codes") or ())
-    both = sorted(excluded & set(codes))
+    raw_excluded = d.get("exclude_codes") or {}
+    excluded = (
+        {str(k): str(v) for k, v in raw_excluded.items()}
+        if isinstance(raw_excluded, Mapping)
+        else {str(k): str(k) for k in raw_excluded}
+    )
+    both = sorted(set(excluded) & set(codes))
     if both:
         raise ValueError(f"{where}: codes both mapped and excluded: {both}")
     state = str(d["state"])
@@ -194,6 +200,13 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             if line not in doc["legal"]:
                 doc["legal"].append(line)
     return list(docs.values())
+
+
+def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
+    """A document never stored: an excluded key, or a key the config does not know whose own
+    words say it is a vital, family, military, medical or criminal record."""
+    c = str(code or "")
+    return c in cfg.excluded or (c not in cfg.codes and ALWAYS_EXCLUDED.search(c) is not None)
 
 
 def side_roles(
@@ -294,7 +307,7 @@ class DayIndexAdapter(Adapter):
         day = date.fromisoformat(request.params["day"])
         limit = request.params.get("limit")
         found = self._search_with_retry(day, all_pages=limit is None)
-        kept = [d for d in found.docs if d["code"] not in cfg.excluded]
+        kept = [d for d in found.docs if not dropped(d["code"], cfg)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             capped = []
@@ -349,7 +362,7 @@ class DayIndexAdapter(Adapter):
         done: set[str] = set()
         for d in data["docs"]:
             ident = str(d.get("key") or d["number"])
-            if d["code"] in self.config.excluded or ident in done:
+            if dropped(d["code"], self.config) or ident in done:
                 continue
             done.add(ident)
             yield from self._document(fetched, today, d)

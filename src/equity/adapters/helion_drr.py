@@ -31,12 +31,14 @@ from __future__ import annotations
 
 import html
 import re
+from collections.abc import Mapping
 from datetime import date
 from typing import Any, ClassVar
 from urllib.parse import urlsplit
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
 from equity.adapters.day_index import platform_adapters as _platform_adapters
+from equity.adapters.recorder_platform import ALWAYS_EXCLUDED
 
 PLATFORM = "helion_drr"
 PAGE_SIZE = 500  # the largest page the site offers ("Show 500")
@@ -64,14 +66,16 @@ _LEGAL = re.compile(
 )
 _REF = re.compile(r'class="reference-link"[^>]*>\s*([^<]+?)\s*</a>')
 _TAG = re.compile(r"<[^>]+>")
-# The one-document page: its number, then label and value paragraphs, party lists by side, a
-# table of legal descriptions, and the documents it cites (before those that cite it).
-_ONE_NUMBER = re.compile(r'class="recording-link label-document-number"[^>]*>\s*([^<]+?)\s*<')
-_ONE_DATE = re.compile(r">Recording Date</p>.*?<span>\s*(\d{1,2}/\d{1,2}/\d{4})", re.S)
-_ONE_TYPE = re.compile(r">Document Type</p>.*?<p>\s*([^<]+?)\s*</p>", re.S)
-_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT)\s*</h4>\s*<ul[^>]*>(.*?)</ul>", re.S)
-_ONE_ITEM = re.compile(r"<li[^>]*>(.*?)</li>", re.S)
-_ONE_TABLE = re.compile(r"Legal Descriptions</h3>\s*<table[^>]*>(.*?)</table>", re.S)
+# The one-document page, in the current layout and the older one (Esmeralda NV): its number,
+# then labels (<p> or <label>) each followed by its value, party lists by side, a table of
+# legal descriptions, and the documents it cites (before those that cite it).
+_TAGS = r"(?:\s|<[^>]+>)*"
+_ONE_NUMBER = re.compile(r'label-document-number"[^>]*>' + _TAGS + r"([^<\s][^<]*?)\s*<")
+_ONE_DATE = re.compile(r">Recording Date</(?:p|label)>" + _TAGS + r"(\d{1,2}/\d{1,2}/\d{4})")
+_ONE_TYPE = re.compile(r">Document Type</(?:p|label)>" + _TAGS + r"([^<\s][^<]*?)\s*<")
+_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT)\s*</(?:h4|label)>(.*?)</div>", re.S)
+_ONE_ITEM = re.compile(r"<(?:li|p)[^>]*>(.*?)</(?:li|p)>", re.S)
+_ONE_TABLE = re.compile(r"Legal Descriptions</h[34]>\s*<table[^>]*>(.*?)</table>", re.S)
 _ONE_CITED = re.compile(r"are referenced in</i>(.*?)(?:make reference to|$)", re.S)
 _ONE_REF = re.compile(r'class="label-reference-number[^"]*"[^>]*>\s*([^<]+?)\s*<')
 
@@ -104,13 +108,28 @@ def parse_total(page: str) -> int | None:
     return 0 if _NO_RESULTS.search(_text(page)) else None
 
 
-def type_code(raw: str) -> str:
+def type_code(raw: str, names: Mapping[str, str] | None = None) -> str:
     """ "DOT: DEED OF TRUST, " -> "DOT" (the code before the first colon); a type printed by
-    name alone ("DEED OF TRUST") is its own code."""
-    return _text(raw).rstrip(", ").split(":", 1)[0].strip().upper()
+    name alone ("DEED OF TRUST") is its own code.
+
+    With `names` (the config's codes and their names), a printed code the config lacks is
+    looked up by its printed name: Klamath prefixes each code with its group ("M-TD: Trust
+    Deed", TD in its own type list). The part after the group alone proves nothing ("D-W:
+    WARRANTY", but W is WITHDRAWAL), so the names must agree."""
+    code, _, name = _text(raw).rstrip(", ").partition(":")
+    code, name = code.strip().upper(), name.strip().upper()
+    if names is None or not name or code in names:
+        return code
+    same = [c for c, n in names.items() if n.upper() == name]
+    tail = code.partition("-")[2]
+    if tail in same:
+        return tail
+    if len(same) == 1:
+        return same[0]
+    return name if ALWAYS_EXCLUDED.search(name) else code
 
 
-def parse_docs(page: str) -> list[dict[str, Any]]:
+def parse_docs(page: str, names: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
     """One dict per document block: number, filed, code, book, page, legal, parties, refs."""
     docs = []
     for block in page.split(_BLOCK)[1:]:
@@ -120,10 +139,10 @@ def parse_docs(page: str) -> list[dict[str, Any]]:
         grantors: list[str] = []
         grantees: list[str] = []
         for side, name in _PARTY.findall(block):
-            names = grantors if side == "DIRECT" else grantees
+            party = grantors if side == "DIRECT" else grantees
             n = _text(name)
-            if n and n not in names:
-                names.append(n)
+            if n and n not in party:
+                party.append(n)
         legal = []
         for label, value in _LEGAL.findall(block):
             v = _text(value)
@@ -133,7 +152,7 @@ def parse_docs(page: str) -> list[dict[str, Any]]:
         docs.append({
             "number": _text(number.group(1)) if number else "",
             "filed": filed.group(1) if filed else "",
-            "code": type_code(kind.group(1)) if kind else "",
+            "code": type_code(kind.group(1), names) if kind else "",
             "book": None,
             "page": None,
             "legal": [" ".join(legal)] if legal else [],
@@ -144,7 +163,7 @@ def parse_docs(page: str) -> list[dict[str, Any]]:
     return docs
 
 
-def parse_one(page: str) -> dict[str, Any] | None:
+def parse_one(page: str, names: Mapping[str, str] | None = None) -> dict[str, Any] | None:
     """The document of a Document Details page, in the shape of parse_docs(); None for any
     other page or one without a number, a date or a type."""
     number, filed, kind = (r.search(page) for r in (_ONE_NUMBER, _ONE_DATE, _ONE_TYPE))
@@ -167,7 +186,7 @@ def parse_one(page: str) -> dict[str, Any] | None:
     return {
         "number": _text(number.group(1)),
         "filed": filed.group(1),
-        "code": type_code(kind.group(1)),
+        "code": type_code(kind.group(1), names),
         "book": None,
         "page": None,
         "legal": [" ".join(legal)] if legal else [],
@@ -199,6 +218,7 @@ class HelionDrr(DayIndexAdapter):
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         base = self.config.base_url
+        names = {c: v.name or c for c, v in self.config.codes.items()} | dict(self.config.excluded)
         self._agree()
         home = self.page(base, self.client.get(base))
         form = form_fields(home, "Criteria.Filter.RecordingDateStart")
@@ -212,11 +232,11 @@ class HelionDrr(DayIndexAdapter):
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
         if total is None:
-            only = parse_one(answer)
+            only = parse_one(answer, names)
             if only is None:
                 raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
             return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1, docs=[only])
-        docs = parse_docs(answer)
+        docs = parse_docs(answer, names)
         pages = 1
         # Past the first 50: ask again from the first document 500 at a time, the largest
         # page the site offers, until the count is read.
@@ -229,7 +249,7 @@ class HelionDrr(DayIndexAdapter):
             next_fields.update({"Start": str(start), "NumberToShow": str(PAGE_SIZE)})
             target = self._origin() + next_action
             answer = self.page(target, self.client.post_form(target, next_fields))
-            got = parse_docs(answer)
+            got = parse_docs(answer, names)
             docs = got if pages == 1 else docs + got
             pages += 1
             if not got:
