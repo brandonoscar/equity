@@ -120,10 +120,13 @@ class NcNwpub(DayIndexAdapter):
         self._get(self.search_url)  # opens the session the service answers in
         n1, d1, grantor_rows = self._side(day, 1)
         n2, d2, grantee_rows = self._side(day, 2)
-        if d1 != d2:
-            raise SearchRefused(f"{self.source_id}: {day} counted {d1} documents by grantor "
-                                f"and {d2} by grantee")  # fmt: skip
         docs = merge_docs(grantor_rows, grantee_rows)
+        # The two sides can differ by a document with no party on one side (a plat has
+        # grantors only); refuse only when the merged documents fall short of a side's count.
+        # A short read is flagged downstream (total against read), not refused here.
+        if d1 != d2 and len(docs) < max(d1, d2):
+            raise SearchRefused(f"{self.source_id}: {day} counted {d1} documents by grantor "
+                                f"and {d2} by grantee, merged {len(docs)}")  # fmt: skip
         return DaySearch(total=n1 + n2, unit="party rows",
                          read=len(grantor_rows) + len(grantee_rows),
                          cap=MAX_RECORDS if max(n1, n2) >= MAX_RECORDS else None,

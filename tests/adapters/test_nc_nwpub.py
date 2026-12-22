@@ -137,7 +137,7 @@ def test_a_short_read_is_flagged() -> None:
     assert [r.row["issue_code"] for r in out if r.table == "data_issue"] == ["search_rows_missing"]
 
 
-def test_document_counts_that_disagree_or_a_bad_answer_refuse_the_day() -> None:
+def test_a_one_sided_document_is_read_and_a_short_or_bad_answer_refuses_the_day() -> None:
     site = _day()
     site.rows["2"] = site.rows["2"][:2]
 
@@ -149,9 +149,24 @@ def test_document_counts_that_disagree_or_a_bad_answer_refuse_the_day() -> None:
                 body = body.replace(b"<doccount>3<", b"<doccount>2<")
             return status, body, kind
 
+    # One document with no grantee (a plat): the day is read, that document without grantees.
     odd = Odd(site.rows["1"], site.rows["2"], 3)
-    with pytest.raises(di.SearchRefused, match="counted 3 documents by grantor"):
-        _adapter(odd).fetch(FetchRequest({"day": "2025-06-02"}))
+    found = _adapter(odd).search(date(2025, 6, 2))
+    assert len(found.docs) == 3
+    assert sum(1 for d in found.docs if not d["grantees"]) == 1
+
+    class Short(XmlSite):
+        def get(self, url: str, headers: Mapping[str, str], timeout: float
+                ) -> tuple[int, bytes, str]:  # fmt: skip
+            status, body, kind = super().get(url, headers, timeout)
+            if b"<doccount>" in body and self.last == "1":
+                body = body.replace(b"<doccount>3<", b"<doccount>4<")
+            return status, body, kind
+
+    with pytest.raises(di.SearchRefused, match="counted 4 documents by grantor"):
+        _adapter(Short(site.rows["1"], site.rows["2"], 3)).fetch(
+            FetchRequest({"day": "2025-06-02"})
+        )
 
     class Broken(XmlSite):
         def get(self, url: str, headers: Mapping[str, str], timeout: float
