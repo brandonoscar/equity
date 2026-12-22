@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1936). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1939). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -36,7 +36,7 @@ Cost model as the source rows state it: free (1936). Adapters never log in or pa
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 37 | 61 | 1 | parcels (36), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 18 | 26 | 4 | parcels (8), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
-| MO | 115 | 63 | 75 | 12 | parcels (63), court (1), tax (1), other (10) | other (12) |
+| MO | 115 | 64 | 76 | 12 | parcels (64), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
 | NC | 100 | 18 | 26 | 2 | parcels (3), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
@@ -57,7 +57,7 @@ Cost model as the source rows state it: free (1936). Adapters never log in or pa
 | TN | 95 | 8 | 18 | 2 | parcels (8), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 55 | 100 | 23 | parcels (23), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 47 | 70 | 4 | parcels (46), sales (10), tax (4), other (10) | other (4) |
+| VA | 133 | 49 | 72 | 4 | parcels (48), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 16 | 33 | 11 | parcels (9), recorder (5), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -992,6 +992,7 @@ Cost model as the source rows state it: free (1936). Adapters never log in or pa
 | Grundy County | 29079 | Parcels / owners | `mo.grundy.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henry County | 29083 | Parcels / owners | `mo.henry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Holt County | 29087 | Parcels / owners | `mo.holt.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Iron County | 29093 | Parcels / owners | `mo.iron.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Parcels / owners | `mo.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.dangerous_buildings` | api | free | every 24 h, listing |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.demolished_dangerous_buildings` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1918,6 +1919,7 @@ Cost model as the source rows state it: free (1936). Adapters never log in or pa
 | Franklin County | 51067 | Parcels / owners | `va.franklin_county.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin city | 51620 | Parcels / owners | `va.franklin_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gloucester County | 51073 | Parcels / owners | `va.gloucester.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Halifax County | 51083 | Parcels / owners | `va.halifax.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hanover County | 51085 | Parcels / owners | `va.hanover.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Harrisonburg city | 51660 | Parcels / owners | `va.harrisonburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Parcels / owners | `va.henrico.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1934,6 +1936,7 @@ Cost model as the source rows state it: free (1936). Adapters never log in or pa
 | Lynchburg city | 51680 | Other | `va.lynchburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.code_violations` | arcgis | free | by hand |  |  |  |  |  |
 | Mathews County | 51115 | Parcels / owners | `va.mathews.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mecklenburg County | 51117 | Parcels / owners | `va.mecklenburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Middlesex County | 51119 | Parcels / owners | `va.middlesex.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Newport News city | 51700 | Parcels / owners | `va.newport_news_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Parcels / owners | `va.norfolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |

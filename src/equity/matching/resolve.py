@@ -2832,7 +2832,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "mo.wayne.parcels",
                       "mo.webster.parcels",
                       "mo.worth.parcels",
-                      "mo.wright.parcels"]},
+                      "mo.wright.parcels",
+                      "mo.iron.parcels"]},
     "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
@@ -2967,7 +2968,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.powhatan.parcels",
                                "va.shenandoah.parcels",
                                "va.stafford.parcels",
-                               "va.winchester_city.parcels"],
+                               "va.winchester_city.parcels",
+                               "va.halifax.parcels",
+                               "va.mecklenburg.parcels"],
                     # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
                     "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
                               "va.lynchburg.last_sale"],
