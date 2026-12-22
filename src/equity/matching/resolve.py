@@ -2142,7 +2142,9 @@ STATES: dict[str, dict[str, Any]] = {
                                        "pa.pittsburgh.condemned_properties"]},
     "CT": {"debtors": ["ct.sots.liens"], "owners": ["ct.statewide.parcels"], "street_town": True,
            "registries": ["ct.sos.business"], "courts": FEDERAL_COURTS,
-           "deeds": ["ct.cama.sales"]},
+           # The CAMA rows' latest sale (seller, buyer) and the sale before it (price,
+           # book/page, no names), both keyed as CAMA_Link.
+           "deeds": ["ct.cama.sales", "ct.cama.prior_sales"]},
     # Baltimore City: environmental citation liens name the parcel (block/lot), not a person.
     "MD-BALTIMORE": {"debtors": ["md.baltimore_city.citation_liens",
                                  "md.baltimore_city.in_rem_candidates",

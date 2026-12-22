@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1562). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1563). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -18,7 +18,7 @@ Cost model as the source rows state it: free (1562). Adapters never log in or pa
 | AZ | 15 | 15 | 39 | 0 | parcels (15), recorder (1), sales (2), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 15 | 23 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (10) | parcels (1), sales (1), liens (1), business (1), other (7) |
-| CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
+| CT | 8 | 0 | 0 | 10 | — | parcels (1), sales (1), liens (1), business (1), other (6) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 7 | 11 | parcels (3), recorder (1), sales (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 42 | 11 | recorder (12), sales (1), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
@@ -276,6 +276,7 @@ Cost model as the source rows state it: free (1562). Adapters never log in or pa
 | (state) | 09 | Sales / transfers | `ct.cama.sales` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Liens / other debts | `ct.sots.liens` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 09 | Business registry | `ct.sos.business` | api | free | by hand | every 24 h |  |  |  |  |
+| (state) | 09 | Other | `ct.cama.prior_sales` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Other | `ct.dcp.licenses` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Other | `ct.dmv.dealers` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Other | `ct.opm.equalized_grand_list` | api | free | by hand |  |  |  |  |  |

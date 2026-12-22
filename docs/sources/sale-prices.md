@@ -31,6 +31,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.cheyenne.account_sales` (batch 3) | Cheyenne County | every sale | all years | 28,065 | seller, buyer | not read (Cheyenne is not in `co.statewide.parcels`) |
 | CO | `co.arapahoe.assessor_sales` (batch 6) | Arapahoe County | assessor sales of the 2023 and 2025 reappraisals (qualified flag), 2 layers | 2020-07 to 2024-06 | 30,328 + 18,567 | none | `CO` |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
+| CT | `ct.cama.prior_sales` (batch 7) | statewide (169 towns) | the sale before the latest (book/page) | all years | 918,597 parcels with a dated prior sale that differs from the latest | none | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | DE | `de.new_castle.property_sales` (batch 5) | New Castle County | residential sales (deed book/page), 15 yearly layers | 1982-84, 2013 to 2026 | 111,117 | none | `DE` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
@@ -537,3 +538,39 @@ Checked and not added:
 
 Code meanings TODO(Brandon): Lake SALEVAL (0, 7, 9) and Arapahoe qu_flg (Q, U) are not defined in
 their layers; loaded as published.
+
+## Batch 7: statewide files (2026-12-22)
+
+A pass over state agencies for statewide or many-county sale and transfer files: the Socrata
+Discovery API (sales, transfers, transfer tax, sales ratio, deeds), the sale columns of every
+statewide parcel layer in `config/states/`, and state revenue department pages. Most states
+that publish one are already loaded (CO, CT, IL, IN, MA, MD, MN, NE, NJ, VT, DC). Terms and
+robots.txt were read on 2026-12-22 (each config's `terms`). Key checks: 2,000 distinct parcel
+ids per source looked up in the owner layer (counts only):
+
+| Source | Run | Key check |
+|---|---|---|
+| `ct.cama.prior_sales` | `CT` | link = `ct.statewide.parcels` CAMA_Link: 1,913 of 2,000 (a random sample of the first 50,000 rows with a distinct prior sale) |
+| `il.ptax.transfers` additional PINs | `IL-COOK` | PTAX-203 Additional PINs (ay2h-5hx3) of Cook declarations = `il.cook.parcels` pin (3723-97qp): 1,986 of 2,000 |
+
+`il.ptax.transfers` now links every parcel of a declaration: the Illinois Department of
+Revenue's "PTAX-203 Additional PINs" dataset (644,372 PINs in 284,616 declarations, Public
+Domain) is joined by declaration_id (enrich) and each PIN is a lot of the same instrument
+(a pin spec's list of fields now takes `split`). Before, a deed of several parcels was linked
+to its primary PIN only, so its whole price read as that one parcel's sale.
+
+Checked and not added:
+
+| Candidate | Why not |
+|---|---|
+| Maine GeoLibrary last sale (`me.statewide.parcels` LS_DATE/LS_PRICE/LS_BOOK/LS_PAGE) | licenseInfo: "for assessing and planning purposes only" and attribution ("Maine Office of GIS") required. The same text covers `me.statewide.parcels`: owner decision. |
+| NJ MOD-IV last sale (`nj.statewide.parcels` DEED_DATE/SALE_PRICE) | licenseInfo asks for acknowledgement of NJOGIS in derived products; SR1A (`nj.treasury.sr1a`) has every deed since 2019. |
+| Florida statewide cadastral SALE_PRC1/2 | Month and year only (SALE_YR1, SALE_MO1): no day, so no date; `fl.dor.sdf` holds the same sales. |
+| NC OneMap parcels saledate | A date only (2,275,179 of 5,945,204 parcels): no price, book/page or parties. |
+| NY ORPS SalesWeb | The extract is behind the Sales Web application (as in batch 1). |
+| WI eRETR / propertyinfo.revenue.wi.gov | Redirects to My Tax Account (tap.revenue.wi.gov), a cookie session app. |
+| MN DOR sales ratio | Interactive aggregate reports; the sales listings go to assessors, and the eCRV extract is on request. |
+| NC DOR sales ratio database | One Access file (salesratio.accdb) last modified 2021-08-16; no reader in the adapter. |
+| TN Comptroller | "We do not provide statewide extracts"; county files on request. |
+| WA, PA, NH, KY, SC, IA, VA, OH revenue departments | No free bulk sale file found (forms, aggregates or county offices only). |
+

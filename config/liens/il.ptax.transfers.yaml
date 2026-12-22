@@ -5,7 +5,7 @@ state: IL
 # seller and buyer, the primary PIN, consideration and the deed type, plus flags for
 # related-party, court-ordered and in-lieu-of-foreclosure transfers. Loaded as DEED instruments
 # (grantor = seller, grantee = buyer) on the parcel, for transfer detection and as an owner
-# proxy. Additional PINs (line_3) are not linked.
+# proxy. Additional PINs (line_3) are linked too (enrich below).
 portal: https://data.illinois.gov
 dataset: it54-y4c6
 order_by: [declaration_id]
@@ -37,6 +37,12 @@ enrich:
      field: declaration_id, columns: [buyer_name]}
   - {socrata: https://data.illinois.gov, dataset: rzbz-mw8b, key: declaration_id,
      field: declaration_id, columns: [seller_name]}
+  # The other parcels of a declaration that conveys two or more (data.illinois.gov ay2h-5hx3
+  # 'PTAX-203 Additional PINs', 644,372 rows in 284,616 declarations on 2026-12-22, Public
+  # Domain; PINs without dashes, the primary PIN's county), joined by declaration_id: each is a
+  # lot of the same instrument, so a multi-parcel deed is not read as a one-lot sale price.
+  - {socrata: https://data.illinois.gov, dataset: ay2h-5hx3, key: declaration_id,
+     field: declaration_id, columns: [pin]}
 parties:
   - role: grantor
     name: step_4_seller_name
@@ -44,7 +50,8 @@ parties:
     name: step_4_buyer_name
   - {role: grantor, name: seller_name, split: " | "}   # additional sellers (enrich)
   - {role: grantee, name: buyer_name, split: " | "}    # additional buyers (enrich)
-parcel: {kind: pin, field: line_1_primary_pin, strip: "-"}   # '14-33-422-068-1145' -> 14 digits
+# '14-33-422-068-1145' -> 14 digits; pin is the additional PINs (enrich), ' | '-joined
+parcel: {kind: pin, field: [line_1_primary_pin, pin], split: " | ", strip: "-"}
 extra_pii: [line_1_street]
 terms:
   url: https://data.illinois.gov/d/it54-y4c6

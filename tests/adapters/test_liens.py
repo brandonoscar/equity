@@ -577,6 +577,26 @@ def test_captions_split_and_pin_lists_give_every_lot(tmp_path: Path) -> None:
         "42125-010-022", "42125-010-023"]  # fmt: skip
 
 
+def test_pin_list_with_split_gives_primary_and_additional_lots(tmp_path: Path) -> None:
+    # A transfer declaration's primary PIN beside an enrich column of additional PINs
+    # (' | '-joined): every lot once, dashes stripped, blanks skipped.
+    cfg = _cfg(tmp_path, released_on=None,
+               parcel={"kind": "pin", "county_fips": "17031", "field": ["p1", "more"],
+                       "split": " | ", "strip": "-"})  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [
+        {"ticket": "D1", "docketed": "2024-05-01T00:00:00", "p1": "14-33-422-068-1145",
+         "more": "14334220681146 | 14334220681145"},
+        {"ticket": "D2", "docketed": "2024-05-01T00:00:00", "p1": "17-07-227-016-0000",
+         "more": None},
+    ]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    out = [(r.table, dict(r.row)) for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200,
+                                                                   body, ""))]  # fmt: skip
+    assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
+        "17031-14334220681145", "17031-14334220681146", "17031-17072270160000"]  # fmt: skip
+
+
 def test_arcgis_epoch_dates() -> None:
     from equity.adapters.liens import _date
 

@@ -1,0 +1,207 @@
+source_id: ct.cama.prior_sales
+state: CT
+# Connecticut OPM / CT GIS Office "2026 Connecticut Parcel and CAMA Data" (data.ct.gov
+# ibe8-9i3q, the dataset ct.cama.sales reads; 1,359,259 rows on 2026-12-22): besides the latest
+# sale, each town assessor's CAMA row carries the sale before it: prior_sale_date (M/D/YYYY
+# text, 1,192,215 rows), prior_sale_price (1,174,429) and prior_book_page (997,667). No seller,
+# buyer or instrument code is published for the prior sale. This config reads that slot: one
+# DEED instrument per parcel and prior sale, no parties, the price as consideration, on the
+# same parcel key as ct.cama.sales (link = ct.statewide.parcels CAMA_Link, county from the
+# town). Left out by the where: 168,350 rows whose prior sale repeats the latest sale (same
+# date: some towns copy the slot) and the '1/1/1900' no-date placeholder (178,171 rows);
+# dates that are not M/D/YYYY ('01-01-0100') fall in no year window. 1,023,865 rows have a
+# prior sale that differs from the latest, 918,597 after the placeholder filter (2026-12-22).
+# TODO(Brandon): prior_sale_price is 0.0 on many rows (non-market transfers); loaded as
+# printed (rules.yaml nominal_consideration_max screens nominal amounts out of sale values).
+portal: https://data.ct.gov
+dataset: ibe8-9i3q
+where: "prior_sale_date NOT LIKE '1/1/1900%' AND (sale_date IS NULL OR prior_sale_date != sale_date)"
+order_by: [link, ":id"]
+select: [link, property_city, town_id, prior_sale_date, prior_sale_price, prior_book_page]
+date_field: prior_sale_date
+date_format: {prior_sale_date: mdy}
+partition: year
+first_year: 1900
+uid: [link, prior_sale_date, prior_book_page]
+doc_type: DEED
+doc_type_raw: Connecticut CAMA prior sale
+consideration: prior_sale_price
+county_name_field: property_city
+county_aliases:
+  "Andover": Tolland
+  "Ansonia": New Haven
+  "Ashford": Windham
+  "Avon": Hartford
+  "Barkhamsted": Litchfield
+  "Beacon Falls": New Haven
+  "Berlin": Hartford
+  "Bethany": New Haven
+  "Bethel": Fairfield
+  "Bethlehem": Litchfield
+  "Bloomfield": Hartford
+  "Bolton": Tolland
+  "Bozrah": New London
+  "Branford": New Haven
+  "Bridgeport": Fairfield
+  "Bridgewater": Litchfield
+  "Bristol": Hartford
+  "Brookfield": Fairfield
+  "Brooklyn": Windham
+  "Burlington": Hartford
+  "Canaan": Litchfield
+  "Canterbury": Windham
+  "Canton": Hartford
+  "Chaplin": Windham
+  "Cheshire": New Haven
+  "Chester": Middlesex
+  "Clinton": Middlesex
+  "Colchester": New London
+  "Colebrook": Litchfield
+  "Columbia": Tolland
+  "Cornwall": Litchfield
+  "Coventry": Tolland
+  "Cromwell": Middlesex
+  "Danbury": Fairfield
+  "Darien": Fairfield
+  "Deep River": Middlesex
+  "Derby": New Haven
+  "Durham": Middlesex
+  "East Granby": Hartford
+  "East Haddam": Middlesex
+  "East Hampton": Middlesex
+  "East Hartford": Hartford
+  "East Haven": New Haven
+  "East Lyme": New London
+  "East Windsor": Hartford
+  "Eastford": Windham
+  "Easton": Fairfield
+  "Ellington": Tolland
+  "Enfield": Hartford
+  "Essex": Middlesex
+  "Fairfield": Fairfield
+  "Farmington": Hartford
+  "Franklin": New London
+  "Glastonbury": Hartford
+  "Goshen": Litchfield
+  "Granby": Hartford
+  "Greenwich": Fairfield
+  "Griswold": New London
+  "Groton": New London
+  "Guilford": New Haven
+  "Haddam": Middlesex
+  "Hamden": New Haven
+  "Hampton": Windham
+  "Hartford": Hartford
+  "Hartland": Hartford
+  "Harwinton": Litchfield
+  "Hebron": Tolland
+  "Kent": Litchfield
+  "Killingly": Windham
+  "Killingworth": Middlesex
+  "Lebanon": New London
+  "Ledyard": New London
+  "Lisbon": New London
+  "Litchfield": Litchfield
+  "Lyme": New London
+  "Madison": New Haven
+  "Manchester": Hartford
+  "Mansfield": Tolland
+  "Marlborough": Hartford
+  "Meriden": New Haven
+  "Middlebury": New Haven
+  "Middlefield": Middlesex
+  "Middletown": Middlesex
+  "Milford": New Haven
+  "Monroe": Fairfield
+  "Montville": New London
+  "Morris": Litchfield
+  "Naugatuck": New Haven
+  "New Britain": Hartford
+  "New Canaan": Fairfield
+  "New Fairfield": Fairfield
+  "New Hartford": Litchfield
+  "New Haven": New Haven
+  "New London": New London
+  "New Milford": Litchfield
+  "Newington": Hartford
+  "Newtown": Fairfield
+  "Norfolk": Litchfield
+  "North Branford": New Haven
+  "North Canaan": Litchfield
+  "North Haven": New Haven
+  "North Stonington": New London
+  "Norwalk": Fairfield
+  "Norwich": New London
+  "Old Lyme": New London
+  "Old Saybrook": Middlesex
+  "Orange": New Haven
+  "Oxford": New Haven
+  "Plainfield": Windham
+  "Plainville": Hartford
+  "Plymouth": Litchfield
+  "Pomfret": Windham
+  "Portland": Middlesex
+  "Preston": New London
+  "Prospect": New Haven
+  "Putnam": Windham
+  "Redding": Fairfield
+  "Ridgefield": Fairfield
+  "Rocky Hill": Hartford
+  "Roxbury": Litchfield
+  "Salem": New London
+  "Salisbury": Litchfield
+  "Scotland": Windham
+  "Seymour": New Haven
+  "Sharon": Litchfield
+  "Shelton": Fairfield
+  "Sherman": Fairfield
+  "Simsbury": Hartford
+  "Somers": Tolland
+  "South Windsor": Hartford
+  "Southbury": New Haven
+  "Southington": Hartford
+  "Sprague": New London
+  "Stafford": Tolland
+  "Stamford": Fairfield
+  "Sterling": Windham
+  "Stonington": New London
+  "Stratford": Fairfield
+  "Suffield": Hartford
+  "Thomaston": Litchfield
+  "Thompson": Windham
+  "Tolland": Tolland
+  "Torrington": Litchfield
+  "Trumbull": Fairfield
+  "Union": Tolland
+  "Vernon": Tolland
+  "Voluntown": New London
+  "Wallingford": New Haven
+  "Warren": Litchfield
+  "Washington": Litchfield
+  "Waterbury": New Haven
+  "Waterford": New London
+  "Watertown": Litchfield
+  "West Hartford": Hartford
+  "West Haven": New Haven
+  "Westbrook": Middlesex
+  "Weston": Fairfield
+  "Westport": Fairfield
+  "Wethersfield": Hartford
+  "Willington": Tolland
+  "Wilton": Fairfield
+  "Winchester": Litchfield
+  "Windham": Windham
+  "Windsor": Hartford
+  "Windsor Locks": Hartford
+  "Wolcott": New Haven
+  "Woodbridge": New Haven
+  "Woodbury": Litchfield
+  "Woodstock": Windham
+parties: []   # the prior sale's seller and buyer are not published
+parcel: {kind: pin, field: link}   # county from the town; = ct.statewide.parcels CAMA_Link
+terms:
+  url: https://data.ct.gov/d/ibe8-9i3q
+  summary: "Connecticut Office of Policy and Management (attribution) on data.ct.gov (Socrata), free, no login; no license field on the dataset (the same office's ArcGIS layer used for ct.statewide.parcels is CC0). Re-read 2026-12-22: dataset metadata has no license, use or redistribution clause; portal terms (data.ct.gov/terms): data provided 'as a public service on an as is basis', no warranty or liability, no use, redistribution or attribution clause. data.ct.gov robots.txt (Crawl-delay 1) does not disallow /resource/."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

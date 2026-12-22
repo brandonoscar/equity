@@ -237,7 +237,8 @@ Config keys:
                          characters removed from the id, e.g. '-'), zfill (optional width:
                          left-pad with zeros an id published as a number, e.g. 13),
                          split (optional separator: one field naming several lots, e.g.
-                         ', '), lstrip_zeros (true: drop leading zeros, as a roll that stores
+                         ', '; with a list of fields, each field is split),
+                         lstrip_zeros (true: drop leading zeros, as a roll that stores
                          '02-24227' as '224227' does), suffix (optional text appended, e.g.
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
@@ -1682,8 +1683,14 @@ class LienAdapter(Adapter):
         """Every lot the row names: a pin spec may list several fields (parcels1..parcels15)."""
         spec = self.config.get("parcel") or {}
         if spec.get("kind") == "pin" and isinstance(spec.get("field"), list):
-            return [self._parcel({**row, "_pin": row.get(f)}, {**spec, "field": "_pin"})
-                    for f in spec["field"]]  # fmt: skip
+            # With split, each listed field may name several lots (a primary PIN beside an
+            # enrich column of additional PINs joined with ' | ').
+            values = [row.get(f) for f in spec["field"]]
+            if spec.get("split"):
+                sep = str(spec["split"])
+                values = [p for v in values for p in str(v or "").split(sep)]
+            return [self._parcel({**row, "_pin": v}, {**spec, "field": "_pin"})
+                    for v in values]  # fmt: skip
         if spec.get("kind") == "pin" and spec.get("split"):
             pins = str(row.get(spec["field"]) or "").split(str(spec["split"]))
             return [self._parcel({**row, "_pin": p}, {**spec, "field": "_pin"}) for p in pins]
