@@ -75,6 +75,8 @@ _CELL = re.compile(r"(?is)<td[^>]*>(.*?)</td>")
 _ID = re.compile(r"ecrvId=(\d+)")
 _OVER = re.compile(r"if\s*\(\s*true\s*\)\s*\{\s*\$\('#maxRecordDiv'\)\.modal\('show'\)")
 _TABLE = re.compile(r'id="searchReultTable"')
+# A county with no sales in the range: the form again, with this note in place of the table.
+_NONE = re.compile(r'class="tabFromLeft">\s*<strong>No eCRV found</strong>')
 
 
 class OverMaximum(RuntimeError):
@@ -168,6 +170,8 @@ class MnEcrv(Adapter):
         page = self._page(SEARCH, r.status, r.content)
         if _OVER.search(page):
             return True, []
+        if not _TABLE.search(page) and _NONE.search(page):
+            return False, []
         if not _TABLE.search(page):
             raise RuntimeError(f"{self.source_id}: no result table for county {county:02d} "
                                f"{beg}..{end}")  # fmt: skip

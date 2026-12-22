@@ -112,6 +112,13 @@ def test_a_page_without_the_table_raises() -> None:
         a.fetch(FetchRequest({"month": "2025-06", "counties": "01"}))
 
 
+def test_a_county_without_sales_in_the_range_reads_as_empty() -> None:
+    none = b'<form></form><div class="tabFromLeft"> <strong>No eCRV found</strong> </div>'
+    a = _adapter(Site(lambda c, b, e: none))
+    out = list(a.normalize(a.fetch(FetchRequest({"month": "2025-06", "counties": "44"}))))
+    assert [r for r in out if r.table == "instrument"] == []
+
+
 def test_county_numbers_map_to_fips_and_months_wait_for_the_lag() -> None:
     assert (ec.county_fips(1), ec.county_fips(27), ec.county_fips(87)) == ("27001", "27053",
                                                                           "27173")  # fmt: skip
