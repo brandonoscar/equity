@@ -13,9 +13,11 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping
+from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from typing import Any
 
 import yaml
@@ -116,17 +118,24 @@ def search_groups(raw: Iterable[Iterable[Any]], codes: Mapping[str, CodeSpec], w
     return groups
 
 
+@lru_cache(maxsize=1024)
+def _parsed(text: str) -> Any:
+    """One parse per distinct file text: each platform reads every recorder config when the
+    registry loads, and parsing them again each time took most of a minute per process."""
+    return yaml.safe_load(text)
+
+
 def platform_configs(platform: str) -> list[dict[str, Any]]:
     """Every config/recorders/*.yaml whose `platform:` is this one, by file name. A config's
     source_id must be its file name."""
     out = []
     for path in sorted(RECORDERS_DIR.glob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = _parsed(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("platform") != platform:
             continue
         if data.get("source_id") != path.stem:
             raise ValueError(f"{path}: source_id {data.get('source_id')!r} is not the file name")
-        out.append(data)
+        out.append(deepcopy(data))  # the caller's own: the parse is shared
     return out
 
 
