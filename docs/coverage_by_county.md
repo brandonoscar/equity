@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1533). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1535). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -59,7 +59,7 @@ Cost model as the source rows state it: free (1533). Adapters never log in or pa
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 17 | 33 | 11 | parcels (8), recorder (6), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 19 | 35 | 11 | parcels (8), recorder (8), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -1593,6 +1593,7 @@ Cost model as the source rows state it: free (1533). Adapters never log in or pa
 | (state) | 53 | Other | `wa.lcb.liquor_renewals` | api | free | by hand |  |  |  |  |  |
 | (state) | 53 | Other | `wa.lni.contractors` | api | free | by hand |  |  |  |  |  |
 | (state) | 53 | Other | `wa.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
+| Adams County | 53001 | Recorder index | `wa.adams.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Benton County | 53005 | Sales / transfers | `wa.benton.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | Chelan County | 53007 | Recorder index | `wa.chelan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 53011 | Other | `wa.clark.taxlot_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1613,6 +1614,7 @@ Cost model as the source rows state it: free (1533). Adapters never log in or pa
 | King County | 53033 | Other | `wa.seattle.short_term_rentals` | api | free | by hand |  |  |  |  |  |
 | Kitsap County | 53035 | Parcels / owners | `wa.kitsap.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kitsap County | 53035 | Other | `wa.kitsap.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Klickitat County | 53039 | Recorder index | `wa.klickitat.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Lincoln County | 53043 | Recorder index | `wa.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pend Oreille County | 53051 | Recorder index | `wa.pend_oreille.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pierce County | 53053 | Parcels / owners | `wa.pierce.parcels` | arcgis | free | by hand |  |  |  |  |  |

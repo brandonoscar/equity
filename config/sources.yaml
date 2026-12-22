@@ -366,6 +366,13 @@ sc.greenwood.recorder_index:
 wa.cowlitz.recorder_index:
   min_interval_s: 2.0
 
+# Washington State Archives Digital Archives land records (src/equity/adapters/
+# wa_digital_archives.py): one search and its results pages per year and name prefix.
+wa.adams.archive_land_records:
+  min_interval_s: 2.0
+wa.klickitat.archive_land_records:
+  min_interval_s: 2.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

@@ -623,6 +623,9 @@ publisher_updates:
   sc.greenwood.recorder_index: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
   wa.cowlitz.recorder_index: null
+  # WA State Archives land records: yearly partitions, a year loaded 90 days after it ends.
+  wa.adams.archive_land_records: null
+  wa.klickitat.archive_land_records: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

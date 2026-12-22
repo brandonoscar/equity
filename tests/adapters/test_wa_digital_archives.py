@@ -195,11 +195,12 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     assert issues == ["recorded_after_retrieval"]
 
 
-def test_no_county_title_is_registered_until_its_fixture_is_recorded() -> None:
-    # Allowed 2026-12-22, but the archive's results tables answered HTTP 500 that day, so no
-    # fixture could be recorded and no county config is in config/recorders/ yet.
-    assert not [c for c in REGISTRY if issubclass(c, wa.WADigitalArchives)]
-    assert wa.wa_digital_archives_adapters() == ()
+def test_each_county_title_config_is_registered() -> None:
+    ids = {c.source_id for c in REGISTRY if issubclass(c, wa.WADigitalArchives)}
+    assert {"wa.adams.archive_land_records", "wa.klickitat.archive_land_records"} <= ids
+    for cls in wa.wa_digital_archives_adapters():
+        assert issubclass(cls, wa.WADigitalArchives) and cls.config.state == "WA"
+        assert cls.config.base_url == f"https://{wa.ARCHIVE_HOST}/"
     assert dataclasses.is_dataclass(CONFIG)
 
 

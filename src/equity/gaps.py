@@ -46,6 +46,7 @@ from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
+from equity.adapters.wa_digital_archives import PLATFORM as WA_ARCHIVES_PLATFORM
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
 from equity.geo import counties
@@ -96,7 +97,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
 # Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
-# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink).
+# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State Archives land records).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -116,6 +117,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,
+        WA_ARCHIVES_PLATFORM,
     )
     for d in platform_configs(platform)
 )

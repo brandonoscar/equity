@@ -1,0 +1,131 @@
+# Adams County, WA: the county auditor's recorded land records as the Washington State Archives
+# Digital Archives holds them (title 93, record series 14; https://digitalarchives.wa.gov/Collections/TitleInfo/93).
+# Read by src/equity/adapters/wa_digital_archives.py (platform: wa_digital_archives); documents load into
+# instrument_year (V0059): the index gives the year a document was recorded, not the day.
+#
+# Drafted on 2026-12-18 from the 53 document types seen in names starting A, M, S and W in 2016,
+# 2020 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 2, LAND_CONTRACT 1, LEASE 3, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 18, PARTIAL_RELEASE 3, RELEASE 7, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party roles come from the index's own party labels (party_roles; a code's parties: map
+#    overrides them for that type). A label naming two roles (Beneficiary/Trustee,
+#    Borrower/Beneficiary, Grantee/Trustee) or no role (Signature, Other Listed Parties) is
+#    other unless the code says which party it is;
+#  - the index cites no related document, so a release or assignment carries its ref type but
+#    no instrument_ref is written;
+#  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+platform: wa_digital_archives
+source_id: wa.adams.archive_land_records
+name: "Adams County WA recorded land records (Washington State Archives, Digital Archives)"
+state: WA
+county_name: Adams
+county_fips: "53001"
+base_url: https://digitalarchives.wa.gov/
+title_id: 93
+record_series_id: 14
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (the archive dates by year: from 2016)
+# A year is loaded once it ended this many days ago (the county sends the archive a year's
+# records after it ends; a built year is not re-read).
+index_lag_days: 90
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://digitalarchives.wa.gov/StaticContent/da_policies
+  summary: "The Washington State Archives' Digital Archives needs no login; its results page carries one reCAPTCHA v3 script, fired only when a result link is clicked, which the owner ruled on 2026-12-22 is not a gate (the adapter clicks nothing); robots.txt disallows /Record/, /Order/ and /include/ (the record pages are not read). The adapter posts the title's own detailed search with a blank name and one year, splits a year over the 5,000-row display cap by last-name prefix, and reads the results table 1,000 rows a page. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Bulk Records Export Requests: Thank you for requesting records from the Washington State Archives. The records you have requested are currently available free of charge at http://www.digitalarchives.wa.gov/ , consequently, we consider your request to be fulfilled. ... By accomplishing this goal, we are not only meeting the mandate of the Archives, but by displaying the records on-line where they can be searched, viewed, printed and downloaded free of charge, we are also meeting the public disclosure requirements of the State of Washington."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
+party_roles:
+  "Agency": other
+  "Applicant": other
+  "Assignee": assignee
+  "Beneficiary": beneficiary
+  "Beneficiary/Trustee": other
+  "Borrower": borrower
+  "Borrower/Beneficiary": other
+  "Borrower/Beneficiary/Trustee": other
+  "Borrower/Trustee/Beneficiary": other
+  "Buyer": grantee
+  "Claimant": creditor
+  "Debtor": debtor
+  "Defendant": other
+  "Dept. of Lic.": other
+  "District": other
+  "Grantee": grantee
+  "Grantor": grantor
+  "Landowner": other
+  "Legal Owner": other
+  "Lender": lender
+  "Lender/Owner": other
+  "Lessee": other
+  "Lessor": other
+  "Mortgagee": lender
+  "Mortgagor": borrower
+  "Name of Taxpayer": debtor
+  "New Lender": other
+  "Other Listed Parties": other
+  "Plaintiff": other
+  "Public": other
+  "Purchasers": grantee
+  "Seller": grantor
+  "Signature": other
+  "Signature/Seller": grantor
+  "Successor Trustee": other
+  "Taxpayer": debtor
+codes:
+  "Addendum": {name: "Addendum", doc_type: OTHER, grantors: other, grantees: other}
+  "Amendment": {name: "Amendment", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Assignment Of Rents": {name: "Assignment Of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "Certificate/release Of Federal Tax Lien": {name: "Certificate/release Of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Covenant": {name: "Covenant", doc_type: OTHER, grantors: other, grantees: other}
+  "Current Use Application/removal": {name: "Current Use Application/removal", doc_type: OTHER, grantors: other, grantees: other}
+  "Declaration Of Forfeiture": {name: "Declaration Of Forfeiture", doc_type: OTHER, grantors: other, grantees: other}
+  "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Farm Lease": {name: "Farm Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "Full Reconveyance": {name: "Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "Lien": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "Memorandum Of Lease": {name: "Memorandum Of Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "Mobile Home Title Elimination": {name: "Mobile Home Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
+  "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
+  "Notice Of Discontinuance": {name: "Notice Of Discontinuance", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Of Federal Tax Lien": {name: "Notice Of Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "Notice Of Intent To Forfeit": {name: "Notice Of Intent To Forfeit", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Of Real Estate Contract": {name: "Notice Of Real Estate Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Of Trustee's Sale": {name: "Notice Of Trustee's Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Option To Purchase": {name: "Option To Purchase", doc_type: OTHER, grantors: other, grantees: other}
+  "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"Beneficiary": lender}}
+  "Partial Release Of Mortgage": {name: "Partial Release Of Mortgage", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"Beneficiary": lender}}
+  "Personal Representatives Deed": {name: "Personal Representatives Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Other Listed Parties": grantee}}
+  "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Release Agreement": {name: "Release Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "Release Of Assignment": {name: "Release Of Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "Release Of Lien": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Release Of Lis Pendens": {name: "Release Of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Release Of Mortgage": {name: "Release Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Resignation & Appointment": {name: "Resignation & Appointment", doc_type: OTHER, grantors: other, grantees: other}
+  "Right Of Way & Easement": {name: "Right Of Way & Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Sellers Assignment": {name: "Sellers Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "Special Warranty Deed": {name: "Special Warranty Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Other Listed Parties": grantee}}
+  "Statutory Warranty Deed": {name: "Statutory Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Subordination Agreement": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "Substitution Of Trustee": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "Substitution/full Reconveyance": {name: "Substitution/full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Termination": {name: "Termination", doc_type: OTHER, grantors: other, grantees: other}
+  "Treasurers Deed": {name: "Treasurers Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Buyer": grantee}}
+  "Warranty Deed": {name: "Warranty Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Other Listed Parties": grantee}}
+  "Warranty Fulfillment Deed": {name: "Warranty Fulfillment Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Other Listed Parties": grantee}}
+  "Water Contract": {name: "Water Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "Water Rights": {name: "Water Rights", doc_type: OTHER, grantors: other, grantees: other}

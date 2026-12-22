@@ -292,6 +292,14 @@ class WADigitalArchives(DayIndexAdapter):
         )
 
     @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Values scrub_fixture writes that name nobody: the test legal description
+        (tests/test_fixture_privacy.py allows exactly these)."""
+        from equity.adapters.day_index import TEST_LEGAL
+
+        return frozenset({TEST_LEGAL})
+
+    @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:
         from equity.adapters.day_index import TEST_LEGAL
         from equity.adapters.record import pseudonym  # the recorder imports the registry
