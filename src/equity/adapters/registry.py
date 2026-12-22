@@ -120,6 +120,7 @@ from equity.adapters.missoula_research import missoula_research_adapters
 from equity.adapters.mn_ecrv import MnEcrv
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
+from equity.adapters.nc_nwpub import nc_nwpub_adapters
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
@@ -275,6 +276,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
     *missoula_research_adapters(),  # Missoula County MT Land Research documents (JSON)
     *greenwood_docsearch_adapters(),  # Greenwood County SC Register of Deeds (JSON)
+    *nc_nwpub_adapters(),  # Surry County NC Register of Deeds (XML search service)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)

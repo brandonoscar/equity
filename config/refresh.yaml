@@ -601,6 +601,7 @@ publisher_updates:
   mt.missoula.recorder_index: null
   # Greenwood County Document Search (SC): no cadence checked yet.
   sc.greenwood.recorder_index: null
+  nc.surry.recorder_index: null
   # Minnesota eCRV public search: no cadence checked yet.
   mn.statewide.ecrv: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.

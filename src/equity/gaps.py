@@ -37,6 +37,7 @@ from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
+from equity.adapters.nc_nwpub import PLATFORM as NC_NWPUB_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
@@ -102,6 +103,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CLATSOP_PLATFORM,
         MISSOULA_PLATFORM,
         GREENWOOD_PLATFORM,
+        NC_NWPUB_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,

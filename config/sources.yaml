@@ -322,6 +322,11 @@ mt.missoula.recorder_index:
 sc.greenwood.recorder_index:
   min_interval_s: 3.0
 
+# Surry County public records search (src/equity/adapters/nc_nwpub.py; NC): a grantor and a
+# grantee search per day, each a count and a rows request: one every 3 s.
+nc.surry.recorder_index:
+  min_interval_s: 3.0
+
 # Minnesota eCRV public search (src/equity/adapters/mn_ecrv.py): one form post per county and
 # month (more when a month is over the site's maximum): one every 3 s.
 mn.statewide.ecrv:
