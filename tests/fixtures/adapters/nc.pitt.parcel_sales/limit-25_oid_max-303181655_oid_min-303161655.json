@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.pittcountync.gov/gis/rest/services/PittOpenData/Tables/MapServer/8",
+ "rows": [
+  {
+   "DEED_BOOK": "1788",
+   "DEED_PAGE": "269",
+   "DEED_REF": "1788-269",
+   "OBJECTID": 303161655,
+   "PARCEL_NUM": "51888",
+   "PinNum": "4686873738    ",
+   "SALE_DATE": "2004-09-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "3683",
+   "DEED_PAGE": "699",
+   "DEED_REF": "3683-699",
+   "OBJECTID": 303161656,
+   "PARCEL_NUM": "78387",
+   "PinNum": "5618251424    ",
+   "SALE_DATE": "2018-06-08",
+   "SALE_PRICE": 10000,
+   "SALE_TYPE": "SLTYLND"
+  },
+  {
+   "DEED_BOOK": "U46",
+   "DEED_PAGE": "696",
+   "DEED_REF": "U46-696",
+   "OBJECTID": 303161657,
+   "PARCEL_NUM": "34641",
+   "PinNum": "4675921123    ",
+   "SALE_DATE": "1901-01-02",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "3772",
+   "DEED_PAGE": "359",
+   "DEED_REF": "3772-359",
+   "OBJECTID": 303161658,
+   "PARCEL_NUM": "26569",
+   "PinNum": "4696189551    ",
+   "SALE_DATE": "2019-03-29",
+   "SALE_PRICE": 160000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "1507",
+   "DEED_PAGE": "534",
+   "DEED_REF": "1507-534",
+   "OBJECTID": 303161659,
+   "PARCEL_NUM": "61039",
+   "PinNum": "4686410310    ",
+   "SALE_DATE": "2003-05-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "4150",
+   "DEED_PAGE": "857",
+   "DEED_REF": "4150-857",
+   "OBJECTID": 303161660,
+   "PARCEL_NUM": "67931",
+   "PinNum": "4697802897    ",
+   "SALE_DATE": "2021-08-16",
+   "SALE_PRICE": 140000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "2851",
+   "DEED_PAGE": "748",
+   "DEED_REF": "2851-748",
+   "OBJECTID": 303161661,
+   "PARCEL_NUM": "1098",
+   "PinNum": "4678927956    ",
+   "SALE_DATE": "2011-04-15",
+   "SALE_PRICE": 14000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "4748",
+   "DEED_PAGE": "208",
+   "DEED_REF": "4748-208",
+   "OBJECTID": 303161662,
+   "PARCEL_NUM": "93545",
+   "PinNum": "5636988497    ",
+   "SALE_DATE": "2026-03-06",
+   "SALE_PRICE": 57000,
+   "SALE_TYPE": "SLTYLND"
+  },
+  {
+   "DEED_BOOK": "4684",
+   "DEED_PAGE": "403",
+   "DEED_REF": "4684-403",
+   "OBJECTID": 303161663,
+   "PARCEL_NUM": "92807",
+   "PinNum": "4675307158    ",
+   "SALE_DATE": "2025-09-10",
+   "SALE_PRICE": 43784,
+   "SALE_TYPE": "SLTYLND"
+  },
+  {
+   "DEED_BOOK": "4395",
+   "DEED_PAGE": "222",
+   "DEED_REF": "4395-222",
+   "OBJECTID": 303161664,
+   "PARCEL_NUM": "79953",
+   "PinNum": "4686055149    ",
+   "SALE_DATE": "2023-03-31",
+   "SALE_PRICE": 140000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "2618",
+   "DEED_PAGE": "272",
+   "DEED_REF": "2618-272",
+   "OBJECTID": 303161665,
+   "PARCEL_NUM": "16962",
+   "PinNum": "4697150603    ",
+   "SALE_DATE": "2009-04-30",
+   "SALE_PRICE": 113000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "J45",
+   "DEED_PAGE": "737",
+   "DEED_REF": "J45-737",
+   "OBJECTID": 303161666,
+   "PARCEL_NUM": "3880",
+   "PinNum": "4677223992    ",
+   "SALE_DATE": "1977-06-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "D26",
+   "DEED_PAGE": "21",
+   "DEED_REF": "D26-21",
+   "OBJECTID": 303161667,
+   "PARCEL_NUM": "25475",
+   "PinNum": "4662896350    ",
+   "SALE_DATE": "1901-01-02",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "287",
+   "DEED_PAGE": "93",
+   "DEED_REF": "287-93",
+   "OBJECTID": 303161668,
+   "PARCEL_NUM": "33969",
+   "PinNum": "5627431701    ",
+   "SALE_DATE": "1990-10-01",
+   "SALE_PRICE": 11000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "98E",
+   "DEED_PAGE": "555",
+   "DEED_REF": "98E-555",
+   "OBJECTID": 303161669,
+   "PARCEL_NUM": "16543",
+   "PinNum": "4687069813    ",
+   "SALE_DATE": "1998-08-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "1628",
+   "DEED_PAGE": "692",
+   "DEED_REF": "1628-692",
+   "OBJECTID": 303161670,
+   "PARCEL_NUM": "35196",
+   "PinNum": "4693825479    ",
+   "SALE_DATE": "2003-11-01",
+   "SALE_PRICE": 45000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "3723",
+   "DEED_PAGE": "7",
+   "DEED_REF": "3723-7",
+   "OBJECTID": 303161671,
+   "PARCEL_NUM": "26852",
+   "PinNum": "4668094789    ",
+   "SALE_DATE": "2018-10-02",
+   "SALE_PRICE": 250000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "342",
+   "DEED_PAGE": "843",
+   "DEED_REF": "342-843",
+   "OBJECTID": 303161672,
+   "PARCEL_NUM": "50692",
+   "PinNum": "4680117612    ",
+   "SALE_DATE": "1992-01-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYLND"
+  },
+  {
+   "DEED_BOOK": "312",
+   "DEED_PAGE": "145",
+   "DEED_REF": "312-145",
+   "OBJECTID": 303161673,
+   "PARCEL_NUM": "22726",
+   "PinNum": "4696523716    ",
+   "SALE_DATE": "1991-05-01",
+   "SALE_PRICE": 120000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "",
+   "DEED_PAGE": "0",
+   "DEED_REF": "",
+   "OBJECTID": 303161674,
+   "PARCEL_NUM": "54709",
+   "PinNum": "4678253312    ",
+   "SALE_DATE": "1900-01-01",
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "3340",
+   "DEED_PAGE": "520",
+   "DEED_REF": "3340-520",
+   "OBJECTID": 303161675,
+   "PARCEL_NUM": "76702",
+   "PinNum": "4673337576    ",
+   "SALE_DATE": "2015-06-26",
+   "SALE_PRICE": 230000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "1025",
+   "DEED_PAGE": "167",
+   "DEED_REF": "1025-167",
+   "OBJECTID": 303161676,
+   "PARCEL_NUM": "59504",
+   "PinNum": "5626078344    ",
+   "SALE_DATE": "2000-04-01",
+   "SALE_PRICE": 130000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "3329",
+   "DEED_PAGE": "529",
+   "DEED_REF": "3329-529",
+   "OBJECTID": 303161677,
+   "PARCEL_NUM": "80272",
+   "PinNum": "4694939208    ",
+   "SALE_DATE": "2015-05-28",
+   "SALE_PRICE": 179000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "1470",
+   "DEED_PAGE": "105",
+   "DEED_REF": "1470-105",
+   "OBJECTID": 303161678,
+   "PARCEL_NUM": "66064",
+   "PinNum": "4686433727    ",
+   "SALE_DATE": "2003-03-01",
+   "SALE_PRICE": 58000,
+   "SALE_TYPE": "SLTYPKG"
+  },
+  {
+   "DEED_BOOK": "260",
+   "DEED_PAGE": "418",
+   "DEED_REF": "260-418",
+   "OBJECTID": 303161679,
+   "PARCEL_NUM": "49644",
+   "PinNum": "4782669210    ",
+   "SALE_DATE": "1990-03-01",
+   "SALE_PRICE": 10000,
+   "SALE_TYPE": "SLTYLND"
+  }
+ ],
+ "where": "OBJECTID >= 303161655 AND OBJECTID < 303181655"
+}

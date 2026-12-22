@@ -33,8 +33,10 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | FL | `fl.hillsborough.property_sales` (batch 3) | Hillsborough County | each parcel's latest sale in the year (5 yearly layers) | 2022 to 2026 | 37,313 + 34,838 + 37,275 + 41,353 + 33,532 | none (OWNER is the current owner) | `FL` |
+| IA | `ia.pottawattamie.assessor_sales` (batch 4) | Pottawattamie County | assessor sales (recording number) | to 2026-11 | 16,255 | none | `IA` |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
+| IL | `il.whiteside.parcel_sales` (batch 4) | Whiteside County | every sale (document number) | 2023-11 to 2026-10 | 2,260 | none (published empty) | `IL-COUNTIES` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
@@ -43,11 +45,14 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.wright.parcel_sales` (batch 3) | Wright County | sales (eCRV number) | 1900 to 2026-10 | 56,421 | seller, buyer | `MN` |
+| MN | `mn.mower.comparable_sales` (batch 4) | Mower County | assessor sales (recording and eCRV numbers) | to 2026-12 | 29,736 | none | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
 | NC | `nc.buncombe.property_sales` (batch 3) | Buncombe County | every sale (deed book/page) | 1807 to 2026-12 | 394,216 | seller, buyer | `NC` |
 | NC | `nc.chatham.parcel_sales` (batch 3) | Chatham County | every sale | 2020 on | 27,203 | seller, buyer | `NC` |
+| NC | `nc.pitt.parcel_sales` (batch 4) | Pitt County | every sale (deed book/page) | 1796 to 2026-12 | 286,617 | none | `NC` |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
+| NE | `ne.sarpy.parcel_sales` (batch 4) | Sarpy County | latest sale (book-page) | to 2023-12 (layer last edited) | 76,863 parcels, 50,364 dated | none (owner columns are the current owner) | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
@@ -72,7 +77,11 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
+| WA | `wa.douglas.parcel_sales` (batch 4) | Douglas County | every sale (auditor file number) | 1997 to 2026-11 | 28,636 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
+| WA | `wa.yakima.sales_history` (batch 4) | Yakima County | assessor sales (excise affidavit number), 3 layers | 2010 to 2024 | 23,340 + 1,911 + 3,440 | seller | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WI | `wi.outagamie.sales_history` (batch 3) | Outagamie County | every recorded sale | 1997 to 2026-12 | 41,029 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
+| WI | `wi.waupaca.comparative_sales` (batch 4) | Waupaca County | every recorded conveyance (document number, instrument type) | 2013 to 2026-12 | 24,993 | none | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
+| WI | `wi.wood.transfer_returns` (batch 4) | Wood County | every transfer return (eRETR copy) | 2020 to 2026-10 | 20,023 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -380,3 +389,43 @@ Checked and not added:
 
 Code meanings TODO(Brandon): Hillsborough SALE1_DEED and Wright INSTRTYP codes are not defined
 in their layers; every code is loaded as `DEED` with the code kept as doc_type_raw.
+
+## Batch 4: more county sales files (2026-12-19)
+
+A second pass on 2026-12-19: state revenue departments, the Socrata catalog and ArcGIS Online
+searches for sales, transfers, deeds, conveyances and mortgages in counties with no deed
+source. No state revenue department publishes a free bulk sale file that the repo does not
+already read (the WA DOR posts excise affidavit forms only; NY, WI and MN stay behind logins
+or requests). Terms and robots.txt were read on 2026-12-19 (each config's `terms`). Key
+checks against the owner layer, from a live sample of both ids:
+
+| Source | Run | Key check |
+|---|---|---|
+| `nc.pitt.parcel_sales` | `NC` | PARCEL_NUM ('59618') is Pitt's account number (= NC OneMap altparno); the config looks it up in the county parcel table (ParcelNumber '059618' -> PinNum '4679347968') = `nc.statewide.parcels` parno |
+| `mn.mower.comparable_sales` | `MN` | ParcelID with dashes for dots ('07.028.0020' -> '07-028-0020') = `mn.statewide.parcels` county_pin |
+| `ia.pottawattamie.assessor_sales` | `IA` | GISNUM ('754425356006') = `ia.pottawattamie.parcels` PIN |
+| `ne.sarpy.parcel_sales` | `NE-COUNTIES` | PIN ('011183179') = `ne.sarpy.parcels` PARCELID |
+| `il.whiteside.parcel_sales` | `IL-COUNTIES` | PARCELID ('1419151015') = `il.whiteside.parcels` PARCELID |
+
+Not wired: `wa.douglas.parcel_sales` and `wa.yakima.sales_history` (ParcelNumb and ASSESSOR_N
+= `wa.statewide.parcels` ORIG_PARCEL_ID, which no run reads), `wi.waupaca.comparative_sales`
+(PAR_NUM = `wi.statewide.parcels` PARCELID) and `wi.wood.transfer_returns` (ParcelNumber
+without dashes = PARCELID): only the Milwaukee run reads the Wisconsin layer.
+
+Checked and not added:
+
+| Candidate | Why not |
+|---|---|
+| Boulder County CO Assessor "All Sales CSV" (assessor.boco.solutions Sales.csv) | The data download page's disclaimer says the data was "developed solely for internal use only by Boulder County". |
+| Steele County MN Tax Parcel Sales (gis.steele.mn) | robots.txt answers 500 (treated as disallow). |
+| Rock Island County IL All Parcel Sales | No Rock Island parcel source in the repo for the ids to link to. |
+| Fulton County OH Property Sales 2023-2025 | Item description: "To be used for tax appraisal purposes." |
+| Lake County FL Sales History (gis.lakecountyfl.gov SaleHistory) | The service answers 404 (removed). |
+| Martin County FL Parcel Sales (geoweb.martin.fl.us) | The server resets the connection. |
+| Summit County OH TaxParcelSales_PublicView | The public view exposes only OBJECTID. |
+| Hubbard MN; Kenosha WI; Leon FL; Alamance NC | Hubbard names the taxpayer, not the parties (12,584 rows); Kenosha lists one week (196 rows); Leon is a 5,246-row label layer; Alamance's is a 2023 parcel snapshot with the latest sale only. |
+| Washington DOR real estate excise data | No bulk download; affidavits are filed with the counties. |
+
+Code meanings TODO(Brandon): Pitt SALE_TYPE codes (SLTYPKG, SLTYLND, ...) and the Mower and
+Pottawattamie NUTC codes are not defined in their tables; loaded as published.
+

@@ -1,0 +1,231 @@
+{
+ "layer": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Res_Sales_History/FeatureServer/0",
+ "rows": [
+  {
+   "ASSESSOR_N": "14170411016",
+   "EXCISE_NUM": "453132",
+   "FID": 1,
+   "GRANTOR_NA": "TESTOWNER BC88A2",
+   "PORTION_IN": "N",
+   "SALE_DATE": "2/15/2019",
+   "SALE_PRICE": 30000
+  },
+  {
+   "ASSESSOR_N": "14170411013",
+   "EXCISE_NUM": "448664",
+   "FID": 2,
+   "GRANTOR_NA": "TESTOWNER 6D9D35",
+   "PORTION_IN": "N",
+   "SALE_DATE": "8/24/2017",
+   "SALE_PRICE": 109000
+  },
+  {
+   "ASSESSOR_N": "14170411014",
+   "EXCISE_NUM": "446451",
+   "FID": 3,
+   "GRANTOR_NA": "TESTOWNER 228C71",
+   "PORTION_IN": "N",
+   "SALE_DATE": "12/16/2016",
+   "SALE_PRICE": 160000
+  },
+  {
+   "ASSESSOR_N": "14170711029",
+   "EXCISE_NUM": "467180",
+   "FID": 4,
+   "GRANTOR_NA": "TESTOWNER C77FC0",
+   "PORTION_IN": "N",
+   "SALE_DATE": "4/4/2024",
+   "SALE_PRICE": 200000
+  },
+  {
+   "ASSESSOR_N": "14170711004",
+   "EXCISE_NUM": "459333",
+   "FID": 5,
+   "GRANTOR_NA": "TESTOWNER B23EA5",
+   "PORTION_IN": "N",
+   "SALE_DATE": "4/29/2021",
+   "SALE_PRICE": 125000
+  },
+  {
+   "ASSESSOR_N": "14170711010",
+   "EXCISE_NUM": "456152",
+   "FID": 6,
+   "GRANTOR_NA": "TESTOWNER 249F33",
+   "PORTION_IN": "N",
+   "SALE_DATE": "2/24/2020",
+   "SALE_PRICE": 235000
+  },
+  {
+   "ASSESSOR_N": "14170711011",
+   "EXCISE_NUM": "452244",
+   "FID": 7,
+   "GRANTOR_NA": "TESTOWNER FE0E15",
+   "PORTION_IN": "N",
+   "SALE_DATE": "10/22/2018",
+   "SALE_PRICE": 116000
+  },
+  {
+   "ASSESSOR_N": "14170711012",
+   "EXCISE_NUM": "436121",
+   "FID": 8,
+   "GRANTOR_NA": "TESTOWNER 296BFA",
+   "PORTION_IN": "N",
+   "SALE_DATE": "6/6/2014",
+   "SALE_PRICE": 72500
+  },
+  {
+   "ASSESSOR_N": "14170711020",
+   "EXCISE_NUM": "459449",
+   "FID": 9,
+   "GRANTOR_NA": "TESTOWNER 0D6CD4",
+   "PORTION_IN": "N",
+   "SALE_DATE": "5/20/2021",
+   "SALE_PRICE": 55000
+  },
+  {
+   "ASSESSOR_N": "14170711015",
+   "EXCISE_NUM": "465777",
+   "FID": 10,
+   "GRANTOR_NA": "TESTOWNER 91A657",
+   "PORTION_IN": "N",
+   "SALE_DATE": "9/20/2023",
+   "SALE_PRICE": 80000
+  },
+  {
+   "ASSESSOR_N": "14170711013",
+   "EXCISE_NUM": "434374",
+   "FID": 11,
+   "GRANTOR_NA": "TESTOWNER BD1C3A",
+   "PORTION_IN": "N",
+   "SALE_DATE": "1/22/2014",
+   "SALE_PRICE": 150000
+  },
+  {
+   "ASSESSOR_N": "13171211033",
+   "EXCISE_NUM": "461556",
+   "FID": 12,
+   "GRANTOR_NA": "TESTOWNER BC55BE",
+   "PORTION_IN": "N",
+   "SALE_DATE": "12/17/2021",
+   "SALE_PRICE": 80000
+  },
+  {
+   "ASSESSOR_N": "13171211035",
+   "EXCISE_NUM": "448996",
+   "FID": 13,
+   "GRANTOR_NA": "TESTOWNER F4068E",
+   "PORTION_IN": "N",
+   "SALE_DATE": "9/29/2017",
+   "SALE_PRICE": 67900
+  },
+  {
+   "ASSESSOR_N": "13171211031",
+   "EXCISE_NUM": "441262",
+   "FID": 14,
+   "GRANTOR_NA": "TESTOWNER 017A1A",
+   "PORTION_IN": "N",
+   "SALE_DATE": "8/7/2015",
+   "SALE_PRICE": 65000
+  },
+  {
+   "ASSESSOR_N": "13171211022",
+   "EXCISE_NUM": "448492",
+   "FID": 15,
+   "GRANTOR_NA": "TESTOWNER DEB6D9",
+   "PORTION_IN": "N",
+   "SALE_DATE": "8/1/2017",
+   "SALE_PRICE": 89000
+  },
+  {
+   "ASSESSOR_N": "13171211003",
+   "EXCISE_NUM": "451678",
+   "FID": 16,
+   "GRANTOR_NA": "TESTOWNER 944E11",
+   "PORTION_IN": "N",
+   "SALE_DATE": "8/22/2018",
+   "SALE_PRICE": 78000
+  },
+  {
+   "ASSESSOR_N": "13171211011",
+   "EXCISE_NUM": "454551",
+   "FID": 17,
+   "GRANTOR_NA": "TESTOWNER 40732A",
+   "PORTION_IN": "N",
+   "SALE_DATE": "7/31/2019",
+   "SALE_PRICE": 48000
+  },
+  {
+   "ASSESSOR_N": "13171211001",
+   "EXCISE_NUM": "E034431",
+   "FID": 18,
+   "GRANTOR_NA": "TESTOWNER D2A326",
+   "PORTION_IN": "N",
+   "SALE_DATE": "12/9/2021",
+   "SALE_PRICE": 90000
+  },
+  {
+   "ASSESSOR_N": "13171211021",
+   "EXCISE_NUM": "455428",
+   "FID": 19,
+   "GRANTOR_NA": "TESTOWNER C34824",
+   "PORTION_IN": "N",
+   "SALE_DATE": "11/25/2019",
+   "SALE_PRICE": 81000
+  },
+  {
+   "ASSESSOR_N": "13171211020",
+   "EXCISE_NUM": "454557",
+   "FID": 20,
+   "GRANTOR_NA": "TESTOWNER 412631",
+   "PORTION_IN": "N",
+   "SALE_DATE": "8/5/2019",
+   "SALE_PRICE": 105000
+  },
+  {
+   "ASSESSOR_N": "13171211015",
+   "EXCISE_NUM": "463985",
+   "FID": 21,
+   "GRANTOR_NA": "TESTOWNER 03D915",
+   "PORTION_IN": "N",
+   "SALE_DATE": "12/23/2022",
+   "SALE_PRICE": 110000
+  },
+  {
+   "ASSESSOR_N": "13171211018",
+   "EXCISE_NUM": "E031105",
+   "FID": 22,
+   "GRANTOR_NA": "TESTOWNER E7DD03",
+   "PORTION_IN": "N",
+   "SALE_DATE": "5/6/2021",
+   "SALE_PRICE": 85000
+  },
+  {
+   "ASSESSOR_N": "13171111012",
+   "EXCISE_NUM": "462797",
+   "FID": 23,
+   "GRANTOR_NA": "TESTOWNER F2250A",
+   "PORTION_IN": "N",
+   "SALE_DATE": "7/7/2022",
+   "SALE_PRICE": 250000
+  },
+  {
+   "ASSESSOR_N": "13171111008",
+   "EXCISE_NUM": "441730",
+   "FID": 24,
+   "GRANTOR_NA": "TESTOWNER 19A9D0",
+   "PORTION_IN": "N",
+   "SALE_DATE": "9/9/2015",
+   "SALE_PRICE": 85000
+  },
+  {
+   "ASSESSOR_N": "13171111015",
+   "EXCISE_NUM": "441074",
+   "FID": 25,
+   "GRANTOR_NA": "TESTOWNER D82382",
+   "PORTION_IN": "N",
+   "SALE_DATE": "7/23/2015",
+   "SALE_PRICE": 55000
+  }
+ ],
+ "where": "1=1"
+}

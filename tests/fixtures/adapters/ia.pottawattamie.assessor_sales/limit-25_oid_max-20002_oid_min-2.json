@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.pottcounty-ia.gov/arcgis/rest/services/PublicDataEnterprise/PublicData_Assessor_Sale/FeatureServer/0",
+ "rows": [
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356006",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 2,
+   "RECORDING": "2022-08456",
+   "SLSAMT": 143000.0,
+   "SLSDATE": 1654603200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6418-385-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180003",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 12,
+   "RECORDING": "2017-4112",
+   "SLSAMT": 99500.0,
+   "SLSDATE": 1490443200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6427-413-2"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180003",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 14,
+   "RECORDING": "2020-10488",
+   "SLSAMT": 130000.0,
+   "SLSDATE": 1595937600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6427-412-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180003",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 15,
+   "RECORDING": "2023-06257",
+   "SLSAMT": 203000.0,
+   "SLSDATE": 1686398400000,
+   "SLSTYP": "Deed",
+   "SaleID": "6427-411-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180008",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 18,
+   "RECORDING": "2022-02642",
+   "SLSAMT": 92000.0,
+   "SLSDATE": 1644580800000,
+   "SLSTYP": "Deed",
+   "SaleID": "6436-682-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180008",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 19,
+   "RECORDING": "2022-08546",
+   "SLSAMT": 142000.0,
+   "SLSDATE": 1653393600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6436-681-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319181008",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 26,
+   "RECORDING": "2019-04666",
+   "SLSAMT": 145000.0,
+   "SLSDATE": 1555675200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6445-380-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425307003",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 34,
+   "RECORDING": "2023-03215",
+   "SLSAMT": 102000.0,
+   "SLSDATE": 1680609600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6461-406-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319332013",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 37,
+   "RECORDING": "2018-15257",
+   "SLSAMT": 146500.0,
+   "SLSDATE": 1542801600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6470-480-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319332020",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 39,
+   "RECORDING": "2021-21764",
+   "SLSAMT": 155000.0,
+   "SLSDATE": 1640779200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6477-634-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319333001",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 44,
+   "RECORDING": "2026-01191",
+   "SLSAMT": 177000.0,
+   "SLSDATE": 1769083200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6479-438-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319333001",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 45,
+   "RECORDING": "2026-08943",
+   "SLSAMT": 255000.0,
+   "SLSDATE": 1784289600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6479-437-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319333009",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 49,
+   "RECORDING": "2023-06762",
+   "SLSAMT": 137000.0,
+   "SLSDATE": 1688990400000,
+   "SLSTYP": "Deed",
+   "SaleID": "6486-407-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319334008",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 113,
+   "RECORDING": "2022-16418",
+   "SLSAMT": 215000.0,
+   "SLSDATE": 1670414400000,
+   "SLSTYP": "Deed",
+   "SaleID": "6493-686-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319334008",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 114,
+   "RECORDING": "2023-04002",
+   "SLSAMT": 224000.0,
+   "SLSDATE": 1682424000000,
+   "SLSTYP": "Deed",
+   "SaleID": "6493-685-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319404005",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 119,
+   "RECORDING": "2020-07042",
+   "SLSAMT": 108000.0,
+   "SLSDATE": 1590667200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6502-740-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319404005",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 120,
+   "RECORDING": "2022-08190",
+   "SLSAMT": 133000.0,
+   "SLSDATE": 1653307200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6502-739-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356005",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 125,
+   "RECORDING": "2018-10121",
+   "SLSAMT": 40000.0,
+   "SLSDATE": 1533297600000,
+   "SLSTYP": "Deed",
+   "SaleID": "6419-434-2"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356005",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 126,
+   "RECORDING": "2018-13340",
+   "SLSAMT": 55000.0,
+   "SLSDATE": 1539259200000,
+   "SLSTYP": "Deed",
+   "SaleID": "6419-433-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356005",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 127,
+   "RECORDING": "2020-00901",
+   "SLSAMT": 60000.0,
+   "SLSDATE": 1579262400000,
+   "SLSTYP": "Deed",
+   "SaleID": "6419-432-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356001",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 129,
+   "RECORDING": "2021-05246",
+   "SLSAMT": 78000.0,
+   "SLSDATE": 1617364800000,
+   "SLSTYP": "Deed",
+   "SaleID": "6421-492-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754425356001",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 130,
+   "RECORDING": "2022-08298",
+   "SLSAMT": 170000.0,
+   "SLSDATE": 1654776000000,
+   "SLSTYP": "Deed",
+   "SaleID": "6421-491-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180004",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 139,
+   "RECORDING": "2019-00076",
+   "SLSAMT": 105000.0,
+   "SLSDATE": 1545912000000,
+   "SLSTYP": "Deed",
+   "SaleID": "6428-1107-1"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180006",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 143,
+   "RECORDING": "2020-19618",
+   "SLSAMT": 145500.0,
+   "SLSDATE": 1608206400000,
+   "SLSTYP": "Deed",
+   "SaleID": "6430-517-0"
+  },
+  {
+   "CLASSCODE": "RESIDENTIAL",
+   "GISNUM": "754319180007",
+   "NUTCODE": "0 Normal",
+   "OBJECTID": 156,
+   "RECORDING": "2021-14206",
+   "SLSAMT": 165000.0,
+   "SLSDATE": 1630324800000,
+   "SLSTYP": "Deed",
+   "SaleID": "6437-378-0"
+  }
+ ],
+ "where": "(SLSDATE > DATE '1900-01-02') AND OBJECTID >= 2 AND OBJECTID < 20002"
+}

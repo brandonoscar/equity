@@ -1,0 +1,32 @@
+source_id: wi.wood.transfer_returns
+state: WI
+county_fips: "55141"
+# Wood County WI "RealEstateRecon_TransferLookup" (ArcGIS Online, owner WoodCountyWiGIS;
+# 20,023 rows on 2026-12-19, recorded 2020-01-02 to 2026-10-30): the Wisconsin electronic real
+# estate transfer returns (eRETR) for Wood County as the county republishes them - the sale
+# number, register of deeds document number and type, recorded and conveyance dates, the
+# parcel, grantor and grantee names, sale price and transfer fee. Loaded as DEED instruments
+# (grantor, grantee) on 55141-<ParcelNumber> without its dashes ('34-04092' -> '3404092' =
+# wi.statewide.parcels PARCELID).
+api: arcgis
+layer_url: https://services2.arcgis.com/kTzzDJBaecBOZCjk/arcgis/rest/services/RealEstateRecon_TransferLookup/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, SaleNumber, DocumentNumber, DocumentType, ConveyanceType, RecordedDate,
+         ParcelNumber, GrantorName, GranteeName, SalePriceNumber, GrantorGranteeExplain]
+date_field: RecordedDate
+partition: oid
+oid_window: 10000
+uid: [SaleNumber, ParcelNumber]
+doc_type: DEED
+doc_type_raw: {field: DocumentType}
+consideration: SalePriceNumber
+parties:
+  - {role: grantor, name: GrantorName}
+  - {role: grantee, name: GranteeName}
+parcel: {kind: pin, field: ParcelNumber, county_fips: "55141", strip: "-"}   # = wi.statewide.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dcdc0ae6415145ad955fa1aeb375ddad
+  summary: "Wood County WI public ArcGIS Online layer 'RealEstateRecon_TransferLookup' (owner WoodCountyWiGIS), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-19): no license grant, use, resale or redistribution clause. The rows are Wood County's copies of the state eRETR transfer returns (the DOR's own eRETR search needs a login and is not used). services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

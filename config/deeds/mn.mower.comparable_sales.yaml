@@ -1,0 +1,37 @@
+source_id: mn.mower.comparable_sales
+state: MN
+county_fips: "27099"
+# Mower County MN "Comparable Sales" (county ArcGIS Server OpenData/Open_Data FeatureServer
+# layer 10; 29,736 rows on 2026-12-19, sale dates 1753 placeholders, then to 2026-12-11): the
+# assessor's sales with the parcel, sale date, sale amount, the recorder's document number
+# (RECORDING), the eCRV / CRV number (DOVCRV), the county's sale type and NUTC code, and the
+# property's characteristics. No names. Loaded as DEED instruments with no parties on
+# 27099-<ParcelID> with its dots as dashes ('07.028.0020' -> '07-028-0020' =
+# mn.statewide.parcels county_pin). Rows dated before 1900-01-02 (placeholders) are not read.
+# The price is SLSAMT as published (ADJSALEAMOUNT is the county's adjustment, not loaded).
+api: arcgis
+layer_url: https://gisweb.co.mower.mn.us/server/rest/services/OpenData/Open_Data/FeatureServer/10
+where: "SLSDATE > DATE '1900-01-02'"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, GID, SID, SLSDATE, SLSAMT, SLSTYP, NUTC, RECORDING, DOVCRV]
+date_field: SLSDATE
+partition: oid                 # object ids run about 6,845,499 to 6,875,234
+oid_window: 10000
+uid: [ParcelID, SLSDATE, SID]
+doc_type: DEED
+doc_type_raw: Mower County MN assessor sale
+consideration: SLSAMT
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: NUTC}   # state NUTC (non-useable transaction) code, not decoded
+parties: []   # no names in the layer
+parcel:
+  kind: pin
+  field: ParcelID
+  county_fips: "27099"
+  rewrite: {pattern: '^(\d+)\.(\d+)\.(\d+)$', replace: '\1-\2-\3'}   # = mn.statewide.parcels county_pin
+terms:
+  url: https://gisweb.co.mower.mn.us/server/rest/services/OpenData/Open_Data/FeatureServer/info/iteminfo
+  summary: "Mower County MN open data FeatureServer (county ArcGIS Server, 'Mower County's open data services'), free, no login, token or fee. Service licenseInfo (read 2026-12-19): an as-is disclaimer ('Mower County, MN. makes no representation or warranties ... THE DATA IS PROVIDED AS IS ...' and no liability); no use, resale or redistribution clause. gisweb.co.mower.mn.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

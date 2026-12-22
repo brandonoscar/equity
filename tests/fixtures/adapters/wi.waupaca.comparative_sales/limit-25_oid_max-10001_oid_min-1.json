@@ -1,0 +1,231 @@
+{
+ "layer": "https://public1.co.waupaca.wi.us/arcgis/rest/services/Public/OpenData_Tables/MapServer/3",
+ "rows": [
+  {
+   "ConsiderationAmount": 240000,
+   "DocumentNumber": "896510",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 1,
+   "PAR_NUM": "01  01 12  1",
+   "RecordedDate": 1626048000000,
+   "TransferFee": 720
+  },
+  {
+   "ConsiderationAmount": 1076800,
+   "DocumentNumber": "928612",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 2,
+   "PAR_NUM": "01  01 12  2",
+   "RecordedDate": 1740960000000,
+   "TransferFee": 3230.4
+  },
+  {
+   "ConsiderationAmount": 1076800,
+   "DocumentNumber": "928612",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 3,
+   "PAR_NUM": "01  01 21",
+   "RecordedDate": 1740960000000,
+   "TransferFee": 3230.4
+  },
+  {
+   "ConsiderationAmount": 1076800,
+   "DocumentNumber": "928612",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 4,
+   "PAR_NUM": "01  01 22  1",
+   "RecordedDate": 1740960000000,
+   "TransferFee": 3230.4
+  },
+  {
+   "ConsiderationAmount": 265000,
+   "DocumentNumber": "939614",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 5,
+   "PAR_NUM": "01  01 31  2",
+   "RecordedDate": 1779321600000,
+   "TransferFee": 795
+  },
+  {
+   "ConsiderationAmount": 215000,
+   "DocumentNumber": "909583",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 6,
+   "PAR_NUM": "01  01 31  2",
+   "RecordedDate": 1663804800000,
+   "TransferFee": 645
+  },
+  {
+   "ConsiderationAmount": 82500,
+   "DocumentNumber": "847418",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 7,
+   "PAR_NUM": "01  01 31  2",
+   "RecordedDate": 1479859200000,
+   "TransferFee": 247.5
+  },
+  {
+   "ConsiderationAmount": 190000,
+   "DocumentNumber": "853430",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 8,
+   "PAR_NUM": "01  01 42  1",
+   "RecordedDate": 1499644800000,
+   "TransferFee": 570
+  },
+  {
+   "ConsiderationAmount": 134000,
+   "DocumentNumber": "870492",
+   "InstrumentTypeName": "LAND CONTRACT",
+   "OBJECTID": 9,
+   "PAR_NUM": "01  01 42  2",
+   "RecordedDate": 1554076800000,
+   "TransferFee": 402
+  },
+  {
+   "ConsiderationAmount": 684204,
+   "DocumentNumber": "915328",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 10,
+   "PAR_NUM": "01  02 13  1",
+   "RecordedDate": 1687478400000,
+   "TransferFee": 2052.9
+  },
+  {
+   "ConsiderationAmount": 35500,
+   "DocumentNumber": "812334",
+   "InstrumentTypeName": "QUIT CLAIM DEED",
+   "OBJECTID": 11,
+   "PAR_NUM": "01  02 14  2",
+   "RecordedDate": 1366329600000,
+   "TransferFee": 106.5
+  },
+  {
+   "ConsiderationAmount": 27500,
+   "DocumentNumber": "875724",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 12,
+   "PAR_NUM": "01  02 14  2",
+   "RecordedDate": 1569974400000,
+   "TransferFee": 82.5
+  },
+  {
+   "ConsiderationAmount": 184200,
+   "DocumentNumber": "942840",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 13,
+   "PAR_NUM": "01  02 23  2",
+   "RecordedDate": 1789948800000,
+   "TransferFee": 552.6
+  },
+  {
+   "ConsiderationAmount": 684204,
+   "DocumentNumber": "915328",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 14,
+   "PAR_NUM": "01  02 24",
+   "RecordedDate": 1687478400000,
+   "TransferFee": 2052.9
+  },
+  {
+   "ConsiderationAmount": 20000,
+   "DocumentNumber": "824334",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 15,
+   "PAR_NUM": "01  02 31  1",
+   "RecordedDate": 1404777600000,
+   "TransferFee": 60
+  },
+  {
+   "ConsiderationAmount": 623735,
+   "DocumentNumber": "893363",
+   "InstrumentTypeName": "TRUSTEE'S DEED",
+   "OBJECTID": 16,
+   "PAR_NUM": "01  02 31  3",
+   "RecordedDate": 1617926400000,
+   "TransferFee": 1871.4
+  },
+  {
+   "ConsiderationAmount": 20000,
+   "DocumentNumber": "824334",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 17,
+   "PAR_NUM": "01  02 31  3",
+   "RecordedDate": 1404777600000,
+   "TransferFee": 60
+  },
+  {
+   "ConsiderationAmount": 20000,
+   "DocumentNumber": "824334",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 18,
+   "PAR_NUM": "01  02 31  4",
+   "RecordedDate": 1404777600000,
+   "TransferFee": 60
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 19,
+   "PAR_NUM": "01  02 33  2",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 20,
+   "PAR_NUM": "01  02 33  3",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 21,
+   "PAR_NUM": "01  02 34  3",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 22,
+   "PAR_NUM": "01  02 34  4",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 23,
+   "PAR_NUM": "01  02 34  5",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 8000,
+   "DocumentNumber": "913126",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 24,
+   "PAR_NUM": "01  02 34  6",
+   "RecordedDate": 1678665600000,
+   "TransferFee": 24
+  },
+  {
+   "ConsiderationAmount": 175000,
+   "DocumentNumber": "916586",
+   "InstrumentTypeName": "WARRANTY DEED",
+   "OBJECTID": 25,
+   "PAR_NUM": "01  02 41  6",
+   "RecordedDate": 1692316800000,
+   "TransferFee": 525
+  }
+ ],
+ "where": "OBJECTID >= 1 AND OBJECTID < 10001"
+}

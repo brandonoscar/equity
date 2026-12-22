@@ -1,0 +1,29 @@
+source_id: il.whiteside.parcel_sales
+state: IL
+county_fips: "17195"
+# Whiteside County IL "Tax Parcel Sales - Whiteside County" (ArcGIS Online, owner eowyn14 in
+# the county's org, accessInformation 'Whiteside County, IL'; 2,260 rows on 2026-12-19,
+# transfer dates 2023-11-15 to 2026-10-23): the parcel sales with the recorder's document
+# number (DOCNAME), transfer date and sale amount, and the parcel's assessed value and ratio.
+# GRANTOR, GRANTEE, LIBER, PAGE and RECORDDT are published empty (0 of 2,260 rows have a
+# grantor or grantee), so no party is read. Loaded as DEED instruments with no parties on
+# 17195-<PARCELID> ('1419151015' = il.whiteside.parcels PARCELID).
+api: arcgis
+layer_url: https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Tax_Parcel_Sales_Only_v2/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, DOCNAME, TRANSDT, SALEAMNT, CVTTXCD]
+date_field: TRANSDT
+partition: oid                 # object ids run about 241,098 to 243,357
+oid_window: 5000
+uid: [DOCNAME, PARCELID]
+doc_type: DEED
+doc_type_raw: Whiteside County IL parcel sale
+consideration: SALEAMNT
+parties: []   # grantor and grantee are published empty
+parcel: {kind: pin, field: PARCELID, county_fips: "17195"}   # = il.whiteside.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ed51361ea0554dd2a14828c57d0beb1f
+  summary: "Whiteside County IL public ArcGIS Online layer 'Tax Parcel Sales - Whiteside County' (owner eowyn14, accessInformation 'Whiteside County, IL', the same org as il.whiteside.parcels), free, no login, token or fee. licenseInfo is empty (read 2026-12-19); the description lists real estate analysis, tax assessment and legal research among its uses. No license grant, use, resale or redistribution clause. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

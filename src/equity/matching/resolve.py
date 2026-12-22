@@ -2193,8 +2193,10 @@ STATES: dict[str, dict[str, Any]] = {
                                "ne.lancaster.parcels", "ne.sarpy.parcels"],
                     # Statewide last sales (prices, no names), keyed as these county rolls are;
                     # Lancaster's qualified sales 2013-2018.
+                    # Sarpy's latest sale per parcel (price, book-page), keyed as PARCELID.
                     "deeds": ["ne.statewide.last_sale",
-                              "ne.lancaster.property_sales_2013_2018"]},
+                              "ne.lancaster.property_sales_2013_2018",
+                              "ne.sarpy.parcel_sales"]},
     "NE-DOUGLAS": {"debtors": ["ne.douglas.tax_liens", "ne.dor.delinquent_taxpayers"],
                    "owners": ["ne.douglas.parcels", "ne.sarpy.parcels"],
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS,
@@ -2331,8 +2333,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "nc.forsyth.tax_liens_2025", "nc.randolph.tax_liens_2025"],
                     "owners": ["nc.statewide.parcels", "nc.swain.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS,
-           # Buncombe and Chatham sales (grantor, grantee, book/page), keyed as parno.
-           "deeds": ["nc.buncombe.property_sales", "nc.chatham.parcel_sales"],
+           # Buncombe and Chatham sales (grantor, grantee, book/page), keyed as parno; Pitt
+           # sales (price, book/page, no names), its account number looked up to the parno PIN.
+           "deeds": ["nc.buncombe.property_sales", "nc.chatham.parcel_sales",
+                     "nc.pitt.parcel_sales"],
            "record_owners": ["nc.raleigh.building_permits"]},
     "AZ-COCHISE": {"debtors": ["az.cochise.tax_liens", "az.cochise.tax_deed_auction"],
                    "owners": ["az.cochise.parcels"],
@@ -2382,7 +2386,7 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
-                     "mn.wright.parcel_sales",
+                     "mn.wright.parcel_sales", "mn.mower.comparable_sales",
                      "mn.statewide.last_sale", "mn.minneapolis.property_sales",
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
@@ -2447,13 +2451,17 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
                       "ia.linn.parcels", "ia.polk.parcels", "ia.pottawattamie.parcels",
-                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"]},
+                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"],
+           # Pottawattamie assessor sales (price, recording number, no names), keyed as PIN.
+           "deeds": ["ia.pottawattamie.assessor_sales"]},
     "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
     "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
-                               "il.whiteside.parcels", "il.winnebago.parcels"]},
+                               "il.whiteside.parcels", "il.winnebago.parcels"],
+                    # Whiteside sales (price, document number, no names), keyed as PARCELID.
+                    "deeds": ["il.whiteside.parcel_sales"]},
     "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
@@ -2560,7 +2568,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels", "wa.pierce.parcels"],
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
-           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
+           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer;
+           # nor wa.douglas.parcel_sales or wa.yakima.sales_history (no Douglas or Yakima one).
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
