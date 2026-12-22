@@ -30,10 +30,14 @@ _STR = {"type": "string"}
 _INT = {"type": "integer"}
 TOOLS: list[dict[str, Any]] = [
     {"name": "search", "description": "Name search over parties and businesses: every hit "
-     "scored by a named rule, with its links (parcels, debts, cases). Returns refs for show.",
+     "scored by a named rule, with its links (parcels, debts, cases). Returns refs for show. "
+     "With fuzzy: {hits, fuzzy}, the rule hits then typo-tolerant candidates from the "
+     "state's side index (fuzzy_edits 1 or 2 per word), each with rule fuzzy, score 0 and "
+     "match 'fuzzy (n edits)': lookup candidates, not matches, never a grade; fuzzy.note "
+     "says when no side index is built (rule hits only).",
      "inputSchema": {"type": "object", "required": ["name"], "properties": {
          "name": _STR, "state": _STR, "kind": {"enum": ["person", "org", "unknown", "business"]},
-         "limit": _INT}}},
+         "limit": _INT, "fuzzy": {"type": "boolean"}, "fuzzy_edits": {"enum": [1, 2]}}}},
     {"name": "show", "description": "Everything on one record (source_id:party_id, or "
      "<source_id>:business:<id>): address, parcels with equity, documents, cases, business "
      "roles, matcher verdicts, same-name records elsewhere.",
@@ -166,6 +170,11 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
     """Run one tool against a read-only connection; returns plain data."""
     con = connect(db, read_only=True)
     try:
+        if name == "search" and a.get("fuzzy"):
+            hits, fuzzy = s.search_fuzzy(con, str(a["name"]), a.get("state"), a.get("kind"),
+                                         int(a.get("limit") or 25),
+                                         int(a.get("fuzzy_edits") or 1))  # fmt: skip
+            return {"hits": [asdict(h) | {"ref": h.ref} for h in hits], "fuzzy": fuzzy}
         if name == "search":
             hits = s.search(con, str(a["name"]), a.get("state"), a.get("kind"),
                             int(a.get("limit") or 25))  # fmt: skip

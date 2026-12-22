@@ -21,6 +21,11 @@ sorted), so word order and punctuation never matter:
                name word, averaged, >= 0.90 (word counts within 1), among
                names sharing one of the query's two rarest words
 
+--fuzzy adds, after the rule hits, records from the typo-tolerant side index of the state
+(equity.name_index: up to 1 or 2 edits in every word), each marked `fuzzy (n edits)` with rule
+"fuzzy" and score 0.0: lookup candidates, never rule matches, and never a change to a grade.
+Without a built side index it says so and returns the rule hits alone.
+
 Registered businesses (Secretary of State records) are searched too; their refs read
 source_id:business:<sos_id>, and --show lists their officers, agents and members.
 --network walks a party's links outward (parcels, co-owners, documents and the parcels they
@@ -576,6 +581,69 @@ def search(
     ]
     _annotate(con, hits, {(r["source_id"], r["party_id"]): r["address_id"] for r in rows})
     return hits
+
+
+@dataclass
+class FuzzyHit(Hit):
+    """A record the fuzzy side index (equity.name_index) found: a lookup candidate, never a
+    rule match. rule is "fuzzy" and score 0.0 (no search rule scored it); match says how far
+    its name is from the query. Identity is graded by the matcher's rules (grade_pair), which
+    a fuzzy hit never changes."""
+
+    match: str = ""
+    edits: int = 0
+
+
+def search_fuzzy(
+    con: duckdb.DuckDBPyConnection,
+    name: str,
+    state: str | None = None,
+    kind: str | None = None,
+    limit: int = 25,
+    edits: int = 1,
+    root: Path | None = None,
+) -> tuple[list[Hit], dict[str, Any]]:
+    """search() as it is, then up to `limit` more records from the fuzzy side index of the
+    state (every built state without one) that search did not return, each marked
+    `fuzzy (n edits)`; records whose words all match exactly are left to search. When no side
+    index is built, the exact hits alone and a note saying so."""
+    from equity import name_index
+
+    hits = search(con, name, state, kind, limit)
+    root = root or name_index.DEFAULT_ROOT
+    where = state.upper() if state else "any state"
+    if kind == "business":
+        return hits, {"fuzzy": "skipped", "note": "the fuzzy side index holds party names, "
+                      "not registered businesses: exact search only"}  # fmt: skip
+    dirs = name_index.index_dirs(state, root)
+    if not dirs:
+        return hits, {"fuzzy": "unavailable",
+                      "note": f"no fuzzy side index for {where} under {root}: exact search "
+                      "only (build one: uv run python -m equity.name_index build --state "
+                      f"{state.upper() if state else 'XX'})"}  # fmt: skip
+    key = query_key(con, name)
+    seen = {h.ref for h in hits}
+    hidden = restricted_sources()
+    found: list[name_index.FuzzyMatch] = []
+    indexes = [name_index.NameIndex(d) for d in dirs]
+    for ix in indexes:
+        ms, _total = ix.query(key, edits, limit + len(seen) + 50)
+        found += [m for m in ms if m.edits > 0 and m.ref not in seen
+                  and m.source_id not in hidden and (not kind or m.party_kind == kind)]  # fmt: skip
+    found.sort(key=lambda m: (-m.exact_words, m.edits, m.extra_words, m.raw_name, m.ref))
+    extra: list[Hit] = [
+        FuzzyHit(m.source_id, m.party_id, m.raw_name, m.party_kind, "fuzzy", 0.0, m.state,
+                 name_key=m.name_key, name_flag=m.name_flag, match=m.match, edits=m.edits)
+        for m in found[:limit]
+    ]  # fmt: skip
+    _annotate(con, extra, {(m.source_id, m.party_id): m.address_id for m in found[:limit]})
+    return hits + extra, {
+        "fuzzy": "used", "edits": edits, "added": len(extra),
+        "indexes": [ix.meta for ix in indexes],
+        "note": "fuzzy hits are lookup candidates from a typo-tolerant name index, listed "
+                "after the rule hits; they carry no rule score and never change an identity "
+                "grade (grade a pair with --grade)",
+    }  # fmt: skip
 
 
 def _records(
@@ -2001,6 +2069,8 @@ def _print_hits(hits: list[Hit]) -> None:
         links = "; ".join(b for b in bits if b) or "no links"
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
+        if isinstance(h, FuzzyHit):
+            print(f"     match: {h.match} (lookup candidate, not a rule match)")
         marks = [f"matcher {h.matcher}" if h.matcher else "",
                  "bankruptcy flag" if h.bankruptcy else "",
                  f"gate {h.gate}" if h.gate else "",
@@ -2079,6 +2149,19 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--name", dest="cat_name", help="with --category: only this name")
     ap.add_argument("--hops", type=int, default=2)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument(
+        "--fuzzy",
+        action="store_true",
+        help="name search: add typo-tolerant candidates from the side index "
+        "(equity.name_index), marked fuzzy, after the rule hits",
+    )
+    ap.add_argument(
+        "--fuzzy-edits",
+        type=int,
+        default=1,
+        choices=(1, 2),
+        help="with --fuzzy: edits allowed per word (default 1)",
+    )
     ap.add_argument("--bench", type=int, metavar="N", help="recall and latency on N names")
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
@@ -2158,6 +2241,14 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1
+    elif args.name and args.fuzzy:
+        hits, fuzzy = search_fuzzy(con, args.name, args.state, args.kind, args.limit,
+                                   args.fuzzy_edits)  # fmt: skip
+        if not args.json:
+            _print_hits(hits)
+            print(f"fuzzy: {fuzzy['fuzzy']}: {fuzzy['note']}")
+            return 0
+        out = {"hits": [asdict(h) | {"ref": h.ref} for h in hits], "fuzzy": fuzzy}
     elif args.name:
         hits = search(con, args.name, args.state, args.kind, args.limit)
         if not args.json:

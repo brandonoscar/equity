@@ -193,6 +193,57 @@ tier at a time until the page is full.
 Record recall is lower than name recall when many records share one name (a common name
 can have hundreds): the right name comes back, and `--state` or `--kind` narrows it.
 
+### Fuzzy name side index (typo-tolerant lookup aid)
+
+`equity.name_index` keeps a [Tantivy](https://github.com/quickwit-oss/tantivy-py) inverted
+index (MIT) of one state's party names beside the search index, one document per record
+(`source_id:party_id`), so a name with a typo in every word (SMIHT, JOHNOSN, a missing letter
+in a short word) still finds its records when the rules above miss it.
+
+```bash
+uv run python -m equity.name_index build --state NJ    # -> data/name_index/NJ/ (git-ignored)
+uv run python -m equity.name_index query "JOHN SMIHT" --state NJ [--edits 2] [--json]
+uv run python -m equity.name_index status               # built states and their build.json
+uv run python -m equity.name_index bench --state NJ     # typo recall and latency, counts only
+uv run python -m equity.search "JOHN SMIHT" --state NJ --fuzzy [--fuzzy-edits 2] [--json]
+```
+
+What it is: the indexed words are the record's `name_key` words split on spaces, with no
+stemming, no stopword list and no other change (BANKS and WILL stay words). Every query word
+is required and may be up to 1 edit (default) or 2 from a different name word: a letter
+dropped, added, changed, or two neighbours swapped. Words of 1-2 letters must match exactly
+and words of 3-5 letters get at most 1 edit. Hits rank by exact words, then total edits, then
+extra name words. A query of more than 16 words returns nothing. `build.json` beside the index
+records the state, row count, the search index version it was built from (a hash of the
+state's `sources` versions) and `built_at`; rebuild it after the search index changes. `build`
+reads the search index read-only, writes into `<STATE>.building` and swaps it in when done,
+and stops (removing what it wrote) when free disk falls under 2,100 MB (`--min-free-mb`).
+
+What it isn't: a match. `--fuzzy` (the MCP `search` tool's `fuzzy`, `fuzzy_edits`) returns
+`{hits, fuzzy}`: the rule hits exactly as without it, then up to `--limit` records the side
+index found that they do not include, each with rule `fuzzy`, score 0.0, `match: "fuzzy (n
+edits)"` and `edits`. Records whose words all match exactly are left to the rules. They are
+lookup candidates: identity is still graded only by the matcher's rules (`--grade`), which a
+fuzzy hit never changes, and a misspelled name usually grades `different_names` there, as it
+should. Without a side index for the state, `fuzzy.note` says so and the hits are the rule hits
+alone. Registered businesses are not in it (`--kind business` skips it).
+
+Measured on New Jersey (275,917 names, 23 sources): built in 7 minutes (nearly all of it
+reading `names` from a cold search index), 28.7 MB. 100 synthetic typos made from indexed names
+(`bench`, and the same queries through `equity.search`; a query is found when a record with the
+original name_key is in the first 25):
+
+| Typos | Rule search finds | Side index finds | Side index only | Either | Side index median / 95th |
+|---|---|---|---|---|---|
+| 1 edit in one word | 99 | 99 | 1 | 100 | 1.0 ms / 24.5 ms |
+| 1 edit in every 4+ letter word | 96 | 99 | 4 | 100 | 1.2 ms / 34.9 ms |
+| the same, `--edits 2` | | 99 | | | 3.1 ms / 20.9 ms |
+
+The one the side index missed is a 32-word record (over its 16-word query cap). Size is about
+60 to 110 bytes per name (58 on a 200,000-name Ohio sample, 109 on New Jersey), so Ohio (12.2M
+names) would take about 0.7 to 1.3 GB and all 285M names about 17 to 31 GB: build it one state
+at a time.
+
 ## What the index adds on top of names
 
 - **The matcher's verdicts.** `build` also loads each state's matcher output
@@ -729,7 +780,9 @@ search only read).
 ## Licenses of what this uses
 
 Only permissive, redistributable licenses: DuckDB and its `httpfs` and `fts` extensions (MIT),
-mcp-server-motherduck (MIT), and data files with their notices in `src/equity/data/README.md`
+mcp-server-motherduck (MIT), tantivy-py 0.27 (MIT; its Rust crates are MIT, Apache-2.0, BSD,
+Zlib or Unlicense, none copyleft-only; no Python dependencies; plain inverted index and
+Levenshtein automata, no model), and data files with their notices in `src/equity/data/README.md`
 (the nickname list, Apache-2.0 as declared; the English legal forms of fingerprints'
 company-type table, MIT, used by `org_key`). Nothing copyleft and nothing on `ci/blocklist.toml` (no ML
 matching libraries). Before adding DuckDB's `spatial` extension, note it bundles GEOS (LGPL).
