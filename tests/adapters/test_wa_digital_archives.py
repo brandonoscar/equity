@@ -15,8 +15,8 @@ import pytest
 from equity.adapters import day_index as di
 from equity.adapters import wa_digital_archives as wa
 from equity.adapters.base import Fetched
-from equity.adapters.http import PoliteClient
-from equity.adapters.recorder_platform import CodeSpec
+from equity.adapters.http import PoliteClient, Response
+from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY
 from equity.adapters.rows import canonical_json
 
@@ -195,9 +195,41 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     assert issues == ["recorded_after_retrieval"]
 
 
-def test_no_county_title_is_registered_while_the_archive_is_held() -> None:
-    # Held (docs/sources/vendor-platforms.md): the results page loads reCAPTCHA v3, which the
-    # challenge detector refuses, so no county config is in config/recorders/ yet.
+def test_no_county_title_is_registered_until_its_fixture_is_recorded() -> None:
+    # Allowed 2026-12-22, but the archive's results tables answered HTTP 500 that day, so no
+    # fixture could be recorded and no county config is in config/recorders/ yet.
     assert not [c for c in REGISTRY if issubclass(c, wa.WADigitalArchives)]
     assert wa.wa_digital_archives_adapters() == ()
     assert dataclasses.is_dataclass(CONFIG)
+
+
+# The results page's own script, as the archive serves it (site key replaced).
+LINK_SCRIPT = (
+    "<script> { let links = Array.from(document.querySelectorAll('a')); links.forEach(a => { "
+    "a.addEventListener('click', function() { grecaptcha.execute('TESTKEY-1_a', "
+    '{ action: "detailSearchGridLink" }); }); }); } </script>'
+)
+
+
+def test_allows_only_the_link_click_recaptcha_on_the_archive_results_page() -> None:
+    a, _ = _adapter(lambda m, u, f: (200, ""))
+    table = _table([_row("AA01", "TESTOWNER", "ANN", "Grantor", "DEED OF TRUST")], 1, 1)
+    results = f"https://{wa.ARCHIVE_HOST}{wa.RESULTS_PATH}?id=1&page=1"
+
+    def page(url: str, body: str) -> str:
+        return a.page(url, Response(url, 200, body.encode(), "text/html", AT))
+
+    body = LINK_SCRIPT + table
+    assert page(results, body) == body
+    assert wa.parse_results(page(results, body)) is not None
+    refused = [
+        ("https://archives.test/Search/ResultsTable/?id=1", body),  # another host
+        (f"https://{wa.ARCHIVE_HOST}/Search/Other/?id=1", body),  # another page
+        (results, LINK_SCRIPT.replace("detailSearchGridLink", "search") + table),
+        (results, body + '<div class="g-recaptcha" data-sitekey="x"></div>'),
+        (results, body + "<script src='https://www.google.com/recaptcha/api.js'></script>"),
+        (results, LINK_SCRIPT + LINK_SCRIPT + table),  # a second copy is not allowed
+    ]
+    for url, text in refused:
+        with pytest.raises(ChallengeError):
+            page(url, text)

@@ -17,6 +17,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-17 | A robots.txt group that names Claude crawlers is a bar only where it disallows the paths used. A group that keeps them off other pages (CMS, calendar, RSS) is not; the `*` group and its Crawl-delay still apply. | `ca.modoc.recorder_index` (its county robots.txt names ClaudeBot, GPTBot and others for CMS paths only; loaded 10 s apart) |
 | 2026-12-17 | Larimer County CO's frequent-user agreement: skipped for now, to be signed later. The source stays `enabled: false` until it is signed; it is not read anonymously in the meantime. | `co.larimer.recorder_index` |
 | 2026-12-17 | Bot management that serves no challenge is not a bar. **USLandRecords / Neumo i2:** allowed although every host sets Cloudflare Bot Management cookies, so long as no challenge is served; keep cookies the way any client would. If a challenge appears (Turnstile, a "Just a moment" page, a JavaScript check), stop and raise it; never solve one. **Compiled Technologies IDX:** allowed although each page fingerprints the browser and posts a hash to `Default.aspx/setsession`; send one fixed synthetic value derived from the declared user agent (its SHA-256), never a real browser's fingerprint, never rotated or randomized, and keep the project's user agent on every request. The ruling lifts no other gate: each office's terms, robots.txt, logins and CAPTCHAs still apply. | `oh.*` and `wv.*` `recorder_index` on platform `compiled_idx`; i2 not built (below) |
+| 2026-12-22 | **WA State Archives Digital Archives:** the one reCAPTCHA v3 script on its results tables, which asks for a token only when a result link to a record page is clicked, is not a gate. The tables load with no token, the adapter clicks nothing and never opens the robots-disallowed `/Record/` pages, and nothing is solved. Allowed for that exact script on `digitalarchives.wa.gov` results tables only (`wa_digital_archives.py` removes it before the challenge check); any other CAPTCHA there or anywhere else is still refused. | `wa.*.archive_land_records` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
@@ -29,7 +30,8 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - Logins of any kind, including guest sessions, free or shared accounts and registered-user
   searches.
 - CAPTCHAs of any kind (reCAPTCHA v2 or v3, hCaptcha, Turnstile), whether or not a person could
-  pass them.
+  pass them. One exception, by the 2026-12-22 ruling above: the link-click script on the WA
+  Digital Archives results tables.
 - Bot walls: Cloudflare, Akamai, F5 and Incapsula challenges or blocks.
 - robots.txt that disallows the paths used, including a group naming Claude crawlers that
   disallows them (2026-12-17 ruling above).
