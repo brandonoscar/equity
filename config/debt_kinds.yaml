@@ -128,6 +128,8 @@ sources:
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ok.oklahoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nm.rio_arriba.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
@@ -267,6 +269,9 @@ sources:
   fl.martin.recorder_index: recorded_judgment_or_lien
   fl.wakulla.recorder_index: recorded_judgment_or_lien
   fl.okeechobee.recorder_index: recorded_judgment_or_lien
+  fl.walton.recorder_index: recorded_judgment_or_lien   # LandmarkWeb
+  fl.gadsden.recorder_index: recorded_judgment_or_lien   # CDS Public Inquiry
+  ok.canadian.recorder_index: recorded_judgment_or_lien   # Dimensional Concepts cogov
   nh.merrimack.recorder_index: recorded_judgment_or_lien
   nv.churchill.recorder_index: recorded_judgment_or_lien
   nv.elko.recorder_index: recorded_judgment_or_lien

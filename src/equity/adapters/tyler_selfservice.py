@@ -24,6 +24,10 @@ module turns every such file into an adapter class. One partition is one recordi
                                                       release's deed of trust), read only for
                                                       rows whose doc type has a ref
 
+A county whose heading is "[legal description •] type", with the document number in a column
+of its own (Rio Arriba NM), takes `row_layout: legal_heading`: the number is read from that
+column and the heading's legal from the heading.
+
 A county can lay its result rows out otherwise (`row_layout: parties_heading`, Garfield WA):
 the heading is "number • grantors • grantees" (names apart by non-breaking spaces) and no
 column gives the type or the date. Then the type is read from each row's own page, and a row
@@ -136,8 +140,9 @@ _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 # Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
 _BOOK_TYPE = re.compile(r"^BT:\s")
 # Result row layouts: labelled columns under a "number • [book] type [• stamp]" heading
-# (most counties), or the parties in the heading and the type on the document page.
-LAYOUTS = ("columns", "parties_heading")
+# (most counties), the parties in the heading and the type on the document page, or a
+# "[legal •] type" heading over a Document Number column (legal_heading).
+LAYOUTS = ("columns", "parties_heading", "legal_heading")
 # The document page's index box: a "Document Type" divider, then the type.
 _DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*>(.*?)</li>', re.S)
 # The search form's name fields, by the column a resolved group of names goes to.
@@ -398,7 +403,9 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
     """Result rows: document id, heading parts and the labelled columns (label -> count,
     values). The heading is number [volume/page or book type] description [recorded stamp],
     the stamp sometimes right after the number; in the parties_heading layout it is the
-    number and the names (heading_parties), and the description is read later."""
+    number and the names (heading_parties), and the description is read later; in the
+    legal_heading layout it is the legal description, if any, then the description, and the
+    number is the Document Number column."""
     rows: list[dict[str, Any]] = []
     for chunk in page.split(_ROW_SPLIT)[1:]:
         chunk = chunk.split("<script", 1)[0]
@@ -411,6 +418,12 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             names = {}
             parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
             parts = [p for p in parts if p]
+        legal: list[str] = []
+        if layout == "legal_heading":
+            # "[legal description •] type" (Rio Arriba NM): the number is read from its column
+            # below, and the legal is kept as the row's Legal Description.
+            *legal, kind = parts or [""]
+            parts = ["", kind] if kind else []
         # The recorded stamp ends the heading in most counties and follows the number in
         # others (Ada ID, Yuma AZ); either way it is not part of the type.
         stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
@@ -428,10 +441,15 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             values = [v for v in values if v]
             cols[name] = {"count": len(values) if count is None else count, "values": values}
         cols.update(names)
+        number = parts[0] if parts else None
+        if layout == "legal_heading":
+            number = next(iter(cols.get("Document Number", {}).get("values") or []), None)
+            if legal and "Legal Description" not in cols:
+                cols["Legal Description"] = {"count": len(legal), "values": legal}
         rows.append(
             {
                 "docid": docid.group(1) if docid else None,
-                "number": parts[0] if parts else None,
+                "number": number,
                 "volref": volref,
                 "desc": " | ".join(rest) if rest else None,
                 "stamp": stamp,

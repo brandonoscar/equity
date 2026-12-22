@@ -176,7 +176,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 33
+    assert len(COUNTIES) == 35
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -199,23 +199,37 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
     # Excluded types are not also mapped, and they are what data minimization says.
     assert not set(cfg.excluded) & set(cfg.codes)
     for desc in cfg.excluded.values():
-        assert any(
-            w in desc.upper()
-            for w in (
-                "DIVORCE",
-                "MARRIAGE",
-                "DEATH",
-                "BIRTH",
-                "ADOPTION",
-                "GUARDIAN",
-                "MEDICAL",
-                "MILITARY",
-                "DD214",
-                "VETERAN",
-                "DISCHARGE PAPERS",
-                "DISCLOSURE OF DISCHARGE",
-                "HEALTH DIRECTIVE",
+        assert (
+            any(
+                w in desc.upper()
+                for w in (
+                    "DIVORCE",
+                    "MARRIAGE",
+                    "DEATH",
+                    "BIRTH",
+                    "ADOPTION",
+                    "GUARDIAN",
+                    "MEDICAL",
+                    "MILITARY",
+                    "DD214",
+                    "VETERAN",
+                    "DISCHARGE PAPERS",
+                    "DISCLOSURE OF DISCHARGE",
+                    "HEALTH DIRECTIVE",
+                    # As in ok.canadian: child support (Oklahoma Human Services judgments), the
+                    # report of physician, tort claims, bail and cash bonds; conservatorships,
+                    # living wills and Rio Arriba's bare "Discharge" (military).
+                    "(DHS)",
+                    "PHYSICIAN",
+                    "TORT CLAIM",
+                    "APPEARANCE BOND",
+                    "CASH BOND",
+                    "CASH BD",
+                    "CONSERVATORSHIP",
+                    "LIVING WILL",
+                )
             )
+            or desc == "Discharge"
         ), desc
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
     assert all(s.creditor_side == "us_government" for s in feds)
@@ -690,6 +704,29 @@ def test_parties_heading_needs_the_name_fields_on_the_form() -> None:
     a, _ = _adapter(site, sid=GSID)
     with pytest.raises(SearchRefused, match="no field_GranteeID name field"):
         a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_legal_heading_reads_the_number_column_and_keeps_the_legal() -> None:
+    """Rio Arriba NM: "[legal •] type" headings over a Document Number column."""
+    rows = parse_rows(
+        _row("D1", ["Section: 8 Township: 21N Range: 8E", "Warranty Deed"],
+             _col("Document Number", ["2025-02463"]) + _col("Grantor", ["TESTOWNER AA"]))
+        + _row("D2", ["Easement"], _col("Document Number", ["2025-02461"]))
+        + _row("D3", ["Lot 66 Unit: 6", "Subdivision TEST", "Release Of Lien"], ""),
+        "legal_heading",
+    )  # fmt: skip
+    assert [(r["number"], r["desc"], r["volref"], r["stamp"]) for r in rows] == [
+        ("2025-02463", "Warranty Deed", None, None),
+        ("2025-02461", "Easement", None, None),
+        (None, "Release Of Lien", None, None),
+    ]
+    assert rows[0]["cols"]["Legal Description"] == {
+        "count": 1, "values": ["Section: 8 Township: 21N Range: 8E"]}  # fmt: skip
+    assert "Legal Description" not in rows[1]["cols"]
+    assert rows[2]["cols"]["Legal Description"]["values"] == ["Lot 66 Unit: 6", "Subdivision TEST"]
+    # The default layout would read the legal as the number.
+    assert parse_rows(_row("D1", ["Lot 1", "Deed"], ""))[0]["number"] == "Lot 1"
+    assert parse_rows(_row("D0", [], ""), "legal_heading")[0]["desc"] is None
 
 
 def test_config_rejects_an_unknown_row_layout(tmp_path: Path) -> None:
