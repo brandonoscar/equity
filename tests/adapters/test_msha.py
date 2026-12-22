@@ -6,7 +6,7 @@ import io
 import json
 import zipfile
 from collections.abc import Mapping
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -26,9 +26,6 @@ from equity.adapters.federal.msha import (
 from equity.adapters.rows import canonical_json
 
 AT = datetime(2026, 11, 25, tzinfo=UTC)
-# fetch() keeps cases past their delinquent date by the real clock, so A3's final order
-# and delinquent date stay a year ahead of it (a fixed date stops being "not yet").
-NOT_DUE = (datetime.now(UTC).date() + timedelta(days=365)).strftime("%m/%d/%Y")
 ROOT = Path(__file__).parents[1] / "fixtures" / "adapters"
 
 
@@ -78,8 +75,8 @@ VIOL = _zip("AssessedViolations.txt", _pipe(
      "02/20/2024", "100.00", "40.00", "0.00"),
     ("2", "V3", "0100003", "L9", "Paid Up Inc", "Operator", "A2", "01/05/2024", "02/20/2024",
      "02/20/2024", "55.00", "55.00", "1.94"),
-    ("3", "V4", "0100003", "L9", "Paid Up Inc", "Operator", "A3", "11/01/2026", NOT_DUE,
-     NOT_DUE, "55.00", "0.00", "0.00"),
+    ("3", "V4", "0100003", "L9", "Paid Up Inc", "Operator", "A3", "11/01/2026", "12/20/2026",
+     "12/20/2026", "55.00", "0.00", "0.00"),
 ))  # fmt: skip
 
 
@@ -154,7 +151,7 @@ def test_unpaid_penalties_become_debts(tmp_path: Path, monkeypatch: pytest.Monke
     for params in ({"file": "all"}, {"file": "all", "limit": "5"}):
         body = json.loads(adapter.fetch(FetchRequest(params)).content)
         assert not list(tmp_path.rglob("*.zip"))  # the downloaded zip is deleted after reading
-        # A2 is paid; A3 is not delinquent yet (NOT_DUE).
+        # A2 is paid; A3 is not delinquent yet (12/20/2026).
         assert [c["assess_case_no"] for c in body["cases"]] == ["A1"]
     fetched = Fetched(adapter.source_id, DATASETS, AT, 200, canonical_json(body),
                       "application/json")  # fmt: skip
