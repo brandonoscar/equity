@@ -106,6 +106,9 @@ class UtWeeklyJudgments(Adapter):
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = ("last_name", "first_name")
+    # Only the weeks posted now are listed: each build appends new weeks to the stored plan
+    # (equity.lake build), so `lake build ut.courts.weekly_judgments` every week or two keeps up.
+    rolling_plan: ClassVar[bool] = True
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config()
