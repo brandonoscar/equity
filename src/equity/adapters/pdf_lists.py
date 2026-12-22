@@ -16,7 +16,8 @@ import bisect
 import re
 from collections.abc import Mapping, Sequence
 
-from equity.adapters.pdf_table import Text, page_texts
+from equity.adapters.pdf_cells import cell_lines, ruled_lines
+from equity.adapters.pdf_table import Text, current_engine, page_texts
 
 TOLERANCE = 2.0  # points: runs whose baselines differ by less are one line
 
@@ -41,27 +42,29 @@ def pdf_rows(
     header: str,
     wrap: str | None = None,
     require: Mapping[str, str] | None = None,
+    ruled: bool = False,
 ) -> list[dict[str, str]]:
     """One dict per printed row, keyed by `columns` (len(cuts) + 1 names). A row is kept when
-    every `require` column matches its regex (default: the first column is non-empty)."""
-    if len(columns) != len(cuts) + 1:
+    every `require` column matches its regex (default: the first column is non-empty).
+
+    Under pdf_engine('pdfplumber') each glyph goes to the column holding its centre
+    (pdf_cells.cell_lines) rather than each run to the column where it starts. ruled: the
+    rows are the drawn rows of the tables with len(columns) columns (pdf_cells.ruled_lines,
+    for a table printed with ruling lines; cuts are not used)."""
+    if not ruled and len(columns) != len(cuts) + 1:
         raise ValueError("pdf columns need one more name than cuts")
     want = {k: re.compile(v) for k, v in (require or {columns[0]: r"\S"}).items()}
     wrap_at = columns.index(wrap) if wrap else None
-    lines = pdf_lines(pdf)
-    header_pages = {p for p, runs in lines if runs[0].text.strip().upper() == header.upper()}
+    lines = _cell_lines(pdf, cuts, len(columns), ruled)
+    header_pages = {p for p, first, _ in lines if first.strip().upper() == header.upper()}
     out: list[dict[str, str]] = []
     page_seen_header: set[int] = set()
     last: tuple[int, dict[str, str]] | None = None
-    for page, runs in lines:
+    for page, first, cells in lines:
         if page in header_pages and page not in page_seen_header:
-            if runs[0].text.strip().upper() == header.upper():
+            if first.strip().upper() == header.upper():
                 page_seen_header.add(page)
             continue  # above (or on) this page's header line
-        cells = [""] * len(columns)
-        for t in runs:
-            i = bisect.bisect_right(cuts, t.x)
-            cells[i] = " ".join(f"{cells[i]} {t.text}".split())
         if cells[0].upper() == header.upper():
             continue
         filled = [i for i, c in enumerate(cells) if c]
@@ -75,4 +78,23 @@ def pdf_rows(
             last = (page, row)
         else:
             last = None
+    return out
+
+
+def _cell_lines(
+    pdf: bytes, cuts: Sequence[float], width: int, ruled: bool
+) -> list[tuple[int, str, list[str]]]:
+    """(page, first run's text, cells) per line: the drawn rows when ruled, glyphs cut at
+    their centres under pdfplumber, else each run in the column where it starts."""
+    if ruled:
+        return ruled_lines(pdf, width)
+    if current_engine() == "pdfplumber":
+        return cell_lines(pdf, cuts)
+    out: list[tuple[int, str, list[str]]] = []
+    for page, runs in pdf_lines(pdf):
+        cells = [""] * width
+        for t in runs:
+            i = bisect.bisect_right(cuts, t.x)
+            cells[i] = " ".join(f"{cells[i]} {t.text}".split())
+        out.append((page, runs[0].text, cells))
     return out

@@ -1,5 +1,6 @@
 """Text and simple tables from machine-generated PDFs, with the standard library only (or,
-for a source whose config sets pdf_engine: pdfminer, with pdfminer.six: see pdf_engine).
+for a source whose config sets pdf_engine: pdfminer or pdfplumber, with that library: see
+pdf_engine).
 
 Enough of PDF for a report printed straight to PDF (a state agency's list): the page content
 streams are decoded (ASCII85Decode, as Oracle Reports writes them) and inflated (FlateDecode),
@@ -305,15 +306,16 @@ class _Resources:
         return data, _Resources.of(res, self.objs), matrix
 
 
-ENGINES = ("builtin", "pdfminer")
+ENGINES = ("builtin", "pdfminer", "pdfplumber")
 _ENGINE: ContextVar[str] = ContextVar("pdf_engine", default="builtin")
 
 
 @contextmanager
 def pdf_engine(name: str) -> Iterator[None]:
-    """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default)
-    or 'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode).
-    A source picks one with the `pdf_engine` config key; every function here follows it."""
+    """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default),
+    'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode) or
+    'pdfplumber' (glyph by glyph: equity.adapters.pdf_cells). A source picks one with the
+    `pdf_engine` config key; every function here and in pdf_lists follows it."""
     if name not in ENGINES:
         raise ValueError(f"pdf_engine must be one of {ENGINES}, not {name!r}")
     token = _ENGINE.set(name)
@@ -321,6 +323,11 @@ def pdf_engine(name: str) -> Iterator[None]:
         yield
     finally:
         _ENGINE.reset(token)
+
+
+def current_engine() -> str:
+    """The pdf_engine in effect (see pdf_engine)."""
+    return _ENGINE.get()
 
 
 def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> list[Text]:
@@ -377,10 +384,14 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     word spacing, TJ adjustments): the run's `end` is set and the text position moves past
     it, as a viewer does, so a second run shown without a new position starts where the
     first ended. Off by default: callers that read columns by x keep the start positions
-    they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
-    and always carry their end."""
+    they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six,
+    under pdf_engine('pdfplumber') from pdf_cells.plumber_texts, and always carry their end."""
     if _ENGINE.get() == "pdfminer":
         return _pdfminer_texts(pdf)
+    if _ENGINE.get() == "pdfplumber":
+        from equity.adapters.pdf_cells import plumber_texts
+
+        return plumber_texts(pdf)
     objs = _objects(pdf)
     out: list[Text] = []
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]

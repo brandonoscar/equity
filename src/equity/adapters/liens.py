@@ -20,7 +20,9 @@ Config keys:
                       whose first cell begins with `header`, columns split at its x positions;
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
-                      two-line headers) and kept when each `require` column matches its regex)
+                      two-line headers) and kept when each `require` column matches its regex;
+                      ruled: true reads instead the drawn rows of a table printed with ruling
+                      lines that has len(names) columns, a wrapped cell as one cell, no cuts)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
@@ -41,10 +43,13 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
-  pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
-                      (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
-                      the two can split text into runs differently, so a source switches only
-                      after its rows are checked
+  pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader), pdfminer
+                      (pdfminer.six, for fonts and encodings the built-in reader cannot decode)
+                      or pdfplumber (glyph by glyph, equity.adapters.pdf_cells: runs end at
+                      3-point gaps, so columns drawn as one string come apart, and pdf_columns
+                      cuts split each glyph to the column holding its centre); they can split
+                      text into runs differently, so a source switches only after its rows
+                      are checked
   pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
                       file (a sheriff's sale notice), read as one row: each field is the
                       regex's first group in the document text, whose runs are joined line by
@@ -2341,8 +2346,9 @@ class LienAdapter(Adapter):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
         elif cols:
             names = [str(n) for n in cols["names"]]
-            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            found = pdf_rows(content, names, [float(c) for c in cols.get("cuts") or ()],
+                             str(cfg["header"]), require=cols.get("require"),
+                             ruled=bool(cols.get("ruled")))  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))

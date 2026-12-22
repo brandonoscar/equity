@@ -13,6 +13,11 @@ api: pdf
 url: https://revenuefiles.delaware.gov/2026/PIT_List_Oct_2026.pdf
 link_from: {page: "https://revenue.delaware.gov/delawares-delinquent-taxpayers/", pattern: 'PIT_List_[A-Za-z0-9_]+_[0-9]{4}\.pdf$'}
 header: Taxpayer Name
+# The 2nd-quarter 2026 list draws each line as one string placed by kerning: the built-in
+# reader sees one run per line (every cell in the name column: 2 fields a row filled, not
+# 7-9). pdfplumber splits the runs at their gaps (measured on that file: same rows, every
+# column filled; pdfminer glued 2 cells where a long address touches the city).
+pdf_engine: pdfplumber
 as_of: {field: balance_as_of, after: "Balance as of"}
 date_field: balance_as_of
 uid: [taxpayer_name, address]

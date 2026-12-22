@@ -9,6 +9,7 @@ dependencies = [
     "pytz>=2024.1",  # duckdb needs it to return TIMESTAMPTZ values
     "python-calamine>=0.10.0",
     "pdfminer-six>=20260107",
+    "pdfplumber>=0.11.11",  # MIT; PDF words and table cells by exact coordinates (pdf_cells.py)
 ]
 
 [dependency-groups]

@@ -12,10 +12,15 @@ county_fips: "53035"   # Kitsap County
 api: pdf
 url: https://www.kitsap.gov/treasurer/Documents/Surplus_List.pdf
 header: SALE DATE
+# The list is a ruled table whose status cell wraps onto two lines ('Application' over
+# 'Received'), neither on the row's baseline, so cutting text lines at x positions lost the
+# status; its drawn rows (pdfplumber, ruled) keep it (measured: same 19 rows, 4 statuses
+# recovered, every other field the same).
+pdf_engine: pdfplumber
 pdf_columns:
   names: [sale_date, parcel_number, assessed_value, taxes, sales_price, excess_proceeds,
           surplus_paid, surplus_balance, status]
-  cuts: [85, 180, 260, 330, 410, 505, 600, 690]
+  ruled: true
   require: {parcel_number: '^[0-9]{4,6}-[0-9]{1,3}-[0-9]{3}-[0-9]{4}$', sale_date: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$'}
 us_dates: [sale_date]
 date_field: sale_date
