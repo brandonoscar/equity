@@ -377,6 +377,9 @@ fl.indian_river.recorder_index:
 fl.martin.recorder_index:
   min_interval_s: 3.0
 
+fl.walton.recorder_index:
+  min_interval_s: 3.0
+
 fl.wakulla.recorder_index:
   min_interval_s: 3.0
 

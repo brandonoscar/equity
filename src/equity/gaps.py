@@ -31,6 +31,7 @@ from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
 from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
+from equity.adapters.cds_public_inquiry import PLATFORM as CDS_PUBLIC_INQUIRY_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
@@ -78,7 +79,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "de.sussex.recorder_index", "pa.chester.recorder_index",
            "fl.indian_river.recorder_index", "fl.martin.recorder_index",
            "fl.wakulla.recorder_index", "ny.erie.clerk_index",
-           "fl.okeechobee.recorder_index", "nh.merrimack.recorder_index",
+           "fl.okeechobee.recorder_index", "fl.walton.recorder_index",
+           "nh.merrimack.recorder_index",
            "nv.churchill.recorder_index", "nv.elko.recorder_index",
            "co.eagle.recorder_index", "co.grand.recorder_index",
            "wa.chelan.recorder_index", "wa.douglas.recorder_index",
@@ -96,7 +98,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
 # Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
-# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink).
+# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, Creative Data Solutions Public Inquiry FL).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -116,6 +118,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,
+        CDS_PUBLIC_INQUIRY_PLATFORM,
     )
     for d in platform_configs(platform)
 )

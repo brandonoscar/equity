@@ -418,6 +418,10 @@ publisher_updates:
   ca.siskiyou.recorder_index: null
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
+  # Gadsden FL (Creative Data Solutions Public Inquiry, by 7-day window) and Walton FL
+  # (LandmarkWeb, by recording day): neither site states a posting cadence.
+  fl.gadsden.recorder_index: null
+  fl.walton.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
   pa.dauphin.recorder_index: null
