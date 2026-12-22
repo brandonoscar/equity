@@ -1,0 +1,30 @@
+source_id: ga.toombs.parcels
+state: GA
+# Toombs County (GA) parcels joined to the Tax Assessors' WinGAP roll, as published by the Heart
+# of Georgia Altamaha Regional Commission (ArcGIS Online owner hogagis) in its county GeoData
+# view 'Toombs County Wide_View', layer 'TaxParcels_25' (16,359 rows on 2026-12-22, item modified 2025-09-19;
+# lastname empty on 89): owner name, owner mailing address, current value.
+layer_url: https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Toombs_County_Wide_View/FeatureServer/19
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "279"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: Parcel_No   # '001    001' (whitespace removed in the key)
+  owner1: lastname       # the full owner string despite the name
+  mail_line1: address1   # the mailing lines as published: address1 is blank or a care-of line
+  mail_line2: address2   # on some rows, with the street in address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code     # mailing ZIP (zip is the property ZIP)
+  total_value: curr_val
+  land_use_code: digclass  # digest class: R, V, A, C, E...
+value_basis: "curr_val = the WinGAP current value (total fair market value, 100%; Georgia assesses at 40% of it); histyr1, the latest year in the value history, is 2023 (or 0) on every row. curr_val is 0, 1 or null on about 90 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year. prev_val, the land/improvement components (a_value, p_value) and homeexempt (exemption codes, no code table published) are not mapped. The site address (house_no, street_nam) is not mapped: house_no is 0 or null on 5,201 rows, which would put a false house number on the line."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=02ee1de74f8b435086568552f2b5472a
+  summary: "ArcGIS Online item 'Toombs County Wide_View' (owner hogagis, Heart of Georgia Altamaha Regional Commission; snippet 'Data on Toombs County Wide GeoData. Date Created: 12/15/2023'), public hosted feature view, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service and layer have no copyright text (read 2026-12-22): no resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1890). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1899). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 60 | 75 | 0 | parcels (60), sales (2), tax (5), other (8) | — |
+| GA | 159 | 64 | 79 | 0 | parcels (64), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 20 | 27 | 3 | parcels (20), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 8 | 10 | 5 | parcels (7), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 24 | 35 | 9 | parcels (16), recorder (11), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 41 | 86 | 6 | parcels (40), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 45 | 91 | 6 | parcels (45), recorder (2), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 15 | 15 | 1 | parcels (15) | tax (1) |
@@ -455,6 +455,8 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Dougherty County | 13095 | Tax | `ga.albany.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Douglas County | 13097 | Parcels / owners | `ga.douglas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Effingham County | 13103 | Parcels / owners | `ga.effingham.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Emanuel County | 13107 | Parcels / owners | `ga.emanuel.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Evans County | 13109 | Parcels / owners | `ga.evans.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fayette County | 13113 | Parcels / owners | `ga.fayette.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Floyd County | 13115 | Parcels / owners | `ga.floyd.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Forsyth County | 13117 | Parcels / owners | `ga.forsyth.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -476,6 +478,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Liberty County | 13179 | Parcels / owners | `ga.liberty.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lowndes County | 13185 | Parcels / owners | `ga.lowndes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McIntosh County | 13191 | Parcels / owners | `ga.mcintosh.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Meriwether County | 13199 | Parcels / owners | `ga.meriwether.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Morgan County | 13211 | Parcels / owners | `ga.morgan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Peach County | 13225 | Parcels / owners | `ga.peach.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Parcels / owners | `ga.richmond.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -489,6 +492,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Taylor County | 13269 | Parcels / owners | `ga.taylor.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Telfair County | 13271 | Parcels / owners | `ga.telfair.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Thomas County | 13275 | Parcels / owners | `ga.thomas.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Toombs County | 13279 | Parcels / owners | `ga.toombs.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Turner County | 13287 | Parcels / owners | `ga.turner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Twiggs County | 13289 | Parcels / owners | `ga.twiggs.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Union County | 13291 | Parcels / owners | `ga.union.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1549,6 +1553,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Bucks County | 42017 | Parcels / owners | `pa.bucks.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 42019 | Parcels / owners | `pa.butler.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 42019 | Court cases | `pa.butler.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Cameron County | 42023 | Parcels / owners | `pa.cameron.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Carbon County | 42025 | Parcels / owners | `pa.carbon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Carbon County | 42025 | Tax | `pa.carbon.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Centre County | 42027 | Parcels / owners | `pa.centre.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1559,6 +1564,7 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Cumberland County | 42041 | Parcels / owners | `pa.cumberland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cumberland County | 42041 | Sales / transfers | `pa.cumberland.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Cumberland County | 42041 | Tax | `pa.cumberland.tax_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Dauphin County | 42043 | Parcels / owners | `pa.dauphin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dauphin County | 42043 | Recorder index | `pa.dauphin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dauphin County | 42043 | Court cases | `pa.dauphin.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Erie County | 42049 | Parcels / owners | `pa.erie.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1598,9 +1604,12 @@ Cost model as the source rows state it: free (1890). Adapters never log in or pa
 | Pike County | 42103 | Parcels / owners | `pa.pike.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pike County | 42103 | Tax | `pa.pike.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Potter County | 42105 | Parcels / owners | `pa.potter.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Schuylkill County | 42107 | Parcels / owners | `pa.schuylkill.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Snyder County | 42109 | Parcels / owners | `pa.snyder.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Somerset County | 42111 | Parcels / owners | `pa.somerset.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sullivan County | 42113 | Parcels / owners | `pa.sullivan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tioga County | 42117 | Parcels / owners | `pa.tioga.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Union County | 42119 | Parcels / owners | `pa.union.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Venango County | 42121 | Parcels / owners | `pa.venango.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Warren County | 42123 | Parcels / owners | `pa.warren.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 42125 | Parcels / owners | `pa.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |

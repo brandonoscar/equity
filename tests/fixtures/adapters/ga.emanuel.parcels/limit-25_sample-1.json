@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Parcel_No": "001    001",
+   "address1": "879 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 210549,
+   "digclass": "V",
+   "lastname": "TESTOWNER 8866BA",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 2,
+   "Parcel_No": "001    002",
+   "address1": "1434 TEST ST",
+   "address2": "8673 TEST ST",
+   "city": "DUBLIN",
+   "curr_val": 192890,
+   "digclass": "V",
+   "lastname": "TESTOWNER D5D9FC",
+   "state": "GA",
+   "zip_code": "31040"
+  },
+  {
+   "OBJECTID": 3,
+   "Parcel_No": "001    003",
+   "address1": "2013 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 64866,
+   "digclass": "R",
+   "lastname": "TESTOWNER BCFDE5",
+   "state": "GA",
+   "zip_code": "310020000"
+  },
+  {
+   "OBJECTID": 4,
+   "Parcel_No": "001    004",
+   "address1": " ",
+   "address2": "3506 TEST ST",
+   "city": "ADRIAN",
+   "curr_val": 163018,
+   "digclass": "V",
+   "lastname": "TESTOWNER 40D694",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 5,
+   "Parcel_No": "001    004A",
+   "address1": "6692 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 82276,
+   "digclass": "A",
+   "lastname": "TESTOWNER 1E908C",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 6,
+   "Parcel_No": "001    005",
+   "address1": "7844 TEST ST",
+   "address2": " ",
+   "city": "SOPERTON",
+   "curr_val": 444225,
+   "digclass": "A",
+   "lastname": "TESTOWNER DBABE4 LLLP",
+   "state": "GA",
+   "zip_code": "304570000"
+  },
+  {
+   "OBJECTID": 7,
+   "Parcel_No": "001    006",
+   "address1": "1282 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 66642,
+   "digclass": "R",
+   "lastname": "TESTOWNER BF8F32",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 8,
+   "Parcel_No": "002    001",
+   "address1": " ",
+   "address2": "7466 TEST ST",
+   "city": "ADRIAN",
+   "curr_val": 101484,
+   "digclass": "A",
+   "lastname": "TESTOWNER C74DFF",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 9,
+   "Parcel_No": "002    001A",
+   "address1": " ",
+   "address2": "7466 TEST ST",
+   "city": "ADRIAN",
+   "curr_val": 21271,
+   "digclass": "R",
+   "lastname": "TESTOWNER C74DFF",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 10,
+   "Parcel_No": "002    004",
+   "address1": "7484 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 372596,
+   "digclass": "V",
+   "lastname": "TESTOWNER F6927C",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 11,
+   "Parcel_No": "002    004A",
+   "address1": " ",
+   "address2": "3682 TEST ST",
+   "city": "TUSCALOOSA",
+   "curr_val": 354465,
+   "digclass": "J",
+   "lastname": "TESTOWNER 0B4363 CO",
+   "state": "AL",
+   "zip_code": "35404"
+  },
+  {
+   "OBJECTID": 12,
+   "Parcel_No": "002    004B",
+   "address1": "7506 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 187595,
+   "digclass": "R",
+   "lastname": "TESTOWNER 8984A0",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 13,
+   "Parcel_No": "002    005",
+   "address1": " ",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 23383,
+   "digclass": "E",
+   "lastname": "TESTOWNER D58E98",
+   "state": "GA",
+   "zip_code": "310020000"
+  },
+  {
+   "OBJECTID": 14,
+   "Parcel_No": "002    006",
+   "address1": "2149 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 337529,
+   "digclass": "V",
+   "lastname": "TESTOWNER C70DA5",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 15,
+   "Parcel_No": "003    001",
+   "address1": " ",
+   "address2": "4950 TEST ST",
+   "city": "EVANS",
+   "curr_val": 169337,
+   "digclass": "V",
+   "lastname": "TESTOWNER 44F8AD",
+   "state": "GA",
+   "zip_code": "30809"
+  },
+  {
+   "OBJECTID": 16,
+   "Parcel_No": "003    002",
+   "address1": " ",
+   "address2": "1817 TEST ST",
+   "city": "ADRIAN",
+   "curr_val": 88038,
+   "digclass": "R",
+   "lastname": "TESTOWNER 616C57",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 17,
+   "Parcel_No": "003    003",
+   "address1": "7564 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 37388,
+   "digclass": "R",
+   "lastname": "TESTOWNER 272216",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 18,
+   "Parcel_No": "003    004",
+   "address1": "2767 TEST ST",
+   "address2": " ",
+   "city": "DUBLIN",
+   "curr_val": 30905,
+   "digclass": "R",
+   "lastname": "TESTOWNER E43B8B",
+   "state": "GA",
+   "zip_code": "31027"
+  },
+  {
+   "OBJECTID": 19,
+   "Parcel_No": "003    004A",
+   "address1": "7528 TEST ST",
+   "address2": " ",
+   "city": "EAST DUBLIN",
+   "curr_val": 54874,
+   "digclass": "R",
+   "lastname": "TESTOWNER 0AA75B",
+   "state": "GA",
+   "zip_code": "31027"
+  },
+  {
+   "OBJECTID": 20,
+   "Parcel_No": "003    004B",
+   "address1": "3390 TEST ST",
+   "address2": "5948 TEST ST",
+   "city": "DUBLIN",
+   "curr_val": 26063,
+   "digclass": "R",
+   "lastname": "TESTOWNER 96A54B",
+   "state": "GA",
+   "zip_code": "31027"
+  },
+  {
+   "OBJECTID": 21,
+   "Parcel_No": "003    005",
+   "address1": "5648 TEST ST",
+   "address2": " ",
+   "city": "MACON",
+   "curr_val": 39071,
+   "digclass": "R",
+   "lastname": "TESTOWNER A45676",
+   "state": "GA",
+   "zip_code": "31216"
+  },
+  {
+   "OBJECTID": 22,
+   "Parcel_No": "003    006",
+   "address1": "7852 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 13956,
+   "digclass": "R",
+   "lastname": "TESTOWNER 09268A",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 23,
+   "Parcel_No": "003    007",
+   "address1": "1531 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 50973,
+   "digclass": "R",
+   "lastname": "TESTOWNER A86571",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 24,
+   "Parcel_No": "003    007A",
+   "address1": "4581 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 39627,
+   "digclass": "R",
+   "lastname": "TESTOWNER CB8B80",
+   "state": "GA",
+   "zip_code": "31002"
+  },
+  {
+   "OBJECTID": 25,
+   "Parcel_No": "003    009",
+   "address1": "4195 TEST ST",
+   "address2": " ",
+   "city": "ADRIAN",
+   "curr_val": 16002,
+   "digclass": "R",
+   "lastname": "TESTOWNER 940715",
+   "state": "GA",
+   "zip_code": "310020000"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Emanuel_CountyWide_GeoData_View/FeatureServer/20",
+ "shapes": [
+  {
+   "centroid": [
+    -82.6426223,
+    32.512985
+   ]
+  },
+  {
+   "centroid": [
+    -82.6346054,
+    32.5155382
+   ]
+  },
+  {
+   "centroid": [
+    -82.6338838,
+    32.5178102
+   ]
+  },
+  {
+   "centroid": [
+    -82.6271601,
+    32.5161758
+   ]
+  },
+  {
+   "centroid": [
+    -82.6297902,
+    32.5192949
+   ]
+  },
+  {
+   "centroid": [
+    -82.6314446,
+    32.5102557
+   ]
+  },
+  {
+   "centroid": [
+    -82.6411226,
+    32.5100986
+   ]
+  },
+  {
+   "centroid": [
+    -82.5964782,
+    32.5262479
+   ]
+  },
+  {
+   "centroid": [
+    -82.5968673,
+    32.5281371
+   ]
+  },
+  {
+   "centroid": [
+    -82.5906727,
+    32.5174521
+   ]
+  },
+  {
+   "centroid": [
+    -82.6031828,
+    32.5151967
+   ]
+  },
+  {
+   "centroid": [
+    -82.590118,
+    32.5168085
+   ]
+  },
+  {
+   "centroid": [
+    -82.6000768,
+    32.5244642
+   ]
+  },
+  {
+   "centroid": [
+    -82.5928814,
+    32.5244246
+   ]
+  },
+  {
+   "centroid": [
+    -82.6040376,
+    32.5083105
+   ]
+  },
+  {
+   "centroid": [
+    -82.5982949,
+    32.5104823
+   ]
+  },
+  {
+   "centroid": [
+    -82.5986343,
+    32.5070661
+   ]
+  },
+  {
+   "centroid": [
+    -82.5967749,
+    32.5090311
+   ]
+  },
+  {
+   "centroid": [
+    -82.5969367,
+    32.508075
+   ]
+  },
+  {
+   "centroid": [
+    -82.5966555,
+    32.5101838
+   ]
+  },
+  {
+   "centroid": [
+    -82.595999,
+    32.5063418
+   ]
+  },
+  {
+   "centroid": [
+    -82.5965046,
+    32.5062032
+   ]
+  },
+  {
+   "centroid": [
+    -82.5950774,
+    32.5066501
+   ]
+  },
+  {
+   "centroid": [
+    -82.5944053,
+    32.5066414
+   ]
+  },
+  {
+   "centroid": [
+    -82.5924589,
+    32.506703
+   ]
+  }
+ ],
+ "where": "1=1"
+}

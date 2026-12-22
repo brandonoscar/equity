@@ -1,0 +1,38 @@
+source_id: pa.dauphin.parcels
+state: PA
+# Dauphin County (PA) Tax Assessment roll, the county's hosted table 'Tax Roll Table'
+# (DC_TaxRoll.csv) on its ArcGIS Online organization: 'a periodic extract from the Dauphin
+# County Tax Assessment database' with assessed land and building values, use code and every
+# associated owner with the mailing address. 173,721 rows on 2026-12-22 (data edited
+# 2026-12-04), one per property and party; the filter keeps the 114,405 OWNER rows (the other
+# relationships are COOWNER, MAILTO, ATTORNEY, EXECUTOR, LESSEE, CONTRACT, REL, OTHER). A
+# property with several OWNER rows takes the first by OBJECTID. The table has no geometry: no
+# parcel point is written (the county's DC_Parcels polygon layer carries the same
+# property_id, but its owner-name parts hold the placeholder '0' on blank parts, 107,941 of
+# 117,832 suffixes, so it is not used for names).
+layer_url: https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/Tax_Roll_Table/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "relationship = 'OWNER'"
+county: {constant: "043"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: property_id   # '01-001-020' (DC_Parcels property_i)
+  owner1: {join: [last_name, first_name, middle_initial, suffix]}   # 'DOE JANE A'; an
+                           # organisation has its whole name in last_name
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city          # city/state/zip are the mailing address (item description)
+  mail_state: state_code
+  mail_zip: zip_code
+  land_value: land
+  bldg_value: building
+  land_use_code: py_used_code   # 'R03', 'L08', ...
+value_basis: "land / building = Dauphin County Tax Assessment's assessed land and building values (the county's assessed values, not market value; no total field, none computed). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (data edited 2026-12-04), not a guessed roll year. cleangrn (Act 319 Clean and Green enrolment, Y/N) and acres are not mapped. The site address (house_number, street_name, ...) is not mapped: house_number is '0' or null on 11,831 OWNER rows, which would put a false house number on the line, and the county keeps no site city or ZIP."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d00e2041f34f4d9883341fdfea796e2c
+  summary: "ArcGIS Online item 'Tax Roll Table' (owner mmillhouse_dauphinco; credit 'Dauphin County Tax Assessment, Dauphin County IT'), public hosted table, no login, token or fee. licenseInfo points to the Dauphin County GIS General Public License (gis.dauphincounty.org/dauphingisgeneralpubliclicense.pdf, read 2026-12-22): a revocable, non-exclusive licence to 'install, use, modify and/or convey the GIS Data', make derivative works and incorporate it into another product, provided recipients take the same terms; publications must acknowledge 'Dauphin County' as the data's provider; no ban on automated access, commercial use or resale. licenseInfo adds 'should not be relied upon as a determination of property ownership or market value'. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

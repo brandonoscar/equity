@@ -2313,7 +2313,12 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.tioga.parcels",
                       "pa.venango.parcels",
                       "pa.warren.parcels",
-                      "pa.wyoming.parcels"],
+                      "pa.wyoming.parcels",
+                      "pa.cameron.parcels",
+                      "pa.dauphin.parcels",
+                      "pa.schuylkill.parcels",
+                      "pa.snyder.parcels",
+                      "pa.union.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2562,7 +2567,11 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.chattooga.parcels",
                       "ga.clay.parcels",
                       "ga.dawson.parcels",
-                      "ga.glascock.parcels"]},
+                      "ga.glascock.parcels",
+                      "ga.emanuel.parcels",
+                      "ga.evans.parcels",
+                      "ga.meriwether.parcels",
+                      "ga.toombs.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
