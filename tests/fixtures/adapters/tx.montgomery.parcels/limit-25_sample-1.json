@@ -1,7 +1,9 @@
 {
  "attributes": [
   {
-   "OBJECTID": 1695832,
+   "OBJECTID": 2043396,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
    "ownerAddress": "6879 TEST ST",
    "ownerName": "TESTOWNER 290B8F LLC",
    "pid": 107739,
@@ -9,15 +11,9 @@
    "stateCd": "C3"
   },
   {
-   "OBJECTID": 1695833,
-   "ownerAddress": "6806 TEST ST",
-   "ownerName": "TESTOWNER 43E6B6",
-   "pid": 375542,
-   "situs": "TESTOWNER 926BFB",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695834,
+   "OBJECTID": 2043397,
+   "imprvActualYearBuilt": 1964,
+   "imprvMainArea": 3734,
    "ownerAddress": "7776 TEST ST",
    "ownerName": "TESTOWNER 6AF08A LLC",
    "pid": 46523,
@@ -25,7 +21,19 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695835,
+   "OBJECTID": 2043398,
+   "imprvActualYearBuilt": 2003,
+   "imprvMainArea": 1436,
+   "ownerAddress": "6969 TEST ST",
+   "ownerName": "TESTOWNER 6B0F74",
+   "pid": 306481,
+   "situs": "TESTOWNER C4B8B9",
+   "stateCd": "A1"
+  },
+  {
+   "OBJECTID": 2043399,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 3232,
    "ownerAddress": "5783 TEST ST",
    "ownerName": "TESTOWNER B1FC47",
    "pid": 334880,
@@ -33,7 +41,9 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695836,
+   "OBJECTID": 2043400,
+   "imprvActualYearBuilt": 1977,
+   "imprvMainArea": 1200,
    "ownerAddress": "7776 TEST ST",
    "ownerName": "TESTOWNER 6AF08A LLC",
    "pid": 37268,
@@ -41,23 +51,19 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695837,
-   "ownerAddress": "2326 TEST ST",
-   "ownerName": "TESTOWNER 6B7D5C",
-   "pid": 46550,
-   "situs": "TESTOWNER 28A7A6",
+   "OBJECTID": 2043401,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 2128,
+   "ownerAddress": "2482 TEST ST",
+   "ownerName": "TESTOWNER 9B4A20",
+   "pid": 330228,
+   "situs": "TESTOWNER 4D4366",
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695838,
-   "ownerAddress": "7776 TEST ST",
-   "ownerName": "TESTOWNER 6AF08A LLC",
-   "pid": 46524,
-   "situs": "",
-   "stateCd": "C1"
-  },
-  {
-   "OBJECTID": 1695839,
+   "OBJECTID": 2043402,
+   "imprvActualYearBuilt": 2009,
+   "imprvMainArea": 2878,
    "ownerAddress": "6809 TEST ST",
    "ownerName": "TESTOWNER 22DC59",
    "pid": 334855,
@@ -65,15 +71,29 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695840,
+   "OBJECTID": 2043403,
+   "imprvActualYearBuilt": 2019,
+   "imprvMainArea": 1617,
    "ownerAddress": "2326 TEST ST",
    "ownerName": "TESTOWNER 6B7D5C",
-   "pid": 46528,
-   "situs": "TESTOWNER 4A22C2",
+   "pid": 46550,
+   "situs": "TESTOWNER 28A7A6",
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695841,
+   "OBJECTID": 2043404,
+   "imprvActualYearBuilt": 2003,
+   "imprvMainArea": 1436,
+   "ownerAddress": "8578 TEST ST",
+   "ownerName": "TESTOWNER 2F3572",
+   "pid": 323008,
+   "situs": "TESTOWNER CF27EA",
+   "stateCd": "A1"
+  },
+  {
+   "OBJECTID": 2043405,
+   "imprvActualYearBuilt": 2013,
+   "imprvMainArea": 3420,
    "ownerAddress": "6818 TEST ST",
    "ownerName": "TESTOWNER 1AB1C4 INC",
    "pid": 429187,
@@ -81,15 +101,19 @@
    "stateCd": "F1"
   },
   {
-   "OBJECTID": 1695842,
-   "ownerAddress": "3020 TEST ST",
-   "ownerName": "TESTOWNER E51FCC LLC",
-   "pid": 46536,
+   "OBJECTID": 2043406,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "7776 TEST ST",
+   "ownerName": "TESTOWNER 6AF08A LLC",
+   "pid": 46524,
    "situs": "",
    "stateCd": "C1"
   },
   {
-   "OBJECTID": 1695843,
+   "OBJECTID": 2043407,
+   "imprvActualYearBuilt": 2006,
+   "imprvMainArea": 3301,
    "ownerAddress": "573 TEST ST",
    "ownerName": "TESTOWNER 876820",
    "pid": 334852,
@@ -97,15 +121,19 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695844,
-   "ownerAddress": "987 TEST ST",
-   "ownerName": "TESTOWNER 4872CF LLC",
-   "pid": 107738,
-   "situs": "TESTOWNER 7B601C",
-   "stateCd": "F1"
+   "OBJECTID": 2043408,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "6514 TEST ST",
+   "ownerName": "TESTOWNER CFF4AB",
+   "pid": 328860,
+   "situs": "",
+   "stateCd": "C1XV"
   },
   {
-   "OBJECTID": 1695845,
+   "OBJECTID": 2043409,
+   "imprvActualYearBuilt": 1998,
+   "imprvMainArea": 2494,
    "ownerAddress": "5939 TEST ST",
    "ownerName": "TESTOWNER 3722FB",
    "pid": 249233,
@@ -113,7 +141,39 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695846,
+   "OBJECTID": 2043410,
+   "imprvActualYearBuilt": 2003,
+   "imprvMainArea": 1310,
+   "ownerAddress": "8578 TEST ST",
+   "ownerName": "TESTOWNER 2F3572",
+   "pid": 323009,
+   "situs": "TESTOWNER 49A14C",
+   "stateCd": "A1"
+  },
+  {
+   "OBJECTID": 2043411,
+   "imprvActualYearBuilt": 1983,
+   "imprvMainArea": 855,
+   "ownerAddress": "2326 TEST ST",
+   "ownerName": "TESTOWNER 6B7D5C",
+   "pid": 46528,
+   "situs": "TESTOWNER 4A22C2",
+   "stateCd": "A1"
+  },
+  {
+   "OBJECTID": 2043412,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "4832 TEST ST",
+   "ownerName": "TESTOWNER 9AFFE1",
+   "pid": 145383,
+   "situs": "TESTOWNER E19524",
+   "stateCd": "C1XV"
+  },
+  {
+   "OBJECTID": 2043413,
+   "imprvActualYearBuilt": 2011,
+   "imprvMainArea": 2388,
    "ownerAddress": "4876 TEST ST",
    "ownerName": "TESTOWNER A651B8",
    "pid": 375538,
@@ -121,7 +181,39 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695847,
+   "OBJECTID": 2043414,
+   "imprvActualYearBuilt": 2003,
+   "imprvMainArea": 1456,
+   "ownerAddress": "4964 TEST ST",
+   "ownerName": "TESTOWNER 6DB1E2 LLC",
+   "pid": 323010,
+   "situs": "TESTOWNER B674C2",
+   "stateCd": "A1"
+  },
+  {
+   "OBJECTID": 2043415,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "3020 TEST ST",
+   "ownerName": "TESTOWNER E51FCC LLC",
+   "pid": 46536,
+   "situs": "",
+   "stateCd": "C1"
+  },
+  {
+   "OBJECTID": 2043416,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "1690 TEST ST",
+   "ownerName": "TESTOWNER 0565D4",
+   "pid": 145263,
+   "situs": "",
+   "stateCd": "C1"
+  },
+  {
+   "OBJECTID": 2043417,
+   "imprvActualYearBuilt": 2012,
+   "imprvMainArea": 3110,
    "ownerAddress": "4096 TEST ST",
    "ownerName": "TESTOWNER 32C857",
    "pid": 375533,
@@ -129,7 +221,19 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695848,
+   "OBJECTID": 2043418,
+   "imprvActualYearBuilt": 2021,
+   "imprvMainArea": 18175,
+   "ownerAddress": "987 TEST ST",
+   "ownerName": "TESTOWNER 4872CF LLC",
+   "pid": 107738,
+   "situs": "TESTOWNER 7B601C",
+   "stateCd": "F1"
+  },
+  {
+   "OBJECTID": 2043419,
+   "imprvActualYearBuilt": 2009,
+   "imprvMainArea": 3228,
    "ownerAddress": "691 TEST ST",
    "ownerName": "TESTOWNER F632A1",
    "pid": 375513,
@@ -137,70 +241,168 @@
    "stateCd": "A1"
   },
   {
-   "OBJECTID": 1695849,
-   "ownerAddress": "5011 TEST ST",
-   "ownerName": "TESTOWNER C6394C",
-   "pid": 334842,
-   "situs": "TESTOWNER C44410",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695850,
-   "ownerAddress": "4977 TEST ST",
-   "ownerName": "TESTOWNER 922D3B",
-   "pid": 334949,
-   "situs": "TESTOWNER 2DB26B",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695851,
-   "ownerAddress": "3845 TEST ST",
-   "ownerName": "TESTOWNER D9BA97 LLC",
-   "pid": 334913,
-   "situs": "TESTOWNER 5663FC",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695852,
-   "ownerAddress": "4693 TEST ST",
-   "ownerName": "TESTOWNER CB8491",
-   "pid": 334908,
-   "situs": "TESTOWNER ACB3E4",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695853,
-   "ownerAddress": "1071 TEST ST",
-   "ownerName": "TESTOWNER DC2969",
-   "pid": 334900,
-   "situs": "TESTOWNER 3214B8",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695854,
-   "ownerAddress": "1988 TEST ST",
-   "ownerName": "TESTOWNER EC2D92",
-   "pid": 334930,
-   "situs": "TESTOWNER D8DECD",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695855,
-   "ownerAddress": "7764 TEST ST",
-   "ownerName": "TESTOWNER 4B5DB6",
-   "pid": 334876,
-   "situs": "TESTOWNER 351824",
-   "stateCd": "A1"
-  },
-  {
-   "OBJECTID": 1695856,
-   "ownerAddress": "5697 TEST ST",
-   "ownerName": "TESTOWNER AD070E",
-   "pid": 375541,
-   "situs": "TESTOWNER 29C822",
-   "stateCd": "A1"
+   "OBJECTID": 2043420,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0,
+   "ownerAddress": "274 TEST ST",
+   "ownerName": "TESTOWNER 302AC9",
+   "pid": 107705,
+   "situs": "",
+   "stateCd": "C1"
   }
  ],
  "layer": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/Tax_Parcel_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.2584317,
+    30.036735
+   ]
+  },
+  {
+   "centroid": [
+    -95.26249,
+    30.0370553
+   ]
+  },
+  {
+   "centroid": [
+    -95.232521,
+    30.0595429
+   ]
+  },
+  {
+   "centroid": [
+    -95.2300143,
+    30.0648263
+   ]
+  },
+  {
+   "centroid": [
+    -95.2628507,
+    30.0376309
+   ]
+  },
+  {
+   "centroid": [
+    -95.2369536,
+    30.0597248
+   ]
+  },
+  {
+   "centroid": [
+    -95.2295084,
+    30.0648129
+   ]
+  },
+  {
+   "centroid": [
+    -95.2620429,
+    30.0377227
+   ]
+  },
+  {
+   "centroid": [
+    -95.2341923,
+    30.059585
+   ]
+  },
+  {
+   "centroid": [
+    -95.2495907,
+    30.0644066
+   ]
+  },
+  {
+   "centroid": [
+    -95.2617332,
+    30.0379496
+   ]
+  },
+  {
+   "centroid": [
+    -95.2291528,
+    30.0648405
+   ]
+  },
+  {
+   "centroid": [
+    -95.2289814,
+    30.0615215
+   ]
+  },
+  {
+   "centroid": [
+    -95.2385817,
+    30.05718
+   ]
+  },
+  {
+   "centroid": [
+    -95.2340737,
+    30.0595853
+   ]
+  },
+  {
+   "centroid": [
+    -95.2622973,
+    30.0380308
+   ]
+  },
+  {
+   "centroid": [
+    -95.2719603,
+    30.0627855
+   ]
+  },
+  {
+   "centroid": [
+    -95.2338712,
+    30.0649791
+   ]
+  },
+  {
+   "centroid": [
+    -95.2339552,
+    30.0595856
+   ]
+  },
+  {
+   "centroid": [
+    -95.2601182,
+    30.0379126
+   ]
+  },
+  {
+   "centroid": [
+    -95.2742634,
+    30.0628357
+   ]
+  },
+  {
+   "centroid": [
+    -95.2335235,
+    30.0649796
+   ]
+  },
+  {
+   "centroid": [
+    -95.2576836,
+    30.0376017
+   ]
+  },
+  {
+   "centroid": [
+    -95.2329861,
+    30.0649794
+   ]
+  },
+  {
+   "centroid": [
+    -95.2540447,
+    30.0615448
+   ]
+  }
+ ],
  "where": "1=1"
 }

@@ -1,108 +1,13 @@
 {
  "attributes": [
   {
-   "Appraised_Improvement_Value": 389400,
-   "Appraised_Land_Value": 240190,
-   "Appraised_Total_Value": 629590,
-   "Assessed_Total_Value": 220360,
-   "Classification": "340-MANUFACTURING AND ASSEMBLY, LIGHT",
-   "OBJECTID": 1,
-   "Owner_City": "WARSAW",
-   "Owner_Name": "TESTOWNER A674F7",
-   "Owner_Postal_Code": "43844-9523",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER 2599A0",
-   "Parcel_Number": "01-00155-012",
-   "Property_Address": "4498 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 42800,
-   "Appraised_Total_Value": 42800,
-   "Assessed_Total_Value": 14980,
-   "Classification": "500-RESIDENTIAL VACANT LAND",
-   "OBJECTID": 2,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 8C2501 LTD",
-   "Owner_Postal_Code": "44654-8291",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER E437D9",
-   "Parcel_Number": "01-00201-044",
-   "Property_Address": "6058 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 68000,
-   "Appraised_Land_Value": 133630,
-   "Appraised_Total_Value": 201630,
-   "Assessed_Total_Value": 55430,
-   "Classification": "199-OTHER AGRICULTURAL USE \"QUALIFIED FOR CURRENT USE VALUE\"",
-   "OBJECTID": 3,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 4AF3B9",
-   "Owner_Postal_Code": "44654-8755",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER 82614A",
-   "Parcel_Number": "01-00170-002",
-   "Property_Address": "8496 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 42800,
-   "Appraised_Total_Value": 42800,
-   "Assessed_Total_Value": 14980,
-   "Classification": "500-RESIDENTIAL VACANT LAND",
-   "OBJECTID": 4,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 8C2501 LTD",
-   "Owner_Postal_Code": "44654-8291",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER E437D9",
-   "Parcel_Number": "01-00201-043",
-   "Property_Address": "6058 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 208950,
-   "Appraised_Total_Value": 208950,
-   "Assessed_Total_Value": 73130,
-   "Classification": "500-RESIDENTIAL VACANT LAND",
-   "OBJECTID": 5,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 8C2501 LTD",
-   "Owner_Postal_Code": "44654-8291",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER E437D9",
-   "Parcel_Number": "01-00201-055",
-   "Property_Address": "6058 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 77040,
-   "Appraised_Total_Value": 77040,
-   "Assessed_Total_Value": 26960,
-   "Classification": "500-RESIDENTIAL VACANT LAND",
-   "OBJECTID": 6,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 8C2501 LTD",
-   "Owner_Postal_Code": "44654-8291",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER E437D9",
-   "Parcel_Number": "01-00201-047",
-   "Property_Address": "4844 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
    "Appraised_Improvement_Value": 269900,
    "Appraised_Land_Value": 84930,
    "Appraised_Total_Value": 354830,
    "Assessed_Total_Value": 124200,
    "Classification": "447-OFFICE BUILDINGS - 1 AND 2 STORIES",
-   "OBJECTID": 7,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 1,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER 914FC0 LLC",
    "Owner_Postal_Code": "44654-9126",
@@ -118,7 +23,8 @@
    "Appraised_Total_Value": 687260,
    "Assessed_Total_Value": 139240,
    "Classification": "111-CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 8,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 2,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER F22CBF",
    "Owner_Postal_Code": "44654-8755",
@@ -134,7 +40,8 @@
    "Appraised_Total_Value": 618770,
    "Assessed_Total_Value": 216570,
    "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 9,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 3,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER 69F65C",
    "Owner_Postal_Code": "44654-8755",
@@ -150,7 +57,8 @@
    "Appraised_Total_Value": 2160,
    "Assessed_Total_Value": 20,
    "Classification": "100-AGRICULTURAL VACANT LAND",
-   "OBJECTID": 10,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 4,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER F22CBF",
    "Owner_Postal_Code": "44654-8755",
@@ -166,7 +74,8 @@
    "Appraised_Total_Value": 6460,
    "Assessed_Total_Value": 180,
    "Classification": "100-AGRICULTURAL VACANT LAND",
-   "OBJECTID": 11,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 5,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER F22CBF",
    "Owner_Postal_Code": "44654-8755",
@@ -182,7 +91,8 @@
    "Appraised_Total_Value": 468860,
    "Assessed_Total_Value": 164110,
    "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 12,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 6,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER DC6AD3",
    "Owner_Postal_Code": "44654-8755",
@@ -193,108 +103,13 @@
    "Tax_Year": 2025
   },
   {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 57860,
-   "Appraised_Total_Value": 57860,
-   "Assessed_Total_Value": 20250,
-   "Classification": "499-OTHER COMMERCIAL STRUCTURES",
-   "OBJECTID": 13,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER E45A7B",
-   "Owner_Postal_Code": "44654-8885",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER 1C4CE2",
-   "Parcel_Number": "01-00005-000",
-   "Property_Address": "4498 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 286300,
-   "Appraised_Land_Value": 115000,
-   "Appraised_Total_Value": 401300,
-   "Assessed_Total_Value": 140460,
-   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 14,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 427D28",
-   "Owner_Postal_Code": "44654-8756",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER ABDAE3",
-   "Parcel_Number": "01-00010-004",
-   "Property_Address": "2843 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 521920,
-   "Appraised_Total_Value": 521920,
-   "Assessed_Total_Value": 3890,
-   "Classification": "100-AGRICULTURAL VACANT LAND",
-   "OBJECTID": 15,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 814EEB LLC",
-   "Owner_Postal_Code": "44654-9099",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER 72F7CB",
-   "Parcel_Number": "01-00010-017",
-   "Property_Address": "2526 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 61250,
-   "Appraised_Total_Value": 61250,
-   "Assessed_Total_Value": 500,
-   "Classification": "110-AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 16,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER DF3B77",
-   "Owner_Postal_Code": "44654-8918",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER 79AE22",
-   "Parcel_Number": "01-00011-000",
-   "Property_Address": "4461 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 149300,
-   "Appraised_Land_Value": 62780,
-   "Appraised_Total_Value": 212080,
-   "Assessed_Total_Value": 74230,
-   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 17,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 24C778",
-   "Owner_Postal_Code": "44654-8885",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER C3E0AF",
-   "Parcel_Number": "01-00019-000",
-   "Property_Address": "694 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
-   "Appraised_Improvement_Value": 0,
-   "Appraised_Land_Value": 32280,
-   "Appraised_Total_Value": 32280,
-   "Assessed_Total_Value": 1280,
-   "Classification": "501-RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 18,
-   "Owner_City": "MILLERSBURG",
-   "Owner_Name": "TESTOWNER 348401",
-   "Owner_Postal_Code": "44654-9053",
-   "Owner_State": "OH",
-   "Owner_Street": "TESTOWNER DCBFBB",
-   "Parcel_Number": "01-00020-001",
-   "Property_Address": "1672 TEST ST",
-   "Tax_Year": 2025
-  },
-  {
    "Appraised_Improvement_Value": 850200,
    "Appraised_Land_Value": 1459080,
    "Appraised_Total_Value": 2309280,
    "Assessed_Total_Value": 396850,
    "Classification": "111-CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 19,
+   "Homestead_Exempt_100": 29000,
+   "OBJECTID": 7,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER D008BF",
    "Owner_Postal_Code": "44654-9053",
@@ -310,7 +125,8 @@
    "Appraised_Total_Value": 2380,
    "Assessed_Total_Value": 830,
    "Classification": "501-RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 20,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 8,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER 9660A5",
    "Owner_Postal_Code": "44654-8887",
@@ -326,7 +142,8 @@
    "Appraised_Total_Value": 1389430,
    "Assessed_Total_Value": 173480,
    "Classification": "111-CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 21,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 9,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER CA34B0",
    "Owner_Postal_Code": "44654-8382",
@@ -342,7 +159,8 @@
    "Appraised_Total_Value": null,
    "Assessed_Total_Value": null,
    "Classification": "110-AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 22,
+   "Homestead_Exempt_100": null,
+   "OBJECTID": 10,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER 23DBAE",
    "Owner_Postal_Code": "44654-9285",
@@ -358,7 +176,8 @@
    "Appraised_Total_Value": null,
    "Assessed_Total_Value": null,
    "Classification": "110-AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
-   "OBJECTID": 23,
+   "Homestead_Exempt_100": null,
+   "OBJECTID": 11,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER A8B136",
    "Owner_Postal_Code": "44654-9285",
@@ -374,7 +193,8 @@
    "Appraised_Total_Value": 275390,
    "Assessed_Total_Value": 96390,
    "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
-   "OBJECTID": 24,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 12,
    "Owner_City": "BERLIN",
    "Owner_Name": "TESTOWNER 57EFED",
    "Owner_Postal_Code": "44610-0360",
@@ -390,7 +210,8 @@
    "Appraised_Total_Value": 5000,
    "Assessed_Total_Value": 1750,
    "Classification": "400-COMMERCIAL - VACANT LAND",
-   "OBJECTID": 25,
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 13,
    "Owner_City": "MILLERSBURG",
    "Owner_Name": "TESTOWNER E45A7B",
    "Owner_Postal_Code": "44654-8885",
@@ -399,8 +220,364 @@
    "Parcel_Number": "01-00003-000",
    "Property_Address": "4498 TEST ST",
    "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 153400,
+   "Appraised_Land_Value": 88470,
+   "Appraised_Total_Value": 241870,
+   "Assessed_Total_Value": 84650,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 14,
+   "Owner_City": "BERLIN",
+   "Owner_Name": "TESTOWNER 91367B",
+   "Owner_Postal_Code": "44610-0294",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 6A94D6",
+   "Parcel_Number": "01-00007-000",
+   "Property_Address": "7547 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 772000,
+   "Appraised_Land_Value": 217000,
+   "Appraised_Total_Value": 989000,
+   "Assessed_Total_Value": 346150,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 15,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 5F6AB8",
+   "Owner_Postal_Code": "44654-8756",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 40EB5F",
+   "Parcel_Number": "01-00010-002",
+   "Property_Address": "2221 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 285900,
+   "Appraised_Land_Value": 153690,
+   "Appraised_Total_Value": 439590,
+   "Assessed_Total_Value": 153860,
+   "Classification": "370-SMALL SHOPS (MACHINE, TOOL & DIE, ETC.)",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 16,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 187E64 LLC",
+   "Owner_Postal_Code": "44654-8275",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 306663",
+   "Parcel_Number": "01-00010-016",
+   "Property_Address": "2526 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 435800,
+   "Appraised_Land_Value": 809470,
+   "Appraised_Total_Value": 1245270,
+   "Assessed_Total_Value": 210420,
+   "Classification": "111-CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 17,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 3609CF",
+   "Owner_Postal_Code": "44654-9128",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 8BFB59",
+   "Parcel_Number": "01-00026-000",
+   "Property_Address": "277 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 0,
+   "Appraised_Land_Value": 0,
+   "Appraised_Total_Value": 0,
+   "Assessed_Total_Value": 0,
+   "Classification": "501-RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 18,
+   "Owner_City": "BERLIN",
+   "Owner_Name": "TESTOWNER 4EF2CC",
+   "Owner_Postal_Code": "44610-0425",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 279340",
+   "Parcel_Number": "01-00002-001",
+   "Property_Address": "7749 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 277400,
+   "Appraised_Land_Value": 78420,
+   "Appraised_Total_Value": 355820,
+   "Assessed_Total_Value": 124540,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 19,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER A893E6",
+   "Owner_Postal_Code": "44654-9126",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER BA8D8D",
+   "Parcel_Number": "01-00009-001",
+   "Property_Address": "211 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 0,
+   "Appraised_Land_Value": 16660,
+   "Appraised_Total_Value": 16660,
+   "Assessed_Total_Value": 410,
+   "Classification": "110-AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 20,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER F22CBF",
+   "Owner_Postal_Code": "44654-8755",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 441F59",
+   "Parcel_Number": "01-00010-003",
+   "Property_Address": "2526 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 428900,
+   "Appraised_Land_Value": 168210,
+   "Appraised_Total_Value": 597110,
+   "Assessed_Total_Value": 208990,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 21,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 1D721A",
+   "Owner_Postal_Code": "44654-8755",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER F39B2F",
+   "Parcel_Number": "01-00010-006",
+   "Property_Address": "9026 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 0,
+   "Appraised_Land_Value": 8500,
+   "Appraised_Total_Value": 8500,
+   "Assessed_Total_Value": 2980,
+   "Classification": "501-RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 22,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER DDDE31",
+   "Owner_Postal_Code": "44654-9037",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER DFB5DD",
+   "Parcel_Number": "01-00012-000",
+   "Property_Address": "5435 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 336000,
+   "Appraised_Land_Value": 218840,
+   "Appraised_Total_Value": 554840,
+   "Assessed_Total_Value": 194190,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 23,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 81E8E0",
+   "Owner_Postal_Code": "44654-9104",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER E8A756",
+   "Parcel_Number": "01-00014-001",
+   "Property_Address": "8040 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 0,
+   "Appraised_Land_Value": 57860,
+   "Appraised_Total_Value": 57860,
+   "Assessed_Total_Value": 20250,
+   "Classification": "499-OTHER COMMERCIAL STRUCTURES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 24,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER E45A7B",
+   "Owner_Postal_Code": "44654-8885",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER 1C4CE2",
+   "Parcel_Number": "01-00005-000",
+   "Property_Address": "4498 TEST ST",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_Value": 286300,
+   "Appraised_Land_Value": 115000,
+   "Appraised_Total_Value": 401300,
+   "Assessed_Total_Value": 140460,
+   "Classification": "511-SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Homestead_Exempt_100": 0,
+   "OBJECTID": 25,
+   "Owner_City": "MILLERSBURG",
+   "Owner_Name": "TESTOWNER 427D28",
+   "Owner_Postal_Code": "44654-8756",
+   "Owner_State": "OH",
+   "Owner_Street": "TESTOWNER ABDAE3",
+   "Parcel_Number": "01-00010-004",
+   "Property_Address": "2843 TEST ST",
+   "Tax_Year": 2025
   }
  ],
  "layer": "https://services6.arcgis.com/JuJ3otBHQoYlrmJI/arcgis/rest/services/parcels_cama/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.7909502,
+    40.5638947
+   ]
+  },
+  {
+   "centroid": [
+    -81.8569375,
+    40.5376854
+   ]
+  },
+  {
+   "centroid": [
+    -81.8571039,
+    40.5417869
+   ]
+  },
+  {
+   "centroid": [
+    -81.8562176,
+    40.5405797
+   ]
+  },
+  {
+   "centroid": [
+    -81.8571484,
+    40.538441
+   ]
+  },
+  {
+   "centroid": [
+    -81.8554545,
+    40.540448
+   ]
+  },
+  {
+   "centroid": [
+    -81.8457504,
+    40.570359
+   ]
+  },
+  {
+   "centroid": [
+    -81.7814266,
+    40.5357009
+   ]
+  },
+  {
+   "centroid": [
+    -81.7652825,
+    40.5494054
+   ]
+  },
+  {
+   "centroid": [
+    -81.763924,
+    40.5434529
+   ]
+  },
+  {
+   "centroid": [
+    -81.7670191,
+    40.545325
+   ]
+  },
+  {
+   "centroid": [
+    -81.7833049,
+    40.5526263
+   ]
+  },
+  {
+   "centroid": [
+    -81.8019517,
+    40.5614404
+   ]
+  },
+  {
+   "centroid": [
+    -81.7896851,
+    40.5585204
+   ]
+  },
+  {
+   "centroid": [
+    -81.8591158,
+    40.5412054
+   ]
+  },
+  {
+   "centroid": [
+    -81.8560202,
+    40.5427794
+   ]
+  },
+  {
+   "centroid": [
+    -81.7781944,
+    40.5890443
+   ]
+  },
+  {
+   "centroid": [
+    -81.791289,
+    40.5641801
+   ]
+  },
+  {
+   "centroid": [
+    -81.7789982,
+    40.5760606
+   ]
+  },
+  {
+   "centroid": [
+    -81.8550758,
+    40.5422491
+   ]
+  },
+  {
+   "centroid": [
+    -81.8573777,
+    40.5428597
+   ]
+  },
+  {
+   "centroid": [
+    -81.7842212,
+    40.5734969
+   ]
+  },
+  {
+   "centroid": [
+    -81.779786,
+    40.5610811
+   ]
+  },
+  {
+   "centroid": [
+    -81.8017756,
+    40.5614413
+   ]
+  },
+  {
+   "centroid": [
+    -81.85831,
+    40.5421929
+   ]
+  }
+ ],
  "where": "1=1"
 }

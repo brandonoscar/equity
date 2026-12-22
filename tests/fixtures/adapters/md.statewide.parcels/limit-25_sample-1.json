@@ -10,6 +10,7 @@
    "NFMLNDVL": 52100,
    "NFMTTLVL": 198900,
    "OBJECTID": 1,
+   "OOI": "H",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -24,6 +25,7 @@
    "NFMLNDVL": 1900,
    "NFMTTLVL": 1900,
    "OBJECTID": 2,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -38,6 +40,7 @@
    "NFMLNDVL": 55500,
    "NFMTTLVL": 55500,
    "OBJECTID": 3,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -52,6 +55,7 @@
    "NFMLNDVL": 55400,
    "NFMTTLVL": 137200,
    "OBJECTID": 4,
+   "OOI": "H",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -66,6 +70,7 @@
    "NFMLNDVL": 76300,
    "NFMTTLVL": 291200,
    "OBJECTID": 5,
+   "OOI": "D",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -80,6 +85,7 @@
    "NFMLNDVL": 48300,
    "NFMTTLVL": 110100,
    "OBJECTID": 6,
+   "OOI": "H",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -94,6 +100,7 @@
    "NFMLNDVL": 52000,
    "NFMTTLVL": 52000,
    "OBJECTID": 7,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -108,6 +115,7 @@
    "NFMLNDVL": 44900,
    "NFMTTLVL": 174600,
    "OBJECTID": 8,
+   "OOI": "H",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -122,6 +130,7 @@
    "NFMLNDVL": 48200,
    "NFMTTLVL": 164600,
    "OBJECTID": 9,
+   "OOI": "H",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -136,6 +145,7 @@
    "NFMLNDVL": 52100,
    "NFMTTLVL": 239400,
    "OBJECTID": 10,
+   "OOI": "H",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -150,6 +160,7 @@
    "NFMLNDVL": 3900,
    "NFMTTLVL": 3900,
    "OBJECTID": 11,
+   "OOI": "N",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -164,6 +175,7 @@
    "NFMLNDVL": 5800,
    "NFMTTLVL": 5800,
    "OBJECTID": 12,
+   "OOI": "N",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -178,6 +190,7 @@
    "NFMLNDVL": 40500,
    "NFMTTLVL": 40500,
    "OBJECTID": 13,
+   "OOI": "N",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -192,6 +205,7 @@
    "NFMLNDVL": 38800,
    "NFMTTLVL": 38800,
    "OBJECTID": 14,
+   "OOI": "N",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -206,6 +220,7 @@
    "NFMLNDVL": 67000,
    "NFMTTLVL": 128800,
    "OBJECTID": 15,
+   "OOI": "D",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": null
@@ -220,6 +235,7 @@
    "NFMLNDVL": 43700,
    "NFMTTLVL": 46400,
    "OBJECTID": 16,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -234,6 +250,7 @@
    "NFMLNDVL": 55200,
    "NFMTTLVL": 55200,
    "OBJECTID": 17,
+   "OOI": "N",
    "PREMCITY": "FLINTSTONE",
    "PREMZIP": "21530",
    "ZONING": "A"
@@ -248,6 +265,7 @@
    "NFMLNDVL": 47900,
    "NFMTTLVL": 47900,
    "OBJECTID": 18,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -262,6 +280,7 @@
    "NFMLNDVL": 2800,
    "NFMTTLVL": 2800,
    "OBJECTID": 19,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -276,6 +295,7 @@
    "NFMLNDVL": 5600,
    "NFMTTLVL": 5600,
    "OBJECTID": 20,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -290,6 +310,7 @@
    "NFMLNDVL": 63100,
    "NFMTTLVL": 149400,
    "OBJECTID": 21,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -304,6 +325,7 @@
    "NFMLNDVL": 52100,
    "NFMTTLVL": 291800,
    "OBJECTID": 22,
+   "OOI": "H",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -318,6 +340,7 @@
    "NFMLNDVL": 58000,
    "NFMTTLVL": 401300,
    "OBJECTID": 23,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -332,6 +355,7 @@
    "NFMLNDVL": 900,
    "NFMTTLVL": 900,
    "OBJECTID": 24,
+   "OOI": "N",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null
@@ -346,6 +370,7 @@
    "NFMLNDVL": 59900,
    "NFMTTLVL": 321400,
    "OBJECTID": 25,
+   "OOI": "D",
    "PREMCITY": "LITTLE ORLEANS",
    "PREMZIP": "21766",
    "ZONING": null

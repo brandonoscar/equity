@@ -19,6 +19,7 @@ mailing address: those fields are dropped before anything is stored.
 
 from __future__ import annotations
 
+import dataclasses
 import html
 import io
 import json
@@ -30,7 +31,7 @@ from typing import Any, ClassVar
 
 import yaml
 
-from equity.adapters.base import Fetched, FetchRequest, HealthReport
+from equity.adapters.base import Fetched, FetchRequest, HealthReport, SourceColumns
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.rows import canonical_json
 from equity.adapters.state_parcels import adapter_for, load_config
@@ -177,6 +178,15 @@ class IndianaDLGFParcels(_Base):  # type: ignore[valid-type,misc]
 
     def source_row(self) -> Mapping[str, Any]:
         return {**super().source_row(), "access_method": "bulk"}
+
+    @classmethod
+    def source_columns(cls) -> SourceColumns | None:
+        """Not dense: parse_record drops blank fields, so a column blank for every parcel of a
+        county (zoning in Ohio County's 2025 file) is absent from every row. Columns sit at
+        fixed positions (50 IAC 26-20-4), so a publisher cannot rename one; only the row keys
+        are checked."""
+        cols = super().source_columns()
+        return None if cols is None else dataclasses.replace(cols, dense=False)
 
     # -- the page -----------------------------------------------------------------------
     def _page(self) -> str:

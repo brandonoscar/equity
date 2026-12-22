@@ -16,7 +16,8 @@
    "deedhldr_name1": "TESTOWNER E1F3E9",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "R"
+   "land_class": "R",
+   "land_sq_ft": 21780
   },
   {
    "OBJECTID": 2,
@@ -34,7 +35,8 @@
    "deedhldr_name1": "TESTOWNER 985182",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51010",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1655280
   },
   {
    "OBJECTID": 3,
@@ -52,7 +54,8 @@
    "deedhldr_name1": "TESTOWNER 0509C1",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "R"
+   "land_class": "R",
+   "land_sq_ft": 250470
   },
   {
    "OBJECTID": 4,
@@ -70,7 +73,8 @@
    "deedhldr_name1": "TESTOWNER 985182",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51010",
-   "land_class": "AGDWL"
+   "land_class": "AGDWL",
+   "land_sq_ft": 1698840
   },
   {
    "OBJECTID": 5,
@@ -88,7 +92,8 @@
    "deedhldr_name1": "",
    "deedhldr_state": "",
    "deedhldr_zip": "",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 6,
@@ -106,7 +111,8 @@
    "deedhldr_name1": "",
    "deedhldr_state": "",
    "deedhldr_zip": "",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 7,
@@ -124,7 +130,8 @@
    "deedhldr_name1": "TESTOWNER 3F2CBD",
    "deedhldr_state": "",
    "deedhldr_zip": "",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1211400
   },
   {
    "OBJECTID": 8,
@@ -142,7 +149,8 @@
    "deedhldr_name1": "",
    "deedhldr_state": "",
    "deedhldr_zip": "",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 474804
   },
   {
    "OBJECTID": 9,
@@ -160,7 +168,8 @@
    "deedhldr_name1": "",
    "deedhldr_state": "",
    "deedhldr_zip": "",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 10,
@@ -178,7 +187,8 @@
    "deedhldr_name1": "TESTOWNER 5EA986",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51019-8119",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 11,
@@ -196,7 +206,8 @@
    "deedhldr_name1": "TESTOWNER 5EA986",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51019-8119",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1663120
   },
   {
    "OBJECTID": 12,
@@ -214,7 +225,8 @@
    "deedhldr_name1": "TESTOWNER 18C62D",
    "deedhldr_state": "IA",
    "deedhldr_zip": "50322",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 784080
   },
   {
    "OBJECTID": 13,
@@ -232,7 +244,8 @@
    "deedhldr_name1": "TESTOWNER D64C3E",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51019-0292",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1698840
   },
   {
    "OBJECTID": 14,
@@ -250,7 +263,8 @@
    "deedhldr_name1": "TESTOWNER D64C3E",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51019-0292",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 15,
@@ -268,7 +282,8 @@
    "deedhldr_name1": "TESTOWNER 84479D",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1698840
   },
   {
    "OBJECTID": 16,
@@ -286,7 +301,8 @@
    "deedhldr_name1": "TESTOWNER 877AD9",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51108",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 17,
@@ -304,7 +320,8 @@
    "deedhldr_name1": "TESTOWNER 4CBC3B",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1698840
   },
   {
    "OBJECTID": 18,
@@ -322,7 +339,8 @@
    "deedhldr_name1": "TESTOWNER 4CBC3B",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1698840
   },
   {
    "OBJECTID": 19,
@@ -340,7 +358,8 @@
    "deedhldr_name1": "TESTOWNER 18C62D",
    "deedhldr_state": "IA",
    "deedhldr_zip": "50322",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1697530
   },
   {
    "OBJECTID": 20,
@@ -358,7 +377,8 @@
    "deedhldr_name1": "TESTOWNER 18C62D",
    "deedhldr_state": "IA",
    "deedhldr_zip": "50322",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1703200
   },
   {
    "OBJECTID": 21,
@@ -376,7 +396,8 @@
    "deedhldr_name1": "TESTOWNER 4CBC3B",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 753588
   },
   {
    "OBJECTID": 22,
@@ -394,7 +415,8 @@
    "deedhldr_name1": "TESTOWNER 4CBC3B",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1742400
   },
   {
    "OBJECTID": 23,
@@ -412,7 +434,8 @@
    "deedhldr_name1": "TESTOWNER 0B927E",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1572080
   },
   {
    "OBJECTID": 24,
@@ -430,7 +453,8 @@
    "deedhldr_name1": "TESTOWNER 0B927E",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51034",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1291990
   },
   {
    "OBJECTID": 25,
@@ -448,9 +472,162 @@
    "deedhldr_name1": "TESTOWNER 281559",
    "deedhldr_state": "IA",
    "deedhldr_zip": "51401",
-   "land_class": "A"
+   "land_class": "A",
+   "land_sq_ft": 1698840
   }
  ],
  "layer": "https://services.arcgis.com/kd1jFI4TM5bZHeP8/arcgis/rest/services/Woodbury_County_IA_Parcel_Data_Feature/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.7883043,
+    42.2117227
+   ]
+  },
+  {
+   "centroid": [
+    -95.6732665,
+    42.2131513
+   ]
+  },
+  {
+   "centroid": [
+    -95.7674065,
+    42.2122243
+   ]
+  },
+  {
+   "centroid": [
+    -95.6781009,
+    42.2131193
+   ]
+  },
+  {
+   "centroid": [
+    -95.6829169,
+    42.2131188
+   ]
+  },
+  {
+   "centroid": [
+    -95.6876969,
+    42.2131514
+   ]
+  },
+  {
+   "centroid": [
+    -95.6918159,
+    42.2132474
+   ]
+  },
+  {
+   "centroid": [
+    -95.694359,
+    42.2129533
+   ]
+  },
+  {
+   "centroid": [
+    -95.6974604,
+    42.2131759
+   ]
+  },
+  {
+   "centroid": [
+    -95.7023601,
+    42.2131798
+   ]
+  },
+  {
+   "centroid": [
+    -95.7071288,
+    42.2131784
+   ]
+  },
+  {
+   "centroid": [
+    -95.7507161,
+    42.2126017
+   ]
+  },
+  {
+   "centroid": [
+    -95.7122281,
+    42.2131752
+   ]
+  },
+  {
+   "centroid": [
+    -95.7169278,
+    42.2131863
+   ]
+  },
+  {
+   "centroid": [
+    -95.7921056,
+    42.2125963
+   ]
+  },
+  {
+   "centroid": [
+    -95.7217858,
+    42.2131891
+   ]
+  },
+  {
+   "centroid": [
+    -95.7316091,
+    42.2131951
+   ]
+  },
+  {
+   "centroid": [
+    -95.7363694,
+    42.213208
+   ]
+  },
+  {
+   "centroid": [
+    -95.7413717,
+    42.2132486
+   ]
+  },
+  {
+   "centroid": [
+    -95.7461991,
+    42.2133144
+   ]
+  },
+  {
+   "centroid": [
+    -95.7515684,
+    42.2142428
+   ]
+  },
+  {
+   "centroid": [
+    -95.7560043,
+    42.2133185
+   ]
+  },
+  {
+   "centroid": [
+    -95.7609162,
+    42.2131958
+   ]
+  },
+  {
+   "centroid": [
+    -95.7656317,
+    42.2135728
+   ]
+  },
+  {
+   "centroid": [
+    -95.7709013,
+    42.2133051
+   ]
+  }
+ ],
  "where": "1=1"
 }

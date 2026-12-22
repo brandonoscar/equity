@@ -280,10 +280,9 @@ def test_repository_configs_keep_their_contracts() -> None:
 # after its fixture was recorded). Re-record the fixture, then delete its line here; a fixture
 # that keeps its contract again, or misses anything else, fails the test.
 STALE_FIXTURES = {
-    "ia.story.parcels": {"FullBuildingCount"},
-    "ia.woodbury.parcels": {"land_sq_ft"},
-    "in.dlgf.parcels": {"zoning"},
-    "md.statewide.parcels": {"OOI"},
+    # The layer is gone: greenecountyassessor.org now redirects to a Tyler host with no ArcGIS
+    # service (HTTP 404, checked 2026-12-22), so the fixture cannot be re-recorded until the
+    # source config points at Greene's new layer.
     "mo.greene.parcels": {
         "ADRDIR",
         "ADRNO",
@@ -294,10 +293,6 @@ STALE_FIXTURES = {
         "L_CITYNAME",
         "L_ZIP1",
     },
-    "oh.holmes.parcels": {"Homestead_Exempt_100"},
-    "tx.montgomery.parcels": {"imprvActualYearBuilt", "imprvMainArea"},
-    "ut.salt_lake.parcels": {"num_housing_units", "year_built"},
-    "ut.utah.parcels": {"GLA_RES", "YEARBLT_RES"},
 }
 
 
@@ -322,5 +317,5 @@ def test_cli(capsys: pytest.CaptureFixture[str]) -> None:
     shown = capsys.readouterr().out
     assert "source_id: va.portsmouth_city.parcels" in shown and "checked_on_every_fetch:" in shown
     assert contracts.main(["check", "va.portsmouth_city.parcels"]) == 0
-    assert contracts.main(["check", "ut.utah.parcels"]) == 1
-    assert "YEARBLT_RES" in capsys.readouterr().out
+    assert contracts.main(["check", "mo.greene.parcels"]) == 1
+    assert "L_ZIP1" in capsys.readouterr().out
