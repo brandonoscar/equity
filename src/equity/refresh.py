@@ -2,6 +2,7 @@
 
     uv run python -m equity.refresh due --limit 8        # sources whose refresh is due
     uv run python -m equity.refresh gate <ids...>        # of those, the ones that changed
+    uv run python -m equity.refresh pull <ids...>        # what polled feeds are compared with
     uv run python -m equity.refresh start <ids...>       # reset them so `lake run` rebuilds
     uv run python -m equity.lake run --only <ids...>
     uv run python -m equity.refresh finish <ids...>      # record the refresh and snapshot
@@ -12,7 +13,9 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                      parameters every old partition shared, e.g. a doc-code filter) and every
                      finished part is cleared;
   append             a new poll partition is added to the plan; finished parts stay, and the
-                     build drops rows already stored (equity.lake.drop_known).
+                     build drops rows already stored (equity.lake.drop_known), read from the
+                     small key files `pull` downloads (equity.poll_index), not every old part.
+A source that cannot be prepared is logged and skipped; `finish` does not record it.
 `finish` writes, for a source whose build completed:
   _refreshed.json              when and how it was last refreshed, with the counts before
                                ("previous"); synced with the state, read by health_history
@@ -36,6 +39,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
 import shutil
 import sys
 from dataclasses import dataclass
@@ -45,8 +49,9 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate, tax_balances
+from equity import change_gate, poll_index, tax_balances
 from equity.config import _load
+from equity.lake_sync import DEFAULT_URL, PULLED, START_FAILED, Store, pull_parts
 
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
@@ -154,7 +159,7 @@ def _clear_parts(src: Path) -> None:
     for table_dir in src.iterdir():
         if table_dir.is_dir() and not table_dir.name.startswith("_"):
             shutil.rmtree(table_dir)
-    for name in ("_counts.json", "_offloaded"):
+    for name in ("_counts.json", "_offloaded", PULLED):
         (src / name).unlink(missing_ok=True)
 
 
@@ -181,15 +186,13 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
     if rule.mode == "append":
         if not plan_path.exists():
             return "first poll"  # build writes the adapter's plan
-        if not built:
-            return "poll pending"
-        if (src / "_offloaded").exists() or (
-            any((src / "_parts").glob("*.json")) and not any(src.glob("*/*.parquet"))
-        ):
+        if poll_index.missing(src):
             raise RuntimeError(
                 f"{source_id}: stored parts are not local; pull them first "
-                "(lake_sync pull-parts) so the new poll can drop rows already kept"
+                "(equity.refresh pull) so the new poll can drop rows already kept"
             )
+        if not built:
+            return "poll pending"
         plan = json.loads(plan_path.read_text())
         plan.append({"poll": now.astimezone(UTC).isoformat(timespec="seconds")})
         plan_path.write_text(json.dumps(plan, indent=1))
@@ -218,9 +221,11 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     """Record a completed refresh build (None when the build has not finished)."""
     src = lake / source_id
     counts_path = src / "_counts.json"
-    if not counts_path.exists():
+    if not counts_path.exists() or (src / START_FAILED).exists():
         return None
     counts = json.loads(counts_path.read_text())
+    if rule.mode == "append":
+        poll_index.update(src)
     day = now.astimezone(UTC).date().isoformat()
     record: dict[str, Any] = {
         "at": now.astimezone(UTC).isoformat(timespec="seconds"), "mode": rule.mode,
@@ -427,6 +432,24 @@ def listings(lake: Path, rule_list: list[Rule], out: Path) -> dict[str, Any]:
     return summary
 
 
+def pull(store: Store, lake: Path, source_ids: list[str]) -> None:
+    """Download what each polled source's next poll is compared with: its key files, or every
+    part for a source whose dated snapshot reads the whole table."""
+    from equity.registry_history import registry_sources
+
+    whole = (tax_balances.tax_sources() | registry_sources()) & set(source_ids)
+    ready = [s for s in source_ids if s not in whole]
+    for sid in sorted(whole):
+        try:
+            pull_parts(store, lake, [sid])
+            ready.append(sid)
+        except Exception as exc:  # its snapshot would be partial: leave it for the next run
+            print(f"::warning::{sid}: pull failed, not polled this run: {exc}")
+            if (lake / sid).is_dir():
+                (lake / sid / START_FAILED).write_text(f"{exc}\n")
+    poll_index.pull_polls(store, lake, ready)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.refresh")
     ap.add_argument("--lake", type=Path, default=LAKE)
@@ -436,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("due")
     d.add_argument("--limit", type=int, default=0, help="at most this many (0: all)")
     d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode")
-    for name in ("start", "finish"):
+    for name in ("pull", "start", "finish"):
         sub.add_parser(name).add_argument("source_ids", nargs="+")
     g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
     g.add_argument("source_ids", nargs="*")
@@ -461,17 +484,34 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "listings":
         print(json.dumps(listings(args.lake, rule_list, args.out), indent=1, sort_keys=True))
         return 0
+    if args.cmd == "pull":
+        pull(Store(base_url=os.environ.get("SUPABASE_STORAGE_URL", DEFAULT_URL),
+                   key=os.environ.get("SUPABASE_SECRET_KEY") or None),
+             args.lake, args.source_ids)  # fmt: skip
+        return 0
+    refreshed = 0
     for sid in args.source_ids:
         rule = rule_for(sid, rule_list)
         if rule is None:
             print(f"{sid}: no refresh rule", file=sys.stderr)
             continue
-        if args.cmd == "start":
-            print(f"{sid}: {start(sid, args.lake, now, rule)}")
-        else:
-            rec = finish(sid, args.lake, now, rule)
-            print(f"{sid}: " + ("build not finished" if rec is None else "refreshed"))
-    return 0
+        failed = args.lake / sid / START_FAILED
+        try:  # one source's fault is reported and must not stop the others
+            if args.cmd == "start":
+                if failed.exists():
+                    print(f"{sid}: skipped, its stored parts could not be pulled")
+                    continue
+                print(f"{sid}: {start(sid, args.lake, now, rule)}")
+            else:
+                rec = finish(sid, args.lake, now, rule)
+                refreshed += rec is not None
+                print(f"{sid}: " + ("build not finished" if rec is None else "refreshed"))
+        except Exception as exc:
+            if args.cmd == "start" and failed.parent.is_dir():
+                failed.write_text(f"{exc}\n")
+            print(f"::warning::{sid}: {args.cmd} failed: {exc}")
+    # Skipping one source is fine; a run that refreshed none of them must show as failed.
+    return 1 if args.cmd == "finish" and not refreshed else 0
 
 
 if __name__ == "__main__":

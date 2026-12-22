@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -35,7 +36,11 @@ class FakeBucket:
                 if key.startswith(prefix):
                     rest = key[len(prefix) :]
                     head, sep, _ = rest.partition("/")
-                    names[head] = None if sep else {"size": len(blob)}
+                    names[head] = (
+                        None
+                        if sep
+                        else {"size": len(blob), "eTag": f'"{hashlib.md5(blob).hexdigest()}"'}  # noqa: S324
+                    )
             rows = [{"name": n, "metadata": m} for n, m in sorted(names.items())]
             return json.dumps(rows[off : off + lim]).encode()
         if method == "DELETE":
@@ -343,7 +348,7 @@ def test_urllib_transport_streams_a_path_with_its_length(
         def read(self) -> bytes:
             return b"{}"
 
-    def urlopen(req, timeout: int) -> Resp:  # type: ignore[no-untyped-def]
+    def urlopen(req, timeout: int, context: object) -> Resp:  # type: ignore[no-untyped-def]
         if req.data is not None:
             seen["length"] = req.get_header("Content-length")
             seen["body"] = req.data.read()  # a file object, read here as http.client would
@@ -355,3 +360,53 @@ def test_urllib_transport_streams_a_path_with_its_length(
     assert lake_sync.urllib_transport("POST", "https://s.test/o", f, {"x-upsert": "true"}) == b"{}"
     assert seen == {"length": "13", "body": b"PARQUET-BYTES"}
     assert lake_sync.urllib_transport("GET", "https://s.test/o", None, {}) == b"{}"
+
+
+def test_push_replaces_a_file_whose_content_changed_at_the_same_size(tmp_path: Path) -> None:
+    """A new refresh date is as long as the old one: size alone left the old state stored."""
+    bucket = FakeBucket()
+    lake = lake_with(tmp_path)
+    state = lake / "aa.parcels" / "_refreshed.json"
+    state.write_text('{"at": "2026-12-13T00:00:00+00:00"}')
+    push(make_store(bucket), lake)
+    state.write_text('{"at": "2026-12-15T00:00:00+00:00"}')
+    assert push(make_store(bucket), lake).uploaded == 2  # the file and the state bundle
+    assert b"12-15" in bucket.objects["aa.parcels/_refreshed.json"]
+    assert b"12-15" in bucket.objects["aa.parcels/_state.json"]
+
+
+def test_an_etag_that_is_not_an_md5_falls_back_to_size(tmp_path: Path) -> None:
+    f = tmp_path / "x"
+    f.write_bytes(b"abc")
+    assert lake_sync._same(f, 3, (3, None)) and not lake_sync._same(f, 3, (4, None))
+    assert not lake_sync._same(f, 3, None) and not lake_sync._same(f, 3, (3, "0" * 32))
+
+
+def test_an_interrupted_push_never_calls_a_part_finished_before_its_data(tmp_path: Path) -> None:
+    lake = lake_with(tmp_path)
+    known = lake / "aa.parcels" / "_known"
+    known.mkdir()
+    (known / "_meta.json").write_text("{}")
+    (known / "parcel.parquet").write_bytes(b"K")
+    bucket = FakeBucket()
+    push(make_store(bucket), lake, only=frozenset({"aa.parcels"}))
+    order = list(bucket.objects)
+    data, state = order.index("aa.parcels/parcel/00000.parquet"), order.index(
+        "aa.parcels/_state.json")  # fmt: skip
+    keys = order.index("aa.parcels/_known/parcel.parquet")
+    assert data < state < keys < order.index("aa.parcels/_known/_meta.json")
+
+
+def test_mirror_never_touches_a_source_whose_parts_were_pulled(tmp_path: Path) -> None:
+    """A pull stopped half way leaves some parts missing locally; storage must keep them."""
+    bucket = FakeBucket()
+    done = lake_with(tmp_path / "a")
+    (done / "aa.parcels" / "parcel" / "00001.parquet").write_bytes(b"P1")
+    push(make_store(bucket), done)
+    before = dict(bucket.objects)
+    fresh = tmp_path / "b"
+    pull_state(make_store(bucket), fresh)
+    lake_sync.pull_parts(make_store(bucket), fresh, ["aa.parcels"])
+    (fresh / "aa.parcels" / "parcel" / "00001.parquet").unlink()
+    r = push(make_store(bucket), fresh, only=frozenset({"aa.parcels"}), mirror=True)
+    assert r.deleted == [] and bucket.objects == before  # and the local marker is not stored

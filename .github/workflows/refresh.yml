@@ -90,11 +90,12 @@ jobs:
         # The id lists are space-separated: word splitting is intended.
         run: |
           # shellcheck disable=SC2086
-          if [ -n "$POLLS" ]; then uv run --locked python -m equity.lake_sync pull-parts $POLLS; fi
+          if [ -n "$POLLS" ]; then uv run --locked python -m equity.refresh pull $POLLS; fi
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh start $ALL
+          # Leaves the job time to finish and push what was built before its own timeout.
           # shellcheck disable=SC2086
-          timeout 90m uv run --locked python -m equity.lake run --max-parallel 4 \
+          timeout 75m uv run --locked python -m equity.lake run --max-parallel 4 \
             --min-free-gb 4 --only $ALL || true
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh finish $ALL

@@ -137,8 +137,14 @@ def test_cli_runs_a_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
     argv = ["resolve", "--state", "NY", "--lake", str(tmp_path / "lake"),
             "--out", str(tmp_path / "out")]  # fmt: skip
     monkeypatch.setattr(sys, "argv", argv)
-    monkeypatch.delitem(sys.modules, "equity.matching.resolve")  # run it fresh as __main__
-    with pytest.raises(SystemExit) as done:
+    # resolve stays in sys.modules, so runpy warns. Taking it out would make the modules main()
+    # imports (derived_facts, lien_status...) load a second copy of resolve. That copy would
+    # outlive the test as `equity.matching.resolve`, and later tests would patch it instead of
+    # the module `run` reads.
+    with (
+        pytest.warns(RuntimeWarning, match="found in sys.modules"),
+        pytest.raises(SystemExit) as done,
+    ):
         runpy.run_module("equity.matching.resolve", run_name="__main__")
     assert done.value.code == 0
     assert json.loads(capsys.readouterr().out)["debtor_parties"] == 0
