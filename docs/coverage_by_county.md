@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1931). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1933). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1931). Adapters never log in or pa
 | MO | 115 | 63 | 75 | 12 | parcels (63), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 1 | 1 | 2 | recorder (1) | parcels (1), other (1) |
-| NC | 100 | 17 | 24 | 2 | parcels (1), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 18 | 26 | 2 | parcels (3), recorder (7), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 24 | 24 | 3 | parcels (24) | parcels (2), other (1) |
 | NE | 93 | 64 | 71 | 4 | parcels (8), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -1068,7 +1068,9 @@ Cost model as the source rows state it: free (1931). Adapters never log in or pa
 | Avery County | 37011 | Recorder index | `nc.avery.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Buncombe County | 37021 | Tax | `nc.buncombe.unpaid_bills` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Columbus County | 37047 | Recorder index | `nc.columbus.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Craven County | 37049 | Parcels / owners | `nc.craven.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cumberland County | 37051 | Other | `nc.fayetteville.code_enforcement` | arcgis | free | every 168 h, append |  |  |  |  |  |
+| Durham County | 37063 | Parcels / owners | `nc.durham.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Durham County | 37063 | Other | `nc.durham.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Forsyth County | 37067 | Recorder index | `nc.forsyth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Forsyth County | 37067 | Tax | `nc.forsyth.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
