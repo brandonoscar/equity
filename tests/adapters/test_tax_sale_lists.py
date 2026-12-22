@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -19,6 +20,7 @@ from equity.adapters.liens import (
     load_lien_config,
     pdf_block_rows,
 )
+from equity.adapters.pdf_lists import pdf_rows
 from equity.adapters.pdf_table import page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
@@ -669,3 +671,46 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def _config_rows(source_id: str, lines: list[tuple[float, float, str]]) -> list[dict[str, str]]:
+    """The rows a lien config's pdf_columns (cuts and require) keep from a synthetic page."""
+    cfg = load_lien_config(LIENS_DIR / f"{source_id}.yaml")
+    cols = cfg["pdf_columns"]
+    return pdf_rows(_pdf(lines), [str(n) for n in cols["names"]],
+                    [float(c) for c in cols["cuts"]], str(cfg["header"]),
+                    require=cols["require"])  # fmt: skip
+
+
+def test_jefferson_delinquent_bills_cuts_fit_the_2026_layout() -> None:
+    # Run positions as the 2026 file draws them (x of each column's left edge, in points).
+    xs = (66.2, 144.6, 213.7, 424.8, 612.0, 667.7)
+    row = ("24104501050000", "2025000009182", "TESTOWNER A", "1 TEST ST", "2025", "$1,468.23")
+    lines = [(x, 533.5, t) for x, t in zip(xs, row, strict=True)]
+    lines += [(66.2, 560.0, "Parcel Id"), (612.0, 560.0, "Tax Year")]  # header: dropped
+    out = _config_rows("ky.jefferson.delinquent_tax_bills", lines)
+    assert out == [dict(zip(("parcel", "bill", "owner", "address", "tax_year", "amount"), row,
+                            strict=True))]  # fmt: skip
+
+
+def test_dc_tax_lien_sale_keeps_lots_recorded_by_parcel_number() -> None:
+    cfg = load_lien_config(LIENS_DIR / "dc.otr.tax_lien_sale.yaml")
+    ssl = re.compile(cfg["pdf_columns"]["require"]["ssl"])
+    rw = cfg["parcel"]["rewrite"]
+    expect = {
+        "0515- -2611": "05152611",
+        "5840-N -0004": "5840N0004",
+        "PAR -0087-0433": "PAR00870433",
+    }  # the parcel layer's SSL, spaces removed
+    for printed, parcel in expect.items():
+        assert ssl.match(printed), printed
+        assert re.sub(rw["pattern"], rw["replace"], printed, count=1) == parcel
+    assert not ssl.match("PAR -0087-04")  # a cut-off id is still dropped
+
+
+def test_worcester_excess_proceeds_accepts_each_printed_case_number_form() -> None:
+    cfg = load_lien_config(LIENS_DIR / "md.worcester.excess_proceeds.yaml")
+    case = re.compile(cfg["pdf_columns"]["require"]["case_no"])
+    for printed in ("C-23-CV-25-000041", "23-CV-17-000092", "C-23-CV18-000073"):
+        assert case.match(printed), printed
+    assert not case.match("C-24-CV-25-000041")  # another county's circuit court

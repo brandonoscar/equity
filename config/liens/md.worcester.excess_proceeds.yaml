@@ -10,8 +10,11 @@ county_fips: "24047"   # Worcester County
 # back to an owner, so each row is OTHER (amount = the current excess); the owner at the sale
 # is named with role 'other' (a possible claimant, not a debtor). The account number
 # (district + account, '08007438') is rewritten to the SDAT ACCTID (county code 23 + district
-# + account) that the md.sdat sources key. Dated by the tax sale date. A new file each update
-# (the date in its name), linked from the Treasurer's tax sale page.
+# + account) that the md.sdat sources key. The case number is the Worcester Circuit Court's
+# (court 23), printed as typed: 'C-23-CV-25-000041' mostly, but also without the leading 'C-'
+# ('23-CV-17-000092') or a dash ('C-23-CV18-000073'), so `require` accepts each. Dated by the
+# tax sale date. A new file each update (the date in its name), linked from the Treasurer's
+# tax sale page.
 api: pdf
 url: https://www.worcestermd.gov/sites/default/files/Excess_Proceeds_List_121026.pdf
 link_from:
@@ -22,7 +25,7 @@ pdf_columns:
   names: [item_no, account_no, tax_sale_date, owner_at_sale, description, deed_acquired,
           case_no, excess_proceeds]
   cuts: [35, 105, 175, 300, 485, 585, 670]
-  require: {account_no: '^[0-9]{8}$', case_no: '^C-23-', excess_proceeds: '[0-9]\.[0-9]{2}$'}
+  require: {account_no: '^[0-9]{8}$', case_no: '^(?:C-)?23-CV', excess_proceeds: '[0-9]\.[0-9]{2}$'}
 text_dates: [tax_sale_date, deed_acquired]
 date_field: tax_sale_date
 uid: [account_no, case_no]
