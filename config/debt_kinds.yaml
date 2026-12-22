@@ -72,6 +72,8 @@ sources:
   pa.dauphin.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
   pa.york.civil_judgments: court_judgment
+  pa.northampton.civil_judgments: court_judgment
+  pa.northampton.suit_judgments: court_judgment
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
   fl.duval.sheriff_writ_sales: court_judgment

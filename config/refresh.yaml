@@ -153,6 +153,15 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Northampton County (PA) judgments: a read is one search per 1,000 case numbers plus a page
+  # per case with several entries (civil_judgments, about 4 hours) or per lawsuit
+  # (suit_judgments, about 9), so monthly and quarterly, not the weekly "*judgments" rule.
+  - match: [pa.northampton.civil_judgments]
+    every_hours: 720
+    mode: rebuild
+  - match: [pa.northampton.suit_judgments]
+    every_hours: 2160
+    mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
   - match: [ky.jefferson.commissioner_sale_results]
     every_hours: 168

@@ -73,6 +73,13 @@ pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Northampton County (PA) on CountySuite's older search page (src/equity/adapters/
+# countysuite_listing.py): one search per block of 1,000 case numbers (5 to 25 seconds each to
+# answer); a case with several amounts, and every lawsuit, is then opened. No rate is stated.
+pa.northampton.civil_judgments:
+  min_interval_s: 2.0
+pa.northampton.suit_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
