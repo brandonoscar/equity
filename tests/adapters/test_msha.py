@@ -110,9 +110,9 @@ class _Server:
         return 200, "application/zip"
 
 
-def _client(server: _Server) -> BulkClient:
+def _client(server: _Server, at: datetime = AT) -> BulkClient:
     return BulkClient(transport=server.get, stream_transport=server.stream,
-                      sleep=lambda s: None, now=lambda: AT)  # fmt: skip
+                      sleep=lambda s: None, now=lambda: at)  # fmt: skip
 
 
 def test_mines_become_businesses_with_operators_and_controllers() -> None:
@@ -172,6 +172,24 @@ def test_unpaid_penalties_become_debts(tmp_path: Path, monkeypatch: pytest.Monke
                      ("debtor", "Rock Co LLC")]  # fmt: skip
     with pytest.raises(ValueError, match="bad file"):
         adapter.fetch(FetchRequest({"file": "x"}))
+
+
+@pytest.mark.parametrize("params", [{"file": "all"}, {"file": "all", "limit": "5"}])
+@pytest.mark.parametrize(
+    ("at", "cases"),
+    [
+        (datetime(2026, 12, 19, tzinfo=UTC), ["A1"]),
+        (datetime(2026, 12, 20, tzinfo=UTC), ["A1", "A3"]),
+    ],
+)
+def test_a_penalty_counts_from_its_delinquent_date_by_the_client_clock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, params: dict[str, str], at: datetime,
+    cases: list[str],
+) -> None:  # fmt: skip
+    monkeypatch.setattr(MSHAAssessedPenalties, "cache_dir", tmp_path)
+    fetched = MSHAAssessedPenalties(_client(_Server(), at)).fetch(FetchRequest(params))
+    assert [c["assess_case_no"] for c in json.loads(fetched.content)["cases"]] == cases
+    assert fetched.retrieved_at == at
 
 
 def test_helpers() -> None:
