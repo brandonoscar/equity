@@ -1,0 +1,83 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "RESIGN/APPT/SUB/ SUCC TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "3230513",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8AA033",
+    "TESTOWNER 52D1BD"
+   ],
+   "grantors": [
+    "TESTOWNER 449AB6 CO",
+    "TESTOWNER B8F9CF LLC",
+    "TESTOWNER BCCD89 INC",
+    "TESTOWNER 81CC35 LTD"
+   ],
+   "legal": [],
+   "number": "3230514",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "3230512",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 033B26",
+    "TESTOWNER 7212A8"
+   ],
+   "grantors": [
+    "TESTOWNER C4E944"
+   ],
+   "legal": [],
+   "number": "3230507",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SEWER WATER LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A346C8"
+   ],
+   "grantors": [
+    "TESTOWNER 82DCC2"
+   ],
+   "legal": [],
+   "number": "3230509",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 13,
+ "total": 13,
+ "unit": "documents"
+}

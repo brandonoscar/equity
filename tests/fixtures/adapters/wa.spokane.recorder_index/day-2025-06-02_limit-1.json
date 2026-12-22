@@ -1,0 +1,297 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0D2332"
+   ],
+   "grantors": [
+    "TESTOWNER 645F25 CO"
+   ],
+   "legal": [],
+   "number": "7419606",
+   "page": null,
+   "refs": [
+    "7336302"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4FFDCD",
+    "TESTOWNER 9D119D"
+   ],
+   "grantors": [
+    "TESTOWNER 667F7E",
+    "TESTOWNER 2FC5EC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419607",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 54911B"
+   ],
+   "grantors": [
+    "TESTOWNER 05B684 LLC"
+   ],
+   "legal": [],
+   "number": "7419608",
+   "page": null,
+   "refs": [
+    "7331959"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 54911B"
+   ],
+   "grantors": [
+    "TESTOWNER 05B684 LLC"
+   ],
+   "legal": [],
+   "number": "7419609",
+   "page": null,
+   "refs": [
+    "7331958"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B59B5C"
+   ],
+   "grantors": [
+    "TESTOWNER 71CD52",
+    "TESTOWNER DE4C1A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419610",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSUMPTION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5FF30A",
+    "TESTOWNER 1453B6",
+    "TESTOWNER 2E44CC INC",
+    "TESTOWNER A9F898 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 5FF30A",
+    "TESTOWNER A5CE83",
+    "TESTOWNER E7F379",
+    "TESTOWNER A72FCD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419614",
+   "page": null,
+   "refs": [
+    "6829645"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 21F43B CO"
+   ],
+   "grantors": [
+    "TESTOWNER 2E44CC INC",
+    "TESTOWNER DD2BCD INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419615",
+   "page": null,
+   "refs": [
+    "7359858"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RESIGN & APPT & RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DCEB74",
+    "TESTOWNER 89F1C9",
+    "TESTOWNER 1DE762 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 2E44CC INC",
+    "TESTOWNER 4FB7A3 LLC",
+    "TESTOWNER 645F25 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419631",
+   "page": null,
+   "refs": [
+    "7222803"
+   ]
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 100520"
+   ],
+   "grantors": [
+    "TESTOWNER 3C1748"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419635",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AD0B55"
+   ],
+   "grantors": [
+    "TESTOWNER 9DEFF4",
+    "TESTOWNER FF0EE5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419636",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RIGHT OF WAY EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 588BDA CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 58FBA5",
+    "TESTOWNER 93E625"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419663",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F87CEE"
+   ],
+   "grantors": [
+    "TESTOWNER A0D532",
+    "TESTOWNER F87CEE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419677",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 039256",
+    "TESTOWNER 540DB9"
+   ],
+   "grantors": [
+    "TESTOWNER 4B8BE6",
+    "TESTOWNER 4EEB9C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419682",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TERMINATION OF FINANCIAL STMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0C5D6E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 772F78"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419690",
+   "page": null,
+   "refs": [
+    "7369203"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DISCONTINUANCE TRUSTEE SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9C5C4B",
+    "TESTOWNER D17873"
+   ],
+   "grantors": [
+    "TESTOWNER 742F54 CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "7419691",
+   "page": null,
+   "refs": [
+    "7411513",
+    "7007228"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 331,
+ "unit": "documents"
+}

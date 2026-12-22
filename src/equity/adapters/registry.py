@@ -34,6 +34,7 @@ from equity.adapters.death_records import (
 )
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
+from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
@@ -179,6 +180,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -273,6 +275,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV)
+    *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
     *missoula_research_adapters(),  # Missoula County MT Land Research documents (JSON)
     *greenwood_docsearch_adapters(),  # Greenwood County SC Register of Deeds (JSON)
@@ -354,6 +357,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
+    WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,

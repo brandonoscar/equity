@@ -1,0 +1,272 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6DFB72 INC",
+    "TESTOWNER 404625 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1DCBA1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623062",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3C0FF"
+   ],
+   "grantors": [
+    "TESTOWNER 209A3E INC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER C74293 INC",
+    "TESTOWNER 145FCF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623064",
+   "page": null,
+   "refs": [
+    "3487130"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 145FCF"
+   ],
+   "grantors": [
+    "TESTOWNER C3C0FF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623065",
+   "page": null,
+   "refs": [
+    "3487130"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 459924"
+   ],
+   "grantors": [
+    "TESTOWNER FB3F7D",
+    "TESTOWNER 299D37"
+   ],
+   "legal": [],
+   "number": "3623069",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D45FE0 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER C2085E LTD",
+    "TESTOWNER 1E7BE4 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623078",
+   "page": null,
+   "refs": [
+    "3615373",
+    "3615374"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 09B7CE"
+   ],
+   "grantors": [
+    "TESTOWNER B9E5D6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623083",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LAND CORNER RECORD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 29F67B",
+    "TESTOWNER 0146D3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623093",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SURVEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 0D9BD1",
+    "TESTOWNER F4A8D1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623098",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBORDINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CD7B75"
+   ],
+   "grantors": [
+    "TESTOWNER C5273E",
+    "TESTOWNER 5F7B20",
+    "TESTOWNER D1BA5D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623099",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1C7C87"
+   ],
+   "grantors": [
+    "TESTOWNER 430B7C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623104",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "BOUNDARY LINE ADJUSTMENT MAP",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER A5218D LLC",
+    "TESTOWNER 8AF840"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623107",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C9CAFE"
+   ],
+   "grantors": [
+    "TESTOWNER 16489C",
+    "TESTOWNER B88871"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623111",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MISCELLANEOUS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 917A20",
+    "TESTOWNER 438714"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623115",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF TRUSTEE SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0FEA1F"
+   ],
+   "grantors": [
+    "TESTOWNER 2C3C9C CORP",
+    "TESTOWNER C19A4D",
+    "TESTOWNER 209A3E INC",
+    "TESTOWNER AED981"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3623117",
+   "page": null,
+   "refs": [
+    "3190503"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 58,
+ "total": 58,
+ "unit": "documents"
+}

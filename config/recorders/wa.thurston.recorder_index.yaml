@@ -1,0 +1,167 @@
+# Thurston County, WA: recorder index on Tyler EagleWeb (https://eagleweb.co.thurston.wa.us/thurstonrecorder/). Read by the generic
+# adapter src/equity/adapters/eagleweb.py (platform: eagleweb) as a free guest session ("Public
+# Login": no password, no account, no CAPTCHA), allowed by the owner on 2026-12-22.
+#
+# Drafted on 2026-12-22 from the county's own type list (the document search's type select, by
+# name). Each type was mapped with equity.adapters.tyler_scaffold.map_type (lexicon = same name
+# in a reviewed config; rule = a name pattern; default = OTHER; _neutral = other/other roles
+# outside Texas): default 74, excluded 7, lexicon 35, lexicon_neutral 2, rule 12.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: Grantors are the grantor side, Grantees the grantee side (detail page);
+#  - WA: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before any detail page is read (data minimization).
+platform: eagleweb
+source_id: wa.thurston.recorder_index
+name: "Thurston County WA recorder index (Tyler EagleWeb, guest)"
+state: WA
+county_name: Thurston
+county_fips: "53067"
+base_url: https://eagleweb.co.thurston.wa.us/thurstonrecorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://eagleweb.co.thurston.wa.us/thurstonrecorder/web/
+  summary: "Thurston County's EagleWeb disclaimer (read 2026-12-22) limits liability and accuracy; no clause on automated access, robots, scraping, data mining or bulk download. The index is searched in a free guest session (Public Login: no password, no account, no CAPTCHA). robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER Regarding the Use of This Web Site: Thurston County makes every effort to ensure that this web site is a true and accurate representation of the work of County government and that use of the site is easy and risk-free. However, the County and all related personnel make no warranty, express or implied, regarding the accuracy, completeness or convenience of any information disclosed on the site. Nor does the County accept liability for any damage or injury caused by the use of this site, including but not limited to: failure of performance, error, omission, interruption, effect, delay and operation of transmission, computer virus, or on-line failure. Users of the site must take resp"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+codes:
+  "ACU": {name: "ACU", doc_type: OTHER, grantors: other, grantees: other}
+  "ADDENDUM": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF. OF CORRECTION-BOUNDARY LINE ADJ.": {name: "AFF. OF CORRECTION-BOUNDARY LINE ADJ.", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION": {name: "AFFIDAVIT OF CORRECTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-BINDING SITE PLAN": {name: "AFFIDAVIT OF CORRECTION-BINDING SITE PLAN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-CONDOMINIUM": {name: "AFFIDAVIT OF CORRECTION-CONDOMINIUM", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-LARGE LOT SUBDIVISION": {name: "AFFIDAVIT OF CORRECTION-LARGE LOT SUBDIVISION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-PLAT": {name: "AFFIDAVIT OF CORRECTION-PLAT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-SHORT PLAT MAP": {name: "AFFIDAVIT OF CORRECTION-SHORT PLAT MAP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION-SURVEY": {name: "AFFIDAVIT OF CORRECTION-SURVEY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASBUILT": {name: "ASBUILT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSESSOR'S NOTICES": {name: "ASSESSOR'S NOTICES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BINDING SITE PLAN": {name: "BINDING SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "BOUNDARY LINE ADJUSTMENT MAP": {name: "BOUNDARY LINE ADJUSTMENT MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "BOUNDARY LINE ADJUSTMENT-OLD": {name: "BOUNDARY LINE ADJUSTMENT-OLD", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF APPOINTMENT": {name: "CERTIFICATE OF APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIMS FOR DAMAGES": {name: "CLAIMS FOR DAMAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMERCIAL NOTICE OF TRUSTEE SALE": {name: "COMMERCIAL NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "COMMUNITY PROPERTY AGREEMENT": {name: "COMMUNITY PROPERTY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDOMINIUM": {name: "CONDOMINIUM", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY CODE FILING": {name: "COUNTY CODE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY MISCELLANEOUS FILING": {name: "COUNTY MISCELLANEOUS FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CURRENT USE APPLICATION": {name: "CURRENT USE APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF FORFEITURE": {name: "DECLARATION OF FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF PAYMENT": {name: "DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED- THURSTON COUNTY": {name: "DEED- THURSTON COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATED FOREST LAND": {name: "DESIGNATED FOREST LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCONTINUANCE": {name: "DISCONTINUANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISSOLUTION": {name: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DISTRAINT": {name: "DISTRAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "DSHS LIENS": {name: "DSHS LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "DSHS PARTIAL RELEASE": {name: "DSHS PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "DSHS RELEASE": {name: "DSHS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EMPLOYMENT SECURITY LIEN": {name: "EMPLOYMENT SECURITY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "EMPLOYMENT SECURITY RELEASE OF LIEN": {name: "EMPLOYMENT SECURITY RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FILED SURVEY MAPS": {name: "FILED SURVEY MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "FILING APPOINTMENT": {name: "FILING APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "GENERAL INDEX MAP": {name: "GENERAL INDEX MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "GENERALFILINGS WEB IMAGES": {name: "GENERALFILINGS WEB IMAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "HISTORICAL RECORDING": {name: "HISTORICAL RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "INTERLOCAL AGREEMENT": {name: "INTERLOCAL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IRS MISCELLANEOUS": {name: "IRS MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LACK OF PROBATE AFFIDAVIT": {name: "LACK OF PROBATE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CORNER RECORD": {name: "LAND CORNER RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "LARGE LOT SUBDIVISION MAP": {name: "LARGE LOT SUBDIVISION MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "LARGE LOT SUBDIVISION-OLD": {name: "LARGE LOT SUBDIVISION-OLD", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE W/OPTION TO PURCHASE": {name: "LEASE W/OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LEGAL LOT DETERMINATION": {name: "LEGAL LOT DETERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MAP WITHDRAWL": {name: "MAP WITHDRAWL", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL INTEREST": {name: "MINERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MULTI TITLE": {name: "MULTI TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTIPLE TRANSACTION": {name: "MULTIPLE TRANSACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "NAME CHANGE ORDER": {name: "NAME CHANGE ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "NON PLATTED STREET": {name: "NON PLATTED STREET", doc_type: OTHER, grantors: other, grantees: other}
+  "NON-SUFFICIENT FUNDS": {name: "NON-SUFFICIENT FUNDS", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF INTENT TO FORFEIT": {name: "NOTICE OF INTENT TO FORFEIT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEE SALE": {name: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OF OFFICE - RECORDED": {name: "OATH OF OFFICE - RECORDED", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OBJECTION TO DECLARATION OF PAYMENT": {name: "OBJECTION TO DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDINANCE-THURSTON COUNTY": {name: "ORDINANCE-THURSTON COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL ASSIGNMENT": {name: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF FEDERAL TAX LIEN": {name: "PARTIAL RELEASE OF FEDERAL TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL WITHDRAWL OF FEDERAL TAX LIEN": {name: "PARTIAL WITHDRAWL OF FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT CERTIFICATE": {name: "PLAT CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "REFUND": {name: "REFUND", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF DISTRAINT": {name: "RELEASE OF DISTRAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF FEDERAL LIEN": {name: "RELEASE OF FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF FEDERAL TAX LIEN": {name: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REMOVAL OF CLASSIFIED FOREST LAND": {name: "REMOVAL OF CLASSIFIED FOREST LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "REMOVAL OF CURRENT USE CLASS": {name: "REMOVAL OF CURRENT USE CLASS", doc_type: OTHER, grantors: other, grantees: other}
+  "REMOVAL OF DESIGNATED FOREST LAND": {name: "REMOVAL OF DESIGNATED FOREST LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION & APPT OF SUCCESSOR TRUSTEE": {name: "RESIGNATION & APPT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION FILING": {name: "RESOLUTION FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION- THURSTON COUNTY": {name: "RESOLUTION- THURSTON COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIVE COVENANT MODIFICATION": {name: "RESTRICTIVE COVENANT MODIFICATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION OF APPOINTMENT": {name: "REVOCATION OF APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "SEWER WATER LIEN": {name: "SEWER WATER LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "SEWER WATER RELEASE OF LIEN": {name: "SEWER WATER RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF'S CERTIFICATE OF SALE": {name: "SHERIFF'S CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "SHORT PLAT MAP": {name: "SHORT PLAT MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "SHORT PLAT MAP-OLD": {name: "SHORT PLAT MAP-OLD", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBDIVISION BY WILL MAP": {name: "SUBDIVISION BY WILL MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TORRENS": {name: "TORRENS", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER OF TERRITORY": {name: "TRANSFER OF TERRITORY", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "UCC FIXTURE FILING": {name: "UCC FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC MISCELLANEOUS": {name: "UCC MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION OF FIXTURE FILING": {name: "UCC TERMINATION OF FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION": {name: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "WAGE LIEN RELEASE": {name: "WAGE LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAGE LIEN": {name: "WAGE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WATER LIEN": {name: "WATER LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "WITHDRAWL OF FEDERAL TAX LIEN": {name: "WITHDRAWL OF FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT OF MANDAMUS": {name: "WRIT OF MANDAMUS", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "BIRTH CERTIFICATE": "BIRTH CERTIFICATE"
+  "DEATH CERTIFICATE": "DEATH CERTIFICATE"
+  "MARRIAGE": "MARRIAGE"
+  "MARRIAGE APPLICATION": "MARRIAGE APPLICATION"
+  "MARRIAGE APPLICATION": "MARRIAGE APPLICATION"
+  "MARRIAGE CERTIFICATE": "MARRIAGE CERTIFICATE"
+  "MARRIAGE CERTIFICATE CORRECTION": "MARRIAGE CERTIFICATE CORRECTION"
