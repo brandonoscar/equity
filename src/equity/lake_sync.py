@@ -17,15 +17,19 @@ go out without one (a proxy that injects the key, as in the cloud session, still
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 DEFAULT_URL = "https://xxdygfwpeijrrpggqpbi.supabase.co/storage/v1"
@@ -43,6 +47,14 @@ STATE_FILES = (
     "_change_marker.json",
 )  # equity.change_gate: the last build's edit markers
 BUNDLE = "_state.json"
+# Local only, never stored: this folder's Parquet was downloaded, not built whole here, so what
+# is missing locally says nothing about what storage should hold (push --mirror skips it).
+PULLED = "_pulled"
+# Set by refresh when a source could not be prepared, read by refresh.finish.
+START_FAILED = "_start_failed"
+LOCAL_ONLY = (PULLED, START_FAILED)
+# Requests in flight at once. Storage answers 429 now and then; each call retries with backoff.
+WORKERS = 12
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 
 # A request body is bytes, or a Path whose file is streamed from disk (opened afresh on each
@@ -60,8 +72,15 @@ def urllib_transport(method: str, url: str, data: Body, headers: dict[str, str])
     return _send(urllib.request.Request(url, data=data, method=method, headers=headers))  # noqa: S310
 
 
+@cache
+def _tls() -> ssl.SSLContext:
+    """One TLS context for every request: loading the CA bundle each time costs more CPU than
+    a small download."""
+    return ssl.create_default_context()
+
+
 def _send(req: urllib.request.Request) -> bytes:
-    with urllib.request.urlopen(req, timeout=600) as resp:  # noqa: S310
+    with urllib.request.urlopen(req, timeout=600, context=_tls()) as resp:  # noqa: S310
         body: bytes = resp.read()
         return body
 
@@ -96,7 +115,13 @@ class Store:
 
     def list_dir(self, prefix: str) -> tuple[dict[str, int], list[str]]:
         """({file name: size}, [sub-folder names]) directly under prefix."""
-        files: dict[str, int] = {}
+        files, dirs = self.list_files(prefix)
+        return {name: size for name, (size, _) in files.items()}, dirs
+
+    def list_files(self, prefix: str) -> tuple[dict[str, tuple[int, str | None]], list[str]]:
+        """list_dir with each file's MD5 beside its size (None when storage gives none: the
+        eTag of a file sent in several pieces is not an MD5)."""
+        files: dict[str, tuple[int, str | None]] = {}
         dirs: list[str] = []
         offset = 0
         while True:
@@ -106,7 +131,9 @@ class Store:
             for r in rows:
                 meta = r.get("metadata")
                 if meta:
-                    files[r["name"]] = int(meta.get("size") or 0)
+                    etag = str(meta.get("eTag") or "").strip('"')
+                    md5 = etag if re.fullmatch(r"[0-9a-f]{32}", etag) else None
+                    files[r["name"]] = (int(meta.get("size") or 0), md5)
                 else:
                     dirs.append(r["name"])
             if len(rows) < 1000:
@@ -137,11 +164,50 @@ class PushReport:
     pruned: list[str] = field(default_factory=list)
 
 
-def _local_dirs(lake: Path, only: frozenset[str] | None = None) -> Iterator[Path]:
-    seen = sorted({p.parent for p in lake.rglob("*") if p.is_file()})
-    for d in seen:
-        if only is None or d.relative_to(lake).parts[0] in only:
-            yield d
+def _same(path: Path, size: int, stored: tuple[int, str | None] | None) -> bool:
+    """Whether storage holds this very file. Size alone is not enough: a state file with a new
+    date in it is as long as the old one."""
+    if stored is None or stored[0] != size:
+        return False
+    if stored[1] is None:
+        return True
+    with path.open("rb") as fh:
+        return (
+            hashlib.file_digest(fh, lambda: hashlib.md5(usedforsecurity=False)).hexdigest()
+            == (stored[1])
+        )
+
+
+def _upload_order(src: Path) -> Iterator[tuple[Path, list[Path]]]:
+    """A source's files, folder by folder, in an order that is safe to stop anywhere: the data,
+    then the state that calls it finished (the bundle last), then the index of known rows
+    (equity.poll_index), its own _meta.json last. Storage never says a part is done, or known,
+    before it holds that part."""
+
+    def rank(folder: Path) -> int:
+        top = folder.relative_to(src).parts[:1]
+        return 2 if top == ("_known",) else 1 if not top else 0
+
+    last = {BUNDLE: 1, "_meta.json": 1}
+    for folder in sorted({p.parent for p in src.rglob("*") if p.is_file()},
+                         key=lambda d: (rank(d), d)):  # fmt: skip
+        yield folder, sorted((p for p in folder.iterdir() if p.is_file()),
+                             key=lambda p: (last.get(p.name, 0), p.name))  # fmt: skip
+
+
+def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
+    """Download (key, destination) pairs, several at a time. Each file appears under its name
+    only when complete. Returns files written; the first failure is raised."""
+
+    def one(job: tuple[str, Path]) -> None:
+        key, dest = job
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(dest.name + ".tmp")
+        tmp.write_bytes(store.download(key))
+        tmp.replace(dest)
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return sum(1 for _ in pool.map(one, list(jobs)))
 
 
 def oversized_parts(src: Path) -> set[str]:
@@ -169,13 +235,14 @@ def push(
     only: frozenset[str] | None = None,
     mirror: bool = False,
 ) -> PushReport:
-    """Upload every lake file that storage lacks or holds at a different size. With
+    """Upload every lake file that storage lacks or holds with other content. With
     prune_finished, a finished source (has _counts.json) whose Parquet parts are all stored
     loses its local Parquet and gets an _offloaded marker. `only` limits the push to those
     sources, so parallel loaders never upload another loader's (stale) state. With mirror
     (needs `only`), a finished source's stored table Parquet that is not in the local lake is
     deleted: for a source rebuilt whole here (equity.refresh), so storage holds no part the
-    new build did not make."""
+    new build did not make. A source whose Parquet was pulled (PULLED) is never mirrored: a
+    file missing locally may only not have been downloaded."""
     if mirror and only is None:
         raise ValueError("mirror needs `only`: it deletes stored parts missing locally")
     report = PushReport()
@@ -183,27 +250,38 @@ def push(
     for src in sources:
         write_bundle(src)
     remote: dict[Path, dict[str, int]] = {}
-    for folder in _local_dirs(lake, only):
-        rel = folder.relative_to(lake).as_posix()
-        have, _ = store.list_dir(rel + "/")
-        remote[folder] = have
-        for p in sorted(folder.iterdir()):
-            if not p.is_file() or p.suffix in (".tmp", ".part"):
-                continue
-            size = p.stat().st_size
-            if have.get(p.name) == size:
-                report.unchanged += 1
-                continue
-            if size > MAX_BYTES:
-                report.too_big.append(f"{rel}/{p.name}")
-                continue
-            store.upload(f"{rel}/{p.name}", p)
-            have[p.name] = size
-            report.uploaded += 1
+
+    def push_source(src: Path) -> PushReport:
+        done = PushReport()
+        for folder, files in _upload_order(src):
+            rel = folder.relative_to(lake).as_posix()
+            stored, _ = store.list_files(rel + "/")
+            have = remote[folder] = {name: size for name, (size, _) in stored.items()}
+            for p in files:
+                if p.suffix in (".tmp", ".part") or p.name in LOCAL_ONLY:
+                    continue
+                size = p.stat().st_size
+                if _same(p, size, stored.get(p.name)):
+                    done.unchanged += 1
+                    continue
+                if size > MAX_BYTES:
+                    done.too_big.append(f"{rel}/{p.name}")
+                    continue
+                store.upload(f"{rel}/{p.name}", p)
+                have[p.name] = size
+                done.uploaded += 1
+        return done
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for done in pool.map(push_source, sources):
+            report.uploaded += done.uploaded
+            report.unchanged += done.unchanged
+            report.too_big.extend(done.too_big)
     if mirror:
         # Offloaded or Parquet-less local copies are not a full build: never mirror those.
         full = [d for d in sources if (d / "_counts.json").exists()
-                and not (d / "_offloaded").exists() and any(d.glob("*/*.parquet"))]  # fmt: skip
+                and not (d / "_offloaded").exists() and not (d / PULLED).exists()
+                and any(d.glob("*/*.parquet"))]  # fmt: skip
         for src in full:
             _, folders = store.list_dir(f"{src.name}/")
             stale = [
@@ -231,12 +309,13 @@ def push(
 def pull_state(store: Store, lake: Path, only: frozenset[str] | None = None) -> int:
     """Unpack each stored source's _state.json (plan, counts, finished-part markers) into the
     local lake. Returns the number of files written. Never overwrites a local file."""
-    written = 0
     _, sources = store.list_dir("")
-    for src in sorted(s for s in sources if only is None or s in only):
+
+    def one(src: str) -> int:
+        written = 0
         files, _ = store.list_dir(f"{src}/")
         if BUNDLE not in files:
-            continue
+            return 0
         bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
         for rel, text in bundle.items():
             dest = lake / src / rel
@@ -245,7 +324,10 @@ def pull_state(store: Store, lake: Path, only: frozenset[str] | None = None) -> 
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text)
             written += 1
-    return written
+        return written
+
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return sum(pool.map(one, sorted(s for s in sources if only is None or s in only)))
 
 
 def pull_parts(
@@ -253,7 +335,7 @@ def pull_parts(
 ) -> int:
     """Download a source's stored Parquet parts that are missing locally (or differ in size),
     for analysis on a machine that did not build them. Returns files written."""
-    written = 0
+    jobs: list[tuple[str, Path]] = []
     for src in sources:
         top, folders = store.list_dir(f"{src}/")
         counts = lake / src / "_counts.json"
@@ -264,6 +346,9 @@ def pull_parts(
             if "_counts.json" in bundle:
                 counts.parent.mkdir(parents=True, exist_ok=True)
                 counts.write_text(bundle["_counts.json"])
+        if folders:
+            (lake / src).mkdir(parents=True, exist_ok=True)
+            (lake / src / PULLED).write_text("not a whole build: never mirror\n")
         for table in sorted(folders):
             if table.startswith("_") or (tables and table not in tables):
                 continue
@@ -272,35 +357,32 @@ def pull_parts(
                 dest = lake / src / table / name
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                tmp = dest.with_suffix(".parquet.tmp")
-                tmp.write_bytes(store.download(f"{src}/{table}/{name}"))
-                tmp.replace(dest)
-                written += 1
-    return written
+                jobs.append((f"{src}/{table}/{name}", dest))
+    return download_all(store, jobs)
 
 
 def pull_dir(store: Store, prefix: str, local: Path) -> int:
     """Download every stored file under <prefix>/ missing locally (or differing in size) into
     `local`, sub-folders included: the inverse of push_dir. Returns files written."""
-    n = 0
-    files, dirs = store.list_dir(prefix.rstrip("/") + "/")
-    for name, size in sorted(files.items()):
-        dest = local / name
-        if dest.exists() and dest.stat().st_size == size:
-            continue
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(store.download(f"{prefix.rstrip('/')}/{name}"))
-        n += 1
+    return download_all(store, _dir_jobs(store, prefix.rstrip("/"), local))
+
+
+def _dir_jobs(store: Store, prefix: str, local: Path) -> list[tuple[str, Path]]:
+    files, dirs = store.list_dir(prefix + "/")
+    jobs = [(f"{prefix}/{name}", local / name) for name, size in sorted(files.items())
+            if not ((local / name).exists() and (local / name).stat().st_size == size)]  # fmt: skip
     for d in sorted(dirs):
-        n += pull_dir(store, f"{prefix.rstrip('/')}/{d}", local / d)
-    return n
+        jobs += _dir_jobs(store, f"{prefix}/{d}", local / d)
+    return jobs
 
 
 def pull_snapshots(store: Store, lake: Path, sources: list[str]) -> int:
     """Download a source's stored _snapshots (daily counts, listing copies) missing locally,
     so a fresh machine can build the listing history (equity.refresh). Returns files written."""
-    return sum(pull_dir(store, f"{src}/_snapshots", lake / src / "_snapshots") for src in sources)
+    with ThreadPoolExecutor(WORKERS) as pool:
+        found = pool.map(lambda s: _dir_jobs(store, f"{s}/_snapshots", lake / s / "_snapshots"),
+                         sources)  # fmt: skip
+        return download_all(store, [job for jobs in found for job in jobs])
 
 
 def push_dir(store: Store, local: Path, prefix: str, too_big: list[str] | None = None) -> int:
