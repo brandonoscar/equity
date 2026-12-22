@@ -1,0 +1,578 @@
+{
+ "attributes": [
+  {
+   "MADD1": null,
+   "MAP_PIN": "",
+   "MCITY": null,
+   "MDBOOK": null,
+   "MDPAGE": null,
+   "METXYR": null,
+   "MIMPRV": null,
+   "MLNAM": null,
+   "MLUSE": null,
+   "MSTATE": null,
+   "MTOTLD": null,
+   "MTOTPR": null,
+   "MZIP5": null,
+   "OBJECTID": 559334,
+   "Zoning": null
+  },
+  {
+   "MADD1": "TESTOWNER EB4032",
+   "MAP_PIN": "1-1",
+   "MCITY": "RICHMOND",
+   "MDBOOK": " 525",
+   "MDPAGE": 314,
+   "METXYR": 2024,
+   "MIMPRV": 1731600,
+   "MLNAM": "TESTOWNER 93754E",
+   "MLUSE": "72",
+   "MSTATE": "VA",
+   "MTOTLD": 9045400,
+   "MTOTPR": 10777000,
+   "MZIP5": 23219,
+   "OBJECTID": 559335,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 1E9ED6",
+   "MAP_PIN": "11-1",
+   "MCITY": "ATLANTA",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 11C717 LP",
+   "MLUSE": "5",
+   "MSTATE": "GA",
+   "MTOTLD": 268800,
+   "MTOTPR": 268800,
+   "MZIP5": 30309,
+   "OBJECTID": 559336,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER DBA7AE",
+   "MAP_PIN": "11-2A",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 467",
+   "MDPAGE": 736,
+   "METXYR": 2024,
+   "MIMPRV": 523400,
+   "MLNAM": "TESTOWNER 4150B6",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 374300,
+   "MTOTPR": 897700,
+   "MZIP5": 23139,
+   "OBJECTID": 559337,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 468050",
+   "MAP_PIN": "11-3",
+   "MCITY": "POWHATAN",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 130500,
+   "MLNAM": "TESTOWNER D9CCAD",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 203500,
+   "MTOTPR": 334000,
+   "MZIP5": 23139,
+   "OBJECTID": 559338,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 54AA4C",
+   "MAP_PIN": "11-3A",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 256",
+   "MDPAGE": 358,
+   "METXYR": 2024,
+   "MIMPRV": 276700,
+   "MLNAM": "TESTOWNER 4F9528",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 109200,
+   "MTOTPR": 385900,
+   "MZIP5": 23139,
+   "OBJECTID": 559339,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 1BAD1C",
+   "MAP_PIN": "11-4",
+   "MCITY": "POWHATAN",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 347700,
+   "MLNAM": "TESTOWNER 1FAD7F",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 233400,
+   "MTOTPR": 581100,
+   "MZIP5": 23139,
+   "OBJECTID": 559340,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER F4F46A",
+   "MAP_PIN": "11-4A",
+   "MCITY": "MADISON HEIGHTS",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 5CE5C6",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 9000,
+   "MTOTPR": 9000,
+   "MZIP5": 24572,
+   "OBJECTID": 559341,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 2CECD1",
+   "MAP_PIN": "11-5",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 848",
+   "MDPAGE": 53,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER B8AFAC",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 82500,
+   "MTOTPR": 82500,
+   "MZIP5": 23139,
+   "OBJECTID": 559342,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER B836C7",
+   "MAP_PIN": "12-1",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 389",
+   "MDPAGE": 830,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER D8CB6A",
+   "MLUSE": "6",
+   "MSTATE": "VA",
+   "MTOTLD": 277600,
+   "MTOTPR": 277600,
+   "MZIP5": 23139,
+   "OBJECTID": 559343,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER C79ACA",
+   "MAP_PIN": "12-1-1",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 150",
+   "MDPAGE": 310,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 59052F",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 119200,
+   "MTOTPR": 119200,
+   "MZIP5": 23139,
+   "OBJECTID": 559344,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 325AFA",
+   "MAP_PIN": "12-1-2",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 787",
+   "MDPAGE": 39,
+   "METXYR": 2024,
+   "MIMPRV": 530300,
+   "MLNAM": "TESTOWNER 567F1A",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 130300,
+   "MTOTPR": 660600,
+   "MZIP5": 23139,
+   "OBJECTID": 559345,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 61234B",
+   "MAP_PIN": "12-1-3",
+   "MCITY": "BALTIMORE",
+   "MDBOOK": " 478",
+   "MDPAGE": 570,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER C5CFE5",
+   "MLUSE": "2",
+   "MSTATE": "MD",
+   "MTOTLD": 104200,
+   "MTOTPR": 104200,
+   "MZIP5": 21229,
+   "OBJECTID": 559346,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 61234B",
+   "MAP_PIN": "12-1-4",
+   "MCITY": "BALTIMORE",
+   "MDBOOK": " 478",
+   "MDPAGE": 570,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER C5CFE5",
+   "MLUSE": "2",
+   "MSTATE": "MD",
+   "MTOTLD": 70800,
+   "MTOTPR": 70800,
+   "MZIP5": 21229,
+   "OBJECTID": 559347,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 1E22BD",
+   "MAP_PIN": "12-1-5",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 649",
+   "MDPAGE": 330,
+   "METXYR": 2024,
+   "MIMPRV": 97900,
+   "MLNAM": "TESTOWNER DD082E",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 129200,
+   "MTOTPR": 227100,
+   "MZIP5": 23139,
+   "OBJECTID": 559348,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER B5B8E7",
+   "MAP_PIN": "12-10",
+   "MCITY": "POWHATAN",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 7719D1",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 75000,
+   "MTOTPR": 75000,
+   "MZIP5": 23139,
+   "OBJECTID": 559349,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER B5B8E7",
+   "MAP_PIN": "12-11",
+   "MCITY": "POWHATAN",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 7719D1",
+   "MLUSE": "5",
+   "MSTATE": "VA",
+   "MTOTLD": 147500,
+   "MTOTPR": 147500,
+   "MZIP5": 23139,
+   "OBJECTID": 559350,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 14B936",
+   "MAP_PIN": "12-12",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 403",
+   "MDPAGE": 4,
+   "METXYR": 2024,
+   "MIMPRV": 281100,
+   "MLNAM": "TESTOWNER 5B9AD7",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 90500,
+   "MTOTPR": 371600,
+   "MZIP5": 23139,
+   "OBJECTID": 559351,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 3CF2E1",
+   "MAP_PIN": "12-12A",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 856",
+   "MDPAGE": 1206,
+   "METXYR": 2024,
+   "MIMPRV": 263100,
+   "MLNAM": "TESTOWNER C0EE04",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 133200,
+   "MTOTPR": 396300,
+   "MZIP5": 23139,
+   "OBJECTID": 559352,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 999374",
+   "MAP_PIN": "12-12B",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 842",
+   "MDPAGE": 1223,
+   "METXYR": 2024,
+   "MIMPRV": 341900,
+   "MLNAM": "TESTOWNER 1C5FFE",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 117500,
+   "MTOTPR": 459400,
+   "MZIP5": 23139,
+   "OBJECTID": 559353,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER A9FA5F",
+   "MAP_PIN": "12-12C",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 795",
+   "MDPAGE": 1708,
+   "METXYR": 2024,
+   "MIMPRV": 337100,
+   "MLNAM": "TESTOWNER 4AC434",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 117500,
+   "MTOTPR": 454600,
+   "MZIP5": 23139,
+   "OBJECTID": 559354,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 666877",
+   "MAP_PIN": "12-12D",
+   "MCITY": "POWHATAN",
+   "MDBOOK": " 798",
+   "MDPAGE": 621,
+   "METXYR": 2024,
+   "MIMPRV": 312900,
+   "MLNAM": "TESTOWNER C71AC6",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 117700,
+   "MTOTPR": 430600,
+   "MZIP5": 23139,
+   "OBJECTID": 559355,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 234002",
+   "MAP_PIN": "12-13",
+   "MCITY": "ROOSEVELT",
+   "MDBOOK": " 443",
+   "MDPAGE": 69,
+   "METXYR": 2024,
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER F3A361",
+   "MLUSE": "2",
+   "MSTATE": "NY",
+   "MTOTLD": 46800,
+   "MTOTPR": 46800,
+   "MZIP5": 11575,
+   "OBJECTID": 559356,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 55CB0E",
+   "MAP_PIN": "12-13A",
+   "MCITY": "POWHATAN",
+   "MDBOOK": null,
+   "MDPAGE": 0,
+   "METXYR": 2024,
+   "MIMPRV": 250300,
+   "MLNAM": "TESTOWNER 4B8B05",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 62200,
+   "MTOTPR": 312500,
+   "MZIP5": 23139,
+   "OBJECTID": 559357,
+   "Zoning": "A-10"
+  },
+  {
+   "MADD1": "TESTOWNER 6DFB11",
+   "MAP_PIN": "12-13B",
+   "MCITY": "POWHATAN",
+   "MDBOOK": "  99",
+   "MDPAGE": 26,
+   "METXYR": 2024,
+   "MIMPRV": 167600,
+   "MLNAM": "TESTOWNER B8F882",
+   "MLUSE": "2",
+   "MSTATE": "VA",
+   "MTOTLD": 68500,
+   "MTOTPR": 236100,
+   "MZIP5": 23139,
+   "OBJECTID": 559358,
+   "Zoning": "A-10"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  null,
+  {
+   "centroid": [
+    -77.9259548,
+    37.6782251
+   ]
+  },
+  {
+   "centroid": [
+    -78.0878319,
+    37.6092825
+   ]
+  },
+  {
+   "centroid": [
+    -78.0871798,
+    37.5995786
+   ]
+  },
+  {
+   "centroid": [
+    -78.0866745,
+    37.5957767
+   ]
+  },
+  {
+   "centroid": [
+    -78.0844198,
+    37.5957007
+   ]
+  },
+  {
+   "centroid": [
+    -78.0857648,
+    37.585721
+   ]
+  },
+  {
+   "centroid": [
+    -78.0836923,
+    37.587005
+   ]
+  },
+  {
+   "centroid": [
+    -78.0911127,
+    37.6102602
+   ]
+  },
+  {
+   "centroid": [
+    -78.0750658,
+    37.6261737
+   ]
+  },
+  {
+   "centroid": [
+    -78.069101,
+    37.5872192
+   ]
+  },
+  {
+   "centroid": [
+    -78.0686152,
+    37.5882321
+   ]
+  },
+  {
+   "centroid": [
+    -78.0682211,
+    37.589069
+   ]
+  },
+  {
+   "centroid": [
+    -78.0652226,
+    37.5882045
+   ]
+  },
+  {
+   "centroid": [
+    -78.0654418,
+    37.5863426
+   ]
+  },
+  {
+   "centroid": [
+    -78.0730158,
+    37.5985905
+   ]
+  },
+  {
+   "centroid": [
+    -78.0719105,
+    37.5999738
+   ]
+  },
+  {
+   "centroid": [
+    -78.0717848,
+    37.6051231
+   ]
+  },
+  {
+   "centroid": [
+    -78.0720914,
+    37.6020907
+   ]
+  },
+  {
+   "centroid": [
+    -78.0708695,
+    37.6042616
+   ]
+  },
+  {
+   "centroid": [
+    -78.0698631,
+    37.6030962
+   ]
+  },
+  {
+   "centroid": [
+    -78.0689746,
+    37.6020766
+   ]
+  },
+  {
+   "centroid": [
+    -78.0674759,
+    37.6013477
+   ]
+  },
+  {
+   "centroid": [
+    -78.0680576,
+    37.599946
+   ]
+  },
+  {
+   "centroid": [
+    -78.0690158,
+    37.6002328
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,38 @@
+source_id: va.shenandoah.parcels
+state: VA
+# Shenandoah County (VA) WebLogistics parcel layer ('Shenandoah_WL_P', layer 29 'Parcels'; item
+# owner localgovernmentgroup_shencogis, snippet 'GIS Mapping for Shenandoah County, VA';
+# WebLogistics is Timmons Group's county GIS viewer; 38,675 rows on 2026-12-22, data last
+# edited 2025-03-04; PIN on 38,512, MLNAM on 38,331): parcel polygons joined to the
+# Commissioner of the Revenue's real estate (CAMA) record: owner, property address and ZIP,
+# land use, deed book and page. The layer was last refreshed in March 2025: owners are as of
+# then.
+# Only rows joined to a CAMA record (MRECNO filled, 38,331) are read: the other 344 polygons
+# carry a label instead of a parcel id in PIN ('NATIONAL FOREST', 'Railroad ROW', 'VDOT').
+# OWNERADDRESS ('<line> <city>, VA <zip>', 38,322 rows) has no comma between the street line
+# and the city, so it cannot be split into line / city / ZIP and is not mapped. MFNAM (8,019
+# rows) mixes a second owner and care-of lines; not mapped. The legal description is not
+# mapped.
+layer_url: https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer/29
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "171"}
+filter: "MRECNO IS NOT NULL"   # CAMA-joined rows only (38,331)
+fields:
+  parcel_id: PIN         # '2-((A))-7'
+  owner1: MLNAM
+  situs_line1: FULL_ADDRESS
+  situs_state: {const: VA}
+  situs_zip: ZIPCODE
+  deed_book: MDBOOK
+  deed_page: MDPAGE
+extra_pii: [OWNERADDRESS, MFNAM, MDESC1, MDESC2, MGRNTR]
+value_basis: "MTOTLD / MIMPRV / MTOTPR (assessed values) are present but the layer has no tax-year field and was last refreshed 2025-03-04, so they cannot be read as current values: no values or tax_year are mapped and no assessment facts are emitted. MDBOOK / MDPAGE = the deed book and page of the last transfer (MDBOOK on 35,186 rows, MDPAGE on 21,951), carried on owner rows; SaleDate is a sale date, not a recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7218d2280a564249a567e3db86430547
+  summary: "ArcGIS Online item 'Shenandoah_WL_P' (snippet 'GIS Mapping for Shenandoah County, VA'; item owner localgovernmentgroup_shencogis, the County's account in Timmons Group's local-government hosting; the data service of the County's WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-22); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

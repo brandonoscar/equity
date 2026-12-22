@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Account_Address": "2630 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "MEHERRIN",
+   "Account_Name": "TESTOWNER ECED8D",
+   "Account_State": "VA",
+   "Account_Zip": "23954",
+   "Assessment_Year": 2024,
+   "Crt_Land": 79200,
+   "Crt_Total": 271300,
+   "OBJECTID": 404,
+   "ParcelID": "001-0A-0-1",
+   "Situs_Full_Address": "7583 TEST ST",
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "2109 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "MEHERRIN",
+   "Account_Name": "TESTOWNER D839B8",
+   "Account_State": "VA",
+   "Account_Zip": "23954",
+   "Assessment_Year": 2024,
+   "Crt_Land": 50000,
+   "Crt_Total": 297100,
+   "OBJECTID": 405,
+   "ParcelID": "001-0A-0-10",
+   "Situs_Full_Address": "5637 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": null,
+   "Account_Address2": null,
+   "Account_City": "CHESTERFIELD",
+   "Account_Name": "TESTOWNER 077D56",
+   "Account_State": "VA",
+   "Account_Zip": null,
+   "Assessment_Year": 2024,
+   "Crt_Land": 500,
+   "Crt_Total": 500,
+   "OBJECTID": 406,
+   "ParcelID": "001A2-01-24-38-30",
+   "Situs_Full_Address": null,
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "8742 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "STATEN ISLAND",
+   "Account_Name": "TESTOWNER 887A43",
+   "Account_State": "NY",
+   "Account_Zip": "10314",
+   "Assessment_Year": 2024,
+   "Crt_Land": 27200,
+   "Crt_Total": 27200,
+   "OBJECTID": 407,
+   "ParcelID": "011-04-0-6",
+   "Situs_Full_Address": null,
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "6904 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER A9AFC5",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 42500,
+   "Crt_Total": 130900,
+   "OBJECTID": 408,
+   "ParcelID": "081-0A-0-17I",
+   "Situs_Full_Address": "8730 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "7336 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER D5B1E6",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 31900,
+   "Crt_Total": 56600,
+   "OBJECTID": 409,
+   "ParcelID": "081-0A-0-17J",
+   "Situs_Full_Address": "9008 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "6557 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "BRODNAX",
+   "Account_Name": "TESTOWNER 70E0CA",
+   "Account_State": "VA",
+   "Account_Zip": "23920",
+   "Assessment_Year": 2024,
+   "Crt_Land": 79600,
+   "Crt_Total": 79600,
+   "OBJECTID": 410,
+   "ParcelID": "081-0A-0-18",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "6557 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "BRODNAX",
+   "Account_Name": "TESTOWNER 70E0CA",
+   "Account_State": "VA",
+   "Account_Zip": "23920",
+   "Assessment_Year": 2024,
+   "Crt_Land": 105000,
+   "Crt_Total": 105000,
+   "OBJECTID": 411,
+   "ParcelID": "081-0A-0-19",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "2264 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "HOPEWELL",
+   "Account_Name": "TESTOWNER 30552D",
+   "Account_State": "VA",
+   "Account_Zip": "23834",
+   "Assessment_Year": 2024,
+   "Crt_Land": 141600,
+   "Crt_Total": 141600,
+   "OBJECTID": 412,
+   "ParcelID": "081-0A-0-20",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "1556 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER F9D0CD",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 44300,
+   "Crt_Total": 170800,
+   "OBJECTID": 413,
+   "ParcelID": "081-0A-0-20A",
+   "Situs_Full_Address": "7391 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "2952 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER 1D33D7",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 9800,
+   "Crt_Total": 54400,
+   "OBJECTID": 414,
+   "ParcelID": "081-0A-0-21A",
+   "Situs_Full_Address": "2999 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "3929 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "GREEN BAY",
+   "Account_Name": "TESTOWNER 034E12",
+   "Account_State": "VA",
+   "Account_Zip": "23942",
+   "Assessment_Year": 2024,
+   "Crt_Land": 23300,
+   "Crt_Total": 23300,
+   "OBJECTID": 415,
+   "ParcelID": "004-05-0-11",
+   "Situs_Full_Address": null,
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "1115 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER E9A7E0",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 9800,
+   "Crt_Total": 64300,
+   "OBJECTID": 416,
+   "ParcelID": "081-0A-0-21B",
+   "Situs_Full_Address": "2224 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "6476 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER 9FE025",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 151200,
+   "Crt_Total": 151200,
+   "OBJECTID": 417,
+   "ParcelID": "081-0A-0-22",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (99+ ACRE)"
+  },
+  {
+   "Account_Address": "6476 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER A3BA91",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 19000,
+   "Crt_Total": 108500,
+   "OBJECTID": 418,
+   "ParcelID": "081-0A-0-23",
+   "Situs_Full_Address": "2803 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "8078 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER 64904C",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 110300,
+   "Crt_Total": 110300,
+   "OBJECTID": 419,
+   "ParcelID": "081-0A-0-26",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "2773 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "BRODNAX",
+   "Account_Name": "TESTOWNER CBE937",
+   "Account_State": "VA",
+   "Account_Zip": "23920",
+   "Assessment_Year": 2024,
+   "Crt_Land": 26800,
+   "Crt_Total": 27000,
+   "OBJECTID": 420,
+   "ParcelID": "081-0A-0-25",
+   "Situs_Full_Address": "7790 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "3983 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER 0DF6EE",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 258600,
+   "Crt_Total": 262800,
+   "OBJECTID": 421,
+   "ParcelID": "081-0A-0-24",
+   "Situs_Full_Address": "3369 TEST ST",
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (99+ ACRE)"
+  },
+  {
+   "Account_Address": "5266 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KITTY HAWK",
+   "Account_Name": "TESTOWNER 674986",
+   "Account_State": "NC",
+   "Account_Zip": "27949",
+   "Assessment_Year": 2024,
+   "Crt_Land": 143300,
+   "Crt_Total": 339200,
+   "OBJECTID": 422,
+   "ParcelID": "081-0A-0-27",
+   "Situs_Full_Address": "4692 TEST ST",
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "5266 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KITTY HAWK",
+   "Account_Name": "TESTOWNER 674986",
+   "Account_State": "NC",
+   "Account_Zip": "27949",
+   "Assessment_Year": 2024,
+   "Crt_Land": 143300,
+   "Crt_Total": 339200,
+   "OBJECTID": 423,
+   "ParcelID": "081-0A-0-29B",
+   "Situs_Full_Address": "4692 TEST ST",
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (20-99 AC)"
+  },
+  {
+   "Account_Address": "6224 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER 64904C",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 20000,
+   "Crt_Total": 20000,
+   "OBJECTID": 424,
+   "ParcelID": "081-0A-0-29A",
+   "Situs_Full_Address": "7044 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "7017 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "MEHERRIN",
+   "Account_Name": "TESTOWNER FDBF11",
+   "Account_State": "VA",
+   "Account_Zip": "23954",
+   "Assessment_Year": 2024,
+   "Crt_Land": 197700,
+   "Crt_Total": 197700,
+   "OBJECTID": 425,
+   "ParcelID": "081-0A-0-27A",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (99+ ACRE)"
+  },
+  {
+   "Account_Address": "7017 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "MEHERRIN",
+   "Account_Name": "TESTOWNER FDBF11",
+   "Account_State": "VA",
+   "Account_Zip": "23954",
+   "Assessment_Year": 2024,
+   "Crt_Land": 197700,
+   "Crt_Total": 197700,
+   "OBJECTID": 426,
+   "ParcelID": "081-0A-0-29",
+   "Situs_Full_Address": null,
+   "State_Class": "AGRICULTURAL/UNDEVELOPED (99+ ACRE)"
+  },
+  {
+   "Account_Address": "8078 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "SOUTH HILL",
+   "Account_Name": "TESTOWNER 64904C",
+   "Account_State": "VA",
+   "Account_Zip": "23970",
+   "Assessment_Year": 2024,
+   "Crt_Land": 25400,
+   "Crt_Total": 25400,
+   "OBJECTID": 427,
+   "ParcelID": "081-0A-0-28",
+   "Situs_Full_Address": "6779 TEST ST",
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  },
+  {
+   "Account_Address": "239 TEST ST",
+   "Account_Address2": null,
+   "Account_City": "KENBRIDGE",
+   "Account_Name": "TESTOWNER 98D77E",
+   "Account_State": "VA",
+   "Account_Zip": "23944",
+   "Assessment_Year": 2024,
+   "Crt_Land": 22700,
+   "Crt_Total": 22700,
+   "OBJECTID": 428,
+   "ParcelID": "011-04-0-8",
+   "Situs_Full_Address": null,
+   "State_Class": "SINGLE FAMILY RESIDENCE (SUBURBAN)"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Lunenburg_WL_P/FeatureServer/10",
+ "shapes": [
+  {
+   "centroid": [
+    -78.3942933,
+    37.0873131
+   ]
+  },
+  {
+   "centroid": [
+    -78.3882379,
+    37.0866633
+   ]
+  },
+  {
+   "centroid": [
+    -78.4055594,
+    37.085651
+   ]
+  },
+  {
+   "centroid": [
+    -78.2809168,
+    37.0818652
+   ]
+  },
+  {
+   "centroid": [
+    -78.0498328,
+    36.8275504
+   ]
+  },
+  {
+   "centroid": [
+    -78.0470308,
+    36.8267389
+   ]
+  },
+  {
+   "centroid": [
+    -78.0548989,
+    36.8232919
+   ]
+  },
+  {
+   "centroid": [
+    -78.0548989,
+    36.8232919
+   ]
+  },
+  {
+   "centroid": [
+    -78.0485842,
+    36.8230826
+   ]
+  },
+  {
+   "centroid": [
+    -78.0479346,
+    36.8249061
+   ]
+  },
+  {
+   "centroid": [
+    -78.0426557,
+    36.8243034
+   ]
+  },
+  {
+   "centroid": [
+    -78.2811888,
+    37.0854728
+   ]
+  },
+  {
+   "centroid": [
+    -78.0429459,
+    36.8241665
+   ]
+  },
+  {
+   "centroid": [
+    -78.040834,
+    36.8188731
+   ]
+  },
+  {
+   "centroid": [
+    -78.0443101,
+    36.8209288
+   ]
+  },
+  {
+   "centroid": [
+    -78.0520166,
+    36.8153236
+   ]
+  },
+  {
+   "centroid": [
+    -78.05103,
+    36.8120992
+   ]
+  },
+  {
+   "centroid": [
+    -78.047837,
+    36.8162739
+   ]
+  },
+  {
+   "centroid": [
+    -78.0549779,
+    36.8100229
+   ]
+  },
+  {
+   "centroid": [
+    -78.0516381,
+    36.8105812
+   ]
+  },
+  {
+   "centroid": [
+    -78.0531607,
+    36.8069682
+   ]
+  },
+  {
+   "centroid": [
+    -78.0524559,
+    36.8097886
+   ]
+  },
+  {
+   "centroid": [
+    -78.0484008,
+    36.8086011
+   ]
+  },
+  {
+   "centroid": [
+    -78.0544762,
+    36.8065795
+   ]
+  },
+  {
+   "centroid": [
+    -78.279629,
+    37.0805465
+   ]
+  }
+ ],
+ "where": "(Account_Name IS NOT NULL) AND (1=1)"
+}

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1882). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1890). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -34,7 +34,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
-| MI | 83 | 36 | 60 | 1 | parcels (35), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
+| MI | 83 | 37 | 61 | 1 | parcels (36), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 63 | 75 | 12 | parcels (63), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
@@ -57,7 +57,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 52 | 95 | 23 | parcels (18), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 40 | 63 | 4 | parcels (39), sales (10), tax (4), other (10) | other (4) |
+| VA | 133 | 47 | 70 | 4 | parcels (46), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 16 | 32 | 11 | parcels (8), recorder (5), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -874,6 +874,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Midland County | 26111 | Parcels / owners | `mi.midland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 26115 | Parcels / owners | `mi.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montcalm County | 26117 | Parcels / owners | `mi.montcalm.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Muskegon County | 26121 | Parcels / owners | `mi.muskegon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Newaygo County | 26123 | Parcels / owners | `mi.newaygo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Oakland County | 26125 | Parcels / owners | `mi.oakland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Oceana County | 26127 | Parcels / owners | `mi.oceana.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1855,6 +1856,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Alexandria city | 51510 | Parcels / owners | `va.alexandria_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Amherst County | 51009 | Parcels / owners | `va.amherst.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Appomattox County | 51011 | Parcels / owners | `va.appomattox.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Augusta County | 51015 | Parcels / owners | `va.augusta.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Campbell County | 51031 | Parcels / owners | `va.campbell.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Charlottesville city | 51540 | Parcels / owners | `va.charlottesville_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chesapeake city | 51550 | Parcels / owners | `va.chesapeake_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1872,6 +1874,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Franklin city | 51620 | Parcels / owners | `va.franklin_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gloucester County | 51073 | Parcels / owners | `va.gloucester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hanover County | 51085 | Parcels / owners | `va.hanover.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Harrisonburg city | 51660 | Parcels / owners | `va.harrisonburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Parcels / owners | `va.henrico.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Sales / transfers | `va.henrico.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Isle of Wight County | 51093 | Parcels / owners | `va.isle_of_wight.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1880,6 +1883,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Lexington city | 51678 | Parcels / owners | `va.lexington_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Loudoun County | 51107 | Parcels / owners | `va.loudoun.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Louisa County | 51109 | Parcels / owners | `va.louisa.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lunenburg County | 51111 | Parcels / owners | `va.lunenburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Parcels / owners | `va.lynchburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Sales / transfers | `va.lynchburg.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
@@ -1895,6 +1899,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Norfolk city | 51710 | Other | `va.norfolk.permits` | api | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Other | `va.norfolk.short_term_rentals` | api | free | by hand |  |  |  |  |  |
 | Portsmouth city | 51740 | Parcels / owners | `va.portsmouth_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Powhatan County | 51145 | Parcels / owners | `va.powhatan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Prince Edward County | 51147 | Parcels / owners | `va.prince_edward.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Prince William County | 51153 | Parcels / owners | `va.prince_william.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pulaski County | 51155 | Parcels / owners | `va.pulaski.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1903,8 +1908,10 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Richmond city | 51760 | Other | `va.richmond.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Roanoke County | 51161 | Parcels / owners | `va.roanoke_county.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Roanoke County | 51161 | Sales / transfers | `va.roanoke_county.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Shenandoah County | 51171 | Parcels / owners | `va.shenandoah.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spotsylvania County | 51177 | Parcels / owners | `va.spotsylvania.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spotsylvania County | 51177 | Sales / transfers | `va.spotsylvania.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Stafford County | 51179 | Parcels / owners | `va.stafford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Staunton city | 51790 | Parcels / owners | `va.staunton_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Suffolk city | 51800 | Parcels / owners | `va.suffolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Virginia Beach city | 51810 | Parcels / owners | `va.virginia_beach_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1912,6 +1919,7 @@ Cost model as the source rows state it: free (1882). Adapters never log in or pa
 | Virginia Beach city | 51810 | Tax | `va.virginia_beach.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Virginia Beach city | 51810 | Other | `va.virginia_beach.building_permit_applications` | arcgis | free | by hand |  |  |  |  |  |
 | Williamsburg city | 51830 | Parcels / owners | `va.williamsburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Winchester city | 51840 | Parcels / owners | `va.winchester_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 51199 | Parcels / owners | `va.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## VT

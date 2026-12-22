@@ -1,0 +1,42 @@
+source_id: va.winchester_city.parcels
+state: VA
+# City of Winchester (VA) 'Parcels' (Winchester/Parcels MapServer layer 0 on the City's own
+# gis.winchesterva.gov server; 10,376 rows on 2026-12-22, TAX_MAP, MLNAM, FULLADDR and MDBOOK on
+# every row): parcel polygons joined (by PID, the record number) to the Commissioner of the
+# Revenue's real estate (CAMA) record: owner, owner mailing address, property address, land /
+# improvement / total values, land use, zoning, deed book and page.
+# MFNAM (3,651 rows) mixes a second owner and care-of lines, so it is not mapped as a second
+# owner; MADD2 (788 rows) is not mapped. The legal description (MDESC1) is not mapped.
+layer_url: https://gis.winchesterva.gov/arcgis/rest/services/Winchester/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md (MapServer)
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "840"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TAX_MAP     # '173-01-K-   9-    >' as published (map, double circle, block, lot)
+  owner1: MLNAM
+  mail_line1: MADD1
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP5
+  situs_line1: FULLADDR
+  situs_city: MPRCIT
+  situs_state: MPRSTA
+  situs_zip: MPRZP1
+  land_value: MTOTLD
+  bldg_value: MIMPRV
+  total_value: MTOTPR
+  land_use_code: MLUSE
+  zoning: MZONE
+  deed_book: MDBOOK
+  deed_page: MDPAGE
+extra_pii: [MFNAM, MADD2, MDESC1, MSTRT, MHSE_, MGRNTR]
+value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (METXYR reads 2023 on every filled row and is not a roll year of the current values). MASSLU (land-use value), MSELLP / DATESOLD (last sale price and date) and the building fields are not mapped. MDBOOK / MDPAGE = the deed book and page of the last transfer, carried on owner rows; DATESOLD is a sale date, not a recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ac5bf0f241864124a4ed112864d94d4b
+  summary: "City of Winchester, Virginia ArcGIS Online organization (urlKey winchestercity, item owner cwpublisher, the City's open data hub publisher) item 'Parcels' (parcel boundaries 'with real estate assessment information attached ... maintained by the City's Commissioner of the Revenue'), public MapServer on the City's own server, no login, token or fee. Item licenseInfo (read 2026-12-22): 'This work is licensed under a Creative Commons Attribution 4.0 International License', plus a no-warranty and Va. Code 54.1-402 survey disclaimer. Attribution: City of Winchester, Virginia. gis.winchesterva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
