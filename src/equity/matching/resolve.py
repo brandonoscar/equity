@@ -2387,6 +2387,8 @@ STATES: dict[str, dict[str, Any]] = {
            # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
                      "mn.wright.parcel_sales", "mn.mower.comparable_sales",
+                     # Clay sales (seller, buyer, deed type), PIN dashed to county_pin.
+                     "mn.clay.parcel_sales",
                      "mn.statewide.last_sale", "mn.minneapolis.property_sales",
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
@@ -2430,7 +2432,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "az.yavapai.parcels", "az.yuma.parcels", "az.apache.parcels",
                                "az.gila.parcels", "az.graham.parcels", "az.greenlee.parcels",
                                "az.la_paz.parcels", "az.navajo.parcels",
-                               "az.santa_cruz.parcels"]},
+                               "az.santa_cruz.parcels"],
+                    # Coconino recent sales (price, no names), keyed as APN.
+                    "deeds": ["az.coconino.property_sales"]},
     "GA": {"debtors": ["ga.cobb.delinquent_taxes", "ga.albany.delinquent_taxes",
                        "ga.gwinnett.delinquent_taxes", "ga.dekalb.delinquent_taxes",
                        "ga.richmond.delinquent_taxes"],
@@ -2612,7 +2616,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "deeds": ["oh.cuyahoga.last_transfer", "oh.cuyahoga.parcel_sales",
                               "oh.clermont.property_sales", "oh.franklin.transfers_010",
                               "oh.franklin.transfers_020_277", "oh.franklin.transfers_410_610",
-                              "oh.stark.property_sales"],
+                              "oh.stark.property_sales",
+                              # Summit 2014-2020 sales (grantor, grantee, no instrument) by
+                              # parcelid; Licking transfers 2022 on (names, instrument) by Parcel.
+                              "oh.summit.parcel_sales_2014_2020", "oh.licking.transfers"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
     "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
                     "courts": FEDERAL_COURTS,
@@ -2671,7 +2678,9 @@ STATES: dict[str, dict[str, Any]] = {
                     "de.revenue.top_delinquent_personal",
                        "de.revenue.top_delinquent_business"],
            "owners": ["de.kent.parcels", "de.newcastle.parcels", "de.sussex.parcels"],
-           "courts": FEDERAL_COURTS},
+           "courts": FEDERAL_COURTS,
+           # New Castle residential sales (price, deed book/page, no names) by PARCELNO.
+           "deeds": ["de.new_castle.property_sales"]},
     # Maricopa: tax liens the annual sale did not sell (State-held), owed by the APN's owner;
     # sheriff's sales (CivilView) name the judgment defendants and the property address.
     "AZ-MARICOPA": {"debtors": ["az.maricopa.delinquent_tax_parcels",

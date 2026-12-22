@@ -1,0 +1,44 @@
+source_id: oh.licking.transfers
+state: OH
+county_fips: "39089"
+# Licking County OH Auditor "Sales" MapServer (county ArcGIS Server gis.lickingcounty.gov, folder
+# Auditor; 10 layers, '2022 Sales (Valid)' to '2026 Transfers (Not Valid)', 19,570 rows on
+# 2026-12-22): every parcel transferred in the year, valid sales and other transfers, joined to
+# the parcel's last three transfers (T1 = latest, T2, T3) with seller (TnFrom), buyer (TnTo),
+# date, instrument type and number, sale amount and the Auditor's valid flag. Only T1 is read:
+# the layers are a live join, so T1 is the parcel's latest transfer today (a parcel in the 2022
+# layer that sold again in 2026 carries the 2026 transfer in T1, its 2022 one in T2, not read).
+# The uid (instrument number + parcel) makes a transfer that sits in several layers one
+# instrument. Loaded as DEED instruments (grantor = T1From, grantee = T1To) on 39089-<Parcel>
+# (= oh.licking.parcels Parcel). Owner, mailing and site address columns are not read.
+api: arcgis
+layer_urls:
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/0
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/1
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/2
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/3
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/4
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/5
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/6
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/7
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/8
+  - https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer/9
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel, T1From, T1To, T1Date, T1TransferType, T1InstrumentType, T1Instrument,
+         T1SaleAmount, T1Valid, T1Parcels]
+date_field: T1Date
+uid: [T1Instrument, Parcel]
+doc_type: DEED
+doc_type_raw: {field: T1InstrumentType}
+consideration: T1SaleAmount
+facts: {sale_qualified: T1Valid, parcels_in_sale: T1Parcels}
+parties:
+  - {role: grantor, name: T1From}
+  - {role: grantee, name: T1To}
+parcel: {kind: pin, field: Parcel, county_fips: "39089"}   # = oh.licking.parcels Parcel
+terms:
+  url: https://gis.lickingcounty.gov/server/rest/services/Auditor/Sales/MapServer
+  summary: "Licking County (OH) Auditor 'Sales' MapServer on the county's own gis.lickingcounty.gov ArcGIS Server (the server and folder of oh.licking.parcels), public, free, no login, token or fee. The service has no copyright text, description or use constraint (read 2026-12-22), and no ArcGIS Online item registers it: no license grant, resale or redistribution clause found. gis.lickingcounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

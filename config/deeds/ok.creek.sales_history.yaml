@@ -1,0 +1,30 @@
+source_id: ok.creek.sales_history
+state: OK
+county_fips: "40037"
+# Creek County OK Assessor "CAMA Sales view" (ArcGIS Online, Creek County Assessor organisation;
+# table 4 'Sales', 85,608 rows on 2026-12-22, sale dates 1980-06-23 to 2026-09-17): every sale
+# in the Assessor's CAMA system with the seller's name, sale price, book-page and the county
+# clerk instrument number ('I-2020-006216'), keyed by the Assessor's account number. Loaded as
+# DEED instruments (grantor = SellerName; the buyer is not published) on 40037-<Account>. No
+# Creek County owner layer is in the repo, so no run reads it yet.
+api: arcgis
+layer_url: https://services9.arcgis.com/VmD080l0BEMle6aa/arcgis/rest/services/CAMA_Sales_view/FeatureServer/4
+order_by: [OBJECTID]
+select: [OBJECTID, Account, SaleDate, SalePrice, BookPage, InstrumentNumber, SellerName,
+         FilingDate]
+date_field: SaleDate
+partition: oid                 # object ids run 1 to 85,608
+oid_window: 10000
+uid: [InstrumentNumber, Account, SaleDate]
+doc_type: DEED
+doc_type_raw: Creek County OK assessor sale
+consideration: SalePrice
+parties:
+  - {role: grantor, name: SellerName}
+parcel: {kind: pin, field: Account, county_fips: "40037"}   # Assessor account; no owner layer yet
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e123529f09d14a9180286eb97d54336b
+  summary: "Creek County OK Assessor ArcGIS organisation item 'CAMA Sales view' (owner mapping_creekassessor), public hosted feature service, free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-22): no license grant, use, resale or redistribution clause. services9.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

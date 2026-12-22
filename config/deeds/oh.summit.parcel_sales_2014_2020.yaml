@@ -1,0 +1,32 @@
+source_id: oh.summit.parcel_sales_2014_2020
+state: OH
+county_fips: "39153"
+# Summit County OH "Tax_Parcel_Sales2099" (ArcGIS Online, Summit County GIS organisation, the
+# same org as oh.summit.parcels; 52,497 rows on 2026-12-22, transfer dates 2014-01-02 to
+# 2020-12-31): the Fiscal Office's sales of the 2014-2020 reappraisal cycle with grantor,
+# grantee and sale amount. A closed archive (item last modified 2024-12). liber, page,
+# docname and recorddt are published empty, so there is no instrument number: the uid is the
+# parcel, date and price. Loaded as DEED instruments (grantor, grantee) on 39153-<parcelid>
+# (= oh.summit.parcels parcelid). The property address is not read.
+api: arcgis
+layer_url: https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/Tax_Parcel_Sales2099/FeatureServer/0
+order_by: [ESRI_OID]
+select: [ESRI_OID, parcelid, transdt, grantor, grantee, saleamnt, saletype, cvttxcd]
+date_field: transdt
+partition: oid                 # object ids run 1 to 52,497
+oid_window: 10000
+uid: [parcelid, transdt, saleamnt]
+doc_type: DEED
+doc_type_raw: Summit County OH Fiscal Office sale (2014-2020)
+consideration: saleamnt
+facts: {sale_validity: saletype}
+parties:
+  - {role: grantor, name: grantor}
+  - {role: grantee, name: grantee}
+parcel: {kind: pin, field: parcelid, county_fips: "39153"}   # = oh.summit.parcels parcelid
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6e701fda73ca41bb9948973488ac70d9
+  summary: "County of Summit GIS ArcGIS organisation (services3.arcgis.com/3Ukh5HzAdI6WZ3KP, the org that publishes oh.summit.parcels) item 'Tax_Parcel_Sales2099' (owner spatri21), public hosted feature service, free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-22): no license grant, use, resale or redistribution clause. services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

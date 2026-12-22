@@ -1,0 +1,32 @@
+source_id: mi.midland.parcel_sales
+state: MI
+county_fips: "26111"
+# Midland County MI "ParcelSalesFinalPublic" (ArcGIS Online, COUNTY OF MIDLAND, MI organisation;
+# 23,849 rows on 2026-12-22, sale dates 1950 to 2026-12-11, 19,471 with a grantor): the
+# equalization sales file with grantor, grantee, sale price, instrument type (WD, QC, ...),
+# liber/page and the terms of sale ("03-ARM'S LENGTH"). Loaded as DEED instruments (grantor,
+# grantee) on 26111-<ParcelNumber> ('040-390-500-120-00'). No Midland County owner layer is in
+# the repo, so no run reads it yet. The property address is not read.
+api: arcgis
+layer_url: https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/ParcelSalesFinalPublic/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, SalePrice, Instrument, TermsOfSaleListNum, LiberPage,
+         Grantor, Grantee]
+date_field: SaleDate
+partition: oid                 # object ids run 1 to 23,849
+oid_window: 10000
+uid: [LiberPage, ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: Instrument}
+consideration: SalePrice
+facts: {sale_validity: TermsOfSaleListNum}
+parties:
+  - {role: grantor, name: Grantor}
+  - {role: grantee, name: Grantee}
+parcel: {kind: pin, field: ParcelNumber, county_fips: "26111"}   # no owner layer yet
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ddb94662f39a4d8297ff45a4aa440cf0
+  summary: "COUNTY OF MIDLAND, MI ArcGIS organisation item 'ParcelSalesFinalPublic' (owner ahart_midlandcounty), public hosted feature service, free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-22): no license grant, use, resale or redistribution clause. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

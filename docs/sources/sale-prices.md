@@ -22,6 +22,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | AL | `al.houston.last_deed` | Houston County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AL | `al.lauderdale.last_deed` | Lauderdale County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AZ | `az.maricopa.last_sale` (new) | Maricopa County | latest deed and sale | DEED_DATE, all years | 1,760,318 deeds, 871,170 with a price | none | `AZ-MARICOPA` |
+| AZ | `az.coconino.property_sales` (batch 5) | Coconino County | assessor recent sales (validity code) | 2025-01 to 2026-11 | 4,612 | none | `AZ-COUNTIES` |
 | CO | `co.statewide.last_sale` (new) | 22 of the 44 public counties send a sale | latest sale | all years | 1,414,187 dated sales | none | `CO` |
 | CO | `co.adams.property_sales` | Adams County | every sale | 1901 on | 770,885 | seller, buyer | `CO` |
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |
@@ -30,6 +31,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.cheyenne.account_sales` (batch 3) | Cheyenne County | every sale | all years | 28,065 | seller, buyer | not read (Cheyenne is not in `co.statewide.parcels`) |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
+| DE | `de.new_castle.property_sales` (batch 5) | New Castle County | residential sales (deed book/page), 15 yearly layers | 1982-84, 2013 to 2026 | 111,117 | none | `DE` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | FL | `fl.hillsborough.property_sales` (batch 3) | Hillsborough County | each parcel's latest sale in the year (5 yearly layers) | 2022 to 2026 | 37,313 + 34,838 + 37,275 + 41,353 + 33,532 | none (OWNER is the current owner) | `FL` |
@@ -42,10 +44,12 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
 | MD | `md.sdat.transfers_1`, `_2`, `_3` | statewide | three latest transfers per account | 1950 on | 2.43M accounts | seller | `MD-BALTIMORE`, `MD-COUNTIES` |
 | MI | `mi.detroit.property_sales` | Detroit | every sale | 2011 on | 545,455 | seller, buyer | `MI-DETROIT` |
+| MI | `mi.midland.parcel_sales` (batch 5) | Midland County | equalization sales (liber/page, instrument type) | 1950 to 2026-12 | 23,849 (19,471 with a seller) | seller, buyer | not read (no Midland owner layer) |
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.wright.parcel_sales` (batch 3) | Wright County | sales (eCRV number) | 1900 to 2026-10 | 56,421 | seller, buyer | `MN` |
 | MN | `mn.mower.comparable_sales` (batch 4) | Mower County | assessor sales (recording and eCRV numbers) | to 2026-12 | 29,736 | none | `MN` |
+| MN | `mn.clay.parcel_sales` (batch 5) | Clay County | assessor sales (deed type) | 1988-07 to 2026-09 | 18,257 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
 | NC | `nc.buncombe.property_sales` (batch 3) | Buncombe County | every sale (deed book/page) | 1807 to 2026-12 | 394,216 | seller, buyer | `NC` |
 | NC | `nc.chatham.parcel_sales` (batch 3) | Chatham County | every sale | 2020 on | 27,203 | seller, buyer | `NC` |
@@ -62,6 +66,9 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | OH | `oh.franklin.transfers_010`, `_020_277`, `_410_610` | Franklin County | every transfer | 1980s on | 428,170 (one of three) | buyer | `OH-COUNTIES` |
 | OH | `oh.montgomery.qualified_sales` (batch 3) | Montgomery County | qualified sales | 2020-01 to 2026-06 | 29,016 + 24,274 (overlap in 2023) | none (published empty) | `OH` |
 | OH | `oh.stark.property_sales` | Stark County | every sale | 2001 on | 306,601 | seller, buyer | `OH-COUNTIES` |
+| OH | `oh.summit.parcel_sales_2014_2020` (batch 5) | Summit County | sales of the 2014-2020 cycle (no instrument number) | 2014-01 to 2020-12 | 52,497 | seller, buyer | `OH-COUNTIES` |
+| OH | `oh.licking.transfers` (batch 5) | Licking County | every transfer, each parcel's latest (T1) read, 10 yearly layers | 2022 to 2026 | 19,570 (valid and not valid) | seller, buyer | `OH-COUNTIES` |
+| OK | `ok.creek.sales_history` (batch 5) | Creek County | every assessor sale (book-page, clerk instrument number) | 1980-06 to 2026-09 | 85,608 | seller | not read (no Creek owner layer) |
 | OR | `or.jackson.latest_sales` | Jackson County | latest sale | 2002 on | 60,577 | seller, buyer | `OR` |
 | PA | `pa.philadelphia.rtt` | Philadelphia | every document (realty transfer tax) | per adapter | not counted | grantor, grantee | `PA` |
 | PA | `pa.allegheny.property_sales` | Allegheny County | every deed | 2012 on | 508,924 | none | `PA-ALLEGHENY` |
@@ -429,3 +436,53 @@ Checked and not added:
 Code meanings TODO(Brandon): Pitt SALE_TYPE codes (SLTYPKG, SLTYLND, ...) and the Mower and
 Pottawattamie NUTC codes are not defined in their tables; loaded as published.
 
+## Batch 5: more county sales files (2026-12-22)
+
+A third pass on 2026-12-22: the batch 4 survey's remaining candidates, then ArcGIS Online and
+Hub searches for sales, transfers, deeds, conveyances and sales history layers published by
+counties, and the Socrata Discovery API (nothing new there). Terms and robots.txt were read on
+2026-12-22 (each config's `terms`). Key checks against the owner layer, from a live sample of
+both ids:
+
+| Source | Run | Key check |
+|---|---|---|
+| `mn.clay.parcel_sales` | `MN` | PIN with dashes added ('010011401' -> '01-001-1401') = `mn.statewide.parcels` county_pin |
+| `oh.summit.parcel_sales_2014_2020` | `OH-COUNTIES` | parcelid ('4601371') = `oh.summit.parcels` parcelid (found) |
+| `oh.licking.transfers` | `OH-COUNTIES` | Parcel ('001-000336-00.012') = `oh.licking.parcels` Parcel (same server) |
+| `de.new_castle.property_sales` | `DE` | PARCELID ('0600400010') = `de.newcastle.parcels` PARCELNO (found) |
+| `az.coconino.property_sales` | `AZ-COUNTIES` | APN ('11357202') = `az.coconino.parcels` APN (found) |
+
+Not wired: `ok.creek.sales_history` (Assessor account number) and `mi.midland.parcel_sales`
+(ParcelNumber): the repo has no Creek or Midland owner layer yet.
+
+Notes for the owner: the Ottawa licence (worldwide, commercial use allowed) requires the
+attribution "Data provided by Ottawa County, Michigan (Geospatial Insights & Solutions)"
+(`use_restrictions: [attribution_required]`). The Nassau Property Appraiser sells CAMA and GIS
+extract files on order; the free hosted SaleHistory layer read here is not one of them.
+Licking's layers are a live join to each parcel's last three transfers, so only the latest
+(T1) is read; earlier transfers of a parcel in an older layer are lost when it sells again.
+Ottawa publishes only arm's-length sales.
+
+Checked and not added:
+
+| Candidate | Why not |
+|---|---|
+| Mecklenburg County NC | robots.txt names ClaudeBot. |
+| King County WA | Terms require an RCW acknowledgement before use. |
+| Weld County CO Sales (856k rows) | "developed solely for internal use only by Weld County". |
+| Kitsap County WA Date_of_Sale_Table | licenseInfo: non-commercial use. |
+| Lynchburg VA Transfers (196k rows) | The policy page sits behind a Cloudflare bot check. |
+| Forsyth County NC SalesApp_Hosted | The Hub "Terms of Use" link is a placeholder (dead link). |
+| Alameda County CA Ownership Transfer List | The Hub terms page renders only with JavaScript and could not be read. |
+| Peoria County IL Residential_Sales | licenseInfo says only "License Agreement" with no text. |
+| Greene County OH Sales | "appraisal and taxing purposes only". |
+| Marion County FL sales | A staff member's personal account (not the county org), month-only dates. |
+| Snohomish County WA Recent Property Sales | Three years of residential sales, no names, month-only dates. |
+| City of St. Louis MO sales | Its date format needs an adapter change. |
+| Benton County WA Sales_chg_of_owner | Ends in 2022 and duplicates `wa.benton.sales_history`. |
+| Hartford CT Real Estate Sales | ParcelID ('121-698-063') does not match the CT CAMA_Link; no link. |
+| Lowndes GA Sales23 | One year (2022, 5,972 rows) from a regional commission account. |
+| Small or unlinkable layers | Pasquotank NC, Muskegon MI, Tompkins NY, Lane OR (under 5k rows each); Union OH (latest sale per parcel); Sarasota FL (no names or instrument); Dukes MA (no parcel id); Tazewell IL (sales-ratio sample); Clarke GA (2018 only); Dougherty GA (no names). |
+
+Code meanings TODO(Brandon): Nassau instr_cd and qu_cd, Coconino VALIDITY and Summit saletype
+codes are not defined in their layers; loaded as published.

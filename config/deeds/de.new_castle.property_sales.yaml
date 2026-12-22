@@ -1,0 +1,43 @@
+source_id: de.new_castle.property_sales
+state: DE
+county_fips: "10003"
+# New Castle County DE "PropertySales" MapServer (county ArcGIS Server gis.nccde.org, folder
+# BaseMaps; 15 layers '2026 Residential Sales' to '2013 Residential Sales' plus '1982-84
+# Residential Sales', 111,117 rows on 2026-12-22): the county's residential sales with the sale
+# amount and date and the recorded deed reference (DEEDBOOK is the recording date and DEEDPAGE
+# the instrument number since 1996: '20250225' / '0012921'). No names. Loaded as DEED
+# instruments with no parties on 10003-<PARCELID> (= de.newcastle.parcels PARCELNO, the same
+# county server). The address and building columns are not read.
+api: arcgis
+layer_urls:
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/0
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/1
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/2
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/3
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/4
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/5
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/6
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/7
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/8
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/9
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/10
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/11
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/12
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/13
+  - https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer/14
+order_by: [NEW_OID]
+select: [NEW_OID, PARCELID, SALESAMT, SALESDTTM, DEEDBOOK, DEEDPAGE, MULTIDEED, CURDEED]
+date_field: SALESDTTM
+uid: [DEEDBOOK, DEEDPAGE, PARCELID]
+doc_type: DEED
+doc_type_raw: New Castle County DE residential sale
+consideration: SALESAMT
+facts: {multi_parcel_sale: MULTIDEED}
+parties: []   # no names in the layers
+parcel: {kind: pin, field: PARCELID, county_fips: "10003"}   # = de.newcastle.parcels PARCELNO
+terms:
+  url: https://gis.nccde.org/agsserver/rest/services/BaseMaps/PropertySales/MapServer
+  summary: "New Castle County DE 'PropertySales' MapServer (copyright text 'NCCDE GIS', description 'Property Sales') on the county's own gis.nccde.org ArcGIS Server (the server of de.newcastle.parcels), public, free, no login, token or fee. No ArcGIS Online item registers it; the service and its layers carry no license, use constraint or disclaimer text (read 2026-12-22): no use, resale or redistribution clause found. gis.nccde.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

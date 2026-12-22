@@ -1,0 +1,27 @@
+source_id: az.coconino.property_sales
+state: AZ
+county_fips: "04005"
+# Coconino County AZ "County Recent Sales" (ArcGIS Online, Coconino County organisation; 4,612
+# rows on 2026-12-22, sale dates 2025-01-01 to 2026-11-01): the Assessor's recent sales with
+# the sale price, validity code and property use. No names and no recording number. Loaded as
+# DEED instruments with no parties on 04005-<APN> (= az.coconino.parcels APN).
+api: arcgis
+layer_url: https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/County_Recent_Sales/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, APN, ACCOUNTNUMBER, SALEDATE, SALEPRICE, PROPERTYUSE, VALIDITY]
+date_field: SALEDATE
+partition: oid                 # object ids run 1 to 4,612
+oid_window: 5000
+uid: [APN, SALEDATE, SALEPRICE]
+doc_type: DEED
+doc_type_raw: Coconino County AZ assessor recent sale
+consideration: SALEPRICE
+facts: {sale_validity: VALIDITY}
+parties: []   # no names in the layer
+parcel: {kind: pin, field: APN, county_fips: "04005"}   # = az.coconino.parcels APN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=baed6a6f869e4ffb83d28614b48d80cd
+  summary: "Coconino County AZ organisation item 'County Recent Sales' (owner CoconinoCountyGIS, the org of az.coconino.parcels), public hosted feature service, free, no login, token or fee. Item licenseInfo and accessInformation are empty, description 'Recent Sales for Coconino County' (read 2026-12-22): no license grant, use, resale or redistribution clause. services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
