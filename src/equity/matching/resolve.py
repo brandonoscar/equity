@@ -2406,7 +2406,8 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
-           "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
+           "owners": ["ar.statewide.parcels", "ar.pulaski.parcels",
+                      "ar.garland.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels",
                                      "nd.adams.parcels",
@@ -2510,7 +2511,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "al.lawrence.parcels",
                       "al.limestone.parcels",
                       "al.st_clair.parcels",
-                      "al.winston.parcels"],
+                      "al.winston.parcels",
+                      "al.autauga.parcels"],
            "deeds": ["al.houston.last_deed", "al.lauderdale.last_deed"]},
     "AZ-COUNTIES": {"debtors": ["az.coconino.tax_liens", "az.navajo.back_tax_auction",
                                 "az.yavapai.tax_sale"],
@@ -2899,7 +2901,10 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
-                      "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
+                      "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels",
+                      "tn.hamblen.parcels",
+                      "tn.montgomery.parcels",
+                      "tn.sevier.parcels"],
            "deeds": ["tn.rutherford.last_sale"]},
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and

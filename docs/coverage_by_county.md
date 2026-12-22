@@ -6,15 +6,15 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1926). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1931). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
 | AK | 30 | 13 | 15 | 5 | parcels (13), tax (1), other (1) | parcels (4), court (1) |
-| AL | 67 | 27 | 32 | 1 | parcels (26), sales (4), tax (1), liens (1) | tax (1) |
-| AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
+| AL | 67 | 28 | 33 | 1 | parcels (27), sales (4), tax (1), liens (1) | tax (1) |
+| AR | 75 | 2 | 2 | 2 | parcels (2) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 29 | 66 | 10 | parcels (22), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 24 | 33 | 11 | parcels (13), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
@@ -54,7 +54,7 @@ Cost model as the source rows state it: free (1926). Adapters never log in or pa
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 18 | 31 | 0 | parcels (17), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 17 | 17 | 1 | parcels (17) | tax (1) |
-| TN | 95 | 5 | 15 | 2 | parcels (5), sales (4), tax (2), other (4) | parcels (2) |
+| TN | 95 | 8 | 18 | 2 | parcels (8), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 55 | 99 | 23 | parcels (22), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 47 | 70 | 4 | parcels (46), sales (10), tax (4), other (10) | other (4) |
@@ -102,6 +102,7 @@ Cost model as the source rows state it: free (1926). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 01 | Tax | `al.dor.state_held_tax_land` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Autauga County | 01001 | Parcels / owners | `al.autauga.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Baldwin County | 01003 | Parcels / owners | `al.baldwin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Blount County | 01009 | Parcels / owners | `al.blount.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Bullock County | 01011 | Parcels / owners | `al.bullock.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -141,6 +142,7 @@ Cost model as the source rows state it: free (1926). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 05 | Parcels / owners | `ar.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 05 | Tax | `ar.cosl.unsold_tax_parcels` | api | free | every 24 h, listing |  |  |  |  |  |
+| Garland County | 05051 | Parcels / owners | `ar.garland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pulaski County | 05119 | Parcels / owners | `ar.pulaski.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## AZ
@@ -1727,12 +1729,15 @@ Cost model as the source rows state it: free (1926). Adapters never log in or pa
 | Davidson County | 47037 | Other | `tn.nashville.property_standards_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.short_term_rental_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.trade_permits` | arcgis | free | by hand |  |  |  |  |  |
+| Hamblen County | 47063 | Parcels / owners | `tn.hamblen.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hamilton County | 47065 | Parcels / owners | `tn.hamilton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hamilton County | 47065 | Sales / transfers | `tn.hamilton.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Hamilton County | 47065 | Tax | `tn.hamilton.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 47065 | Tax | `tn.hamilton.personal_property_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Montgomery County | 47125 | Parcels / owners | `tn.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rutherford County | 47149 | Parcels / owners | `tn.rutherford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rutherford County | 47149 | Sales / transfers | `tn.rutherford.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Sevier County | 47155 | Parcels / owners | `tn.sevier.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 47179 | Parcels / owners | `tn.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 47179 | Sales / transfers | `tn.washington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 47187 | Parcels / owners | `tn.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |
