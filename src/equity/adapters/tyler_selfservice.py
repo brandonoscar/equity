@@ -112,7 +112,9 @@ _CAPTCHA = re.compile(
     re.I,
 )
 _CHALLENGE = re.compile(
-    r"/cdn-cgi/challenge-platform/|_Incapsula_Resource|<title>\s*Just a moment\.\.\.", re.I
+    r"/cdn-cgi/challenge-platform/|_Incapsula_Resource|<title>\s*Just a moment\.\.\."
+    r'|id="PAGE_CHECK_HUMAN"',  # Tyler's "check human" page (seen on EagleWeb, 2026-12-22)
+    re.I,
 )
 _ROW_SPLIT = 'class="ss-search-row"'
 _DOCID = re.compile(r'data-documentid="([^"]+)"')

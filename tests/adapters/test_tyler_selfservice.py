@@ -361,6 +361,7 @@ def test_a_captcha_on_the_disclaimer_raises_before_anything_is_posted() -> None:
         '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>',
         '<div class="cf-turnstile"></div>',
         "<title>Just a moment...</title><script src='/cdn-cgi/challenge-platform/x.js'></script>",
+        '<body id="PAGE_CHECK_HUMAN" class="ui-mobile-viewport">',  # Tyler's "check human" page
     ],
 )
 def test_captcha_and_bot_challenges_are_detected(page: str) -> None:
