@@ -193,3 +193,11 @@ def test_eagleweb_reads_labelled_fields_and_seller_buyer_columns() -> None:
     )
     got = ew.parse_detail(columns)
     assert (got["grantors"], got["grantees"]) == (["TESTOWNER C"], ["TESTOWNER D"])
+
+
+def test_eagleweb_stops_on_the_check_human_page() -> None:
+    from equity.adapters.recorder_platform import challenge_marker
+
+    page = '<html><body id="PAGE_CHECK_HUMAN"><div id="middle">Verify</div></body></html>'
+    assert challenge_marker(page) == 'id="PAGE_CHECK_HUMAN"'
+    assert challenge_marker('<body id="PAGE_DOC_SEARCH">') is None
