@@ -1,0 +1,36 @@
+{
+ "layer": "https://services5.arcgis.com/JzjHkPYdZx3hBL2l/arcgis/rest/services/WayneCoParcelsJan2023_view/FeatureServer/1",
+ "rows": [
+  {
+   "FID": 6154,
+   "SALEAMT": 0,
+   "SALEDATE": 1704326400000,
+   "pin": "050H20100003"
+  },
+  {
+   "FID": 6222,
+   "SALEAMT": 0,
+   "SALEDATE": 1704326400000,
+   "pin": "050H20100002"
+  },
+  {
+   "FID": 6480,
+   "SALEAMT": 0,
+   "SALEDATE": 1704326400000,
+   "pin": "050H20100001"
+  },
+  {
+   "FID": 6503,
+   "SALEAMT": 0,
+   "SALEDATE": 1704326400000,
+   "pin": "050H17300003"
+  },
+  {
+   "FID": 6507,
+   "SALEAMT": 0,
+   "SALEDATE": 1704326400000,
+   "pin": "050G18400006"
+  }
+ ],
+ "where": "SALEDATE >= DATE '2024-01-01' AND SALEDATE < DATE '2025-01-01'"
+}

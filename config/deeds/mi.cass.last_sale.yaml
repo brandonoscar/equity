@@ -1,0 +1,28 @@
+source_id: mi.cass.last_sale
+state: MI
+county_fips: "26027"
+# Cass County MI parcel layer (the layer mi.cass.parcels reads; 36,105 rows, 8,161 with SaleDate
+# on 2026-12-23): each parcel's latest sale as the layer carries it. SaleLP is the sale deed's
+# liber and page. Grantor is the seller of that sale. The newest sale is from February 2024. One
+# DEED instrument per parcel and sale date, the seller as grantor, the price as consideration (0
+# or blank = none), linked to 26027-<Parcel_Num>: the mi.cass.parcels key.
+api: arcgis
+layer_url: https://services7.arcgis.com/RCWJhRS7e7htdepo/arcgis/rest/services/county_parcels/FeatureServer/0
+order_by: [FID]
+select: [FID, Parcel_Num, SaleDate, SalePrice, SaleLP, Grantor]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Num, SaleDate]
+doc_type: DEED
+doc_type_raw: Cass County MI assessor last sale
+consideration: SalePrice
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: Parcel_Num, county_fips: "26027"}   # = mi.cass.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bec4c245317b41a3acfe0e19fd7785e6
+  summary: "Silver Creek Township (Cass County, MI) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -68,7 +68,22 @@ def test_read_whole_text_dates() -> None:
     assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
+    assert text_date("08-02-2019", "mm-dd-yyyy") == "2019-08-02"
+    assert text_date("13-02-2019", "mm-dd-yyyy") is None
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
+
+
+def test_two_digit_years_follow_the_configs_fixed_pivot(tmp_path: Path) -> None:
+    assert text_date("30-SEP-26", "dd-mon-yy", 30) == "2026-09-30"
+    assert text_date("30-JUN-94", "dd-mon-yy", 30) == "1994-06-30"
+    assert text_date("01-JAN-30", "dd-mon-yy", 30) == "1930-01-01"
+    assert text_date("30-SEP-2026", "dd-mon-yy", 30) is None
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "dd-mon-yy"}, century_pivot=30, partition="oid",
+        rewrite={})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "01-AUG-17", "span": "1", "price": 250000}]
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]
+    assert inst["recorded_on"] == date(2017, 8, 1)
 
 
 def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
@@ -87,6 +102,7 @@ def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
         ({"date_format": {"rec": "dmy"}}, "date_format"),
         ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
         ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
+        ({"date_format": {"rec": "dd-mon-yy"}, "partition": "oid"}, "century_pivot"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
     ],
 )

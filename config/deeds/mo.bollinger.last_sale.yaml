@@ -1,0 +1,28 @@
+source_id: mo.bollinger.last_sale
+state: MO
+county_fips: "29017"
+# Bollinger County MO parcel layer (the layer mo.bollinger.parcels reads; 12,563 rows, 12,563
+# with deeddate on 2026-12-23): each parcel's latest sale as the layer carries it. deeddate is
+# ISO text, book / page the deed book and page. No price is published. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, linked to 29017-<parcel>:
+# the mo.bollinger.parcels key.
+# The newest sale is from 2023.
+api: arcgis
+layer_url: https://services6.arcgis.com/TyNXxLVlxt6cnCY2/arcgis/rest/services/Dispatcher_Map_WFL1_update/FeatureServer/5
+order_by: [FID]
+select: [FID, parcel, deeddate, book, page]
+date_field: deeddate
+date_is_text: true   # ISO text: year windows compare strings
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [parcel, deeddate]
+doc_type: DEED
+doc_type_raw: Bollinger County MO assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel, county_fips: "29017"}   # = mo.bollinger.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f59a467563e44685aacf94f501da9d45
+  summary: "Bollinger County (MO) Assessor ArcGIS Online account, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
