@@ -1,0 +1,100 @@
+# Westchester County, NY: County Clerk land records index, from Westchester Records Online
+# (https://wro.westchesterclerk.com/, "Land Records"). Read by
+# src/equity/adapters/ny/westchester_land.py (platform: westchester_land; see its docstring).
+#
+# Codes read on 2026-12-23 from ten sampled days (2016-2026) and, for the rarer types, from one
+# search of each type the form lists over 2016-12 to 2026-12 (the count in its comment is party
+# rows). First party = grantors, second party = grantees: in the sample the first party of a
+# mortgage, satisfaction and federal tax lien is the owner or taxpayer (mostly people) and the
+# second the bank or the United States.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - RAG (Registered Agreement) and MAG (Mortgage Agreement) sit with the mortgage papers and
+#    may be consolidations or extensions; the index does not say, so they stay OTHER;
+#  - SMT (Sundry Mortgage) and SDE (Sundry Deed) load as MORTGAGE and DEED, the clerk's own
+#    words;
+#  - the index gives no amounts and does not say which mortgage a satisfaction ends;
+#  - JDG lists every party of the case as a first party, so no debtor is named: COURT_ORDER.
+#    The judgment docket itself is ny.westchester.civil_judgments.
+#  - types the form lists with no document in ten years (Property Tax Lien, Torrens Deed, ...)
+#    are not mapped: one would load as OTHER with an unknown_doc_code issue.
+#  - UCC filings stay OTHER, as in ny.dutchess.clerk_index.
+#  - excluded, as data minimization: wills, and "other federal liens" (district court charges:
+#    criminal fines) with their amendments and satisfactions.
+platform: westchester_land
+source_id: ny.westchester.clerk_index
+name: "Westchester County NY clerk index (Westchester Records Online, land records)"
+state: NY
+county_name: Westchester
+county_fips: "36119"
+base_url: https://wro.westchesterclerk.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 21  # as ny.westchester.civil_judgments; a built day is not re-read
+terms:
+  url: https://wro.westchesterclerk.com/policies/pv_disclaimer.html
+  summary: "Westchester Records Online, a public service of the County Clerk: the Land Records search opens from the front page without an account, CAPTCHA or fee (an account is needed only for document images, which are not read). The disclaimer gives no warranty of accuracy, says the site is a separate database from the official records and that only certified copies are equal to the originals; neither it nor the privacy policy limits automated reading, reuse or commercial use. robots.txt is not served (the request answers with the front page)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+codes:
+  DED: {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  SDE: {name: "Sundry Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  TOD: {name: "Transfer On Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  DAG: {name: "Deed Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  MTG: {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  SMT: {name: "Sundry Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  MAG: {name: "Mortgage Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  RAG: {name: "Registered Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  ASS: {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other}
+  ALR: {name: "Assignment Of L&R", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  STM: {name: "Satisfaction Mortgage", doc_type: RELEASE, grantors: borrower, grantees: lender}
+  RLS: {name: "Release Of Mortgage Premises", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  FTL: {name: "Federal Tax Lien -No Fee", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  COR: {name: "Certificate Of Release", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  DOP: {name: "Discharge Of Property Only", doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}  # 150
+  AFL: {name: "Amendment Of Ftl", doc_type: OTHER, grantors: other, grantees: other}
+  CNA: {name: "Certificate Of Non Attachment", doc_type: OTHER, grantors: other, grantees: other}  # 3
+  NCC: {name: "Notice Of Common Charges", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+  ANC: {name: "Amendment Of Notice Of Common Charges (anc)", doc_type: OTHER, grantors: other, grantees: other}
+  SCC: {name: "Satisfaction Of Common Charges", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  U1C: {name: "Ucc-1 (original)", doc_type: OTHER, grantors: other, grantees: other}
+  U3C: {name: "Ucc-3 (modified)", doc_type: OTHER, grantors: other, grantees: other}
+  UTC: {name: "Ucc Termination", doc_type: OTHER, grantors: other, grantees: other}
+  CUC: {name: "Coop Ucc-1", doc_type: OTHER, grantors: other, grantees: other}
+  LAG: {name: "Lease Agreement", doc_type: LEASE, grantors: other, grantees: other}
+  EAS: {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  DLR: {name: "Declaration", doc_type: OTHER, grantors: other, grantees: other}
+  NOA: {name: "Notice Of Appropriation", doc_type: OTHER, grantors: other, grantees: other}
+  ROT: {name: "Release Of Estate Tax", doc_type: OTHER, grantors: other, grantees: other}
+  JDG: {name: "Judgment", doc_type: COURT_ORDER, grantors: other, grantees: other}  # 337
+  ODR: {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  PAT: {name: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  RPA: {name: "Revocation Of Power Of Attorney", doc_type: OTHER, grantors: other, grantees: other}
+  AFF: {name: "Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}  # 18
+  ADG: {name: "Affidavit Of Death Of Grantor", doc_type: AFFIDAVIT, grantors: other, grantees: other}  # 2
+  AOS: {name: "Affidavit Of Service", doc_type: AFFIDAVIT, grantors: other, grantees: other}  # 1,157
+  AGR: {name: "Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 128
+  CAG: {name: "Cancellation Of Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 18
+  CTF: {name: "Certificate", doc_type: OTHER, grantors: other, grantees: other}  # 8
+  CNT: {name: "Contract", doc_type: OTHER, grantors: other, grantees: other}  # 400
+  DCN: {name: "Dedication", doc_type: OTHER, grantors: other, grantees: other}  # 36
+  LOP: {name: "Letters Of Patent", doc_type: OTHER, grantors: other, grantees: other}  # 17
+  MTO: {name: "Mortgage Tax Order (mto)", doc_type: OTHER, grantors: other, grantees: other}  # 6
+  MTP: {name: "Mortgage Tax Payment Only (mtp)", doc_type: OTHER, grantors: other, grantees: other}
+  SFD: {name: "Sheriff's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}  # 23
+  SFL: {name: "Satisfaction Of Fed Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor}  # 124
+  PCR: {name: "Partial Certificate Of Release Of Ftl (pcr)", doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}  # 783
+  PRC: {name: "Partial Revocation Of Certificate Of Release Of Ftl (prc)", doc_type: OTHER, grantors: other, grantees: other}  # 66
+  PWF: {name: "Partial Withdrawal Of Federal Tax Lien", doc_type: OTHER, grantors: other, grantees: other}  # 26
+  RDF: {name: "Revocation Of Discharge Of Federal Tax Lien", doc_type: OTHER, grantors: other, grantees: other}  # 160
+  MTX: {name: "Mortgage Tax Payment From Another County (mtx)", doc_type: OTHER, grantors: other, grantees: other}  # 245
+  NPL: {name: "Negative Pledge", doc_type: OTHER, grantors: other, grantees: other}  # 51
+  SIR: {name: "Stmt Id Of Real Property", doc_type: OTHER, grantors: other, grantees: other}  # 264
+  U5C: {name: "Ucc-5 (national Correction Statement) (u5c)", doc_type: OTHER, grantors: other, grantees: other}  # 8
+  WAV: {name: "Waiver", doc_type: OTHER, grantors: other, grantees: other}  # 17
+  WFL: {name: "Withdrawal Of Federal Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor}  # 417
+exclude_codes:
+  WLL: "Will"
+  OFL: "Other Federal Lien (district Ct Charges)"
+  AOF: "Amendment Of Ofl"
+  PSF: "Partial Satisfaction Of Ofl"

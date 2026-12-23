@@ -219,7 +219,7 @@ def test_a_challenge_stops_the_load() -> None:
 
 
 def test_changed_columns_raise() -> None:
-    with pytest.raises(RuntimeError, match="unknown judgment grid columns"):
+    with pytest.raises(RuntimeError, match="unknown grid columns"):
         w.listing({"gridHTML": "<tr><th></th><th>File No</th></tr><tr><td>x</td></tr>"})
 
 

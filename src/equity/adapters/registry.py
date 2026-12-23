@@ -136,6 +136,7 @@ from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.ny.westchester_judgments import WestchesterJudgments
+from equity.adapters.ny.westchester_land import westchester_land_adapters
 from equity.adapters.ny.westchester_pendency import WestchesterPendency
 from equity.adapters.odyssey_public_access import all_odyssey_public_access_adapters
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
@@ -294,6 +295,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
+    *westchester_land_adapters(),  # Westchester NY land records index
     *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
     *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)

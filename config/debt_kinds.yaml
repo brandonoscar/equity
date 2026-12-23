@@ -313,6 +313,7 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  ny.westchester.clerk_index: recorded_judgment_or_lien  # Westchester NY land records index
   or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
   sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink

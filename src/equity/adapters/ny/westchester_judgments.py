@@ -64,6 +64,7 @@ from equity.schema.ids import stable_id
 SOURCE_ID = "ny.westchester.civil_judgments"
 CONFIG = "courts_state/ny.westchester.civil_judgments.yaml"
 COUNTY = "36119"
+SITE = "https://wro.westchesterclerk.com/"
 LEGAL_BUTTON = "lnkLegal"
 ANY_NAME = "_"  # what the page sends when only dates are given
 BEGINS_WITH = "2"  # the page's own default match type
@@ -196,19 +197,21 @@ def answer(body: str) -> dict[str, Any]:
     return data
 
 
-def grid_cells(data: Mapping[str, Any]) -> list[tuple[list[str], str]]:
+def grid_cells(
+    data: Mapping[str, Any], columns: tuple[str, ...] = COLUMNS
+) -> list[tuple[list[str], str]]:
     """The result grid's rows: (cells, HTML). Raises when its columns are not the known ones."""
     rows = _ROW.findall(str(data.get("gridHTML") or ""))
     if not rows:
         return []
     header = tuple(text(c) for c in _CELL.findall(rows[0]))[1:]
-    if header != COLUMNS:
-        raise RuntimeError(f"unknown judgment grid columns: {header}")
+    if header != columns:
+        raise RuntimeError(f"unknown grid columns: {header}")
     out = []
     for row in rows[1:]:
         cells = [text(c) for c in _CELL.findall(row)]
-        if len(cells) != len(COLUMNS) + 1:
-            raise RuntimeError(f"unknown judgment grid row ({len(cells)} cells)")
+        if len(cells) != len(columns) + 1:
+            raise RuntimeError(f"unknown grid row ({len(cells)} cells)")
         out.append((cells, row))
     return out
 
@@ -241,23 +244,83 @@ class WestchesterTransport(SessionTransport):
         self.jar.clear()
 
 
-class WestchesterJudgments(Adapter):
+class WroSession:
+    """The site's session for one of its searches (Legal Records, Land Records). The adapter
+    that uses it sets `client` and `source_id` and calls start_session()."""
+
+    source_id: ClassVar[str]
+    button: ClassVar[str]  # the front page's button that opens the search
+    script: ClassVar[str]  # a text only the opened search page has
+    search_page: ClassVar[str]
+    client: PoliteClient
+
+    def start_session(self, client: PoliteClient | None) -> None:
+        transport = WestchesterTransport()
+        self.client = client or PoliteClient(
+            min_interval_s=float(source_params(self.source_id)["min_interval_s"]),
+            timeout_s=180.0, transport=transport.get, post_transport=transport.post,
+        )  # fmt: skip
+        self._forget = transport.forget
+        self._form: dict[str, str] | None = None
+
+    def _page(self, status: int, content: bytes, what: str) -> str:
+        page = content.decode("utf-8", "replace")
+        # A callback's answer holds case names; only a whole page can be a challenge.
+        if not page[:1].isdigit() and _CHALLENGE.search(page):
+            raise RuntimeError(f"{self.source_id}: the site now shows a challenge ({what}); stop")
+        if status != 200:
+            raise SessionLost(f"HTTP {status} for {what}")
+        return page
+
+    def _open(self) -> dict[str, str]:
+        """The search page as the front page's button opens it, without an account."""
+        first = self.client.get(SITE)
+        front = self._page(first.status, first.content, "the front page")
+        if self.button not in front:
+            raise SessionLost(f"the front page has no {self.button} button")
+        fields = {**form_fields(front), "__EVENTTARGET": self.button, "__EVENTARGUMENT": ""}
+        r = self.client.post_form(urljoin(SITE, "Login/Login.aspx"), fields)
+        page = self._page(r.status, r.content, "the search page")
+        if self.script not in page:
+            title = _TITLE.search(page)
+            shown = " ".join(title.group(1).split())[:80] if title else f"{len(page)} characters"
+            raise SessionLost(f"the search did not open (the page shown: {shown})")
+        return form_fields(page)
+
+    def ask(self, question: Mapping[str, Any]) -> dict[str, Any]:
+        """One callback, with a new session when the site has dropped the old one."""
+        # The page's serializer escapes the slashes of a date, and the server wants them so.
+        param = json.dumps(question, separators=(",", ":")).replace("/", "\\/")
+        for wait in (*SESSION_WAITS_S, None):
+            try:
+                if self._form is None:
+                    self._form = self._open()
+                r = self.client.post_form(urljoin(SITE, self.search_page), {
+                    **self._form, "__EVENTTARGET": "", "__EVENTARGUMENT": "",
+                    "__CALLBACKID": "__Page", "__CALLBACKPARAM": param,
+                })  # fmt: skip
+                return answer(self._page(r.status, r.content, "a callback"))
+            except SessionLost as exc:
+                self._form = None
+                self._forget()
+                if wait is None:
+                    raise RuntimeError(f"{self.source_id}: {exc}") from exc
+                self.client.sleep(wait)
+        raise AssertionError("unreachable")
+
+
+class WestchesterJudgments(WroSession, Adapter):
     source_id: ClassVar[str] = SOURCE_ID
+    button: ClassVar[str] = LEGAL_BUTTON
+    script: ClassVar[str] = "judgmentSearch"
+    search_page: ClassVar[str] = "legalsearch.aspx"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("name", "address")
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config()
-        transport = WestchesterTransport()
-        if client is None:
-            client = PoliteClient(
-                min_interval_s=float(source_params(self.source_id)["min_interval_s"]),
-                timeout_s=180.0, transport=transport.get, post_transport=transport.post,
-            )  # fmt: skip
-        self.client = client
-        self._forget = transport.forget
-        self._form: dict[str, str] | None = None
+        self.start_session(client)
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -280,51 +343,6 @@ class WestchesterJudgments(Adapter):
         while day >= self.config.first_day:
             yield {"day": day.isoformat()}
             day -= timedelta(days=1)
-
-    def _page(self, status: int, content: bytes, what: str) -> str:
-        page = content.decode("utf-8", "replace")
-        # A callback's answer holds case names; only a whole page can be a challenge.
-        if not page[:1].isdigit() and _CHALLENGE.search(page):
-            raise RuntimeError(f"{self.source_id}: the site now shows a challenge ({what}); stop")
-        if status != 200:
-            raise SessionLost(f"HTTP {status} for {what}")
-        return page
-
-    def _open(self) -> dict[str, str]:
-        """The Legal Records search as the front page opens it, without an account."""
-        first = self.client.get(self.config.base_url)
-        front = self._page(first.status, first.content, "the front page")
-        if LEGAL_BUTTON not in front:
-            raise SessionLost("the front page has no Legal Records search")
-        fields = {**form_fields(front), "__EVENTTARGET": LEGAL_BUTTON, "__EVENTARGUMENT": ""}
-        r = self.client.post_form(urljoin(self.config.base_url, "Login/Login.aspx"), fields)
-        page = self._page(r.status, r.content, "the legal search page")
-        if "judgmentSearch" not in page:
-            title = _TITLE.search(page)
-            shown = " ".join(title.group(1).split())[:80] if title else f"{len(page)} characters"
-            raise SessionLost(f"the Legal Records search did not open (the page shown: {shown})")
-        return form_fields(page)
-
-    def ask(self, question: Mapping[str, Any]) -> dict[str, Any]:
-        """One callback, with a new session when the site has dropped the old one."""
-        # The page's serializer escapes the slashes of a date, and the server wants them so.
-        param = json.dumps(question, separators=(",", ":")).replace("/", "\\/")
-        for wait in (*SESSION_WAITS_S, None):
-            try:
-                if self._form is None:
-                    self._form = self._open()
-                r = self.client.post_form(self.search_url, {
-                    **self._form, "__EVENTTARGET": "", "__EVENTARGUMENT": "",
-                    "__CALLBACKID": "__Page", "__CALLBACKPARAM": param,
-                })  # fmt: skip
-                return answer(self._page(r.status, r.content, "a callback"))
-            except SessionLost as exc:
-                self._form = None
-                self._forget()
-                if wait is None:
-                    raise RuntimeError(f"{self.source_id}: {exc}") from exc
-                self.client.sleep(wait)
-        raise AssertionError("unreachable")
 
     def ask_dates(self, first: date, last: date, name: str, kind: str) -> dict[str, Any]:
         """A search of one kind of record ("monetory", "LPML") between two file dates."""

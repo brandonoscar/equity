@@ -32,6 +32,7 @@ from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
+from equity.adapters.ny import westchester_land as wl
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY
 from equity.adapters.rows import canonical_json
@@ -175,6 +176,7 @@ FACTORIES = (
     ccs.ccs_asp_adapters,
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
+    wl.westchester_land_adapters,
     cr.clatsop_records_adapters,
     gw.greenwood_docsearch_adapters,
     lf.laserfiche_weblink_adapters,

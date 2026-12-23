@@ -43,6 +43,7 @@ from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
+from equity.adapters.ny.westchester_land import PLATFORM as WESTCHESTER_LAND_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
@@ -95,8 +96,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
-# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
-# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink).
+# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land
+# records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -113,6 +114,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CCS_ASP_PLATFORM,
         BURLINGTON_PLATFORM,
         DUTCHESS_PLATFORM,
+        WESTCHESTER_LAND_PLATFORM,
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,

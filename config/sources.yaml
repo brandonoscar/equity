@@ -120,6 +120,9 @@ oh.sandusky.judgment_liens:
 # one search per file date, then one request per judgment. The site states no rate.
 ny.westchester.civil_judgments:
   min_interval_s: 2.5
+# The same site's land records (ny/westchester_land.py): one to six searches per recording day.
+ny.westchester.clerk_index:
+  min_interval_s: 3
 # The same site's notices of pendency (ny/westchester_pendency.py): one search per week of filings.
 ny.westchester.notices_of_pendency:
   min_interval_s: 4

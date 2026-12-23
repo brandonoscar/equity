@@ -633,6 +633,8 @@ publisher_updates:
   nj.burlington.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
   ny.dutchess.clerk_index: null
+  # Westchester County Clerk land records (NY): daily partitions; no cadence checked yet.
+  ny.westchester.clerk_index: null
   # Clatsop County Records search (OR): daily partitions; no cadence checked yet.
   or.clatsop.recorder_index: null
   # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
