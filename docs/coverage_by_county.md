@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1587). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1588). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -21,7 +21,7 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 25 | 45 | 11 | recorder (12), court (7), tax (7), liens (5), other (14) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 26 | 46 | 11 | recorder (12), court (7), tax (7), liens (5), other (15) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -370,6 +370,7 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | Putnam County | 12107 | Tax | `fl.putnam.lands_available` | html | free | every 168 h, listing |  |  |  |  |  |
 | Santa Rosa County | 12113 | Recorder index | `fl.santa_rosa.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarasota County | 12115 | Tax | `fl.sarasota.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Sumter County | 12119 | Other | `fl.sumter.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Taylor County | 12123 | Other | `fl.taylor.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Volusia County | 12127 | Other | `fl.volusia.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Wakulla County | 12129 | Recorder index | `fl.wakulla.recorder_index` | html | free | by hand | not stated |  |  |  |  |

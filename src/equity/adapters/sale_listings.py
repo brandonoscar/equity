@@ -65,7 +65,7 @@ import itertools
 import json
 import re
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from typing import Any
 
@@ -949,6 +949,25 @@ def putnam_lands(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+SUMTER_FIELDS = ("file", "cert", "parcel", "owner", "sale_date", "balance")
+
+
+def sumter_overbids(content: bytes) -> list[dict[str, Any]]:
+    """One dict per entry of Sumter County, FL's tax deed surplus page, whose <tax-deed-overbids>
+    element carries the list as JSON: file, cert, parcel, owner, sale_date (ISO) and balance.
+    The free-text notes name claimants, so they are left out."""
+    page = content.decode("utf-8", "replace")
+    found = re.search(r'<tax-deed-overbids\s+:taxdeeds="([^"]*)"', page)
+    if not found:
+        raise ValueError("no tax-deed-overbids list on the page")
+    out: list[dict[str, Any]] = []
+    for row in json.loads(html.unescape(found.group(1))):
+        cells = {k: html.unescape(str(row.get(k) or "")).strip() for k in SUMTER_FIELDS}
+        sold = datetime.strptime(cells.pop("sale_date"), "%b %d, %Y").replace(tzinfo=UTC)
+        out.append({**cells, "sale_date": sold.date().isoformat()})
+    return out
+
+
 def _table_rows(content: bytes) -> list[list[str]]:
     """The <td> cells (inner HTML) of every table row of a page."""
     page = content.decode("utf-8", "replace")
@@ -1185,6 +1204,7 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
 
 
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
+    "sumter_overbids": sumter_overbids,
     "okcounties": okcounties,
     "county_sales": county_sales,
     "jcso_pdf": jcso_pdf,

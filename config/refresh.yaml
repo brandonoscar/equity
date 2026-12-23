@@ -118,7 +118,8 @@ rules:
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds, fl.taylor.excess_funds,
-            fl.madison.excess_funds, fl.gulf.excess_funds, fl.putnam.lands_available,
+            fl.madison.excess_funds, fl.gulf.excess_funds, fl.sumter.excess_funds,
+            fl.putnam.lands_available,
             sc.anderson.foreclosure_sales, sc.pickens.foreclosure_sales,
             nc.edgecombe.tax_foreclosures]
     every_hours: 168
