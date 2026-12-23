@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import html
 import io
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
@@ -112,8 +111,14 @@ class Site:
             f'<td class="title">{k}:</td> <td class="data">{v}</td>' for k, v in cells.items()
         )
         due = "This ticket has been Canceled." if t.get("gone") else "".join(
-            f'<td class="title" nowrap>{k}:</td> <td class="pdata"> {html.escape(v)}</td>'
-            for k, v in zip(("First Half", "Second Half"), t["due"], strict=True))  # fmt: skip
+            f'<td class="title" nowrap>{k}:</td> <td class="pdata"> {v}</td>'
+            for k, v in zip(("First Half", "Second Half"),
+                            t.get("page_due", t["due"]), strict=True))  # fmt: skip
+        due = (
+            '<td class="title2">Special Disposition:</td> <td></td> </tr> <tr><td colspan="10">'
+            f'&nbsp;</td><td colsapn="2">{t.get("note", "")}</td></tr> </table>{due}'
+        )
+        due += f'<td class="title">Total Due:</td> <td class="pdata">{t.get("total", "")}</td>'
         land = {"Map": "4G", "Parcel": "0002 &nbsp;0008 &nbsp;0003", "Book": "1545", "Page": "420",
                 "Tax Class": "2"}  # fmt: skip
         body = (
@@ -229,3 +234,21 @@ def test_a_partition_per_district() -> None:
 def test_an_empty_form_is_refused() -> None:
     with pytest.raises(WvSheriffError, match="empty form"):
         _export(Site([_ticket(8, owner="", account="", due=("none due", "none due"))], cap=0))
+
+
+def test_a_ticket_that_takes_no_half_keeps_the_wording() -> None:
+    pending = "<small>Lien Sale Pending<br>Payment Prohibited</sm"
+    rows = _export(Site([
+        _ticket(8, page_due=(pending, pending)),
+        _ticket(9, page_due=("Must pay Total Due",) * 2, note="Previously Sold"),
+    ]))  # fmt: skip
+    assert [(r["Due Status"], r["Overdue"], r["Second Half Due"]) for r in rows] == [
+        ("Lien Sale Pending Payment Prohibited", "251.06", "239.40"),
+        ("Must pay Total Due", "251.06", "239.40"),
+    ]
+    assert [r["Special Disposition"] for r in rows] == ["", "Previously Sold"]
+    alone = _export(Site([
+        _ticket(8, page_due=(pending, pending)),
+        _ticket(9, page_due=("Must pay Total Due",) * 2, total="490.46 If paid by: 12/31/2026"),
+    ], cap=0))  # fmt: skip
+    assert [(r["Overdue"], r["First Half Due"]) for r in alone] == [("", ""), ("490.46", "")]

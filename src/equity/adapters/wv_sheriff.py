@@ -50,8 +50,9 @@ from equity.adapters.http import Response
 FIELDS = ("Ticket", "Tax Year", "Ticket Number", "Account", "Owner", "Owner 2", "Care Of",
           "Mail Street", "Mail City", "Mail State", "Mail Zip", "Lender", "Property", "Parcel",
           "Lot Size", "Acreage", "Deed Book", "Deed Page", "Tax Class", "Assessed Value",
-          "Half Year Tax", "First Half Due", "Second Half Due", "Overdue", "Good Through",
-          "Special Disposition", "Payable Online", "Read From", "Lien Date")  # fmt: skip
+          "Half Year Tax", "First Half Due", "Second Half Due", "Overdue", "Due Status",
+          "Good Through", "Special Disposition",
+          "Payable Online", "Read From", "Lien Date")  # fmt: skip
 SEARCH = {"TPNAME": "", "TPACCT": "", "TPTYR": "", "TPTICK": "", "TPSX": "", "SMAP": " ",
           "SPAR": " ", "SSPAR": " ", "SBYMAP": "Search by Map/Parcel", "lyear": "",
           "rpb": "R", "pub": "U"}  # fmt: skip
@@ -69,6 +70,7 @@ _PAY = re.compile(
     r"&(?:amp;)?PAY=\d{5}([A-Z]{3})(\d{9})(\d{9})\d{9}(.*?)(?=<tr\b|</table>)"
 )
 _DUE = re.compile(r"([\d,.]+) If paid by: (\d\d/\d\d/\d{4})")
+_NO_HALF = re.compile(r"Must pay Total Due|Lien Sale Pending")
 _CITY = re.compile(r"(.*?),?\s+([A-Z]{2})\s+(\d{5})(?:[ -]?(\d{4}))?")
 
 Ticket = dict[str, str]
@@ -180,9 +182,13 @@ def payable(client: Client, base: str, district: str, tax_map: str) -> dict[str,
     return out
 
 
-def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
+def ticket(
+    page: str, row: Ticket, today: date, listed: tuple[Decimal, Decimal] | None = None
+) -> Ticket | None:
     """One ticket's row from its own page, or None when it is cancelled, not overdue or now the
-    State Auditor's to collect."""
+    State Auditor's to collect. A page that takes no half (the full year must be paid, or the lien
+    is about to be sold) keeps that wording as Due Status, and the halves are the payment list's;
+    without them, Overdue is the total the page asks for, or blank when it shows none."""
     number = _text(_cell(page, "Ticket Number"))
     if not number or number.split()[0].lstrip("0") != row["number"].lstrip("0"):
         raise WvSheriffError(f"asked for ticket {row['year']}-{row['number']}, got {number!r}")
@@ -193,24 +199,37 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
     shown = [_text(_cell(page, k)) for k in ("First Half", "Second Half")]
     if any("Certified to State Auditor" in s for s in shown):
         return None
+    status = shown[0] if shown[0] == shown[1] and _NO_HALF.match(shown[0]) else ""
     dues = [_DUE.fullmatch(s) for s in shown]
-    if any(m is None and s != "none due" for m, s in zip(dues, shown, strict=True)):
+    total = None
+    if status:
+        total = _DUE.fullmatch(_text(_cell(page, "Total Due")))
+    elif any(m is None and s != "none due" for m, s in zip(dues, shown, strict=True)):
         raise WvSheriffError(f"ticket {row['year']}-{row['number']}: due reads {shown}")
     first, second = (_money(m.group(1)) if m else Decimal(0) for m in dues)
+    if status and listed:
+        first, second = listed
     overdue = _overdue(row, first, second, today)
-    if not overdue:
+    if not overdue and not status:
         return None
+    base = _base(row, first, second, overdue)
+    if status and not overdue:
+        base |= {"First Half Due": "", "Second Half Due": "",
+                 "Overdue": f"{_money(total.group(1)):.2f}" if total else ""}  # fmt: skip
     owners, address = _lines(_cell(page, "Owner Name")), _lines(_cell(page, "Address"))
     city = _CITY.fullmatch(address[-1]) if address else None
     zip_code = f"{city.group(3)}-{city.group(4)}" if city and city.group(4) else ""
     parts = _text(_cell(page, "Parcel")).split()  # parcel, suffix, sub-suffix
     land = re.search(r"(?is)Property:</td>(.*?)<td[^>]*>Map:</td>", page)
-    total = re.search(r'(?is)class="title">Total</td>\s*<td[^>]*>(.*?)</td>', page)
+    assessed = re.search(r'(?is)class="title">Total</td>\s*<td[^>]*>(.*?)</td>', page)
+    # A second line under Special Disposition, such as "Previously Sold", with no label.
+    note = re.search(r'(?is)Special Disposition:</td>.*?</tr>\s*<tr><td colspan="10">&nbsp;</td>'
+                     r"<td[^>]*>(.*?)</td></tr>\s*</table>", page)  # fmt: skip
     late = _late(int(row["year"]), today)
     through = [date(int(m.group(2)[6:]), int(m.group(2)[:2]), int(m.group(2)[3:5]))
                for m, on in zip(dues, late, strict=True) if m and on]  # fmt: skip
     return {
-        **_base(row, first, second, overdue),
+        **base,
         "Account": _text(_cell(page, "Account Number")),
         "Owner": owners[0] if owners else "", "Owner 2": " ".join(owners[1:]),
         "Care Of": _text(_cell(page, "In Care of")),
@@ -223,9 +242,11 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
         "Lot Size": _text(_cell(page, "Lot Size")), "Acreage": _text(_cell(page, "Acreage")),
         "Deed Book": _text(_cell(page, "Book")), "Deed Page": _text(_cell(page, "Page")),
         "Tax Class": _text(_cell(page, "Tax Class")),
-        "Assessed Value": _text(total.group(1)) if total else "",
-        "Good Through": str(min(through)), "Read From": "ticket",
-        "Special Disposition": _text(_cell(page, "Special Disposition")),
+        "Assessed Value": _text(assessed.group(1)) if assessed else "",
+        "Good Through": str(min(through)) if through else "",
+        "Due Status": status.removesuffix("</sm"), "Read From": "ticket",
+        "Special Disposition": "; ".join(filter(None, (
+            _text(_cell(page, "Special Disposition")), _text(note.group(1)) if note else ""))),
     }  # fmt: skip
 
 
@@ -263,8 +284,10 @@ def export_overdue(
         for row in rows:
             due = listed.get(f"{row['year']}/{row['number']}/{row['suffix']}")
             found: Ticket | None = None
+            halves = None
             if due is not None:
                 first, second = Decimal(due["first"]) / 100, Decimal(due["second"]) / 100
+                halves = (first, second)
                 overdue = _overdue(row, first, second, today)
                 if not overdue:
                     continue
@@ -276,7 +299,7 @@ def export_overdue(
             if found is None or Decimal(found["Overdue"]) >= detail_from:
                 # A blank suffix is sent empty: most counties' sites read "%20" as another ticket.
                 link = row["link"].strip().replace(" ", "%20")
-                found = ticket(_html(client.get(f"{base}/{link}")), row, today)
+                found = ticket(_html(client.get(f"{base}/{link}")), row, today, halves)
             if found is not None:
                 writer.writerow({**found, "Payable Online": due["online"] if due else ""})
                 count += 1

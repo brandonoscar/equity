@@ -18,7 +18,7 @@ parts: {"03": 3, "05": 7, "10": 3}   # districts too large to read in one run
 select: [ticket, tax_year, ticket_number, account, owner, owner_2, care_of, mail_street,
          mail_city, mail_state, mail_zip, lender, property, parcel, lot_size, acreage, deed_book,
          deed_page, tax_class, assessed_value, half_year_tax, first_half_due, second_half_due,
-         overdue, good_through, special_disposition, payable_online,
+         overdue, due_status, good_through, special_disposition, payable_online,
          read_from, lien_date]
 date_field: lien_date
 uid: ticket
