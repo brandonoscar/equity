@@ -141,12 +141,15 @@ def test_normalize_lowest_sequence_wins_and_null_values_name_nobody(tmp_path: Pa
 
 def test_a_withheld_owner_withholds_the_mailing_address(tmp_path: Path) -> None:
     """TX Tax Code 25.025: a 'CONFIDENTIAL' owner's mailing address is not written either."""
-    rows = CSV.replace("300,1,*** CONFIDENTIAL OWNER ***,,,,,",
-                       "300,1,*** CONFIDENTIAL OWNER ***,9 HIDDEN WAY,AUSTIN,TX,78799,")
+    rows = CSV.replace(
+        "300,1,*** CONFIDENTIAL OWNER ***,,,,,",
+        "300,1,*** CONFIDENTIAL OWNER ***,9 HIDDEN WAY,AUSTIN,TX,78799,",
+    )
     a = _adapter(_cfg(tmp_path), {URL: rows.encode()}, tmp_path)
     out = [dict(r.row) for r in a.normalize(a.fetch(FetchRequest()))]
     assert not any("HIDDEN" in str(v) or v == "78799" for r in out for v in r.values())
     assert any("1 MAIN" in str(v) for r in out for v in r.values())  # others keep theirs
+
 
 def test_zip_member_is_read_over_byte_ranges(tmp_path: Path) -> None:
     buf = io.BytesIO()
@@ -169,6 +172,49 @@ def test_zip_member_is_read_over_byte_ranges(tmp_path: Path) -> None:
     missing = _cfg(tmp_path, layer_url=ZIP_URL, csv={"member": "2026.csv"})
     with pytest.raises(CsvParcelError, match=r"0 members named 2026\.csv"):
         _adapter(missing, {ZIP_URL: data}, tmp_path).fetch(FetchRequest())
+
+
+def _zip(members: dict[str, bytes | str]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in members.items():
+            zf.writestr(name, data)
+    return buf.getvalue()
+
+
+def test_nested_zip_members_are_read_for_the_file_and_the_join(tmp_path: Path) -> None:
+    """'outer.zip!inner.txt': a file in a zip that is a member of the downloaded zip, for the
+    main file and for a csv.join member (each in its own inner zip, as Orange CAD posts them)."""
+    two = zipfile.ZipFile(io.BytesIO(_two_members()))
+    data = _zip({"Owner.zip": _zip({"nal.tab": two.read("externalnal.tab")}),
+                 "Sales.zip": _zip({"sale.tab": two.read("externalsale.tab")}),
+                 "nal.tab": "not this one"})  # fmt: skip
+    raw = yaml.safe_load(_join_cfg(tmp_path).read_text())
+    raw["csv"]["member"], raw["csv"]["join"]["member"] = "Owner.zip!nal.tab", "Sales.zip!sale.tab"
+    path = tmp_path / "zz.csv.parcels.yaml"
+    path.write_text(yaml.safe_dump(raw))
+    a = _adapter(path, {ZIP_URL: data}, tmp_path)
+    flat = _adapter(_join_cfg(tmp_path), {ZIP_URL: _two_members()}, tmp_path)
+    assert a.health().ok
+    assert _attrs(a.fetch(FetchRequest())) == _attrs(flat.fetch(FetchRequest()))
+    assert _attrs(a.fetch(FetchRequest({"limit": "2"})))[1]["instr_num"] == "2021-55"
+    # A missing inner member, or an outer member that is not a zip, is a clear error.
+    for member, message in (
+        ("Owner.zip!owners.tab", r"Owner\.zip: 0 members named owners\.tab"),
+        ("nal.tab!x.tab", r"nal\.tab is not a zip"),
+        ("Land.zip!nal.tab", r"0 members named Land\.zip"),
+    ):
+        raw["csv"]["member"] = member
+        path.write_text(yaml.safe_dump(raw))
+        bad = _adapter(path, {ZIP_URL: data}, tmp_path)
+        with pytest.raises(CsvParcelError, match=message):
+            bad.fetch(FetchRequest())
+        assert not bad.health().ok
+    for member in ("a.zip!b.zip!c.txt", "a.zip!", "a.zip!d/c.txt"):
+        raw["csv"]["member"] = member
+        path.write_text(yaml.safe_dump(raw))
+        with pytest.raises(StateConfigError, match="without folders"):
+            load_csv_config(path)
 
 
 def test_slices_share_one_cached_read_and_detect_a_changed_file(tmp_path: Path) -> None:
@@ -594,7 +640,11 @@ def test_csv_config_against_fixture(cls: type[CsvParcelAdapter]) -> None:
         f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
         rows = list(cls().normalize(f))
         tables = Counter(r.table for r in rows)
-        assert tables["parcel"] and tables["party"] and tables["parcel_assessment"]
+        assert tables["parcel"] and tables["party"]
+        # A config without a value column (tx.orange.parcels: owners and deeds) writes none.
+        valued = {"total_value", "land_value", "bldg_value", "assessed_value"} & set(
+            cls.config.fields)  # fmt: skip
+        assert bool(tables["parcel_assessment"]) == bool(valued)
         for r in rows:
             if r.table == "parcel":
                 assert r.row["parcel_uid"].startswith(county + "-")

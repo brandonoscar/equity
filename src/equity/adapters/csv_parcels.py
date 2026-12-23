@@ -8,7 +8,9 @@ config as one of these:
 
   csv:
     member: 2025.csv         # a zip archive: the member to read, matched by file name
-                             # (omit for a plain CSV)
+                             # (omit for a plain CSV). "Owner.zip!owners.txt": a file in a
+                             # zip that is itself a member of the downloaded zip (the inner
+                             # zip is read whole, in memory up to 200 MB, then a temp file)
     encoding: utf-8-sig      # default utf-8-sig (a byte-order mark is dropped)
     delimiter: "\\t"          # exactly one character, default ',' ("\\t": tab-delimited)
     quoting: none            # quotes are plain text, never field delimiters (default: CSV
@@ -20,7 +22,8 @@ config as one of these:
                              #   Every mapped column needs a position; columns may not overlap
                              #   (two names for the same characters would be one fact twice)
     join:                    # columns from another member of the same zip (same encoding,
-      member: sales.tab      #   delimiter and quoting), matched on the mapped parcel_id
+      member: sales.tab      #   delimiter and quoting; "Sales.zip!sales.txt" as for
+                             #   member), matched on the mapped parcel_id
       key: parcel_id         #   (after any {match} form) = the member's key column; the
       columns: [instr_cd]    #   first row of a key wins, an unmatched parcel gets blanks;
       fixed_width: {...}     #   optional: the member is fixed-width (positions as above)
@@ -64,13 +67,16 @@ import csv
 import io
 import math
 import re
+import shutil
+import tempfile
 import zipfile
 from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime
 from itertools import pairwise
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import IO, Any, ClassVar
 
 import yaml
 
@@ -93,6 +99,8 @@ CSV_DIR = CONFIG_DIR / "bulk"
 ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
+NEST = "!"  # csv.member "outer.zip!inner.txt": a file in a zip inside the zip
+SPOOL_BYTES = 200 << 20  # an inner zip up to this size is held in memory, a larger one on disk
 _KEYS = frozenset(
     {"member", "encoding", "delimiter", "quoting", "fixed_width", "join", "exclude_prefix",
      "null_values", "slice_rows", "fixture_bytes"}
@@ -155,7 +163,7 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     ):
         raise StateConfigError(f"{path.name}: exclude_prefix maps a column to a list of prefixes")
     member = spec.get("member")
-    if member is not None and ("/" in str(member) or not str(member).strip()):
+    if member is not None and not _member_ok(member):
         raise StateConfigError(f"{path.name}: csv.member is a file name, without folders")
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
@@ -216,6 +224,13 @@ def _positioned(name: str, what: str, layout: Columns, need: set[str]) -> None:
         raise StateConfigError(f"{name}: {what} has no position for {missing}")
 
 
+def _member_ok(member: Any) -> bool:
+    """A file name without folders, or 'outer.zip!inner.txt' (two such names)."""
+    parts = str(member).split(NEST)
+    return isinstance(member, str) and len(parts) <= 2 and all(
+        p.strip() and "/" not in p for p in parts)  # fmt: skip
+
+
 def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | None:
     if spec is None:
         return None
@@ -225,7 +240,7 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | Non
     if not isinstance(spec, dict) or set(spec) - optional != required:
         raise StateConfigError(f"{name}: csv.join needs exactly member, key and columns")
     other, key, columns = spec["member"], spec["key"], spec["columns"]
-    if not (isinstance(other, str) and other.strip() and "/" not in other and other != member):
+    if not (_member_ok(other) and other != member):
         raise StateConfigError(f"{name}: csv.join.member is another file name, without folders")
     if not (isinstance(key, str) and key.strip()):
         raise StateConfigError(f"{name}: csv.join.key is a column name")
@@ -299,12 +314,37 @@ class CsvParcelAdapter(StateParcelAdapter):
         return (frozenset(self._columns) - self._joined) | set(self.csv_config.exclude_prefix)
 
     # -- reading the file ---------------------------------------------------------------
-    def _member_name(self, zf: zipfile.ZipFile, want: str | None = None) -> str:
+    def _member_name(self, zf: zipfile.ZipFile, want: str | None = None,
+                     where: str | None = None) -> str:  # fmt: skip
         want = want or self.csv_config.member
         names = [n for n in zf.namelist() if n.rsplit("/", 1)[-1] == want]
         if len(names) != 1:
-            raise CsvParcelError(f"{self.config.layer_url}: {len(names)} members named {want}")
+            raise CsvParcelError(
+                f"{where or self.config.layer_url}: {len(names)} members named {want}"
+            )
         return names[0]
+
+    @contextmanager
+    def _open(self, zf: zipfile.ZipFile, want: str | None = None) -> Iterator[IO[bytes]]:
+        """The member `want` (default csv.member) open for reading; 'outer.zip!inner.txt'
+        opens inner.txt in the zip outer.zip, itself a member of `zf`."""
+        outer, _, inner = (want or self.csv_config.member or "").partition(NEST)
+        name = self._member_name(zf, outer)
+        if not inner:
+            with zf.open(name) as f:
+                yield f
+            return
+        with tempfile.SpooledTemporaryFile(max_size=SPOOL_BYTES) as buf:
+            with zf.open(name) as src:
+                shutil.copyfileobj(src, buf, 1 << 20)
+            buf.seek(0)
+            try:
+                nested = zipfile.ZipFile(buf)
+            except zipfile.BadZipFile:
+                raise CsvParcelError(f"{self.config.layer_url}: {outer} is not a zip") from None
+            where = f"{self.config.layer_url}{NEST}{outer}"
+            with nested, nested.open(self._member_name(nested, inner, where)) as f:
+                yield f
 
     def _zip(self) -> zipfile.ZipFile:
         """The archive over byte ranges, or downloaded whole when the host has no ranges."""
@@ -322,7 +362,7 @@ class CsvParcelAdapter(StateParcelAdapter):
         line, when given) and when they were retrieved; `member`: another zip member."""
         url = self.config.layer_url
         if self.csv_config.member is not None:
-            with self._zip() as zf, zf.open(self._member_name(zf, member)) as f:
+            with self._zip() as zf, self._open(zf, member) as f:
                 data = f.read() if prefix is None else f.read(prefix)
             at = self.client.now()
         else:
