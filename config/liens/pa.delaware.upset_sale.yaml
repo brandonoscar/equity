@@ -1,0 +1,51 @@
+source_id: pa.delaware.upset_sale
+state: PA
+county_fips: "42045"   # Delaware County PA
+# Delaware County PA Tax Claim Bureau upset sale list: the parcels still exposed to the upset
+# sale for unpaid real estate taxes (72 P.S. 5860.601), with the owner, the owner's mailing
+# address, the property location and the total due. The bureau replaces the file (the one of
+# 2026-12-10 has 17 parcels), so the sale page's current link is read and rows are dated
+# the day they were read. The PDF is a report printed sideways, one block per folio. Debt kind:
+# tax_delinquency.
+api: pdf
+url: https://www.delcopa.gov/treasurer/upsetsales
+link_from:
+  page: https://www.delcopa.gov/treasurer/upsetsales
+  pattern: '/sites/default/files/[0-9-]+/UpsetSaleList_[^/"]*\.(?:PDF|pdf)'
+header: FOLIO
+pdf_blocks:
+  rotate: true
+  start: 'FOLIO-NBR ?[0-9]{2}-'
+  line_sep: ' // '
+  run_sep: ' '
+  regions:
+    left: [50, 74]        # owner lines, then the mailing street and town
+    location: [190, 340]  # folio, property street, building, lot size
+    due: [570, 700]       # the total, then one line per tax year
+  fields:
+    folio: {region: location, pattern: '^([0-9]{2}-[0-9]{2}-[0-9]{5}-[0-9]{2})'}
+    owner: {region: left, pattern: '^(.+?) // (?:[0-9]|P ?O BOX|C/O)'}
+    mailing: {region: left, pattern: ' // ((?:[0-9]|P ?O BOX|C/O).*? [A-Z]{2} [0-9]{5})'}
+    property_address: {region: location, pattern: '^[0-9-]+ // (.+?)(?: // |$)'}
+    total_due: {region: due, pattern: 'TOTAL DUE: ?([0-9,]+(?:\.[0-9]{1,2})?)'}
+  require: [folio, owner, total_due]
+listed_on: listed_on
+date_field: listed_on
+uid: folio
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Delaware County PA upset tax sale parcel
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    split: " // "
+    address: {line1: property_address, state_const: PA}   # the property
+  - {role: creditor, const: Delaware County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: folio, strip: "-", county_fips: "42045"}
+extra_pii: [mailing]
+terms:
+  url: https://www.delcopa.gov/terms
+  summary: "Delaware County PA Tax Claim Bureau public sale list, a free text PDF on delcopa.gov; no login or CAPTCHA. The site's Terms and Conditions (read 2026-12-23) cover privacy and liability only, with no limit on automated access or reuse. robots.txt disallows admin, search and Drupal system paths, not /sites/default/files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "folio": "07-00-00600-61",
+   "mailing": "TESTOWNER 978B26",
+   "owner": "TESTOWNER 949025",
+   "property_address": "385 TEST ST",
+   "total_due": "855.48"
+  },
+  {
+   "folio": "12-00-00519-00",
+   "mailing": "TESTOWNER 65DA62",
+   "owner": "TESTOWNER 92172A",
+   "property_address": "1434 TEST ST",
+   "total_due": "3,476.9"
+  },
+  {
+   "folio": "14-00-03278-00",
+   "mailing": "TESTOWNER DC7953",
+   "owner": "TESTOWNER 87EB0A",
+   "property_address": "6433 TEST ST",
+   "total_due": "16,323.59"
+  },
+  {
+   "folio": "16-13-00625-00",
+   "mailing": "TESTOWNER 7C6E5F",
+   "owner": "TESTOWNER B95766",
+   "property_address": "1799 TEST ST",
+   "total_due": "14,176.17"
+  },
+  {
+   "folio": "21-00-02017-41",
+   "mailing": "TESTOWNER 16032B",
+   "owner": "TESTOWNER 9B0EB4",
+   "property_address": "2706 TEST ST",
+   "total_due": "3,422.64"
+  },
+  {
+   "folio": "25-00-03103-00",
+   "mailing": "TESTOWNER 67CD86",
+   "owner": "TESTOWNER CCFF3E",
+   "property_address": "3962 TEST ST",
+   "total_due": "579.05"
+  },
+  {
+   "folio": "38-06-01148-00",
+   "mailing": "TESTOWNER 8D23BD",
+   "owner": "TESTOWNER A3FB42",
+   "property_address": "7923 TEST ST",
+   "total_due": "853.08"
+  },
+  {
+   "folio": "42-00-00521-00",
+   "mailing": "TESTOWNER 52B064",
+   "owner": "TESTOWNER 2CF674 LLC",
+   "property_address": "7044 TEST ST",
+   "total_due": "3,287"
+  },
+  {
+   "folio": "48-00-01487-00",
+   "mailing": "TESTOWNER 6AB890",
+   "owner": "TESTOWNER F8C75F",
+   "property_address": "2130 TEST ST",
+   "total_due": "17,981.46"
+  },
+  {
+   "folio": "48-00-01981-00",
+   "mailing": "TESTOWNER 5A90F8",
+   "owner": "TESTOWNER 162091",
+   "property_address": "5999 TEST ST",
+   "total_due": "12,480.75"
+  },
+  {
+   "folio": "49-05-00475-00",
+   "mailing": "TESTOWNER 4E4216",
+   "owner": "TESTOWNER BE2D6E",
+   "property_address": "7476 TEST ST",
+   "total_due": "316.45"
+  },
+  {
+   "folio": "49-07-00509-00",
+   "mailing": "TESTOWNER E1EB91",
+   "owner": "TESTOWNER 70224E",
+   "property_address": "5210 TEST ST",
+   "total_due": "442.49"
+  },
+  {
+   "folio": "49-07-01578-00",
+   "mailing": "TESTOWNER 416024",
+   "owner": "TESTOWNER CE0AF7 LLC",
+   "property_address": "2442 TEST ST",
+   "total_due": "286.42"
+  },
+  {
+   "folio": "49-08-00872-00",
+   "mailing": "TESTOWNER B6017F",
+   "owner": "TESTOWNER 0D0950",
+   "property_address": "6130 TEST ST",
+   "total_due": "320.9"
+  },
+  {
+   "folio": "49-08-00923-01",
+   "mailing": "TESTOWNER 39C078",
+   "owner": "TESTOWNER 20CE0F",
+   "property_address": "8640 TEST ST",
+   "total_due": "316.42"
+  },
+  {
+   "folio": "49-10-00267-00",
+   "mailing": "TESTOWNER 1B49CE",
+   "owner": "TESTOWNER 23BEFB",
+   "property_address": "2618 TEST ST",
+   "total_due": "421.38"
+  },
+  {
+   "folio": "49-10-00366-00",
+   "mailing": "TESTOWNER 59F66F",
+   "owner": "TESTOWNER 62AC29 LLC",
+   "property_address": "7460 TEST ST",
+   "total_due": "322.84"
+  }
+ ],
+ "url": "https://www.delcopa.gov/sites/default/files/2026-12/UpsetSaleList_12-10-2026.PDF"
+}
