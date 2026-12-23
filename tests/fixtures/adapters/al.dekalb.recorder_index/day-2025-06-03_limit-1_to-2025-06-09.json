@@ -1,0 +1,358 @@
+{
+ "cap": null,
+ "day": "2025-06-03",
+ "docs": [
+  {
+   "amount": null,
+   "book": "3005",
+   "book_type": "DEED",
+   "code": "DEED (DEED)",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 569D69 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 15584B LLC"
+   ],
+   "legal": [],
+   "number": "1425302",
+   "page": "3858"
+  },
+  {
+   "amount": null,
+   "book": "3005",
+   "book_type": "DEED",
+   "code": "SCRIVENERS AFFIDAVIT (DEED)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 8F0F9A",
+    "TESTOWNER 6512EC"
+   ],
+   "grantors": [
+    "TESTOWNER 6D2290"
+   ],
+   "legal": [],
+   "number": "1423053",
+   "page": "3780"
+  },
+  {
+   "amount": null,
+   "book": "3005",
+   "book_type": "DEED",
+   "code": "MISCELLANEOUS (DEED)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER E51222",
+    "TESTOWNER B3BF20"
+   ],
+   "grantors": [
+    "TESTOWNER AC89C3"
+   ],
+   "legal": [],
+   "number": "1423025",
+   "page": "3775"
+  },
+  {
+   "amount": null,
+   "book": "5005",
+   "book_type": "MORTGAGE",
+   "code": "MORTGAGE (MORTGAGE)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER B26709"
+   ],
+   "grantors": [
+    "TESTOWNER DCBFF3",
+    "TESTOWNER 77210A"
+   ],
+   "legal": [],
+   "number": "1423014",
+   "page": "9393"
+  },
+  {
+   "amount": 36021.15,
+   "book": "5005",
+   "book_type": "MORTGAGE",
+   "code": "ADDL ADVANCE MORTGAG (MORTGAGE)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 4A3A40"
+   ],
+   "grantors": [
+    "TESTOWNER 9E0971"
+   ],
+   "legal": [],
+   "number": "1423018",
+   "page": "9413"
+  },
+  {
+   "amount": 21271.09,
+   "book": "5005",
+   "book_type": "MORTGAGE",
+   "code": "MORTGAGE MODIFICATIO (MORTGAGE)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 3839D1 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 45CE3E"
+   ],
+   "legal": [],
+   "number": "1422973",
+   "page": "9302"
+  },
+  {
+   "amount": null,
+   "book": "5005",
+   "book_type": "MORTGAGE",
+   "code": "SATISFACTION (MORTGAGE)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 335310",
+    "TESTOWNER B6248D"
+   ],
+   "grantors": [
+    "TESTOWNER 9A7CBC"
+   ],
+   "legal": [],
+   "number": "1423021",
+   "page": "9414"
+  },
+  {
+   "amount": null,
+   "book": "5005",
+   "book_type": "MORTGAGE",
+   "code": "AMENDMENT MORTGAGE (MORTGAGE)",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER F9B0D2"
+   ],
+   "grantors": [
+    "TESTOWNER 883E75",
+    "TESTOWNER FA246E"
+   ],
+   "legal": [],
+   "number": "1425354",
+   "page": "9711"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "SATISFACTION (MISC)",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 40ED4F"
+   ],
+   "grantors": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "legal": [],
+   "number": "1425351",
+   "page": "3097"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "POWER OF ATTORNEY (MISC)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 71C961"
+   ],
+   "grantors": [
+    "TESTOWNER CAFF07"
+   ],
+   "legal": [],
+   "number": "1422970",
+   "page": "3003"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "JUDGEMENT (MISC)",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER CDF2A7"
+   ],
+   "grantors": [
+    "TESTOWNER 82857D CO"
+   ],
+   "legal": [],
+   "number": "1425282",
+   "page": "3085"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "ASSIGNMENT (MISC)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 16369E"
+   ],
+   "grantors": [
+    "TESTOWNER EE876B LLC",
+    "TESTOWNER B8CEA9 LLC"
+   ],
+   "legal": [],
+   "number": "1422961",
+   "page": "2999"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "RELEASE (MISC)",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 86323F",
+    "TESTOWNER 08AA20"
+   ],
+   "grantors": [
+    "TESTOWNER D40CDC"
+   ],
+   "legal": [],
+   "number": "1425348",
+   "page": "3095"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "CANCELLATION (MISC)",
+   "filed": "06/09/2025",
+   "grantees": [
+    "TESTOWNER 9709D0",
+    "TESTOWNER A1E40A"
+   ],
+   "grantors": [
+    "TESTOWNER B26709"
+   ],
+   "legal": [],
+   "number": "1425402",
+   "page": "3156"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "PARTIAL RELEASE (MISC)",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 6CC5D2"
+   ],
+   "grantors": [
+    "TESTOWNER 9A7CBC"
+   ],
+   "legal": [],
+   "number": "1425366",
+   "page": "3102"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "AFFIDAVIT (MISC)",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 85CD82",
+    "TESTOWNER 3B99BB"
+   ],
+   "grantors": [
+    "TESTOWNER 647FB6"
+   ],
+   "legal": [],
+   "number": "1423136",
+   "page": "3077"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "DISCHARGE (MISC)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 7B4C8C"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 4A3A40"
+   ],
+   "legal": [],
+   "number": "1423079",
+   "page": "3064"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "LIEN (MISC)",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 93B413 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 73C614",
+    "TESTOWNER AFAEB8"
+   ],
+   "legal": [],
+   "number": "1423067",
+   "page": "3056"
+  },
+  {
+   "amount": null,
+   "book": "4005",
+   "book_type": "MISCELLANEOUS",
+   "code": "LEASE (MISC)",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 83C5C9"
+   ],
+   "grantors": [
+    "TESTOWNER 7D12ED"
+   ],
+   "legal": [],
+   "number": "1425283",
+   "page": "3086"
+  },
+  {
+   "amount": null,
+   "book": "10",
+   "book_type": "UCC",
+   "code": "UCC (UCC)",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 16369E"
+   ],
+   "grantors": [
+    "TESTOWNER B8CEA9 LLC"
+   ],
+   "legal": [],
+   "number": "1425279",
+   "page": "3599"
+  },
+  {
+   "amount": null,
+   "book": "10",
+   "book_type": "UCC",
+   "code": "TERM (UCC)",
+   "filed": "06/04/2025",
+   "grantees": [
+    "TESTOWNER AD47DE"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "1423117",
+   "page": "3596"
+  }
+ ],
+ "pages": 4,
+ "partial": true,
+ "read": 238,
+ "total": 238,
+ "unit": "documents"
+}

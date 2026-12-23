@@ -1,0 +1,128 @@
+# DeKalb County, AL: Judge of Probate records (IMS "Probate Records", an AngularJS page over a
+# JSON service) (https://services.revenue-dekalbco-al.us/ProbateRecords). Read by the generic
+# adapter src/equity/adapters/ims_probate.py (platform: ims_probate).
+#
+# Drafted on 2026-12-22 from the site's own type lists per book and the types in live rows:
+# the UCC book for 2017 to 2026 (2,970 rows) and ten ten-day samples, one a year, of the
+# deed, miscellaneous and mortgage books (2,446 rows). Party directions were read from those
+# rows (organizations against people, names never printed).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - a code is the type and its book; a type not listed loads as OTHER with an
+#    unknown_doc_code issue.
+#  - LIEN (MISC) is STATUTORY_LIEN, creditor then debtor: the first party is the State of
+#    Alabama or its revenue department on most (161 of 178 name a government first, none
+#    second). The index does not say which are tax liens, so none is TAX_LIEN_STATE.
+#  - JUDGEMENT (MISC) is COURT_ORDER, creditor then debtor (125 of 138 name an organization
+#    first; 1 of 138 names one second). In Alabama a certificate of judgment filed with the
+#    judge of probate is a lien on the debtor's property in the county (Ala. Code 6-9-210,
+#    6-9-211); whether to call these judgment liens is the owner's call, so there is no
+#    judgment_filings.yaml entry. No amount is given.
+#  - RELEASE and SATISFACTION (MISC) mix released mortgages and released liens; the first
+#    party is the one releasing (creditor), the second the debtor.
+#  - FED TAX LN and its spellings (UCC) are TAX_LIEN_FEDERAL; the side naming the IRS is the
+#    creditor (the second party on 217 of 235).
+#  - UCC filings, continuations, terminations and amendments stay OTHER, as elsewhere.
+#  - The probate court, marriage, incorporation, notary bond and plat books are never searched.
+platform: ims_probate
+source_id: al.dekalb.recorder_index
+name: "DeKalb County AL recorder index (Judge of Probate records)"
+state: AL
+county_name: DeKalb
+county_fips: "01049"
+base_url: https://services.revenue-dekalbco-al.us/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A week is loaded once its last day is this many days old (a built week is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://services.revenue-dekalbco-al.us/ProbateRecords
+  summary: "DeKalb County's probate records search needs no login (its public configuration sets AllowAnonymousSearches) and shows no CAPTCHA; robots.txt is 404. The site says index records are free to search and view; only document images cost money ($1.00 a page) and none is requested. No clause about automated access was found in the site's configuration, home page text or purchase terms. The adapter sends the page's own search with a date range, one book at a time, 100 documents a page. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Index records are free to search and view."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+codes:
+  # the DEED book
+  "AFFIDAVIT FOR RE (DEED)": {name: "AFFIDAVIT FOR RE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ASSIGNMENT (DEED)": {name: "ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BLANK (DEED)": {name: "BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED (DEED)": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EASEMENT (DEED)": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "INTENTIONAL BLANK (DEED)": {name: "INTENTIONAL BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEMENT (DEED)": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND SALES CONTRACT (DEED)": {name: "LAND SALES CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE (DEED)": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIS PENDENS (DEED)": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MISCELLANEOUS (DEED)": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE (DEED)": {name: "MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE (DEED)": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "REAL ESTATE (DEED)": {name: "REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SCRIVENERS AFFIDAVIT (DEED)": {name: "SCRIVENERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC (DEED)": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  # the MISC book
+  "AFFIDAVIT (MISC)": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AMENDMENT MISC (MISC)": {name: "AMENDMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (MISC)": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "BLANK (MISC)": {name: "BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND (MISC)": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION (MISC)": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED (MISC)": {name: "DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DESCRIPTION (MISC)": {name: "DESCRIPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCHARGE (MISC)": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "EASMENT MISC (MISC)": {name: "EASMENT MISC", doc_type: EASEMENT, grantors: other, grantees: other}
+  "INTENTIONAL BLANK (MISC)": {name: "INTENTIONAL BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEMENT (MISC)": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: creditor, grantees: debtor}
+  "LEASE (MISC)": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTER (MISC)": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "LICENSE (MISC)": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN (MISC)": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor}
+  "LIS PENDENS MISC (MISC)": {name: "LIS PENDENS MISC", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MISCELLANEOUS (MISC)": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE (MISC)": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE MODIFICATIO (MISC)": {name: "MORTGAGE MODIFICATIO", doc_type: MODIFICATION, grantors: other, grantees: other}
+  "NOTICE (MISC)": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE (MISC)": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "POWER OF ATTORNEY (MISC)": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "REAL ESTATE (MISC)": {name: "REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE (MISC)": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "RESTRICTION (MISC)": {name: "RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION OF POWER (MISC)": {name: "REVOCATION OF POWER", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION (MISC)": {name: "SATISFACTION", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "SCRIVENERS AFFIDAVIT (MISC)": {name: "SCRIVENERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST (MISC)": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC (MISC)": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  # the MORTGAGE book
+  "ADDL ADVANCE MORTGAG (MORTGAGE)": {name: "ADDL ADVANCE MORTGAG", doc_type: OTHER, grantors: other, grantees: other}
+  "ADJUSTMENT RATE RIDE (MORTGAGE)": {name: "ADJUSTMENT RATE RIDE", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT (MORTGAGE)": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT MORTGAGE (MORTGAGE)": {name: "AMENDMENT MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (MORTGAGE)": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other}
+  "DEED (MORTGAGE)": {name: "DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "INTENTIONAL BLANK (MORTGAGE)": {name: "INTENTIONAL BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "LAND SALES CONTRACT (MORTGAGE)": {name: "LAND SALES CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE (MORTGAGE)": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE MODIFICATIO (MORTGAGE)": {name: "MORTGAGE MODIFICATIO", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "NOTARY BOND (MORTGAGE)": {name: "NOTARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE (MORTGAGE)": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "SATISFACTION (MORTGAGE)": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
+  "UCC (MORTGAGE)": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  # the UCC book
+  "AMEN (UCC)": {name: "AMEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT (UCC)": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENT (UCC)": {name: "AMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (UCC)": {name: "ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONT (UCC)": {name: "CONT", doc_type: OTHER, grantors: other, grantees: other}
+  "FDTAXLIEN (UCC)": {name: "FDTAXLIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FED TAX LN (UCC)": {name: "FED TAX LN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FED TX LN (UCC)": {name: "FED TX LN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FEDTAXLIEN (UCC)": {name: "FEDTAXLIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FEFTAXLIEN (UCC)": {name: "FEFTAXLIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "PARTRELEAS (UCC)": {name: "PARTRELEAS", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "PARTRELESE (UCC)": {name: "PARTRELESE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "RELEASE (UCC)": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "REVOCATION (UCC)": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM (UCC)": {name: "TERM", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM LIEN (UCC)": {name: "TERM LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC (UCC)": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

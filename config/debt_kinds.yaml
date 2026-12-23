@@ -298,6 +298,7 @@ sources:
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
   or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
+  al.dekalb.recorder_index: recorded_judgment_or_lien  # DeKalb AL Judge of Probate records
   sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated

@@ -29,6 +29,7 @@ from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import greenwood_docsearch as gw
 from equity.adapters import helion_drr as hel
+from equity.adapters import ims_probate as ims
 from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
@@ -179,6 +180,7 @@ FACTORIES = (
     dc.dutchess_clerk_adapters,
     cr.clatsop_records_adapters,
     gw.greenwood_docsearch_adapters,
+    ims.ims_probate_adapters,
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,
@@ -1743,3 +1745,80 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+# -- IMS Probate Records (DeKalb AL Judge of Probate) ------------------------------------------
+
+IMS_CODES = {
+    "LIEN (MISC)": CodeSpec("STATUTORY_LIEN", "creditor", "debtor", None, "LIEN"),
+    "MORTGAGE (MORTGAGE)": CodeSpec("MORTGAGE", "borrower", "lender", None, "MORTGAGE"),
+}
+
+
+def _ims_row(iid: int, kind: str, name1: str, name2: str, **over: Any) -> dict[str, Any]:
+    return {"iID": iid, "iNUMBER": "88", "bkNAME": "4005", "bktNAME": "MISCELLANEOUS",
+            "itNAME": kind, "iRECORDED": "2025-06-03T08:05:09", "iDESC": "EDITED 6/3/25",
+            "idVALUE_MORT": 0.0, "Name1": name1, "Name2": name2, **over}  # fmt: skip
+
+
+def _ims_adapter(books: Mapping[str, list[dict[str, Any]]]
+                 ) -> tuple[di.DayIndexAdapter, list[dict[str, str]]]:  # fmt: skip
+    asked: list[dict[str, str]] = []
+
+    def handler(method: str, url: str, query: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and "/ProbateApi/ServerAPI/SearchResults?" in url
+        asked.append(query)
+        book = query["query"].rpartition("searchType=")[2]
+        rows, n = books.get(book, []), int(query["itemsPerPage"])
+        at = int(query["page"]) * n
+        return 200, json.dumps({"Result": True, "Message": "", "Data": {
+            "results": rows[at : at + n], "totalItems": len(rows)}})  # fmt: skip
+
+    a, _ = _adapter(ims.ImsProbate, handler, platform=ims.PLATFORM, state="AL",
+                    county_fips="01049", codes=IMS_CODES)  # fmt: skip
+    return a, asked
+
+
+def test_ims_probate_reads_a_week_of_every_book(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ims, "PAGE_SIZE", 2)
+    lien = _ims_row(1, "LIEN", "STATE OF TESTLAND<br/>TEST DEPARTMENT", "TESTOWNER A")
+    a, asked = _ims_adapter({
+        "misc": [lien, lien, _ims_row(2, "LIEN", "TESTOWNER MEDICAL CENTER", "TESTOWNER B")],
+        "mortgage": [_ims_row(3, "MORTGAGE", "TESTOWNER C", "TESTOWNER BANK",
+                              idVALUE_MORT=5000.0)],
+        "ucc": [_ims_row(4, "TERM   2017", "TESTOWNER D", "TESTOWNER BANK")],
+    })  # fmt: skip
+    f = a.fetch(FetchRequest({"day": "2025-06-02", "to": "2025-06-08"}))
+    body = json.loads(f.content)
+    assert [q["query"].rpartition("=")[2] + q["page"] for q in asked] == [
+        "deed0", "mortgage0", "misc0", "misc1", "ucc0"]  # fmt: skip
+    assert asked[0]["query"] == "startDate=06/02/2025:endDate=06/08/2025:searchType=deed"
+    assert (body["total"], body["read"], body["pages"]) == (5, 5, 5)
+    docs = {d["number"]: d for d in body["docs"]}
+    assert set(docs) == {"1", "3", "4"}  # the repeat is kept once, the medical lien dropped
+    assert docs["1"]["grantors"] == ["STATE OF TESTLAND", "TEST DEPARTMENT"]
+    assert docs["1"]["filed"] == "06/03/2025" and docs["1"]["legal"] == []
+    assert docs["4"]["code"] == "TERM (UCC)"
+    out = _norm(a, body)
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["1"]["doc_type"] == "STATUTORY_LIEN" and inst["1"]["book"] == "4005"
+    assert str(inst["3"]["principal_amount"]) == "5000.00"
+    assert {p["role"] for p in _of(out, "instrument_party")
+            if p["instrument_uid"].endswith(":1")} == {"creditor", "debtor"}  # fmt: skip
+
+
+def test_ims_probate_plans_whole_weeks_only() -> None:
+    a, _ = _ims_adapter({})
+    assert list(a.partitions()) == [{"day": "2026-12-01", "to": "2026-12-07"}]
+
+
+def test_ims_probate_drops_private_documents_and_refuses_other_answers() -> None:
+    bank, person = ["TESTOWNER BANK"], ["ANN TESTOWNER"]
+    assert ims.is_private("DISCHARGE", person, []) and not ims.is_private("DISCHARGE", bank, person)
+    assert ims.is_private("RELEASE", ["TEST HOSPITAL INC"], person)
+    assert not ims.is_private("RELEASE", ["TEST HOSPITAL INC"], bank)
+    assert not ims.is_private("JUDGEMENT", ["TEST HOSPITAL INC"], person)
+    a, _ = _adapter(ims.ImsProbate, lambda m, u, f: (200, '{"Result": false, "Data": null}'),
+                    platform=ims.PLATFORM, state="AL", county_fips="01049")  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="not a result"):
+        a.search(DAY)

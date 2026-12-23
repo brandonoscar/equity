@@ -114,6 +114,7 @@ from equity.adapters.hi.maui_owners import MauiOwners
 from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
+from equity.adapters.ims_probate import ims_probate_adapters
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
@@ -297,6 +298,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
+    *ims_probate_adapters(),  # DeKalb AL Judge of Probate records (IMS)
     *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)

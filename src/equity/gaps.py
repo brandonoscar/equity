@@ -41,6 +41,7 @@ from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
+from equity.adapters.ims_probate import PLATFORM as IMS_PROBATE_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
@@ -118,6 +119,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         DUTCHESS_PLATFORM,
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
+        IMS_PROBATE_PLATFORM,
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
