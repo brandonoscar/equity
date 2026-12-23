@@ -465,6 +465,7 @@ def match_run_sources() -> set[str]:
 # built only by hand from a session, so 100+ registered sources were never loaded.
 HOSTED_FAMILIES = ("equity.adapters.deeds.DeedAdapter", "equity.adapters.licenses.LicenseAdapter",
                    "equity.adapters.person_lists.PersonListAdapter",
+                   "equity.adapters.issg_extract.IssgTableAdapter",
                    "equity.adapters.death_records._CookMEList")  # fmt: skip
 # Federal registries and lists that download themselves (no hand-saved file, no key, no login).
 # Left out: court RSS (polled by the refresh workflow), FCC ULS and DOL WHD (read hand-saved

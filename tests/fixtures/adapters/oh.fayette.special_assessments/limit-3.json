@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount": "25.00",
+   "levied_on": "2025-01-01",
+   "mail_city": "LEESBURG",
+   "mail_line1": "TESTOWNER E7B779",
+   "mail_state": "OH",
+   "mail_zip": "45135-0366",
+   "owner_name": "TESTOWNER 951444",
+   "parcel": "02001000000100",
+   "project_name": "TAX CERTIFICATE ADMINISTRATION",
+   "project_number": "TAX CERTIF",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "25.00",
+   "levied_on": "2025-01-01",
+   "mail_city": "LEESBURG",
+   "mail_line1": "TESTOWNER B87A2D",
+   "mail_state": "OH",
+   "mail_zip": "45135-9609",
+   "owner_name": "TESTOWNER E17E1E",
+   "parcel": "19002200002201",
+   "project_name": "TAX CERTIFICATE ADMINISTRATION",
+   "project_number": "TAX CERTIF",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "25.00",
+   "levied_on": "2025-01-01",
+   "mail_city": "LEESBURG",
+   "mail_line1": "TESTOWNER B87A2D",
+   "mail_state": "OH",
+   "mail_zip": "45135-9609",
+   "owner_name": "TESTOWNER 4DA1B6",
+   "parcel": "19002200002301",
+   "project_name": "TAX CERTIFICATE ADMINISTRATION",
+   "project_number": "TAX CERTIF",
+   "tax_year": "2025"
+  }
+ ],
+ "table": "special_assessments",
+ "url": "https://www.fayettecountyauditor.org/api/Document/PublicRecordsRequest.zip"
+}

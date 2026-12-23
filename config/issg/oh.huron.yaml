@@ -1,0 +1,13 @@
+# Huron County Auditor's full extract
+# (src/equity/adapters/issg_extract.py).
+county: Huron
+county_fips: "39077"
+url: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip
+parcel_id: Parcel_Number_U
+tables: [manufactured_home_delinquent, special_assessments]
+terms:
+  url: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip
+  summary: "Huron County, OH Auditor (ISSG platform), full CAMA and tax extract in XML, a plain link, free, no login, fee or captcha. The host serves no terms page (/Disclaimer and the root answer 404) and the Auditor site that links the file did not answer on 2026-12-23, so no terms were read. robots.txt answers 404 (read 2026-12-23): no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

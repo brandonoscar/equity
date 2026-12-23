@@ -2717,6 +2717,26 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
 for _run, _sales in COUNTY_LAST_SALES.items():
     STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
+# Ohio auditors' full extracts (config/issg): the delinquent manufactured home taxes. Their
+# special assessments are levies, not debts, so not here (as oh.clermont.special_assessments).
+STATES["OH-COUNTIES"]["debtors"] += [
+    "oh.belmont.manufactured_home_delinquent",
+    "oh.brown.manufactured_home_delinquent",
+    "oh.carroll.manufactured_home_delinquent",
+    "oh.clinton.manufactured_home_delinquent",
+    "oh.erie.manufactured_home_delinquent",
+    "oh.fayette.manufactured_home_delinquent",
+    "oh.geauga.manufactured_home_delinquent",
+    "oh.holmes.manufactured_home_delinquent",
+    "oh.huron.manufactured_home_delinquent",
+    "oh.knox.manufactured_home_delinquent",
+    "oh.logan.manufactured_home_delinquent",
+    "oh.lorain.manufactured_home_delinquent",
+    "oh.morgan.manufactured_home_delinquent",
+    "oh.ottawa.manufactured_home_delinquent",
+    "oh.shelby.manufactured_home_delinquent",
+]
+
 
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",

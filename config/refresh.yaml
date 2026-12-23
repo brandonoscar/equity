@@ -341,6 +341,25 @@ rules:
             ga.fulton.vendor_payments]
     every_hours: 720
     mode: rebuild
+  # Ohio auditors' full extracts (config/issg): one zip of 40 to 580 MB per county,
+  # rebuilt nightly and read whole, so monthly. Listed before the weekly "*delinquent*" rule.
+  - match: [oh.belmont.manufactured_home_delinquent, oh.brown.manufactured_home_delinquent,
+            oh.carroll.manufactured_home_delinquent, oh.clinton.manufactured_home_delinquent,
+            oh.erie.manufactured_home_delinquent, oh.fayette.manufactured_home_delinquent,
+            oh.geauga.manufactured_home_delinquent, oh.holmes.manufactured_home_delinquent,
+            oh.huron.manufactured_home_delinquent, oh.knox.manufactured_home_delinquent,
+            oh.logan.manufactured_home_delinquent, oh.lorain.manufactured_home_delinquent,
+            oh.morgan.manufactured_home_delinquent, oh.ottawa.manufactured_home_delinquent,
+            oh.shelby.manufactured_home_delinquent, oh.belmont.special_assessments,
+            oh.brown.special_assessments, oh.carroll.special_assessments,
+            oh.clinton.special_assessments, oh.erie.special_assessments,
+            oh.fayette.special_assessments, oh.geauga.special_assessments,
+            oh.holmes.special_assessments, oh.huron.special_assessments,
+            oh.knox.special_assessments, oh.logan.special_assessments,
+            oh.lorain.special_assessments, oh.morgan.special_assessments,
+            oh.ottawa.special_assessments, oh.shelby.special_assessments]
+    every_hours: 720
+    mode: rebuild
   # Special-assessment and utility-lien rolls (debt kinds special_assessment, utility_lien):
   # levied once a tax year and corrected through it. The LA County secured-roll layer is
   # updated weekly but is 2.4M rows (about 2,430 pages at one a second), so monthly; the

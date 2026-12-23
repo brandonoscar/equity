@@ -118,6 +118,7 @@ from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.issg_extract import all_issg_adapters
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
@@ -207,6 +208,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_state_adapters(),
     *all_api_parcel_adapters(),
     *all_csv_parcel_adapters(),
+    *all_issg_adapters(),  # Ohio auditors' extracts: home taxes, special assessments
     *all_zoning_adapters(),
     *all_lien_adapters(),
     *all_well_adapters(),

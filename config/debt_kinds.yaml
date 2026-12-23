@@ -372,6 +372,38 @@ sources:
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.geauga.delinquent_taxes: tax_delinquency
+  # Ohio auditors' ISSG extracts (config/issg)
+  oh.belmont.manufactured_home_delinquent: tax_delinquency
+  oh.brown.manufactured_home_delinquent: tax_delinquency
+  oh.carroll.manufactured_home_delinquent: tax_delinquency
+  oh.clinton.manufactured_home_delinquent: tax_delinquency
+  oh.erie.manufactured_home_delinquent: tax_delinquency
+  oh.fayette.manufactured_home_delinquent: tax_delinquency
+  oh.geauga.manufactured_home_delinquent: tax_delinquency
+  oh.holmes.manufactured_home_delinquent: tax_delinquency
+  oh.huron.manufactured_home_delinquent: tax_delinquency
+  oh.knox.manufactured_home_delinquent: tax_delinquency
+  oh.logan.manufactured_home_delinquent: tax_delinquency
+  oh.lorain.manufactured_home_delinquent: tax_delinquency
+  oh.morgan.manufactured_home_delinquent: tax_delinquency
+  oh.ottawa.manufactured_home_delinquent: tax_delinquency
+  oh.shelby.manufactured_home_delinquent: tax_delinquency
+  oh.belmont.special_assessments: special_assessment
+  oh.brown.special_assessments: special_assessment
+  oh.carroll.special_assessments: special_assessment
+  oh.clinton.special_assessments: special_assessment
+  oh.erie.special_assessments: special_assessment
+  oh.fayette.special_assessments: special_assessment
+  oh.geauga.special_assessments: special_assessment
+  oh.holmes.special_assessments: special_assessment
+  oh.huron.special_assessments: special_assessment
+  oh.knox.special_assessments: special_assessment
+  oh.logan.special_assessments: special_assessment
+  oh.lorain.special_assessments: special_assessment
+  oh.morgan.special_assessments: special_assessment
+  oh.ottawa.special_assessments: special_assessment
+  oh.shelby.special_assessments: special_assessment
+  # end of config/issg
   pa.allegheny.conservatorship_filings: housing_court_case
   # code enforcement
   pa.philadelphia.li_fines: code_enforcement_charge
