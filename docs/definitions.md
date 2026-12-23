@@ -665,6 +665,7 @@ renewal** a dated `judgment_event` `renewed` / `revived`, `clock_event` `renewal
 |---|---|---|---|
 | `court_land.satisfaction_dates` v1 | judgment | dates, counts, uids | written when the judgment has a recorded satisfaction, or has a court satisfaction and at least one recorded judgment. `court_satisfied_on` and `land_satisfied_on`: the earliest of each side, empty when that side has none loaded; `land_minus_court_days` when both; `court_satisfactions`, `land_satisfactions` (counts), `land_instrument_uids`, `recorded_judgment_uids`; `court_source_satisfied_events`: how many `satisfied` events the judgment's court source holds in all (0: that source loads no satisfactions, so an empty court date says nothing about the court). No word says which side is right or whether the gap matters: a saved search compares the dates |
 | `court_land.renewal_pair` v1 | judgment | dates | one row per court renewal and recorded renewal of the same judgment: `court_event`, `court_on`, `land_instrument_uid`, `land_on`, `land_minus_court_days`, `land_link` (`judgment_lien_filing` or `instrument_case`: how the document is the judgment's) |
+| `court_land.renewal_dates` v1 | judgment | dates, counts, uids | each side's renewals of one judgment, whether or not the other side has any (`renewal_pair` holds only pairs). Written when the judgment has a recorded renewal, or has a court renewal and at least one recorded judgment. `court_renewal_dates` and `land_renewal_dates`: distinct dates, ascending, empty when that side has none loaded; `court_renewals`, `land_renewals` (counts); `court_events` (event or filing kinds); `land_instrument_uids`; `land_links` (`judgment_lien_filing` or `instrument_case`); `recorded_judgment_uids`; `court_source_renewal_events`: how many court renewals the judgment's court source holds in all, of any judgment (0: that source loads no renewals, so an empty court side says nothing about the court). A saved search compares the sides |
 
 ### Tax list row ↔ recorded instrument (`rule_output`, `equity.tax_list_links`; V0007 table)
 Rule `tax_list_link.name_amount_date` v1 (`config/tax_list_links.yaml`), written to
@@ -683,6 +684,18 @@ cent, and the list's date rule: `same_day` (recording date = the list's filing d
 the list row: more than one is stated, never resolved). No fuzzy or partial name is compared;
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
+
+### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
+Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
+`data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
+`book_page_xref`. A current instrument of a listed recorder source and doc_type links to a
+parcel when the parcel roll's current `owner_snapshot` row prints the same deed book and page
+(leading zeros ignored) in the same county, no other document of that source and county has
+that book and page, and the instrument was recorded on or before the day the roll was read.
+Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel_source_id`,
+`parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
+latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
+about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
 
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
@@ -822,6 +835,24 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
 `derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
 
+### Same-name bankruptcies (`same_name_bankruptcies`, search index `bankruptcy_coverage`)
+The count on `leads` and `court_judgments`: distinct bankruptcy cases in the state's bankruptcy
+courts whose debtor has the lead's name key, from the national docket file and the court feeds,
+whether or not the petition itself was seen; joint captions and aliases (AKA, DBA) are split. A
+trustee or creditor of that name is not counted. An organization also counts under the same name
+with another legal form or none (`org_key`). A lead to check, never proof.
+
+A count of 0 means "none" only as far as the courts were checked. `bankruptcy_coverage` notes
+that per court and per stored table with counts (`counted`), as of the start of that table's
+build; the check reads the oldest. Per court,
+`checked_through` is the end of its unbroken feed run (only weekends and federal holidays
+missing) when that run holds a petition (some courts' feeds never print one) and reaches
+back to the end of the national history (`history_to`: the court's last filing, no later than
+the median court's); otherwise it is `history_to`; NULL when
+no history is loaded. The feeds hold about a day, so days when they were not read are a gap
+until the next quarterly national file covers them. The collect check passes a 0 only when the
+state's earliest `checked_through` is within `bankruptcy_max_age_days` of today.
+
 ### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
 A docket entry is classified only by what its text prints, by the keyword table of its court's
 config (`docket_events` in `config/courts_state/<court>.yaml`, read by `equity.docket_events`,
@@ -933,5 +964,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline` ≥ `min_days_left` (setting, 1), with `surplus_minus_junior_liens` (`surplus_with_junior_of_record`) |
+| Court renewal not recorded (or the reverse) | from `court_land.renewal_dates` (the lake rule rows, the `court_land` view `equity.rules.searches` adds): `court_only` when the court shows a renewal (`court_renewals > 0`), none is recorded (`land_renewals = 0`) and the judgment has a recorded judgment; `land_only` when a renewal is recorded and the court shows none. Dates, events, documents and `court_source_renewal_events` shown; a side with no date is none loaded, not none happened (`court_renewal_unrecorded`; `side` a setting) |
+| Court and land satisfaction dates differ | from `court_land.satisfaction_dates`: `court_only` (court satisfaction date, no recorded one), `land_only` (recorded, no court one) or `both` when both are dated and `abs(land_minus_court_days)` > `max_gap_days` (a setting, unset by default: then only the one-sided rows). `court_source_satisfied_events` shown (0: the court source loads no satisfactions); nothing says which side is right (`court_land_satisfaction_gap`; `side` a setting) |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

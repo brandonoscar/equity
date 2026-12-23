@@ -1,0 +1,39 @@
+# Linked judgments renewed on one side only (docs/definitions.md "Searches"): a court judgment
+# whose court shows a renewal or revival while no renewal is recorded in the land records for
+# it ('court_only'), or one with a recorded renewal while its court shows none ('land_only').
+# Rows come from rule court_land.renewal_dates (equity.court_land), written only for judgments
+# tied to the land records (a recorded judgment or a recorded renewal of it). A side with no
+# date is "none loaded", not "none happened": court_source_renewal_events = 0 says the court
+# source loads no renewals at all, and a recorder that does not index renewals shows none.
+name: court_renewal_unrecorded
+description: Linked judgments with a court renewal and no recorded renewal, or the reverse
+requires: [court_land]
+params:
+  side: ''   # '' for both, or one of court_only, land_only
+sql: |
+  WITH r AS (
+      SELECT source_id, judgment_uid, rule_version, CAST(result AS JSON) AS j, citations
+      FROM court_land WHERE rule_id = 'court_land.renewal_dates'
+  ), s AS (
+      SELECT source_id, judgment_uid, rule_version, citations,
+             CAST(j->>'court_renewals' AS INTEGER) AS court_renewals,
+             CAST(j->>'land_renewals' AS INTEGER) AS land_renewals,
+             from_json(j->'court_renewal_dates', '["VARCHAR"]') AS court_renewal_dates,
+             from_json(j->'land_renewal_dates', '["VARCHAR"]') AS land_renewal_dates,
+             from_json(j->'court_events', '["VARCHAR"]') AS court_events,
+             from_json(j->'land_instrument_uids', '["VARCHAR"]') AS land_instrument_uids,
+             from_json(j->'recorded_judgment_uids', '["VARCHAR"]') AS recorded_judgment_uids,
+             CAST(j->>'court_source_renewal_events' AS INTEGER) AS court_source_renewal_events
+      FROM r
+  ), sided AS (
+      SELECT *, CASE WHEN court_renewals > 0 AND land_renewals = 0
+                          AND len(recorded_judgment_uids) > 0 THEN 'court_only'
+                     WHEN land_renewals > 0 AND court_renewals = 0 THEN 'land_only' END AS side
+      FROM s
+  )
+  SELECT judgment_uid, source_id, side, court_renewal_dates, land_renewal_dates, court_events,
+         land_instrument_uids, recorded_judgment_uids, court_source_renewal_events,
+         rule_version, citations
+  FROM sided
+  WHERE side IS NOT NULL AND ($side = '' OR side = $side)
+  ORDER BY side, source_id, judgment_uid

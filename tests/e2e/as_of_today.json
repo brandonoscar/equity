@@ -112,6 +112,7 @@
     "action gate (licensing, identifiers) not run",
     "bankruptcy check by the matcher not run (same-name count only)",
     "payment or vacatur after the source's last extract (re-pull before acting)",
+    "no bankruptcy case found with this name, but the state's courts are not all checked (no history loaded for flmb, flnb, flsb)",
     "the documents themselves (images) are not in the index: pull the judgment, any assignment and the abstract before acting"
    ],
    "7_net": {
@@ -174,8 +175,8 @@
       },
       {
        "check": "bankruptcy",
-       "fact": "no bankruptcy record with this name",
-       "status": "pass"
+       "fact": "no bankruptcy case found with this name, but the state's courts are not all checked (no history loaded for flmb, flnb, flsb)",
+       "status": "unknown"
       },
       {
        "check": "deceased",
@@ -188,7 +189,7 @@
        "status": "unknown"
       }
      ],
-     "grade": "C",
+     "grade": "D",
      "label": "DRAFT search setting (config/collect_grade.yaml), not a score",
      "parcel_uid": "12017-0001",
      "rubric": "draft"
@@ -1070,6 +1071,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -1101,6 +1103,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1131,6 +1134,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -1159,6 +1163,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1202,6 +1207,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -1233,6 +1239,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1263,6 +1270,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "linked_cases": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
