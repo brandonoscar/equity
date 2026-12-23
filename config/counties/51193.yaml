@@ -1,0 +1,33 @@
+source_id: va.westmoreland.parcels
+state: VA
+# Westmoreland County (VA) public layer 'PARCELS' (21,656 rows on 2026-12-23, owner on 21,647):
+# owner, owner mailing address, property address, last deed book and page. No values.
+layer_url: https://services5.arcgis.com/uEb6ucnhLOwh4rfI/arcgis/rest/services/PARCELS/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "193"}
+deed_ref_pattern: '^DB (?P<book>\d+) PG (?P<page>\d+)$'
+fields:
+  parcel_id: MAP_ID                 # '6A-1-40'
+  owner1: NAME1
+  owner2: NAME2
+  mail_line1: MAIL_ADDR1
+  mail_line2: MAIL_ADDR2
+  mail_city: MAIL_ADDR3
+  mail_state: MAIL_ADDR4
+  mail_zip: ZIP
+  situs_line1: F911_ADDR2
+  situs_city: F911_ADDR3
+  situs_state: {const: VA}
+  situs_zip: F911_ADDR5
+  zoning: ZONE
+  deed_ref: DEED_PAGE              # 'DB 987 PG 489'
+value_basis: "The layer has no assessed values."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5357293d2a474644babcebd18bcd4750
+  summary: "Westmoreland County (VA) parcel layer (owner dlee245) public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
