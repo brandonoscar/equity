@@ -548,6 +548,7 @@ sources:
   md.prince_georges.foreclosures: foreclosure
   md.st_marys.tax_sale: tax_lien
   md.frederick.tax_sale: tax_lien
+  md.harford.tax_sale_2026: tax_lien
   mi.kalamazoo.delinquent_2024: tax_delinquency
   mi.kalamazoo.foreclosed_2022: foreclosure
   mi.kalamazoo.forfeited_2018: tax_delinquency

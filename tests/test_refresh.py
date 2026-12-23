@@ -62,7 +62,7 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                "co.saguache.tax_lien_sale",
                # Each year's list replaces the last at the same address and prints no date: the
                # config's sale date and the file are renewed together by hand each May.
-               "md.frederick.tax_sale",
+               "md.frederick.tax_sale", "md.harford.tax_sale_2026",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip
 
 

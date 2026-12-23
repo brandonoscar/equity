@@ -128,7 +128,8 @@ rules:
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds, md.frederick.excess_proceeds,
-            md.carroll.surplus_funds]
+            md.carroll.surplus_funds, md.harford.surplus_funds, md.caroline.surplus_funds,
+            md.queen_annes.excess_funds, md.calvert.surplus_checks]
     every_hours: 168
     mode: listing
     listing_table: instrument

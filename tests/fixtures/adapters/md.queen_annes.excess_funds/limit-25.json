@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "account_no": "1802025949",
+   "excess": "15,156.36",
+   "names": "TESTOWNER 39367E INC",
+   "received_on": "2015-02-05",
+   "tax_sale_year": "2013"
+  },
+  {
+   "account_no": "1803009637",
+   "excess": "162.19",
+   "names": "TESTOWNER 96139D",
+   "received_on": "2016-09-30",
+   "tax_sale_year": "2014"
+  },
+  {
+   "account_no": "1803017575",
+   "excess": "182,475.05",
+   "names": "TESTOWNER D3D2B6",
+   "received_on": "2016-10-13",
+   "tax_sale_year": "2013"
+  },
+  {
+   "account_no": "1803013219",
+   "excess": "18,096.35",
+   "names": "TESTOWNER 4A5D0C",
+   "received_on": "2017-02-28",
+   "tax_sale_year": "2015"
+  },
+  {
+   "account_no": "1803013162",
+   "excess": "30,352.62",
+   "names": "TESTOWNER 139368",
+   "received_on": "2017-10-12",
+   "tax_sale_year": "2015"
+  },
+  {
+   "account_no": "04045432",
+   "excess": "3.44",
+   "names": "TESTOWNER E1E000 LLC",
+   "received_on": "2024-01-12",
+   "tax_sale_year": "2021"
+  },
+  {
+   "account_no": "02-012219",
+   "excess": "26,017.50",
+   "names": "TESTOWNER 55740F",
+   "received_on": "2024-05-15",
+   "tax_sale_year": "2022"
+  },
+  {
+   "account_no": "05-001838",
+   "excess": "115,735.23",
+   "names": "TESTOWNER C8515D LLC",
+   "received_on": "2024-07-30",
+   "tax_sale_year": "2021"
+  },
+  {
+   "account_no": "07-010567",
+   "excess": "1,309.87",
+   "names": "TESTOWNER 7CB73D LLC",
+   "received_on": "2024-10-28",
+   "tax_sale_year": "2023"
+  },
+  {
+   "account_no": "07-011563",
+   "excess": "47.51",
+   "names": "TESTOWNER 726A8C",
+   "received_on": "2024-10-31",
+   "tax_sale_year": "2021"
+  },
+  {
+   "account_no": "06-001939",
+   "excess": "21,850.54",
+   "names": "TESTOWNER F62C48 LLC",
+   "received_on": "2025-02-25",
+   "tax_sale_year": "2023"
+  },
+  {
+   "account_no": "04-023285",
+   "excess": "59.54",
+   "names": "TESTOWNER 6DFD23",
+   "received_on": "2025-05-20",
+   "tax_sale_year": "2023"
+  },
+  {
+   "account_no": "07005849",
+   "excess": "336.18",
+   "names": "TESTOWNER 02B9A9",
+   "received_on": "2025-08-28",
+   "tax_sale_year": "2023"
+  },
+  {
+   "account_no": "07008309",
+   "excess": "3,512.32",
+   "names": "TESTOWNER F0E6EA",
+   "received_on": "2025-09-11",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "02004445",
+   "excess": "19,632.05",
+   "names": "TESTOWNER 6AE059",
+   "received_on": "2025-12-30",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "03006727",
+   "excess": "4,842.98",
+   "names": "TESTOWNER D4C801",
+   "received_on": "2025-12-30",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "02010879",
+   "excess": "12,536.87",
+   "names": "TESTOWNER 2458EA",
+   "received_on": "2025-12-30",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "03019497",
+   "excess": "77,768.32",
+   "names": "TESTOWNER 33635F",
+   "received_on": "2026-01-15",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "01008390",
+   "excess": "58,989.73",
+   "names": "TESTOWNER B8089B",
+   "received_on": "2026-01-15",
+   "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "03019519",
+   "excess": "77,766.29",
+   "names": "TESTOWNER 33635F",
+   "received_on": "2026-01-30",
+   "tax_sale_year": "2024"
+  }
+ ],
+ "url": "https://www.qac.org/DocumentCenter/View/26848"
+}
