@@ -153,7 +153,8 @@ Config keys:
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
                       date after the text `after` in the title rows above header_row (xlsx) or
                       in the page or document text (html, pdf) is put in `field` on every row
-  select              optional field list: fetch only these (keeps free text out)
+  select              optional field list: fetch only these (keeps free text out); file apis:
+                      keep only these of each row (a file printing contact details we don't want)
   date_field          the lien date (docketed / filed); rows without it are skipped
   partition           year (default) or month windows on date_field, from first_year; or,
                       arcgis only, oid: windows of oid_window (default 2000) object ids
@@ -1660,7 +1661,8 @@ class LienAdapter(Adapter):
                 out[as_of["field"]] = listed
             if cfg.get("positive_amount") and not (self._row_amount(out) or 0) > 0:
                 continue  # paid off: listed at 0.00, nothing owed
-            rows.append(out)
+            keep = cfg.get("select")
+            rows.append({str(f): out.get(f) for f in keep} if keep else out)
         return rows
 
     def _site(self, key: str) -> tuple[str | None, list[str]]:

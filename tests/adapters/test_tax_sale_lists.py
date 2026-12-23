@@ -557,6 +557,16 @@ def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
     assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
 
 
+def test_rockdale_keeps_only_the_selected_columns(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The county's workbook also prints taxpayers' e-mails and phones: they are never stored."""
+    adapter = lien_adapter_for(load_lien_config(CONFIG_DIR / "ga.rockdale.delinquent_taxes.yaml"))()
+    head = [*adapter.config["select"], "linkedcustomeremail", "linkedcustomerphone", "notes"]
+    row = ["5001", "Real Property", "2026", "", "TESTOWNER", "10.00", "0", "10.00", "a", "5", "n"]
+    monkeypatch.setattr("equity.adapters.liens.xlsx_table", lambda _content, _sheet: [head, row])
+    (out,) = adapter._file_rows(b"")
+    assert list(out) == adapter.config["select"] and out["total_amt"] == "10.00"
+
+
 def test_forsyth_excess_funds_fixture_names_the_owner_as_a_possible_claimant() -> None:
     out = _fixture_rows("ga.forsyth.excess_funds")
     inst = [r for t, r in out if t == "instrument"]
@@ -686,6 +696,8 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
     [
         ("al.macon.tax_lien_auction_2026", "01087", "2026-05-12", "TAX_LIEN_STATE"),
         ("ga.clayton.tax_sale_2026", "13063", "2026-09-01", "TAX_LIEN_STATE"),
+        ("ga.rockdale.delinquent_taxes", "13247", "2026-01-01", "TAX_LIEN_STATE"),
+        ("ga.rockdale.tax_sale_properties", "13247", "2025-01-01", "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
