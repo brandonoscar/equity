@@ -483,6 +483,7 @@ sources:
   az.yavapai.tax_sale: tax_delinquency
   al.mobile.tax_lien_auction_2021: tax_delinquency
   al.macon.tax_lien_auction_2026: tax_delinquency
+  ga.clayton.tax_sale_2026: tax_delinquency
   al.mobile.tax_lien_auction_2022: tax_delinquency
   al.mobile.tax_lien_auction_2023: tax_delinquency
   al.mobile.tax_lien_auction_2024: tax_delinquency

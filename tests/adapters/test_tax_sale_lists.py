@@ -685,6 +685,7 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
     ("source_id", "county", "listed", "doc_type"),
     [
         ("al.macon.tax_lien_auction_2026", "01087", "2026-05-12", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026", "13063", "2026-09-01", "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
