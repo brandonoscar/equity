@@ -21,7 +21,9 @@
 #  - their cancellations and releases keep the lien's order (CANCELLATION OF LIEN: 23 of 29
 #    person first and company or government second; FEDERAL TAX LIEN RELEASE: 13 of 13
 #    government second), so grantor = debtor;
-#  - SECURITY DEED borrower > lender; CANCELLATION OF SECURITY DEED lender > borrower (306 of 333).
+#  - SECURITY DEED borrower > lender; CANCELLATION OF SECURITY DEED lender > borrower (306 of 333);
+#  - ASSIGNMENT OF RENTS AND LEASES borrower > lender (573 loaded rows, 2016-12 to 2019-01: the
+#    first name is not a lender's in 567, the second is in 415).
 # Related gives the earlier document's book and page. Lien books run to 3 digits and deed books to
 # 5, so a book and page names one document (2,077 keys sampled, none shared).
 #
@@ -69,7 +71,7 @@ codes:
   "AGREEINTANG": {desc: "AGREEMENT WITH INTANGIBLE", doc_type: OTHER, grantors: other, grantees: other}
   "ASGN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASGNEST": {desc: "ASSIGNMENT OF ESTATE DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "ASGNRL": {desc: "ASSIGNMENT OF RENTS AND LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGNRL": {desc: "ASSIGNMENT OF RENTS AND LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
   "AL": {desc: "ATTORNEY LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "TOD": {desc: "BENEFICIARY AFFADAVIT PT61", doc_type: OTHER, grantors: other, grantees: other}
   "ASGNSD": {desc: "BLANKET ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
