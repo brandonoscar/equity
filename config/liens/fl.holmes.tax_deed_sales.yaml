@@ -1,0 +1,36 @@
+source_id: fl.holmes.tax_deed_sales
+state: FL
+county_fips: "12059"
+# Holmes County Clerk of Court (Bonifay), 'Tax Deeds': the parcels set for a tax deed sale, with
+# case, a name, parcel id, opening bid (often 'COMING SOON') and sale date. Read 2026-12-23
+# (updated 12/16/2026): 10 parcels, one with a bid. A tax deed sale is held for unpaid tax
+# certificates (Fla. Stat. 197.502): TAX_LIEN_STATE dated the day it was read, amount the
+# opening bid (taxes, interest and costs). The page does not say whose the printed name is
+# (usually a surname alone), so it is not loaded as a party: the owner comes from the parcel.
+# One sale date earlier than the page's own update date is a misprint and is left out.
+api: listing
+parser: holmes_tax_deeds
+min_interval_s: 2.0
+url: https://holmesclerk.com/courts/foreclosures-tax-deeds/tax-deeds/
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Holmes County tax deed sale
+amount: opening_bid
+tax_sale_events:
+  - {stage: offered, date: sale_date}
+parties:
+  - {role: creditor, const: Holmes County Tax Collector, person_names: false}
+parcel:   # '0929.00-000-000-008.000' is '092900000000008000' in fl.statewide.parcels (2026-12-23)
+  kind: pin
+  field: parcel_id
+  county_fips: "12059"
+  strip: "-."
+extra_pii: [name]
+terms:
+  url: https://holmesclerk.com/privacy-policy/
+  summary: "Holmes County FL Clerk of the Circuit Court website, public page, no login, CAPTCHA or fee. The privacy policy's terms of use require lawful, intended use, forbid false information, viruses, breaking laws, getting around security and interfering with service, and have the user indemnify the Clerk; nothing on automated access, copying or reuse (read 2026-12-23). robots.txt is only a text explaining content signals; it sets none and has no rule or crawler group."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

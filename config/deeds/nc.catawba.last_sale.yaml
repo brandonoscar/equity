@@ -1,0 +1,25 @@
+source_id: nc.catawba.last_sale
+state: NC
+county_fips: "37035"   # Catawba County (Newton, Hickory)
+# Catawba County GIS parcel file (CATCO_Parcels.csv, open data; file of 2026-11-02): each
+# parcel's last sale since 2016-12-11, 34,619 on 2026-12-23. sale_date and price belong
+# together; the file's deed book and page are the parcel's latest deed, so they are kept only
+# where its date is the sale's (29,962). The file names the current owner, not the parties to
+# the sale, so no party is named. A sale of several parcels repeats its price on each.
+api: listing
+parser: catawba_last_sales
+min_interval_s: 3.0
+url: https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv
+date_field: sale_date
+uid: [pin, sale_date]
+doc_type: DEED
+doc_type_raw: Catawba County NC assessor last sale
+consideration: price
+parties: []   # the file names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pin, county_fips: "37035"}   # = nc.statewide.parcels parno
+terms:
+  url: https://www.catawbacountync.gov/disclaimer/
+  summary: "Catawba County NC open data ('Datasets' page), no login, CAPTCHA or fee. The Disclaimer (read in full 2026-12-23) binds users by browsing: it lets the public 'review and retrieve publicly available government information', forbids damage, unlawful use and fraud, disclaims accuracy and has the user indemnify the County; nothing limits automated access, copying or reuse. robots.txt: www.catawbacountync.gov 404 (no rules); gis.catawbacountync.gov disallows app folders (/apps/foreclosure/, /tax/ and others, not used), not /DataWarehouse/, and names no AI crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

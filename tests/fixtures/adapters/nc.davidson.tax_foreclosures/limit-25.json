@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "address": "7239 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": null,
+   "parcel": "11342P0000023",
+   "parcel_no": "11342P0000023",
+   "parno": "6724-01-26-4584",
+   "sale_date": null,
+   "tax_value": "106,080.00"
+  },
+  {
+   "address": "1596 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": null,
+   "parcel": "11342I0000025",
+   "parcel_no": "11342I0000025",
+   "parno": "6724-01-48-3459",
+   "sale_date": null,
+   "tax_value": "9,000.00"
+  },
+  {
+   "address": "4357 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": null,
+   "parcel": "09020F0000031",
+   "parcel_no": "09020F0000031",
+   "parno": "6648-02-75-7682",
+   "sale_date": null,
+   "tax_value": "8,750.00"
+  },
+  {
+   "address": "5687 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "10,000.00",
+   "parcel": "1600400000010",
+   "parcel_no": "1600400000010",
+   "parno": "6778-04-63-4792",
+   "sale_date": null,
+   "tax_value": "111,200.00"
+  },
+  {
+   "address": "8287 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "2,500.00",
+   "parcel": "0502900000022",
+   "parcel_no": "0502900000022",
+   "parno": "6764-04-51-5822",
+   "sale_date": null,
+   "tax_value": "37,010.00"
+  },
+  {
+   "address": "5829 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "6,000.00",
+   "parcel": "1634100000052A",
+   "parcel_no": "1634100000052A",
+   "parno": "6756-02-59-1662",
+   "sale_date": null,
+   "tax_value": "58,430.00"
+  },
+  {
+   "address": "654 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "14,000.00",
+   "parcel": "0101200000034",
+   "parcel_no": "0101200000034",
+   "parno": "6862-03-34-9012",
+   "sale_date": null,
+   "tax_value": "101,460"
+  },
+  {
+   "address": "8811 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "22,000.00",
+   "parcel": "0300300000017",
+   "parcel_no": "0300300000017",
+   "parno": "6821-01-49-7944",
+   "sale_date": null,
+   "tax_value": "301,500.00"
+  },
+  {
+   "address": "8852 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "15,000.00",
+   "parcel": "16325D0000112",
+   "parcel_no": "16325D0000112",
+   "parno": "6777-01-18-3561",
+   "sale_date": null,
+   "tax_value": "82,320.00"
+  },
+  {
+   "address": "5687 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "15,500.00",
+   "parcel": "16073000D0006",
+   "parcel_no": "16073000D0006",
+   "parno": "6788-03-00-1449",
+   "sale_date": null,
+   "tax_value": "74,130.00"
+  },
+  {
+   "address": "4563 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "6,500.00",
+   "parcel": "07042D0000006",
+   "parcel_no": "07042D0000006",
+   "parno": "6678-03-21-3887",
+   "sale_date": null,
+   "tax_value": "63,800.00"
+  },
+  {
+   "address": "1140 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "12,000.00",
+   "parcel": "11342L00A0019",
+   "parcel_no": "11342L00A0019",
+   "parno": "6724-04-54-3955",
+   "sale_date": null,
+   "tax_value": "9,980.00"
+  },
+  {
+   "address": "7434 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "3,750.00",
+   "parcel": "11342L00B0015",
+   "parcel_no": "11342L00B0015",
+   "parno": "6724-02-55-4258",
+   "sale_date": null,
+   "tax_value": "6,400.00"
+  },
+  {
+   "address": "1316 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "10,500.00",
+   "parcel": "1801600000001J",
+   "parcel_no": "1801600000001J",
+   "parno": "5785-01-48-3667",
+   "sale_date": null,
+   "tax_value": "78,000.00"
+  },
+  {
+   "address": "5611 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "6,000.00",
+   "parcel": "1631200000031",
+   "parcel_no": "1631200000031",
+   "parno": "6789-04-51-6660",
+   "sale_date": null,
+   "tax_value": "65,790.00"
+  },
+  {
+   "address": "4444 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "7,000.00",
+   "parcel": null,
+   "parcel_no": "16313E00000189",
+   "parno": null,
+   "sale_date": null,
+   "tax_value": "86,070.00"
+  },
+  {
+   "address": "5349 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "26,500.00",
+   "parcel": "16109000E0008",
+   "parcel_no": "16109000E0008",
+   "parno": "6777-02-87-2013",
+   "sale_date": null,
+   "tax_value": "211,160.00"
+  },
+  {
+   "address": "8168 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "14,000.00",
+   "parcel": "16062000D0001A",
+   "parcel_no": "16062000D0001A",
+   "parno": "6788-03-22-9318",
+   "sale_date": null,
+   "tax_value": "370,510.00"
+  },
+  {
+   "address": "3508 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "12,000.00",
+   "parcel": "16338G0000068",
+   "parcel_no": "16338G0000068",
+   "parno": "6776-02-88-9120",
+   "sale_date": null,
+   "tax_value": "169,210.00"
+  },
+  {
+   "address": "7998 TEST ST",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/551",
+   "opening_bid": "18,000.00",
+   "parcel": "15004A0000023",
+   "parcel_no": "15004A0000023",
+   "parno": "6743-01-06-6949",
+   "sale_date": null,
+   "tax_value": "133,010.00"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.co.davidson.nc.us/DocumentCenter/View/551"
+ ]
+}

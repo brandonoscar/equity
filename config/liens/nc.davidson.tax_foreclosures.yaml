@@ -1,0 +1,37 @@
+source_id: nc.davidson.tax_foreclosures
+state: NC
+county_fips: "37057"   # Davidson County (Lexington, Thomasville)
+# Davidson County Tax Department, 'Current and Pending Foreclosures' (a slide PDF, updated
+# December 21, 2026): each parcel in or near a tax foreclosure, with address, tax value and,
+# where the county runs the sale, an approximate opening bid and the sale date once set. Read
+# 2026-12-23: 20 parcels, none with a date. No owner or case number is printed. The opening
+# bids are approximate, so they stay in the raw row and no debt amount is loaded. A tax
+# foreclosure list is TAX_LIEN_STATE dated the day it was read. Debt kind: tax_delinquency.
+api: listing
+parser: davidson_foreclosures
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.co.davidson.nc.us/DocumentCenter/View/551
+enrich:   # the county's own number is altparno in the NC OneMap statewide layer
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel
+  columns: [parno]
+  where: "stcntyfips = '37057'"
+  unique: true
+listed_on: listed_on
+date_field: listed_on
+uid: parcel_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Davidson County tax foreclosure
+tax_sale_events:
+  - {stage: offered, date: sale_date}
+parties:
+  - {role: creditor, const: Davidson County Tax Department, person_names: false}
+parcel: {kind: pin, field: parno, county_fips: "37057"}
+extra_pii: [address]
+terms:
+  url: https://www.co.davidson.nc.us/site/copyright
+  summary: "Davidson County NC website (CivicPlus), public PDF, no login, CAPTCHA or fee. No terms of use found; the Copyright Notices page says only 'All rights reserved' (checked 2026-12-23). robots.txt disallows admin, search and calendar paths, also for a group naming ClaudeBot, not /DocumentCenter/View/; Crawl-delay 10. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

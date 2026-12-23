@@ -126,7 +126,9 @@ rules:
             nc.cabarrus.tax_foreclosures,
             nc.gaston.tax_foreclosures, nc.rowan.delinquent_taxes,
             nc.new_hanover.delinquent_taxes,
-            nc.rutherford.delinquent_taxes]
+            nc.rutherford.delinquent_taxes, nc.catawba.delinquent_taxes,
+            nc.davidson.tax_foreclosures, nc.davidson.tax_liens_2025,
+            nc.robeson.tax_foreclosures]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -150,6 +152,8 @@ rules:
             sc.horry.delinquent_tax_sale, ms.harrison.tax_sale_2026,
             sc.charleston.foreclosure_sales, sc.horry.foreclosure_sales,
             fl.suwannee.foreclosure_sales, fl.taylor.foreclosure_sales,
+            fl.calhoun.foreclosure_sales, fl.holmes.foreclosure_sales,
+            fl.holmes.tax_deed_sales, fl.dixie.foreclosure_sales,
             sc.colleton.delinquent_tax_sale, sc.georgetown.delinquent_tax_sale,
             sc.greenville.delinquent_tax_sale, sc.pickens.delinquent_tax_sale,
             mo.st_louis_county.post_third_sale, mi.genesee.land_bank, mo.kansas_city.land_bank,
@@ -254,6 +258,7 @@ rules:
             mn.minneapolis.property_sales, mn.minneapolis.rental_licenses,
             oh.cincinnati.building_permits, oh.cincinnati.permit_owner_contacts,
             nc.harnett.property_sales, nc.new_hanover.property_sales,
+            nc.catawba.last_sale,
             oh.clermont.property_sales, oh.cleveland.boardup_permits,
             oh.cleveland.building_permits, oh.cleveland.building_violations,
             oh.cleveland.certificates_of_disclosure, oh.cleveland.civil_tickets,

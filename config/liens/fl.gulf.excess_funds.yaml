@@ -21,7 +21,11 @@ surplus: {sale_type: tax_deed, holder: clerk, held_on: sale_date}
 parties:
   - {role: other, name: owner}
   - {role: other, const: Gulf County Clerk of Court, person_names: false}
-parcel: {kind: pin, field: parcel_id, county_fips: "12045"}
+parcel:   # '02154-001R' is '02154001R' in fl.statewide.parcels (all 11 found there 2026-12-23)
+  kind: pin
+  field: parcel_id
+  county_fips: "12045"
+  strip: "-"
 extra_pii: [property_address, applicant, owner]
 terms:
   url: https://www.gulfclerk.com/courts/tax-deeds/

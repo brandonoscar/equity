@@ -1,0 +1,38 @@
+source_id: nc.robeson.tax_foreclosures
+state: NC
+county_fips: "37155"   # Robeson County (Lumberton)
+# Robeson County 'Tax Public Auctions': the parcels the county sells at the courthouse in tax
+# foreclosure, with parcel, court file number, owner, opening bid and assessed value. Read
+# 2026-12-23: 5 parcels of the December 1, 2026 auction, opening bids $24,000. A sale stays open
+# to upset bids for 10 days; no result is printed. The opening bid is the sale's floor (taxes and
+# costs), so it stays in the raw row and no debt amount is loaded. 'Heirs of NAME' loads as
+# 'Estate of NAME'. TAX_LIEN_STATE dated the day it was read. Other Robeson sales are run by a
+# law firm on its own site, which is not read. Debt kind: tax_delinquency.
+api: listing
+parser: robeson_auctions
+min_interval_s: 3.0
+url: https://www.robesoncountync.gov/public-auction-taxes
+enrich:   # the county's own number is altparno in the NC OneMap statewide layer
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel
+  columns: [parno]
+  where: "stcntyfips = '37155'"
+  unique: true
+listed_on: listed_on
+date_field: listed_on
+uid: file_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Robeson County tax foreclosure auction
+tax_sale_events:
+  - {stage: offered, date: sale_date}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Robeson County Tax Administration, person_names: false}
+parcel: {kind: pin, field: parno, county_fips: "37155"}
+terms:
+  url: https://www.robesoncountync.gov/public-auction-taxes
+  summary: "Robeson County NC website, public page, no login or fee, no CAPTCHA to read it (the site's scripts name one for its forms). The footer links an accessibility page and policies for transport riders: no terms of use found, no limit on automated access, copying or reuse stated (read 2026-12-23). robots.txt allows everything but lightbox views, with Content-Signal search=yes, ai-input=yes, ai-train=yes; no Claude group. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: fl.dixie.foreclosure_sales
+state: FL
+county_fips: "12029"
+# Dixie County Clerk of Court (Cross City), 'Foreclosure Sales': each foreclosure case set for
+# sale, with status, sale date, case number, judgment amount, parties and address. Read
+# 2026-12-23: 3 cases, $484,816.13. A foreclosure sale list is LIS_PENDENS dated the day it was
+# read (no filing date is printed). Unknown tenants and spouses are not loaded as names. No
+# parcel number is printed, so rows match by name only.
+api: listing
+parser: calhoun_foreclosures   # the same clerk-site cards, with the parties
+min_interval_s: 2.0
+url: https://dixieclerk.com/departments-services/court-services/foreclosure-sales/
+listed_on: listed_on
+date_field: listed_on
+uid: case_no
+doc_type: LIS_PENDENS
+doc_type_raw: Dixie County foreclosure sale
+amount: judgment
+parties:
+  - {role: debtor, name: defendants, split: ' | '}
+  - {role: creditor, name: plaintiff}
+extra_pii: [address]
+terms:
+  url: https://dixieclerk.com/privacy-policy/
+  summary: "Dixie County FL Clerk of the Circuit Court website, public page, no login, CAPTCHA or fee. The privacy policy's terms of use require lawful, intended use, forbid false information, viruses, breaking laws, getting around security and interfering with service, and have the user indemnify the Clerk; nothing on automated access, copying or reuse (read 2026-12-23). robots.txt disallows only /wordpress/wp-admin/, no group for named AI crawlers."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,283 @@
+{
+ "rows": [
+  {
+   "account": "9222993",
+   "acres": "LT00000",
+   "amount": "$570.62",
+   "legal": "TESTOWNER 948913",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER C85B6E",
+   "parcel": "16062000B0004",
+   "parcel_no": "16062000B0004",
+   "parno": "6788-03-22-3738"
+  },
+  {
+   "account": "9239076",
+   "acres": ".68AC00",
+   "amount": "$176.26",
+   "legal": "TESTOWNER 2C803D",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "07037B0000003",
+   "parcel_no": "07037B0000003",
+   "parno": "6669-03-04-7167"
+  },
+  {
+   "account": "9043796",
+   "acres": "4.16AC0",
+   "amount": "$1,003.85",
+   "legal": "TESTOWNER 2BFD6B",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 8B5C63",
+   "parcel": "0900700000048A",
+   "parcel_no": "0900700000048A",
+   "parno": "6649-03-23-5993"
+  },
+  {
+   "account": "3145800",
+   "acres": "1.65AC0",
+   "amount": "$492.32",
+   "legal": "TESTOWNER 75B8A1",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "0703700000016",
+   "parcel_no": "703700000016",
+   "parno": "6669-03-11-5636"
+  },
+  {
+   "account": "315650",
+   "acres": "LT00000",
+   "amount": "$502.92",
+   "legal": "TESTOWNER FE1398",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER D509F0",
+   "parcel": "06033A0720012",
+   "parcel_no": "06033A0720012",
+   "parno": "6629-02-78-3484"
+  },
+  {
+   "account": "9031501",
+   "acres": "LT00000",
+   "amount": "$943.68",
+   "legal": "TESTOWNER EDE937",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "07042B0000225",
+   "parcel_no": "07042B0000225",
+   "parno": "6678-03-13-7564"
+  },
+  {
+   "account": "315650",
+   "acres": "LT00000",
+   "amount": "$47.84",
+   "legal": "TESTOWNER F6FA7C",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER D509F0",
+   "parcel": "06033A0870001",
+   "parcel_no": "06033A0870001",
+   "parno": "6629-02-78-5466"
+  },
+  {
+   "account": "9031501",
+   "acres": ".8AC000",
+   "amount": "$1,141.81",
+   "legal": "TESTOWNER A4D61F",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "0700300000019",
+   "parcel_no": "700300000019",
+   "parno": "6772-01-38-3790"
+  },
+  {
+   "account": "9074392",
+   "acres": ".29AC00",
+   "amount": "$1,268.67",
+   "legal": "TESTOWNER B512F5",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER A4FB3B",
+   "parcel": "0603200000018",
+   "parcel_no": "603200000018",
+   "parno": "6720-02-75-7869"
+  },
+  {
+   "account": "9031501",
+   "acres": "9.68AC0",
+   "amount": "$507.43",
+   "legal": "TESTOWNER 124194",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "0703700000024",
+   "parcel_no": "703700000024",
+   "parno": "6669-03-04-2260"
+  },
+  {
+   "account": "9231025",
+   "acres": "3.68AC0",
+   "amount": "$1,266.46",
+   "legal": "TESTOWNER 822A6E",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 4C5EF3",
+   "parcel": "1631700000024B",
+   "parcel_no": "1631700000024B",
+   "parno": "6758-02-99-8485"
+  },
+  {
+   "account": "9031501",
+   "acres": "LT00000",
+   "amount": "$146.88",
+   "legal": "TESTOWNER C67AC0",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 91915F",
+   "parcel": "07042B0000245",
+   "parcel_no": "07042B0000245",
+   "parno": "6678-03-13-8244"
+  },
+  {
+   "account": "9216147",
+   "acres": "5.24AC0",
+   "amount": "$1,045.93",
+   "legal": "TESTOWNER A8D307",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 4C5EF3",
+   "parcel": "1631700000014",
+   "parcel_no": "1631700000014",
+   "parno": "6768-01-09-1356"
+  },
+  {
+   "account": "9238313",
+   "acres": "2.02AC0",
+   "amount": "$15.38",
+   "legal": "TESTOWNER 78F953",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 6E0372",
+   "parcel": "0402900000014",
+   "parcel_no": "402900000014",
+   "parno": "5793-03-30-1428"
+  },
+  {
+   "account": "9231025",
+   "acres": ".56AC00",
+   "amount": "$53.71",
+   "legal": "TESTOWNER 65BBCF",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 4C5EF3",
+   "parcel": "1631700000024A",
+   "parcel_no": "1631700000024A",
+   "parno": "6758-02-99-6376"
+  },
+  {
+   "account": "614600",
+   "acres": "2.45AC0",
+   "amount": "$237.45",
+   "legal": "TESTOWNER B90205",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 42AE7C",
+   "parcel": "0402100000009C",
+   "parcel_no": "0402100000009C",
+   "parno": "5782-02-69-9549"
+  },
+  {
+   "account": "9030692",
+   "acres": ".63AC00",
+   "amount": "$722.15",
+   "legal": "TESTOWNER EFC0B5",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 117C03",
+   "parcel": "0401500000035",
+   "parcel_no": "401500000035",
+   "parno": "5783-03-34-4191"
+  },
+  {
+   "account": "614600",
+   "acres": "5.8AC00",
+   "amount": "$708.78",
+   "legal": "TESTOWNER 329F9F",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 42AE7C",
+   "parcel": "0402100000013",
+   "parcel_no": "402100000013",
+   "parno": "5782-02-79-0859"
+  },
+  {
+   "account": "9064871",
+   "acres": "7.44AC0",
+   "amount": "$494.24",
+   "legal": "TESTOWNER 6CE008",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 3F700C",
+   "parcel": "1303000000023A",
+   "parcel_no": "1303000000023A",
+   "parno": "6749-04-53-5557"
+  },
+  {
+   "account": "9236760",
+   "acres": "3.45AC0",
+   "amount": "$127.61",
+   "legal": "TESTOWNER 5D321A",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER CCFDFF",
+   "parcel": "1402100000002",
+   "parcel_no": "1402100000002",
+   "parno": "6707-01-26-2951"
+  },
+  {
+   "account": "9038655",
+   "acres": "1LT0000",
+   "amount": "$2,096.76",
+   "legal": "TESTOWNER B2C2C3",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 4F3640",
+   "parcel": "0705200420011",
+   "parcel_no": "705200420011",
+   "parno": "6678-01-06-9854"
+  },
+  {
+   "account": "9222653",
+   "acres": "10.14AC",
+   "amount": "$443.69",
+   "legal": "TESTOWNER A23B44",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER CCFDFF",
+   "parcel": "1402100000002D",
+   "parcel_no": "1402100000002D",
+   "parno": "6707-01-27-4117"
+  },
+  {
+   "account": "9035811",
+   "acres": "LT00000",
+   "amount": "$182.80",
+   "legal": "TESTOWNER D19F21",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER ACAE07",
+   "parcel": "0704500800063",
+   "parcel_no": "704500800063",
+   "parno": "6668-02-99-8005"
+  },
+  {
+   "account": "9222653",
+   "acres": "5.41AC0",
+   "amount": "$301.08",
+   "legal": "TESTOWNER 680F97",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER CCFDFF",
+   "parcel": "1402100000002E",
+   "parcel_no": "1402100000002E",
+   "parno": "6707-01-17-9731"
+  },
+  {
+   "account": "9049405",
+   "acres": ".62AC00",
+   "amount": "$140.01",
+   "legal": "TESTOWNER F3E4B2",
+   "listing_url": "https://www.co.davidson.nc.us/DocumentCenter/View/5034",
+   "owner": "TESTOWNER 5FBF53",
+   "parcel": "1131200000097A",
+   "parcel_no": "1131200000097A",
+   "parno": "6738-03-40-2314"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.co.davidson.nc.us/DocumentCenter/View/5034"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "address": "5469 TEST ST",
+   "case_no": "26-20CA",
+   "judgment": "$199,827.39",
+   "listing_url": "https://calhounclerk.com/court-services/property-sales/foreclosure-sales/",
+   "parcel_id": "29-1N-08-0000-0002-0100",
+   "sale_date": "2027-02-25",
+   "status": "scheduled"
+  },
+  {
+   "address": "4500 TEST ST",
+   "case_no": "25-64CA",
+   "judgment": "$181,123.75",
+   "listing_url": "https://calhounclerk.com/court-services/property-sales/foreclosure-sales/",
+   "parcel_id": "29-1N-08-0000-0048-0902",
+   "sale_date": "2027-02-25",
+   "status": "scheduled"
+  },
+  {
+   "address": "8468 TEST ST",
+   "case_no": "26-14CA",
+   "judgment": "$306,141.47",
+   "listing_url": "https://calhounclerk.com/court-services/property-sales/foreclosure-sales/",
+   "parcel_id": "32-1N-08-0980-0007-0900",
+   "sale_date": "2027-03-04",
+   "status": "scheduled"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://calhounclerk.com/court-services/property-sales/foreclosure-sales/"
+ ]
+}

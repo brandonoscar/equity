@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "book": "3891",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0725",
+   "pin": "461711551549",
+   "price": "30000000",
+   "sale_date": "2024-08-26"
+  },
+  {
+   "book": "4016",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0648",
+   "pin": "375304544292",
+   "price": "1225000",
+   "sale_date": "2026-04-29"
+  },
+  {
+   "book": "3716",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1439",
+   "pin": "375018305099",
+   "price": "71000",
+   "sale_date": "2022-01-11"
+  },
+  {
+   "book": null,
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": null,
+   "pin": "371319529110",
+   "price": "450000",
+   "sale_date": "2021-09-17"
+  },
+  {
+   "book": null,
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": null,
+   "pin": "279205185049",
+   "price": "20500",
+   "sale_date": "2019-07-17"
+  },
+  {
+   "book": "3976",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1564",
+   "pin": "375110451300",
+   "price": "12500",
+   "sale_date": "2025-10-23"
+  },
+  {
+   "book": "3858",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1482",
+   "pin": "371205294514",
+   "price": "1000000",
+   "sale_date": "2024-03-01"
+  },
+  {
+   "book": "4025",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0275",
+   "pin": "373319623396",
+   "price": "202000",
+   "sale_date": "2026-06-03"
+  },
+  {
+   "book": "3591",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0614",
+   "pin": "371413046800",
+   "price": "105000",
+   "sale_date": "2020-08-11"
+  },
+  {
+   "book": "3791",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0415",
+   "pin": "370312873381",
+   "price": "55000",
+   "sale_date": "2023-01-27"
+  },
+  {
+   "book": null,
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": null,
+   "pin": "375304824659",
+   "price": "299500",
+   "sale_date": "2019-08-09"
+  },
+  {
+   "book": "3943",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1229",
+   "pin": "374107692690",
+   "price": "360000",
+   "sale_date": "2025-05-23"
+  },
+  {
+   "book": "3577",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1370",
+   "pin": "361905085595",
+   "price": "240000",
+   "sale_date": "2020-06-11"
+  },
+  {
+   "book": null,
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": null,
+   "pin": "368702968931",
+   "price": "457500",
+   "sale_date": "2025-06-09"
+  },
+  {
+   "book": "3953",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0218",
+   "pin": "371306481499",
+   "price": "360000",
+   "sale_date": "2025-07-07"
+  },
+  {
+   "book": "3559",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0559",
+   "pin": "279010368084",
+   "price": "139500",
+   "sale_date": "2020-03-11"
+  },
+  {
+   "book": "3964",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1407",
+   "pin": "378303238141",
+   "price": "120000",
+   "sale_date": "2025-08-28"
+  },
+  {
+   "book": "3944",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0448",
+   "pin": "375014330359",
+   "price": "30000",
+   "sale_date": "2025-05-27"
+  },
+  {
+   "book": "4016",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0511",
+   "pin": "376218219988",
+   "price": "342000",
+   "sale_date": "2026-04-29"
+  },
+  {
+   "book": "3466",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0561",
+   "pin": "376304847110",
+   "price": "40000",
+   "sale_date": "2018-08-08"
+  },
+  {
+   "book": "4003",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0707",
+   "pin": "372310359174",
+   "price": "99000",
+   "sale_date": "2026-03-04"
+  },
+  {
+   "book": "3788",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1892",
+   "pin": "372311567980",
+   "price": "214000",
+   "sale_date": "2023-01-11"
+  },
+  {
+   "book": "3557",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1375",
+   "pin": "371411660119",
+   "price": "16000",
+   "sale_date": "2020-03-03"
+  },
+  {
+   "book": "3919",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "1326",
+   "pin": "470104807209",
+   "price": "167500",
+   "sale_date": "2025-01-24"
+  },
+  {
+   "book": "3640",
+   "listing_url": "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv",
+   "page": "0235",
+   "pin": "368703417815",
+   "price": "306000",
+   "sale_date": "2021-03-10"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://gis.catawbacountync.gov/DataWarehouse/CSV/CATCO_Parcels.csv"
+ ]
+}

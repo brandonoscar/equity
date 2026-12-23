@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "case_no": "26-173 CA",
+   "defendants": "TESTOWNER F6A385",
+   "judgment": "$140,415.62",
+   "listing_url": "https://holmesclerk.com/?p=107",
+   "plaintiff": "TESTOWNER 89ED27 LLC",
+   "sale_date": "2027-01-07"
+  },
+  {
+   "address": "7962 TEST ST",
+   "case_no": "26-254 CA",
+   "defendants": "TESTOWNER E882EB",
+   "judgment": "$124,044.75",
+   "listing_url": "https://holmesclerk.com/?p=107",
+   "plaintiff": "TESTOWNER 6E2BC7",
+   "sale_date": "2027-01-21"
+  },
+  {
+   "address": "2737 TEST ST",
+   "case_no": "25-124 CA",
+   "defendants": "TESTOWNER 9A2ED3",
+   "judgment": "$416,929.57",
+   "listing_url": "https://holmesclerk.com/?p=107",
+   "parcel_id": "0411.00-000-000-019.000",
+   "plaintiff": "TESTOWNER CAC1E5 LLC",
+   "sale_date": "2027-03-25"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://holmesclerk.com/?p=107"
+ ]
+}

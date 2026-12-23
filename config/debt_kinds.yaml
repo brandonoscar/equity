@@ -446,6 +446,10 @@ sources:
   nc.gaston.tax_foreclosures: tax_delinquency
   nc.rowan.delinquent_taxes: tax_delinquency
   nc.rutherford.delinquent_taxes: tax_delinquency
+  nc.catawba.delinquent_taxes: tax_delinquency
+  nc.davidson.tax_foreclosures: tax_delinquency
+  nc.robeson.tax_foreclosures: tax_delinquency
+  nc.davidson.tax_liens_2025: tax_delinquency
   nc.new_hanover.delinquent_taxes: tax_delinquency
   ga.cobb.delinquent_taxes: tax_delinquency
   ny.nassau.delinquent_general_taxes: tax_delinquency
@@ -458,6 +462,10 @@ sources:
   sc.horry.foreclosure_sales: foreclosure
   fl.suwannee.foreclosure_sales: foreclosure
   fl.taylor.foreclosure_sales: foreclosure
+  fl.calhoun.foreclosure_sales: foreclosure
+  fl.dixie.foreclosure_sales: foreclosure
+  fl.holmes.foreclosure_sales: foreclosure
+  fl.holmes.tax_deed_sales: tax_delinquency
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
   oh.medina.sheriff_sales: foreclosure
