@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER C949D6",
+   "owner": "TESTOWNER 53313E",
+   "parcel_number": "02-02-10.0-002-001-044.000",
+   "sale_date": "2026-08-24",
+   "total": "477.85",
+   "tract": "4"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 072138",
+   "owner": "TESTOWNER FE3200",
+   "parcel_number": "02-02-10.0-004-002-024.000",
+   "sale_date": "2026-08-24",
+   "total": "138.97",
+   "tract": "5"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 5E9E05",
+   "owner": "TESTOWNER 0EAB38 LLC",
+   "parcel_number": "02-04-17.0-000-000-004.000",
+   "sale_date": "2026-08-24",
+   "total": "1,968.23",
+   "tract": "6"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 917C15",
+   "owner": "TESTOWNER 0EAB38 LLC",
+   "parcel_number": "02-04-17.0-000-000-004.010",
+   "sale_date": "2026-08-24",
+   "total": "416.77",
+   "tract": "7"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 4B2D37",
+   "owner": "TESTOWNER 0EAB38 LLC",
+   "parcel_number": "02-04-17.0-000-000-004.020",
+   "sale_date": "2026-08-24",
+   "total": "223.97",
+   "tract": "8"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 2EA545",
+   "owner": "TESTOWNER 0B8AC1",
+   "parcel_number": "02-04-19.0-000-000-002.000",
+   "sale_date": "2026-08-24",
+   "total": "2,761.01",
+   "tract": "10"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 8A1F8A",
+   "owner": "TESTOWNER 0EAB38 LLC",
+   "parcel_number": "02-05-15.0-002-000-008.010",
+   "sale_date": "2026-08-24",
+   "total": "7,355.02",
+   "tract": "13"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 055B62",
+   "owner": "TESTOWNER CE0343",
+   "parcel_number": "02-05-16.0-001-001-014.000",
+   "sale_date": "2026-08-24",
+   "total": "1,919.93",
+   "tract": "14"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 1FD934",
+   "owner": "TESTOWNER 1A6EBE",
+   "parcel_number": "02-08-28.0-000-000-010.040",
+   "sale_date": "2026-08-24",
+   "total": "563.97",
+   "tract": "15"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 3652A6",
+   "owner": "TESTOWNER 514C9E",
+   "parcel_number": "02-08-33.0-000-000-012.010",
+   "sale_date": "2026-08-24",
+   "total": "3,384.83",
+   "tract": "18"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 5BCF73",
+   "owner": "TESTOWNER 3A4795",
+   "parcel_number": "02-08-33.0-000-000-012.080",
+   "sale_date": "2026-08-24",
+   "total": "770.01",
+   "tract": "19"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 2B10FF",
+   "owner": "TESTOWNER B4D19A",
+   "parcel_number": "04-02-09.0-000-000-022.000",
+   "sale_date": "2026-08-24",
+   "total": "2,314.93",
+   "tract": "21"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER 8C5589",
+   "owner": "TESTOWNER 06EBA0",
+   "parcel_number": "04-07-26.0-000-000-002.170",
+   "sale_date": "2026-08-24",
+   "total": "295.59",
+   "tract": "22"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER B05077",
+   "owner": "TESTOWNER 62DAB3",
+   "parcel_number": "06-01-11.0-000-000-010.000",
+   "sale_date": "2026-08-24",
+   "total": "1,533.38",
+   "tract": "26"
+  },
+  {
+   "advertised": "1st",
+   "legal": "TESTOWNER B0EFED",
+   "owner": "TESTOWNER BA55FF",
+   "parcel_number": "07-07-36.0-000-000-053.000",
+   "sale_date": "2026-08-24",
+   "total": "970.66",
+   "tract": "36"
+  }
+ ],
+ "url": "https://butlercountymo.com/wp-content/uploads/2026/08/Tax-Sale-3rd-Publication-1.pdf"
+}

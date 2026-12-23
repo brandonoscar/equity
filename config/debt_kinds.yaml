@@ -481,6 +481,7 @@ sources:
   mi.kalamazoo.delinquent_taxes: tax_delinquency
   mi.kalamazoo.forfeited_parcels: tax_delinquency
   mi.lenawee.tax_sale: tax_delinquency
+  mo.butler.tax_sale: tax_delinquency
   mo.st_louis_county.post_third_sale: tax_delinquency
   ms.harrison.tax_sale_2026: tax_delinquency
   ne.dor.delinquent_real_property: tax_delinquency

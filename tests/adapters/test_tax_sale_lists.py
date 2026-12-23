@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -604,6 +605,61 @@ def test_king_excess_funds_fixture_reads_a_foreclosure_year() -> None:
     assert "53033-1471700990" in lots  # major and minor, ten digits
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_chatham_excess_funds_fixture_reads_the_owner_out_of_an_in_rem_caption() -> None:
+    out = _fixture_rows("ga.chatham.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-11-30"}  # the report's 'Updated'
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13051-1004603008" in lots  # printed '10046 03008'
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert len(sales) == 15 and {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "county")
+    }
+    cfg = load_lien_config(LIENS_DIR / "ga.chatham.excess_funds.yaml")
+    owner = re.compile(cfg["pdf_blocks"]["fields"]["owner"]["pattern"], re.IGNORECASE)
+
+    def named(text: str) -> str:
+        m = owner.search(text)
+        return next((g for g in m.groups() if g), "") if m else ""
+
+    known = "IN REM AGAINST THE PROPERTY KNOWN AS LOT 1 ELM ST, SAID PROPERTY BEING FORMERLY "
+    assert named(known + "IN THE NAME OF TESTOWNER ALPHA, DECEASED") == "TESTOWNER ALPHA"
+    assert named(known + "IN THE NAME OF TESTOWNER INC") == "TESTOWNER INC"
+    assert named("TESTOWNER BETA **") == "TESTOWNER BETA"
+    assert named("IN REM LOT 1 ELM ST") == ""  # a caption that names no owner
+
+
+def test_grady_excess_funds_fixture_fills_the_sale_date_down() -> None:
+    out = _fixture_rows("ga.grady.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2019-06-04"}
+    assert "13131-C4-105" in {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    blocks = load_lien_config(LIENS_DIR / "ga.grady.excess_funds.yaml")["pdf_blocks"]
+    lot = re.compile(blocks["fields"]["lot"]["pattern"])
+    assert lot.search("C4-105") and not lot.search("MH2973")  # a mobile home is no parcel
+    assert re.search(blocks["start"], "12/3/2024MH1178TESTOWNER")
+
+
+def test_butler_tax_sale_fixture_reads_tract_owner_and_total() -> None:
+    out = _fixture_rows("mo.butler.tax_sale")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-08-24"}
+    assert inst[0]["principal_amount"] == Decimal("477.85")
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "29023-02-02-10.0-002-001-044.000" in lots and len(lots) == 15
+    roles = sorted(r["role"] for t, r in out if t == "instrument_party")
+    assert roles == ["creditor"] * 15 + ["debtor"] * 15
+    tract = re.compile(
+        load_lien_config(LIENS_DIR / "mo.butler.tax_sale.yaml")["pdf_blocks"]["fields"]["tract"]
+    )
+    for text, number in (("Tract No. 4 1st Adv. T", "4"), ("Tract No. 1001st Adv. T", "100")):
+        m = tract.search(text)
+        assert m is not None and m.group(1) == number
 
 
 def test_indiana_sheriff_sale_lists_write_forced_sales() -> None:
