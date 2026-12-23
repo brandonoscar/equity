@@ -73,6 +73,8 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
 _TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+# Said above the first rows of a search that found more than the site shows (455 on Orange).
+_CAPPED = re.compile(r"results have exceeded \d+ records", re.I)
 _EXPIRED = re.compile(r"session has expired", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
@@ -196,6 +198,7 @@ class RecorderWorks(Adapter):
     access_method: ClassVar[str] = "html"
     config: ClassVar[RecorderWorksConfig]
     pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees")
+    capped = False  # whether the last search found more documents than the site shows
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self._jar = None
@@ -272,6 +275,9 @@ class RecorderWorks(Adapter):
             return 0, []
         if head.strip():
             message = _text(head)[:200]
+            if _CAPPED.search(message):
+                self.capped = True
+                return parse_results(text)
             if _EXPIRED.search(message):
                 raise SessionExpired(f"{self.source_id}: server message: {message}")
             raise RuntimeError(f"{self.source_id}: server message: {message}")
@@ -298,6 +304,7 @@ class RecorderWorks(Adapter):
                  "DocumentTypes": "".join(f"{c}," for c in codes),
                  "DocumentNames": "".join(f"{cfg.codes[c].name}," for c in codes),
                  "ERetrievalGroup": "1", "SearchMode": "3"}  # fmt: skip
+        self.capped = False
         total, rows = self._page(query, 1)
         pages = math.ceil(total / cfg.rows_per_page) if total else 0
         read = min(pages, 1)
@@ -322,7 +329,13 @@ class RecorderWorks(Adapter):
                 return
             searches.append({"codes": list(codes), "status": "too_large"})
             return
-        entry: dict[str, Any] = {"codes": list(codes), "status": "ok", "total": total,
+        if self.capped and len(codes) > 1:
+            searches.append({"codes": list(codes), "status": "split"})
+            for code in codes:
+                self._search_group(day, (code,), all_pages, rows, searches)
+            return
+        status = "capped" if self.capped else "ok"
+        entry: dict[str, Any] = {"codes": list(codes), "status": status, "total": total,
                                  "rows": len(got), "pages": pages}  # fmt: skip
         drop = self.config.exclude_parties
         if drop is not None:
@@ -384,7 +397,7 @@ class RecorderWorks(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         county = self.config.county_fips
         for s in data["searches"]:
-            short = s["status"] == "too_large" or (
+            short = s["status"] in ("too_large", "capped") or (
                 s["status"] == "ok" and not data.get("partial") and s["rows"] < s["total"]
             )
             if not short:
@@ -392,7 +405,8 @@ class RecorderWorks(Adapter):
             key = f"search-{data['day']}-{','.join(s['codes'])}"
             ctx = RecordContext(fetched, county, key, "search", s)
             yield ctx.source_record()
-            code = "search_too_large" if s["status"] == "too_large" else "search_rows_missing"
+            code = {"too_large": "search_too_large", "capped": "search_capped"}.get(
+                s["status"], "search_rows_missing")  # fmt: skip
             yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
                            detail={"day": data["day"], **s})  # fmt: skip
         done: set[str] = set()

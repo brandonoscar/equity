@@ -13,6 +13,11 @@
 # pendens and mechanic's liens 308. No amounts, no APN, no citation of the released document:
 # instruments join to people by name only.
 #
+# A search shows at most 455 documents (2026-12-23: "Your search results have exceeded 455
+# records"). A capped group is searched code by code; a code that alone passes 455 in a day keeps
+# what is shown and is flagged search_capped (trust deeds of 2016-12-22). Judgments, liens and lis
+# pendens are far below it (70 judgments that day).
+#
 # Party direction read on 2026-12-01 results (TODO(Brandon): confirm every mapping):
 #  - ABSTRACT JUDGMT: grantor = the judgment debtor (people and businesses), grantee = the
 #    creditor (mostly businesses). NOTICE ST LIEN: grantor = the taxpayer, grantee = the state

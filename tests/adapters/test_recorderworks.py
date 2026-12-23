@@ -116,10 +116,15 @@ ROWS = {
 }
 
 
+CAPPED = "Your search results have exceeded 1 records. Only the top 1 records will be displayed."
+
+
 class FakeSite:
     """A RecorderWorks site: landing page, options post, searches with paging."""
 
-    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99) -> None:
+    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99,
+                 cap: int = 999) -> None:  # fmt: skip
+        self.cap = cap  # a search shows no more documents than this
         self.landing = landing
         self.per_page = per_page
         self.too_large = too_large  # a search of more codes than this is refused
@@ -145,9 +150,11 @@ class FakeSite:
         rows = [r for c in codes for r in ROWS.get(c, [])]
         if not rows:
             return 200, EMPTY.encode(), "text/html"
+        full, rows = rows, rows[: self.cap]
+        note = f"CustomeMessage:{CAPPED}" if len(full) > self.cap else ""
         page = int(f.get("PageNum", "1"))
         chunk = rows[(page - 1) * self.per_page : page * self.per_page]
-        return 200, _answer(len(rows), chunk).encode(), "text/html"
+        return 200, (note + _answer(len(rows), chunk)).encode(), "text/html"
 
 
 def _adapter(
@@ -433,6 +440,17 @@ def test_too_large_search_is_split_code_by_code() -> None:
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+
+
+def test_a_capped_search_is_split_and_a_capped_code_is_kept_and_flagged() -> None:
+    a, _ = _adapter(FakeSite(cap=1), search_groups=(("AJ", "SX"), ("MLL",)))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok", "ok"]
+    assert [r["number"] for r in body["rows"]] == ["2026-000101", "2026-000102"]
+    a, _ = _adapter(FakeSite(cap=0), search_groups=(("AJ",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["searches"][0]["status"] == "capped"
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_capped"]
 
 
 def test_normalize_roles_and_types() -> None:
