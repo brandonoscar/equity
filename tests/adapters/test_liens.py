@@ -2005,3 +2005,7 @@ def test_list_parcel_numbers_use_the_parcel_layers_key(
     path = Path(__file__).parents[2] / "config" / "liens" / f"{source}.yaml"
     adapter = lien_adapter_for(load_lien_config(path))()
     assert [uid for uid, _ in adapter._parcels(row)] == uids
+
+
+def test_a_lien_adapter_waits_two_seconds_between_requests_by_default(tmp_path: Path) -> None:
+    assert lien_adapter_for(load_lien_config(_cfg(tmp_path)))().client.min_interval_s == 2.0
