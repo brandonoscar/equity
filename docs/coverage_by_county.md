@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1587). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1598). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -24,9 +24,9 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 12 | 22 | 3 | parcels (9), sales (2), court (4), tax (7) | court (1), liens (1), business (1) |
+| IA | 99 | 16 | 26 | 3 | parcels (10), sales (4), court (4), tax (8) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
-| IL | 102 | 14 | 51 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (11), liens (3), other (16) | sales (1), other (5) |
+| IL | 102 | 19 | 58 | 6 | parcels (10), recorder (8), sales (3), court (2), tax (15), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
@@ -426,9 +426,11 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | Benton County | 19011 | Tax | `ia.benton.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Buchanan County | 19019 | Tax | `ia.buchanan.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Buena Vista County | 19021 | Tax | `ia.buena_vista.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Dallas County | 19049 | Tax | `ia.dallas.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Tax | `ia.dubuque.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Floyd County | 19067 | Parcels / owners | `ia.floyd.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Parcels / owners | `ia.johnson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Court cases | `ia.johnson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Johnson County | 19103 | Tax | `ia.johnson.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -442,6 +444,8 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | Scott County | 19163 | Sales / transfers | `ia.scott.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Story County | 19169 | Parcels / owners | `ia.story.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Story County | 19169 | Court cases | `ia.story.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Warren County | 19181 | Sales / transfers | `ia.warren.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Wayne County | 19185 | Sales / transfers | `ia.wayne.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Woodbury County | 19193 | Parcels / owners | `ia.woodbury.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Woodbury County | 19193 | Sales / transfers | `ia.woodbury.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Woodbury County | 19193 | Tax | `ia.woodbury.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -471,6 +475,8 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | (state) | 17 | Other | `il.idph.asbestos_workers` | api | free | by hand |  |  |  |  |  |
 | (state) | 17 | Other | `il.idph.lead_inspectors` | api | free | by hand |  |  |  |  |  |
 | Adams County | 17001 | Parcels / owners | `il.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Bond County | 17005 | Tax | `il.bond.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Boone County | 17007 | Tax | `il.boone.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Cook County | 17031 | Parcels / owners | `il.cook.parcels` | api | free | by hand |  |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2011` | api | free | by hand | fixed extract |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2012` | api | free | by hand | fixed extract |  |  |  |  |
@@ -504,8 +510,10 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | Cook County | 17031 | Other | `il.cook.me_indigent_cremations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.me_unclaimed_persons` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.registered_businesses` | api | free | by hand |  |  |  |  |  |
+| DeKalb County | 17037 | Sales / transfers | `il.dekalb.parcel_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | DeKalb County | 17037 | Tax | `il.dekalb.tax_judgments` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | DuPage County | 17043 | Parcels / owners | `il.dupage.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Franklin County | 17055 | Tax | `il.franklin.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Jefferson County | 17081 | Tax | `il.jefferson.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Kane County | 17089 | Parcels / owners | `il.kane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kane County | 17089 | Tax | `il.kane.tax_judgments` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -513,13 +521,16 @@ Cost model as the source rows state it: free (1587). Adapters never log in or pa
 | Lake County | 17097 | Court cases | `il.lake.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Lake County | 17097 | Tax | `il.lake.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lake County | 17097 | Tax | `il.lake.delinquent_taxes_townships` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Macon County | 17115 | Other | `il.decatur.code_cases` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 17119 | Parcels / owners | `il.madison.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 17119 | Tax | `il.madison.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | McHenry County | 17111 | Parcels / owners | `il.mchenry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ogle County | 17141 | Tax | `il.ogle.tax_judgments` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Peoria County | 17143 | Parcels / owners | `il.peoria.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rock Island County | 17161 | Tax | `il.rock_island.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| St. Clair County | 17163 | Tax | `il.stclair.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Whiteside County | 17195 | Parcels / owners | `il.whiteside.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Whiteside County | 17195 | Sales / transfers | `il.whiteside.parcel_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Winnebago County | 17201 | Parcels / owners | `il.winnebago.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## IN
