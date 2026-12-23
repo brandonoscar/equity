@@ -237,6 +237,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | OH | `oh.harrison.property_sales` | `oh.harrison.parcels` | 57,952 rows | `RESASALDTE` | `RESAAMOUNT` | conveyance number | seller, buyer | `OH` |
 | OH | `oh.lucas.parcel_sales` | `oh.lucas.parcels` | 63,026 sales | `TRANSDT` | `SALEAMNT` | conveyance number | seller, buyer | `OH` |
 | OH | `oh.seneca.valid_sales` | `oh.seneca.parcels` | 880 sales of 2025 | `F2025_Va_11` | `F2025_Va_13` | volume/page | none | `OH` |
+| PA | `pa.berks.deed_transfers` | `pa.berks.parcels` | 709 deeds, 4 weeks (Nov 23 to Dec 18, 2026), grows weekly | `recorded` | `price` | instrument number | grantors, grantees | `PA` |
 | OR | `or.benton.parcel_sales` | `or.benton.parcels` | 7,640 sales | `DATE_SALE` | `SALE_PRICE` | deed number | none | none yet |
 | SC | `sc.anderson.property_sales` | `sc.anderson.parcels` | 43,886 sales | `SALEDATE` | `SAPRIC` | book/page | none | none yet |
 | VA | `va.albemarle.property_sales` | `va.albemarle.parcels` | 175,663 rows, every transfer | `saledate` | `saleprice` | book/page | none | `VA-COUNTIES` |

@@ -2022,3 +2022,13 @@ def test_mailing_address_lines_shift_down_under_a_care_of_line(tmp_path: Path) -
     assert mail_lines(["C/O TESTOWNER", "RENO NV 89501"]) == (None, "RENO NV 89501")
     assert mail_lines(["RENO NV 89501"]) == (None, "RENO NV 89501")
     assert mail_lines(["", None]) == (None, None)
+
+
+def test_an_unindented_line_continues_the_name_above(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report that starts each name with a space prints a long name's overrun without one."""
+    names = [" TESTOWNER REVOCABLE LIVING ", "TRUST ", " TESTOWNER TWO  "]
+    drawn = [liens.Text(0.0, 100.0 - 10 * i, s, 0) for i, s in enumerate(["2026000001 ", *names])]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"start": "^[0-9]{10}", "line_sep": "~", "join_unindented": True,
+            "fields": {"who": "^[0-9]{10}~(.+)"}}  # fmt: skip
+    assert pdf_block_rows(b"", spec)[1:] == [["TESTOWNER REVOCABLE LIVING TRUST~TESTOWNER TWO"]]

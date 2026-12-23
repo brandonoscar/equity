@@ -2876,6 +2876,7 @@ COUNTY_SALES_HISTORY: dict[str, list[str]] = {
     "NE-COUNTIES": ["ne.lancaster.recent_sales"],
     "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.seneca.valid_sales"],
     "OH-COUNTIES": ["oh.lucas.parcel_sales"],
+    "PA": ["pa.berks.deed_transfers"],
     "VA-COUNTIES": ["va.albemarle.property_sales"],
     "WA": ["wa.spokane.property_sales"],
 }  # fmt: skip

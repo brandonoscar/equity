@@ -74,6 +74,9 @@ Config keys:
                       spaces between columns are kept so fields can be cut by position) and
                       join_hyphens (true: newspaper columns that break words: 'JACK-' over 'SON'
                       reads JACKSON, and a number keeps its hyphen, '432-' over '174' = 432-174).
+                      join_unindented (true: a report that starts every name with a space and
+                      its overrun without one: a line with no leading space is joined to the
+                      line above with a space, not line_sep; needs pdf_engine pdfminer) and
                       stream (true: each run is a line, in the order the file draws them, not by
                       position: a table whose rows are drawn cell by cell, some pages with a hidden
                       shifted copy under the text; the copy's rows then repeat the same uid)
@@ -943,6 +946,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
     hyphens = bool(spec.get("join_hyphens"))
+    unindented = bool(spec.get("join_unindented"))
     lines = ([[t] for t in page_texts(pdf)] if spec.get("stream")
              else _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate"))))  # fmt: skip
 
@@ -956,7 +960,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
                 letters = broken[1].isalpha() and ln.lstrip()[0].isalpha()
                 parts[-1] = parts[-1].rstrip()[:-1] if letters else parts[-1].rstrip()
             elif parts:
-                parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
+                runs_on = (wrapped and parts[-1].endswith(" ")) or (
+                    unindented and not ln.startswith(" "))  # fmt: skip
+                parts.append(" " if runs_on else line_sep)
             if spaced:  # a fixed-width report: the spaces between columns are kept
                 parts.append(ln.rstrip())
                 continue

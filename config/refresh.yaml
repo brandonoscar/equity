@@ -109,7 +109,7 @@ rules:
             ca.san_joaquin.impending_power_to_sell, ca.san_joaquin.tax_default_list,
             ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
             ca.lassen.impending_power_to_sell,
-            ga.sugar_hill.tax_sale,
+            ga.sugar_hill.tax_sale, pa.berks.deed_transfers,
             la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
