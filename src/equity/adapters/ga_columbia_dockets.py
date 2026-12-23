@@ -239,13 +239,17 @@ class ColumbiaCourtJudgments(Adapter):
     def _judged(self, listed: Mapping[str, str]) -> dict[str, Any]:
         """A case with a judgment: its parties, and what its docket says became of it."""
         cfg = self.config
-        text = self._checked(self.client.get(
-            f"{cfg.base_url}{CASE}?ID={listed['id']}&County={COUNTY}&search=civil"))  # fmt: skip
         grids: dict[str, list[list[str]]] = {}
-        for table in _TABLE.findall(text):
-            heads = [cell(h) for h in _TH.findall(table)]
-            rows = [[cell(x) for x in _TD.findall(tr)] for tr in _TR.findall(table)]
-            grids[" ".join(heads[:2])] = [r for r in rows if r]
+        for _ in (1, 2):  # the site now and then answers once without the case's tables
+            text = self._checked(self.client.get(
+                f"{cfg.base_url}{CASE}?ID={listed['id']}&County={COUNTY}&search=civil"
+            ))  # fmt: skip
+            for table in _TABLE.findall(text):
+                heads = [cell(h) for h in _TH.findall(table)]
+                rows = [[cell(x) for x in _TD.findall(tr)] for tr in _TR.findall(table)]
+                grids[" ".join(heads[:2])] = [r for r in rows if r]
+            if "Name Party Type" in grids:
+                break
         if "Name Party Type" not in grids:
             raise SearchRefused(f"{self.source_id}: a case page has no party table")
         since = us_date(listed["disposed"])

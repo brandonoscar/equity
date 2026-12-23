@@ -61,7 +61,8 @@ class _Client:
     `errors` searches answer with the site's error page."""
 
     def __init__(self, cases: list[Case], dockets: dict[str, str] | None = None,
-                 page: int = 50, errors: int = 0) -> None:  # fmt: skip
+                 page: int = 50, errors: int = 0, blanks: int = 0) -> None:  # fmt: skip
+        self.blanks = blanks  # case pages answered without their tables
         self.cases, self.dockets, self.page, self.errors = cases, dockets or {}, page, errors
         self.asked: list[tuple[str, str]] = []
         self.opened = 0
@@ -74,6 +75,8 @@ class _Client:
         text = FORM
         if "CivilPublic" in url:
             text = self.dockets[self.cases[int(url.split("ID=")[1].split("&")[0])][1]]
+            if self.blanks:
+                self.blanks, text = self.blanks - 1, FORM
         return Response(url, 200, text.encode(), "text/html", NOW)
 
     def post_bytes(self, url: str, body: bytes, headers: dict[str, str]) -> Response:
@@ -135,6 +138,14 @@ def test_an_error_page_is_retried_once_and_an_empty_week_is_refused() -> None:
         _fetch(_Client([], errors=2))
     with pytest.raises(SearchRefused, match="no case at all"):
         _fetch(_Client([]))
+
+
+def test_a_case_page_without_its_tables_is_asked_for_once_more() -> None:
+    case: Case = ("03/04/2024", "2024ECV0001", "6/19/2024", "DEFJUD")
+    client = _Client([case], {case[1]: _docket()}, blanks=1)
+    assert len(json.loads(_fetch(client).content)["cases"]) == 1
+    with pytest.raises(SearchRefused, match="no party table"):
+        _fetch(_Client([case], {case[1]: _docket()}, blanks=2))
 
 
 def test_a_default_disposition_is_a_judgment_with_its_later_events() -> None:
