@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "account": "99-100001",
+   "assessment": "$100,000",
+   "description": "TESTOWNER C91141",
+   "opening_bid": "$1000.00",
+   "owner": "TESTOWNER ADBCAA",
+   "sale_date": "2026-06-02"
+  },
+  {
+   "account": "99-100002",
+   "assessment": "$100,000",
+   "description": "TESTOWNER 7AF19F",
+   "opening_bid": "$1001.00",
+   "owner": "TESTOWNER FFF370",
+   "sale_date": "2026-06-02"
+  },
+  {
+   "account": "99-100003",
+   "assessment": "$100,000",
+   "description": "TESTOWNER A52507",
+   "opening_bid": "$1002.00",
+   "owner": "TESTOWNER 35A9D6 LLC",
+   "sale_date": "2026-06-02"
+  },
+  {
+   "account": "99-100004",
+   "assessment": "$100,000",
+   "description": "TESTOWNER EC7F0C",
+   "opening_bid": "$1003.00",
+   "owner": "TESTOWNER C061C8 LLC",
+   "sale_date": "2026-06-02"
+  },
+  {
+   "account": "99-100005",
+   "assessment": "$100,000",
+   "description": "TESTOWNER 4A69C8",
+   "opening_bid": "$1004.00",
+   "owner": "TESTOWNER 553AFB",
+   "sale_date": "2026-06-02"
+  }
+ ],
+ "url": "https://www.washco-md.net/wp-content/uploads/Newspaper-2026-AD-06012026.pdf"
+}

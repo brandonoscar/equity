@@ -1,0 +1,45 @@
+source_id: md.washington.tax_sale_2026
+state: MD
+county_fips: "24043"   # Washington County
+# Washington County (MD) Treasurer: the newspaper notice of the 2026-06-02 tax collector's
+# sale, in the version dated 2026-06-01 (the day before the sale). 265 accounts on 2026-12-22,
+# $1,616,304.23 of opening bids, each as five labels: 'Acct No.: DD-NNNNNN', 'Asmnt:' (the State
+# assessment), 'Opening Bid:' (the taxes and charges due, loaded as the amount), 'Desc:' (lot,
+# size and location) and 'Name:' (the owner). Unpaid Maryland property taxes are a lien on the
+# property, sold at the county's tax sale (MD Tax-Property 14-804, 14-808), as in
+# md.st_marys.tax_sale. The date is the sale date.
+# TODO(Brandon): the list was printed before the sale and shows no payment or redemption after
+# it, so an account paid since then still reads as owed.
+api: pdf
+url: https://www.washco-md.net/wp-content/uploads/Newspaper-2026-AD-06012026.pdf
+header: "TAX COLLECTOR"
+pdf_blocks:
+  start: '^\s*Acct No\.:'
+  drop: '^\s*DISTRICT\b'
+  fields:
+    account: 'Acct No\.:\s*([0-9]{2}\s*-\s*[0-9]{6})'
+    assessment: 'Asmnt:\s*(\$[0-9,]+)'
+    opening_bid: 'Opening Bid:\s*(\$[0-9,]+\.[0-9]{2})'
+    description: 'Desc:\s*(.*?)\s*Name:'
+    owner: 'Name:\s*(.+?)\s*$'
+  doc_fields:
+    sale_date: "(June 2, 2026)"
+  require: [account, opening_bid, owner]
+text_dates: [sale_date]
+date_field: sale_date
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Washington County 2026 tax sale account
+amount: opening_bid
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Washington County Treasurer, person_names: false}
+# '01-003739' -> '2201003739', the SDAT account id md.washington.parcels keys.
+parcel: {kind: pin, field: account, county_fips: "24043", strip: " ", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '22\1\2'}}
+extra_pii: [description]
+terms:
+  url: https://www.washco-md.net/treasurers-office/
+  summary: "Washington County MD Treasurer tax sale notice, free PDF on washco-md.net, no login or CAPTCHA to read it; no license or reuse terms in the file (the statutory advertisement). robots.txt disallows calendar paths only."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
