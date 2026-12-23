@@ -211,7 +211,7 @@ Config keys:
                       page of sales set to be held), unmatched unknown
   latest_first        a date field: where rows sharing a uid differ (a sale continued from day
                       to day), the row with the latest date gives the amount and doc type
-  min_interval_s      seconds between requests to the host (default 1.0)
+  min_interval_s      seconds between requests to the host (default 2.0)
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
@@ -1200,7 +1200,7 @@ class LienAdapter(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
         self.client = client or PoliteClient(
-            min_interval_s=float(self.config.get("min_interval_s", 1.0)), user_agent=ua
+            min_interval_s=float(self.config.get("min_interval_s", 2.0)), user_agent=ua
         )
 
     def source_row(self) -> Mapping[str, Any]:
