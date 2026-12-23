@@ -10,6 +10,7 @@ config as one of these:
     member: 2025.csv         # a zip archive: the member to read, matched by file name
                              # (omit for a plain CSV)
     encoding: utf-8-sig      # default utf-8-sig (a byte-order mark is dropped)
+    delimiter: "\\t"          # exactly one character, default ',' ("\\t": tab-delimited)
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -17,10 +18,12 @@ config as one of these:
                              # files with one row per parcel: a parcel's rows must not straddle
                              # two partitions.
 
-layer_url is the file's URL and county a constant (one county per file). Rows come out
-exactly as from the ArcGIS path: normalization is StateParcelAdapter's, and pii_fields are
-derived the same way. Fetched rows keep only the mapped columns, plus `_row`: the record's
-index in the file (0 = the first line after the header), usable as order_by.
+layer_url is the file's URL and county a constant (one county per file). The last deed of a
+parcel maps as in any statewide config (fields.deed_number / deed_book / deed_page / deed_date,
+deed_date_min; the date forms are state_parcels', e.g. {mdyyyy: RECD_DATE} for '9/29/2022').
+Rows come out exactly as from the ArcGIS path: normalization is StateParcelAdapter's, and
+pii_fields are derived the same way. Fetched rows keep only the mapped columns, plus `_row`:
+the record's index in the file (0 = the first line after the header), usable as order_by.
 
 A zip member is read over HTTP Range requests when the host serves them (the central
 directory, then the member's own bytes), so one year out of a 300 MB archive of yearly files
@@ -58,7 +61,9 @@ CSV_DIR = CONFIG_DIR / "bulk"
 ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
-_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows"})
+_KEYS = frozenset(
+    {"member", "encoding", "delimiter", "exclude_prefix", "null_values", "slice_rows"}
+)
 
 
 class CsvParcelError(RuntimeError):
@@ -70,6 +75,7 @@ class CsvParcelConfig:
     base: StateConfig
     member: str | None
     encoding: str
+    delimiter: str
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
@@ -105,10 +111,14 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    delimiter = spec.get("delimiter", ",")
+    if not (isinstance(delimiter, str) and len(delimiter) == 1):
+        raise StateConfigError(f"{path.name}: csv.delimiter must be exactly one character")
     return CsvParcelConfig(
         base=base,
         member=None if member is None else str(member),
         encoding=str(spec.get("encoding", "utf-8-sig")),
+        delimiter=delimiter,
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
@@ -211,7 +221,8 @@ class CsvParcelAdapter(StateParcelAdapter):
     def _rows(self, data: bytes) -> list[dict[str, str]]:
         """Kept rows, mapped columns only, in file order. Blank lines and excluded rows are
         dropped; `_row` stays the record's index in the file either way."""
-        reader = csv.reader(io.StringIO(data.decode(self.csv_config.encoding), newline=""))
+        text = data.decode(self.csv_config.encoding)
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=self.csv_config.delimiter)
         header = self._header(reader)
         at = {h: i for i, h in reversed(list(enumerate(header)))}  # first column of a name
 
@@ -276,7 +287,8 @@ class CsvParcelAdapter(StateParcelAdapter):
         try:
             data, _ = self._read(HEAD_BYTES)
             text = data.decode(self.csv_config.encoding, "replace")
-            self._header(iter(csv.reader(io.StringIO(text, newline=""))))
+            rows = csv.reader(io.StringIO(text, newline=""), delimiter=self.csv_config.delimiter)
+            self._header(iter(rows))
         except (CsvParcelError, ValueError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
             return HealthReport(self.source_id, False, self.client.now(), repr(exc))
         return HealthReport(self.source_id, True, self.client.now(), "ok",

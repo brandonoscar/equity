@@ -885,6 +885,74 @@ def test_parse_yyyymmdd() -> None:
         assert parse_yyyymmdd(bad) is None
 
 
+def test_parse_mdyyyy() -> None:
+    from equity.adapters.state_parcels import parse_mdyyyy
+
+    assert parse_mdyyyy("9/29/2022") == date(2022, 9, 29)
+    assert parse_mdyyyy("09/02/2022") == date(2022, 9, 2)
+    assert parse_mdyyyy(" 2/29/2024 ") == date(2024, 2, 29)
+    assert parse_mdyyyy("9/29/2022 12:00:00 AM") == date(2022, 9, 29)  # time ignored
+    assert parse_mdyyyy("09/29/2022 3:15 pm") == date(2022, 9, 29)
+    assert parse_mdyyyy("1/1/1900") == date(1900, 1, 1)  # placeholders: deed_date_min
+    for bad in (
+        "13/01/2022",  # month 13
+        "0/10/2022",
+        "9/31/2022",  # no such day
+        "2/29/2023",
+        "9/0/2022",
+        "9/29/22",  # two-digit year
+        "9/29/022",
+        "9/29/0999",
+        "00/00/0000",
+        "9-29-2022",
+        "2022-09-29",
+        "9/29/2022 noon",
+        "9/29/2022 12:00:00",  # a time without AM/PM is not this form
+        "",
+        " ",
+        None,
+        "NULL",
+        20220929,
+    ):
+        assert parse_mdyyyy(bad) is None, bad
+
+
+def test_mdyyyy_deed_date_config_is_checked(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_date": {"mdyyyy": "DD"}}
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))
+    assert "DD" in cfg.source_fields
+    bad = {**fields, "deed_date": {"mdyyyy": "DD", "century_pivot": 40}}
+    with pytest.raises(StateConfigError, match="unknown keys"):
+        load_config(_cfg(tmp_path, fields=bad, county={"constant": "061"}))
+
+
+def test_deed_number_pattern_keeps_only_matching_document_types(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_book": "BK", "deed_page": "PG",
+              "deed_date": {"mdyyyy": "DD"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                                       deed_number_pattern="(WD|QCD) ?[0-9]+")))  # fmt: skip
+    out = _rows(cls, [
+        {"OID": 1, "PID": "1", "DOC": "WD  12345", "DD": "9/29/2022"},  # spaces collapsed
+        {"OID": 2, "PID": "2", "DOC": "QCD99", "DD": "9/29/2022"},
+        {"OID": 3, "PID": "3", "DOC": "PLT 12345", "DD": "9/29/2022"},  # a plat: no deed
+        {"OID": 4, "PID": "4", "DOC": "SWD 1", "DD": "9/29/2022"},  # prefix not listed
+        {"OID": 5, "PID": "5", "DOC": "WD 1 & 2", "DD": "9/29/2022"},  # not a full match
+        {"OID": 6, "PID": "6", "DOC": None, "BK": "12", "PG": "3", "DD": "9/29/2022"},
+    ])  # fmt: skip
+    links = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")
+    assert links == ["54061-1", "54061-2"]
+    nums = sorted(r["instrument_number"] for t, r in out if t == "instrument")
+    assert nums == ["QCD99", "WD 12345"]
+    for bad, msg in (("(WD", "deed_number_pattern:"), (5, r"regex for fields\.deed_number")):
+        with pytest.raises(StateConfigError, match=msg):
+            load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                             deed_number_pattern=bad))  # fmt: skip
+    no_number = {k: v for k, v in fields.items() if k != "deed_number"}
+    with pytest.raises(StateConfigError, match=r"regex for fields\.deed_number"):
+        load_config(_cfg(tmp_path, fields=no_number, county={"constant": "061"},
+                         deed_number_pattern="WD"))  # fmt: skip
+
+
 def test_last_deed_book_page_with_yymmdd_and_yyyymmdd_dates(tmp_path: Path) -> None:
     for spec, good, zeros in (({"yymmdd": "DD", "century_pivot": 40}, "220929", "000000"),
                               ({"yyyymmdd": "DD"}, "20220929", "00000000")):  # fmt: skip

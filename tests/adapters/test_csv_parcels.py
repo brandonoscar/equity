@@ -9,7 +9,7 @@ import io
 import json
 import zipfile
 from collections import Counter
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -204,9 +204,43 @@ def test_missing_columns_and_health(tmp_path: Path) -> None:
     assert not _adapter(_cfg(tmp_path), {URL: no_account}, tmp_path).health().ok
 
 
+def test_tab_delimiter_and_mdyyyy_deed_dates(tmp_path: Path) -> None:
+    tsv = (
+        "Parcel_ID\tSeq\tName\tMarket\tYear\tAccount\tInstr\tRecd\r\n"
+        "100\t1\tANN, LEE\t1000\t2026\tR1\tWD 12345\t9/29/2022\r\n"
+        "200\t1\tBOB RAY\t2000\t2026\tR2\tQCD 99\t09/02/2021 12:00:00 AM\r\n"
+        "300\t1\tCAL DOE\t3000\t2026\tR3\tWD 1\t1/1/1900\r\n"  # placeholder
+        "400\t1\tDEE FOX\t4000\t2026\tR4\tWD 2\t9/29/2201\r\n"  # later than the fetch
+        "500\t1\tEVE GUY\t5000\t2026\tR5\t\t9/29/2022\r\n"  # no number
+    )
+    fields = {
+        "parcel_id": "Parcel_ID",
+        "owner1": "Name",
+        "total_value": "Market",
+        "tax_year": "Year",
+        "deed_number": "Instr",
+        "deed_date": {"mdyyyy": "Recd"},
+    }
+    path = _cfg(tmp_path, csv={"delimiter": "\t"}, fields=fields,
+                deed_date_min="1900-01-02")  # fmt: skip
+    a = _adapter(path, {URL: tsv.encode()}, tmp_path)
+    assert a.csv_config.delimiter == "\t" and a.health().ok
+    out = list(a.normalize(a.fetch(FetchRequest())))
+    assert sorted(r.row["raw_name"] for r in out if r.table == "party")[0] == "ANN, LEE"
+    inst = sorted((r.row["instrument_number"], r.row["recorded_on"])
+                  for r in out if r.table == "instrument")  # fmt: skip
+    assert inst == [("QCD 99", date(2021, 9, 2)), ("WD 12345", date(2022, 9, 29))]
+    # The default delimiter is a comma: the tab file is then one column, and columns are missing.
+    comma = _adapter(_cfg(tmp_path, csv={}, fields=fields), {URL: tsv.encode()}, tmp_path)
+    assert comma.csv_config.delimiter == "," and not comma.health().ok
+
+
 @pytest.mark.parametrize(
     ("csv", "over", "message"),
     [
+        ({"delimiter": ""}, {}, "exactly one character"),
+        ({"delimiter": ",;"}, {}, "exactly one character"),
+        ({"delimiter": 9}, {}, "exactly one character"),
         ({"members": "x"}, {}, "unknown csv keys"),
         ({"member": "dir/2025.csv"}, {}, "without folders"),
         ({"exclude_prefix": {"Account": "BP"}}, {}, "exclude_prefix"),

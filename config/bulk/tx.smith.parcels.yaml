@@ -1,0 +1,67 @@
+# Smith County, TX parcels: Smith County Appraisal District's 2026 certified real property
+# appraisal roll, published as a zip of CSV files on the district's Downloads page
+# (https://www.smithcad.org/downloads.html, '2026 Certified Data – Residential (Real) Property',
+# 'Standard Data (CSV)'). Read by src/equity/adapters/csv_parcels.py from the zip member
+# ..._Extract1.csv (one row per account; Extract2 is the exemption list, not read). The zip URL
+# carries the year: point layer_url and csv.member at next year's files.
+#
+# Why a separate source: StratMap 2026 already has Smith's 142,156 polygons with owners and
+# values, keyed on PROP_ID = this file's ACCOUNT NUM (126,457 of the file's 144,312 accounts are
+# StratMap PROP_IDs; GEO ACCOUNT NUM is StratMap's GEO_ID). parcel_uid (48423-<ACCOUNT NUM>) is
+# the same in both, so this source adds what StratMap lacks: each parcel's last recorded
+# deed (RECD DATE, INSTRUMENT NUM), linked to the parcel.
+#
+# Checked 2026-12-23: 144,373 rows, 144,312 distinct ACCOUNT NUM (all 'R' + 6 digits; real
+# property only: business personal and mineral accounts are in other zips). 61 accounts have two
+# rows (one per improvement type, same owner and values): the first row is kept. RECD DATE is
+# M/D/YYYY on every row; 9,867 are 1/1/1900 (the district's placeholder, below deed_date_min)
+# and 8 have years after 2026 (typos such as 9201: later than the fetch, no date).
+# INSTRUMENT NUM carries the clerk's document-type prefix and number ('WD 12345'; blank on
+# 15,160 rows) and is stored as written. With no separate type field, deed_number_pattern keeps
+# only deed-type prefixes followed by one number (counts of non-blank numbers, 2026-12-23):
+#   kept 111,084: WD 72,781, SWD 13,386, WDVL 11,708 (VLB warranty deed), QCD 5,889, D 4,139,
+#     CWD 1,732, SWDVL 694, GD 405, CSWD 213, STD 67, TRD 30, GWD 19, QD 18, DEED 2, SPWD 1
+#   dropped 18,129: plats, affidavits, releases, judgments and undocumented codes, e.g.
+#     PLT 2,676, DG 2,265, AH 2,120, RP 1,800, PW 1,153, ASD 1,026, ED 935, DD 792, PD 600,
+#     PRO 471, DWVL 415, AFF 378, TD 322, AD 289, number only 278, SD 268, LH 265, WDV 144,
+#     CD 129, OWD 122, BS 106, CS 101, JMT 62, SOL 62, ...; and 93 WD numbers that are not one
+#     number ('WD 1 & 2', 'WD' alone). Codes whose meaning is not certain (DG, ED, TD, DWVL...)
+#     are dropped, not guessed. STREET_NUMBER is '0' or 'NULL' on 22,594 rows, so the one-string SITUS_ADDRESSS is
+# mapped instead (it omits the placeholder number). NAME2 (3,770 of its 17,928 entries are
+# care-of lines) and NAME3 are not fetched. No situs city or ZIP, no homestead code in this
+# member (exemptions are in Extract2).
+source_id: tx.smith.parcels
+state: TX
+layer_url: "https://www.smithcad.org/data/2026/2026_Real_Property_Certifled_AppraisalRoll_cd.zip"
+order_by: _row                 # a duplicated account's first row wins
+min_interval_s: 1.0
+county: {constant: "423"}      # FIPS 48423
+csv:
+  member: 2026SmithRealPropCertifiedAppraisalRoll_Extract1.csv
+  encoding: cp1252           # one byte 0xD1 (Ñ) and 43,446 0xA0 (no-break spaces): not UTF-8
+fields:
+  parcel_id: ACCOUNT NUM       # district property id ('R' + 6 digits) = StratMap PROP_ID
+  owner1: NAME
+  mail_line1: ADDRESS LINE 1
+  mail_line2: ADDRESS LINE 2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: SITUS_ADDRESSS  # number and street in one string (no situs city or ZIP)
+  land_value: LAND MKT VALUE
+  bldg_value: TOTAL BUILDING VALUE   # BUILDING_VALUE + EXTRA FEATURE VALUE
+  total_value: MKT VAL
+  tax_year: {const: 2026}      # the 2026 certified roll (no year column)
+  land_use_code: USE CODE      # SCAD's own use code (A00, C00, E00...), not the Comptroller category
+  deed_number: INSTRUMENT NUM
+  deed_date: {mdyyyy: RECD DATE}
+deed_number_pattern: "(?i)(WD|SWD|WDVL|SWDVL|QCD|QD|CWD|CSWD|GWD|SPWD|GD|STD|TRD|D|DEED) ?[0-9]+"
+deed_date_min: "1900-01-02"    # 1/1/1900 is the district's placeholder
+deed_label: last deed of record
+value_basis: "MKT VAL = Smith CAD 2026 certified market value, stored as appraised total; LAND MKT VALUE and TOTAL BUILDING VALUE (building plus extra features) are its parts (they sum to MKT VAL on every row). APPRAISED VAL (after the homestead and circuit-breaker caps), ASSESSED VALUE, LAND SPECIAL USE VALUE and the per-district taxable values are not mapped. tax_year = 2026 from the file (the 2026 certified roll); Texas appraises as of January 1."
+terms:
+  url: https://www.smithcad.org/downloads.html
+  summary: "Smith County Appraisal District Downloads page: '2026 Certified Appraisal Roll Data ... available for users to import into other applications', zip of CSV files (19.2 MB), free, no login; the district 'cannot offer technical support' for the files. No license or use terms on the page (read 2026-12-23). Site footer: 'Copyright © Smith County Appraisal District. All Rights Reserved.'; the home page disclaimer says the site is 'for informational purposes only' with no warranties: no prohibition on reuse, redistribution or automated access, and no paid tier. www.smithcad.org/robots.txt: 'User-agent: * Allow: /' with Content-Signal search=yes, ai-train=no, use=reference, and Disallow / for named AI crawlers (not this client; no AI training; this is record linking). The host serves byte ranges (only the member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

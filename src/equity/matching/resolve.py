@@ -3009,6 +3009,7 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.eastland.parcels",
                                "tx.houston.parcels",
                                "tx.winkler.parcels",
+                               "tx.smith.parcels",
                                "tx.williamson.parcels", "tx.travis.parcels",
                                "tx.jefferson.parcels",
                                "tx.cameron.parcels",

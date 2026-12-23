@@ -46,12 +46,18 @@ The last recorded document (deed) of a parcel:
                          six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
                          For both, all zeros, placeholders and dates that do not exist are no
                          date.
+    {mdyyyy: field}      text 'M/D/YYYY' or 'MM/DD/YYYY' ('9/29/2022', '09/29/2022'), with an
+                         optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
+                         two-digit year, a date that does not exist or anything else is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
   deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
   deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
     and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
+  deed_number_pattern: regex the whole deed_number must match (e.g. the deed-type prefixes of a
+    number that carries the document type, 'WD 12345'); a row whose number does not match, or
+    that has none, writes no instrument (no number, no date).
 
 Parcel location (one parcel_geometry row per parcel; methods in adapters/parcel_location.py,
 coverage in docs/sources/parcel-geometry.md). Either
@@ -264,6 +270,8 @@ class StateConfig:
     situs_form: str | None = None
     # Regex with named groups `book` and `page` for a combined deed reference ("282 - 520").
     deed_ref_pattern: str | None = None
+    # Regex the whole deed_number must match for a row to write its last deed (see docstring).
+    deed_number_pattern: str | None = None
     # Split the layer into object-id windows of this many ids instead of one request per
     # county, for layers whose counties are too big to fetch in one go (Florida). The county
     # still comes from each row's county field.
@@ -380,6 +388,16 @@ def load_config(path: Path) -> StateConfig:
             raise StateConfigError(f"{path.name}: fields.deed_ref needs deed_ref_pattern")
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
+    number_pattern = data.get("deed_number_pattern")
+    if number_pattern is not None:
+        if "deed_number" not in data["fields"] or not isinstance(number_pattern, str):
+            raise StateConfigError(
+                f"{path.name}: deed_number_pattern is a regex for fields.deed_number"
+            )
+        try:
+            re.compile(number_pattern)
+        except re.error as exc:
+            raise StateConfigError(f"{path.name}: deed_number_pattern: {exc}") from exc
     for canonical, spec in data["fields"].items():
         if isinstance(spec, dict) and "lookup" in spec:
             _check_lookup(path.name, canonical, spec)
@@ -415,6 +433,7 @@ def load_config(path: Path) -> StateConfig:
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
         deed_ref_pattern=data.get("deed_ref_pattern"),
+        deed_number_pattern=number_pattern,
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
         parcel_id_prefix=str(data.get("parcel_id_prefix", "")),
@@ -464,7 +483,7 @@ def _iso_date(name: str, value: Any) -> date | None:
         raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
 
 
-_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd")
+_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mdyyyy")
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
@@ -473,7 +492,7 @@ def _check_deed_date(name: str, spec: Any) -> None:
     forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
         raise StateConfigError(
-            f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, "
+            f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mdyyyy}}, "
             "{mmddyy, century_pivot} or {yymmdd, century_pivot}"
         )
     form = forms[0]
@@ -531,6 +550,22 @@ def parse_yyyymmdd(text: Any) -> date | None:
     if raw is None or int(raw[:4]) < 1000:
         return None
     return _ymd(int(raw[:4]), int(raw[4:6]), int(raw[6:]))
+
+
+_MDYYYY = re.compile(
+    r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mdyyyy(text: Any) -> date | None:
+    """'9/29/2022' or '09/29/2022' (optionally followed by a time such as ' 12:00:00 AM',
+    ignored) -> 2022-09-29. Anything else, a two-digit year, a year before 1000 or a date that
+    does not exist is None."""
+    raw = _text(text)
+    m = _MDYYYY.fullmatch(raw) if raw is not None else None
+    if m is None or int(m.group(3)) < 1000:
+        return None
+    return _ymd(int(m.group(3)), int(m.group(1)), int(m.group(2)))
 
 
 def _text(value: Any) -> str | None:
@@ -1017,6 +1052,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
         if isinstance(spec, dict) and "yyyymmdd" in spec:
             return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
+        if isinstance(spec, dict) and "mdyyyy" in spec:
+            return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
         return None
 
     def _last_deed(
@@ -1036,6 +1073,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
         if not (number or (book and page)):
             return
+        pattern = cfg.deed_number_pattern
+        if pattern is not None and (number is None or not re.fullmatch(pattern, number)):
+            return  # not a document type the config counts as a deed
         doc_type, raw_type = "DEED", cfg.deed_label
         if "deed_type" in cfg.fields:
             code = _text(self._get(a, "deed_type"))
