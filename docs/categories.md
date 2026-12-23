@@ -9,7 +9,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 1 | `money_judgments` Money judgments | yes | 136 | 23 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 241 | 26 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 385 | 46 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 386 | 46 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 42 | 18 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 20 | 8 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.greenlee.tax_lien_sale`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction` and 173 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.greenlee.tax_lien_sale`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index` and 353 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.greenlee.tax_lien_sale`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction` and 174 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.greenlee.tax_lien_sale`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.mohave.tax_deed_auction`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index` and 354 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)

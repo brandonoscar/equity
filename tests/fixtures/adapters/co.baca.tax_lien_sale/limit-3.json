@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "account": "R008355",
+   "amount": "101.32",
+   "entry": "9",
+   "owner": "TESTOWNER C76EE4"
+  },
+  {
+   "account": "R013363",
+   "amount": "862.10",
+   "entry": "10",
+   "owner": "TESTOWNER 0CA1D8"
+  },
+  {
+   "account": "R002722",
+   "amount": "686.28",
+   "entry": "11",
+   "owner": "TESTOWNER 5C4AAC"
+  }
+ ],
+ "url": "https://www.bacacountyco.gov/wp-content/uploads/2026/10/Final-RE-MI-Adv-List.pdf"
+}

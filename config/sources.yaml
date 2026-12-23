@@ -654,6 +654,9 @@ co.arapahoe.county_held_tax_liens:
 co.arapahoe.tax_lien_sale:
   min_interval_s: 2.5
 
+co.baca.tax_lien_sale:
+  min_interval_s: 2.5
+
 co.prowers.tax_lien_sale:
   min_interval_s: 2.5
 

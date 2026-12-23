@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1609). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1610). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (9), liens (1), other (11) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 25 | 52 | 11 | parcels (2), recorder (3), sales (8), court (6), tax (21), other (12) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 26 | 53 | 11 | parcels (2), recorder (3), sales (8), court (6), tax (22), other (12) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -254,6 +254,7 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | Arapahoe County | 08005 | Tax | `co.arapahoe.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Arapahoe County | 08005 | Tax | `co.arapahoe.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Archuleta County | 08007 | Tax | `co.archuleta.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Baca County | 08009 | Tax | `co.baca.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Tax | `co.boulder.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.construction_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.recent_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |

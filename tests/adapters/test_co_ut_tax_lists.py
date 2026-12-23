@@ -122,6 +122,7 @@ def test_the_parcel_is_looked_up_by_account_in_its_own_county(
 
 # source: county, amount field (None: not printed), parcel field; no owner on Arapahoe, El Paso
 UNNAMED = {
+    "co.baca.tax_lien_sale": ("08009", "amount", None),
     "co.arapahoe.tax_lien_sale": ("08005", None, "ain"),
     "co.el_paso.tax_lien_sale": ("08041", "total_due", "schedule"),
     "co.gunnison.tax_lien_sale": ("08051", "total_due", None),

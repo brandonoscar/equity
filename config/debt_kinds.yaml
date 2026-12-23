@@ -481,6 +481,7 @@ sources:
   co.arapahoe.tax_lien_sale: tax_delinquency
   co.archuleta.tax_lien_sale: tax_delinquency
   co.prowers.tax_lien_sale: tax_delinquency
+  co.baca.tax_lien_sale: tax_delinquency
   co.clear_creek.tax_lien_sale: tax_delinquency
   co.eagle.tax_lien_sale: tax_delinquency
   co.el_paso.tax_lien_sale: tax_delinquency
