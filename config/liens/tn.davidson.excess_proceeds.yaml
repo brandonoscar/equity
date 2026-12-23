@@ -1,0 +1,50 @@
+source_id: tn.davidson.excess_proceeds
+state: TN
+county_fips: "47037"   # Davidson County TN (Nashville)
+# Davidson County TN Chancery Court Clerk and Master "Delinquent Tax Sale Excess Proceeds" (one
+# text PDF, reissued with its date in the name): case number, map and parcel number, taxpayer,
+# amount held, funds held since, most recent financial activity and date of the order confirming
+# the sale. Money left over from court tax sales, held by the court for the former owner. One
+# OTHER instrument per case and parcel, dated by the day the funds came in. Debt kind: other.
+api: pdf
+url: https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-12-10-2026.pdf
+link_from: {page: "https://chanceryclerkandmaster.nashville.gov/fees/property-tax-schedule/", pattern: '(?i)/Excess-Proceeds[^/]*\.pdf$'}
+header: Case No
+pdf_blocks:
+  start: '^\d\d-\d{3,4}-[IV]+'
+  drop: '^\*|^Davidson County|^Case No|^\s*as of|Excess Proceeds$|^Date of|^Being Held|^\$?\s*[\d,]+\.\d\d\s*$'
+  regions:
+    case: [0, 60]
+    parcel: [60, 130]
+    owner: [130, 300]
+    money: [300, 375]
+    held: [375, 425]
+    order: [485, 9999]
+  fields:
+    case_number: {region: case, pattern: '^\s*(\d\d-\d{3,4}-[IV]+)'}
+    parcel: {region: parcel, pattern: '^\s*([0-9A-Z]{11,14})\s*$'}
+    owner: {region: owner, pattern: '^\s*(.+?)\s*$'}
+    amount: {region: money, pattern: '([0-9][0-9,]*\.\d{2})'}
+    held_since: {region: held, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+    confirmed: {region: order, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+  require: [case_number, parcel, owner, amount, held_since]
+us_dates: [held_since, confirmed]
+date_field: held_since
+uid: [case_number, parcel]
+number: case_number
+doc_type: OTHER
+doc_type_raw: Davidson County TN delinquent tax sale excess proceeds held for the former owner
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, held_on: held_since}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Davidson County TN Chancery Court Clerk and Master, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "47037"}
+extra_pii: [owner]
+terms:
+  url: https://chanceryclerkandmaster.nashville.gov/fees/property-tax-schedule/
+  summary: "Davidson County TN Clerk and Master's own list, a free text PDF, no login, CAPTCHA or fee. NO TERMS FOUND: the home, tax sale and schedule pages (read 2026-12-23 before the download) link to none; the sale page's note covers the sale terms only. robots.txt disallows /wp-admin/ and one plugin file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

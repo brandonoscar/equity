@@ -1,0 +1,35 @@
+source_id: tn.montgomery.tax_sale_results
+state: TN
+county_fips: "47125"   # Montgomery County TN (Clarksville)
+# Montgomery County TN Chancery Court Clerk and Master, "list of the properties that were sold"
+# at the delinquent tax sale (one workbook): owner, map and parcel, address, tax year and
+# taxing body with the base tax (further years on lines of their own, not read), the owner's
+# deed reference, amount sold for and buyer. The sheet has no date: the Tax Sale page says the
+# sale was held on September 17, 2026, which list_date holds. When the county posts the next
+# sale's list, set url and list_date again. One EXECUTION per parcel, owner as debtor, buyer as
+# a party, the sale amount as consideration. Debt kind: foreclosure (a tax foreclosure).
+api: xlsx
+url: https://montgomerytn.gov/storage/departments/chancery/FINAL%20Tax%20List%20(1).xlsx
+listed_on: sale_date
+list_date: "2026-09-17"
+skip_rows: {map_parcel: '^\s*$'}
+date_field: sale_date
+uid: [map_parcel]
+number: map_parcel
+doc_type: EXECUTION
+doc_type_raw: Montgomery County TN delinquent tax sale
+consideration: amount_sold_for
+forced_sale: {sale_type: tax_deed, date: sale_date, status: {field: amount_sold_for, map: {'[1-9]': held}, default: unknown}}
+parties:
+  - {role: debtor, name: primary_owner}
+  - {role: other, name: who_purchased}
+  - {role: creditor, const: Montgomery County TN Trustee, person_names: false}
+property_address: {line1: parcel_address, state_const: TN}
+parcel: {kind: pin, field: map_parcel, county_fips: "47125", strip: " -."}
+extra_pii: [primary_owner, who_purchased, parcel_address]
+terms:
+  url: https://montgomerytn.gov/chancery/tax-sale
+  summary: "Montgomery County TN Clerk and Master's own list, a free workbook, no login or fee; a reCAPTCHA script serves the site's contact form only and no challenge is shown. NO TERMS PAGE FOUND (footer: copyright line only). robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

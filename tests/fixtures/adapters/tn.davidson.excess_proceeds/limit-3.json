@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount": "61,953.44",
+   "case_number": "25-0490-II",
+   "confirmed": "2026-09-01",
+   "held_since": "2026-06-25",
+   "owner": "TESTOWNER 5F3C62",
+   "parcel": "053120B03500CO"
+  },
+  {
+   "amount": "69,953.44",
+   "case_number": "25-0490-II",
+   "confirmed": "2026-09-01",
+   "held_since": "2026-06-25",
+   "owner": "TESTOWNER 5F3C62",
+   "parcel": "053120B03600CO"
+  },
+  {
+   "amount": "316.48",
+   "case_number": "25-0490-II",
+   "confirmed": "2026-11-13",
+   "held_since": "2026-08-18",
+   "owner": "TESTOWNER 73B46C",
+   "parcel": "15000037600"
+  }
+ ],
+ "url": "https://chanceryclerkandmaster.nashville.gov/wp-content/uploads/Excess-Proceeds-12-10-2026.pdf"
+}

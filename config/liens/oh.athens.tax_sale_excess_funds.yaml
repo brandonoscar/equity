@@ -1,0 +1,46 @@
+source_id: oh.athens.tax_sale_excess_funds
+state: OH
+county_fips: "39009"   # Athens County OH
+# Athens County OH Treasurer "Excess Funds List" (one web page, a bullet per case, changed as
+# funds are claimed): owner, parcel numbers, common pleas case number, amount held, property
+# address and sale date: money left over from sheriff's tax foreclosure sales, held for the
+# former owner. The page says the county does not work with third parties on claims. One OTHER
+# instrument per case, the county as holder of a surplus. A parcel number printed with a digit
+# too few or too many is not linked. Debt kind: other.
+api: html
+url: https://www.athenscountytreasurer.com/excess-funds-list/
+html_blocks:
+  tag: li
+  names: [entry]
+  require: {entry: '^.+?\s[–-]\s*[A-Z]\d{9,}.*\bCase\s+\S+\s+\$[0-9,]+\.\d{2}\s.*\(\d{1,2}/\d{1,2}/\d{4}\)'}
+header: entry
+regex_fields:
+  owner: {field: entry, pattern: '^(.+?)\s[–-]\s*[A-Z]\d{9,}'}
+  parcel: {field: entry, pattern: '\s[–-]\s*([A-Z]\d{9,})'}
+  second_parcel: {field: entry, pattern: '[A-Z]\d{9,},\s*([A-Z]\d{9,})|$'}
+  third_parcel: {field: entry, pattern: '[A-Z]\d{9,},\s*[A-Z]\d{9,},\s*([A-Z]\d{9,})|$'}
+  case_number: {field: entry, pattern: '\bCase\s+(\S+)'}
+  amount: {field: entry, pattern: '(\$[0-9,]+\.\d{2})'}
+  property: {field: entry, pattern: '\$[0-9,]+\.\d{2}\s+(.+?)\s*\(\d'}
+  sale_date: {field: entry, pattern: '\((\d{1,2}/\d{1,2}/\d{4})\)'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, amount]
+number: case_number
+doc_type: OTHER
+doc_type_raw: Athens County OH tax foreclosure excess funds held for the former owner
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Athens County OH Treasurer, person_names: false}
+property_address: {line1: property, state_const: OH}
+parcel: {kind: pin, field: [parcel, second_parcel, third_parcel], county_fips: "39009", match: "[A-Z]\\d{12}"}
+extra_pii: [entry, owner, property]
+terms:
+  url: https://www.athenscountytreasurer.com/privacy-policy/
+  summary: "Athens County OH Treasurer's own page, free, no login or fee; a reCAPTCHA script serves the site's forms only and no challenge is shown. The Privacy Policy (read 2026-12-23 before the download) covers visitors' data; it has no copying, resale or automation clause and the site has no terms page. robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

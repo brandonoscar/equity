@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "amount": "$1,450.74",
+   "case_number": "17CI0171",
+   "entry": "TESTOWNER 05FB7B",
+   "owner": "TESTOWNER DF4F46",
+   "parcel": "G010010013703",
+   "property": "TESTOWNER C5A6B0",
+   "sale_date": "2018-08-27",
+   "second_parcel": null,
+   "third_parcel": null
+  },
+  {
+   "amount": "$5,383.66",
+   "case_number": "19CI0155",
+   "entry": "TESTOWNER 0C96EB",
+   "owner": "TESTOWNER ACB3B2",
+   "parcel": "P030320003500",
+   "property": "TESTOWNER FFB0DF",
+   "sale_date": "2020-08-19",
+   "second_parcel": null,
+   "third_parcel": null
+  },
+  {
+   "amount": "$6,103.34",
+   "case_number": "19CI0316",
+   "entry": "TESTOWNER BA674F",
+   "owner": "TESTOWNER AC173F",
+   "parcel": "K010150208100",
+   "property": "TESTOWNER 6553AD",
+   "sale_date": "2021-02-10",
+   "second_parcel": "K010150208200",
+   "third_parcel": "K010150208300"
+  }
+ ],
+ "url": "https://www.athenscountytreasurer.com/excess-funds-list/"
+}

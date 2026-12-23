@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "address": "2991 TEST ST",
+   "buyer": "TESTOWNER D75069",
+   "case_number": "2016 F 00227",
+   "city": "Findlay",
+   "defendant": "TESTOWNER C2BD35",
+   "outcome": "Admin",
+   "parcel": "580000251180",
+   "place": "TESTOWNER 390996",
+   "plaintiff": "TESTOWNER 99E6B5",
+   "price": "67,000",
+   "sale_date": "2018-01-09"
+  },
+  {
+   "address": "2953 TEST ST",
+   "buyer": "TESTOWNER 2E4E80",
+   "case_number": "2017 F 00211",
+   "city": "JENERA",
+   "defendant": "TESTOWNER BEC9E8",
+   "outcome": "Withdrawn",
+   "parcel": "480000124621",
+   "place": "TESTOWNER 232986",
+   "plaintiff": "TESTOWNER 550230",
+   "price": "",
+   "sale_date": "2018-01-09"
+  },
+  {
+   "address": "236 TEST ST",
+   "buyer": "TESTOWNER B84E51",
+   "case_number": "2016 F 00320",
+   "city": "RAWSON",
+   "defendant": "TESTOWNER 456742",
+   "outcome": "Completed",
+   "parcel": "460000122010",
+   "place": "TESTOWNER 441610",
+   "plaintiff": "TESTOWNER C67AA4 LLC",
+   "price": "25,000",
+   "sale_date": "2018-01-09"
+  }
+ ],
+ "url": "https://cdn.prod.website-files.com/6005e7e461f4ba3355a5d5b1/602e6b84c266b6d988a92dd3_sheriffsales18-15.pdf"
+}

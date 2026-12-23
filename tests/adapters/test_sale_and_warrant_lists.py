@@ -126,6 +126,19 @@ def test_morgan_style_paragraph_list(tmp_path: Path) -> None:
         "Acme Investments", "Ann Lee", "Bo Ray"]  # fmt: skip
 
 
+def test_html_blocks_reads_the_named_element() -> None:
+    """A bulleted list (tag: li) gives a row per matching <li>; the default still reads <p>."""
+    page = (b"<ul><li><a href='/x'>Home</a></li><li>ANN LEE &#8211; A010 Case 1 $5.00</li>"
+            b"<li>BO RAY &#8211; A020 Case 2 $7.50</li></ul><p>Total $12.50</p>")  # fmt: skip
+    need = {"entry": r"\$[0-9]+\.[0-9]{2}$"}
+    assert html_blocks(page, ["entry"], need, "li") == [
+        ["entry"],
+        ["ANN LEE \u2013 A010 Case 1 $5.00"],
+        ["BO RAY \u2013 A020 Case 2 $7.50"],
+    ]
+    assert html_blocks(page, ["entry"], need) == [["entry"], ["Total $12.50"]]
+
+
 def test_ok_style_warrants_group_co_obligors(tmp_path: Path) -> None:
     """A reference number is a case key plus a party suffix: the co-obligors' lines (no
     amount) and the export's repeated blocks merge into the taxpayer's one warrant."""

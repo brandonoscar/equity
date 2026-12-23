@@ -2535,7 +2535,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes",
                        "tn.lawrence.delinquent_taxes", "tn.shelby.delinquent_taxes",
-                       "tn.shelby.tax_sale_parcels"],
+                       "tn.shelby.tax_sale_parcels", "tn.montgomery.tax_sale_results"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
@@ -2583,6 +2583,8 @@ STATES: dict[str, dict[str, Any]] = {
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
     "OH-COUNTIES": {"debtors": ["oh.lorain.sheriff_sales", "oh.medina.sheriff_sales",
                                 "oh.clermont.sheriff_sale_results", "oh.harrison.sheriff_sales",
+                                "oh.hancock.sheriff_sales",
+                                "oh.hancock.sheriff_sales_archive",
                                 "oh.marion.sheriff_sales", "oh.union.sheriff_sales",
                                 "oh.allen.sheriff_sales",
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",

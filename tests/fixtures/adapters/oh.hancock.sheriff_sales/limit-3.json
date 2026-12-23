@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "address": "5062 TEST ST",
+   "case_number": "2025 F 00226",
+   "city": "Findlay",
+   "defendant": "TESTOWNER 6CC03D",
+   "outcome": "Scheduled",
+   "parcel": "580001012157",
+   "place": "TESTOWNER 651AA2",
+   "plaintiff": "TESTOWNER 5A8EB6 LLC",
+   "property_zip": "45840",
+   "sale_date": "2026-12-22",
+   "second_parcel": ""
+  },
+  {
+   "address": "2699 TEST ST",
+   "case_number": "2026 F 00386",
+   "city": "Findlay",
+   "defendant": "TESTOWNER 147A4D",
+   "outcome": "Scheduled",
+   "parcel": "570000207590",
+   "place": "TESTOWNER 25C02A",
+   "plaintiff": "TESTOWNER C63F19",
+   "property_zip": "45840",
+   "sale_date": "2027-01-05",
+   "second_parcel": ""
+  },
+  {
+   "address": "6248 TEST ST",
+   "case_number": "2025 F 00529",
+   "city": "Findlay",
+   "defendant": "TESTOWNER 57E272",
+   "outcome": "Scheduled",
+   "parcel": "270000054150",
+   "place": "TESTOWNER 5AF6D3",
+   "plaintiff": "TESTOWNER C39D0C CORP",
+   "property_zip": "45840",
+   "sale_date": "2027-01-05",
+   "second_parcel": ""
+  }
+ ],
+ "url": "https://cdn.prod.website-files.com/6005e7e461f4ba3355a5d5b1/6b2935a342c22101deed6dcc_Dec%20%26%20Jan%20Sale%20List.pdf"
+}

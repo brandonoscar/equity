@@ -74,7 +74,8 @@ Config keys:
                       spaces between columns are kept so fields can be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
-                      len(names) lines whose `require` columns match their regexes is a row
+                      len(names) lines whose `require` columns match their regexes is a row;
+                      tag (default p): the element that holds one record, e.g. li
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
@@ -830,10 +831,11 @@ class _TableParser(HTMLParser):
 
 
 class _BlockParser(HTMLParser):
-    """Every <p> of a page as its <br>-separated lines of text."""
+    """Every <p> (or other `block_tag`) of a page as its <br>-separated lines of text."""
 
-    def __init__(self) -> None:
+    def __init__(self, block_tag: str = "p") -> None:
         super().__init__(convert_charrefs=True)
+        self.block_tag = block_tag
         self.blocks: list[list[str]] = []
         self._lines: list[list[str]] | None = None
         self._skip = 0
@@ -841,7 +843,7 @@ class _BlockParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
             self._lines = [[]]
         elif tag == "br" and self._lines is not None:
@@ -850,7 +852,7 @@ class _BlockParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
-        elif tag == "p":
+        elif tag == self.block_tag:
             self._end()
 
     def handle_data(self, data: str) -> None:
@@ -865,10 +867,11 @@ class _BlockParser(HTMLParser):
 
 
 def html_blocks(content: bytes, names: list[str],
-                require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
-    """A header row (`names`) and one row per <p> holding exactly len(names) non-blank
+                require: Mapping[str, str] | None = None,
+                tag: str = "p") -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and one row per <p> (or `tag`) holding exactly len(names) non-blank
     <br>-separated lines whose `require` columns match their regexes."""
-    p = _BlockParser()
+    p = _BlockParser(tag)
     p.feed(content.decode("utf-8", errors="replace"))
     p.close()
     p._end()
@@ -1608,7 +1611,7 @@ class LienAdapter(Adapter):
             blocks = cfg.get("html_blocks")
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
-                                    blocks.get("require"))  # fmt: skip
+                                    blocks.get("require"), str(blocks.get("tag", "p")))  # fmt: skip
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)

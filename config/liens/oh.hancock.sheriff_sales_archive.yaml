@@ -1,0 +1,73 @@
+source_id: oh.hancock.sheriff_sales_archive
+state: OH
+county_fips: "39063"   # Hancock County OH (Findlay)
+# Hancock County OH Sheriff's Office "Property Sale Schedule", the yearly lists of 2017 and 2018
+# (one text PDF each, closed): reference, sale date, office status (Completed, CEO = confirming
+# entry order, Money/Deed/Forms, Aud/Rec, Withdrawn, No Bidders, Admin), common pleas case
+# number, address, parcel, plaintiff, defendant, appraised amount, sale amount and buyer. One
+# EXECUTION per case and sale date, defendant as debtor, plaintiff as creditor, the sale amount
+# as consideration; each is also a forced_sale. The 2016 list is not read: its
+# in-window rows repeat the 2017 list but for six sales of late December 2016.
+# From 2019: oh.hancock.sheriff_sales. Debt kind: foreclosure.
+api: pdf
+url: https://www.hancocksheriff.org/sheriff-sales
+link_from:
+  page: https://www.hancocksheriff.org/sheriff-sales
+  pattern: '(?i)/[0-9a-f]+_(sheriffsales(?:17-27|18-15))\.pdf$'
+  all: true
+header: PPN
+pdf_blocks:
+  start: '^\d{4}\s*\d{1,2}/\d{1,2}/\d{4}'
+  drop: '^\s*(?:Ref|Hancock County|Start Date|Property Sale|Run Date)'
+  regions:
+    sold: [60, 130]
+    status: [130, 172]
+    case: [200, 280]
+    place: [280, 319]
+    parcel: [430, 460]
+    row: [0, 9999]
+    owed_by: [172, 200]
+    owed_to: [70, 130]
+    sum: [456, 525]
+    buyer: [525, 640]
+  fields:
+    sale_date: {region: sold, pattern: '^\s*(\d{1,2}/\d{1,2}/\d{4})'}
+    outcome: {region: status, pattern: '^\s*(\S.*?)\s*$'}
+    case_number: {region: case, pattern: '^\s*(\d{4}\s*[A-Z]{1,3}\s*\d{3,6}|\d{2}[A-Z]{2,4}\d{4,6})'}
+    plaintiff: {region: owed_to, pattern: 'Plaintiff\s+(.+?)\s*$'}
+    defendant: {region: owed_by, pattern: 'Defendant\s+(.+?)\s*$'}
+    place: {region: place, pattern: '^\s*(.+?)\s*$'}
+    parcel: {region: parcel, pattern: '(\d{12})'}
+    price: {region: sum, pattern: 'Sale Amt\s+([1-9][0-9,]*)'}
+    buyer: {region: buyer, pattern: 'Buyer\s+(.+?)\s*$'}
+  require: [sale_date, case_number]
+regex_fields:
+  address: {field: place, pattern: '(?i)^\s*(.+?),?\s+(?:FINDLAY|FOSTORIA|ARLINGTON|MCCOMB|MC COMB|VAN BUREN|BLUFFTON|FOREST|MT\.? BLANCHARD|MOUNT BLANCHARD|MT\.? CORY|MOUNT CORY|ARCADIA|JENERA|RAWSON|VANLUE|BENTON RIDGE|WILLIAMSTOWN|CAREY|ALVADA|LEIPSIC|NORTH BALTIMORE|DOLA|JENERA|ADA|DUNKIRK|HOUCKTOWN|OTTAWA|DESHLER)\b\s*,?(?:\s*(?:OH|OHIO)\b.*)?$'}
+  city: {field: place, pattern: '(?i)^\s*.+?,?\s+(FINDLAY|FOSTORIA|ARLINGTON|MCCOMB|MC COMB|VAN BUREN|BLUFFTON|FOREST|MT\.? BLANCHARD|MOUNT BLANCHARD|MT\.? CORY|MOUNT CORY|ARCADIA|JENERA|RAWSON|VANLUE|BENTON RIDGE|WILLIAMSTOWN|CAREY|ALVADA|LEIPSIC|NORTH BALTIMORE|DOLA|JENERA|ADA|DUNKIRK|HOUCKTOWN|OTTAWA|DESHLER)\b\s*,?(?:\s*(?:OH|OHIO)\b.*)?$'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, sale_date, parcel]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Hancock County OH sheriff's sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: outcome, map: {'(?i)^withdrawn': cancelled, '(?i)^(?:completed|money|aud/rec|ceo|amended|no bid)': held}, default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL", ", et al", " et al"]
+    address: {line1: address, city: city, state_const: OH}
+  - {role: creditor, name: plaintiff}
+  - {role: other, name: buyer}
+skip_names: [Withdrawn, WITHDRAWN, "No Bidders", "NO BIDDERS", "No Bid"]
+parcel: {kind: pin, field: parcel, county_fips: "39063"}
+extra_pii: [address, place, buyer]
+terms:
+  url: https://www.hancocksheriff.org/sheriff-sales
+  summary: "Hancock County OH Sheriff's Office lists, free text PDFs linked from the Sheriff's Sales page (files on cdn.prod.website-files.com), no login, CAPTCHA or fee. NO TERMS FOUND: home page, sale page and sitemap name none (read 2026-12-23 before the download). robots.txt holds only a sitemap line; the file host's answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
