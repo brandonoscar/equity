@@ -1,0 +1,51 @@
+source_id: vt.west_fairlee.delinquent_taxes
+state: VT
+county_fips: "50017"   # Orange County (West Fairlee)
+# Town of West Fairlee 2025 town report, '2025 Delinquent Tax List': 43 names, amounts and tax
+# years, $241,045.37 (no total is printed to compare). Taxes became delinquent on October 9, 2025;
+# the list itself carries no date, so the read date is the row's date. *** marks lines where only
+# penalty and interest are left. The list is a snapshot of its date: a debt on it may have been
+# paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://westfairleevt.gov/vertical/sites/%7B11C05066-8FAE-4AAC-9EBF-DC9E04E9CB00%7D/uploads/WestFairleeVT_2025TownReport.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: 2025 Delinquent Tax List
+  run_sep: ' '
+  start: \$\s*[0-9.,]+\s*\(20[0-9]{2}
+  regions:
+    left:
+    - 0
+    - 600
+  fields:
+    taxpayer:
+      region: left
+      pattern: ^(\S.*?)\s*\$
+    unpaid:
+      region: left
+      pattern: \$\s*([0-9][0-9,]*\.[0-9]{2})
+    tax_years:
+      region: left
+      pattern: \(([0-9/, -]+)\)
+listed_on: listed_on
+date_field: listed_on
+uid:
+- taxpayer
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of West Fairlee delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of West Fairlee
+  person_names: false
+terms:
+  url: https://westfairleevt.gov/vertical/sites/%7B11C05066-8FAE-4AAC-9EBF-DC9E04E9CB00%7D/uploads/WestFairleeVT_2025TownReport.pdf
+  summary: Town of West Fairlee VT annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
