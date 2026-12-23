@@ -697,6 +697,12 @@ Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel
 latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
 about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
 
+Rule `deed_link.deed_number` v1 is the same comparison for a clerk who numbers documents in a
+series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is book `22022`,
+page `1234` on the state's assessment roll. The recorder's `number` and `roll_book` patterns
+say which parts are compared, and only documents of the listed doc_types are looked at (a
+mortgage may carry the same number).
+
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
 | Column | Definition |

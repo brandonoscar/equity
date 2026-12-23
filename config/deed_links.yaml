@@ -5,6 +5,9 @@
 # recorders: {recorder source_id: spec}
 #   parcels    the parcel source whose owner_snapshot carries deed_book and deed_page
 #   doc_types  the recorded documents that can be a parcel's deed
+#   number, roll_book   (optional, together) for a clerk who numbers documents and prints no book
+#              and page: regexes on the whole instrument_number (two groups: book, page) and on
+#              the roll's whole deed_book (one group). Rule deed_link.deed_number.
 # A link needs: the same county, the same book and the same page (leading zeros ignored), the
 # only document of the recorder source at that book and page, and a recording date on or before
 # the day the parcel roll was read.
@@ -19,6 +22,9 @@
 #   Columbus 37047 (2016-12-12 .. 2016-12-30)                     123  100%      3.3%
 #   McDowell 37111 (2016-12-12 .. 2016-12-16)                      27  100%      4.3%
 #   Transylvania 37175 (2016-12-12 .. 2016-12-19)                  23  100%      4.3%
+#   Dutchess NY 36027 (2016-12-12 .. 2026-12-08)               44,102  91.9%     0.9%
+# Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
+# prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
 # No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
 # each book type on its own, so 6,151 of its documents do (a deed book against another book);
 # those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
@@ -48,3 +54,8 @@ recorders:
   nc.transylvania.recorder_index:
     parcels: nc.statewide.parcels
     doc_types: [DEED]
+  ny.dutchess.clerk_index:
+    parcels: ny.local_rolls.parcels
+    doc_types: [DEED]
+    number: '(20[0-9]{2})-([0-9]+)'   # deed '2022-1234'; a mortgage may carry the same number
+    roll_book: '2(20[0-9]{2})'        # the roll's book '22022', page '1234'
