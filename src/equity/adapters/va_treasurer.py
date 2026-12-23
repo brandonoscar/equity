@@ -35,9 +35,10 @@ from equity.adapters.http import Response
 BLOCK = 500  # accounts in one partition
 GAP = 400  # the last partition ends after this many unused numbers in a row
 FIELDS = ("Ticket", "Department", "Tax Year", "Ticket Number", "Sequence", "Account", "Due Date",
-          "Owner", "Current Owner", "Description", "Map Number", "Balance")  # fmt: skip
+          "Owner", "Current Owner", "Description", "Map Number", "Parcel", "Balance")  # fmt: skip
 HEAD = ("Dept", "Ticket No.", "Seq.", "Account No.", "Due Date", "Name")
 NONE_FOUND = "NO TICKETS FOUND"
+BLOCKED = "ACCOUNT IS BLOCKED FROM INTERNET ACCESS"
 PREPAID = "PRRE"  # Prince Edward's prepayment entries: no year, no due date, not a bill
 P = "ctl00$MainContent$"
 
@@ -88,6 +89,16 @@ def open_accounts(client: Client, base: str) -> dict[str, str]:
     return {**_form(page), **_button(page, "btnSearch")}
 
 
+def parcel_id(map_number: str, split: bool = False) -> str:
+    """The map number as county parcel layers write it, its groups joined by dashes: '61 A 37B' is
+    61-A-37B. split: a second group of three characters is two groups, as in Lunenburg County
+    ('004 050 11' is 004-05-0-11)."""
+    groups = map_number.split()
+    if split and len(groups) > 1 and len(groups[1]) == 3:
+        groups[1] = f"{groups[1][:2]}-{groups[1][2]}"
+    return "-".join(groups)
+
+
 def tickets(page: str, account: int) -> list[Ticket]:
     """An account's ticket list, oldest first."""
     if NONE_FOUND in page:
@@ -130,9 +141,11 @@ def partitions(last: int) -> list[dict[str, str]]:
 
 
 def export_overdue(
-    client: Client, base: str, params: Mapping[str, str], today: date | None = None
-) -> Export:
-    """The overdue tickets of a block of accounts, as CSV."""
+    client: Client, base: str, params: Mapping[str, str], today: date | None = None,
+    split: bool = False,
+) -> Export:  # fmt: skip
+    """The overdue tickets of a block of accounts, as CSV; hidden counts the accounts that the
+    treasurer blocks from the internet."""
     base, now = base.rstrip("/"), today or datetime.now(UTC).date()
     limit = int(params.get("limit") or 0)
     account, last = int(params["from"]), int(params.get("to") or 0)
@@ -141,19 +154,22 @@ def export_overdue(
     out = io.StringIO()
     writer = csv.DictWriter(out, FIELDS)
     writer.writeheader()
-    count = empty = 0
+    count = empty = hidden = 0
     while account <= last if last else empty < GAP:
         page = _page(client.post_form(search, {**form, P + "txtAccount": str(account)}))
         if P + "btnAccept" in page or P + "btnAccount" in page:  # the session ran out
             form = open_accounts(client, base)
             page = _page(client.post_form(search, {**form, P + "txtAccount": str(account)}))
-        found = tickets(page, account)
-        empty = 0 if found else empty + 1
+        blocked = BLOCKED in page
+        hidden += blocked
+        found = [] if blocked else tickets(page, account)
+        empty = 0 if found or blocked else empty + 1
         for t in found:
             if Decimal(t["Balance"]) > 0 and t["Due Date"] < now.isoformat():
-                writer.writerow({**t, "Current Owner": found[-1]["Owner"]})
+                parcel = parcel_id(t["Map Number"], split)
+                writer.writerow({**t, "Current Owner": found[-1]["Owner"], "Parcel": parcel})
                 count += 1
         if limit and count >= limit:
             break
         account += 1
-    return Export(out.getvalue().encode() if count else b"")
+    return Export(out.getvalue().encode() if count else b"", hidden)

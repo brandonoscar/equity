@@ -9,6 +9,7 @@
    "due_date": "2026-12-07",
    "map_number": "37A A 26",
    "owner": "TESTOWNER 44C659 LLC",
+   "parcel": "37A-A-26",
    "sequence": "2",
    "tax_year": "2026",
    "ticket": "RE2026-2486-2",
@@ -23,6 +24,7 @@
    "due_date": "2026-12-07",
    "map_number": "37A A 27",
    "owner": "TESTOWNER 44C659 LLC",
+   "parcel": "37A-A-27",
    "sequence": "2",
    "tax_year": "2026",
    "ticket": "RE2026-2487-2",
@@ -32,7 +34,7 @@
  "search": {
   "from": "1001",
   "limit": "2",
-  "to": "1061"
+  "to": "1081"
  },
  "url": "https://treasurer.gcva.us/applications"
 }

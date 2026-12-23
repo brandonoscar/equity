@@ -20,7 +20,8 @@ more (Read From says which page a row came from). The payment list shows at most
 map. The rest of a fuller map (mostly map 9999, mineral and other interests without a map) are
 opened one by one when their half-year tax is `detail_from` or more; the smaller ones are only
 counted, as hidden. Tickets that the payment list leaves out are opened too: most are cancelled
-or voided, which the 'Unpaid' list keeps for years, and those are dropped.
+or voided, which the 'Unpaid' list keeps for years, and those are dropped, as are tickets already
+certified to the State Auditor (the state's own list has them).
 
 Tax still unpaid the next autumn is certified to the State Auditor and leaves this list: that is
 source wv.statewide.delinquent, which names no owner or amount. The lien attaches on July 1 of
@@ -180,13 +181,16 @@ def payable(client: Client, base: str, district: str, tax_map: str) -> dict[str,
 
 
 def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
-    """One ticket's row from its own page, or None when it is cancelled or not overdue."""
+    """One ticket's row from its own page, or None when it is cancelled, not overdue or now the
+    State Auditor's to collect."""
     number = _text(_cell(page, "Ticket Number"))
     if not number or number.split()[0].lstrip("0") != row["number"].lstrip("0"):
         raise WvSheriffError(f"asked for ticket {row['year']}-{row['number']}, got {number!r}")
     if re.search(r"(?i)ticket has been (?:cancell?ed|voided)", page):
         return None
     shown = [_text(_cell(page, k)) for k in ("First Half", "Second Half")]
+    if any("Certified to State Auditor" in s for s in shown):
+        return None
     dues = [_DUE.fullmatch(s) for s in shown]
     if any(m is None and s != "none due" for m, s in zip(dues, shown, strict=True)):
         raise WvSheriffError(f"ticket {row['year']}-{row['number']}: due reads {shown}")

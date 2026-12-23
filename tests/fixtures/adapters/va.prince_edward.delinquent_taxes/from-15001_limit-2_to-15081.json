@@ -9,6 +9,7 @@
    "due_date": "2026-12-05",
    "map_number": "044 4 1",
    "owner": "TESTOWNER 500CD8",
+   "parcel": "044-4-1",
    "sequence": "1",
    "tax_year": "2026",
    "ticket": "RE2026-9044-1",
@@ -23,6 +24,7 @@
    "due_date": "2026-12-05",
    "map_number": "044 4 1",
    "owner": "TESTOWNER 500CD8",
+   "parcel": "044-4-1",
    "sequence": "2",
    "tax_year": "2026",
    "ticket": "RE2026-9044-2",
@@ -32,7 +34,7 @@
  "search": {
   "from": "15001",
   "limit": "2",
-  "to": "15061"
+  "to": "15081"
  },
  "url": "https://epayments.co.prince-edward.va.us/applications"
 }

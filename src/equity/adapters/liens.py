@@ -45,7 +45,8 @@ Config keys:
                       or wv_sheriff (+ url, districts [tax district codes], detail_from, parts
                       {district: n}: a large district read as n partitions): a West
                       Virginia sheriff's overdue tickets by district (equity.adapters.wv_sheriff),
-                      or va_treasurer (+ url, accounts: the last account number seen): a Virginia
+                      or va_treasurer (+ url, accounts: the last account number seen, split_map:
+                      see its parcel_id): a Virginia
                       treasurer's overdue tickets by account (equity.adapters.va_treasurer)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
@@ -1854,7 +1855,8 @@ class LienAdapter(Adapter):
                 Decimal(str(cfg.get("detail_from", 0))))  # fmt: skip
         elif self.api == "va_treasurer":
             search = dict(params)
-            found = va_treasurer.export_overdue(self.client, self.base_url, params)
+            found = va_treasurer.export_overdue(
+                self.client, self.base_url, params, split=bool(cfg.get("split_map")))  # fmt: skip
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)

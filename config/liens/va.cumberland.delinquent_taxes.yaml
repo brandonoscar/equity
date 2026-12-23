@@ -7,14 +7,14 @@ county_fips: "51049"   # Cumberland County
 # due with penalty and interest. owner is the name on that ticket, current_owner the one on the
 # account's newest ticket. No mailing address. Unpaid Virginia real estate tax is a lien on the
 # parcel ahead of other liens (Va. Code 58.1-3340); not a judgment. The date is the due date.
-# map_number is as the site prints it, spaces collapsed; no parcel layer is loaded for this
-# county, so it links to nothing yet. accounts: about the last account number in use on
+# parcel is the map number with dashes. No parcel layer of this county is loaded, so it links
+# to nothing yet. accounts: about the last account number in use on
 # 2026-12-23 (the last block reads on past it until 400 numbers in a row are unused).
 api: va_treasurer
 url: https://eservices.cumberlandcounty.virginia.gov/applications
 accounts: 19500
 select: [ticket, department, tax_year, ticket_number, sequence, account, due_date, owner,
-         current_owner, description, map_number, balance]
+         current_owner, description, map_number, parcel, balance]
 date_field: due_date
 uid: ticket
 number: ticket
@@ -24,7 +24,7 @@ amount: balance
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Treasurer of Cumberland County, person_names: false}
-parcel: {kind: pin, field: map_number, county_fips: "51049"}
+parcel: {kind: pin, field: parcel, county_fips: "51049"}
 extra_pii: [current_owner, description]   # may name people
 terms:
   url: https://eservices.cumberlandcounty.virginia.gov/applications/TRdisclaimer/Webform1.aspx

@@ -9,6 +9,7 @@
    "due_date": "2026-06-30",
    "map_number": "58A 2 9",
    "owner": "TESTOWNER EAEE73",
+   "parcel": "58A-2-9",
    "sequence": "1",
    "tax_year": "2026",
    "ticket": "RE2026-1669-1",
@@ -23,6 +24,7 @@
    "due_date": "2026-12-07",
    "map_number": "58A 2 9",
    "owner": "TESTOWNER EAEE73",
+   "parcel": "58A-2-9",
    "sequence": "2",
    "tax_year": "2026",
    "ticket": "RE2026-1669-2",
@@ -32,7 +34,7 @@
  "search": {
   "from": "1001",
   "limit": "2",
-  "to": "1061"
+  "to": "1081"
  },
  "url": "https://treasurer.gilescounty.org/applications"
 }

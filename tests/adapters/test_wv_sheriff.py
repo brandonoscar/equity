@@ -175,6 +175,11 @@ def test_a_cut_payment_list_hides_only_small_tickets(monkeypatch: pytest.MonkeyP
     assert found.content.count(b"2026-07-01") == 2
 
 
+def test_a_ticket_certified_to_the_auditor_is_left_to_the_state_list() -> None:
+    gone = "Certified to State Auditor- Delinquent"
+    assert _export(Site([_ticket(8, due=(gone, gone))], cap=0)) == []
+
+
 def test_cancelled_tickets_and_suffixes() -> None:
     site = Site([_ticket(1, gone=True, year="2017"), _ticket(2, suffix="A")])
     assert [r["Ticket"] for r in _export(site)] == ["2026-2-A"]

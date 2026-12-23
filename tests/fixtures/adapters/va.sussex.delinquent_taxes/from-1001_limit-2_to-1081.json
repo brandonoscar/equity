@@ -9,6 +9,7 @@
    "due_date": "2020-12-07",
    "map_number": "90 A 18",
    "owner": "TESTOWNER 42EE66",
+   "parcel": "90-A-18",
    "sequence": "1",
    "tax_year": "2020",
    "ticket": "RE2020-8748-1",
@@ -23,6 +24,7 @@
    "due_date": "2021-12-06",
    "map_number": "90 A 18",
    "owner": "TESTOWNER 42EE66",
+   "parcel": "90-A-18",
    "sequence": "1",
    "tax_year": "2021",
    "ticket": "RE2021-8727-1",
@@ -32,7 +34,7 @@
  "search": {
   "from": "1001",
   "limit": "2",
-  "to": "1061"
+  "to": "1081"
  },
  "url": "https://eservices.sussexcountyva.gov/applications"
 }

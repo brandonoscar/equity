@@ -11,10 +11,12 @@ import pytest
 
 from equity.adapters.http import Response
 from equity.adapters.va_treasurer import (
+    BLOCKED,
     GAP,
     NONE_FOUND,
     VaTreasurerError,
     export_overdue,
+    parcel_id,
     partitions,
 )
 
@@ -70,6 +72,8 @@ class Site:
             return self._disclaimer(url)
         self.asked.append(number)
         rows = self.accounts.get(number)
+        if rows == [BLOCKED]:
+            return self._resp(url, f"<div>{BLOCKED}</div>")
         if rows is None:
             return self._resp(url, f"<div>{NONE_FOUND}</div>")
         heads = "".join(f"<th>{h}</th>" for h in self.heads)
@@ -95,7 +99,19 @@ def test_only_late_unpaid_tickets_with_the_current_owner() -> None:
         "Ticket": "RE2025-120-1", "Department": "RE", "Tax Year": "2025", "Ticket Number": "120",
         "Sequence": "1", "Account": "7", "Due Date": "2025-06-05", "Owner": "TESTOWNER ANN",
         "Current Owner": "TESTOWNER BOB & CO", "Description": "LOT 5",
-        "Map Number": "61 A 37B", "Balance": "1238.12"}  # fmt: skip
+        "Map Number": "61 A 37B", "Parcel": "61-A-37B", "Balance": "1238.12"}  # fmt: skip
+
+
+def test_a_blocked_account_is_counted_not_guessed() -> None:
+    site = Site({7: [BLOCKED], 8: [_row(2025, "6/5/2025", "$5.00", acct=8)]})
+    found = export_overdue(site, URL, {"from": "7", "to": "8"}, today=TODAY)
+    assert (found.hidden, found.content.count(b"RE2025")) == (1, 1)
+
+
+def test_parcel_ids_as_the_county_layers_write_them() -> None:
+    assert parcel_id("42A16 9 3") == "42A16-9-3"
+    assert parcel_id("004 050 11", split=True) == "004-05-0-11"
+    assert parcel_id("052A 010 5", split=True) == "052A-01-0-5"
 
 
 def test_a_prepayment_entry_is_not_a_bill() -> None:
