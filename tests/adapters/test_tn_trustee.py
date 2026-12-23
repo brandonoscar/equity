@@ -170,14 +170,20 @@ def test_bills_that_show_only_in_cut_answers_are_counted_or_refused() -> None:
         export_unpaid(Site([*bills, *many]), URL, {"entity": "TEST", "ends": "0"})
 
 
-def test_a_few_bills_the_site_cannot_show_are_left_out_and_counted() -> None:
+def test_a_bill_whose_page_fails_is_kept_from_the_list_without_a_parcel() -> None:
     good = [_bill(i, "010", "TESTOWNER A", 2025) for i in range(1, 4)]
-    broken = [_bill(10 + i, "010", "TESTOWNER B", 2025, broken=True) for i in range(3)]
-    found = export_unpaid(Site([*good, *broken[:2]]), URL, {"entity": "TEST", "ends": "0"})
-    rows = list(csv.DictReader(io.StringIO(found.content.decode())))
-    assert ([r["Bill"] for r in rows], found.hidden) == (["2025-1", "2025-2", "2025-3"], 2)
-    with pytest.raises(TrusteeError, match="HTTP 500 for 3 of 6 tax cards"):
-        export_unpaid(Site([*good, *broken]), URL, {"entity": "TEST", "ends": "0"})
+    broken = [
+        _bill(11, "010", "TESTOWNER B / TESTOWNER C", 2016, broken=True),
+        _bill(12, "010", "TESTOWNER D / C/O TESTAGENT", 2017, broken=True),
+        _bill(13, "010", "TESTOWNER E / LLC", 2018, broken=True),
+    ]
+    rows = {r["Receipt"]: r for r in _export(Site([*good, *broken]))}
+    assert [rows[n]["Owner"] for n in ("11", "12", "13")] == [
+        "TESTOWNER B | TESTOWNER C", "TESTOWNER D", "TESTOWNER E LLC"]  # fmt: skip
+    assert (rows["12"]["Mail Street"], rows["12"]["Amount Due"]) == ("C/O TESTAGENT", "1042.50")
+    assert [bool(rows[n]["Parcel Id"]) for n in ("1", "11")] == [True, False]
+    with pytest.raises(TrusteeError, match="HTTP 500 for 3 of 4 tax cards"):
+        _export(Site([good[0], *broken]))
 
 
 def test_a_county_config_loads_the_bills() -> None:

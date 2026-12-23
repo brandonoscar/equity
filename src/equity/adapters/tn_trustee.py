@@ -11,7 +11,11 @@ was cut. The map box matches the END of the map number ('1' finds 001, 011, 101)
 the start of the name, so a cut answer is asked again with one more character to the left, and a
 whole map that is still cut is split by owner name. Every bill seen in a cut answer must come back
 in the smaller ones: a few that do not are counted as hidden, more than a few refuse the partition.
-So do bills whose own page the site cannot show (HTTP 5xx): a few are left out and counted.
+
+Some bills' own pages answer HTTP 500 (Trousdale's of 2016-2018, on 2026-12-23). Those bills are
+kept with what the list shows: owner, address, amount. They get no parcel: the list prints
+personal property ('00717P') as if it were the land. Over half of a partition's pages failing is
+an outage, and refuses it.
 
 Tennessee bills fall due October 1 and are delinquent on March 1 of the next year. Only unpaid
 bills past that day, as of the date the site gives for its data, are kept and opened. Paid bills,
@@ -97,7 +101,8 @@ def search_rows(page: str) -> list[Bill]:
         if card is None or len(cells) <= state or not re.fullmatch(r"\d{4}", cells[3]):
             raise TrusteeError("a results row is not a bill")
         out.append({"id": card.group(1), "receipt": cells[2], "year": cells[3], "map": cells[4],
-                    "address": cells[1], "due": cells[due], "status": cells[state]})  # fmt: skip
+                    "owner": cells[0], "address": cells[1], "due": cells[due],
+                    "status": cells[state]})  # fmt: skip
     if len(out) > MAX_ROWS:
         raise TrusteeError(f"{len(out)} bills in one answer: the site's limit has changed")
     return out
@@ -192,6 +197,22 @@ def parcel_id(county_no: str, property_id: str) -> str:
     return county_no.zfill(3) + "".join(p or "" for p in m.groups())
 
 
+def owners_of(first: str, second: str) -> tuple[str, str]:
+    """(owner, who takes the mail) of a bill's owner and co-owner/agent."""
+    if re.match(r"(?i)c/o\b", second):  # not an owner
+        return first, second
+    if second.startswith("&") or _TAIL.fullmatch(second):  # the rest of one name
+        return f"{first} {second}", ""
+    return " | ".join(o for o in (first, second) if o), ""
+
+
+def listed_only(bill: Bill) -> dict[str, str]:
+    """What the results list alone tells of a bill whose own page the site cannot show."""
+    first, _, second = bill["owner"].partition(" / ")
+    owner, care_of = owners_of(first.strip(), second.strip())
+    return {"Owner": owner, "Mail Street": care_of}
+
+
 def tax_card(page: str, bill: Bill) -> dict[str, str]:
     """What the bill's own page adds to its line in the list."""
     card: dict[str, str] = {}
@@ -203,15 +224,13 @@ def tax_card(page: str, bill: Bill) -> dict[str, str]:
     if len(mail) > 1 and re.fullmatch(r"\d{5}(-?\d{4})?", mail[-1]):
         mail[-2:] = [f"{mail[-2]} {mail[-1]}"]
     city = _CITY.fullmatch(mail[-1])
-    owners = [card.get("Owner", ""), card.get("Co-Owner/Agent", "")]
-    if re.match(r"(?i)c/o\b", owners[1]):  # who takes the mail, not an owner
-        mail[0] = f"{owners.pop()}, {mail[0]}"
-    elif owners[1].startswith("&") or _TAIL.fullmatch(owners[1]):  # the rest of one name
-        owners = [" ".join(owners)]
+    owner, care_of = owners_of(card.get("Owner", ""), card.get("Co-Owner/Agent", ""))
+    if care_of:
+        mail[0] = f"{care_of}, {mail[0]}"
     number = card.get("County #", "")
     prop = " ".join(card.get("Property ID", "").split())
     return {
-        "Owner": " | ".join(o for o in owners if o),
+        "Owner": owner,
         "Mail Street": ", ".join(mail[:-1] if city else mail),
         "Mail City": city.group(1) if city else "",
         "Mail State": city.group(2) if city else "",
@@ -253,16 +272,15 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
         resp = client.get(f"{found.base}/taxcard.php?id={bill['id']}")
         if resp.status >= 500:
             broken += 1
-            if broken > max(2, MAX_LOST * len(late)):
+            if broken > max(2, len(late) // 2):
                 raise TrusteeError(f"HTTP {resp.status} for {broken} of {len(late)} tax cards")
-            continue
-        page = resp.content
+        page = resp.content.decode("utf-8", "replace")
         writer.writerow({
             "Bill": f"{bill['year']}-{bill['receipt']}", "Receipt": bill["receipt"],
             "Tax Year": bill["year"], "Status": bill["status"],
             "Property Address": bill["address"], "Amount Due": f"{_money(bill['due']):.2f}",
             "Lien Date": f"{bill['year']}-01-01",
             "As Of": found.updated.isoformat() if found.updated else "",
-            **tax_card(page.decode("utf-8", "replace"), bill),
+            **(tax_card(page, bill) if resp.status < 500 else listed_only(bill)),
         })  # fmt: skip
-    return Export(out.getvalue().encode(), hidden=len(lost) + broken)
+    return Export(out.getvalue().encode(), hidden=len(lost))
