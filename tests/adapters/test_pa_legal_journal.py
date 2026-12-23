@@ -117,6 +117,15 @@ def test_an_issue_without_the_section_is_logged_only_when_its_neighbours_are_the
             lj.read_section(changed, CFG.entry_edges, CFG)
 
 
+def test_an_issue_printed_without_any_court_list_is_logged() -> None:
+    lines = [(30.0, "ESTATE NOTICES"), (30.0, "Doe, Jane, late of Abington.")]
+    body = lj.read_section(lines, CFG.entry_edges, CFG)
+    rows = _normalize(body)
+    assert [r["issue_code"] for r in rows["data_issue"]] == ["issue_without_court_lists"]
+    with pytest.raises(ValueError, match="no section"):
+        lj.read_section([*lines, (62.0, "SUITS BROUGHT")], CFG.entry_edges, CFG)
+
+
 def test_an_issue_put_up_without_its_file_is_logged() -> None:
     page = f"{SITE}/legal-ads/{CFG.slug}/Vol.-1"
     empty = _adapter({page: b'<a href="x/../journals/pdf/">PDF</a>'})

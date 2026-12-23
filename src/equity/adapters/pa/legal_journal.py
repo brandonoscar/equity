@@ -272,6 +272,14 @@ def _week_without_section(lines: Sequence[tuple[float, str]]) -> date | None:
     return None
 
 
+def _without_court_lists(lines: Sequence[tuple[float, str]]) -> bool:
+    """An issue printed with its notices but none of the court's lists (Vol. 157 No. 15, April
+    2020, the courts being closed)."""
+    text = [t.upper() for _, t in lines]
+    lists = ("JUDGMENTS AND LIENS", "EXECUTIONS ISSUED", "SUITS BROUGHT")
+    return "ESTATE NOTICES" in text and not any(name in t for t in text for name in lists)
+
+
 def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
                  cfg: JournalConfig) -> dict[str, Any]:  # fmt: skip
     """The judgments and liens section of an issue: its entries, and how many lines of entry
@@ -279,6 +287,8 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
     start = next((i for i, (_, t) in enumerate(lines) if _SECTION.search(t)), None)
     if start is None and (missed := _week_without_section(lines)):
         return {"entries": [], "unread": 0, "left_out": 0, "not_printed": [missed.isoformat()]}
+    if start is None and _without_court_lists(lines):
+        return {"entries": [], "unread": 0, "left_out": 0, "not_printed": [], "no_lists": True}
     if start is None:
         raise ValueError("no section 'JUDGMENTS AND LIENS ENTERED'")
     entries: list[tuple[date | None, str]] = []
@@ -346,11 +356,12 @@ class NotPosted(RuntimeError):
     """The issue has its page on the site, but no file was put up with it."""
 
 
-def not_posted_rows(fetched: Fetched, fips: str, issue: str, table: str) -> Iterator[NormalizedRow]:
+def not_posted_rows(fetched: Fetched, fips: str, issue: str, table: str,
+                    code: str = "issue_not_posted") -> Iterator[NormalizedRow]:  # fmt: skip
     said = {"issue": issue}
     ctx = RecordContext(fetched, fips, f"issue-{issue}", "journal_issue", said)
     yield ctx.source_record()
-    yield ctx.fact("data_issue", issue_code="issue_not_posted", target_table=table, detail=said)
+    yield ctx.fact("data_issue", issue_code=code, target_table=table, detail=said)
 
 
 class JournalSite(Adapter):
@@ -471,7 +482,7 @@ class LegalJournalJudgments(JournalSite):
             column_lines(self._get(url), cfg.column_split, cfg.entry_edges), cfg.entry_edges, cfg
         )
         total = len(body["entries"]) + body["left_out"] + body["unread"]
-        empty = total == 0 and not body["not_printed"]
+        empty = total == 0 and not body["not_printed"] and not body.get("no_lists")
         if empty or body["unread"] > max(MAX_UNREAD * total, 1):
             raise ValueError(f"{self.source_id}: {issue}: {body['unread']} of {total} entries "
                              "could not be read")  # fmt: skip
@@ -512,6 +523,9 @@ class LegalJournalJudgments(JournalSite):
         for issue in json.loads(fetched.content)["issues"]:
             if issue.get("not_posted"):
                 yield from not_posted_rows(fetched, self.config.fips, issue["issue"], "judgment")
+            if issue.get("no_lists"):
+                yield from not_posted_rows(fetched, self.config.fips, issue["issue"], "judgment",
+                                           "issue_without_court_lists")  # fmt: skip
             for e in issue["entries"]:
                 by_number.setdefault(e["number"], []).append(e)
             for week in issue.get("not_printed", ()):
