@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1599). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1596). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 39 | 115 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (47), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 37 | 112 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (44), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1153,14 +1153,10 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | Holmes County | 39075 | Sales / transfers | `oh.holmes.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Tax | `oh.holmes.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Holmes County | 39075 | Tax | `oh.holmes.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
-| Huron County | 39077 | Tax | `oh.huron.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
-| Huron County | 39077 | Tax | `oh.huron.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Knox County | 39083 | Tax | `oh.knox.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Knox County | 39083 | Tax | `oh.knox.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lake County | 39085 | Parcels / owners | `oh.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Licking County | 39089 | Parcels / owners | `oh.licking.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Logan County | 39091 | Tax | `oh.logan.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
-| Logan County | 39091 | Tax | `oh.logan.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lorain County | 39093 | Parcels / owners | `oh.lorain.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lorain County | 39093 | Sales / transfers | `oh.lorain.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lorain County | 39093 | Court cases | `oh.lorain.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1193,6 +1189,7 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | Stark County | 39151 | Court cases | `oh.stark.civil_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Stark County | 39151 | Court cases | `oh.stark.foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Stark County | 39151 | Tax | `oh.stark.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Stark County | 39151 | Tax | `oh.stark.forfeited_land_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Summit County | 39153 | Parcels / owners | `oh.summit.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Summit County | 39153 | Tax | `oh.summit.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Tuscarawas County | 39157 | Parcels / owners | `oh.tuscarawas.parcels` | arcgis | free | by hand |  |  |  |  |  |

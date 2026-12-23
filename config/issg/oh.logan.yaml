@@ -1,5 +1,9 @@
 # Logan County Auditor's full extract
 # (src/equity/adapters/issg_extract.py).
+# HELD on 2026-12-23: the site's /Disclaimer page answers HTTP 500 (tried again on
+# 2026-12-23), so its terms can't be read. The rows uploaded that day stay; nothing more is loaded
+# until the owner answers.
+enabled: false
 county: Logan
 county_fips: "39091"
 url: https://realestate.logancountyohio.gov/api/Document/PublicRecordsXML.zip
@@ -11,3 +15,4 @@ terms:
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
+  owner_decision: "open: may this extract be used although its /Disclaimer page (HTTP 500) can not be read?"

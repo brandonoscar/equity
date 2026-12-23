@@ -111,3 +111,14 @@ def test_committed_configs_load(path: Path) -> None:
     cfg = issg.load_issg_config(path)
     assert path.stem == f"oh.{cfg.slug}" and cfg.county_fips.startswith("39")
     assert cfg.terms["checked_on"] and cfg.terms["robots_checked_on"]
+
+
+def test_counties_whose_terms_cannot_be_read_are_held_out() -> None:
+    held = {
+        cfg.county
+        for cfg in map(issg.load_issg_config, sorted(issg.ISSG_DIR.glob("*.yaml")))
+        if not cfg.enabled
+    }
+    assert held == {"Huron", "Logan"}
+    built = {a.source_id for a in issg.all_issg_adapters()}
+    assert not [s for s in built if s.startswith(("oh.huron.", "oh.logan."))]

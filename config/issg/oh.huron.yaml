@@ -1,5 +1,9 @@
 # Huron County Auditor's full extract
 # (src/equity/adapters/issg_extract.py).
+# HELD on 2026-12-23: this host has no /Disclaimer page (HTTP 404, tried twice), and the auditor's own
+# site, which could hold the terms, can't be read (its robots.txt does not answer). The rows
+# uploaded that day stay; nothing more is loaded until the owner answers.
+enabled: false
 county: Huron
 county_fips: "39077"
 url: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip
@@ -11,3 +15,4 @@ terms:
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
+  owner_decision: "open: may this extract be used although no terms page can be read?"

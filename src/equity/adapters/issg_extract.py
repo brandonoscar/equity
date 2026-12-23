@@ -10,6 +10,7 @@ config per county, config/issg/oh.<county>.yaml:
       manufactured_home_delinquent   the ManufacturedHome Delinquent List, one row per home
       special_assessments            the year's charge per parcel and assessment project, with
                                      the parcel's owner
+  enabled                      false: held out for the owner, no source is built
   terms                        as in config/liens
 
 Parcels, delinquent real property taxes and transfers from the same extracts are other sources.
@@ -61,6 +62,7 @@ class IssgConfig:
     parcel_id: str
     tables: tuple[str, ...]
     terms: Mapping[str, Any]
+    enabled: bool = True
 
     @property
     def slug(self) -> str:
@@ -79,6 +81,7 @@ def load_issg_config(path: Path) -> IssgConfig:
         parcel_id=str(data["parcel_id"]),
         tables=tuple(data["tables"]),
         terms=data["terms"],
+        enabled=data.get("enabled", True) is not False,
     )
     if cfg.parcel_id not in ("Parcel_Number", "Parcel_Number_U"):
         raise IssgError(f"{path.name}: parcel_id must be Parcel_Number or Parcel_Number_U")
@@ -306,4 +309,4 @@ def _table_adapter(cfg: IssgConfig, table: str) -> type[IssgTableAdapter]:
 
 def all_issg_adapters(directory: Path = ISSG_DIR) -> list[type[IssgTableAdapter]]:
     configs = [load_issg_config(p) for p in sorted(directory.glob("*.yaml"))]
-    return [_table_adapter(cfg, table) for cfg in configs for table in cfg.tables]
+    return [_table_adapter(cfg, table) for cfg in configs if cfg.enabled for table in cfg.tables]

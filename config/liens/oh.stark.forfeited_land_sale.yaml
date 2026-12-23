@@ -1,0 +1,35 @@
+source_id: oh.stark.forfeited_land_sale
+state: OH
+county_fips: "39151"   # Stark County (Canton)
+# Stark County Auditor "Forfeited Properties List 2026" (.xls, posted December 11, 2026): the
+# parcels forfeited to the State of Ohio after a tax foreclosure sale without a bidder (ORC
+# 5723.01), offered at the Auditor's sale of December 29, 2026: parcel numbers, foreclosure case
+# number, address and city; 16 cases, 18 parcels on 2026-12-23. No owner and no amount is
+# printed: the owner comes from oh.stark.parcels (same parcel number), the case is one of
+# oh.stark.foreclosures'. A new file each year at a new address. Debt kind: tax_delinquency.
+api: xlsx
+url: https://starkcountyohio.gov/Auditor/Resources%20and%20Administration/Auditors%20Sales/Forfeited%20Properties%20List%202026.xls?t=202612111234590
+sheet: 0
+header_row: 1
+listed_on: listed_on
+list_date: "2026-12-11"
+single_partition: true
+date_field: listed_on
+uid: [case_number]
+number: case_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Stark County forfeited land sale parcel
+parties:
+  - {role: creditor, const: Stark County Treasurer, person_names: false}
+property_address: {line1: property_address, city: city_village_township, state_const: OH}
+parcel: {kind: pin, field: parcel_number_s, county_fips: "39151", split: ";", strip: " "}
+extra_pii: [property_address]
+tax_sale_events:
+  - {stage: forfeited, date: listed}
+  - {stage: offered, date: listed}
+terms:
+  url: https://starkcountyohio.gov/terms_and_conditions/index.php
+  summary: "Stark County OH Auditor's own list, a free .xls linked from the Auditors Sales page, no login. Terms and Conditions (read 2026-12-23 before the download): public records may be used subject to law; 'automated tools in a manner that unreasonably burdens County systems' are barred (this is one small file a year), and seals, logos and third-party content may not be reproduced; no licence, commercial-use or copying bar on public records. robots.txt answers 404 (no rules). The page's forms load a captcha script; the page and file are served without a challenge."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
