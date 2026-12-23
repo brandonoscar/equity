@@ -1462,6 +1462,12 @@ def test_dutchess_reads_every_page_and_merges_party_rows_by_type_year_and_number
     assert {("19-2025-1472", "debtor"), ("19-2025-1472", "creditor")} <= roles
     numbers = {r["instrument_number"] for r in _of(out, "instrument")}
     assert "2025-9" not in numbers and "2025-1472" in numbers
+    # the deed and the transcript also keep their own source record
+    records = [r["source_record_id"] for r in _of(out, "source_record")]
+    assert len(records) == len(set(records)) == 4
+    traced = {r["instrument_uid"].split(":")[1]: r["source_record_id"]
+              for r in _of(out, "instrument")}  # fmt: skip
+    assert traced["4-2025-1472"] != traced["19-2025-1472"]
 
 
 def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
@@ -1483,6 +1489,30 @@ def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
     assert dc.criteria(date(2016, 12, 12)) == (
         "startdate%253D12%25252F12%25252F2016%2526enddate%253D12%25252F12%25252F2016"
     )
+
+
+def _dc_empty(when: str, pages: int = 0) -> str:
+    # The live empty answer (2016-12-11, a Sunday): no Sat column, one blank row.
+    boxes = "".join(f'<input name="{b}" type="text" value="{when}" id="{b}" class="date" />'
+                    for b in ("StartDateTextBox", "EndDateTextBox"))  # fmt: skip
+    return (
+        f'{boxes}<input type="hidden" name="x" id="TotalPageCount" value="{pages}" />'
+        '<p class="no-results">No Results Found</p><table><thead><tr>'
+        '<th class="party-name"><span>Party Name</span></th><th><span>Type</span></th></tr>'
+        '</thead><tbody><tr><td class="party-name"></td><td></td></tr></tbody></table>'
+    )
+
+
+def test_dutchess_reads_the_sites_no_results_answer_for_this_day_only() -> None:
+    a, site = _dc_adapter(lambda m, u, f: (200, _dc_empty("06/02/2025")))
+    found = a.search(DAY)
+    assert (found.total, found.read, found.docs, found.pages) == (0, 0, [], 1)
+    assert len([c for c in site.calls if "page" in c[2]]) == 1
+    # another day's empty answer, or a page count that disagrees, is refused
+    for page in (_dc_empty("06/01/2025"), _dc_empty("06/02/2025", pages=3)):
+        b, _ = _dc_adapter(lambda m, u, f, page=page: (200, page))
+        with pytest.raises(di.SearchRefused, match="not a results page"):
+            b.search(DAY)
 
 
 CR_BASE = "https://search.test/"
