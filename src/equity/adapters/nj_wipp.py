@@ -40,8 +40,9 @@ from equity.adapters.http import Response
 SMALL = 1000  # cents; a town may write off a balance under $10 (N.J.S.A. 40A:5-17.1)
 GRACE = 10  # days after a due date before a quarter counts as overdue (N.J.S.A. 54:4-67)
 SERVICE = "wipp.client.WippService"
-POLICY = "D5E8FE1926F7761CD5A2EA6F4F52F53E"  # the program version these layouts belong to
-PERMUTATION = "74CFD9D97640680C1F89AF1F018E6189"
+# The version ids of the page's program, sent to every visitor; the layouts below belong to them.
+POLICY = "D5E8FE1926F7761CD5A2EA6F4F52F53E"  # pragma: allowlist secret
+PERMUTATION = "74CFD9D97640680C1F89AF1F018E6189"  # pragma: allowlist secret
 STRING = "java.lang.String/2004016611"
 FIELDS = ("Ref", "Kind", "Town", "Account", "Pin", "Block", "Lot", "Qualifier", "Owner",
           "Mail Line 1", "Mail Line 2", "Mail City", "Mail State", "Mail Zip", "Location", "Class",
