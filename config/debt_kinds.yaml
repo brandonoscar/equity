@@ -675,9 +675,15 @@ sources:
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien
   mi.wayne.forfeited_property: tax_delinquency
-  # special assessments and utility liens on the tax roll (none is in a match run)
+  # special assessments and utility liens on the tax roll (only Linn IA's current list
+  # is in a match run: the others are past years' rolls that do not show later payment)
   ca.los_angeles.special_assessment_liens: special_assessment
   oh.clermont.special_assessments: special_assessment
   ia.linn.delinquent_special_assessments: special_assessment
   ia.des_moines_city.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien
+  mn.faribault_city.unpaid_utility_charges: utility_lien
+  mn.lake_elmo.unpaid_utility_charges: utility_lien
+  mn.monticello.unpaid_utility_charges: utility_lien
+  mn.otsego.unpaid_utility_charges: utility_lien
+  mn.roseville.unpaid_utility_charges: utility_lien

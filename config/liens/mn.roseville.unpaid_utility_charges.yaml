@@ -1,0 +1,52 @@
+source_id: mn.roseville.unpaid_utility_charges
+state: MN
+county_fips: "27123"   # Ramsey County
+# City of Roseville MN: unpaid water, sewer and other utility accounts put to the City Council to be
+# certified to the Ramsey County auditor and collected with the property tax (Minn. Stat. 444.075).
+# Exhibits of the council's agenda items, one file per council date. They are the lists the
+# council was asked to certify: an account paid before the county's cut-off is not marked, and
+# later payments are not read.
+# The amount is the one to collect with the taxes, the city's $2.00 fee included. The lists name
+# nobody: parcel, service address and amounts only. Quarterly; other quarters are not in files
+# its agenda search finds.
+# Debt kind: utility_lien.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.cityofroseville.com/AgendaCenter
+files:
+  "2017-11-06": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/1048?fileID=20787
+  "2020-05-18": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/6300?fileID=38162
+  "2022-05-09": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9392?fileID=57799
+  "2022-08-08": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9748?fileID=59404
+  "2022-11-07": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10177?fileID=60660
+  "2023-05-22": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10811?fileID=65004
+header: Account
+pdf_blocks:
+  start: '[0-9]{12}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '([0-9]{12})'
+    service_address: '[0-9]{12}\s*\|\s*([0-9]+ [^|]*?)\s*\|'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+  require: [parcel_number, certified]
+date_field: file
+uid: [file, parcel_number, service_address, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Roseville delinquent utility accounts for certification to property taxes
+amount: certified
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Roseville, state_const: MN}
+  - {role: creditor, const: City of Roseville, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27123"}
+extra_pii: [service_address]
+terms:
+  url: https://www.cityofroseville.com/copyright
+  summary: "City of Roseville MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) reserve rights but do not bar automated access, copying or reuse; no separate terms of use were found. www.cityofroseville.com/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

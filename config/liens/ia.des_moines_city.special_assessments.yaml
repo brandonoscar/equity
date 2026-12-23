@@ -17,6 +17,7 @@ county_fips: "19153"
 # older district/parcel number, which the layer does not carry: they have the address only.
 # One lien per schedule, case, parcel and amount, dated by the council meeting. Later payments and
 # the council's deletions of an assessment are not read. Debt kind special_assessment.
+# Not in a match run: past rolls, with no record of what was paid since.
 api: pdf
 pdf_engine: pdfminer
 min_interval_s: 2.0
