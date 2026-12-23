@@ -1,0 +1,50 @@
+source_id: pa.warren.repository_list
+state: PA
+county_fips: "42123"
+# Warren County PA Tax Claim Bureau repository list as of December 8, 2026 (printed 2026-10-02):
+# properties and mobile homes left unsold at the upset and judicial tax sales and offered from the
+# repository (72 P.S. 5860.626-627): township, owner, map number, location, the year of the sale and
+# the minimum bid. The minimum bid is not the tax owed, so no amount is loaded; it goes with the
+# tax_sale_event. The pages after the list are photos and assessment cards and are not read. The
+# county replaces the document when the list changes: change the url then. Debt kind:
+# tax_delinquency.
+api: pdf
+url: https://www.warrencountypa.gov/DocumentCenter/View/2752/Repository-List-with-Information-and-Bid-Form-as-of-12082026
+header: "Minimum Bid"
+pdf_blocks:
+  start: '^[0-9]{2} ?[A-Z].*[A-Z]{2}-[0-9]{3}-[0-9]{6}-[0-9]{3}'
+  fields:
+    district: '^([0-9]{2})'
+    owner: '^[0-9]{2} ?(?:[A-Z][A-Z. ]*?(?:TOWNS?HIP|BOROUGH)|CITY OF WARREN(?: WARD [0-9])?) *(.+?) *[A-Z]{2}-[0-9]{3}-[0-9]{6}-[0-9]{3}'
+    map_number: '([A-Z]{2}-[0-9]{3}-[0-9]{6}-[0-9]{3})'
+    property_desc: '[A-Z]{2}-[0-9]{3}-[0-9]{6}-[0-9]{3} *(.+?) *(?:19|20)[0-9]{2}[0-9,]+\.[0-9]{2} *\$'
+    year_exposed: '((?:19|20)[0-9]{2})[0-9,]+\.[0-9]{2} *\$'
+    minimum_bid: '(?:19|20)[0-9]{2}([0-9,]+\.[0-9]{2}) *\$'
+  doc_fields:
+    printed_on: '([0-9]{1,2}/[0-9]{1,2}/2[0-9]{3})'
+  require: [owner, map_number, year_exposed, minimum_bid, printed_on]
+min_interval_s: 10.0
+text_dates: [printed_on]
+date_field: printed_on
+uid: [map_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Warren County PA tax claim repository property
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: property_desc, state_const: PA}
+  - {role: creditor, const: Warren County Tax Claim Bureau, person_names: false}
+extra_pii: [property_desc]
+parcel:   # pa.warren.parcels prints 'YV-004-742200'
+  kind: pin
+  field: map_number
+  county_fips: "42123"
+  rewrite: {pattern: '-000$', replace: ''}
+tax_sale_events:
+  - {stage: offered, date: printed_on, amount: minimum_bid}
+terms:
+  url: https://www.warrencountypa.gov/site/copyright
+  summary: "Warren County PA Tax Claim Bureau repository list on the county website, public, no login, CAPTCHA or fee. The site's Copyright Notices page holds only 'All rights reserved' notices for the county and CivicPlus, and its privacy page has no automated-access, copying or reuse clause (read 2026-12-23). robots.txt allows /DocumentCenter and asks for a 10 second delay; its Claude groups bar only search, calendar, news and similar pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

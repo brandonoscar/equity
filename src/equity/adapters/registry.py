@@ -191,6 +191,7 @@ from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVot
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
+from equity.adapters.wayne_sale_lists import wayne_sale_list_adapters
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -235,6 +236,7 @@ _ALL: tuple[type[Adapter], ...] = (
     NewJerseySR1A,
     WvCertifiedLands,
     *countysuite_sale_adapters(),
+    *wayne_sale_list_adapters(),  # Wayne County PA repository and private tax sale lists
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

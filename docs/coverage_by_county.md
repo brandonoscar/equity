@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1588). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1592). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 29 | 86 | 6 | parcels (15), recorder (4), sales (10), court (28), tax (19), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 31 | 90 | 6 | parcels (15), recorder (4), sales (10), court (28), tax (23), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
@@ -1317,11 +1317,15 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | Philadelphia County | 42101 | Other | `pa.philadelphia.violations` | api | free | by hand |  |  |  |  |  |
 | Pike County | 42103 | Sales / transfers | `pa.pike.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pike County | 42103 | Tax | `pa.pike.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Warren County | 42123 | Tax | `pa.warren.repository_list` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Warren County | 42123 | Tax | `pa.warren.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Parcels / owners | `pa.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 42125 | Court cases | `pa.washington.sheriff_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Tax | `pa.washington.judicial_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Tax | `pa.washington.repository_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Tax | `pa.washington.upset_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Wayne County | 42127 | Tax | `pa.wayne.private_sale_list` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Wayne County | 42127 | Tax | `pa.wayne.repository_list` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | York County | 42133 | Parcels / owners | `pa.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Sales / transfers | `pa.york.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Court cases | `pa.york.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |

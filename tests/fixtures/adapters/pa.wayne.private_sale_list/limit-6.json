@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "control_number": "116572",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 5CE858",
+   "sale_number": "2026-0112",
+   "tax_map": "07-0-0217-0093.0003"
+  },
+  {
+   "control_number": "008164",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 11E869",
+   "sale_number": "2026-0129",
+   "tax_map": "08-0-0001-0023"
+  },
+  {
+   "control_number": "008172",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 1F3E7C",
+   "sale_number": "2026-0131",
+   "tax_map": "08-0-0001-0025"
+  },
+  {
+   "control_number": "008166",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 1F3E7C",
+   "sale_number": "2026-0132",
+   "tax_map": "08-0-0001-0026"
+  },
+  {
+   "control_number": "008169",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 4140AF",
+   "sale_number": "2026-0133",
+   "tax_map": "08-0-0001-0029"
+  },
+  {
+   "control_number": "050580",
+   "listed_on": "2026-12-23",
+   "owner": "TESTOWNER 03D89E",
+   "sale_number": "2026-0135",
+   "tax_map": "08-0-0001-0060"
+  }
+ ],
+ "url": "https://taxservices.waynecountypa.gov/SaleLists/PrivateSaleList"
+}

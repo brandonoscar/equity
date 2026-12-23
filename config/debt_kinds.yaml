@@ -623,6 +623,10 @@ sources:
   pa.pike.judicial_sale: tax_delinquency
   pa.carbon.judicial_sale: tax_delinquency
   pa.carbon.repository_parcels: tax_delinquency
+  pa.warren.upset_sale: tax_delinquency
+  pa.warren.repository_list: tax_delinquency
+  pa.wayne.repository_list: tax_delinquency
+  pa.wayne.private_sale_list: tax_delinquency
   pa.lycoming.judicial_sale: tax_delinquency
   pa.franklin.upset_sale: tax_delinquency
   wv.sao.certified_lands: tax_delinquency

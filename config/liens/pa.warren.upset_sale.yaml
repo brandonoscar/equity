@@ -1,0 +1,53 @@
+source_id: pa.warren.upset_sale
+state: PA
+county_fips: "42123"
+# Warren County PA Tax Claim Bureau results of the September 28, 2026 upset tax sale (72 P.S.
+# 5860.601): every property offered for unpaid property taxes, with its owner, map number,
+# location, upset price (the taxes and costs due) and what it sold for, or NO BID. A property with
+# no bid goes on to a judicial sale. The bidder is not read. A map number ending other than -000 is
+# a mobile home or building on that parcel. Each year's results are a new document: change the url
+# each fall. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.warrencountypa.gov/DocumentCenter/View/3930/2026-Upset-Sale-Results---SoldUnsold
+header: "Upset Price"
+pdf_blocks:
+  start: '^[0-9]{2}[A-Z]{2}-[0-9]{3}-'
+  run_sep: '|'
+  fields:
+    district: '^([0-9]{2})\|'
+    map_number: '^[0-9]{2}\|([A-Z]{2}-[0-9]{3}-[0-9]{6}-[0-9]{3})'
+    owner: '^[0-9]{2}\|[^|]+\|([^|]+)\|'
+    property_desc: '^[0-9]{2}\|[^|]+\|[^|]+\|([^|$]+)\|'
+    upset_price: '\$ *\|? *([0-9,]+\.[0-9]{2})'
+    result: '\$ *\|? *[0-9,]+\.[0-9]{2} *\|(NO BID|\$)'
+    sold_for: '\$ *\|? *[0-9,]+\.[0-9]{2} *\|\$ *\|? *([0-9,]+\.[0-9]{2})'
+  doc_fields:
+    sale_date: 'SALE *\|? *([A-Z]+ +[0-9]{1,2},? +2[0-9]{3})'
+  require: [map_number, owner, upset_price, result, sale_date]
+min_interval_s: 10.0
+text_dates: [sale_date]
+date_field: sale_date
+uid: [map_number, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Warren County PA upset tax sale property
+amount: upset_price
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: property_desc, state_const: PA}
+  - {role: creditor, const: Warren County Tax Claim Bureau, person_names: false}
+extra_pii: [property_desc]
+parcel:   # pa.warren.parcels prints 'YV-004-742200'
+  kind: pin
+  field: map_number
+  county_fips: "42123"
+  rewrite: {pattern: '-000$', replace: ''}
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: upset_price, when: {result: "NO BID"}}
+  - {stage: deed_sale, date: sale_date, amount: sold_for, when: {result: '\$'}}
+terms:
+  url: https://www.warrencountypa.gov/site/copyright
+  summary: "Warren County PA Tax Claim Bureau upset sale results on the county website, public, no login, CAPTCHA or fee. The site's Copyright Notices page holds only 'All rights reserved' notices for the county and CivicPlus, and its privacy page has no automated-access, copying or reuse clause (read 2026-12-23). robots.txt allows /DocumentCenter and asks for a 10 second delay; its Claude groups bar only search, calendar, news and similar pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
