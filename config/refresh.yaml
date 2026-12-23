@@ -99,12 +99,12 @@ rules:
   - match: [ct.towns.tax_deed_notices]
     every_hours: 168
     mode: append
-  # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # Erie County in rem lists, Oneida County NY auction lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
-  - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
+  - match: [ny.erie.in_rem_delinquent_taxes, ny.oneida.tax_auction, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
             ca.fresno.excess_proceeds, wa.king.excess_proceeds]
     every_hours: 168

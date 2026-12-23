@@ -1,0 +1,52 @@
+source_id: ny.oneida.tax_auction
+state: NY
+county_fips: "36065"   # Oneida County (Utica, Rome)
+# Oneida County, NY Finance Department land auction list: the tax-foreclosed properties put up at
+# one online auction (43 for the auction ending August 22, 2026), each with the owner it was
+# foreclosed on, SWIS, tax map number, city or town, and location. The PDF is the newest one the
+# Finance page links; each poll is kept (append_polls), so a list that is replaced is not lost.
+# Dated by the auction's last day, from the heading. No amount and no buyer is printed. The
+# columns move from list to list, so fields are read by pattern, not by position. SWIS + the
+# State's SBL (ny_sbl) is the parcel (all 43 are in ny.statewide.parcels' layer).
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 2.5
+url: https://oneidacountyny.gov/departments/finance/
+link_from:
+  page: https://oneidacountyny.gov/departments/finance/
+  pattern: '/assets/Finance/Docs/WEB-LIST-with-heading[^"]*Auction[^"]*\.pdf'
+header: OWNER
+pdf_blocks:
+  start: '(?<!\d)30[0-9]{4} *[0-9]{1,3}\.'
+  run_sep: " | "
+  fields:
+    owner: '^(.+?)[ |]*30[0-9]{4}[ |]'
+    swis: '[ |](30[0-9]{4})[ |]+[0-9]{1,3}\.'
+    tax_map: '[ |]30[0-9]{4}[ |]+([0-9]{1,3}\.[^ |]+)'
+    town: '((?:City|Town|Village) of [A-Z .]+?) *(?:\||$)'
+    location: '(?:City|Town|Village) of [A-Z .]+? *\| *([^|]+?) *(?:\||$)'
+  doc_run_sep: ""
+  doc_fields:
+    auction_date: 'ending on ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [owner, swis, tax_map, auction_date]
+ny_sbl_fields: {sbl: tax_map}
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+text_dates: [auction_date]
+date_field: auction_date
+uid: [auction_date, swis, tax_map]
+append_polls: true
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Oneida County NY tax foreclosure auction list
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: County of Oneida, person_names: false}
+extra_pii: [location]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36065"}
+terms:
+  url: https://oneidacountyny.gov/privacy-policy/
+  summary: "Oneida County, NY official website: a free PDF linked from the Finance Department page, no login, CAPTCHA or fee on the path. The site's footer links only a privacy policy and a cookie policy; neither mentions copying, automated access or reuse, and no terms-of-use page was found (read 2026-12-23). robots.txt disallows /search, /sites, /departments/finance/tax-certificates/ and others, not /departments/finance/ itself or /assets/, and names no Claude or Anthropic crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 27B3ED",
+   "owner": "TESTOWNER 0D5AB0",
+   "sbl": "24203900010240000000",
+   "swis": "301301",
+   "tax_map": "242.039-0001-024",
+   "town": "City of Rome"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 6F5D42",
+   "owner": "TESTOWNER 621A1F LLC",
+   "sbl": "20500000010110010000",
+   "swis": "301389",
+   "tax_map": "205.000-1-11.1",
+   "town": "City of Rome"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 00FEAF",
+   "owner": "TESTOWNER 621A1F LLC",
+   "sbl": "20500000010110020000",
+   "swis": "301389",
+   "tax_map": "205.000-1-11.2",
+   "town": "City of Rome"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 26AB3C",
+   "owner": "TESTOWNER 621A1F LLC",
+   "sbl": "20501100010020000000",
+   "swis": "301389",
+   "tax_map": "205.011-1-2",
+   "town": "City of Rome"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 00FEAF",
+   "owner": "TESTOWNER 621A1F LLC",
+   "sbl": "20501100010030000000",
+   "swis": "301389",
+   "tax_map": "205.011-1-3",
+   "town": "City of Rome"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER B74EB7",
+   "owner": "TESTOWNER 406195 INC",
+   "sbl": "31802200030150000000",
+   "swis": "301600",
+   "tax_map": "318.22-3-15",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 45380D",
+   "owner": "TESTOWNER 1AFD3E",
+   "sbl": "31802300010260000000",
+   "swis": "301600",
+   "tax_map": "318.23-1-26",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 677343",
+   "owner": "TESTOWNER 650CBD",
+   "sbl": "31803100020450000000",
+   "swis": "301600",
+   "tax_map": "318.31-2-45",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER F26B4E",
+   "owner": "TESTOWNER C1C585",
+   "sbl": "31803900020400000000",
+   "swis": "301600",
+   "tax_map": "318.39-2-40",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 42471F",
+   "owner": "TESTOWNER 8D5342",
+   "sbl": "31803900020410000000",
+   "swis": "301600",
+   "tax_map": "318.39-2-41",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 8E4FCE",
+   "owner": "TESTOWNER B4783A",
+   "sbl": "31804700040370000000",
+   "swis": "301600",
+   "tax_map": "318.47-4-37",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 96DE29",
+   "owner": "TESTOWNER F0E649",
+   "sbl": "31805400010950000000",
+   "swis": "301600",
+   "tax_map": "318.54-1-95",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 94B2FA",
+   "owner": "TESTOWNER 24B764",
+   "sbl": "31805600020040000000",
+   "swis": "301600",
+   "tax_map": "318.56-2-4",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER 325B0A",
+   "owner": "TESTOWNER 5E31BE",
+   "sbl": "31806400010340000000",
+   "swis": "301600",
+   "tax_map": "318.64-1-34",
+   "town": "City of Utica"
+  },
+  {
+   "auction_date": "2026-08-22",
+   "location": "TESTOWNER C23C09",
+   "owner": "TESTOWNER 5E31BE",
+   "sbl": "31806400010350000000",
+   "swis": "301600",
+   "tax_map": "318.64-1-35",
+   "town": "City of Utica"
+  }
+ ],
+ "url": "https://oneidacountyny.gov/assets/Finance/Docs/WEB-LIST-with-heading-August-22-2026-Auction-v27.pdf"
+}

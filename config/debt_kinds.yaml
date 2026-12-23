@@ -596,6 +596,7 @@ sources:
   nj.warren.sheriff_sales: foreclosure
   nm.valencia.tax_auction: tax_delinquency
   nv.las_vegas.foreclosure_notices_2020: foreclosure
+  ny.oneida.tax_auction: tax_delinquency
   ny.nyc.hpd_hwo_charges: code_enforcement_charge
   ny.nyc.hpd_omo_charges: code_enforcement_charge
   pa.allegheny.sheriff_sales: foreclosure

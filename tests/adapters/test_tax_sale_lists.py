@@ -881,6 +881,18 @@ def test_oswego_foreclosure_deeds_and_auction_sales() -> None:
     assert len(lots) == len(sold)
 
 
+def test_oneida_auction_list_rows_name_owner_and_state_parcel() -> None:
+    """Fields are read by pattern: the columns stand elsewhere in each auction's list."""
+    out = _fixture_rows("ny.oneida.tax_auction")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {str(r["recorded_on"]) for r in inst} == {"2026-08-22"}
+    assert {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == len(inst) and all("30" in uid for uid in lots)
+    roles = {r["role"] for t, r in out if t == "instrument_party"}
+    assert roles == {"debtor", "creditor"}
+
+
 def test_ny_sbl_and_map_fields() -> None:
     assert ny_sbl("313.05-01-07.02", decimal=True) == "31300500010070200000"
     assert ny_sbl("313.05-01-07.2", decimal=True) == "31300500010072000000"
