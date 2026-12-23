@@ -2753,6 +2753,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "IN": ["in.vanderburgh.last_sale"],
     "KY": ["ky.boone.last_sale"],
     "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale"],
+    "MA": ["ma.cambridge.property_sales"],
     "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
     "MD-COUNTIES": ["md.montgomery.last_sale"],
     "ME": ["me.statewide.last_sale", "me.bangor.last_sale"],

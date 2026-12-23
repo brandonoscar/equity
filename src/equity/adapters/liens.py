@@ -175,6 +175,8 @@ Config keys:
                       followed by the names of the flag fields the row marks true
                       ('SF Rent Board eviction notice: nuisance, owner_move_in')
   amount              field holding the amount owed (principal_amount), or a list summed
+  latest_by           optional numeric field (a roll's year): of the rows sharing a uid the one
+                      with the highest value is read first, so a later roll's correction wins
   zero_amount_is_blank true: an amount of 0.00 is stored as no amount (a case list that
                       prints 0.00 until a judgment is entered)
   amount_in_text      true: the amount is the first dollar figure inside the field's text
@@ -2015,6 +2017,8 @@ class LienAdapter(Adapter):
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
             rows = sorted(groups[uid_raw], key=canonical_json)
+            if cfg.get("latest_by"):
+                rows.sort(key=lambda r: _amount(r.get(cfg["latest_by"])) or 0, reverse=True)
             first = rows[0]
             recorded = min(d for d in (_date(r.get(cfg["date_field"])) for r in rows) if d)
             lots = sorted({lot for r in rows for lot in self._parcels(r) if lot[0]})

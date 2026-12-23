@@ -1,0 +1,54 @@
+{
+ "dataset": "eey2-rv59",
+ "rows": [
+  {
+   "book_page": "68652/ 411",
+   "map_lot": "127-172",
+   "pid": "10069",
+   "saledate": "2016-12-23T00:00:00.000",
+   "saleprice": "425000.0",
+   "yearofassessment": "2018"
+  },
+  {
+   "book_page": "68580/ 358",
+   "map_lot": "132-111",
+   "pid": "10308",
+   "saledate": "2016-12-13T00:00:00.000",
+   "saleprice": "1.0",
+   "yearofassessment": "2018"
+  },
+  {
+   "book_page": "69307/ 189",
+   "map_lot": "23-28-C",
+   "pid": "1031",
+   "saledate": "2017-05-19T00:00:00.000",
+   "saleprice": "0.0",
+   "yearofassessment": "2018"
+  },
+  {
+   "book_page": "68617/ 427",
+   "map_lot": "134-9-5",
+   "pid": "10448",
+   "saledate": "2016-12-19T00:00:00.000",
+   "saleprice": "1300000.0",
+   "yearofassessment": "2018"
+  },
+  {
+   "book_page": "68595/ 330",
+   "map_lot": "135-64",
+   "pid": "10886",
+   "saledate": "2016-12-15T00:00:00.000",
+   "saleprice": "1425000.0",
+   "yearofassessment": "2018"
+  },
+  {
+   "book_page": "68680/  83",
+   "map_lot": "139-196",
+   "pid": "11191",
+   "saledate": "2016-12-29T00:00:00.000",
+   "saleprice": "10.0",
+   "yearofassessment": "2018"
+  }
+ ],
+ "where": "(saledate >= '2016-12-11')"
+}

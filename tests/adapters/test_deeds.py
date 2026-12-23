@@ -50,6 +50,16 @@ def _facts(cls: type, rows: list[dict[str, Any]]) -> list[tuple[str, dict[str, A
                                                                     body, ""))]  # fmt: skip
 
 
+def test_the_latest_roll_gives_a_repeated_sale_its_price(tmp_path: Path) -> None:
+    rows = [{"doc": "7", "rec": 20200103, "price": p, "roll": y}
+            for y, p in (("2021", "1400000000.0"), ("2023", "1400000"), ("2022", "0"))]  # fmt: skip
+    prices = []
+    for over in ({}, {"latest_by": "roll"}):
+        cls = deed_adapter_for(load_deed_config(_cfg(tmp_path, **over)))
+        prices.append([r["consideration"] for t, r in _facts(cls, rows) if t == "instrument"])
+    assert [[None if p is None else int(p) for p in x] for x in prices] == [[None], [1400000]]
+
+
 def test_date_formats() -> None:
     assert ymd_date(20150121) == ymd_date("20150121") == ymd_date(20150121.0) == "2015-01-21"
     assert ymd_date("00000000") is None and ymd_date("99999999") is None

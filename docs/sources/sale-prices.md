@@ -102,6 +102,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | MD | `md.baltimore_city.last_sale` | `md.baltimore_city.parcels` | 237,515 (237,515) | `SALEDATE` (MMDDYYYY text (id windows)) | `SALEPRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `MD-BALTIMORE` |
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
 | ME | `me.statewide.last_sale` | `me.statewide.parcels` | 16,073 in the data window (8,945 priced), sent by some towns only: York 7,779 and Franklin 2,495 sales, one in Waldo | `LS_DATE` (date field) | `LS_PRICE` | none | none | `ME` |
+| MA | `ma.cambridge.property_sales` | `ma.statewide.parcels` | 16,408 in the data window (twelve yearly rolls, FY2016-FY2027) | `saledate` (date field) | `saleprice` | none | none (`book_page` in the raw rows) | `MA` |
 | ME | `me.bangor.last_sale` | `me.statewide.parcels` | 6,319 in the data window (11,845) | `SALE_DATE` (date field) | `SALE_PRICE` | none | none | `ME` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
