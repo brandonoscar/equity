@@ -1,4 +1,4 @@
-"""Ohio courts on CaseLook v3 (src/equity/adapters/caselook.py)."""
+"""Ohio courts on CaseLook v3 (src/equity/adapters/caselook_courts.py)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from equity.adapters import caselook as c
+from equity.adapters import caselook_courts as c
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.quality.gates import provenance_violations
@@ -97,7 +97,7 @@ class Site:
         return 200, self.answer(url).encode(), "text/html"
 
     def adapter(self, sid: str) -> c.CaseLook:
-        cls = next(a for a in c.all_caselook_adapters() if a.source_id == sid)
+        cls = next(a for a in c.all_caselook_courts_adapters() if a.source_id == sid)
         return cls(PoliteClient(transport=self.get, sleep=lambda s: None))
 
 
@@ -117,7 +117,7 @@ def rows_of(a: c.CaseLook) -> dict[str, list[dict[str, Any]]]:
 
 
 def test_every_court_config_is_a_trial_or_lien_court() -> None:
-    configs = [a.config for a in c.all_caselook_adapters()]
+    configs = [a.config for a in c.all_caselook_courts_adapters()]
     assert len(configs) >= 13
     assert all(x.case_types == ("JL",) for x in configs if x.kind == "liens")
     assert all(all(t.startswith("CV") for t in x.case_types) for x in configs if x.kind == "trial")
@@ -367,14 +367,14 @@ def test_the_fixture_keeps_no_docket_name() -> None:
 
 
 def test_recorded_courts_pass_the_source_contract(empty_db: Any) -> None:
-    for cls in c.all_caselook_adapters():
+    for cls in c.all_caselook_courts_adapters():
         files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*.json"))
         check_contract(cls, files, empty_db, gate=False)
     assert provenance_violations(empty_db) == []
 
 
 def test_the_recorded_certificates() -> None:
-    cls = next(a for a in c.all_caselook_adapters() if a.source_id == LIENS)
+    cls = next(a for a in c.all_caselook_courts_adapters() if a.source_id == LIENS)
     (path,) = (ADAPTER_FIXTURES / LIENS).glob("*.json")
     got = Fetched(LIENS, HOST, datetime(2026, 12, 23, tzinfo=UTC), 200, path.read_bytes(), "json")
     rows = [(r.table, r.row) for r in cls(PoliteClient(sleep=lambda s: None)).normalize(got)]

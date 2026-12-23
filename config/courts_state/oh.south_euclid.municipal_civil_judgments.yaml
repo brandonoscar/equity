@@ -1,6 +1,6 @@
 # South Euclid Municipal Court: civil and small-claims judgments, on CaseLook v3 (Henschen & Associates). Read by
-# src/equity/adapters/caselook.py (see its docstring).
-platform: caselook
+# src/equity/adapters/caselook_courts.py (see its docstring).
+platform: caselook_courts
 source_id: oh.south_euclid.municipal_civil_judgments
 name: South Euclid Municipal Court
 county_fips: "39035"  # Cuyahoga County

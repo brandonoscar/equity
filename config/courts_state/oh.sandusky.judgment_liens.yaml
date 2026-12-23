@@ -1,6 +1,6 @@
 # Sandusky County Common Pleas Court: certificates of judgment (judgment liens on land), on CaseLook v3 (Henschen & Associates). Read by
-# src/equity/adapters/caselook.py (see its docstring).
-platform: caselook
+# src/equity/adapters/caselook_courts.py (see its docstring).
+platform: caselook_courts
 source_id: oh.sandusky.judgment_liens
 name: Sandusky County Common Pleas Court
 county_fips: "39143"  # Sandusky County

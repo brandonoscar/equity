@@ -76,9 +76,6 @@ sources:
   # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
   oh.cambridge.municipal_civil_judgments: court_judgment
   oh.coshocton.municipal_civil_judgments: court_judgment
-  oh.crawford.judgment_liens: court_judgment
-  oh.allen.judgment_liens: court_judgment     # Allen and Auglaize counties OH, on CourtView eServices
-  oh.auglaize.judgment_liens: court_judgment
   oh.auglaize.municipal_civil_judgments: court_judgment
   oh.butler_area1.county_civil_judgments: court_judgment
   oh.butler_area2.county_civil_judgments: court_judgment

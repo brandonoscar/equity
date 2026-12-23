@@ -1,6 +1,6 @@
 # Coshocton Municipal Court: civil and small-claims judgments, on CaseLook v3 (Henschen & Associates). Read by
-# src/equity/adapters/caselook.py (see its docstring).
-platform: caselook
+# src/equity/adapters/caselook_courts.py (see its docstring).
+platform: caselook_courts
 source_id: oh.coshocton.municipal_civil_judgments
 name: Coshocton Municipal Court
 county_fips: "39031"  # Coshocton County

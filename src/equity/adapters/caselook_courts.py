@@ -1,6 +1,7 @@
 """Ohio courts on CaseLook v3 (Henschen & Associates): civil judgments by the day a case opened.
 
-A court's CaseLook site (config/courts_state/oh.<court>.civil_judgments.yaml, platform caselook)
+A court's CaseLook site (config/courts_state/oh.<court>.civil_judgments.yaml, platform
+caselook_courts)
 shows a notice (the data may lag, no warranty), then a search form that takes a file date alone,
 without an account. Some courts put a CAPTCHA on the form: those are not read, and the adapter
 stops if one appears. Three pages are read:
@@ -74,7 +75,7 @@ from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
 COURTS_DIR = CONFIG_DIR / "courts_state"
-PLATFORM = "caselook"
+PLATFORM = "caselook_courts"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
 MAX_BROKEN = 2  # case pages a day may lack; more means the site is at fault
@@ -311,7 +312,7 @@ def certificate(lines: list[dict[str, str]]) -> dict[str, Any]:
 class CaseLook(Adapter):
     """Base class; adapter_for() makes one subclass per court config."""
 
-    source_id: ClassVar[str] = "caselook.base"
+    source_id: ClassVar[str] = "caselook_courts.base"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("name", "address", "city", "text")
@@ -706,5 +707,5 @@ def adapter_for(cfg: CaseLookConfig) -> type[CaseLook]:
     )  # fmt: skip
 
 
-def all_caselook_adapters(directory: Path = COURTS_DIR) -> list[type[CaseLook]]:
+def all_caselook_courts_adapters(directory: Path = COURTS_DIR) -> list[type[CaseLook]]:
     return [adapter_for(load_config(p)) for p in config_paths(directory)]

@@ -1,6 +1,6 @@
 # Auglaize County Municipal Court: civil and small-claims judgments,
-# on CourtView eServices (equivant). Read by src/equity/adapters/courtview_eservices.py.
-platform: courtview_eservices
+# on CourtView eServices (equivant). Read by src/equity/adapters/courtview_municipal.py.
+platform: courtview_municipal
 source_id: oh.auglaize.municipal_civil_judgments
 name: Auglaize County Municipal Court
 county_fips: "39011"  # Auglaize County

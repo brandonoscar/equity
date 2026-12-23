@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from equity.adapters import caselook as c
+from equity.adapters import caselook_courts as c
 from equity.adapters import caselook_forms as cf
 from equity.adapters.base import FetchRequest
 from equity.adapters.http import PoliteClient

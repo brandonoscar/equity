@@ -88,13 +88,7 @@ oh.cambridge.municipal_civil_judgments:
   min_interval_s: 2.5
 oh.coshocton.municipal_civil_judgments:
   min_interval_s: 2.5
-oh.crawford.judgment_liens:
-  min_interval_s: 2.5
 oh.gallipolis.municipal_civil_judgments:
-  min_interval_s: 2.5
-oh.allen.judgment_liens:
-  min_interval_s: 2.5
-oh.auglaize.judgment_liens:
   min_interval_s: 2.5
 oh.auglaize.municipal_civil_judgments:
   min_interval_s: 2.5

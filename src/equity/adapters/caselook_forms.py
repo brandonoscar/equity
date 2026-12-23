@@ -2,7 +2,7 @@
 
 The three Butler County Area Courts (config/courts_state/oh.butler_area*.yaml, platform
 caselook_forms) share one site, docket.bcohio.gov. It keeps the same facts as CaseLook v3
-(src/equity/adapters/caselook.py, which normalizes them) behind a form post:
+(src/equity/adapters/caselook_courts.py, which normalizes them) behind a form post:
 
     GET  /                                      the session cookie
     GET  recordSearch.php?k=acceptAgreement...  past the notice, to the search form
@@ -20,7 +20,8 @@ matched to the case's parties by name. Without such a line, a default judgment i
 against the defendants; any other names no debtor, so the defendants are assumed to be and
 flagged (data_issue 'judgment_sides_assumed').
 
-robots.txt closes only /quickCheck.php. Partitions, retries and what is left out: as caselook.
+robots.txt closes only /quickCheck.php. Partitions, retries and what is left out: as
+caselook_courts.
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 from urllib.parse import urljoin
 
-from equity.adapters.caselook import (
+from equity.adapters.caselook_courts import (
     ABOUT,
     ATTR,
     COURTS_DIR,
@@ -106,7 +107,7 @@ def party_outcomes(lines: list[dict[str, str]], names: list[str]) -> dict[str, s
 
 
 def case_page(page: str) -> dict[str, Any]:
-    """What is kept of a case page, in the shape caselook.case_page() gives."""
+    """What is kept of a case page, in the shape caselook_courts.case_page() gives."""
     title = _TITLE.search(page)
     if title is None:
         raise SessionLost("not a case page")
