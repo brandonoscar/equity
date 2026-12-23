@@ -284,4 +284,5 @@ row was checked on 2026-12-22 with the declared user agent.
 | Swampscott MA tax title list | Not loaded | The page answers 404; search results date the list June 2023 |
 | Dracut MA notice of tax taking | Not loaded | The names and amounts are in a font the in-house PDF reader cannot decode |
 | Cambridge MA notices of tax taking | Not loaded | Eight notices, one page each |
+| Springfield MA "Properties with Tax Liens" page | Not loaded | /finance/tax-liens and /finance/taxtitle both answer 404 (2026-12-23); the city's November 2026 notices of tax taking are loaded instead (`ma.springfield.tax_takings`) |
 | City of Fairfax VA business license and meals tax lists | Not loaded | Names without amounts |
