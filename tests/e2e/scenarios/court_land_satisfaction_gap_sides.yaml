@@ -1,0 +1,97 @@
+name: court_land_satisfaction_gap_sides
+doc: 'court_land_satisfaction_gap lists a linked judgment satisfied in court with no recorded
+  satisfaction (court_only), one with a recorded release and no court satisfaction
+  (land_only), and, only once max_gap_days is set, one satisfied on both sides with dates
+  further apart than it (both); the index ties each recorded document to its court case
+  (instrument_case) and shows the case''s satisfaction dates with it.'
+rules: [court_land]
+sources:
+  fl.testcounty.court:
+    party:
+    - party_id: cp1
+      raw_name: TESTOWNER ALPHA SMITH
+    court_case:
+    - {case_uid: c1, court_id: fl.test.civil, case_number_raw: 2024-CA-1, filed_on: '2024-01-10'}
+    - {case_uid: c2, court_id: fl.test.civil, case_number_raw: 2024-CA-2, filed_on: '2024-01-11'}
+    - {case_uid: c3, court_id: fl.test.civil, case_number_raw: 2024-CA-3, filed_on: '2024-01-12'}
+    case_party:
+    - {case_uid: c1, party_id: cp1, role: defendant}
+    judgment:
+    - {judgment_uid: j1, case_uid: c1, entered_on: '2024-06-01', principal: 30000}
+    - {judgment_uid: j2, case_uid: c2, entered_on: '2024-06-02', principal: 8000}
+    - {judgment_uid: j3, case_uid: c3, entered_on: '2024-06-03', principal: 6000}
+    judgment_event:
+    - {judgment_uid: j1, event: satisfied, event_date: '2025-01-10'}
+    - {judgment_uid: j2, event: satisfied, event_date: '2025-03-01'}
+  fl.testcounty.recorder:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+    instrument:
+    - {instrument_uid: R1, doc_type: ABSTRACT_OF_JUDGMENT, recorded_on: '2024-07-01', principal_amount: 30000}
+    - {instrument_uid: S1, doc_type: RELEASE, recorded_on: '2025-02-01'}
+    - {instrument_uid: R2, doc_type: ABSTRACT_OF_JUDGMENT, recorded_on: '2024-07-02', principal_amount: 8000}
+    - {instrument_uid: S3, doc_type: RELEASE, recorded_on: '2025-04-01'}
+    instrument_party:
+    - {instrument_uid: R1, party_id: d1, role: debtor}
+    judgment_lien_filing:
+    - {judgment_uid: R1, venue: land_records, filing_kind: abstract, filed_on: '2024-07-01', instrument_uid: R1}
+    - {judgment_uid: R2, venue: land_records, filing_kind: abstract, filed_on: '2024-07-02', instrument_uid: R2}
+    instrument_case:
+    - {instrument_uid: R1, recorded_on: '2024-07-01', case_number_norm: 2024-CA-1, case_uid: c1, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: S1, recorded_on: '2025-02-01', case_number_norm: 2024-CA-1, case_uid: c1, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: R2, recorded_on: '2024-07-02', case_number_norm: 2024-CA-2, case_uid: c2, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: S3, recorded_on: '2025-04-01', case_number_norm: 2024-CA-3, case_uid: c3, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+expect:
+- saved_search:
+    name: court_land_satisfaction_gap
+    run: fl
+    key: judgment_uid
+    rows: [j2, j3]
+    on:
+      j2:
+        side: court_only
+        court_satisfied_on: '2025-03-01'
+        land_satisfied_on: null
+        recorded_judgment_uids: [R2]
+        court_source_satisfied_events: 2
+      j3:
+        side: land_only
+        land_satisfied_on: '2025-04-01'
+        land_instrument_uids: [S3]
+- saved_search:
+    name: court_land_satisfaction_gap
+    run: fl
+    key: judgment_uid
+    params:
+      max_gap_days: 10
+    rows: [j1, j2, j3]
+    on:
+      j1:
+        side: both
+        land_minus_court_days: 22
+- saved_search:
+    name: court_land_satisfaction_gap
+    run: fl
+    key: judgment_uid
+    params:
+      max_gap_days: 22
+      side: both
+    rows: []
+- show:
+    ref: fl.testcounty.recorder:d1
+    fields:
+      documents.0.instrument_uid: R1
+      documents.0.linked_cases.0.case_ref: fl.testcounty.court:c1
+      documents.0.linked_cases.0.case_number: 2024-CA-1
+      documents.0.linked_cases.0.link: instrument_case
+      documents.0.linked_cases.0.court_land.0.judgment_ref: fl.testcounty.court:j1
+      documents.0.linked_cases.0.court_land.0.satisfaction.land_minus_court_days: 22
+      documents.0.linked_cases.0.court_land.0.renewals: null
+- show:
+    ref: fl.testcounty.court:cp1
+    fields:
+      cases.0.recorded_documents.0.ref: fl.testcounty.recorder:R1
+      cases.0.recorded_documents.1.ref: fl.testcounty.recorder:S1
+      cases.0.recorded_documents.1.doc_type: RELEASE
+      cases.0.court_land.0.satisfaction.court_satisfied_on: '2025-01-10'

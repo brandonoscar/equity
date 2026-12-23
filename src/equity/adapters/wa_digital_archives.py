@@ -26,13 +26,18 @@ The rows of one document share its /Record/View/<record id> link, which keys the
 document was recorded, not its day, and no instrument number, so documents load into
 instrument_year (V0059), never instrument: recorded_year is a year, not a date.
 
-Held (docs/sources/vendor-platforms.md): the results page loads Google reCAPTCHA v3, bound to
-clicks on its record links. page() refuses any page that carries it, so no county config is
-in config/recorders/ until the owner rules on it.
+The results page carries one Google reCAPTCHA v3 script: it calls grecaptcha.execute with
+action "detailSearchGridLink" when a link in the page is clicked, before the browser opens the
+robots-disallowed record page. The table itself loads without a token and nothing here clicks a
+link or opens a record page. The owner allowed this one script on this one host (decision of
+2026-12-22, docs/sources/vendor-platforms.md): page() removes exactly that script from a
+results page of digitalarchives.wa.gov before the challenge check, so any other reCAPTCHA,
+bot wall or host is still refused, and nothing is ever solved.
 """
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -40,11 +45,24 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, ClassVar
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
-from equity.adapters.recorder_platform import OTHER, ROLES, party_rows, platform_configs
+from equity.adapters.day_index import (
+    DayIndexAdapter,
+    DaySearch,
+    SearchRefused,
+    load_config,
+)
+from equity.adapters.http import Response
+from equity.adapters.recorder_platform import (
+    OTHER,
+    ROLES,
+    ChallengeError,
+    challenge_marker,
+    party_rows,
+    platform_configs,
+)
 from equity.adapters.rows import RecordContext, canonical_json
 
 PLATFORM = "wa_digital_archives"
@@ -55,6 +73,19 @@ MAX_PREFIX = 6
 SPLIT_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 OTHER_CHAR = "[^A-Z0-9]"
 
+# The owner's exception (2026-12-22): on this host's results tables only, the one script that
+# asks reCAPTCHA v3 for a token when a result link is clicked. Matched whole, so an edited or
+# different script still trips the challenge check.
+ARCHIVE_HOST = "digitalarchives.wa.gov"
+RESULTS_PATH = "/Search/ResultsTable/"
+_LINK_RECAPTCHA = re.compile(
+    r"<script>\s*\{\s*let links = Array\.from\(document\.querySelectorAll\('a'\)\);\s*"
+    r"links\.forEach\(a => \{\s*a\.addEventListener\('click', function\(\) \{\s*"
+    r"grecaptcha\.execute\('[\w-]+', \{ action: \"detailSearchGridLink\" \}\);\s*"
+    r"\}\);\s*\}\);\s*\}\s*</script>"
+)
+
+_NO_RESULTS = '<div class="noSearchResults">'
 _ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
 _CELL = re.compile(r"aria-label=\"(Last Name|First Name|Party Type|Doc Type|Year|County|"
                    r"Legal Description): ([^\"]*)\"")  # fmt: skip
@@ -87,9 +118,18 @@ def parse_results(text: str) -> Answer | None:
                      "code": cells.get("Doc Type", ""), "year": cells.get("Year", ""),
                      "legal": cells.get("Legal Description", "")})  # fmt: skip
     if m is None:
-        # An empty answer prints no count; anything else without one is not a results table.
-        return Answer(0, False, []) if not rows and "Search results" in text else None
+        # An empty answer prints no count (a bare table, or the "No search results found."
+        # notice the archive sends for a year a title has no records in); anything else
+        # without one is not a results table.
+        empty = "Search results" in text or _NO_RESULTS in text
+        return Answer(0, False, []) if not rows and empty else None
     return Answer(int(m.group(3).replace(",", "")), _CAPPED in text, rows)
+
+
+def fixture_record_id(record_id: str) -> str:
+    """A fixture's stand-in for an archive record id: stable, so a document's party rows still
+    share it, and hexadecimal, so no secrets scanner reads it as a key."""
+    return "TEST" + hashlib.sha256(record_id.encode()).hexdigest()[:16].upper()
 
 
 def party_name(last: str, first: str) -> str:
@@ -121,6 +161,23 @@ class WADigitalArchives(DayIndexAdapter):
     party_roles: ClassVar[Mapping[str, str]]
     code_parties: ClassVar[Mapping[str, Mapping[str, str]]]
     health_year: ClassVar[int] = 2025
+
+    def page(self, url: str, resp: Response) -> str:
+        """The body of a 200 answer. On this host's results tables the one link-click
+        reCAPTCHA v3 script the owner allowed is removed before the challenge check; any other
+        challenge, here or on another page, raises as on every other source."""
+        text = resp.content.decode("utf-8", errors="replace")
+        parts = urlsplit(url)
+        checked = text
+        if parts.hostname == ARCHIVE_HOST and parts.path == RESULTS_PATH:
+            checked = _LINK_RECAPTCHA.sub("", text, count=1)
+        marker = challenge_marker(checked)
+        if marker is not None:
+            raise ChallengeError(f"{self.source_id}: {url} carries a challenge ({marker}); "
+                                 "not attempted")  # fmt: skip
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} from {url}")
+        return text
 
     @property
     def search_url(self) -> str:
@@ -166,7 +223,7 @@ class WADigitalArchives(DayIndexAdapter):
         self, year: int, prefixes: tuple[str, ...] = ("",), max_pages: int | None = None
     ) -> dict[str, Any]:
         """Every party row of `year` under `prefixes`, splitting capped prefixes (prefixes and
-        max_pages narrow the read for fixtures)."""
+        max_pages narrow the read for fixtures: with max_pages a capped prefix is not split)."""
         rows: dict[tuple[str, ...], dict[str, str]] = {}
         queue, unresolved, requests = list(prefixes), [], 0
 
@@ -179,6 +236,9 @@ class WADigitalArchives(DayIndexAdapter):
             search_id, answer = self._ask(prefix, year, 1, None)
             requests += 2
             pages = 1
+            if (answer.capped or answer.total >= ANSWER_CAP) and max_pages is not None:
+                keep(answer.rows)  # a fixture keeps a capped prefix's first page, unsplit
+                continue
             if answer.capped or answer.total >= ANSWER_CAP:
                 # Rows come in ascending last-name order, so a capped answer begins with the
                 # names that are exactly the prefix (read on while a page holds only those).
@@ -246,12 +306,21 @@ class WADigitalArchives(DayIndexAdapter):
         )
 
     @classmethod
+    def fixture_placeholders(cls) -> frozenset[str]:
+        """Values scrub_fixture writes that name nobody: the test legal description
+        (tests/test_fixture_privacy.py allows exactly these)."""
+        from equity.adapters.day_index import TEST_LEGAL
+
+        return frozenset({TEST_LEGAL})
+
+    @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:
         from equity.adapters.day_index import TEST_LEGAL
         from equity.adapters.record import pseudonym  # the recorder imports the registry
 
         data = json.loads(content)
         for d in data["docs"]:
+            d["record_id"] = fixture_record_id(d["record_id"])
             for p in d["parties"]:
                 if p["name"].strip().upper() not in cls.config.skip_names:
                     p["name"] = pseudonym("name", p["name"])

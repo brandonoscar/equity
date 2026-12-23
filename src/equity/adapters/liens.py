@@ -199,7 +199,14 @@ Config keys:
                       matches, else default, and unknown when its rows disagree. No case,
                       bid, buyer or surplus is written: the lists loaded print none.
                       sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
-                      [forced_sale.status]; not with surplus
+                      [forced_sale.status]; not with surplus. status.field may be left out (a
+                      list that prints no status: every sale is default); status.unmatched is
+                      the status of a printed text no map regex matches (default: default).
+                      {preset: civilview} fills what is not set from FORCED_SALE_PRESETS: the
+                      CivilView sheriff's sale pages (salesweb.civilview.com), date = the
+                      config's date_field, status field `status` (a page with no Status column:
+                      every sale scheduled) mapped by CIVILVIEW_STATUS, default scheduled (a
+                      page of sales set to be held), unmatched unknown
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
@@ -414,6 +421,49 @@ def _fields(spec: Any) -> list[str]:
     return [spec] if isinstance(spec, str) else [str(s) for s in spec]
 
 
+# The CivilView sheriff's sale pages' printed status words (the Status or Property Status
+# column, where a county shows one), first match wins, case-blind. A word the vocabulary has no
+# status for (a bankruptcy hold, Louisiana 'Stopped') is unknown, never guessed.
+CIVILVIEW_STATUS: dict[str, str] = {
+    r"BANKRUP|\bHOLD\b|\bSTAY|STOPPED": "unknown",
+    r"PURCHASED|\bSOLD\b": "held",
+    r"REDEEM": "redeemed",
+    r"CANCELL?ED": "cancelled",
+    r"ADJOURN|POSTPONE|RESCHEDULE": "postponed",
+    r"^SCHEDULED\b": "scheduled",
+}
+# forced_sale presets: {preset: name} fills the keys a config does not set. CivilView sales
+# are sales by the sheriff (Guadalupe TX: a constable) under a court's judgment of foreclosure
+# or decree, as each page says; no page says which lien each forecloses, so sale_type is other
+# (as Grant County IN).
+FORCED_SALE_PRESETS: dict[str, dict[str, Any]] = {
+    "civilview": {
+        "sale_type": "other",
+        "status": {
+            "field": "status",
+            "map": CIVILVIEW_STATUS,
+            "default": "scheduled",
+            "unmatched": "unknown",
+        },
+    },
+}
+
+
+def _expand_forced_sale(data: dict[str, Any]) -> None:
+    """Config forced_sale {preset: name, ...}: the preset's keys under the config's own (the
+    status mapping merged key by key); date defaults to the config's date_field."""
+    spec = data.get("forced_sale")
+    if not isinstance(spec, dict) or "preset" not in spec:
+        return
+    preset = FORCED_SALE_PRESETS.get(str(spec["preset"]))
+    if preset is None:
+        raise LienConfigError(f"forced_sale preset {spec['preset']!r} is not one of "
+                              f"{sorted(FORCED_SALE_PRESETS)}")  # fmt: skip
+    own = {k: v for k, v in spec.items() if k != "preset"}
+    status = {**preset["status"], **(own.pop("status", None) or {})}
+    data["forced_sale"] = {"date": data.get("date_field"), **preset, **own, "status": status}
+
+
 def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
     """Config forced_sale: a known sale_type, a date field, known statuses, no surplus."""
     if spec is None:
@@ -426,13 +476,14 @@ def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
         or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
         or not spec.get("date")
         or not isinstance(status, dict)
-        or not status.get("field")
+        or (status.get("map") and not status.get("field"))
         or status.get("default") not in statuses
+        or status.get("unmatched", status.get("default")) not in statuses
         or not all(v in statuses for v in (status.get("map") or {}).values())
     ):
         raise LienConfigError(f"{path.name}: forced_sale needs a known sale_type, a date, a "
-                              "status field with known statuses and a default, and no "
-                              "surplus")  # fmt: skip
+                              "status field (where it maps) with known statuses and a "
+                              "default, and no surplus")  # fmt: skip
     for pattern in status.get("map") or {}:
         try:
             re.compile(str(pattern))
@@ -489,6 +540,10 @@ def load_lien_config(path: Path) -> LienConfig:
     ):
         raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder "
                               "(and only winning_bid, held_on, paid)")  # fmt: skip
+    try:
+        _expand_forced_sale(data)
+    except LienConfigError as e:
+        raise LienConfigError(f"{path.name}: {e}") from e
     _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
     if "tax_sale_events" in data:
         try:
@@ -1980,11 +2035,13 @@ class LienAdapter(Adapter):
     def _sale_status(self, row: Mapping[str, Any]) -> str:
         """The status a row's printed text maps to (config forced_sale.status)."""
         spec = self.config["forced_sale"]["status"]
-        text = _text(row.get(spec["field"])) or ""
+        text = _text(row.get(spec["field"])) if spec.get("field") else None
+        if not text:
+            return str(spec["default"])
         for pattern, status in (spec.get("map") or {}).items():
-            if text and re.search(str(pattern), text, re.IGNORECASE):
+            if re.search(str(pattern), text, re.IGNORECASE):
                 return str(status)
-        return str(spec["default"])
+        return str(spec.get("unmatched", spec["default"]))
 
     def _is_amendment(self, row: Mapping[str, Any]) -> bool:
         """Config amendments: the row's filing type is not one of the original types."""

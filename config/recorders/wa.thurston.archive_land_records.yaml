@@ -1,0 +1,84 @@
+# Thurston County, WA: the county auditor's recorded land records as the Washington State Archives
+# Digital Archives holds them (title 316, record series 14; https://digitalarchives.wa.gov/Collections/TitleInfo/316).
+# Read by src/equity/adapters/wa_digital_archives.py (platform: wa_digital_archives); documents load into
+# instrument_year (V0059): the index gives the year a document was recorded, not the day.
+#
+# Drafted on 2026-12-22 from the 38 document types seen in names starting A, M, S and W in
+# 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 2, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 15, PARTIAL_RELEASE 2, RELEASE 3, RESTRICTIVE_COVENANT 1, STATUTORY_LIEN 1, SUBORDINATION 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party roles come from the index's own party labels (party_roles; a code's parties: map
+#    overrides them for that type). A label naming two roles (Beneficiary/Trustee,
+#    Borrower/Beneficiary, Grantee/Trustee) or no role (Signature, Other Listed Parties) is
+#    other unless the code says which party it is;
+#  - the index cites no related document, so a release or assignment carries its ref type but
+#    no instrument_ref is written;
+#  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+platform: wa_digital_archives
+source_id: wa.thurston.archive_land_records
+name: "Thurston County WA recorded land records (Washington State Archives, Digital Archives)"
+state: WA
+county_name: Thurston
+county_fips: "53067"
+base_url: https://digitalarchives.wa.gov/
+title_id: 316
+record_series_id: 14
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (the archive dates by year: from 2016)
+# A year is loaded once it ended this many days ago (the county sends the archive a year's
+# records after it ends; a built year is not re-read).
+index_lag_days: 90
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://digitalarchives.wa.gov/StaticContent/da_policies
+  summary: "The Washington State Archives' Digital Archives needs no login; its results page carries one reCAPTCHA v3 script, fired only when a result link is clicked, which the owner ruled on 2026-12-22 is not a gate (the adapter clicks nothing); robots.txt disallows /Record/, /Order/ and /include/ (the record pages are not read). The adapter posts the title's own detailed search with a blank name and one year, splits a year over the 5,000-row display cap by last-name prefix, and reads the results table 1,000 rows a page. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Bulk Records Export Requests: Thank you for requesting records from the Washington State Archives. The records you have requested are currently available free of charge at http://www.digitalarchives.wa.gov/ , consequently, we consider your request to be fulfilled. ... By accomplishing this goal, we are not only meeting the mandate of the Archives, but by displaying the records on-line where they can be searched, viewed, printed and downloaded free of charge, we are also meeting the public disclosure requirements of the State of Washington."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
+party_roles:
+  "Grantee": grantee
+  "Grantor": grantor
+  "Parties": other
+  "Public": other
+codes:
+  "Asbuilt": {name: "Asbuilt", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Covenant": {name: "Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "Declaration Of Forfeiture": {name: "Declaration Of Forfeiture", doc_type: OTHER, grantors: other, grantees: other}
+  "Declaration of Payment": {name: "Declaration of Payment", doc_type: OTHER, grantors: other, grantees: other}
+  "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"Grantor": borrower}}
+  "Designated Forest Land": {name: "Designated Forest Land", doc_type: OTHER, grantors: other, grantees: other}
+  "Discontinuance": {name: "Discontinuance", doc_type: OTHER, grantors: other, grantees: other}
+  "Dshs Liens": {name: "Dshs Liens", doc_type: OTHER, grantors: other, grantees: other}
+  "Dshs Partial Release": {name: "Dshs Partial Release", doc_type: OTHER, grantors: other, grantees: other}
+  "Dshs Release": {name: "Dshs Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Employment Security Lien": {name: "Employment Security Lien", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "Federal Tax Lien": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "Judgement": {name: "Judgement", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
+  "Judgment": {name: "Judgment", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
+  "Lack of Probate Affidavit": {name: "Lack of Probate Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "Lien": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other, parties: {"Grantor": borrower, "Grantee": lender}}
+  "Notice of Intent to Forfeit": {name: "Notice of Intent to Forfeit", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Of Trustee Sale": {name: "Notice Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "Partial Release of Federal Tax Lien": {name: "Partial Release of Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Release of Federal Tax Lien": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Removal Of Designated Forest Land": {name: "Removal Of Designated Forest Land", doc_type: OTHER, grantors: other, grantees: other}
+  "Revocation": {name: "Revocation", doc_type: OTHER, grantors: other, grantees: other}
+  "Sheriff's Certificate Of Sale": {name: "Sheriff's Certificate Of Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "Subordination": {name: "Subordination", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "Transfer on Death Deed": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
+  "Ucc Fixture Filing": {name: "Ucc Fixture Filing", doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc Miscellaneous": {name: "Ucc Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "Ucc Termination Of Fixture Filing": {name: "Ucc Termination Of Fixture Filing", doc_type: OTHER, grantors: other, grantees: other}
