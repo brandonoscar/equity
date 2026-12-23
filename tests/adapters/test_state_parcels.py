@@ -899,6 +899,24 @@ def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
     assert sorted(r["parcel_uid"] for t, r in out if t == "parcel") == ["54061-G-7", "54061-P-8"]
 
 
+def test_first_of_beside_never_mixes_two_peoples_addresses(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN",
+              "mail_line1": {"first_of": ["O1", "M1"], "beside": ["O2", "M2"]},
+              "mail_city_state_zip": {"first_of": ["O2", "M2"], "beside": ["O1", "M1"]}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"O1", "O2", "M1", "M2"} <= set(cls.fields)
+    row = {"CO": "061", "OWN": "X", "M1": "9 BILL ST", "M2": "BILLTOWN IL 61349"}
+    out = _rows(cls, [
+        {**row, "OID": 1, "PID": "1", "O1": "1 MAIN ST", "O2": "ANYTOWN IL 61021"},
+        {**row, "OID": 2, "PID": "2", "O1": "2 OAK ST", "O2": " "},
+        {**row, "OID": 3, "PID": "3", "O1": "", "O2": "ANYTOWN IL 61021"},
+        {**row, "OID": 4, "PID": "4", "O1": "", "O2": "", "M2": None},
+    ])  # fmt: skip
+    lines = [(r["line1"], r["city"], r["zip5"]) for t, r in out if t == "address"]
+    assert Counter(lines) == {("1 MAIN ST", "ANYTOWN", "61021"): 1,
+                              ("9 BILL ST", "BILLTOWN", "61349"): 2}  # fmt: skip
+
+
 def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     from equity.adapters.liens import BOROUGHS
     from equity.adapters.state_parcels import NYC_SWIS, nyc_parcel_id

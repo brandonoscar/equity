@@ -110,6 +110,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | IA | `ia.muscatine.last_sale` | `ia.muscatine.parcels` | 0 (24,930) | `SLSDATE` (date field) | `SLSAMT` | `BOOK_PAGE` | `SELLER` | none yet |
 | IA | `ia.scott.last_sale` | `ia.scott.parcels` | 34,234 (75,501) | `SaleDate` (date field) | `SalePrice` | `Instr_Number`, `DeedDoc` | none | `IA` |
 | IA | `ia.woodbury.last_sale` | `ia.woodbury.parcels` | 45,348 (55,596) | `sales_date` (ISO text) | `sale_price` | `deed_roll`, `deed_image`, `deed_filed_date` | none | `IA` |
+| IL | `il.lee.last_sale` | `il.lee.parcels` | 15,014 (28,776) | `dbo_gis_data_date_of_sale` (date field) | `dbo_gis_data_sale_amount` | `dbo_gis_data_document_no1` | none | `IL-COUNTIES` |
 | IL | `il.macoupin.last_sale` | `il.macoupin.parcels` | 27,701 (38,009) | `date_last_sale` (date field) | `gross_sale_price` | none | none | `IL-COUNTIES` |
 | IN | `in.vanderburgh.last_sale` | `in.vanderburgh.parcels` | 61,110 (79,407) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IN` |
 | KY | `ky.boone.last_sale` | `ky.boone.parcels` | 50,454 (55,364) | `SALEDATE1` (M/D/YYYY text) | `SALEPRICE1` | `DEEDBKPG1` | none | `KY` |

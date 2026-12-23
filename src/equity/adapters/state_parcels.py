@@ -12,7 +12,9 @@ Config keys (see config/states/README.md):
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
-           or {first_of: [fields]} (the first non-empty one);
+           or {first_of: [fields]} (the first non-empty one), or with {beside: [fields]} the
+           first whose column in the same place of `beside` is filled too, so a street and a
+           city are never taken from two different people's addresses;
            mail_full may be {lines: [fields]}: address lines in print order, the last filled one
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
@@ -372,7 +374,8 @@ class StateConfig:
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
+                  if isinstance(v, dict) and "first_of" in v
+                  for x in [*v["first_of"], *(v.get("beside") or [])]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
@@ -860,7 +863,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         if isinstance(spec, dict) and "first_of" in spec:
             # Fallback columns: the first non-empty one (e.g. a district id that a compiled
             # layer leaves blank in some counties and carries in another column).
-            return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
+            beside = spec.get("beside") or spec["first_of"]
+            return next((v for f, b in zip(spec["first_of"], beside, strict=True)
+                         if _text(v := attrs.get(str(f))) and _text(attrs.get(str(b)))),
+                        None)  # fmt: skip
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:
