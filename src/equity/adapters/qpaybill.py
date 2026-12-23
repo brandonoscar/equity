@@ -173,7 +173,9 @@ class _Search:
         if len(start) >= MAX_NAME:
             raise QPayBillError(f"over {MAX_ROWS} bills for one owner name")
         for c in NAME_CHARS:
-            if (start or c != " ") and not self.ask(start + c):
+            if c == " " and (not start or start.endswith(" ")):
+                continue  # the site trims the name it is given: 'M ' is answered like 'M'
+            if not self.ask(start + c):
                 self.by_name(start + c)
 
 

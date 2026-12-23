@@ -80,7 +80,7 @@ class Site:
         page = int((fields["__EVENTARGUMENT"] or "Page$1").split("$")[1])
         if page == 1:
             self.asked.append(name)
-        hits = [b for b in self.bills if name == "%" or str(b["owner"]).startswith(name)]
+        hits = [b for b in self.bills if name == "%" or str(b["owner"]).startswith(name.strip())]
         note = "Too many hits. Please use more specific search terms." if len(hits) > 100 else ""
         hits = hits[:100]
         rows = "".join(
@@ -169,6 +169,11 @@ def test_bills_seen_only_in_a_cut_answer_are_counted_or_refused() -> None:
         export_unpaid(
             Site([*many, *(_bill(900 + n, f"*TEST {n}") for n in range(3))]), URL, {"year": "2024"}
         )
+
+
+def test_a_trailing_space_is_trimmed_by_the_site_and_does_not_loop() -> None:
+    names = [f"M {c}{n}" for c in "AB" for n in range(60)]
+    assert len(_rows(Site([_bill(n, o) for n, o in enumerate(names)]))) == 120
 
 
 def test_one_name_with_over_a_hundred_bills_is_refused() -> None:
