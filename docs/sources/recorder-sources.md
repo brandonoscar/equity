@@ -475,3 +475,35 @@ judgment sweep/southeast.md` and `midwest.md`.
 | ATTOM API (national) | From $500 / month |
 | PropertyRadar | $99-119 / month |
 | DataTree (First American), CoreLogic | Quote only (unverified) |
+
+### Recorder and clerk open-data sweep (2026-12-23)
+
+A pass for county or city recorder, register of deeds and clerk extracts of recorded documents
+(deeds, mortgages, releases, liens, lis pendens) on Socrata (Discovery API: recorded documents,
+register of deeds, recorder, mortgage, mortgagor, mortgagee, deed of trust, official records, lis
+pendens, satisfaction, release, conveyance, reception number, instrument number, book page),
+ArcGIS Online and Hub (titles and tags: recorder, register of deeds, recorded documents,
+official records, deeds of trust, mortgages, lis pendens, land records, notice of default,
+trustee sale), the data.gov catalog and Opendatasoft. No new government source with document
+types and names (or a parcel id) was found. Mortgages and releases keyed to a parcel are still
+only the ones already configured: NYC ACRIS, Philadelphia RTT, the Florida OR indexes, Utah
+County, Harris County and the Cook Recorder 2011-2015 extracts.
+
+Note for the owner: the three Cook mortgage extracts (`il.cook.recorder_mortgages_2011`,
+`_2012`, `_2013_2015`) are configured but are not a run's `mortgages`. They publish no releases,
+so wiring them would show every 2011-2015 mortgage as open. Left as they are.
+
+| Candidate | Why not |
+|---|---|
+| Socrata, every hit | Only the Cook Recorder sets (configured) and Macoupin IL 2015 mortgages, quit claims and foreclosures (xmyw-6p96, y9ed-ydgx, ighx-ur68: one year, no names, no parcel id) |
+| Oklahoma County "Deed Fillings" 2017-2025 (ArcGIS) | Already loaded as `ok.oklahoma.deed_filings` |
+| Ottawa County MI "CountyClerk/Register of Deeds" (ArcGIS) | Ottawa sources are held for the owner (sale-prices.md, batch 5) |
+| Burlington County NJ Data_Deed_2020 (ArcGIS, 11,909 rows) | Clerk recordings for 2020 only: document type, book/page and town, no names, no parcel id |
+| Tucson AZ Recorder_Liens_May_2019_2024 | City code liens (517 rows, no parcel id), already listed as a small layer in batch 6; `az.tucson.code_liens` is loaded |
+| Sibley MN "Recorded Document Parcels" | A tax parcel layer with a document-number column, not a document index |
+| Delaware County OH "Recorded Document" | 1,255 plats and surveys; the county's licence also asks for an acknowledgement (batch 6) |
+| Clark County "900 to 904 Mortgage Codes" (Tyler tax tables) | Tax escrow pay codes per parcel, not recorded documents |
+| Chatham NC Encumbrances; Skamania WA Record_Polygons; King George VA InstrumentPoints | Easements, surveys and map labels |
+| Marin County CA recorded-document indexes (data.marincounty.gov) | Historical grantor/grantee books, 1852-1951 |
+| Maricopa AZ Recorder public API | recorder.maricopa.gov (the terms) answers a Cloudflare challenge, so the terms cannot be read; it would also need code, not config |
+| Broward, Palm Beach, Miami-Dade, Lake, St. Lucie FL clerk OR index files | Registration, an FTP agreement, a subscription or a fee (Broward's published SFTP credentials stay an owner decision) |
