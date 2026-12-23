@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1580). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1610). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -41,7 +41,7 @@ Cost model as the source rows state it: free (1580). Adapters never log in or pa
 | MT | 56 | 12 | 12 | 2 | recorder (2), tax (10) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
-| NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
+| NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
@@ -854,34 +854,50 @@ Cost model as the source rows state it: free (1580). Adapters never log in or pa
 | (state) | 31 | Sales / transfers | `ne.statewide.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 31 | Tax | `ne.dor.delinquent_real_property` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 31 | Tax | `ne.dor.delinquent_taxpayers` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| Adams County | 31001 | Parcels / owners | `ne.adams.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Adams County | 31001 | Recorder index | `ne.adams.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Antelope County | 31003 | Recorder index | `ne.antelope.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Banner County | 31007 | Parcels / owners | `ne.banner.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Banner County | 31007 | Recorder index | `ne.banner.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Boone County | 31011 | Recorder index | `ne.boone.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Box Butte County | 31013 | Recorder index | `ne.box_butte.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Boyd County | 31015 | Parcels / owners | `ne.boyd.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Boyd County | 31015 | Recorder index | `ne.boyd.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Brown County | 31017 | Parcels / owners | `ne.brown.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Brown County | 31017 | Recorder index | `ne.brown.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Buffalo County | 31019 | Parcels / owners | `ne.buffalo.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Burt County | 31021 | Recorder index | `ne.burt.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Butler County | 31023 | Recorder index | `ne.butler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cass County | 31025 | Parcels / owners | `ne.cass.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cass County | 31025 | Recorder index | `ne.cass.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cedar County | 31027 | Recorder index | `ne.cedar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Chase County | 31029 | Recorder index | `ne.chase.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Cherry County | 31031 | Parcels / owners | `ne.cherry.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
+| Cheyenne County | 31033 | Parcels / owners | `ne.cheyenne.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
+| Clay County | 31035 | Parcels / owners | `ne.clay.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Clay County | 31035 | Recorder index | `ne.clay.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Colfax County | 31037 | Parcels / owners | `ne.colfax.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Colfax County | 31037 | Recorder index | `ne.colfax.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Cuming County | 31039 | Parcels / owners | `ne.cuming.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Cuming County | 31039 | Recorder index | `ne.cuming.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Custer County | 31041 | Parcels / owners | `ne.custer.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Dakota County | 31043 | Recorder index | `ne.dakota.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dawes County | 31045 | Recorder index | `ne.dawes.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Dawson County | 31047 | Parcels / owners | `ne.dawson.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Dawson County | 31047 | Recorder index | `ne.dawson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Deuel County | 31049 | Parcels / owners | `ne.deuel.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Douglas County | 31055 | Parcels / owners | `ne.douglas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 31055 | Tax | `ne.douglas.tax_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Fillmore County | 31059 | Recorder index | `ne.fillmore.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Franklin County | 31061 | Parcels / owners | `ne.franklin.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Frontier County | 31063 | Recorder index | `ne.frontier.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Furnas County | 31065 | Recorder index | `ne.furnas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Gage County | 31067 | Recorder index | `ne.gage.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Garden County | 31069 | Recorder index | `ne.garden.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Garfield County | 31071 | Recorder index | `ne.garfield.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Gosper County | 31073 | Parcels / owners | `ne.gosper.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Gosper County | 31073 | Recorder index | `ne.gosper.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Greeley County | 31077 | Parcels / owners | `ne.greeley.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Greeley County | 31077 | Recorder index | `ne.greeley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Hall County | 31079 | Parcels / owners | `ne.hall.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hall County | 31079 | Recorder index | `ne.hall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -889,30 +905,43 @@ Cost model as the source rows state it: free (1580). Adapters never log in or pa
 | Harlan County | 31083 | Recorder index | `ne.harlan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Hitchcock County | 31087 | Recorder index | `ne.hitchcock.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Howard County | 31093 | Recorder index | `ne.howard.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Jefferson County | 31095 | Parcels / owners | `ne.jefferson.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Jefferson County | 31095 | Recorder index | `ne.jefferson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Johnson County | 31097 | Recorder index | `ne.johnson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Kearney County | 31099 | Parcels / owners | `ne.kearney.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Kearney County | 31099 | Recorder index | `ne.kearney.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Keith County | 31101 | Parcels / owners | `ne.keith.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Keith County | 31101 | Recorder index | `ne.keith.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Kimball County | 31105 | Parcels / owners | `ne.kimball.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Knox County | 31107 | Recorder index | `ne.knox.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lancaster County | 31109 | Parcels / owners | `ne.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lancaster County | 31109 | Sales / transfers | `ne.lancaster.property_sales_2013_2018` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 31119 | Recorder index | `ne.madison.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Merrick County | 31121 | Parcels / owners | `ne.merrick.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Merrick County | 31121 | Recorder index | `ne.merrick.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Morrill County | 31123 | Parcels / owners | `ne.morrill.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Nance County | 31125 | Recorder index | `ne.nance.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Nemaha County | 31127 | Recorder index | `ne.nemaha.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nuckolls County | 31129 | Parcels / owners | `ne.nuckolls.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Nuckolls County | 31129 | Recorder index | `ne.nuckolls.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pawnee County | 31133 | Parcels / owners | `ne.pawnee.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Pawnee County | 31133 | Recorder index | `ne.pawnee.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Perkins County | 31135 | Recorder index | `ne.perkins.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Phelps County | 31137 | Parcels / owners | `ne.phelps.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Phelps County | 31137 | Recorder index | `ne.phelps.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pierce County | 31139 | Parcels / owners | `ne.pierce.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Pierce County | 31139 | Recorder index | `ne.pierce.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Platte County | 31141 | Recorder index | `ne.platte.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Red Willow County | 31145 | Recorder index | `ne.red_willow.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Richardson County | 31147 | Parcels / owners | `ne.richardson.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Rock County | 31149 | Recorder index | `ne.rock.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Saline County | 31151 | Recorder index | `ne.saline.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarpy County | 31153 | Parcels / owners | `ne.sarpy.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Saunders County | 31155 | Recorder index | `ne.saunders.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Scotts Bluff County | 31157 | Parcels / owners | `ne.scotts_bluff.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Scotts Bluff County | 31157 | Recorder index | `ne.scotts_bluff.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Seward County | 31159 | Recorder index | `ne.seward.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Sioux County | 31165 | Parcels / owners | `ne.sioux.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Sioux County | 31165 | Recorder index | `ne.sioux.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Stanton County | 31167 | Recorder index | `ne.stanton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Thayer County | 31169 | Recorder index | `ne.thayer.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -920,6 +949,7 @@ Cost model as the source rows state it: free (1580). Adapters never log in or pa
 | Valley County | 31175 | Recorder index | `ne.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Washington County | 31177 | Recorder index | `ne.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wayne County | 31179 | Recorder index | `ne.wayne.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Webster County | 31181 | Parcels / owners | `ne.webster.parcels` | bulk | free | every 2160 h, rebuild |  |  |  |  |  |
 | Webster County | 31181 | Recorder index | `ne.webster.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | York County | 31185 | Recorder index | `ne.york.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 

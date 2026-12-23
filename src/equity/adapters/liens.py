@@ -269,6 +269,8 @@ Config keys:
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
                          e.g. a list that prints '6835-96-8778.000' for the layer's '.00'),
+                         by_county (optional {5-digit county: {any of these settings}}, over
+                         the others for that county's rows, in a statewide list),
                          match (optional regex: after strip and zfill, an id that does not
                          match it whole names no lot, e.g. a field that mixes the roll's
                          property ids with another numbering)}
@@ -1870,6 +1872,8 @@ class LienAdapter(Adapter):
             county, swis = BOROUGHS[b[0]]
             return f"{county}-{swis}{b}", county
         if spec.get("kind") == "pin":
+            if spec.get("by_county"):  # a statewide list whose counties write ids differently
+                spec = {**spec, **(spec["by_county"].get(str(self._county(row))) or {})}
             pin = _text(row.get(spec["field"]))
             if pin and spec.get("strip"):  # e.g. '-': '9608-10-8745-00000' -> '960810874500000'
                 pin = "".join(ch for ch in pin if ch not in str(spec["strip"])) or None

@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B9CDF2",
+   "Parcel": "170000706",
+   "Site Address": "",
+   "Site City": "DALTON",
+   "Site Zip": "69131",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B9CDF2",
+   "Parcel": "170003140",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B9CDF2",
+   "Parcel": "170003965",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B2CDB0",
+   "Parcel": "170004422",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B9CDF2",
+   "Parcel": "170004430",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 72B622",
+   "Mail Street 2": "TESTOWNER 9CC6E6",
+   "Owner": "TESTOWNER 34C448",
+   "Owner 2": "TESTOWNER B9CDF2",
+   "Parcel": "170004619",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

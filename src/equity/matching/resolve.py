@@ -2189,8 +2189,20 @@ STATES: dict[str, dict[str, Any]] = {
     # Lancaster, Cass, Douglas and Sarpy owner layers.
     "NE-COUNTIES": {"debtors": ["ne.dor.delinquent_real_property", "ne.dor.delinquent_taxpayers"],
                     "courts": FEDERAL_COURTS, "parcel_on_lien": True,
+                    # The other 30: owner searches of Nebraska Assessors Online.
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
-                               "ne.lancaster.parcels", "ne.sarpy.parcels"],
+                               "ne.lancaster.parcels", "ne.sarpy.parcels", "ne.adams.parcels",
+                               "ne.banner.parcels", "ne.boyd.parcels", "ne.brown.parcels",
+                               "ne.buffalo.parcels", "ne.cherry.parcels", "ne.cheyenne.parcels",
+                               "ne.clay.parcels", "ne.colfax.parcels", "ne.cuming.parcels",
+                               "ne.custer.parcels", "ne.dawson.parcels", "ne.deuel.parcels",
+                               "ne.franklin.parcels", "ne.gosper.parcels", "ne.greeley.parcels",
+                               "ne.jefferson.parcels", "ne.kearney.parcels", "ne.keith.parcels",
+                               "ne.kimball.parcels", "ne.merrick.parcels", "ne.morrill.parcels",
+                               "ne.nuckolls.parcels", "ne.pawnee.parcels", "ne.phelps.parcels",
+                               "ne.pierce.parcels", "ne.richardson.parcels",
+                               "ne.scotts_bluff.parcels", "ne.sioux.parcels",
+                               "ne.webster.parcels"],
                     # Statewide last sales (prices, no names), keyed as these county rolls are;
                     # Lancaster's qualified sales 2013-2018.
                     "deeds": ["ne.statewide.last_sale",

@@ -1510,6 +1510,24 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
 
 
+def test_a_statewide_list_writes_each_county_s_parcel_ids_its_own_way(tmp_path: Path) -> None:
+    dotted = {"zfill": 9, "rewrite": {"pattern": r"(\d{7})(\d{2})", "replace": r"\1.\2"}}
+    cfg = _cfg(tmp_path, state="NE", released_on=None, uid="case", date_field="filed",
+               amount="due", county_name_field="county",
+               parties=[{"role": "debtor", "name": "defendant"}],
+               parcel={"kind": "pin", "field": "lot", "strip": "-",
+                       "by_county": {"31181": {"zfill": 9}, "31037": dotted}})  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [{"case": str(i), "filed": "2026-02-01", "due": "9.00", "defendant": "TESTOWNER A",
+             "county": county, "lot": lot}
+            for i, (county, lot) in enumerate([("WEBSTER", "1002600"), ("COLFAX", "98000300"),
+                                               ("DOUGLAS", "01-23")])]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    out = cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+    assert sorted(str(r.row["parcel_uid"]) for r in out if r.table == "instrument_parcel") == [
+        "31037-0980003.00", "31055-0123", "31181-001002600"]  # fmt: skip
+
+
 def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) -> None:
     from equity.adapters.liens import html_tables, text_date
 

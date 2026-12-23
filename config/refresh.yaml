@@ -206,6 +206,18 @@ rules:
   - match: [il.coles.parcels, il.ogle.parcels]
     every_hours: 720
     mode: rebuild
+  # Nebraska owner lists from Nebraska Assessors Online (equity.adapters.nebraska_assessors):
+  # minutes to hours a county, 20 parcels a page, so read again quarterly.
+  - match: [ne.adams.parcels, ne.banner.parcels, ne.boyd.parcels, ne.brown.parcels,
+            ne.buffalo.parcels, ne.cherry.parcels, ne.cheyenne.parcels, ne.clay.parcels,
+            ne.colfax.parcels, ne.cuming.parcels, ne.custer.parcels, ne.dawson.parcels,
+            ne.deuel.parcels, ne.franklin.parcels, ne.gosper.parcels, ne.greeley.parcels,
+            ne.jefferson.parcels, ne.kearney.parcels, ne.keith.parcels, ne.kimball.parcels,
+            ne.merrick.parcels, ne.morrill.parcels, ne.nuckolls.parcels, ne.pawnee.parcels,
+            ne.phelps.parcels, ne.pierce.parcels, ne.richardson.parcels, ne.scotts_bluff.parcels,
+            ne.sioux.parcels, ne.webster.parcels]
+    every_hours: 2160
+    mode: rebuild
   # Assessor's sales by parcel from Washington TaxSifter sites (equity.adapters.taxsifter): one
   # search a year, 50 rows a page, up to an hour or so a county; prices and document numbers are
   # filled in later, so all of it is read again monthly.

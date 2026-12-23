@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 7F068A",
+   "Owner 2": "",
+   "Parcel": "010000766",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 666744",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER E8F2D6",
+   "Owner 2": "TESTOWNER 52F857",
+   "Parcel": "010001576",
+   "Site Address": "1210 TEST ST",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 666744",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER E8F2D6",
+   "Owner 2": "TESTOWNER 52F857",
+   "Parcel": "010001824",
+   "Site Address": "4222 TEST ST",
+   "Site City": "KENESAW",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER A518E0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER E776A3",
+   "Owner 2": "TESTOWNER AEC977",
+   "Parcel": "010003008",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER A518E0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER E776A3",
+   "Owner 2": "TESTOWNER AEC977",
+   "Parcel": "010003010",
+   "Site Address": "8946 TEST ST",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 8F42AE",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 6A7AC0",
+   "Owner 2": "",
+   "Parcel": "010003585",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}
