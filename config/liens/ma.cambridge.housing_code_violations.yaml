@@ -1,0 +1,31 @@
+source_id: ma.cambridge.housing_code_violations
+state: MA
+county_fips: "25017"   # Middlesex County
+# City of Cambridge "Housing Code Violations" (data.cambridgema.gov f8su-kv88, 5,759 rows on
+# 2026-12-23): one row per state sanitary code (105 CMR 410.000) section a housing inspector
+# cited, with the case number, open and issue dates, code section, correction due date,
+# status (Cited, Corrected, In Progress), address and map-lot (corrective_action holds the
+# latitude in the city's own data, so it is not used). No owner and no amount, so OTHER
+# instruments on 25017-49-<map-lot> (the ma.statewide.parcels id, Cambridge = town 49; 5,614
+# of 5,687 matched on 2026-12-23), in no match run. The dataset has no row key: case id +
+# code section repeats on 23 rows, which load as one each.
+portal: https://data.cambridgema.gov
+dataset: f8su-kv88
+order_by: [id, code]
+select: [id, code, description, corrective_action, correction_required_by, issue_date,
+         case_open_date, violation_status, full_address, mbl]
+date_field: issue_date
+partition: year
+first_year: 2021
+uid: [id, code]
+doc_type: OTHER
+doc_type_raw: {field: description}
+parties: []
+parcel: {kind: pin, field: mbl, county_fips: "25017", rewrite: {pattern: '^', replace: '49-'}}
+extra_pii: [full_address]
+terms:
+  url: https://data.cambridgema.gov/d/f8su-kv88
+  summary: "Cambridge Open Data (Socrata), Inspectional Services, dataset license Open Data Commons Public Domain Dedication and License (views API read 2026-12-23), free, no login or CAPTCHA. The host's robots.txt allows /resource/ (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
