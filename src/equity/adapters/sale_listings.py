@@ -57,12 +57,12 @@ import itertools
 import json
 import re
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from typing import Any
 
 from equity.adapters.pdf_lists import pdf_lines
-from equity.adapters.pdf_table import page_texts, pdf_engine
+from equity.adapters.pdf_table import flow_text, page_texts, pdf_engine
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
@@ -1160,6 +1160,114 @@ def ks_tax_notice(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# --- ks_tax_petition (Kansas tax foreclosure petitions and sale notices) ------------------------
+
+_KS_PARCEL = re.compile(r"^Parcel (?:No|Number) ?[.:]* ?([0-9]+)$", re.I)
+_KS_LABELS = {
+    "tax_id": r"(?:Tax ID(?: ?(?:No\b|Number|#))?|Tract No\b) ?[.:]*",
+    "legal": r"Legal Description ?:",
+    "location": r"Approximate (?:Location|Address) ?:",
+    "years": r"(?:Delinquent Years|Years Delinquent) ?:",
+    "amount": r"(?:Redemption|Delinquent) (?:Amount|Costs?) ?:",
+    "owner": r"(?:Current )?Owners?(?:\(s\))?(?: of Record)? ?:",
+}
+_KS_LABEL = re.compile("|".join(f"(?P<{k}>{v})" for k, v in _KS_LABELS.items()), re.I)
+# The exhibit's heading, which every page repeats, wherever the page breaks; and the next exhibit's.
+_KS_HEAD = re.compile(r"^EXH?IBIT\b", re.I)
+_KS_NOTE = re.compile(
+    r"^\(?(?:The |All )?(?:Redemption )?(?:Amounts|Totals|Costs) (?:shown|listed|are)"
+    r"|^\(?Parcels not",
+    re.I,
+)
+_KS_NOTE_END = re.compile(r"(?:owed|due|amounts?|office)[.)]*$", re.I)
+_KS_ASIDE = re.compile(r"^The United States of America may|^Tax ID No\. containing", re.I)
+_KS_PLACE = re.compile(r"^(?P<line1>.+?), ?(?P<city>[A-Za-z. ]+), KS(?: (?P<zip>[0-9]{5}))?$", re.I)
+_KS_CAMA = re.compile(
+    r"^([0-9]{3})([0-9]{2})([0-9])([0-9]{2})([0-9]{2})([0-9]{3})([0-9]{2})([0-9])$"
+)
+
+
+def ks_tax_petition(content: bytes) -> list[dict[str, Any]]:
+    """Exhibit A of a Kansas tax foreclosure petition or notice of judicial sale (K.S.A.
+    79-2801 ff.), the one form of the law firm that files them for many counties. One dict per
+    parcel still owing: case_no, parcel_no (its number in the case), tax_id as printed,
+    state_parcel (the state's 16-digit parcel number, only where tax_id is one, written as the
+    county's own parcel layer writes it), legal, location with line1, city and zip, years, amount
+    (to redeem, estimated at filing), owner, care_of and listed_on (the clerk's filing stamp). A
+    parcel marked REDEEMED or DROPPED prints no amount and is left out; one whose amount
+    cannot be read raises, so a shorter list is never taken for a paid one."""
+    with pdf_engine("pdfminer"):  # reads every county's fonts and page order
+        lines = flow_text(content).split("\n")
+    text = "\n".join(lines)
+    case = re.search(r"CASE NUMBER: ?(\S+)", text)
+    filed = re.search(r"\b(20[0-9]{2}) ([A-Z][a-z]{2}) ([0-9]{1,2}) [AP]M [0-9]", text)
+    listed = None
+    if filed:
+        stamp = datetime.strptime(" ".join(filed.groups()), "%Y %b %d").replace(tzinfo=UTC)
+        listed = stamp.date().isoformat()
+    out: list[dict[str, Any]] = []
+    row: dict[str, str] | None = None
+    field: str | None = None
+    note = False
+    for line in itertools.chain(
+        itertools.dropwhile(lambda x: not _KS_HEAD.match(x), lines), ["Parcel No. 0"]
+    ):
+        parcel = _KS_PARCEL.match(line)
+        if parcel:
+            note = False
+            if row and (row.get("legal") or row.get("amount")):
+                out.append(_ks_parcel(row, case[1] if case else None, listed))
+            row, field = {"parcel_no": parcel[1]}, None
+            continue
+        if note or _KS_NOTE.match(line):  # the page's note, one to three lines long
+            note = not _KS_NOTE_END.search(line)
+            continue
+        if _KS_ASIDE.match(line):
+            field = None
+        if row is None or (field is None and not _KS_LABEL.search(line)) or _KS_HEAD.match(line):
+            continue
+        marks = list(_KS_LABEL.finditer(line))
+        if field and (marks[0].start() if marks else len(line)):
+            row[field] = f"{row[field]} {line[: marks[0].start()] if marks else line}".strip()
+        for m, nxt in itertools.zip_longest(marks, marks[1:]):
+            field = str(m.lastgroup)
+            row[field] = line[m.end() : nxt.start() if nxt else len(line)].strip()
+    return out
+
+
+def _ks_parcel(row: dict[str, str], case_no: str | None, listed: str | None) -> dict[str, Any]:
+    amount = re.match(r"\$? ?([0-9][0-9,]*(?:\.[0-9]{1,2})?)\b", row.get("amount", ""))
+    if not amount:
+        raise ValueError(f"parcel {row['parcel_no']}: no amount in {row.get('amount')!r}")
+    tax_id = row.get("tax_id", "")
+    digits = re.sub(r"[-.]", "", tax_id)
+    digits = digits[:16] if re.fullmatch(r"[0-9]{18}", digits) else digits  # HP: '...-0-01'
+    cama = _KS_CAMA.match(digits)
+    pin = digits if cama else None
+    if cama and (case_no or "").startswith("CR"):  # Crawford's layer: '019-204-19-0-40-45-004.00-0'
+        pin = "019-{}-{}-{}-{}-{}-{}.{}-{}".format(*cama.groups())
+    place = _KS_PLACE.match(row.get("location", ""))
+    owner, _, care_of = re.sub(
+        r",? ?(?:\bC/O |%) ?", "\t", row.get("owner", ""), flags=re.I
+    ).partition("\t")
+    return {
+        "case_no": case_no,
+        "parcel_no": row["parcel_no"],
+        "tax_id": tax_id or None,
+        "state_parcel": pin,
+        "legal": row.get("legal") or None,
+        "location": row.get("location") or None,
+        "line1": place["line1"] if place else None,
+        "city": place["city"].strip() if place else None,
+        "zip": place["zip"] if place else None,
+        "years": row.get("years", "").rstrip(" ;") or None,
+        "amount": amount[1],
+        "owner": owner.strip(" ,") or None,
+        "care_of": care_of.strip() or None,
+        "listed_on": listed,
+    }
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -1171,4 +1279,5 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "volusia_surplus": volusia_surplus,
     "in_tax_sale": in_tax_sale,
     "ks_tax_notice": ks_tax_notice,
+    "ks_tax_petition": ks_tax_petition,
 }

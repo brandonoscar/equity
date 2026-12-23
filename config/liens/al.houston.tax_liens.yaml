@@ -1,0 +1,36 @@
+source_id: al.houston.tax_liens
+state: AL
+county_fips: "01069"   # Houston County (Dothan)
+# Houston County Revenue Commission's 'Tax Sale Listing 2026 for 2025 taxes', as updated on
+# 2026-04-30 (the date in the file name) for the online tax lien auction that began on 2026-05-04:
+# owner, mailing address, parcel number, county property number (PPIN), property address, legal
+# description, values and the amount owed. A parcel paid or its lien sold since stays on the list.
+# 164 parcels on 2026-12-23, $193,525.71 in all; every one is in al.houston.parcels and 157 owner
+# names agree. One file a year at a new address. Debt kind: tax_delinquency.
+api: xlsx
+url: https://houstoncountyal.gov/files/revenue/2026_tax_lien_auction_parcels_for_2025_tax_year_update_04302026_73842.xlsx
+sheet: 0
+select: [saleyear, liennum, parcel, ppin, assessedto, careof, mailaddr1, mailaddr2, mailcity,
+         mailst, mailzip, proploc, legal, totalmarketvalue, currentyeartotal, prevyrtotal,
+         allyearstotal]
+listed_on: list_date
+list_date: "2026-04-30"
+date_field: list_date
+uid: [saleyear, parcel]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Houston County tax lien auction list, tax year 2025
+amount: allyearstotal
+parties:
+  - role: debtor
+    name: assessedto
+    address: {line1: [mailaddr1, mailaddr2], city: mailcity, state: mailst, zip: mailzip}
+  - {role: creditor, const: Houston County Revenue Commission, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "01069", strip: '-.'}
+extra_pii: [careof, proploc, legal]
+min_interval_s: 5.0
+terms:
+  url: https://houstoncountyal.gov/revenue/tax_sale/
+  summary: "Houston County AL Revenue Commission's own listing, a free workbook on the county's tax sale page, no login, CAPTCHA or fee; the site has no robots.txt (404) and the page states no terms of use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

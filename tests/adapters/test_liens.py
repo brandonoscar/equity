@@ -765,6 +765,23 @@ def test_pin_rewrite_and_backslash_links(tmp_path: Path) -> None:
     ]
 
 
+def test_pin_rewrites_in_turn(tmp_path: Path) -> None:
+    """A list of rewrites is applied one after another; a blank id stays blank."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/list.xlsx", portal=None, dataset=None,
+               county_fips="01097", state="AL", released_on=None, listed_on="listed",
+               date_field="listed", uid="lien",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "01097", "strip": " ",
+                       "rewrite": [{"pattern": "\\.XXX$|^$", "replace": ".000"},
+                                   {"pattern": "X$", "replace": ""}]},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Lien", "Pin", "Owner"], ["1", "52 01 00 0 022 034.XXX", "A SMITH LLC"],
+                  ["2", "29 06 39 0 004 058.01X", "B ROE"], ["3", "", "C DOE"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"list.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "01097-5201000022034.000", "01097-2906390004058.01"
+    ]  # fmt: skip
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,

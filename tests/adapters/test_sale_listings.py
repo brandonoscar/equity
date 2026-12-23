@@ -28,6 +28,7 @@ from equity.adapters.sale_listings import (
     jcso_pdf,
     json_rows,
     ks_tax_notice,
+    ks_tax_petition,
     okcounties,
     volusia_surplus,
 )
@@ -396,3 +397,78 @@ def test_ks_tax_notice() -> None:
          "amount": "1.76"},
     ]  # fmt: skip
     assert ks_tax_notice(b"<p>nothing listed</p>") == []
+
+
+def _ks_petition(*pages: str) -> bytes:
+    """The pages' lines one under another (on one page: _pdf makes no more)."""
+    lines = [line.strip() for page in pages for line in page.strip().split("\n")]
+    return _pdf([[(40, 780 - 14 * i, line)] for i, line in enumerate(lines)])
+
+
+KS_STAMP = """ELECTRONICALLY FILED
+    2026 May 21 PM 3:22
+    CASE NUMBER: {case}
+    Parcel No. 9
+    Tax ID No. 1-00001
+    Al Roe, 1 Main St"""
+KS_NOTE = """EXIBIT A
+    (All amounts shown are estimates at the time of filing. Please contact the County
+    Treasurer for exact amount due.)"""
+
+
+def test_ks_tax_petition() -> None:
+    """Exhibit A only: one dict per parcel still owing, across page breaks and label variants."""
+    first = f"""{KS_NOTE}
+    Parcel No. 1
+    Tax ID No. 2041904045004000
+    Legal Description: PARK ADDTN, LOT 1, Test
+    County, KS
+    Approximate Location: 604 W 4TH, PITTSBURG, KS 66762
+    Delinquent Years: 2020-2024; Redemption Amount: $4,001.4
+    Current Owners: DOE, ANN &
+    BO ROE
+    Parcel No. 2
+    Tax ID No. 1073603008005000
+    REDEEMED
+    Parcel No: 3
+    Tax ID #: CC2607
+    Legal Description: TRACT SW4NE4 02-32-28 45% INT, Test County, KS
+    Approximate Address: MEADE TWP, KS"""
+    second = f"""{KS_NOTE}
+    Years Delinquent: 2020, 2021
+    Delinquent Amount: 793.35
+    Owner(s): ROE TRUST C/O AL POE
+    The United States of America may have an interest in the following parcels:"""
+    rows = ks_tax_petition(_ks_petition(KS_STAMP.format(case="CRG-2026-CV-000002"), first, second))
+    assert [r["parcel_no"] for r in rows] == ["1", "3"]
+    assert rows[0] == {
+        "case_no": "CRG-2026-CV-000002",
+        "parcel_no": "1",
+        "tax_id": "2041904045004000",
+        "state_parcel": "019-204-19-0-40-45-004.00-0",  # as Crawford County's layer writes it
+        "legal": "PARK ADDTN, LOT 1, Test County, KS",
+        "location": "604 W 4TH, PITTSBURG, KS 66762",
+        "line1": "604 W 4TH",
+        "city": "PITTSBURG",
+        "zip": "66762",
+        "years": "2020-2024",
+        "amount": "4,001.4",
+        "owner": "DOE, ANN & BO ROE",
+        "care_of": None,
+        "listed_on": "2026-05-21",
+    }
+    third = rows[1]
+    assert (third["tax_id"], third["state_parcel"]) == ("CC2607", None)
+    assert third["legal"] == "TRACT SW4NE4 02-32-28 45% INT, Test County, KS"
+    assert (third["years"], third["amount"]) == ("2020, 2021", "793.35")
+    assert (third["owner"], third["care_of"]) == ("ROE TRUST", "AL POE")
+
+    # Another county's layer writes the 16 digits; Harper prints them dashed, with a '-01' more.
+    harper = first.replace("2041904045004000", "074-19-040-07-00600-0-01")
+    stamp = KS_STAMP.format(case="HP-2026-CV-000029")
+    assert ks_tax_petition(_ks_petition(stamp, harper, second))[0]["state_parcel"] == (
+        "0741904007006000"
+    )
+    # A parcel whose amount is not where it should be is an error, not a paid parcel.
+    with pytest.raises(ValueError, match="parcel 3: no amount"):
+        ks_tax_petition(_ks_petition(stamp, first))

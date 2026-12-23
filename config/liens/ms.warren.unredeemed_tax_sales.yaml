@@ -1,0 +1,44 @@
+source_id: ms.warren.unredeemed_tax_sales
+state: MS
+county_fips: "28149"   # Warren County (Vicksburg)
+# Warren County Chancery Clerk's certified list of land sold on August 26, 2024 for unpaid 2023
+# taxes and not redeemed as of August 24, 2026; it says the buyer's title becomes absolute unless
+# the land is redeemed by August 26, 2026. So a row says the named owner lost, or was two days from
+# losing, the parcel. Each entry: parcel, owner, legal description, any lienor and the county's
+# property number (PPIN). 331 entries on 2026-12-23, the number the list prints. No amount is
+# printed; four entries are printed twice (327 properties). One list a year at a new address. Debt kind: tax_delinquency.
+api: pdf
+url: https://warrencountyms.gov/wp-content/uploads/2026/10/chancery-delinquent-taxes-2026.pdf
+header: REDEMPTION
+pdf_engine: pdfminer      # the built-in reader takes the pages out of order
+pdf_blocks:   # from 'Parcel ...' to the rule under the entry
+  start: '^Parcel\s*[0-9]'   # its spaces are no-break spaces
+  end: '^\W{10,}$'
+  run_sep: ' '
+  line_sep: ' | '
+  drop: '^Records\s*printed|^Option'   # the closing count
+  fields:
+    parcel: '^Parcel ([^|]+?) *\|'
+    owner: '^Parcel [^|]+\| *([^|]+?) *\|'
+    legal: '^Parcel [^|]+\|[^|]+\| *(.+?) *\| *PPIN'
+    lienor: 'Lienor 1 +([^|]+?) *(?:\||$)'
+    ppin: 'PPIN +([0-9]+)'
+  require: [parcel, owner, ppin]
+listed_on: sold_on
+list_date: "2024-08-26"
+date_field: sold_on
+uid: ppin
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Warren County land sold for 2023 taxes on 2024-08-26, not redeemed by 2026-08-24
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Warren County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "28149"}
+extra_pii: [owner, legal]
+min_interval_s: 5.0
+terms:
+  url: https://warrencountyms.gov/elected-officials/chancery-clerk/delinquent-taxes/
+  summary: "Warren County MS Chancery Clerk's statutory list, a free PDF on the county's site, no login, CAPTCHA or fee; robots.txt allows the path; no terms of use (a privacy policy only)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
