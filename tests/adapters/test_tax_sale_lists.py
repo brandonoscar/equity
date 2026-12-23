@@ -12,6 +12,7 @@ from typing import Any
 
 import pytest
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     LIENS_DIR,
@@ -814,6 +815,32 @@ def test_hartford_code_enforcement_fixtures() -> None:
         assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
         lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
         assert lots and all(re.fullmatch("09003-37070-[0-9]{9}", p) for p in lots)
+
+
+@pytest.mark.parametrize("kind", ["business", "individual"])
+def test_nj_top_debtor_lists_keep_every_judgment_number_and_amount(kind: str) -> None:
+    sid = f"nj.taxation.top_debtors_{kind}"
+    out = _fixture_rows(sid)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-04-08"}
+    amounts = [r["principal_amount"] for r in inst]
+    assert all(a is not None for a in amounts)
+
+
+def test_pdf_blocks_join_uneven_cells_and_squeeze_a_split_number() -> None:
+    cells = [Text(478, 700.0, "$1, 234", 0), Text(520, 700.0, ".50", 0),
+             Text(168, 696.0, "TESTOWNER, A", 0), Text(90, 693.5, "12,345-07", 0)]  # fmt: skip
+    spec = {"line_tolerance": 8, "run_sep": " ", "squeeze": ["amount"],
+            "start": "^[0-9,]+-[0-9]{2}",
+            "fields": {"number": "^([0-9,]+)-", "debtor": "-[0-9]{2} (.+?) [$]",
+                       "amount": "[$]([0-9][0-9, ]*[.][0-9]{2})"}}  # fmt: skip
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(liens, "page_texts", lambda _pdf: cells)
+        rows = liens.pdf_block_rows(b"", spec)
+        assert rows == [["number", "debtor", "amount"], ["12,345", "TESTOWNER, A", "1,234.50"]]
+        with pytest.raises(liens.LienConfigError):
+            liens.pdf_block_rows(b"", {"fields": {}})
 
 
 def test_ny_sbl_and_map_fields() -> None:

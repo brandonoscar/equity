@@ -363,6 +363,7 @@ rules:
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
+            nj.taxation.top_debtors_business, nj.taxation.top_debtors_individual,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild

@@ -80,6 +80,10 @@ Config keys:
                       printed two to a line in a report whose text is one run per line),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
+                      line_tolerance (points: how far below a line's first run another run may
+                      sit and still be on it, for cells of one row set at uneven heights),
+                      squeeze ([fields]: spaces inside these values are dropped, for a number
+                      printed as several runs, '$1, 234 .50'),
                       keep_spaces (true: a fixed-width report printed as text lines, whose
                       spaces between columns are kept so fields can be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
@@ -940,8 +944,13 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
+    squeeze = {str(k) for k in spec.get("squeeze") or ()}
     lines = _block_lines(
-        pdf, spec.get("columns"), bool(spec.get("rotate")), int(spec.get("first_page", 1))
+        pdf,
+        spec.get("columns"),
+        bool(spec.get("rotate")),
+        int(spec.get("first_page", 1)),
+        float(spec.get("line_tolerance", TOLERANCE)),
     )
     if spec.get("join_hyphens"):
         lines = [ln[:-1] if len(ln) > 1 and ln[-1].text.strip() == "-" else ln for ln in lines]
@@ -993,6 +1002,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
                                    for runs in block])  # fmt: skip
         row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row = [v.replace(" ", "") if k in squeeze else v for k, v in zip(fields, row, strict=True)]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
@@ -1047,13 +1057,16 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool, first_page: int = 1) -> list[list[Text]]:
+def _block_lines(
+    pdf: bytes, columns: Any, rotate: bool, first_page: int = 1, tolerance: float = TOLERANCE
+) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
     column); or a list of x positions, the same columns on every page. first_page: the page
-    (from 1) read first, the pages before it after the last."""
+    (from 1) read first, the pages before it after the last. tolerance: how far below a line's
+    first run another run may sit and still be on that line."""
     texts = page_texts(pdf)
     if first_page > 1:
         last = max((t.page for t in texts), default=0) + 1
@@ -1089,7 +1102,7 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, first_page: int = 1) ->
         lines: list[list[Text]] = []
         top = 0.0  # baseline of the line being built
         for t in sorted(groups[key], key=lambda t: -t.y):
-            if lines and top - t.y <= TOLERANCE:
+            if lines and top - t.y <= tolerance:
                 lines[-1].append(t)
             else:
                 lines.append([t])

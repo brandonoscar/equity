@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount": "700,167.58",
+   "debtor": "TESTOWNER A0F53C INC",
+   "number": "262,610",
+   "year": "03"
+  },
+  {
+   "amount": "114,300.00",
+   "debtor": "TESTOWNER A0F53C INC",
+   "number": "195,064",
+   "year": "04"
+  },
+  {
+   "amount": "222,716.00",
+   "debtor": "TESTOWNER A0F53C INC",
+   "number": "272,887",
+   "year": "03"
+  },
+  {
+   "amount": "228,971.98",
+   "debtor": "TESTOWNER A0F53C INC",
+   "number": "38,055",
+   "year": "06"
+  },
+  {
+   "amount": "120,900.00",
+   "debtor": "TESTOWNER A0F53C INC",
+   "number": "33,426",
+   "year": "04"
+  },
+  {
+   "amount": "700,167.58",
+   "debtor": "TESTOWNER 633D58",
+   "number": "262,2611",
+   "year": "03"
+  },
+  {
+   "amount": "111,000.00",
+   "debtor": "TESTOWNER 633D58",
+   "number": "195,065",
+   "year": "04"
+  },
+  {
+   "amount": "219,800.00",
+   "debtor": "TESTOWNER 633D58",
+   "number": "272,888",
+   "year": "03"
+  },
+  {
+   "amount": "288,971.98",
+   "debtor": "TESTOWNER 633D58",
+   "number": "38,056",
+   "year": "06"
+  },
+  {
+   "amount": "111,900.00",
+   "debtor": "TESTOWNER 633D58",
+   "number": "33,427",
+   "year": "04"
+  },
+  {
+   "amount": "1,262,177.31",
+   "debtor": "TESTOWNER A05004 INC",
+   "number": "253,350",
+   "year": "03"
+  },
+  {
+   "amount": "1,261,177.31",
+   "debtor": "TESTOWNER 561FBE",
+   "number": "253,351",
+   "year": "03"
+  },
+  {
+   "amount": "510,806.48",
+   "debtor": "TESTOWNER 43FED3 INC",
+   "number": "330,392",
+   "year": "06"
+  },
+  {
+   "amount": "427,886.02",
+   "debtor": "TESTOWNER 43FED3 INC",
+   "number": "284,574",
+   "year": "09"
+  },
+  {
+   "amount": "167,089.81",
+   "debtor": "TESTOWNER 43FED3 INC",
+   "number": "220,399",
+   "year": "12"
+  }
+ ],
+ "url": "https://www.nj.gov/treasury/taxation/pdf/topdebtbusiness.pdf"
+}

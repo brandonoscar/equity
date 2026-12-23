@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount": "318,695.86",
+   "debtor": "TESTOWNER 9B28F9",
+   "number": "129,765",
+   "year": "03"
+  },
+  {
+   "amount": "114,373.13",
+   "debtor": "TESTOWNER 9B28F9",
+   "number": "244,360",
+   "year": "05"
+  },
+  {
+   "amount": "15,462.52",
+   "debtor": "TESTOWNER 9B28F9",
+   "number": "224,616",
+   "year": "05"
+  },
+  {
+   "amount": "300,000.00",
+   "debtor": "TESTOWNER 9B28F9",
+   "number": "161,501",
+   "year": "10"
+  },
+  {
+   "amount": "64,601.15",
+   "debtor": "TESTOWNER 9B28F9",
+   "number": "126,852",
+   "year": "08"
+  },
+  {
+   "amount": "318,695.86",
+   "debtor": "TESTOWNER D49501",
+   "number": "129,766",
+   "year": "05"
+  },
+  {
+   "amount": "15,462.52",
+   "debtor": "TESTOWNER D49501",
+   "number": "224,617",
+   "year": "05"
+  },
+  {
+   "amount": "300,000.00",
+   "debtor": "TESTOWNER D49501",
+   "number": "161,502",
+   "year": "10"
+  },
+  {
+   "amount": "64,601.15",
+   "debtor": "TESTOWNER D49501",
+   "number": "126,853",
+   "year": "08"
+  },
+  {
+   "amount": "786,777.19",
+   "debtor": "TESTOWNER B89CD9",
+   "number": "46,794",
+   "year": "14"
+  },
+  {
+   "amount": "630,000.00",
+   "debtor": "TESTOWNER 687867",
+   "number": "235,675",
+   "year": "07"
+  },
+  {
+   "amount": "593,626.53",
+   "debtor": "TESTOWNER 4A6205",
+   "number": "7,873",
+   "year": "00"
+  },
+  {
+   "amount": "552,640.60",
+   "debtor": "TESTOWNER 64CCC2",
+   "number": "184,557",
+   "year": "06"
+  },
+  {
+   "amount": "294,871.24",
+   "debtor": "TESTOWNER 811DC9",
+   "number": "184,558",
+   "year": "06"
+  },
+  {
+   "amount": "549,060.99",
+   "debtor": "TESTOWNER 583B36",
+   "number": "103,782",
+   "year": "00"
+  }
+ ],
+ "url": "https://www.nj.gov/treasury/taxation/pdf/topdebtindividual.pdf"
+}

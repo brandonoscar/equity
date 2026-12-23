@@ -654,6 +654,8 @@ sources:
   nj.kenilworth.tax_sale: tax_lien
   nj.lebanon_twp.tax_sale: tax_lien
   nj.haddon.tax_sale: tax_lien
+  nj.taxation.top_debtors_business: tax_warrant      # docketed Certificates of Debt
+  nj.taxation.top_debtors_individual: tax_warrant
   nj.east_brunswick.tax_sale: tax_lien
   nj.hackensack.tax_sale: tax_lien
   nj.alloway.tax_sale: tax_lien
