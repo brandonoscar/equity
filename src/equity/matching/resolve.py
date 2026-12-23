@@ -2623,7 +2623,7 @@ STATES: dict[str, dict[str, Any]] = {
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
     "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index",
-                       "ut.iron.delinquent_taxes"],
+                       "ut.iron.delinquent_taxes", "ut.wasatch.delinquent_taxes"],
            "debtor_doc_types": {"ut.utah.recorder_index": [
                "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
                "STATUTORY_LIEN", "HOA_LIEN"]},

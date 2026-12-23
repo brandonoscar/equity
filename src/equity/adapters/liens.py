@@ -71,7 +71,10 @@ Config keys:
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position)
+                      spaces between columns are kept so fields can be cut by position).
+                      end (a regex, in place of start): the block ends with the line matching
+                      it (a parcel's total printed under its owner and years), and the next
+                      line read begins the next one; lines after the last match are not a block
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -914,7 +917,10 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
-    start = re.compile(str(spec["start"]))
+    start = re.compile(str(spec["start"])) if spec.get("start") else None
+    end = re.compile(str(spec["end"])) if spec.get("end") else None
+    if (start is None) == (end is None):
+        raise ValueError("pdf_blocks needs either start or end")
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
@@ -938,6 +944,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    ended = True  # with `end`: the next line read begins a block
     for runs in lines:
         line = "".join(t.text for t in runs)
         if drop is not None and drop.search(line):
@@ -946,10 +953,13 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         if heads:
             held.update(heads)
             continue
-        if start.search(line):
+        if start.search(line) if start is not None else ended:
             blocks.append(([], dict(held)))
         if blocks:
             blocks[-1][0].append(runs)
+        ended = end is not None and end.search(line) is not None
+    if end is not None and blocks and not ended:
+        blocks.pop()
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]

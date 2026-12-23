@@ -237,6 +237,35 @@ def test_pdf_blocks_read_newspaper_columns_with_carried_headings() -> None:
     ]
 
 
+def test_pdf_blocks_can_end_at_a_total_line() -> None:
+    """end: the owner and unpaid years are printed over the parcel's total line, so a block
+    runs from the line after one total to the next; a repeated page heading is not read, and
+    lines after the last total (the report's grand totals) are no block."""
+    lines = [(40, 750, "Year Fees Total"),
+             (40, 700, "TESTOWNER ONE"), (240, 700, "2025"), (500, 700, "10.00"),
+             (44, 690, "12 MAIN ST"), (240, 690, "2024"), (500, 690, "5.00"),
+             (40, 680, "00-0001"), (200, 680, "Parcel Totals:"), (500, 680, "15.00"),
+             (40, 670, "TESTOWNER TWO"), (240, 670, "2025"), (500, 670, "7.00"),
+             (40, 660, "00-0002"), (200, 660, "Parcel Totals:"), (500, 660, "7.00"),
+             (240, 650, "2025"), (500, 650, "17.00")]  # fmt: skip
+    spec = {
+        "end": "Parcel Totals:",
+        "drop": "^Year",
+        "run_sep": " ",
+        "line_sep": " // ",
+        "regions": {"left": [0, 200]},
+        "fields": {
+            "owner": {"region": "left", "pattern": r"^(.+?) //"},
+            "parcel": r"(\S+) Parcel Totals:",
+            "amount": r"Parcel Totals: (\S+)$",
+        },
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[1:] == [["TESTOWNER ONE", "00-0001", "15.00"], ["TESTOWNER TWO", "00-0002", "7.00"]]
+    with pytest.raises(ValueError, match="either start or end"):
+        pdf_block_rows(_pdf(lines), {"fields": {"a": "x"}})
+
+
 def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
     """regions: a field read from the runs between two x positions only; doc_run_sep: the
     document text joins runs with its own separator (a scanned cover, one run per glyph)."""
