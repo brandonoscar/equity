@@ -149,6 +149,17 @@ def separate_pages(docs: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def midnight(day: date) -> str:
+    """The start of a day in Georgia, with that day's own offset. Documents are filed at midnight
+    there, so a summer offset (-04:00) on a winter day ends the search an hour before the last
+    day's documents (every 31 December was missing until 2026-12-23). Daylight time starts and
+    ends at 2 a.m. on the second Sunday of March and the first of November."""
+    march, november = date(day.year, 3, 14), date(day.year, 11, 7)  # the latest they can be
+    start = march - timedelta(days=(march.weekday() + 1) % 7)
+    end = november - timedelta(days=(november.weekday() + 1) % 7)
+    return f"{day}T00:00:00-0{4 if start < day <= end else 5}:00"
+
+
 def quarters(first: date, last: date) -> Iterator[tuple[date, date]]:
     """Calendar quarters from first to last, the end ones cut to them."""
     while first <= last:
@@ -201,7 +212,7 @@ class TylerResearch(DayIndexAdapter):
                 "LegacyKey": None, "EFileName": None},
             "InstNo": None, "RecordedInst": None, "Property": None, "dateFilterValue": None,
             "BookTypes": None, "BookTypeString": "All",
-            "fromDateFile": f"{first}T00:00:00-04:00", "toDateFile": f"{last}T00:00:00-04:00",
+            "fromDateFile": midnight(first), "toDateFile": midnight(last),
             "ReverseSearchName": None, "grp": 0, "searchType": 3, "selectFile": False,
             "listOfIndexInstIDs": None, "SearchID": 0, "PrintCartAddPages": None,
             "DateRangeStandard": f"{first:%m/%d/%Y}-{last:%m/%d/%Y}", "PartyType": 0,

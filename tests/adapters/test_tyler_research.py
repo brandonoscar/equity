@@ -37,6 +37,7 @@ class _Client:
     def __init__(self, answers: dict[str, Any]) -> None:
         self.answers = answers
         self.asked: list[tuple[str, str, str, str]] = []
+        self.midnights: set[tuple[str, str]] = set()
 
     def now(self) -> datetime:
         return NOW
@@ -51,6 +52,7 @@ class _Client:
         code = f"{sub['SubTypeCode']}-{sub['InstrumentTypeCode']}"
         self.asked.append((code, m["fromDateFile"][:10], m["toDateFile"][:10],
                            headers["__RequestVerificationToken"]))  # fmt: skip
+        self.midnights.add((m["fromDateFile"], m["toDateFile"]))
         rows = self.answers.get(code, [])
         answer = rows if isinstance(rows, dict) else {"iTotalRecords": len(rows), "data": rows}
         return Response(url, 200, json.dumps(answer).encode(), "application/json", NOW)
@@ -86,6 +88,29 @@ def test_fetch_asks_for_every_type_with_the_pages_token() -> None:
     assert (body["total"], body["read"]) == (3, 2)  # a repeated row is one short of the count
     assert [d["key"] for d in body["docs"]] == ["L-614-1", "L-614-1-L2"]
     assert [i["issue_code"] for i in _rows(a, f.content)["data_issue"]] == ["search_rows_missing"]
+
+
+def test_a_day_starts_at_its_own_offset() -> None:
+    """Daylight time runs from the second Sunday of March to the first of November."""
+    winter = [(2020, 12, 31), (2021, 3, 14), (2021, 11, 8), (2026, 3, 8), (2026, 11, 2)]
+    summer = [(2021, 3, 15), (2021, 6, 30), (2021, 11, 7), (2026, 3, 9), (2026, 11, 1)]
+    assert {tr.midnight(date(*d))[10:] for d in winter} == {"T00:00:00-05:00"}
+    assert {tr.midnight(date(*d))[10:] for d in summer} == {"T00:00:00-04:00"}
+
+
+def test_every_quarter_asks_from_its_first_midnight_to_its_last() -> None:
+    """With a summer offset all year, each search ending on 31 December lost that day."""
+    a, client = _adapter({})
+    parts = list(a.partitions())
+    for p in parts:
+        a.fetch(FetchRequest(p))
+    asked = sorted(client.midnights)
+    assert [(f[:10], t[:10]) for f, t in asked] == [(p["day"], p["to"]) for p in parts]
+    assert [t for _, t in asked if t[5:10] == "12-31"] == [
+        f"{y}-12-31T00:00:00-05:00" for y in range(2016, 2026)]  # fmt: skip
+    assert {f[10:] for f, _ in asked if f[5:10] == "01-01"} == {"T00:00:00-05:00"}
+    assert {x[10:] for f, t in asked for x in (f, t) if x[5:7] in ("04", "06", "07", "09")} == {
+        "T00:00:00-04:00"}  # fmt: skip
 
 
 def test_a_writ_loads_its_amount_direction_and_earlier_recording() -> None:
