@@ -95,12 +95,14 @@ class Site:
             self.page += 1
             return self._list(url)
         assert " " not in url
+        if url.endswith("%20"):  # another ticket to most counties' sites: an empty form
+            return self._resp(url, '<td class="title">First Half:</td> <td> none due</td>')
         n = url.split("TPTICK=")[1].split("&")[0]
         t = next(t for t in self.tickets if t["n"] == n)
         self.opened.append(n)
         cells = {
             "Ticket Number": self.odd.get("number", n.zfill(10)) + " " + t.get("suffix", ""),
-            "Account Number": "00032297",
+            "Account Number": t.get("account", "00032297"),
             "Owner Name": t.get("owner", "TESTOWNER ANN<br />TESTOWNER BEN<br />"),
             "In Care of": "",
             "Address": t.get("address", "9 TEST ST<br />APT 2<br />SPENCER WV 25276 1234"),
@@ -222,3 +224,8 @@ def test_unknown_district_and_unread_due_are_refused() -> None:
 def test_a_partition_per_district() -> None:
     adapter = by_source_id("wv.roane.delinquent_taxes")()
     assert {"district": "01"} in list(adapter.partitions())
+
+
+def test_an_empty_form_is_refused() -> None:
+    with pytest.raises(WvSheriffError, match="empty form"):
+        _export(Site([_ticket(8, owner="", account="", due=("none due", "none due"))], cap=0))

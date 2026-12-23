@@ -188,6 +188,8 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
         raise WvSheriffError(f"asked for ticket {row['year']}-{row['number']}, got {number!r}")
     if re.search(r"(?i)ticket has been (?:cancell?ed|voided)", page):
         return None
+    if not _text(_cell(page, "Owner Name")) and not _text(_cell(page, "Account Number")):
+        raise WvSheriffError(f"ticket {row['year']}-{row['number']}: the site sent an empty form")
     shown = [_text(_cell(page, k)) for k in ("First Half", "Second Half")]
     if any("Certified to State Auditor" in s for s in shown):
         return None
@@ -272,7 +274,8 @@ def export_overdue(
                 hidden += 1
                 continue
             if found is None or Decimal(found["Overdue"]) >= detail_from:
-                link = row["link"].replace(" ", "%20")
+                # A blank suffix is sent empty: most counties' sites read "%20" as another ticket.
+                link = row["link"].strip().replace(" ", "%20")
                 found = ticket(_html(client.get(f"{base}/{link}")), row, today)
             if found is not None:
                 writer.writerow({**found, "Payable Online": due["online"] if due else ""})
