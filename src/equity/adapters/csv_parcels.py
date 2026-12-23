@@ -17,6 +17,10 @@ config as one of these:
       all: {field: value}    #   (equity.adapters.gsa_search; layer_url is the site): the
       sample: {field: value} #   search for the whole county, and a small one for fixtures and
                              #   health checks
+    wedge_search:            # the file is the parcel list of a DEVNET wEdge site
+      prefixes: ["0", "1"]   #   (equity.adapters.devnet_wedge; layer_url is the site): the first
+      sample: ["0101"]       #   characters of every parcel number, some for fixtures and health
+      cities: [BYRON]        #   checks, and the city names that end its addresses
     remove: {Property ID: "-"}   # characters taken out of a column's values, so a parcel number
                              #   is written as the county's other sources write it
     blank_if: {Site Address: "0( .*)?"}   # a column's values wholly matching the pattern are
@@ -53,6 +57,7 @@ from typing import Any, ClassVar
 import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
+from equity.adapters.devnet_wedge import export_parcels as export_wedge
 from equity.adapters.federal.bulk_files import BulkClient, remote_zip
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.gsa_search import export_parcels
@@ -70,7 +75,7 @@ ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
 _KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows",
-                   "gsa_search", "remove", "blank_if"})  # fmt: skip
+                   "gsa_search", "wedge_search", "remove", "blank_if"})  # fmt: skip
 
 
 class CsvParcelError(RuntimeError):
@@ -86,6 +91,7 @@ class CsvParcelConfig:
     null_values: frozenset[str]
     slice_rows: int | None
     gsa_search: Mapping[str, Mapping[str, str]] | None = None
+    wedge_search: Mapping[str, tuple[str, ...]] | None = None
     remove: Mapping[str, str] = field(default_factory=dict)
     blank_if: Mapping[str, re.Pattern[str]] = field(default_factory=dict)
 
@@ -125,7 +131,14 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         member is not None or set(gsa) != {"all", "sample"} or not all(gsa.values())
     ):
         raise StateConfigError(f"{path.name}: gsa_search needs all and sample, and no member")
+    wedge = spec.get("wedge_search")
+    if wedge is not None and (
+        member is not None or gsa is not None
+        or set(wedge) != {"prefixes", "sample", "cities"} or not all(wedge.values())
+    ):  # fmt: skip
+        raise StateConfigError(f"{path.name}: wedge_search needs prefixes, sample and cities")
     return CsvParcelConfig(
+        wedge_search={k: tuple(str(x) for x in v) for k, v in wedge.items()} if wedge else None,
         blank_if={str(k): re.compile(str(v)) for k, v in (spec.get("blank_if") or {}).items()},
         remove={str(k): str(v) for k, v in (spec.get("remove") or {}).items()},
         gsa_search={k: {str(f): str(x) for f, x in v.items()} for k, v in gsa.items()}
@@ -149,7 +162,7 @@ class CsvParcelAdapter(StateParcelAdapter):
 
     def __init__(self, client: BulkClient | None = None) -> None:
         self.params = {"page_size": self.config.page_size}
-        if client is None and self.csv_config.gsa_search:
+        if client is None and (self.csv_config.gsa_search or self.csv_config.wedge_search):
             t = CookieTransport()  # the export answers for the session's last search
             client = BulkClient(min_interval_s=self.config.min_interval_s, timeout_s=600.0,
                                 transport=t.get, post_transport=t.post)  # fmt: skip
@@ -195,6 +208,10 @@ class CsvParcelAdapter(StateParcelAdapter):
         if gsa is not None:
             search = gsa["all" if prefix is None else "sample"]
             return export_parcels(self.client, url, search), self.client.now()
+        wedge = self.csv_config.wedge_search
+        if wedge is not None:
+            keys = wedge["prefixes" if prefix is None else "sample"]
+            return self._wedge(url, keys), self.client.now()
         if self.csv_config.member is not None:
             with self._zip() as zf, zf.open(self._member_name(zf)) as f:
                 data = f.read() if prefix is None else f.read(prefix)
@@ -212,6 +229,10 @@ class CsvParcelAdapter(StateParcelAdapter):
         if prefix is not None and len(data) >= prefix:
             data = data[: data.rfind(b"\n") + 1]  # the last line may be cut off
         return data, at
+
+    def _wedge(self, url: str, prefixes: tuple[str, ...]) -> bytes:
+        assert self.csv_config.wedge_search is not None
+        return export_wedge(self.client, url, prefixes, self.csv_config.wedge_search["cities"])
 
     def _cached(self) -> Path:
         return self.cache_dir / f"{self.source_id}.csv"

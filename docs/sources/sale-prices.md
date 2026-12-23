@@ -33,7 +33,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.franklin.property_sales` | Franklin County | every sale | 2016-12-11 on | 18,669 | seller, buyer | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
-| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
+| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK`, `IL-COUNTIES` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
@@ -243,6 +243,7 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `va.lynchburg.last_sale` | `VA-COUNTIES` | the owner layer itself |
 | `dc.otr.property_sales` | `DC` | SSL = `dc.statewide.parcels` SSL |
 | `pa.allegheny.property_sales` | `PA-ALLEGHENY` | PARID = `pa.allegheny.parcels` PIN (16 characters, '0102P00193000000') |
+| `il.ptax.transfers` | `IL-COUNTIES` (added; `IL-COOK` already read it) | primary PIN, no dashes = `il.coles.parcels`, `il.ogle.parcels` Parcel (8,731 of 9,778 Coles deeds, 10,273 of 11,043 Ogle deeds, 2017 on) |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |
 | `md.sdat.transfers_1`, `_2`, `_3` | `MD-COUNTIES` (added; `MD-BALTIMORE` already read them) | SDAT's acctid ('2201003739', '2305028280') = the Washington (CountyCode + TaxAccNo), Wicomico, Charles and St. Mary's layers' keys; Montgomery's DISTRICT + ACCT lacks SDAT's county code '16', so Montgomery gets `md.montgomery.last_sale` instead |

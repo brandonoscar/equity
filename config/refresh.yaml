@@ -185,6 +185,10 @@ rules:
             nv.humboldt.assessor_roll, nv.lander.assessor_roll]
     every_hours: 720
     mode: rebuild
+  # Illinois parcel lists from DEVNET wEdge searches (equity.adapters.devnet_wedge): a few requests.
+  - match: [il.coles.parcels, il.ogle.parcels]
+    every_hours: 720
+    mode: rebuild
   # Assessor's sales by parcel from Washington TaxSifter sites (equity.adapters.taxsifter): one
   # search a year, 50 rows a page, up to an hour or so a county; prices and document numbers are
   # filled in later, so all of it is read again monthly.

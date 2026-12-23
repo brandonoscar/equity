@@ -241,7 +241,10 @@ def test_csv_config_against_fixture(cls: type[CsvParcelAdapter]) -> None:
         f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
         rows = list(cls().normalize(f))
         tables = Counter(r.table for r in rows)
-        assert tables["parcel"] and tables["party"] and tables["parcel_assessment"]
+        assert tables["parcel"] and tables["party"]
+        # A roll gives values exactly when its config maps a value column.
+        values = {"assessed_value", "bldg_value", "land_value", "total_value"}
+        assert bool(tables["parcel_assessment"]) == bool(values & set(cls.config.fields))
         for r in rows:
             if r.table == "parcel":
                 assert r.row["parcel_uid"].startswith(county + "-")
