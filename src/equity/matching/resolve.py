@@ -2267,7 +2267,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",
                        "pa.dli.uc_liens", "pa.montgomery.judicial_sale",
-                       "pa.montgomery.upset_sale", "pa.philadelphia.li_fines",
+                       "pa.montgomery.upset_sale", "pa.delaware.upset_sale", "pa.elk.upset_sale",
+                       "pa.monroe.repository_sales", "pa.philadelphia.li_fines",
                        "pa.philadelphia.tax_delinquencies", "pa.washington.judicial_sales",
                        "pa.washington.repository_sales", "pa.washington.sheriff_sales",
                        "pa.washington.upset_sales", "pa.west_chester.upset_sale"],
@@ -2359,9 +2360,9 @@ STATES: dict[str, dict[str, Any]] = {
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
            "courts": FEDERAL_COURTS},
-    # Pulaski adds the owner mailing addresses the statewide layer lacks.
+    # Pulaski and Benton add the owner mailing addresses the statewide layer lacks.
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
-           "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
+           "owners": ["ar.statewide.parcels", "ar.pulaski.parcels", "ar.benton.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
     # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
@@ -2387,7 +2388,8 @@ STATES: dict[str, dict[str, Any]] = {
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark
     # sheriff's sales name no one: owed by the owner of the APN (or address) they cite.
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
-                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales"],
+                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales",
+                    "nv.lincoln.delinquent_taxes_fy2026"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
@@ -2501,7 +2503,7 @@ STATES: dict[str, dict[str, Any]] = {
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
-                      "nm.grant.parcels", "nm.sandoval.parcels"]},
+                      "nm.grant.parcels", "nm.san_miguel.parcels", "nm.sandoval.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).

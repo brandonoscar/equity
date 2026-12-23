@@ -126,6 +126,24 @@ Harrison MS (their API answers HTML) and the Delaware PA API host (robots.txt 50
 | Chester PA prothonotary (ChescoPIN, `epin.chesco.org`) | address not found | robots.txt disallows the pages | **Out** |
 | Tarrant TX (CountyFusion) | results cut off | The login page answers; the result pages were read earlier the same day and not again | **Out**; recheck |
 
+**Other record types in those counties (2026-12-23).** The same counties were looked at again for
+tax lists and parcel layers. Built where robots.txt allows the file, no CAPTCHA stands before it
+and no term bars automated reading:
+
+| Source | What it is | Verdict |
+|---|---|---|
+| Lincoln NV Treasurer | Delinquent tax list 2025-26, 224 parcels (PDF) | **Built:** `nv.lincoln.delinquent_taxes_fy2026`. The site's Terms of Service link answers 404, so no terms were read |
+| Elk PA Tax Claim Bureau | Upset sale list of 2026-09-15, 43 parcels (PDF) | **Built:** `pa.elk.upset_sale` |
+| Delaware PA Tax Claim Bureau | Upset sale list of 2026-12-10, 17 parcels (PDF) | **Built:** `pa.delaware.upset_sale` |
+| Monroe PA Tax Claim Bureau | Repository list of 2026-12-04, 879 parcels (PDF) | **Built:** `pa.monroe.repository_sales`. The 2026 judicial sale list was not added |
+| Benton AR assessor parcels | 176,878 rows with owner, mailing address and values | **Built:** `ar.benton.parcels` |
+| San Miguel NM assessor parcels | 29,804 polygons with owner | **Built:** `nm.san_miguel.parcels` |
+| Cambria PA Tax Claim | The page answers but links no sale list | Nothing to load |
+| Wayne NC tax foreclosure sales | The page links each sale's notice (the latest 2026-12-09) under `/CivicAlerts.aspx`; robots.txt closes that path to a list of AI crawlers and sets a 10 s crawl delay for all others | **Out**: the notices were not read |
+| Lawrence and Richland OH, Curry and Jefferson OR, Skamania WA, Rankin and Madison MS | A web search found no published 2026 delinquent or tax sale list from the county | Nothing found |
+| Clearfield, Westmoreland PA; White Pine NV | A web search found no published 2026 delinquent list | Nothing found |
+| West Virginia State Auditor delinquent land search | Back, robots.txt gives no rules, no CAPTCHA; the terms say the data is "for individual use only" and may not be resold | **Out** unless the owner rules otherwise |
+| Nevada statewide parcel layer (`arcgis.water.nv.gov`) | No owner field; the layer says its parcel data cannot be shared outside the department | **Out** |
 
 ## Adding a Compiled Technologies IDX county
 

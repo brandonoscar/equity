@@ -177,6 +177,48 @@ def test_pdf_blocks_keep_lines_and_runs_apart_and_join_groups() -> None:
     assert rows[1:] == [["DOE JANE // ROE JOHN", "18 LAKE CT 18-2", "October 27 2026"]]
 
 
+def test_pdf_blocks_lead_opens_a_block_above_its_start_line() -> None:
+    """lead: the owner line stands above the parcel number, and a location without a number
+    ('MAIN ST') is not taken for an owner; a heading is carried, not read into a block."""
+    lines = [(50, 700, "ELM TOWNSHIP"), (50, 688, "DOE JANE"), (50, 676, "03-99-000-0000/201459"),
+             (50, 664, "MAIN ST"), (50, 652, "$481.59"), (50, 640, "OAK BOROUGH"),
+             (50, 628, "ROE JOHN"), (50, 616, "13-13-220-6757/016712"), (50, 604, "9 LAKE CT"),
+             (50, 592, "$1,524.98")]  # fmt: skip
+    spec = {
+        "start": r"^[0-9]{2}-[0-9]{2}-",
+        "lead": 1,
+        "line_sep": " // ",
+        "carry": {"town": r"^(.*(?:TOWNSHIP|BOROUGH))$"},
+        "fields": {
+            "owner": r"^(.+?) // [0-9]{2}-",
+            "location": r"/[0-9]{6} // (.*?) // \$",
+            "amount": r"\$([0-9,.]+)$",
+        },
+    }
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [
+        ["DOE JANE", "MAIN ST", "481.59", "ELM TOWNSHIP"],
+        ["ROE JOHN", "9 LAKE CT", "1,524.98", "OAK BOROUGH"],
+    ]
+
+
+def test_held_county_tax_lists_fixtures() -> None:
+    """The lists of Lincoln NV and Elk, Delaware and Monroe PA: one lien per parcel."""
+    for sid, day, count, amounts in (
+        ("nv.lincoln.delinquent_taxes_fy2026", "2026-05-12", 25, True),
+        ("pa.elk.upset_sale", "2026-09-15", 25, True),
+        ("pa.delaware.upset_sale", None, 17, True),
+        ("pa.monroe.repository_sales", None, 25, False),  # the list prints no amount
+    ):
+        out = _fixture_rows(sid)
+        inst = [r for t, r in out if t == "instrument"]
+        assert len(inst) == count, sid
+        assert day is None or {str(r["recorded_on"]) for r in inst} == {day}
+        assert all((r["principal_amount"] is not None) == amounts for r in inst), sid
+        assert len([r for t, r in out if t == "instrument_parcel"]) == count
+        roles = [r["role"] for t, r in out if t == "instrument_party"]
+        assert roles.count("debtor") >= count and roles.count("creditor") == count
+
+
 def test_boston_tax_taking_fixture() -> None:
     out = _fixture_rows("ma.boston.tax_takings")
     inst = [r for t, r in out if t == "instrument"]
