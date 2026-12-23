@@ -139,6 +139,13 @@
    "names": "TESTOWNER 33635F",
    "received_on": "2026-01-30",
    "tax_sale_year": "2024"
+  },
+  {
+   "account_no": "02024322",
+   "excess": "30,616.34",
+   "names": "TESTOWNER 8652A2",
+   "received_on": "2026-04-23",
+   "tax_sale_year": "2024"
   }
  ],
  "url": "https://www.qac.org/DocumentCenter/View/26848"
