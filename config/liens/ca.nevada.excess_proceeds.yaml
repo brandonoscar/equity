@@ -33,7 +33,8 @@ parcel:   # 'Bundle 2 - 062-070-006-000/ 062-070-007-000': two parcels sold as o
   field: parcel_number
   split: "/"
   county_fips: "06057"
-  rewrite: {pattern: '^.*?([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})\s*$', replace: '\1'}
+  # = ca.nevada.parcels APN, twelve digits
+  rewrite: {pattern: '^.*?([0-9]{3})-([0-9]{3})-([0-9]{3})-([0-9]{3})\s*$', replace: '\1\2\3\4'}
 extra_pii: [purchaser]
 terms:
   url: https://www.nevadacountyca.gov/957/Auction-Property-Tax-Sale

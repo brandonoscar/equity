@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "APN": "001130002000",
+   "ExemptionCode": "E06",
+   "GrossRollValue": 131284,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191534265,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 131284,
+   "UseCode": "1000"
+  },
+  {
+   "APN": "001130004000",
+   "ExemptionCode": "E06",
+   "GrossRollValue": 194086,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191534266,
+   "RollYear": "2026",
+   "TotalImproveValue": 2785,
+   "TotalLandValue": 191301,
+   "UseCode": "1000"
+  },
+  {
+   "APN": "001130007000",
+   "ExemptionCode": "E06",
+   "GrossRollValue": 58761,
+   "MailingAddress": "6589 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191534267,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 58761,
+   "UseCode": "1000"
+  },
+  {
+   "APN": "001170013000",
+   "ExemptionCode": "",
+   "GrossRollValue": null,
+   "MailingAddress": null,
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191534268,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000"
+  },
+  {
+   "APN": "001170054000",
+   "ExemptionCode": "",
+   "GrossRollValue": null,
+   "MailingAddress": "8764 TEST ST",
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191534269,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000"
+  },
+  {
+   "APN": "001130009000",
+   "ExemptionCode": "",
+   "GrossRollValue": null,
+   "MailingAddress": "1037 TEST ST",
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191534270,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000"
+  },
+  {
+   "APN": "001190009000",
+   "ExemptionCode": "",
+   "GrossRollValue": 1146104,
+   "MailingAddress": "8010 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534271,
+   "RollYear": "2026",
+   "TotalImproveValue": 668561,
+   "TotalLandValue": 477543,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001200024000",
+   "ExemptionCode": "",
+   "GrossRollValue": 741783,
+   "MailingAddress": "4401 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534272,
+   "RollYear": "2026",
+   "TotalImproveValue": 423421,
+   "TotalLandValue": 318362,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001200026000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 229200,
+   "MailingAddress": "3491 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534273,
+   "RollYear": "2026",
+   "TotalImproveValue": 105000,
+   "TotalLandValue": 124200,
+   "UseCode": "0220"
+  },
+  {
+   "APN": "001210019000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 810402,
+   "MailingAddress": "7839 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534274,
+   "RollYear": "2026",
+   "TotalImproveValue": 487654,
+   "TotalLandValue": 322748,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001010020000",
+   "ExemptionCode": "",
+   "GrossRollValue": 532134,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191534275,
+   "RollYear": "2026",
+   "TotalImproveValue": 19176,
+   "TotalLandValue": 512958,
+   "UseCode": "1000"
+  },
+  {
+   "APN": "001170005000",
+   "ExemptionCode": "",
+   "GrossRollValue": null,
+   "MailingAddress": "998 TEST ST",
+   "MailingCityState": null,
+   "MailingZip": null,
+   "OBJECTID": 191534276,
+   "RollYear": "na",
+   "TotalImproveValue": null,
+   "TotalLandValue": null,
+   "UseCode": "7000"
+  },
+  {
+   "APN": "001200015000",
+   "ExemptionCode": "",
+   "GrossRollValue": 308191,
+   "MailingAddress": "7956 TEST ST",
+   "MailingCityState": "ROUGH & READY, CA",
+   "MailingZip": "95975",
+   "OBJECTID": 191534277,
+   "RollYear": "2026",
+   "TotalImproveValue": 129050,
+   "TotalLandValue": 179141,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001210026000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 316357,
+   "MailingAddress": "8617 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534278,
+   "RollYear": "2026",
+   "TotalImproveValue": 178043,
+   "TotalLandValue": 138314,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001220029000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 488259,
+   "MailingAddress": "5133 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534279,
+   "RollYear": "2026",
+   "TotalImproveValue": 334083,
+   "TotalLandValue": 154176,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001010032000",
+   "ExemptionCode": "",
+   "GrossRollValue": 402696,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191534280,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 402696,
+   "UseCode": "2000"
+  },
+  {
+   "APN": "001190008000",
+   "ExemptionCode": "",
+   "GrossRollValue": 430099,
+   "MailingAddress": "8876 TEST ST",
+   "MailingCityState": "SEBASTOPOL, CA",
+   "MailingZip": "95472",
+   "OBJECTID": 191534281,
+   "RollYear": "2026",
+   "TotalImproveValue": 273374,
+   "TotalLandValue": 156725,
+   "UseCode": "0150"
+  },
+  {
+   "APN": "001210018000",
+   "ExemptionCode": "",
+   "GrossRollValue": 468879,
+   "MailingAddress": "8023 TEST ST",
+   "MailingCityState": "RENO, NV",
+   "MailingZip": "89509",
+   "OBJECTID": 191534282,
+   "RollYear": "2026",
+   "TotalImproveValue": 218810,
+   "TotalLandValue": 250069,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001210021000",
+   "ExemptionCode": "",
+   "GrossRollValue": 250000,
+   "MailingAddress": "3425 TEST ST",
+   "MailingCityState": "MEADOW VISTA, CA",
+   "MailingZip": "95722",
+   "OBJECTID": 191534283,
+   "RollYear": "2026",
+   "TotalImproveValue": 75000,
+   "TotalLandValue": 175000,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001210025000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 568657,
+   "MailingAddress": "2222 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534284,
+   "RollYear": "2026",
+   "TotalImproveValue": 368862,
+   "TotalLandValue": 199795,
+   "UseCode": "0100"
+  },
+  {
+   "APN": "001200028000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 1076263,
+   "MailingAddress": "4859 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534285,
+   "RollYear": "2026",
+   "TotalImproveValue": 807541,
+   "TotalLandValue": 268722,
+   "UseCode": "0150"
+  },
+  {
+   "APN": "001220021000",
+   "ExemptionCode": "",
+   "GrossRollValue": 450840,
+   "MailingAddress": "5666 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534286,
+   "RollYear": "2026",
+   "TotalImproveValue": 0,
+   "TotalLandValue": 450840,
+   "UseCode": "1050"
+  },
+  {
+   "APN": "001220027000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 816738,
+   "MailingAddress": "5666 TEST ST",
+   "MailingCityState": "PENN VALLEY, CA",
+   "MailingZip": "95946",
+   "OBJECTID": 191534287,
+   "RollYear": "2026",
+   "TotalImproveValue": 571065,
+   "TotalLandValue": 245673,
+   "UseCode": "0150"
+  },
+  {
+   "APN": "001230031000",
+   "ExemptionCode": "",
+   "GrossRollValue": 351900,
+   "MailingAddress": "7048 TEST ST",
+   "MailingCityState": "NEVADA CITY, CA",
+   "MailingZip": "95959",
+   "OBJECTID": 191534288,
+   "RollYear": "2026",
+   "TotalImproveValue": 20400,
+   "TotalLandValue": 331500,
+   "UseCode": "1050"
+  },
+  {
+   "APN": "001271006000",
+   "ExemptionCode": "E01",
+   "GrossRollValue": 407584,
+   "MailingAddress": "1529 TEST ST",
+   "MailingCityState": "GRASS VALLEY, CA",
+   "MailingZip": "95945",
+   "OBJECTID": 191534289,
+   "RollYear": "2026",
+   "TotalImproveValue": 133246,
+   "TotalLandValue": 274338,
+   "UseCode": "0100"
+  }
+ ],
+ "layer": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County_1/FeatureServer/200",
+ "shapes": [
+  {
+   "centroid": [
+    -121.1914894,
+    39.3278219
+   ]
+  },
+  {
+   "centroid": [
+    -121.1979248,
+    39.3195535
+   ]
+  },
+  {
+   "centroid": [
+    -121.1999181,
+    39.3210468
+   ]
+  },
+  {
+   "centroid": [
+    -121.1963428,
+    39.2928505
+   ]
+  },
+  {
+   "centroid": [
+    -121.2391933,
+    39.2828181
+   ]
+  },
+  {
+   "centroid": [
+    -121.1899425,
+    39.3239997
+   ]
+  },
+  {
+   "centroid": [
+    -121.2135674,
+    39.281673
+   ]
+  },
+  {
+   "centroid": [
+    -121.1959801,
+    39.2778529
+   ]
+  },
+  {
+   "centroid": [
+    -121.1923479,
+    39.2829702
+   ]
+  },
+  {
+   "centroid": [
+    -121.2079743,
+    39.2782266
+   ]
+  },
+  {
+   "centroid": [
+    -121.2529856,
+    39.2699511
+   ]
+  },
+  {
+   "centroid": [
+    -121.2079604,
+    39.2974906
+   ]
+  },
+  {
+   "centroid": [
+    -121.1994569,
+    39.2751694
+   ]
+  },
+  {
+   "centroid": [
+    -121.2107931,
+    39.2766351
+   ]
+  },
+  {
+   "centroid": [
+    -121.2031906,
+    39.266915
+   ]
+  },
+  {
+   "centroid": [
+    -121.2549919,
+    39.2755233
+   ]
+  },
+  {
+   "centroid": [
+    -121.2108632,
+    39.2823096
+   ]
+  },
+  {
+   "centroid": [
+    -121.2061054,
+    39.2774654
+   ]
+  },
+  {
+   "centroid": [
+    -121.2117359,
+    39.2785168
+   ]
+  },
+  {
+   "centroid": [
+    -121.212288,
+    39.2755753
+   ]
+  },
+  {
+   "centroid": [
+    -121.1913334,
+    39.2797703
+   ]
+  },
+  {
+   "centroid": [
+    -121.1989755,
+    39.2711638
+   ]
+  },
+  {
+   "centroid": [
+    -121.2007754,
+    39.2668108
+   ]
+  },
+  {
+   "centroid": [
+    -121.2046282,
+    39.2594399
+   ]
+  },
+  {
+   "centroid": [
+    -121.2448532,
+    39.2645421
+   ]
+  }
+ ],
+ "where": "1=1"
+}
