@@ -668,6 +668,12 @@ co.el_paso.county_held_tax_liens:
 co.el_paso.tax_lien_sale:
   min_interval_s: 2.5
 
+co.gunnison.property_sales:
+  min_interval_s: 2.5
+
+co.boulder.recent_sales:
+  min_interval_s: 2.5
+
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
 

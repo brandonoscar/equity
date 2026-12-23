@@ -1,0 +1,36 @@
+source_id: co.boulder.recent_sales
+state: CO
+county_fips: "08013"
+# Boulder County CO Assessor "Recent Sales" workbooks, one per property type (apartment,
+# commercial, mixed use, residential and condominium, vacant land; 18,019 rows in all, sales
+# 2022-01-02 to 2026-11-23 on 2026-12-23): reception number, sale date and price, grantor
+# (who sold) and grantee (who bought), as the assessor's codes page defines them, with the
+# account, parcel number and situs address. The files name no deed type, so each sale is a
+# DEED labelled 'Assessor sale'. The same reception number is printed with and without a
+# leading zero, which is dropped. The current owner columns are left to the parcel source.
+# The date is the sale date, not the recording date.
+api: xlsx
+url: https://assets.bouldercounty.gov/wp-content/uploads/2026/03/ar-rec-2026-residential.xlsx
+link_from:
+  page: https://bouldercounty.gov/property-and-land/assessor/sales/recent/
+  pattern: "/ar-rec-\\d{4}-([a-z-]+)\\.xlsx$"
+  all: true
+date_field: sale_date
+rewrite:
+  reception_no: {pattern: "^0+(?=\\d)", replace: ""}
+uid: [reception_no, parcelnb]
+doc_type: DEED
+doc_type_raw: Assessor sale
+consideration: sale_price
+extra_pii: [property_address, current_owner_name, owner_name, care_of, mailing_addr1, mailing_addr2,
+            a_city_state_zip, subname]
+parties:
+  - {role: grantor, name: grantor}
+  - {role: grantee, name: grantee}
+parcel: {kind: pin, field: parcelnb, county_fips: "08013"}   # = co.statewide.parcels parcel_id
+terms:
+  url: https://bouldercounty.gov/property-and-land/assessor/sales/recent/
+  summary: "Boulder County CO Assessor public Excel downloads, no login, CAPTCHA or fee. The page's General Disclaimer says the data is not intended for assessment appeals; the assessor's download page disclaimer says it was developed for internal use with no warranties. Neither, nor the privacy policy, bars automated access or copying; the footer says All Rights Reserved; no separate terms of use found. bouldercounty.gov/robots.txt disallows nothing; assets.bouldercounty.gov/robots.txt answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

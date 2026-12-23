@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1590). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1592). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1590). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 39 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (8), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 21 | 41 | 11 | parcels (1), recorder (3), sales (4), court (6), tax (19), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 21 | 43 | 11 | parcels (1), recorder (3), sales (5), court (6), tax (19), other (9) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -254,6 +254,7 @@ Cost model as the source rows state it: free (1590). Adapters never log in or pa
 | Archuleta County | 08007 | Tax | `co.archuleta.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Tax | `co.boulder.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.construction_permits` | arcgis | free | by hand |  |  |  |  |  |
+| Boulder County | 08013 | Other | `co.boulder.recent_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.rental_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.voter_file` | bulk | free | by hand |  |  |  |  |  |
 | Chaffee County | 08015 | Parcels / owners | `co.chaffee.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -275,6 +276,7 @@ Cost model as the source rows state it: free (1590). Adapters never log in or pa
 | El Paso County | 08041 | Other | `co.el_paso.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Grand County | 08049 | Recorder index | `co.grand.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grand County | 08049 | Tax | `co.grand.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Gunnison County | 08051 | Sales / transfers | `co.gunnison.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Gunnison County | 08051 | Tax | `co.gunnison.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Jefferson County | 08059 | Court cases | `co.jefferson.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Jefferson County | 08059 | Tax | `co.jefferson.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
