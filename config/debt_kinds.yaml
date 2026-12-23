@@ -380,6 +380,7 @@ sources:
   ky.louisville.property_maintenance_violations: code_enforcement_charge   # citation amount
   ny.nyc.hpd_relocation_charges: code_enforcement_charge   # monthly relocation cost charged to the owner
   # foreclosure and housing
+  ny.westchester.notices_of_pendency: foreclosure   # lis pendens filed by an organization
   pa.allegheny.foreclosures: foreclosure
   pa.washington.sheriff_sales: foreclosure
   ny.nyc.hpd_litigation: housing_court_case

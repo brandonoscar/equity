@@ -196,8 +196,8 @@ def answer(body: str) -> dict[str, Any]:
     return data
 
 
-def listing(data: Mapping[str, Any]) -> list[dict[str, str]]:
-    """The result grid's rows. Raises when its columns are not the known ones."""
+def grid_cells(data: Mapping[str, Any]) -> list[tuple[list[str], str]]:
+    """The result grid's rows: (cells, HTML). Raises when its columns are not the known ones."""
     rows = _ROW.findall(str(data.get("gridHTML") or ""))
     if not rows:
         return []
@@ -207,9 +207,19 @@ def listing(data: Mapping[str, Any]) -> list[dict[str, str]]:
     out = []
     for row in rows[1:]:
         cells = [text(c) for c in _CELL.findall(row)]
-        link = _OPEN.search(row)
-        if len(cells) != len(COLUMNS) + 1 or link is None:
+        if len(cells) != len(COLUMNS) + 1:
             raise RuntimeError(f"unknown judgment grid row ({len(cells)} cells)")
+        out.append((cells, row))
+    return out
+
+
+def listing(data: Mapping[str, Any]) -> list[dict[str, str]]:
+    """A judgment search's rows."""
+    out = []
+    for cells, row in grid_cells(data):
+        link = _OPEN.search(row)
+        if link is None:
+            raise RuntimeError("a judgment grid row without its link")
         out.append({"file_no": cells[1], "defendant": cells[2], "plaintiff": cells[3],
                     "filed": cells[4], "type": cells[8], "token": link.group(2),
                     "detail": link.group(3)})  # fmt: skip
@@ -316,15 +326,18 @@ class WestchesterJudgments(Adapter):
                 self.client.sleep(wait)
         raise AssertionError("unreachable")
 
+    def ask_dates(self, first: date, last: date, name: str, kind: str) -> dict[str, Any]:
+        """A search of one kind of record ("monetory", "LPML") between two file dates."""
+        kinds = dict.fromkeys(("monetory", "declarotory", "LPML", "ML", "OtherLiens"), False)
+        return self.ask({"judgmentSearch": {
+            **kinds, kind: True, "indexno": "", "year": "", "lastname": name, "firstname": "",
+            "searhtype": BEGINS_WITH, "advancesearch": False, "plaintiffsearch": False,
+            "defendantsearch": True, "startdate": js_date(first), "enddate": js_date(last),
+        }})  # fmt: skip
+
     def search(self, day: date, name: str = ANY_NAME) -> tuple[list[dict[str, str]], int]:
         """(rows, true number of rows) for a search from `day` to `day`."""
-        when = js_date(day)
-        data = self.ask({"judgmentSearch": {
-            "monetory": True, "declarotory": False, "LPML": False, "ML": False,
-            "OtherLiens": False, "indexno": "", "year": "", "lastname": name, "firstname": "",
-            "searhtype": BEGINS_WITH, "advancesearch": False, "plaintiffsearch": False,
-            "defendantsearch": True, "startdate": when, "enddate": when,
-        }})  # fmt: skip
+        data = self.ask_dates(day, day, name, "monetory")
         rows, total = listing(data), int(data.get("totalCount") or 0)
         if len(rows) < min(total, int(data.get("displayCount") or 0)):
             raise RuntimeError(f"{self.source_id}: {len(rows)} rows shown of {total} on {day}")

@@ -136,6 +136,7 @@ from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.ny.westchester_judgments import WestchesterJudgments
+from equity.adapters.ny.westchester_pendency import WestchesterPendency
 from equity.adapters.odyssey_public_access import all_odyssey_public_access_adapters
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.osm_substations import OsmSubstations
@@ -373,6 +374,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     HamiltonJudgmentDockets,
     WestchesterJudgments,
+    WestchesterPendency,  # notices of pendency (foreclosures), the same site
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

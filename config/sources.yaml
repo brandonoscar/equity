@@ -120,6 +120,9 @@ oh.sandusky.judgment_liens:
 # one search per file date, then one request per judgment. The site states no rate.
 ny.westchester.civil_judgments:
   min_interval_s: 2.5
+# The same site's notices of pendency (ny/westchester_pendency.py): one search per week of filings.
+ny.westchester.notices_of_pendency:
+  min_interval_s: 4
 # Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/
 # odyssey_public_access.py; terms in config/courts_state/<source_id>.yaml): one search per filing
 # day, then one page per case of a kept type. The portals state no rate.

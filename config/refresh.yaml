@@ -378,7 +378,7 @@ rules:
               oh.portsmouth.municipal_civil_judgments, oh.rocky_river.municipal_civil_judgments,
               oh.sandusky.county_civil_judgments, oh.sandusky.judgment_liens,
               oh.south_euclid.municipal_civil_judgments,
-              ny.westchester.civil_judgments,
+              ny.westchester.civil_judgments, ny.westchester.notices_of_pendency,
               pa.centre.civil_judgments, pa.indiana.civil_judgments, pa.lebanon.civil_judgments,
               pa.lycoming.civil_judgments, tx.denton.county_civil_judgments,
               tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments,
