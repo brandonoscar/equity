@@ -292,6 +292,14 @@ Config keys:
                       per month in no date order; then: [{pattern, pick}, ...] follows more
                       hops (a dated folder in a dated folder: each hop's link is the next
                       page)
+  search_export       csv: {field, submit: {name: value}, target, values, max_rows}: the list
+                      is what the search page's own export button returns. Each of `values`
+                      (e.g. every first letter) is a partition {file: value}: `url` is read in
+                      a guest session, the search form is posted with the value in `field`,
+                      then the export postback `target`. An export of max_rows rows or more
+                      was cut off by the site, so it raises instead of loading part of a list
+  wide_first          csv: true: the first column's commas are not quoted, so a row with more
+                      cells than the header has its extra leading cells joined back
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -338,7 +346,7 @@ from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -350,6 +358,7 @@ from equity.adapters.state_parcels import (
     normalized_address,
     parcel_config,
 )
+from equity.adapters.tyler_selfservice import SessionTransport
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
@@ -756,6 +765,28 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
         rec = {h: (r[i].strip() if i < len(r) else "") for i, h in enumerate(head) if h}
         if any(rec.values()):
             out.append(rec)
+    return out
+
+
+HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)"[^>]*?value="([^"]*)"')
+
+
+def join_wide_first(table: list[list[str]], delimiter: str = ",") -> list[list[str]]:
+    """wide_first: the header without its blank trailing cells, and each row's extra leading
+    cells joined into the first column."""
+    header = list(table[0]) if table else []
+    while header and not header[-1].strip():
+        header.pop()
+    n = len(header)
+    out = [header]
+    for row in table[1:]:
+        cells = list(row)
+        while len(cells) > n and not cells[-1].strip():
+            cells.pop()
+        extra = len(cells) - n
+        out.append(
+            [delimiter.join(cells[: extra + 1]), *cells[extra + 1 :]] if extra > 0 else cells
+        )
     return out
 
 
@@ -1213,6 +1244,10 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
+        if client is None and self.config.get("search_export"):
+            session = SessionTransport()
+            client = PoliteClient(min_interval_s=2.0, user_agent=ua, transport=session.get,
+                                  post_transport=session.post)  # fmt: skip
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
@@ -1291,6 +1326,10 @@ class LienAdapter(Adapter):
         if self.api in FILE_APIS and (self.config.get("link_from") or {}).get("all"):
             for key in dict(self.file_links()):
                 yield {"file": key}  # one file per period, each replaced in full
+            return
+        if self.config.get("search_export"):
+            for value in self.config["search_export"]["values"]:
+                yield {"file": str(value)}  # one search's export, replaced in full
             return
         if self.api in FILE_APIS or self.config.get("single_partition"):
             yield {"file": "all"}  # one file or dataset, replaced in full each update
@@ -1445,6 +1484,25 @@ class LienAdapter(Adapter):
                 key = m.group(1) if m.groups() else m.group(0)
                 out.append((key, urllib.parse.quote(url, safe=":/?&=%#+,;@()~")))
         return out
+
+    def _search_export(self, value: str) -> Response:
+        """search_export: the export file of one search (see the module docstring)."""
+        spec = self.config["search_export"]
+        url = str(self.config["url"])
+        page = self.client.get(url)
+        steps = (
+            {str(k): str(v) for k, v in spec["submit"].items()},
+            {"__EVENTTARGET": str(spec["target"]), "__EVENTARGUMENT": ""},
+        )
+        for step in steps:
+            if page.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
+            text = page.content.decode("utf-8", errors="replace")
+            hidden = {k: html.unescape(v) for k, v in HIDDEN.findall(text)}
+            page = self.client.post_form(url, {**hidden, str(spec["field"]): value, **step})
+        if page.content.lstrip()[:1] == b"<":
+            raise LienConfigError(f"{self.source_id}: search {value!r} answered with a page")
+        return page
 
     def file_links(self) -> list[tuple[str, str]]:
         """link_from.all: (key, url) of every matching link on link_from.page, first per key."""
@@ -1632,6 +1690,8 @@ class LienAdapter(Adapter):
                 table, banner = self._pdf_table(content)
         elif self.api == "csv":
             table = csv_table(content, str(cfg.get("delimiter", ",")))
+            if cfg.get("wide_first"):
+                table = join_wide_first(table, str(cfg.get("delimiter", ",")))
             banner = " ".join(c for r in table[:head] for c in r if c)
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
@@ -1752,11 +1812,19 @@ class LienAdapter(Adapter):
             return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
-            url = self.file_url(request.params.get("file"))
-            resp = self.client.get(url)
+            export = self.config.get("search_export")
+            if export:
+                url = str(self.config["url"])
+                resp = self._search_export(str(request.params.get("file") or export["values"][0]))
+            else:
+                url = self.file_url(request.params.get("file"))
+                resp = self.client.get(url)
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
+            if export and len(rows_x) >= int(export["max_rows"]):
+                raise LienConfigError(f"{self.source_id}: {len(rows_x)} rows, the export's "
+                                      "limit: split the search further")  # fmt: skip
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,

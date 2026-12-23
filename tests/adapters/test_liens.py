@@ -870,6 +870,42 @@ def test_link_from_finds_the_current_file(tmp_path: Path) -> None:
         cls(_client({})).file_url()
 
 
+def test_search_export_reads_each_search_and_refuses_a_cut_off_one(tmp_path: Path) -> None:
+    from equity.adapters.http import PoliteClient
+
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/list/", portal=None, dataset=None,
+               parcel=None, county_fips="39049", released_on=None, date_field="y", uid="name",
+               wide_first=True,
+               search_export={"field": "q", "submit": {"go": "GO"}, "target": "lbExport",
+                              "values": ["A", "B"], "max_rows": 3},
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = b'<input type="hidden" name="__VIEWSTATE" id="v" value="a&amp;b" />'
+    files = {"A": b"Name,Amount,Y,\nACME, INC, THE,5.0,2026\nABLE CO,6.0,2025\n",
+             "B": b"Name,Amount,Y,\n" + b"BEE,1.0,2026\n" * 3}  # fmt: skip
+    posts: list[dict[str, str]] = []
+
+    def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        return (404, b"", "") if url.endswith("robots.txt") else (200, page, "text/html")
+
+    def post(
+        url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        form = dict(urllib.parse.parse_qsl(body.decode(), keep_blank_values=True))
+        posts.append(form)
+        return 200, files[form["q"]] if "__EVENTTARGET" in form else page, ""
+
+    a = cls(PoliteClient(transport=get, post_transport=post, sleep=lambda s: None))
+    assert list(a.partitions()) == [{"file": "A"}, {"file": "B"}]
+    rows = json.loads(a.fetch(FetchRequest({"file": "A"})).content)["rows"]
+    assert [(r["name"], r["amount"], r["y"]) for r in rows] == [
+        ("ACME, INC, THE", "5.0", "2026"), ("ABLE CO", "6.0", "2025")]  # fmt: skip
+    assert posts[0] == {"__VIEWSTATE": "a&b", "q": "A", "go": "GO"}
+    assert posts[1]["__EVENTTARGET"] == "lbExport" and "go" not in posts[1]
+    with pytest.raises(LienConfigError, match="limit"):
+        a.fetch(FetchRequest({"file": "B"}))
+
+
 def test_link_from_all_makes_one_partition_per_file(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
                parcel=None, county_fips="39049", released_on=None, date_field="d", uid="n",
