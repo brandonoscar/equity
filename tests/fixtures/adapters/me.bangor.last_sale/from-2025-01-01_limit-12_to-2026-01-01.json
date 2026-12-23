@@ -1,0 +1,102 @@
+{
+ "layer": "https://mapping.bangormaine.gov/server/rest/services/ParcelViewer/Parcels/FeatureServer/2",
+ "rows": [
+  {
+   "MAP_LOT": "047-035",
+   "OBJECTID": 8,
+   "RE_ACCT": 8,
+   "SALE_DATE": 1752019200000,
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "037-030",
+   "OBJECTID": 15,
+   "RE_ACCT": 15,
+   "SALE_DATE": 1742256000000,
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "048-230",
+   "OBJECTID": 26,
+   "RE_ACCT": 27,
+   "SALE_DATE": 1762473600000,
+   "SALE_PRICE": 565000,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "025-143",
+   "OBJECTID": 39,
+   "RE_ACCT": 40,
+   "SALE_DATE": 1761091200000,
+   "SALE_PRICE": 68500,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "053-132",
+   "OBJECTID": 47,
+   "RE_ACCT": 48,
+   "SALE_DATE": 1759363200000,
+   "SALE_PRICE": 215000,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "R35-009",
+   "OBJECTID": 49,
+   "RE_ACCT": 51,
+   "SALE_DATE": 1752796800000,
+   "SALE_PRICE": 240000,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "024-048-A",
+   "OBJECTID": 55,
+   "RE_ACCT": 58,
+   "SALE_DATE": 1760054400000,
+   "SALE_PRICE": 419900,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "033-025",
+   "OBJECTID": 60,
+   "RE_ACCT": 63,
+   "SALE_DATE": 1751932800000,
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "032-015",
+   "OBJECTID": 65,
+   "RE_ACCT": 69,
+   "SALE_DATE": 1747612800000,
+   "SALE_PRICE": 200000,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "R50-001-D",
+   "OBJECTID": 82,
+   "RE_ACCT": 86,
+   "SALE_DATE": 1765411200000,
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "Land + MoHo"
+  },
+  {
+   "MAP_LOT": "046-125",
+   "OBJECTID": 93,
+   "RE_ACCT": 97,
+   "SALE_DATE": 1747958400000,
+   "SALE_PRICE": 15000,
+   "SALE_TYPE": "Land + Bldg"
+  },
+  {
+   "MAP_LOT": "R15-022",
+   "OBJECTID": 94,
+   "RE_ACCT": 98,
+   "SALE_DATE": 1753747200000,
+   "SALE_PRICE": 0,
+   "SALE_TYPE": "Land + Bldg"
+  }
+ ],
+ "where": "(SALE_DATE >= DATE '2016-12-11') AND SALE_DATE >= DATE '2025-01-01' AND SALE_DATE < DATE '2026-01-01'"
+}
