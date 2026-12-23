@@ -1,0 +1,98 @@
+{
+ "attributes": [
+  {
+   "MAILADDR1": null,
+   "MAILADDR2": null,
+   "MAILADDRCITY": null,
+   "MAILADDRZIP": null,
+   "MAILINGADDRST": null,
+   "Name": " ",
+   "OBJECTID": 1,
+   "OWNERNAME1": null,
+   "OWNERNAME2": null,
+   "PROPERTYADDR": null
+  },
+  {
+   "MAILADDR1": null,
+   "MAILADDR2": null,
+   "MAILADDRCITY": null,
+   "MAILADDRZIP": null,
+   "MAILINGADDRST": null,
+   "Name": " ",
+   "OBJECTID": 2,
+   "OWNERNAME1": null,
+   "OWNERNAME2": null,
+   "PROPERTYADDR": null
+  },
+  {
+   "MAILADDR1": null,
+   "MAILADDR2": null,
+   "MAILADDRCITY": null,
+   "MAILADDRZIP": null,
+   "MAILINGADDRST": null,
+   "Name": " ",
+   "OBJECTID": 3,
+   "OWNERNAME1": null,
+   "OWNERNAME2": null,
+   "PROPERTYADDR": null
+  },
+  {
+   "MAILADDR1": null,
+   "MAILADDR2": null,
+   "MAILADDRCITY": null,
+   "MAILADDRZIP": null,
+   "MAILINGADDRST": null,
+   "Name": " ",
+   "OBJECTID": 4,
+   "OWNERNAME1": null,
+   "OWNERNAME2": null,
+   "PROPERTYADDR": null
+  },
+  {
+   "MAILADDR1": null,
+   "MAILADDR2": null,
+   "MAILADDRCITY": null,
+   "MAILADDRZIP": null,
+   "MAILINGADDRST": null,
+   "Name": " ",
+   "OBJECTID": 5,
+   "OWNERNAME1": null,
+   "OWNERNAME2": null,
+   "PROPERTYADDR": null
+  }
+ ],
+ "layer": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/15",
+ "shapes": [
+  {
+   "centroid": [
+    -105.8764107,
+    43.5731091
+   ]
+  },
+  {
+   "centroid": [
+    -105.5890588,
+    43.7143022
+   ]
+  },
+  {
+   "centroid": [
+    -105.2801151,
+    43.8538059
+   ]
+  },
+  {
+   "centroid": [
+    -105.2776693,
+    43.853779
+   ]
+  },
+  {
+   "centroid": [
+    -105.3651567,
+    43.8606662
+   ]
+  }
+ ],
+ "where": "1=1"
+}

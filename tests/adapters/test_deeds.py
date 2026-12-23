@@ -52,6 +52,19 @@ def _facts(cls: type, rows: list[dict[str, Any]]) -> list[tuple[str, dict[str, A
                                                                     body, ""))]  # fmt: skip
 
 
+def test_rewrite_from_fills_a_new_field_and_keeps_the_old_one(tmp_path: Path) -> None:
+    code = {"from": "bp", "pattern": r"^\d+\s+(\S+)\s+\d+$", "replace": r"\1"}
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, rewrite={"code": code}, uid=["doc", "bp"], doc_type_raw={"field": "code"},
+        doc_type={"field": "code", "default": "OTHER", "map": {"WD": "DEED"}})))  # fmt: skip
+    rows = [{"doc": n, "bp": bp, "rec": 20200102, "span": "1", "price": None, "seller": "A",
+             "buyer": "B"} for n, bp in enumerate(("12 WD 34", "12 QCNC 34", "none"))]  # fmt: skip
+    got = [r for t, r in _facts(cls, rows) if t == "instrument"]
+    assert [(r["doc_type_raw"], r["doc_type"]) for r in got] == [
+        ("WD", "DEED"), ("QCNC", "OTHER"), ("OTHER", "OTHER")]  # fmt: skip
+    assert cls()._derive(rows[0])["bp"] == "12 WD 34"
+
+
 def test_date_formats() -> None:
     assert ymd_date(20150121) == ymd_date("20150121") == ymd_date(20150121.0) == "2015-01-21"
     assert ymd_date("00000000") is None and ymd_date("99999999") is None
@@ -335,3 +348,20 @@ def test_cass_nd_sales_name_both_sides() -> None:
     assert all(r["parcel_uid"].startswith("38017-") for t, r in out if t == "instrument_parcel")
     kinds = cls.config["doc_type"]["map"]
     assert kinds["PRD"] == kinds["SHFD"] == "DEED" and not {"CD", "TODD", "COD"} & set(kinds)
+
+
+def test_wyoming_last_deeds_type_only_plain_deed_codes() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    for sid, fips in (
+        ("wy.converse.last_deed", "56009"),
+        ("wy.hot_springs.last_deed", "56017"),
+        ("wy.sheridan.last_deed", "56033"),
+    ):
+        (path,) = (FIXTURES / sid).glob("*.json")
+        out = _facts(by_id[sid], json.loads(path.read_text(encoding="utf-8"))["rows"])
+        deeds = [r for t, r in out if t == "instrument"]
+        assert {d["doc_type"] for d in deeds} == {"DEED", "OTHER"}
+        assert all(d["recorded_on"] and not d.get("consideration") for d in deeds)
+        lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+        assert len(lots) == len(deeds) and all(u.startswith(f"{fips}-") for u in lots)
+        assert not [t for t, _ in out if t == "party"]  # the layers name the owner, not the deed

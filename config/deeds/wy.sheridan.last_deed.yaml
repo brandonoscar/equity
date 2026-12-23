@@ -1,0 +1,37 @@
+source_id: wy.sheridan.last_deed
+state: WY
+county_fips: "56033"
+# Sheridan County WY parcels, the county's own digital parcel layer (assessor and GIS): the last
+# deed of each parcel with its date, book, document code and page ('567 WD 89') and, on most
+# rows, the receipt number. 17,451 dated rows of 19,194 on 2026-12-23, 11,035 of them since
+# 2016-12-11, up to 2026-12-14. No price.
+# The code has no key: WD, SWD (warranty deeds) and QC, QCD (quitclaim deeds) load as DEED. The
+# 9,019 rows without a code (newer records carry only a receipt number) and every other code (CONV,
+# QCNS, WDNS, AFF and so on) load as OTHER with the text kept.
+# deed_date is not explained: the receipt number starts with the same year on 9,068 of 9,286
+# rows. The layer names the present owner, not the parties to the deed, so no party is loaded;
+# wy.statewide.parcels has the owners. A deed of several parcels has one row per parcel.
+api: arcgis
+layer_url: https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, PIN, pidn, accountno, bookpage, deed_date, recpt_no]
+where: "deed_date >= DATE '1880-01-01'"
+date_field: deed_date
+date_format: {deed_date: epoch_ms}
+single_partition: true
+rewrite:
+  deed_code: {from: bookpage, pattern: '^\d+[\s_]+([A-Za-z]+)[\s_]+\d+$', replace: '\1'}
+uid: [pidn, accountno, recpt_no, bookpage, deed_date]
+doc_type:
+  field: deed_code
+  default: OTHER
+  map: {"WD": DEED, "SWD": DEED, "QC": DEED, "QCD": DEED}
+doc_type_raw: {field: deed_code}
+parties: []
+parcel: {kind: pin, field: pidn, county_fips: "56033"}   # = wy.statewide.parcels parcelnb
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e9bb2ba7cc5b4cadb2d8a480c349dbed
+  summary: "Sheridan County GIS public item 'Parcels' ('the official digital parcel data for Sheridan County, Wyoming'), free, no login, token or CAPTCHA. Licence text (read 2026-12-23): no warranty, an approximation, not survey-grade, user holds the county harmless; nothing on automated access, copying or commercial use. services5.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

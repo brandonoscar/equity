@@ -1,0 +1,36 @@
+source_id: wy.converse.last_deed
+state: WY
+county_fips: "56009"
+# Converse County WY 'Ownership' table in the county's public ArcGIS organisation (the layer its
+# property map reads, republished daily): the last deed of each parcel, with its date and the
+# county's book, document code and page ('1234 WD 567'). 7,966 dated rows of 11,604 on
+# 2026-12-23, 1940 to 2026; 5 more with mistyped years (0215, 2103) are not read. No price.
+# The code is not explained on the layer: WD, SWD, CWD (warranty deeds) and QC, QCD (quitclaim
+# deeds) load as DEED. CONV (1,528, all dated before 2006, records carried over from an older
+# system), QCNC, WDNS and every other code load as OTHER with the text kept.
+# The date is called deed_date: recording or signing day is not said. The table names the
+# present owner, not the parties to the deed, so no party is loaded; wy.statewide.parcels has
+# the owners. A deed of several parcels has one row per parcel.
+api: arcgis
+layer_url: https://services8.arcgis.com/bYfYRqfEIT1288d1/arcgis/rest/services/ConverseCountyWY_BeaconUpdated/FeatureServer/3
+order_by: [OBJECTID]
+select: [OBJECTID, pidn, accountno, bookpage, deed_date]
+where: "deed_date >= DATE '1901-01-01' AND deed_date < DATE '2100-01-01'"
+date_field: deed_date
+single_partition: true
+rewrite:
+  deed_code: {from: bookpage, pattern: '^`?\d+\s+(\S+)\s+\d+$', replace: '\1'}
+uid: [pidn, accountno, bookpage, deed_date]
+doc_type:
+  field: deed_code
+  default: OTHER
+  map: {"WD": DEED, "SWD": DEED, "CWD": DEED, "QC": DEED, "QCD": DEED}
+doc_type_raw: {field: deed_code}
+parties: []
+parcel: {kind: pin, field: pidn, county_fips: "56009"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fa97a0158ea94e06980ed0460aec1649
+  summary: "Public feature service in Converse County's own ArcGIS Online organisation (County of Converse, urlKey ConverseCountyWY), free, no login, token or CAPTCHA. The item has no licence, description or access note, so no term bars automated reading; none was found (read 2026-12-23). services8.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

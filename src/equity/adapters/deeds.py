@@ -31,6 +31,9 @@ equity.adapters.liens) plus:
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
+                  With from: another field, the named field is new and that one is kept: it
+                  holds the substituted text, or nothing when the pattern does not match
+                  ('123 WD 45' -> 'WD', the document code of a book-and-page text)
   price_needs_year  a sale number field that starts with the sale's two-digit year ('24-0431'):
                   the consideration is read only when that is the year of date_field, so a
                   price left from an earlier sale is not put on a later deed (First District
@@ -209,10 +212,11 @@ class DeedAdapter(LienAdapter):
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
                           else text_date(value, fmt))  # fmt: skip
         for field, spec in (self.config.get("rewrite") or {}).items():
-            value = row.get(field)
+            value = row.get(spec.get("from", field))
             if value is not None:
                 text = str(value).strip()
-                out[field] = re.sub(str(spec["pattern"]), str(spec["replace"]), text, count=1)
+                new, hits = re.subn(str(spec["pattern"]), str(spec["replace"]), text, count=1)
+                out[field] = new if hits or "from" not in spec else None
         done = super()._derive(out)
         if number := self.config.get("price_needs_year"):
             when = _date(done.get(self.config["date_field"]))

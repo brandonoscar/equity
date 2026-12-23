@@ -1,0 +1,33 @@
+source_id: wy.campbell.parcels
+state: WY
+# Campbell County WY (Gillette) parcels, in the Campbell County GIS Cooperative's own ArcGIS Online
+# organisation (the layer the county's property map reads, republished daily): owners, mailing
+# address, situs; 20,641 rows on 2026-12-23, several for a parcel drawn as several lots. No values.
+# It has the owner on parcels wy.statewide.parcels leaves blank (2,233 of its 20,513 Campbell
+# rows name no owner). Name is the same 14-digit number as the state layer's parcelnb, so both
+# give 56005-<number>; rows without it are not loaded.
+layer_url: https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/15
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "005"}
+fields:
+  parcel_id: Name           # 14 digits (= wy.statewide.parcels parcelnb)
+  owner1: OWNERNAME1
+  owner2: OWNERNAME2
+  mail_line1: MAILADDR1
+  mail_line2: MAILADDR2
+  mail_city: MAILADDRCITY
+  mail_state: MAILINGADDRST
+  mail_zip: MAILADDRZIP
+  situs_line1: PROPERTYADDR
+  situs_state: {const: WY}
+  tax_year: {as_retrieved: true}
+value_basis: "No value fields on the layer, so no assessment rows are written; it has no tax year either."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6234d3901fb44761b6d61a3075627b89
+  summary: "Public hosted layer in the Campbell County GIS Cooperative's ArcGIS Online organisation (urlKey CCGISCOOP: 'to build and share GIS information and tools with GIS fans everywhere'), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services3.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,36 @@
+source_id: wy.hot_springs.last_deed
+state: WY
+county_fips: "56017"
+# Hot Springs County WY assessor parcels, the county GIS office's public view ("Contains Assessor
+# parcels and lot lines ... Updated weekly from Greenwood Map Data"; last edited 2026-06-30): the
+# last deed of each parcel, with its date, book, document code and page ('123 WD 45-46'). 3,273
+# dated rows of 3,897 on 2026-12-23, 1,986 of them since 2016-12-11, up to 2026-06-24. No price.
+# The code has no key: WD, SWD (warranty deeds) and QC (quitclaim deeds) load as DEED and TODD as a
+# transfer on death deed; WDNC, QCNC, CONV, AFF, DEC and every other code, and the 241 rows without
+# one, load as OTHER with the text kept. The date is called deed_date: recording or signing day is
+# not said. The layer names the present owner, not the parties to the deed, so no party is loaded;
+# wy.statewide.parcels has the owners.
+api: arcgis
+layer_url: https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/Hot_Springs_County_Parcels_(View)/FeatureServer/1
+order_by: [FID]
+select: [FID, pidn, accountno, bookpage, deed_date]
+where: "deed_date >= DATE '1901-01-01'"
+date_field: deed_date
+date_format: {deed_date: epoch_ms}
+single_partition: true
+rewrite:
+  deed_code: {from: bookpage, pattern: '^\d+[\s_]+([A-Za-z]+)[\s_]+\d+(-\d+)?$', replace: '\1'}
+uid: [pidn, accountno, bookpage, deed_date]
+doc_type:
+  field: deed_code
+  default: OTHER
+  map: {"WD": DEED, "SWD": DEED, "QC": DEED, "TODD": TRANSFER_ON_DEATH_DEED}
+doc_type_raw: {field: deed_code}
+parties: []
+parcel: {kind: pin, field: pidn, county_fips: "56017"}   # = wy.statewide.parcels parcelnb
+terms:
+  url: https://www.arcgis.com/home/item.html?id=affea17a044b4637af47ba8ea66dea7d
+  summary: "Hot Springs County GIS public item 'Hot Springs County Parcels (View)' (owner HSC_GIS_ADMIN), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services5.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

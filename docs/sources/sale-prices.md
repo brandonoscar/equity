@@ -72,6 +72,9 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
+| WY | `wy.converse.last_deed` | Converse County | last deed of each parcel | 1940 on | 7,966 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.sheridan.last_deed` | Sheridan County | last deed of each parcel | 1892 on | 17,376 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.hot_springs.last_deed` | Hot Springs County | last deed of each parcel | to June 2026 | 3,273 (loaded 2026-12-23; no price) | none | `WY` |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -245,6 +248,7 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `sd.beadle.last_deed` | `SD` | RECORD = `sd.beadle.parcels` PARCEL_ID (40 of 40 tested, 2026-12-23) |
 | `sd.pennington.last_deed` | `SD` | the owner layer itself |
 | `nd.cass.property_sales` | none | GISPIN, 14 digits; no Cass County parcel layer is loaded on this branch |
+| `wy.converse.last_deed`, `wy.sheridan.last_deed`, `wy.hot_springs.last_deed` | `WY` | the 14-digit state parcel number = `wy.statewide.parcels` parcelnb (58, 59 and 56 of 60 tested, 2026-12-23) |
 | `sd.minnehaha.*` sales (7) | `SD` | TAG = `sd.minnehaha.parcels` TAG inside Sioux Falls (26 to 36 of 40 tested per layer, 2026-12-23), `sd.minnehaha_county.parcels` TAG outside it |
 | `sd.lincoln.property_sales` | `SD` | PARCEL_ID = `sd.lincoln.parcels` Parcel_ID (45 of the 51 newest parcel ids tested were on the layer, 2026-12-23) |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |

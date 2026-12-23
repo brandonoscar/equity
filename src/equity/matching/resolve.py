@@ -2365,8 +2365,11 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": ["nd.eddy.tax_foreclosure"], "owners": ["nd.statewide.parcels"],
            "courts": FEDERAL_COURTS},
-    # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
-    "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
+    # The counties' own owner layers fill the parcels the statewide layer leaves blank.
+    "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels",
+                                     "wy.campbell.parcels", "wy.converse.parcels",
+                                     "wy.hot_springs.parcels", "wy.sheridan.parcels"],
+           "deeds": ["wy.converse.last_deed", "wy.sheridan.last_deed", "wy.hot_springs.last_deed"],
            "courts": FEDERAL_COURTS},
     "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
