@@ -52,6 +52,8 @@ from equity.schema.ids import stable_id
 
 CACHE_DIR = Path("data") / "work" / "tx_cad"
 CHUNK = 32 << 20  # bytes per Range request when a member is streamed
+
+BATCH = 4_000  # accounts read from the cache at a time
 TAIL = 1 << 20  # bytes read from a zip's end for its central directory
 
 # -- zip members over HTTP Range ----------------------------------------------------------
@@ -340,7 +342,9 @@ class CadRollAdapter(Adapter):
             keys = slice_keys(con, self.key_table, self.key_column, index, slices)
             if p.get("limit"):
                 keys = keys[: int(p["limit"])]
-            rows = self.roll_rows(con, keys, meta)
+            # Read in batches: a slice's raw rows are never all in memory at once.
+            rows = [r for i in range(0, len(keys), BATCH)
+                    for r in self.roll_rows(con, keys[i : i + BATCH], meta)]  # fmt: skip
         finally:
             con.close()
         if index == slices - 1 and not p.get("limit"):

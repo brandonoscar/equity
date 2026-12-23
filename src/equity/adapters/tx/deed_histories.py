@@ -174,7 +174,7 @@ class FortBendDeeds(DeedHistory):
     source_id: ClassVar[str] = "tx.fort_bend.deeds"
     county: ClassVar[str] = "48157"
     label: ClassVar[str] = "Fort Bend CAD"
-    slices: ClassVar[int] = 8
+    slices: ClassVar[int] = 40
     member: ClassVar[str] = "Property Data - Sales.zip"
     page: ClassVar[str] = "https://www.fbcad.org/certified-and-supplements-reports/"
     # DG, DSW, DW: general, special and plain warranty deed (WVL: with vendor's lien); DQ
@@ -227,7 +227,7 @@ class BrazoriaSales(DeedHistory):
     source_id: ClassVar[str] = "tx.brazoria.sales"
     county: ClassVar[str] = "48039"
     label: ClassVar[str] = "Brazoria CAD"
-    slices: ClassVar[int] = 3
+    slices: ClassVar[int] = 8
     member: ClassVar[str] = "PROTAX_SalesExport_Exclude_Confidential_Sales.txt"
     page: ClassVar[str] = "https://brazoriacad.org/public-gis-and-property-data-downloads/"
     # WD warranty deed, DV deed with vendor's lien, QC quitclaim: 99% of the rows in the window

@@ -185,7 +185,7 @@ class _BellExport(CadRollAdapter):
 
 class BellCadRoll(_BellExport):
     source_id: ClassVar[str] = "tx.bell.cad_roll"
-    slices: ClassVar[int] = 4
+    slices: ClassVar[int] = 21
 
     def build(self) -> tuple[dict[str, tuple[Sequence[str], Iterable[Sequence[str | None]]]],
                              dict[str, Any]]:  # fmt: skip
@@ -226,7 +226,7 @@ def roll_row(recs: Sequence[Mapping[str, str]], year: int | None) -> dict[str, A
 
 class BellSales(_BellExport):
     source_id: ClassVar[str] = "tx.bell.sales"
-    slices: ClassVar[int] = 6
+    slices: ClassVar[int] = 16
     key_table: ClassVar[str] = "sale"
     key_column: ClassVar[str] = "parcel_id"
     pii_fields: ClassVar[tuple[str, ...]] = ("grantor", "grantee")

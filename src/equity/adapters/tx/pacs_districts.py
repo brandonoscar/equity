@@ -161,7 +161,7 @@ class KaufmanCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.kaufman.cad_roll"
     county: ClassVar[str] = "48257"
     label: ClassVar[str] = "Kaufman CAD"
-    slices: ClassVar[int] = 3
+    slices: ClassVar[int] = 13
     page: ClassVar[str] = "https://kaufman-cad.org/public-info/"
     title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Full Roll Download", re.I)
     terms: ClassVar[str] = (
@@ -177,7 +177,7 @@ class BrazosCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.brazos.cad_roll"
     county: ClassVar[str] = "48041"
     label: ClassVar[str] = "Brazos CAD"
-    slices: ClassVar[int] = 3
+    slices: ClassVar[int] = 11
     page: ClassVar[str] = "https://brazoscad.org/certified-data-downloads/"
     title: ClassVar[re.Pattern[str]] = re.compile(r"Download (20\d\d) Certified Data", re.I)
     terms: ClassVar[str] = (
@@ -192,7 +192,7 @@ class CameronCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.cameron.cad_roll"
     county: ClassVar[str] = "48061"
     label: ClassVar[str] = "Cameron CAD"
-    slices: ClassVar[int] = 5
+    slices: ClassVar[int] = 25
     page: ClassVar[str] = "https://www.cameroncad.org/Pages/Data"
     title: ClassVar[re.Pattern[str]] = re.compile(
         r"/cameron-(20\d\d)-certified-appraisal-export-(\d{8})\.zip", re.I)  # fmt: skip
@@ -211,7 +211,7 @@ class JeffersonCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.jefferson.cad_roll"
     county: ClassVar[str] = "48245"
     label: ClassVar[str] = "Jefferson CAD"
-    slices: ClassVar[int] = 4
+    slices: ClassVar[int] = 18
     page: ClassVar[str] = "https://jcad.org/data-download/"
     title: ClassVar[re.Pattern[str]] = re.compile(r"/SUPL_GRP_(20\d\d)_(\d+)_PUBLIC\.zip", re.I)
     terms: ClassVar[str] = (
