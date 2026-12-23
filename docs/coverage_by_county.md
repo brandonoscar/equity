@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1578). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1585). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1578). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 26 | 84 | 3 | parcels (18), recorder (4), sales (16), court (5), tax (17), liens (3), other (21) | parcels (1), other (2) |
+| OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (16), court (5), tax (18), liens (3), other (21) | parcels (1), other (2) |
 | OK | 77 | 5 | 7 | 5 | parcels (3), sales (2), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 19 | 32 | 9 | parcels (9), recorder (12), sales (5), court (2), other (4) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 19 | 62 | 6 | parcels (15), recorder (3), sales (7), court (12), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -60,7 +60,7 @@ Cost model as the source rows state it: free (1578). Adapters never log in or pa
 | VA | 133 | 25 | 48 | 4 | parcels (23), sales (11), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 18 | 35 | 11 | parcels (8), recorder (6), sales (5), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
-| WI | 72 | 15 | 20 | 1 | sales (2), court (1), tax (13), other (4) | parcels (1) |
+| WI | 72 | 21 | 26 | 1 | sales (2), court (1), tax (19), other (4) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
@@ -1182,6 +1182,7 @@ Cost model as the source rows state it: free (1578). Adapters never log in or pa
 | Summit County | 39153 | Parcels / owners | `oh.summit.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Summit County | 39153 | Sales / transfers | `oh.summit.parcel_sales_2014_2020` | arcgis | free | by hand |  |  |  |  |  |
 | Summit County | 39153 | Tax | `oh.summit.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Trumbull County | 39155 | Tax | `oh.trumbull.delinquent_taxes` | arcgis | free | every 168 h, listing |  |  |  |  |  |
 | Tuscarawas County | 39157 | Parcels / owners | `oh.tuscarawas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscarawas County | 39157 | Sales / transfers | `oh.tuscarawas.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Union County | 39159 | Parcels / owners | `oh.union.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1664,19 +1665,25 @@ Cost model as the source rows state it: free (1578). Adapters never log in or pa
 | Calumet County | 55015 | Tax | `wi.calumet.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Clark County | 55019 | Tax | `wi.clark.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Dane County | 55025 | Other | `wi.madison.outstanding_checks` | bulk | free | by hand |  |  |  |  |  |
+| Iron County | 55051 | Tax | `wi.iron.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Lafayette County | 55065 | Tax | `wi.lafayette.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lincoln County | 55069 | Sales / transfers | `wi.lincoln.last_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lincoln County | 55069 | Tax | `wi.lincoln.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Manitowoc County | 55071 | Tax | `wi.manitowoc.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Marathon County | 55073 | Tax | `wi.marathon.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Marinette County | 55075 | Tax | `wi.marinette.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Milwaukee County | 55079 | Court cases | `wi.milwaukee.foreclosure_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Milwaukee County | 55079 | Tax | `wi.milwaukee.delinquent_personal_property` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Milwaukee County | 55079 | Tax | `wi.milwaukee.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Milwaukee County | 55079 | Other | `wi.milwaukee.vacant_buildings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Oneida County | 55085 | Tax | `wi.oneida.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Outagamie County | 55087 | Sales / transfers | `wi.outagamie.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | Ozaukee County | 55089 | Tax | `wi.ozaukee.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Racine County | 55101 | Tax | `wi.racine.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Sauk County | 55111 | Tax | `wi.sauk.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Shawano County | 55115 | Tax | `wi.shawano.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Trempealeau County | 55121 | Tax | `wi.trempealeau.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Vilas County | 55125 | Tax | `wi.vilas.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Walworth County | 55127 | Tax | `wi.walworth.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Waupaca County | 55135 | Other | `wi.waupaca.comparative_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Wood County | 55141 | Tax | `wi.wood.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |

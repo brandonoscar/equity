@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "certificate_number": "36681",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 1078AF",
+   "parcel_number": "021904044000",
+   "real_estate_due": "0",
+   "sale_year": "2023",
+   "site_address": "7574 TEST ST",
+   "specials_due": "947.89",
+   "tax_description": "TESTOWNER 3BB295"
+  },
+  {
+   "certificate_number": "39066",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 1078AF",
+   "parcel_number": "021904044000",
+   "real_estate_due": "0",
+   "sale_year": "2024",
+   "site_address": "",
+   "specials_due": "1264.58",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "41566",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 1078AF",
+   "parcel_number": "021904044000",
+   "real_estate_due": "0",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "1410.6",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "44157",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 1078AF",
+   "parcel_number": "021904044000",
+   "real_estate_due": "0",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "575.24",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "11796",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "105.65",
+   "sale_year": "2015",
+   "site_address": "8400 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 3E7C7B"
+  },
+  {
+   "certificate_number": "15705",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "107.55",
+   "sale_year": "2016",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "19207",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "104.64",
+   "sale_year": "2017",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "22704",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "107.45",
+   "sale_year": "2018",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "25974",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "106.87",
+   "sale_year": "2019",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "29014",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "104.45",
+   "sale_year": "2020",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "31975",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "100.75",
+   "sale_year": "2021",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "34863",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "95.42",
+   "sale_year": "2022",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "36691",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "90.54",
+   "sale_year": "2023",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "39039",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "77.58",
+   "sale_year": "2024",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "41567",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "75.4",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "44158",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 290E32",
+   "parcel_number": "021904046000",
+   "real_estate_due": "95.75",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "41568",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER BA0D6F",
+   "parcel_number": "021905050250",
+   "real_estate_due": "4211.31",
+   "sale_year": "2025",
+   "site_address": "6879 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 8D42D9"
+  },
+  {
+   "certificate_number": "44159",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER BA0D6F",
+   "parcel_number": "021905050250",
+   "real_estate_due": "4870.75",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "44160",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER FB621A",
+   "parcel_number": "021905060090",
+   "real_estate_due": "80.38",
+   "sale_year": "2026",
+   "site_address": "4935 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 89D808"
+  },
+  {
+   "certificate_number": "44161",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 2B7B64",
+   "parcel_number": "031921032000",
+   "real_estate_due": "4159.48",
+   "sale_year": "2026",
+   "site_address": "3794 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 885F08"
+  },
+  {
+   "certificate_number": "44213",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 9E0358",
+   "parcel_number": "031922010020",
+   "real_estate_due": "977.14",
+   "sale_year": "2026",
+   "site_address": "3075 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 841E18"
+  },
+  {
+   "certificate_number": "44164",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 295A38",
+   "parcel_number": "031929002120",
+   "real_estate_due": "4138.28",
+   "sale_year": "2026",
+   "site_address": "4946 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 7744C4"
+  },
+  {
+   "certificate_number": "44166",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER 2DFBDA",
+   "parcel_number": "031929084220",
+   "real_estate_due": "5709.18",
+   "sale_year": "2026",
+   "site_address": "1625 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER BF5ABA"
+  },
+  {
+   "certificate_number": "44167",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER D7990C",
+   "parcel_number": "031929084221",
+   "real_estate_due": "105.63",
+   "sale_year": "2026",
+   "site_address": "7243 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER DBD5F8"
+  },
+  {
+   "certificate_number": "41573",
+   "municipality": "CITY OF BURLINGTON",
+   "owner_s": "TESTOWNER E227E6",
+   "parcel_number": "031929084284",
+   "real_estate_due": "2983.45",
+   "sale_year": "2025",
+   "site_address": "810 TEST ST",
+   "specials_due": "733.9",
+   "tax_description": "TESTOWNER 81A90C"
+  }
+ ],
+ "url": "https://ascent.racinecounty.gov/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

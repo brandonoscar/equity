@@ -2320,7 +2320,8 @@ STATES: dict[str, dict[str, Any]] = {
     "OH": {"debtors": ["oh.cleveland.civil_tickets", "oh.cincinnati.code_enforcement",
                        "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
                        "oh.hamilton.delinquent_taxes", "oh.lucas.forfeited_land_sale",
-                       "oh.mahoning.delinquent_taxes", "oh.medina.delinquent_taxes"],
+                       "oh.mahoning.delinquent_taxes", "oh.medina.delinquent_taxes",
+                       "oh.trumbull.delinquent_taxes"],
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
@@ -2342,14 +2343,19 @@ STATES: dict[str, dict[str, Any]] = {
     # PARCELID.
     # Calumet, Clark, Lincoln, Manitowoc, Marathon, Ozaukee, Trempealeau and Walworth: each
     # county's Ascent Land Records Counter Book (delinquent tax certificates), parcel number
-    # = PARCELID (Trempealeau's without its dashes). Sauk and Shawano print it without the
-    # municipality code; the report's municipality heading maps to it (parcel prefix).
+    # = PARCELID (Trempealeau's without its dashes). Sauk, Shawano, Iron and Racine print it
+    # without the municipality code; the report's municipality heading maps to it (parcel
+    # prefix; Racine's city ids also drop four leading zeros). Marinette, Oneida, Vilas and
+    # Lafayette print PARCELID as is.
     "WI-COUNTIES": {"debtors": ["wi.wood.delinquent_taxes", "wi.calumet.delinquent_taxes",
                                 "wi.clark.delinquent_taxes", "wi.lincoln.delinquent_taxes",
                                 "wi.manitowoc.delinquent_taxes", "wi.marathon.delinquent_taxes",
                                 "wi.ozaukee.delinquent_taxes", "wi.trempealeau.delinquent_taxes",
                                 "wi.walworth.delinquent_taxes", "wi.sauk.delinquent_taxes",
-                                "wi.shawano.delinquent_taxes"],
+                                "wi.shawano.delinquent_taxes", "wi.marinette.delinquent_taxes",
+                                "wi.oneida.delinquent_taxes", "wi.vilas.delinquent_taxes",
+                                "wi.lafayette.delinquent_taxes", "wi.racine.delinquent_taxes",
+                                "wi.iron.delinquent_taxes"],
                     "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS,
                     "deeds": ["wi.wood.transfer_returns", "wi.lincoln.last_sale"]},

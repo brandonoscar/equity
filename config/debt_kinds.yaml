@@ -339,6 +339,13 @@ sources:
   wi.walworth.delinquent_taxes: tax_delinquency  # Ascent Counter Book
   wi.sauk.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
   wi.shawano.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  wi.marinette.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.oneida.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.vilas.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.lafayette.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.racine.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  wi.iron.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
+  oh.trumbull.delinquent_taxes: tax_delinquency  # Trumbull County GIS, $1,000 and over
   oh.hamilton.delinquent_taxes: tax_delinquency
   dc.otr.delinquent_taxes: tax_delinquency
   az.maricopa.unsold_tax_liens: tax_lien

@@ -630,3 +630,34 @@ Not built:
 | WI | Burnett 'Delinquent Parcels' (DocumentCenter) | the host resets the connection; the county's DocumentCenter lists are PDFs. |
 | WI | Waushara delinquent parcel listing (municipalone.com) | 403 to plain requests. |
 | WI | Wood County Ascent (landrecords.co.wood.wi.us) | 403; Wood is built from the Treasurer's file. |
+
+### More county delinquent tax lists: Ascent /LandRecords servers and Trumbull OH (2026-12-23)
+
+Ascent Land Records also runs under `/LandRecords/` (not `/AscentLandRecords/`) on hosts named
+`ascent.<county>countywi.gov` / `.gov` / `.org`, which the earlier pass did not probe. Built,
+same Counter Book report and options, `WI-COUNTIES` run, parcel number = `wi.statewide.parcels`
+PARCELID (150-parcel samples): `wi.marinette` (150/150), `wi.oneida` (147), `wi.vilas` (147),
+`wi.lafayette` (all 150 parcels; `/AscentLandRecords/`), `wi.iron` (municipality heading
+prefix, 12 codes) and `wi.racine` (heading prefix, 18 codes; City of Racine ids drop four
+leading zeros; the old 'Town of Raymond' and 'Town of Yorkville' headings carry certificates
+issued before those towns became villages, and their parcels are under the village codes)
+`.delinquent_taxes`. Disclaimers are accuracy-only; robots.txt answers 404 on each host.
+
+`oh.trumbull.delinquent_taxes`: Trumbull County GIS 'Tax Delinquent Parcels' layer (parcels
+owing $1,000 or more, from the Treasurer's file of 2026-11-19), found by ArcGIS Online search;
+150/150 sampled parcel numbers are `oh.statewide.parcels` LocalParcelID. `OH` run.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| WI | Eau Claire Counter Book (`ascent.eauclairecounty.gov/LandRecords`, 1,019 certificates on 613 parcels, $1.93M) | prints the 19-digit tax parcel number, the statewide TAXPARCELID; PARCELID, the key the layer is read by, is the county's internal 9-digit number, which the report does not print: 0 of 150 sampled join (as Columbia). |
+| WI | Bayfield, Pierce, Polk, Kenosha Ascent hosts | answer, but the Counter Book report page is not served (404 or 403). |
+| WI | Marinette, Oneida, Racine, Vilas at `/AscentLandRecords/` | 404: the app is under `/LandRecords/` (built). |
+| OH | Trumbull 'Tax_Delinq.csv' table in the same service (22,127 rows, every amount) | its columns are shifted (the parcel number sits under district_name, the owner under lender_id); the $1,000-and-over layer is read instead. |
+| OH | Washington Township (Montgomery County) 'Twp Tax Delinquencies 08_26' (340 parcels) | a township fire district's copy of county treasurer data for one township; not the publisher. |
+| PA | Centre County 'TaxDelinquency' / upset sale layers | 8 and 40 rows, last edited 2026-07. |
+| LA | Bossier City 'Adjudicated_Property' (157 parcels) | adjudicated to the city: the debtor no longer holds title; small. |
+| TX | City of Tyler 'Delinquent Properties' (468) | the same city's earlier lien layer was judged a one-off; not re-checked here (time). |
+| FL | Hernando County county-held certificates (BIDCERAUTO.TXT) | served only by anonymous FTP; adapters read HTTP. |
+| IN, CO, KS, MS, MO, CA, FL | Delaware IN unsold, Lake CO 2026 lien sale, Wyandotte 2026 tax sale, Harrison MS auctions, St. Louis County post-third, LA County defaulted, Miami-Dade waste judgments layers | already configured (same layers or their successors). |

@@ -1,0 +1,255 @@
+{
+ "rows": [
+  {
+   "certificate_number": "2228",
+   "owner_s": "TESTOWNER 896EEF",
+   "parcel_number": "216.0094.0000",
+   "real_estate_due": "497.87",
+   "sale_year": "2025",
+   "site_address": "6593 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 8F73D8"
+  },
+  {
+   "certificate_number": "2432",
+   "owner_s": "TESTOWNER 896EEF",
+   "parcel_number": "216.0094.0000",
+   "real_estate_due": "2038.32",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2433",
+   "owner_s": "TESTOWNER DBB55C",
+   "parcel_number": "216.0097.0000",
+   "real_estate_due": "2791.28",
+   "sale_year": "2026",
+   "site_address": "1249 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 549DE2"
+  },
+  {
+   "certificate_number": "2233",
+   "owner_s": "TESTOWNER 708E33",
+   "parcel_number": "216.0270.0000",
+   "real_estate_due": "1617.5",
+   "sale_year": "2025",
+   "site_address": "8352 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 7FC67E"
+  },
+  {
+   "certificate_number": "2435",
+   "owner_s": "TESTOWNER 708E33",
+   "parcel_number": "216.0270.0000",
+   "real_estate_due": "1602.79",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2442",
+   "owner_s": "TESTOWNER 9FFC0F",
+   "parcel_number": "216.0309.0000",
+   "real_estate_due": "2389.05",
+   "sale_year": "2026",
+   "site_address": "7342 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 8B18AD"
+  },
+  {
+   "certificate_number": "2235",
+   "owner_s": "TESTOWNER BD0D49",
+   "parcel_number": "216.0368.0000",
+   "real_estate_due": "30.49",
+   "sale_year": "2025",
+   "site_address": "7588 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER B64D68"
+  },
+  {
+   "certificate_number": "2436",
+   "owner_s": "TESTOWNER BD0D49",
+   "parcel_number": "216.0368.0000",
+   "real_estate_due": "3389.77",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2438",
+   "owner_s": "TESTOWNER 6D49D4",
+   "parcel_number": "216.0523.0000",
+   "real_estate_due": "2738.14",
+   "sale_year": "2026",
+   "site_address": "6071 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 283294"
+  },
+  {
+   "certificate_number": "2439",
+   "owner_s": "TESTOWNER 666002",
+   "parcel_number": "216.0532.0000",
+   "real_estate_due": "3001.6",
+   "sale_year": "2026",
+   "site_address": "3536 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER F3ADEE"
+  },
+  {
+   "certificate_number": "2237",
+   "owner_s": "TESTOWNER 391CD8",
+   "parcel_number": "216.0535.0000",
+   "real_estate_due": "1859.11",
+   "sale_year": "2025",
+   "site_address": "2853 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER F911C8"
+  },
+  {
+   "certificate_number": "2445",
+   "owner_s": "TESTOWNER 391CD8",
+   "parcel_number": "216.0535.0000",
+   "real_estate_due": "1874.97",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2446",
+   "owner_s": "TESTOWNER D6BA75",
+   "parcel_number": "216.0547.0000",
+   "real_estate_due": "1045.6",
+   "sale_year": "2026",
+   "site_address": "2597 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 9AD528"
+  },
+  {
+   "certificate_number": "2440",
+   "owner_s": "TESTOWNER 388F93",
+   "parcel_number": "216.0927.0000",
+   "real_estate_due": "1803.94",
+   "sale_year": "2026",
+   "site_address": "5153 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 24DE1C"
+  },
+  {
+   "certificate_number": "2441",
+   "owner_s": "TESTOWNER 4A0E00",
+   "parcel_number": "216.0952.0000",
+   "real_estate_due": "1795.62",
+   "sale_year": "2026",
+   "site_address": "410 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 6B18FA"
+  },
+  {
+   "certificate_number": "2457",
+   "owner_s": "TESTOWNER 522C24",
+   "parcel_number": "281.0099.0000",
+   "real_estate_due": "1450.46",
+   "sale_year": "2026",
+   "site_address": "2143 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 91C900"
+  },
+  {
+   "certificate_number": "2449",
+   "owner_s": "TESTOWNER 5F5359",
+   "parcel_number": "281.0137.0000",
+   "real_estate_due": "1321.57",
+   "sale_year": "2026",
+   "site_address": "6364 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 6E674B"
+  },
+  {
+   "certificate_number": "2244",
+   "owner_s": "TESTOWNER B26980",
+   "parcel_number": "281.0321.0000",
+   "real_estate_due": "1590.78",
+   "sale_year": "2025",
+   "site_address": "4787 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 3D6517"
+  },
+  {
+   "certificate_number": "2451",
+   "owner_s": "TESTOWNER B26980",
+   "parcel_number": "281.0321.0000",
+   "real_estate_due": "1470.32",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "2453",
+   "owner_s": "TESTOWNER B26980",
+   "parcel_number": "281.0329.0000",
+   "real_estate_due": "1756.58",
+   "sale_year": "2026",
+   "site_address": "2663 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 310EF7"
+  },
+  {
+   "certificate_number": "2459",
+   "owner_s": "TESTOWNER F5363F",
+   "parcel_number": "281.0397.0000",
+   "real_estate_due": "22.5",
+   "sale_year": "2026",
+   "site_address": "8099 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER F7BF5F"
+  },
+  {
+   "certificate_number": "2454",
+   "owner_s": "TESTOWNER 2564DF",
+   "parcel_number": "281.0412.0000",
+   "real_estate_due": "81.51",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 52CA39"
+  },
+  {
+   "certificate_number": "2456",
+   "owner_s": "TESTOWNER AE14B6",
+   "parcel_number": "281.0613.2000",
+   "real_estate_due": "81.68",
+   "sale_year": "2026",
+   "site_address": "8781 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 5997F6"
+  },
+  {
+   "certificate_number": "2461",
+   "owner_s": "TESTOWNER 716581",
+   "parcel_number": "002.0333.1000",
+   "real_estate_due": "1.79",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER ED17A6"
+  },
+  {
+   "certificate_number": "2467",
+   "owner_s": "TESTOWNER 716581",
+   "parcel_number": "002.0336.2000",
+   "real_estate_due": "89.27",
+   "sale_year": "2026",
+   "site_address": "619 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 0CACDE"
+  }
+ ],
+ "url": "https://ascent.lafayettecountywi.org/AscentLandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

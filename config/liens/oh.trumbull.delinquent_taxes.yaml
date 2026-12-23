@@ -1,0 +1,43 @@
+source_id: oh.trumbull.delinquent_taxes
+state: OH
+county_fips: "39155"   # Trumbull County (Warren)
+# Trumbull County GIS (the county's own ArcGIS Server, arcgisweb.co.trumbull.oh.us), 'Tax
+# Delinquent Parcels' service, layer 'Delinquent Parcels =>1000', behind the county's public web
+# map 'Tax Delinquent Parcels Pay 2026-2027' (built from the Treasurer's delinquent file of
+# 2026-11-19/20): one row per parcel polygon owing $1,000 or more, with the parcel number, the
+# owner of record, the tax district, the charge types (Property, Special, Property+Special),
+# prior years' tax and interest, the current halves' tax and penalty, and the total due.
+# 7,149 rows on 7,127 parcels on 2026-12-23 (22 parcels drawn as two polygons repeat the same
+# row), $38.44M due, every row with prior years' tax above zero. 150 of 150 sampled parcel
+# numbers ('02-191095') found as LocalParcelID in oh.statewide.parcels for County 'Trumbull'
+# on 2026-12-23.
+# Delinquent real estate taxes are a lien on the parcel (ORC 5721.10); a senior lien, not a
+# judgment. No delinquency date is published, so the date is the day the list is read. No
+# paid or redeemed flag: a parcel paid below $1,000 drops off the layer. The owner cell joins
+# co-owners with 'J/S' (joint with survivorship) and names a transfer-on-death beneficiary
+# after 'T/D' (not an owner, cut). The same service's table 'Tax_Delinq.csv' (22,127 rows,
+# every amount) is not read: its columns are shifted (the parcel number sits under
+# district_name, the owner under lender_id). Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://arcgisweb.co.trumbull.oh.us/server/rest/services/Hosted/Tax_Delinquent_Parcels/FeatureServer/1
+single_partition: true
+order_by: [objectid]
+select: [objectid, parcel_number, owner_name, tax_district, district_name, charge_types,
+         prior_yrs_tax, prior_yrs_interest, total_tax, total_penalty___interest, total_due]
+listed_on: listed_on
+date_field: listed_on
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Trumbull County delinquent real estate tax
+amount: total_due
+parties:
+  - {role: debtor, name: owner_name, split: " J/S ", cut_at: " T/D "}
+  - {role: creditor, const: Trumbull County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "39155"}
+extra_pii: [owner_name]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eae9689119f144cf9b814052ed594651
+  summary: "Trumbull County GIS (Trumbull County, OH) public ArcGIS Server layer and ArcGIS Online item, free, no login, account or CAPTCHA. No licenseInfo, accessInformation or disclaimer on the item, its web map or the service; no use, purpose, redistribution or commercial restriction. arcgisweb.co.trumbull.oh.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

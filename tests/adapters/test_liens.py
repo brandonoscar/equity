@@ -1971,3 +1971,29 @@ def test_section_field_and_pin_prefix_rebuild_the_layer_id(tmp_path: Path) -> No
     with pytest.raises(LienConfigError, match="prefix needs a field and a map"):
         load_lien_config(_cfg(tmp_path, county_fips="55111", parcel={
             "kind": "pin", "field": "p", "prefix": {"field": "m"}}))  # fmt: skip
+
+
+def test_pin_rewrite_runs_before_the_heading_prefix(tmp_path: Path) -> None:
+    # Racine's Counter Book: city ids print with four leading zeros the layer drops (no code),
+    # town ids print without the municipality code the layer starts with. The rewrite is
+    # applied first, then the heading's code; a town id is not touched by the rewrite.
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/book.xlsx", portal=None, dataset=None,
+               released_on=None, county_fips="55101", section_field="municipality",
+               fill_down=["parcel_number", "owner_s"], skip_rows={"sale_year": r"^(?!\d{4}$)"},
+               year_dates=["sale_year"], date_field="sale_year",
+               uid=["parcel_number", "sale_year", "certificate_number"],
+               parcel={"kind": "pin", "field": "parcel_number", "county_fips": "55101",
+                       "rewrite": {"pattern": "^0000([0-9]{8})$", "replace": r"\1"},
+                       "prefix": {"field": "municipality", "map": {"TOWN OF TEST": "002"}}},
+               parties=[{"role": "debtor", "name": "owner_s"}])  # fmt: skip
+    book = _xlsx([
+        ["Parcel Number", "Site Address", "Owner(s)", "  Sale Year", "  Certificate Number"],
+        ["", "CITY OF TEST", "", "", ""],
+        ["000005566000", "1 TEST ST", "TESTOWNER A", "2025", "11"],
+        ["", "TOWN OF TEST", "", "", ""],
+        ["021919042000", "2 TEST ST", "TESTOWNER B", "2026", "12"],
+    ])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    out = _rows_of(cls, {"book.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "55101-05566000", "55101-002021919042000"]
