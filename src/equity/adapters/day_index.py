@@ -122,6 +122,9 @@ class DayIndexConfig:
     title_rule: str = "first"
     # Books dropped whole whatever a document's type: the letters its number starts with.
     excluded_prefixes: frozenset[str] = frozenset()
+    # The rows this site really returns at most, where that is less than its form offers
+    # (read by burlington_press).
+    answer_cap: int | None = None
 
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
@@ -177,6 +180,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         terms=d["terms"],
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
+        answer_cap=int(d["answer_cap"]) if d.get("answer_cap") is not None else None,
     )
 
 

@@ -31,7 +31,12 @@ range is searched again in two halves, down to one day; a day that still reaches
 partition search_capped. The site shows no count of its own: total is the rows read.
 
 Monmouth (oprs.co.monmouth.nj.us/oprs/clerk/) has 82 types, heads the two party columns by type
-(MORTGAGOR and MORTGAGEE), shows no qualifier, and allows at most 90 days a search.
+(MORTGAGOR and MORTGAGEE), shows no qualifier, and allows at most 90 days a search. It
+returns at most 1000 rows whatever "Total Records" asks for, and says nothing when it cuts an
+answer (measured 2026-12-23: mortgages of 2026-10-01..31 stopped at 10-06). Its config sets
+answer_cap, which turns on the strict reading: a range whose answer reaches the cap, or holds
+an exact multiple of 500 rows, is halved; a single day like that is searched town by town; and
+a day that still cannot be read whole stops the build.
 """
 
 from __future__ import annotations
@@ -51,6 +56,9 @@ PLATFORM = "burlington_press"
 # The most rows one search returns (the form's largest "Total Records" choice).
 ANSWER_CAP = 2000
 PAGE_SIZE = 100
+# The form's row limits are multiples of this: an answer of exactly so many rows may be cut.
+ROUND_ROWS = 500
+COUNTY_WIDE = "COUNTY WIDE"
 
 _FORM = "ClerkHome.aspx?op=basic"
 _P = "ctl00$ContentPlaceHolder1$"
@@ -138,6 +146,14 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
             "page": cells[at["page"]] or None,
         })  # fmt: skip
     return trs[0], rows
+
+
+def municipalities(form: str) -> list[str]:
+    """The towns of the form's municipality list, without its prompt and the county-wide entry."""
+    box = re.search(r'(?s)<select[^>]*name="[^"]*ddlMunTab2".*?</select>', form)
+    names = re.findall(r'<option[^>]*value="([^"]*)"', box.group()) if box else []
+    towns = [html.unescape(n) for n in names]
+    return [t for t in towns if t and t != COUNTY_WIDE and not t.startswith("Please Select")]
 
 
 def next_page(pager: str, current: int) -> str | None:
@@ -242,13 +258,15 @@ class BurlingtonPress(DayIndexAdapter):
         return self.search_range(day, day, all_pages)
 
     def _type_rows(
-        self, form: str, code: str, first: date, last: date, all_pages: bool
-    ) -> tuple[list[dict[str, Any]], int]:
-        """Every row of one type in [first, last], and the requests it took."""
+        self, form: str, code: str, first: date, last: date, all_pages: bool,
+        town: str = COUNTY_WIDE, stop_at_page: int | None = None,
+    ) -> tuple[list[dict[str, Any]], int, bool]:  # fmt: skip
+        """Every row of one type in [first, last], the requests it took, and whether reading
+        stopped because the first page already links to page `stop_at_page`."""
         url = self.search_url
         fields = hidden_fields(form)
         fields.update({
-            _P + "ddlMunTab2": "COUNTY WIDE", _P + "ddlDocTypeTab2": code,
+            _P + "ddlMunTab2": town, _P + "ddlDocTypeTab2": code,
             _P + "txtFromTab2": first.strftime("%m/%d/%Y"),
             _P + "txtToTab2": last.strftime("%m/%d/%Y"),
             _P + "ddlShowRecTab2": str(PAGE_SIZE), _P + "ddlTotalRecTab2": str(ANSWER_CAP),
@@ -260,6 +278,8 @@ class BurlingtonPress(DayIndexAdapter):
         if parsed is None:
             raise SearchRefused(f"{self.source_id}: {code} {first}..{last} is not a results page")
         pager, rows = parsed
+        if stop_at_page is not None and re.search(rf">{stop_at_page}</", pager):
+            return rows, requests, True
         while all_pages and rows:
             target = next_page(pager, current)
             if target is None:
@@ -274,6 +294,34 @@ class BurlingtonPress(DayIndexAdapter):
                                     " is not a results page")  # fmt: skip
             pager = parsed[0]
             rows = rows + parsed[1]
+        return rows, requests, False
+
+    def _maybe_cut(self, n: int) -> bool:
+        """Whether an answer of n rows may be missing some."""
+        cap = self.config.answer_cap
+        if cap is None:
+            return n >= ANSWER_CAP
+        return n >= cap or (n > 0 and n % ROUND_ROWS == 0)
+
+    def _by_town(
+        self, form: str, code: str, day: date, county: list[dict[str, Any]]
+    ) -> tuple[list[dict[str, Any]], int]:
+        """One type's rows of one day, town by town, for a day the county-wide search cuts
+        (its rows are `county`). Refused if a town is cut too, or if a document the county-wide
+        search did return is in no town's answer."""
+        rows: list[dict[str, Any]] = []
+        requests = 0
+        for town in municipalities(form):
+            got, n, _ = self._type_rows(form, code, day, day, True, town=town)
+            requests += n
+            if self._maybe_cut(len(got)):
+                raise SearchRefused(f"{self.source_id}: {code} {day} is cut at {len(got)} rows"
+                                    f" even for one town")  # fmt: skip
+            rows += got
+        lost = {r["number"] for r in county} - {r["number"] for r in rows}
+        if lost:
+            raise SearchRefused(f"{self.source_id}: {code} {day} is cut and {len(lost)} of its"
+                                " documents are in no town's answer")  # fmt: skip
         return rows, requests
 
     def search_range(self, first: date, last: date, all_pages: bool = True) -> DaySearch:
@@ -284,17 +332,25 @@ class BurlingtonPress(DayIndexAdapter):
             raise SearchRefused(f"{self.source_id}: the form names no document types")
         requests, capped, read = 1, False, 0
         docs: list[dict[str, Any]] = []
+        cap = self.config.answer_cap
+        full = cap // PAGE_SIZE if cap is not None and all_pages else None
         for code in codes:
             ranges = [(first, last)]
             while ranges:
                 a, b = ranges.pop(0)
-                rows, n = self._type_rows(form, code, a, b, all_pages)
+                rows, n, over = self._type_rows(form, code, a, b, all_pages,
+                                                stop_at_page=full if a < b else None)  # fmt: skip
                 requests += n
-                if all_pages and len(rows) >= ANSWER_CAP and a < b:
+                cut = over or (all_pages and self._maybe_cut(len(rows)))
+                if cut and a < b:
                     mid = a + (b - a) // 2
                     ranges[:0] = [(a, mid), (mid + timedelta(days=1), b)]
                     continue
-                capped = capped or (all_pages and len(rows) >= ANSWER_CAP)
+                if cut and cap is not None:
+                    rows, n = self._by_town(form, code, a, rows)
+                    requests += n
+                    cut = False
+                capped = capped or cut
                 read += len(rows)
                 docs.extend(merge_rows(rows, code))
         return DaySearch(total=read, unit="party rows", read=read,

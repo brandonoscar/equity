@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from collections import Counter
 from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime
 from typing import Any
@@ -1370,6 +1371,84 @@ def test_burlington_splits_a_capped_range_and_marks_a_capped_day(
                      ("06/01/2025", "06/01/2025"), ("06/02/2025", "06/02/2025"),
                      ("06/03/2025", "06/03/2025")]  # fmt: skip
     assert (found.cap, found.read) == (2, 4)
+
+
+def _bp_capped_site(
+    docs: dict[date, list[tuple[int, str]]], cap: int, towns: tuple[str, ...] = ("ONE", "TWO")
+) -> Handler:
+    """A PRESS site that offers 2000 rows, returns `cap` at most and never says so."""
+    box = "".join(f'<option value="{t}">{t}</option>'
+                  for t in ("Please Select a Municipality", *towns, "COUNTY WIDE"))  # fmt: skip
+    form_page = f'<select name="{bp._P}ddlMunTab2" id="m">{box}</select>' + _bp_form(("DEED",))
+    held: list[str] = []
+
+    def answer(cur: int) -> str:
+        last = (len(held) + bp.PAGE_SIZE - 1) // bp.PAGE_SIZE
+        pager = "".join(f"<span>{i}</span>" if i == cur else _bp_link(i, str(i))
+                        for i in range(1, last + 1))  # fmt: skip
+        return _bp_page(held[(cur - 1) * bp.PAGE_SIZE : cur * bp.PAGE_SIZE], pager=pager)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, form_page
+        if form.get("__EVENTTARGET"):
+            return 200, answer(int(form["__EVENTTARGET"][-2:]))
+        a, b = (datetime.strptime(form[bp._P + k] + "+0000", "%m/%d/%Y%z").date()
+                for k in ("txtFromTab2", "txtToTab2"))  # fmt: skip
+        town = form[bp._P + "ddlMunTab2"]
+        rows = [_bp_row(n, "DEED", "TESTOWNER A", "TESTOWNER B").replace(
+                    "6/2/2025", f"{d.month}/{d.day}/{d.year}")
+                for d in sorted(docs) if a <= d <= b
+                for n, t in docs[d] if town in ("COUNTY WIDE", t)]  # fmt: skip
+        held[:] = rows[:cap]
+        return 200, answer(1) if held else "<html>nothing found</html>"
+
+    return handler
+
+
+def _bp_monmouth(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
+                    state="NJ", county_fips="34025", answer_cap=1000)  # fmt: skip
+
+
+def _per_day(docs: list[dict[str, Any]]) -> Counter[str]:
+    return Counter(d["filed"] for d in docs)
+
+
+def test_burlington_press_reads_every_day_of_a_site_that_cuts_answers_in_silence() -> None:
+    first, last = date(2025, 6, 1), date(2025, 6, 30)
+    docs = {date(2025, 6, d): [(d * 10000 + i, "ONE") for i in range(120)] for d in range(1, 31)}
+    want = Counter({f"06/{d:02d}/2025": 120 for d in range(1, 31)})
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 1000))
+    found = a.search_range(first, last)  # type: ignore[attr-defined]
+    assert _per_day(found.docs) == want and found.cap is None
+    # without answer_cap the cut goes unseen: only the first days come back, with no flag
+    old, _ = _bp_adapter(_bp_capped_site(docs, 1000))
+    cut = old.search_range(first, last)  # type: ignore[attr-defined]
+    assert len(cut.docs) == 1000 and cut.cap is None and _per_day(cut.docs) != want
+
+
+def test_burlington_press_splits_an_answer_of_a_round_number_of_rows() -> None:
+    # the site starts to return 500 rows at most: below answer_cap, but a round number
+    docs = {date(2025, 6, d): [(d * 10000 + i, "ONE") for i in range(120)] for d in range(1, 11)}
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 500))
+    found = a.search_range(date(2025, 6, 1), date(2025, 6, 10))  # type: ignore[attr-defined]
+    assert set(_per_day(found.docs).values()) == {120} and len(found.docs) == 1200
+
+
+def test_burlington_press_reads_a_cut_day_by_town_or_stops() -> None:
+    day = date(2025, 6, 2)
+    towns = [(i, "ONE" if i % 2 else "TWO") for i in range(1400)]
+    a, _ = _bp_monmouth(_bp_capped_site({day: towns}, 1000))
+    assert len(a.search(day).docs) == 1400
+    one_town, _ = _bp_monmouth(_bp_capped_site({day: [(i, "ONE") for i in range(1400)]}, 1000))
+    with pytest.raises(di.SearchRefused, match="even for one town"):
+        one_town.search(day)
+    no_town, _ = _bp_monmouth(
+        _bp_capped_site({day: [(i, "ONE" if i % 2 else "ELSEWHERE") for i in range(1400)]}, 1000)
+    )
+    with pytest.raises(di.SearchRefused, match="in no town's answer"):
+        no_town.search(day)
 
 
 def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:

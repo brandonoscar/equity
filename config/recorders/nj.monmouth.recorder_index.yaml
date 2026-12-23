@@ -40,6 +40,8 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A month is loaded once its last day is this many days old (names are indexed after recording;
 # a built month is not re-read).
 index_lag_days: 7
+# The form offers 2000 rows but the site returns 1000 at most and says nothing (2026-12-23).
+answer_cap: 1000
 skip_names: ["PUBLIC", "THE PUBLIC"]
 terms:
   url: https://oprs.co.monmouth.nj.us/oprs/TermsOfUse.aspx
