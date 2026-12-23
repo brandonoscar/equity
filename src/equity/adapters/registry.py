@@ -133,6 +133,7 @@ from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.ny.westchester_judgments import WestchesterJudgments
 from equity.adapters.odyssey_public_access import all_odyssey_public_access_adapters
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.osm_substations import OsmSubstations
@@ -367,6 +368,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
     HamiltonJudgmentDockets,
+    WestchesterJudgments,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

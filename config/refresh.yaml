@@ -369,6 +369,7 @@ rules:
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              ny.westchester.civil_judgments,
               pa.centre.civil_judgments, pa.indiana.civil_judgments, pa.lebanon.civil_judgments,
               pa.lycoming.civil_judgments, tx.denton.county_civil_judgments,
               tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments,

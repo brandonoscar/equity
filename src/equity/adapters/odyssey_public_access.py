@@ -372,6 +372,10 @@ class SessionTransport:
             return conn
         return http.client.HTTPSConnection(host, timeout=timeout)
 
+    def follow(self, url: str, target: str) -> str:
+        """The address a redirect leads to."""
+        return urllib.parse.urljoin(url, target)
+
     def _send(
         self, req: urllib.request.Request, timeout: float
     ) -> tuple[http.client.HTTPResponse, bytes]:
@@ -414,7 +418,7 @@ class SessionTransport:
             self.jar.extract_cookies(resp, req)
             target = resp.headers.get("Location")
             if resp.status in (301, 302, 303) and target:
-                url, data = urllib.parse.urljoin(url, target), None
+                url, data = self.follow(url, target), None
                 continue
             body = decode_body(raw, resp.headers.get("Content-Encoding"))
             return resp.status, body, str(resp.headers.get("Content-Type", ""))

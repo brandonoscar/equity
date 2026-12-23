@@ -73,6 +73,7 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  ny.westchester.civil_judgments: court_judgment  # Westchester County NY Clerk judgment docket
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
   pa.centre.civil_judgments: court_judgment
   pa.dauphin.civil_judgments: court_judgment
