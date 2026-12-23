@@ -682,6 +682,7 @@ sources:
   ia.linn.delinquent_special_assessments: special_assessment
   ia.des_moines_city.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien
+  mn.arden_hills.unpaid_utility_charges: utility_lien
   mn.faribault_city.unpaid_utility_charges: utility_lien
   mn.lake_elmo.unpaid_utility_charges: utility_lien
   mn.monticello.unpaid_utility_charges: utility_lien

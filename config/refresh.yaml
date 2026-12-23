@@ -144,6 +144,7 @@ rules:
             mn.norman.delinquent_taxes,
             mn.washington.delinquent_taxes,
             mn.dor.revoked_sales_tax_permits,
+            mn.arden_hills.unpaid_utility_charges,
             mn.faribault_city.unpaid_utility_charges,
             mn.lake_elmo.unpaid_utility_charges,
             mn.monticello.unpaid_utility_charges,
