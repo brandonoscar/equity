@@ -263,6 +263,19 @@ def test_rows_name_the_debtor_and_type_a_judgment_by_what_the_page_says() -> Non
         "1 TEST ST", "TESTVILLE", "75000")  # fmt: skip
 
 
+def test_two_cases_of_a_day_with_one_number_stay_two_cases() -> None:
+    a = _adapter(Site({"10,20": _results(ALL)}))
+    fetched = a.fetch(DAY)
+    body = json.loads(fetched.content)
+    for case in body["cases"][:2]:
+        case["number"] = "2849"
+    t = _tables(a, replace(fetched, content=json.dumps(body).encode()))
+    uids = {c["case_uid"] for c in t["court_case"]}
+    assert {"tx.test:2849-11", "tx.test:2849-12", "tx.test:T-13"} <= uids
+    assert len({r["source_record_id"] for r in t["source_record"]}) == len(uids)
+    assert [c["case_number_norm"] for c in t["court_case"]][:2] == ["2849", "2849"]
+
+
 def test_event_codes_count_only_where_the_portal_is_configured_for_them() -> None:
     a = _adapter(Site({"10,20": _results(ALL[4:5])}), event_judgments=False)
     assert "judgment" not in _tables(a, a.fetch(DAY))

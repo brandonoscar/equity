@@ -734,12 +734,17 @@ class OdysseyPublicAccess(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         cfg = self.config
         today = fetched.retrieved_at.astimezone(UTC).date()
-        for case in json.loads(fetched.content)["cases"]:
-            number = re.sub(r"\s+", "", case["number"].upper())
+        cases = json.loads(fetched.content)["cases"]
+        numbers = [re.sub(r"\s+", "", c["number"].upper()) for c in cases]
+        used = Counter(numbers)
+        for case, number in zip(cases, numbers, strict=True):
             if self._kind(case["type"]) is None or not number:
                 continue
-            uid = f"{cfg.uid_prefix}:{number}"
-            ctx = RecordContext(fetched, cfg.county_fips, number, "civil_case", case)
+            # Two cases of one day may carry one number (Montgomery's old tax suits): the site's
+            # own case id then tells them apart.
+            key = number if used[number] == 1 else f"{number}-{case['case_id']}"
+            uid = f"{cfg.uid_prefix}:{key}"
+            ctx = RecordContext(fetched, cfg.county_fips, key, "civil_case", case)
             yield ctx.source_record()
             court = re.sub(r"[^a-z0-9]+", "_", case["court"].lower()).strip("_")
             filed = us_date(case["filed"])
