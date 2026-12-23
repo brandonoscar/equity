@@ -1,0 +1,575 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 61,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 115841"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8F8F3B",
+      "TESTOWNER 797DE7"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:55 PM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOC1552S294",
+   "number": "267384",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1043 P: 23"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 00E22F"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8B63B5",
+      "TESTOWNER 082399"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:53 PM"
+     ]
+    }
+   },
+   "desc": "TRANSFER ON DEATH DEED/REVOCATION",
+   "docid": "DOC1552S291",
+   "number": "267381",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1043 P: 15"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 55AE50"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 45F00C"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:48 PM"
+     ]
+    }
+   },
+   "desc": "GIFT DEED",
+   "docid": "DOC1552S290",
+   "number": "267380",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1043 P: 10"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D8DAAD"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER FD4CFD",
+      "TESTOWNER 821CF3",
+      "TESTOWNER BDCD03"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:19 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOC1552S284",
+   "number": "267375",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 870"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2462D9"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER CA2B17",
+      "TESTOWNER 432C76"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:15 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC1552S283",
+   "number": "267374",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 852"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C164F6"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6B5494",
+      "TESTOWNER CA249E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:10 PM"
+     ]
+    }
+   },
+   "desc": "ON-SITE SEWAGE FACILITY",
+   "docid": "DOC1552S281",
+   "number": "267372",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 845"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5381B5",
+      "TESTOWNER 44BDE6"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 831EFA"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:05 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE",
+   "docid": "DOC1552S280",
+   "number": "267371",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 842"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F9FA0A"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FF84AF"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:59 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC1552S278",
+   "number": "267369",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 815"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 989CFA",
+      "TESTOWNER A4A99F"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 216432"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:14 AM"
+     ]
+    }
+   },
+   "desc": "POWER ATTORNEY/REVOCATION",
+   "docid": "DOC1552S272",
+   "number": "267367",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 801"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BEE0BA"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1764D5",
+      "TESTOWNER 8B2547"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:32 AM"
+     ]
+    }
+   },
+   "desc": "EXECUTOR'S(TRIX)DEED",
+   "docid": "DOC1552S273",
+   "number": "267366",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 798"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AF1278 INC"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8B5B7E"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:20 AM"
+     ]
+    }
+   },
+   "desc": "RIGHT OF WAY/EASEMENT",
+   "docid": "DOC1552S259",
+   "number": "267359",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 768"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D7B0F7"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 44016F",
+      "TESTOWNER 7086A7"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:10 AM"
+     ]
+    }
+   },
+   "desc": "MINERAL DEED",
+   "docid": "DOC1552S230",
+   "number": "267335",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 712"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 19E485 CORP"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER A46AE2 CO",
+      "TESTOWNER D6ED8B"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:09 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT",
+   "docid": "DOC1552S229",
+   "number": "267334",
+   "related": [],
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 710"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 811AD5"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E646F3",
+      "TESTOWNER 88F6B6"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:07 AM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT/RELEASE",
+   "docid": "DOC1552S219",
+   "number": "267333",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 706"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A06966"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 4E1447 CORP"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:57 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOC1552S217",
+   "number": "267327",
+   "related": [],
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 685"
+  },
+  {
+   "cols": {
+    "Grantee / Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 82C94F LLC"
+     ]
+    },
+    "Grantor / Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FDA12B"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:48 AM"
+     ]
+    }
+   },
+   "desc": "STATE TAX LIEN/RELEASE",
+   "docid": "DOC1552S194",
+   "number": "267326",
+   "related": null,
+   "stamp": null,
+   "volref": "B: ORB V: 1042 P: 683"
+  }
+ ],
+ "search_id": "DOCSEARCH1618S1",
+ "total": 61
+}

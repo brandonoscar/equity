@@ -1,0 +1,121 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 8,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6964F4"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4E4A6A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:42 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF COMPLETION",
+   "docid": "DOC195S34",
+   "number": "20250001099",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 91C06F"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F0154 INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:25 PM"
+     ]
+    }
+   },
+   "desc": "LIEN - TAX",
+   "docid": "DOC195S33",
+   "number": "20250001098",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 104DE6",
+      "TESTOWNER 1684D5"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:22 PM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOC195S28",
+   "number": "20250001093",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4B2F7F"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D73756"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:26 AM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT",
+   "docid": "DOC195S22",
+   "number": "20250001092",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH477S3",
+ "total": 8
+}

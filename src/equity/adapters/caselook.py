@@ -48,7 +48,7 @@ from equity.adapters.psi_prothonotary import plain, us_date
 from equity.adapters.recorder_platform import ChallengeError
 
 PLATFORM = "caselook"
-PER_PAGE = 250  # the largest page the form offers; the busiest day seen lists 11 cards
+PER_PAGE = 250  # the largest page the form offers; a busier day has more pages
 
 _S = re.DOTALL
 _ACCEPT = re.compile(r'href="([^"]*\?accept=[^"]*)"')
@@ -123,6 +123,9 @@ class Caselook(CourtviewEservices):
     record_kind: ClassVar[str] = "caselook_case"
     search_page: ClassVar[str] = "records"
 
+    # Cases of a day with several result pages, read while their page was open.
+    _early: dict[str, dict[str, Any]] = {}  # noqa: RUF012 (search() gives each its own)
+
     def _open_session(self) -> str:
         """Accepts the disclaimer and returns the search form's token."""
         if self._transport is not None:
@@ -167,6 +170,20 @@ class Caselook(CourtviewEservices):
                     raise
         found = _FOUND.search(plain(page))
         cards = read_cards(page)
+        # The next pages belong to the session's last search. A case's link works only until the
+        # next results page is asked for, so a page's cases are read before it is left.
+        self._early = {}
+        number, more = 1, cards
+        while found is not None and len(cards) < int(found.group(1)):
+            for c in more:
+                if c["number"] not in self._early:
+                    self._early[c["number"]] = self.case(c["number"], c["link"])
+            number += 1
+            path = f"records/{self.config.department}?page={number}"
+            more = read_cards(self._get("", path, f"search {day} page {number}"))
+            if not more:
+                break
+            cards += more
         if found is None or int(found.group(1)) != len(cards):
             raise RuntimeError(f"{self.source_id}: search {day} lists {len(cards)} cards, not all")
         cases: dict[str, str] = {}
@@ -177,6 +194,8 @@ class Caselook(CourtviewEservices):
         return cases
 
     def case(self, number: str, link: str) -> dict[str, Any]:
+        if number in self._early:
+            return self._early.pop(number)
         page = self._get("", link, f"case {number}")
         docket = self._get("", link.replace("/record/", "/docket/"), f"docket {number}")
         kept = read_record(page, docket)

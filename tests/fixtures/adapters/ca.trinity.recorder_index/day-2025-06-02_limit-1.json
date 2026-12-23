@@ -1,0 +1,292 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 19,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 3BE21C",
+      "TESTOWNER 1B91FA",
+      "TESTOWNER 5ABF57"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:18 PM"
+     ]
+    }
+   },
+   "desc": "TRUST DEED",
+   "docid": "DOC160S72",
+   "number": "202501374",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 3BE21C",
+      "TESTOWNER 1B91FA",
+      "TESTOWNER 5ABF57"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 820245",
+      "TESTOWNER E1A5FC",
+      "TESTOWNER 885285",
+      "TESTOWNER 282027"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:18 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC160S71",
+   "number": "202501373",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AB6D6A"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:48 PM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOC160S65",
+   "number": "202501370",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "TRUST DEED",
+     "number": "201506373",
+     "recorded": "11/13/2015"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B8F9CF LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AB6D6A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:48 PM"
+     ]
+    }
+   },
+   "desc": "SUBSTITUTION OF TRUSTEE",
+   "docid": "DOC160S64",
+   "number": "202501370",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "TRUST DEED",
+     "number": "201506373",
+     "recorded": "11/13/2015"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A0F25F INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F93DA9",
+      "TESTOWNER 660362"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:37 PM"
+     ]
+    }
+   },
+   "desc": "JUDGEMENT ABSTRACT",
+   "docid": "DOC160S60",
+   "number": "202501367",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B633A3"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 461EAE"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:02 PM"
+     ]
+    }
+   },
+   "desc": "LIEN RELEASE STATE/COUNTY",
+   "docid": "DOC160S59",
+   "number": "202501366",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "LIEN STATE/COUNTY",
+     "number": "202400109",
+     "recorded": "01/23/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49D423"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90E94F"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:01 PM"
+     ]
+    }
+   },
+   "desc": "LIEN STATE/COUNTY",
+   "docid": "DOC160S58",
+   "number": "202501365",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 67BCC7",
+      "TESTOWNER DEBB03"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2B0FA8",
+      "TESTOWNER 8C56BA"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:53 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT DEATH",
+   "docid": "DOC160S57",
+   "number": "202501364",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E46B8B",
+      "TESTOWNER 1E0FF3"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AB5B8B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:44 AM"
+     ]
+    }
+   },
+   "desc": "DEED TRANSFER ON DEATH",
+   "docid": "DOC160S54",
+   "number": "202501363",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH4S1",
+ "total": 19
+}

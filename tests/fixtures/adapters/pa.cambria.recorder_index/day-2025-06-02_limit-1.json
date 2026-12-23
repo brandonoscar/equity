@@ -1,0 +1,233 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 61,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 13B0A5"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FC472C",
+      "TESTOWNER B26932"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:24 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC295S129",
+   "number": "2025-00004828",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 3CA0AF"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 176900"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:05 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOC295S126",
+   "number": "2025-00004825",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 64A076",
+      "TESTOWNER 544AE4",
+      "TESTOWNER CD9685"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 51EAA5"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:52 PM"
+     ]
+    }
+   },
+   "desc": "SATISFACTION OF MORTGAGE",
+   "docid": "DOC295S112",
+   "number": "2025-00004818",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "MORTGAGE",
+     "number": "2023-00004380",
+     "recorded": "05/16/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5C81ED",
+      "TESTOWNER 2C8D8C"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D67066 LLC",
+      "TESTOWNER F2AFF0"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:07 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF MORTGAGE",
+   "docid": "DOC295S69",
+   "number": "2025-00004791",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "MORTGAGE",
+     "number": "2019-00006924",
+     "recorded": "07/18/2019"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D7FFDA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 18F206 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:41 AM"
+     ]
+    }
+   },
+   "desc": "UCC CONTINUATION",
+   "docid": "DOC295S88",
+   "number": "2025-00004789",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0B6D67 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7167B8",
+      "TESTOWNER 4A7DCC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:25 AM"
+     ]
+    }
+   },
+   "desc": "LEASE",
+   "docid": "DOC295S74",
+   "number": "2025-00004786",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH54S1",
+ "total": 61
+}
