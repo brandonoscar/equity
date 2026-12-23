@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Address1": "8340 TEST ST",
+   "Address2": " ",
+   "Building": 69820,
+   "City": "JAY",
+   "Land": 33150,
+   "Location": "TESTOWNER 726F41",
+   "MAPLOT": "017-024-A",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER AB8F7B",
+   "SecondOwn": "TESTOWNER 4CFBAF",
+   "State": "ME",
+   "Total": 102970,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "7013 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "JAY",
+   "Land": 0,
+   "Location": "TESTOWNER 392AEC",
+   "MAPLOT": "013B-022-A",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 97C40C",
+   "SecondOwn": "TESTOWNER 1C709F",
+   "State": "ME",
+   "Total": 0,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "5024 TEST ST",
+   "Address2": " ",
+   "Building": 252870,
+   "City": "JAY",
+   "Land": 64510,
+   "Location": "TESTOWNER 4E0640",
+   "MAPLOT": "011-093-A",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 0A4DCB",
+   "SecondOwn": "TESTOWNER 3A37E0",
+   "State": "ME",
+   "Total": 317380,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "5923 TEST ST",
+   "Address2": " ",
+   "Building": 208380,
+   "City": "JAY",
+   "Land": 76630,
+   "Location": "TESTOWNER F8549C",
+   "MAPLOT": "011-093",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 7769D8",
+   "SecondOwn": "TESTOWNER B1D4E6",
+   "State": "ME",
+   "Total": 285010,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "9050 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "WESLEY CHAPEL",
+   "Land": 47700,
+   "Location": "TESTOWNER BD0CD1",
+   "MAPLOT": "011-093-B",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER DC3C30",
+   "SecondOwn": "TESTOWNER A9899D",
+   "State": "FL",
+   "Total": 47700,
+   "Zip": "33543"
+  },
+  {
+   "Address1": "1715 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "JAY",
+   "Land": 26950,
+   "Location": "TESTOWNER D2D338",
+   "MAPLOT": "009-053-A",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 827A02",
+   "SecondOwn": "TESTOWNER 9A8C41",
+   "State": "ME",
+   "Total": 26950,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "1715 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "JAY",
+   "Land": 34300,
+   "Location": "TESTOWNER 31C74D",
+   "MAPLOT": "009-053",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 827A02",
+   "SecondOwn": "TESTOWNER 9A8C41",
+   "State": "ME",
+   "Total": 34300,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "2751 TEST ST",
+   "Address2": " ",
+   "Building": 317620,
+   "City": "JAY",
+   "Land": 77340,
+   "Location": "TESTOWNER 5A44C7",
+   "MAPLOT": "007-046",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 510793",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 394960,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "4044 TEST ST",
+   "Address2": " ",
+   "Building": 165470,
+   "City": "JAY",
+   "Land": 85660,
+   "Location": "TESTOWNER 2E4856",
+   "MAPLOT": "005-093",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 752D9D",
+   "SecondOwn": "TESTOWNER 343D1F",
+   "State": "ME",
+   "Total": 251130,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "7571 TEST ST",
+   "Address2": " ",
+   "Building": 237450,
+   "City": "LIVERMORE",
+   "Land": 178280,
+   "Location": "TESTOWNER E5EAC5",
+   "MAPLOT": "005-011",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 4FC47C",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 415730,
+   "Zip": "04253"
+  },
+  {
+   "Address1": "7529 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "JAY",
+   "Land": 15950,
+   "Location": " ",
+   "MAPLOT": "005-106",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER D8CB20",
+   "SecondOwn": "TESTOWNER DFF225",
+   "State": "ME",
+   "Total": 15950,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "1519 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "SABATTUS",
+   "Land": 31360,
+   "Location": "TESTOWNER B5C879",
+   "MAPLOT": "005-012",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 8D21A7",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 31360,
+   "Zip": "04280"
+  },
+  {
+   "Address1": "1519 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "SABATTUS",
+   "Land": 31360,
+   "Location": "TESTOWNER B5C879",
+   "MAPLOT": "005-012",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 8D21A7",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 31360,
+   "Zip": "04280"
+  },
+  {
+   "Address1": "2355 TEST ST",
+   "Address2": " ",
+   "Building": 281530,
+   "City": "JAY",
+   "Land": 98690,
+   "Location": "TESTOWNER FDBACC",
+   "MAPLOT": "005-022",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER CDFFF0",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 380220,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "7529 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "JAY",
+   "Land": 15950,
+   "Location": " ",
+   "MAPLOT": "005-106",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER D8CB20",
+   "SecondOwn": "TESTOWNER DFF225",
+   "State": "ME",
+   "Total": 15950,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "8602 TEST ST",
+   "Address2": " ",
+   "Building": 264670,
+   "City": "JAY",
+   "Land": 81090,
+   "Location": "TESTOWNER 9C76F2",
+   "MAPLOT": "004-115-B",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 57D404",
+   "SecondOwn": "TESTOWNER B0E3C1",
+   "State": "ME",
+   "Total": 345760,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "8317 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "Jay",
+   "Land": 46180,
+   "Location": "TESTOWNER 00E1D3",
+   "MAPLOT": "004-022",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER F0C84A",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 46180,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "4051 TEST ST",
+   "Address2": " ",
+   "Building": 113300,
+   "City": "JAY",
+   "Land": 47610,
+   "Location": "TESTOWNER 4189B7",
+   "MAPLOT": "018-053-A",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 00010D",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 160910,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "2347 TEST ST",
+   "Address2": " ",
+   "Building": 242640,
+   "City": "JAY",
+   "Land": 58120,
+   "Location": "TESTOWNER 53F111",
+   "MAPLOT": "014-020-B",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER D45CAC",
+   "SecondOwn": "TESTOWNER 0DCE7C",
+   "State": "ME",
+   "Total": 300760,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "1033 TEST ST",
+   "Address2": " ",
+   "Building": 234270,
+   "City": "JAY",
+   "Land": 51480,
+   "Location": "TESTOWNER 2BD110",
+   "MAPLOT": "006-071-A",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER DB61A6",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 285750,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "8240 TEST ST",
+   "Address2": " ",
+   "Building": 271180,
+   "City": "JAY",
+   "Land": 86030,
+   "Location": "TESTOWNER BA39B3",
+   "MAPLOT": "005-023-A",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER AAA0DA",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 357210,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "8622 TEST ST",
+   "Address2": " ",
+   "Building": 315140,
+   "City": "LIVERMORE FALLS",
+   "Land": 72550,
+   "Location": "TESTOWNER A5D954",
+   "MAPLOT": "004-043-A",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER F880FF",
+   "SecondOwn": "TESTOWNER F744A1",
+   "State": "ME",
+   "Total": 387690,
+   "Zip": "04254"
+  },
+  {
+   "Address1": "8423 TEST ST",
+   "Address2": " ",
+   "Building": 0,
+   "City": "CHESTERVILLE",
+   "Land": 24500,
+   "Location": " ",
+   "MAPLOT": "004-026-A",
+   "OBJECTID": 26,
+   "Owner": "TESTOWNER 3CA197",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 24500,
+   "Zip": "04938"
+  },
+  {
+   "Address1": "1353 TEST ST",
+   "Address2": " ",
+   "Building": 90770,
+   "City": "JAY",
+   "Land": 38370,
+   "Location": "TESTOWNER B69DB6",
+   "MAPLOT": "015-139",
+   "OBJECTID": 31,
+   "Owner": "TESTOWNER 545A47",
+   "SecondOwn": " ",
+   "State": "ME",
+   "Total": 129140,
+   "Zip": "04239"
+  },
+  {
+   "Address1": "121 TEST ST",
+   "Address2": " ",
+   "Building": 256700,
+   "City": "JAY",
+   "Land": 52660,
+   "Location": "TESTOWNER 05AC4A",
+   "MAPLOT": "007A-024",
+   "OBJECTID": 32,
+   "Owner": "TESTOWNER EB297B",
+   "SecondOwn": "TESTOWNER 6E9212",
+   "State": "ME",
+   "Total": 309360,
+   "Zip": "04239"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/vfhM7woOAO8uPvIR/arcgis/rest/services/Jay2025wTrio/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -70.1977534,
+    44.4873181
+   ]
+  },
+  {
+   "centroid": [
+    -70.2229527,
+    44.5765829
+   ]
+  },
+  {
+   "centroid": [
+    -70.1500918,
+    44.5508717
+   ]
+  },
+  {
+   "centroid": [
+    -70.1500495,
+    44.5493293
+   ]
+  },
+  {
+   "centroid": [
+    -70.1507718,
+    44.5480783
+   ]
+  },
+  {
+   "centroid": [
+    -70.2476253,
+    44.5546649
+   ]
+  },
+  {
+   "centroid": [
+    -70.2468227,
+    44.5542223
+   ]
+  },
+  {
+   "centroid": [
+    -70.1511853,
+    44.5213022
+   ]
+  },
+  {
+   "centroid": [
+    -70.2707669,
+    44.5156783
+   ]
+  },
+  {
+   "centroid": [
+    -70.2689842,
+    44.513317
+   ]
+  },
+  {
+   "centroid": [
+    -70.2712255,
+    44.5135577
+   ]
+  },
+  {
+   "centroid": [
+    -70.2675085,
+    44.5155394
+   ]
+  },
+  {
+   "centroid": [
+    -70.2690318,
+    44.513579
+   ]
+  },
+  {
+   "centroid": [
+    -70.271351,
+    44.5141486
+   ]
+  },
+  {
+   "centroid": [
+    -70.2715134,
+    44.5120227
+   ]
+  },
+  {
+   "centroid": [
+    -70.182169,
+    44.5082808
+   ]
+  },
+  {
+   "centroid": [
+    -70.169381,
+    44.4974817
+   ]
+  },
+  {
+   "centroid": [
+    -70.1852394,
+    44.4864879
+   ]
+  },
+  {
+   "centroid": [
+    -70.1842594,
+    44.5761733
+   ]
+  },
+  {
+   "centroid": [
+    -70.2220784,
+    44.5256118
+   ]
+  },
+  {
+   "centroid": [
+    -70.2715767,
+    44.5183152
+   ]
+  },
+  {
+   "centroid": [
+    -70.1770502,
+    44.5075793
+   ]
+  },
+  {
+   "centroid": [
+    -70.1781221,
+    44.5007922
+   ]
+  },
+  {
+   "centroid": [
+    -70.1950482,
+    44.4797655
+   ]
+  },
+  {
+   "centroid": [
+    -70.151686,
+    44.5352181
+   ]
+  }
+ ],
+ "where": "(MAPLOT IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

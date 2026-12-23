@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "5971 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 720DC2",
+   "Assess_Owner_Name_2": "TESTOWNER 58268B",
+   "Assess_Parcel_ID_Number": "239-045",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "235700",
+   "Assess_Total_Building_Value": "193100",
+   "Assess_Total_Land_Value": "42600",
+   "LOCATION_ADDRESS": "4910 TEST ST",
+   "OBJECTID": 1
+  },
+  {
+   "Assess_LandUseDescription": "INDUSTRIAL",
+   "Assess_Mailing_Address_Line_1": "1661 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 2D36FF",
+   "Assess_Owner_Name_2": "TESTOWNER CF8F87",
+   "Assess_Parcel_ID_Number": "143-013",
+   "Assess_Primary_Land_Use_Code": "55",
+   "Assess_Total_Assessed_Value": "146300",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "146300",
+   "LOCATION_ADDRESS": "8198 TEST ST",
+   "OBJECTID": 2
+  },
+  {
+   "Assess_LandUseDescription": "AGRICULTURAL",
+   "Assess_Mailing_Address_Line_1": "2998 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "SALINAS",
+   "Assess_Mailing_State": "CA",
+   "Assess_Mailing_Zip_Code": "93901",
+   "Assess_Owner_Name_1": "TESTOWNER 11F0EE",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "233-007",
+   "Assess_Primary_Land_Use_Code": "53",
+   "Assess_Total_Assessed_Value": "5200",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "5200",
+   "LOCATION_ADDRESS": "4126 TEST ST",
+   "OBJECTID": 3
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "4752 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 06641F",
+   "Assess_Owner_Name_2": "TESTOWNER 78CA87",
+   "Assess_Parcel_ID_Number": "135-034",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "113600",
+   "Assess_Total_Building_Value": "75700",
+   "Assess_Total_Land_Value": "35600",
+   "LOCATION_ADDRESS": "1522 TEST ST",
+   "OBJECTID": 4
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "9039 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER EB781E",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "280-052",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "167200",
+   "Assess_Total_Building_Value": "122700",
+   "Assess_Total_Land_Value": "35000",
+   "LOCATION_ADDRESS": "1311 TEST ST",
+   "OBJECTID": 5
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "1922 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER E852F8",
+   "Assess_Owner_Name_2": "TESTOWNER 786C1A",
+   "Assess_Parcel_ID_Number": "271-098",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "268500",
+   "Assess_Total_Building_Value": "231000",
+   "Assess_Total_Land_Value": "35700",
+   "LOCATION_ADDRESS": "8384 TEST ST",
+   "OBJECTID": 6
+  },
+  {
+   "Assess_LandUseDescription": "RURAL HSLT",
+   "Assess_Mailing_Address_Line_1": "6384 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 5D261C",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "097-005",
+   "Assess_Primary_Land_Use_Code": "52",
+   "Assess_Total_Assessed_Value": "68800",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "68800",
+   "LOCATION_ADDRESS": "4245 TEST ST",
+   "OBJECTID": 7
+  },
+  {
+   "Assess_LandUseDescription": "TWO FAMILY",
+   "Assess_Mailing_Address_Line_1": "5437 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "TURNER",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04282",
+   "Assess_Owner_Name_1": "TESTOWNER 33A0A7",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "312-016",
+   "Assess_Primary_Land_Use_Code": "02",
+   "Assess_Total_Assessed_Value": "138800",
+   "Assess_Total_Building_Value": "96600",
+   "Assess_Total_Land_Value": "42200",
+   "LOCATION_ADDRESS": "8200 TEST ST",
+   "OBJECTID": 8
+  },
+  {
+   "Assess_LandUseDescription": "TWO FAMILY",
+   "Assess_Mailing_Address_Line_1": "6473 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 56A5C4",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "240-138",
+   "Assess_Primary_Land_Use_Code": "02",
+   "Assess_Total_Assessed_Value": "119200",
+   "Assess_Total_Building_Value": "95100",
+   "Assess_Total_Land_Value": "24100",
+   "LOCATION_ADDRESS": "7487 TEST ST",
+   "OBJECTID": 9
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "5135 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 74D0C2",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "194-002",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "219500",
+   "Assess_Total_Building_Value": "136600",
+   "Assess_Total_Land_Value": "79600",
+   "LOCATION_ADDRESS": "3030 TEST ST",
+   "OBJECTID": 10
+  },
+  {
+   "Assess_LandUseDescription": "AUXILIARY",
+   "Assess_Mailing_Address_Line_1": "6527 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 5B1369",
+   "Assess_Owner_Name_2": "TESTOWNER 8F8B38",
+   "Assess_Parcel_ID_Number": "220-110",
+   "Assess_Primary_Land_Use_Code": "45",
+   "Assess_Total_Assessed_Value": "47900",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "35600",
+   "LOCATION_ADDRESS": "3026 TEST ST",
+   "OBJECTID": 11
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "3956 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER FEFA3C",
+   "Assess_Owner_Name_2": "TESTOWNER 2184F6",
+   "Assess_Parcel_ID_Number": "240-023",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "282600",
+   "Assess_Total_Building_Value": "238100",
+   "Assess_Total_Land_Value": "42700",
+   "LOCATION_ADDRESS": "100 TEST ST",
+   "OBJECTID": 12
+  },
+  {
+   "Assess_LandUseDescription": "THREE FAMILY",
+   "Assess_Mailing_Address_Line_1": "501 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 0D8343",
+   "Assess_Owner_Name_2": "TESTOWNER 8901C1",
+   "Assess_Parcel_ID_Number": "199-030",
+   "Assess_Primary_Land_Use_Code": "03",
+   "Assess_Total_Assessed_Value": "201400",
+   "Assess_Total_Building_Value": "155500",
+   "Assess_Total_Land_Value": "42200",
+   "LOCATION_ADDRESS": "6170 TEST ST",
+   "OBJECTID": 13
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "6102 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER C99618",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "198-014",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "168200",
+   "Assess_Total_Building_Value": "131600",
+   "Assess_Total_Land_Value": "35200",
+   "LOCATION_ADDRESS": "809 TEST ST",
+   "OBJECTID": 14
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "6210 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 1671D4",
+   "Assess_Owner_Name_2": "TESTOWNER 1BD5BA",
+   "Assess_Parcel_ID_Number": "321-014",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "375500",
+   "Assess_Total_Building_Value": "288500",
+   "Assess_Total_Land_Value": "71400",
+   "LOCATION_ADDRESS": "3974 TEST ST",
+   "OBJECTID": 15
+  },
+  {
+   "Assess_LandUseDescription": "MULTI FAMILY",
+   "Assess_Mailing_Address_Line_1": "8615 TEST ST",
+   "Assess_Mailing_Address_Line_2": "1672 TEST ST",
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 7D0561 LLC",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "290-011",
+   "Assess_Primary_Land_Use_Code": "09",
+   "Assess_Total_Assessed_Value": "5071800",
+   "Assess_Total_Building_Value": "4621200",
+   "Assess_Total_Land_Value": "407000",
+   "LOCATION_ADDRESS": "146 TEST ST",
+   "OBJECTID": 16
+  },
+  {
+   "Assess_LandUseDescription": "AGRICULTURAL",
+   "Assess_Mailing_Address_Line_1": "1652 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "NEW GLOUCESTER",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04260",
+   "Assess_Owner_Name_1": "TESTOWNER 8DD65C",
+   "Assess_Owner_Name_2": "TESTOWNER 3FFCEC",
+   "Assess_Parcel_ID_Number": "233-013",
+   "Assess_Primary_Land_Use_Code": "53",
+   "Assess_Total_Assessed_Value": "5700",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "5700",
+   "LOCATION_ADDRESS": "3518 TEST ST",
+   "OBJECTID": 17
+  },
+  {
+   "Assess_LandUseDescription": "UNDEVELOPED",
+   "Assess_Mailing_Address_Line_1": "4732 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 2B39E1",
+   "Assess_Owner_Name_2": "TESTOWNER 5BB0FC",
+   "Assess_Parcel_ID_Number": "205-007",
+   "Assess_Primary_Land_Use_Code": "58",
+   "Assess_Total_Assessed_Value": "2900",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "2900",
+   "LOCATION_ADDRESS": "1849 TEST ST",
+   "OBJECTID": 18
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "8282 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 3785C6",
+   "Assess_Owner_Name_2": "TESTOWNER 7AB4F3",
+   "Assess_Parcel_ID_Number": "239-021",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "164100",
+   "Assess_Total_Building_Value": "120700",
+   "Assess_Total_Land_Value": "42100",
+   "LOCATION_ADDRESS": "8780 TEST ST",
+   "OBJECTID": 19
+  },
+  {
+   "Assess_LandUseDescription": "URBAN HSLT",
+   "Assess_Mailing_Address_Line_1": "5498 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 7BE9A3",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "237-023",
+   "Assess_Primary_Land_Use_Code": "51",
+   "Assess_Total_Assessed_Value": "135800",
+   "Assess_Total_Building_Value": "0",
+   "Assess_Total_Land_Value": "135800",
+   "LOCATION_ADDRESS": "3846 TEST ST",
+   "OBJECTID": 20
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "2735 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER C6EA65",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "280-050",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "136600",
+   "Assess_Total_Building_Value": "84900",
+   "Assess_Total_Land_Value": "35000",
+   "LOCATION_ADDRESS": "6419 TEST ST",
+   "OBJECTID": 21
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "3925 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER A603F4",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "201-053-011",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "216600",
+   "Assess_Total_Building_Value": "173400",
+   "Assess_Total_Land_Value": "43200",
+   "LOCATION_ADDRESS": "5123 TEST ST",
+   "OBJECTID": 22
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "4449 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 126B53 LLC",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "260-189",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "209500",
+   "Assess_Total_Building_Value": "147400",
+   "Assess_Total_Land_Value": "59900",
+   "LOCATION_ADDRESS": "3596 TEST ST",
+   "OBJECTID": 23
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "9048 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 9B28E7",
+   "Assess_Owner_Name_2": null,
+   "Assess_Parcel_ID_Number": "135-090",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "126500",
+   "Assess_Total_Building_Value": "73700",
+   "Assess_Total_Land_Value": "51700",
+   "LOCATION_ADDRESS": "7221 TEST ST",
+   "OBJECTID": 24
+  },
+  {
+   "Assess_LandUseDescription": "SINGLEFAMILY",
+   "Assess_Mailing_Address_Line_1": "1874 TEST ST",
+   "Assess_Mailing_Address_Line_2": null,
+   "Assess_Mailing_City": "AUBURN",
+   "Assess_Mailing_State": "ME",
+   "Assess_Mailing_Zip_Code": "04210",
+   "Assess_Owner_Name_1": "TESTOWNER 712973",
+   "Assess_Owner_Name_2": "TESTOWNER 3A5679",
+   "Assess_Parcel_ID_Number": "144-024",
+   "Assess_Primary_Land_Use_Code": "01",
+   "Assess_Total_Assessed_Value": "141800",
+   "Assess_Total_Building_Value": "84000",
+   "Assess_Total_Land_Value": "57500",
+   "LOCATION_ADDRESS": "982 TEST ST",
+   "OBJECTID": 25
+  }
+ ],
+ "layer": "https://services1.arcgis.com/4nU7cbKqLfftauX2/arcgis/rest/services/Parcels_Current_/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.2416586,
+    44.0996145
+   ]
+  },
+  {
+   "centroid": [
+    -70.2905309,
+    44.0488015
+   ]
+  },
+  {
+   "centroid": [
+    -70.3080259,
+    44.0967593
+   ]
+  },
+  {
+   "centroid": [
+    -70.2268931,
+    44.0470934
+   ]
+  },
+  {
+   "centroid": [
+    -70.2272756,
+    44.1201595
+   ]
+  },
+  {
+   "centroid": [
+    -70.2198236,
+    44.1171461
+   ]
+  },
+  {
+   "centroid": [
+    -70.242124,
+    44.0300691
+   ]
+  },
+  {
+   "centroid": [
+    -70.2281313,
+    44.1372086
+   ]
+  },
+  {
+   "centroid": [
+    -70.2318193,
+    44.0999443
+   ]
+  },
+  {
+   "centroid": [
+    -70.2971518,
+    44.0765667
+   ]
+  },
+  {
+   "centroid": [
+    -70.2294046,
+    44.0891478
+   ]
+  },
+  {
+   "centroid": [
+    -70.2364532,
+    44.10057
+   ]
+  },
+  {
+   "centroid": [
+    -70.2459169,
+    44.0780622
+   ]
+  },
+  {
+   "centroid": [
+    -70.2600337,
+    44.0744897
+   ]
+  },
+  {
+   "centroid": [
+    -70.2692084,
+    44.1419229
+   ]
+  },
+  {
+   "centroid": [
+    -70.2306035,
+    44.1263039
+   ]
+  },
+  {
+   "centroid": [
+    -70.3052597,
+    44.1006068
+   ]
+  },
+  {
+   "centroid": [
+    -70.2897491,
+    44.0820464
+   ]
+  },
+  {
+   "centroid": [
+    -70.2419314,
+    44.0967544
+   ]
+  },
+  {
+   "centroid": [
+    -70.2700471,
+    44.0986238
+   ]
+  },
+  {
+   "centroid": [
+    -70.2280113,
+    44.120303
+   ]
+  },
+  {
+   "centroid": [
+    -70.2195722,
+    44.0786984
+   ]
+  },
+  {
+   "centroid": [
+    -70.2266573,
+    44.1102304
+   ]
+  },
+  {
+   "centroid": [
+    -70.2343163,
+    44.0409489
+   ]
+  },
+  {
+   "centroid": [
+    -70.2732054,
+    44.0470718
+   ]
+  }
+ ],
+ "where": "(Assess_Parcel_ID_Number IS NOT NULL AND Assess_Owner_Name_1 > ' ') AND (1=1)"
+}

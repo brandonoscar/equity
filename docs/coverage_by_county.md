@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1873). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1903). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -33,7 +33,7 @@ Cost model as the source rows state it: free (1873). Adapters never log in or pa
 | LA | 64 | 10 | 30 | 0 | parcels (7), sales (5), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 13 | 30 | 7 | parcels (12), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
-| ME | 16 | 0 | 0 | 1 | — | parcels (1) |
+| ME | 16 | 5 | 7 | 24 | parcels (1), sales (5), other (1) | parcels (24) |
 | MI | 83 | 21 | 46 | 1 | parcels (15), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 27 | 37 | 4 | parcels (18), sales (7), court (3), tax (4), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 19 | 34 | 12 | parcels (8), sales (13), court (1), tax (2), other (10) | other (12) |
@@ -711,7 +711,37 @@ Cost model as the source rows state it: free (1873). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 23 | Parcels / owners | `me.auburn.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.bangor.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.bar_harbor.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.brewer.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.bridgton.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.brunswick.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.camden.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.durham.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.gorham.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.gray.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.hampden.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.jay.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.naples.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.old_orchard_beach.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.old_town.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.orono.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.paris.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.pittsfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.portland.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.south_portland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 23 | Parcels / owners | `me.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.warren.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.wells.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Parcels / owners | `me.westbrook.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Androscoggin County | 23001 | Sales / transfers | `me.auburn.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Androscoggin County | 23001 | Sales / transfers | `me.durham.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Androscoggin County | 23001 | Other | `me.auburn.previous_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Cumberland County | 23005 | Sales / transfers | `me.brunswick.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Franklin County | 23007 | Sales / transfers | `me.jay.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Penobscot County | 23019 | Sales / transfers | `me.orono.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Washington County | 23029 | Parcels / owners | `me.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## MI
 

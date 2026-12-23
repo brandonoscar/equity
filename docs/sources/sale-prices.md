@@ -501,6 +501,12 @@ instrument (same parcel and sale date).
 | NH | `nh.dover.last_sale` | `nh.dover.parcels` | 8,235 (8,755) | `DEED_DATE` (YYYYMMDD number) | none | `DEED_BOOK`, `DEED_PAGE` | none | `NH` |
 | NH | `nh.peterborough.last_sale` | `nh.peterborough.parcels` | 3,004 (3,083) | `SLH_SALE_DATE` (ISO text) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE`, `SLH_QUALIFIED` | none | `NH` |
 | RI | `ri.glocester.last_sale` | `ri.glocester.parcels` | 4,105 (5,138) | `RDate` (date field) | `SaleP` | `Book`, `Page` | none | `RI` |
+| ME | `me.orono.last_sale` | `me.orono.parcels` | 1,578 (2,254) | `SLH_SALE_DATE` (YYYY/MM/DD text) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE`, `SLH_QUALIFIED` | none | `ME` |
+| ME | `me.brunswick.last_sale` | `me.brunswick.parcels` | 9,837 (10,098) | `SLH_SALE_DATE` (date field) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE` | none | `ME` |
+| ME | `me.jay.last_sale` | `me.jay.parcels` | 1,841 (3,046) | `SaleDate` (date field) | `SalePrice` | `BookPage` | none | `ME` |
+| ME | `me.durham.last_sale` | `me.durham.parcels` | 1,633 (2,176) | `Sale_Date` (date field) | `Sale_Price` | `BookPage` | none | `ME` |
+| ME | `me.auburn.last_sale` | `me.auburn.parcels` | 9,304 (9,464) | `Assess_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Sale_Price` | `Assess_Legal_Reference_Number`, `Assess_NAL_Description` | `Assess_Grantor` | `ME` |
+| ME | `me.auburn.previous_sale` | `me.auburn.parcels` | 7,027 (9,464) | `Assess_Previous_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Previous_Sale_Price` | `Assess_Previous_Legal_Reference_Number`, `Assess_Previous_NAL_Description` | `Assess_Previous_Grantor` | `ME` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
 
