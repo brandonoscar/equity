@@ -52,7 +52,7 @@ parcel: {kind: pin, field: parcel, strip: "-"}   # county from the row (county_n
 extra_pii: [address, caption, notice_url, status, sale_key, row_key]
 terms:
   url: https://bentoncountyia.gov/page/privacy_policy/
-  summary: "Nine Iowa county government websites, public sheriff's sale pages, no login, token, CAPTCHA or fee. Benton's privacy and disclaimer page does not bar automated access or reuse; Mahaska links only an open records policy and the other seven no terms (read 2026-12-23). No robots.txt on these hosts (404 or empty) except Marion's, which disallows only /employment/applications/resumes/."
+  summary: "Nine Iowa county government websites, public sheriff's sale pages, no login, token, CAPTCHA or fee. Benton's privacy and disclaimer page does not bar automated access or reuse; Mahaska links only an open records policy and the other seven no terms (read 2026-12-23). robots.txt answers 404 or an empty file on every host but Marion's (RFC 9309: no rules). Marion's bars only /employment/applications/resumes/."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
