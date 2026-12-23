@@ -14,15 +14,22 @@
 #   county (recorded dates loaded)              deed and parcel pairs  agree   random
 #   Surry 37171 (2016-12-12 .. 2026-12-08)                     19,113  97.1%     0.2%
 #   Forsyth 37067 (2016-12-12 .. 2017-01-30)                      658  99.5%     1.4%
+#   DeSoto MS 28033 (2016-12-12 .. 2026-12-08; read 2026-12-23) 41,808  99.2%     3.1%
 #   Avery 37011 (2016-12-12 .. 2017-07-06; read 2026-12-23)       307  96.1%     1.6%
 #   Columbus 37047 (2016-12-12 .. 2016-12-30)                     123  100%      3.3%
 #   McDowell 37111 (2016-12-12 .. 2016-12-16)                      27  100%      4.3%
 #   Transylvania 37175 (2016-12-12 .. 2016-12-19)                  23  100%      4.3%
-# No two documents loaded for these counties share a book and page.
+# No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
+# each book type on its own, so 6,151 of its documents do (a deed book against another book);
+# those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
+# links to the deed the roll cites, not to its latest one.
 # Avery's count leaves out 10 pairs whose grantee was not loaded yet.
 # Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
 # Robeson 37155, whose roll prints the parcel id, not the deed.
 recorders:
+  ms.desoto.recorder_index:
+    parcels: ms.statewide.parcels
+    doc_types: [DEED]
   nc.avery.recorder_index:
     parcels: nc.statewide.parcels
     doc_types: [DEED]
