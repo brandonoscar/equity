@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1654). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1655). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -31,7 +31,7 @@ Cost model as the source rows state it: free (1654). Adapters never log in or pa
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
-| MA | 14 | 7 | 21 | 4 | tax (18), other (3) | parcels (1), sales (1), tax (2) |
+| MA | 14 | 7 | 22 | 4 | sales (1), tax (18), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 16 | 36 | 7 | parcels (9), sales (2), court (2), tax (13), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 8 | 17 | 2 | sales (1), tax (16) | parcels (1), sales (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
@@ -613,6 +613,7 @@ Cost model as the source rows state it: free (1654). Adapters never log in or pa
 | Essex County | 25009 | Tax | `ma.gloucester.tax_takings` | bulk | free | every 730 h, rebuild |  |  |  |  |  |
 | Essex County | 25009 | Tax | `ma.methuen.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hampden County | 25013 | Tax | `ma.springfield.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Middlesex County | 25017 | Sales / transfers | `ma.cambridge.property_sales` | api | free | by hand |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.burlington.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.littleton.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.lowell.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
