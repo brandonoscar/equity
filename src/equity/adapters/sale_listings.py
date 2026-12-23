@@ -39,6 +39,17 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
   volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
                   columns by x position (see the function).
+  gulf_surplus    the Gulf County, FL Clerk's tax deed page: each case is a <div class="shadow
+                  mb-2"> of labelled lines (Sale Date, Certificate No., Case No., Parcel ID,
+                  Applicant, Owner, Location), its status in capitals and its surplus.
+  putnam_lands    the Putnam County, FL Clerk's printable list of lands available for taxes:
+                  each case is a <tr> 'T.D. <number>' and a name, then a <tr> with the legal
+                  text, 'Parcel Number', the auction and available dates and a price.
+  charleston_master  the Charleston County, SC Master-in-Equity's running list of foreclosure
+                  sales: one <table> row a case, the first cell holding the sale date (and a
+                  'REOPEN' date) and the case number.
+  horry_master    the Horry County, SC Master-in-Equity's principal sale page: one <table> row
+                  a case; the parcel number is in the 'Land Records' link.
 
 No layout inference beyond these fixed markers: a page that changes its template yields no
 rows (the health check then reports 'no rows').
@@ -875,6 +886,143 @@ def volusia_surplus(content: bytes) -> list[dict[str, Any]]:
 # --- San Bernardino County, CA Sheriff (WordPress block tables) ----------------------------
 
 
+def _text_lines(fragment: str) -> list[str]:
+    """The text of an HTML fragment, one line per text run, blank lines left out."""
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", fragment))
+    return [line for line in (_clean(x) for x in text.split("\n")) if line]
+
+
+GULF_LABELS = {"Sale Date": "sale_date", "Certificate No.": "certificate", "Case No.": "case_no",
+               "Parcel ID": "parcel_id", "Applicant": "applicant", "Owner": "owner",
+               "Location": "property_address"}  # fmt: skip
+
+
+def gulf_surplus(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case marked 'surplus' on the Gulf County, FL Clerk's tax deed page:
+    sale_date (ISO), certificate, case_no (as printed, '2025-003' or 'TD#2026-13'), parcel_id,
+    applicant (the certificate holder), owner, property_address (lines joined by a space) and
+    surplus ('$5,788.56'). A case with another status is not a row."""
+    out: list[dict[str, Any]] = []
+    for block in content.decode("utf-8", "replace").split('<div class="shadow mb-2">')[1:]:
+        row: dict[str, Any] = {}
+        status = field = None
+        for line in _text_lines(block):
+            if line in GULF_LABELS:
+                field = GULF_LABELS[line]
+            elif line.lower() == "surplus":
+                status, field = "surplus", None
+            elif re.fullmatch(r"\$[0-9][0-9,]*\.[0-9]{2}", line):
+                row["surplus"] = line
+                break
+            elif field:
+                row[field] = f"{row[field]} {line}" if field in row else line
+        if status and row.get("case_no") and row.get("surplus"):
+            row["sale_date"] = first_date(row.get("sale_date"))
+            out.append(row)
+    return out
+
+
+def putnam_lands(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Putnam County, FL Clerk's list of lands available for taxes:
+    case_no ('2018-0003254'), name, legal, parcel_id, auction_date and available_date (ISO)
+    and price ('$1,787.30')."""
+    out: list[dict[str, Any]] = []
+    for block in re.split(r"(?=<tr><td>T\.D\. )", content.decode("utf-8", "replace"))[1:]:
+        lines = _text_lines(block)
+        text = " ".join(lines)
+        parcel = re.search(r"Parcel Number ([0-9A-Z-]+)", text)
+        dates = re.search(r"Auction date: (\S+) Available for Purchase: (\S+)", text)
+        price = re.search(r"Estimated Purchase Price: (\$[0-9,]+\.[0-9]{2})", text)
+        if len(lines) < 3 or not (parcel and dates and price):
+            continue
+        out.append({
+            "case_no": lines[0].removeprefix("T.D. "),
+            "name": lines[1],
+            "legal": lines[2],
+            "parcel_id": parcel.group(1),
+            "auction_date": first_date(dates.group(1)),
+            "available_date": first_date(dates.group(2)),
+            "price": price.group(1),
+        })  # fmt: skip
+    return out
+
+
+def _table_rows(content: bytes) -> list[list[str]]:
+    """The <td> cells (inner HTML) of every table row of a page."""
+    page = content.decode("utf-8", "replace")
+    return [
+        re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)
+        for row in re.findall(r"(?is)<tr\b.*?</tr>", page)
+    ]
+
+
+def _cell(fragment: str) -> str:
+    """A cell's text on one line; tags inside a word ('1<sup>st</sup>') leave no space."""
+    text = re.sub(r"(?i)<(?:br|/p|/div)\b[^>]*>", " ", fragment)
+    return _clean(html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\ufffd", " "))
+
+
+def charleston_master(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Charleston County, SC Master-in-Equity's running list:
+    sale_date (ISO, the first date printed), reopen_date, case_no ('26-02776'), plaintiff,
+    defendant, tms (the first tax map number; a sale of two parcels prints two), address,
+    judgment (the first amount; a first bid may follow it), lien ('1st', 'HOA LIEN') and
+    area. Heading and blank rows have no case number and are not rows."""
+    out: list[dict[str, Any]] = []
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 8:
+            continue
+        case = re.search(r"\b([0-9]{2}-[0-9]{5})$", cells[0])
+        dates = re.findall(r"\b([0-9]{2})-([0-9]{2})-([0-9]{2})\b", cells[0])
+        if not case or not dates:
+            continue
+        iso = [first_date(f"{m}/{d}/{y}") for m, d, y in dates]
+        reopened = "REOPEN" in cells[0].upper()
+        tms = re.match(r"([0-9]{10})\b", cells[3])
+        amount = re.search(r"\$\s*([0-9][0-9,]*\.[0-9]{2})", cells[4])
+        out.append({
+            "sale_date": iso[0],
+            "reopen_date": iso[-1] if reopened else None,
+            "case_no": case.group(1),
+            "plaintiff": cells[1] or None,
+            "defendant": cells[2] or None,
+            "tms": tms.group(1) if tms else None,
+            "address": re.sub(r"^(?:[0-9]{10}\W*)+", "", cells[3]) or None,
+            "judgment": amount.group(1) if amount else None,
+            "lien": cells[5] or None,
+            "area": cells[7] or None,
+        })  # fmt: skip
+    return out
+
+
+def horry_master(content: bytes) -> list[dict[str, Any]]:
+    """One dict per case on the Horry County, SC Master-in-Equity's principal sale page:
+    case_no ('2026CP2600299'), address, pin and tms (whichever the row's 'Land Records' link
+    holds), judgment, lien ('Mortgage', 'HOA'), deficiency ('Yes' or 'No') and sale_date (ISO,
+    the 'Monday, January 4, 2027' at the head of the page). The page names no party."""
+    out: list[dict[str, Any]] = []
+    head = re.search(r"\b[A-Z][a-z]+day, ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})",
+                     content.decode("utf-8", "replace"))  # fmt: skip
+    sale_date = first_date(head.group(1)) if head else None
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 9 or not re.fullmatch(r"(?i)[0-9]{4}CP[0-9]{7}", cells[0]):
+            continue
+        link = re.search(r"LandRecords/\?(PIN|TMS)=([0-9]+)", row[3])
+        out.append({
+            "case_no": cells[0].upper(),
+            "address": cells[2] or None,
+            "pin": link.group(2) if link and link.group(1) == "PIN" else None,
+            "tms": link.group(2) if link and link.group(1) == "TMS" else None,
+            "judgment": cells[6] or None,
+            "lien": cells[7] or None,
+            "deficiency": cells[8] or None,
+            "sale_date": sale_date,
+        })  # fmt: skip
+    return out
+
+
 class _LabelTables(HTMLParser):
     """Each <table class="has-fixed-layout">: its rows, each row its cells, each cell a dict of
     lines (text lines; <br> ends one), struck (the text inside <s>, <del> or <strike>) and
@@ -1019,4 +1167,8 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "gulf_surplus": gulf_surplus,
+    "putnam_lands": putnam_lands,
+    "charleston_master": charleston_master,
+    "horry_master": horry_master,
 }

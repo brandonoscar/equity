@@ -1,0 +1,34 @@
+source_id: fl.putnam.lands_available
+state: FL
+county_fips: "12107"   # Putnam County
+# Putnam County Clerk 'Lands Available for Taxes' printable list (53 cases on 2026-12-23,
+# auctions 2025-09 to 2026-09): parcels offered at a tax deed auction that got no bidder, which
+# anyone can buy from the Clerk for the unpaid taxes and costs (Fla. Stat. 197.502(7)): tax deed
+# case, name, legal description, parcel number, auction date, date available and the estimated
+# purchase price. Dated the auction day; the amount is that estimate (taxes, interest and
+# costs), not a judgment. The page does not say who the name is. It is not the owner: all 53
+# parcels are on the statewide roll and no listed name shares a word with its owner (checked
+# 2026-12-23), so it is probably the tax deed applicant. It is loaded as 'other', never as the
+# debtor; the owner comes from the parcel.
+api: listing
+parser: putnam_lands
+min_interval_s: 2.0
+url: https://apps.putnam-fl.com/coc/taxdeeds/public/print_LAFT.php
+date_field: auction_date
+uid: case_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Putnam County lands available for taxes
+amount: price
+parties:
+  - {role: other, name: name}
+  - {role: creditor, const: Putnam County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "12107"}
+extra_pii: [name]
+tax_sale_events:
+  - {stage: offered, date: auction_date}
+terms:
+  url: https://apps.putnam-fl.com/coc/taxdeeds/public/public_LAFT.php
+  summary: "Putnam County FL Clerk of Court tax deed application, public list page and its printer-friendly copy, no login, CAPTCHA or fee. Neither page links terms of use; the notes on them cover the condition and purchase of the land, nothing on automated access or reuse (read 2026-12-23). apps.putnam-fl.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

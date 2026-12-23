@@ -1,0 +1,31 @@
+source_id: fl.gulf.excess_funds
+state: FL
+county_fips: "12045"   # Gulf County
+# Gulf County Clerk 'Tax Deeds Sales and Surplus/Overbids' page (11 cases marked 'surplus' on
+# 2026-12-23, sales 2025-08-27 to 2026-12-02): money left over after a tax deed sale, held by
+# the Clerk for lienholders and the former titleholder who claim it (Fla. Stat. 197.582): sale
+# date, certificate, case, parcel id, applicant, owner, address and surplus. A case with another
+# status is not read. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row
+# is OTHER and also a held forced_sale; the owner has role 'other' (a possible claimant).
+api: listing
+parser: gulf_surplus
+min_interval_s: 2.0
+url: https://www.gulfclerk.com/courts/tax-deeds/
+date_field: sale_date
+uid: case_no
+doc_type: OTHER
+doc_type_raw: Gulf County Clerk tax deed surplus
+amount: surplus
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Gulf County Clerk of Court, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "12045"}
+extra_pii: [property_address, applicant, owner]
+terms:
+  url: https://www.gulfclerk.com/courts/tax-deeds/
+  summary: "Gulf County FL Clerk of Court tax deed page, public, no login, CAPTCHA or fee. The site links a privacy policy and an accessibility policy, no terms of use; the privacy policy says nothing on automated access, copying or reuse (read 2026-12-23). robots.txt allows everything (empty Disallow)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

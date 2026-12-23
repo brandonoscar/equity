@@ -1,0 +1,239 @@
+{
+ "rows": [
+  {
+   "address": "8307 TEST ST",
+   "case_no": "2026CP2600299",
+   "deficiency": "Yes",
+   "judgment": "$3,135,136.42",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "44305030039",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "2995 TEST ST",
+   "case_no": "2026CP2605248",
+   "deficiency": "Yes",
+   "judgment": "$200,117.71",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1660637045"
+  },
+  {
+   "address": "8827 TEST ST",
+   "case_no": "2025CP2608579",
+   "deficiency": "No",
+   "judgment": "$15,281.35",
+   "lien": "HOA",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1300305104"
+  },
+  {
+   "address": "6594 TEST ST",
+   "case_no": "2024CP2608029",
+   "deficiency": "No",
+   "judgment": "$123,635.61",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1720002068"
+  },
+  {
+   "address": "491 TEST ST",
+   "case_no": "2025CP2609930",
+   "deficiency": "No",
+   "judgment": "$317,968.42",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "29807010028",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "1348 TEST ST",
+   "case_no": "2025CP2602335",
+   "deficiency": "No",
+   "judgment": "$308,174.80",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1702201127"
+  },
+  {
+   "address": "6371 TEST ST",
+   "case_no": "2026CP2601259",
+   "deficiency": "No",
+   "judgment": "$395,602.68",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "33010020005",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "7891 TEST ST",
+   "case_no": "2024CP2605474",
+   "deficiency": "No",
+   "judgment": "$168,500.18",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1791603005"
+  },
+  {
+   "address": "8633 TEST ST",
+   "case_no": "2026CP2600539",
+   "deficiency": "No",
+   "judgment": "$390,517.63",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "30706040011",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "5778 TEST ST",
+   "case_no": "2026CP2604963",
+   "deficiency": "No",
+   "judgment": "$184,295.59",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1802102102"
+  },
+  {
+   "address": "4390 TEST ST",
+   "case_no": "2026CP2603065",
+   "deficiency": "No",
+   "judgment": "$188,384.70",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1730005098"
+  },
+  {
+   "address": "5039 TEST ST",
+   "case_no": "2026CP2605497",
+   "deficiency": "No",
+   "judgment": "$266,683.44",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "31203040083",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "6181 TEST ST",
+   "case_no": "2025CP2605911",
+   "deficiency": "No",
+   "judgment": "$159,752.77",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "0960002085"
+  },
+  {
+   "address": "648 TEST ST",
+   "case_no": "2024CP2605164",
+   "deficiency": "No",
+   "judgment": "$91,738.59",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "0140001157"
+  },
+  {
+   "address": "3940 TEST ST",
+   "case_no": "2026CP2604616",
+   "deficiency": "No",
+   "judgment": "$178,632.83",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1600002025"
+  },
+  {
+   "address": "4784 TEST ST",
+   "case_no": "2026CP2603256",
+   "deficiency": "No",
+   "judgment": "$264,092.29",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "23614030005",
+   "sale_date": "2027-01-04",
+   "tms": null
+  },
+  {
+   "address": "4112 TEST ST",
+   "case_no": "2024CP2600108",
+   "deficiency": "No",
+   "judgment": "$178,632.83",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1511806004"
+  },
+  {
+   "address": "4525 TEST ST",
+   "case_no": "2026CP2601834",
+   "deficiency": "No",
+   "judgment": "$226,998.95",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "0962001063"
+  },
+  {
+   "address": "6511 TEST ST",
+   "case_no": "2026CP2604982",
+   "deficiency": "No",
+   "judgment": "$452,905.94",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "1370126004"
+  },
+  {
+   "address": "3484 TEST ST",
+   "case_no": "2026CP2600988",
+   "deficiency": "No",
+   "judgment": "$145,834.85",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": null,
+   "sale_date": "2027-01-04",
+   "tms": "0300001111"
+  },
+  {
+   "address": "7432 TEST ST",
+   "case_no": "2025CP2605613",
+   "deficiency": "No",
+   "judgment": "$324,286.65",
+   "lien": "Mortgage",
+   "listing_url": "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/",
+   "pin": "31309020018",
+   "sale_date": "2027-01-04",
+   "tms": null
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.horrycountysc.gov/departments/master-in-equity/principal-sales/"
+ ]
+}

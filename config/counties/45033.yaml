@@ -1,0 +1,27 @@
+source_id: sc.dillon.parcels
+state: SC
+# Dillon County (SC) tax parcels joined to county tax records, a public hosted layer
+# 'Dillon_County_Parcels2026' (21,135 rows, edited 2026-11-24; an owner name on every row):
+# owner name, owner mailing address, deed book and page. The layer's own values and site
+# address fields are not mapped (no labelled total value; no site address column filled).
+layer_url: https://services3.arcgis.com/kIUSrhB16MDdazrs/arcgis/rest/services/Dillon_County_Parcels2026/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "033"}
+fields:
+  parcel_id: CAMA_PIN    # tax map number, '111-00-00-038'
+  owner1: taxName
+  mail_line1: {first_of: [taxAddress, taxAddre1]}
+  mail_city_state_zip: {join: [taxCitySta, taxZipCode]}   # a state spelled 'S C' does not parse
+  situs_state: {const: SC}
+  deed_book: taxDeedBoo
+  deed_page: taxDeedPag
+value_basis: "NO VALUES: no field is labelled as a total appraised or assessed value, so none is mapped. taxSaleDat / taxConside are read by sc.dillon.last_sale."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=529352db700e4a65a5e472caf1cd7e39
+  summary: "Public hosted feature service 'Dillon_County_Parcels2026' on ArcGIS Online, no login, token or fee. The item names no publishing organization in public view (believed to be the regional council of governments; not confirmed) and has no licenseInfo or credits (read 2026-12-23): no terms found. The county's own site (dilloncounty.sc.gov) disallows robots and is not used. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

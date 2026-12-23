@@ -27,7 +27,11 @@ surplus: {sale_type: tax_deed, holder: clerk}
 parties:
   - {role: other, name: owners}
   - {role: other, const: Madison County Clerk of Court, person_names: false}
-parcel: {kind: pin, field: parcel_id, county_fips: "12079"}
+parcel:   # '28-1N-09-4546-000-000' is '281N094546000000' in fl.statewide.parcels (checked 2026-12-23)
+  kind: pin
+  field: parcel_id
+  county_fips: "12079"
+  rewrite: {pattern: '^(\w+)-(\w+)-(\w+)-(\w+)-(\w+)-(\w+)$', replace: '\1\2\3\4\5\6'}
 extra_pii: [property_address]
 terms:
   url: https://www.madisonclerk.com/departments-services/property-sales/tax-deed-sales/

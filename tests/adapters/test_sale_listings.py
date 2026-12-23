@@ -22,11 +22,15 @@ from equity.adapters.liens import (
 )
 from equity.adapters.sale_listings import (
     caption_from_file,
+    charleston_master,
     county_sales,
     first_date,
+    gulf_surplus,
+    horry_master,
     jcso_pdf,
     json_rows,
     okcounties,
+    putnam_lands,
     volusia_surplus,
 )
 
@@ -335,3 +339,104 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+def test_gulf_surplus_reads_only_cases_marked_surplus() -> None:
+    def case(number: str, status: str, amount: str) -> str:
+        return (
+            '<div class="shadow mb-2"><span>Sale Date</span> 08/27/25 at 11:00 AM EST'
+            f"<span>Certificate No.</span><a>2022-1</a><span>Case No.</span><a>{number}</a>"
+            f"<span>Parcel ID </span><a>00001-001R</a><strong>{status}</strong>"
+            "<strong>Applicant</strong><br>TEST FUND LLC<strong>Owner</strong><br>TESTOWNER A"
+            f"<br>TESTOWNER B<strong>Location</strong><p>1 TEST ST</p><p>TESTVILLE</p>{amount}"
+            "</div>"
+        )
+
+    page = "<h1>Tax Deeds</h1>" + "".join(
+        [
+            case("2025-001", "surplus", "<strong>$5,788.56</strong><p>$1.00</p>"),
+            case("2025-002", "cancelled", "<strong>$9.00</strong>"),
+            case("2025-003", "surplus", ""),
+        ]
+    )
+    assert gulf_surplus(page.encode()) == [
+        {
+            "sale_date": "2025-08-27",
+            "certificate": "2022-1",
+            "case_no": "2025-001",
+            "parcel_id": "00001-001R",
+            "applicant": "TEST FUND LLC",
+            "owner": "TESTOWNER A TESTOWNER B",
+            "property_address": "1 TEST ST TESTVILLE",
+            "surplus": "$5,788.56",
+        }
+    ]
+
+
+def test_putnam_lands_skips_an_incomplete_case() -> None:
+    head = "<tr><td>T.D. {}</td>\n<th>TESTOWNER A</th></tr><tr><td>&nbsp;</td><td>TEST LOT 1<br>"
+    full = (
+        "Parcel Number 01-02-03-0000-0040-0010</td><td>Auction date:<br>09/24/2025<br><br>\n"
+        "Available for Purchase:<br>12/23/2025<br><br>Estimated Purchase Price:<br>$1,787.30<br>"
+        "</td></tr>"
+    )
+    page = "<table>" + head.format("2018-0001") + full + head.format("2018-0002") + "</td></tr>"
+    assert putnam_lands(page.encode()) == [
+        {
+            "case_no": "2018-0001",
+            "name": "TESTOWNER A",
+            "legal": "TEST LOT 1",
+            "parcel_id": "01-02-03-0000-0040-0010",
+            "auction_date": "2025-09-24",
+            "available_date": "2025-12-23",
+            "price": "$1,787.30",
+        }
+    ]
+
+
+def _row(*cells: str) -> str:
+    return "<tr>" + "".join(f"<td><p>{c}</p></td>" for c in cells) + "</tr>"
+
+
+def test_charleston_master_reads_reopened_and_two_parcel_sales() -> None:
+    page = "<table>" + "".join(
+        [
+            _row("Date of Sale", "Plaintiff", "Defendant", "TMS", "Judgment", "Lien", "A", "B"),
+            _row("JANUARY SALES", *[""] * 7),
+            _row("01-05-27<br>26-00001", "TEST BANK", "TESTOWNER A",
+                 "0000000145 &ndash; 0000000105<br>1 Test St", "$1,000.50<br>1<sup>st</sup> Bid - "
+                 "$9.00", "1<sup>st</sup>", "x", "Ladson"),
+            _row("01-05-27 REOPEN 02-04-27 24-00002", "TEST HOA", "TESTOWNER B",
+                 "0000000200 2 Test St", "", "HOA LIEN", "x", ""),
+        ]
+    ) + "</table>"  # fmt: skip
+    first, second = charleston_master(page.encode())
+    assert first == {
+        "sale_date": "2027-01-05",
+        "reopen_date": None,
+        "case_no": "26-00001",
+        "plaintiff": "TEST BANK",
+        "defendant": "TESTOWNER A",
+        "tms": "0000000145",
+        "address": "1 Test St",
+        "judgment": "1,000.50",
+        "lien": "1st",
+        "area": "Ladson",
+    }
+    assert (second["reopen_date"], second["case_no"]) == ("2027-02-04", "24-00002")
+    assert second["judgment"] is None
+
+
+def test_horry_master_takes_the_parcel_from_the_land_records_link() -> None:
+    def row(case: str, link: str) -> str:
+        href = f'<a href="https://x.test/apps/LandRecords/?{link}">View</a>'
+        return _row(case, "No", "1 Test St", href, "", "", "$5.00", "Mortgage", "Yes")
+
+    page = "<h2>Monday, January 4, 2027</h2>" + row("2026Cp2600001", "PIN=1") + row("x", "PIN=2")
+    page += row("2026CP2600003", "TMS=3")
+    rows = horry_master(page.encode())
+    assert [(r["case_no"], r["pin"], r["tms"], r["sale_date"]) for r in rows] == [
+        ("2026CP2600001", "1", None, "2027-01-04"),
+        ("2026CP2600003", None, "3", "2027-01-04"),
+    ]
+    assert rows[0]["judgment"] == "$5.00"

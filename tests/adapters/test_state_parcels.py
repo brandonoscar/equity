@@ -806,6 +806,13 @@ def test_as_retrieved_records_values_on_the_retrieval_date(tmp_path: Path) -> No
             for r in rows] == [("54061-1", 2026, date(2026, 11, 15), "250000.00")]  # fmt: skip
 
 
+def test_first_of_columns_of_a_name_or_street_are_pii(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": {"first_of": ["ADDR", "ADDR1"]}}
+    cfg = load_config(_cfg(tmp_path, fields=fields))
+    assert {"OWN", "ADDR", "ADDR1"} <= set(cfg.pii_fields)
+    assert "PIN" not in cfg.pii_fields
+
+
 def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
     fields = {"parcel_id": {"first_of": ["PROP", "GEO"]}, "owner1": "OWN"}
     cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))

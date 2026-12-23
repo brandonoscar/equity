@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 1,
+   "Property_Address": null,
+   "TMS": " ",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": "346",
+   "Deed_Page": "449",
+   "Mailing_Address": "3793 TEST ST",
+   "Mailing_City_State_ZIP": "CAMERON SC 29030",
+   "Name1": "TESTOWNER EA1394",
+   "Name2": "",
+   "OBJECTID": 2,
+   "Property_Address": "7976 TEST ST",
+   "TMS": "157-00-00-052",
+   "Tot_Market_Appr": "4,700"
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 3,
+   "Property_Address": null,
+   "TMS": "220-00-00-040",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 4,
+   "Property_Address": null,
+   "TMS": "051-00-00-023",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 5,
+   "Property_Address": null,
+   "TMS": "144-00-00-038",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 6,
+   "Property_Address": null,
+   "TMS": "088-00-00-035",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 7,
+   "Property_Address": null,
+   "TMS": "088-00-00-036",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 8,
+   "Property_Address": null,
+   "TMS": "021-00-00-064",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 9,
+   "Property_Address": null,
+   "TMS": "090-00-00-048",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 10,
+   "Property_Address": null,
+   "TMS": "160-00-00-016",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 11,
+   "Property_Address": null,
+   "TMS": "182-00-00-013",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 12,
+   "Property_Address": null,
+   "TMS": "101-00-00-048",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 13,
+   "Property_Address": null,
+   "TMS": "078-00-02-075",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 14,
+   "Property_Address": null,
+   "TMS": "040-00-00-079",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 15,
+   "Property_Address": null,
+   "TMS": "040-00-00-080",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 16,
+   "Property_Address": null,
+   "TMS": "101-00-00-049",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 17,
+   "Property_Address": null,
+   "TMS": "069-00-04-041",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 18,
+   "Property_Address": null,
+   "TMS": "020-00-00-106",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 19,
+   "Property_Address": null,
+   "TMS": "163-00-00-013",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 20,
+   "Property_Address": null,
+   "TMS": "015-00-00-070",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 21,
+   "Property_Address": null,
+   "TMS": "080-00-01-046",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 22,
+   "Property_Address": null,
+   "TMS": "014-00-02-163",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 23,
+   "Property_Address": null,
+   "TMS": "221-00-00-034",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 24,
+   "Property_Address": null,
+   "TMS": "201-00-00-070",
+   "Tot_Market_Appr": null
+  },
+  {
+   "Deed_Book": null,
+   "Deed_Page": null,
+   "Mailing_Address": null,
+   "Mailing_City_State_ZIP": null,
+   "Name1": null,
+   "Name2": null,
+   "OBJECTID": 25,
+   "Property_Address": null,
+   "TMS": "062-00-00-079",
+   "Tot_Market_Appr": null
+  }
+ ],
+ "layer": "https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.9822935,
+    33.7782673
+   ]
+  },
+  {
+   "centroid": [
+    -80.6817434,
+    33.5647493
+   ]
+  },
+  {
+   "centroid": [
+    -80.5399413,
+    33.5888842
+   ]
+  },
+  {
+   "centroid": [
+    -80.9369253,
+    33.771163
+   ]
+  },
+  {
+   "centroid": [
+    -80.7207192,
+    33.6646568
+   ]
+  },
+  {
+   "centroid": [
+    -80.8375149,
+    33.7655186
+   ]
+  },
+  {
+   "centroid": [
+    -80.8394908,
+    33.76809
+   ]
+  },
+  {
+   "centroid": [
+    -81.0245537,
+    33.8100581
+   ]
+  },
+  {
+   "centroid": [
+    -80.8356352,
+    33.7372226
+   ]
+  },
+  {
+   "centroid": [
+    -80.6877422,
+    33.6119915
+   ]
+  },
+  {
+   "centroid": [
+    -80.6475006,
+    33.585346
+   ]
+  },
+  {
+   "centroid": [
+    -80.819357,
+    33.6485765
+   ]
+  },
+  {
+   "centroid": [
+    -80.875645,
+    33.7227729
+   ]
+  },
+  {
+   "centroid": [
+    -80.9701188,
+    33.6436913
+   ]
+  },
+  {
+   "centroid": [
+    -80.9712199,
+    33.6438812
+   ]
+  },
+  {
+   "centroid": [
+    -80.8096123,
+    33.6583089
+   ]
+  },
+  {
+   "centroid": [
+    -80.9339416,
+    33.6240377
+   ]
+  },
+  {
+   "centroid": [
+    -81.0166512,
+    33.8067842
+   ]
+  },
+  {
+   "centroid": [
+    -80.674779,
+    33.6595302
+   ]
+  },
+  {
+   "centroid": [
+    -81.0157314,
+    33.7063754
+   ]
+  },
+  {
+   "centroid": [
+    -80.9003654,
+    33.7414155
+   ]
+  },
+  {
+   "centroid": [
+    -80.995396,
+    33.71149
+   ]
+  },
+  {
+   "centroid": [
+    -80.5628563,
+    33.6080021
+   ]
+  },
+  {
+   "centroid": [
+    -80.6258437,
+    33.6773548
+   ]
+  },
+  {
+   "centroid": [
+    -80.9014306,
+    33.7452065
+   ]
+  }
+ ],
+ "where": "1=1"
+}

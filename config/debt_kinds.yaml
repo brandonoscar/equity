@@ -369,6 +369,7 @@ sources:
   fl.broward.tax_certificates: tax_lien           # tax certificate sold: first lien
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
+  fl.putnam.lands_available: tax_delinquency
   oh.geauga.delinquent_taxes: tax_delinquency
   pa.allegheny.conservatorship_filings: housing_court_case
   # code enforcement
@@ -441,6 +442,8 @@ sources:
   ny.nassau.delinquent_school_taxes: tax_delinquency
   il.lake.sheriff_sales: foreclosure
   mn.stearns.sheriff_sales: foreclosure
+  sc.charleston.foreclosure_sales: foreclosure
+  sc.horry.foreclosure_sales: foreclosure
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
   oh.medina.sheriff_sales: foreclosure

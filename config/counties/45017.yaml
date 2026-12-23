@@ -1,0 +1,31 @@
+source_id: sc.calhoun.parcels
+state: SC
+# Calhoun County (SC) tax parcels joined to the Assessor's records, the county GIS office's public
+# hosted layer 'WebParcels' (13,905 rows on 2026-12-23, edited the same day; TMS on all but one,
+# Name1 on 13,821): owner names, owner mailing address, property address, deed book and page,
+# market appraisal.
+layer_url: https://services5.arcgis.com/B3Zo1xqTw8CidOoF/arcgis/rest/services/WebParcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "017"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TMS         # tax map number, '157-00-00-052'
+  owner1: Name1
+  owner2: Name2
+  mail_line1: Mailing_Address
+  mail_city_state_zip: Mailing_City_State_ZIP
+  situs_line1: Property_Address
+  situs_state: {const: SC}
+  total_value: Tot_Market_Appr   # text with thousands commas, '46,950'
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+value_basis: "Tot_Market_Appr = the Assessor's total market appraisal as published (text with commas). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a guessed roll year. No assessed value is published. Sale_Date / Sale_Price are read by sc.calhoun.last_sale."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a16a608ffa77410c8d39ee0ed385f089
+  summary: "Calhoun County GIS (SC, account calhouncountysc) ArcGIS Online item 'WebParcels', public hosted feature service, no login, token or fee. licenseInfo and credits are empty (read 2026-12-23); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
