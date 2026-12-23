@@ -37,10 +37,10 @@ What the print does not say, and how it is read:
     not proof that nothing was recorded.
 
 Rows per entry: instrument, party, instrument_party (grantor and grantee; borrower and lender) and
-instrument_parcel. A period printed a year too early (its issue is a year and a few days later) is
-read as the year after, with data_issue 'recording_year_misprinted'. An entry whose two sides do not
-read is counted ('row_unreadable'); an issue with more than one such entry in twenty, or without a
-period, raises.
+instrument_parcel. A year misprinted in the period (too early or too late by one, against the
+issue's own date) is put right, with data_issue 'recording_year_misprinted'. An entry whose two
+sides do not read is counted ('row_unreadable'); an issue with more than one such entry in twenty,
+or without a period, raises.
 """
 
 from __future__ import annotations
@@ -72,8 +72,6 @@ INDEX = "/departments/court-of-common-pleas/legal-journals"
 POLL_ISSUES = 4  # a weekly refresh reads the newest four, so a missed week is caught up
 LONGEST_PERIOD = timedelta(days=45)
 LONGEST_LAG = timedelta(days=60)  # from the period's last day to the issue's
-YEAR = timedelta(days=365)
-MISPRINTED_YEAR = (timedelta(days=365), timedelta(days=365 + 30))
 MAX_UNREAD = 0.05  # share of one issue's entries that may be unreadable
 COLUMN = 162.0  # points from the left column to the right one
 
@@ -135,13 +133,29 @@ def issue_day(file: str) -> date | None:
         return None
 
 
-def read_period(lines: Sequence[Line]) -> tuple[date, date]:
+def _before(printed: date, limit: date, longest: timedelta) -> date | None:
+    """The printed day, or the same day a year later or earlier where the year is misprinted, that
+    is at most `longest` before the limit."""
+    for years in (0, 1, -1):
+        try:
+            day = printed.replace(year=printed.year + years)
+        except ValueError:  # 29 February
+            continue
+        if timedelta(0) <= limit - day <= longest:
+            return day
+    return None
+
+
+def read_period(lines: Sequence[Line], issue: date) -> tuple[date, date, bool]:
+    """(first day, last day, was a year misprinted) of the recordings the issue lists."""
     for _, runs in lines:
         if m := _PERIOD.search(" ".join(" ".join(t for _, t, _ in runs).upper().split())):
-            first, last = printed_day(m[1]), printed_day(m[2])
-            if not timedelta(0) <= last - first <= LONGEST_PERIOD:
-                raise ValueError(f"the recording period reads {first} to {last}")
-            return first, last
+            printed = printed_day(m[1]), printed_day(m[2])
+            last = _before(printed[1], issue, LONGEST_LAG)
+            first = _before(printed[0], last, LONGEST_PERIOD) if last else None
+            if last is None or first is None:
+                raise ValueError(f"the recording period reads {printed[0]} to {printed[1]}")
+            return first, last, (first, last) != printed
     raise ValueError("no recording period is printed")
 
 
@@ -155,6 +169,11 @@ def _add(items: list[str], text: str) -> None:
         items[-1] = f"{items[-1]} {text}".strip()
 
 
+def _entry_at(page: int, amount: str | None, about: str | None) -> dict[str, Any]:
+    return {"page": page, "kind": None, "amount": amount, "from": [], "to": [], "parcels": [],
+            "places": [], "about": about, "run_on": False}  # fmt: skip
+
+
 def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
     """The entries of the list. The left column starts where 'Information:' stands, the right one
     where its 'Consideration:' stands; the pages' numbers and titles between entries are not at
@@ -163,6 +182,8 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
     e: dict[str, Any] | None = None
     left = right = 0.0
     state = ""
+    opening: list[tuple[float, str]] = []  # a long 'Information:' runs on to a second line
+    begun = ""  # as does a long first party: the label whose other side is still to come
     for page, runs in lines:
         cells = [
             (x, " ".join(_COMMA.sub(", ", t.upper()).split())) for x, t, _ in runs if t.strip()
@@ -170,18 +191,27 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
         if not cells:
             continue
         x, head = cells[0]
-        if _HEAD.match(head):
+        if opening and _LABEL.match(head):  # no 'Consideration:' is printed at all
+            e = _entry_at(page, None, None)
+            out.append(e)
+            left, right = opening[0][0], opening[0][0] + COLUMN
+            state, begun, opening = "parties", "", []
+        if _HEAD.match(head) or opening:
+            cells = [*opening, *cells]
+            x = cells[0][0]
+            if not opening and not any("CONSIDERATION:" in t for _, t in cells):
+                opening = cells
+                continue
+            opening = []
             m = _OPENING.fullmatch(" ".join(t for _, t in cells))
             if m is None:
                 raise ValueError("an entry has no consideration")
             amounts = [a for a, t in cells[1:] if t.startswith("CONSIDERATION:")]
             left, right = x, amounts[0] if amounts else x + COLUMN
             amount = printed_amount(m["amount"])
-            e = {"page": page, "kind": None, "amount": amount, "from": [], "to": [],
-                 "parcels": [], "places": [], "about": m["about"] or None,
-                 "run_on": False}  # fmt: skip
+            e = _entry_at(page, amount, m["about"] or None)
             out.append(e)
-            state = "parties"
+            state, begun = "parties", ""
             continue
         if e is None or _FURNITURE.search(" ".join(t for _, t in cells)):
             continue
@@ -203,6 +233,15 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
                 e["kind"] = kind
                 e["from"].append(label[2])
                 e["to"].append(theirs[len(other) :].lstrip(": "))
+            elif not theirs and not begun:
+                begun = label[1]
+                e["from"].append(label[2])
+        elif begun and e["kind"] is None and theirs.startswith(_LABELS[begun][1]):
+            e["kind"], other = _LABELS[begun]
+            _add(e["from"], ours)
+            e["to"].append(theirs[len(other) :].lstrip(": "))
+        elif begun and e["kind"] is None and not theirs and x >= left + 12:
+            _add(e["from"], ours)
         elif ours.startswith(("LOCATIONS:", "NO MUNICIPALITY INFORMATION")):
             state = "places"
         elif state == "places":
@@ -216,6 +255,8 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
             for side, text in (("from", ours), ("to", theirs)):
                 if text:
                     _add(e[side], text)
+    if opening:
+        raise ValueError("an entry has no consideration")
     return out
 
 
@@ -224,12 +265,7 @@ def read_issue(lines: Sequence[Line], day: date) -> dict[str, Any]:
     text = " ".join(t for _, runs in lines for _, t, _ in runs).upper()
     if not _HEAD.search(text) and "RECORDED FROM" not in text:
         return {"entries": [], "no_list": True}  # some issues, as at a year's end, print none
-    first, last = read_period(lines)
-    misprint = MISPRINTED_YEAR[0] <= day - last <= MISPRINTED_YEAR[1]
-    if misprint:  # the year before, printed in the first weeks of a new one or later
-        first, last = first + YEAR, last + YEAR
-    if not timedelta(0) <= day - last <= LONGEST_LAG:
-        raise ValueError(f"the recording period ends {last}")
+    first, last, misprint = read_period(lines, day)
     found = read_entries(lines)
     entries = [e for e in found if e["kind"]]
     if len(found) - len(entries) > MAX_UNREAD * len(found) or not entries:

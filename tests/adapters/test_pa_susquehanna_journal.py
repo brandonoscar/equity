@@ -135,6 +135,36 @@ def test_a_year_printed_too_early_is_put_right_and_said() -> None:
     assert rows["instrument"][0]["recorded_on"] == date(2021, 12, 30)
 
 
+def test_one_of_the_two_years_can_be_misprinted() -> None:
+    for text in (
+        "DECEMBER 23, 2021 TO DECEMBER 30, 2020",
+        "DECEMBER 23, 2020 TO DECEMBER 30, 2021",
+    ):
+        got = sj.read_period([(9, [(55.0, f"RECORDED FROM {text}", 300.0)])], DAY)
+        assert got == (date(2021, 12, 23), date(2021, 12, 30), True)
+
+
+def test_a_long_note_or_first_party_runs_on_to_a_second_line() -> None:
+    entry = sj.read_entries([
+        line("Information:Easement And Rights"),
+        (9, [(67.0, "Agreement", 110.0), (198.0, "Consideration:$10.00", 280.0)]),
+        line("Grantor: ROE FAMILY EXAMPLE TRUST"),
+        (9, [(65.0, "AND TRUSTEE", 130.0), (198.0, "Grantee:", 240.0), (240.0, "DOE,JANE", 290.0)]),
+        *DEED[2:],
+    ])[0]  # fmt: skip
+    assert (entry["about"], entry["amount"]) == ("EASEMENT AND RIGHTS AGREEMENT", "10.00")
+    assert (entry["from"], entry["to"]) == (["ROE FAMILY EXAMPLE TRUST AND TRUSTEE"], ["DOE, JANE"])
+
+
+def test_an_entry_without_its_second_party_is_counted_and_the_next_one_read() -> None:
+    broken = [line("Information:"), line("Mortgagor: EXAMPLE HOLDINGS LLC"),
+              (9, [(57.0, "2-DOE, JOHN", 150.0)])]  # fmt: skip
+    entries = sj.read_entries([*broken, *DEED])
+    assert [e["kind"] for e in entries] == [None, "DEED"]
+    got = sj.read_issue([PERIOD, *broken, *DEED * 20], DAY)
+    assert (got["unread"], len(got["entries"])) == (1, 20)
+
+
 def test_an_issue_without_the_list_is_said_and_gives_no_documents() -> None:
     got = sj.read_issue([(0, [(36.0, "ESTATE NOTICES", 90.0)])], DAY)
     rows = _rows([{"issue": "2022-01-07", **got}])
@@ -179,7 +209,10 @@ def test_columns_that_touch_are_split_at_the_label_or_flagged() -> None:
     [
         (LINES[1:], "no recording period"),
         ([(9, [(55.0, "RECORDED FROM MAY 9, 2022 TO MAY 2, 2022", 300.0)]), *DEED], "reads"),
-        ([(9, [(55.0, "RECORDED FROM MAY 2, 2021 TO MAY 9, 2021", 300.0)]), *DEED], "ends 2021"),
+        (
+            [(9, [(55.0, "RECORDED FROM MAY 2, 2021 TO MAY 9, 2021", 300.0)]), *DEED],
+            "period reads 2021-05-02",
+        ),
         ([PERIOD], "0 of 0 entries do not read"),
         ([PERIOD, DEED[0], line("Grantor: ROE", "x"), *DEED[2:]], "1 of 1 entries do not read"),
         ([PERIOD, line("Information:")], "no consideration"),
