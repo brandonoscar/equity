@@ -24,7 +24,15 @@ fields:
   land_use_code: LANDUSE
   deed_book: DEEDBOOK      # 0 on rows without a deed reference (written as no reference)
   deed_page: DEEDPAGE
-value_basis: "LANDVALUE / BLDGVALUE = the iasWorld land and building values for IAS_TAXYEAR (Monroe County's assessed values on its base-year system); no total-value field is published, so no total is mapped or computed. PREFVALUE (preferential/Clean and Green value) is not mapped. HOMESTEADFLAG = the iasWorld homestead flag (blank when none). DEEDBOOK/DEEDPAGE = recorder of deeds book and page of the last deed; SALEDATE / SALEAMT are not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
+  # The last deed's book and page, dated by the sale date SALEDATE (MM/DD/YYYY text), not
+  # documented as the recording date. Written as an instrument (DEED, no parties, no price)
+  # linked to the parcel. 1800-01-01 (396 rows) and 1950-01-01 (842 rows) are stand-ins for no
+  # date: deed_date_min and deed_date_exclude leave them out.
+  deed_date: {mdyyyy: SALEDATE}
+deed_date_min: "1800-01-02"
+deed_date_exclude: ["1950-01-01"]
+deed_label: "last deed of record (DEEDBOOK / DEEDPAGE; dated by the sale date SALEDATE)"
+value_basis: "LANDVALUE / BLDGVALUE = the iasWorld land and building values for IAS_TAXYEAR (Monroe County's assessed values on its base-year system); no total-value field is published, so no total is mapped or computed. PREFVALUE (preferential/Clean and Green value) is not mapped. HOMESTEADFLAG = the iasWorld homestead flag (blank when none). DEEDBOOK/DEEDPAGE = recorder of deeds book and page of the last deed, also written as the last deed dated by SALEDATE, the sale date (not documented as the recording date; 1800-01-01 and 1950-01-01 = none); SALEAMT is not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
 terms:
   url: https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0
   summary: "Monroe County (PA) GIS ArcGIS Server, folder Tylers_IAS, service Parcels_PublicView ('Tax Parcels'). Public REST, no login, token or fee; 98,200 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). www.monroegis.org/robots.txt answers 404 (RFC 9309: no rules)."

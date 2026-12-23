@@ -21,7 +21,18 @@ fields:
   tax_year: {const: "2023"}   # the PASDA release 202304 (April 2023): the 2023 roll values
   assessed_value: AssessedVa
   land_use_code: luc
-value_basis: "Asmtland / Asmtbldg / AssessedVa = Butler County assessed land, building and total values (not market value) in the April 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. Instruno mixes 15-digit instrument numbers with book-page forms and its only date is the sale date (LastSaleDa), so no deed reference is mapped; LastSalePr is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  # The last sale's recorder instrument number (Instruno, 15 digits: the recording date as
+  # YYYYMMDD and a sequence, '201006160013079'), dated by the sale date LastSaleDa (a date
+  # field). Written as an instrument (DEED, no parties, no price) linked to the parcel. Only
+  # 15-digit numbers count: the book-page forms ('2404-0619') are older deeds that carry the
+  # 2000-01-01 stand-in date. 2000-01-01 is on about 33,600 rows (a stand-in for no date) and is
+  # left out; on the other 15-digit rows LastSaleDa equals the date in the number on 99.9%.
+  deed_number: Instruno
+  deed_date: {date_of: LastSaleDa}
+deed_number_pattern: '^\d{15}$'
+deed_date_exclude: ["2000-01-01"]
+deed_label: "last deed of record (Instruno; dated by the sale date LastSaleDa)"
+value_basis: "Asmtland / Asmtbldg / AssessedVa = Butler County assessed land, building and total values (not market value) in the April 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. Instruno, when it is a 15-digit instrument number, is written as the last deed dated by LastSaleDa (the sale date; it matches the recording date the number carries on 99.9% of rows), except on the 2000-01-01 stand-in date; book-page forms are not mapped; LastSalePr is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0
   summary: "Butler County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 96,584 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). The county's own server (gis.co.butler.pa.us) could not be reached from this environment. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."

@@ -14,7 +14,10 @@
    "NAME1": "TESTOWNER C3E626",
    "NAME2": " ",
    "PFXZIP": "17101",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 113740
   },
   {
@@ -31,7 +34,10 @@
    "NAME1": "TESTOWNER 94045C",
    "NAME2": " ",
    "PFXZIP": "15424",
+   "SDAY": 1,
+   "SMTH": 9,
    "STATE": "PA",
+   "SYR": 2011,
    "TOTVAL": 38500
   },
   {
@@ -48,7 +54,10 @@
    "NAME1": "TESTOWNER C16116",
    "NAME2": "TESTOWNER 8EB732",
    "PFXZIP": "15501",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 9810
   },
   {
@@ -65,7 +74,10 @@
    "NAME1": "TESTOWNER A80115",
    "NAME2": " ",
    "PFXZIP": "15905",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 4880
   },
   {
@@ -82,7 +94,10 @@
    "NAME1": "TESTOWNER 2CEC04",
    "NAME2": " ",
    "PFXZIP": "15552",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 710
   },
   {
@@ -99,7 +114,10 @@
    "NAME1": "TESTOWNER AF1764 LLC",
    "NAME2": " ",
    "PFXZIP": "15622",
+   "SDAY": 26,
+   "SMTH": 11,
    "STATE": "PA",
+   "SYR": 2008,
    "TOTVAL": 720
   },
   {
@@ -116,7 +134,10 @@
    "NAME1": "TESTOWNER C36B8D",
    "NAME2": " ",
    "PFXZIP": "15238",
+   "SDAY": 6,
+   "SMTH": 10,
    "STATE": "PA",
+   "SYR": 2015,
    "TOTVAL": 94900
   },
   {
@@ -133,7 +154,10 @@
    "NAME1": "TESTOWNER 4EB00D",
    "NAME2": " ",
    "PFXZIP": "15963",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 61900
   },
   {
@@ -150,7 +174,10 @@
    "NAME1": "TESTOWNER 81DB3A",
    "NAME2": "TESTOWNER A75B9B",
    "PFXZIP": "15905",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 101300
   },
   {
@@ -167,7 +194,10 @@
    "NAME1": "TESTOWNER 3F0481",
    "NAME2": " ",
    "PFXZIP": "15541",
+   "SDAY": 11,
+   "SMTH": 3,
    "STATE": "PA",
+   "SYR": 2005,
    "TOTVAL": 107800
   },
   {
@@ -184,7 +214,10 @@
    "NAME1": "TESTOWNER E7EA8A",
    "NAME2": " ",
    "PFXZIP": "15553",
+   "SDAY": 25,
+   "SMTH": 9,
    "STATE": "PA",
+   "SYR": 2015,
    "TOTVAL": 40600
   },
   {
@@ -201,7 +234,10 @@
    "NAME1": "TESTOWNER 9B2320",
    "NAME2": " ",
    "PFXZIP": "15541",
+   "SDAY": 5,
+   "SMTH": 3,
    "STATE": "PA",
+   "SYR": 2013,
    "TOTVAL": 49000
   },
   {
@@ -218,7 +254,10 @@
    "NAME1": "TESTOWNER 6F4629",
    "NAME2": " ",
    "PFXZIP": "15963",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 67750
   },
   {
@@ -235,7 +274,10 @@
    "NAME1": "TESTOWNER 01DA99",
    "NAME2": " ",
    "PFXZIP": "15502",
+   "SDAY": 15,
+   "SMTH": 3,
    "STATE": "PA",
+   "SYR": 2013,
    "TOTVAL": 93900
   },
   {
@@ -252,7 +294,10 @@
    "NAME1": "TESTOWNER 59D393",
    "NAME2": " ",
    "PFXZIP": "19061",
+   "SDAY": 29,
+   "SMTH": 6,
    "STATE": "PA",
+   "SYR": 2022,
    "TOTVAL": 2800
   },
   {
@@ -269,7 +314,10 @@
    "NAME1": "TESTOWNER 745826",
    "NAME2": " ",
    "PFXZIP": "15501",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 67600
   },
   {
@@ -286,7 +334,10 @@
    "NAME1": "TESTOWNER 22152B",
    "NAME2": " ",
    "PFXZIP": "17106",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 14810
   },
   {
@@ -303,7 +354,10 @@
    "NAME1": "TESTOWNER 304509",
    "NAME2": " ",
    "PFXZIP": "15963",
+   "SDAY": 23,
+   "SMTH": 3,
    "STATE": "PA",
+   "SYR": 2021,
    "TOTVAL": 30600
   },
   {
@@ -320,7 +374,10 @@
    "NAME1": "TESTOWNER 3B8A94",
    "NAME2": " ",
    "PFXZIP": "15926",
+   "SDAY": 28,
+   "SMTH": 6,
    "STATE": "PA",
+   "SYR": 2018,
    "TOTVAL": 1190
   },
   {
@@ -337,7 +394,10 @@
    "NAME1": "TESTOWNER 7618ED",
    "NAME2": " ",
    "PFXZIP": "15905",
+   "SDAY": 30,
+   "SMTH": 5,
    "STATE": "PA",
+   "SYR": 2008,
    "TOTVAL": 29300
   },
   {
@@ -354,7 +414,10 @@
    "NAME1": "TESTOWNER E9C83A LLC",
    "NAME2": " ",
    "PFXZIP": "15563",
+   "SDAY": 23,
+   "SMTH": 4,
    "STATE": "PA",
+   "SYR": 2010,
    "TOTVAL": 47950
   },
   {
@@ -371,7 +434,10 @@
    "NAME1": "TESTOWNER 546803",
    "NAME2": " ",
    "PFXZIP": "17569",
+   "SDAY": 29,
+   "SMTH": 5,
    "STATE": "PA",
+   "SYR": 2026,
    "TOTVAL": 21380
   },
   {
@@ -388,7 +454,10 @@
    "NAME1": "TESTOWNER E20783",
    "NAME2": " ",
    "PFXZIP": "15531",
+   "SDAY": 28,
+   "SMTH": 12,
    "STATE": "PA",
+   "SYR": 1998,
    "TOTVAL": 1380
   },
   {
@@ -405,7 +474,10 @@
    "NAME1": "TESTOWNER 0B7C13",
    "NAME2": " ",
    "PFXZIP": "15501",
+   "SDAY": 0,
+   "SMTH": 0,
    "STATE": "PA",
+   "SYR": 0,
    "TOTVAL": 11120
   },
   {
@@ -422,7 +494,10 @@
    "NAME1": "TESTOWNER C77DF3",
    "NAME2": " ",
    "PFXZIP": "15563",
+   "SDAY": 24,
+   "SMTH": 7,
    "STATE": "PA",
+   "SYR": 2002,
    "TOTVAL": 44700
   }
  ],

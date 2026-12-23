@@ -28,8 +28,19 @@ fields:
   land_use_code: LND_USE_CODE
   land_use_desc: LND_USE_DESC
   deed_ref: SLH_BOOK_PG    # '1234/0567' book/page; 9-digit instrument numbers do not match
+  # The last deed as a recorder instrument number (SLH_BOOK_PG from about 2008: nine digits,
+  # year and sequence, '202100228'), dated by the sale date SLH_SALE_DATE (a date field), not
+  # documented as the recording date. Written as an instrument (DEED, no parties, no price)
+  # linked to the parcel. Only nine-digit numbers count: the older book/page rows (about 9,900
+  # with a date, to 2008) write no instrument, because deed_number_pattern drops every row
+  # whose number does not match (TODO(Brandon): writing both forms from one field needs code).
+  # SLH_INSTRUMENT is a two-digit code ('01'), not the number, and is not mapped.
+  deed_number: SLH_BOOK_PG
+  deed_date: {date_of: SLH_SALE_DATE}
 deed_ref_pattern: '^(?P<book>\d{1,5})/(?P<page>\d{1,5})$'
-value_basis: "LANDVAL / BLDGVAL / TOTVAL = the CAMA's appraised land, building and total values (equal to PRC_TTL_APPRAIS_*); the PRC_TTL_ASSESS_* assessed parts are not mapped. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. HOM_ACCEPTED = 1 when the homestead application was accepted (mapped Y); 0 and blank give no flag. SLH_BOOK_PG holds the last deed as book/page ('1234/0567', split by deed_ref_pattern) or an instrument number (not mapped); '0000/0000' is no reference."
+deed_number_pattern: '\d{9}'
+deed_label: "last deed of record (SLH_BOOK_PG instrument number; dated by the sale date SLH_SALE_DATE)"
+value_basis: "LANDVAL / BLDGVAL / TOTVAL = the CAMA's appraised land, building and total values (equal to PRC_TTL_APPRAIS_*); the PRC_TTL_ASSESS_* assessed parts are not mapped. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. HOM_ACCEPTED = 1 when the homestead application was accepted (mapped Y); 0 and blank give no flag. SLH_BOOK_PG holds the last deed as book/page ('1234/0567', split by deed_ref_pattern) or an instrument number (nine digits, written as the last deed dated by SLH_SALE_DATE, the sale date, not documented as the recording date); '0000/0000' is no reference."
 terms:
   url: https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0
   summary: "Tioga County (PA) GIS ArcGIS Server, service 01_Parcel_Fabric_CAMA_Lines_REG ('Parcel Fabric CAMA Lines Publishing'). Public REST, no login, token or fee; 27,289 rows on 2026-12-18. REM_INET_SUPPRESS (the CAMA's internet-suppress flag) is 0 on every row. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). tiogagis.tiogacountypa.us/robots.txt answers 404 (RFC 9309: no rules)."

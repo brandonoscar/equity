@@ -12,6 +12,7 @@
    "OBJECTID": 1,
    "OWNER": "TESTOWNER 68D8F0",
    "PARID": "01.32.1.17",
+   "SALEDATE": "04/19/2013",
    "STATE": "PA",
    "ZIP": "17110"
   },
@@ -27,6 +28,7 @@
    "OBJECTID": 2,
    "OWNER": "TESTOWNER 15874A",
    "PARID": "01.31.1.3",
+   "SALEDATE": "11/02/1978",
    "STATE": "NJ",
    "ZIP": "07866"
   },
@@ -42,6 +44,7 @@
    "OBJECTID": 3,
    "OWNER": "TESTOWNER D58E70",
    "PARID": "01.31.1.3-1",
+   "SALEDATE": "04/23/2014",
    "STATE": "NY",
    "ZIP": "11758"
   },
@@ -57,6 +60,7 @@
    "OBJECTID": 4,
    "OWNER": "TESTOWNER E0D1D0",
    "PARID": "01.32.1.9",
+   "SALEDATE": "05/27/1993",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -72,6 +76,7 @@
    "OBJECTID": 5,
    "OWNER": "TESTOWNER C47054",
    "PARID": "01.32.1.11-2",
+   "SALEDATE": "07/28/2003",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -87,6 +92,7 @@
    "OBJECTID": 6,
    "OWNER": "TESTOWNER 5A55FC",
    "PARID": "01.9.1.37",
+   "SALEDATE": "09/23/1997",
    "STATE": "PA",
    "ZIP": "18360"
   },
@@ -102,6 +108,7 @@
    "OBJECTID": 7,
    "OWNER": "TESTOWNER 34145F",
    "PARID": "01.32.1.11-3",
+   "SALEDATE": "01/09/1987",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -117,6 +124,7 @@
    "OBJECTID": 8,
    "OWNER": "TESTOWNER EC4A11 INC",
    "PARID": "01.113513",
+   "SALEDATE": "03/14/2006",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -132,6 +140,7 @@
    "OBJECTID": 9,
    "OWNER": "TESTOWNER DB7423 INC",
    "PARID": "01.33.1.57",
+   "SALEDATE": "01/14/2004",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -147,6 +156,7 @@
    "OBJECTID": 10,
    "OWNER": "TESTOWNER 27159A",
    "PARID": "01.93934",
+   "SALEDATE": "08/15/2003",
    "STATE": "PA",
    "ZIP": "18661"
   },
@@ -162,6 +172,7 @@
    "OBJECTID": 11,
    "OWNER": "TESTOWNER 28992E",
    "PARID": "01.32.1.10-3",
+   "SALEDATE": "04/11/2022",
    "STATE": "PA",
    "ZIP": "18960"
   },
@@ -177,6 +188,7 @@
    "OBJECTID": 12,
    "OWNER": "TESTOWNER 577C40",
    "PARID": "01.32.1.10-1",
+   "SALEDATE": "08/06/2025",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -192,6 +204,7 @@
    "OBJECTID": 13,
    "OWNER": "TESTOWNER EBBA6C",
    "PARID": "01.32.1.10-2",
+   "SALEDATE": "10/20/2017",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -207,6 +220,7 @@
    "OBJECTID": 14,
    "OWNER": "TESTOWNER 1DB9C3",
    "PARID": "01.32.1.10-4",
+   "SALEDATE": "09/26/2011",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -222,6 +236,7 @@
    "OBJECTID": 15,
    "OWNER": "TESTOWNER 4B5E03",
    "PARID": "01.93360",
+   "SALEDATE": "10/20/2015",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -237,6 +252,7 @@
    "OBJECTID": 16,
    "OWNER": "TESTOWNER 15C4B5",
    "PARID": "01.32.1.10-5",
+   "SALEDATE": "06/17/1971",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -252,6 +268,7 @@
    "OBJECTID": 17,
    "OWNER": "TESTOWNER 1DB9C3",
    "PARID": "01.32.1.10",
+   "SALEDATE": "12/15/2015",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -267,6 +284,7 @@
    "OBJECTID": 18,
    "OWNER": "TESTOWNER 5F1022",
    "PARID": "01.32.1.12-1",
+   "SALEDATE": "07/27/1999",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -282,6 +300,7 @@
    "OBJECTID": 19,
    "OWNER": "TESTOWNER CB1F12",
    "PARID": "01.32.1.12",
+   "SALEDATE": "12/11/2023",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -297,6 +316,7 @@
    "OBJECTID": 20,
    "OWNER": "TESTOWNER 770B72",
    "PARID": "01.32.1.13",
+   "SALEDATE": "06/27/1994",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -312,6 +332,7 @@
    "OBJECTID": 21,
    "OWNER": "TESTOWNER 1EB64F",
    "PARID": "01.32.1.11-4",
+   "SALEDATE": "09/15/2017",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -327,6 +348,7 @@
    "OBJECTID": 22,
    "OWNER": "TESTOWNER BCE11A",
    "PARID": "01.32.1.11-1",
+   "SALEDATE": "04/26/2024",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -342,6 +364,7 @@
    "OBJECTID": 23,
    "OWNER": "TESTOWNER C47054",
    "PARID": "01.32.1.11",
+   "SALEDATE": "07/28/2003",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -357,6 +380,7 @@
    "OBJECTID": 24,
    "OWNER": "TESTOWNER 4B5E03",
    "PARID": "01.32A.1.7",
+   "SALEDATE": "10/20/2015",
    "STATE": "PA",
    "ZIP": "18326"
   },
@@ -372,6 +396,7 @@
    "OBJECTID": 25,
    "OWNER": "TESTOWNER 4B5E03",
    "PARID": "01.93362",
+   "SALEDATE": "10/20/2015",
    "STATE": "PA",
    "ZIP": "18326"
   }

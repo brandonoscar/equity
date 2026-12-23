@@ -2,6 +2,7 @@
  "attributes": [
   {
    "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
    "LandUseCode": "504",
    "LocationAddress": "4554 TEST ST",
    "OBJECTID": 1,
@@ -19,6 +20,7 @@
   },
   {
    "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
    "LandUseCode": "504",
    "LocationAddress": "4554 TEST ST",
    "OBJECTID": 2,
@@ -36,6 +38,7 @@
   },
   {
    "BOOK": null,
+   "ECORD_DATE": null,
    "LandUseCode": null,
    "LocationAddress": null,
    "OBJECTID": 3,
@@ -53,6 +56,7 @@
   },
   {
    "BOOK": null,
+   "ECORD_DATE": null,
    "LandUseCode": null,
    "LocationAddress": null,
    "OBJECTID": 4,
@@ -70,6 +74,7 @@
   },
   {
    "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
    "LandUseCode": "409",
    "LocationAddress": "4853 TEST ST",
    "OBJECTID": 5,
@@ -87,6 +92,7 @@
   },
   {
    "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
    "LandUseCode": "409",
    "LocationAddress": "4853 TEST ST",
    "OBJECTID": 6,
@@ -104,6 +110,7 @@
   },
   {
    "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
    "LandUseCode": "409",
    "LocationAddress": "4853 TEST ST",
    "OBJECTID": 7,
@@ -121,6 +128,7 @@
   },
   {
    "BOOK": null,
+   "ECORD_DATE": null,
    "LandUseCode": null,
    "LocationAddress": null,
    "OBJECTID": 8,
@@ -138,6 +146,7 @@
   },
   {
    "BOOK": null,
+   "ECORD_DATE": null,
    "LandUseCode": null,
    "LocationAddress": null,
    "OBJECTID": 9,
@@ -155,6 +164,7 @@
   },
   {
    "BOOK": "3474",
+   "ECORD_DATE": "9/29/2023",
    "LandUseCode": "102",
    "LocationAddress": "5239 TEST ST",
    "OBJECTID": 10,
@@ -172,6 +182,7 @@
   },
   {
    "BOOK": "0846",
+   "ECORD_DATE": "2/23/2001",
    "LandUseCode": "100",
    "LocationAddress": "5531 TEST ST",
    "OBJECTID": 11,
@@ -189,6 +200,7 @@
   },
   {
    "BOOK": "1559",
+   "ECORD_DATE": "6/5/2006",
    "LandUseCode": "100",
    "LocationAddress": "7642 TEST ST",
    "OBJECTID": 12,
@@ -206,6 +218,7 @@
   },
   {
    "BOOK": "3508",
+   "ECORD_DATE": "3/11/2024",
    "LandUseCode": "201",
    "LocationAddress": "4290 TEST ST",
    "OBJECTID": 13,
@@ -223,6 +236,7 @@
   },
   {
    "BOOK": "3020",
+   "ECORD_DATE": "10/1/2019",
    "LandUseCode": "504",
    "LocationAddress": "5511 TEST ST",
    "OBJECTID": 14,
@@ -240,6 +254,7 @@
   },
   {
    "BOOK": "1766",
+   "ECORD_DATE": "2/8/2008",
    "LandUseCode": "201",
    "LocationAddress": "3336 TEST ST",
    "OBJECTID": 15,
@@ -257,6 +272,7 @@
   },
   {
    "BOOK": "1671",
+   "ECORD_DATE": "4/20/2007",
    "LandUseCode": "202",
    "LocationAddress": "2848 TEST ST",
    "OBJECTID": 16,
@@ -274,6 +290,7 @@
   },
   {
    "BOOK": "2854",
+   "ECORD_DATE": "1/11/2018",
    "LandUseCode": "501",
    "LocationAddress": "7159 TEST ST",
    "OBJECTID": 17,
@@ -291,6 +308,7 @@
   },
   {
    "BOOK": "2921",
+   "ECORD_DATE": "9/11/2018",
    "LandUseCode": "300",
    "LocationAddress": "5524 TEST ST",
    "OBJECTID": 18,
@@ -308,6 +326,7 @@
   },
   {
    "BOOK": "2552",
+   "ECORD_DATE": "2/13/2015",
    "LandUseCode": "504",
    "LocationAddress": "2639 TEST ST",
    "OBJECTID": 19,
@@ -325,6 +344,7 @@
   },
   {
    "BOOK": "3590",
+   "ECORD_DATE": "2/7/2025",
    "LandUseCode": "504",
    "LocationAddress": "6725 TEST ST",
    "OBJECTID": 20,
@@ -342,6 +362,7 @@
   },
   {
    "BOOK": "3474",
+   "ECORD_DATE": "9/29/2023",
    "LandUseCode": "400",
    "LocationAddress": "3278 TEST ST",
    "OBJECTID": 21,
@@ -359,6 +380,7 @@
   },
   {
    "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
    "LandUseCode": "502",
    "LocationAddress": "3336 TEST ST",
    "OBJECTID": 22,
@@ -376,6 +398,7 @@
   },
   {
    "BOOK": "3559",
+   "ECORD_DATE": "10/11/2024",
    "LandUseCode": "100",
    "LocationAddress": "4233 TEST ST",
    "OBJECTID": 23,
@@ -393,6 +416,7 @@
   },
   {
    "BOOK": "3587",
+   "ECORD_DATE": "1/24/2025",
    "LandUseCode": "400",
    "LocationAddress": "1895 TEST ST",
    "OBJECTID": 24,
@@ -410,6 +434,7 @@
   },
   {
    "BOOK": "1348",
+   "ECORD_DATE": "10/1/2004",
    "LandUseCode": "409",
    "LocationAddress": "7848 TEST ST",
    "OBJECTID": 25,

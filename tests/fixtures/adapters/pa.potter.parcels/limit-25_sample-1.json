@@ -12,6 +12,8 @@
    "Owner_Name_1": "TESTOWNER 93A0AD",
    "Owner_State": "PA",
    "Owner_Zip": "16601",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 240B06"
   },
   {
@@ -26,6 +28,8 @@
    "Owner_Name_1": "TESTOWNER 5CE13C",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 200951698,
+   "Sale_Date": "2009-11-13",
    "Situs_Complete": "TESTOWNER F05153"
   },
   {
@@ -40,6 +44,8 @@
    "Owner_Name_1": "TESTOWNER 811C02",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -54,6 +60,8 @@
    "Owner_Name_1": "TESTOWNER 811C02",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -68,6 +76,8 @@
    "Owner_Name_1": "TESTOWNER 49EC43",
    "Owner_State": "PA",
    "Owner_Zip": "17350",
+   "SALE_DEED_REFERENCE": 20202081,
+   "Sale_Date": "2020-07-16",
    "Situs_Complete": "TESTOWNER 7A7B48"
   },
   {
@@ -82,6 +92,8 @@
    "Owner_Name_1": "TESTOWNER 90433B",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -96,6 +108,8 @@
    "Owner_Name_1": "TESTOWNER 6134C2",
    "Owner_State": "PA",
    "Owner_Zip": "17025",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "2008-08-28",
    "Situs_Complete": "TESTOWNER 6CA75C"
   },
   {
@@ -110,6 +124,8 @@
    "Owner_Name_1": "TESTOWNER C5F3FA",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 20164017,
+   "Sale_Date": "2016-11-29",
    "Situs_Complete": "TESTOWNER 89436A"
   },
   {
@@ -124,6 +140,8 @@
    "Owner_Name_1": "TESTOWNER E115E1",
    "Owner_State": "PA",
    "Owner_Zip": "17105-8767",
+   "SALE_DEED_REFERENCE": 20112591,
+   "Sale_Date": "2011-07-11",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -138,6 +156,8 @@
    "Owner_Name_1": "TESTOWNER C5F3FA",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 20164017,
+   "Sale_Date": "2016-11-29",
    "Situs_Complete": "TESTOWNER B9DC5B"
   },
   {
@@ -152,6 +172,8 @@
    "Owner_Name_1": "TESTOWNER 8A50AE",
    "Owner_State": "PA",
    "Owner_Zip": "17105",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -166,6 +188,8 @@
    "Owner_Name_1": "TESTOWNER E3B7A0",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1999-03-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -180,6 +204,8 @@
    "Owner_Name_1": "TESTOWNER 3D3802",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1986-05-18",
    "Situs_Complete": "TESTOWNER 36F5D7"
   },
   {
@@ -194,6 +220,8 @@
    "Owner_Name_1": "TESTOWNER 771E99",
    "Owner_State": "PA",
    "Owner_Zip": "17728",
+   "SALE_DEED_REFERENCE": 20172676,
+   "Sale_Date": "2017-08-23",
    "Situs_Complete": "TESTOWNER 281310"
   },
   {
@@ -208,6 +236,8 @@
    "Owner_Name_1": "TESTOWNER C1006B",
    "Owner_State": "PA",
    "Owner_Zip": "17063",
+   "SALE_DEED_REFERENCE": 202262,
+   "Sale_Date": "2022-01-06",
    "Situs_Complete": "TESTOWNER ECB116"
   },
   {
@@ -222,6 +252,8 @@
    "Owner_Name_1": "TESTOWNER E3B7A0",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "2002-01-23",
    "Situs_Complete": "TESTOWNER 5C84B2"
   },
   {
@@ -236,6 +268,8 @@
    "Owner_Name_1": "TESTOWNER 7D43A9",
    "Owner_State": "PA",
    "Owner_Zip": "17751",
+   "SALE_DEED_REFERENCE": 20232607,
+   "Sale_Date": "2023-08-10",
    "Situs_Complete": "TESTOWNER 9EE268"
   },
   {
@@ -250,6 +284,8 @@
    "Owner_Name_1": "TESTOWNER E115E1",
    "Owner_State": "PA",
    "Owner_Zip": "17105-8767",
+   "SALE_DEED_REFERENCE": 20112591,
+   "Sale_Date": "2011-07-11",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -264,6 +300,8 @@
    "Owner_Name_1": "TESTOWNER B92594",
    "Owner_State": "PA",
    "Owner_Zip": "17745",
+   "SALE_DEED_REFERENCE": 20233448,
+   "Sale_Date": "2023-10-27",
    "Situs_Complete": "TESTOWNER 1A6A63"
   },
   {
@@ -278,6 +316,8 @@
    "Owner_Name_1": "TESTOWNER 8942E5",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 19994849,
+   "Sale_Date": "1999-12-08",
    "Situs_Complete": "TESTOWNER CF0D7C"
   },
   {
@@ -292,6 +332,8 @@
    "Owner_Name_1": "TESTOWNER C1006B",
    "Owner_State": "PA",
    "Owner_Zip": "17063",
+   "SALE_DEED_REFERENCE": 202261,
+   "Sale_Date": "2022-01-06",
    "Situs_Complete": "TESTOWNER 5E6B94"
   },
   {
@@ -306,6 +348,8 @@
    "Owner_Name_1": "TESTOWNER E47F66",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1989-03-01",
    "Situs_Complete": "TESTOWNER FED87C"
   },
   {
@@ -320,6 +364,8 @@
    "Owner_Name_1": "TESTOWNER A4B70E",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1998-07-01",
    "Situs_Complete": "TESTOWNER F22FD6"
   },
   {
@@ -334,6 +380,8 @@
    "Owner_Name_1": "TESTOWNER 561451",
    "Owner_State": null,
    "Owner_Zip": null,
+   "SALE_DEED_REFERENCE": 0,
+   "Sale_Date": "1900-01-01",
    "Situs_Complete": "TESTOWNER 36775A"
   },
   {
@@ -348,6 +396,8 @@
    "Owner_Name_1": "TESTOWNER C7B8F7",
    "Owner_State": "PA",
    "Owner_Zip": "17729",
+   "SALE_DEED_REFERENCE": 200951966,
+   "Sale_Date": "2009-12-07",
    "Situs_Complete": "TESTOWNER 89436A"
   }
  ],

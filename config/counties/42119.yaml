@@ -30,7 +30,15 @@ fields:
   deed_book: BOOK
   deed_page: PAGE
   land_use_code: LandUseCode   # '504', ...
-value_basis: "Total_Assessed_Improvements / Total_Assessed_Parcel_Value = the county's assessed improvement and total parcel values (Pennsylvania county assessed values, not market value). Total_Land (full land assessment) is not mapped as land_value: for Clean and Green (Act 319) parcels the total uses the preferential C & G Assessed land value instead (e.g. 8,790 + 132,000 = 140,790 with Total_Land 61,400), so neither land column is the land part of the total on every row; C___G_Approved / C___G_Assessed are not mapped. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (item modified 2026-02-10), not a guessed roll year. ECORD_DATE / SALE_DATE (M/D/YYYY text) and PRICE are not mapped; BOOK / PAGE are the latest deed reference as published."
+  # The last deed's book and page, dated by ECORD_DATE (M/D/YYYY text; the layer gives no
+  # alias or description, so it is labelled by its own name; it falls on or within 90 days
+  # after SALE_DATE on 98% of rows from October 2005). Written as an instrument (DEED, no
+  # parties, no price) linked to the parcel. Before October 2005 the date is the 1st of the
+  # month on most rows (a month-only date): deed_date_min 2005-10-01 leaves those out.
+  deed_date: {mdyyyy: ECORD_DATE}
+deed_date_min: "2005-10-01"
+deed_label: "last deed of record (BOOK / PAGE; dated by ECORD_DATE)"
+value_basis: "Total_Assessed_Improvements / Total_Assessed_Parcel_Value = the county's assessed improvement and total parcel values (Pennsylvania county assessed values, not market value). Total_Land (full land assessment) is not mapped as land_value: for Clean and Green (Act 319) parcels the total uses the preferential C & G Assessed land value instead (e.g. 8,790 + 132,000 = 140,790 with Total_Land 61,400), so neither land column is the land part of the total on every row; C___G_Approved / C___G_Assessed are not mapped. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (item modified 2026-02-10), not a guessed roll year. BOOK / PAGE are the latest deed reference as published, also written as the last deed dated by ECORD_DATE (M/D/YYYY text, undocumented field, on or shortly after SALE_DATE) from October 2005 (earlier dates are month-only); SALE_DATE and PRICE are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=ff7d02716163418fb2e7e2d45c218b38
   summary: "ArcGIS Online item 'UnionParcels02102026' (owner lsmith_unioncounty, Union County PA's organization), public hosted feature service, no login, token or fee. Layer copyright: 'Union County Geospatial Information & Technology Department (2025). Data is for informational purposes and should not be considered a legal document. For more information, contact ucgis@unionco.org.' The item's description and licenseInfo are empty (read 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

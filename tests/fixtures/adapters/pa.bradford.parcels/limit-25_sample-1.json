@@ -3,252 +3,302 @@
   {
    "ADDRESS": "615 TEST ST",
    "CITY": "TOWANDA",
+   "Instrument": "2016119250",
    "LANDUSE": "200H",
    "NAME": "TESTOWNER 69B295",
    "OBJECTID": 1,
    "ParcelJoin": "1809800016000000",
    "STATE": "PA",
-   "ZIPCODE": 18848.0
+   "ZIPCODE": 18848.0,
+   "ZSALEDATE": 1472601600000
   },
   {
    "ADDRESS": "6992 TEST ST",
    "CITY": "TOWANDA",
+   "Instrument": " 200709024",
    "LANDUSE": "101T",
    "NAME": "TESTOWNER E00C7A",
    "OBJECTID": 2,
    "ParcelJoin": "1809800015000000",
    "STATE": "PA",
-   "ZIPCODE": 18848.0
+   "ZIPCODE": 18848.0,
+   "ZSALEDATE": 1186617600000
   },
   {
    "ADDRESS": "5082 TEST ST",
    "CITY": "PARADISE",
+   "Instrument": " 199812961",
    "LANDUSE": "200Z",
    "NAME": "TESTOWNER 58DE4C",
    "OBJECTID": 3,
    "ParcelJoin": "5410400047000000",
    "STATE": "TX",
-   "ZIPCODE": 76073.0
+   "ZIPCODE": 76073.0,
+   "ZSALEDATE": 912643200000
   },
   {
    "ADDRESS": "8370 TEST ST",
    "CITY": "LACEYVILLE",
+   "Instrument": "2024066720",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER 305F15",
    "OBJECTID": 4,
    "ParcelJoin": "5410400047002000",
    "STATE": "PA",
-   "ZIPCODE": 18623.0
+   "ZIPCODE": 18623.0,
+   "ZSALEDATE": 1719964800000
   },
   {
    "ADDRESS": "1312 TEST ST",
    "CITY": "POTTSTOWN",
+   "Instrument": "2024070330",
    "LANDUSE": "784I",
    "NAME": "TESTOWNER EB832F",
    "OBJECTID": 5,
    "ParcelJoin": "4612600084000000",
    "STATE": "PA",
-   "ZIPCODE": 19465.0
+   "ZIPCODE": 19465.0,
+   "ZSALEDATE": 1721001600000
   },
   {
    "ADDRESS": "990 TEST ST",
    "CITY": "ULSTER",
+   "Instrument": " ",
    "LANDUSE": "200Z",
    "NAME": "TESTOWNER C88F2A",
    "OBJECTID": 6,
    "ParcelJoin": "3903300007000000",
    "STATE": "PA",
-   "ZIPCODE": 18850.0
+   "ZIPCODE": 18850.0,
+   "ZSALEDATE": 575164800000
   },
   {
    "ADDRESS": "2230 TEST ST",
    "CITY": "TOWANDA",
+   "Instrument": " 199718888",
    "LANDUSE": "5011",
    "NAME": "TESTOWNER 12816D",
    "OBJECTID": 7,
    "ParcelJoin": "1809800014000000",
    "STATE": "PA",
-   "ZIPCODE": 18848.0
+   "ZIPCODE": 18848.0,
+   "ZSALEDATE": 874454400000
   },
   {
    "ADDRESS": "6983 TEST ST",
    "CITY": "MONROETON",
+   "Instrument": "2022019730",
    "LANDUSE": "504G",
    "NAME": "TESTOWNER 1C8C24",
    "OBJECTID": 8,
    "ParcelJoin": "1809800029000000",
    "STATE": "PA",
-   "ZIPCODE": 18832.0
+   "ZIPCODE": 18832.0,
+   "ZSALEDATE": 1645574400000
   },
   {
    "ADDRESS": "2016 TEST ST",
    "CITY": "SAYRE",
+   "Instrument": "2021045580",
    "LANDUSE": "200Z",
    "NAME": "TESTOWNER 1EDCE5",
    "OBJECTID": 9,
    "ParcelJoin": "3000500116000000",
    "STATE": "PA",
-   "ZIPCODE": 18840.0
+   "ZIPCODE": 18840.0,
+   "ZSALEDATE": 1619395200000
   },
   {
    "ADDRESS": "7972 TEST ST",
    "CITY": "CANTON",
+   "Instrument": " ",
    "LANDUSE": "730F",
    "NAME": "TESTOWNER 970E87",
    "OBJECTID": 10,
    "ParcelJoin": "1510504006000000",
    "STATE": "PA",
-   "ZIPCODE": 17724.0
+   "ZIPCODE": 17724.0,
+   "ZSALEDATE": 0
   },
   {
    "ADDRESS": "8643 TEST ST",
    "CITY": "FRIENDSVILLE",
+   "Instrument": " 200303595",
    "LANDUSE": "5011",
    "NAME": "TESTOWNER CA83F0",
    "OBJECTID": 11,
    "ParcelJoin": "1309700064000000",
    "STATE": "PA",
-   "ZIPCODE": 18818.0
+   "ZIPCODE": 18818.0,
+   "ZSALEDATE": 1048636800000
   },
   {
    "ADDRESS": "4539 TEST ST",
    "CITY": "ROME",
+   "Instrument": "2011018450",
    "LANDUSE": "200Z",
    "NAME": "TESTOWNER 975ACD",
    "OBJECTID": 12,
    "ParcelJoin": "2907800113000000",
    "STATE": "PA",
-   "ZIPCODE": 18837.0
+   "ZIPCODE": 18837.0,
+   "ZSALEDATE": 1295481600000
   },
   {
    "ADDRESS": "1342 TEST ST",
    "CITY": "TONOPAH",
+   "Instrument": "2019058840",
    "LANDUSE": "2013",
    "NAME": "TESTOWNER C5746A",
    "OBJECTID": 13,
    "ParcelJoin": "2706300010000000",
    "STATE": "AZ",
-   "ZIPCODE": 85354.0
+   "ZIPCODE": 85354.0,
+   "ZSALEDATE": 1562025600000
   },
   {
    "ADDRESS": "1554 TEST ST",
    "CITY": "WYSOX",
+   "Instrument": "2013094710",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER C8AB4B",
    "OBJECTID": 14,
    "ParcelJoin": "3106204002000000",
    "STATE": "PA",
-   "ZIPCODE": 18854.0
+   "ZIPCODE": 18854.0,
+   "ZSALEDATE": 1369699200000
   },
   {
    "ADDRESS": "4516 TEST ST",
    "CITY": "WYSOX",
+   "Instrument": "2021062820",
    "LANDUSE": "201J",
    "NAME": "TESTOWNER 0F516E",
    "OBJECTID": 15,
    "ParcelJoin": "3106203032000000",
    "STATE": "PA",
-   "ZIPCODE": 18854.0
+   "ZIPCODE": 18854.0,
+   "ZSALEDATE": 1623024000000
   },
   {
    "ADDRESS": "5769 TEST ST",
    "CITY": "BETHLEHEM",
+   "Instrument": " 199909978",
    "LANDUSE": "200W",
    "NAME": "TESTOWNER EC75CD",
    "OBJECTID": 16,
    "ParcelJoin": "5411500127000000",
    "STATE": "PA",
-   "ZIPCODE": 18018.0
+   "ZIPCODE": 18018.0,
+   "ZSALEDATE": 936748800000
   },
   {
    "ADDRESS": "7035 TEST ST",
    "CITY": "WYALUSING",
+   "Instrument": "2023094390",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER 30BD66",
    "OBJECTID": 17,
    "ParcelJoin": "6110300041000000",
    "STATE": "PA",
-   "ZIPCODE": 18853.0
+   "ZIPCODE": 18853.0,
+   "ZSALEDATE": 1695168000000
   },
   {
    "ADDRESS": "1592 TEST ST",
    "CITY": "TOWANDA",
+   "Instrument": "2018098710",
    "LANDUSE": "101E",
    "NAME": "TESTOWNER AAA7DE",
    "OBJECTID": 18,
    "ParcelJoin": "2510000080000000",
    "STATE": "PA",
-   "ZIPCODE": 18848.0
+   "ZIPCODE": 18848.0,
+   "ZSALEDATE": 1531353600000
   },
   {
    "ADDRESS": "4164 TEST ST",
    "CITY": "WYALUSING",
+   "Instrument": "2025082970",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER BA5AFA",
    "OBJECTID": 19,
    "ParcelJoin": "5410300008000000",
    "STATE": "PA",
-   "ZIPCODE": 18853.0
+   "ZIPCODE": 18853.0,
+   "ZSALEDATE": 1755475200000
   },
   {
    "ADDRESS": "6819 TEST ST",
    "CITY": "WYALUSING",
+   "Instrument": " 200616558",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER F285AB",
    "OBJECTID": 20,
    "ParcelJoin": "6110200126000000",
    "STATE": "PA",
-   "ZIPCODE": 18853.0
+   "ZIPCODE": 18853.0,
+   "ZSALEDATE": 1167350400000
   },
   {
    "ADDRESS": "5818 TEST ST",
    "CITY": "LACEYVILLE",
+   "Instrument": "2026070110",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER 46CCDA",
    "OBJECTID": 21,
    "ParcelJoin": "5410400095001000",
    "STATE": "PA",
-   "ZIPCODE": 18623.0
+   "ZIPCODE": 18623.0,
+   "ZSALEDATE": 1771200000000
   },
   {
    "ADDRESS": "2539 TEST ST",
    "CITY": "NEW ALBANY",
+   "Instrument": " ",
    "LANDUSE": "101A",
    "NAME": "TESTOWNER FD64DC",
    "OBJECTID": 22,
    "ParcelJoin": "0410100096000000",
    "STATE": "PA",
-   "ZIPCODE": 18833.0
+   "ZIPCODE": 18833.0,
+   "ZSALEDATE": 298857600000
   },
   {
    "ADDRESS": "5945 TEST ST",
    "CITY": "TOWANDA",
+   "Instrument": " 199715257",
    "LANDUSE": "501O",
    "NAME": "TESTOWNER D43B14",
    "OBJECTID": 23,
    "ParcelJoin": "0410100051000000",
    "STATE": "PA",
-   "ZIPCODE": 18848.0
+   "ZIPCODE": 18848.0,
+   "ZSALEDATE": 865382400000
   },
   {
    "ADDRESS": "7345 TEST ST",
    "CITY": "MANSFIELD",
+   "Instrument": " 200204318",
    "LANDUSE": "101X",
    "NAME": "TESTOWNER 63A5FA",
    "OBJECTID": 24,
    "ParcelJoin": "6110200144001000",
    "STATE": "PA",
-   "ZIPCODE": 16933.0
+   "ZIPCODE": 16933.0,
+   "ZSALEDATE": 1017878400000
   },
   {
    "ADDRESS": "9085 TEST ST",
    "CITY": "WYALUSING",
+   "Instrument": "2024101850",
    "LANDUSE": "200Z",
    "NAME": "TESTOWNER 9C9D08",
    "OBJECTID": 25,
    "ParcelJoin": "5410400040001000",
    "STATE": "PA",
-   "ZIPCODE": 18853.0
+   "ZIPCODE": 18853.0,
+   "ZSALEDATE": 1728432000000
   }
  ],
  "layer": "https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2",

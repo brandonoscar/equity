@@ -17,7 +17,18 @@ fields:
   mail_state: STATE
   mail_zip: ZIPCODE        # numeric: ZIPs with a leading zero lose it and are not mapped
   land_use_code: LANDUSE
-value_basis: "No value fields in this layer (PRICE / ZSALEPRICE are sale prices, not mapped). Instrument (the last sale's recorder instrument number, filled on 28,572 rows) is not mapped: its only date is ZSALEDATE, the sale date, which is not documented as the recording date. DEEDBOOK / DEEDPAGE mix older book-page references with instrument numbers and page '0', so they are not mapped either. No situs address in this layer (MUNIC only)."
+  # The last sale's recorder instrument number (Instrument: '2016119250', older '199812961'),
+  # dated by the sale date ZSALEDATE (a date field; SALEDATE the same as text), not documented
+  # as the recording date. Written as an instrument (DEED, no parties, no price) linked to the
+  # parcel. Only nine- or ten-digit numbers count (a few rows hold other forms). Instrument is
+  # filled from 1992 on; the older rows, whose dates are often a year-only 1 January, carry only
+  # DEEDBOOK and write nothing. 28,511 rows give a number and a date (1992-01-13 to 2026-11-05,
+  # read 2026-12-23).
+  deed_number: Instrument
+  deed_date: {date_of: ZSALEDATE}
+deed_number_pattern: '^\d{9,10}$'
+deed_label: "last deed of record (Instrument; dated by the sale date ZSALEDATE)"
+value_basis: "No value fields in this layer (PRICE / ZSALEPRICE are sale prices, not mapped). Instrument (the last sale's recorder instrument number) is written as the last deed, dated by ZSALEDATE, the sale date (not documented as the recording date); ZSALEPRICE is not mapped. DEEDBOOK / DEEDPAGE mix older book-page references with instrument numbers and page '0', so they are not mapped. No situs address in this layer (MUNIC only)."
 terms:
   url: https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2
   summary: "Bradford County (PA) GIS ArcGIS Server (bcmaps.bradfordco.org), service Parcel, layer 'TaxParcels12042026'. Public REST, no login, token or fee; 35,020 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). bcmaps.bradfordco.org/robots.txt answers 404 (RFC 9309: no rules)."

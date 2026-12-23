@@ -23,7 +23,17 @@ fields:
   land_use_code: Land_Use_Code
   deed_book: Deed_Book     # filled on 6,823 rows
   deed_page: Deed_Page
-value_basis: "Current_Land_Value / Current_Improvement_Value / Current_Total_Value = the county's current assessed values (not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book / Deed_Page = recorder book and page of the last deed where given; SALE_DEED_REFERENCE (instrument number) and Sale_Date (1900-01-01 placeholder on many rows) are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  # The last sale's recorder instrument number (SALE_DEED_REFERENCE, year and sequence,
+  # '200951698', '20202081'; 0 = none) or, on older rows, the book and page, dated by the sale
+  # date Sale_Date (ISO text), not documented as the recording date. Written as an instrument
+  # (DEED, no parties, no price) linked to the parcel. Before April 1999 the date is the 1st of
+  # the month on almost every row (a month-only date; 1900-01-01 = none on 1,066 rows):
+  # deed_date_min 1999-04-01 leaves those out.
+  deed_number: SALE_DEED_REFERENCE
+  deed_date: Sale_Date
+deed_date_min: "1999-04-01"
+deed_label: "last deed of record (SALE_DEED_REFERENCE or Deed_Book / Deed_Page; dated by the sale date Sale_Date)"
+value_basis: "Current_Land_Value / Current_Improvement_Value / Current_Total_Value = the county's current assessed values (not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book / Deed_Page = recorder book and page of the last deed where given; SALE_DEED_REFERENCE (instrument number) or the book and page are written as the last deed dated by Sale_Date, the sale date (not documented as the recording date), from April 1999 (earlier dates are month-only; 1900-01-01 = none). Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
   summary: "Potter County (PA) GIS ArcGIS Server, service TaxParcel/TaxParcels. Public REST, no login, token or fee; 17,700 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). maps.pottercountypa.net/robots.txt answers 404 (RFC 9309: no rules)."

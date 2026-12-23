@@ -25,7 +25,17 @@ fields:
   assessed_value: Total_Valu
   homestead: Homestead     # 'H' when approved, blank otherwise
   land_use_code: Land_Code
-value_basis: "Land_Value / Improvemen / Total_Valu = Juniata County assessed land, improvement and total values (not market value) in the August 2024 release; there is no roll-year field, so tax_year is the constant 2024 (the release year), not the retrieval year. Homestead 'H' = homestead approved. Deed_Book / Deed_Page hold '0' or one-digit values on many rows and Instrument is filled on about half, so no deed reference is mapped; Grantor, Sale_Price and Sale_Date are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  # The last deed: book and page on older rows ('62' / '241'), the recorder instrument number
+  # (Instrument, year and sequence, '202300693') on newer ones, where book and page are '0'
+  # (no reference). Dated by the sale date Sale_Date (a date field), not documented as the
+  # recording date. Written as an instrument (DEED, no parties, no price) linked to the
+  # parcel. No placeholder date found; dates after the day read (to 2049) are left out.
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+  deed_number: Instrument
+  deed_date: {date_of: Sale_Date}
+deed_label: "last deed of record (Deed_Book / Deed_Page or Instrument; dated by the sale date Sale_Date)"
+value_basis: "Land_Value / Improvemen / Total_Valu = Juniata County assessed land, improvement and total values (not market value) in the August 2024 release; there is no roll-year field, so tax_year is the constant 2024 (the release year), not the retrieval year. Homestead 'H' = homestead approved. Deed_Book / Deed_Page (older deeds; '0' = none) or Instrument (newer deeds) are written as the last deed dated by Sale_Date, the sale date (not documented as the recording date); Grantor and Sale_Price are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0
   summary: "Juniata County PA parcels (copyright 'Juniata County, Pennsylvania'; 'polygon coverage representing Juniata County properties') served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 13,624 polygons on 2026-12-18. No licence or use-restriction text on the service or layer (read 2026-12-18). mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."

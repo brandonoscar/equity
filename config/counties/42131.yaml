@@ -23,7 +23,19 @@ fields:
   tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
   assessed_value: TOTAL_FAV
   land_use_code: Std_Land_U
-value_basis: "Land_FAV / Building_F / TOTAL_FAV = the Tax Assessment Office's land, building and total values (FAV, the county's assessed values on its base-year system; not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book_ ('2019-3408', '531-1254') mixes book-page and year-instrument forms that cannot be told apart, so no deed reference is mapped; Sale_Date / Sale_Price are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  # The last deed's recorder instrument number in its year-number form (Deed_Book_
+  # '2019-3408'), dated by the sale date Sale_Date (a date field), not documented as the
+  # recording date. Written as an instrument (DEED, no parties, no price) linked to the parcel.
+  # Deed_Book_ also holds book-page forms ('531-1254'); every book seen is below 600, and on the
+  # dated rows a first part of 1900 or more equals the sale year on 99.6%, so only that form
+  # counts (the 5,784 dated book-page rows write nothing). 1999-01-01 is a stand-in date (1,325
+  # rows) and is left out; 2999-01-01 is after the day read and is left out too.
+  deed_number: Deed_Book_
+  deed_date: {date_of: Sale_Date}
+deed_number_pattern: '(19|20)\d{2}-\d+'
+deed_date_exclude: ["1999-01-01"]
+deed_label: "last deed of record (Deed_Book_ year-number; dated by the sale date Sale_Date)"
+value_basis: "Land_FAV / Building_F / TOTAL_FAV = the Tax Assessment Office's land, building and total values (FAV, the county's assessed values on its base-year system; not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Deed_Book_ ('2019-3408', '531-1254') mixes year-instrument and book-page forms; books run below 600, so the year form (first part 1900 or more) is written as the last deed dated by Sale_Date, the sale date (not documented as the recording date); the book-page form and Sale_Price are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://www.arcgis.com/home/item.html?id=45aa357b25604a598ff1646fd88d6805
   summary: "Wyoming County PA ArcGIS Online org (urlKey Wycopa, item owner WyomingCounty), item 'WyomingCountyParcels', public hosted feature service, no login, token or fee; data last edited 2026-11-04. licenseInfo (read 2026-12-18): 'Tax Parcel data is for display purposes only, NO ACCURACIES IMPLIED.' accessInformation: 'Parcel files are created by Wyoming County PA - Tax Assessment Office.' No resale, redistribution, commercial-use or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

@@ -24,8 +24,15 @@ fields:
   situs_state: {const: PA}
   land_use_code: LandUseCode
   deed_ref: DeedBook       # '2569-996' book-page in one field; DeedPage is empty
+  # The last deed's book-page, dated by DeedDate (a date field the layer does not say is the
+  # signing or the recording date). Written as an instrument (DEED, no parties, no price) linked
+  # to the parcel. No placeholder date found (1939-05-06 earliest; dates after the day read,
+  # e.g. 2029-01-25, are left out). 2022-03-18 is on 353 rows (one recording over many parcels,
+  # kept).
+  deed_date: {date_of: DeedDate}
 deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
-value_basis: "LandAsmt / BldgAsmt = current land and building assessments (Carbon County assessed values, not market value); there is no total-assessment field (TaxBasis is a tax amount), so no total is mapped or computed. No roll-year field (AssessmentDate is the date of the last value change, empty on many rows), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DeedBook holds the last deed as book-page ('2569-996'), split by deed_ref_pattern and written on owner rows. DeedDate is not mapped: the layer does not say whether it is the deed's signing or recording date, so no instrument row is written from it. SalePrice, PrvOwner and the memo fields are not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
+deed_label: "last deed of record (DeedBook book-page; dated by DeedDate, not documented as signing or recording date)"
+value_basis: "LandAsmt / BldgAsmt = current land and building assessments (Carbon County assessed values, not market value); there is no total-assessment field (TaxBasis is a tax amount), so no total is mapped or computed. No roll-year field (AssessmentDate is the date of the last value change, empty on many rows), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DeedBook holds the last deed as book-page ('2569-996'), split by deed_ref_pattern and written on owner rows. DeedBook is also written as the last deed, dated by DeedDate (the layer does not say whether it is the deed's signing or recording date; labelled so in doc_type_raw). STEBDate is not mapped. SalePrice, PrvOwner and the memo fields are not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
 terms:
   url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
   summary: "Carbon County (PA) GIS ArcGIS Server, service Parcels_Universal ('Carbon County Parcel Data'). Public REST, no login, token or fee; 48,662 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). gis.carboncounty.com/robots.txt answers 404 (RFC 9309: no rules)."

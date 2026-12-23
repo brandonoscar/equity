@@ -2,6 +2,7 @@
  "attributes": [
   {
    "BLDG_VALUE": 133600,
+   "DEED": "2021-1 156579",
    "FLAG_3_HMSTD": null,
    "LAND_VALUE": 118500,
    "LOCATION": "TESTOWNER 245069",
@@ -9,15 +10,17 @@
    "MAIL_ADDRESS_1": "2085 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5746",
-   "OBJECTID": 220235396,
+   "OBJECTID": 220605755,
    "OWNERS_NAME_1": "TESTOWNER 5D5EE8",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     22 36",
+   "SALE_DATE": 1620086400000,
    "TOTAL_ASSESSED_VALUE": 126100,
    "TOTAL_VALUE": 252100
   },
   {
    "BLDG_VALUE": 407400,
+   "DEED": "2021-1 037412",
    "FLAG_3_HMSTD": "2025",
    "LAND_VALUE": 102000,
    "LOCATION": "TESTOWNER DEDA78",
@@ -25,15 +28,17 @@
    "MAIL_ADDRESS_1": "1536 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2641",
-   "OBJECTID": 220235397,
+   "OBJECTID": 220605756,
    "OWNERS_NAME_1": "TESTOWNER CEB357",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     23 6-70",
+   "SALE_DATE": 1611792000000,
    "TOTAL_ASSESSED_VALUE": 254700,
    "TOTAL_VALUE": 509400
   },
   {
    "BLDG_VALUE": 800000,
+   "DEED": "2024-1 014136",
    "FLAG_3_HMSTD": "2021",
    "LAND_VALUE": 120000,
    "LOCATION": "TESTOWNER 4B8734",
@@ -41,15 +46,17 @@
    "MAIL_ADDRESS_1": "3632 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2641",
-   "OBJECTID": 220235398,
+   "OBJECTID": 220605757,
    "OWNERS_NAME_1": "TESTOWNER DC603E",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     23 6-71",
+   "SALE_DATE": 1706227200000,
    "TOTAL_ASSESSED_VALUE": 167400,
    "TOTAL_VALUE": 920000
   },
   {
    "BLDG_VALUE": 111400,
+   "DEED": "591 000585",
    "FLAG_3_HMSTD": "2005",
    "LAND_VALUE": 53700,
    "LOCATION": "TESTOWNER D5EFC3",
@@ -57,15 +64,17 @@
    "MAIL_ADDRESS_1": "6433 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235399,
+   "OBJECTID": 220605758,
    "OWNERS_NAME_1": "TESTOWNER 1836FB",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     22 25B",
+   "SALE_DATE": 283996800000,
    "TOTAL_ASSESSED_VALUE": 82600,
    "TOTAL_VALUE": 165100
   },
   {
    "BLDG_VALUE": 350200,
+   "DEED": "2024-1 137368",
    "FLAG_3_HMSTD": null,
    "LAND_VALUE": 80200,
    "LOCATION": "TESTOWNER 2392A7",
@@ -73,15 +82,17 @@
    "MAIL_ADDRESS_1": "2076 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2637",
-   "OBJECTID": 220235400,
+   "OBJECTID": 220605759,
    "OWNERS_NAME_1": "TESTOWNER 354278",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     23 6G",
+   "SALE_DATE": 1722470400000,
    "TOTAL_ASSESSED_VALUE": 215200,
    "TOTAL_VALUE": 430400
   },
   {
    "BLDG_VALUE": 237200,
+   "DEED": "2016-1 061494",
    "FLAG_3_HMSTD": "2020",
    "LAND_VALUE": 60400,
    "LOCATION": "TESTOWNER F457BD",
@@ -89,15 +100,17 @@
    "MAIL_ADDRESS_1": "1439 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235401,
+   "OBJECTID": 220605760,
    "OWNERS_NAME_1": "TESTOWNER EF00E0",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     22 19",
+   "SALE_DATE": 1459728000000,
    "TOTAL_ASSESSED_VALUE": 148800,
    "TOTAL_VALUE": 297600
   },
   {
    "BLDG_VALUE": 638400,
+   "DEED": "2002-1 146237",
    "FLAG_3_HMSTD": "2005",
    "LAND_VALUE": 96600,
    "LOCATION": "TESTOWNER 26717F",
@@ -105,15 +118,17 @@
    "MAIL_ADDRESS_1": "1342 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235402,
+   "OBJECTID": 220605761,
    "OWNERS_NAME_1": "TESTOWNER 9AAA61",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     23 6-2",
+   "SALE_DATE": 1023235200000,
    "TOTAL_ASSESSED_VALUE": 255800,
    "TOTAL_VALUE": 735000
   },
   {
    "BLDG_VALUE": 237200,
+   "DEED": "2016-1 061494",
    "FLAG_3_HMSTD": "2020",
    "LAND_VALUE": 60400,
    "LOCATION": "TESTOWNER F457BD",
@@ -121,284 +136,319 @@
    "MAIL_ADDRESS_1": "1439 TEST ST",
    "MAIL_ADDRESS_2": null,
    "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235403,
+   "OBJECTID": 220605762,
    "OWNERS_NAME_1": "TESTOWNER EF00E0",
    "OWNERS_NAME_2": null,
    "PARCEL_ID": "R7     22 19",
+   "SALE_DATE": 1459728000000,
    "TOTAL_ASSESSED_VALUE": 148800,
    "TOTAL_VALUE": 297600
   },
   {
-   "BLDG_VALUE": 78100,
-   "FLAG_3_HMSTD": "2017",
-   "LAND_VALUE": 42000,
-   "LOCATION": "TESTOWNER 83EC9D",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "9076 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-3007",
-   "OBJECTID": 220235404,
-   "OWNERS_NAME_1": "TESTOWNER 9AFF06",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7     17 32",
-   "TOTAL_ASSESSED_VALUE": 60100,
-   "TOTAL_VALUE": 120100
-  },
-  {
-   "BLDG_VALUE": 53700,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 42500,
-   "LOCATION": "TESTOWNER B654F2",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "3894 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5708",
-   "OBJECTID": 220235405,
-   "OWNERS_NAME_1": "TESTOWNER 14654B",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  7  11",
-   "TOTAL_ASSESSED_VALUE": 48100,
-   "TOTAL_VALUE": 96200
-  },
-  {
-   "BLDG_VALUE": 65500,
-   "FLAG_3_HMSTD": "2014",
-   "LAND_VALUE": 38400,
-   "LOCATION": "TESTOWNER EA3667",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "1061 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-3007",
-   "OBJECTID": 220235406,
-   "OWNERS_NAME_1": "TESTOWNER FA4D0C",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SE1  1  7",
-   "TOTAL_ASSESSED_VALUE": 52000,
-   "TOTAL_VALUE": 103900
-  },
-  {
-   "BLDG_VALUE": 26200,
+   "BLDG_VALUE": 1114900,
+   "DEED": "2025-1 048385",
    "FLAG_3_HMSTD": null,
+   "LAND_VALUE": 135100,
+   "LOCATION": "TESTOWNER B10810",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "3516 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2627",
+   "OBJECTID": 220605763,
+   "OWNERS_NAME_1": "TESTOWNER D62691",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "R7     23 6N",
+   "SALE_DATE": 1742428800000,
+   "TOTAL_ASSESSED_VALUE": 227500,
+   "TOTAL_VALUE": 1250000
+  },
+  {
+   "BLDG_VALUE": 928000,
+   "DEED": "2018-1 176900",
+   "FLAG_3_HMSTD": "2019",
+   "LAND_VALUE": 93000,
+   "LOCATION": "TESTOWNER D9F269",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "2444 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2644",
+   "OBJECTID": 220605764,
+   "OWNERS_NAME_1": "TESTOWNER 31D936",
+   "OWNERS_NAME_2": "TESTOWNER 309749",
+   "PARCEL_ID": "R7     23 6-47",
+   "SALE_DATE": 1534723200000,
+   "TOTAL_ASSESSED_VALUE": 206000,
+   "TOTAL_VALUE": 1021000
+  },
+  {
+   "BLDG_VALUE": 717000,
+   "DEED": "2004-1 220448",
+   "FLAG_3_HMSTD": "2006",
+   "LAND_VALUE": 120000,
+   "LOCATION": "TESTOWNER 8192C4",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "2828 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
+   "OBJECTID": 220605765,
+   "OWNERS_NAME_1": "TESTOWNER 6FB516",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "R7     23 6-72",
+   "SALE_DATE": 1086739200000,
+   "TOTAL_ASSESSED_VALUE": 162400,
+   "TOTAL_VALUE": 837000
+  },
+  {
+   "BLDG_VALUE": 235400,
+   "DEED": "2024-1 108560",
+   "FLAG_3_HMSTD": null,
+   "LAND_VALUE": 71200,
+   "LOCATION": "TESTOWNER A0CD20",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "8556 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5511",
+   "OBJECTID": 220605766,
+   "OWNERS_NAME_1": "TESTOWNER 949DB1",
+   "OWNERS_NAME_2": "TESTOWNER 5158CF",
+   "PARCEL_ID": "Q6SE2  4  1",
+   "SALE_DATE": 1718928000000,
+   "TOTAL_ASSESSED_VALUE": 153300,
+   "TOTAL_VALUE": 306600
+  },
+  {
+   "BLDG_VALUE": 82500,
+   "DEED": "2007-1 108527",
+   "FLAG_3_HMSTD": "2005",
+   "LAND_VALUE": 32100,
+   "LOCATION": "TESTOWNER ADA790",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "5814 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-1517",
+   "OBJECTID": 220605767,
+   "OWNERS_NAME_1": "TESTOWNER F32A4B",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2A 2  9A",
+   "SALE_DATE": 1174867200000,
+   "TOTAL_ASSESSED_VALUE": 57300,
+   "TOTAL_VALUE": 114600
+  },
+  {
+   "BLDG_VALUE": 4700,
+   "DEED": "2017-1 076489",
+   "FLAG_3_HMSTD": null,
+   "LAND_VALUE": 24500,
+   "LOCATION": "TESTOWNER C00BCD",
+   "LUC": "180",
+   "MAIL_ADDRESS_1": "8171 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2219",
+   "OBJECTID": 220605768,
+   "OWNERS_NAME_1": "TESTOWNER EEF2E6",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2A 3  8",
+   "SALE_DATE": 1492473600000,
+   "TOTAL_ASSESSED_VALUE": 14600,
+   "TOTAL_VALUE": 29200
+  },
+  {
+   "BLDG_VALUE": 113600,
+   "DEED": "2025-1 113429",
+   "FLAG_3_HMSTD": "2009",
+   "LAND_VALUE": 55500,
+   "LOCATION": "TESTOWNER 07BBA4",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "1446 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-3103",
+   "OBJECTID": 220605769,
+   "OWNERS_NAME_1": "TESTOWNER 8C7478",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q8     7  11A",
+   "SALE_DATE": 1750377600000,
+   "TOTAL_ASSESSED_VALUE": 84600,
+   "TOTAL_VALUE": 169100
+  },
+  {
+   "BLDG_VALUE": 188600,
+   "DEED": "2022-1 000631",
+   "FLAG_3_HMSTD": null,
+   "LAND_VALUE": 74600,
+   "LOCATION": "TESTOWNER 574A7F",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "8482 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5510",
+   "OBJECTID": 220605770,
+   "OWNERS_NAME_1": "TESTOWNER D59E6F",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q6SE2  3  12",
+   "SALE_DATE": 1641168000000,
+   "TOTAL_ASSESSED_VALUE": 131600,
+   "TOTAL_VALUE": 263200
+  },
+  {
+   "BLDG_VALUE": 49000,
+   "DEED": "2022-1 267691",
+   "FLAG_3_HMSTD": "2023",
+   "LAND_VALUE": 32300,
+   "LOCATION": "TESTOWNER 81A87B",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "858 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-1517",
+   "OBJECTID": 220605771,
+   "OWNERS_NAME_1": "TESTOWNER 423D5F",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2A 2  6",
+   "SALE_DATE": 1664409600000,
+   "TOTAL_ASSESSED_VALUE": 40700,
+   "TOTAL_VALUE": 81300
+  },
+  {
+   "BLDG_VALUE": 753600,
+   "DEED": "2003-1 248450",
+   "FLAG_3_HMSTD": "2009",
+   "LAND_VALUE": 81400,
+   "LOCATION": "TESTOWNER B92671",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "6207 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5502",
+   "OBJECTID": 220605772,
+   "OWNERS_NAME_1": "TESTOWNER 5F7D2F",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q6     9  8",
+   "SALE_DATE": 1057104000000,
+   "TOTAL_ASSESSED_VALUE": 162000,
+   "TOTAL_VALUE": 835000
+  },
+  {
+   "BLDG_VALUE": 133000,
+   "DEED": "2002-1 109512",
+   "FLAG_3_HMSTD": "2006",
+   "LAND_VALUE": 48600,
+   "LOCATION": "TESTOWNER D0F5CC",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "5879 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015",
+   "OBJECTID": 220605773,
+   "OWNERS_NAME_1": "TESTOWNER 112444",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q6     6  1A-36",
+   "SALE_DATE": 1019779200000,
+   "TOTAL_ASSESSED_VALUE": 90800,
+   "TOTAL_VALUE": 181600
+  },
+  {
+   "BLDG_VALUE": 56600,
+   "DEED": "548 000377",
+   "FLAG_3_HMSTD": "2005",
+   "LAND_VALUE": 34100,
+   "LOCATION": "TESTOWNER 2E08DD",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "1041 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
+   "OBJECTID": 220605774,
+   "OWNERS_NAME_1": "TESTOWNER 37E1C5",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2B 4  4",
+   "SALE_DATE": 283996800000,
+   "TOTAL_ASSESSED_VALUE": 45400,
+   "TOTAL_VALUE": 90700
+  },
+  {
+   "BLDG_VALUE": 313700,
+   "DEED": "2005-1 454984",
+   "FLAG_3_HMSTD": "2007",
+   "LAND_VALUE": 69800,
+   "LOCATION": "TESTOWNER D41211",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "1006 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5564",
+   "OBJECTID": 220605775,
+   "OWNERS_NAME_1": "TESTOWNER D29BAC",
+   "OWNERS_NAME_2": "TESTOWNER 87CECE",
+   "PARCEL_ID": "Q6     6  3B-5",
+   "SALE_DATE": 1132012800000,
+   "TOTAL_ASSESSED_VALUE": 191800,
+   "TOTAL_VALUE": 383500
+  },
+  {
+   "BLDG_VALUE": 95400,
+   "DEED": "844   000352",
+   "FLAG_3_HMSTD": "2005",
+   "LAND_VALUE": 30800,
+   "LOCATION": "TESTOWNER 1B4CD3",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "1077 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015",
+   "OBJECTID": 220605776,
+   "OWNERS_NAME_1": "TESTOWNER 7D4478",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q6SW1  1  4",
+   "SALE_DATE": 686275200000,
+   "TOTAL_ASSESSED_VALUE": 63100,
+   "TOTAL_VALUE": 126200
+  },
+  {
+   "BLDG_VALUE": 68900,
+   "DEED": "664   000256",
+   "FLAG_3_HMSTD": "2005",
+   "LAND_VALUE": 39300,
+   "LOCATION": "TESTOWNER 87BDC0",
+   "LUC": "110",
+   "MAIL_ADDRESS_1": "9081 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
+   "OBJECTID": 220605777,
+   "OWNERS_NAME_1": "TESTOWNER 76AE7B",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2B 5  1",
+   "SALE_DATE": 452217600000,
+   "TOTAL_ASSESSED_VALUE": 54100,
+   "TOTAL_VALUE": 108200
+  },
+  {
+   "BLDG_VALUE": 65100,
+   "DEED": "2010-1 213558",
+   "FLAG_3_HMSTD": null,
+   "LAND_VALUE": 64400,
+   "LOCATION": "TESTOWNER 644E37",
+   "LUC": "400",
+   "MAIL_ADDRESS_1": "898 TEST ST",
+   "MAIL_ADDRESS_2": null,
+   "MAIL_ADDRESS_3": "ZIONSVILLE PA 18092",
+   "OBJECTID": 220605778,
+   "OWNERS_NAME_1": "TESTOWNER E7CBE3",
+   "OWNERS_NAME_2": null,
+   "PARCEL_ID": "Q7SW2A 2  25",
+   "SALE_DATE": 1287360000000,
+   "TOTAL_ASSESSED_VALUE": 64800,
+   "TOTAL_VALUE": 129500
+  },
+  {
+   "BLDG_VALUE": 49300,
+   "DEED": "2020-1 082796",
+   "FLAG_3_HMSTD": "2021",
    "LAND_VALUE": 33800,
-   "LOCATION": "TESTOWNER DAAF70",
+   "LOCATION": "TESTOWNER 850807",
    "LUC": "110",
-   "MAIL_ADDRESS_1": "1305 TEST ST",
+   "MAIL_ADDRESS_1": "5409 TEST ST",
    "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-3006",
-   "OBJECTID": 220235407,
-   "OWNERS_NAME_1": "TESTOWNER 7C3F98",
-   "OWNERS_NAME_2": "TESTOWNER BB8C63",
-   "PARCEL_ID": "R7SW2  3  2A",
-   "TOTAL_ASSESSED_VALUE": 30000,
-   "TOTAL_VALUE": 60000
-  },
-  {
-   "BLDG_VALUE": 7400,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 40900,
-   "LOCATION": "TESTOWNER 38D3C0",
-   "LUC": "90",
-   "MAIL_ADDRESS_1": "8730 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5734",
-   "OBJECTID": 220235408,
-   "OWNERS_NAME_1": "TESTOWNER E18FBA",
+   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-1607",
+   "OBJECTID": 220605779,
+   "OWNERS_NAME_1": "TESTOWNER C1AC8B",
    "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  2  24",
-   "TOTAL_ASSESSED_VALUE": 24200,
-   "TOTAL_VALUE": 48300
-  },
-  {
-   "BLDG_VALUE": 151300,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 54200,
-   "LOCATION": "TESTOWNER 089868",
-   "LUC": "950",
-   "MAIL_ADDRESS_1": "7708 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015",
-   "OBJECTID": 220235409,
-   "OWNERS_NAME_1": "TESTOWNER F131E7",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  7  14",
-   "TOTAL_ASSESSED_VALUE": 102800,
-   "TOTAL_VALUE": 205500
-  },
-  {
-   "BLDG_VALUE": 67500,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 42200,
-   "LOCATION": "TESTOWNER BF46CA",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "6880 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015",
-   "OBJECTID": 220235410,
-   "OWNERS_NAME_1": "TESTOWNER F8613B",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  6  3",
-   "TOTAL_ASSESSED_VALUE": 54900,
-   "TOTAL_VALUE": 109700
-  },
-  {
-   "BLDG_VALUE": 46100,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 48100,
-   "LOCATION": "TESTOWNER 07CED8",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "6803 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235411,
-   "OWNERS_NAME_1": "TESTOWNER AA1D3E",
-   "OWNERS_NAME_2": "TESTOWNER AE129A",
-   "PARCEL_ID": "R7SE1  1  5",
-   "TOTAL_ASSESSED_VALUE": 47100,
-   "TOTAL_VALUE": 94200
-  },
-  {
-   "BLDG_VALUE": 0,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 7300,
-   "LOCATION": "TESTOWNER D20173",
-   "LUC": "90",
-   "MAIL_ADDRESS_1": "222 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055",
-   "OBJECTID": 220235412,
-   "OWNERS_NAME_1": "TESTOWNER 0AF69A",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW2  3  19",
-   "TOTAL_ASSESSED_VALUE": 3700,
-   "TOTAL_VALUE": 7300
-  },
-  {
-   "BLDG_VALUE": 56200,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 43400,
-   "LOCATION": "TESTOWNER ABC1CF",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "5847 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015",
-   "OBJECTID": 220235413,
-   "OWNERS_NAME_1": "TESTOWNER 02ADEE",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  2  7",
-   "TOTAL_ASSESSED_VALUE": 49800,
-   "TOTAL_VALUE": 99600
-  },
-  {
-   "BLDG_VALUE": 69300,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 47400,
-   "LOCATION": "TESTOWNER 0A0EBD",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "5202 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "CENTER VALLEY PA 18034-9533",
-   "OBJECTID": 220235414,
-   "OWNERS_NAME_1": "TESTOWNER A51B49",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW2  1  6",
-   "TOTAL_ASSESSED_VALUE": 58400,
-   "TOTAL_VALUE": 116700
-  },
-  {
-   "BLDG_VALUE": 87500,
-   "FLAG_3_HMSTD": "2027",
-   "LAND_VALUE": 47000,
-   "LOCATION": "TESTOWNER BF7540",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "2543 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5734",
-   "OBJECTID": 220235415,
-   "OWNERS_NAME_1": "TESTOWNER B809DC",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW1  2  28",
-   "TOTAL_ASSESSED_VALUE": 67300,
-   "TOTAL_VALUE": 134500
-  },
-  {
-   "BLDG_VALUE": 80400,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 55400,
-   "LOCATION": "TESTOWNER F73E50",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "7877 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5803",
-   "OBJECTID": 220235416,
-   "OWNERS_NAME_1": "TESTOWNER 0AD6FF",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7SW2  1  1",
-   "TOTAL_ASSESSED_VALUE": 67900,
-   "TOTAL_VALUE": 135800
-  },
-  {
-   "BLDG_VALUE": 105900,
-   "FLAG_3_HMSTD": "2011",
-   "LAND_VALUE": 58900,
-   "LOCATION": "TESTOWNER ACA5BB",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "6961 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5709",
-   "OBJECTID": 220235417,
-   "OWNERS_NAME_1": "TESTOWNER 1AB434",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7NW4  1  2",
-   "TOTAL_ASSESSED_VALUE": 82500,
-   "TOTAL_VALUE": 164800
-  },
-  {
-   "BLDG_VALUE": 0,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 900,
-   "LOCATION": "TESTOWNER BE9731",
-   "LUC": "200",
-   "MAIL_ADDRESS_1": "9080 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2023",
-   "OBJECTID": 220235418,
-   "OWNERS_NAME_1": "TESTOWNER 115A98",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R8     1  12",
-   "TOTAL_ASSESSED_VALUE": 500,
-   "TOTAL_VALUE": 900
-  },
-  {
-   "BLDG_VALUE": 0,
-   "FLAG_3_HMSTD": null,
-   "LAND_VALUE": 93300,
-   "LOCATION": "TESTOWNER 57C44E",
-   "LUC": "90",
-   "MAIL_ADDRESS_1": "4041 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "BETHLEHEM PA 18015-5426",
-   "OBJECTID": 220235419,
-   "OWNERS_NAME_1": "TESTOWNER 14C769",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7     12 11G",
-   "TOTAL_ASSESSED_VALUE": 46700,
-   "TOTAL_VALUE": 93300
-  },
-  {
-   "BLDG_VALUE": 211000,
-   "FLAG_3_HMSTD": "2005",
-   "LAND_VALUE": 75600,
-   "LOCATION": "TESTOWNER 8B1B89",
-   "LUC": "110",
-   "MAIL_ADDRESS_1": "847 TEST ST",
-   "MAIL_ADDRESS_2": null,
-   "MAIL_ADDRESS_3": "HELLERTOWN PA 18055-2734",
-   "OBJECTID": 220235420,
-   "OWNERS_NAME_1": "TESTOWNER 186FE6",
-   "OWNERS_NAME_2": null,
-   "PARCEL_ID": "R7     3  1-13",
-   "TOTAL_ASSESSED_VALUE": 143300,
-   "TOTAL_VALUE": 286600
+   "PARCEL_ID": "Q7NW3C 21 5",
+   "SALE_DATE": 1587081600000,
+   "TOTAL_ASSESSED_VALUE": 41600,
+   "TOTAL_VALUE": 83100
   }
  ],
  "layer": "https://gis.northamptoncounty.org/arcgisweb/rest/services/Addressing/ParcelCAMA/MapServer/0",
@@ -3551,32 +3601,596 @@
    "rings": [
     [
      [
-      -75.3319893,
-      40.5536958
+      -75.3281995,
+      40.5445207
      ],
      [
-      -75.3316166,
-      40.5536214
+      -75.3283386,
+      40.5440337
      ],
      [
-      -75.3316035,
-      40.5533438
+      -75.3284548,
+      40.5436266
      ],
      [
-      -75.3315889,
-      40.5530344
+      -75.3284839,
+      40.5435247
      ],
      [
-      -75.3320576,
-      40.55313
+      -75.3299595,
+      40.5437517
      ],
      [
-      -75.3320861,
-      40.5537151
+      -75.3299595,
+      40.5437518
      ],
      [
-      -75.3319893,
-      40.5536958
+      -75.3299633,
+      40.5437794
+     ],
+     [
+      -75.3299725,
+      40.5438063
+     ],
+     [
+      -75.329987,
+      40.5438318
+     ],
+     [
+      -75.3300065,
+      40.5438553
+     ],
+     [
+      -75.3300304,
+      40.5438764
+     ],
+     [
+      -75.3300582,
+      40.5438943
+     ],
+     [
+      -75.3300892,
+      40.5439089
+     ],
+     [
+      -75.3301363,
+      40.5439385
+     ],
+     [
+      -75.3301529,
+      40.5439631
+     ],
+     [
+      -75.3301591,
+      40.5439904
+     ],
+     [
+      -75.3301543,
+      40.5440179
+     ],
+     [
+      -75.3301105,
+      40.5441582
+     ],
+     [
+      -75.3301078,
+      40.5441641
+     ],
+     [
+      -75.3301058,
+      40.5441687
+     ],
+     [
+      -75.3301037,
+      40.5441733
+     ],
+     [
+      -75.3301017,
+      40.5441779
+     ],
+     [
+      -75.3300997,
+      40.5441825
+     ],
+     [
+      -75.3300978,
+      40.5441871
+     ],
+     [
+      -75.3300958,
+      40.5441917
+     ],
+     [
+      -75.3300939,
+      40.5441964
+     ],
+     [
+      -75.330092,
+      40.544201
+     ],
+     [
+      -75.3300902,
+      40.5442056
+     ],
+     [
+      -75.3300883,
+      40.5442103
+     ],
+     [
+      -75.3300865,
+      40.5442149
+     ],
+     [
+      -75.3300847,
+      40.5442196
+     ],
+     [
+      -75.3300829,
+      40.5442242
+     ],
+     [
+      -75.3300812,
+      40.5442289
+     ],
+     [
+      -75.3300794,
+      40.5442336
+     ],
+     [
+      -75.3300777,
+      40.5442383
+     ],
+     [
+      -75.330076,
+      40.5442429
+     ],
+     [
+      -75.3300744,
+      40.5442476
+     ],
+     [
+      -75.3300727,
+      40.5442523
+     ],
+     [
+      -75.3300711,
+      40.544257
+     ],
+     [
+      -75.3300695,
+      40.5442617
+     ],
+     [
+      -75.3300679,
+      40.5442664
+     ],
+     [
+      -75.3300664,
+      40.5442711
+     ],
+     [
+      -75.3300648,
+      40.5442758
+     ],
+     [
+      -75.3300633,
+      40.5442805
+     ],
+     [
+      -75.3300619,
+      40.5442852
+     ],
+     [
+      -75.3300604,
+      40.54429
+     ],
+     [
+      -75.330059,
+      40.5442947
+     ],
+     [
+      -75.3300575,
+      40.5442994
+     ],
+     [
+      -75.3300562,
+      40.5443042
+     ],
+     [
+      -75.3300548,
+      40.5443089
+     ],
+     [
+      -75.3300534,
+      40.5443136
+     ],
+     [
+      -75.3300521,
+      40.5443184
+     ],
+     [
+      -75.3300508,
+      40.5443231
+     ],
+     [
+      -75.3300495,
+      40.5443279
+     ],
+     [
+      -75.3300483,
+      40.5443326
+     ],
+     [
+      -75.3300471,
+      40.5443374
+     ],
+     [
+      -75.3300459,
+      40.5443422
+     ],
+     [
+      -75.3300447,
+      40.5443469
+     ],
+     [
+      -75.3300435,
+      40.5443517
+     ],
+     [
+      -75.3300424,
+      40.5443565
+     ],
+     [
+      -75.3300413,
+      40.5443613
+     ],
+     [
+      -75.3300402,
+      40.544366
+     ],
+     [
+      -75.3300391,
+      40.5443708
+     ],
+     [
+      -75.3300381,
+      40.5443756
+     ],
+     [
+      -75.3300371,
+      40.5443804
+     ],
+     [
+      -75.3300361,
+      40.5443852
+     ],
+     [
+      -75.3300351,
+      40.54439
+     ],
+     [
+      -75.3300342,
+      40.5443948
+     ],
+     [
+      -75.3300332,
+      40.5443996
+     ],
+     [
+      -75.3300323,
+      40.5444044
+     ],
+     [
+      -75.3300314,
+      40.5444092
+     ],
+     [
+      -75.3300306,
+      40.544414
+     ],
+     [
+      -75.3300298,
+      40.5444188
+     ],
+     [
+      -75.330029,
+      40.5444236
+     ],
+     [
+      -75.3300282,
+      40.5444284
+     ],
+     [
+      -75.3300274,
+      40.5444333
+     ],
+     [
+      -75.3300267,
+      40.5444381
+     ],
+     [
+      -75.330026,
+      40.5444429
+     ],
+     [
+      -75.3300253,
+      40.5444477
+     ],
+     [
+      -75.3300246,
+      40.5444525
+     ],
+     [
+      -75.330024,
+      40.5444574
+     ],
+     [
+      -75.3300233,
+      40.5444622
+     ],
+     [
+      -75.3300227,
+      40.544467
+     ],
+     [
+      -75.3300222,
+      40.5444719
+     ],
+     [
+      -75.3300216,
+      40.5444767
+     ],
+     [
+      -75.3300211,
+      40.5444815
+     ],
+     [
+      -75.3300206,
+      40.5444864
+     ],
+     [
+      -75.3300201,
+      40.5444912
+     ],
+     [
+      -75.3300197,
+      40.544496
+     ],
+     [
+      -75.3300192,
+      40.5445009
+     ],
+     [
+      -75.3300188,
+      40.5445057
+     ],
+     [
+      -75.3300184,
+      40.5445106
+     ],
+     [
+      -75.3300181,
+      40.5445154
+     ],
+     [
+      -75.3300177,
+      40.5445203
+     ],
+     [
+      -75.3300174,
+      40.5445251
+     ],
+     [
+      -75.3300171,
+      40.54453
+     ],
+     [
+      -75.3300169,
+      40.5445348
+     ],
+     [
+      -75.3300166,
+      40.5445397
+     ],
+     [
+      -75.3300164,
+      40.5445445
+     ],
+     [
+      -75.3300162,
+      40.5445494
+     ],
+     [
+      -75.330016,
+      40.5445542
+     ],
+     [
+      -75.3300159,
+      40.5445591
+     ],
+     [
+      -75.3300158,
+      40.5445639
+     ],
+     [
+      -75.3300157,
+      40.5445688
+     ],
+     [
+      -75.3300156,
+      40.5445736
+     ],
+     [
+      -75.3300155,
+      40.5445785
+     ],
+     [
+      -75.3300155,
+      40.5445833
+     ],
+     [
+      -75.3300155,
+      40.5445882
+     ],
+     [
+      -75.3300155,
+      40.544593
+     ],
+     [
+      -75.3300156,
+      40.5445979
+     ],
+     [
+      -75.3300156,
+      40.5446027
+     ],
+     [
+      -75.3300157,
+      40.5446076
+     ],
+     [
+      -75.3300158,
+      40.5446124
+     ],
+     [
+      -75.330016,
+      40.5446173
+     ],
+     [
+      -75.3300161,
+      40.5446221
+     ],
+     [
+      -75.3300163,
+      40.544627
+     ],
+     [
+      -75.3300165,
+      40.5446318
+     ],
+     [
+      -75.3300168,
+      40.5446367
+     ],
+     [
+      -75.330017,
+      40.5446415
+     ],
+     [
+      -75.3300173,
+      40.5446464
+     ],
+     [
+      -75.3300176,
+      40.5446512
+     ],
+     [
+      -75.3300179,
+      40.5446561
+     ],
+     [
+      -75.3300183,
+      40.5446609
+     ],
+     [
+      -75.3300186,
+      40.5446657
+     ],
+     [
+      -75.330019,
+      40.5446706
+     ],
+     [
+      -75.3300195,
+      40.5446754
+     ],
+     [
+      -75.3300199,
+      40.5446803
+     ],
+     [
+      -75.3300204,
+      40.5446851
+     ],
+     [
+      -75.3300209,
+      40.5446899
+     ],
+     [
+      -75.3300214,
+      40.5446948
+     ],
+     [
+      -75.3300219,
+      40.5446996
+     ],
+     [
+      -75.3300225,
+      40.5447045
+     ],
+     [
+      -75.3300231,
+      40.5447093
+     ],
+     [
+      -75.3300237,
+      40.5447141
+     ],
+     [
+      -75.3300243,
+      40.5447189
+     ],
+     [
+      -75.330025,
+      40.5447238
+     ],
+     [
+      -75.3300256,
+      40.5447286
+     ],
+     [
+      -75.3300263,
+      40.5447334
+     ],
+     [
+      -75.3300271,
+      40.5447382
+     ],
+     [
+      -75.3300278,
+      40.5447431
+     ],
+     [
+      -75.3300286,
+      40.5447479
+     ],
+     [
+      -75.3300294,
+      40.5447527
+     ],
+     [
+      -75.3300302,
+      40.5447575
+     ],
+     [
+      -75.330031,
+      40.5447623
+     ],
+     [
+      -75.3300319,
+      40.5447671
+     ],
+     [
+      -75.3300413,
+      40.5447829
+     ],
+     [
+      -75.3292764,
+      40.5447865
+     ],
+     [
+      -75.3281995,
+      40.5445207
      ]
     ]
    ]
@@ -3585,28 +4199,140 @@
    "rings": [
     [
      [
-      -75.3476901,
-      40.5540354
+      -75.3258171,
+      40.5455944
      ],
      [
-      -75.3483512,
-      40.5535419
+      -75.3263599,
+      40.545599
      ],
      [
-      -75.3485184,
-      40.5536745
+      -75.3263759,
+      40.5455997
      ],
      [
-      -75.3483757,
-      40.5537868
+      -75.3263919,
+      40.5456001
      ],
      [
-      -75.3478526,
-      40.5541714
+      -75.3264079,
+      40.5456002
      ],
      [
-      -75.3476901,
-      40.5540354
+      -75.3264238,
+      40.5456001
+     ],
+     [
+      -75.3264398,
+      40.5455997
+     ],
+     [
+      -75.3264558,
+      40.545599
+     ],
+     [
+      -75.3264717,
+      40.545598
+     ],
+     [
+      -75.3264876,
+      40.5455968
+     ],
+     [
+      -75.3265034,
+      40.5455953
+     ],
+     [
+      -75.3265193,
+      40.5455935
+     ],
+     [
+      -75.326535,
+      40.5455914
+     ],
+     [
+      -75.3265507,
+      40.5455891
+     ],
+     [
+      -75.3265663,
+      40.5455865
+     ],
+     [
+      -75.3265818,
+      40.5455836
+     ],
+     [
+      -75.3265973,
+      40.5455804
+     ],
+     [
+      -75.3266126,
+      40.545577
+     ],
+     [
+      -75.3266279,
+      40.5455734
+     ],
+     [
+      -75.326643,
+      40.5455694
+     ],
+     [
+      -75.326658,
+      40.5455652
+     ],
+     [
+      -75.3266729,
+      40.5455608
+     ],
+     [
+      -75.3266876,
+      40.5455561
+     ],
+     [
+      -75.3267022,
+      40.5455511
+     ],
+     [
+      -75.3267167,
+      40.5455459
+     ],
+     [
+      -75.326731,
+      40.5455405
+     ],
+     [
+      -75.3267324,
+      40.5455399
+     ],
+     [
+      -75.3268392,
+      40.5457318
+     ],
+     [
+      -75.3268121,
+      40.5462587
+     ],
+     [
+      -75.326803,
+      40.5462593
+     ],
+     [
+      -75.3259388,
+      40.5463142
+     ],
+     [
+      -75.3258173,
+      40.5463219
+     ],
+     [
+      -75.3257913,
+      40.5463217
+     ],
+     [
+      -75.3258171,
+      40.5455944
      ]
     ]
    ]
@@ -3615,24 +4341,948 @@
    "rings": [
     [
      [
-      -75.3337767,
-      40.5538842
+      -75.3267587,
+      40.5518577
      ],
      [
-      -75.3339074,
-      40.5535027
+      -75.3268723,
+      40.5514611
      ],
      [
-      -75.3341164,
-      40.553546
+      -75.3267856,
+      40.5512155
      ],
      [
-      -75.3339867,
-      40.5539255
+      -75.3286051,
+      40.5508572
      ],
      [
-      -75.3337767,
-      40.5538842
+      -75.3289713,
+      40.5508503
+     ],
+     [
+      -75.3289713,
+      40.5508508
+     ],
+     [
+      -75.3289714,
+      40.5508535
+     ],
+     [
+      -75.3289716,
+      40.5508563
+     ],
+     [
+      -75.3289717,
+      40.550859
+     ],
+     [
+      -75.3289718,
+      40.5508618
+     ],
+     [
+      -75.3289719,
+      40.5508645
+     ],
+     [
+      -75.328972,
+      40.5508673
+     ],
+     [
+      -75.3289721,
+      40.55087
+     ],
+     [
+      -75.3289722,
+      40.5508727
+     ],
+     [
+      -75.3289723,
+      40.5508755
+     ],
+     [
+      -75.3289724,
+      40.5508782
+     ],
+     [
+      -75.3289725,
+      40.550881
+     ],
+     [
+      -75.3289726,
+      40.5508837
+     ],
+     [
+      -75.3289726,
+      40.5508865
+     ],
+     [
+      -75.3289727,
+      40.5508892
+     ],
+     [
+      -75.3289728,
+      40.550892
+     ],
+     [
+      -75.3289728,
+      40.5508947
+     ],
+     [
+      -75.3289729,
+      40.5508974
+     ],
+     [
+      -75.3289729,
+      40.5509002
+     ],
+     [
+      -75.328973,
+      40.5509029
+     ],
+     [
+      -75.328973,
+      40.5509057
+     ],
+     [
+      -75.328973,
+      40.5509084
+     ],
+     [
+      -75.328973,
+      40.5509112
+     ],
+     [
+      -75.3289731,
+      40.5509139
+     ],
+     [
+      -75.3289731,
+      40.5509167
+     ],
+     [
+      -75.3289731,
+      40.5509194
+     ],
+     [
+      -75.3289731,
+      40.5509221
+     ],
+     [
+      -75.3289731,
+      40.5509249
+     ],
+     [
+      -75.3289731,
+      40.5509276
+     ],
+     [
+      -75.3289731,
+      40.5509304
+     ],
+     [
+      -75.3289731,
+      40.5509331
+     ],
+     [
+      -75.328973,
+      40.5509359
+     ],
+     [
+      -75.328973,
+      40.5509386
+     ],
+     [
+      -75.328973,
+      40.5509414
+     ],
+     [
+      -75.3289729,
+      40.5509441
+     ],
+     [
+      -75.3289729,
+      40.5509468
+     ],
+     [
+      -75.3289729,
+      40.5509496
+     ],
+     [
+      -75.3289728,
+      40.5509523
+     ],
+     [
+      -75.3289727,
+      40.5509551
+     ],
+     [
+      -75.3289727,
+      40.5509578
+     ],
+     [
+      -75.3289726,
+      40.5509606
+     ],
+     [
+      -75.3289725,
+      40.5509633
+     ],
+     [
+      -75.3289725,
+      40.5509661
+     ],
+     [
+      -75.3289724,
+      40.5509688
+     ],
+     [
+      -75.3289723,
+      40.5509715
+     ],
+     [
+      -75.3289722,
+      40.5509743
+     ],
+     [
+      -75.3289721,
+      40.550977
+     ],
+     [
+      -75.328972,
+      40.5509798
+     ],
+     [
+      -75.3289719,
+      40.5509825
+     ],
+     [
+      -75.3289718,
+      40.5509853
+     ],
+     [
+      -75.3289717,
+      40.550988
+     ],
+     [
+      -75.3289715,
+      40.5509908
+     ],
+     [
+      -75.3289714,
+      40.5509935
+     ],
+     [
+      -75.3289713,
+      40.5509962
+     ],
+     [
+      -75.3289711,
+      40.550999
+     ],
+     [
+      -75.328971,
+      40.5510017
+     ],
+     [
+      -75.3289708,
+      40.5510045
+     ],
+     [
+      -75.3289707,
+      40.5510072
+     ],
+     [
+      -75.3289705,
+      40.55101
+     ],
+     [
+      -75.3289703,
+      40.5510127
+     ],
+     [
+      -75.3289702,
+      40.5510154
+     ],
+     [
+      -75.32897,
+      40.5510182
+     ],
+     [
+      -75.3289698,
+      40.5510209
+     ],
+     [
+      -75.3289696,
+      40.5510237
+     ],
+     [
+      -75.3289694,
+      40.5510264
+     ],
+     [
+      -75.3289692,
+      40.5510291
+     ],
+     [
+      -75.328969,
+      40.5510319
+     ],
+     [
+      -75.3289688,
+      40.5510346
+     ],
+     [
+      -75.3289686,
+      40.5510374
+     ],
+     [
+      -75.3289684,
+      40.5510401
+     ],
+     [
+      -75.3289682,
+      40.5510428
+     ],
+     [
+      -75.3289679,
+      40.5510456
+     ],
+     [
+      -75.3289677,
+      40.5510483
+     ],
+     [
+      -75.3289675,
+      40.5510511
+     ],
+     [
+      -75.3289672,
+      40.5510538
+     ],
+     [
+      -75.328967,
+      40.5510565
+     ],
+     [
+      -75.3289667,
+      40.5510593
+     ],
+     [
+      -75.3289665,
+      40.551062
+     ],
+     [
+      -75.3289662,
+      40.5510648
+     ],
+     [
+      -75.3289659,
+      40.5510675
+     ],
+     [
+      -75.3289657,
+      40.5510702
+     ],
+     [
+      -75.3289654,
+      40.551073
+     ],
+     [
+      -75.3289651,
+      40.5510757
+     ],
+     [
+      -75.3289648,
+      40.5510784
+     ],
+     [
+      -75.3289645,
+      40.5510812
+     ],
+     [
+      -75.3289642,
+      40.5510839
+     ],
+     [
+      -75.3289639,
+      40.5510866
+     ],
+     [
+      -75.3289636,
+      40.5510894
+     ],
+     [
+      -75.3289633,
+      40.5510921
+     ],
+     [
+      -75.328963,
+      40.5510948
+     ],
+     [
+      -75.3289626,
+      40.5510976
+     ],
+     [
+      -75.3289623,
+      40.5511003
+     ],
+     [
+      -75.328962,
+      40.551103
+     ],
+     [
+      -75.3289616,
+      40.5511058
+     ],
+     [
+      -75.3289613,
+      40.5511085
+     ],
+     [
+      -75.3289609,
+      40.5511112
+     ],
+     [
+      -75.3289606,
+      40.551114
+     ],
+     [
+      -75.3289602,
+      40.5511167
+     ],
+     [
+      -75.3289599,
+      40.5511194
+     ],
+     [
+      -75.3289595,
+      40.5511222
+     ],
+     [
+      -75.3289591,
+      40.5511249
+     ],
+     [
+      -75.3289587,
+      40.5511276
+     ],
+     [
+      -75.3289583,
+      40.5511304
+     ],
+     [
+      -75.3289579,
+      40.5511331
+     ],
+     [
+      -75.3289575,
+      40.5511358
+     ],
+     [
+      -75.3289571,
+      40.5511385
+     ],
+     [
+      -75.3289567,
+      40.5511413
+     ],
+     [
+      -75.3289563,
+      40.551144
+     ],
+     [
+      -75.3289559,
+      40.5511467
+     ],
+     [
+      -75.3289555,
+      40.5511494
+     ],
+     [
+      -75.328955,
+      40.5511522
+     ],
+     [
+      -75.3289546,
+      40.5511549
+     ],
+     [
+      -75.3289542,
+      40.5511576
+     ],
+     [
+      -75.3289537,
+      40.5511603
+     ],
+     [
+      -75.3289533,
+      40.5511631
+     ],
+     [
+      -75.3289528,
+      40.5511658
+     ],
+     [
+      -75.3289524,
+      40.5511685
+     ],
+     [
+      -75.3289519,
+      40.5511712
+     ],
+     [
+      -75.3289514,
+      40.551174
+     ],
+     [
+      -75.328951,
+      40.5511767
+     ],
+     [
+      -75.3289505,
+      40.5511794
+     ],
+     [
+      -75.32895,
+      40.5511821
+     ],
+     [
+      -75.3289495,
+      40.5511848
+     ],
+     [
+      -75.328949,
+      40.5511876
+     ],
+     [
+      -75.3289485,
+      40.5511903
+     ],
+     [
+      -75.328948,
+      40.551193
+     ],
+     [
+      -75.3289472,
+      40.5511973
+     ],
+     [
+      -75.3289454,
+      40.5511996
+     ],
+     [
+      -75.3289435,
+      40.551202
+     ],
+     [
+      -75.3289417,
+      40.5512044
+     ],
+     [
+      -75.3289399,
+      40.5512067
+     ],
+     [
+      -75.3289381,
+      40.5512091
+     ],
+     [
+      -75.3289363,
+      40.5512115
+     ],
+     [
+      -75.3289345,
+      40.5512139
+     ],
+     [
+      -75.3289327,
+      40.5512162
+     ],
+     [
+      -75.3289309,
+      40.5512186
+     ],
+     [
+      -75.3289291,
+      40.551221
+     ],
+     [
+      -75.3289273,
+      40.5512234
+     ],
+     [
+      -75.3289255,
+      40.5512258
+     ],
+     [
+      -75.3289237,
+      40.5512281
+     ],
+     [
+      -75.3289219,
+      40.5512305
+     ],
+     [
+      -75.3289202,
+      40.5512329
+     ],
+     [
+      -75.3289184,
+      40.5512353
+     ],
+     [
+      -75.3289166,
+      40.5512377
+     ],
+     [
+      -75.3289149,
+      40.5512401
+     ],
+     [
+      -75.3289131,
+      40.5512425
+     ],
+     [
+      -75.3289114,
+      40.5512449
+     ],
+     [
+      -75.3289097,
+      40.5512473
+     ],
+     [
+      -75.3289079,
+      40.5512497
+     ],
+     [
+      -75.3289062,
+      40.5512521
+     ],
+     [
+      -75.3289045,
+      40.5512545
+     ],
+     [
+      -75.3289028,
+      40.5512569
+     ],
+     [
+      -75.328901,
+      40.5512593
+     ],
+     [
+      -75.3288993,
+      40.5512618
+     ],
+     [
+      -75.3288962,
+      40.5512662
+     ],
+     [
+      -75.3288932,
+      40.5512678
+     ],
+     [
+      -75.3288903,
+      40.5512694
+     ],
+     [
+      -75.3288874,
+      40.551271
+     ],
+     [
+      -75.3288846,
+      40.5512727
+     ],
+     [
+      -75.3288817,
+      40.5512744
+     ],
+     [
+      -75.3288789,
+      40.5512761
+     ],
+     [
+      -75.3288762,
+      40.5512779
+     ],
+     [
+      -75.3288735,
+      40.5512797
+     ],
+     [
+      -75.3288708,
+      40.5512815
+     ],
+     [
+      -75.3288682,
+      40.5512834
+     ],
+     [
+      -75.3288656,
+      40.5512853
+     ],
+     [
+      -75.328863,
+      40.5512872
+     ],
+     [
+      -75.3288605,
+      40.5512892
+     ],
+     [
+      -75.3288581,
+      40.5512912
+     ],
+     [
+      -75.3288556,
+      40.5512932
+     ],
+     [
+      -75.3288533,
+      40.5512953
+     ],
+     [
+      -75.3288509,
+      40.5512974
+     ],
+     [
+      -75.3288486,
+      40.5512995
+     ],
+     [
+      -75.3288464,
+      40.5513016
+     ],
+     [
+      -75.3288442,
+      40.5513038
+     ],
+     [
+      -75.328842,
+      40.551306
+     ],
+     [
+      -75.3288399,
+      40.5513082
+     ],
+     [
+      -75.3288379,
+      40.5513105
+     ],
+     [
+      -75.3288359,
+      40.5513128
+     ],
+     [
+      -75.3288339,
+      40.5513151
+     ],
+     [
+      -75.328832,
+      40.5513174
+     ],
+     [
+      -75.3288301,
+      40.5513197
+     ],
+     [
+      -75.3288283,
+      40.5513221
+     ],
+     [
+      -75.3288266,
+      40.5513245
+     ],
+     [
+      -75.3288249,
+      40.5513269
+     ],
+     [
+      -75.3288232,
+      40.5513293
+     ],
+     [
+      -75.3288216,
+      40.5513318
+     ],
+     [
+      -75.32882,
+      40.5513343
+     ],
+     [
+      -75.3288185,
+      40.5513368
+     ],
+     [
+      -75.3288171,
+      40.5513393
+     ],
+     [
+      -75.3288157,
+      40.5513418
+     ],
+     [
+      -75.3288144,
+      40.5513444
+     ],
+     [
+      -75.3288131,
+      40.5513469
+     ],
+     [
+      -75.3288118,
+      40.5513495
+     ],
+     [
+      -75.3288107,
+      40.5513521
+     ],
+     [
+      -75.3288096,
+      40.5513547
+     ],
+     [
+      -75.3288085,
+      40.5513573
+     ],
+     [
+      -75.3288075,
+      40.55136
+     ],
+     [
+      -75.3288065,
+      40.5513626
+     ],
+     [
+      -75.3288056,
+      40.5513653
+     ],
+     [
+      -75.3288048,
+      40.551368
+     ],
+     [
+      -75.328804,
+      40.5513706
+     ],
+     [
+      -75.3288033,
+      40.5513733
+     ],
+     [
+      -75.3288026,
+      40.551376
+     ],
+     [
+      -75.328802,
+      40.5513787
+     ],
+     [
+      -75.3288015,
+      40.5513814
+     ],
+     [
+      -75.328801,
+      40.5513842
+     ],
+     [
+      -75.3288006,
+      40.5513869
+     ],
+     [
+      -75.3288002,
+      40.5513896
+     ],
+     [
+      -75.3287999,
+      40.5513923
+     ],
+     [
+      -75.3287996,
+      40.5513951
+     ],
+     [
+      -75.3287994,
+      40.5513978
+     ],
+     [
+      -75.3287993,
+      40.5514006
+     ],
+     [
+      -75.3287992,
+      40.5514033
+     ],
+     [
+      -75.3287992,
+      40.5514061
+     ],
+     [
+      -75.3287992,
+      40.5514088
+     ],
+     [
+      -75.3287993,
+      40.5514115
+     ],
+     [
+      -75.3287995,
+      40.5514143
+     ],
+     [
+      -75.3287997,
+      40.551417
+     ],
+     [
+      -75.3287999,
+      40.5514198
+     ],
+     [
+      -75.3288003,
+      40.5514225
+     ],
+     [
+      -75.3288006,
+      40.5514252
+     ],
+     [
+      -75.3288011,
+      40.551428
+     ],
+     [
+      -75.3288016,
+      40.5514307
+     ],
+     [
+      -75.3288021,
+      40.5514334
+     ],
+     [
+      -75.3288028,
+      40.5514361
+     ],
+     [
+      -75.3288034,
+      40.5514388
+     ],
+     [
+      -75.3288042,
+      40.5514415
+     ],
+     [
+      -75.3288044,
+      40.5514423
+     ],
+     [
+      -75.3267515,
+      40.5518828
+     ],
+     [
+      -75.3267587,
+      40.5518577
      ]
     ]
    ]
@@ -3641,24 +5291,64 @@
    "rings": [
     [
      [
-      -75.3344094,
-      40.5540103
+      -75.3664419,
+      40.5840396
      ],
      [
-      -75.3345515,
-      40.5536365
+      -75.3664446,
+      40.5840414
      ],
      [
-      -75.3346631,
-      40.5536609
+      -75.3667535,
+      40.5840133
      ],
      [
-      -75.3345282,
-      40.554035
+      -75.3669081,
+      40.5839691
      ],
      [
-      -75.3344094,
-      40.5540103
+      -75.3671899,
+      40.5838949
+     ],
+     [
+      -75.3672033,
+      40.5839243
+     ],
+     [
+      -75.3672198,
+      40.5839902
+     ],
+     [
+      -75.3672469,
+      40.5841676
+     ],
+     [
+      -75.3672401,
+      40.5842076
+     ],
+     [
+      -75.3672306,
+      40.5842201
+     ],
+     [
+      -75.3672103,
+      40.5842343
+     ],
+     [
+      -75.3671912,
+      40.5842412
+     ],
+     [
+      -75.3671604,
+      40.5842461
+     ],
+     [
+      -75.366482,
+      40.5843066
+     ],
+     [
+      -75.3664419,
+      40.5840396
      ]
     ]
    ]
@@ -3667,24 +5357,24 @@
    "rings": [
     [
      [
-      -75.3582839,
-      40.5544474
+      -75.340151,
+      40.5837009
      ],
      [
-      -75.3588233,
-      40.5542824
+      -75.3405811,
+      40.583685
      ],
      [
-      -75.3589458,
-      40.5545
+      -75.340587,
+      40.5837729
      ],
      [
-      -75.3583951,
-      40.5546707
+      -75.3401569,
+      40.5837889
      ],
      [
-      -75.3582839,
-      40.5544474
+      -75.340151,
+      40.5837009
      ]
     ]
    ]
@@ -3693,24 +5383,24 @@
    "rings": [
     [
      [
-      -75.3485578,
-      40.5544359
+      -75.3390655,
+      40.583918
      ],
      [
-      -75.3490298,
-      40.5540722
+      -75.3394885,
+      40.5838964
      ],
      [
-      -75.3492933,
-      40.5542786
+      -75.339497,
+      40.5839862
      ],
      [
-      -75.3487975,
-      40.554629
+      -75.3390713,
+      40.5840059
      ],
      [
-      -75.3485578,
-      40.5544359
+      -75.3390655,
+      40.583918
      ]
     ]
    ]
@@ -3719,24 +5409,44 @@
    "rings": [
     [
      [
-      -75.349949,
-      40.5545953
+      -75.2791189,
+      40.582215
      ],
      [
-      -75.3503511,
-      40.554171
+      -75.2793729,
+      40.5821377
      ],
      [
-      -75.3505463,
-      40.5543263
+      -75.2800545,
+      40.5819427
      ],
      [
-      -75.3501513,
-      40.5547525
+      -75.2801733,
+      40.5821592
      ],
      [
-      -75.349949,
-      40.5545953
+      -75.2801828,
+      40.5821765
+     ],
+     [
+      -75.2805144,
+      40.5827834
+     ],
+     [
+      -75.2799013,
+      40.5828533
+     ],
+     [
+      -75.2798953,
+      40.5828201
+     ],
+     [
+      -75.2794622,
+      40.5828716
+     ],
+     [
+      -75.2791189,
+      40.582215
      ]
     ]
    ]
@@ -3745,52 +5455,40 @@
    "rings": [
     [
      [
-      -75.333124,
-      40.554616
+      -75.3678996,
+      40.5843217
      ],
      [
-      -75.3330602,
-      40.554614
+      -75.3680728,
+      40.584287
      ],
      [
-      -75.332978,
-      40.5537432
+      -75.3680756,
+      40.5842864
      ],
      [
-      -75.3331544,
-      40.5537681
+      -75.3682949,
+      40.584246
      ],
      [
-      -75.3332544,
-      40.5537923
+      -75.3684499,
+      40.5847013
      ],
      [
-      -75.3332571,
-      40.5537904
+      -75.3681021,
+      40.5847312
      ],
      [
-      -75.3333821,
-      40.5533916
+      -75.3680597,
+      40.5847349
      ],
      [
-      -75.333668,
-      40.5534515
+      -75.3679964,
+      40.5847411
      ],
      [
-      -75.3335064,
-      40.553942
-     ],
-     [
-      -75.3336393,
-      40.5539744
-     ],
-     [
-      -75.3334317,
-      40.5546696
-     ],
-     [
-      -75.333124,
-      40.554616
+      -75.3678996,
+      40.5843217
      ]
     ]
    ]
@@ -3799,24 +5497,24 @@
    "rings": [
     [
      [
-      -75.3380948,
-      40.5548939
+      -75.3401798,
+      40.5841057
      ],
      [
-      -75.3382834,
-      40.5544793
+      -75.3406127,
+      40.5840862
      ],
      [
-      -75.3385087,
-      40.5545709
+      -75.3406211,
+      40.5841778
      ],
      [
-      -75.3383451,
-      40.5549678
+      -75.3401882,
+      40.5841974
      ],
      [
-      -75.3380948,
-      40.5548939
+      -75.3401798,
+      40.5841057
      ]
     ]
    ]
@@ -3825,32 +5523,64 @@
    "rings": [
     [
      [
-      -75.3522693,
-      40.5552764
+      -75.3751473,
+      40.5849272
      ],
      [
-      -75.3525192,
-      40.5550825
+      -75.3747297,
+      40.5847944
      ],
      [
-      -75.3527203,
-      40.5553237
+      -75.3750028,
+      40.5842503
      ],
      [
-      -75.3529142,
-      40.5555663
+      -75.3750251,
+      40.5842049
      ],
      [
-      -75.3528694,
-      40.5556014
+      -75.3757746,
+      40.5844523
      ],
      [
-      -75.3527734,
-      40.5556766
+      -75.3756107,
+      40.5847843
      ],
      [
-      -75.3522693,
-      40.5552764
+      -75.3755703,
+      40.5848311
+     ],
+     [
+      -75.3755341,
+      40.5848633
+     ],
+     [
+      -75.3754945,
+      40.5848883
+     ],
+     [
+      -75.3754487,
+      40.5849093
+     ],
+     [
+      -75.3754004,
+      40.5849249
+     ],
+     [
+      -75.3753551,
+      40.5849349
+     ],
+     [
+      -75.3752946,
+      40.5849393
+     ],
+     [
+      -75.3752307,
+      40.584938
+     ],
+     [
+      -75.3751473,
+      40.5849272
      ]
     ]
    ]
@@ -3859,32 +5589,484 @@
    "rings": [
     [
      [
-      -75.3450024,
-      40.5561576
+      -75.3827297,
+      40.5849832
      ],
      [
-      -75.3439722,
-      40.5553428
+      -75.3829521,
+      40.5846608
      ],
      [
-      -75.3443994,
-      40.5550485
+      -75.3830699,
+      40.58449
      ],
      [
-      -75.3450125,
-      40.5557996
+      -75.3834499,
+      40.5847703
      ],
      [
-      -75.3453474,
-      40.5562272
+      -75.3834462,
+      40.5847732
      ],
      [
-      -75.3452045,
-      40.5563216
+      -75.3834418,
+      40.5847766
      ],
      [
-      -75.3450024,
-      40.5561576
+      -75.3834374,
+      40.58478
+     ],
+     [
+      -75.383433,
+      40.5847834
+     ],
+     [
+      -75.3834286,
+      40.5847868
+     ],
+     [
+      -75.3834242,
+      40.5847903
+     ],
+     [
+      -75.3834198,
+      40.5847937
+     ],
+     [
+      -75.3834154,
+      40.5847971
+     ],
+     [
+      -75.383411,
+      40.5848005
+     ],
+     [
+      -75.3834066,
+      40.5848039
+     ],
+     [
+      -75.3834022,
+      40.5848073
+     ],
+     [
+      -75.3833978,
+      40.5848107
+     ],
+     [
+      -75.3833934,
+      40.5848141
+     ],
+     [
+      -75.383389,
+      40.5848175
+     ],
+     [
+      -75.3833845,
+      40.5848209
+     ],
+     [
+      -75.3833801,
+      40.5848243
+     ],
+     [
+      -75.3833757,
+      40.5848277
+     ],
+     [
+      -75.3833713,
+      40.584831
+     ],
+     [
+      -75.3833668,
+      40.5848344
+     ],
+     [
+      -75.3833624,
+      40.5848378
+     ],
+     [
+      -75.383358,
+      40.5848412
+     ],
+     [
+      -75.3833535,
+      40.5848446
+     ],
+     [
+      -75.3833491,
+      40.584848
+     ],
+     [
+      -75.3833446,
+      40.5848513
+     ],
+     [
+      -75.3833402,
+      40.5848547
+     ],
+     [
+      -75.3833357,
+      40.5848581
+     ],
+     [
+      -75.3833313,
+      40.5848615
+     ],
+     [
+      -75.3833268,
+      40.5848648
+     ],
+     [
+      -75.3833224,
+      40.5848682
+     ],
+     [
+      -75.3833179,
+      40.5848716
+     ],
+     [
+      -75.3833135,
+      40.5848749
+     ],
+     [
+      -75.383309,
+      40.5848783
+     ],
+     [
+      -75.3833045,
+      40.5848816
+     ],
+     [
+      -75.3833001,
+      40.584885
+     ],
+     [
+      -75.3832956,
+      40.5848884
+     ],
+     [
+      -75.3832911,
+      40.5848917
+     ],
+     [
+      -75.3832866,
+      40.5848951
+     ],
+     [
+      -75.3832822,
+      40.5848984
+     ],
+     [
+      -75.3832777,
+      40.5849018
+     ],
+     [
+      -75.3832732,
+      40.5849051
+     ],
+     [
+      -75.3832687,
+      40.5849084
+     ],
+     [
+      -75.3832642,
+      40.5849118
+     ],
+     [
+      -75.3832597,
+      40.5849151
+     ],
+     [
+      -75.3832552,
+      40.5849185
+     ],
+     [
+      -75.3832507,
+      40.5849218
+     ],
+     [
+      -75.3832462,
+      40.5849251
+     ],
+     [
+      -75.3832417,
+      40.5849285
+     ],
+     [
+      -75.3832372,
+      40.5849318
+     ],
+     [
+      -75.3832327,
+      40.5849351
+     ],
+     [
+      -75.3832282,
+      40.5849385
+     ],
+     [
+      -75.3832237,
+      40.5849418
+     ],
+     [
+      -75.3832192,
+      40.5849451
+     ],
+     [
+      -75.3832147,
+      40.5849484
+     ],
+     [
+      -75.3832101,
+      40.5849517
+     ],
+     [
+      -75.3832056,
+      40.5849551
+     ],
+     [
+      -75.3832011,
+      40.5849584
+     ],
+     [
+      -75.3831966,
+      40.5849617
+     ],
+     [
+      -75.383192,
+      40.584965
+     ],
+     [
+      -75.3831875,
+      40.5849683
+     ],
+     [
+      -75.383183,
+      40.5849716
+     ],
+     [
+      -75.3831784,
+      40.5849749
+     ],
+     [
+      -75.3831739,
+      40.5849782
+     ],
+     [
+      -75.3831693,
+      40.5849815
+     ],
+     [
+      -75.3831648,
+      40.5849848
+     ],
+     [
+      -75.3831602,
+      40.5849881
+     ],
+     [
+      -75.3831557,
+      40.5849914
+     ],
+     [
+      -75.3831511,
+      40.5849947
+     ],
+     [
+      -75.3831466,
+      40.584998
+     ],
+     [
+      -75.383142,
+      40.5850013
+     ],
+     [
+      -75.3831375,
+      40.5850046
+     ],
+     [
+      -75.3831329,
+      40.5850078
+     ],
+     [
+      -75.3831283,
+      40.5850111
+     ],
+     [
+      -75.3831238,
+      40.5850144
+     ],
+     [
+      -75.3831192,
+      40.5850177
+     ],
+     [
+      -75.3831146,
+      40.585021
+     ],
+     [
+      -75.3831101,
+      40.5850242
+     ],
+     [
+      -75.3831055,
+      40.5850275
+     ],
+     [
+      -75.3831009,
+      40.5850308
+     ],
+     [
+      -75.3830963,
+      40.585034
+     ],
+     [
+      -75.3830917,
+      40.5850373
+     ],
+     [
+      -75.3830872,
+      40.5850406
+     ],
+     [
+      -75.3830826,
+      40.5850438
+     ],
+     [
+      -75.383078,
+      40.5850471
+     ],
+     [
+      -75.3830734,
+      40.5850504
+     ],
+     [
+      -75.3830688,
+      40.5850536
+     ],
+     [
+      -75.3830642,
+      40.5850569
+     ],
+     [
+      -75.3830596,
+      40.5850601
+     ],
+     [
+      -75.383055,
+      40.5850634
+     ],
+     [
+      -75.3830504,
+      40.5850666
+     ],
+     [
+      -75.3830458,
+      40.5850699
+     ],
+     [
+      -75.3830411,
+      40.5850731
+     ],
+     [
+      -75.3830365,
+      40.5850764
+     ],
+     [
+      -75.3830319,
+      40.5850796
+     ],
+     [
+      -75.3830273,
+      40.5850828
+     ],
+     [
+      -75.3830227,
+      40.5850861
+     ],
+     [
+      -75.3830181,
+      40.5850893
+     ],
+     [
+      -75.3830134,
+      40.5850925
+     ],
+     [
+      -75.3830088,
+      40.5850958
+     ],
+     [
+      -75.3830042,
+      40.585099
+     ],
+     [
+      -75.3829995,
+      40.5851022
+     ],
+     [
+      -75.3829949,
+      40.5851054
+     ],
+     [
+      -75.3829903,
+      40.5851087
+     ],
+     [
+      -75.3829856,
+      40.5851119
+     ],
+     [
+      -75.382981,
+      40.5851151
+     ],
+     [
+      -75.3829763,
+      40.5851183
+     ],
+     [
+      -75.3829717,
+      40.5851215
+     ],
+     [
+      -75.382967,
+      40.5851247
+     ],
+     [
+      -75.3829624,
+      40.585128
+     ],
+     [
+      -75.3829577,
+      40.5851312
+     ],
+     [
+      -75.3829531,
+      40.5851344
+     ],
+     [
+      -75.3829484,
+      40.5851376
+     ],
+     [
+      -75.3829437,
+      40.5851408
+     ],
+     [
+      -75.3829391,
+      40.585144
+     ],
+     [
+      -75.3829344,
+      40.5851472
+     ],
+     [
+      -75.3829297,
+      40.5851504
+     ],
+     [
+      -75.3827297,
+      40.5849832
      ]
     ]
    ]
@@ -3893,32 +6075,24 @@
    "rings": [
     [
      [
-      -75.3563783,
-      40.5567764
+      -75.335248,
+      40.5840607
      ],
      [
-      -75.3565111,
-      40.5566896
+      -75.3353342,
+      40.5839404
      ],
      [
-      -75.3566508,
-      40.5565983
+      -75.3356686,
+      40.5840815
      ],
      [
-      -75.3574302,
-      40.5572974
+      -75.3355823,
+      40.5842036
      ],
      [
-      -75.3572049,
-      40.5574592
-     ],
-     [
-      -75.3571653,
-      40.5574841
-     ],
-     [
-      -75.3563783,
-      40.5567764
+      -75.335248,
+      40.5840607
      ]
     ]
    ]
@@ -3927,40 +6101,32 @@
    "rings": [
     [
      [
-      -75.3417874,
-      40.5567619
+      -75.3783341,
+      40.5851248
      ],
      [
-      -75.3420533,
-      40.5566009
+      -75.3783347,
+      40.5851237
      ],
      [
-      -75.3423013,
-      40.5564612
+      -75.3783588,
+      40.5850888
      ],
      [
-      -75.3427937,
-      40.5561585
+      -75.3785281,
+      40.5848441
      ],
      [
-      -75.3432602,
-      40.5565282
+      -75.3791255,
+      40.5850841
      ],
      [
-      -75.3426708,
-      40.5568526
+      -75.378933,
+      40.585364
      ],
      [
-      -75.3420314,
-      40.5572128
-     ],
-     [
-      -75.3417948,
-      40.5572368
-     ],
-     [
-      -75.3417874,
-      40.5567619
+      -75.3783341,
+      40.5851248
      ]
     ]
    ]
@@ -3969,1032 +6135,24 @@
    "rings": [
     [
      [
-      -75.3545659,
-      40.5580086
+      -75.3989269,
+      40.5857925
      ],
      [
-      -75.3545642,
-      40.5580074
+      -75.3990781,
+      40.5853842
      ],
      [
-      -75.3545625,
-      40.5580062
+      -75.3995845,
+      40.5855535
      ],
      [
-      -75.3545607,
-      40.558005
+      -75.3994153,
+      40.5859369
      ],
      [
-      -75.354559,
-      40.5580039
-     ],
-     [
-      -75.3545573,
-      40.5580027
-     ],
-     [
-      -75.3545556,
-      40.5580015
-     ],
-     [
-      -75.3545539,
-      40.5580003
-     ],
-     [
-      -75.3545522,
-      40.5579992
-     ],
-     [
-      -75.3545505,
-      40.557998
-     ],
-     [
-      -75.3545488,
-      40.5579968
-     ],
-     [
-      -75.3545471,
-      40.5579957
-     ],
-     [
-      -75.3545454,
-      40.5579945
-     ],
-     [
-      -75.3545437,
-      40.5579933
-     ],
-     [
-      -75.354542,
-      40.5579921
-     ],
-     [
-      -75.3545403,
-      40.557991
-     ],
-     [
-      -75.3545386,
-      40.5579898
-     ],
-     [
-      -75.3545369,
-      40.5579886
-     ],
-     [
-      -75.3545352,
-      40.5579875
-     ],
-     [
-      -75.3545335,
-      40.5579863
-     ],
-     [
-      -75.3545318,
-      40.5579851
-     ],
-     [
-      -75.3545301,
-      40.557984
-     ],
-     [
-      -75.3545284,
-      40.5579828
-     ],
-     [
-      -75.3545266,
-      40.5579816
-     ],
-     [
-      -75.3545249,
-      40.5579804
-     ],
-     [
-      -75.3545232,
-      40.5579793
-     ],
-     [
-      -75.3545215,
-      40.5579781
-     ],
-     [
-      -75.3545198,
-      40.5579769
-     ],
-     [
-      -75.3545181,
-      40.5579758
-     ],
-     [
-      -75.3545164,
-      40.5579746
-     ],
-     [
-      -75.3545147,
-      40.5579734
-     ],
-     [
-      -75.354513,
-      40.5579723
-     ],
-     [
-      -75.3545113,
-      40.5579711
-     ],
-     [
-      -75.3545096,
-      40.5579699
-     ],
-     [
-      -75.3545079,
-      40.5579688
-     ],
-     [
-      -75.3545061,
-      40.5579676
-     ],
-     [
-      -75.3545044,
-      40.5579664
-     ],
-     [
-      -75.3545027,
-      40.5579653
-     ],
-     [
-      -75.354501,
-      40.5579641
-     ],
-     [
-      -75.3544993,
-      40.5579629
-     ],
-     [
-      -75.3544976,
-      40.5579618
-     ],
-     [
-      -75.3544959,
-      40.5579606
-     ],
-     [
-      -75.3544942,
-      40.5579594
-     ],
-     [
-      -75.3544925,
-      40.5579583
-     ],
-     [
-      -75.3544907,
-      40.5579571
-     ],
-     [
-      -75.354489,
-      40.5579559
-     ],
-     [
-      -75.3544873,
-      40.5579548
-     ],
-     [
-      -75.3544856,
-      40.5579536
-     ],
-     [
-      -75.3544839,
-      40.5579524
-     ],
-     [
-      -75.3544822,
-      40.5579513
-     ],
-     [
-      -75.3544805,
-      40.5579501
-     ],
-     [
-      -75.3544788,
-      40.557949
-     ],
-     [
-      -75.354477,
-      40.5579478
-     ],
-     [
-      -75.3544753,
-      40.5579466
-     ],
-     [
-      -75.3544736,
-      40.5579455
-     ],
-     [
-      -75.3544719,
-      40.5579443
-     ],
-     [
-      -75.3544702,
-      40.5579431
-     ],
-     [
-      -75.3544685,
-      40.557942
-     ],
-     [
-      -75.3544668,
-      40.5579408
-     ],
-     [
-      -75.354465,
-      40.5579397
-     ],
-     [
-      -75.3544633,
-      40.5579385
-     ],
-     [
-      -75.3544616,
-      40.5579373
-     ],
-     [
-      -75.3544599,
-      40.5579362
-     ],
-     [
-      -75.3544582,
-      40.557935
-     ],
-     [
-      -75.3544565,
-      40.5579338
-     ],
-     [
-      -75.3544548,
-      40.5579327
-     ],
-     [
-      -75.354453,
-      40.5579315
-     ],
-     [
-      -75.3544513,
-      40.5579304
-     ],
-     [
-      -75.3544496,
-      40.5579292
-     ],
-     [
-      -75.3544479,
-      40.557928
-     ],
-     [
-      -75.3544462,
-      40.5579269
-     ],
-     [
-      -75.3544444,
-      40.5579257
-     ],
-     [
-      -75.3544427,
-      40.5579246
-     ],
-     [
-      -75.354441,
-      40.5579234
-     ],
-     [
-      -75.3544393,
-      40.5579222
-     ],
-     [
-      -75.3544376,
-      40.5579211
-     ],
-     [
-      -75.3544359,
-      40.5579199
-     ],
-     [
-      -75.3544341,
-      40.5579188
-     ],
-     [
-      -75.3544324,
-      40.5579176
-     ],
-     [
-      -75.3544307,
-      40.5579164
-     ],
-     [
-      -75.354429,
-      40.5579153
-     ],
-     [
-      -75.3544273,
-      40.5579141
-     ],
-     [
-      -75.3544255,
-      40.557913
-     ],
-     [
-      -75.3544238,
-      40.5579118
-     ],
-     [
-      -75.3544221,
-      40.5579107
-     ],
-     [
-      -75.3544204,
-      40.5579095
-     ],
-     [
-      -75.3544187,
-      40.5579083
-     ],
-     [
-      -75.3544169,
-      40.5579072
-     ],
-     [
-      -75.3544152,
-      40.557906
-     ],
-     [
-      -75.3544135,
-      40.5579049
-     ],
-     [
-      -75.3544118,
-      40.5579037
-     ],
-     [
-      -75.35441,
-      40.5579026
-     ],
-     [
-      -75.3544083,
-      40.5579014
-     ],
-     [
-      -75.3544066,
-      40.5579002
-     ],
-     [
-      -75.3544049,
-      40.5578991
-     ],
-     [
-      -75.3544032,
-      40.5578979
-     ],
-     [
-      -75.3544014,
-      40.5578968
-     ],
-     [
-      -75.3543997,
-      40.5578956
-     ],
-     [
-      -75.354398,
-      40.5578945
-     ],
-     [
-      -75.3543963,
-      40.5578933
-     ],
-     [
-      -75.3543945,
-      40.5578922
-     ],
-     [
-      -75.3543928,
-      40.557891
-     ],
-     [
-      -75.3543911,
-      40.5578898
-     ],
-     [
-      -75.3543894,
-      40.5578887
-     ],
-     [
-      -75.3543876,
-      40.5578875
-     ],
-     [
-      -75.3543859,
-      40.5578864
-     ],
-     [
-      -75.3543842,
-      40.5578852
-     ],
-     [
-      -75.3543825,
-      40.5578841
-     ],
-     [
-      -75.3543807,
-      40.5578829
-     ],
-     [
-      -75.354379,
-      40.5578818
-     ],
-     [
-      -75.3543773,
-      40.5578806
-     ],
-     [
-      -75.3543756,
-      40.5578795
-     ],
-     [
-      -75.3543738,
-      40.5578783
-     ],
-     [
-      -75.3543721,
-      40.5578772
-     ],
-     [
-      -75.3543704,
-      40.557876
-     ],
-     [
-      -75.3543687,
-      40.5578749
-     ],
-     [
-      -75.3543669,
-      40.5578737
-     ],
-     [
-      -75.3543652,
-      40.5578726
-     ],
-     [
-      -75.3543635,
-      40.5578714
-     ],
-     [
-      -75.3543617,
-      40.5578703
-     ],
-     [
-      -75.35436,
-      40.5578691
-     ],
-     [
-      -75.3543583,
-      40.5578679
-     ],
-     [
-      -75.3543566,
-      40.5578668
-     ],
-     [
-      -75.3543548,
-      40.5578656
-     ],
-     [
-      -75.3543531,
-      40.5578645
-     ],
-     [
-      -75.3543514,
-      40.5578633
-     ],
-     [
-      -75.3543496,
-      40.5578622
-     ],
-     [
-      -75.3543479,
-      40.557861
-     ],
-     [
-      -75.3543462,
-      40.5578599
-     ],
-     [
-      -75.3543445,
-      40.5578587
-     ],
-     [
-      -75.3543427,
-      40.5578576
-     ],
-     [
-      -75.354341,
-      40.5578565
-     ],
-     [
-      -75.3543393,
-      40.5578553
-     ],
-     [
-      -75.3543375,
-      40.5578542
-     ],
-     [
-      -75.3543358,
-      40.557853
-     ],
-     [
-      -75.3543341,
-      40.5578519
-     ],
-     [
-      -75.3543323,
-      40.5578507
-     ],
-     [
-      -75.3543306,
-      40.5578496
-     ],
-     [
-      -75.3543289,
-      40.5578484
-     ],
-     [
-      -75.3543271,
-      40.5578473
-     ],
-     [
-      -75.3543254,
-      40.5578461
-     ],
-     [
-      -75.3543237,
-      40.557845
-     ],
-     [
-      -75.3543219,
-      40.5578438
-     ],
-     [
-      -75.3543202,
-      40.5578427
-     ],
-     [
-      -75.3543185,
-      40.5578415
-     ],
-     [
-      -75.3543167,
-      40.5578404
-     ],
-     [
-      -75.354315,
-      40.5578392
-     ],
-     [
-      -75.3543133,
-      40.5578381
-     ],
-     [
-      -75.3543115,
-      40.5578369
-     ],
-     [
-      -75.3543098,
-      40.5578358
-     ],
-     [
-      -75.3543081,
-      40.5578347
-     ],
-     [
-      -75.3543063,
-      40.5578335
-     ],
-     [
-      -75.3543046,
-      40.5578324
-     ],
-     [
-      -75.3543029,
-      40.5578312
-     ],
-     [
-      -75.3543011,
-      40.5578301
-     ],
-     [
-      -75.3542994,
-      40.5578289
-     ],
-     [
-      -75.3542977,
-      40.5578278
-     ],
-     [
-      -75.3542959,
-      40.5578266
-     ],
-     [
-      -75.3542942,
-      40.5578255
-     ],
-     [
-      -75.3542925,
-      40.5578244
-     ],
-     [
-      -75.3542907,
-      40.5578232
-     ],
-     [
-      -75.354289,
-      40.5578221
-     ],
-     [
-      -75.3542872,
-      40.5578209
-     ],
-     [
-      -75.3542855,
-      40.5578198
-     ],
-     [
-      -75.3542838,
-      40.5578186
-     ],
-     [
-      -75.354282,
-      40.5578175
-     ],
-     [
-      -75.3542803,
-      40.5578164
-     ],
-     [
-      -75.3542786,
-      40.5578152
-     ],
-     [
-      -75.3542768,
-      40.5578141
-     ],
-     [
-      -75.3542751,
-      40.5578129
-     ],
-     [
-      -75.3542733,
-      40.5578118
-     ],
-     [
-      -75.3542716,
-      40.5578106
-     ],
-     [
-      -75.3542699,
-      40.5578095
-     ],
-     [
-      -75.3542681,
-      40.5578084
-     ],
-     [
-      -75.3542664,
-      40.5578072
-     ],
-     [
-      -75.3542646,
-      40.5578061
-     ],
-     [
-      -75.3542629,
-      40.5578049
-     ],
-     [
-      -75.3542612,
-      40.5578038
-     ],
-     [
-      -75.3542594,
-      40.5578027
-     ],
-     [
-      -75.3542577,
-      40.5578015
-     ],
-     [
-      -75.3542559,
-      40.5578004
-     ],
-     [
-      -75.3542542,
-      40.5577992
-     ],
-     [
-      -75.3542525,
-      40.5577981
-     ],
-     [
-      -75.3542507,
-      40.557797
-     ],
-     [
-      -75.354249,
-      40.5577958
-     ],
-     [
-      -75.3542472,
-      40.5577947
-     ],
-     [
-      -75.3542455,
-      40.5577936
-     ],
-     [
-      -75.3542437,
-      40.5577924
-     ],
-     [
-      -75.354242,
-      40.5577913
-     ],
-     [
-      -75.3542403,
-      40.5577901
-     ],
-     [
-      -75.3542385,
-      40.557789
-     ],
-     [
-      -75.3542368,
-      40.5577879
-     ],
-     [
-      -75.354235,
-      40.5577867
-     ],
-     [
-      -75.3542333,
-      40.5577856
-     ],
-     [
-      -75.3542315,
-      40.5577845
-     ],
-     [
-      -75.3542298,
-      40.5577833
-     ],
-     [
-      -75.354228,
-      40.5577822
-     ],
-     [
-      -75.3542263,
-      40.557781
-     ],
-     [
-      -75.3542246,
-      40.5577799
-     ],
-     [
-      -75.3542228,
-      40.5577788
-     ],
-     [
-      -75.3542211,
-      40.5577776
-     ],
-     [
-      -75.3542193,
-      40.5577765
-     ],
-     [
-      -75.3542176,
-      40.5577754
-     ],
-     [
-      -75.3542158,
-      40.5577742
-     ],
-     [
-      -75.3542141,
-      40.5577731
-     ],
-     [
-      -75.3542123,
-      40.557772
-     ],
-     [
-      -75.3542106,
-      40.5577708
-     ],
-     [
-      -75.3542088,
-      40.5577697
-     ],
-     [
-      -75.3542071,
-      40.5577686
-     ],
-     [
-      -75.3542053,
-      40.5577674
-     ],
-     [
-      -75.3542036,
-      40.5577663
-     ],
-     [
-      -75.3542019,
-      40.5577652
-     ],
-     [
-      -75.3542001,
-      40.557764
-     ],
-     [
-      -75.3541984,
-      40.5577629
-     ],
-     [
-      -75.3541966,
-      40.5577618
-     ],
-     [
-      -75.3541949,
-      40.5577606
-     ],
-     [
-      -75.3541931,
-      40.5577595
-     ],
-     [
-      -75.3541914,
-      40.5577584
-     ],
-     [
-      -75.3541896,
-      40.5577572
-     ],
-     [
-      -75.3541879,
-      40.5577561
-     ],
-     [
-      -75.3541861,
-      40.557755
-     ],
-     [
-      -75.3541844,
-      40.5577538
-     ],
-     [
-      -75.3541826,
-      40.5577527
-     ],
-     [
-      -75.3541809,
-      40.5577516
-     ],
-     [
-      -75.3541791,
-      40.5577504
-     ],
-     [
-      -75.3541774,
-      40.5577493
-     ],
-     [
-      -75.3541756,
-      40.5577482
-     ],
-     [
-      -75.3541739,
-      40.557747
-     ],
-     [
-      -75.3541721,
-      40.5577459
-     ],
-     [
-      -75.3541704,
-      40.5577448
-     ],
-     [
-      -75.3541686,
-      40.5577436
-     ],
-     [
-      -75.3541669,
-      40.5577425
-     ],
-     [
-      -75.3541651,
-      40.5577414
-     ],
-     [
-      -75.3541634,
-      40.5577403
-     ],
-     [
-      -75.3541616,
-      40.5577391
-     ],
-     [
-      -75.3541598,
-      40.557738
-     ],
-     [
-      -75.3541581,
-      40.5577369
-     ],
-     [
-      -75.3541563,
-      40.5577357
-     ],
-     [
-      -75.3541546,
-      40.5577346
-     ],
-     [
-      -75.3541528,
-      40.5577335
-     ],
-     [
-      -75.3541511,
-      40.5577324
-     ],
-     [
-      -75.3541493,
-      40.5577312
-     ],
-     [
-      -75.3541476,
-      40.5577301
-     ],
-     [
-      -75.3541458,
-      40.557729
-     ],
-     [
-      -75.3541441,
-      40.5577278
-     ],
-     [
-      -75.3541423,
-      40.5577267
-     ],
-     [
-      -75.3541406,
-      40.5577256
-     ],
-     [
-      -75.3541388,
-      40.5577245
-     ],
-     [
-      -75.3540396,
-      40.557647
-     ],
-     [
-      -75.3541597,
-      40.5575633
-     ],
-     [
-      -75.35512,
-      40.5568935
-     ],
-     [
-      -75.3555031,
-      40.5573659
-     ],
-     [
-      -75.355317,
-      40.5574951
-     ],
-     [
-      -75.3551881,
-      40.5575845
-     ],
-     [
-      -75.3550176,
-      40.5577028
-     ],
-     [
-      -75.3545707,
-      40.558013
-     ],
-     [
-      -75.3545659,
-      40.5580086
+      -75.3989269,
+      40.5857925
      ]
     ]
    ]
@@ -5003,48 +6161,24 @@
    "rings": [
     [
      [
-      -75.3031097,
-      40.5671022
+      -75.3339918,
+      40.584539
      ],
      [
-      -75.3030969,
-      40.5669659
+      -75.3340526,
+      40.5843249
      ],
      [
-      -75.3029032,
-      40.5652473
+      -75.3344556,
+      40.5843855
      ],
      [
-      -75.3038086,
-      40.5651798
+      -75.3343948,
+      40.5845995
      ],
      [
-      -75.3041342,
-      40.5685828
-     ],
-     [
-      -75.3041851,
-      40.5691389
-     ],
-     [
-      -75.3042097,
-      40.5694526
-     ],
-     [
-      -75.3042607,
-      40.5700087
-     ],
-     [
-      -75.3038926,
-      40.5700553
-     ],
-     [
-      -75.3033892,
-      40.5700824
-     ],
-     [
-      -75.3031097,
-      40.5671022
+      -75.3339918,
+      40.584539
      ]
     ]
    ]
@@ -5053,56 +6187,24 @@
    "rings": [
     [
      [
-      -75.3225112,
-      40.5706338
+      -75.3407261,
+      40.584817
      ],
      [
-      -75.3224936,
-      40.5695741
+      -75.3411543,
+      40.5848027
      ],
      [
-      -75.323587,
-      40.5695093
+      -75.3411643,
+      40.5849262
      ],
      [
-      -75.324039,
-      40.5694825
+      -75.3407361,
+      40.5849385
      ],
      [
-      -75.3240159,
-      40.568949
-     ],
-     [
-      -75.3246553,
-      40.5689195
-     ],
-     [
-      -75.3252305,
-      40.5688938
-     ],
-     [
-      -75.3251249,
-      40.5705783
-     ],
-     [
-      -75.3235464,
-      40.5706384
-     ],
-     [
-      -75.323257,
-      40.5706494
-     ],
-     [
-      -75.3232363,
-      40.570649
-     ],
-     [
-      -75.3225116,
-      40.5706744
-     ],
-     [
-      -75.3225112,
-      40.5706338
+      -75.3407261,
+      40.584817
      ]
     ]
    ]
@@ -5111,208 +6213,24 @@
    "rings": [
     [
      [
-      -75.3450874,
-      40.5716123
+      -75.3374942,
+      40.5849485
      ],
      [
-      -75.3457417,
-      40.5711185
+      -75.3375382,
+      40.5848024
      ],
      [
-      -75.345993,
-      40.5709288
+      -75.3378586,
+      40.5848574
      ],
      [
-      -75.3459942,
-      40.5709297
+      -75.3378703,
+      40.5850084
      ],
      [
-      -75.3460022,
-      40.570937
-     ],
-     [
-      -75.3460068,
-      40.5709424
-     ],
-     [
-      -75.3460107,
-      40.5709481
-     ],
-     [
-      -75.3460137,
-      40.570954
-     ],
-     [
-      -75.346016,
-      40.5709602
-     ],
-     [
-      -75.3460175,
-      40.5709665
-     ],
-     [
-      -75.3460181,
-      40.5709729
-     ],
-     [
-      -75.3460179,
-      40.5709794
-     ],
-     [
-      -75.3460168,
-      40.5709857
-     ],
-     [
-      -75.346015,
-      40.570992
-     ],
-     [
-      -75.3460135,
-      40.5710048
-     ],
-     [
-      -75.3460134,
-      40.5710112
-     ],
-     [
-      -75.3460135,
-      40.5710176
-     ],
-     [
-      -75.3460141,
-      40.571024
-     ],
-     [
-      -75.3460149,
-      40.5710304
-     ],
-     [
-      -75.3460162,
-      40.5710368
-     ],
-     [
-      -75.3460178,
-      40.5710431
-     ],
-     [
-      -75.3460197,
-      40.5710493
-     ],
-     [
-      -75.346022,
-      40.5710555
-     ],
-     [
-      -75.3460246,
-      40.5710616
-     ],
-     [
-      -75.3460276,
-      40.5710676
-     ],
-     [
-      -75.3460309,
-      40.5710735
-     ],
-     [
-      -75.3460345,
-      40.5710793
-     ],
-     [
-      -75.3460385,
-      40.571085
-     ],
-     [
-      -75.3460427,
-      40.5710905
-     ],
-     [
-      -75.3460473,
-      40.571096
-     ],
-     [
-      -75.3460521,
-      40.5711012
-     ],
-     [
-      -75.3460572,
-      40.5711063
-     ],
-     [
-      -75.3460627,
-      40.5711112
-     ],
-     [
-      -75.3460683,
-      40.571116
-     ],
-     [
-      -75.3460743,
-      40.5711205
-     ],
-     [
-      -75.3460805,
-      40.5711249
-     ],
-     [
-      -75.3460815,
-      40.5711255
-     ],
-     [
-      -75.3460869,
-      40.571129
-     ],
-     [
-      -75.3460935,
-      40.571133
-     ],
-     [
-      -75.3461004,
-      40.5711367
-     ],
-     [
-      -75.3461075,
-      40.5711402
-     ],
-     [
-      -75.3461147,
-      40.5711435
-     ],
-     [
-      -75.3461221,
-      40.5711465
-     ],
-     [
-      -75.3461297,
-      40.5711493
-     ],
-     [
-      -75.3461375,
-      40.5711518
-     ],
-     [
-      -75.3461453,
-      40.5711541
-     ],
-     [
-      -75.3461503,
-      40.5711554
-     ],
-     [
-      -75.3459791,
-      40.5715661
-     ],
-     [
-      -75.345529,
-      40.5715967
-     ],
-     [
-      -75.3450885,
-      40.5716217
-     ],
-     [
-      -75.3450874,
-      40.5716123
+      -75.3374942,
+      40.5849485
      ]
     ]
    ]
