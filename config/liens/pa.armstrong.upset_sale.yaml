@@ -1,0 +1,52 @@
+source_id: pa.armstrong.upset_sale
+state: PA
+county_fips: "42005"
+# Armstrong County PA Tax Claim Bureau "Current List of Properties for Sale": the 373 properties
+# still to be offered at the November 17, 2026 online upset sale for unpaid property taxes (72 P.S.
+# 5860.601), with owner, map number, control number and upset price (the taxes and costs due). The
+# PDF was last edited on 2026-11-16, the day before the sale, and that is the date used; a property
+# may since have been sold or paid. The county's "Properties Removed" file uses the sale numbers of
+# an older, longer list, so it is not applied. A map number of 'MINERA-LS-' is a mineral right with
+# no surface parcel and names no parcel here; '-MH' is a mobile home. Two addresses are printed and
+# the list does not say which is the owner's, so both are kept as printed and neither is loaded as
+# an address. The county reuses the address for each year's list. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.co.armstrong.pa.us/images/departments/taxclaim/adcopy.pdf
+header: "Upset Price"
+pdf_blocks:
+  start: '^Sale *#: *[0-9]+'
+  run_sep: ' '
+  line_sep: '|'
+  fields:
+    sale_number: '^Sale #: ([0-9]+)'
+    owner: '^Sale #: [0-9]+ ?\|(.+?)\|(?=[0-9]|P\.? ?O\.? |R\.?[RD]\.? |C/O|Map #)'
+    printed_address: '^Sale #: [0-9]+ ?\|.+?\|([0-9][^|]*)\|Map #'
+    map_printed: 'Map #: ([^|]+)'
+    map_number: 'Map #: ([0-9]+\.[0-9]+-[0-9]+-[0-9]+[^| ]*)'
+    control_number: 'Control #: ([0-9-]+)'
+    property_desc: 'Control #: [0-9-]+ ?\|(.+?)\|D\.B\.'
+    deed_book: 'D\.B\.-([0-9]+ ?/[0-9]+)'
+    description: 'Desc\.-([^|]+)'
+    upset_price: 'Upset Price-\$([0-9,]+\.[0-9]{2})'
+  require: [sale_number, owner, map_printed, control_number, upset_price]
+min_interval_s: 2.0
+listed_on: listed_on
+list_date: "2026-11-16"
+date_field: listed_on
+uid: control_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Armstrong County PA upset tax sale property
+amount: upset_price
+parties:
+  - {role: debtor, name: owner, split: '|'}
+  - {role: creditor, const: Armstrong County Tax Claim Bureau, person_names: false}
+extra_pii: [printed_address, property_desc]
+parcel: {kind: pin, field: map_number, county_fips: "42005"}
+tax_sale_events:
+  - {stage: offered, date: listed, amount: upset_price, certificate: sale_number}
+terms:
+  url: https://www.co.armstrong.pa.us/index.php/about-m/terms-of-use-m
+  summary: "Armstrong County PA Tax Claim Bureau upset sale list on the county website, public, no login, CAPTCHA or fee. The site's Terms of Use (read in full 2026-12-23) are a disclaimer of accuracy and liability, with no automated-access, copying or reuse clause. www.co.armstrong.pa.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

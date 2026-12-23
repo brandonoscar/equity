@@ -1,0 +1,48 @@
+source_id: pa.bucks.upset_sale
+state: PA
+county_fips: "42017"
+# Bucks County PA Tax Claim Bureau "December 8, 2026 Adjourned Upset Sale List": the properties
+# with unpaid property taxes offered at the adjourned upset sale (72 P.S. 5860.601, 5860.610), with
+# owner, parcel number, location and bid amount (the taxes and costs due). The PDF prints no date,
+# so the sale day in the county's link is used. A property may since have been sold or paid. Each
+# sale's list is a new document: change the url and list_date. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.buckscounty.gov/DocumentCenter/View/28880
+header: "Bid Amount"
+pdf_blocks:
+  start: '^[0-9]{2}-[0-9]{3}-[0-9]{3}'
+  run_sep: '|'
+  fields:
+    pin_printed: '^([0-9]{2}-[0-9]{3}-[0-9]{3}[^|]*)\|'
+    owner: '^[^|]+\|([^|]+)\|'
+    location: '^[^|]+\|[^|]+\|([^|$]+)\|'
+    bid_amount: '\$ *\|? *([0-9,]+\.[0-9]{2})'
+    property_desc: '\$ *\|? *[0-9,]+\.[0-9]{2} *\|(.+)$'
+  require: [pin_printed, owner, bid_amount]
+min_interval_s: 10.0
+listed_on: listed_on
+list_date: "2026-12-08"
+date_field: listed_on
+uid: pin_printed
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Bucks County PA upset tax sale property
+amount: bid_amount
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, state_const: PA}
+  - {role: creditor, const: Bucks County Tax Claim Bureau, person_names: false}
+extra_pii: [location, property_desc]
+parcel:   # '02-046-043        0354' -> pa.bucks.parcels '02-046-043-0354'
+  kind: pin
+  field: pin_printed
+  county_fips: "42017"
+  rewrite: {pattern: '[ .]+', replace: '-'}
+tax_sale_events:
+  - {stage: offered, date: listed, amount: bid_amount}
+terms:
+  url: https://www.buckscounty.gov/copyright
+  summary: "Bucks County PA Tax Claim Bureau sale lists and results on the county website, public, no login, CAPTCHA or fee. The site's Copyright Notices page holds only 'All rights reserved' notices for the county and CivicPlus, and its privacy page has no automated-access, copying or reuse clause (read 2026-12-23). robots.txt allows /DocumentCenter and content pages and asks for a 10 second delay; its Claude groups bar only search, calendar, news and similar pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
