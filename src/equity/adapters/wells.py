@@ -287,7 +287,7 @@ class WellAdapter(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        interval = float(self.config.get("min_interval_s", 1.0))
+        interval = float(self.config.get("min_interval_s", 2.0))
         self.client = client or PoliteClient(min_interval_s=interval, timeout_s=180.0)
 
     # source row and plan

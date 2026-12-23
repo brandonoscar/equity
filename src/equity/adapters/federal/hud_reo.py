@@ -64,7 +64,7 @@ class HudFhaReo(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()  # property addresses of HUD-owned homes only
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=300.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=300.0)
 
     @classmethod
     def change_targets(cls) -> tuple[tuple[str, str], ...] | None:

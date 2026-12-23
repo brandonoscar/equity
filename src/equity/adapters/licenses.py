@@ -592,7 +592,7 @@ class LicenseAdapter(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or RangeClient(min_interval_s=1.0, timeout_s=300.0)
+        self.client = client or RangeClient(min_interval_s=2.0, timeout_s=300.0)
         self._members: dict[str, bytes] = {}  # zip_member: url -> the member's bytes
 
     def source_row(self) -> Mapping[str, Any]:

@@ -58,7 +58,7 @@ class TractRelationship2020(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()  # census tracts only
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=600.0)
 
     def source_row(self) -> Mapping[str, Any]:
         return {
@@ -124,7 +124,7 @@ class TractRelationship2020(Adapter):
     def health(self) -> HealthReport:
         from equity.adapters.http import RangeClient
 
-        client = RangeClient(min_interval_s=1.0, timeout_s=60.0)
+        client = RangeClient(min_interval_s=2.0, timeout_s=60.0)
         resp = client.get_range(URL, 0, 400)
         ok = resp.status in (200, 206) and b"GEOID_TRACT_20" in resp.content
         return HealthReport(self.source_id, ok, datetime.now(UTC), f"HTTP {resp.status}")
