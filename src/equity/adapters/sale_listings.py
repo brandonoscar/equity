@@ -24,7 +24,9 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   the Oklahoma County, OK Treasurer's lists (equity.adapters.ok_county_lists).
   tulsa_owned     Tulsa County, OK parcels acquired at a tax resale, and tulsa_excess its
                   resale excess money PDF (equity.adapters.ok_tulsa_lists).
-  orange_trust    Orange County, TX struck-off property (equity.adapters.tx_trust_lists).
+  orange_trust, trinity_resale
+                  struck-off property, Orange and Trinity County, TX
+                  (equity.adapters.tx_trust_lists).
   jeffco_sales    Jefferson County, TX notice of tax sale (equity.adapters.tx_jefferson_sales).
   hctax_sales, osage_sales, payne_sales
                   county tax and sheriff sale pages in TX and OK (equity.adapters.tx_ok_sales).
@@ -77,7 +79,7 @@ from equity.adapters.ok_tulsa_lists import tulsa_excess, tulsa_owned
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.tx_jefferson_sales import jeffco_sales
 from equity.adapters.tx_ok_sales import hctax_sales, osage_sales, payne_sales
-from equity.adapters.tx_trust_lists import orange_trust
+from equity.adapters.tx_trust_lists import orange_trust, trinity_resale
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
@@ -1048,6 +1050,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okco_personal": okco_personal,
     "jeffco_sales": jeffco_sales,
     "orange_trust": orange_trust,
+    "trinity_resale": trinity_resale,
     "tulsa_excess": tulsa_excess,
     "tulsa_owned": tulsa_owned,
     "hctax_sales": hctax_sales,

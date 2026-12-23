@@ -129,6 +129,15 @@ class _BellExport(CadRollAdapter):
     label: ClassVar[str] = "Bell CAD"
     key_table: ClassVar[str] = "nal"
     key_column: ClassVar[str] = "account"
+    page: ClassVar[str] = PAGE
+    title: ClassVar[re.Pattern[str]] = TITLE
+    terms: ClassVar[str] = (
+        "Tax Appraisal District of Bell County Data Portal, 'Certified Data': free "
+        "zips, no login, CAPTCHA or fee; no limit on use or automated access stated "
+        "there and no terms-of-use page linked from it. robots.txt (2xx) disallows only "
+        "/wp-admin/, for every agent it names (ClaudeBot included), with "
+        "Content-Signal ai-train=no: the files are parsed by fixed rules."
+    )
     placeholders: ClassVar[frozenset[str]] = frozenset({"CONFIDENTIAL OWNER", "UNKNOWN"})
 
     def __init__(self, client: RangeClient | None = None) -> None:
@@ -138,29 +147,23 @@ class _BellExport(CadRollAdapter):
         return {
             "source_id": self.source_id,
             "kind": "assessor",
-            "jurisdiction": COUNTY,
+            "jurisdiction": self.county,
             "access_method": "bulk",
-            "base_url": PAGE,
-            "terms_url": PAGE,
-            "terms_summary": (
-                "Tax Appraisal District of Bell County Data Portal, 'Certified Data': free "
-                "zips, no login, CAPTCHA or fee; no limit on use or automated access stated "
-                "there and no terms-of-use page linked from it. robots.txt (2xx) disallows only "
-                "/wp-admin/, for every agent it names (ClaudeBot included), with "
-                "Content-Signal ai-train=no: the files are parsed by fixed rules."
-            ),
+            "base_url": self.page,
+            "terms_url": self.page,
+            "terms_summary": self.terms,
             "terms_checked_on": "2026-12-23",
             "robots_checked_on": "2026-12-23",
             "cost_model": "free",
         }
 
     def export_url(self) -> str:
-        resp = self.client.get(PAGE)
+        resp = self.client.get(self.page)
         if resp.status != 200:
-            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {PAGE}")
-        url = newest_export(resp.content.decode("utf-8", "replace"), PAGE, TITLE)
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {self.page}")
+        url = newest_export(resp.content.decode("utf-8", "replace"), self.page, self.title)
         if url is None:
-            raise RuntimeError(f"{self.source_id}: no certified export link on {PAGE}")
+            raise RuntimeError(f"{self.source_id}: no certified export link on {self.page}")
         return url
 
     def _nal(self, z: RemoteZip) -> Iterator[list[str]]:
@@ -198,7 +201,11 @@ class BellCadRoll(_BellExport):
 
     def roll_rows(self, con: duckdb.DuckDBPyConnection, keys: Sequence[str],
                   meta: Mapping[str, Any]) -> list[dict[str, Any]]:  # fmt: skip
-        year = int(m.group(1)) if (m := re.search(r"/(20\d\d)-Bell", meta["export"])) else None
+        year = (
+            int(m.group(1))
+            if (m := re.search(r"/(20\d\d)-(?:Bell|Certified)", meta["export"]))
+            else None
+        )
         recs = rows_by_key(con, "nal", "account", keys)
         return [drop_future_deeds(roll_row(recs[k], year), meta) for k in keys if k in recs]
 

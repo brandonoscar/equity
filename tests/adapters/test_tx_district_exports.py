@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
-from equity.adapters.tx import bell_cad, deed_histories, pacs_districts
+from equity.adapters.tx import bell_cad, deed_histories, gregg_cad, orange_cad, pacs_districts
 from tests.adapters.test_tx_cad_rolls import _Fake, _prop, _zip
 
 
@@ -78,6 +78,15 @@ def test_every_pacs_district_finds_its_link_text() -> None:
              "tx.brazos.cad_roll": "Download 2026 Certified Data",
              "tx.angelina.cad_roll": "2026 Certified Roll Export - ALL",
              "tx.aransas.cad_roll": "2026 Certified Roll",
+             "tx.bee.cad_roll": "2026 Certified Appraisal Roll CSV",
+             "tx.calhoun.cad_roll": "2026 Adjusted Appraisal Roll as of Supp 10",
+             "tx.camp.cad_roll": "2026 Supp Appraisal Roll as of 11-16-2026",
+             "tx.dimmit.cad_roll": "2026 REAL/MH CERTIFIED ROLL",
+             "tx.gillespie.cad_roll": "2026 Gillespie CAD Certified Appraisal Roll Export",
+             "tx.kimble.cad_roll": "2026 Certified Appraisal Roll",
+             "tx.trinity.cad_roll": "2026 \u2013 Certified Appraisal Roll",
+             "tx.walker.cad_roll": "2026 Certified Roll",
+             "tx.wilson.cad_roll": "2026 WCAD APPRAISAL ROLL",
              "tx.hardin.cad_roll": "2026 CERTIFIED ROLL",
              "tx.medina.cad_roll": "2026 Certified Roll (opens in a new tab)",
              "tx.waller.cad_roll": "2026 Certified Export Files as of SUP 6V (ZIP, 2.0 GB)",
@@ -254,7 +263,8 @@ def test_brazoria_sales(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
         ("grantor", "TESTOWNER OLD"), ("grantee", "TESTOWNER NEW")}  # fmt: skip
 
 
-@pytest.mark.parametrize("cls", [bell_cad.BellSales, deed_histories.BrazoriaSales])
+@pytest.mark.parametrize("cls", [bell_cad.BellSales, deed_histories.BrazoriaSales,
+                                 orange_cad.OrangeDeeds])  # fmt: skip
 def test_transfers_fit_the_schema(cls: Any) -> None:
     """Every instrument needs a number, or a volume and a page (the lake's CHECK)."""
     t = {"account": "10", "code": "1", "sold": "2020-01-02", "signed": "2020-01-02",
@@ -266,3 +276,59 @@ def test_transfers_fit_the_schema(cls: Any) -> None:
     f = Fetched(cls.source_id, "u", at, 200, body, "application/json")
     for r in _rows(list(cls(_Fake({}, {})).normalize(f)), "instrument"):
         assert r["instrument_number"] or (r["book"] and r["page"])
+
+
+def test_gregg_reads_its_transfers_and_roll(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = "https://gcad.org/f/2026/10/2026-Certified-Real-Appraisal-Data.zip"
+    page = f'<a href="{url}">2026 Certified Real Appraisal Data</a>'.encode()
+    nal = {"PARCEL ID": "10", "NAME": "TESTOWNER NEW", "RECD DATE": "08/04/2021",
+           "INSTRUMENT NUM": "202100001", "MKT VAL": "100000"}  # fmt: skip
+    sale = {"parcel_id": "10", "sale_date": "2021-08-02", "instr_cd": "WDVL     ",
+            "instr_num": "202100001", "or_book": "202100001", "price": "150000",
+            "grantee": "TESTOWNER NEW", "grantor": "TESTOWNER  OLD"}  # fmt: skip
+    old = {"sale_date": "2018-01-05", "instr_num": "201800002", "price": "0"}
+    cols = (*bell_cad.SALE_COLUMNS, "price")
+    body = _zip({
+        "externalnal.tab": _tab((*bell_cad.NAL_COLUMNS,), [nal]),
+        "externalsale.tab": _tab(cols, [
+            sale, {**sale, **old, "instr_cd": "HA"},
+            {**sale, "sale_date": "2226-02-20"}, {**sale, "sale_date": "2001-01-01"}]),
+        "externalexemptions.tab": _tab(("parcel_id", "EXEMPT CD"), [])})  # fmt: skip
+    out = _history(gregg_cad.GreggSales, page, url, body, tmp_path, monkeypatch)
+    inst = {r["instrument_number"]: r for r in _rows(out, "instrument")}
+    deed, other = inst["202100001"], inst["201800002"]
+    assert (deed["doc_type"], str(deed["recorded_on"]), str(deed["executed_on"])) == (
+        "DEED", "2021-08-04", "2021-08-02")  # fmt: skip
+    assert deed["consideration"] is None and deed["book"] is None
+    assert other["doc_type"] == "OTHER"
+    roll = _history(gregg_cad.GreggCadRoll, page, url, body, tmp_path / "r", monkeypatch)
+    assert [r["parcel_uid"] for r in _rows(roll, "parcel")] == ["48183-10"]
+    assert [r["instrument_number"] for r in _rows(roll, "instrument")] == ["202100001"]
+
+
+def test_orange_transfers(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    cols = ("QuickRefID", "SaleDate", "DeedDate", "InstrumentNumber", "PrevOwnerName",
+            "InstrumentType")  # fmt: skip
+    rows = [
+        ("R10001", "4/20/2021", "4/26/2021", "500001", "TESTOWNER ONE", "GWD"),
+        ("R10001", "5/1/2022", "3/1/2022", "SEE NOTE", "TESTOWNER TWO", "WV"),  # sold later
+        ("R10002", "2/3/2019", "", "", "TESTOWNER THREE", ""),
+        ("M10003", "2/3/2019", "2/3/2019", "500002", "TESTOWNER FOUR", "BILL"),
+        ("R10004", "1/1/2001", "1/1/2001", "200001", "TESTOWNER FIVE", "GWD"),
+    ]
+    text = "\r\n".join(",".join(f'"{v}"' for v in r) for r in (cols, *rows))
+    body = _zip({orange_cad.OrangeDeeds.member: _zip({"PropertyDataExport1.txt": text.encode()})})
+    url = "https://orangecad.net/f/2026-Roll.zip"
+    page = f'<a href="{url}">2026 Certified Roll</a><a href="m.zip">2026 Certified Mineral Roll</a>'
+    out = _history(orange_cad.OrangeDeeds, page.encode(), url, body, tmp_path, monkeypatch)
+    got = {(r["instrument_number"], r["doc_type"], str(r["recorded_on"]), str(r["executed_on"]))
+           for r in _rows(out, "instrument")}  # fmt: skip
+    assert got == {
+        ("500001", "DEED", "2021-04-26", "2021-04-20"),
+        ("CAD transfer 10001 2022-03-01", "OTHER", "2022-03-01", "None"),
+        ("CAD transfer 10002 2019-02-03", "OTHER", "2019-02-03", "2019-02-03"),
+    }
+    assert {r["parcel_uid"] for r in _rows(out, "instrument_parcel")} == {
+        "48361-10001", "48361-10002"}  # fmt: skip

@@ -1,0 +1,32 @@
+source_id: tx.trinity.trust_property
+state: TX
+county_fips: "48455"   # Trinity County
+# Trinity County Appraisal District's Resale Property List: property no one bought at a tax sale,
+# held in trust by a taxing unit (Tax Code 34.01(j)) and open to bids. A six-page text PDF of 285
+# properties dated 2026-12-04, with the district's property id (PROP_ID in tx.statewide.parcels),
+# the unit that holds it, the legal description and the state code. No former owner, price or
+# sale date is printed, so a row is dated by the list. OTHER, offered by the holder, with a
+# tax-sale stage 'struck off' on the list's date.
+api: listing
+parser: trinity_resale
+url: https://trinitycad.net/resale-property-information/
+site_page: https://trinitycad.net/resale-property-information/
+sites:
+  Trinity: {county: Trinity, link: '/[^"]*RESALE-LIST[^"]*\.pdf'}
+row_key: [list_date, account]
+date_field: list_date
+uid: row_key
+doc_type: OTHER
+doc_type_raw: Trinity CAD resale property (struck off at a tax sale)
+parties:
+  - {role: grantor, field: holder, person_names: false}
+parcel: {kind: pin, field: account, county_fips: "48455"}   # = tx.statewide.parcels PROP_ID
+extra_pii: [legal]
+tax_sale_events:
+  - {stage: struck_off, date: list_date}
+terms:
+  url: https://trinitycad.net/resale-property-information/
+  summary: "Trinity County Appraisal District website, public PDF, no login, CAPTCHA or fee. No terms, disclaimer or privacy page is linked from the site (none found, 2026-12-23). robots.txt (2xx) disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

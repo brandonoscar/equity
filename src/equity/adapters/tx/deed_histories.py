@@ -116,13 +116,16 @@ class DeedHistory(CadRollAdapter):
         return [{"account": k, "transfers": list({json.dumps(t, sort_keys=True): t
                  for t in found[k]}.values())} for k in keys if k in found]  # fmt: skip
 
+    def is_deed(self, t: Mapping[str, Any]) -> bool:
+        return t["code"] in self.deed_codes
+
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         latest = fetched.retrieved_at.astimezone(UTC).date().isoformat()
         for r in json.loads(fetched.content).get("rows") or []:
             account = str(r["account"])
             for t in r["transfers"]:
                 on = t["recorded"] or t["signed"]
-                if on > latest:  # a mistyped year
+                if max(on, t["signed"]) > latest:  # a mistyped year
                     continue
                 uid = stable_id(self.source_id, *(str(t[c]) for c in COLUMNS))
                 ctx = RecordContext(fetched, self.county, uid, "transfer", t)
@@ -134,7 +137,7 @@ class DeedHistory(CadRollAdapter):
                     book=t["book"] if paged else None, page=t["page"] if paged else None,
                     doc_type_raw=f"{self.label} deed history"
                     + (f", code {t['code']}" if t["code"] else ""),
-                    doc_type="DEED" if t["code"] in self.deed_codes else "OTHER",
+                    doc_type="DEED" if self.is_deed(t) else "OTHER",
                     recorded_on=date.fromisoformat(on), recorded_seq=None,
                     executed_on=date.fromisoformat(t["signed"]) if t["signed"] else None,
                     consideration=None, principal_amount=None, max_secured_amount=None,

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1596). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1613). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 62 | 114 | 23 | parcels (20), recorder (36), sales (2), court (9), tax (21), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 68 | 131 | 23 | parcels (31), recorder (36), sales (4), court (9), tax (24), other (27) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1426,9 +1426,11 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Angelina County | 48005 | Tax | `tx.angelina.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Aransas County | 48007 | Parcels / owners | `tx.aransas.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Aransas County | 48007 | Recorder index | `tx.aransas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Bee County | 48025 | Parcels / owners | `tx.bee.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Bell County | 48027 | Parcels / owners | `tx.bell.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Bell County | 48027 | Sales / transfers | `tx.bell.sales` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Bell County | 48027 | Court cases | `tx.bell.eviction_cases` | arcgis | free | by hand |  |  |  |  |  |
+| Bell County | 48027 | Tax | `tx.bell.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Bexar County | 48029 | Court cases | `tx.bexar.mortgage_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Bexar County | 48029 | Tax | `tx.bexar.tax_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Brazoria County | 48039 | Sales / transfers | `tx.brazoria.sales` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
@@ -1437,7 +1439,10 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Brazos County | 48041 | Other | `tx.college_station.permits` | api | free | by hand |  |  |  |  |  |
 | Brazos County | 48041 | Other | `tx.college_station.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 | Burnet County | 48053 | Recorder index | `tx.burnet.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Calhoun County | 48057 | Parcels / owners | `tx.calhoun.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Calhoun County | 48057 | Recorder index | `tx.calhoun.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Calhoun County | 48057 | Tax | `tx.calhoun.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Camp County | 48063 | Parcels / owners | `tx.camp.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Camp County | 48063 | Recorder index | `tx.camp.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Carson County | 48065 | Recorder index | `tx.carson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Collin County | 48085 | Parcels / owners | `tx.collin.parcels` | api | free | by hand |  |  |  |  |  |
@@ -1459,6 +1464,7 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Denton County | 48121 | Tax | `tx.denton.mineral_tax_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Denton County | 48121 | Tax | `tx.denton.personal_property_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Denton County | 48121 | Tax | `tx.denton.tax_roll_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Dimmit County | 48127 | Parcels / owners | `tx.dimmit.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Donley County | 48129 | Recorder index | `tx.donley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Ector County | 48135 | Recorder index | `tx.ector.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Falls County | 48145 | Recorder index | `tx.falls.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1466,7 +1472,10 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Fort Bend County | 48157 | Parcels / owners | `tx.fort_bend.deeds` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Fort Bend County | 48157 | Court cases | `tx.fort_bend.constable_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Fort Bend County | 48157 | Other | `tx.fort_bend.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Gillespie County | 48171 | Parcels / owners | `tx.gillespie.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Gillespie County | 48171 | Tax | `tx.gillespie.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Gregg County | 48183 | Parcels / owners | `tx.gregg.cad_roll` | bulk | free | by hand |  |  |  |  |  |
+| Gregg County | 48183 | Sales / transfers | `tx.gregg.sales` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Guadalupe County | 48187 | Court cases | `tx.guadalupe.constable_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Hardeman County | 48197 | Recorder index | `tx.hardeman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Hardin County | 48199 | Parcels / owners | `tx.hardin.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
@@ -1479,11 +1488,13 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Harris County | 48201 | Tax | `tx.harris.constable_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Harris County | 48201 | Tax | `tx.harris.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Hill County | 48217 | Parcels / owners | `tx.hill.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Hood County | 48221 | Sales / transfers | `tx.hood.transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Hood County | 48221 | Tax | `tx.hood.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Jefferson County | 48245 | Tax | `tx.jefferson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Kaufman County | 48257 | Parcels / owners | `tx.kaufman.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kaufman County | 48257 | Recorder index | `tx.kaufman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Kendall County | 48259 | Tax | `tx.kendall.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Kimble County | 48267 | Parcels / owners | `tx.kimble.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lamar County | 48277 | Recorder index | `tx.lamar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lampasas County | 48281 | Recorder index | `tx.lampasas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Llano County | 48299 | Recorder index | `tx.llano.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1496,6 +1507,7 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Montgomery County | 48339 | Parcels / owners | `tx.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Navarro County | 48349 | Parcels / owners | `tx.navarro.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Navarro County | 48349 | Recorder index | `tx.navarro.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Orange County | 48361 | Parcels / owners | `tx.orange.deeds` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Orange County | 48361 | Other | `tx.orange.trust_property` | html | free | every 168 h, listing |  |  |  |  |  |
 | Palo Pinto County | 48363 | Recorder index | `tx.palo_pinto.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Randall County | 48381 | Recorder index | `tx.randall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1524,6 +1536,10 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Travis County | 48453 | Other | `tx.austin.subdivision_cases` | api | free | every 24 h, rebuild |  |  |  |  |  |
 | Travis County | 48453 | Other | `tx.austin.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 | Travis County | 48453 | Other | `tx.austin.zoning_cases` | api | free | every 24 h, rebuild |  |  |  |  |  |
+| Trinity County | 48455 | Parcels / owners | `tx.trinity.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Trinity County | 48455 | Tax | `tx.trinity.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Trinity County | 48455 | Other | `tx.trinity.trust_property` | html | free | every 168 h, listing |  |  |  |  |  |
+| Walker County | 48471 | Parcels / owners | `tx.walker.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Walker County | 48471 | Tax | `tx.walker.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Waller County | 48473 | Parcels / owners | `tx.waller.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Washington County | 48477 | Parcels / owners | `tx.washington.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
@@ -1532,6 +1548,7 @@ Cost model as the source rows state it: free (1596). Adapters never log in or pa
 | Williamson County | 48491 | Recorder index | `tx.williamson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Williamson County | 48491 | Other | `tx.williamson.cad_building_permits` | api | free | by hand |  |  |  |  |  |
 | Williamson County | 48491 | Other | `tx.williamson.cad_last_transfer` | api | free | by hand |  |  |  |  |  |
+| Wilson County | 48493 | Parcels / owners | `tx.wilson.cad_roll` | bulk | free | by hand |  |  |  |  |  |
 | Winkler County | 48495 | Recorder index | `tx.winkler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wood County | 48499 | Recorder index | `tx.wood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Young County | 48503 | Other | `tx.young.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |

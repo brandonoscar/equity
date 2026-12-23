@@ -1,0 +1,128 @@
+{
+ "rows": [
+  {
+   "account": "10001",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 01",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10001",
+   "state_code": "E4"
+  },
+  {
+   "account": "10002",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 02",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10002",
+   "state_code": "C"
+  },
+  {
+   "account": "10003",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 03",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10003",
+   "state_code": "C"
+  },
+  {
+   "account": "10004",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 04",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10004",
+   "state_code": "C"
+  },
+  {
+   "account": "10005",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 05",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10005",
+   "state_code": "C"
+  },
+  {
+   "account": "10006",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 06",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10006",
+   "state_code": "C"
+  },
+  {
+   "account": "10007",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 07",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10007",
+   "state_code": "C"
+  },
+  {
+   "account": "10008",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 08",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10008",
+   "state_code": "C"
+  },
+  {
+   "account": "10009",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 09",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10009",
+   "state_code": "C"
+  },
+  {
+   "account": "10010",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 10",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10010",
+   "state_code": "C"
+  },
+  {
+   "account": "10011",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 11",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10011",
+   "state_code": "C"
+  },
+  {
+   "account": "10012",
+   "county": "Trinity",
+   "holder": "TRINITY COUNTY TRUSTEE",
+   "legal": "TEST ACRES SECTION 01, BLOCK 1 LOT 12",
+   "list_date": "2026-12-04",
+   "listing_url": "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf",
+   "row_key": "2026-12-04-10012",
+   "state_code": "C"
+  }
+ ],
+ "site": "Trinity",
+ "urls": [
+  "https://trinitycad.net/wp-content/uploads/2026/12/RESALE-LIST-DECEMBER-2026-1.pdf"
+ ]
+}

@@ -317,6 +317,153 @@ class WashingtonCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
-PACS_ROLLS = (AngelinaCadRoll, AransasCadRoll, BrazosCadRoll, HardinCadRoll, HillCadRoll,
-              KaufmanCadRoll, MedinaCadRoll, SanPatricioCadRoll, WallerCadRoll,
-              WashingtonCadRoll)  # fmt: skip
+class BeeCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.bee.cad_roll"
+    county: ClassVar[str] = "48025"
+    label: ClassVar[str] = "Bee CAD"
+    slices: ClassVar[int] = 5
+    page: ClassVar[str] = "https://beecad.org/data-and-records/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll CSV", re.I)
+    terms: ClassVar[str] = (
+        "Bee County Appraisal District Data and Records page: free zips, no login, CAPTCHA "
+        "or fee. No limit on use or automated access stated there, and no terms-of-use page "
+        "linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class CalhounCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.calhoun.cad_roll"
+    county: ClassVar[str] = "48057"
+    label: ClassVar[str] = "Calhoun CAD"
+    slices: ClassVar[int] = 4
+    page: ClassVar[str] = "https://calhouncad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(
+        r"^(20\d\d) Adjusted Appraisal Roll as of Supp (\d+)", re.I
+    )
+    terms: ClassVar[str] = (
+        "Calhoun County Appraisal District Data Downloads page: free zips, no login, CAPTCHA "
+        "or fee. The site's disclaimer is about accuracy. No limit on use or automated "
+        "access stated there, and no terms-of-use page linked from it. robots.txt (2xx) "
+        "disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class CampCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.camp.cad_roll"
+    county: ClassVar[str] = "48063"
+    label: ClassVar[str] = "Camp CAD"
+    slices: ClassVar[int] = 4
+    page: ClassVar[str] = "https://campcad.org/downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Supp Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Camp County Appraisal District Downloads page: free zips, no login, CAPTCHA or fee. "
+        "The page's disclaimer is about accuracy and technical support. No limit on use or "
+        "automated access stated there, and no terms-of-use page linked from it. robots.txt "
+        "(2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class DimmitCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.dimmit.cad_roll"
+    county: ClassVar[str] = "48127"
+    label: ClassVar[str] = "Dimmit CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://dimmit-cad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Real/MH Certified Roll", re.I)
+    terms: ClassVar[str] = (
+        "Dimmit County Appraisal District Data Downloads page: free zips, no login, CAPTCHA "
+        "or fee. No limit on use or automated access stated there, and no terms-of-use page "
+        "linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class GillespieCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.gillespie.cad_roll"
+    county: ClassVar[str] = "48171"
+    label: ClassVar[str] = "Gillespie CAD"
+    slices: ClassVar[int] = 6
+    page: ClassVar[str] = "https://gillespiecad.org/public-information/"
+    title: ClassVar[re.Pattern[str]] = re.compile(
+        r"^(20\d\d) Gillespie CAD Certified Appraisal Roll Export", re.I
+    )
+    terms: ClassVar[str] = (
+        "Gillespie County Appraisal District Public Information page: free zips, no login, "
+        "CAPTCHA or fee. Its Data Download Disclaimer offers the files 'as a public service' "
+        "and disclaims accuracy. No limit on use or automated access stated there, and no "
+        "terms-of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class KimbleCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.kimble.cad_roll"
+    county: ClassVar[str] = "48267"
+    label: ClassVar[str] = "Kimble CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://kimblecad.org/Downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll$", re.I)
+    terms: ClassVar[str] = (
+        "Kimble County Appraisal District Downloads page: free zips, no login, CAPTCHA or "
+        "fee. Its Data Download Disclaimer offers the files 'as a public service' and "
+        "disclaims accuracy. No limit on use or automated access stated there, and no "
+        "terms-of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class TrinityCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.trinity.cad_roll"
+    county: ClassVar[str] = "48455"
+    label: ClassVar[str] = "Trinity CAD"
+    slices: ClassVar[int] = 5
+    page: ClassVar[str] = "https://trinitycad.net/certified-totals-appraisal-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) . Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Trinity County Appraisal District Certified Totals & Appraisal Rolls page: free "
+        "zips, no login, CAPTCHA or fee. No limit on use or automated access stated there, "
+        "and no terms-of-use page linked from it. robots.txt (2xx) disallows only "
+        "/wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class WalkerCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.walker.cad_roll"
+    county: ClassVar[str] = "48471"
+    label: ClassVar[str] = "Walker CAD"
+    slices: ClassVar[int] = 7
+    page: ClassVar[str] = "https://walkercad.org/texas-public-information-act/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Roll$", re.I)
+    terms: ClassVar[str] = (
+        "Walker County Appraisal District Texas Public Information Act page: free zips, no "
+        "login, CAPTCHA or fee. No limit on use or automated access stated there, and no "
+        "terms-of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class WilsonCadRoll(PacsCadRoll):
+    # On hold, not refreshed: branch county-parcels-r2 has the same roll as tx.wilson.parcels.
+    source_id: ClassVar[str] = "tx.wilson.cad_roll"
+    county: ClassVar[str] = "48493"
+    label: ClassVar[str] = "Wilson CAD"
+    slices: ClassVar[int] = 8
+    page: ClassVar[str] = "https://wilson-cad.org/reports/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) WCAD Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Wilson County Appraisal District Reports page: free zips, no login, CAPTCHA or fee. "
+        "No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+PACS_ROLLS = (
+    AngelinaCadRoll, AransasCadRoll, BeeCadRoll, BrazosCadRoll, CalhounCadRoll, CampCadRoll,
+    DimmitCadRoll, GillespieCadRoll, HardinCadRoll, HillCadRoll, KaufmanCadRoll,
+    KimbleCadRoll, MedinaCadRoll, SanPatricioCadRoll, TrinityCadRoll,
+    WalkerCadRoll, WallerCadRoll, WashingtonCadRoll, WilsonCadRoll)  # fmt: skip

@@ -1,15 +1,22 @@
-"""Delinquent tax rolls that four Texas districts collecting their county's property tax
-(Gillespie, Hood, Kendall and Walker) and one county tax office (Angelina) post with their
-downloads (all read 2026-12-23). Each account with
+"""Delinquent tax rolls that seven Texas districts collecting their county's property tax
+(Bell, Calhoun, Gillespie, Hood, Kendall, Trinity and Walker) and one county tax office
+(Angelina) post with their downloads (all read 2026-12-23). Each account with
 past-due tax is one instrument owed by its owner, as in equity.adapters.tx.tarrant_taxroll,
 whose normalization is shared: TAX_LIEN_STATE dated January 1 of the earliest unpaid year, or
 COURT_ORDER dated the judgment where the roll prints one. Amounts are the base tax still due,
 without penalty, interest or fees.
 
-  tx.gillespie, tx.walker   the PACS collection export: coll_dat.txt, one 1,457-byte record per
-      bill (layout 'True Automation Collection Transfer File Layout 8.0.50.x', in Gillespie's
-      zip). Amounts are in cents; an account's bills are summed, credits included. Neither
-      prints a judgment date; Walker prints tax-suit numbers.
+  tx.calhoun, tx.gillespie, tx.trinity, tx.walker   the PACS collection export:
+      coll_dat.txt, one 1,457-byte record per bill (layout
+      'True Automation Collection Transfer File Layout 8.0.50.x', in Gillespie's zip).
+      Amounts are in cents; an account's bills are summed, credits included. None prints
+      a judgment date; all but Gillespie print tax-suit numbers.
+  tx.bell                   'Delinquent Roll Condensed', a weekly spreadsheet with a header, one
+      row per account: base tax due, the years owed run together ('20252024', newest first),
+      situs, owner, the mailing address in one string and the date of the data. The sheet
+      stored the years as a number, which keeps 15 digits: of four or more years only the
+      newest three are whole. Those accounts are dated by the oldest whole year and say so
+      in the raw label. (The district's complete file is a .rar, not read.)
   tx.hood                   'Prior Year Delinquent Tax Roll': a CSV with a header, one row per
       account, year and taxing unit: tax less paid. It prints suit numbers and judgment dates.
       Year 9999 is suit costs (abstract fees), not tax: left out.
@@ -197,6 +204,37 @@ def kendall_accounts(table: Iterable[list[str]]) -> list[dict[str, Any]]:
     return sorted(out, key=lambda x: str(x["account"]))
 
 
+def bell_accounts(table: Iterable[list[str]]) -> list[dict[str, Any]]:
+    """Bell's rows, one per account. The mailing address is split where it ends in a state and
+    zip, and its city where that is the property's."""
+    rows = iter(table)
+    head = next(rows, [])
+    out: list[dict[str, Any]] = []
+    for cells in rows:
+        r = dict(zip(head, cells, strict=True))
+        owed = r["years_owed"].strip()
+        whole = re.fullmatch(r"((?:19|20)\d\d){1,3}", owed[:12])
+        if not re.fullmatch(r"\d+[A-Z]?", r["prop_id"]) or whole is None or len(owed) % 4:
+            raise ValueError(f"bell_accounts: row {len(out) + 1} does not read")
+        years = sorted({int(owed[i : i + 4]) for i in range(0, min(len(owed), 12), 4)})
+        amount, owner = _dec(r["Base_Tax_Due"]), _words(r["Ownr_Name"])
+        if amount <= 0 or not owner or NOBODY.match(owner):
+            continue
+        street, city = _words(r["Ownr_Addr"]), _words(r["situs_city"])
+        m = re.fullmatch(r"(.*?),? ([A-Z]{2}) (\d{5}(?:-\d{4})?)", street)
+        state, zipcode = (m[2], m[3]) if m else ("", "")
+        street = m[1] if m else street
+        if city and street.upper().endswith(" " + city.upper()):
+            street = street[: -len(city)].rstrip(" ,")
+        else:
+            city = ""
+        out.append({"account": r["prop_id"].lstrip("0"), "owner1": owner, "addr1": street,
+                    "addr2": "", "city": city, "state": state, "zip": zipcode,
+                    "amount": f"{amount:.2f}", "years": years,
+                    "prop_type": r["prop_type"].strip(), "years_cut": len(owed) > 12})  # fmt: skip
+    return sorted(out, key=lambda x: str(x["account"]))
+
+
 def trw_accounts(content: bytes) -> list[dict[str, Any]]:
     """A TRW zip's unpaid levy per account, past due on the day the file was run. The unpaid
     accounts report in the zip gives the file's record count and levy due: a reading that does
@@ -284,6 +322,8 @@ class DistrictDelinquent(TarrantTaxRollDelinquent):
         out = [TYPES.get(str(row.get("prop_type") or ""), "")]
         if row.get("deferred"):
             out.append("tax deferral")
+        if row.get("years_cut"):
+            out.append("and older years, cut off in the list")
         if row.get("codes"):
             out.append("district code " + ", ".join(row["codes"]))
         return [*(n for n in out if n), *super().notes(row)]
@@ -297,6 +337,48 @@ class DistrictDelinquent(TarrantTaxRollDelinquent):
 class PacsDelinquent(DistrictDelinquent):
     def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
         return pacs_accounts(RemoteZip(self.ranges, url).lines("coll_dat.txt"), today)
+
+
+class BellDelinquent(DistrictDelinquent):
+    source_id: ClassVar[str] = "tx.bell.tax_roll_delinquent"
+    county: ClassVar[str] = "48027"
+    label: ClassVar[str] = "Bell County"
+    creditor: ClassVar[str] = "Tax Appraisal District of Bell County (tax collector)"
+    page: ClassVar[str] = "https://bellcad.org/data-portal/"
+    anchor: ClassVar[re.Pattern[str]] = SHEET
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/BellCAD-Delinquent-Roll-Condensed-(20\d\d)(\d\d)(\d\d)\.xlsx$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Tax Appraisal District of Bell County Data Portal: a free spreadsheet, no login, CAPTCHA "
+        "or fee; no limit on use or automated access stated there and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/, for every agent it names (ClaudeBot "
+        "included), with Content-Signal ai-train=no: the file is parsed by fixed rules."
+    )
+
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        resp = self.ranges.get(url)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {url}")
+        return bell_accounts(xlsx_table(resp.content))
+
+    def parcel_key(self, row: Mapping[str, Any]) -> str | None:
+        key = super().parcel_key(row)  # '51316U' is an account, not a parcel id of the roll
+        return key if key and key.isdigit() else None
+
+
+class CalhounDelinquent(PacsDelinquent):
+    source_id: ClassVar[str] = "tx.calhoun.tax_roll_delinquent"
+    county: ClassVar[str] = "48057"
+    label: ClassVar[str] = "Calhoun County"
+    creditor: ClassVar[str] = "Calhoun County Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://calhouncad.org/data-downloads/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/Delinquent-Tax-Roll-as-of[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Calhoun County Appraisal District Data Downloads page: free zips, no login, CAPTCHA or "
+        "fee. The site's disclaimer is about accuracy; no limit on use or automated access, and "
+        "no terms-of-use page linked. robots.txt (2xx) disallows only /wp-admin/."
+    )
 
 
 class GillespieDelinquent(PacsDelinquent):
@@ -313,6 +395,22 @@ class GillespieDelinquent(PacsDelinquent):
         "are provided 'as a public service' to simplify access to public information and "
         "disclaims accuracy; no limit on use or automated access. robots.txt (2xx) disallows "
         "only /wp-admin/."
+    )
+
+
+class TrinityDelinquent(PacsDelinquent):
+    source_id: ClassVar[str] = "tx.trinity.tax_roll_delinquent"
+    county: ClassVar[str] = "48455"
+    label: ClassVar[str] = "Trinity County"
+    creditor: ClassVar[str] = "Trinity County Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://trinitycad.net/public-information/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/DTR-AS-OF-[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Trinity County Appraisal District Public Information page, 'Delinquent Tax Roll - text "
+        "format': free zips, no login, CAPTCHA or fee; no limit on use or automated access "
+        "stated there, and no terms-of-use page linked from it. robots.txt (2xx) disallows only "
+        "/wp-admin/."
     )
 
 
@@ -411,5 +509,6 @@ class AngelinaDelinquent(DistrictDelinquent):
         return trw_accounts(resp.content)
 
 
-DISTRICT_DELINQUENT = (AngelinaDelinquent, GillespieDelinquent, HoodDelinquent, KendallDelinquent,
+DISTRICT_DELINQUENT = (AngelinaDelinquent, BellDelinquent, CalhounDelinquent, GillespieDelinquent,
+                       HoodDelinquent, KendallDelinquent, TrinityDelinquent,
                        WalkerDelinquent)  # fmt: skip

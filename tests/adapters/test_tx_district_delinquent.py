@@ -17,9 +17,13 @@ from equity.adapters.tx.district_delinquent import (
     DISTRICT_DELINQUENT,
     TRW,
     AngelinaDelinquent,
+    BellDelinquent,
+    CalhounDelinquent,
     HoodDelinquent,
     KendallDelinquent,
+    TrinityDelinquent,
     WalkerDelinquent,
+    bell_accounts,
     hood_accounts,
     kendall_accounts,
     pacs_accounts,
@@ -179,4 +183,31 @@ def test_the_newest_prior_year_roll_is_read() -> None:
     page = f'<a href="{sheet}">Delinquent Tax Roll</a>'
     k = KendallDelinquent
     assert newest_export(page, k.page, k.link, k.anchor) == sheet
-    assert len({c.county for c in DISTRICT_DELINQUENT}) == 5
+    up = "/wp-content/uploads/2026/11/"
+    for c, f in ((CalhounDelinquent, "Delinquent-Tax-Roll-as-of-November-8-2026.zip"),
+                 (TrinityDelinquent, "DTR-AS-OF-11.02.2026.zip")):  # fmt: skip
+        page = f'<a href="{up}2026-PAID-UNPAID.zip">Roll</a><a href="{up}{f}">Delinquent</a>'
+        assert (newest_export(page, c.page, c.link) or "").endswith(f)
+    assert len({c.county for c in DISTRICT_DELINQUENT}) == 8
+
+
+def test_bell_condensed_roll() -> None:
+    head = ["prop_id", "prop_type", "Base_Tax_Due", "years_owed", "situs_address", "situs_city",
+            "situs_state", "situs_zip", "Ownr_Name", "Ownr_Addr", "DataDate"]  # fmt: skip
+    a = ["0000000005", "R", "1071.7", "20252024", "5 OAK", "KILLEEN", "TX", "76542",
+         "TESTOWNER, ONE", "1  MAIN ST KILLEEN, TX 76542", "2026-12-21"]  # fmt: skip
+    b = ["0000000006", "P", "20", "2019", "", "", "", "", "TESTOWNER CO",
+         "PO BOX 1 OTHERTOWN, NY 10001-0001", "2026-12-21"]  # fmt: skip
+    gone = [*b[:8], "UNKNOWN", *b[9:]]
+    x, y = bell_accounts([head, a, b, gone])
+    [cut] = bell_accounts([head, [*a[:3], "20252024202320199680", *a[4:]]])
+    assert cut["years"] == [2023, 2024, 2025] and cut["years_cut"] and not x["years_cut"]
+    [raw] = [r for t, r in _tables(BellDelinquent, [cut]) if t == "instrument"]
+    assert "cut off" in raw["doc_type_raw"] and str(raw["recorded_on"]) == "2023-01-01"
+    assert (x["account"], x["amount"], x["years"], x["addr1"], x["city"], x["zip"]) == (
+        "5", "1071.70", [2024, 2025], "1 MAIN ST", "KILLEEN", "76542")  # fmt: skip
+    assert (y["addr1"], y["city"], y["state"]) == ("PO BOX 1 OTHERTOWN", "", "NY")
+    out = _tables(BellDelinquent, [x, y])
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["48027-5"]
+    with pytest.raises(ValueError, match="does not read"):
+        bell_accounts([head, [*a[:3], "202", *a[4:]]])

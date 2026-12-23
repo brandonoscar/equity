@@ -136,6 +136,16 @@ residential_land_use:
   tx.kaufman.cad_roll: *texas_ptad
   tx.angelina.cad_roll: *texas_ptad
   tx.aransas.cad_roll: *texas_ptad
+  tx.gregg.cad_roll: *texas_ptad
+  tx.bee.cad_roll: *texas_ptad
+  tx.calhoun.cad_roll: *texas_ptad
+  tx.camp.cad_roll: *texas_ptad
+  tx.dimmit.cad_roll: *texas_ptad
+  tx.gillespie.cad_roll: *texas_ptad
+  tx.kimble.cad_roll: *texas_ptad
+  tx.trinity.cad_roll: *texas_ptad
+  tx.walker.cad_roll: *texas_ptad
+  tx.wilson.cad_roll: *texas_ptad
   tx.hardin.cad_roll: *texas_ptad
   tx.hill.cad_roll: *texas_ptad
   tx.medina.cad_roll: *texas_ptad
