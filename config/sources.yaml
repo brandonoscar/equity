@@ -620,3 +620,6 @@ mt.yellowstone.sheriff_sales:
 
 id.shoshone.excess_funds:
   min_interval_s: 2.5
+
+or.dor.delinquent_taxpayers:
+  min_interval_s: 3.0

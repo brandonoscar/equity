@@ -1,0 +1,31 @@
+source_id: or.dor.delinquent_taxpayers
+state: OR
+county_fips: "41"   # statewide: the list prints a city, not a county
+# Oregon Department of Revenue, Delinquent Taxpayer List (ORS 305.806): people and businesses
+# with at least $50,000 of unresolved delinquent state tax when posted (some now owe less).
+# A taxpayer who pays or resolves the debt is taken off within about 14 days, so a name that
+# disappears is not proof of payment of any one debt. Columns: name, spouse, alias or DBA, city,
+# state, amount due. No id, street address, tax type or date is printed: `read_on` is the day the
+# list was read, not a lien date. The spouse column is kept in the raw row only, because the list
+# does not say the spouse owes the debt.
+# TODO(Brandon): the list does not say a distraint warrant was recorded (ORS 314.430); confirm
+# before treating a row as a lien on real property.
+api: listing
+parser: fast_tap
+url: https://revenueonline.dor.oregon.gov/tap/_/?Link=DelinquentTaxpayers
+columns: [name, spouse, alias_dba, city, state, amount_due]
+date_field: read_on
+uid: [name, spouse, alias_dba, city, state]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Oregon DOR delinquent taxpayer list
+amount: amount_due
+parties:
+  - {role: debtor, name: name, address: {city: city, state: state}}
+  - {role: creditor, const: Oregon Department of Revenue, person_names: false}
+extra_pii: [spouse, alias_dba]
+terms:
+  url: https://www.oregon.gov/pages/terms-and-conditions.aspx
+  summary: "Oregon DOR's public Delinquent Taxpayer List, linked from oregon.gov/dor, read in a guest session with no login or fee. The Oregon.gov terms have no clause on automated access, scraping or bulk copying. revenueonline.dor.oregon.gov has no robots.txt (404); www.oregon.gov/robots.txt allows the list page. No CAPTCHA was served on the list; the portal's page settings name hCaptcha as its vendor."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

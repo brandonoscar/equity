@@ -1,0 +1,62 @@
+{
+ "rows": [
+  {
+   "alias_dba": null,
+   "amount_due": "6,911.11",
+   "city": "VANCOUVER",
+   "name": "TESTOWNER 51802D LLC",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "WA"
+  },
+  {
+   "alias_dba": "TESTOWNER AA2273",
+   "amount_due": "68,609.69",
+   "city": "HOOD RIVER",
+   "name": "TESTOWNER E38CC7",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "OR"
+  },
+  {
+   "alias_dba": null,
+   "amount_due": "64,780.29",
+   "city": "VANCOUVER",
+   "name": "TESTOWNER 1472DB",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "WA"
+  },
+  {
+   "alias_dba": null,
+   "amount_due": "28,037.36",
+   "city": "HAPPY VALLEY",
+   "name": "TESTOWNER 0A20B9",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "OR"
+  },
+  {
+   "alias_dba": "TESTOWNER 1CFA1E",
+   "amount_due": "70,765.34",
+   "city": "PORTLAND",
+   "name": "TESTOWNER 5B3D9F LLC",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "OR"
+  },
+  {
+   "alias_dba": null,
+   "amount_due": "60,585.02",
+   "city": "PORTLAND",
+   "name": "TESTOWNER 77EE20",
+   "read_on": "2026-12-23",
+   "spouse": null,
+   "state": "OR"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://revenueonline.dor.oregon.gov/tap/_/?Link=DelinquentTaxpayers"
+ ]
+}

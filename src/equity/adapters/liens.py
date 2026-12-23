@@ -25,6 +25,9 @@ Config keys:
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
                       or the platform's home when `sites` is given)
+  columns             listing with parser fast_tap (equity.adapters.fast_tap, a FAST Enterprises
+                      '/tap/_/' portal table): the table's column names, in order; each row
+                      also gets `read_on`, the day it was read
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -331,6 +334,7 @@ from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.fast_tap import read_table
 from equity.adapters.http import USER_AGENT, PoliteClient
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
@@ -1687,6 +1691,10 @@ class LienAdapter(Adapter):
         """Every row of one listing site: each of its pages, a '{page}' url page by page, with
         the site's county, the page url, row_key, split addresses and US dates added."""
         county, urls = self._site(key)
+        if self.config["parser"] == "fast_tap":  # a session-paged portal table, read whole
+            read_on = datetime.now(UTC).date().isoformat()
+            table = read_table(self.client, urls[0], self.config["columns"], limit)
+            return [{**r, "read_on": read_on} for r in table]
         rows: list[dict[str, Any]] = []
         for template in urls:
             pages = range(1, int(self.config.get("max_pages", 100)) + 1)

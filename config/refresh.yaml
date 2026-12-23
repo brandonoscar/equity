@@ -322,7 +322,7 @@ rules:
             nj.treasury.sr1a,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
-            ny.dtf.top100_businesses,
+            ny.dtf.top100_businesses, or.dor.delinquent_taxpayers,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
