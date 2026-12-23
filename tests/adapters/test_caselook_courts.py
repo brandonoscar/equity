@@ -366,6 +366,28 @@ def test_the_fixture_keeps_no_docket_name() -> None:
     assert re.match("TESTOWNER", out["cases"][0]["parties"][0]["name"])
 
 
+def test_recorded_fixtures_hold_only_plain_docket_words() -> None:
+    """The words of dockets and the cities of every adapter built on CaseLook."""
+    from equity.adapters.benchmark_courts import all_benchmark_courts_adapters
+    from equity.adapters.caselook_forms import all_caselook_forms_adapters
+    from equity.adapters.courtview_municipal import all_courtview_municipal_adapters
+
+    checked = 0
+    for cls in (
+        *c.all_caselook_courts_adapters(), *all_caselook_forms_adapters(),
+        *all_courtview_municipal_adapters(), *all_benchmark_courts_adapters(),
+    ):  # fmt: skip
+        for path in (ADAPTER_FIXTURES / cls.source_id).glob("*.json"):
+            for case in json.loads(path.read_bytes())["cases"]:
+                assert {p["city"] for p in case["parties"]} <= {"", "TESTVILLE, OH 43999"}
+                words = {w for x in case["docket"] for w in re.findall("[A-Za-z][A-Za-z']*",
+                                                                       x["text"])}  # fmt: skip
+                other = {w for w in words if w != "TEST" and not cls.plain_words.fullmatch(w)}
+                assert other == set(), path
+                checked += 1
+    assert checked > 20
+
+
 def test_recorded_courts_pass_the_source_contract(empty_db: Any) -> None:
     for cls in c.all_caselook_courts_adapters():
         files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*.json"))

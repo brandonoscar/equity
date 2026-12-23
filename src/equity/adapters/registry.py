@@ -15,6 +15,7 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.benchmark_courts import all_benchmark_courts_adapters
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
@@ -282,6 +283,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_caselook_forms_adapters(),  # Butler County OH Area Courts, on the older CaseLook
     *all_courtview_municipal_adapters(),  # Auglaize County OH Municipal Court
+    *all_benchmark_courts_adapters(),  # Ohio courts on Benchmark: Columbiana, Warren, Wayne
     *all_caselook_courts_adapters(),  # more Ohio courts on CaseLook
     *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook

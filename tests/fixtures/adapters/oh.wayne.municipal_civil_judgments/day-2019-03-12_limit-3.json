@@ -1,0 +1,144 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "MONEY COMPLAINT",
+   "docket": [
+    {
+     "day": "5/28/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT"
+    },
+    {
+     "day": "5/29/2019",
+     "text": "JUDGMENT GRANTED IN FAVOR OF PLT (S) AGAINST THE DEF (S)TEST; TEST BY TEST/ DEF BY TEST"
+    }
+   ],
+   "filed": "3/12/2019",
+   "judged": "5/29/2019",
+   "number": "2019 CV-F 000503",
+   "parties": [
+    {
+     "address": "8781 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 634326",
+     "outcome": "",
+     "side": "Defendant"
+    },
+    {
+     "address": "6420 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 50585B",
+     "outcome": "",
+     "side": "Plaintiff"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "MONEY COMPLAINT",
+   "docket": [
+    {
+     "day": "9/16/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    },
+    {
+     "day": "9/18/2019",
+     "text": "JUDGMENT GRANTED IN FAVOR OF PLT (S) AGAINST THE DEF (S) TEST: TEST TEST-TEST / DEF TEST"
+    }
+   ],
+   "filed": "3/13/2019",
+   "judged": "9/18/2019",
+   "number": "2019 CV-F 000508",
+   "parties": [
+    {
+     "address": "7924 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 7256B0 INC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7852 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 509B35",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "MONEY COMPLAINT",
+   "docket": [
+    {
+     "day": "9/11/2019",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED"
+    },
+    {
+     "day": "9/12/2019",
+     "text": "JUDGMENT GRANTED IN FAVOR OF PLT (S) AGAINST THE DEF (S) - TEST TEST TEST TEST & DEF TEST"
+    },
+    {
+     "day": "9/27/2019",
+     "text": "PRECIPE FOR CERTIFICATE OF JUDGMENT FILED"
+    },
+    {
+     "day": "9/27/2019",
+     "text": "CERTIFICATE OF JUDGMENT ISSUED TO TEST FOR PLAINTIFF TEST TEST $5.00"
+    },
+    {
+     "day": "9/27/2019",
+     "text": "CERTIFICATE OF JUDGMENT ISSUED TO TEST FOR PLAINTIFF"
+    },
+    {
+     "day": "11/18/2019",
+     "text": "CERTIFICATE OF JUDGMENT TEST...FILED IN TEST TEST TEST TEST COURT"
+    },
+    {
+     "day": "4/24/2024",
+     "text": "PRECIPE FOR CERTIFICATE OF JUDGMENT FILED"
+    },
+    {
+     "day": "4/24/2024",
+     "text": "CERTIFICATE OF JUDGMENT ISSUED TO TEST FOR PLAINTIFF TEST TEST $20.00"
+    },
+    {
+     "day": "4/24/2024",
+     "text": "CERTIFICATE OF JUDGMENT ISSUED TO TEST FOR PLAINTIFF"
+    },
+    {
+     "day": "7/12/2024",
+     "text": "CERTIFICATE OF JUDGMENT TEST...FILED IN TEST TEST TEST TEST COURT"
+    }
+   ],
+   "filed": "3/13/2019",
+   "judged": "9/12/2019",
+   "number": "2019 CV-F 000510",
+   "parties": [
+    {
+     "address": "1314 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 0B1883 NA",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8844 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 4AFFF5",
+     "outcome": "",
+     "side": "Defendant"
+    }
+   ],
+   "status": "CLOSED"
+  }
+ ],
+ "cases_opened": 9,
+ "day": "2019-03-12",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 3
+ },
+ "listed": 49,
+ "total": 49
+}

@@ -84,6 +84,18 @@ pa.lycoming.civil_judgments:
   min_interval_s: 8.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio courts on Benchmark (src/equity/adapters/benchmark_courts.py): two requests per filing day,
+# then up to two per case. The sites state no rate.
+oh.columbiana.judgment_liens:
+  min_interval_s: 2.5
+oh.columbiana.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.county_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.judgment_liens:
+  min_interval_s: 2.5
+oh.wayne.municipal_civil_judgments:
+  min_interval_s: 2.5
 # More Ohio courts on CaseLook (src/equity/adapters/caselook_courts.py): one search per filing day,
 # then one or two pages per case. The sites state no rate.
 oh.cambridge.municipal_civil_judgments:

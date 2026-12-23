@@ -316,9 +316,11 @@ class CaseLook(Adapter):
     source_id: ClassVar[str] = "caselook_courts.base"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
-    pii_fields: ClassVar[tuple[str, ...]] = ("name", "address", "city", "text")
+    # scrub_fixture() also replaces the city and every docket word that is not a plain court word.
+    pii_fields: ClassVar[tuple[str, ...]] = ("name", "address")
     config: ClassVar[CaseLookConfig]
     max_rows: ClassVar[int | None] = PER_PAGE  # rows a day's list can show; None: all
+    plain_words: ClassVar[re.Pattern[str]] = _PLAIN  # kept in a fixture's docket lines
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.cookies: http.cookiejar.CookieJar | None = None  # None: a test's own transport
@@ -484,7 +486,7 @@ class CaseLook(Adapter):
         from equity.adapters.record import pseudonym
 
         def word(m: re.Match[str]) -> str:
-            return m.group(0) if _PLAIN.fullmatch(m.group(0)) else "TEST"
+            return m.group(0) if cls.plain_words.fullmatch(m.group(0)) else "TEST"
 
         data = json.loads(content)
         for case in data["cases"]:

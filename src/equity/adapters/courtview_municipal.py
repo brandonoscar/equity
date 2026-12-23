@@ -188,7 +188,7 @@ class CourtViewMunicipal(CaseLook):
     """Base class; adapter_for() makes one subclass per court config."""
 
     source_id: ClassVar[str] = "courtview_municipal.base"
-    pii_fields: ClassVar[tuple[str, ...]] = ("name", "address", "city", "text", "for", "against")
+    pii_fields: ClassVar[tuple[str, ...]] = ("name", "address", "for", "against")
     max_rows: ClassVar[int | None] = None  # every page of a day's list is read
 
     # -- fetching ---------------------------------------------------------------------------
