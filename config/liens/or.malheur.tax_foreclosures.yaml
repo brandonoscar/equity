@@ -1,0 +1,40 @@
+source_id: or.malheur.tax_foreclosures
+state: OR
+county_fips: "41045"   # Malheur County
+# Malheur County OR Tax Collector's 2026 foreclosure list (4 pages, first published 2026-09-02,
+# interest to 2026-09-15): map/taxlot, tax account, owner(s) one per line, each delinquent year
+# and the total due (the amount). No address is printed. Oregon property taxes are a lien on the
+# land; a property three years delinquent goes on the county's yearly foreclosure list (ORS
+# 312.010-.040), the county takes judgment about 30 days after it is published, and the owner
+# then has two years to redeem (ORS 312.120). The list does not say who paid afterwards. The
+# parcel key is the tax account.
+api: pdf
+url: https://malheurco.org/wp-content/uploads/6C-FC-List-2026-For-Web-update-and-convert.pdf
+header: ACCT
+pdf_blocks:
+  start: '^MAP/LOT'
+  line_sep: " // "
+  fields:
+    account: 'ACCT# ?- ?([0-9]+)'
+    owner: 'ACCT# ?- ?[0-9]+ ?((?:(?! // 20[0-9]{2}/).)+) // 20[0-9]{2}/'
+    map_taxlot: '^MAP/LOT ?([0-9A-Z]+?) ?CODE'
+    total: 'TOTAL ?[0-9,]*\.[0-9]{2} +[0-9,]*\.[0-9]{2} +([0-9,]*\.[0-9]{2})'
+  require: [account, owner, total]
+listed_on: listed_on
+list_date: "2026-09-02"
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Malheur County OR tax foreclosure list (ORS 312.030-.040)
+amount: total
+parties:
+  - {role: debtor, name: owner, split: ' // '}
+  - {role: creditor, const: Malheur County Tax Collector, person_names: false}
+parcel: {kind: pin, field: account, county_fips: "41045"}
+extra_pii: [owner]
+terms:
+  url: https://malheurco.org/wp-content/uploads/6C-FC-List-2026-For-Web-update-and-convert.pdf
+  summary: "Malheur County OR's published foreclosure list (ORS 312.040), a free PDF on malheurco.org, no login, CAPTCHA or fee; no license or reuse restriction stated on the list. robots.txt allows the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
