@@ -69,7 +69,7 @@ Verdict key:
 | State | Best free bulk source | Coverage | Verdict |
 |---|---|---|---|
 | AL | None (Alacourt is a paid subscription; judgments recorded with probate) | — | NONE |
-| AK | None (CourtView search; bulk at the administrative director's discretion, Admin R. 37.8) | — | NONE |
+| AK | None (CourtView search is closed by robots.txt, checked 2026-12-23; bulk at the administrative director's discretion, Admin R. 37.8) | — | NONE |
 | AZ | None free. Maricopa Justice Courts monthly bulk is $33/month plus a dissemination agreement and insurance; Recorder bulk is $250/day | — | NONE (paid) |
 | AZ | Pima County (checked 2026-12-23): the Consolidated Justice Court's case search has a reCAPTCHA; the Superior Court Clerk's public record search is closed by robots.txt | — | NONE |
 | AR | None (search only) [UNVERIFIED] | — | NONE |
@@ -86,8 +86,8 @@ Verdict key:
 | IL | judici.com (83 counties): robots.txt disallows /cases/ and /courts/cases/, where the case pages are; Will County (ipublic.il12th.org): its terms prohibit automated extraction and commercial use; Champaign, Madison, St. Clair and Sangamon counties (clericusmagnus.com, port 8443): the connection is reset; checked 2026-12-23 | — | NONE |
 | TX | Local Government Solutions portal (`public.lgsonlinesolutions.com`, 32 county clerks): robots.txt disallows all; checked 2026-12-23 | — | NONE (robots.txt) |
 | GA | None (GSCCCA lien index is a subscription) | — | NONE |
-| HI | None (bulk at the administrative director's discretion, Rule 10.17) | — | NONE |
-| ID | None [UNVERIFIED] | — | NONE |
+| HI | None (the case search needs a login, checked 2026-12-23; bulk at the administrative director's discretion, Rule 10.17) | — | NONE |
+| ID | None (the state portal refused or did not answer automated requests, checked 2026-12-23) | — | NONE |
 | IL | None. Cook County Clerk transfer data costs $400/year; Circuit Court bulk needs the Chief Judge's approval | — | NONE |
 | IN | **Hamilton County Clerk** weekly judgment books (`in.hamilton.judgment_dockets`): PDFs with text from July 2015 on, debtor, creditor, amount and address | Hamilton County | **FREE-BULK** (built) |
 | IN | Statewide: none free. Bulk by application under Admin. Rule 9 / Access Rule 5; fees possible; no redistribution | — | NONE (application) |
@@ -97,17 +97,18 @@ Verdict key:
 | KY | None. Supreme Court Order 2026-30 calls commercial use inconsistent with the courts' public mission | — | NONE |
 | LA | None for judgments (NOLA open data has code-enforcement hearings) | — | NONE |
 | ME | None verified (SOS personal-property judgment liens exist) | — | NONE |
-| MD | None free. District Court civil-judgment bulk costs $2,775 up front plus $500 per update | — | NONE (paid) |
+| MD | None loaded. The Judiciary's statewide Judgment and Liens Search (`jportal.mdcourts.gov/judgment`, checked 2026-12-23) searches by county and filing date with no login or CAPTCHA and has no robots.txt, but its terms page answers 403 to automated visitors, so the terms are unread and no search was run. District Court civil-judgment bulk costs $2,775 up front plus $500 per update | Statewide | HOLD (owner: terms) |
 | MA | None. The Trial Court's eServices search (`masscourts.org`, statewide, checked 2026-12-23) answers with a browser challenge and asks crawlers to wait 60 seconds between requests; the Trial Court otherwise publishes only aggregate eviction reports (PDF and Tableau) | — | NONE |
 | MI | None [UNVERIFIED] | — | NONE |
 | MN | None. Court bulk extracts and SOS lien bulk are both paid | — | NONE (paid) |
 | MN | Minnesota Court Records Online judgment search (`publicaccess.courts.state.mn.us`, statewide, checked 2026-12-23): by debtor name, with amounts and satisfactions; the terms ban data mining, bots and commercial use | Statewide | NONE (terms) |
 | MS | None found free (checked 2026-12-23): judgment rolls are kept by each circuit clerk. The Harrison and Jones county sites answer 403, Hinds disallows its search in robots.txt, and Tippah, Lowndes and DeSoto are described as subscriptions (third-party listings; not opened) | — | NONE |
 | MS | Judgment rolls of Jones, Lafayette, Marion and Pike counties on Delta Computer Systems (searchable by enrollment date, no login): its terms of use bar automated access without written permission; checked 2026-12-23 | — | NONE (terms) |
-| MO | None (Case.net search) | — | NONE |
+| MO | None. Case.net's robots.txt says automated querying is prohibited, and it uses reCAPTCHA. The Department of Revenue's tax lien search also requires a CAPTCHA; checked 2026-12-23 | — | NONE |
 | MT | None [UNVERIFIED] | — | NONE |
 | NE | None [UNVERIFIED] | — | NONE |
-| NV | None [UNVERIFIED] | — | NONE |
+| NV | Clark County justice courts of Henderson, North Las Vegas, Boulder, Bunkerville, Goodsprings, Laughlin, Mesquite, Moapa, Moapa Valley and Searchlight (`cvpublicaccess.clarkcountynv.gov`, CourtView, checked 2026-12-23): civil cases by filing day, no login or CAPTCHA; case pages print the judgment's amount, fees, costs, balance, type, date and the parties it is for and against. Being built as `nv.clark.justice_civil_judgments` | Clark County outside Las Vegas township | FREE (being built) |
+| NV | Las Vegas Justice Court (`lvjcpa.clarkcountynv.gov`, checked 2026-12-23): the civil search form requires a CAPTCHA | — | NONE (CAPTCHA) |
 | NH | None [UNVERIFIED] | — | NONE |
 | NJ | None free. The public judgment search sits behind a bot challenge (checked 2026-12-23). Civil Judgment and Order Docket bulk reports are sold | — | NONE (paid) |
 | NM | None. Bulk download is prohibited by Supreme Court Orders 10-8500 and 13-8500 | — | NONE |
@@ -149,6 +150,7 @@ Verdict key:
 | FL | Official Records sites (checked 2026-12-23): robots.txt bars us at Alachua, Collier, Pinellas, Levy, Union, Flagler, Lake, Charlotte, Taylor, Seminole, Leon and the shared MyFloridaCounty site (22 counties), and answers 403 at Manatee; Marion (reCAPTCHA after five searches), Miami-Dade (Turnstile), Orange (reCAPTCHA, and its disclaimer bars automated tools). Pasco is open, but its terms bar reproducing the data (`vendor-platforms.md`) | — | NONE (Pasco: HOLD, owner) |
 | OK | None (OSCN is case-by-case; 2009 directive restricts bulk; ODCR has a CAPTCHA and robots.txt disallows us, checked 2026-12-23) | — | NONE |
 | OR | data.oregon.gov monthly UCC list: IRS liens only | Statewide | PARTIAL (adjacent liens) |
+| OR | OECI statewide case search needs a paid OJCIN login; without one only court calendars show; checked 2026-12-23 | — | NONE (paid) |
 | PA | Lackawanna County (Scranton): Clerk of Judicial Records judgment index on INFOCON (`www.lpa-homes.org`, checked 2026-12-23): judgments and state and federal tax liens by entry date, with debtors, creditor, amount, and whether satisfied or vacated; no street addresses (none of 29 debtors sampled); no login or CAPTCHA, robots.txt 404 | Lackawanna County | FREE-BULK, built (`infocon_prothonotary`) |
 | PA | data.wprdc.org Allegheny tax liens and mortgage foreclosures (Philadelphia RTT already loaded) | Allegheny County | FREE-BULK (lien and foreclosure dockets) |
 | PA | County prothonotaries on **CountySuite** (`countysuite.py`; one county per `config/courts_state/pa.<county>.civil_judgments.yaml`): judgments, district justice transcripts, tax and municipal liens by case opening day, with parties, amounts and dispositions. Butler, Dauphin, Lancaster, York; added 2026-12-23: **Indiana**, **Lycoming** (public case search) and **Centre**, **Lebanon** (the vendor's older civil portal). Criminal costs (clerk of courts, probation) and domestic relations are left out | 8 counties | **BUILT** |
@@ -176,6 +178,7 @@ Verdict key:
 | WA | Snohomish County daily Judgment Audit Report PDFs (checked 2026-12-23): text PDFs, robots.txt allows them at 10 s, back to about 2024; no amounts, and 9 of 10 cases in the sampled report are criminal sentences | Snohomish County | PARKED |
 | WV | None (see `wv-state-federal.md`) | — | NONE |
 | WI | None free. The statewide court site (`wcca.wicourts.gov`, checked 2026-12-23) has a docketed civil judgment report by county and docket date, seven days at a time, but its form requires a CAPTCHA that the site says is there against harvesting. The court sells a REST subscription for automated use | Statewide | NONE (paid) |
+| WI | Department of Revenue delinquent taxpayer list (over $5,000, sec. 73.03(62), Wis. Stats.): 19,349 taxpayers with name, address, amount and tax type when checked 2026-12-23. The list loads from `ww2.revenue.wi.gov`, whose robots.txt disallows it, and the site is offered for noncommercial use | Statewide | NONE (robots; ask for the file) |
 | WY | None [UNVERIFIED] | — | NONE |
 | WY | Uinta and Hot Springs county recording searches (checked 2026-12-23): a type-the-code CAPTCHA | — | NONE (CAPTCHA) |
 
