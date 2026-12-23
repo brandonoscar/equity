@@ -21,6 +21,7 @@ from equity.adapters.liens import (
     pdf_block_rows,
 )
 from equity.adapters.pdf_table import page_texts
+from equity.adapters.registry import by_source_id
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -839,3 +840,19 @@ def test_cobb_ga_excess_funds_name_the_owner_not_the_purchaser() -> None:
     assert len(lots) == 12 and all(uid.startswith("13067") for uid in lots)
     assert len([r for t, r in out if t == "instrument_party"]) == 24  # owner and holder
     assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
+
+
+def test_montgomery_oh_excess_funds_wait_for_the_owners_ruling() -> None:
+    adapter = by_source_id("oh.montgomery.excess_funds")()
+    with pytest.raises(LienConfigError, match="terms_approved is not set"):
+        next(iter(adapter.partitions()))
+    out = _fixture_rows("oh.montgomery.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"clerk"}
+
+
+def test_montgomery_oh_defendant_follows_the_first_vs() -> None:
+    cfg = load_lien_config(LIENS_DIR / "oh.montgomery.excess_funds.yaml")
+    m = re.search(cfg["regex_fields"]["defendant"]["pattern"], "TEST BANK AS V LLC vs TESTOWNER A")
+    assert m and m.group(1) == "TESTOWNER A"

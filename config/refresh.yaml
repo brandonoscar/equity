@@ -114,7 +114,8 @@ rules:
   # Erie, Berks and Monroe PA unclaimed tax sale funds, Lake OH sheriff's sale excess, Chatham GA excess funds,
   # Santa Cruz and Imperial CA excess proceeds, one list a sale,
   # Franklin OH foreclosure sale proceeds, Grady GA excess funds, Calhoun SC overages,
-  # Arkansas statewide excess proceeds, Cobb GA excess funds):
+  # Arkansas statewide excess proceeds, Cobb GA excess funds,
+  # Montgomery OH clerk excess funds, held for terms):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
@@ -125,7 +126,8 @@ rules:
             pa.berks.excess_funds, pa.monroe.excess_funds, oh.lake.excess_funds,
             ga.chatham.excess_funds, ca.santa_cruz.excess_proceeds,
             ca.imperial.excess_proceeds, oh.franklin.excess_sales_proceeds, ga.grady.excess_funds,
-            sc.calhoun.tax_sale_overages, ar.cosl.excess_proceeds, ga.cobb.excess_funds]
+            sc.calhoun.tax_sale_overages, ar.cosl.excess_proceeds, ga.cobb.excess_funds,
+            oh.montgomery.excess_funds]
     every_hours: 168
     mode: listing
     listing_table: instrument
