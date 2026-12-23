@@ -77,7 +77,7 @@ Verdict key:
 | CT | data.ct.gov `xfev-8smz`: SOTS lien filings, including judgment liens on personal property and municipal liens | Statewide | FREE-BULK (small judgment slice) |
 | DE | None [UNVERIFIED] | — | NONE |
 | DC | None (Recorder of Deeds search runs on a vendor site; Superior Court search only) | — | NONE |
-| FL | Broward Official Records FTP index [UNVERIFIED free] (Hillsborough already loaded) | Broward | CANDIDATE |
+| FL | Broward Official Records (checked 2026-12-23): robots.txt has 31 `Disallow: /` lines and the AcclaimWeb search answers a Cloudflare "Attention Required" challenge (HTTP 403); no free FTP index was found | Broward | OUT |
 | GA | None (GSCCCA lien index is a subscription) | — | NONE |
 | HI | None (bulk at the administrative director's discretion, Rule 10.17) | — | NONE |
 | ID | None [UNVERIFIED] | — | NONE |
@@ -111,7 +111,7 @@ Verdict key:
 | SC | None (county public indexes are search only) [UNVERIFIED] | — | NONE |
 | SD | None [UNVERIFIED] | — | NONE |
 | TN | None (Shelby Register is search only) | — | NONE |
-| TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
+| TX | Harris County JP Public Data Extract (civil and eviction): built as `tx.harris.jp.civil_judgments` (src/equity/adapters/tx/harris_jp.py) | Harris County justice courts | BUILT |
 | TX | Williamson County **Odyssey Public Access** (`judicialrecords.wilco.org`, checked 2026-12-22): anonymous civil search by filing day at JP1-JP4 (about 630 civil cases a week), then each case page: parties and roles, dispositions with "Judgment of $", "Awarded To" and "Awarded Against", and events (Release of Judgment). Built as `tx.williamson.jp_civil_judgments` (debt claims, small claims, evictions; a day is read 150 days after filing). The County Clerk, County Court at Law and District Clerk locations answer 0 cases to a civil filed-date search, so county and district court judgments are not read | Williamson County justice courts | BUILT |
 | UT | District court **weekly Judgments Report** CSV (`legacy.utcourts.gov/records/weeklyreports/`, checked 2026-12-22): location, case type and number, judgment date and code, party names and codes; about 4,900 rows a week; no amount or address; only the two latest weeks are posted. Built as `ut.courts.weekly_judgments` (civil money case types only; criminal, family, probate, evictions and Workforce Services liens dropped; no debtor named because the judgment codes are unpublished). **Run it at least every two weeks.** Xchange (amounts) is a subscription | Utah district courts | BUILT |
 | VT | None [UNVERIFIED] | — | NONE |
