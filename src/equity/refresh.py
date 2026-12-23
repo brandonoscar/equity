@@ -306,6 +306,20 @@ def _listing_tables(listing_table: str) -> list[str]:
     )
 
 
+def snapshot_table(src: Path, table: str, dest: Path) -> None:
+    """Copy one table of a list as it stands to one file. A table with no files (an empty list,
+    or a list with no parcel links) gives a file with no rows and only the two link columns."""
+    files = sorted((src / table).glob("*.parquet"))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    paths = ", ".join(f"'{p.as_posix()}'" for p in files)
+    query = (f"SELECT * FROM read_parquet([{paths}], union_by_name = true)" if files  # noqa: S608
+             else "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid "
+             "WHERE false")  # fmt: skip
+    duckdb.connect().execute(
+        f"COPY ({query}) TO '{dest.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
+    )
+
+
 def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, Any] | None:
     """Record a completed refresh build. None when it is not accepted: the build has not
     finished, or `refusal` holds (why is in _refresh_failed.json)."""
@@ -349,17 +363,7 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     if rule.mode == "listing" and rule.listing_table:
         for table in _listing_tables(rule.listing_table):
-            files = sorted((src / table).glob("*.parquet"))
-            dest = snaps / day / f"{table}.parquet"
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            paths = ", ".join(f"'{p.as_posix()}'" for p in files)
-            # A listing with no parcel links still gets an (empty) instrument_parcel file.
-            query = (f"SELECT * FROM read_parquet([{paths}], union_by_name = true)" if files  # noqa: S608
-                     else "SELECT NULL::VARCHAR AS instrument_uid, NULL::VARCHAR AS parcel_uid "
-                     "WHERE false")  # fmt: skip
-            duckdb.connect().execute(
-                f"COPY ({query}) TO '{dest.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
-            )
+            snapshot_table(src, table, snaps / day / f"{table}.parquet")
     elif source_id in tax_balances.tax_sources():  # amounts per snapshot (equity.tax_balances)
         tax_balances.snapshot(src, day)
     else:
@@ -472,7 +476,7 @@ LISTING_SELECT = {
 
 HISTORY_SQL = """
 WITH s AS (SELECT * FROM sale_listing_snapshot),
-latest AS (SELECT source_id, max(snapshot_date) AS d FROM s GROUP BY 1)
+latest AS (SELECT source_id, max(snapshot_date) AS d FROM snapshot_day GROUP BY 1)
 SELECT s.source_id, s.listing_key, any_value(s.parcel_uid) AS parcel_uid,
        min(s.snapshot_date) AS first_seen, max(s.snapshot_date) AS last_seen,
        count(*) AS days_seen, max(s.snapshot_date) = any_value(l.d) AS on_latest,
@@ -489,48 +493,58 @@ ORDER BY s.source_id, s.listing_key
 def listings(lake: Path, rule_list: list[Rule], out: Path) -> dict[str, Any]:
     """Union every listing snapshot into sale_listing_snapshot (one row per listing per day)
     and sale_listing_history (first/last seen, on the latest list, changes), and count, per
-    source, what appeared and dropped between its last two snapshot days."""
+    source, what appeared and dropped between its last two snapshot days. A day whose list was
+    empty has no rows but is still a day: everything listed before it has dropped."""
     con = duckdb.connect()
+    con.execute("CREATE TABLE snapshot_day (source_id VARCHAR, snapshot_date DATE)")
+    con.execute("CREATE TABLE sale_listing_snapshot (snapshot_date DATE, source_id VARCHAR, "
+                "listing_key VARCHAR, parcel_uid VARCHAR, listed_date DATE, "
+                "amount DECIMAL(14,2), status VARCHAR)")  # fmt: skip
+    days: list[list[str]] = []
     parts: list[str] = []
     for src in sorted(p for p in lake.iterdir() if (p / SNAPSHOTS).is_dir()):
         rule = rule_for(src.name, rule_list)
         if rule is None or rule.mode != "listing" or rule.listing_table not in LISTING_SELECT:
             continue
         for day_dir in sorted(d for d in (src / SNAPSHOTS).iterdir() if d.is_dir()):
-            if not (day_dir / f"{rule.listing_table}.parquet").exists():
+            file = day_dir / f"{rule.listing_table}.parquet"
+            if not file.exists():
+                continue
+            days.append([src.name, day_dir.name])
+            rows_ = con.execute("SELECT count(*) FROM read_parquet(?)", [file.as_posix()])
+            if not rows_.fetchall()[0][0]:  # an empty list: its file lacks the table's columns
                 continue
             sql = LISTING_SELECT[rule.listing_table].format(dir=day_dir.as_posix())
             day = day_dir.name  # a YYYY-MM-DD folder written by finish()
             parts.append(f"SELECT DATE '{day}' AS snapshot_date, * FROM ({sql})")  # noqa: S608
-    if not parts:
+    if not days:
         return {"snapshots": 0}
-    con.execute("CREATE TABLE sale_listing_snapshot AS " + " UNION ALL BY NAME ".join(parts))
+    con.executemany("INSERT INTO snapshot_day VALUES (?, ?)", days)
+    if parts:
+        con.execute("INSERT INTO sale_listing_snapshot BY NAME "
+                    + " UNION ALL BY NAME ".join(parts))  # fmt: skip
     con.execute(f"CREATE TABLE sale_listing_history AS {HISTORY_SQL}")
     out.mkdir(parents=True, exist_ok=True)
     for t in ("sale_listing_snapshot", "sale_listing_history"):
         con.execute(f"COPY {t} TO '{(out / t).as_posix()}.parquet' (FORMAT PARQUET)")
     by_source: dict[str, Any] = {}
     rows = con.execute("""
-        WITH days AS (SELECT source_id, snapshot_date,
-                             dense_rank() OVER (PARTITION BY source_id
-                                                ORDER BY snapshot_date DESC) AS r
-                      FROM (SELECT DISTINCT source_id, snapshot_date
-                            FROM sale_listing_snapshot)),
-        cur AS (SELECT s.* FROM sale_listing_snapshot s JOIN days d USING (source_id,
-                snapshot_date) WHERE d.r = 1),
-        prev AS (SELECT s.* FROM sale_listing_snapshot s JOIN days d USING (source_id,
-                 snapshot_date) WHERE d.r = 2)
-        SELECT source_id, (SELECT max(snapshot_date) FROM cur c2
-                           WHERE c2.source_id = c.source_id) AS latest,
-               count(*) AS listed,
-               count(*) FILTER (WHERE NOT EXISTS (SELECT 1 FROM prev p WHERE
-                   p.source_id = c.source_id AND p.listing_key = c.listing_key)
-                   AND EXISTS (SELECT 1 FROM prev p2 WHERE p2.source_id = c.source_id))
-                   AS appeared,
-               (SELECT count(*) FROM prev p WHERE p.source_id = c.source_id AND NOT EXISTS
-                   (SELECT 1 FROM cur c3 WHERE c3.source_id = p.source_id
-                    AND c3.listing_key = p.listing_key)) AS dropped
-        FROM cur c GROUP BY source_id ORDER BY source_id""").fetchall()  # fmt: skip
+        WITH d AS (SELECT source_id, snapshot_date,
+                          dense_rank() OVER (PARTITION BY source_id
+                                             ORDER BY snapshot_date DESC) AS r
+                   FROM snapshot_day),
+        k AS (SELECT s.source_id, s.listing_key, bool_or(d.r = 1) AS now, bool_or(d.r = 2) AS was
+              FROM sale_listing_snapshot s JOIN d USING (source_id, snapshot_date)
+              WHERE d.r <= 2 GROUP BY ALL),
+        n AS (SELECT s.source_id, count(*) AS listed FROM sale_listing_snapshot s
+              JOIN d USING (source_id, snapshot_date) WHERE d.r = 1 GROUP BY ALL)
+        SELECT d.source_id, max(d.snapshot_date), coalesce(any_value(n.listed), 0),
+               CASE WHEN max(d.r) > 1  -- the first day read is not news
+                    THEN count(DISTINCT k.listing_key) FILTER (WHERE k.now AND NOT k.was)
+                    ELSE 0 END,
+               count(DISTINCT k.listing_key) FILTER (WHERE k.was AND NOT k.now)
+        FROM d LEFT JOIN k USING (source_id) LEFT JOIN n USING (source_id)
+        GROUP BY d.source_id ORDER BY d.source_id""").fetchall()
     for sid, latest, listed, appeared, dropped in rows:
         by_source[sid] = {"latest": str(latest), "listed": listed, "appeared": appeared,
                           "dropped": dropped}  # fmt: skip
