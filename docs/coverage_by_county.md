@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1615). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1620). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -24,7 +24,7 @@ Cost model as the source rows state it: free (1615). Adapters never log in or pa
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 19 | 29 | 4 | parcels (10), sales (4), court (4), tax (11) | court (2), liens (1), business (1) |
+| IA | 99 | 22 | 33 | 4 | parcels (13), sales (5), court (4), tax (11) | court (2), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 20 | 60 | 6 | parcels (10), recorder (8), sales (2), court (4), tax (16), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 10 | 16 | 4 | parcels (3), sales (1), court (4), tax (5), other (3) | parcels (2), sales (1), tax (1) |
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1615). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 25 | 36 | 5 | parcels (7), sales (7), court (7), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
+| MN | 87 | 26 | 37 | 5 | parcels (7), sales (8), court (7), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -424,12 +424,16 @@ Cost model as the source rows state it: free (1615). Adapters never log in or pa
 | (state) | 19 | Court cases | `ia.more_county_sites.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | (state) | 19 | Liens / other debts | `ia.dnr.ust_liens` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
+| Benton County | 19011 | Parcels / owners | `ia.benton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Benton County | 19011 | Tax | `ia.benton.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Buchanan County | 19019 | Tax | `ia.buchanan.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Buena Vista County | 19021 | Tax | `ia.buena_vista.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Butler County | 19023 | Sales / transfers | `ia.butler.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Chickasaw County | 19037 | Parcels / owners | `ia.chickasaw.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dallas County | 19049 | Tax | `ia.dallas.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Des Moines County | 19057 | Tax | `ia.des_moines.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Dickinson County | 19059 | Parcels / owners | `ia.dickinson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Tax | `ia.dubuque.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Floyd County | 19067 | Parcels / owners | `ia.floyd.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -748,6 +752,7 @@ Cost model as the source rows state it: free (1615). Adapters never log in or pa
 | Carlton County | 27017 | Tax | `mn.carlton.tax_forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Carver County | 27019 | Parcels / owners | `mn.carver.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chippewa County | 27023 | Tax | `mn.chippewa.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Clay County | 27027 | Sales / transfers | `mn.moorhead.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Dakota County | 27037 | Court cases | `mn.dakota.sheriff_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Goodhue County | 27049 | Parcels / owners | `mn.goodhue.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Goodhue County | 27049 | Tax | `mn.goodhue.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
