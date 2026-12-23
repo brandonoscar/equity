@@ -125,6 +125,7 @@ rules:
             ia.linn.delinquent_tax_first_half,
             ia.linn.delinquent_tax_second_half,
             ia.linn.delinquent_special_assessments,
+            ia.des_moines_city.special_assessments,
             ia.woodbury.delinquent_taxes,
             il.dekalb.tax_judgments,
             il.kane.tax_judgments,

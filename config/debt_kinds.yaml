@@ -679,4 +679,5 @@ sources:
   ca.los_angeles.special_assessment_liens: special_assessment
   oh.clermont.special_assessments: special_assessment
   ia.linn.delinquent_special_assessments: special_assessment
+  ia.des_moines_city.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien

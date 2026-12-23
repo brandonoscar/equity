@@ -21,6 +21,7 @@ from equity.adapters.liens import (
     load_lien_config,
     nyc_bbl,
 )
+from equity.adapters.pdf_table import Text
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
 
@@ -1966,3 +1967,29 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def test_pdf_costs_keeps_only_lines_that_add_up(monkeypatch: pytest.MonkeyPatch) -> None:
+    from equity.adapters import liens
+
+    def line(y: float, lot: str, case: str, *money: str) -> list[Text]:
+        xs = (566.0, 631.0, 693.0)
+        return [Text(35.0, y - 9, lot, 0), Text(181.0, y, f"{case} 12 TEST ST", 0),
+                Text(448.0, y, "Cleanup", 0),
+                *(Text(x, y + 1, m, 0) for x, m in zip(xs, money, strict=True))]  # fmt: skip
+
+    runs = [
+        *line(500, "782305131024", "HLTH-2022-000001", "$1,450.00", "$35.00", "$1,485.00"),
+        # a misread digit: the costs do not add up to the total
+        *line(450, "782305131025", "HLTH-2022-000002", "$150.00", "$35.00", "$195.00"),
+        # a parcel number the scan garbled
+        *line(400, "7823O5131026", "HLTH-2022-000003", "$150.00", "$35.00", "$185.00"),
+        Text(693.0, 300.0, "$2,000.00", 0),  # the schedule's total: no case, no parcel
+    ]
+    monkeypatch.setattr(liens, "page_texts", lambda pdf: runs)
+    spec = {"id": r"[A-Z]{4}-\d{4}-\d{6}", "parcel": r"(?<!\d)\d{12}(?!\d)", "parcel_max_x": 130,
+            "address_max_x": 395, "cost_min_x": 540, "total_min_x": 665}  # fmt: skip
+    assert liens.pdf_cost_rows(b"", spec, "s1") == [
+        ["file", "id", "parcel", "address", "amount"],
+        ["s1", "HLTH-2022-000001", "782305131024", "12 TEST ST", "1485.00"],
+    ]

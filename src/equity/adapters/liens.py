@@ -82,6 +82,14 @@ Config keys:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
                       spaces between columns are kept so fields can be cut by position)
+  pdf_costs           pdf: {id, parcel, parcel_max_x, address_max_x, cost_min_x, total_min_x}: a
+                      scanned cost schedule (a city's assessment for nuisance abatement) whose
+                      text layer can misread a digit. A row is the line of a `$` total at
+                      x >= total_min_x, kept only when the two amounts before it (x >=
+                      cost_min_x) add up to it; `id` and `parcel` are the regex matches nearest
+                      that line (6 and 14 points at most; the parcel left of parcel_max_x),
+                      and a row missing either is dropped. Fields: file, id, parcel,
+                      address (what follows the id, left of address_max_x), amount
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -928,6 +936,42 @@ def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
 def _groups(m: re.Match[str] | None) -> str:
     """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
     return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+
+
+MONEY = re.compile(r"\$ ?((?:\d{1,3}(?:,\d{3})+|\d+)\.\d\d)(?!\d)")
+
+
+def pdf_cost_rows(pdf: bytes, spec: Mapping[str, Any], name: str | None) -> list[list[str]]:
+    """pdf_costs: a header row and one row per schedule line whose costs add up to its total."""
+    ident, lot = re.compile(str(spec["id"])), re.compile(str(spec["parcel"]))
+    cost_x, total_x = float(spec["cost_min_x"]), float(spec["total_min_x"])
+    address_x = float(spec["address_max_x"])
+    pages: dict[int, list[Text]] = {}
+    for t in page_texts(pdf):
+        pages.setdefault(t.page, []).append(t)
+    out = [["file", "id", "parcel", "address", "amount"]]
+    for _, runs in sorted(pages.items()):
+        totals = [t for t in runs if t.x >= total_x and MONEY.search(t.text)]
+        for total in sorted(totals, key=lambda t: -t.y):
+            line = sorted((t for t in runs if abs(t.y - total.y) <= 4), key=lambda t: t.x)
+            money = [Decimal(m.replace(",", "")) for t in line if t.x >= cost_x
+                     for m in MONEY.findall(t.text)]  # fmt: skip
+            if len(money) != 3 or money[0] + money[1] != money[2]:
+                continue
+            ids = [(abs(t.y - total.y), t.x, t, m) for t in runs if abs(t.y - total.y) <= 6
+                   and (m := ident.search(t.text))]  # fmt: skip
+            lots = [(abs(t.y - total.y), m.group(0)) for t in runs
+                    if t.x < float(spec["parcel_max_x"]) and abs(t.y - total.y) <= 14
+                    and (m := lot.search(t.text))]  # fmt: skip
+            if not ids or not lots:
+                continue
+            _, _, run, found = min(ids, key=lambda i: i[:2])
+            words = [run.text[found.end() :]]
+            words += [t.text for t in line
+                      if run.x < t.x < address_x and "$" not in t.text]  # fmt: skip
+            out.append([name or "", found.group(0), min(lots)[1], " ".join(" ".join(words).split()),
+                        str(money[2])])  # fmt: skip
+    return out
 
 
 def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
@@ -2251,14 +2295,16 @@ class LienAdapter(Adapter):
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
 
     def _pdf_table(self, content: bytes, name: str | None = None) -> tuple[list[list[str]], str]:
-        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
-        its whole text, read with the config's pdf_engine."""
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_costs, pdf_columns or
+        header) and its whole text, read with the config's pdf_engine."""
         cfg = self.config
         cols = cfg.get("pdf_columns")
         if cfg.get("pdf_fields"):
             table = pdf_field_rows(content, cfg["pdf_fields"])
         elif cfg.get("pdf_blocks"):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
+        elif cfg.get("pdf_costs"):
+            table = pdf_cost_rows(content, cfg["pdf_costs"], name)
         elif cols:
             names = [str(n) for n in cols["names"]]
             cuts, require = cols["cuts"], cols.get("require")
