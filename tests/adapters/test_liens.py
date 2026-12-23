@@ -730,6 +730,19 @@ def test_join_fields_build_a_parcel_key_from_two_fields(tmp_path: Path) -> None:
                     "36001-01010006506200010800000000"]  # fmt: skip
 
 
+def test_difference_fields_give_the_unpaid_balance(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, listed_on="listed", date_field="listed", uid="bill",
+               difference_fields={"balance": ["billed", "paid"]}, amount="balance",
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Bill", "Billed", "Paid", "Owner"], ["1", "1,888.40", "150.31", "ROE, JO"],
+                  ["2", "20.00", "", "ROE, JO"], ["3", "10.00", "12.00", "ROE, JO"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    # a blank payment is not read as zero, and an overpaid bill is not a debt
+    assert sorted(str(r["principal_amount"]) for t, r in out if t == "instrument") == [
+        "1738.09", "None", "None"]  # fmt: skip
+
+
 def test_pin_suffix_is_appended_to_the_parcel_key(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://g.test/l.xlsx", portal=None, dataset=None,
                county_fips="37081", state="NC", released_on=None, listed_on="listed",

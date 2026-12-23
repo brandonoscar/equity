@@ -2319,6 +2319,10 @@ STATES: dict[str, dict[str, Any]] = {
                                  "wi.milwaukee.foreclosure_sales"],
                      "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS},
+    # Kenosha County's delinquent tax bills name the owner and the parcel (= WI PARCELID).
+    "WI-KENOSHA": {"debtors": ["wi.kenosha.delinquent_taxes"],
+                   "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
+                   "courts": FEDERAL_COURTS},
     "VA-RICHMOND": {"debtors": ["va.richmond.tax_delinquent"],
                     "owners": ["va.richmond_city.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},

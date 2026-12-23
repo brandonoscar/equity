@@ -36,6 +36,8 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  difference_fields   {name: [field, field]}: a derived field, the first amount less the second
+                      (billed less paid); blank when either is not an amount
   pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
                       (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
                       the two can split text into runs differently, so a source switches only
@@ -2158,6 +2160,9 @@ class LienAdapter(Adapter):
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
                 full = len(parts) == len(spec["fields"])
                 row[name] = str(spec.get("sep", "")).join(parts) if full else None
+        for name, (total, less) in (self.config.get("difference_fields") or {}).items():
+            a, b = _amount(row.get(total)), _amount(row.get(less))
+            row = {**row, name: None if a is None or b is None else str(a - b)}
         years = self.config.get("year_dates") or ()
         if years:
             row = dict(row)
