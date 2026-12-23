@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1576). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1579). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 14 | 30 | 0 | parcels (14), sales (2), tax (5), other (9) | — |
+| GA | 159 | 15 | 31 | 0 | parcels (14), sales (2), tax (5), other (10) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
@@ -47,12 +47,12 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 27 | 86 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (21) | parcels (1), other (2) |
+| OH | 88 | 27 | 87 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (22) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 23 | 73 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (20), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
+| SC | 46 | 16 | 29 | 0 | parcels (13), recorder (3), sales (8), tax (4), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
@@ -400,6 +400,7 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | Fulton County | 13121 | Parcels / owners | `ga.fulton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fulton County | 13121 | Other | `ga.fulton.superior_pending_civil` | api | free | every 24 h, listing |  |  |  |  |  |
 | Fulton County | 13121 | Other | `ga.fulton.vendor_payments` | api | free | every 720 h, rebuild |  |  |  |  |  |
+| Grady County | 13131 | Other | `ga.grady.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Gwinnett County | 13135 | Parcels / owners | `ga.gwinnett.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gwinnett County | 13135 | Tax | `ga.gwinnett.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Gwinnett County | 13135 | Other | `ga.gwinnett.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -1122,6 +1123,7 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | Franklin County | 39049 | Other | `oh.columbus.building_permits` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.columbus.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.auditor_permits` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Franklin County | 39049 | Other | `oh.franklin.excess_sales_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.rental_contacts` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Geauga County | 39055 | Tax | `oh.geauga.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Greene County | 39057 | Parcels / owners | `oh.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1339,6 +1341,7 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | Beaufort County | 45013 | Tax | `sc.beaufort.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Berkeley County | 45015 | Parcels / owners | `sc.berkeley.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Berkeley County | 45015 | Sales / transfers | `sc.berkeley.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Calhoun County | 45017 | Tax | `sc.calhoun.tax_sale_overages` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Charleston County | 45019 | Parcels / owners | `sc.charleston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Parcels / owners | `sc.dorchester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Sales / transfers | `sc.dorchester.last_sale` | arcgis | free | by hand |  |  |  |  |  |

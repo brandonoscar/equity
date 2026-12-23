@@ -1,0 +1,44 @@
+source_id: sc.calhoun.tax_sale_overages
+state: SC
+county_fips: "45017"   # Calhoun County
+# Calhoun County SC Delinquent Tax Collector overage lists (one text PDF a sale year, all
+# linked from one page): sale number, taxpayer, tax map number and the bid money left after
+# the taxes, held for the owner of record until five years after the sale (S.C. Code
+# 12-51-130). It is owed to former owners, so each row is OTHER with the taxpayer as role
+# 'other' (a possible claimant, not a debtor). The lists print no sale day (2023's prints one
+# in its title only), so rows are dated by the fetch; the sale number starts with the year.
+# The 2021 file prints map number and amount with nothing between them, so it is not read; its
+# five years are over.
+api: pdf
+url: https://calhouncounty.sc.gov/departments/tax-collector
+link_from:
+  page: https://calhouncounty.sc.gov/departments/tax-collector
+  pattern: 'CALHOUN-TaxColOvr_(20(?:2[2-9]|3[0-9]))\.pdf$'
+  all: true
+header: Sale#
+pdf_blocks:
+  start: '^\s*20[0-9]{7}'
+  fields:
+    sale_number: '^\s*(20[0-9]{7})'
+    taxpayer: '^\s*20[0-9]{7}\s*(.+?)\s*[0-9]{3}-[0-9]{2}-[0-9]{2}-'
+    map_number: '([0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}(?:\.[0-9]{2})?)'
+    overage: '\$\s*([0-9,]+\.[0-9]{2})'
+listed_on: listed_on
+date_field: listed_on
+uid: sale_number
+doc_type: OTHER
+doc_type_raw: Calhoun County SC tax sale overage
+amount: overage
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: taxpayer}
+  - {role: other, const: Calhoun County Delinquent Tax Collector, person_names: false}
+parcel: {kind: pin, field: map_number, strip: "-", county_fips: "45017"}
+use_restrictions: [no_commercial_name_address_lists]   # S.C. Code 30-2-50
+terms:
+  url: https://calhouncounty.sc.gov/departments/tax-collector
+  summary: "Calhoun County SC Delinquent Tax Collector overage lists, free text PDFs on the Tax Collector page, no login, CAPTCHA or fee. The page's disclaimer is about accuracy and liability and says the county pays no overage check to a third party; nothing on automated access or reuse (read 2026-12-23). State law (S.C. Code 30-2-50) bars using personal information from public records for commercial solicitation of people in South Carolina. calhouncounty.sc.gov/robots.txt allows the page and the files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

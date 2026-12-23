@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "map_number": "167-00-00-035",
+   "overage": "763.10",
+   "sale_number": "202200002",
+   "taxpayer": "TESTOWNER 562181"
+  },
+  {
+   "map_number": "176-00-01-039",
+   "overage": "95.18",
+   "sale_number": "202200045",
+   "taxpayer": "TESTOWNER 0D1EB7"
+  },
+  {
+   "map_number": "231-00-01-003",
+   "overage": "6,453.36",
+   "sale_number": "202200047",
+   "taxpayer": "TESTOWNER 5E4B93"
+  },
+  {
+   "map_number": "211-11-00-025",
+   "overage": "363.10",
+   "sale_number": "202200065",
+   "taxpayer": "TESTOWNER F34842"
+  },
+  {
+   "map_number": "079-00-01-013",
+   "overage": "7,618.65",
+   "sale_number": "202200083",
+   "taxpayer": "TESTOWNER 2EDD7F"
+  },
+  {
+   "map_number": "076-00-00-038",
+   "overage": "1,026.07",
+   "sale_number": "202200088",
+   "taxpayer": "TESTOWNER AA9AFB"
+  },
+  {
+   "map_number": "093-00-03-018",
+   "overage": "6,022.54",
+   "sale_number": "202200114",
+   "taxpayer": "TESTOWNER 679690"
+  },
+  {
+   "map_number": "118-09-01-005",
+   "overage": "728.70",
+   "sale_number": "202200121",
+   "taxpayer": "TESTOWNER 1D8014"
+  },
+  {
+   "map_number": "037-00-00-018.02",
+   "overage": "203.46",
+   "sale_number": "202200161",
+   "taxpayer": "TESTOWNER EBF21A"
+  },
+  {
+   "map_number": "069-00-03-030",
+   "overage": "1,622.14",
+   "sale_number": "202200165",
+   "taxpayer": "TESTOWNER EBA229"
+  },
+  {
+   "map_number": "118-16-10-010",
+   "overage": "1,240.40",
+   "sale_number": "202200220",
+   "taxpayer": "TESTOWNER DA96B5"
+  },
+  {
+   "map_number": "070-00-04-026",
+   "overage": "6,425.97",
+   "sale_number": "202200325",
+   "taxpayer": "TESTOWNER 6FEA1E"
+  }
+ ],
+ "url": "https://calhouncounty.sc.gov/sites/calhouncounty/files/Documents/Calhoun%20County/Departments/Tax%20Collector/Overages/CALHOUN-TaxColOvr_2022.pdf"
+}

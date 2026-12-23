@@ -781,3 +781,35 @@ def test_chatham_ga_owner_is_read_out_of_an_in_rem_file_name() -> None:
     ):
         m = rx.search(name)
         assert m and m.group(1) == "DOE JANE"
+
+
+def test_franklin_oh_and_grady_ga_excess_lists_name_the_claimant() -> None:
+    out = _fixture_rows("oh.franklin.excess_sales_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12  # one per case
+    assert {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"clerk"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+    out = _fixture_rows("ga.grady.excess_funds")
+    assert len([r for t, r in out if t == "instrument"]) == 12
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {str(r["held_on"]) for r in sales} == {"2019-06-04"}  # printed on the first row only
+
+
+def test_franklin_oh_total_line_is_not_a_case() -> None:
+    skip = load_lien_config(LIENS_DIR / "oh.franklin.excess_sales_proceeds.yaml")["skip_rows"]
+    assert re.search(skip["case_number"], "")
+    assert not re.search(skip["case_number"], "24 CV 000001")
+
+
+def test_calhoun_sc_overages_name_the_taxpayer_and_the_parcel() -> None:
+    out = _fixture_rows("sc.calhoun.tax_sale_overages")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert {r["doc_type"] for r in inst} == {"OTHER"}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 12 and all(
+        re.fullmatch(r"45017-[0-9]{10,12}(\.[0-9]{2})?", p) for p in lots
+    )
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}

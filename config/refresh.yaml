@@ -112,7 +112,8 @@ rules:
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
   # Erie, Berks and Monroe PA unclaimed tax sale funds, Lake OH sheriff's sale excess, Chatham GA excess funds,
-  # Santa Cruz and Imperial CA excess proceeds, one list a sale):
+  # Santa Cruz and Imperial CA excess proceeds, one list a sale,
+  # Franklin OH foreclosure sale proceeds, Grady GA excess funds, Calhoun SC overages):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
@@ -122,7 +123,8 @@ rules:
             fl.osceola.excess_funds, fl.volusia.excess_funds, pa.erie.excess_funds,
             pa.berks.excess_funds, pa.monroe.excess_funds, oh.lake.excess_funds,
             ga.chatham.excess_funds, ca.santa_cruz.excess_proceeds,
-            ca.imperial.excess_proceeds]
+            ca.imperial.excess_proceeds, oh.franklin.excess_sales_proceeds, ga.grady.excess_funds,
+            sc.calhoun.tax_sale_overages]
     every_hours: 168
     mode: listing
     listing_table: instrument
