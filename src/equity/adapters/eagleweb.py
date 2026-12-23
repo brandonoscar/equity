@@ -260,10 +260,17 @@ class EagleWeb(DayIndexAdapter):
                          "legal": [" ".join(d["legal"])] if d["legal"] else [],
                          "grantors": d["grantors"], "grantees": d["grantees"],
                          "refs": d["refs"]})  # fmt: skip
-        if all_pages and len(docs) >= 5 and not any(d["grantors"] or d["grantees"] for d in docs):
-            # a detail layout the parser does not read: refuse rather than store no parties
-            raise SearchRefused(f"{self.source_id}: {day}: no party read from {len(docs)} "
-                                "detail pages")  # fmt: skip
+        # A detail layout the parser does not read: refuse rather than store no parties.
+        # Counted on typed instruments only (a code mapped to a doc type other than OTHER:
+        # deeds, mortgages, liens always name parties); a batch of back-scanned images typed
+        # OTHER (Tooele's 2017-01-01: 1,055 "SCANNED IMAGES" with legal lines only) is not
+        # a broken layout.
+        typed = [d for d in docs if (spec := self.config.codes.get(str(d["code"]))) is not None
+                 and spec.doc_type != "OTHER"]  # fmt: skip
+        if all_pages and len(typed) >= 5 and not any(d["grantors"] or d["grantees"]
+                                                     for d in typed):  # fmt: skip
+            raise SearchRefused(f"{self.source_id}: {day}: no party read from {len(typed)} "
+                                "detail pages of typed instruments")  # fmt: skip
         return DaySearch(total=total, unit="documents", read=len(rows), cap=None,
                          pages=pages, docs=docs)  # fmt: skip
 

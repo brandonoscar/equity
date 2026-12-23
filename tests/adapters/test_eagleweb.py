@@ -13,6 +13,7 @@ import pytest
 from equity.adapters import day_index as di
 from equity.adapters import eagleweb as ew
 from equity.adapters.http import PoliteClient
+from equity.adapters.recorder_platform import CodeSpec
 
 BASE = "https://rec.test/recorder/"
 DAY = date(2025, 6, 2)
@@ -201,3 +202,24 @@ def test_eagleweb_stops_on_the_check_human_page() -> None:
     page = '<html><body id="PAGE_CHECK_HUMAN"><div id="middle">Verify</div></body></html>'
     assert challenge_marker(page) == 'id="PAGE_CHECK_HUMAN"'
     assert challenge_marker('<body id="PAGE_DOC_SEARCH">') is None
+
+
+def test_eagleweb_refuses_typed_instruments_without_parties_but_not_an_image_batch() -> None:
+    deed = CodeSpec("DEED", "grantor", "grantee")
+    scans = CodeSpec("OTHER", "other", "other")
+    config = dataclasses.replace(CONFIG, codes={"DEED": deed, "SCANNED IMAGES": scans})
+    bare = "<fieldset><table><tr><td>no parties</td></tr></table></fieldset>"
+
+    def adapter(kind: str) -> di.DayIndexAdapter:
+        rows = [_row(f"D{i}", kind, f"70000{i}") for i in range(6)]
+        site = Site({"results1": _results(6, rows), **{f"D{i}": bare for i in range(6)}})
+        cls = type("T", (ew.EagleWeb,), {"source_id": CONFIG.source_id, "config": config})
+        client = PoliteClient(min_interval_s=0, retries=0, transport=site.get,
+                              post_transport=site.post, sleep=lambda _s: None,
+                              now=lambda: AT)  # fmt: skip
+        built: di.DayIndexAdapter = cls(client=client)
+        return built
+
+    assert len(adapter("Scanned Images").search(DAY).docs) == 6
+    with pytest.raises(di.SearchRefused, match="no party read from 6"):
+        adapter("Deed").search(DAY)
