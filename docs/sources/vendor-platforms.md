@@ -133,8 +133,10 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
 - **Types that are guesses.** Yancey NC's `MI` is excluded as a military discharge; NC
   satisfactions (`SAT`, `SF`, `SATIS`) load as releases with neutral roles; DuProcess releases
   read lender to borrower from live rows. Each config's TODO header lists them.
-- **Judgment liens in NC and MS.** No `judgment_filings.yaml` entry: which recorded documents
-  are judgment liens there is the owner's call. Texas abstracts on eDocTec are listed.
+- **Judgment liens in NC and MS.** No `judgment_filings.yaml` entry. NC decided 2026-12-22: a
+  judgment is a lien when docketed with the clerk of superior court (G.S. 1-233), not from a
+  register of deeds recording. MS is still the owner's call. Texas abstracts on eDocTec are
+  listed.
 - **Thin rows.** DuProcess lists only the first grantor and grantee per instrument; the parcel
   id it prints stays in the legal text (no instrument-to-parcel link yet).
 - **Held.** Marion MS (new app, disclaimer not readable),
@@ -142,8 +144,9 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   counties in Michigan (rows above).
 - **Helion types.** Most counties' type lists are long (Tillamook 846, Umatilla 604) and most
   names match no reviewed mapping, so they load as OTHER until reviewed; releases and
-  reconveyances keep neutral roles. Which recorded documents are judgment liens in Oregon and
-  Nevada is left open (no `judgment_filings.yaml` entry).
+  reconveyances keep neutral roles. Judgment liens in Oregon and Nevada: decided 2026-12-22 (see `config/judgment_filings.yaml`):
+  abstracts, transcripts, extensions and assignments of a judgment are listed; Lien Record
+  Abstracts are not (the same title covers Department of Revenue tax liens).
 - **theCountyRecorder and landweb.dll traces.** Tracing either search in a browser would load
   the page's assets faster than 2 s apart on that host: the owner's call.
 - **Washington ID types.** The site lists only filter groups, so the config holds the 54 types
@@ -195,7 +198,7 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   known). Held: a browser trace would show whether the public search needs only the disclaimer
   or more; the key handshake is not worked around. Solano CA (recorderonline.solanocounty.gov)
   runs the same app and answers the same way (checked 2026-12-18); one trace would settle both.
-- **WA Digital Archives (20 counties loaded).** Decided 2026-12-22: the link-click reCAPTCHA v3 script is not a gate, and the adapter allows exactly that script on this host. Each county's document-type mapping is a draft from sampled names (most types load as OTHER until mapped). Still open: which recorded documents count as judgment liens in WA (Klickitat's JUDGEMENT, Debtor and Claimant load as `JUDGMENT_LIEN` with no `config/judgment_filings.yaml` entry), and the RCW 42.56.070(8) question on commercial use of lists of individuals (`access-rulings.md`).
+- **WA Digital Archives (20 counties loaded).** Decided 2026-12-22: the link-click reCAPTCHA v3 script is not a gate, and the adapter allows exactly that script on this host. Each county's document-type mapping is a draft from sampled names (most types load as OTHER until mapped). Judgment liens decided 2026-12-22: a WA superior court judgment is a lien from entry (RCW 4.56.190-.200), so recorded judgments get no `config/judgment_filings.yaml` entry; they stay typed `JUDGMENT_LIEN` in `instrument_year` (and a filing row needs a recorded date the archive does not give). Still open: the RCW 42.56.070(8) question on commercial use of lists of individuals (`access-rulings.md`).
 - **Sarpy NE history.** RODLookup is indexed only to 2026-03-11 and needs its date picker traced
   (access-rulings.md); the current index is on Tyler behind an account.
 - **Skagit WA terms.** The county-built recording search (classic.skagitcountywa.gov/search/Recording)
@@ -210,16 +213,17 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
 - **Missoula MT liens.** Montana dockets judgment liens with the district court clerk (MCA 25-9-301), so JUD (Judgment) stays COURT_ORDER and gets no judgment_filings.yaml entry; ATT (attachments and writs), CTL (county tax lien), LM (liens miscellaneous) and NRL stay OTHER until you rule. FTL (13 in 2025 H1) names the IRS on the grantor side; ML (26) names the claimant on the grantor side.
 - **Surry NC liens.** North Carolina dockets judgment liens with the clerk of superior court (G.S. 1-233), so JGMT and JGMTNPF (judgments recorded with the register of deeds) stay COURT_ORDER with no judgment_filings.yaml entry; LIEN and FORC stay OTHER until you rule. SEP AGMT, MEMO SEP and DS (separation agreements) are excluded as SEP/A is in the BIS counties.
 - **Burlington NJ load cost and liens.** PRESS can only be read one document type at a time, so loading 2016-12 to now is about 140 hours of one-connection crawling (a month about 70 minutes; the monthly refresh the same). Run the backfill, or load only recent years first? Judgments (JUDG, FJD, CCJ, COJ, AMJ, AJUD) stay COURT_ORDER with no judgment_filings.yaml entry (a docketed Superior Court judgment is a statewide lien, N.J.S.A. 2A:16-1); TSL (tax sale certificate), CL, MCL, CLN, NUB, WAR, WOE and WLF (welfare lien) stay as drafted until you rule. CRIM, DYFS, MSR, SHR, MGB and SHB are excluded.
-- **Dutchess NY judgments and liens.** Transcript of Judgment, Clerk's Minutes Judgment (C) and Default Judgment are typed JUDGMENT_LIEN (debtor/creditor) as Erie's judgment family is; no judgment_filings.yaml entry was added. Delinquent Taxes (and - Pok), Tax Sale, UCC, Notice of Lien, Condo/HOA lien and the other statutory liens stay OTHER until read. Public Welfare Lien is kept (OTHER); Hospital and Medicaid liens are excluded as medical. The Sat flag (party satisfied) is kept in the source record only. Confirm, or say which to change.
-- **Clatsop OR liens.** Distraint warrants (2152) and Lien Record Abstracts (2200) are typed TAX_LIEN_STATE with the state as creditor (read from live rows); the Employment Department writ (2651), unemployment-insurance (2642) and workers-compensation (2643) liens are typed but keep other/other; no judgment_filings.yaml entry. The API publishes no type list, so types not among the 105 seen load as OTHER with an unknown_doc_code issue until added. Confirm, or say which to change.
-- **Cowlitz WA liens and judgments.** JMT (Judgement) is COURT_ORDER (debtor first on 36 of 60 rows, person > person on 18), as wa.chelan maps JUDGE; LIEN and SWL (Sewer Water Lien) are STATUTORY_LIEN debtor/creditor (debtor > government 72 of 80 and 54 of 60); FTLIEN is TAX_LIEN_FEDERAL debtor/creditor. No judgment_filings.yaml entry: which WA documents are judgment liens is yours. Marriage, death and name-change records are dropped.
-- **Greenwood SC liens.** SC Tax Lien is typed TAX_LIEN_STATE with the taxpayer as debtor and the Department of Revenue (named on the to side) as creditor; Fed Tax Lien names no IRS party on either side, so it keeps other/other; Notice of Lien, Foreclosure and Other Mortgage load as OTHER; no judgment_filings.yaml entry. Types not among the 46 seen load as OTHER with an unknown_doc_code issue. Confirm, or say which to change.
+- **Dutchess NY judgments and liens.** Transcript of Judgment, Clerk's Minutes Judgment (C) and Default Judgment are typed JUDGMENT_LIEN (debtor/creditor) as Erie's judgment family is; listed in judgment_filings.yaml 2026-12-22 (docketed, docketed, transcript). Delinquent Taxes (and - Pok), Tax Sale, UCC, Notice of Lien, Condo/HOA lien and the other statutory liens stay OTHER until read. Public Welfare Lien is kept (OTHER); Hospital and Medicaid liens are excluded as medical. The Sat flag (party satisfied) is kept in the source record only. Confirm, or say which to change.
+- **Clatsop OR liens.** Distraint warrants (2152) and Lien Record Abstracts (2200) are typed TAX_LIEN_STATE with the state as creditor (read from live rows); the Employment Department writ (2651), unemployment-insurance (2642) and workers-compensation (2643) liens are typed but keep other/other; no judgment_filings.yaml entry (decided 2026-12-22: none of its seen types is a judgment). The API publishes no type list, so types not among the 105 seen load as OTHER with an unknown_doc_code issue until added. Confirm, or say which to change.
+- **Cowlitz WA liens and judgments.** JMT (Judgement) is COURT_ORDER (debtor first on 36 of 60 rows, person > person on 18), as wa.chelan maps JUDGE; LIEN and SWL (Sewer Water Lien) are STATUTORY_LIEN debtor/creditor (debtor > government 72 of 80 and 54 of 60); FTLIEN is TAX_LIEN_FEDERAL debtor/creditor. No judgment_filings.yaml entry (decided 2026-12-22: a WA judgment is a lien from entry, RCW 4.56.190, not from recording). Marriage, death and name-change records are dropped.
+- **Greenwood SC liens.** SC Tax Lien is typed TAX_LIEN_STATE with the taxpayer as debtor and the Department of Revenue (named on the to side) as creditor; Fed Tax Lien names no IRS party on either side, so it keeps other/other; Notice of Lien, Foreclosure and Other Mortgage load as OTHER; no judgment_filings.yaml entry (decided 2026-12-22: none of its seen types is a judgment). Types not among the 46 seen load as OTHER with an unknown_doc_code issue. Confirm, or say which to change.
 - **Shelby TN court decrees.** CRTD (COURT DECREE) is the largest type, 222 of 728 documents on
   2025-06-02: people on the grantor side, 30 distinct organizations (banks, debt buyers, finance
   companies) on the grantee side, no legal description. Tennessee judgment liens are made by
   recording a certified copy of the judgment with the register (T.C.A. 25-5-101), so these look
-  like recorded money judgments. Loaded as COURT_ORDER with other/other roles; whether to list
-  them in judgment_filings.yaml (debtor = grantor) is the owner's call.
+  like recorded money judgments. Loaded as COURT_ORDER with other/other roles; listed in
+  judgment_filings.yaml 2026-12-22 as certified_copy (a filing claims a recorded decree, not a
+  money judgment).
 - **Phase 2 or 3 channels seen.** Logan Systems and the EagleWeb, masslandrecords,
   nylandrecords and Delta counties would need the office's own bulk export or a records
   request; Judici sells civil dispositions (above). Nothing was sent.
