@@ -760,6 +760,24 @@ def test_pin_rewrite_and_backslash_links(tmp_path: Path) -> None:
     ]
 
 
+def test_pin_rewrites_apply_in_turn(tmp_path: Path) -> None:
+    """Mobile AL prints '.XXX' for the layer's '.000' and '.01X' for its '.01'."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/l.xlsx", portal=None, dataset=None,
+               county_fips="01097", state="AL", released_on=None, listed_on="listed",
+               date_field="listed", uid="pin",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "01097",
+                       "rewrite": [{"pattern": "\\.XXX$", "replace": ".000"},
+                                   {"pattern": "X$", "replace": ""}]},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Pin", "Owner"], ["0208280000002.XXX", "A SMITH PROPERTIES LLC"],
+                  ["0208280000002.01X", "B JONES PROPERTIES LLC"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
+        "01097-0208280000002.000",
+        "01097-0208280000002.01",
+    ]
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,
