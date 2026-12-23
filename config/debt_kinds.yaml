@@ -390,6 +390,11 @@ sources:
   vt.shrewsbury.delinquent_taxes: tax_delinquency
   vt.warren.delinquent_taxes: tax_delinquency
   vt.west_fairlee.delinquent_taxes: tax_delinquency
+  me.durham.outstanding_taxes: tax_delinquency
+  vt.dorset.delinquent_taxes: tax_delinquency
+  me.chelsea.unpaid_real_estate_2024: tax_delinquency
+  me.bar_harbor.unpaid_real_estate: tax_delinquency
+  me.arundel.tax_liens_2024: tax_delinquency
   va.franklin.delinquent_taxes: tax_delinquency
   va.charles_city.delinquent_real_estate: tax_delinquency
   va.amelia.delinquent_business_license: tax_delinquency

@@ -346,3 +346,14 @@ row was checked on 2026-12-22 with the declared user agent.
 | Accomack, Craig, Northumberland and Pittsylvania VA county sites | Out | Bot challenge page (2026-12-23) |
 | Albemarle, Augusta, Bedford, Clarke, Highland and Nelson VA county sites | Out | HTTP 403 to the declared user agent (2026-12-23) |
 | Campbell, Essex, Fluvanna, Giles, Isle of Wight, James City, Lee, Northampton, Patrick, Prince Edward, Rappahannock and Rockbridge VA county sites | Out | robots.txt disallows the site or could not be read (2026-12-23) |
+| Appomattox, Bath, Bland, Brunswick, Buchanan, Buckingham, Caroline, Carroll, Chesterfield, Dickenson, Goochland, Grayson, Greensville, Halifax, Hanover, King William, Lancaster, Louisa, Madison, Mathews, Mecklenburg, Middlesex, Nottoway, Orange, Page, Pulaski, Richmond County, Rockingham, Scott, Smyth, Spotsylvania, Surry and Sussex VA county sites | Not loaded | Searched for a delinquent tax list; none found (2026-12-23) |
+| Botetourt VA | Not loaded | Only an August 2023 sale notice found (2026-12-23) |
+| Powhatan and Shenandoah VA tax sales | Not loaded | Sales run through a law firm or auction site; no list on the county site; Shenandoah's sale page not opened (2026-12-23) |
+| King George VA eservices; Dinwiddie VA tax subdomain; Staunton VA | Out | robots.txt disallows the path (2026-12-23) |
+| Lynchburg and Portsmouth VA city sites | Out | Bot challenge page (2026-12-23) |
+| Hampton and Williamsburg VA city sites | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Harrisonburg, Petersburg, Newport News, Chesapeake and Suffolk VA | Not loaded | No delinquent list found on the city site (2026-12-23) |
+| Mendon, Carver, Berlin, Goshen, Freetown, North Reading, Reading, Falmouth, Paxton, Heath, Palmer, Wellfleet, Wilbraham and Montgomery MA tax taking notices | Not loaded | Published as scanned images with no text (2026-12-23) |
+| Middleborough MA | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Naples ME (April 2024), Caribou ME (December 2023) and Fair Haven VT (June 2024) tax lists | Not loaded | Lists too old to state what is owed now (2026-12-23) |
+| Gorham and Sedgwick ME town sites | Out | Bot challenge page (2026-12-23) |
