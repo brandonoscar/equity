@@ -13,6 +13,7 @@ county_fips: "40109"   # Oklahoma County
 # second line of an entry ('DBA' and a trade name, or a second name with no label) is kept as
 # printed and not made a debtor. No address, parcel or tax year is printed per entry. In no
 # matching run.
+min_interval_s: 2.0
 api: listing
 parser: okco_personal
 url: https://oklahomacounty.org/Treasurer

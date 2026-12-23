@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import zipfile
 from datetime import UTC, date, datetime
 from types import SimpleNamespace
@@ -18,6 +19,7 @@ from equity.adapters.tx.district_delinquent import (
     TRW,
     AngelinaDelinquent,
     BellDelinquent,
+    BrownDelinquent,
     CalhounDelinquent,
     HoodDelinquent,
     KendallDelinquent,
@@ -188,7 +190,7 @@ def test_the_newest_prior_year_roll_is_read() -> None:
                  (TrinityDelinquent, "DTR-AS-OF-11.02.2026.zip")):  # fmt: skip
         page = f'<a href="{up}2026-PAID-UNPAID.zip">Roll</a><a href="{up}{f}">Delinquent</a>'
         assert (newest_export(page, c.page, c.link) or "").endswith(f)
-    assert len({c.county for c in DISTRICT_DELINQUENT}) == 8
+    assert len({c.county for c in DISTRICT_DELINQUENT}) == 9
 
 
 def test_bell_condensed_roll() -> None:
@@ -211,3 +213,10 @@ def test_bell_condensed_roll() -> None:
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["48027-5"]
     with pytest.raises(ValueError, match="does not read"):
         bell_accounts([head, [*a[:3], "202", *a[4:]]])
+
+
+def test_brown_link_and_member() -> None:
+    assert BrownDelinquent.link.search("/f/2026/12/Brown-CAD-Delq-12-8-2026-with-Layout.zip")
+    names = ["brown cad delq 12-8-2026.txt", "brown cad delq totals 12-8-2026.txt"]
+    assert [n for n in names if re.fullmatch(BrownDelinquent.member, n)] == names[:1]
+    assert re.fullmatch(CalhounDelinquent.member, "coll_dat.txt")

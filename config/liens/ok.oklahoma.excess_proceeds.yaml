@@ -8,6 +8,7 @@ county_fips: "40109"   # Oklahoma County
 # to an owner, so each row is OTHER (amount = the balance still held) and a forced_sale with its
 # surplus, paid where all of it was picked up. The ledger prints the resale year only, so a row is
 # dated January 1 of it.
+min_interval_s: 2.0
 api: listing
 parser: okco_excess
 url: https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp

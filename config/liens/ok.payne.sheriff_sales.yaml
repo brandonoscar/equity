@@ -6,6 +6,7 @@ county_fips: "40119"   # Payne County (Stillwater)
 # sales on 2026-12-23. No party is named. One EXECUTION instrument per case cell, dated by the
 # sale. No amount: the bid is two thirds of the appraisal, not the debt. Upcoming sales only:
 # snapshotted daily (config/refresh). In no run's debtors.
+min_interval_s: 2.0
 api: listing
 parser: payne_sales
 url: https://paynecountyok.gov/sheriff-sale

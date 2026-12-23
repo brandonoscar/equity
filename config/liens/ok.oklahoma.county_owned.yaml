@@ -7,6 +7,7 @@ county_fips: "40109"   # Oklahoma County
 # dated by the day the list was read. OTHER, offered by the county, and a tax-sale stage 'struck
 # off'. 184 of the addresses are placeholders ('0 UNKNOWN OKC'), so the address is kept in the
 # source record only. 170 of the 193 accounts are in ok.oklahoma.parcels.
+min_interval_s: 2.0
 api: listing
 parser: okco_owned
 url: https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp

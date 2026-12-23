@@ -2182,6 +2182,7 @@ STATES: dict[str, dict[str, Any]] = {
     # roll; an account's district property id is PROP_ID in the statewide parcels.
     "TX-CAD-TAX": {"debtors": ["tx.angelina.tax_roll_delinquent",
                                "tx.bell.tax_roll_delinquent",
+                               "tx.brown.tax_roll_delinquent",
                                "tx.calhoun.tax_roll_delinquent",
                                "tx.gillespie.tax_roll_delinquent",
                                "tx.hood.tax_roll_delinquent",

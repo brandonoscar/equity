@@ -9,6 +9,7 @@ county_fips: "48361"   # Orange County
 # parcel id of tx.statewide.parcels: no parcel is linked, so no tax-sale stage is recorded. The
 # property tax sales page still links a list of 2026-02-26; the newer one is on the property
 # taxes page, which is read here.
+min_interval_s: 2.0
 api: listing
 parser: orange_trust
 url: https://www.co.orange.tx.us/departments/taxassessor-collector/property-taxes

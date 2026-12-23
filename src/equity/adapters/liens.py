@@ -1204,7 +1204,8 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        gap = float(self.config.get("min_interval_s") or 1.0)
+        self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
         self._site_links: dict[str, list[tuple[str, str]]] = {}
 
     def source_row(self) -> Mapping[str, Any]:

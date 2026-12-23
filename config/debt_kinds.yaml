@@ -408,6 +408,7 @@ sources:
   tx.hood.tax_roll_delinquent: tax_delinquency
   tx.kendall.tax_roll_delinquent: tax_delinquency
   tx.bell.tax_roll_delinquent: tax_delinquency
+  tx.brown.tax_roll_delinquent: tax_delinquency
   tx.calhoun.tax_roll_delinquent: tax_delinquency
   tx.trinity.tax_roll_delinquent: tax_delinquency
   tx.walker.tax_roll_delinquent: tax_delinquency

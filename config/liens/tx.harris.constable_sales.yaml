@@ -13,6 +13,7 @@ county_fips: "48201"   # Harris County (Houston)
 # which. No amount: a minimum bid is capped at the adjudged value (Tax Code 34.01), so it is not
 # the debt. The page holds one month, so it is snapshotted daily (config/refresh). In no run's
 # debtors: it states no debt amount, and the same taxes may be in tx.harris.delinquent_taxes.
+min_interval_s: 2.0
 api: listing
 parser: hctax_sales
 url: https://www.hctax.net/Property/listings/taxsalelisting

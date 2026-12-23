@@ -1,12 +1,12 @@
-"""Delinquent tax rolls that seven Texas districts collecting their county's property tax
-(Bell, Calhoun, Gillespie, Hood, Kendall, Trinity and Walker) and one county tax office
+"""Delinquent tax rolls that eight Texas districts collecting their county's property tax
+(Bell, Brown, Calhoun, Gillespie, Hood, Kendall, Trinity and Walker) and one county tax office
 (Angelina) post with their downloads (all read 2026-12-23). Each account with
 past-due tax is one instrument owed by its owner, as in equity.adapters.tx.tarrant_taxroll,
 whose normalization is shared: TAX_LIEN_STATE dated January 1 of the earliest unpaid year, or
 COURT_ORDER dated the judgment where the roll prints one. Amounts are the base tax still due,
 without penalty, interest or fees.
 
-  tx.calhoun, tx.gillespie, tx.trinity, tx.walker   the PACS collection export:
+  tx.brown, tx.calhoun, tx.gillespie, tx.trinity, tx.walker   the PACS collection export:
       coll_dat.txt, one 1,457-byte record per bill (layout
       'True Automation Collection Transfer File Layout 8.0.50.x', in Gillespie's zip).
       Amounts are in cents; an account's bills are summed, credits included. None prints
@@ -335,8 +335,28 @@ class DistrictDelinquent(TarrantTaxRollDelinquent):
 
 
 class PacsDelinquent(DistrictDelinquent):
+    member: ClassVar[str] = r"coll_dat\.txt"
+
     def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
-        return pacs_accounts(RemoteZip(self.ranges, url).lines("coll_dat.txt"), today)
+        z = RemoteZip(self.ranges, url)
+        [name] = [n for n in z.members() if re.fullmatch(self.member, n)]
+        return pacs_accounts(z.lines(name), today)
+
+
+class BrownDelinquent(PacsDelinquent):
+    source_id: ClassVar[str] = "tx.brown.tax_roll_delinquent"
+    county: ClassVar[str] = "48049"
+    label: ClassVar[str] = "Brown County"
+    creditor: ClassVar[str] = "Brown County Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://brown-cad.org/downloads/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/Brown-CAD-Delq-[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Brown County Appraisal District Downloads page: free zips, no login, CAPTCHA or fee; no "
+        "limit on use or automated access stated there, and no terms-of-use page linked from it. "
+        "robots.txt (2xx) disallows only /wp-admin/."
+    )
+    member: ClassVar[str] = r"brown cad delq [\d-]+\.txt"  # names come lowercased
 
 
 class BellDelinquent(DistrictDelinquent):
@@ -509,6 +529,6 @@ class AngelinaDelinquent(DistrictDelinquent):
         return trw_accounts(resp.content)
 
 
-DISTRICT_DELINQUENT = (AngelinaDelinquent, BellDelinquent, CalhounDelinquent, GillespieDelinquent,
-                       HoodDelinquent, KendallDelinquent, TrinityDelinquent,
-                       WalkerDelinquent)  # fmt: skip
+DISTRICT_DELINQUENT = (AngelinaDelinquent, BellDelinquent, BrownDelinquent,
+                       CalhounDelinquent, GillespieDelinquent, HoodDelinquent,
+                       KendallDelinquent, TrinityDelinquent, WalkerDelinquent)  # fmt: skip

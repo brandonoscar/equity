@@ -7,6 +7,7 @@ county_fips: "40143"   # Tulsa County
 # address (most print 'UNKNOWN ADDRESS'), the date the county acquired the parcel and, once set,
 # the sale date and first bid. No owner is named. OTHER, offered by the county, dated by the
 # acquisition, and a tax-sale stage 'struck off' on that date.
+min_interval_s: 2.0
 api: listing
 parser: tulsa_owned
 url: https://www2.tulsacounty.org/treasurerlegacy/trcommsale/

@@ -142,7 +142,17 @@ residential_land_use:
   tx.camp.cad_roll: *texas_ptad
   tx.dimmit.cad_roll: *texas_ptad
   tx.gillespie.cad_roll: *texas_ptad
+  tx.howard.cad_roll: *texas_ptad
   tx.kimble.cad_roll: *texas_ptad
+  tx.kenedy.cad_roll: *texas_ptad
+  tx.lavaca.cad_roll: *texas_ptad
+  tx.mason.cad_roll: *texas_ptad
+  tx.newton.cad_roll: *texas_ptad
+  tx.shackelford.cad_roll: *texas_ptad
+  tx.shelby.cad_roll: *texas_ptad
+  tx.titus.cad_roll: *texas_ptad
+  tx.upshur.cad_roll: *texas_ptad
+  tx.yoakum.cad_roll: *texas_ptad
   tx.trinity.cad_roll: *texas_ptad
   tx.walker.cad_roll: *texas_ptad
   tx.wilson.cad_roll: *texas_ptad

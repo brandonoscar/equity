@@ -8,6 +8,7 @@ county_fips: "40143"   # Tulsa County
 # certificate. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER
 # (amount = the balance still held) and a forced_sale with its surplus, paid where nothing is
 # left. The list prints the sale year only, so a row is dated January 1 of it.
+min_interval_s: 2.0
 api: listing
 parser: tulsa_excess
 url: https://www2.tulsacounty.org/treasurer/properties-for-sale/june-real-estate-auction/

@@ -11,6 +11,7 @@ county_fips: "48245"   # Jefferson County (Beaumont)
 # value. The account is the tax office's number; tx.jefferson.parcels is keyed by another id,
 # so no parcel is linked. Resale lists of struck-off property are a separate file, not read.
 # In no matching run.
+min_interval_s: 2.0
 api: listing
 parser: jeffco_sales
 url: https://jeffcotax.com/property-tax/delinquent-tax-sale/

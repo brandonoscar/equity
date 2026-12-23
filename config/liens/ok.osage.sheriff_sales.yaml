@@ -7,6 +7,7 @@ county_fips: "40113"   # Osage County (Pawhuska)
 # instrument per case (a sheriff's sale under the court's judgment), dated by the sale. No
 # amount: the appraisal is not the debt. Upcoming sales only: snapshotted daily (config/refresh).
 # In no run's debtors: a surname alone matches too many people.
+min_interval_s: 2.0
 api: listing
 parser: osage_sales
 url: https://www.osagecountyok.gov/osage-county-sheriff-sales/

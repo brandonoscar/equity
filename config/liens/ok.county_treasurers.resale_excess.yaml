@@ -23,6 +23,7 @@ county_fips: "40"   # 15 counties; each row's county comes from its site (county
 # Only the documents are read, never the site's tax-roll pages (see ok.county_treasurers.tax_resale).
 # Dated by the resale date the list prints, else its latest printed date, else January 1 of the
 # year in the file's name. One row per county, year and tax roll id (parcel id where none).
+min_interval_s: 2.0
 api: listing
 parser: ok_excess
 url: https://oktaxrolls.com/

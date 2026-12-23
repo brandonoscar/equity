@@ -7,6 +7,7 @@ county_fips: "48455"   # Trinity County
 # the unit that holds it, the legal description and the state code. No former owner, price or
 # sale date is printed, so a row is dated by the list. OTHER, offered by the holder, with a
 # tax-sale stage 'struck off' on the list's date.
+min_interval_s: 2.0
 api: listing
 parser: trinity_resale
 url: https://trinitycad.net/resale-property-information/

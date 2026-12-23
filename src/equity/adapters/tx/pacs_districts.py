@@ -256,6 +256,143 @@ class HillCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
+class KenedyCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.kenedy.cad_roll"
+    county: ClassVar[str] = "48261"
+    label: ClassVar[str] = "Kenedy CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://kenedycad.org/forms-2/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Kenedy County Appraisal District Forms page: free zips, no login, CAPTCHA or fee. No "
+        "limit on use or automated access stated there, and no terms-of-use page linked from "
+        "it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class LavacaCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.lavaca.cad_roll"
+    county: ClassVar[str] = "48285"
+    label: ClassVar[str] = "Lavaca CAD"
+    slices: ClassVar[int] = 3
+    page: ClassVar[str] = "https://lavacacad.com/certified-appraisal-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Roll$", re.I)
+    terms: ClassVar[str] = (
+        "Lavaca County Appraisal District Certified Appraisal Rolls page: free zips, no login, "
+        "CAPTCHA or fee. No limit on use or automated access stated there, and the site's "
+        "privacy policy names none. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class MasonCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.mason.cad_roll"
+    county: ClassVar[str] = "48319"
+    label: ClassVar[str] = "Mason CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://masoncad.org/tnt-data/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Mason County Appraisal District TNT Data page: free zips, no login, CAPTCHA or fee. No "
+        "limit on use or automated access stated there, and no terms-of-use page linked from "
+        "it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class NewtonCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.newton.cad_roll"
+    county: ClassVar[str] = "48351"
+    label: ClassVar[str] = "Newton CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://newtoncad.org/certified-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Newton County Appraisal District Certified Rolls page: free zips, no login, CAPTCHA or "
+        "fee. No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class ShackelfordCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.shackelford.cad_roll"
+    county: ClassVar[str] = "48417"
+    label: ClassVar[str] = "Shackelford CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://shackelfordcad.com/appraisal-roll-downloads"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Shackelford County Appraisal District Appraisal Roll Downloads page: free zips, no "
+        "login, CAPTCHA or fee. No limit on use or automated access stated there, and no terms- "
+        "of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class ShelbyCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.shelby.cad_roll"
+    county: ClassVar[str] = "48419"
+    label: ClassVar[str] = "Shelby CAD"
+    slices: ClassVar[int] = 3
+    page: ClassVar[str] = "https://www.shelbycad.com/open-records"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^Certified Roll - (20\d\d)", re.I)
+    terms: ClassVar[str] = (
+        "Shelby County Appraisal District Open Records page: free zips, no login, CAPTCHA or "
+        "fee. No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) allows the page and the files."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class TitusCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.titus.cad_roll"
+    county: ClassVar[str] = "48449"
+    label: ClassVar[str] = "Titus CAD"
+    slices: ClassVar[int] = 2
+    page: ClassVar[str] = "https://titus-cad.org/download-data/"
+    title: ClassVar[re.Pattern[str]] = re.compile(
+        r"^(20\d\d) Certified (?:as of|Information)", re.I
+    )
+    terms: ClassVar[str] = (
+        "Titus County Appraisal District Download Data page: free zips, no login, CAPTCHA or "
+        "fee. No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class UpshurCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.upshur.cad_roll"
+    county: ClassVar[str] = "48459"
+    label: ClassVar[str] = "Upshur CAD"
+    slices: ClassVar[int] = 4
+    page: ClassVar[str] = "https://upshur-cad.org/certified-appraisal-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Roll", re.I)
+    terms: ClassVar[str] = (
+        "Upshur County Appraisal District Certified Appraisal Rolls page: free zips, no login, "
+        "CAPTCHA or fee. No limit on use or automated access stated there, and no terms-of-use "
+        "page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class YoakumCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.yoakum.cad_roll"
+    county: ClassVar[str] = "48501"
+    label: ClassVar[str] = "Yoakum CAD"
+    slices: ClassVar[int] = 3
+    page: ClassVar[str] = "https://yoakumcad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Yoakum County Appraisal District Data Downloads page: free zips, no login, CAPTCHA or "
+        "fee. No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
 class MedinaCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.medina.cad_roll"
     county: ClassVar[str] = "48325"
@@ -399,6 +536,21 @@ class GillespieCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
+class HowardCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.howard.cad_roll"
+    county: ClassVar[str] = "48227"
+    label: ClassVar[str] = "Howard CAD"
+    slices: ClassVar[int] = 6
+    page: ClassVar[str] = "https://howardcad.org/appraisal-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"^(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Howard County Appraisal District Appraisal Rolls page: free zips, no login, CAPTCHA or "
+        "fee. No limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
 class KimbleCadRoll(PacsCadRoll):
     source_id: ClassVar[str] = "tx.kimble.cad_roll"
     county: ClassVar[str] = "48267"
@@ -464,6 +616,8 @@ class WilsonCadRoll(PacsCadRoll):
 
 PACS_ROLLS = (
     AngelinaCadRoll, AransasCadRoll, BeeCadRoll, BrazosCadRoll, CalhounCadRoll, CampCadRoll,
-    DimmitCadRoll, GillespieCadRoll, HardinCadRoll, HillCadRoll, KaufmanCadRoll,
-    KimbleCadRoll, MedinaCadRoll, SanPatricioCadRoll, TrinityCadRoll,
-    WalkerCadRoll, WallerCadRoll, WashingtonCadRoll, WilsonCadRoll)  # fmt: skip
+    DimmitCadRoll, GillespieCadRoll, HardinCadRoll, HillCadRoll, HowardCadRoll, KaufmanCadRoll,
+    KenedyCadRoll, KimbleCadRoll, LavacaCadRoll, MasonCadRoll, MedinaCadRoll, NewtonCadRoll,
+    SanPatricioCadRoll, ShackelfordCadRoll, ShelbyCadRoll, TitusCadRoll, TrinityCadRoll,
+    UpshurCadRoll, WalkerCadRoll, WallerCadRoll, WashingtonCadRoll, WilsonCadRoll,
+    YoakumCadRoll)  # fmt: skip

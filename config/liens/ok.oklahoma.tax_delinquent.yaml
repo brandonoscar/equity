@@ -12,6 +12,7 @@ county_fips: "40109"   # Oklahoma County
 # The account is the county's own parcel number with R before it (19,044 of 19,079 are in
 # ok.oklahoma.parcels). 21 entries described with no lot line have name and land printed
 # together, so no owner is read from them. No property or mailing address is printed.
+min_interval_s: 2.0
 api: listing
 parser: okco_delinquent
 url: https://oklahomacounty.org/Treasurer
