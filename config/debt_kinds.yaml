@@ -511,6 +511,7 @@ sources:
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
   mn.sherburne.foreclosure_sales: foreclosure
+  mn.winona.foreclosure_sales: foreclosure
   wi.manitowoc.sheriff_sales: foreclosure
   wi.columbia.sheriff_sales: foreclosure
   wi.ozaukee.sheriff_sales: foreclosure
