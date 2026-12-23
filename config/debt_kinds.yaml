@@ -286,6 +286,7 @@ sources:
   wa.chelan.recorder_index: recorded_judgment_or_lien
   wa.douglas.recorder_index: recorded_judgment_or_lien
   fl.osceola.recorder_index: recorded_judgment_or_lien
+  ri.cumberland.recorder_index: recorded_judgment_or_lien
   ca.modoc.recorder_index: recorded_judgment_or_lien
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
@@ -353,6 +354,11 @@ sources:
   ca.ftb.top500_personal: tax_lien
   ca.ftb.top500_corporate: tax_lien
   ca.cdtfa.top500: tax_delinquency
+  md.washington.tax_sale_2026: tax_lien
+  ma.lowell.tax_title: tax_lien
+  ma.randolph.tax_title: tax_lien
+  ma.dor.tax_delinquent_individuals: tax_delinquency
+  ma.dor.tax_delinquent_businesses: tax_delinquency
   vt.tax.top100_individuals: tax_delinquency
   vt.tax.top100_businesses: tax_delinquency
   de.revenue.top_delinquent_business: tax_delinquency
@@ -500,6 +506,9 @@ sources:
   sc.york.tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order
   va.fauquier.delinquent_taxes: tax_delinquency
+  va.fairfax_city.delinquent_real_estate: tax_delinquency
+  va.fairfax_city.delinquent_personal_property: tax_delinquency
+  va.colonial_heights.delinquent_real_estate: tax_delinquency
   wv.bluefield.tax_delinquent: tax_delinquency
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency
