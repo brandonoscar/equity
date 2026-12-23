@@ -1,0 +1,31 @@
+source_id: la.st_james.last_sale
+state: LA
+county_fips: "22093"
+# St. James Parish LA Assessor's parcel layer (10,489 rows, 3,536 with a purchase price on
+# 2026-12-23): each parcel's last recorded transfer, read only where it has a price and its
+# instrument type is a conveyance (plats, splits, corrections, successions, mortgages and blank
+# types are not read). Instrument, Book and Page are the conveyance references. No seller or buyer
+# is published. One DEED instrument per parcel and transfer date, no parties, the price as
+# consideration, linked to 22093-<PIN>: the la.st_james.parcels key (that layer's config is on
+# branch claude/county-parcels-r2-1797615061; it writes the last deed without its price).
+# Only sales dated 2016-12-11 on are read (the project's data window).
+api: arcgis
+layer_url: https://services7.arcgis.com/UgFir2NPOBP6GiJV/arcgis/rest/services/Tax_Parcels_View_2/FeatureServer/0
+where: "Purchase_P > 0 AND Instrume_1 IN ('ACT OF CONVEYANCE', 'DONATION', 'QUITCLAIM', 'WARRANTY DEED', 'SHERIFF''S DEED', 'TRUST DEED', 'CREDIT DEED', 'CASH DEED', 'COMMUNITY PROPERTY SETTLEMENT') AND TransferDa >= DATE '2016-12-11'"
+order_by: [FID]
+select: [FID, PIN, TransferDa, Purchase_P, Instrument, Book, Page, Instrume_1]
+date_field: TransferDa
+partition: year
+first_year: 2016     # the data window starts 2016-12-11 (see where)
+uid: [PIN, TransferDa]
+doc_type: DEED
+doc_type_raw: {field: Instrume_1}
+consideration: Purchase_P
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "22093"}   # = la.st_james.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c6e53db434894612af2c6251884240af
+  summary: "St. James Parish Assessor's Office hosted parcel layer (account adam.babin), public hosted feature service, no login, token or fee. No item description, licence, copyright or access text (item read 2026-12-18 on branch claude/county-parcels-r2-1797615061, layer read 2026-12-23): no terms found, and none that bar automated or bulk use. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free
