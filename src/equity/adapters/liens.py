@@ -156,7 +156,8 @@ Config keys:
                       {tab: [a, b]} (two titles printed over each other's column), split
                       {tab: {field, pattern}} (one cell holding several values, by the
                       pattern's named groups), blanks {field: regex} (placeholders read as
-                      blank)}. `banner` is the text above the titles
+                      blank), banner (a regex the text above every tab's titles must match;
+                      its named groups, e.g. the tax year, become fields)}
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
@@ -780,13 +781,17 @@ def xlsx_tabs(content: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     fields = list(dict.fromkeys([*titles, *extra]))
     blanks = {str(f): re.compile(str(p), re.I) for f, p in (spec.get("blanks") or {}).items()}
     head = int(spec["header_row"])
-    out = [[str(spec["field"]), "banner", *fields]]
+    above = re.compile(str(spec.get("banner", "")))
+    out = [[str(spec["field"]), "banner", *above.groupindex, *fields]]
     for tab in map(str, spec["only"]):
         if tab not in tabs:
             raise LienConfigError(f"the workbook has no tab {tab!r}")
         sheet = book.get_sheet_by_index(tabs[tab]).to_python(skip_empty_area=False)
         rows = [[_cell_text(v).strip() for v in row] for row in sheet]
         banner = " ".join(c for r in rows[:head] for c in r if c)
+        found = above.search(banner)
+        if found is None:
+            raise LienConfigError(f"tab {tab!r}: its title does not match the config's banner")
         at: dict[str, int] = {}
         for i, title in enumerate(rows[head] if len(rows) > head else []):
             name = next((f for f, rx in titles.items() if rx.search(title)), None)
@@ -809,7 +814,7 @@ def xlsx_tabs(content: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for f, rx in blanks.items():
                 if rx.fullmatch(got.get(f, "")):
                     got[f] = ""
-            out.append([tab, banner, *(got.get(f, "") for f in fields)])
+            out.append([tab, banner, *found.groups(""), *(got.get(f, "") for f in fields)])
     return out
 
 

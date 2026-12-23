@@ -443,16 +443,18 @@ def test_xlsx_tabs_reads_one_tab_per_county() -> None:
     head = ["BILL #", "PROPERTY OWNER NAME", "PROPERTY ADDRESS", "MAP #"]
     book = _xlsx([], sheets=[
         ("Adair ", [["Adair County 2025 Bills"], head, ["7", "TESTOWNER A", "0", "1-2"]]),
-        ("Hopkins", [["Hopkins County 2025 Bills"], head,
+        ("Hopkins", [["Hopkins County 2025  Bills"], head,
                      ["8", "MAIN ST", "TESTOWNER B (NA)", "M-1"]]),
         ("Hardin", [["Hardin County 2025 Bills"], [*head[:2], "Property Adress and Map"],
                     ["9", "TESTOWNER C", "MAP ID:3-4. Subd:X   5 ELM"],
                     ["10", "TESTOWNER D", "Subd:X   6 ELM"]]),
         ("Boone", [["Boone County 2025 Bills"], head, ["11", "TESTOWNER E", "", ""]]),
-        ("Bad", [["Bad County"], ["BILL #", "NAME"], ["1", "TESTOWNER F"]]),
+        ("Bad", [["Bad 2025 Bills"], ["BILL #", "NAME"], ["1", "TESTOWNER F"]]),
+        ("Undated", [["Undated County"], head, ["1", "TESTOWNER G", "", ""]]),
     ])  # fmt: skip
     spec = {
-        "field": "county", "header_row": 1, "only": ["Adair", "Hopkins", "Hardin"],
+        "field": "county", "header_row": 1, "banner": r"(?P<year>20\d\d) +Bills",
+        "only": ["Adair", "Hopkins", "Hardin"],
         "titles": {"bill": "^bill", "owner": "owner", "place": "adress and map",
                    "address": "address$", "parcel": "^map ?#$"},
         "require": ["bill", "owner"], "swap": {"Hopkins": ["owner", "address"]},
@@ -469,11 +471,13 @@ def test_xlsx_tabs_reads_one_tab_per_county() -> None:
         ("Hardin", "9", "TESTOWNER C", "5 ELM", "3-4"),
         ("Hardin", "10", "TESTOWNER D", "6 ELM", ""),
     ]
-    assert rows[1]["banner"] == "Hopkins County 2025 Bills"
+    assert [r["year"] for r in rows] == ["2025"] * 4
     with pytest.raises(LienConfigError, match="no tab 'Clay'"):
         xlsx_tabs(book, {**spec, "only": ["Clay"]})
     with pytest.raises(LienConfigError, match="no column for owner"):
         xlsx_tabs(book, {**spec, "only": ["Bad"]})
+    with pytest.raises(LienConfigError, match="title does not match"):
+        xlsx_tabs(book, {**spec, "only": ["Undated"]})
 
 
 def test_xlsx_cell_text() -> None:

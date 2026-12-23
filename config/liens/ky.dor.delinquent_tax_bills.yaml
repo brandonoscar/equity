@@ -22,6 +22,7 @@ link_from:   # the file name carries the tax year
 tabs:
   field: county
   header_row: 3
+  banner: "\\b(?P<tax_year>20\\d\\d) +Delinquent Tax Bills"
   only: [Adair, Anderson, Ballard, Bath, Boyd, Breathitt, Bullitt, Calloway, Christian, Clay,
          Clinton, Crittenden, Cumberland, Fayette, Floyd, Fulton, Hardin, Henderson, Hopkins,
          Kenton, Knott, Lee, Leslie, Lincoln, Madison, Magoffin, Marion, Marshall, Metcalfe,
@@ -35,7 +36,6 @@ tabs:
     Hopkins: {field: owner, pattern: "(?P<owner>.*?)(?P<owner_mark>(?: *\\((?:D|NA|ETAL)\\))*)"}
   # an address of 0 or UNKNOWN, or a map number in the address column; a map number of zeros
   blanks: {address: "0|UNKNOWN|\\d{2,3}[A-Z]?-[\\w.-]{4,}", parcel: "[0-]*", subdivision: "UNKNOWN"}
-regex_fields: {tax_year: {field: banner, pattern: "\\b(20\\d\\d) Delinquent Tax Bills"}}
 skip_rows: {bill: "^$"}
 county_name_field: county
 year_dates: [tax_year]
