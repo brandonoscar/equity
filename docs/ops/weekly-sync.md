@@ -30,6 +30,20 @@ rule and lists court RSS feeds with no entries, into `data/health/rechecks/<day>
 that answers is a prompt to add or refresh its source by hand; take it off the list once its
 source loads.
 
+## A bad reload never replaces good data
+
+A refreshed source is held locally until `equity.refresh finish` accepts its new build; until then
+`lake_sync push` stores nothing of it and the last good build stays in use. Refused: a build that
+was cut off or failed, one whose main table (or any other of 50 rows or more) came back empty, and
+a `rebuild` source where such a table has fewer than half its rows. Each is a warning in the run and is tried again after 5, 10, 20... hours, up
+to its own cadence. The nightly health check alerts (`refresh_refused`) on an empty or much
+smaller build at once, and on any other failure after three tries running. If the smaller build
+is right, add the source to `may_shrink` in `config/refresh.yaml`. Sale lists may shrink freely;
+an empty one is believed after three empty reads over two days.
+
+A source that needs longer than one run (75 minutes) to rebuild keeps its old build and keeps
+alerting: rebuild it by hand, or change its rule.
+
 ## Polled feeds
 
 A polled feed (mode `append`) stores each poll as a new part and drops the rows an earlier part

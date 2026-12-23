@@ -1442,6 +1442,8 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "creditors_per_debtor": 0,  # one creditor of record per debtor
+        "court_land_satisfaction_gap": 0,  # court_land has not run on this lake
+        "court_renewal_unrecorded": 0,
         "days_left_bands": 0,  # run ZZ is no state with a clock in config/sol.yaml
         "debtor_is_plaintiff": 0,  # no debtor is a judgment's creditor or plaintiff
         "commercial_judgments": 0,  # j1 is satisfied and under $30K

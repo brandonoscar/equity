@@ -48,15 +48,22 @@ STATE_FILES = (
     "_counts.json",
     "_offloaded",
     "_refreshed.json",
-    "_change_marker.json",
-)  # equity.change_gate: the last build's edit markers
+    "_change_marker.json",  # equity.change_gate: the last build's edit markers
+    "_refresh_failed.json",  # equity.refresh: tries since the last accepted build
+)
 BUNDLE = "_state.json"
 # Local only, never stored: this folder's Parquet was downloaded, not built whole here, so what
 # is missing locally says nothing about what storage should hold (push --mirror skips it).
 PULLED = "_pulled"
 # Set by refresh when a source could not be prepared, read by refresh.finish.
 START_FAILED = "_start_failed"
-LOCAL_ONLY = (PULLED, START_FAILED)
+# Set by refresh.start when it resets a finished source, cleared when refresh.finish accepts the
+# new build: until then push stores nothing of it, so storage keeps the last good one whole. A
+# poll (its text is ADDS) only adds rows: once built it is stored even if finish never ran.
+UNACCEPTED = "_unaccepted"
+ADDS = "poll"
+FAILED = "_refresh_failed.json"
+LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED)
 # Requests in flight at once. Storage answers 429 now and then; each call retries with backoff.
 WORKERS = 12
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
@@ -164,6 +171,7 @@ class PushReport:
     uploaded: int = 0
     unchanged: int = 0
     deleted: list[str] = field(default_factory=list)
+    held: list[str] = field(default_factory=list)  # refresh not accepted: stored build kept
     too_big: list[str] = field(default_factory=list)
     pruned: list[str] = field(default_factory=list)
 
@@ -221,6 +229,19 @@ def oversized_parts(src: Path) -> set[str]:
             for p in src.glob("*/*.parquet") if p.stat().st_size > MAX_BYTES}  # fmt: skip
 
 
+def write_whole(path: Path, text: str) -> None:
+    """Write a file so that a stop at any moment leaves the old one or the new one."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
+def is_held(src: Path) -> bool:
+    """Whether this is a refresh not yet accepted, which push must not store."""
+    f = src / UNACCEPTED
+    return f.exists() and not (f.read_text() == ADDS and (src / "_counts.json").exists())
+
+
 def write_bundle(src: Path) -> None:
     """Write src/_state.json: every state file and _parts marker, by relative path. A part
     with a file too big for storage is left out, as if unfinished."""
@@ -230,6 +251,29 @@ def write_bundle(src: Path) -> None:
               if m.stem not in skip}  # fmt: skip
     if files:
         (src / BUNDLE).write_text(json.dumps(files, sort_keys=True))
+
+
+def _delete_stale(store: Store, src: Path) -> list[str]:
+    """Delete the stored table Parquet that is not in this whole local build."""
+    _, folders = store.list_dir(f"{src.name}/")
+    stale = [
+        f"{src.name}/{table}/{name}"
+        for table in sorted(folders) if not table.startswith("_")
+        for name in sorted(store.list_dir(f"{src.name}/{table}/")[0])
+        if name.endswith(".parquet") and not (src / table / name).exists()
+    ]  # fmt: skip
+    if stale:
+        store.delete(stale)
+    return stale
+
+
+def _store_failure(store: Store, src: Path) -> None:
+    """Add a held source's record of failed tries to its stored state, whatever that is now."""
+    if not (src / FAILED).exists() or BUNDLE not in store.list_dir(f"{src.name}/")[0]:
+        return
+    kept: dict[str, str] = json.loads(store.download(f"{src.name}/{BUNDLE}"))
+    kept[FAILED] = (src / FAILED).read_text()
+    store.upload(f"{src.name}/{BUNDLE}", json.dumps(kept, sort_keys=True).encode())
 
 
 def push(
@@ -244,20 +288,30 @@ def push(
     loses its local Parquet and gets an _offloaded marker. `only` limits the push to those
     sources, so parallel loaders never upload another loader's (stale) state. With mirror
     (needs `only`), a finished source's stored table Parquet that is not in the local lake is
-    deleted: for a source rebuilt whole here (equity.refresh), so storage holds no part the
-    new build did not make. A source whose Parquet was pulled (PULLED) is never mirrored: a
-    file missing locally may only not have been downloaded."""
+    deleted, after its data is stored and before its state is: for a source rebuilt whole here
+    (equity.refresh), so storage holds no part the new build did not make. A source whose
+    Parquet was pulled (PULLED) is never mirrored: a file missing locally may only not have been
+    downloaded. A source whose refresh has not been accepted (is_held) keeps its stored build:
+    only the record of the failed try is stored."""
     if mirror and only is None:
         raise ValueError("mirror needs `only`: it deletes stored parts missing locally")
     report = PushReport()
     sources = [d for d in sorted(lake.iterdir()) if d.is_dir() and (only is None or d.name in only)]
+    held = [d for d in sources if is_held(d)]
+    report.held = [d.name for d in held]
+    sources = [d for d in sources if d not in held]
     for src in sources:
         write_bundle(src)
     remote: dict[Path, dict[str, int]] = {}
 
     def push_source(src: Path) -> PushReport:
         done = PushReport()
+        # Offloaded or Parquet-less local copies are not a full build: never mirror those.
+        whole = (mirror and (src / "_counts.json").exists() and any(src.glob("*/*.parquet"))
+                 and not (src / "_offloaded").exists() and not (src / PULLED).exists())  # fmt: skip
         for folder, files in _upload_order(src):
+            if whole and folder == src:  # the data is stored, the state that names it is not yet
+                done.deleted = _delete_stale(store, src)
             rel = folder.relative_to(lake).as_posix()
             stored, _ = store.list_files(rel + "/")
             have = remote[folder] = {name: size for name, (size, _) in stored.items()}
@@ -281,22 +335,9 @@ def push(
             report.uploaded += done.uploaded
             report.unchanged += done.unchanged
             report.too_big.extend(done.too_big)
-    if mirror:
-        # Offloaded or Parquet-less local copies are not a full build: never mirror those.
-        full = [d for d in sources if (d / "_counts.json").exists()
-                and not (d / "_offloaded").exists() and not (d / PULLED).exists()
-                and any(d.glob("*/*.parquet"))]  # fmt: skip
-        for src in full:
-            _, folders = store.list_dir(f"{src.name}/")
-            stale = [
-                f"{src.name}/{table}/{name}"
-                for table in sorted(folders) if not table.startswith("_")
-                for name in sorted(store.list_dir(f"{src.name}/{table}/")[0])
-                if name.endswith(".parquet") and not (src / table / name).exists()
-            ]  # fmt: skip
-            if stale:
-                store.delete(stale)
-                report.deleted.extend(stale)
+            report.deleted.extend(done.deleted)
+    for src in held:
+        _store_failure(store, src)
     if prune_finished:
         for src in (d for d in sources if (d / "_counts.json").exists()):
             parts = list(src.glob("*/*.parquet"))
@@ -463,6 +504,8 @@ def main(argv: list[str]) -> int:
               f"pruned {r.pruned}, deleted {len(r.deleted)}", flush=True)  # fmt: skip
         for name in r.too_big:
             print(f"too big for storage: {name}", flush=True)
+        if r.held:
+            print(f"refresh not accepted, stored build kept: {' '.join(r.held)}", flush=True)
         if not args.watch:
             return 0
         time.sleep(args.watch)
