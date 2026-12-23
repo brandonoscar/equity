@@ -297,8 +297,24 @@ rules:
   - match: [ma.boston.tax_takings, dc.otr.tax_lien_sale, ky.jefferson.delinquent_tangible_bills]
     every_hours: 8760
     mode: rebuild
-  # Unpaid-tax lists printed in Maine annual town reports: a new report each year.
-  - match: [me.cushing.unpaid_taxes, me.cushing.tax_liens_2024]
+  # Maryland county tax sale lists: one sale a year (May or June), a new file each year.
+  - match: [md.anne_arundel.tax_sale_2026, md.anne_arundel.tax_liens_remaining,
+            md.calvert.tax_sale_2026, md.cecil.tax_sale_2026,
+            md.dorchester.tax_sale_2026]
+    every_hours: 8760
+    mode: rebuild
+  # Unpaid-tax lists printed in Maine and Vermont annual town reports: a new report each year.
+  - match: [me.cushing.unpaid_taxes, me.cushing.tax_liens_2024,
+            me.mapleton.delinquent_taxes,
+            me.orland.unpaid_real_estate,
+            me.raymond.delinquent_taxes, me.blue_hill.unpaid_taxes, me.union.delinquent_taxes,
+            vt.guildhall.delinquent_taxes,
+            vt.pittsford.delinquent_taxes,
+            vt.plymouth.delinquent_taxes,
+            vt.readsboro.delinquent_taxes,
+            vt.shrewsbury.delinquent_taxes,
+            vt.warren.delinquent_taxes,
+            vt.west_fairlee.delinquent_taxes]
     every_hours: 8760
     mode: rebuild
   # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.

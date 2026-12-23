@@ -360,8 +360,31 @@ sources:
   ma.randolph.tax_title: tax_lien
   ma.springfield.tax_takings: tax_lien
   ma.methuen.tax_takings: tax_lien
+  ma.athol.tax_title: tax_lien
+  ma.burlington.tax_takings: tax_lien
+  ma.hubbardston.tax_title: tax_lien
+  ma.malden.tax_takings: tax_lien
+  md.cecil.tax_sale_2026: tax_lien
+  md.anne_arundel.tax_sale_2026: tax_lien
+  md.anne_arundel.tax_liens_remaining: tax_lien
+  md.calvert.tax_sale_2026: tax_lien
+  md.dorchester.tax_sale_2026: tax_lien
+  ma.west_brookfield.past_due_2025: tax_delinquency
+  ma.west_brookfield.past_due_2026: tax_delinquency
+  me.blue_hill.unpaid_taxes: tax_delinquency
+  me.union.delinquent_taxes: tax_delinquency
   me.cushing.unpaid_taxes: tax_delinquency
   me.cushing.tax_liens_2024: tax_lien
+  me.mapleton.delinquent_taxes: tax_delinquency
+  me.orland.unpaid_real_estate: tax_delinquency
+  me.raymond.delinquent_taxes: tax_delinquency
+  vt.guildhall.delinquent_taxes: tax_delinquency
+  vt.pittsford.delinquent_taxes: tax_delinquency
+  vt.plymouth.delinquent_taxes: tax_delinquency
+  vt.readsboro.delinquent_taxes: tax_delinquency
+  vt.shrewsbury.delinquent_taxes: tax_delinquency
+  vt.warren.delinquent_taxes: tax_delinquency
+  vt.west_fairlee.delinquent_taxes: tax_delinquency
   ma.dor.tax_delinquent_individuals: tax_delinquency
   ma.dor.tax_delinquent_businesses: tax_delinquency
   vt.tax.top100_individuals: tax_delinquency
@@ -517,6 +540,11 @@ sources:
   va.fairfax_city.delinquent_real_estate: tax_delinquency
   va.fairfax_city.delinquent_personal_property: tax_delinquency
   va.colonial_heights.delinquent_real_estate: tax_delinquency
+  va.danville_city.delinquent_real_estate: tax_delinquency
+  va.frederick.delinquent_personal_property: tax_delinquency
+  va.frederick.delinquent_real_estate: tax_delinquency
+  va.hopewell_city.delinquent_real_estate: tax_delinquency
+  va.warren.delinquent_real_estate: tax_delinquency
   wv.bluefield.tax_delinquent: tax_delinquency
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency
