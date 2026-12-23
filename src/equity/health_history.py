@@ -11,6 +11,8 @@ day on file. Alerts:
   fields_changed  fields were added or removed (a renamed column breaks a config silently)
   refresh_drop    a lake refresh in the last day stored more than the threshold fewer rows
                   in a table than the build it replaced (from _refreshed.json, equity.refresh)
+  refresh_refused a refresh came back empty or far smaller, or has failed REFUSED_TRIES times
+                  running, so the lake still holds the build before it (_refresh_failed.json)
 Small tables are not compared on counts (MIN_ROWS): a drop from 9 rows to 8 is noise.
 """
 
@@ -27,6 +29,7 @@ HISTORY = Path("data") / "health"
 LAKE = Path("data") / "lake"
 DROP = 0.10
 MIN_ROWS = 50
+REFUSED_TRIES = 3  # a build that did not finish once or twice is retried without an alert
 RECENT = timedelta(hours=26)  # a refresh newer than this is checked by tonight's run
 
 
@@ -76,6 +79,15 @@ def refresh_alerts(lake: Path, now: datetime, drop: float = DROP) -> list[dict[s
             if _dropped(n, after, drop):
                 alerts.append({"source_id": f.parent.name, "alert": "refresh_drop",
                                "detail": f"{table}: {n:,} -> {after:,} rows"})  # fmt: skip
+    for f in sorted(lake.glob("*/_refresh_failed.json")):
+        try:
+            rec = json.loads(f.read_text())
+        except ValueError:
+            continue  # a record cut short: the next try writes it again
+        if rec["reason"] in ("empty", "shrank") or rec["tries"] >= REFUSED_TRIES:
+            alerts.append({"source_id": f.parent.name, "alert": "refresh_refused",
+                           "detail": f"{rec['reason']}: {rec['detail']} "
+                                     f"(try {rec['tries']}, {rec['at'][:10]})"})  # fmt: skip
     return alerts
 
 
