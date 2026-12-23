@@ -44,6 +44,8 @@ class Site:
             return self._resp(url, self.odd.get("form", form))
         bill = next(b for b in self.bills if b["id"] == int(url.split("=")[1]))
         self.opened.append(bill["id"])
+        if bill.get("broken"):
+            return Response(url, 500, b"<title>Error</title>", "text/html", AT)
         pairs = {
             "Receipt Year:": bill["year"],
             "Receipt Number:": self.odd.get("receipt", bill["id"]),
@@ -166,6 +168,16 @@ def test_bills_that_show_only_in_cut_answers_are_counted_or_refused() -> None:
     many = [_bill(2000 + i, "010", "~X", 2027) for i in range(9)]
     with pytest.raises(TrusteeError, match="show only in answers that were cut"):
         export_unpaid(Site([*bills, *many]), URL, {"entity": "TEST", "ends": "0"})
+
+
+def test_a_few_bills_the_site_cannot_show_are_left_out_and_counted() -> None:
+    good = [_bill(i, "010", "TESTOWNER A", 2025) for i in range(1, 4)]
+    broken = [_bill(10 + i, "010", "TESTOWNER B", 2025, broken=True) for i in range(3)]
+    found = export_unpaid(Site([*good, *broken[:2]]), URL, {"entity": "TEST", "ends": "0"})
+    rows = list(csv.DictReader(io.StringIO(found.content.decode())))
+    assert ([r["Bill"] for r in rows], found.hidden) == (["2025-1", "2025-2", "2025-3"], 2)
+    with pytest.raises(TrusteeError, match="HTTP 500 for 3 of 6 tax cards"):
+        export_unpaid(Site([*good, *broken]), URL, {"entity": "TEST", "ends": "0"})
 
 
 def test_a_county_config_loads_the_bills() -> None:

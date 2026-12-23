@@ -11,6 +11,7 @@ was cut. The map box matches the END of the map number ('1' finds 001, 011, 101)
 the start of the name, so a cut answer is asked again with one more character to the left, and a
 whole map that is still cut is split by owner name. Every bill seen in a cut answer must come back
 in the smaller ones: a few that do not are counted as hidden, more than a few refuse the partition.
+So do bills whose own page the site cannot show (HTTP 5xx): a few are left out and counted.
 
 Tennessee bills fall due October 1 and are delinquent on March 1 of the next year. Only unpaid
 bills past that day, as of the date the site gives for its data, are kept and opened. Paid bills,
@@ -247,8 +248,15 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
     out = io.StringIO()
     writer = csv.DictWriter(out, FIELDS, lineterminator="\n")
     writer.writeheader()
+    broken = 0
     for bill in late[: int(search.get("limit", len(late)))]:
-        page = client.get(f"{found.base}/taxcard.php?id={bill['id']}").content
+        resp = client.get(f"{found.base}/taxcard.php?id={bill['id']}")
+        if resp.status >= 500:
+            broken += 1
+            if broken > max(2, MAX_LOST * len(late)):
+                raise TrusteeError(f"HTTP {resp.status} for {broken} of {len(late)} tax cards")
+            continue
+        page = resp.content
         writer.writerow({
             "Bill": f"{bill['year']}-{bill['receipt']}", "Receipt": bill["receipt"],
             "Tax Year": bill["year"], "Status": bill["status"],
@@ -257,4 +265,4 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
             "As Of": found.updated.isoformat() if found.updated else "",
             **tax_card(page.decode("utf-8", "replace"), bill),
         })  # fmt: skip
-    return Export(out.getvalue().encode(), hidden=len(lost))
+    return Export(out.getvalue().encode(), hidden=len(lost) + broken)
