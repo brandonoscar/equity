@@ -25,7 +25,7 @@ pdf_blocks:
     defendant: 'Defendant in Fi-?Fa: *(.*?)(?: *// *(.*?))?(?: *// *(.*?))? *// *Current Record Holder'
     record_holder: 'Current Record Holder: *(.*?)(?: *// *(.*?))?(?: *// *(.*?))? *// *CRH Address'
     crh_street: 'CRH Address: *(.*?)(?: *// *([^/]*?))? *// *[^/]*? *// *Amount Due'
-    crh_csz: 'CRH Address: .*?([^/]*?) *// *Amount Due'
+    crh_csz: 'CRH Address: .*?([^/]*? [0-9]{5})(?: *- *[0-9]{4})? *// *Amount Due'   # '30307 - 3414'
     amount_due: 'Amount Due: *\$? *([0-9,]+\.[0-9]{2})'
     tax_years: 'Tax Years Due: *(.*?) *// *Deed Book'
     deed_book: 'Deed Book: *(.*?) *// *Legal'
