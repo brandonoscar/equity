@@ -1,0 +1,32 @@
+source_id: ga.douglas.last_sale
+state: GA
+county_fips: "13097"
+# Douglas County GA parcel layer (55,769 rows, 51,793 with DEED_DATE and 33,591 with a price on
+# 2026-12-23): each parcel's latest deed as the layer carries it. The data were last edited
+# 2024-02-13, so no later sale is in it. DEED_DATE is text ('Aug  8 2018'), so the layer is read
+# in object id windows. DEED_REASO is the assessor's reason code (kept in the source record). No
+# seller or buyer is published. One DEED instrument per parcel and date, no parties, the price as
+# consideration (0 or blank = none), linked to 13097-<PIN>: the ga.douglas.parcels key (that
+# layer's config is on branch claude/county-parcels-r2-1797615061).
+# Only sales dated 2016-12-11 on are read (the project's data window).
+api: arcgis
+layer_url: https://services.arcgis.com/S5A11uZvQ48OH97O/arcgis/rest/services/Parcels_County/FeatureServer/0
+where: "(DEED_DATE LIKE '% 2017' OR DEED_DATE LIKE '% 2018' OR DEED_DATE LIKE '% 2019' OR DEED_DATE LIKE '% 2020' OR DEED_DATE LIKE '% 2021' OR DEED_DATE LIKE '% 2022' OR DEED_DATE LIKE '% 2023' OR DEED_DATE LIKE '% 2024' OR DEED_DATE IN ('Dec 11 2016', 'Dec 12 2016', 'Dec 13 2016', 'Dec 14 2016', 'Dec 15 2016', 'Dec 16 2016', 'Dec 17 2016', 'Dec 18 2016', 'Dec 19 2016', 'Dec 20 2016', 'Dec 21 2016', 'Dec 22 2016', 'Dec 23 2016', 'Dec 24 2016', 'Dec 25 2016', 'Dec 26 2016', 'Dec 27 2016', 'Dec 28 2016', 'Dec 29 2016', 'Dec 30 2016', 'Dec 31 2016'))"
+order_by: [FID]
+select: [FID, PIN, DEED_DATE, SALEPRICE, DEED_REASO]
+date_field: DEED_DATE
+date_format: {DEED_DATE: mon d yyyy}
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [PIN, DEED_DATE]
+doc_type: DEED
+doc_type_raw: Douglas County GA assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "13097"}   # = ga.douglas.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=611c656c5a344b88b7165eeeceafff28
+  summary: "Douglas County (GA) GIS ArcGIS Online organization (douglasgis), item 'Parcels_County' (owner amcintosh0), public hosted feature service, no login, token or fee. No item description, licence, copyright or access text (item read 2026-12-18 on branch claude/county-parcels-r2-1797615061, layer read 2026-12-23): no terms found, and none that bar automated or bulk use. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free
