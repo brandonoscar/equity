@@ -596,6 +596,7 @@ sources:
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency
   or.sos.ucc: statutory_lien                       # UCC filings and federal tax liens
+  or.sos.farm_liens: statutory_lien                # lenders' liens on crops and livestock
   ia.dnr.ust_liens: statutory_lien                 # UST Fund environmental liens on a property
   # Midwest tax sales, recorded foreclosure suits, scofflaws and code tickets (2026-11-25)
   il.cook.annual_tax_sale: tax_lien                 # certificate of purchase sold (or forfeited)
