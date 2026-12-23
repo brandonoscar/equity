@@ -152,10 +152,12 @@
      "kind": "DEED",
      "page": 17,
      "parcels": [
-      "N/A"
+      "N/A",
+      ":LGLUH $195"
      ],
      "places": [
-      "LENOX TOWNSHIP"
+      "LENOX TOWNSHIP",
+      ""
      ],
      "run_on": false,
      "to": [
@@ -167,7 +169,9 @@
    ],
    "from": "2021-12-23",
    "issue": "2022-01-07",
-   "to": "2021-12-30"
+   "to": "2021-12-30",
+   "unread": 0,
+   "year_misprinted": false
   }
  ]
 }

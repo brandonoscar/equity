@@ -24,8 +24,9 @@ What the print does not say, and how it is read:
     the real day is up to a week earlier. source_record keeps the period.
   - No recording number, book or page of the recorder. The instrument cites where it was read:
     book_type 'law_journal', book the issue, page the PDF's page.
-  - 'Information' is mostly empty; where it holds a lot or place it ends legal_desc_raw.
-  - The kind of deed. A sheriff's, corrective or quitclaim deed is printed like any other (DEED).
+  - 'Information' is mostly empty. Where it names a kind of deed (config `deed_kinds`) that is
+    the doc_type_raw: a deed of oil, gas or minerals is OTHER, as it does not convey the land. A
+    lot or map there ends legal_desc_raw. A deed with nothing printed is DEED, of a kind unknown.
   - 'Consideration' is the price on a deed ('$1.00' on many) and the principal on a mortgage.
   - '(AKA)', '(FKA)', '(NKA)' and '(DBA)' after a name mark another name of a party on that side:
     the mark is dropped and the name kept as one more party. Other marks ('(ESTATE)') stay.
@@ -36,7 +37,10 @@ What the print does not say, and how it is read:
     not proof that nothing was recorded.
 
 Rows per entry: instrument, party, instrument_party (grantor and grantee; borrower and lender) and
-instrument_parcel. An issue whose entries do not all read, or without the period, raises.
+instrument_parcel. A period printed a year too early (its issue is a year and a few days later) is
+read as the year after, with data_issue 'recording_year_misprinted'. An entry whose two sides do not
+read is counted ('row_unreadable'); an issue with more than one such entry in twenty, or without a
+period, raises.
 """
 
 from __future__ import annotations
@@ -67,6 +71,10 @@ SITE = "https://susqco.com"
 INDEX = "/departments/court-of-common-pleas/legal-journals"
 POLL_ISSUES = 4  # a weekly refresh reads the newest four, so a missed week is caught up
 LONGEST_PERIOD = timedelta(days=45)
+LONGEST_LAG = timedelta(days=60)  # from the period's last day to the issue's
+YEAR = timedelta(days=365)
+MISPRINTED_YEAR = (timedelta(days=365), timedelta(days=365 + 30))
+MAX_UNREAD = 0.05  # share of one issue's entries that may be unreadable
 COLUMN = 162.0  # points from the left column to the right one
 
 _YEARS = re.compile(rf'href="({re.escape(INDEX)}/[^"/?#]+)"')
@@ -74,12 +82,21 @@ _FILE = re.compile(r'href="/getmedia/([^"?#]+\.pdf)', re.I)
 _NAMED = re.compile(r"([A-Za-z]{3,9})[-_ ]+(\d{1,2})[-_, ]+(20\d\d)")
 _DAY = r"[A-Z]+ \d{1,2},? \d{4}"
 _PERIOD = re.compile(rf"RECORDED FROM ({_DAY}) TO ({_DAY})")
+_HEAD = re.compile(r"[^A-Z]?INFORMATION:")
 _ITEM = re.compile(r"\d+ ?- ?(.*)")
-_OPENING = re.compile(r"INFORMATION: ?(?P<about>.*?) ?CONSIDERATION: ?(?P<amount>.*)")
+_OPENING = re.compile(r"[^A-Z]?INFORMATION: ?(?P<about>.*?) ?CONSIDERATION: ?(?P<amount>.*)")
 _COMMA = re.compile(r",(?=[A-Z])")  # some issues are set too tight for the space to be read
-_PARCEL = re.compile(r"(\d{3})\.(\d\d)-(\d)[.,](\d{3})\.(\d\d)[.,](\d{3})\.?")
+_PARCEL = re.compile(r"(\d{3})\.(\d\d)-(\d)[.,](\d{3})[.,](\d\d)[.,](\d{3})[.,]?")
+_PLACE = re.compile(rf"({_PARCEL.pattern}|N[/I]A)(?: (.+))?")  # the town can stand close by
+# A left-hand name is the first party also where its label is printed as the other side's.
+_LABEL = re.compile(r"(MORTGAGOR|GRANTOR|MORTGAGEE|GRANTEE)\b:? ?(.*)")
+# The foot and head of a page, when an entry runs over it.
+_FURNITURE = re.compile(
+    r"\u2022|\bVOL\. ?\d|LEGAL JOURNAL|MORTGAGES AND DEEDS|^\*|\*$|(?:\b[A-Z] ){4}"
+)
 _ALIAS = re.compile(r" ?\((?:AKA|FKA|NKA|DBA)\)$| (?:AKA|FKA|NKA|DBA)(?=\)$)")
-_LABELS = {"MORTGAGOR": ("MORTGAGE", "MORTGAGEE"), "GRANTOR": ("DEED", "GRANTEE")}
+_LABELS = {"MORTGAGOR": ("MORTGAGE", "MORTGAGEE"), "MORTGAGEE": ("MORTGAGE", "MORTGAGEE"),
+           "GRANTOR": ("DEED", "GRANTEE"), "GRANTEE": ("DEED", "GRANTEE")}  # fmt: skip
 
 # A long name on the left can touch the right column's text and be read as one run with it.
 _RIGHT = re.compile(r" ?(?=(?:GRANTEE|MORTGAGEE):|(?<=\D )\d+ - [A-Z])")
@@ -153,7 +170,7 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
         if not cells:
             continue
         x, head = cells[0]
-        if head.startswith("INFORMATION:"):
+        if _HEAD.match(head):
             m = _OPENING.fullmatch(" ".join(t for _, t in cells))
             if m is None:
                 raise ValueError("an entry has no consideration")
@@ -166,47 +183,59 @@ def read_entries(lines: Sequence[Line]) -> list[dict[str, Any]]:
             out.append(e)
             state = "parties"
             continue
-        if e is None:
+        if e is None or _FURNITURE.search(" ".join(t for _, t in cells)):
             continue
         ours = " ".join(t for a, t in cells if a < right - 3)
         theirs = " ".join(t for a, t in cells if a >= right - 3)
         if any(a < right - 3 and end > right + 3 for a, _, end in runs) and state == "parties":
             two = [m for m in _RIGHT.finditer(ours) if m.start() > 0]
             if two:
-                ours, theirs = ours[: two[-1].start()], f"{ours[two[-1].end() :]} {theirs}".strip()
+                ours, theirs = (
+                    ours[: two[-1].start()].rstrip(),
+                    f"{ours[two[-1].end() :]} {theirs}".strip(),
+                )
             else:
                 e["run_on"] = True
-        label = ours.split(":", 1)[0]
-        if label in _LABELS and state == "parties" and e["kind"] is None:
-            kind, other = _LABELS[label]
-            if not theirs.startswith(f"{other}:"):
-                raise ValueError(f"an entry names a {label.lower()} and no {other.lower()}")
-            e["kind"] = kind
-            e["from"].append(ours.split(":", 1)[1].strip())
-            e["to"].append(theirs.split(":", 1)[1].strip())
-        elif label == "LOCATIONS":
+        label = _LABEL.fullmatch(ours)
+        if label and state == "parties" and e["kind"] is None:
+            kind, other = _LABELS[label[1]]
+            if theirs.startswith(other):
+                e["kind"] = kind
+                e["from"].append(label[2])
+                e["to"].append(theirs[len(other) :].lstrip(": "))
+        elif ours.startswith(("LOCATIONS:", "NO MUNICIPALITY INFORMATION")):
             state = "places"
         elif state == "places":
             m = _ITEM.fullmatch(ours)
-            if m and abs(x - left - 21.6) < 8:
-                e["parcels"].append(m[1].strip())
-                e["places"].append(theirs)
-        elif x >= left + 12:  # an item or the rest of one is indented
+            if m and x < left + 30:
+                place = _PLACE.fullmatch(m[1])
+                number = m[1] if place is None else "N/A" if place[1] == "NIA" else place[1]
+                e["parcels"].append(number)
+                e["places"].append(theirs or (place[place.re.groups] or "" if place else ""))
+        elif e["kind"] and x >= left + 12:  # an item or the rest of one is indented
             for side, text in (("from", ours), ("to", theirs)):
                 if text:
                     _add(e[side], text)
-    broken = sum(e["kind"] is None or not e["parcels"] for e in out)
-    if broken:
-        raise ValueError(f"{broken} of {len(out)} entries are not whole")
     return out
 
 
-def read_issue(lines: Sequence[Line]) -> dict[str, Any]:
+def read_issue(lines: Sequence[Line], day: date) -> dict[str, Any]:
+    """The list of the issue of `day`. An entry whose two sides do not read is counted."""
+    text = " ".join(t for _, runs in lines for _, t, _ in runs).upper()
+    if not _HEAD.search(text) and "RECORDED FROM" not in text:
+        return {"entries": [], "no_list": True}  # some issues, as at a year's end, print none
     first, last = read_period(lines)
-    entries = read_entries(lines)
-    if not entries:
-        raise ValueError("the list has no entries")
-    return {"from": first.isoformat(), "to": last.isoformat(), "entries": entries}
+    misprint = MISPRINTED_YEAR[0] <= day - last <= MISPRINTED_YEAR[1]
+    if misprint:  # the year before, printed in the first weeks of a new one or later
+        first, last = first + YEAR, last + YEAR
+    if not timedelta(0) <= day - last <= LONGEST_LAG:
+        raise ValueError(f"the recording period ends {last}")
+    found = read_entries(lines)
+    entries = [e for e in found if e["kind"]]
+    if len(found) - len(entries) > MAX_UNREAD * len(found) or not entries:
+        raise ValueError(f"{len(found) - len(entries)} of {len(found)} entries do not read")
+    return {"from": first.isoformat(), "to": last.isoformat(), "year_misprinted": misprint,
+            "unread": len(found) - len(entries), "entries": entries}  # fmt: skip
 
 
 def parcel_number(text: str) -> str | None:
@@ -276,11 +305,14 @@ class SusquehannaJournalDeeds(Adapter):
                 yield {"issue": day.isoformat(), "file": file}
 
     def _issue(self, day: str, file: str) -> dict[str, Any]:
+        pdf = self._get(f"{SITE}/getmedia/{file}")
+        if not pdf:  # the county's file is empty (11 April 2025)
+            return {"issue": day, "entries": [], "no_list": True}
         with pdf_engine("pdfminer"):
             lines = [(page, [(r.x, r.text, r.end or r.x) for r in runs])
-                     for page, runs in pdf_lines(self._get(f"{SITE}/getmedia/{file}"))]  # fmt: skip
+                     for page, runs in pdf_lines(pdf)]  # fmt: skip
         try:
-            return {"issue": day, **read_issue(lines)}
+            return {"issue": day, **read_issue(lines, date.fromisoformat(day))}
         except ValueError as exc:
             raise ValueError(f"{self.source_id}: issue of {day}: {exc}") from exc
 
@@ -326,7 +358,25 @@ class SusquehannaJournalDeeds(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         done: set[str] = set()
         for issue in json.loads(fetched.content)["issues"]:
+            if issue.get("no_list"):
+                ctx = RecordContext(fetched, self.config["county"], f"issue-{issue['issue']}",
+                                    "journal_issue", issue)  # fmt: skip
+                yield ctx.source_record()
+                yield ctx.fact("data_issue", issue_code="list_not_printed",
+                               target_table="instrument", detail=issue)  # fmt: skip
+                continue
             on = date.fromisoformat(issue["to"])
+            if issue["unread"] or issue["year_misprinted"]:
+                said = {k: issue[k] for k in ("issue", "from", "to", "unread", "year_misprinted")}
+                ctx = RecordContext(fetched, self.config["county"], f"issue-{issue['issue']}",
+                                    "journal_issue", said)  # fmt: skip
+                yield ctx.source_record()
+                wrongs = {"row_unreadable": issue["unread"],
+                          "recording_year_misprinted": issue["year_misprinted"]}  # fmt: skip
+                for code, wrong in wrongs.items():
+                    if wrong:
+                        yield ctx.fact("data_issue", issue_code=code,
+                                       target_table="instrument", detail=said)  # fmt: skip
             alike: Counter[str] = Counter()
             for e in issue["entries"]:
                 same = stable_id(issue["from"], issue["to"], e["kind"], str(e["amount"]),
@@ -337,6 +387,14 @@ class SusquehannaJournalDeeds(Adapter):
                     continue
                 done.add(key)
                 yield from self._entry(fetched, today, issue, key, on, e)
+
+    def doc_type(self, section: str, about: str | None) -> tuple[str, str]:
+        """(doc_type_raw, doc_type) of an entry of the section, by the words beside it."""
+        if section == "DEED":
+            for name, kind in self.config["deed_kinds"].items():
+                if about and re.search(rf"\b(?:{kind['words']})\b", about):
+                    return str(name), str(kind["doc_type"])
+        return section, str(self.config["doc_types"][section]["doc_type"])
 
     def _entry(self, fetched: Fetched, today: date, issue: Mapping[str, Any], key: str, on: date,
                e: Mapping[str, Any]) -> Iterator[NormalizedRow]:  # fmt: skip
@@ -351,14 +409,16 @@ class SusquehannaJournalDeeds(Adapter):
         uid = f"{self.source_id}:{key}"
         amount = Decimal(e["amount"]) if e["amount"] else None
         mortgage = e["kind"] == "MORTGAGE"
+        raw_type, doc_type = self.doc_type(e["kind"], e["about"])
         parcels = [n for n in e["parcels"] if n not in ("", "N/A")]
         legal = [" ".join(x for x in (n, p) if x and x != "N/A")
                  for n, p in zip(e["parcels"], e["places"], strict=True)]  # fmt: skip
-        legal.append(e["about"] or "")
+        if raw_type == e["kind"]:
+            legal.append(e["about"] or "")
         yield ctx.fact(
             "instrument", instrument_uid=uid, instrument_number=None, book_type="law_journal",
             book=f"Susquehanna County Legal Journal {issue['issue']}", page=str(e["page"]),
-            doc_type_raw=e["kind"], doc_type=e["kind"], recorded_on=on, recorded_seq=None,
+            doc_type_raw=raw_type, doc_type=doc_type, recorded_on=on, recorded_seq=None,
             executed_on=None, consideration=None if mortgage else amount or None,
             principal_amount=amount or None if mortgage else None, max_secured_amount=None,
             maturity_date=None, amount_source="index" if mortgage and amount else None,
@@ -377,6 +437,10 @@ class SusquehannaJournalDeeds(Adapter):
         if e["run_on"]:
             yield ctx.fact("data_issue", issue_code="columns_run_together",
                            target_table="party", detail={"page": e["page"]})  # fmt: skip
+        if not parcels and mortgage:
+            yield ctx.fact("data_issue", issue_code="no_parcel_number",
+                           target_table="instrument_parcel",
+                           detail={"doc_type": doc_type})  # fmt: skip
         numbers = {n: parcel_number(n) for n in dict.fromkeys(parcels)}
         for n in dict.fromkeys(x for x in numbers.values() if x):
             yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=f"{fips}-{n}",

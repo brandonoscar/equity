@@ -6,6 +6,22 @@ platform: pa_susquehanna_journal
 source_id: pa.susquehanna.journal_deeds
 county: "42115"
 first_day: 2016-12-11
+# What an entry is. The list has two sections, mortgages and deeds; beside some deeds the print adds
+# a kind ('Information: QUIT CLAIM'). The first kind whose words are printed wins, else the section.
+# A deed of oil, gas or minerals does not convey the surface, so it is no DEED here.
+doc_types:
+  "MORTGAGE": {doc_type: MORTGAGE}
+  "DEED": {doc_type: DEED}
+deed_kinds:
+  "MINERAL DEED": {doc_type: OTHER, words: 'OIL|GAS|MINERALS?|SUBSURFACE|ROYALT(?:Y|IES)|COAL'}
+  "DEED OF EASEMENT": {doc_type: EASEMENT, words: 'EASEMENTS?|RIGHTS? OF WAY'}
+  "BILL OF SALE": {doc_type: OTHER, words: 'BILL OF SALE'}
+  "QUITCLAIM DEED": {doc_type: DEED, words: 'QUIT ?-?CLAIM'}
+  "SHERIFF'S DEED": {doc_type: DEED, words: "SHERIFF'?S?"}
+  "TAX DEED": {doc_type: DEED, words: 'TAX CLAIM|TAX SALE|JUDICIAL SALE|UPSET SALE'}
+  "CORRECTIVE DEED": {doc_type: DEED, words: 'CORRECT(?:IVE|ION|ED)'}
+  "SPECIAL WARRANTY DEED": {doc_type: DEED, words: 'SPECIAL WARRANTY'}
+  "WARRANTY DEED": {doc_type: DEED, words: 'WARRANTY'}
 terms:
   url: https://susqco.com/departments/court-of-common-pleas/legal-journals
   summary: "Susquehanna County posts every issue on its court page. No login, key, CAPTCHA or fee, and no terms of use on the page; the journal prints that the accuracy of the entries is not guaranteed. robots.txt names a sitemap and disallows nothing. The issues are copyright of the bar association: only the recorded facts are stored, no text of the journal."
