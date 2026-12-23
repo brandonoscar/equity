@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "certificate": "2024-00005",
+   "file": "2025-10-27",
+   "judgment_total": "$855.27",
+   "owner": "TESTOWNER 7F4AFF",
+   "parcel_number": "01-19-337-001",
+   "sale_total": "$949.27"
+  },
+  {
+   "certificate": "2024-00006",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-372-001",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00007",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-372-002",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00008",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-372-003",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00009",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-372-004",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00010",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-001",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00011",
+   "file": "2025-10-27",
+   "judgment_total": "$633.66",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-005",
+   "sale_total": "$727.66"
+  },
+  {
+   "certificate": "2024-00012",
+   "file": "2025-10-27",
+   "judgment_total": "$633.66",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-006",
+   "sale_total": "$727.66"
+  },
+  {
+   "certificate": "2024-00013",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-007",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00014",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-009",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00015",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-373-010",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00016",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-374-001",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00017",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-374-002",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00018",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-374-003",
+   "sale_total": "$321.67"
+  },
+  {
+   "certificate": "2024-00019",
+   "file": "2025-10-27",
+   "judgment_total": "$227.67",
+   "owner": "TESTOWNER DECD55 LLC",
+   "parcel_number": "01-22-374-004",
+   "sale_total": "$321.67"
+  }
+ ],
+ "url": "https://dekalbcountyclerkil.gov/wp-content/uploads/2026/08/cl-tjudgment-2024-25.pdf"
+}

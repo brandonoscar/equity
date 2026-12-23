@@ -2454,7 +2454,7 @@ STATES: dict[str, dict[str, Any]] = {
                               "il.lake.delinquent_taxes_townships"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
-    "IL-COUNTIES": {"debtors": [
+    "IL-COUNTIES": {"debtors": ["il.dekalb.tax_judgments", 
                                 "il.jefferson.tax_sale_certificates",
                                 "il.madison.tax_sale_certificates",
                                 "il.rock_island.delinquent_taxes"], "courts": FEDERAL_COURTS,
