@@ -373,7 +373,7 @@ Each free source lists:
   - **Host:** blocked here.
 - **Franklin Common Pleas, Cuyahoga and Hamilton:** their portals say they are not for bulk download. Data files go through public-records requests.
 - Ohio judgment liens are certificates of judgment filed with each county's Common Pleas clerk. No free bulk file was found; Sandusky and Crawford counties are read day by day from CaseLook.
-- **CaseLook** [LIVE]: the notice's Continue link opens a form that takes a filing date alone; case page, then its docket. Sandusky's certificate text carries the amount, date, rate and costs; Crawford's only the filing fee, so its claim amount is used and flagged. Rocky River prints no outcome per party, so its defendants are read as the debtors and flagged.
+- **CaseLook** [LIVE]: the notice's Continue link opens a form that takes a filing date alone; case page, then its docket. Sandusky's certificate text carries the amount, date, rate and costs; Crawford's only the filing fee, so its claim amount is used and flagged. Rocky River prints no outcome per party, so its defendants are read as the debtors and flagged. The same is done where one code covers both sides (agreed judgments). State tax liens (Ohio Department of Taxation) are in the certificate lists, with the kind of tax. **No amount:** Sandusky certificates of private creditors filed since about October 2026 and Crawford certificates since about October 2025 show the amount only in the scanned image; they load without one, flagged.
 
 ### Colorado and Oregon (adjacent lien data, no judgments)
 

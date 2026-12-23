@@ -179,10 +179,42 @@ def test_a_certificate_whose_amount_is_the_claim_amount() -> None:
     assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_amount_from_claim"]
 
 
-def test_the_wording_of_the_amount_varies() -> None:
-    for words in ("SUM", "TOTAL SUM", "AMOUNT"):
-        found = c._CERTIFIED.search(f"JUDGMENT RENDERED ON 1/2/18 IN THE {words} OF $7.50 WITH 5%")
-        assert found is not None and found.group(1) == "7.50"
+@pytest.mark.parametrize(
+    ("entry", "want"),
+    [
+        ("CERTIFICATE OF JUDGMENT FILED FROM X COURT JUDGMENT RENDERED ON 1/2/18 IN THE TOTAL SUM "
+         "OF $7.50 WITH 5% INTEREST", ("7.50", date(2018, 1, 2), "0.050000", None, None)),
+        ("CERTIFICATE OF JUDGMENT ISSUED FROM X COURT, JUDGMENT RENDERED ON 1/2/18, IN AN SUM OF "
+         "$7.50, WITH 8% INTEREST FROM 1/2/18, AND $125 COURT COSTS, CLERK FEES $40",
+         ("7.50", date(2018, 1, 2), "0.080000", "125.00", None)),
+        ("JUDGMENT RENDERED 1/2/2018 IN FAVOR OF A AND AGAINST B IN THE SUM OF $1,007.50 AND COURT "
+         "COSTS OF $90.00 (PAID)", ("1007.50", date(2018, 1, 2), None, "90.00", None)),
+        ("PRECIPE/CERTIFICATE OF JUDGMENT FILED TAX TYPE: PERSONAL IN COME TAX SERIAL NO.: # "
+         "ACCOUNT NO.: # AMOU NT: $1,234.50 SANDUSKY COU NTY CLERK FEES $40",
+         ("1234.50", None, None, None, "STATE TAX: PERSONAL INCOME TAX")),
+        ("TAX TYPE: STATE ANY OTHER NO.: # ACCOUNT NO.: # AMOUNT: $12.00",
+         ("12.00", None, None, None, "STATE TAX")),
+        ("CERTIFICATE OF JUDGMENT FILING FEE $30.00", (None, None, None, None, None)),
+    ],
+)  # fmt: skip
+def test_the_certificate_wordings(entry: str, want: tuple[Any, ...]) -> None:
+    got = c.certificate([{"day": "1/1/2020", "text": entry}])
+    shown = (got["amount"], got["rendered"], got["rate"], got["costs"], got["tax"])
+    assert tuple(str(x) if isinstance(x, Decimal) else x for x in shown) == want
+
+
+def test_a_renewed_state_tax_lien_keeps_no_account_number() -> None:
+    people = party("Plaintiff", "DEPARTMENT OF TAXATION") + party("Defendant", "TESTOWNER, ANN")
+    entry = (
+        "RENEWAL OF 15CJ123 PRECIPE/CERTIFICATE OF JUDGMENT FILED T<br>AX TYPE: SALES TAX "
+        "SERIAL NO.: 02201234567890 ACCOUNT NO.: 123456789 AMOUNT: $900.10 FEES $40"
+    )
+    a = Site({"JL 5": (page("JL 5", people), docket(("03/05/2018", entry)))}).adapter(LIENS)
+    assert "123456789" not in json.dumps(body(a))
+    rows = rows_of(a)
+    assert rows["judgment"][0]["principal"] == Decimal("900.10")
+    assert rows["judgment_lien_filing"][0]["filing_kind"] == "renewal"
+    assert rows["court_case"][0]["nature_of_suit"] == "STATE TAX: SALES TAX"
 
 
 @pytest.mark.parametrize(
@@ -263,8 +295,21 @@ def test_one_printed_side_gives_the_other(
     assert "data_issue" not in rows
 
 
-def test_outcomes_that_do_not_say_who_owes_are_flagged_unless_the_case_ended() -> None:
-    for outcomes, codes in ((("SETTLED", "SETTLED"), ["judgment_sides_unread"]),
+@pytest.mark.parametrize(
+    ("code", "method"),
+    [("J-BOTH", "unknown"), ("J-AGREED", "agreed"), ("CONSENT", "consent"), ("OTHER", "unknown")],
+)
+def test_one_code_for_both_sides_reads_the_defendant_as_the_debtor(code: str, method: str) -> None:
+    rows = rows_of(trial((code, code), judged="04/02/2018", amount="$900").adapter(TRIAL))
+    debtor = rows["judgment_obligor"][0]["party_id"]
+    assert [p["raw_name"] for p in rows["party"] if p["party_id"] == debtor] == ["TESTOWNER, ANN"]
+    assert rows["judgment_detail"][0]["entry_method"] == method
+    (issue,) = rows["data_issue"]
+    assert (issue["issue_code"], issue["detail"]["outcomes"]) == ("judgment_sides_assumed", [code])
+
+
+def test_outcomes_that_leave_no_debtor_are_flagged_unless_the_case_ended() -> None:
+    for outcomes, codes in ((("J-FOR", "J-FOR"), ["judgment_sides_unread"]),
                             (("DISMISSED", "DISMISSED"), [])):  # fmt: skip
         rows = rows_of(trial(outcomes, judged="04/02/2018", amount="$900").adapter(TRIAL))
         assert "judgment" not in rows
@@ -287,6 +332,19 @@ def test_a_captcha_stops_the_load_and_a_lost_session_is_opened_again() -> None:
     site.answer = lambda url: '<button class="g-recaptcha">'  # type: ignore[method-assign]
     with pytest.raises(RuntimeError, match="CAPTCHA"):
         body(site.adapter(LIENS))
+
+
+def test_a_broken_case_page_is_flagged_and_several_stop_the_load() -> None:
+    people = party("Plaintiff", "TESTOWNER LLC") + party("Defendant", "TESTOWNER, ANN")
+    good = (page("JL 1", people), docket(("03/05/2018", CERTIFICATE)))
+    bad = ("<h1>Server Error</h1>", "")
+    rows = rows_of(Site({"JL 1": good, "JL 2": bad, "JL 3": bad}).adapter(LIENS))
+    assert len(rows["judgment"]) == 1
+    assert [(i["issue_code"], i["detail"]["case"]) for i in rows["data_issue"]] == [
+        ("case_page_unavailable", "JL2"), ("case_page_unavailable", "JL3"),
+    ]  # fmt: skip
+    with pytest.raises(RuntimeError, match="not a case page"):
+        body(Site({f"JL {i}": bad for i in range(4)}).adapter(LIENS))
 
 
 def test_rows_that_do_not_add_up() -> None:

@@ -28,7 +28,9 @@ Two kinds of court (config `kind`):
   with the clerk, which makes the judgment a lien on the debtor's land in the county (Ohio
   R.C. 2329.02). In Sandusky County the certificate's docket entry states the judgment's date,
   amount, rate and costs in the clerk's fixed wording ("CERTIFICATE OF JUDGMENT FILED FROM
-  ... JUDGMENT RENDERED ON 1/2/20 IN THE AMOUNT OF $1,234.50 WITH 5% INTEREST ... COSTS"). In
+  ... JUDGMENT RENDERED ON 1/2/20 IN THE AMOUNT OF $1,234.50 WITH 5% INTEREST ... COSTS"),
+  and state tax liens as "TAX TYPE: SALES TAX ... AMOUNT: $1,234.50" (the tax is kept as the
+  case's nature; a "RENEWAL OF" an earlier one is filed as a renewal). In
   Crawford County the entry states only the filing fee; the page's claim amount is the
   certificate's (data_issue 'judgment_amount_from_claim') and its judgment date is used. A
   certificate with neither is kept without an amount (data_issue 'judgment_amount_unread').
@@ -36,8 +38,11 @@ Two kinds of court (config `kind`):
 
 Not read or not kept (data minimization): criminal, traffic, parking, domestic relations and
 probate cases are never asked for; birth dates, attorneys, costs and payments are not kept; of
-the docket only the lines about a judgment, with the day. Child support and court-cost creditors
-(config `excluded_creditors`) are counted, not kept.
+the docket only the lines about a judgment, with the day, and without tax account numbers.
+Child support and court-cost creditors (config `excluded_creditors`) are counted, not kept.
+
+A case whose page fails in two sessions is skipped and flagged (data_issue
+'case_page_unavailable'); a day with several such cases stops the load.
 
 Partitions: one per day the cases opened. A judgment entered later on a case opened earlier
 appears when that day is fetched again (a refresh), not before.
@@ -48,6 +53,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from collections import Counter
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, timedelta
@@ -71,6 +77,7 @@ COURTS_DIR = CONFIG_DIR / "courts_state"
 PLATFORM = "caselook"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
+MAX_BROKEN = 2  # case pages a day may lack; more means the site is at fault
 # Waits before a new session: at once, then through a short outage of the site.
 SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
 
@@ -100,15 +107,23 @@ _JUDGED = re.compile(
     r"JUDGE?MENT\b(?:(?!\$|RECEIPT).)*?(?:(?:AMOUNT|SUM)\s+OF|\bFOR)\s+" + _MONEY, re.IGNORECASE
 )
 _ASKED = re.compile(r"MOTION|GARNISH|RETURNED", re.IGNORECASE)  # not the judgment itself
-_CERTIFICATE = re.compile(r"CERTIFICATE OF JUDGE?MENT\b.*?\bFILED\b", re.IGNORECASE)
-_CERTIFIED = re.compile(
-    r"RENDERED\b(?:(?!\$|RECEIPT).)*?\bIN THE [A-Z ]{2,24}? ?OF\s*" + _MONEY, re.IGNORECASE
-)
-_RENDERED = re.compile(r"RENDERED\s+ON\s+(\d{1,2}/\d{1,2}/(?:\d{4}|\d{2}))\b", re.IGNORECASE)
-_RATE = re.compile(r"\bWITH\s+(\d{1,2}(?:\.\d+)?)\s*%\s*INTEREST", re.IGNORECASE)
+# Certificates of judgment are read with every space taken out: the clerk's text is cut inside
+# words as well ("T AX TYPE", "IN COME TAX").
+_SQUEEZED = r"\$([\d,]+(?:\.\d\d)?)"
+_CERTIFIED = re.compile(r"RENDERED(?:(?!\$|RECEIPT).)*?(?<!COSTS)(?<!FEE)OF" + _SQUEEZED)
+_STATE_TAX = re.compile(r"TAXTYPE:(.+?)(?:SERIAL)?NO\.?:.*?AMOUNT:" + _SQUEEZED)
+_RENDERED = re.compile(r"RENDERED(?:ON)?(\d{1,2}/\d{1,2}/(?:\d{4}|\d{2}))(?!\d)")
+_RATE = re.compile(r"WITH(\d{1,2}(?:\.\d+)?)%INTEREST|INTERESTATTHERATEOF(\d{1,2}(?:\.\d+)?)%")
 _COSTS = re.compile(
-    r"(?:WITH|PLUS|AND)\s+" + _MONEY + r"\s+(?:IN\s+)?(?:COURT\s+)?COSTS", re.IGNORECASE
+    r"(?:WITH|PLUS|AND)" + _SQUEEZED + r"(?:IN)?(?:COURT)?COSTS|COURTCOSTSOF" + _SQUEEZED
 )
+_RENEWAL = re.compile(r"^RENEWALOF\S|JUDGE?MENTREFILEDFROM")
+_TAX_TYPES = {
+    "PERSONALINCOMETAX": "PERSONAL INCOME TAX",
+    "PERSONALSCHOOLDISTRICTTAX": "PERSONAL SCHOOL DISTRICT TAX",
+    "SALESTAX": "SALES TAX",
+}
+_LONG_NUMBER = re.compile(r"\b[A-Z]?\d{8,}\b", re.IGNORECASE)  # tax serial and account numbers
 # Sandusky County's clerk enters a release as "AND SATISFACTION OF LIEN FILED."
 _LIEN_RELEASED = re.compile(
     r"^(?:RELEASE\s+)?(?:(?:AND|&)\s+)?SATISFACTION\s+OF\s+(?:JUDGE?MENT\s+)?LIEN\b.*\bFILED"
@@ -246,8 +261,16 @@ def docket_lines(page: str) -> list[dict[str, str]]:
         for row in _LINE.findall(block):
             line = text(_BREAK.sub(" ", _CUT_NUMBER.sub("", row)))
             if _ABOUT.search(line):
-                out.append({"day": day, "text": line})
+                out.append({"day": day, "text": _LONG_NUMBER.sub("#", line)})
     return out
+
+
+def entry_method(outcomes: list[str]) -> str:
+    """How the judgment came about, when a party's outcome code says so."""
+    for word, method in (("DEFAULT", "default"), ("CONSENT", "consent"), ("AGREE", "agreed")):
+        if any(word in x for x in outcomes):
+            return method
+    return "unknown"
 
 
 def judged_amounts(lines: list[dict[str, str]]) -> list[Decimal]:
@@ -256,6 +279,33 @@ def judged_amounts(lines: list[dict[str, str]]) -> list[Decimal]:
         money(a) for x in lines if not _ASKED.search(x["text"]) for a in _JUDGED.findall(x["text"])
     )
     return list(dict.fromkeys(a for a in found if a))
+
+
+def certificate(lines: list[dict[str, str]]) -> dict[str, Any]:
+    """What the docket entry of a certificate of judgment states."""
+    out: dict[str, Any] = {"amount": None, "rendered": None, "rate": None, "costs": None,
+                           "tax": None, "kind": "certificate"}  # fmt: skip
+    for line in lines:
+        entry = "".join(line["text"].split()).upper()
+        if _RENEWAL.search(entry):
+            out["kind"] = "renewal"
+        tax, judged = _STATE_TAX.search(entry), _CERTIFIED.search(entry)
+        if tax is None and judged is None:
+            continue
+        if tax is not None:
+            named = _TAX_TYPES.get(tax.group(1))
+            out |= {"amount": money(tax.group(2)),
+                    "tax": f"STATE TAX: {named}" if named else "STATE TAX"}  # fmt: skip
+            break
+        assert judged is not None
+        said, rate, costs = _RENDERED.search(entry), _RATE.search(entry), _COSTS.search(entry)
+        out |= {
+            "amount": money(judged.group(1)), "rendered": day_of(said.group(1)) if said else None,
+            "rate": percent(rate.group(1) or rate.group(2)) if rate else None,
+            "costs": money(costs.group(1) or costs.group(2)) if costs else None,
+        }  # fmt: skip
+        break
+    return out
 
 
 class CaseLook(Adapter):
@@ -365,15 +415,28 @@ class CaseLook(Adapter):
         creditors = [p["name"] for p in case["parties"] if p["side"].startswith("Plaintiff")]
         return any(rx.search(clean(n)) for rx in self.config.excluded_creditors for n in creditors)
 
-    def _day(self, day: date, limit: int) -> dict[str, Any]:
+    def _day(self, day: date, limit: int, read: dict[str, Any], failed: Counter[str]) -> Any:
+        """The day's cases; `read` and `failed` carry over when a lost session starts it again."""
         total, links = self.day_cases(day)
         kept: list[dict[str, Any]] = []
         left_out = {"no_judgment": 0, "creditor": 0}
+        broken: list[str] = []
         numbers = [n for n in sorted(links) if self.wanted(n)]
         for number in numbers:
             if limit and len(kept) >= limit:
                 break
-            case = self.case(links[number])
+            if number not in read:
+                try:
+                    read[number] = self.case(links[number])
+                except SessionLost:
+                    failed[number] += 1
+                    if failed[number] < 2:
+                        raise  # a lost session, or this page: a new session tells
+                    broken.append(number)
+                    if len(broken) > MAX_BROKEN:
+                        raise
+                    continue
+            case = read[number]
             if self.config.kind == "trial" and not case["judged"]:
                 left_out["no_judgment"] += 1
             elif self.excluded(case):
@@ -381,17 +444,20 @@ class CaseLook(Adapter):
             else:
                 kept.append(case)
         return {"day": day.isoformat(), "total": total, "listed": min(total, PER_PAGE),
-                "cases_opened": len(numbers), "left_out": left_out, "cases": kept}  # fmt: skip
+                "cases_opened": len(numbers), "left_out": left_out, "broken": broken,
+                "cases": kept}  # fmt: skip
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (cases opened that day); limit (fixtures: the first N kept cases)."""
         day = date.fromisoformat(request.params["day"])
+        read: dict[str, Any] = {}
+        failed: Counter[str] = Counter()
         for wait in (*SESSION_WAITS_S, None):
             try:
-                body = self._day(day, int(request.params.get("limit") or 0))
+                body = self._day(day, int(request.params.get("limit") or 0), read, failed)
                 break
             except SessionLost as exc:
-                self._form = None  # links belong to a session: read the day again in a new one
+                self._form = None  # links belong to a session: list the day again in a new one
                 if wait is None:
                     raise RuntimeError(f"{self.source_id}: {day}: {exc}") from exc
                 self.client.sleep(wait)
@@ -434,6 +500,12 @@ class CaseLook(Adapter):
             yield ctx.source_record()
             yield ctx.fact("data_issue", issue_code="search_capped", target_table="judgment",
                            detail=day)  # fmt: skip
+        for number in data.get("broken", []):
+            broken = {"case": number, "day": data["day"]}
+            ctx = RecordContext(fetched, self.config.fips, number, "caselook_case", broken)
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="case_page_unavailable",
+                           target_table="judgment", detail=broken)  # fmt: skip
         for case in data["cases"]:
             ctx = RecordContext(fetched, self.config.fips, case["number"], "caselook_case", case)
             if self.config.kind == "liens":
@@ -446,11 +518,10 @@ class CaseLook(Adapter):
 
         A side the page leaves blank, or gives a code that says neither ("IJ-OTHER"), is read
         from the other: Portsmouth prints only "JUDGMENT", for the defendant. `assumed` is True
-        when nothing printed says who owes, and the defendants stand for the debtors. No
-        debtors: the outcomes do not say who owes.
+        when nothing printed says who owes (nothing at all, or one code for both sides, as an
+        agreed judgment has), and the defendants stand for the debtors.
         """
         parties = [p for p in case["parties"] if clean(p["name"])]
-        blank = [p for p in parties if not p["outcome"]]
 
         def across(from_: list[Any]) -> list[Any]:
             sides = {p["side"].split()[0] for p in from_}
@@ -468,10 +539,10 @@ class CaseLook(Adapter):
             return debtors, creditors or across(debtors), False
         if creditors:
             return across(creditors), creditors, True
-        if len(blank) == len(parties):
-            return ([p for p in parties if p["side"].startswith("Defendant")],
-                    [p for p in parties if p["side"].startswith("Plaintiff")], True)  # fmt: skip
-        return [], [], False
+        # Nothing printed, or one code for both sides ("J-BOTH", "CONSENT", "OTHER").
+        live = [p for p in parties if not _ENDED.search(p["outcome"])]
+        return ([p for p in live if p["side"].startswith("Defendant")],
+                [p for p in live if p["side"].startswith("Plaintiff")], True)  # fmt: skip
 
     def _trial(self, ctx: RecordContext, case: Mapping[str, Any]) -> Iterator[NormalizedRow]:
         yield ctx.source_record()
@@ -485,24 +556,25 @@ class CaseLook(Adapter):
         entered = day_of(case["judged"])
         if not amount or entered is None:
             return  # dismissed, or possession only
+        outcomes = sorted({p["outcome"] for p in case["parties"] if p["outcome"]})
         if not debtors:
-            if not all(_ENDED.search(p["outcome"]) for p in case["parties"] if p["outcome"]):
+            if not all(_ENDED.search(x) for x in outcomes):
                 yield ctx.fact(
                     "data_issue", issue_code="judgment_sides_unread", target_table="judgment",
-                    detail={"case": case["number"],
-                            "outcomes": sorted({p["outcome"] for p in case["parties"]})},
+                    detail={"case": case["number"], "outcomes": outcomes},
                 )  # fmt: skip
             return
         jid = f"{self.case_uid(case)}:J1"
         yield from self._case(ctx, case, debtors, creditors, jid)
         yield from self._money(ctx, case, jid, entered, amount, None, percent(case["rate"]))
         small = case["number"].startswith("CVI")
-        yield self._detail(ctx, jid, "small_claims" if small else self.config.court_level,
-                           any("DEFAULT" in p["outcome"].upper() for p in debtors))  # fmt: skip
+        how = entry_method([p["outcome"].upper() for p in case["parties"]])
+        yield self._detail(ctx, jid, "small_claims" if small else self.config.court_level, how)
         if assumed:
             yield ctx.fact(
                 "data_issue", issue_code="judgment_sides_assumed",
-                target_table="judgment_obligor", detail={"judgment_uid": jid},
+                target_table="judgment_obligor",
+                detail={"judgment_uid": jid, "outcomes": outcomes},
             )  # fmt: skip
         if not shown:
             yield ctx.fact("data_issue", issue_code="judgment_amount_from_docket",
@@ -521,29 +593,24 @@ class CaseLook(Adapter):
         parties = [p for p in case["parties"] if clean(p["name"])]
         debtors = [p for p in parties if p["side"].startswith("Defendant")]
         creditors = [p for p in parties if p["side"].startswith("Plaintiff")]
-        entry = next((x["text"] for x in case["docket"] if _CERTIFICATE.search(x["text"])), "")
-        stated = _CERTIFIED.search(entry)
-        amount, claimed = money(stated.group(1)) if stated else None, money(case["claimed"])
-        from_claim = not amount and bool(claimed)
+        found = certificate(case["docket"])
+        claimed = money(case["claimed"])
+        amount, from_claim = found["amount"], not found["amount"] and bool(claimed)
         amount = amount or claimed or None
-        said = _RENDERED.search(entry)
-        rendered = day_of(said.group(1)) if said else None
-        rendered = rendered or day_of(case["judged"])
+        rendered = found["rendered"] or day_of(case["judged"])
         entered = rendered if rendered is not None and rendered <= filed else filed
-        rate, costs = _RATE.search(entry), _COSTS.search(entry)
         jid = f"{self.case_uid(case)}:J1"
-        yield from self._case(ctx, case, debtors, creditors, jid)
-        yield from self._money(ctx, case, jid, entered, amount,
-                               money(costs.group(1)) if costs else None,
-                               percent(rate.group(1)) if rate else None)  # fmt: skip
-        yield self._detail(ctx, jid, self.config.court_level, False)
+        named = {**case, "cause": found["tax"] or case["cause"]}
+        yield from self._case(ctx, named, debtors, creditors, jid)
+        yield from self._money(ctx, case, jid, entered, amount, found["costs"], found["rate"])
+        yield self._detail(ctx, jid, self.config.court_level, "unknown")
         if amount is None or from_claim:
             code = "judgment_amount_from_claim" if from_claim else "judgment_amount_unread"
             yield ctx.fact("data_issue", issue_code=code,
                            target_table="judgment", detail={"judgment_uid": jid})  # fmt: skip
         yield ctx.fact(
             "judgment_lien_filing", judgment_uid=jid, county_fips=self.config.fips, venue="court",
-            filing_kind="certificate", filed_on=filed, instrument_uid=None,
+            filing_kind=found["kind"], filed_on=filed, instrument_uid=None,
             index_reference=f"{self.config.name} {case['number']}",
         )  # fmt: skip
         for x in case["docket"]:
@@ -596,9 +663,9 @@ class CaseLook(Adapter):
             lien_instrument_uid=None,
         )  # fmt: skip
 
-    def _detail(self, ctx: RecordContext, jid: str, level: str, default: bool) -> NormalizedRow:
+    def _detail(self, ctx: RecordContext, jid: str, level: str, how: str) -> NormalizedRow:
         return ctx.fact(
-            "judgment_detail", judgment_uid=jid, entry_method="default" if default else "unknown",
+            "judgment_detail", judgment_uid=jid, entry_method=how,
             court_level=level, service_method=None, served_on=None, defendant_appeared=None,
             defendant_represented=None, vacate_motion_on=None, vacate_result=None,
             appeal_filed_on=None, appeal_result=None,
