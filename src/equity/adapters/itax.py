@@ -1,7 +1,8 @@
 """Tyler iTax county tax sites (itax.tylertech.com/<County><ST>): the accounts marked delinquent.
 
     GET  <url>/                       the search form
-    POST <url>/default.aspx           owner name '%': every account, 50 a page, by owner
+    POST <url>/default.aspx           owner name '%' (street name '%' where a county has no
+                                      owner search): every account, 50 a page
     POST <url>/list.aspx              the pager (__doPostBack), ten pages a jump
     GET  <url>/detail.aspx?taxid=<n>  one account: owners, mailing address, geocodes, deed
     GET  <url>/payoff.aspx            the account last opened: each unpaid half-year with its due
@@ -54,6 +55,7 @@ ASSIGNED = "assignment has been taken"
 MAX_CLOSED = 0.05  # share of a slice's delinquent accounts whose own page may not open (or 2)
 PAYOFF = ["Tax Year", "Due Date", "Statement#", "Half", "Tax Amount", "Interest", "Penalty",
           "Discount", "Total Due"]  # fmt: skip
+SEARCH_BOXES = ("txtOwnerName", "txtStreetName")  # '%' in either lists every account
 _BOX = "_ctl0:ContentPlaceHolder1:"
 _ID = "_ctl0_ContentPlaceHolder1_"
 _SHOWN = re.compile(r"Displaying records ([\d,]+) to ([\d,]+) of ([\d,]+)")
@@ -153,8 +155,8 @@ def _turn(client: Client, base: str, page: str, number: int, want: int) -> tuple
 
 
 def unpaid(page: str) -> dict[str, str]:
-    """The past-due halves of a payoff page, summed."""
-    as_of = re.search(r"as of (\d+/\d+/\d{4})", _text(_span(page, "lblUnpaidheader") or ""))
+    """The past-due halves of a payoff page, summed. A closed account's page is dated 1/1/0001."""
+    as_of = re.search(r"as of (\d+/\d+/[1-9]\d{3})", _text(_span(page, "lblUnpaidheader") or ""))
     table = re.search(rf'(?s)<table[^>]*id="{_ID}dgPayoff"[^>]*>(.*?)</table>', page)
     if as_of is None or table is None:
         day_text = _day(as_of.group(1)).isoformat() if as_of else ""
@@ -216,12 +218,13 @@ def export_delinquent(client: Client, url: str, params: Mapping[str, str]) -> Ex
     base, limit = url.rstrip("/"), int(params.get("limit") or 0)
     part, parts = int(params.get("slice", 0)), int(params.get("slices", 1))
     home = _page(client.get(f"{base}/"))
-    if f'name="{_BOX}txtOwnerName"' not in home:
-        raise ItaxError("no owner search form")
+    box = next((b for b in SEARCH_BOXES if f'name="{_BOX}{b}"' in home), None)
+    if box is None:
+        raise ItaxError("no owner or street search form")
     if re.search(r"captcha|turnstile", home, re.IGNORECASE):
         raise ItaxError("the search page carries a CAPTCHA: this county is out")
     page = _page(client.post_form(f"{base}/default.aspx", {
-        **_hidden(home), _BOX + "txtOwnerName": "%", _BOX + "btnSearch": "Search"}))  # fmt: skip
+        **_hidden(home), _BOX + box: "%", _BOX + "btnSearch": "Search"}))  # fmt: skip
     total = list_rows(page)[2]
     pages = -(-total // PAGE_ROWS)
     first, last = part * pages // parts + 1, (part + 1) * pages // parts

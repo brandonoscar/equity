@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1741). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1744). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -40,7 +40,7 @@ Cost model as the source rows state it: free (1741). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 14 | 14 | 2 | recorder (2), tax (12) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 24 | 24 | 2 | tax (24) | parcels (1), other (1) |
+| ND | 53 | 27 | 27 | 2 | tax (27) | parcels (1), other (1) |
 | NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 29 | 7 | parcels (1), recorder (3), court (16), tax (9) | parcels (1), sales (1), liens (2), other (3) |
@@ -851,6 +851,7 @@ Cost model as the source rows state it: free (1741). Adapters never log in or pa
 | Benson County | 38005 | Tax | `nd.benson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Bottineau County | 38009 | Tax | `nd.bottineau.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Bowman County | 38011 | Tax | `nd.bowman.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Burleigh County | 38015 | Tax | `nd.burleigh.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Divide County | 38023 | Tax | `nd.divide.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Dunn County | 38025 | Tax | `nd.dunn.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Emmons County | 38029 | Tax | `nd.emmons.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
@@ -858,6 +859,7 @@ Cost model as the source rows state it: free (1741). Adapters never log in or pa
 | Grant County | 38037 | Tax | `nd.grant.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | McLean County | 38055 | Tax | `nd.mclean.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Mercer County | 38057 | Tax | `nd.mercer.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Morton County | 38059 | Tax | `nd.morton.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Mountrail County | 38061 | Tax | `nd.mountrail.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Nelson County | 38063 | Tax | `nd.nelson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Ramsey County | 38071 | Tax | `nd.ramsey.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
@@ -871,6 +873,7 @@ Cost model as the source rows state it: free (1741). Adapters never log in or pa
 | Steele County | 38091 | Tax | `nd.steele.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Traill County | 38097 | Tax | `nd.traill.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Walsh County | 38099 | Tax | `nd.walsh.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Ward County | 38101 | Tax | `nd.ward.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Williams County | 38105 | Tax | `nd.williams.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 
 ## NE

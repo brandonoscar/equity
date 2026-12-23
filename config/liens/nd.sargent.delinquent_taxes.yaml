@@ -7,6 +7,8 @@ county_fips: "38081"   # Sargent County
 # Payoffs are as of as_of. North Dakota taxes fall due on 1 March and 15 October of the next year.
 # type RE (real estate): the account number is the parcel number. The state layer
 # (nd.statewide.parcels) writes it without punctuation or leading zeros. Other types name no parcel.
+# This county's payoff page shows one total that includes the current year's tax, not yet due, and
+# no breakdown: past_due is left blank.
 # A current list: dated the day read.
 # Debt kind: tax_delinquency.
 api: itax

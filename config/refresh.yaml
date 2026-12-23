@@ -192,6 +192,8 @@ rules:
             mt.lewis_and_clark.delinquent_taxes, mt.park.delinquent_taxes,
             mt.powell.delinquent_taxes, mt.silver_bow.delinquent_taxes,
             mt.daniels.delinquent_taxes, mt.prairie.delinquent_taxes,
+            nd.burleigh.delinquent_taxes, nd.morton.delinquent_taxes,
+            nd.ward.delinquent_taxes,
             nd.benson.delinquent_taxes, nd.bottineau.delinquent_taxes,
             nd.bowman.delinquent_taxes, nd.divide.delinquent_taxes,
             nd.dunn.delinquent_taxes, nd.emmons.delinquent_taxes,

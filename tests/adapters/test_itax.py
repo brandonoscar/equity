@@ -79,7 +79,8 @@ class Site:
                     + "An assignment has been taken on this property.",
                 )
             return self._resp(url, _payoff(self.odd.get("payoff", self.opened[-1])))
-        box = '<input name="_ctl0:ContentPlaceHolder1:txtOwnerName" type="text" />'
+        name = self.odd.get("box", "txtOwnerName")
+        box = f'<input name="_ctl0:ContentPlaceHolder1:{name}" type="text" />'
         return self._resp(
             url,
             '<input type="hidden" name="__VIEWSTATE" value="a" />' + box + self.odd.get("home", ""),
@@ -87,7 +88,7 @@ class Site:
 
     def post_form(self, url: str, fields: Mapping[str, str]) -> Response:
         if url.endswith("default.aspx"):
-            assert fields["_ctl0:ContentPlaceHolder1:txtOwnerName"] == "%"
+            assert fields[f"_ctl0:ContentPlaceHolder1:{self.odd.get('box', 'txtOwnerName')}"] == "%"
             self.page = 1
         else:
             self.turns += 1
@@ -186,6 +187,7 @@ def test_an_assigned_lien_counts_even_when_the_county_is_paid(status: str, lien:
 def test_nothing_due_yet_leaves_the_amount_blank() -> None:
     assert unpaid(_payoff("1", HALVES[2:]))["Past Due"] == ""
     assert unpaid("<p>no payoff</p>")["As Of"] == ""
+    assert unpaid(_payoff("1", []).replace("12/22/2026", "1/1/0001"))["As Of"] == ""
 
 
 @pytest.mark.parametrize(
@@ -193,6 +195,7 @@ def test_nothing_due_yet_leaves_the_amount_blank() -> None:
     [
         ({"home": '<div class="g-recaptcha">'}, "CAPTCHA"),
         ({"stuck": True}, "asked for page 2"),
+        ({"box": "txtLot"}, "no owner or street search form"),
         ({"short": 1}, "49 rows on a page"),
         ({"status": "Assigned"}, "status \\['Assigned'\\]"),
         ({"payoff": "8"}, "not account 7's"),
@@ -274,3 +277,8 @@ def test_a_site_address_ends_at_the_next_label(legal: str, site: tuple[str, ...]
 def test_an_account_number_is_kept_for_real_estate_only() -> None:
     rows = _export(Site(60, {7: "RE", 52: "MH"}))
     assert [r["Real Account"] for r in rows] == ["7", ""]
+
+
+def test_a_county_without_an_owner_search_is_listed_by_street() -> None:
+    rows = _export(Site(60, {7: "RE", 52: "RE"}, box="txtStreetName"))
+    assert [r["Account"] for r in rows] == ["7", "52"]
