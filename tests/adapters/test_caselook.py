@@ -59,15 +59,18 @@ class FakeSite:
         self.cases, self.found, self.lapse, self.home = dict(cases), found, lapse, home
         self.gets: list[str] = []
         self.per_page, self.day = per_page, ""
+        self.views = 0  # results pages served: a case link works only on the last one
 
     def _results(self, query: Mapping[str, list[str]]) -> str:
         """A search, or `?page=N` of the session's last one."""
+        self.views += 1
         self.day = query.get("fileDate", [self.day])[0]
         start = (int(query.get("page", ["1"])[0]) - 1) * self.per_page
         shown = f"{date.fromisoformat(self.day):%m/%d/%Y}"
         cards = [
             f'<div class="card card--results-case mb-3"><h4 class="mb-0"><span class="badge">1'
-            f'</span>{n}</h4><a href="https://x.test/record/1701/{urllib.parse.quote(n)}"></a>'
+            f'</span>{n}</h4><a href="https://x.test/record/1701/'
+            f'{self.views}/{urllib.parse.quote(n)}"></a>'
             f"<label>Concerning:</label>{who}<br><label>Date Filed:</label>{shown}<br></div>"
             for n in self.cases
             for who in ("ACME", "DOE")
@@ -92,6 +95,8 @@ class FakeSite:
             self.lapse, body = False, "Page expired"
         elif kind == "records":
             body = self._results(urllib.parse.parse_qs(parts.query))
+        elif last.split("/")[1] != str(self.views):
+            body = "An Error Occurred"
         else:
             body = self.cases[number][0 if kind == "record" else 1]
         return 200, body.encode(), "text/html"
@@ -141,7 +146,8 @@ def test_an_empty_day_and_a_lapsed_session() -> None:
 
 def test_a_busy_day_is_read_page_by_page() -> None:
     site = FakeSite({f"JL {n}": (_record(), _docket({})) for n in range(5)}, per_page=4)
-    assert json.loads(_fetch(site).content)["listed"] == 5  # 10 cards: 4, 4 and 2
+    data = json.loads(_fetch(site).content)  # 10 cards: 4, 4 and 2
+    assert data["listed"] == 5 and [c["number"] for c in data["cases"]] == list(site.cases)
     assert [u.split("?")[1] for u in site.gets if "?page=" in u] == ["page=2", "page=3"]
 
 
