@@ -1,0 +1,17 @@
+# Carbon County (PA): mortgages recorded, as printed in the county's official legal journal, the
+# Carbon County Law Journal (https://www.palegalads.org/legal-ads/carbon-county). Read by
+# src/equity/adapters/pa/carbon_journal.py (see its docstring).
+platform: pa_carbon_journal
+source_id: pa.carbon.journal_mortgages
+county: "42025"
+slug: carbon-county
+first_day: 2016-12-11
+# Points: two columns; an entry starts at a column's edge, its further lines are indented.
+column_split: 216
+entry_edges: [69, 222]
+terms:
+  url: https://www.palegalads.org/privacy-policy
+  summary: "Conference of County Legal Journals, PA Legal Ads: 'provides the information on this site as a service to its members and the public'; 'All uploaded legal journals are easily searched - free of charge'. No login, key, CAPTCHA or fee, and no term about automated reading or reuse; liability disclaimer only. robots.txt closes /admin/ and three index.php pages for every agent and nothing else. The issues are copyright of the Carbon County Law Journal: only the recorded facts are stored, no text of the journal."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

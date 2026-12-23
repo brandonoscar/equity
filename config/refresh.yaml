@@ -49,9 +49,9 @@ rules:
   - match: [ak.courts.general_civil_filed]
     every_hours: 24
     mode: append
-  # Judgments printed weekly in Pennsylvania legal journals: the backfill is one part per issue;
+  # Judgments and mortgages printed weekly in Pennsylvania legal journals: the backfill is one part per issue;
   # then a weekly poll reads the newest four issues, rows already stored dropped.
-  - match: [pa.montgomery.civil_judgments]
+  - match: [pa.montgomery.civil_judgments, pa.carbon.journal_mortgages]
     every_hours: 168
     mode: append
   # Wayne County (PA) legal journal: a satisfaction can only be tied to its judgment with the whole

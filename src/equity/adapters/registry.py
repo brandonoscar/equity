@@ -140,6 +140,7 @@ from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
+from equity.adapters.pa.carbon_journal import CarbonJournalMortgages
 from equity.adapters.pa.legal_journal import all_legal_journal_adapters
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.pa.wayne_journal import WayneJournal
@@ -277,6 +278,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
     *all_courtview_adapters(),  # Ohio certificates of judgment on CourtView eServices
+    CarbonJournalMortgages,  # Carbon County PA: mortgages printed in its journal
     WayneJournal,  # Wayne County PA: its journal's judgment docket and civil actions
     *all_legal_journal_adapters(),  # Pennsylvania judgments printed in county legal journals
     *all_psi_adapters(),  # Pennsylvania prothonotary judgments on the PSI viewer
