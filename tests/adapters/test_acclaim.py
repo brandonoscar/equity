@@ -950,3 +950,17 @@ def test_a_build_leaves_an_unreadable_day_but_never_a_captcha() -> None:
     assert issubclass(acclaim.DayRefused, skip)
     assert not issubclass(acclaim.CaptchaRequired, skip)
     assert not issubclass(RuntimeError, skip)
+
+
+def test_an_old_midnight_read_under_daylight_saving_keeps_its_day() -> None:
+    def ms(*at: int) -> str:
+        return f"/Date({int(datetime(*at, tzinfo=UTC).timestamp() * 1000)})/"  # type: ignore[misc, arg-type]
+
+    la = "America/Los_Angeles"
+    # Midnight on 1913-10-25 as a server at UTC-7 sends it; the zone was at UTC-8 that year.
+    assert acclaim.record_time(ms(1913, 10, 25, 7), la) == "1913/10/25 00:00:00"
+    assert (
+        acclaim.record_time(ms(1913, 10, 25, 12), la) == "1913/10/25 04:00:00"
+    )  # other hours stay
+    assert acclaim.record_time(ms(1913, 11, 3, 8), la) == "1913/11/03 00:00:00"
+    assert acclaim.record_time(ms(2026, 12, 2, 7), la) == "2026/12/01 23:00:00"  # a real 11 pm

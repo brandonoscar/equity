@@ -426,6 +426,11 @@ def record_time(value: Any, timezone: str | None) -> str:
     if timezone is None:
         raise RuntimeError(f"grid date {text!r} needs the county's timezone in its config")
     at = datetime.fromtimestamp(int(m.group(1)) / 1000, UTC).astimezone(ZoneInfo(timezone))
+    # A Windows server applies today's kind of daylight saving to every old year, so a day it
+    # stored as midnight comes out an hour early where the zone had none (Chelan WA: midnight on
+    # 1913-10-25 reads 1913-10-24 23:00:00). Offices do not record at exactly 23:00:00.
+    if at.year < 1987 and not at.dst() and (at.hour, at.minute, at.second) == (23, 0, 0):
+        at = (at.replace(tzinfo=None) + timedelta(hours=1)).replace(tzinfo=at.tzinfo)
     return at.strftime("%Y/%m/%d %H:%M:%S")
 
 
