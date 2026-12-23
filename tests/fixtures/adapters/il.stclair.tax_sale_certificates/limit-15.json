@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-219-037",
+   "printed": "2026-11-06",
+   "sale_amount": "1,086.52",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-219-052",
+   "printed": "2026-11-06",
+   "sale_amount": "5,081.89",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-219-054",
+   "printed": "2026-11-06",
+   "sale_amount": "1,253.12",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-225-001",
+   "printed": "2026-11-06",
+   "sale_amount": "288.40",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-225-002",
+   "printed": "2026-11-06",
+   "sale_amount": "1,796.06",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-002",
+   "printed": "2026-11-06",
+   "sale_amount": "3,197.13",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-003",
+   "printed": "2026-11-06",
+   "sale_amount": "513.47",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-035",
+   "printed": "2026-11-06",
+   "sale_amount": "469.16",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-039",
+   "printed": "2026-11-06",
+   "sale_amount": "277.78",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-044",
+   "printed": "2026-11-06",
+   "sale_amount": "290.49",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-045",
+   "printed": "2026-11-06",
+   "sale_amount": "41,137.78",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-227-046",
+   "printed": "2026-11-06",
+   "sale_amount": "3,608.20",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-316-029",
+   "printed": "2026-11-06",
+   "sale_amount": "359.43",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-316-046",
+   "printed": "2026-11-06",
+   "sale_amount": "1,096.62",
+   "status": "Sold (Processed)"
+  },
+  {
+   "file": "2025",
+   "parcel_number": "01-13.0-322-012",
+   "printed": "2026-11-06",
+   "sale_amount": "312.27",
+   "status": "Sold (Processed)"
+  }
+ ],
+ "url": "https://www.stclaircountyil.gov/webdocuments/departments/treasurer/treasurertaxsale/2025%20Tax%20Sale%20-%20All%20Townships.pdf"
+}

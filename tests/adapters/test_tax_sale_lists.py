@@ -272,6 +272,7 @@ def test_pdf_blocks_read_a_sideways_fixed_width_report() -> None:
     }
     rows = pdf_block_rows(_pdf(lines), spec)
     assert rows[1:] == [["1", "DOE", "12 MAIN"], ["2", "ROE", "5 OAK"]]
+    assert pdf_block_rows(_pdf(lines), spec | {"rotate": "auto"}) == rows
 
 
 def test_erie_in_rem_fixture_links_parcels_by_swis_sbl() -> None:
@@ -766,6 +767,7 @@ def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
     [
         ("ia.benton.delinquent_taxes", "2026-06-15", 0),
         ("ia.buchanan.delinquent_taxes", "2026-06-15", 0),
+        ("ia.buena_vista.delinquent_taxes", "2026-06-15", 0),
         ("ia.dallas.delinquent_taxes", "2026-06-15", 0),
         ("ia.dubuque.delinquent_taxes", "2026-06-15", 0),
         ("ia.johnson.delinquent_taxes", "2026-06-15", 0),
@@ -830,3 +832,31 @@ def test_minnesota_revoked_sales_tax_permits_fixture() -> None:
     assert all(r["principal_amount"] > 0 and r["doc_type"] == "TAX_LIEN_STATE" for r in inst)
     roles = [r["role"] for t, r in out if t == "instrument_party"]
     assert (roles.count("debtor"), roles.count("creditor"), len(roles)) == (15, 15, 30)
+
+
+@pytest.mark.parametrize(
+    ("source_id", "day", "creditors"),
+    [
+        ("il.bond.tax_sale_certificates", "2025-11-21", 15),
+        ("il.boone.tax_sale_certificates", "2025-10-30", 0),
+        ("il.stclair.tax_sale_certificates", "2026-11-06", 0),
+    ],
+)
+def test_illinois_certificates_name_no_owner(source_id: str, day: str, creditors: int) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {day}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles == ["creditor"] * creditors
+    assert len([r for t, r in out if t == "tax_sale_event"]) == 15
+
+
+def test_franklin_il_tax_sale_certificates_fixture() -> None:
+    """The owner is the debtor; the buyers are headings and are not read."""
+    out = _fixture_rows("il.franklin.tax_sale_certificates")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2025-12-22"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert [r["role"] for t, r in out if t == "instrument_party"] == ["debtor"] * 15
+    assert len([r for t, r in out if t == "tax_sale_event"]) == 15

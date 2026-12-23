@@ -64,9 +64,10 @@ Config keys:
                       column), column_edges ([x, ...]: the columns' left edges on every page,
                       where no text marks them; min_x and regions then count from the edge
                       of the column a run is in), rotate (true: a page printed sideways,
-                      lines running down the page), drop (a regex: lines matching it, e.g. a
-                      repeated header, are not read), carry ({name: regex}: a section
-                      heading such as 'City of X'; each block gets the groups of
+                      lines running down the page; auto: whichever way gives more lines
+                      matching start, where a list's files differ), drop (a regex: lines
+                      matching it, e.g. a repeated header, are not read), carry ({name: regex}:
+                      a section heading such as 'City of X'; each block gets the groups of
                       the last line matching it before the block's start, and those lines
                       are not read), regions ({name: [x0, x1]}: a block's runs with x0 <= x < x1,
                       lines joined with line_sep, as another text: a field written {region, pattern}
@@ -933,9 +934,16 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")),
+    turns = (False, True) if spec.get("rotate") == "auto" else (bool(spec.get("rotate")),)
+    lines = max(
+        (
+            _block_lines(pdf, spec.get("columns"), turn,
                          [float(x) for x in spec.get("column_edges") or ()],
-                         float(spec["word_gap"]) if "word_gap" in spec else None)  # fmt: skip
+                         float(spec["word_gap"]) if "word_gap" in spec else None)
+            for turn in turns
+        ),
+        key=lambda read: sum(bool(start.search("".join(t.text for t in ln))) for ln in read),
+    )  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
