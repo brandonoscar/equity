@@ -66,6 +66,11 @@ def test_read_whole_text_dates() -> None:
     assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
     assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
     assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    today = date(2026, 12, 23)
+    assert text_date("14-APR-08", "dd-mon-yy", today) == "2008-04-14"
+    assert text_date("29-JUL-26", "dd-mon-yy", today) == "2026-07-29"
+    assert text_date("01-JAN-27", "dd-mon-yy", today) == "1927-01-01"
+    assert text_date("14-APR-2008", "dd-mon-yy", today) is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None

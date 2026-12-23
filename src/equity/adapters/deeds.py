@@ -2,8 +2,8 @@
 config/liens source: one YAML per source in config/deeds/, with every config/liens key (see
 equity.adapters.liens) plus:
 
-  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | mon d yyyy}: ymd is a
-                  yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
+  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | dd-mon-yy | mon d yyyy}: ymd is
+                  a yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
                   the field is rewritten to an ISO date before the row is read. When the
                   date_field has a format the year windows are queried on the raw value:
                   ymd as numbers (field >= 20150101 AND field < 20160101, arcgis and
@@ -11,10 +11,12 @@ equity.adapters.liens) plus:
                   '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
                   year). An mdy date in a source read whole (a file api,
                   single_partition, partition none or oid) needs no window and any api works.
-                  Three more text forms have no year window, so a source using one on its
+                  Four more text forms have no year window, so a source using one on its
                   date_field must be read whole (partition oid or none, a file api):
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
+                    dd-mon-yy    '22-DEC-99' (Montgomery County VA's SALE_DATE): 20YY, or 19YY
+                                 when 20YY would be after this year
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
@@ -43,11 +45,13 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy")
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "mon d yyyy")  # no year window is written
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
+# no year window is written for these
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
+DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
@@ -77,14 +81,23 @@ def _iso(year: str, month: int, day: str) -> str | None:
         return None
 
 
-def text_date(value: Any, fmt: str) -> str | None:
+def text_date(value: Any, fmt: str, today: date | None = None) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
-    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
+    (dd-mon-yyyy), '22-DEC-99' (dd-mon-yy: 20YY, or 19YY when 20YY would be after this
+    year), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
     another form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
+    if fmt == "dd-mon-yy":
+        m = DD_MON_YY.match(text)
+        if not m or not (month := MONTHS.get(m.group(2).upper())):
+            return None
+        year = 2000 + int(m.group(3))
+        if year > (today or date.today()).year:
+            year -= 100
+        return _iso(str(year), month, m.group(1))
     m = (DD_MON_YYYY if fmt == "dd-mon-yyyy" else MON_D_YYYY).match(text)
     if not m:
         return None
