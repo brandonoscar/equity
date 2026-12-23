@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import http.cookiejar
 import json
 import urllib.parse
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import date
 from decimal import Decimal
 from typing import Any
@@ -32,6 +33,13 @@ TAB = (
 )  # fmt: skip
 SHELL = "<title>eServices</title>"
 PER_PAGE = 25
+
+
+def cookie(value: str) -> http.cookiejar.Cookie:
+    return http.cookiejar.Cookie(
+        0, "S", value, None, False, "dockets.auglaizecounty.org", True, False, "/", True, True,
+        None, True, None, None, {},
+    )  # fmt: skip
 
 
 def person(side: str, name: str) -> str:
@@ -76,6 +84,7 @@ class Site:
         self.rows = [n for n in cases for _ in range(rows_each)]
         self.asked: list[str] = []
         self.sent: list[list[tuple[str, str]]] = []
+        self.opens_with_cookies: Callable[[], int] = lambda: 0
         self.opened = 0  # cases opened since the list was asked for
 
     def list_page(self, start: int) -> str:
@@ -102,7 +111,8 @@ class Site:
         if path == "api/portal/PUBLIC":
             body = json.dumps({"code": "PUBLIC", "recaptchaInd": self.captcha, "isActive": True})
         elif path == cv.SEARCH:
-            body = TABS if "api/portal/PUBLIC" in self.asked else VISITOR
+            visitor = self.asked[-2:-1] != ["api/portal/PUBLIC"] and not self.opens_with_cookies()
+            body = VISITOR if visitor else TABS
         elif x == "tab":
             body = TAB
         elif x.startswith("page"):
@@ -244,3 +254,24 @@ def test_a_scrubbed_fixture_keeps_the_sides() -> None:
     (kept,) = json.loads(content)["cases"]
     assert [p["side"] for p in a.named(kept, kept["judgments"][0]["against"])] == ["Defendant"]
     assert [p["side"] for p in a.named(kept, kept["judgments"][0]["for"])] == ["Plaintiff"]
+
+
+def test_a_lost_session_is_opened_again_without_its_cookies() -> None:
+    site = Site({})
+    a = site.adapter(MUNICIPAL)
+    a.cookies = http.cookiejar.CookieJar()
+    a.cookies.set_cookie(cookie("old"))
+    lost = iter([True])
+    first = site.list_page
+
+    def list_page(start: int) -> str:
+        return SHELL if next(lost, False) else first(start)
+
+    site.list_page = list_page  # type: ignore[method-assign]
+    site.rows = ["2019 CVF 1"]
+    site.cases = {"2019 CVF 1": page("2019 CVF 1", BANK, ANN, judged(ANN_OWES))}
+    site.opens_with_cookies = lambda: len(a.cookies or [])
+    data = json.loads(a.fetch(FetchRequest({"day": "2019-06-04"})).content)
+    assert len(data["cases"]) == 1
+    assert len([x for x in site.sent if dict(x).get("navigatorUserAgent")]) == 2
+    assert len(a.cookies) == 0

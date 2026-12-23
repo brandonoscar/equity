@@ -184,6 +184,9 @@ class CourtViewMunicipal(CaseLook):
 
     def _open(self) -> list[tuple[str, str]]:
         """A session with the "Case Type" search open: its address and the fields it sends."""
+        # With the last session's cookies the site skips the visitor form.
+        if self.cookies is not None:
+            self.cookies.clear()
         page = self._get(self._url(SEARCH))
         form = _FORM.search(page)
         if form is None or "navigatorUserAgent" not in form.group(2):

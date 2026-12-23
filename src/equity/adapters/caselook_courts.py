@@ -52,6 +52,7 @@ appears when that day is fetched again (a refresh), not before.
 from __future__ import annotations
 
 import html
+import http.cookiejar
 import json
 import re
 from collections import Counter
@@ -320,8 +321,10 @@ class CaseLook(Adapter):
     max_rows: ClassVar[int | None] = PER_PAGE  # rows a day's list can show; None: all
 
     def __init__(self, client: PoliteClient | None = None) -> None:
+        self.cookies: http.cookiejar.CookieJar | None = None  # None: a test's own transport
         if client is None:
             transport = SessionTransport()
+            self.cookies = transport.jar
             client = PoliteClient(
                 min_interval_s=float(source_params(self.source_id)["min_interval_s"]),
                 timeout_s=90.0, transport=transport.get, post_transport=transport.post,
