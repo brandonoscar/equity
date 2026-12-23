@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "legal_description": "",
+   "map_number": "01638804624160",
+   "owner": "TESTOWNER B4F067",
+   "parcel_id": "01.21.1.45"
+  },
+  {
+   "legal_description": "",
+   "map_number": "01636800805831",
+   "owner": "TESTOWNER 2A34A6",
+   "parcel_id": "01.31.1.3-1"
+  },
+  {
+   "legal_description": "GREEN AREA",
+   "map_number": "01730701085383",
+   "owner": "TESTOWNER 479577 INC",
+   "parcel_id": "01.7A.2.11"
+  },
+  {
+   "legal_description": "",
+   "map_number": "01638703013487",
+   "owner": "TESTOWNER 4C72A9",
+   "parcel_id": "01.9.1.48"
+  },
+  {
+   "legal_description": "LOT 1A",
+   "map_number": "02625802559501",
+   "owner": "TESTOWNER 0865D3",
+   "parcel_id": "02.112194"
+  },
+  {
+   "legal_description": "LOT 1",
+   "map_number": "02632002767515",
+   "owner": "TESTOWNER 85D01A",
+   "parcel_id": "02.15.1.1-10"
+  },
+  {
+   "legal_description": "B 8",
+   "map_number": "02632002766309",
+   "owner": "TESTOWNER 2915FA",
+   "parcel_id": "02.15.1.1-119"
+  },
+  {
+   "legal_description": "LOT B6 SEC TR1",
+   "map_number": "02632002766451",
+   "owner": "TESTOWNER 2915FA",
+   "parcel_id": "02.15.1.1-15"
+  },
+  {
+   "legal_description": "C9",
+   "map_number": "02632002765381",
+   "owner": "TESTOWNER 0FCB73",
+   "parcel_id": "02.15.1.1-20"
+  },
+  {
+   "legal_description": "TR 3 L 12",
+   "map_number": "02632002757191",
+   "owner": "TESTOWNER 726C39",
+   "parcel_id": "02.15.1.1-92"
+  },
+  {
+   "legal_description": "TR 3 L 14",
+   "map_number": "02632002758022",
+   "owner": "TESTOWNER 726C39",
+   "parcel_id": "02.15.1.1-99"
+  },
+  {
+   "legal_description": "LOTS 28 & 29 SECTION M",
+   "map_number": "02632002951842",
+   "owner": "TESTOWNER DFDA4C",
+   "parcel_id": "02.15.1.64"
+  },
+  {
+   "legal_description": "LOT 3 BLK O",
+   "map_number": "02632002871123",
+   "owner": "TESTOWNER 7A99DB",
+   "parcel_id": "02.15.1.8-1"
+  },
+  {
+   "legal_description": "LOT 11 BLK W",
+   "map_number": "02632002879490",
+   "owner": "TESTOWNER 053395",
+   "parcel_id": "02.15.2.1-11"
+  },
+  {
+   "legal_description": "LOTS 3,4 BLK W",
+   "map_number": "02632002873432",
+   "owner": "TESTOWNER 560036",
+   "parcel_id": "02.15.2.1-2"
+  },
+  {
+   "legal_description": "LOT 222 BLK 200",
+   "map_number": "02632002959778",
+   "owner": "TESTOWNER F759CE",
+   "parcel_id": "02.15.2.23-10"
+  },
+  {
+   "legal_description": "LOT 239",
+   "map_number": "02632002968232",
+   "owner": "TESTOWNER F46D3F",
+   "parcel_id": "02.15.2.27"
+  },
+  {
+   "legal_description": "LOT 257",
+   "map_number": "02632002968452",
+   "owner": "TESTOWNER 16DB3B",
+   "parcel_id": "02.15.2.31-4"
+  },
+  {
+   "legal_description": "LOT 254",
+   "map_number": "02632002966429",
+   "owner": "TESTOWNER 4DD468",
+   "parcel_id": "02.15.2.31-7"
+  },
+  {
+   "legal_description": "LOT 282",
+   "map_number": "02632002968992",
+   "owner": "TESTOWNER 213E94",
+   "parcel_id": "02.15.2.36-9"
+  },
+  {
+   "legal_description": "LOT 642 BLK 600",
+   "map_number": "02633001079038",
+   "owner": "TESTOWNER 5656C5",
+   "parcel_id": "02.15.2.40-11"
+  },
+  {
+   "legal_description": "LOT 935",
+   "map_number": "02633001262428",
+   "owner": "TESTOWNER 16F9A3",
+   "parcel_id": "02.15.2.40-118"
+  },
+  {
+   "legal_description": "LOT 951",
+   "map_number": "02633001255763",
+   "owner": "TESTOWNER 4F8CFB",
+   "parcel_id": "02.15.2.40-121"
+  },
+  {
+   "legal_description": "LOT 683",
+   "map_number": "02633001079583",
+   "owner": "TESTOWNER 1D6196",
+   "parcel_id": "02.15.2.40-134"
+  },
+  {
+   "legal_description": "LOT 919",
+   "map_number": "02633001178282",
+   "owner": "TESTOWNER 393F79",
+   "parcel_id": "02.15.2.40-149"
+  }
+ ],
+ "url": "https://www.monroecountypa.gov/getmedia/b45073e8-1221-4f2c-80e6-0f4c34793681/A_20261204_RepositoryList.pdf"
+}

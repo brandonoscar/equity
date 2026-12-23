@@ -1,0 +1,35 @@
+source_id: pa.monroe.repository_sales
+state: PA
+county_fips: "42089"   # Monroe County PA
+# Monroe County PA Tax Claim Bureau repository list: parcels that went unsold at the upset and
+# judicial tax sales for delinquent property taxes (Real Estate Tax Sale Law, 72 P.S. 5860.627),
+# offered each month; the list as of 2026-12-04 has 879 rows with the owner of record and a
+# short legal description. No amount is published. Parcel id is the assessor's
+# parcel id ('01.32.1.17'), not the map number. The county replaces the file, so the sale page's current link is read. A name on the
+# list is the owner when the parcel went to sale. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.monroecountypa.gov/departments/tax-claim/resources/repository-sale
+link_from:
+  page: https://www.monroecountypa.gov/departments/tax-claim/resources/repository-sale
+  pattern: '/getmedia/[0-9a-f-]+/[^/"]*RepositoryList\.pdf'
+header: Parcel id
+pdf_columns:
+  names: [parcel_id, owner, legal_description, map_number]
+  cuts: [125, 385, 540]
+  require: {parcel_id: '^[0-9]{2}[.-]\S+$', owner: '\S'}   # not the page headings
+listed_on: listed_on
+date_field: listed_on
+uid: parcel_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Monroe County PA tax claim repository list parcel
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Monroe County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "42089"}
+terms:
+  url: https://www.monroecountypa.gov/departments/tax-claim/resources/repository-sale
+  summary: "Monroe County PA Tax Claim Bureau public sale list, a free text PDF linked from the repository sale page; no login or CAPTCHA. No licence or reuse terms on the page (read 2026-12-23); tax sale lists are public notices. robots.txt names a sitemap only."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
