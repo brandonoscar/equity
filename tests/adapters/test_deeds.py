@@ -258,3 +258,26 @@ def test_us_text_reads_each_countys_spelling() -> None:
     assert text_date("28-NOV-61", "us text", 27) == "1961-11-28"
     for text in ("0", "00000000", "0-0-0", "00/00/1989", "2015", "4/2016", "201701", "", None):
         assert text_date(text, "us text", 27) is None, text
+
+
+@pytest.mark.parametrize(
+    ("text", "pivot", "want"),
+    [
+        ("11-05-15", 27, "2015-11-05"),
+        ("9/27/21", 27, "2021-09-27"),
+        ("03-14-78", 27, "1978-03-14"),
+        ("11-05-15", 0, None),  # no pivot: the century is not guessed
+        ("04-31-92", 27, None),
+        ("0-0-0", 27, None),
+        ("00080422", 27, None),  # year 8
+        ("12/1/0072", 27, None),
+        ("10221021", 0, None),
+        ("18570826", 0, "1857-08-26"),
+        ("12/30/1999", 0, "1999-12-30"),
+        ("15-JUN-21", 27, "2021-06-15"),
+    ],
+)
+def test_us_text_short_years_need_a_pivot_and_old_years_are_no_date(
+    text: str, pivot: int, want: str | None
+) -> None:
+    assert text_date(text, "us text", pivot) == want

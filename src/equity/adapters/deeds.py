@@ -62,6 +62,8 @@ ISO_TEXT = re.compile(r"^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ].*)?$")
 DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
+M_D_YY = re.compile(r"^\s*(\d{1,2})([-/])(\d{1,2})\2(\d{2})\s*$")
+FIRST_YEAR = 1700  # 'us text' columns are typed by hand: '12/1/0072' and '00080422' are not dates
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
 
@@ -90,19 +92,29 @@ def _iso(year: str, month: int, day: str) -> str | None:
         return None
 
 
+def _us_text(text: str, pivot: int) -> str | None:
+    m = ISO_TEXT.match(text)
+    if m:
+        return _iso(m.group(1), int(m.group(2)), m.group(3))
+    m = M_D_YY.match(text)
+    if m:
+        year = int(m.group(4)) + (2000 if int(m.group(4)) < pivot else 1900)
+        return _iso(str(year), int(m.group(1)), m.group(3)) if pivot else None
+    return (ymd_date(text) or mdy_date(text) or text_date(text, "mm-dd-yyyy")
+            or (text_date(text, "dd-mon-yy", pivot) if pivot else None))  # fmt: skip
+
+
 def text_date(value: Any, fmt: str, pivot: int = 0) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
     (dd-mon-yyyy), '08-02-2019' (mm-dd-yyyy), '30-SEP-26' (dd-mon-yy: YY < pivot is 20YY, else
     19YY), 'May 15 2017 12:00AM' (mon d yyyy), or any mix of
-    yyyymmdd, yyyy-m-d, m/d/yyyy and m-d-yyyy (us text); anything else (blank, '00000000',
-    another form) -> None."""
+    yyyymmdd, yyyy-m-d, m/d/yyyy and m-d-yyyy (us text; with a century pivot also dd-mon-yy,
+    m/d/yy and m-d-yy, and never a year before 1700); anything else (blank, '00000000', another
+    form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
     if fmt == "us text":  # one layer, many counties, each with its own spelling
-        m = ISO_TEXT.match(text)
-        if m:
-            return _iso(m.group(1), int(m.group(2)), m.group(3))
-        return (ymd_date(text) or mdy_date(text) or text_date(text, "mm-dd-yyyy")
-                or (text_date(text, "dd-mon-yy", pivot) if pivot else None))  # fmt: skip
+        found = _us_text(text, pivot)
+        return found if found and int(found[:4]) >= FIRST_YEAR else None
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
