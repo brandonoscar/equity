@@ -249,7 +249,10 @@ Config keys:
                                before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
                                CANTON OH;'),
                                address: {line1: field|[fields], city | city_const, state |
-                               state_const, zip}, when (optional {field: value}: the party
+                               state_const, zip} (or csz: one field holding 'CITY ST 12345';
+                               or lines: [fields], a mailing address over several fields
+                               whose last filled one is the city line, with the street
+                               before it), when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
                                list with one row per party and a party-type column)}
   parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field, strip
@@ -319,7 +322,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
@@ -415,6 +418,7 @@ class LienConfig:
             if p.get("person_names", True):
                 out |= set(_fields(p.get("name")))
             out |= set(_fields((p.get("address") or {}).get("line1")))
+            out |= set(_fields((p.get("address") or {}).get("lines")))
         out |= set(_fields((self.data.get("property_address") or {}).get("line1")))
         return tuple(sorted(out | set(self.data.get("extra_pii") or ())))
 
@@ -1171,6 +1175,17 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         return {"line1": full, "city": None, "state": None, "zip": None}
     return {"line1": ", ".join(parts[:-2]), "city": parts[-2], "state": tail["state"],
             "zip": tail["zip"]}  # fmt: skip
+
+
+def mail_lines(lines: Sequence[Any]) -> tuple[str | None, str | None]:
+    """(street, city line) of a mailing address printed over several fields, whose city moves
+    down a field when a 'C/O ...' line comes first: the last filled line is the city, state
+    and ZIP, and the line before it the street, unless that is the C/O line itself."""
+    filled = [t for t in (_text(v) for v in lines) if t]
+    street = filled[-2] if len(filled) > 1 else None
+    if street and re.match(r"C/O\b", street, re.IGNORECASE):
+        street = None
+    return street, filled[-1] if filled else None
 
 
 COUNTRY = re.compile(r"^(USA|US|UNITED STATES(?: OF AMERICA)?)$")
@@ -2252,15 +2267,20 @@ class LienAdapter(Adapter):
                          else _text(a.get("state_const")))  # fmt: skip
                 city = (_text(row.get(a["city"])) if a.get("city")
                         else _text(a.get("city_const")))  # fmt: skip
-                if a.get("csz"):  # one field holding "CITY ST 12345" or "City, ST 12345"
-                    text = row.get(a["csz"])
+                street, tail = (
+                    _join(row, a.get("line1")),
+                    row.get(a["csz"]) if a.get("csz") else None,
+                )
+                if a.get("lines"):
+                    street, tail = mail_lines([row.get(f) for f in a["lines"]])
+                if tail:  # one field holding "CITY ST 12345" or "City, ST 12345"
+                    text = tail
                     form = "city_state_zip" if "," in str(text or "") else "city_st_zip"
                     csz = split_address(text, form)
                     city = city or csz["city"]
                     state = state or csz["state"]
                     zip5 = zip5 or csz["zip"]
-                addr = normalized_address(_join(row, a.get("line1")), city, state,
-                                          zip5) if a else None  # fmt: skip
+                addr = normalized_address(street, city, state, zip5) if a else None
                 by_name = found.setdefault(p["role"], {})
                 for name in names:
                     if not name or name.upper() in skip:

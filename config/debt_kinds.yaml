@@ -645,6 +645,7 @@ sources:
   va.staunton_city.delinquent_taxes: tax_delinquency
   ca.imperial.impending_power_to_sell: tax_delinquency
   ca.imperial.tax_default_list: tax_delinquency
+  ca.lassen.impending_power_to_sell: tax_delinquency
   ca.san_diego.impending_power_to_sell: tax_delinquency
   ca.san_diego.tax_default_list: tax_delinquency
   ca.shasta.tax_default_list: tax_delinquency

@@ -2534,6 +2534,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "ca.imperial.tax_default_list", "ca.san_diego.impending_power_to_sell",
                        "ca.san_joaquin.impending_power_to_sell", "ca.san_joaquin.tax_default_list",
                        "ca.san_diego.tax_default_list", "ca.shasta.tax_default_list",
+                       "ca.lassen.impending_power_to_sell",
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",

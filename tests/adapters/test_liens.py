@@ -1971,3 +1971,19 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def test_mailing_address_lines_shift_down_under_a_care_of_line(tmp_path: Path) -> None:
+    from equity.adapters.liens import mail_lines
+
+    assert mail_lines(["1 MAIN ST", "SUSANVILLE CA 96130", "", None]) == (
+        "1 MAIN ST",
+        "SUSANVILLE CA 96130",
+    )
+    assert mail_lines(["C/O TESTOWNER", "2 OAK AVE", "RENO NV 89501-1234", ""]) == (
+        "2 OAK AVE",
+        "RENO NV 89501-1234",
+    )
+    assert mail_lines(["C/O TESTOWNER", "RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["", None]) == (None, None)
