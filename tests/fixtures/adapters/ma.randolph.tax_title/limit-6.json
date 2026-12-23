@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "location": "TESTOWNER BD1D8E",
+   "owner": "TESTOWNER E06C7C",
+   "parcel_number": "09-A-001",
+   "payoff_date": "2026-12-31",
+   "title_due": "1000.25",
+   "title_year": "1950"
+  },
+  {
+   "location": "TESTOWNER CFE491",
+   "owner": "TESTOWNER A8B591",
+   "parcel_number": "09-A-002",
+   "payoff_date": "2026-12-31",
+   "title_due": "1001.25",
+   "title_year": "1951"
+  },
+  {
+   "location": "TESTOWNER A59950",
+   "owner": "TESTOWNER 90E7A8",
+   "parcel_number": "09-A-003",
+   "payoff_date": "2026-12-31",
+   "title_due": "1002.25",
+   "title_year": "1956"
+  },
+  {
+   "location": "TESTOWNER 8A8CE9",
+   "owner": "TESTOWNER EE2FBC",
+   "parcel_number": "09-A-004",
+   "payoff_date": "2026-12-31",
+   "title_due": "1003.25",
+   "title_year": "1958"
+  },
+  {
+   "location": "TESTOWNER A3CE5D",
+   "owner": "TESTOWNER A8B591",
+   "parcel_number": "09-A-005",
+   "payoff_date": "2026-12-31",
+   "title_due": "1004.25",
+   "title_year": "1960"
+  },
+  {
+   "location": "TESTOWNER 1F2371",
+   "owner": "TESTOWNER FD4511",
+   "parcel_number": "09-A-006",
+   "payoff_date": "2026-12-31",
+   "title_due": "1005.25",
+   "title_year": "1961"
+  }
+ ],
+ "url": "https://www.randolph-ma.gov/DocumentCenter/View/3560/MONTHLY-TAX-TITLE-LIST"
+}

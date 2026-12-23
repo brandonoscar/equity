@@ -1,0 +1,52 @@
+source_id: ma.randolph.tax_title
+state: MA
+county_fips: "25021"   # Norfolk County (Randolph)
+# Town of Randolph Treasurer/Collector: 'Tax Title Accounts', a monthly list of the parcels the
+# town holds in tax title (a recorded taking for unpaid real estate tax, redeemable until the
+# Land Court forecloses, G.L. c. 60, ss. 53-65), with pay-off amounts as of 12/31/2026 when read
+# on 2026-12-22: 161 parcels, $13,148,843.88 (the list's own total). Each line is a year, the assessor's parcel, location, owner
+# and the title due, loaded as the amount. The year's meaning is not printed (1950 to 1966 on
+# eight rows), so it is kept as text.
+api: pdf
+url: https://www.randolph-ma.gov/DocumentCenter/View/3560/MONTHLY-TAX-TITLE-LIST
+header: TAX TITLE ACCOUNTS
+pdf_blocks:
+  start: '[0-9]\.[0-9]{2}\s*$'
+  drop: '^(?!\s*[0-9]{4}\s*[0-9]{2}-)'   # every other line is a heading or the total
+  regions:
+    year_column: [30, 60]
+    parcel_column: [60, 130]
+    location_column: [130, 245]
+    owner_column: [245, 460]
+    due_column: [460, 545]
+  fields:
+    title_year: {region: year_column, pattern: '([0-9]{4})'}
+    parcel_number: {region: parcel_column, pattern: '^\s*(\S.*?)\s*$'}
+    location: {region: location_column, pattern: '^\s*(\S.*?)\s*$'}
+    owner: {region: owner_column, pattern: '^\s*(\S.*?)\s*$'}
+    title_due: {region: due_column, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    payoff_date: 'AS OF\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [parcel_number, owner, title_due]
+us_dates: [payoff_date]
+listed_on: listed_on   # the printed pay-off date is a month ahead, so the read date is the row's date
+date_field: listed_on
+uid: [parcel_number, title_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Randolph tax title
+amount: title_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: RANDOLPH, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Randolph, person_names: false}
+# '05-A-013.227' is MassGIS PROP_ID '5-A-13.227' of Randolph (TOWN_ID 244): 158 of the 161 match
+# ma.statewide.parcels.
+parcel: {kind: pin, field: parcel_number, county_fips: "25021", rewrite: {pattern: '^0*([0-9A-Z]+-[0-9A-Z]+-)0*', replace: '244-\1'}}
+extra_pii: [location]
+terms:
+  url: https://www.randolph-ma.gov/DocumentCenter/View/3560/MONTHLY-TAX-TITLE-LIST
+  summary: "Town of Randolph MA monthly tax title list, free PDF, no login or CAPTCHA; no license or reuse terms in the file."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
