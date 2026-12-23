@@ -1,0 +1,62 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "OATH OFFIC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2BE0AF",
+    "TESTOWNER 179F5D"
+   ],
+   "grantors": [
+    "TESTOWNER C245D6"
+   ],
+   "legal": [],
+   "number": "186686",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DECL NOMIN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 262ADD",
+    "TESTOWNER 0AA17C"
+   ],
+   "grantors": [
+    "TESTOWNER 8ADC2B"
+   ],
+   "legal": [],
+   "number": "186687",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AFA888",
+    "TESTOWNER F3AE1F"
+   ],
+   "grantors": [
+    "TESTOWNER EA2B9D",
+    "TESTOWNER 4F5AAB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "186688",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 3,
+ "total": 3,
+ "unit": "documents"
+}

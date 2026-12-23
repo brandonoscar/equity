@@ -1,0 +1,123 @@
+# Valley County, MT: county Clerk and Recorder index on mtcounty.com Document Search (https://webx.mtcounty.com/bmsrdl.php?customer_id=113). Read by the generic adapter
+# src/equity/adapters/mtcounty_webx.py (platform: mtcounty_webx).
+#
+# Drafted on 2026-12-22 from the document types of five sampled recording months, 2016-12 to 2026-10 (844 rows) (the site lists no types); types not yet seen load as OTHER. Codes also in mt.lincoln.recorder_index keep
+# Lincoln's mapping; the rest were mapped with equity.adapters.tyler_scaffold.map_type and then by hand where the
+# abbreviation plainly names a deed, deed of trust or mortgage, release, assignment, modification, subordination,
+# substitution of trustee, transfer on death deed or quiet title decree (as Lincoln's hand corrections do).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: the list's Grantor column is the grantor side, Grantee the grantee side;
+#    in the sampled rows the deed of trust and mortgage codes run from people to organizations
+#    (borrower/lender) and satisfactions from organizations; releases keep other/other roles;
+#  - MT: judgment liens are docketed with the clerk of district court (MCA 25-9-301), not
+#    recorded here; quiet title decrees load as COURT_ORDER and no judgment_filings.yaml entry.
+#  - lien codes (state, federal, construction, claim of lien) stay OTHER until their documents
+#    are read, as Lincoln's LIENS does; oil and gas, mineral, UCC and survey codes stay OTHER.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: mtcounty_webx
+source_id: mt.valley.recorder_index
+name: "Valley County MT recorder index (mtcounty.com Document Search)"
+state: MT
+county_name: Valley
+county_fips: "30105"
+base_url: https://webx.mtcounty.com/
+# The county's account on the shared host: bmsrdl.php?customer_id=113.
+customer_id: "113"
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://webx.mtcounty.com/bmsrdl.php?customer_id=113&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+  summary: "Valley County's Document Search on webx.mtcounty.com shows no disclaimer or terms, no login, no fee text and no CAPTCHA; the only notice is a copyright footer (owner ruling 2026-12-15: a bare copyright footer is not a bar). robots.txt is 404 (RFC 9309: no restrictions). The same host and app as mt.lincoln.recorder_index; the county was found by its customer number on the host (checked 2026-12-22). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the Document Search form opens directly. The footer reads \"© Copyright 2026. All Rights Reserved.\")"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "AFF HEIRS": {name: "AFF HEIRS", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF IDENTI": {name: "AFF IDENTI", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF MINERA": {name: "AFF MINERA", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF OF PUB": {name: "AFF OF PUB", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF SCRIVN": {name: "AFF SCRIVN", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGN CONT": {name: "ASSGN CONT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGN O&G": {name: "ASSGN O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGN&CONV": {name: "ASSGN&CONV", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSI LEASE": {name: "ASSI LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN DOT": {name: "ASSIGN DOT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "BAR&SAL DD": {name: "BAR&SAL DD", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL SALE": {name: "BILL SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CANC TAX": {name: "CANC TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCL TRUS": {name: "CANCL TRUS", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY": {name: "CEMETERY", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT REDEM": {name: "CERT REDEM", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT SURV": {name: "CERT SURV", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICAT": {name: "CERTIFICAT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM LIEN": {name: "CLAIM LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONST DOT": {name: "CONST DOT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "CORNER REC": {name: "CORNER REC", doc_type: OTHER, grantors: other, grantees: other}
+  "COV AGREE": {name: "COV AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "DE HOME EX": {name: "DE HOME EX", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DECL NOMIN": {name: "DECL NOMIN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED DISTR": {name: "DEED DISTR", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED P.R.": {name: "DEED P.R.", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DOT": {name: "DOT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FS TERM": {name: "FS TERM", doc_type: OTHER, grantors: other, grantees: other}
+  "GRANT DEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTERS": {name: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO O&G L": {name: "MEMO O&G L", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DD": {name: "MINERAL DD", doc_type: OTHER, grantors: other, grantees: other}
+  "MINUTES": {name: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIF LOAN": {name: "MODIF LOAN", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOT CON DD": {name: "NOT CON DD", doc_type: OTHER, grantors: other, grantees: other}
+  "NOT PEND R": {name: "NOT PEND R", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "NOT TM LIF": {name: "NOT TM LIF", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE ADD": {name: "NOTICE ADD", doc_type: OTHER, grantors: other, grantees: other}
+  "NPI": {name: "NPI", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G LEASE": {name: "O&G LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH OFFIC": {name: "OATH OFFIC", doc_type: OTHER, grantors: other, grantees: other}
+  "PATENTS": {name: "PATENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "PIPE EASE": {name: "PIPE EASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PLATS": {name: "PLATS", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POA", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PT SAT MTG": {name: "PT SAT MTG", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "QUIT CLAIM": {name: "QUIT CLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "R/W EASEME": {name: "R/W EASEME", doc_type: OTHER, grantors: other, grantees: other}
+  "R/W GRANT": {name: "R/W GRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "R/W PERMIT": {name: "R/W PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "RAT O & G": {name: "RAT O & G", doc_type: OTHER, grantors: other, grantees: other}
+  "RE MTG": {name: "RE MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "REL LIEN": {name: "REL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "REV BENEF": {name: "REV BENEF", doc_type: OTHER, grantors: other, grantees: other}
+  "REV TODD": {name: "REV TODD", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT MTG": {name: "SAT MTG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SHERIFF DD": {name: "SHERIFF DD", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB TRUSTE": {name: "SUB TRUSTE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "SUBOR AGRE": {name: "SUBOR AGRE", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUBORD MTG": {name: "SUBORD MTG", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUCC TRUST": {name: "SUCC TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX ASSIGN": {name: "TAX ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX RECORD": {name: "TAX RECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "TER JT TEN": {name: "TER JT TEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TODD": {name: "TODD", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TODMD": {name: "TODMD", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TRUST IND": {name: "TRUST IND", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "WARRANTY": {name: "WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
+exclude_codes:
+  "DISCHARGE": "DISCHARGE"

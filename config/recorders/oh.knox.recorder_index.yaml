@@ -1,0 +1,108 @@
+# Knox County, OH: the county recorder's index on Compiled
+# Technologies IDX Search (https://knoxoh.compiled-technologies.com/Default.aspx).
+# Read by the generic adapter
+# src/equity/adapters/compiled_idx.py (platform: compiled_idx).
+#
+# Drafted by equity.adapters.compiled_idx_scaffold on 2026-12-22 from
+# the county's own type list (64 types) and a sample search of
+# 2026-11-02..2026-11-13 (1442 rows), index sides:
+# GRANTOR, GRANTEE, CREDITOR, DEBTOR.
+# How each type was mapped:
+#   default 22, excluded 3, idx_rule 12, idx_rule_checked 1, lexicon 12, ne_rule 3, ne_rule_checked 1, rule 6, rule_unsampled 1
+# (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
+# lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
+# OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
+# pooled sample, contradicted there (other/other), or too few rows to check).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CREDITOR and DEBTOR sides name their own roles (lender and borrower on a deed of
+#    trust or mortgage code); GRANTOR / GRANTEE roles as above;
+#  - OH: which clerk entries are judgment liens is the owner's call; judgments load
+#    as COURT_ORDER (an abstract as ABSTRACT_OF_JUDGMENT) and no judgment_filings.yaml
+#    entry is made. Judgment types on this county's list: JUDGMENT ENTRY
+#  - exclude_codes: vital, family, child-support, criminal, medical and military
+#    records are dropped before anything is stored (the adapter also drops any row on
+#    a GROOM, BRIDE, DECEASED or INFANT side).
+platform: compiled_idx
+source_id: oh.knox.recorder_index
+name: Knox County OH Recorder index (Compiled Technologies IDX Search)
+county_name: Knox
+county_fips: "39083"
+base_url: https://knoxoh.compiled-technologies.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 2.5
+skip_names: ["PUBLIC", "THE PUBLIC", "UNKNOWN"]
+terms:
+  url: https://knoxoh.compiled-technologies.com/Default.aspx
+  summary: "The Knox County Recorder's IDX Search (Compiled Technologies) shows no terms of use, disclaimer or automated-access clause on its search page (checked 2026-12-22); compiled-technologies.com has no terms page and its robots.txt allows all. The index search is free and opens without a login; no CAPTCHA or bot challenge was served. robots.txt is not found (HTTP 404, an HTML page: RFC 9309, no restrictions). The page posts a browser fingerprint to Default.aspx/setsession: under the owner's 2026-12-17 ruling the adapter sends one fixed value, the SHA-256 of the project's declared user agent. Requests are spaced min_interval_s apart."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-17: owner allowed Compiled Technologies IDX although each page fingerprints the browser and posts a hash to Default.aspx/setsession, sending one fixed value derived from the declared user agent (never a real fingerprint, never rotated); every office gate (terms, robots.txt, logins, CAPTCHAs) still applies"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT LIEN": {name: "AFFIDAVIT LIEN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT NON PRODUCTION": {name: "AFFIDAVIT NON PRODUCTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF FORFEITURE": {name: "AFFIDAVIT OF FORFEITURE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ANNEXATION": {name: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY ORDER": {name: "BANKRUPTCY ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT AMT PREM DUE": {name: "CERT AMT PREM DUE", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMENCE SUIT": {name: "COMMENCE SUIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUED UNEMPLOYMENT LIEN": {name: "CONTINUED UNEMPLOYMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "FINANCING STATEMENT": {name: "FINANCING STATEMENT", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FIXTURE FILING": {name: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "JUDGMENT ENTRY": {name: "JUDGMENT ENTRY", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
+  "LEASE ASSIGNMENT": {name: "LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE RELEASE": {name: "LEASE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANIC LIEN": {name: "MECHANIC LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE AMENDMENT": {name: "MORTGAGE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE ASSIGNMENT": {name: "MORTGAGE ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "MORTGAGE MODIFICATION": {name: "MORTGAGE MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE SUBORDINATION": {name: "MORTGAGE SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "MORTGAGE WAIVER": {name: "MORTGAGE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE WAIVER PRIORITY": {name: "MORTGAGE WAIVER PRIORITY", doc_type: OTHER, grantors: other, grantees: other}
+  "NO TYPE": {name: "NO TYPE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF COMMENCEMENT": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF FEDERAL TAX LIEN": {name: "NOTICE OF FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
+  "OPTION TO PURCHASE": {name: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OWNERS AFFIDAVIT": {name: "OWNERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTITION FENCE": {name: "PARTITION FENCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTNERSHIP": {name: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PERSONAL TAX LIEN": {name: "PERSONAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  "RELEASE CERT AMT PREM DUE": {name: "RELEASE CERT AMT PREM DUE", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE FEDERAL TAX LIEN": {name: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE LAND CONTRACT": {name: "RELEASE LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE MECHANIC LIEN": {name: "RELEASE MECHANIC LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE MECHANICS LIEN": {name: "RELEASE MECHANICS LIEN", doc_type: RELEASE, grantors: other, grantees: other}
+  "RELEASE MORTGAGE": {name: "RELEASE MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "RELEASE PERSONAL TAX LIEN": {name: "RELEASE PERSONAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE RIGHT OF FIRST REFUSAL": {name: "RELEASE RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE UNEMPLOYMENT LIEN": {name: "RELEASE UNEMPLOYMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "SOLDIER DISCHARGE": {name: "SOLDIER DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH": {name: "TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UNEMPLOYMENT LIEN": {name: "UNEMPLOYMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATION": {name: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING AMENDMENT": {name: "ZONING AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING RESOLUTION": {name: "ZONING RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CHILD SUPPORT LIEN": "CHILD SUPPORT LIEN"
+  "HEALTH CARE POA": "HEALTH CARE POA"
+  "LIVING WILL": "LIVING WILL"

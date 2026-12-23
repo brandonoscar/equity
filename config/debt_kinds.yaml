@@ -197,6 +197,7 @@ sources:
   ne.webster.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.york.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   oh.crawford.recorder_index: recorded_judgment_or_lien   # Compiled IDX
+  oh.knox.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.meigs.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.noble.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   wv.boone.recorder_index: recorded_judgment_or_lien   # Compiled IDX
@@ -268,6 +269,7 @@ sources:
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
+  mt.valley.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
   mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
   nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index

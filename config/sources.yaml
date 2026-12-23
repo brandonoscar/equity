@@ -355,6 +355,10 @@ nc.forsyth.recorder_index:
 mt.lincoln.recorder_index:
   min_interval_s: 3.0
 
+# Valley MT shares Lincoln's host (customer number 113): run one at a time.
+mt.valley.recorder_index:
+  min_interval_s: 3.0
+
 # BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
 # requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
 # every 3 seconds.
@@ -434,6 +438,9 @@ nv.elko.recorder_index:
 # Each county is its own host: a window costs a search (two callbacks) and one Excel
 # export, or for a PDF-only build (results: grid) one callback per 100-row page.
 oh.crawford.recorder_index:
+  min_interval_s: 2.5
+
+oh.knox.recorder_index:
   min_interval_s: 2.5
 
 oh.meigs.recorder_index:

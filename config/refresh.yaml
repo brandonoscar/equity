@@ -513,6 +513,7 @@ publisher_updates:
   ne.york.recorder_index: null
   # Compiled Technologies IDX counties (OH, WV): searched by date window, no stated cadence.
   oh.crawford.recorder_index: null
+  oh.knox.recorder_index: null
   oh.meigs.recorder_index: null
   oh.noble.recorder_index: null
   wv.boone.recorder_index: null
@@ -611,8 +612,9 @@ publisher_updates:
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.
   nc.forsyth.recorder_index: null
-  # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
+  # mtcounty.com Document Search (Lincoln, Valley MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
+  mt.valley.recorder_index: null
   # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
   tn.shelby.recorder_index: null
   # Missoula County Land Records Research (MT): no cadence checked yet.
