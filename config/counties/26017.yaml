@@ -2,8 +2,8 @@ source_id: mi.bay.parcels
 state: MI
 # Bay County (MI) parcels with assessment-roll columns, as published by the Bay County Road
 # Commission (item 'Parcels_BCRC'; 52,297 rows on 2026-12-23, owner on 51,729, data last edited
-# 2026-07): owner, owner address, property address, assessed value, class, liber/page and the
-# principal-residence percentage.
+# 2026-07): owner, owner address, property address, assessed value, class and
+# liber/page.
 layer_url: https://services9.arcgis.com/VCZSohy9bsHzD6Fq/arcgis/rest/services/Parcels/FeatureServer/0
 order_by: FID
 location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
@@ -13,7 +13,7 @@ county: {constant: "017"}
 fields:
   tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
   parcel_id: PARCELID        # '040-022-400-160-00'
-  owner1: ownername1
+  owner1: {join: [ownername1, ownername2]}   # ownername2 continues the name ('... PROPERTIES' + 'LLC')
   mail_line1: ownerstree
   mail_city: ownercity
   mail_state: ownerstate
@@ -23,11 +23,10 @@ fields:
   situs_state: propstate
   situs_zip: propzip
   assessed_value: ass        # equals mborass (Board of Review) on sampled rows
-  homestead: {positive: homestead}   # Michigan principal residence exemption, percent (100, 50, ...); 0 = unknown
   land_use_code: propclass   # Michigan property class ('401' residential improved)
   deed_ref: liberpage        # '1344/755'
 deed_ref_pattern: '^\s*(?P<book>\d+)\s*/\s*(?P<page>\d+)\s*$'
-value_basis: "ass is the assessed value (Michigan assesses at half of true cash value), recorded as assessed and never doubled. The layer states no roll year, so it is dated by retrieval. lastSaleDa / lastSalePr are not mapped."
+value_basis: "ass is the assessed value (Michigan assesses at half of true cash value), recorded as assessed and never doubled. The layer states no roll year, so it is dated by retrieval. homestead (an exemption percentage) is not mapped: 98% of vacant farm parcels and 93% of houses carry it, so it also covers farmland and does not show an owner-occupied home. lastSaleDa / lastSalePr are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=1e85e14971294c4e9d1aa05a6cf788cb
   summary: "Bay County Road Commission (MI) ArcGIS Online organization 'BCRC', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

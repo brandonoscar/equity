@@ -1,10 +1,10 @@
-source_id: ca.el_dorado.parcels
+source_id: ca.el_dorado_egg.parcels
 state: CA
 # El Dorado County (CA) master parcels, compiled from the county's data by Our EGG (a non-profit
 # initiative of the El Dorado Community Foundation) for its Working Lands Economic Accelerator
 # (item 'Administrative - Cadastral - Static - Polygon - El Dorado County Master Parcels', v2026-MVP;
 # 115,731 rows on 2026-12-23, owner on 111,030, data last edited 2026-07): owner, mailing address,
-# parcel address, assessed values, homeowners' exemption and use. A static 2026 copy.
+# parcel address, assessed values, homeowners' exemption and use. A static 2026 copy. Its own id: ca.el_dorado.parcels in the lake is another layer, without owners.
 layer_url: https://services1.arcgis.com/5b2oZtu5Eo64aE20/arcgis/rest/services/wlemp_master_parcels_info/FeatureServer/0
 filter: "PRCL_ID IS NOT NULL"
 order_by: OBJECTID

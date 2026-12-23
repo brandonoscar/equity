@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1589). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 19 | 51 | 10 | parcels (7), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CA | 58 | 18 | 50 | 11 | parcels (6), recorder (5), court (5), tax (3), other (31) | parcels (2), tax (3), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -168,6 +168,7 @@ Cost model as the source rows state it: free (1589). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 06 | Parcels / owners | `ca.el_dorado_egg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 06 | Parcels / owners | `ca.san_jose.parcels` | api | free | by hand |  |  |  |  |  |
 | (state) | 06 | Tax | `ca.cdtfa.top500` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 06 | Tax | `ca.ftb.top500_corporate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -181,7 +182,6 @@ Cost model as the source rows state it: free (1589). Adapters never log in or pa
 | Alameda County | 06001 | Parcels / owners | `ca.alameda.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.alameda.latest_document` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.berkeley.business_licenses` | api | free | by hand |  |  |  |  |  |
-| El Dorado County | 06017 | Parcels / owners | `ca.el_dorado.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fresno County | 06019 | Other | `ca.fresno.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Los Angeles County | 06037 | Parcels / owners | `ca.losangeles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Court cases | `ca.los_angeles.lahd_eviction_notices` | api | free | by hand |  |  |  |  |  |

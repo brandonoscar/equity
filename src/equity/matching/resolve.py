@@ -2486,7 +2486,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
                       "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels",
-                      "ca.el_dorado.parcels",
+                      "ca.el_dorado_egg.parcels",
                       "ca.merced.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "record_owners": ["ca.san_jose.building_permits_active",
