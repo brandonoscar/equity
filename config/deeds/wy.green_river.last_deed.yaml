@@ -1,0 +1,35 @@
+source_id: wy.green_river.last_deed
+state: WY
+min_interval_s: 2.0
+county_fips: "56037"
+# City of Green River WY, in Sweetwater County: the last recorded instrument of each assessor's parcel in
+# and around the city, copied by the city from the county's parcel data in March 2026. 4,653 dated
+# rows of 4,902 on 2026-12-23, to 2026-09-12, 2,359 of them since 2016-12-11. The code between
+# book and page has no published key: WD (warranty deed), QC and QCD (quitclaim deed) load as
+# DEED, every other code (CONV, QCNS, WDNS, AFF, DEC and so on) as OTHER with the text kept. No
+# price. The layer names the present owner, not the parties, so no party is loaded.
+api: arcgis
+layer_url: https://services7.arcgis.com/KuLOZPy3lKDA07LB/arcgis/rest/services/Tax_Parcel/FeatureServer/910619
+order_by: [OBJECTID]
+select: [OBJECTID, pidn, accountno, bookpage, deed_date]
+where: "deed_date > DATE '1901-01-01'"
+date_field: deed_date
+date_format: {deed_date: epoch_ms}
+single_partition: true
+rewrite:
+  pidn: {pattern: '^(\d{4})-(\d\d)-(\d)-(\d\d)-(\d{3})-(\d\d)$', replace: '\1\2\3\4\5\6'}  # the state's 14 digits
+  deed_code: {from: bookpage, pattern: '^\S+\s+(\S+)\s+\S+$', replace: '\1'}
+uid: [pidn, accountno, bookpage, deed_date]
+doc_type:
+  field: deed_code
+  default: OTHER
+  map: {"WD": DEED, "QC": DEED, "QCD": DEED}
+doc_type_raw: {field: deed_code}
+parties: []
+parcel: {kind: pin, field: pidn, county_fips: "56037"}   # = wy.statewide.parcels parcelnb
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e7ae19be837d42b79ee03ea1d713f277
+  summary: "City of Green River WY public item 'Tax_Parcel' in the city's own ArcGIS Online organisation: 'Assessor's tax parcels compiled from Sweetwater County's parcel mapping dataset. Last updated March 2026.' Free, no login, token or CAPTCHA. The item states no licence or terms, so none was found that bars automated reading (read 2026-12-23). services7.arcgis.com/robots.txt was read by the same client that fetched the layer, which refuses a disallowed path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

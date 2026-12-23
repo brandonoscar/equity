@@ -1,0 +1,51 @@
+{
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly/FeatureServer/0",
+ "rows": [
+  {
+   "AccountNo": "R014884",
+   "BOOK_1": 357,
+   "OBJECTID": 5,
+   "PAGE_1": "2924",
+   "RECEPTION_NO": "2240552",
+   "SALEDT": "2024-03-19",
+   "UPC": "1052051023123000000"
+  },
+  {
+   "AccountNo": "R007463",
+   "BOOK_1": 358,
+   "OBJECTID": 36,
+   "PAGE_1": "857",
+   "RECEPTION_NO": "2241262",
+   "SALEDT": "2024-05-24",
+   "UPC": "1049051243163000000"
+  },
+  {
+   "AccountNo": "R022335",
+   "BOOK_1": 357,
+   "OBJECTID": 75,
+   "PAGE_1": "4620",
+   "RECEPTION_NO": "2240949",
+   "SALEDT": "2024-04-17",
+   "UPC": "1046054462085000000"
+  },
+  {
+   "AccountNo": "R025338",
+   "BOOK_1": 356,
+   "OBJECTID": 100,
+   "PAGE_1": "3846",
+   "RECEPTION_NO": "2233362",
+   "SALEDT": "2023-12-05",
+   "UPC": "1046053075117000000"
+  },
+  {
+   "AccountNo": "R026851",
+   "BOOK_1": 356,
+   "OBJECTID": 103,
+   "PAGE_1": "3998",
+   "RECEPTION_NO": "2233415",
+   "SALEDT": "2023-12-08",
+   "UPC": "1046053114123000000"
+  }
+ ],
+ "where": "(SALEDT >= DATE '2023-09-07')"
+}

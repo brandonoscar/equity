@@ -1,0 +1,133 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1922 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "SPRINGER",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 1,
+   "IMPACT": 3300,
+   "LANDACT": 18842,
+   "LOCCITY": " ",
+   "NAME": "TESTOWNER 873609",
+   "PIN": "1127141198330",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 7381,
+   "ZIPCODE": 87747
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 2,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  },
+  {
+   "ADDRESS1": "3528 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "MAXWELL",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 3,
+   "IMPACT": 6000,
+   "LANDACT": 68091,
+   "LOCCITY": "RURAL",
+   "NAME": "TESTOWNER FC872D CO",
+   "PIN": "11421582642642",
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 24697,
+   "ZIPCODE": 87728
+  },
+  {
+   "ADDRESS1": "1931 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "HOUSTON",
+   "DESIGNATIO": "TESTOWNER 09D1D9",
+   "DIRECTIONS": " ",
+   "FID": 4,
+   "IMPACT": 0,
+   "LANDACT": 84001,
+   "LOCCITY": "ANGEL FIRE",
+   "NAME": "TESTOWNER 55FCE3",
+   "PIN": "1088148350512",
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER F5A9A9",
+   "STREETNO": 0,
+   "TAXYEAR": 2026,
+   "TOTASD": 28000,
+   "ZIPCODE": 77002
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": " ",
+   "CITY": " ",
+   "DESIGNATIO": " ",
+   "DIRECTIONS": " ",
+   "FID": 5,
+   "IMPACT": 0,
+   "LANDACT": 0,
+   "LOCCITY": " ",
+   "NAME": " ",
+   "PIN": " ",
+   "STATE": " ",
+   "STREETNAME": " ",
+   "STREETNO": 0,
+   "TAXYEAR": 0,
+   "TOTASD": 0,
+   "ZIPCODE": 0
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Colfax/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -104.6263627,
+    36.2534266
+   ]
+  },
+  {
+   "centroid": [
+    -104.0584036,
+    36.461785
+   ]
+  },
+  {
+   "centroid": [
+    -104.3404457,
+    36.4907236
+   ]
+  },
+  {
+   "centroid": [
+    -105.2802816,
+    36.3634972
+   ]
+  },
+  {
+   "centroid": [
+    -105.2724887,
+    36.3947324
+   ]
+  }
+ ],
+ "where": "1=1"
+}
