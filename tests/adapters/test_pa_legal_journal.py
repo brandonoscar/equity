@@ -112,6 +112,20 @@ def test_runs_that_touch_are_one_word() -> None:
     assert lj.join_runs(runs) == "PERKIOMEN VALLEY TWP"
 
 
+def test_a_page_set_on_a_wider_margin_is_moved_back() -> None:
+    usual = [30.2] * 9 + [39.2] * 9 + [228.2] * 9
+    assert lj.page_shift(usual, CFG.entry_edges) == 0
+    assert lj.page_shift([x + 21 for x in usual], CFG.entry_edges) == 21
+    indented = [51.0] * 9 + [60.0] * 60 + [249.0] * 7 + [258.0] * 57
+    assert lj.page_shift(indented, CFG.entry_edges) == 21
+    assert lj.page_shift([47.0] * 20, CFG.entry_edges) == 0  # an advertisement, not two columns
+
+
+def test_a_line_out_of_place_counts_as_unread() -> None:
+    body = lj.read_section([*LINES[2:8], (51.0, "Doe, Jane - a line")], CFG.entry_edges, CFG)
+    assert (len(body["entries"]), body["unread"]) == (1, 1)
+
+
 def test_rows_of_a_judgment() -> None:
     rows = _normalize(lj.read_section(LINES, CFG.entry_edges, CFG))
     j = {r["judgment_uid"]: r for r in rows["judgment"]}
@@ -166,7 +180,7 @@ def test_a_poll_reads_the_newest_issues(monkeypatch: pytest.MonkeyPatch) -> None
         pages[f"{base}/{s.replace(',', '%2C')}"] = (
             f'<object data="{lj.SITE}/../journals/pdf/{s[-2:]}.pdf#view">'.encode())  # fmt: skip
         pages[f"{lj.SITE}/journals/pdf/{s[-2:]}.pdf"] = b"%PDF"
-    monkeypatch.setattr(lj, "column_lines", lambda pdf, split: LINES)
+    monkeypatch.setattr(lj, "column_lines", lambda pdf, split, edges: LINES)
     fetched = _adapter(pages).fetch(FetchRequest({"poll": AT.isoformat()}))
     rows = _rows(list(_adapter().normalize(fetched)))
     assert fetched.request == base

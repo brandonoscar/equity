@@ -46,6 +46,7 @@ import html
 import json
 import re
 import urllib.parse
+from collections import Counter
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -85,6 +86,7 @@ _PDF = re.compile(r'(?:href|src|data)="([^"#]+\.pdf)', re.I)
 _SECTION = re.compile(r"JUDGMENTS AND LIENS ENTERED")
 _NOT_PRINTED = re.compile(r"^not available\b", re.I)  # the week's list missed the press
 _WEEK = re.compile(r"Week Ending ([A-Z][a-z]+ \d{1,2}, \d{4})")
+_CAPTION = re.compile(r"Defendant.{0,3} Name Appears|First in Capital Letters", re.I)
 _CLAIMS = re.compile(r"(?P<who>.+?) ?- ?entered (?P<what>[a-z ]*?claims?) against:?")
 _ENTRY = re.compile(
     r"(?P<debtors>[^;]+?)(?: - (?P<creditors>[^;]+?))?; ?(?P<number>(?:19|20)\d{7}); ?"
@@ -177,21 +179,56 @@ def join_runs(runs: Sequence[Text]) -> str:
     return " ".join(out.split())
 
 
-def column_lines(pdf: bytes, split: float) -> list[tuple[float, str]]:
-    """(x of its first glyph, text) of every line, each page's left column before its right."""
+def page_shift(starts: Sequence[float], edges: tuple[float, float]) -> float:
+    """How far right of the usual place a page's two columns are set (some issues are set on a
+    wider margin): 0 unless no line starts at the usual left edge and lines start at both edges
+    of the same two columns moved over."""
+    at = Counter(round(x) for x in starts)
+    left, right = (round(e) for e in edges)
+
+    def lines(x: int) -> int:
+        return at[x - 1] + at[x] + at[x + 1]
+
+    if lines(left) >= 3:
+        return 0.0
+    moved = [d for d in range(-25, 41) if lines(left + d) >= 3 and lines(right + d) >= 3]
+    if not moved:
+        return 0.0
+    # The leftmost: further right stand the entries' indented lines.
+    near = [d for d in moved if d <= moved[0] + 2]
+    return float(max(near, key=lambda d: at[left + d] + at[right + d]))
+
+
+def column_lines(pdf: bytes, split: float, edges: tuple[float, float]) -> list[tuple[float, str]]:
+    """(x of its first glyph, text) of every line, each page's left column before its right, the
+    page moved back to the usual margin."""
     with pdf_engine("pdfminer"):
         lines = pdf_lines(pdf)
     pages: dict[int, list[list[Text]]] = {}
     for page, runs in lines:
-        pages.setdefault(page, []).append(runs)
+        pages.setdefault(page, []).append([r for r in runs if r.text.strip()])
     out = []
     for _, page_lines in sorted(pages.items()):
+        shift = page_shift(_starts(page_lines, split), edges)
         for right in (False, True):
             for runs in page_lines:
-                side = [r for r in runs if (r.x >= split) == right and r.text.strip()]
+                side = [r for r in runs if (r.x - shift >= split) == right]
                 text = join_runs(side)
                 if text:
-                    out.append((side[0].x, text))
+                    out.append((side[0].x - shift, text))
+    return out
+
+
+def _starts(page_lines: Sequence[Sequence[Text]], split: float) -> list[float]:
+    """Where the lines of both columns start: a line's first run, and any run that stands well
+    clear of the one before it."""
+    out = []
+    for runs in page_lines:
+        end: float | None = None
+        for r in runs:
+            if end is None or (r.x >= split and r.x - end > 5):
+                out.append(r.x)
+            end = r.end
     return out
 
 
@@ -228,6 +265,7 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
     entries: list[tuple[date | None, str]] = []
     week: date | None = None
     not_printed: list[str] = []
+    stray = 0
     for x, text in lines[start + 1 :]:
         if _FURNITURE.search(text):
             continue
@@ -243,8 +281,10 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
                 entries[-1] = (entries[-1][0], f"{entries[-1][1]} {text}")
         elif text.isupper():
             break  # the next section's centered heading
+        elif not _CAPTION.search(text):
+            stray += 1  # neither an entry nor its further line: the page is not as it was
     read: list[dict[str, Any]] = []
-    unread = left_out = 0
+    unread, left_out = stray, 0
     who = kind_under = ""
     for week_ending, text in entries:
         if m := _CLAIMS.fullmatch(text):
@@ -391,7 +431,9 @@ class LegalJournalJudgments(JournalSite):
         """(the PDF's address, its section read) of one issue."""
         cfg = self.config
         url = self.pdf_url(issue)
-        body = read_section(column_lines(self._get(url), cfg.column_split), cfg.entry_edges, cfg)
+        body = read_section(
+            column_lines(self._get(url), cfg.column_split, cfg.entry_edges), cfg.entry_edges, cfg
+        )
         total = len(body["entries"]) + body["left_out"] + body["unread"]
         empty = total == 0 and not body["not_printed"]
         if empty or body["unread"] > max(MAX_UNREAD * total, 1):
