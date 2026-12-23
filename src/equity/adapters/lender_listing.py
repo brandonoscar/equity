@@ -30,13 +30,13 @@ RULES_PATH = CONFIG_DIR / "lender_listings.yaml"
 VALUES = ("names", "codes")
 
 
-def _words(value: str) -> str:
+def words(value: str) -> str:
     """Uppercase, punctuation to spaces, so 'US BANK, N.A.' and 'Us Bank' compare by word."""
     return " ".join(re.sub(r"[^A-Z0-9&]+", " ", value.upper()).split())
 
 
 def _any_word(phrases: list[str]) -> re.Pattern[str]:
-    return re.compile(r"\b(?:" + "|".join(re.escape(_words(p)) for p in phrases) + r")\b")
+    return re.compile(r"\b(?:" + "|".join(re.escape(words(p)) for p in phrases) + r")\b")
 
 
 @dataclass(frozen=True)
@@ -71,15 +71,15 @@ class LenderListing:
         text = " ".join(str(raw).split()) if raw is not None else ""
         if not text or (self.filler is not None and self.filler.fullmatch(text.upper())):
             return None
-        words = _words(text)
-        if words in self.none_values:
+        key = words(text)
+        if key in self.none_values:
             return text, "none_stated"
         r = rules()
-        if r.tax_service.search(words):
+        if r.tax_service.search(key):
             return text, "tax_service"
         if self.values == "codes":
             return text, "code"
-        if r.lender.search(words) and not r.not_lender.search(words):
+        if r.lender.search(key) and not r.not_lender.search(key):
             return text, "lender_name"
         return text, "other_name"
 
@@ -100,6 +100,6 @@ def lender_listing(spec: Mapping[str, Any]) -> LenderListing:
     return LenderListing(
         field=str(spec["field"]),
         values=str(spec["values"]),
-        none_values=frozenset(_words(str(v)) for v in spec.get("none_values") or ()),
+        none_values=frozenset(words(str(v)) for v in spec.get("none_values") or ()),
         filler=re.compile(str(filler)) if filler else None,
     )

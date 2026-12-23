@@ -358,13 +358,14 @@ usually the company that pays taxes for the lender, not the lender.
 | Column | Definition |
 |---|---|
 | `listed_as` | the published value (runs of spaces made one) |
-| `listing_kind` | `tax_service`: contains a company name in `config/lender_listings.yaml` `tax_service_names` (CoreLogic / Cotality, Lereta, ...) or contains "TAX SERVICE". `lender_name`: any other name with one of its `lender_words` (bank, savings, credit union, mortgage, loan, ...) and none of its `not_lender_phrases` (land bank, ...). `code`: the source prints codes it does not explain, and the value is not a tax service's name (New York: each town's own codes; a run of nines may be a town's "other bank"). `none_stated`: the publisher says there is no lender (Cuyahoga `NO LENDER`). `other_name`: any other name; often the owner, a manager or a public body that gets its own bill, and sometimes a lender whose name has none of the words |
-| `source_field` | the publisher's column (`lender`, `MORTGAGE_COMPANY`, `MORTGAGECO`, `bank`) |
+| `code_name` | the name a published official code book gives the code in `listed_as` (New Jersey: the Department of Community Affairs' Bank Billing Code Book), else empty |
+| `listing_kind` | `tax_service`: contains a company name in `config/lender_listings.yaml` `tax_service_names` (CoreLogic / Cotality, Lereta, ...) or contains "TAX SERVICE". `lender_name`: any other name with one of its `lender_words` (bank, savings, credit union, mortgage, loan, ...) and none of its `not_lender_phrases` (land bank, ...). With a code book (New Jersey) the kind is the listed name's: `tax_service` when the book marks it 'Real Estate Tax Service' or the name matches as above, otherwise `lender_name`. `code`: a code with no published name, and the value is not a tax service's name (New York: each town's own codes; a run of nines may be a town's "other bank"). `none_stated`: the publisher says there is no lender (Cuyahoga `NO LENDER`). `other_name`: any other name; often the owner, a manager or a public body that gets its own bill, and sometimes a lender whose name has none of the words |
+| `source_field` | the publisher's column (`BANK-CODE`, `lender`, `MORTGAGE_COMPANY`, `MORTGAGECO`, `bank`) |
 | `tax_year` | the roll year the source gives, else empty |
 | `observed_on` | the first date we saw this value; a changed value supersedes the row |
 
 Values that only fill the column (zeros, `NONE`, "UNDELIVERABLE TAX BILL"; each config's `filler`)
-give no row. Sources: `ny.local_rolls.parcels`, `oh.cuyahoga.parcels`, `oh.stark.parcels`,
+give no row. Sources: `nj.treasury.modiv_lenders`, `ny.local_rolls.parcels`, `oh.cuyahoga.parcels`, `oh.stark.parcels`,
 `dc.statewide.parcels`; what each publisher says about its column is in its config. A search for
 parcels whose roll names a lender while no open mortgage is loaded is a search, not a stored flag.
 

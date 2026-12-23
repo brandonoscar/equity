@@ -218,7 +218,7 @@ CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHA
 -- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
 -- value it is, never a recorded mortgage.
 CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
-    listed_as VARCHAR, listing_kind VARCHAR, tax_year INTEGER, observed_on DATE);
+    listed_as VARCHAR, code_name VARCHAR, listing_kind VARCHAR, tax_year INTEGER, observed_on DATE);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -1258,7 +1258,7 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
     "lender_listings": ("parcel_lender_listing", ("source_id", "parcel_uid", "listed_as",
-                        "listing_kind", "tax_year", "observed_on"), ()),
+                        "code_name", "listing_kind", "tax_year", "observed_on"), ()),
     "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),

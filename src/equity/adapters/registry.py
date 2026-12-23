@@ -132,6 +132,7 @@ from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
+from equity.adapters.nj_modiv import NewJerseyModivLenders
 from equity.adapters.nj_sr1a import NewJerseySR1A
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
@@ -230,6 +231,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PhiladelphiaRTT,
     IndianaSalesDisclosures,
     NewJerseySR1A,
+    NewJerseyModivLenders,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

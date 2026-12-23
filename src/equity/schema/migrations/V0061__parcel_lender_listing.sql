@@ -4,6 +4,8 @@
 -- no amount, date or borrower, so nothing here is netted against value.
 --
 -- listed_as     the value exactly as published (a name, or a code the publisher does not explain)
+-- code_name     the name the state's own published code book gives the code in listed_as, when
+--               there is one (New Jersey's Bank Billing Code Book); else empty
 -- listing_kind  what kind of value it is, by the written rules of config/lender_listings.yaml
 -- source_field  the publisher's column
 -- tax_year      the roll year, when the source gives one
@@ -12,6 +14,7 @@ CREATE TABLE parcel_lender_listing (
     row_id           VARCHAR PRIMARY KEY,
     parcel_uid       VARCHAR NOT NULL CHECK (parcel_uid <> ''),
     listed_as        VARCHAR NOT NULL CHECK (listed_as <> ''),
+    code_name        VARCHAR CHECK (code_name <> ''),
     listing_kind     VARCHAR NOT NULL CHECK (listing_kind IN ('tax_service', 'lender_name', 'code', 'none_stated', 'other_name')),
     source_field     VARCHAR NOT NULL CHECK (source_field <> ''),
     tax_year         INTEGER CHECK (tax_year IS NULL OR tax_year BETWEEN 1800 AND 2200),

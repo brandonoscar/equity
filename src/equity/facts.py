@@ -184,7 +184,8 @@ def fact_sheet(
                      if x["listing_kind"] in ("tax_service", "lender_name", "code")]  # fmt: skip
             if named and not (eq or {}).get("open_mortgages"):
                 gaps.append(f"{uid}: the tax roll names a mortgage payer "
-                            f"({named[0]['listed_as']}, {named[0]['source_id']}) but no open "
+                            f"({named[0].get('code_name') or named[0]['listed_as']}, "
+                            f"{named[0]['source_id']}) but no open "
                             "mortgage is in the index")  # fmt: skip
             if rec["homestead"] is None:
                 gaps.append(f"{uid}: homestead status not in the source")
