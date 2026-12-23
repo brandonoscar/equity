@@ -1,0 +1,47 @@
+{
+ "cap": null,
+ "day": "2026-10-15",
+ "docs": [
+  {
+   "book": null,
+   "code": "WD TO JT",
+   "filed": "10/15/2026",
+   "grantees": [
+    "TESTOWNER 24770E",
+    "TESTOWNER 20D05F"
+   ],
+   "grantors": [
+    "TESTOWNER 7F2853"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "134084",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED TRUST",
+   "filed": "10/15/2026",
+   "grantees": [
+    "TESTOWNER 6DADBB NA"
+   ],
+   "grantors": [
+    "TESTOWNER 240695",
+    "TESTOWNER 9D9491"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "134085",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 2,
+ "total": 2,
+ "unit": "documents"
+}

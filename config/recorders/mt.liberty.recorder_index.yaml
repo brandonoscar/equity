@@ -1,0 +1,138 @@
+# Liberty County, MT: county Clerk and Recorder index on mtcounty.com Document Search (https://webx.mtcounty.com/bmsrdl.php?customer_id=370). Read by the generic adapter
+# src/equity/adapters/mtcounty_webx.py (platform: mtcounty_webx).
+#
+# Drafted on 2026-12-22 from the document types of nine sampled recording months, 2016-12 to 2025-09 (432 rows) (the site lists no types),
+# with seven codes added on 2026-12-23 from three more months (2016-12, 2026-10, 2026-11; 82 rows); types not yet seen load as OTHER. Codes also in mt.lincoln.recorder_index keep
+# Lincoln's mapping; the rest were mapped with equity.adapters.tyler_scaffold.map_type and then by hand where the
+# abbreviation plainly names a deed, deed of trust or mortgage, release, assignment, modification, subordination,
+# substitution of trustee, transfer on death deed or quiet title decree (as Lincoln's hand corrections do).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: the list's Grantor column is the grantor side, Grantee the grantee side;
+#    in the sampled rows the deed of trust and mortgage codes run from people to organizations
+#    (borrower/lender) and satisfactions from organizations; releases keep other/other roles;
+#  - MT: judgment liens are docketed with the clerk of district court (MCA 25-9-301), not
+#    recorded here; quiet title decrees load as COURT_ORDER and no judgment_filings.yaml entry.
+#  - lien codes (state, federal, construction, claim of lien) stay OTHER until their documents
+#    are read, as Lincoln's LIENS does; oil and gas, mineral, UCC and survey codes stay OTHER.
+#  - NT TR SALE loads as NOTICE_OF_SALE (notice of trustee's sale) and LIS PENDEN as LIS_PENDENS
+#    (Lincoln's); COS (certificate of survey, of sale or of satisfaction?) and MOD AGREE
+#    (which instrument it modifies is not named) stay OTHER until their documents are read.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: mtcounty_webx
+source_id: mt.liberty.recorder_index
+name: "Liberty County MT recorder index (mtcounty.com Document Search)"
+state: MT
+county_name: Liberty
+county_fips: "30051"
+base_url: https://webx.mtcounty.com/
+# The county's account on the shared host: bmsrdl.php?customer_id=370.
+customer_id: "370"
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://webx.mtcounty.com/bmsrdl.php?customer_id=370&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+  summary: "Liberty County's Document Search on webx.mtcounty.com shows no disclaimer or terms, no login, no fee text and no CAPTCHA; the only notice is a copyright footer (owner ruling 2026-12-15: a bare copyright footer is not a bar). robots.txt is 404 (RFC 9309: no restrictions). The same host and app as mt.lincoln.recorder_index; the county was found by its customer number on the host (checked 2026-12-22). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the Document Search form opens directly. The footer reads \"© Copyright 2026. All Rights Reserved.\")"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ABANDON": {name: "ABANDON", doc_type: OTHER, grantors: other, grantees: other}
+  "ABST O&G": {name: "ABST O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF DEATH": {name: "AFF DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF OF PUB": {name: "AFF OF PUB", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF TAX LI": {name: "AFF TAX LI", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AG COVENAN": {name: "AG COVENAN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND/O&G": {name: "AMEND/O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINT": {name: "APPOINT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGN AGRE": {name: "ASSGN AGRE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGT D/TR": {name: "ASSGT D/TR", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSGT MTG": {name: "ASSGT MTG", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSGT O&G": {name: "ASSGT O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGT OVER": {name: "ASSGT OVER", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGT, CON": {name: "ASSGT, CON", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGT/CONV": {name: "ASSGT/CONV", doc_type: OTHER, grantors: other, grantees: other}
+  "BENEF - O&": {name: "BENEF - O&", doc_type: OTHER, grantors: other, grantees: other}
+  "BENEFICIA": {name: "BENEFICIA", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL SALE": {name: "BILL SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT REDM": {name: "CERT REDM", doc_type: OTHER, grantors: other, grantees: other}
+  "CHNG/ADDR": {name: "CHNG/ADDR", doc_type: OTHER, grantors: other, grantees: other}
+  "CONV RESUL": {name: "CONV RESUL", doc_type: OTHER, grantors: other, grantees: other}
+  "COR/MIN/QC": {name: "COR/MIN/QC", doc_type: OTHER, grantors: other, grantees: other}
+  "CORNER REC": {name: "CORNER REC", doc_type: OTHER, grantors: other, grantees: other}
+  "CORP ASSGN": {name: "CORP ASSGN", doc_type: OTHER, grantors: other, grantees: other}
+  "COS": {name: "COS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV,ASG,BS": {name: "COV,ASG,BS", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DEC FOR NO": {name: "DEC FOR NO", doc_type: OTHER, grantors: other, grantees: other}
+  "DEC POOL": {name: "DEC POOL", doc_type: OTHER, grantors: other, grantees: other}
+  "DEC PRORTY": {name: "DEC PRORTY", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE QT": {name: "DECREE QT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED DIST": {name: "DEED DIST", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF RE": {name: "DEED OF RE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "DEED TRUST": {name: "DEED TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FULL RECON": {name: "FULL RECON", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "FULL RELEA": {name: "FULL RELEA", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GRANT DEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "INST DIST": {name: "INST DIST", doc_type: OTHER, grantors: other, grantees: other}
+  "JUD-DEC-QT": {name: "JUD-DEC-QT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIS PENDEN": {name: "LIS PENDEN", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MEM LN MOD": {name: "MEM LN MOD", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MEM O & G": {name: "MEM O & G", doc_type: OTHER, grantors: other, grantees: other}
+  "MIN DEED": {name: "MIN DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC/FILED": {name: "MISC/FILED", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLAN": {name: "MISCELLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD AGREE": {name: "MOD AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD MTG": {name: "MOD MTG", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG & FIXT": {name: "MTG & FIXT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG&ASSGNT": {name: "MTG&ASSGNT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOT LIEN": {name: "NOT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE PUR": {name: "NOTICE PUR", doc_type: OTHER, grantors: other, grantees: other}
+  "NT TR SALE": {name: "NT TR SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "OIL & GAS": {name: "OIL & GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION AGR": {name: "OPTION AGR", doc_type: OTHER, grantors: other, grantees: other}
+  "PAR SAT MG": {name: "PAR SAT MG", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PART ASSGT": {name: "PART ASSGT", doc_type: OTHER, grantors: other, grantees: other}
+  "PATENT": {name: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PD OG LEAS": {name: "PD OG LEAS", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POA", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PR D/D O&G": {name: "PR D/D O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "PR D/DIST": {name: "PR D/DIST", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PR MIN DEE": {name: "PR MIN DEE", doc_type: OTHER, grantors: other, grantees: other}
+  "PROOF-NOT": {name: "PROOF-NOT", doc_type: OTHER, grantors: other, grantees: other}
+  "Q/C MIN DE": {name: "Q/C MIN DE", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM": {name: "QUIT CLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RAT O&G": {name: "RAT O&G", doc_type: OTHER, grantors: other, grantees: other}
+  "REAL EST M": {name: "REAL EST M", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "REL FED LI": {name: "REL FED LI", doc_type: RELEASE, grantors: other, grantees: other}
+  "REV BENEF": {name: "REV BENEF", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF W": {name: "RIGHT OF W", doc_type: OTHER, grantors: other, grantees: other}
+  "ROY DEED": {name: "ROY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT MTG": {name: "SAT MTG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SUB AGREEM": {name: "SUB AGREEM", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUB MTG": {name: "SUB MTG", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "SUB TRUSTE": {name: "SUB TRUSTE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "TERM ASSGT": {name: "TERM ASSGT", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM J TEN": {name: "TERM J TEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TM LIF EST": {name: "TM LIF EST", doc_type: OTHER, grantors: other, grantees: other}
+  "TR MIN/DED": {name: "TR MIN/DED", doc_type: OTHER, grantors: other, grantees: other}
+  "TRAN ON DE": {name: "TRAN ON DE", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUSTEE'S": {name: "TRUSTEE'S", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCC AMEND": {name: "UCC AMEND", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGN": {name: "UCC ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTIN": {name: "UCC CONTIN", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERM": {name: "UCC TERM", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY D": {name: "WARRANTY D", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WD TO JT": {name: "WD TO JT", doc_type: DEED, grantors: grantor, grantees: grantee}
+exclude_codes:
+  "DISCHARGE": "DISCHARGE"
