@@ -1,0 +1,35 @@
+source_id: oh.huron.delinquent_taxes
+state: OH
+county_fips: "39077"
+# Huron County, OH Auditor full real estate extract, table 'Parcel Delinquent List': the parcels
+# on the delinquent land list (ORC 5721.03) with owner and amount owed. Checked 2026-12-23:
+# 483 parcels for tax year 2025. A parcel is printed once per taxing subdivision it
+# lies in, each time with the same whole amount: one lien per parcel and tax year.
+# The file also carries the 2023 and 2024 lists (latest_only drops them): checked against the
+# extract's own tax table, most parcels only on an older list owe nothing now, while the
+# amounts on the 2025 list equal today's delinquent balance.
+# Delinquent taxes are a lien on the parcel (ORC 5721.10); the file has no date per row, so the
+# date is the day the list was read. Debt kind: tax_delinquency.
+api: xml
+url: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip
+zip_member: Parcel Delinquent List.xml
+xml_row: Parcel_Delinquent_List
+latest_only: tax_year
+single_partition: true
+listed_on: listed_on
+date_field: listed_on
+uid: [parcel_number_u, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Huron County delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Huron County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39077"}   # = oh.huron.parcels
+terms:
+  url: https://www.huroncountyauditor.org/
+  summary: "Huron County, OH Auditor (ISSG platform), full real estate data download (CAMA and tax), free, no login, fee or captcha. The Auditor's site (www.huroncountyauditor.org) links the extract from its home page and states no terms on it. huron-auditor-public.issg.io/robots.txt answers 404 (RFC 9309: no rules, allowed); huroncountyauditor.org/robots.txt likewise."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

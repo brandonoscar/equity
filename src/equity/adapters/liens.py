@@ -24,7 +24,12 @@ Config keys:
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
-                      or the platform's home when `sites` is given)
+                      or the platform's home when `sites` is given) or
+                      xml (+ url, xml_row: one XML file, or a zip_member of one, whose records
+                      are the elements named xml_row, each read from its attributes, as the
+                      ISSG county auditor 'PublicRecords' extracts print them:
+                      <Parcel_Transfer Parcel_Number="..." Date_Conveyed="..." />; a file that
+                      declares a DTD is refused)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -81,6 +86,8 @@ Config keys:
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
   skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
                       line superseded by its reset line further down)
+  latest_only         file apis: a field; only the rows with its largest value are kept (a
+                      delinquent list that also carries earlier years' lists, long since paid)
   keep_rows           csv: {column: regex}: only rows whose column matches are read (with
                       select, a large file is cut to them while it is parsed)
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
@@ -154,7 +161,9 @@ Config keys:
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
                       date after the text `after` in the title rows above header_row (xlsx) or
                       in the page or document text (html, pdf) is put in `field` on every row
-  select              optional field list: fetch only these (keeps free text out)
+  select              optional field list: fetch only these (keeps free text out); xml and
+                      xlsx: only these attributes or columns (named as fields:
+                      'Date_Conveyed' is date_conveyed) are kept
   date_field          the lien date (docketed / filed); rows without it are skipped
   partition           year (default) or month windows on date_field, from first_year; or,
                       arcgis only, oid: windows of oid_window (default 2000) object ids
@@ -175,6 +184,18 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
+  book, page          deeds: fields holding the recorded book and page (instrument book, page);
+                      book may be a list joined with spaces, blanks skipped (a clerk's
+                      initials and the liber number: 'FMC 05685'). A book or page whose last
+                      field is only zeros ('00000', a placeholder) is no book: book and page
+                      are then both left empty
+  book_type           with book: a constant label for the book series (e.g. DEED)
+  instrument_number   deeds: field holding the recording number (instrument_number;
+                      default the uid; a row with it blank keeps the uid)
+  instrument_number_match
+                      with instrument_number: regex the whole value must match to be one, for a
+                      column that holds a volume on some rows and a recording number on others
+                      ('471' | '201703140001432'). A value taken as the number is no book
   facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
                       one per fact the row fills (the first filled row of the lien in content
                       order); fact is one of VOCABULARIES[instrument_fact.fact]. Numeric facts
@@ -318,7 +339,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
@@ -358,10 +379,10 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
-            "listing": ("url", "parser")}  # fmt: skip
-FILE_APIS = ("xlsx", "csv", "html", "pdf")
+            "listing": ("url", "parser"), "xml": ("url", "xml_row")}  # fmt: skip
+FILE_APIS = ("xlsx", "csv", "html", "pdf", "xml")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html"}  # fmt: skip
+          "listing": "html", "xml": "bulk"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -520,6 +541,14 @@ def load_lien_config(path: Path) -> LienConfig:
             re.compile(str(pin_match))
         except re.error as e:
             raise LienConfigError(f"{path.name}: parcel match is not a regex: {e}") from e
+    number_match = data.get("instrument_number_match")
+    if number_match is not None:
+        if not data.get("instrument_number"):
+            raise LienConfigError(f"{path.name}: instrument_number_match needs instrument_number")
+        try:
+            re.compile(str(number_match))
+        except re.error as e:
+            raise LienConfigError(f"{path.name}: instrument_number_match: {e}") from e
     enrich = data.get("enrich")
     for one in enrich if isinstance(enrich, list) else [enrich] if enrich else []:
         flags = {k: one[k] for k in ("unique", "whole_layer") if k in one}
@@ -617,6 +646,21 @@ def _party_applies(party: Mapping[str, Any], row: Mapping[str, Any]) -> bool:
 def _join(row: Mapping[str, Any], spec: Any) -> str | None:
     parts = [_text(row.get(f)) for f in _fields(spec)]
     return " ".join(p for p in parts if p) or None
+
+
+def _book_page(row: Mapping[str, Any], book: Any, page: Any) -> tuple[str | None, str | None]:
+    """(book, page) from the config's book field (or fields, space-joined) and page field. A
+    zeros placeholder ('00000') in the book's last field or in the page names no record."""
+
+    def placeholder(value: str | None) -> bool:
+        return value is not None and not value.strip("0")
+
+    names = _fields(book)
+    if not names or placeholder(_text(row.get(names[-1]))):
+        return None, None
+    text = _join(row, names)
+    page_text = _text(row.get(page)) if page and text else None
+    return text, (None if placeholder(page_text) else page_text)
 
 
 def _date(value: Any) -> date | None:
@@ -753,6 +797,32 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
         if any(rec.values()):
             out.append(rec)
     return out
+
+
+def xml_table(content: bytes, row_tag: str, keep: Iterable[str] | None = None) -> list[list[str]]:
+    """The elements named row_tag in an XML file as a header row (attribute names, in order
+    of first appearance) and data rows (attribute values, '' where a row lacks one). With keep
+    (field names, as _header writes them) only those attributes are read. Read as a stream:
+    each row element is dropped once read. A file that declares a DTD is refused, so no
+    entity is ever expanded from a downloaded file."""
+    if b"<!DOCTYPE" in content or b"<!ENTITY" in content:
+        raise LienConfigError("XML file declares a DTD; refused")
+    wanted = {str(k) for k in keep} if keep else None
+    header: dict[str, None] = {}
+    records: list[dict[str, str]] = []
+    root: ET.Element | None = None
+    # DTDs refused above; the file comes from a repo-configured county host.
+    for event, el in ET.iterparse(io.BytesIO(content), events=("start", "end")):  # noqa: S314
+        if root is None:
+            root = el
+        if event != "end" or el.tag != row_tag:
+            continue
+        rec = {k: v for k, v in el.attrib.items() if wanted is None or _header(k) in wanted}
+        header.update(dict.fromkeys(rec))
+        records.append(rec)
+        root.clear()  # the rows read so far are no longer held by the tree
+    names = list(header)
+    return [names, *([r.get(h, "") for h in names] for r in records)] if records else []
 
 
 def csv_table(
@@ -1639,10 +1709,15 @@ class LienAdapter(Adapter):
             keep = {str(k): str(v) for k, v in (cfg.get("keep_rows") or {}).items()}
             table, banner = csv_table(content, str(cfg.get("delimiter", ",")),
                                       cfg.get("select") or (), keep), ""  # fmt: skip
+        elif self.api == "xml":
+            table, banner = xml_table(content, str(cfg["xml_row"]), cfg.get("select")), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)
         table = table[head:]
+        if self.api == "xlsx" and cfg.get("select") and table:
+            cols = [i for i, h in enumerate(table[0]) if _header(h) in cfg["select"]]
+            table = [[r[i] if i < len(r) else "" for i in cols] for r in table]
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
@@ -1683,6 +1758,10 @@ class LienAdapter(Adapter):
             if cfg.get("positive_amount") and not (self._row_amount(out) or 0) > 0:
                 continue  # paid off: listed at 0.00, nothing owed
             rows.append(out)
+        newest = cfg.get("latest_only")
+        if newest:
+            top = max((str(r.get(newest) or "") for r in rows), default="")
+            rows = [r for r in rows if str(r.get(newest) or "") == top]
         return rows
 
     def _site(self, key: str) -> tuple[str | None, list[str]]:
@@ -1970,15 +2049,26 @@ class LienAdapter(Adapter):
                 lapse = None
             price_field = cfg.get("consideration")
             price = _amount(first.get(price_field)) if price_field else None
-            if price is not None and price <= 0:
+            # Over 14 digits is another field's value typed into the price (a parcel number).
+            if price is not None and not 0 < price < 10**12:
                 price = None
+            book, page = _book_page(first, cfg.get("book"), cfg.get("page"))
+            number_field = cfg.get("instrument_number")
+            number = _text(first.get(number_field)) if number_field else None
+            number_match = cfg.get("instrument_number_match")
+            if number and number_match and not re.fullmatch(str(number_match), number):
+                number = None
+            if number and number_field in _fields(cfg.get("book")):
+                book = page = None
+            book_type = _text(cfg.get("book_type")) if book else None
             premises, premises_row = self._property(first)
             yield ctx.source_record()
             if premises_row is not None:
                 yield NormalizedRow("address", premises_row)
             yield ctx.fact(
-                "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
-                book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
+                "instrument", instrument_uid=uid, instrument_number=number or uid_raw,
+                book_type=book_type, book=book, page=page, doc_type_raw=doc_raw,
+                doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,

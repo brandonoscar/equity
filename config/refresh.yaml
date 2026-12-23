@@ -321,6 +321,11 @@ rules:
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
+  # Ohio county auditors' transfer histories: each file is read whole (40-280 MB a county) and
+  # only its last days are new, so monthly.
+  - match: ["oh.*.auditor_transfers", oh.medina.transfers, oh.trumbull.transfers]
+    every_hours: 720
+    mode: rebuild
   # Overpaid property taxes: refunds issued (NYC DOF), open tax certiorari petitions (NYC),
   # assessment appeals decided (Cook Board of Review and Assessor, Clermont Board of Revision).
   # New refunds, petitions and decisions land weekly to yearly: monthly. Listed before the

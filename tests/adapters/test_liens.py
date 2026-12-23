@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import io
 import json
 import urllib.parse
+import zipfile
 from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,6 +15,7 @@ import pytest
 import yaml
 
 from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.liens import (
     LienConfigError,
     all_lien_adapters,
@@ -20,6 +23,7 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    xml_table,
 )
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
@@ -1974,3 +1978,91 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def _zip_member(name: str, content: bytes) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(name, content)
+    return buf.getvalue()
+
+
+def _fixture_rows(source_id: str) -> list[dict[str, Any]]:
+    """The instrument rows of a source's recorded fixture."""
+    cls = next(c for c in [*all_lien_adapters(), *all_deed_adapters()] if c.source_id == source_id)
+    raw = (
+        Path(__file__).parents[1] / "fixtures" / "adapters" / source_id / "limit-25.json"
+    ).read_bytes()
+    a = cls()
+    fetched = Fetched(source_id, "u", datetime(2026, 12, 23, tzinfo=UTC), 200, raw,
+                      "application/json")  # fmt: skip
+    return [dict(r.row) for r in a.normalize(fetched) if r.table == "instrument"]
+
+
+def test_xml_table_reads_attributes_and_refuses_a_dtd() -> None:
+    xml = (b'<?xml version="1.0"?><Rows><Row Parcel_No="1" Name="A &amp; B" />'
+           b'<Other Parcel_No="9" /><Row Parcel_No="2" Tax_Year="2025" /></Rows>')  # fmt: skip
+    assert xml_table(xml, "Row") == [["Parcel_No", "Name", "Tax_Year"], ["1", "A & B", ""],
+                                     ["2", "", "2025"]]  # fmt: skip
+    assert xml_table(xml, "Row", ["name"]) == [["Name"], ["A & B"], [""]]
+    assert xml_table(xml, "Nope") == []
+    with pytest.raises(LienConfigError, match="DTD"):
+        xml_table(b'<!DOCTYPE x [<!ENTITY a "b">]><Rows/>', "Row")
+
+
+def test_latest_only_drops_earlier_years_lists() -> None:
+    """Clinton's file prints the 2023, 2024 and 2025 delinquent lists; only 2025's is owed."""
+    cls = next(c for c in all_lien_adapters() if c.source_id == "oh.clinton.delinquent_taxes")
+    row = ('<Parcel_Delinquent_List Parcel_Number="{p}" Tax_Year="{y}" Owner_Name="LEE ANN" '
+           'Polsub_Name="{t}" Amount="{a}" />')  # fmt: skip
+    rows = [("1", "2024", "X", "10.00"), ("1", "2025", "X", "12.00"), ("1", "2025", "Y", "12.00"),
+            ("2", "2024", "X", "99.00")]  # fmt: skip
+    xml = "<L>" + "".join(row.format(p=p, y=y, t=t, a=a) for p, y, t, a in rows) + "</L>"
+    kept = cls()._file_rows(_zip_member("Parcel Delinquent List.xml", xml.encode()))
+    assert [(r["parcel_number"], r["tax_year"], r["amount"]) for r in kept] == [
+        ("1", "2025", "12.00"), ("1", "2025", "12.00")]  # fmt: skip
+
+
+def test_auditor_transfers_carry_book_and_page_and_drop_filler_dates() -> None:
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.logan.auditor_transfers")
+    row = ('<Parcel_Transfer Property_ID="{i}" Parcel_Number_U="01" Conveyance_ID="7" '
+           'Date_Conveyed="{d} 12:00:00 AM" Instrument="{k}" />')  # fmt: skip
+    rows = [("1", "1/1/1990", "WARRANTY DEED"), ("2", "11/1/1990", "AFFIDAVIT"),
+            ("3", "6/11/0309", "WARRANTY DEED")]  # fmt: skip
+    xml = "<L>" + "".join(row.format(i=i, d=d, k=k) for i, d, k in rows) + "</L>"
+    kept = cls()._file_rows(_zip_member("Parcel Transfer.xml", xml.encode()))
+    assert [(r["property_id"], r["date_conveyed"]) for r in kept] == [("2", "1990-11-01")]
+    deeds = _fixture_rows("oh.logan.auditor_transfers")
+    assert deeds
+    assert all(d["book_type"] == ("DEED" if d["book"] else None) for d in deeds)
+    assert any(d["book"] and d["page"] for d in deeds)
+    assert not any(d["book"] == "0" for d in deeds)  # '0' is the file's blank
+
+
+def test_a_recording_number_in_the_volume_column_is_the_instrument_number() -> None:
+    """Huron's volume column holds '284' (with a page) on old rows and '201703140001432' on new."""
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.huron.auditor_transfers")
+    rows = json.loads((Path(__file__).parents[1] / "fixtures" / "adapters" / cls.source_id
+                       / "limit-25.json").read_text())["rows"]  # fmt: skip
+    rows = [
+        {**rows[0], "conveyance_id": "1", "deed_volume": "201703140001432", "deed_page": ""},
+        {**rows[0], "conveyance_id": "2", "deed_volume": "284", "deed_page": "95"},
+        {**rows[0], "conveyance_id": "3", "deed_volume": "", "deed_page": "",
+         "consideration": "270032703000100"},
+    ]  # fmt: skip
+    fetched = Fetched(cls.source_id, "u", datetime(2026, 12, 23, tzinfo=UTC), 200,
+                      json.dumps({"rows": rows}).encode(), "application/json")  # fmt: skip
+    deeds = [r.row for r in cls().normalize(fetched) if r.table == "instrument"]
+    seen = [(d["instrument_number"], d["book"], d["page"]) for d in deeds]
+    assert ("201703140001432", None, None) in seen
+    assert [(book, page) for _, book, page in seen if book] == [("284", "95")]
+    assert len({d["instrument_uid"] for d in deeds}) == 3
+    assert deeds[-1]["consideration"] is None  # a parcel number typed into the price
+
+
+def test_a_workbook_keeps_only_the_selected_columns() -> None:
+    """Ottawa's sheet also names contacts the config does not map: they are never read."""
+    raw = Path(__file__).parents[1] / "fixtures" / "adapters" / "oh.ottawa.auditor_transfers"
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.ottawa.auditor_transfers")
+    for row in json.loads((raw / "limit-25.json").read_text())["rows"]:
+        assert set(row) <= set(cls.config["select"])

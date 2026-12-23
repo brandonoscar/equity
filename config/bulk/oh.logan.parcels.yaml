@@ -1,0 +1,40 @@
+# Logan County, OH (Bellefontaine) parcels: the Auditor's condensed real estate extract
+# ('Parcel GIS.xlsx' in a zip, rebuilt nightly; the ISSG auditor platform prints the same
+# columns for every county). Read by src/equity/adapters/csv_parcels.py.
+#
+# Checked 2026-12-23: 37,078 rows, one per parcel; 37,078 with an owner, 37,078 with the
+# owner's mailing address, 36,648 with a market value above 0; 383 print the property's city.
+source_id: oh.logan.parcels
+state: OH
+layer_url: https://realestate.logancountyohio.gov/api/Document/GISExtract.zip
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "091"}      # FIPS 39091
+csv:
+  member: Parcel GIS.xlsx
+  street: {from: Owner Contact Address, into: Owner Street}
+  drop_ending: {Listed Name: [TOD]}
+fields:
+  parcel_id: Parcel Number U   # the statewide layer's unpunctuated form (97-99% of ids found in it)
+  owner1: Listed Name          # the full title name; Owner Contact Name is often cut short
+  mail_line1: Owner Street
+  mail_city: Owner Contact City
+  mail_state: Owner Contact State
+  mail_zip: Owner Contact ZipCode
+  situs_line1: Location Address
+  situs_state: {const: OH}
+  land_value: Appraised Land 100
+  bldg_value: Appraised Improvement 100
+  total_value: Appraised Total 100
+  tax_year: Tax Year
+  deed_book: Deed Volume       # with Deed Page: the last deed of record, on the owner row
+  deed_page: Deed Page
+  land_use_code: Land Use Code       # state use code, '510' = one-family dwelling
+  land_use_desc: Land Use Name
+value_basis: "Appraised Land / Improvement / Total 100 = the Auditor's appraised market value (100 percent) for the Tax Year column. The 35 percent taxable values (Taxable ... 100 prints them at 100 percent after CAUV and exemptions) are not mapped."
+terms:
+  url: https://realestate.logancountyohio.gov/additional-links-cama-and-tax-files
+  summary: "Logan County, OH Auditor (ISSG platform), 'Condensed Real Estate Data (Excel format)' / GIS extract link, free, no login, fee or captcha. The Auditor's /Disclaimer page answers HTTP 500 (read 2026-12-14 and 2026-12-23) and the download page states no terms. robots.txt (read 2026-12-23) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not /api/Document/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
