@@ -1,0 +1,32 @@
+source_id: nc.statewide.last_sale_text
+state: NC
+# The other counties of the NC OneMap statewide parcel layer (nc.statewide.last_sale): saledate is
+# blank and the sale date is text in saledatetx, spelled by each county its own way ('20040301',
+# '7/13/2021 12:00:00 AM', '2014-7-22', '04-01-2024', '15-JUN-21'). The 21 counties below send a
+# full date. Left out: Ashe, Bladen and Polk (year only), Transylvania, Perquimans, Cherokee, Wayne,
+# Davidson, Harnett and Surry (month and year only), Cabarrus (blank), Tyrrell (nearly every parcel
+# 'sold' since September 2025: the date a record was edited). January 1 is left out as in
+# nc.statewide.last_sale, and 18991230 is a blank date (62,503 Durham rows). No price, seller or
+# buyer is published. One DEED instrument per parcel and sale date.
+api: arcgis
+layer_url: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+where: "saledate IS NULL AND cntyname IN ('Alexander', 'Alleghany', 'Beaufort', 'Durham', 'Franklin', 'Hertford', 'Lenoir', 'Lincoln', 'Martin', 'McDowell', 'Montgomery', 'Onslow', 'Person', 'Richmond', 'Robeson', 'Rowan', 'Rutherford', 'Union', 'Washington', 'Wilson', 'Yadkin') AND saledatetx NOT IN ('', '0', '18991230') AND saledatetx NOT LIKE '%0101' AND saledatetx NOT LIKE '1/1/%' AND saledatetx NOT LIKE '01/01/%' AND saledatetx NOT LIKE '%-01-01%' AND saledatetx NOT LIKE '%-1-1' AND saledatetx NOT LIKE '01-01-%' AND saledatetx NOT LIKE '01-JAN-%'"
+order_by: [objectid]
+select: [objectid, stcntyfips, parno, saledatetx, sourceref]
+date_field: saledatetx
+date_format: {saledatetx: us text}
+century_pivot: 27   # Onslow's dd-mon-yy; raise it each January
+partition: oid
+oid_window: 100000
+uid: [stcntyfips, parno, saledatetx]
+doc_type: DEED
+doc_type_raw: North Carolina county last sale (NC OneMap)
+county_from: nc.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parno}   # = nc.statewide.parcels parcel_id
+terms:
+  url: https://www.nconemap.gov/pages/terms
+  summary: "NC OneMap / NC CGIA aggregated parcels (the nc.statewide.parcels layer), free REST, no login, token or fee; terms page: content is shared under a 'free and unrestricted use policy', no warranty (read for nc.statewide.parcels on 2026-11-16, not reread for this source). No names are read here. services.nconemap.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-15
+  robots_checked_on: 2026-12-23
+  cost_model: free

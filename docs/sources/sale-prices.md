@@ -39,6 +39,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MD | `md.sdat.transfers_1`, `_2`, `_3` | statewide | three latest transfers per account | 1950 on | 2.43M accounts | seller | `MD-BALTIMORE`, `MD-COUNTIES` |
 | MI | `mi.detroit.property_sales` | Detroit | every sale | 2011 on | 545,455 | seller, buyer | `MI-DETROIT` |
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
+| NC | `nc.statewide.last_sale` | 28 counties of `nc.statewide.parcels` | latest sale | all years | 2,125,897 dated, no prices, deed book/page | none | `NC` |
+| NC | `nc.statewide.last_sale_text` | 21 more counties, date sent as text | latest sale | all years | no prices, deed book/page | none | `NC` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |

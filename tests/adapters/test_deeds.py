@@ -245,3 +245,15 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_us_text_reads_each_countys_spelling() -> None:
+    """NC OneMap: one date column, spelled a different way by each county."""
+    for text in ("20210713", "7/13/2021 12:00:00 AM", "07/13/2021", "2021-7-13",
+                 "2021-07-13T00:00:00Z", "2021-07-13 15:21:27.000", "07-13-2021"):  # fmt: skip
+        assert text_date(text, "us text") == "2021-07-13", text
+    assert text_date("13-JUL-21", "us text") is None  # no pivot, no century
+    assert text_date("13-JUL-21", "us text", 27) == "2021-07-13"
+    assert text_date("28-NOV-61", "us text", 27) == "1961-11-28"
+    for text in ("0", "00000000", "0-0-0", "00/00/1989", "2015", "4/2016", "201701", "", None):
+        assert text_date(text, "us text", 27) is None, text

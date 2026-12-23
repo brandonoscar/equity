@@ -3,7 +3,7 @@ config/liens source: one YAML per source in config/deeds/, with every config/lie
 equity.adapters.liens) plus:
 
   date_format     {field: ymd | mdy | mmddyyyy | mm-dd-yyyy | dd-mon-yyyy | dd-mon-yy |
-                  mon d yyyy}: ymd is a
+                  mon d yyyy | us text}: ymd is a
                   yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
                   the field is rewritten to an ISO date before the row is read. When the
                   date_field has a format the year windows are queried on the raw value:
@@ -20,6 +20,9 @@ equity.adapters.liens) plus:
                     dd-mon-yy    '30-SEP-26' (Butler County OH's SALEDT, an Oracle
                                  default); needs century_pivot
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
+                    us text      yyyymmdd, yyyy-m-d, m/d/yyyy or m-d-yyyy, and dd-mon-yy when
+                                 century_pivot is set: one layer compiled from many counties
+                                 that each spell the date their own way (NC OneMap)
   century_pivot   P, for dd-mon-yy: YY < P is 20YY, YY >= P is 19YY. Fixed per config, never
                   chosen per row (the rule equity.adapters.state_parcels uses for mmddyy)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
@@ -49,11 +52,13 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "mm-dd-yyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "mm-dd-yyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy",
+                      "us text")  # fmt: skip
 DATE_FORMATS = ("ymd", "mdy", *WHOLE_ONLY_FORMATS)  # whole only: no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 MM_DD_YYYY = re.compile(r"^\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*$")
+ISO_TEXT = re.compile(r"^\s*(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$")
 DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
@@ -88,9 +93,16 @@ def _iso(year: str, month: int, day: str) -> str | None:
 def text_date(value: Any, fmt: str, pivot: int = 0) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
     (dd-mon-yyyy), '08-02-2019' (mm-dd-yyyy), '30-SEP-26' (dd-mon-yy: YY < pivot is 20YY, else
-    19YY), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
+    19YY), 'May 15 2017 12:00AM' (mon d yyyy), or any mix of
+    yyyymmdd, yyyy-m-d, m/d/yyyy and m-d-yyyy (us text); anything else (blank, '00000000',
     another form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
+    if fmt == "us text":  # one layer, many counties, each with its own spelling
+        m = ISO_TEXT.match(text)
+        if m:
+            return _iso(m.group(1), int(m.group(2)), m.group(3))
+        return (ymd_date(text) or mdy_date(text) or text_date(text, "mm-dd-yyyy")
+                or (text_date(text, "dd-mon-yy", pivot) if pivot else None))  # fmt: skip
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None

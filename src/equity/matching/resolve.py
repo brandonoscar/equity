@@ -2799,7 +2799,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "MI-COUNTIES": ["mi.grand_traverse.last_sale", "mi.cass.last_sale"],
     "MI-DETROIT": ["mi.wayne.last_sale"],
     "MO": ["mo.bollinger.last_sale", "mo.jefferson.last_sale"],
-    "NC": ["nc.swain.last_sale"],
+    "NC": ["nc.swain.last_sale", "nc.statewide.last_sale", "nc.statewide.last_sale_text"],
     "NH": ["nh.rochester.last_sale", "nh.bristol.last_sale", "nh.londonderry.last_sale",
            "nh.dover.last_sale", "nh.peterborough.last_sale"],
     "NV-WASHOE": ["nv.washoe.last_sale"],
