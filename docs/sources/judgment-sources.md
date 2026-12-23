@@ -75,6 +75,7 @@ Verdict key:
 | CA | None. SOS JL1 judgment liens: paid bulk orders. Recorder abstracts: no open data found | — | NONE |
 | CO | data.colorado.gov UCC filing data: IRS, hospital and statutory liens, no judgments | Statewide | PARTIAL (adjacent liens) |
 | CT | data.ct.gov `xfev-8smz`: SOTS lien filings, including judgment liens on personal property and municipal liens | Statewide | FREE-BULK (small judgment slice) |
+| CT | Judicial Branch civil and small-claims case look-up (`civilinquiry.jud.ct.gov`, `www.jud2.ct.gov`, checked 2026-12-23): robots.txt disallows all but the legal notice list | — | NONE (robots) |
 | DE | None [UNVERIFIED] | — | NONE |
 | DC | None (Recorder of Deeds search runs on a vendor site; Superior Court search only) | — | NONE |
 | FL | Broward Official Records FTP index [UNVERIFIED free] (Hillsborough already loaded) | Broward | CANDIDATE |
@@ -84,6 +85,7 @@ Verdict key:
 | IL | None. Cook County Clerk transfer data costs $400/year; Circuit Court bulk needs the Chief Judge's approval | — | NONE |
 | IN | **Hamilton County Clerk** weekly judgment books (`in.hamilton.judgment_dockets`): PDFs with text from July 2015 on, debtor, creditor, amount and address | Hamilton County | **FREE-BULK** (built) |
 | IN | Statewide: none free. Bulk by application under Admin. Rule 9 / Access Rule 5; fees possible; no redistribution | — | NONE (application) |
+| IN | Statewide judgment book index (`public.courts.in.gov/JB`, checked 2026-12-23): weekly, quarterly and annual index files for every court on Odyssey, with debtor, address, creditor and dates (no amount), free to the public. The Online Services Terms of Use (`in.gov/courts/policies/tou`) ban robots, automated collection, aggregation and any software but a web browser | Statewide | NONE (terms; bulk by application) |
 | IA | None free in bulk. Iowa Courts Online (checked 2026-12-23): the statewide case search is free without an account; the search by case type, judgment/lien and lis pendens needs a paid subscription (at most 1,000 searches a day). The free search form was not read (it came back empty) | — | NONE (paid: statewide judgment/lien search) |
 | KS | None. The statewide case search has a CAPTCHA and robots.txt disallows us (checked 2026-12-23) | — | NONE |
 | KY | None. Supreme Court Order 2026-30 calls commercial use inconsistent with the courts' public mission | — | NONE |
@@ -93,6 +95,7 @@ Verdict key:
 | MA | None. The Trial Court's eServices search (`masscourts.org`, statewide, checked 2026-12-23) answers with a browser challenge and asks crawlers to wait 60 seconds between requests; the Trial Court otherwise publishes only aggregate eviction reports (PDF and Tableau) | — | NONE |
 | MI | None [UNVERIFIED] | — | NONE |
 | MN | None. Court bulk extracts and SOS lien bulk are both paid | — | NONE (paid) |
+| MN | Minnesota Court Records Online judgment search (`publicaccess.courts.state.mn.us`, statewide, checked 2026-12-23): by debtor name, with amounts and satisfactions; the terms ban data mining, bots and commercial use | Statewide | NONE (terms) |
 | MS | None found free (checked 2026-12-23): judgment rolls are kept by each circuit clerk. The Harrison and Jones county sites answer 403, Hinds disallows its search in robots.txt, and Tippah, Lowndes and DeSoto are described as subscriptions (third-party listings; not opened) | — | NONE |
 | MO | None (Case.net search) | — | NONE |
 | MT | None [UNVERIFIED] | — | NONE |
@@ -121,6 +124,9 @@ Verdict key:
 | OH | Delaware County (CAPTCHA), Lorain and Mahoning counties (robots.txt disallows all), Medina and Union counties (403); checked 2026-12-23 | — | NONE |
 | OH | Montgomery County (`pro.mcohio.org`) and Cuyahoga County (`cpdocket.cp.cuyahogacounty.gov`): CAPTCHA; Franklin County (`fcdcfcjs.co.franklin.oh.us`): robots.txt answers 403. All three say the site is not a source for bulk downloads; checked 2026-12-23 | — | NONE |
 | OH | Shelby County (`search.shelbyco.net`: robots.txt disallows all) and Guernsey County (403), both with judgment liens; checked 2026-12-23 | — | NONE |
+| OH | Hocking County (robots.txt disallows all), Adams County (CAPTCHA), Ottawa County (no answer); checked 2026-12-23 | — | NONE |
+| OH | Columbiana County (`courts.ccclerk.org`: common pleas judgment liens, municipal civil), Warren County (`clerkofcourt.co.warren.oh.us`: certificates of judgment; `countycourt.co.warren.oh.us`: county court civil) and Wayne County (`courtsweb.waynecourts.org`: municipal and common pleas civil), all on Benchmark (Pioneer Technology Group), checked 2026-12-23: robots.txt 404, no CAPTCHA on the form, the search or the case page (the page only loads the reCAPTCHA library), search by filing date; dockets give the judgment, its amount and rate where the clerk typed them | 3 counties, 5 courts | BUILDING (`benchmark_courts`) |
+| FL | Benchmark sites checked again 2026-12-23: St. Lucie (picture CAPTCHA), Bay (now `court.bayclerk.app`, robots.txt disallows all), Martin, Charlotte, Osceola and Clay (reCAPTCHA box on the form); Okaloosa, Palm Beach, Duval, Lake and Orange clerks (reCAPTCHA), Flagler (challenge page), Leon (robots.txt answers 403), Indian River (robots.txt names our crawler) | — | NONE |
 | OH | Dayton Municipal Court (`clerkofcourt.daytonohio.gov/PA`, checked 2026-12-23): civil search by date, but the terms ban data mining and automated scraping | Dayton | NONE (terms) |
 | OH | Toledo Municipal (terms ban robots and data mining), Cleveland and Akron Municipal (Tyler cloud portals answer 403), Canton Municipal (CAPTCHA); checked 2026-12-23 | — | NONE |
 | OH | Summit County Clerk records search (`clerk.summitoh.net/RecordsSearch`, checked 2026-12-23): the disclaimer bars commercial use without the clerk's written consent | Summit County | HOLD (owner) |
@@ -135,10 +141,15 @@ Verdict key:
 | PA | Delaware County (`delcopublicaccess.co.delaware.pa.us`, checked 2026-12-23): a public JSON API with a judgments tab. The API host answers robots.txt with HTTP 500 ("No endpoint GET /robots.txt"), which the adapter rules read as a disallow; not called | Delaware County | HOLD (owner) |
 | PA | Erie County (`courtpro.eriecountypa.gov`, checked 2026-12-23): anonymous search by day, robots.txt 404; the case page names the parties, type, date and status, but no amount before 2026 (0 of 10 cases sampled from 2018-2025) | Erie County | PARKED (no amounts) |
 | PA | Philadelphia Common Pleas civil dockets (`fjdefile.phila.gov`, checked 2026-12-23): CAPTCHA, and the disclaimer bars commercial use | — | NONE |
+| PA | Perry County Prothonotary (`perryco.org`, checked 2026-12-23): a weekly PDF of civil judgments, linked from the county page to one Google Drive file; Drive's robots.txt disallows downloads | Perry County | HOLD (robots; the county could send the file) |
+| PA | Monroe County (C-Track, `public-prod.43rdjdpacivilcms.us`, linked from the county page as a public user search with a judgment index; checked 2026-12-23 08:40 UTC): the portal answered 502, robots.txt included; try again. The terms are a notice of accuracy | Monroe County | CANDIDATE |
+| PA | Bucks, Crawford and Schuylkill counties (robots.txt disallows all), Montgomery County (CAPTCHA before the search), Clearfield and Westmoreland counties, Berks, Cambria and Elk counties (no answer or a server error, robots.txt included; try again); checked 2026-12-23 | — | NONE |
 | RI | None. The statewide portal answers 403 (checked 2026-12-23) | — | NONE |
 | SC | None. sccourts.org robots.txt disallows the case search (checked 2026-12-23) | — | NONE |
+| SC | Counties that host their own copy of the Public Index (checked 2026-12-23): Greenville (robots.txt disallows `/SCJD/PublicIndex/`), Lexington (robots.txt names our crawler), Dorchester (403), Charleston (answers robots.txt with a page that prints the visitor's address, not a robots file); Richland, Horry, York, Spartanburg, Berkeley and Florence did not answer at the addresses tried | — | NONE |
 | SD | None free. The UJS Civil Judgment Query (`ujsjudgmentquery.sd.gov`, statewide, by name and date) is pay as you go behind a login (checked 2026-12-23) | — | NONE (paid) |
 | TN | None (Shelby Register is search only) | — | NONE |
+| TN | Shelby County (Memphis) General Sessions civil, Circuit and Chancery court searches (`gscivildata`, `circuitdata`, `chancerydata.shelbycountytn.gov`, checked 2026-12-23): robots.txt allows everyone but names our crawler among those it disallows. Not opened | Shelby County | HOLD (robots; owner may ask the clerks) |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
 | TX | County-hosted **Odyssey Public Access** portals (checked 2026-12-22): anonymous civil search by filing day, then one page per case with parties, dispositions and events. **Denton** justice courts (`tx.denton.jp_civil_judgments`): amount, awarded to and against. **Denton** county courts at law (`tx.denton.county_civil_judgments`): kind and date only. **Travis** justice courts (`tx.travis.jp_civil_judgments`): the same plus mailing addresses. **Montgomery** district courts (`tx.montgomery.district_civil_judgments`): mailing addresses, judgment kind and date, an amount now and then. **Wise** justice, county and district courts (`tx.wise.civil_judgments`): kind and date only. A day is read 150 days after filing. Other hosts: `vendor-platforms.md` | Denton, Montgomery, Travis and Wise counties | BUILT |
 | UT | None. Xchange is a subscription; bulk fee is set by the State Court Administrator | — | NONE (paid) |
