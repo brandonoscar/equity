@@ -10,8 +10,9 @@ Three printed layouts, told apart by the header line:
 
 A bill's type follows its year: R real estate, P personal (tangible) property, A and B bills
 issued later. The amount due is as of the date in the header; a mark may stand beside it or in
-its place ('*Partial*', '* Pending *', '* Assigned *'). Bills marked paid or exonerated are left
-out. A bill whose purchaser is not the county was bought at the sale: the owner owes that buyer."""
+its place ('*Partial*', '* Pending *', '* Assigned *'). Bills marked paid or
+exonerated, and credits, are left out. A bill whose purchaser is not the county was bought at
+the sale: the owner owes that buyer."""
 
 from __future__ import annotations
 
@@ -128,8 +129,8 @@ def ky_dtax(content: bytes) -> list[dict[str, Any]]:
         if money is None or not money.group(0).strip():
             raise KyDtaxError(f"bill {bill.group(1)}: an unreadable amount")
         status = (money.group(2) or "").strip()
-        if status.lower() in GONE:
-            continue
+        if status.lower() in GONE or (money.group(1) or "").startswith("-"):
+            continue  # settled, or a credit: nothing is owed
         if status and status.lower() not in MARKS:
             raise KyDtaxError(f"bill {bill.group(1)}: an unknown mark {status!r}")
         kind = yt.group(2) if yt else bill.group(2)

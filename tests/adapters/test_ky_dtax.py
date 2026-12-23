@@ -61,7 +61,7 @@ def test_after_the_sale_the_buyer_is_named(monkeypatch: pytest.MonkeyPatch) -> N
     assert kept["assessment"] == "134000.00"
 
 
-@pytest.mark.parametrize("mark", ["* Paid *", "* Exonerated *"])
+@pytest.mark.parametrize("mark", ["* Paid *", "* Exonerated *", "-3,981.57"])
 def test_a_settled_bill_is_left_out(monkeypatch: pytest.MonkeyPatch, mark: str) -> None:
     assert _rows(monkeypatch, REPORT, AFTER, _sold("BOONE COUNTY", mark)) == []
 
