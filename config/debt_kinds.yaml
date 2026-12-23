@@ -489,6 +489,44 @@ sources:
   mt.sweet_grass.delinquent_taxes: tax_delinquency
   mt.daniels.delinquent_taxes: tax_delinquency
   mt.prairie.delinquent_taxes: tax_delinquency
+  nd.benson.delinquent_taxes: tax_delinquency
+  nd.bottineau.delinquent_taxes: tax_delinquency
+  nd.bowman.delinquent_taxes: tax_delinquency
+  nd.divide.delinquent_taxes: tax_delinquency
+  nd.dunn.delinquent_taxes: tax_delinquency
+  nd.emmons.delinquent_taxes: tax_delinquency
+  nd.grand_forks.delinquent_taxes: tax_delinquency
+  nd.grant.delinquent_taxes: tax_delinquency
+  nd.mclean.delinquent_taxes: tax_delinquency
+  nd.mercer.delinquent_taxes: tax_delinquency
+  nd.mountrail.delinquent_taxes: tax_delinquency
+  nd.nelson.delinquent_taxes: tax_delinquency
+  nd.ramsey.delinquent_taxes: tax_delinquency
+  nd.renville.delinquent_taxes: tax_delinquency
+  nd.richland.delinquent_taxes: tax_delinquency
+  nd.rolette.delinquent_taxes: tax_delinquency
+  nd.sargent.delinquent_taxes: tax_delinquency
+  nd.sheridan.delinquent_taxes: tax_delinquency
+  nd.sioux.delinquent_taxes: tax_delinquency
+  nd.stark.delinquent_taxes: tax_delinquency
+  nd.steele.delinquent_taxes: tax_delinquency
+  nd.traill.delinquent_taxes: tax_delinquency
+  nd.walsh.delinquent_taxes: tax_delinquency
+  nd.williams.delinquent_taxes: tax_delinquency
+  wy.albany.delinquent_taxes: tax_delinquency
+  wy.campbell.delinquent_taxes: tax_delinquency
+  wy.carbon.delinquent_taxes: tax_delinquency
+  wy.converse.delinquent_taxes: tax_delinquency
+  wy.crook.delinquent_taxes: tax_delinquency
+  wy.fremont.delinquent_taxes: tax_delinquency
+  wy.goshen.delinquent_taxes: tax_delinquency
+  wy.johnson.delinquent_taxes: tax_delinquency
+  wy.lincoln.delinquent_taxes: tax_delinquency
+  wy.niobrara.delinquent_taxes: tax_delinquency
+  wy.park.delinquent_taxes: tax_delinquency
+  wy.sheridan.delinquent_taxes: tax_delinquency
+  wy.washakie.delinquent_taxes: tax_delinquency
+  wy.weston.delinquent_taxes: tax_delinquency
   mt.teton.delinquent_taxes: tax_delinquency
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
   nv.douglas.delinquent_taxes: tax_delinquency

@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "46-0001-11183-000",
+   "as_of": "2026-12-23",
+   "interest": "60.36",
+   "mail_city": "GRAND FORKS",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 4EF60F",
+   "mail_zip": "58201",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 31A90E",
+   "past_due": "2581.17",
+   "penalty": "242.25",
+   "real_account": "46-0001-11183-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2278.56",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "09-0000-01971-600",
+   "as_of": "2026-12-23",
+   "interest": "42.90",
+   "mail_city": "DEVILS LAKE",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 506085",
+   "mail_zip": "58301",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 6558F7",
+   "past_due": "860.62",
+   "penalty": "67.44",
+   "real_account": "09-0000-01971-600",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "750.28",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/BensonND"
+}

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1703). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1741). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -40,7 +40,7 @@ Cost model as the source rows state it: free (1703). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 14 | 14 | 2 | recorder (2), tax (12) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
+| ND | 53 | 24 | 24 | 2 | tax (24) | parcels (1), other (1) |
 | NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 29 | 7 | parcels (1), recorder (3), court (16), tax (9) | parcels (1), sales (1), liens (2), other (3) |
@@ -62,7 +62,7 @@ Cost model as the source rows state it: free (1703). Adapters never log in or pa
 | WA | 39 | 21 | 40 | 11 | parcels (8), recorder (6), sales (10), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 50 | 76 | 2 | parcels (1), recorder (34), tax (41) | parcels (1), tax (1) |
-| WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
+| WY | 23 | 15 | 15 | 1 | parcels (1), tax (14) | parcels (1) |
 
 ## Federal and national sources
 
@@ -848,6 +848,30 @@ Cost model as the source rows state it: free (1703). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 38 | Parcels / owners | `nd.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 38 | Other | `nd.dmr.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Benson County | 38005 | Tax | `nd.benson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Bottineau County | 38009 | Tax | `nd.bottineau.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Bowman County | 38011 | Tax | `nd.bowman.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Divide County | 38023 | Tax | `nd.divide.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Dunn County | 38025 | Tax | `nd.dunn.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Emmons County | 38029 | Tax | `nd.emmons.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Grand Forks County | 38035 | Tax | `nd.grand_forks.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Grant County | 38037 | Tax | `nd.grant.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| McLean County | 38055 | Tax | `nd.mclean.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Mercer County | 38057 | Tax | `nd.mercer.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Mountrail County | 38061 | Tax | `nd.mountrail.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Nelson County | 38063 | Tax | `nd.nelson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Ramsey County | 38071 | Tax | `nd.ramsey.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Renville County | 38075 | Tax | `nd.renville.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Richland County | 38077 | Tax | `nd.richland.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Rolette County | 38079 | Tax | `nd.rolette.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sargent County | 38081 | Tax | `nd.sargent.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sheridan County | 38083 | Tax | `nd.sheridan.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sioux County | 38085 | Tax | `nd.sioux.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Stark County | 38089 | Tax | `nd.stark.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Steele County | 38091 | Tax | `nd.steele.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Traill County | 38097 | Tax | `nd.traill.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Walsh County | 38099 | Tax | `nd.walsh.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Williams County | 38105 | Tax | `nd.williams.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 
 ## NE
 
@@ -1855,4 +1879,18 @@ Cost model as the source rows state it: free (1703). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 56 | Parcels / owners | `wy.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Albany County | 56001 | Tax | `wy.albany.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Campbell County | 56005 | Tax | `wy.campbell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Carbon County | 56007 | Tax | `wy.carbon.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Converse County | 56009 | Tax | `wy.converse.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Crook County | 56011 | Tax | `wy.crook.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Fremont County | 56013 | Tax | `wy.fremont.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Goshen County | 56015 | Tax | `wy.goshen.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Johnson County | 56019 | Tax | `wy.johnson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Lincoln County | 56023 | Tax | `wy.lincoln.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Natrona County | 56025 | Parcels / owners | `wy.natrona.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Niobrara County | 56027 | Tax | `wy.niobrara.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Park County | 56029 | Tax | `wy.park.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Sheridan County | 56033 | Tax | `wy.sheridan.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Washakie County | 56043 | Tax | `wy.washakie.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Weston County | 56045 | Tax | `wy.weston.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |

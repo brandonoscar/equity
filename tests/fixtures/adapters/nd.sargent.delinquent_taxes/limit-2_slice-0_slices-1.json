@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "041683000",
+   "as_of": "",
+   "interest": "",
+   "mail_city": "RUTLAND",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER ED577D",
+   "mail_zip": "58067",
+   "oldest_due_date": "",
+   "owner": "TESTOWNER EB39C5",
+   "past_due": "",
+   "penalty": "",
+   "real_account": "041683000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "",
+   "tax_years": "",
+   "type": "RE"
+  },
+  {
+   "account": "165100000",
+   "as_of": "",
+   "interest": "",
+   "mail_city": "WAHPETON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 892DDF",
+   "mail_zip": "58074",
+   "oldest_due_date": "",
+   "owner": "TESTOWNER DB3297",
+   "past_due": "",
+   "penalty": "",
+   "real_account": "165100000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "",
+   "tax_years": "",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/SargentND"
+}

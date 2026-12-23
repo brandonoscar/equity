@@ -5,7 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
@@ -33,7 +33,7 @@ def _span(name: str, value: str) -> str:
     return f'<span id="{ID}{name}">{value}</span>'
 
 
-def _payoff(account: str, halves: list[tuple[str, ...]] = HALVES, head: Any = HEAD) -> str:
+def _payoff(account: str, halves: Sequence[tuple[str, ...]] = HALVES, head: Any = HEAD) -> str:
     rows = [[y, d, "9", "1st", t, i, p, "&nbsp;", s, "Add"] for y, d, t, i, p, s in halves]
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in [head, *rows])
     return (
@@ -176,6 +176,7 @@ def test_an_assigned_tax_lien_has_no_amount() -> None:
         ("Delinquent", True),
         ("Delinquent Bankruptcy", True),
         ("Current Assignment Taken", True),
+        ("Current, Certificate of Purchase Taken", True),
     ],
 )
 def test_an_assigned_lien_counts_even_when_the_county_is_paid(status: str, lien: bool) -> None:
@@ -230,3 +231,46 @@ def test_a_geocode_without_its_last_digit() -> None:
     """Prairie County groups the end 3-2 and leaves out the last digit, a 0."""
     page = "Legal Records: Geo Code: 45-2293-20-1-03-020-30 Deed Book: 1 Geo Code: 45-2173-16-4"
     assert account(page)["Geocodes"] == "45229320103020300"
+
+
+@pytest.mark.parametrize(
+    ("shown", "geocodes"),
+    [  # as Albany, Converse, Johnson and Goshen counties write it; the last is too short to be one
+        ("05-1673-33-2-52-010.00", "16733325201000"),
+        ("13-3769-17-1-00-0100097", "37691710001000"),
+        ("1651.82.2.74.120.01", "51822741200100"),
+        ("0724.61.1.02.832.84.00", "24611028328400"),
+        ("05-1673-33-2-5", ""),
+    ],
+)
+def test_a_wyoming_geocode_is_the_state_layers_14_digits(shown: str, geocodes: str) -> None:
+    page = (
+        f"Legal Records: Geo Code: {shown} Property address: 5 TEST ST, TESTVILLE 000000000 Lot: 1"
+    )
+    row = account(page, "WY")
+    assert row["Geocodes"] == geocodes
+    assert (row["Site Address"], row["Site City"], row["Site Zip"]) == (
+        "5 TEST ST",
+        "TESTVILLE",
+        "",
+    )
+
+
+@pytest.mark.parametrize(
+    ("legal", "site"),
+    [
+        ("9 TEST ST Subdivision: (1) X, Y", ("9 TEST ST", "", "")),
+        ("9 HWY 2, RAY ND 58849 TRS: T1, R9", ("9 HWY 2", "RAY", "58849")),
+        ("9 TEST ST, LARAMIE WY 820704258 Legal: X", ("9 TEST ST", "LARAMIE", "82070")),
+        ("0 Subdivision: (0000) 0000", ("", "", "")),
+        ("HIGHVIEW DR Lot: 103", ("", "", "")),
+    ],
+)
+def test_a_site_address_ends_at_the_next_label(legal: str, site: tuple[str, ...]) -> None:
+    row = account(f"Legal Records: Geo Code: Property address: {legal}", "ND")
+    assert tuple(row[f"Site {f}"] for f in ("Address", "City", "Zip")) == site
+
+
+def test_an_account_number_is_kept_for_real_estate_only() -> None:
+    rows = _export(Site(60, {7: "RE", 52: "MH"}))
+    assert [r["Real Account"] for r in rows] == ["7", ""]

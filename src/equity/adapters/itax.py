@@ -1,4 +1,4 @@
-"""Tyler iTax county tax sites (itax.tylertech.com/<County>MT): the accounts marked delinquent.
+"""Tyler iTax county tax sites (itax.tylertech.com/<County><ST>): the accounts marked delinquent.
 
     GET  <url>/                       the search form
     POST <url>/default.aspx           owner name '%': every account, 50 a page, by owner
@@ -9,9 +9,9 @@
 
 The list gives a status per account: Paid, Current (nothing past due), Delinquent, and in some
 counties 'Delinquent Bankruptcy' or 'Current Assignment Taken' (the county is paid up, by someone
-who now holds its tax lien). Only the delinquent and assigned ones are opened. The past-due balance
-is the sum of the halves whose due date is before the as-of date; the payoff total also counts the
-half that is not due yet, and is not used.
+who now holds its tax lien; Wyoming writes 'Certificate of Purchase Taken'). Only the delinquent and
+assigned ones are opened. The past-due balance is the sum of the halves whose due date is before the
+as-of date; the payoff total also counts the half that is not due yet, and is not used.
 
 The account page can say more than the list: 'Delinquent, Assignment Taken' is a tax lien someone
 has paid the county for. Its payoff page gives no breakdown, so the amount is left blank.
@@ -19,9 +19,11 @@ has paid the county for. Its payoff page gives no breakdown, so the amount is le
 The list is read in slices of its pages, so a long county can be resumed. The site updates each
 evening: an account that moves between slices is read twice or, rarely, missed until the next load.
 
-A real estate (RE) account's geocode is its parcel (Montana's 17-digit number). Mobile home (MH),
-personal property (PP) and other accounts print the geocode of the land they stand on, whose owner
-may be someone else: it is dropped.
+A real estate (RE) account's geocode is its parcel: Montana's 17 digits, or in Wyoming the county's
+two and then the 14 of the state's parcel layer. North Dakota prints no geocode: there the account
+number is the parcel's (Real Account, blank on other types). Mobile home (MH), personal property
+(PP) and other accounts print the geocode of the land they stand on, whose owner may be someone
+else: it is dropped.
 
 No login, CAPTCHA or terms of use, and robots.txt answers 404 (checked 2026-12-23).
 Used by equity.adapters.liens (`api: itax`).
@@ -33,6 +35,7 @@ import csv
 import html
 import io
 import re
+import urllib.parse
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -41,8 +44,10 @@ from equity.adapters.gsa_search import Client, Export
 from equity.adapters.http import Response
 
 FIELDS = ("Account", "Status", "Type", "Owner", "Mail Street", "Mail City", "Mail State",
-          "Mail Zip", "Site Address", "Site City", "Site Zip", "Geocodes", "Past Due", "Tax",
-          "Interest", "Penalty", "Oldest Due Date", "Tax Years", "As Of")  # fmt: skip
+          "Mail Zip", "Site Address", "Site City", "Site Zip", "Geocodes", "Real Account",
+          "Past Due", "Tax", "Interest", "Penalty", "Oldest Due Date", "Tax Years",
+          "As Of")  # fmt: skip
+_DUE = FIELDS[FIELDS.index("Past Due") :]
 PAGE_ROWS = 50
 _STATUS = re.compile(r"(Paid|Current|Delinquent)\b.*")
 ASSIGNED = "assignment has been taken"
@@ -55,7 +60,12 @@ _SHOWN = re.compile(r"Displaying records ([\d,]+) to ([\d,]+) of ([\d,]+)")
 _ROW = re.compile(r'(?s)<tr[^>]*>\s*<td[^>]*><a href="detail\.aspx\?taxid=([^"&]+)"(.*?)</tr>')
 _LINK = re.compile(r"__doPostBack\('([^']*\$dgResults\$[^']*)',''\)\">([^<]*)</a>")
 _GEO = re.compile(r"Geo Code:\s*(\d\d-\d{4}-\d\d-\d-\d\d-(?:\d\d-\d{4}|\d{3}-\d\d))(?![\d-])")
-_SITUS = re.compile(r"Property address:\s*(\d[^,]*?),\s*([^,]*?)\s+MT(?:\s+(\d{5}))?(?:-\d+)?\b")
+_GEO_WY = re.compile(r"Geo Code:\s*(\d\d[\d.-]{12,})")
+_SITUS = re.compile(
+    r"Property address:\s*([1-9][^,]*?)"
+    r"(?:,\s*([^,]*?)(?:\s+(?:MT|ND|WY))?(?:\s+(\d{5})(?:-?\d+)?)?)?"
+    r"\s*(?=Geo Code:|Subdivision:|Lot:|Block:|TRS:|Legal:|Acres:|Deed Book:|Instru#:|Doc Type:|$)"
+)
 _CITY = re.compile(r"(.*?),?\s+([A-Z]{2})\s+(\d{5})(?:-?\d{4})?")
 
 
@@ -104,7 +114,7 @@ def _day(cell: str) -> date:
 
 def is_lien(status: str) -> bool:
     """Tax is past due, or was and someone holds the county's lien by assignment."""
-    return status.startswith("Delinquent") or "Assignment" in status
+    return bool(re.match("Delinquent", status) or re.search("Assignment|Certificate of P", status))
 
 
 def list_rows(page: str) -> tuple[list[tuple[str, str, str]], int, int]:
@@ -118,7 +128,7 @@ def list_rows(page: str) -> tuple[list[tuple[str, str, str]], int, int]:
         cells = [_text(c) for c in re.findall(r"(?s)<td[^>]*>(.*?)</td>", rest)]
         if len(cells) < 2 or not _STATUS.fullmatch(cells[0]):
             raise ItaxError(f"a results row with status {cells[:1]}")
-        rows.append((html.unescape(account), cells[0], cells[1]))
+        rows.append((urllib.parse.unquote(html.unescape(account)).strip(), cells[0], cells[1]))
     if len(rows) != last - first + 1:
         raise ItaxError(f"{len(rows)} rows on a page of records {first} to {last}")
     return rows, first, total
@@ -148,7 +158,7 @@ def unpaid(page: str) -> dict[str, str]:
     table = re.search(rf'(?s)<table[^>]*id="{_ID}dgPayoff"[^>]*>(.*?)</table>', page)
     if as_of is None or table is None:
         day_text = _day(as_of.group(1)).isoformat() if as_of else ""
-        return {**dict.fromkeys(FIELDS[12:], ""), "As Of": day_text}
+        return {**dict.fromkeys(_DUE, ""), "As Of": day_text}
     rows = [[_text(c) for c in re.findall(r"(?s)<td[^>]*>(.*?)</td>", tr)]
             for tr in re.findall(r"(?s)<tr[^>]*>(.*?)</tr>", table.group(1))]  # fmt: skip
     if rows[0][:9] != PAYOFF:
@@ -156,7 +166,7 @@ def unpaid(page: str) -> dict[str, str]:
     day = _day(as_of.group(1))
     late = [r for r in rows[1:] if len(r) >= 9 and r[1] and _day(r[1]) < day]
     if not late:
-        return {**dict.fromkeys(FIELDS[12:], ""), "As Of": day.isoformat()}
+        return {**dict.fromkeys(_DUE, ""), "As Of": day.isoformat()}
     return {
         "Past Due": str(sum(_money(r[8]) for r in late)),
         "Tax": str(sum(_money(r[4]) for r in late)),
@@ -168,18 +178,25 @@ def unpaid(page: str) -> dict[str, str]:
     }
 
 
-def _geocode(shown: str) -> str:
+def _geocode(shown: str, state: str) -> str:
     """The state's 17 digits. Prairie County's site writes 45-2293-20-1-03-020-30 for
     45229320103020300: without the last digit, which is 0 (182 of 186 are state parcels so)."""
-    return shown.replace("-", "").ljust(17, "0")
+    digits = re.sub(r"\D", "", shown)
+    return (
+        digits[2:16].ljust(14, "0") * (len(digits) >= 14)
+        if state == "WY"
+        else digits.ljust(17, "0")
+    )
 
 
-def account(detail: str) -> dict[str, str]:
+def account(detail: str, state: str = "MT") -> dict[str, str]:
     """Owners, mailing address and geocodes of an account page."""
     legal = _text(detail[detail.find("Legal Records:") :]) if "Legal Records:" in detail else ""
     mail = _lines(_span(detail, "lblMailing"))
     city = _CITY.fullmatch(mail[-1]) if mail else None
     situs = _SITUS.search(legal)
+    shown = _GEO_WY.findall(legal) if state == "WY" else _GEO.findall(legal)
+    town, zip5 = (situs.group(2) or "", situs.group(3) or "") if situs else ("", "")
     return {
         "Owner": " | ".join(_lines(_span(detail, "lblOwners"))),
         "Mail Street": mail[-2] if city and len(mail) > 1 else "",
@@ -187,9 +204,9 @@ def account(detail: str) -> dict[str, str]:
         "Mail State": city.group(2) if city else "",
         "Mail Zip": city.group(3) if city else "",
         "Site Address": situs.group(1) if situs else "",
-        "Site City": situs.group(2) if situs else "",
-        "Site Zip": (situs.group(3) or "") if situs else "",
-        "Geocodes": " ".join(dict.fromkeys(_geocode(g) for g in _GEO.findall(legal))),
+        "Site City": town,
+        "Site Zip": zip5 if zip5.strip("0") else "",
+        "Geocodes": " ".join(dict.fromkeys(_geocode(g, state) for g in shown)),
     }
 
 
@@ -220,7 +237,7 @@ def export_delinquent(client: Client, url: str, params: Mapping[str, str]) -> Ex
             break
     rows, closed = [], 0
     for acct, (status, kind) in list(late.items())[: limit or None]:
-        detail = _page(client.get(f"{base}/detail.aspx?taxid={acct}"))
+        detail = _page(client.get(f"{base}/detail.aspx?taxid={urllib.parse.quote(acct)}"))
         if _text(_span(detail, "lblTaxID") or "") != acct:
             closed += 1  # the site shows the search page instead
             continue
@@ -230,10 +247,10 @@ def export_delinquent(client: Client, url: str, params: Mapping[str, str]) -> Ex
         if _text(shown or "") != acct and not (shown is None and ASSIGNED in payoff):
             raise ItaxError(f"the payoff page is not account {acct}'s")
         row = {"Account": acct, "Status": _text(_span(detail, "lblStatus") or "") or status,
-               "Type": kind, **account(detail),
+               "Type": kind, "Real Account": acct, **account(detail, base[-2:]),
                **unpaid(payoff)}  # fmt: skip
         if kind != "RE":  # a mobile home's or business's geocode is the land it stands on
-            row["Geocodes"] = ""
+            row["Geocodes"] = row["Real Account"] = ""
         rows.append(row)
     if closed > max(2, MAX_CLOSED * len(late)):
         raise ItaxError(f"{closed} of {len(late)} delinquent accounts did not open")

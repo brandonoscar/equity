@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "26-0001-05719-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "SHERWOOD",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER F7DB82",
+   "mail_zip": "58782",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER DB4E51",
+   "past_due": "348.18",
+   "penalty": "28.75",
+   "real_account": "26-0001-05719-000",
+   "site_address": "578 TEST ST",
+   "site_city": "SHERWOOD",
+   "site_zip": "58782",
+   "status": "Delinquent",
+   "tax": "319.43",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "26-0001-05720-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "SHERWOOD",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER F7DB82",
+   "mail_zip": "58782",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER DB4E51",
+   "past_due": "393.42",
+   "penalty": "32.49",
+   "real_account": "26-0001-05720-000",
+   "site_address": "578 TEST ST",
+   "site_city": "SHERWOOD",
+   "site_zip": "58782",
+   "status": "Delinquent",
+   "tax": "360.93",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/RenvilleND"
+}

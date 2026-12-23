@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "18-0001-35057-000",
+   "as_of": "2026-12-23",
+   "interest": "65.74",
+   "mail_city": "MCVILLE",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER B8A910",
+   "mail_zip": "58254",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 5B78AB LLP",
+   "past_due": "1296.36",
+   "penalty": "101.61",
+   "real_account": "18-0001-35057-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "1129.01",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "12-0000-02592-000",
+   "as_of": "2026-12-23",
+   "interest": "10.72",
+   "mail_city": "MCVILLE",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 34C578",
+   "mail_zip": "58254",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 4B415A",
+   "past_due": "211.59",
+   "penalty": "16.59",
+   "real_account": "12-0000-02592-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "184.28",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/NelsonND"
+}
