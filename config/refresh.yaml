@@ -112,7 +112,7 @@ rules:
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
   # Juneau AK delinquency reports, a new file monthly; Yellowstone MT delinquent taxes, updated
-  # twice daily; Kootenai ID surplus funds, replaced after each sale):
+  # twice daily; Kootenai and Shoshone ID surplus funds, replaced after each sale):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
@@ -122,7 +122,7 @@ rules:
             fl.osceola.excess_funds, fl.volusia.excess_funds,
             ak.juneau.delinquent_property_tax, ak.juneau.delinquent_mobile_home_tax,
             ak.juneau.delinquent_business_property_tax, mt.yellowstone.delinquent_taxes,
-            id.kootenai.surplus_funds]
+            id.kootenai.surplus_funds, id.shoshone.excess_funds]
     every_hours: 168
     mode: listing
     listing_table: instrument

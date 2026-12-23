@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "excess_amount": "26,473.25",
+   "former_owner": "TESTOWNER 3DD7DD INC",
+   "item": "2025-8",
+   "parcel_number": "48N03E-03-8550",
+   "sale_date": "2025-09-11",
+   "situs": "TESTOWNER 18247B"
+  },
+  {
+   "excess_amount": "104,912.74",
+   "former_owner": "TESTOWNER 68D4D6",
+   "item": "2026-2",
+   "parcel_number": "48N02E-06-0690",
+   "sale_date": "2026-09-10",
+   "situs": "TESTOWNER 292A70"
+  },
+  {
+   "excess_amount": "16,872.31",
+   "former_owner": "TESTOWNER D9DD65",
+   "item": "2026-4",
+   "parcel_number": "42N02E-02-7000",
+   "sale_date": "2026-09-10",
+   "situs": "TESTOWNER 0BA15B"
+  },
+  {
+   "excess_amount": "17,713.87",
+   "former_owner": "TESTOWNER B7A27C INC",
+   "item": "2026-5",
+   "parcel_number": "48N02E-01-9100",
+   "sale_date": "2026-09-10",
+   "situs": "TESTOWNER 90EE33"
+  },
+  {
+   "excess_amount": "71,314.51",
+   "former_owner": "TESTOWNER B7A27C INC",
+   "item": "2026-6",
+   "parcel_number": "48N02E-12-0150",
+   "sale_date": "2026-09-10",
+   "situs": "TESTOWNER 0718DA"
+  },
+  {
+   "excess_amount": "85,806.88",
+   "former_owner": "TESTOWNER 982994",
+   "item": "2026-1",
+   "parcel_number": "C-0200-003-003A",
+   "sale_date": "2026-09-10",
+   "situs": "TESTOWNER B613BC"
+  }
+ ],
+ "url": "https://shoshonecounty.id.gov/wp-content/uploads/2026/11/Tax-Deeded-Property-Excess-Funds-List.pdf"
+}

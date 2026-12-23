@@ -617,3 +617,6 @@ id.kootenai.surplus_funds:
 
 mt.yellowstone.sheriff_sales:
   min_interval_s: 10.0
+
+id.shoshone.excess_funds:
+  min_interval_s: 2.5
