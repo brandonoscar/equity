@@ -25,6 +25,7 @@ from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_list as ewl
 from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import greenwood_docsearch as gw
@@ -168,6 +169,7 @@ FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
     dup.duprocess_adapters,
+    ewl.eagleweb_list_adapters,
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
@@ -1743,3 +1745,158 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+# --- Tyler EagleWeb result list ---------------------------------------------------------------
+
+EWL_BASE = "https://records.test/recorder/"
+EWL_LOGIN = '<form method="post" action="../web/loginPOST.jsp;jsessionid=A1">'
+EWL_FORM = """<form action="../eagleweb/docSearchPOST.jsp">
+<input class="text calendar" type="text" name="RecDateIDStart" value="02/21/1883" />
+<input type="hidden" name="docTypeTotal" value="1077"></form>"""
+
+
+def _ewl_row(kind: str, number: str, body: str, css: str = "even") -> str:
+    link = f"<a href='../eagleweb/viewDoc.jsp?node=DOC{number}'>"
+    first = f"<td><strong>{link}{kind}<br/> {number}</a></strong></td>"
+    return f"<tr class='{css}'> {first} <td><a href='x'>{body}</a></td></tr>".replace("'", '"', 2)
+
+
+# Garfield's row: labels in bold, names in table cells.
+EWL_CELLS = _ewl_row(
+    "Release Of Deed Of Trust",
+    "1007486",
+    "<b>Rec Date: </b>06/02/2025 08:25:10 AM&nbsp;<b>BookPage: </b> &nbsp;<b> Related: </b> "
+    '900001, 900002<table><tr><td width="50%"><b>Grantor: </b> TESTOWNER BANK N A</td>'
+    '<td width="50%"><b>Grantee: </b> TESTA, ANN B, TESTC, CARL</td></tr><tr><td><b>Notes: </b>'
+    "&nbsp;</td><td><b>Legal: </b>Section: 1 TEST&nbsp;</td></tr></table>",
+)
+# Its other row: names in bold after plain labels.
+EWL_BOLD = _ewl_row(
+    "Statement Of Authority",
+    "1007487",
+    "06/02/2025 08:28:47 AM <br>Grantor: <b>TESTOWNER LLC</b><br>Grantee: <b>TESTD</b>",
+    "odd",
+)
+# Washington's row: From and To, a subdivision line, no commas inside a name.
+EWL_FROM_TO = _ewl_row(
+    "Trust Deed",
+    "20250019080",
+    "&nbsp;&nbsp;06/02/2025 08:05:20 AM,&nbsp;<b>Parcel Number:&nbsp;<font>X-1</font></b>&nbsp;"
+    'Related:&nbsp;<table><tr><td width="50%"><b>From:</b> TESTA ANN, TESTB BEN</td>'
+    '<td width="50%"><b>To:</b> TESTOWNER BANK</td></tr><tr><td><b>Subdivision: TEST 1 (T) '
+    "Lot: 88</b>&nbsp;</td><td><b></b>&nbsp;</td></tr></table>",
+)
+
+
+def _ewl_page(total: int, *rows: str) -> str:
+    link = '<a href="docSearchResults.jsp?searchId=3&amp;page=2">2</a>'
+    return f"<h1><span>*{total} results</span></h1>{link}<table>{''.join(rows)}</table>"
+
+
+def _ewl_adapter(handler: Handler, style: str = "last_comma_first"
+                 ) -> tuple[ewl.EagleWebList, FakeSite]:  # fmt: skip
+    base = type("E", (ewl.EagleWebList,), {"date_field": "RecDateID", "name_style": style})
+    a, site = _adapter(base, handler, base_url=EWL_BASE, state="CO", county_fips="08045")
+    assert isinstance(a, ewl.EagleWebList)
+    return a, site
+
+
+def test_eagleweb_list_logs_in_once_as_guest_and_reads_every_page() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("splash.jsp"):
+            return 200, "DISCLAIMER"
+        if url.endswith("login.jsp"):
+            return 200, EWL_LOGIN
+        if "loginPOST" in url:
+            assert form == {"submit": "Public Login", "guest": "true"}
+            return 200, EWL_FORM
+        if url.endswith("docSearchPOST.jsp"):
+            assert form == {"RecDateIDStart": "06/02/2025", "RecDateIDEnd": "06/02/2025",
+                            "AllDocuments": "ALL", "docTypeTotal": "1077"}  # fmt: skip
+            return 200, _ewl_page(2, EWL_CELLS)
+        assert form == {"searchId": "3", "page": "2"}
+        return 200, _ewl_page(2, EWL_BOLD)
+
+    a, site = _ewl_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages) == (2, 2, 2)
+    a.new_session()
+    a.search(DAY)
+    assert sum("loginPOST" in url for _, url, _ in site.calls) == 1  # one session, many days
+    release, authority = found.docs
+    assert release["code"] == "RELEASE OF DEED OF TRUST" and release["number"] == "1007486"
+    assert release["refs"] == ["900001", "900002"] and release["legal"] == ["Section: 1 TEST"]
+    assert release["grantors"] == ["TESTOWNER BANK N A"]
+    assert release["grantees"] == ["TESTA, ANN B", "TESTC, CARL"]
+    assert not release["split_ambiguous"]
+    assert authority["grantors"] == ["TESTOWNER LLC"] and authority["grantees"] == ["TESTD"]
+    assert authority["split_ambiguous"]  # one word alone: a last name or a company
+    issues = [i["issue_code"] for i in _of(_norm(a, _body(found.docs)), "data_issue")]
+    assert issues.count("party_list_split_ambiguous") == 1
+
+
+def test_eagleweb_list_logs_in_again_once_then_refuses() -> None:
+    def expired(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, EWL_FORM if "loginPOST" in url else EWL_LOGIN
+
+    a, site = _ewl_adapter(expired)
+    with pytest.raises(di.SearchRefused, match="no result count"):
+        a.search(DAY)
+    assert sum("loginPOST" in url for _, url, _ in site.calls) == 2
+    b, _ = _ewl_adapter(lambda m, u, f: (200, "<html></html>"))
+    with pytest.raises(di.SearchRefused, match="no public login form"):
+        b.search(DAY)
+    c, _ = _ewl_adapter(lambda m, u, f: (200, EWL_LOGIN))
+    with pytest.raises(di.SearchRefused, match="did not open the search"):
+        c.search(DAY)
+
+
+def test_eagleweb_list_refuses_rows_of_another_day_and_reads_an_empty_day() -> None:
+    def answer(page: str) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if url.endswith("docSearchPOST.jsp"):
+                return 200, page
+            return 200, EWL_FORM if "loginPOST" in url else EWL_LOGIN
+
+        return handler
+
+    a, _ = _ewl_adapter(answer(_ewl_page(1, EWL_CELLS)))
+    with pytest.raises(di.SearchRefused, match="another day"):
+        a.search(date(2025, 6, 3))
+    b, _ = _ewl_adapter(answer(_ewl_page(0)))
+    empty = b.search(DAY)
+    assert (empty.total, empty.docs, empty.pages) == (0, [], 1)
+
+
+def test_eagleweb_list_plain_names_split_at_every_comma() -> None:
+    (doc,) = ewl.parse_rows(_ewl_page(1, EWL_FROM_TO), "plain")
+    assert doc["grantors"] == ["TESTA ANN", "TESTB BEN"]
+    assert doc["grantees"] == ["TESTOWNER BANK"] and doc["refs"] == []
+    assert doc["legal"] == ["TEST 1 (T) Lot: 88"] and not doc["split_ambiguous"]
+
+
+@pytest.mark.parametrize(
+    ("joined", "names", "guessed"),
+    [
+        ("TESTA, ANN, TESTB, BEN, JR", ["TESTA, ANN", "TESTB, BEN, JR"], False),
+        ("TESTA, ANN TRUSTEE, TEST FAMILY TRUST", ["TESTA, ANN TRUSTEE", "TEST FAMILY TRUST"],
+         False),
+        ("TEST HOLDINGS, LLC, TESTA, ANN", ["TEST HOLDINGS, LLC", "TESTA, ANN"], False),
+        ("DE TESTA, ANN", ["DE TESTA, ANN"], True),
+        ("MERS, TEST BANK", ["MERS", "TEST BANK"], False),
+        ("TESTA", ["TESTA"], True),
+        ("", [], False),
+    ],
+)  # fmt: skip
+def test_eagleweb_list_pairs_last_and_first_names(
+    joined: str, names: list[str], guessed: bool
+) -> None:
+    assert ewl.pair_names(joined) == (names, guessed)
+
+
+def test_eagleweb_list_configs_name_a_known_style() -> None:
+    styles = {c.source_id: (c.date_field, c.name_style) for c in ewl.eagleweb_list_adapters()
+              if issubclass(c, ewl.EagleWebList)}  # fmt: skip
+    assert styles["co.garfield.recorder_index"] == ("RecDateID", "last_comma_first")
+    assert styles["ut.washington.recorder_index"] == ("RecordingDateID", "plain")

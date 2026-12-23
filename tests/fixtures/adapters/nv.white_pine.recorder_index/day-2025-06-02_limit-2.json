@@ -1,0 +1,140 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 82616C",
+    "TESTOWNER 3E5231",
+    "TESTOWNER 38F140",
+    "TESTOWNER DD30EF",
+    "TESTOWNER 1116B6",
+    "TESTOWNER 82887B"
+   ],
+   "grantors": [
+    "TESTOWNER E3FF56",
+    "TESTOWNER 63FEC2",
+    "TESTOWNER 4A5BF4",
+    "TESTOWNER D11EE4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407431",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D87EA1"
+   ],
+   "grantors": [
+    "TESTOWNER 0C4ADE LLC",
+    "TESTOWNER 13A812",
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407429",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DECLARATION OF HOMESTEAD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2DA067",
+    "TESTOWNER 030FD6"
+   ],
+   "grantors": [
+    "TESTOWNER 2DA067",
+    "TESTOWNER 030FD6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407428",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUB OF TRUSTEE & RECON",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 54EDC7",
+    "TESTOWNER 14A81B",
+    "TESTOWNER 3EC5FB LLC",
+    "TESTOWNER A824CD INC"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER FA3E6A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407427",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DECLARATION OF HOMESTEAD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 38F140",
+    "TESTOWNER DD30EF",
+    "TESTOWNER 1116B6",
+    "TESTOWNER 82887B",
+    "TESTOWNER 82616C",
+    "TESTOWNER 3E5231"
+   ],
+   "grantors": [
+    "TESTOWNER 38F140",
+    "TESTOWNER DD30EF",
+    "TESTOWNER 1116B6",
+    "TESTOWNER 82887B",
+    "TESTOWNER 82616C",
+    "TESTOWNER 3E5231"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407426",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER 434AC0",
+    "TESTOWNER 5F49EE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-407425",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 7,
+ "total": 7,
+ "unit": "documents"
+}

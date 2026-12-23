@@ -107,6 +107,7 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
 - **Rankin County MS DuProcess** (`www2.rankincounty.org/DUPROCESSWEBINQUIRY`): not built. Its
   robots.txt answered HTTP 500 on 2026-12-15; RFC 9309 treats an unreachable robots.txt as
   "disallow all", and `PoliteClient` refuses. Recheck before any build.
+  Rechecked 2026-12-22: still HTTP 500, three tries.
 - **Sarpy County NE**: the Register of Deeds moved to Tyler Self-Service
   (`sarpycountyne-web.tylerhost.net/web/`; robots 404; indemnity-only disclaimer; no CAPTCHA on
   the disclaimer, 2026-12-15), but its anonymous menu is empty ("No menu items are set") and

@@ -132,6 +132,7 @@ class DayIndexConfig:
 
 
 STATE_FIPS = {
+    "AR": "05", "CO": "08", "UT": "49",
     "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OK": "40",
     "OR": "41",    "SC": "45", "TN": "47", "TX": "48", "WA": "53",
 }  # fmt: skip

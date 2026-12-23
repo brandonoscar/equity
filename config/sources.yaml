@@ -296,6 +296,18 @@ ms.lowndes.recorder_index:
 nv.esmeralda.recorder_index:
   min_interval_s: 3.0
 
+nv.white_pine.recorder_index:
+  min_interval_s: 2.0
+
+ms.marion.recorder_index:
+  min_interval_s: 2.0
+
+co.garfield.recorder_index:
+  min_interval_s: 2.0
+
+ut.washington.recorder_index:
+  min_interval_s: 2.0
+
 or.benton.recorder_index:
   min_interval_s: 3.0
 

@@ -590,6 +590,11 @@ publisher_updates:
   ms.lowndes.recorder_index: null
   # Helion Digital Research Room (OR, NV): no cadence checked yet.
   nv.esmeralda.recorder_index: null
+  nv.white_pine.recorder_index: null
+  ms.marion.recorder_index: null
+  # Tyler EagleWeb result lists (Garfield CO, Washington UT): no cadence checked yet.
+  co.garfield.recorder_index: null
+  ut.washington.recorder_index: null
   or.benton.recorder_index: null
   or.harney.recorder_index: null
   or.klamath.recorder_index: null

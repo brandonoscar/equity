@@ -37,6 +37,7 @@ from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
+from equity.adapters.eagleweb_list import PLATFORM as EAGLEWEB_LIST_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
@@ -97,9 +98,10 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
-# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
-# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State Archives land records).
+# and NV, Tyler EagleWeb result lists CO and UT, Computer Arts ID, mtcounty.com MT, BIS The
+# Lookup TN, Missoula MT, Courthouse Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY
+# clerk, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State
+# Archives land records).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -107,6 +109,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        EAGLEWEB_LIST_PLATFORM,
         HELION_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,

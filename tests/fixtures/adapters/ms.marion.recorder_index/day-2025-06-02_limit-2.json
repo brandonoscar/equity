@@ -1,0 +1,185 @@
+{
+ "cap": 3000,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "2025",
+   "code": "AFFIDAVIT",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 6F89C0"
+   ],
+   "grantors": [
+    "TESTOWNER EA42F2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251459",
+   "page": "1459"
+  },
+  {
+   "book": "2025",
+   "code": "TRUSTEES DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 4D1388"
+   ],
+   "grantors": [
+    "TESTOWNER 7E9364"
+   ],
+   "legal": [],
+   "number": "20251460",
+   "page": "1460"
+  },
+  {
+   "book": "2025",
+   "code": "RELEASE",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER CB86C6"
+   ],
+   "grantors": [
+    "TESTOWNER 938FA9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251461",
+   "page": "1461"
+  },
+  {
+   "book": "2025",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER F92FC0"
+   ],
+   "grantors": [
+    "TESTOWNER F73C2C LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251462",
+   "page": "1462"
+  },
+  {
+   "book": "2025",
+   "code": "ASSIGN OF RENTS OF L",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER F92FC0"
+   ],
+   "grantors": [
+    "TESTOWNER F73C2C LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251463",
+   "page": "1463"
+  },
+  {
+   "book": "2025",
+   "code": "CANCELLATION",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 1C9F4A"
+   ],
+   "grantors": [
+    "TESTOWNER 81F826"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251464",
+   "page": "1464"
+  },
+  {
+   "book": "2025",
+   "code": "CANCELLATION",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 1C9F4A"
+   ],
+   "grantors": [
+    "TESTOWNER 81F826"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251465",
+   "page": "1465"
+  },
+  {
+   "book": "2025",
+   "code": "CONTINUATION",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 8FAC4D INC"
+   ],
+   "grantors": [
+    "TESTOWNER 5BEEA6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251466",
+   "page": "1466"
+  },
+  {
+   "book": "2025",
+   "code": "DEED OF TRUST",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER 1DB0D2 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 7EC8D4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251467",
+   "page": "1467"
+  },
+  {
+   "book": "2025",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER A7351A"
+   ],
+   "grantors": [
+    "TESTOWNER 762A6C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251468",
+   "page": "1468"
+  },
+  {
+   "book": "2025",
+   "code": "WARRANTY DEED",
+   "filed": "6/2/2025",
+   "grantees": [
+    "TESTOWNER B8D365"
+   ],
+   "grantors": [
+    "TESTOWNER 762A6C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "20251469",
+   "page": "1469"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 12,
+ "total": 12,
+ "unit": "documents"
+}

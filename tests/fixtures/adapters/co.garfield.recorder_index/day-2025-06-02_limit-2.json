@@ -1,0 +1,401 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B06CC7",
+    "TESTOWNER EA748B"
+   ],
+   "grantors": [
+    "TESTOWNER 583D7F",
+    "TESTOWNER 29061E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007445",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEE72D",
+    "TESTOWNER EDEAF5",
+    "TESTOWNER CC562D"
+   ],
+   "grantors": [
+    "TESTOWNER B06CC7",
+    "TESTOWNER EA748B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007446",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEE72D",
+    "TESTOWNER 4EC8CA",
+    "TESTOWNER 995B05"
+   ],
+   "grantors": [
+    "TESTOWNER 3E6BB1",
+    "TESTOWNER A91CC0"
+   ],
+   "legal": [],
+   "number": "1007448",
+   "page": null,
+   "refs": [
+    "681574"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3CEDB5 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 4EC8CA",
+    "TESTOWNER 995B05"
+   ],
+   "legal": [],
+   "number": "1007449",
+   "page": null,
+   "refs": [
+    "681574"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEE72D",
+    "TESTOWNER 10BE78",
+    "TESTOWNER 6169E8"
+   ],
+   "grantors": [
+    "TESTOWNER 7F77A6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007450",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION OF DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEE72D",
+    "TESTOWNER 2B1F7C"
+   ],
+   "grantors": [
+    "TESTOWNER 5CB2E2",
+    "TESTOWNER 89F73A",
+    "TESTOWNER 1827B1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007451",
+   "page": null,
+   "refs": [
+    "996838"
+   ],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4F862A"
+   ],
+   "grantors": [
+    "TESTOWNER 7A80A9",
+    "TESTOWNER DC4360",
+    "TESTOWNER E32D14"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007452",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST SUBORDINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEE72D",
+    "TESTOWNER EBC50B"
+   ],
+   "grantors": [
+    "TESTOWNER 4F862A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007454",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "STATEMENT OF AUTHORITY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3E99A1 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER C85C0C"
+   ],
+   "legal": [],
+   "number": "1007455",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1F154E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 3E99A1 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007456",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B42CC9 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 9756B8"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007457",
+   "page": null,
+   "refs": [
+    "781185"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "PERS. REP.'S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9A1CC2",
+    "TESTOWNER 7B0105"
+   ],
+   "grantors": [
+    "TESTOWNER 4F3207",
+    "TESTOWNER 01334C",
+    "TESTOWNER CC507C",
+    "TESTOWNER F27B16"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007458",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "LETTERS TESTAMENTARY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 38CA83"
+   ],
+   "grantors": [
+    "TESTOWNER 01334C",
+    "TESTOWNER CC507C",
+    "TESTOWNER FD1AE0"
+   ],
+   "legal": [],
+   "number": "1007459",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0B3B44",
+    "TESTOWNER 008B2C",
+    "TESTOWNER E2F582",
+    "TESTOWNER F27B16"
+   ],
+   "grantors": [
+    "TESTOWNER 27E637"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007460",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": true
+  },
+  {
+   "book": null,
+   "code": "GOVERNMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 94F9B8"
+   ],
+   "grantors": [
+    "TESTOWNER 29D8E7"
+   ],
+   "legal": [],
+   "number": "1007465",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT (ALL ASSIGN. DOC.)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F3B72D LLC",
+    "TESTOWNER B1E139 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER BBCB9B",
+    "TESTOWNER 0E0268",
+    "TESTOWNER 655A68"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007476",
+   "page": null,
+   "refs": [
+    "698479"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 899EAB"
+   ],
+   "grantors": [
+    "TESTOWNER 368681 LLC"
+   ],
+   "legal": [],
+   "number": "1007479",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "FINANCING STATEMENT (UCC7)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 91CC56",
+    "TESTOWNER 92E345"
+   ],
+   "legal": [],
+   "number": "1007480",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN (6)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E1F6B6"
+   ],
+   "grantors": [
+    "TESTOWNER 1AB11F",
+    "TESTOWNER 2EA189 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007482",
+   "page": null,
+   "refs": [
+    "1007002"
+   ],
+   "split_ambiguous": false
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF INTEREST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F3B72D LLC",
+    "TESTOWNER B1E139 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 9B136D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "1007483",
+   "page": null,
+   "refs": [],
+   "split_ambiguous": false
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 41,
+ "total": 41,
+ "unit": "documents"
+}
