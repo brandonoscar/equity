@@ -46,6 +46,7 @@ def _kaufman_zip() -> bytes:
         rec("4", "TESTOWNER FOUR", deed_dt="01022020", deed_num="SEE COMMENT",
             deed_book="8488 17362", deed_page="192 206"),
         rec("5", "", confidential="T", deed_dt="10182826", deed_num="77"),  # a mistyped year
+        rec("6", "Not Available", deed_dt="07182026", deed_num="78"),  # after the export run
     ]  # fmt: skip
     return _zip({"2026-07-17_01_APPRAISAL_INFO.TXT": b"\r\n".join(info) + b"\r\n",
                  "2026-07-17_01_APPRAISAL_HEADER.TXT": b"07/17/2026 10:042026 CERTIFIED",
@@ -61,8 +62,8 @@ def test_pacs_district_reads_the_newest_certified_export_and_its_deeds(
     fetched = a.fetch(FetchRequest({"slice": "0", "slices": "1"}))
     assert json.loads(fetched.content)["file_date"] == "2026-07-17"
     out = list(a.normalize(fetched))
-    assert len(_rows(out, "parcel")) == 5
-    assert len(_rows(out, "party")) == 4  # the withheld owner is not named
+    assert len(_rows(out, "parcel")) == 6
+    assert len(_rows(out, "party")) == 4  # the two withheld owners are not named
     deeds = {(r["instrument_number"], r["book"], r["page"], str(r["recorded_on"]))
              for r in _rows(out, "instrument")}  # fmt: skip
     assert deeds == {
@@ -74,7 +75,15 @@ def test_pacs_district_reads_the_newest_certified_export_and_its_deeds(
 
 def test_every_pacs_district_finds_its_link_text() -> None:
     texts = {"tx.kaufman.cad_roll": "Kaufman CAD 2026 Certified Full Roll Download",
-             "tx.brazos.cad_roll": "Download 2026 Certified Data"}  # fmt: skip
+             "tx.brazos.cad_roll": "Download 2026 Certified Data",
+             "tx.angelina.cad_roll": "2026 Certified Roll Export - ALL",
+             "tx.aransas.cad_roll": "2026 Certified Roll",
+             "tx.hardin.cad_roll": "2026 CERTIFIED ROLL",
+             "tx.medina.cad_roll": "2026 Certified Roll (opens in a new tab)",
+             "tx.waller.cad_roll": "2026 Certified Export Files as of SUP 6V (ZIP, 2.0 GB)",
+             "tx.hill.cad_roll": "2026 Hill CAD Appraisal Data Export as of 10/09/2026",
+             "tx.san_patricio.cad_roll": "2026 Certified Appraisal Data",
+             "tx.washington.cad_roll": "2026 Certified Appraisal Roll"}  # fmt: skip
     rolls = {c.source_id: c for c in pacs_districts.PACS_ROLLS}
     assert set(rolls) == set(texts)
     for c in (rolls[s] for s in texts):

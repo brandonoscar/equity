@@ -1,0 +1,31 @@
+source_id: tx.orange.trust_property
+state: TX
+county_fips: "48361"   # Orange County
+# Orange County Tax Assessor-Collector's Trust Property List: property no one bought at a tax
+# sale, struck off to the taxing units and open to bids at the first sale's minimum. A two-page
+# text PDF, 19 properties as of 2026-10-07, with the tax suit's number, the tax office account, the legal
+# description, an approximate address and the minimum bid. No owner is named and no sale date is
+# printed, so a row is dated by the list. OTHER, offered by the county. The account is not the
+# parcel id of tx.statewide.parcels: no parcel is linked, so no tax-sale stage is recorded. The
+# property tax sales page still links a list of 2026-02-26; the newer one is on the property
+# taxes page, which is read here.
+api: listing
+parser: orange_trust
+url: https://www.co.orange.tx.us/departments/taxassessor-collector/property-taxes
+site_page: https://www.co.orange.tx.us/departments/taxassessor-collector/property-taxes
+sites:
+  Orange: {county: Orange, link: '/media/TaxAssessorCollector/[^"]*TRUST[^"]*LIST\.pdf'}
+row_key: [list_date, entry]
+date_field: list_date
+uid: row_key
+doc_type: OTHER
+doc_type_raw: Orange County tax office trust property (struck off at a tax sale)
+parties:
+  - {role: grantor, const: Orange County Tax Assessor-Collector, person_names: false}
+extra_pii: [address, legal]
+terms:
+  url: https://www.co.orange.tx.us/departments/taxassessor-collector/property-taxes
+  summary: "Orange County, TX website, public PDF, no login, CAPTCHA or fee. No terms, privacy or reuse page is linked from the site (none found, 2026-12-23); the list's disclaimer covers accuracy of addresses only. robots.txt: a * group that allows / and bars search, calendar and meeting pages; names no Claude crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

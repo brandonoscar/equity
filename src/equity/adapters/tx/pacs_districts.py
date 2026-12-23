@@ -58,8 +58,9 @@ def fix_deed(r: Mapping[str, str]) -> dict[str, str]:
 
 
 def drop_future_deeds(row: dict[str, Any], meta: Mapping[str, Any]) -> dict[str, Any]:
-    """The roll row without a deed dated after the export was read: a mistyped year ('2626')."""
-    read = str(meta["retrieved_at"])[:10]
+    """The roll row without a deed dated after the export was run (or, with no run date, read):
+    a mistyped year ('2626') or month."""
+    read = str(meta.get("file_date") or meta["retrieved_at"])[:10]
     return {**row, "deeds": [d for d in row["deeds"] if d["date"] <= read]}
 
 
@@ -86,7 +87,9 @@ class PacsCadRoll(CadRollAdapter):
     adapter_version: ClassVar[str] = "1"
     key_table: ClassVar[str] = "prop"
     key_column: ClassVar[str] = "prop_id"
-    placeholders: ClassVar[frozenset[str]] = frozenset({"UNKNOWN", "UNKNOWN OWNER"})
+    placeholders: ClassVar[frozenset[str]] = frozenset(
+        {"NOT AVAILABLE", "UNKNOWN", "UNKNOWN OWNER"}  # Angelina prints 'Not Available' for all
+    )
     page: ClassVar[str]
     title: ClassVar[re.Pattern[str]]  # number groups, the roll year first
     terms: ClassVar[str]
@@ -190,4 +193,130 @@ class BrazosCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
-PACS_ROLLS = (BrazosCadRoll, KaufmanCadRoll)
+class AngelinaCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.angelina.cad_roll"
+    county: ClassVar[str] = "48005"
+    label: ClassVar[str] = "Angelina CAD"
+    slices: ClassVar[int] = 8
+    page: ClassVar[str] = "https://www.angelinacad.org/open-records"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Roll Export", re.I)
+    terms: ClassVar[str] = (
+        "Angelina County Appraisal District Open Records page: free zips, no login, CAPTCHA or "
+        "fee. Its disclaimer (accuracy and availability only, accepted by downloading) sets no "
+        "limit on use, copying or automated access. robots.txt (2xx) bars system folders and "
+        "/search only and allows ClaudeBot and Claude-SearchBot by name."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class AransasCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.aransas.cad_roll"
+    county: ClassVar[str] = "48007"
+    label: ClassVar[str] = "Aransas CAD"
+    slices: ClassVar[int] = 4
+    page: ClassVar[str] = "https://aransascad.org/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Roll\b", re.I)
+    terms: ClassVar[str] = (
+        "Aransas County Appraisal District home page: free zips, no login, CAPTCHA or fee; no "
+        "limit on use or automated access stated there, and no terms-of-use page linked from "
+        "it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class HardinCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.hardin.cad_roll"
+    county: ClassVar[str] = "48199"
+    label: ClassVar[str] = "Hardin CAD"
+    slices: ClassVar[int] = 6
+    page: ClassVar[str] = "https://hardin-cad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Roll\b", re.I)
+    terms: ClassVar[str] = (
+        "Hardin County Appraisal District Data Downloads page: free zips, no login, "
+        "CAPTCHA or fee; no limit on use or automated access stated there, and no terms-of-use "
+        "page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class HillCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.hill.cad_roll"
+    county: ClassVar[str] = "48217"
+    label: ClassVar[str] = "Hill CAD"
+    slices: ClassVar[int] = 6
+    page: ClassVar[str] = "https://hillcad.org/download-data/"
+    title: ClassVar[re.Pattern[str]] = re.compile(
+        r"(20\d\d) Hill CAD Appraisal Data Export as of (\d+)/(\d+)", re.I
+    )
+    terms: ClassVar[str] = (
+        "Hill County Appraisal District Download Data page: free zips, no login, CAPTCHA or "
+        "fee; no limit on use or automated access stated there, and no terms-of-use page linked "
+        "from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class MedinaCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.medina.cad_roll"
+    county: ClassVar[str] = "48325"
+    label: ClassVar[str] = "Medina CAD"
+    slices: ClassVar[int] = 7
+    page: ClassVar[str] = "https://medinacad.org/certified-rolls/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Roll\b", re.I)
+    terms: ClassVar[str] = (
+        "Medina Central Appraisal District Certified Rolls page: free zips, no login, "
+        "CAPTCHA or fee; no limit on use or automated access stated there, and no terms-of-use "
+        "page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class SanPatricioCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.san_patricio.cad_roll"
+    county: ClassVar[str] = "48409"
+    label: ClassVar[str] = "San Patricio CAD"
+    slices: ClassVar[int] = 7
+    page: ClassVar[str] = "https://sanpatcad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Appraisal Data", re.I)
+    terms: ClassVar[str] = (
+        "San Patricio County Appraisal District Data Downloads page: free zips, no login, "
+        "CAPTCHA or fee. Its disclaimer (no support, not a survey) sets no limit on use, "
+        "copying or automated access, and no terms-of-use page is linked. robots.txt (2xx) "
+        "disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class WallerCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.waller.cad_roll"
+    county: ClassVar[str] = "48473"
+    label: ClassVar[str] = "Waller CAD"
+    slices: ClassVar[int] = 7
+    page: ClassVar[str] = "https://waller-cad.org/data-downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Export Files", re.I)
+    terms: ClassVar[str] = (
+        "Waller County Appraisal District Data Downloads page: free zips, no login, "
+        "CAPTCHA or fee; no limit on use or automated access stated there, and no terms-of-use "
+        "page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+class WashingtonCadRoll(PacsCadRoll):
+    source_id: ClassVar[str] = "tx.washington.cad_roll"
+    county: ClassVar[str] = "48477"
+    label: ClassVar[str] = "Washington CAD"
+    slices: ClassVar[int] = 4
+    page: ClassVar[str] = "https://washingtoncad.org/downloads/"
+    title: ClassVar[re.Pattern[str]] = re.compile(r"(20\d\d) Certified Appraisal Roll", re.I)
+    terms: ClassVar[str] = (
+        "Washington County Appraisal District Downloads page: free zips, no login, CAPTCHA or "
+        "fee. Its disclaimer (accuracy only, accepted by downloading) sets no limit on use, "
+        "copying or automated access. robots.txt (2xx) disallows only /wp-admin/."
+    )
+    checked: ClassVar[str] = "2026-12-23"
+
+
+PACS_ROLLS = (AngelinaCadRoll, AransasCadRoll, BrazosCadRoll, HardinCadRoll, HillCadRoll,
+              KaufmanCadRoll, MedinaCadRoll, SanPatricioCadRoll, WallerCadRoll,
+              WashingtonCadRoll)  # fmt: skip

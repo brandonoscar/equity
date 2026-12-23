@@ -120,7 +120,8 @@ rules:
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds,
             ok.oklahoma.tax_delinquent, ok.oklahoma.excess_proceeds, ok.oklahoma.county_owned,
-            ok.oklahoma.personal_tax]
+            ok.oklahoma.personal_tax, tx.orange.trust_property,
+            ok.tulsa.county_owned, ok.tulsa.excess_proceeds]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -320,7 +321,9 @@ rules:
             nj.treasury.sr1a,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, tx.bell.cad_roll, tx.bell.sales, tx.brazoria.sales, tx.fort_bend.deeds,
-            tx.brazos.cad_roll,
+            tx.brazos.cad_roll, tx.angelina.cad_roll, tx.aransas.cad_roll, tx.hill.cad_roll,
+            tx.san_patricio.cad_roll, tx.washington.cad_roll, tx.hardin.cad_roll,
+            tx.medina.cad_roll, tx.waller.cad_roll,
             tx.kaufman.cad_roll, tx.angelina.tax_roll_delinquent,
             tx.gillespie.tax_roll_delinquent, tx.hood.tax_roll_delinquent,
             tx.kendall.tax_roll_delinquent, tx.walker.tax_roll_delinquent,

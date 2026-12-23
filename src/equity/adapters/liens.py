@@ -37,6 +37,8 @@ Config keys:
                       regex's first group: 'EXCESS_(26)'), and `year` with its year. A url
                       holding '{page}' is read for page 1, 2, ... until a page has no rows or
                       repeats the one before (at most max_pages, default 100)
+  postback_grid       listing: the name of an ASP.NET grid on the page: its page 2, 3, ... are
+                      read by posting the form back, as its page links do
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
@@ -339,6 +341,7 @@ from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.nebraska_deeds_online import hidden_fields
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -1694,12 +1697,31 @@ class LienAdapter(Adapter):
         resp = self.client.get(url)
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        return self._parse_listing(resp.content)
+
+    def _parse_listing(self, content: bytes) -> list[dict[str, Any]]:
         parser = str(self.config["parser"])
         if parser == "json":
-            return json_rows(resp.content, self.config.get("rows_key"))
+            return json_rows(content, self.config.get("rows_key"))
         if parser not in PARSERS:
             raise LienConfigError(f"{self.source_id}: unknown listing parser {parser!r}")
-        return PARSERS[parser](resp.content)
+        return PARSERS[parser](content)
+
+    def _grid_pages(self, url: str, grid: str) -> list[dict[str, Any]]:
+        """Every row of an ASP.NET grid (config postback_grid): page 1, then each next page
+        while the page read links to it."""
+        resp = self.client.get(url)
+        rows: list[dict[str, Any]] = []
+        for n in range(2, int(self.config.get("max_pages", 100)) + 2):
+            if resp.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {url}")
+            rows += self._parse_listing(resp.content)
+            page = html.unescape(resp.content.decode("utf-8", "replace"))
+            if f"__doPostBack('{grid}','Page${n}')" not in page:
+                break
+            resp = self.client.post_form(url, {**hidden_fields(page), "__EVENTTARGET": grid,
+                                               "__EVENTARGUMENT": f"Page${n}"})  # fmt: skip
+        return rows
 
     def listing_rows(self, key: str, limit: int | None = None) -> list[dict[str, Any]]:
         """Every row of one listing site: each of its pages, a '{page}' url page by page, with
@@ -1711,7 +1733,8 @@ class LienAdapter(Adapter):
             before: list[dict[str, Any]] | None = None
             for n in pages if "{page}" in template else [0]:
                 url = template.replace("{page}", str(n))
-                got = self._listing_page(url)
+                grid = self.config.get("postback_grid")
+                got = self._grid_pages(url, str(grid)) if grid else self._listing_page(url)
                 if not got or got == before:
                     break
                 before = got

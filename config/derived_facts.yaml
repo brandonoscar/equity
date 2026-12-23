@@ -134,6 +134,14 @@ residential_land_use:
   tx.bell.cad_roll: *texas_ptad
   tx.brazos.cad_roll: *texas_ptad
   tx.kaufman.cad_roll: *texas_ptad
+  tx.angelina.cad_roll: *texas_ptad
+  tx.aransas.cad_roll: *texas_ptad
+  tx.hardin.cad_roll: *texas_ptad
+  tx.hill.cad_roll: *texas_ptad
+  tx.medina.cad_roll: *texas_ptad
+  tx.waller.cad_roll: *texas_ptad
+  tx.san_patricio.cad_roll: *texas_ptad
+  tx.washington.cad_roll: *texas_ptad
 
   # New Jersey: property classes, N.J.A.C. 18:12-2.2. Residential: 2 (a dwelling for not more
   # than four families, condominiums included) and 4C apartments (five families or more).

@@ -1,0 +1,31 @@
+source_id: ok.tulsa.county_owned
+state: OK
+county_fips: "40143"   # Tulsa County
+# Tulsa County Treasurer's 'Property Acquired by Tulsa County' list: parcels no one bought at the
+# June tax resale, which passed to the county (68 O.S. 3135) and are sold at commissioners'
+# sales. An ASP.NET grid of about 25 parcels, ten to a page, with the legal description, an
+# address (most print 'UNKNOWN ADDRESS'), the date the county acquired the parcel and, once set,
+# the sale date and first bid. No owner is named. OTHER, offered by the county, dated by the
+# acquisition, and a tax-sale stage 'struck off' on that date.
+api: listing
+parser: tulsa_owned
+url: https://www2.tulsacounty.org/treasurerlegacy/trcommsale/
+postback_grid: GridView1
+row_key: [parcel_no, acquired]
+date_field: acquired
+us_dates: [acquired]
+uid: row_key
+doc_type: OTHER
+doc_type_raw: Tulsa County property acquired at a tax resale
+parties:
+  - {role: grantor, const: Tulsa County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "40143"}   # = ok.tulsa.parcels parcel_id
+extra_pii: [address]
+tax_sale_events:
+  - {stage: struck_off, date: acquired}
+terms:
+  url: https://www2.tulsacounty.org/privacy/
+  summary: "Tulsa County, OK website, public, no login, CAPTCHA or fee. Its Privacy page (the only policy linked, read in full 2026-12-23) disclaims accuracy, bars uploading to or altering the site and says copyright laws apply to its photos; no reproduction, commercial-use, automation or bulk limit. robots.txt: none (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
