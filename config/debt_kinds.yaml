@@ -635,6 +635,7 @@ sources:
   il.jefferson.tax_sale_certificates: tax_lien
   il.stclair.tax_sale_certificates: tax_lien
   il.madison.tax_sale_certificates: tax_lien
+  ia.des_moines.delinquent_taxes: tax_delinquency
   ia.johnson.delinquent_taxes: tax_delinquency
   ia.woodbury.delinquent_taxes: tax_delinquency
   il.dekalb.tax_judgments: tax_lien
