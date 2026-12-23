@@ -2590,6 +2590,7 @@ STATES: dict[str, dict[str, Any]] = {
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",
                                 "oh.greene.delinquent_taxes", "oh.geauga.delinquent_taxes",
+                                "oh.guernsey.delinquent_taxes",
                                 "oh.lorain.delinquent_taxes", "oh.lorain.forfeited_land_sale",
                                 "oh.stark.delinquent_taxes", "oh.stark.foreclosures",
                                 "oh.stark.forfeited_land_sale",

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount": "75.04",
+   "location_address": "1962 TEST ST",
+   "owner_name": "TESTOWNER 8D62DD",
+   "property_number": "01-0000303.001",
+   "school_district": "EAST MUSKINGUM LSD",
+   "view_property": "https://treasurer.guernseycounty.gov/Account/Index?Property_ID=48213&Tax_Year=2025"
+  },
+  {
+   "amount": "419.26",
+   "location_address": "5755 TEST ST",
+   "owner_name": "TESTOWNER B3A2E7",
+   "property_number": "01-0000399.002",
+   "school_district": "EAST MUSKINGUM LSD",
+   "view_property": "https://treasurer.guernseycounty.gov/Account/Index?Property_ID=375&Tax_Year=2025"
+  },
+  {
+   "amount": "3.81",
+   "location_address": "779 TEST ST",
+   "owner_name": "TESTOWNER 8B5CA9",
+   "property_number": "01-0000438.000",
+   "school_district": "EAST MUSKINGUM LSD",
+   "view_property": "https://treasurer.guernseycounty.gov/Account/Index?Property_ID=405&Tax_Year=2025"
+  }
+ ],
+ "url": "https://treasurer.guernseycounty.gov/DelinquentList/ExportCsv?Polsub=ADAMS%20TWP&TaxYear=2025"
+}

@@ -1,0 +1,40 @@
+source_id: oh.guernsey.delinquent_taxes
+state: OH
+county_fips: "39059"   # Guernsey County OH (Cambridge)
+# Guernsey County Treasurer, Delinquent List: one list per taxing area, each with the site's own
+# CSV button: property number, owner, school district, property address and amount owed. The 18
+# '<NAME> TWP' lists hold every parcel of the city, village and 'EXC' lists (all 37 lists
+# compared 2026-12-23: 1,077 parcels, 1,080 rows, $2,315,901.29), so only those are read, one
+# partition each. Three parcels sit in two taxing areas with an amount in each, so the id is
+# the parcel and the amount. Delinquent taxes are a lien on the parcel (ORC 5721.10); no date
+# per row, so the date is the day the list was read. The county-wide export is empty. Debt
+# kind: tax_delinquency.
+api: csv
+url: https://treasurer.guernseycounty.gov/DelinquentList
+link_from:
+  page: https://treasurer.guernseycounty.gov/DelinquentList
+  pattern: '(?i)/DelinquentList/Polsub\?.*PolSub=([A-Z]+)(?:%20|\+| )TWP$'
+  all: true
+  then:
+    - {pattern: '/DelinquentList/ExportCsv\?'}
+listed_on: listed_on
+date_field: listed_on
+uid: [property_number, amount]
+number: property_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Guernsey County OH delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: location_address, state_const: OH}   # the property
+  - {role: creditor, const: Guernsey County Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "39059"}
+extra_pii: [location_address]
+terms:
+  url: https://treasurer.guernseycounty.gov/Disclaimer
+  summary: "Guernsey County Treasurer's published delinquent list with its own CSV buttons, free, no login or CAPTCHA. The site's Disclaimer and Terms of Service (read 2026-12-23) is an as-is, no-warranty and hold-harmless notice with no bar on copying or automated access. robots.txt disallows /Distribution, /Account, /Media and /ISSG_Maintenance, not /DelinquentList."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
