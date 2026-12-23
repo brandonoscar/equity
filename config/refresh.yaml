@@ -124,6 +124,9 @@ rules:
     listing_table: instrument
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, pa.northampton.sheriff_sales,
+            pa.centre.sheriff_sales, pa.cumberland.sheriff_sales, pa.dauphin.sheriff_sales,
+            pa.franklin.sheriff_sales, pa.lancaster.sheriff_sales, pa.lebanon.sheriff_sales,
+            pa.monroe.sheriff_sales, pa.perry.sheriff_sales,
             pa.carbon.repository_parcels, pa.lycoming.judicial_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,

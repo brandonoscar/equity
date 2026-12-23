@@ -29,6 +29,7 @@ from equity.adapters.cogov_index import cogov_index_adapters
 from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
+from equity.adapters.countysuite_sales import countysuite_sale_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
@@ -233,6 +234,7 @@ _ALL: tuple[type[Adapter], ...] = (
     IndianaSalesDisclosures,
     NewJerseySR1A,
     WvCertifiedLands,
+    *countysuite_sale_adapters(),
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

@@ -601,6 +601,14 @@ sources:
   pa.lehigh.sheriff_sales: foreclosure
   pa.montgomery.sheriff_sales: foreclosure
   pa.northampton.sheriff_sales: foreclosure
+  pa.centre.sheriff_sales: foreclosure
+  pa.cumberland.sheriff_sales: foreclosure
+  pa.dauphin.sheriff_sales: foreclosure
+  pa.franklin.sheriff_sales: foreclosure
+  pa.lancaster.sheriff_sales: foreclosure
+  pa.lebanon.sheriff_sales: foreclosure
+  pa.monroe.sheriff_sales: foreclosure
+  pa.perry.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency

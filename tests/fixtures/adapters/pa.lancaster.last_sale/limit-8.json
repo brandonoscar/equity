@@ -1,0 +1,62 @@
+{
+ "layer": "https://arcgis.co.lancaster.pa.us/arcgis/rest/services/Land_Parcels/MapServer/0",
+ "rows": [
+  {
+   "ACCOUNT": "0902384400000",
+   "DEED_BK_PG": "5043769",
+   "OBJECTID": 282245911,
+   "SALE_DATE": 20020128.0,
+   "SALE_PRICE": 1.0
+  },
+  {
+   "ACCOUNT": "0906976300000",
+   "DEED_BK_PG": "6532628",
+   "OBJECTID": 282245912,
+   "SALE_DATE": 20200714.0,
+   "SALE_PRICE": 625000.0
+  },
+  {
+   "ACCOUNT": "0900303900000",
+   "DEED_BK_PG": "65920257",
+   "OBJECTID": 282245913,
+   "SALE_DATE": 20000406.0,
+   "SALE_PRICE": 1.0
+  },
+  {
+   "ACCOUNT": "0909516600000",
+   "DEED_BK_PG": "4531/647",
+   "OBJECTID": 282245914,
+   "SALE_DATE": 19941228.0,
+   "SALE_PRICE": 1.0
+  },
+  {
+   "ACCOUNT": "0911163600000",
+   "DEED_BK_PG": "20250008746",
+   "OBJECTID": 282245915,
+   "SALE_DATE": 20250311.0,
+   "SALE_PRICE": 413000.0
+  },
+  {
+   "ACCOUNT": "0913598600000",
+   "DEED_BK_PG": "W-70-501",
+   "OBJECTID": 282245916,
+   "SALE_DATE": 19770506.0,
+   "SALE_PRICE": 8900.0
+  },
+  {
+   "ACCOUNT": "0915001600000",
+   "DEED_BK_PG": "20260030708",
+   "OBJECTID": 282245917,
+   "SALE_DATE": 20260727.0,
+   "SALE_PRICE": 425000.0
+  },
+  {
+   "ACCOUNT": "0910756400000",
+   "DEED_BK_PG": "6261460",
+   "OBJECTID": 282245918,
+   "SALE_DATE": 20160421.0,
+   "SALE_PRICE": 216000.0
+  }
+ ],
+ "where": "(SALE_DATE > 0)"
+}
