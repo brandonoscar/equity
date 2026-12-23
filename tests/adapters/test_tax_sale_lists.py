@@ -764,9 +764,25 @@ def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
 @pytest.mark.parametrize(
     ("source_id", "day", "others"),
     [
+        ("ia.benton.delinquent_taxes", "2026-06-15", 0),
+        ("ia.buchanan.delinquent_taxes", "2026-06-15", 0),
+        ("ia.dallas.delinquent_taxes", "2026-06-15", 0),
+        ("ia.dubuque.delinquent_taxes", "2026-06-15", 0),
         ("ia.johnson.delinquent_taxes", "2026-06-15", 0),
+        ("mn.brown.delinquent_taxes", "2026-02-17", 0),
+        ("mn.carlton.delinquent_taxes", "2026-03-06", 0),
+        ("mn.chippewa.delinquent_taxes", "2026-01-09", 0),
+        ("il.dekalb.tax_judgments", "2025-10-27", 0),
+        ("il.jefferson.tax_sale_certificates", "2025-12-09", 0),
+        ("il.kane.tax_judgments", "2025-10-27", 0),
+        ("il.ogle.tax_judgments", "2024-10-29", 0),
+        ("mn.koochiching.delinquent_taxes", "2026-03-11", 0),
+        ("mn.norman.delinquent_taxes", "2026-01-05", 0),
+        ("wi.sawyer.in_rem_tax_liens", "2026-04-28", 0),
+        ("ia.woodbury.delinquent_taxes", "2026-06-15", 0),
         ("il.lake.delinquent_taxes", "2026-11-13", 0),
         ("il.lake.delinquent_taxes_townships", "2026-11-13", 0),
+        ("il.rock_island.delinquent_taxes", "2024-12-31", 0),
         ("mn.goodhue.delinquent_taxes", "2026-03-02", 0),
         ("mn.washington.delinquent_taxes", "2026-03-25", 2),
     ],
@@ -784,6 +800,18 @@ def test_midwest_delinquent_tax_fixtures(source_id: str, day: str, others: int) 
     )
     lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
     assert len(lots) == 15 and all("." not in u for u in lots)
+
+
+def test_madison_il_tax_sale_certificates_fixture() -> None:
+    """The owner is the debtor, the certificate's buyer the creditor; the sale is an event."""
+    out = _fixture_rows("il.madison.tax_sale_certificates")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-02-17"}
+    assert all(r["principal_amount"] > 0 and r["doc_type"] == "TAX_LIEN_STATE" for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), len(roles)) == (15, 15, 30)
+    pins = {str(r["parcel_uid"]) for t, r in out if t == "instrument_parcel"}
+    assert len(pins) == 15 and all(p.startswith("17119-") and len(p) in (27, 31) for p in pins)
 
 
 def test_pdf_page_contents_can_be_a_reference_to_an_array_of_streams() -> None:
