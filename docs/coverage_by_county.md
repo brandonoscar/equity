@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1628). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1629). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -28,7 +28,7 @@ Cost model as the source rows state it: free (1628). Adapters never log in or pa
 | ID | 44 | 10 | 10 | 1 | parcels (4), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 10 | 43 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 4 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1), tax (1) |
-| KS | 105 | 9 | 13 | 1 | parcels (6), court (1), tax (6) | other (1) |
+| KS | 105 | 10 | 14 | 1 | parcels (6), court (1), tax (7) | other (1) |
 | KY | 120 | 7 | 19 | 1 | parcels (6), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
@@ -557,6 +557,7 @@ Cost model as the source rows state it: free (1628). Adapters never log in or pa
 | Sedgwick County | 20173 | Tax | `ks.sedgwick.delinquent_real_estate` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Shawnee County | 20177 | Parcels / owners | `ks.shawnee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Shawnee County | 20177 | Court cases | `ks.shawnee.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Woodson County | 20207 | Tax | `ks.woodson.delinquent_real_estate` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Wyandotte County | 20209 | Parcels / owners | `ks.wyandotte.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Wyandotte County | 20209 | Tax | `ks.wyandotte.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
