@@ -196,6 +196,35 @@ def test_eagleweb_reads_labelled_fields_and_seller_buyer_columns() -> None:
     assert (got["grantors"], got["grantees"]) == (["TESTOWNER C"], ["TESTOWNER D"])
 
 
+def test_eagleweb_reads_role_columns_under_names_by_place() -> None:
+    def names(first: str, second: str) -> str:
+        return (
+            f"<fieldset><legend>Names</legend><table class='sortableDataTable'><tr><th>{first}"
+            f"</th><th>{second}</th></tr><tr><td><span class='text'>TESTOWNER E</span></td>"
+            "<td><span class='text'>TESTLENDER F</span></td></tr></table></fieldset>"
+        )
+
+    for first, second in (("DEBTOR", "SECURED PARTY"), ("SIGNER", "PARTY NAMED"), ("ALL", "ALL")):
+        got = ew.parse_detail(names(first, second))
+        assert (got["grantors"], got["grantees"]) == (["TESTOWNER E"], ["TESTLENDER F"])
+    # Broomfield CO's own layout: one single-column table per side under the legend
+    split = (
+        "<fieldset><legend>Names</legend><table class='tableHtmlLayout'><tr><td>"
+        "<table><tr><th>GRANTOR/DEBTOR</th></tr><tr><td><span class='text'>TESTOWNER E</span>"
+        "</td></tr><tr><td><span class='text'>TESTOWNER G</span></td></tr></table></td><td>"
+        "<table><tr><th>DEBTOR LENDER</th></tr><tr><td><span class='text'>TESTLENDER F</span>"
+        "</td></tr></table></td></tr></table></fieldset>"
+    )
+    got = ew.parse_detail(split)
+    assert got["grantors"] == ["TESTOWNER E", "TESTOWNER G"]
+    assert got["grantees"] == ["TESTLENDER F"]
+    # a role table under any other heading, or a third party column, is not read by place
+    other = names("DEBTOR", "SECURED PARTY").replace("<legend>Names", "<legend>Quickdocs")
+    assert ew.parse_detail(other)["grantors"] == []
+    three = names("SIGNER", "PARTY NAMED").replace("</th></tr>", "</th><th>WITNESS</th></tr>")
+    assert ew.parse_detail(three)["grantors"] == []
+
+
 def test_eagleweb_stops_on_the_check_human_page() -> None:
     from equity.adapters.recorder_platform import challenge_marker
 

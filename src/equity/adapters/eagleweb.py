@@ -103,6 +103,7 @@ _SIDES = {
               "township", "range", "quarter", "tract"},
 }  # fmt: skip
 _SKIP = {"book", "page", "account number", "vesting deed", "pages", "# of pages"}
+_NAMES = {"names", "parties"}  # a legend over a first-party and a second-party column
 
 
 def _side(label: str) -> str | None:
@@ -167,12 +168,39 @@ _FIELD = re.compile(
 )
 
 
+def _by_place(done: list[tuple[str, list[list[tuple[str, str]]]]]) -> dict[tuple[int, int], str]:
+    """Party columns read by place: Broomfield CO heads them by role, per type ("DEBTOR",
+    "SECURED PARTY"; "SIGNER", "PARTY NAMED"; "ALL", "ALL") under a "Names" legend, either as
+    one two-column table or as two one-column tables. The first column is the first party,
+    the second the second party; any other count of columns there is left unread."""
+    cols: list[tuple[int, int]] = []  # (table, column) of unlabelled party columns, in order
+    group: list[list[tuple[int, int]]] = []
+    for n, (heading, rows) in enumerate(done):
+        head = next((r for r in rows if r and all(t == "th" for t, _ in r)), None)
+        named = heading.strip().lower() in _NAMES and _side(heading) is None and head is not None
+        if not named:
+            if cols:
+                group.append(cols)
+            cols = []
+            continue
+        cols += [(n, i) for i, (_, label) in enumerate(head or ()) if _side(label) is None]
+    if cols:
+        group.append(cols)
+    return {
+        c: side
+        for g in group
+        if len(g) == 2
+        for c, side in zip(g, ("grantors", "grantees"), strict=True)
+    }
+
+
 def parse_detail(page: str) -> dict[str, list[str]]:
     """A document's detail page: grantors, grantees, related numbers, legal lines."""
     out: dict[str, list[str]] = {"grantors": [], "grantees": [], "refs": [], "legal": []}
     tables = _Tables()
     tables.feed(page)
-    for heading, rows in tables.done:
+    place = _by_place(tables.done)
+    for n, (heading, rows) in enumerate(tables.done):
         head = next((i for i, r in enumerate(rows) if r and all(t == "th" for t, _ in r)), None)
         if head is None:
             continue
@@ -182,7 +210,7 @@ def parse_detail(page: str) -> dict[str, list[str]]:
                 label = labels[i] if i < len(labels) else ""
                 if tag != "td" or not value or label.lower() in _SKIP:
                     continue
-                side = _side(label) or _side(heading)
+                side = _side(label) or _side(heading) or place.get((n, i))
                 if side is not None and value not in out[side]:
                     out[side].append(value)
     for label, value in _FIELD.findall(page):
