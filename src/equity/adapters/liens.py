@@ -1035,8 +1035,8 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, pages: Any = None) -> l
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column); a list gives the edges themselves, the same on every page. pages: a regex; only pages whose text (in reading order)
-    matches it are read."""
+    column); a list gives the edges themselves, the same on every page. pages: a regex; only
+    pages whose text (in reading order) matches it are read."""
     texts = page_texts(pdf)
     if pages:
         wanted = re.compile(str(pages), re.IGNORECASE)
