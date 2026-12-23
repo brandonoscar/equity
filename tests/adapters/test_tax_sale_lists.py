@@ -905,6 +905,7 @@ def test_ny_sbl_and_map_fields() -> None:
     assert ny_sbl("LOT 7") == ""
     for source_id, listed, county in (
         ("ny.schuyler.delinquent_taxes", "2026-11-03", "36097"),
+        ("ny.tioga.unpaid_taxes", "2026-12-02", "36107"),
         ("ny.ulster.tax_foreclosure_petition", "2025-10-23", "36111"),
     ):
         out = _fixture_rows(source_id)
@@ -912,7 +913,8 @@ def test_ny_sbl_and_map_fields() -> None:
         assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {listed}
         lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
         # county FIPS, then SWIS (6) and SBL (20): the State layer's SWIS_SBL_ID
-        assert len(lots) >= 13 and all(re.fullmatch(county + "-[0-9]{26}", p) for p in lots)
+        # Tioga prints a line per tax year, so its 15 rows are 12 parcels
+        assert len(lots) >= 12 and all(re.fullmatch(county + "-[0-9]{26}", p) for p in lots)
 
 
 def test_split_after_cuts_two_records_on_a_line() -> None:

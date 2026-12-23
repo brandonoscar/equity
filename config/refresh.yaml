@@ -135,6 +135,7 @@ rules:
             nj.west_orange.tax_sale,
             ny.ulster.tax_foreclosure_petition,
             ny.schuyler.delinquent_taxes,
+            ny.tioga.unpaid_taxes,
             nj.maurice_river.tax_sale,
             nj.sayreville.tax_sale,
             nj.point_pleasant.tax_sale,

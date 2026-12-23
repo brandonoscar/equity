@@ -633,6 +633,7 @@ sources:
   ny.monroe.tax_foreclosure_sale: tax_delinquency
   ny.monroe.tax_lien_sale: tax_lien
   ny.schuyler.delinquent_taxes: tax_lien
+  ny.tioga.unpaid_taxes: tax_delinquency
   ny.ulster.tax_foreclosure_petition: tax_lien
   ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll
   nj.atlantic_city.tax_sale: tax_lien
