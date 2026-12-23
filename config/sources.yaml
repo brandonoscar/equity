@@ -80,6 +80,8 @@ tx.denton.jp_civil_judgments:
   min_interval_s: 2.0
 tx.montgomery.district_civil_judgments:
   min_interval_s: 2.0
+tx.travis.jp_civil_judgments:
+  min_interval_s: 2.0
 tx.wise.civil_judgments:
   min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/

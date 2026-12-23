@@ -1,0 +1,24 @@
+# Travis County (TX) Justice Courts: civil cases and their judgments from the county's Tyler
+# Odyssey Public Access (src/equity/adapters/odyssey_public_access.py). Case pages print each
+# judgment's amount, whom it is awarded to and against, and the parties' mailing addresses.
+platform: odyssey_public_access
+source_id: tx.travis.jp_civil_judgments
+county: Travis
+county_fips: "48453"
+base_url: https://odysseypa.traviscountytx.gov/JPPublicAccess/
+search_id: 200
+locations: [All Courts]
+uid_prefix: tx.travis.jp
+result_cap: 200  # a twelve-day search stopped at exactly 200 on its third day (2026-12-22)
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 150
+case_types:
+  Debt Claim: money
+  Small Claims: money
+  Eviction: eviction
+terms:
+  url: https://odysseypa.traviscountytx.gov/JPPublicAccess/default.aspx
+  summary: "Travis County Justice of the Peace Judicial Records (Tyler Odyssey Public Access): anonymous case search, no login, account, CAPTCHA or fee. The page's disclaimer covers accuracy and liability only; no clause on automated access, scraping, bulk or commercial use (checked 2026-12-22). robots.txt is 404 on odysseypa.traviscountytx.gov (RFC 9309: no restrictions). The District Clerk's separate portal needs an attorney account and is not used."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

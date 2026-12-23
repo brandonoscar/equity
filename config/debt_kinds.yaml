@@ -64,6 +64,7 @@ sources:
   tx.harris.district.civil_judgments: court_judgment
   tx.denton.jp_civil_judgments: court_judgment       # Odyssey Public Access portals
   tx.montgomery.district_civil_judgments: court_judgment
+  tx.travis.jp_civil_judgments: court_judgment
   tx.wise.civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment

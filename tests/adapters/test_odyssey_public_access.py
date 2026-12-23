@@ -3,12 +3,15 @@ synthetic site shaped like the real ones (names are pseudonyms)."""
 
 from __future__ import annotations
 
+import gzip
+import http.client
 import json
 import urllib.parse
 from collections.abc import Mapping
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from email.message import Message
 from pathlib import Path
 from typing import Any
 
@@ -383,3 +386,98 @@ def test_scrub_replaces_names_addresses_and_case_numbers() -> None:
     assert b"REAL" not in out and b"T-11" not in out
     [case] = json.loads(out)["cases"]
     assert case["dispositions"][0]["awarded_against"] == [case["parties"][0]["name"]]
+
+
+class _Reply:
+    def __init__(self, status: int, body: bytes = b"", close: bool = False, **h: str) -> None:
+        self.status, self.body, self.will_close = status, body, close
+        self.headers = Message()
+        for k, v in h.items():
+            self.headers[k.replace("_", "-")] = v
+
+    def read(self) -> bytes:
+        return self.body
+
+    def info(self) -> Message:
+        return self.headers
+
+
+class _Connection:
+    """Answers from a script; an exception in it is raised instead."""
+
+    def __init__(self, script: list[_Reply | Exception]) -> None:
+        self.script, self.sent, self.closed = script, list[tuple[Any, ...]](), False
+
+    def request(self, method: str, path: str, body: bytes | None, headers: dict[str, str]) -> None:
+        self.sent.append((method, path, body, headers))
+
+    def getresponse(self) -> _Reply:
+        step = self.script.pop(0)
+        if isinstance(step, Exception):
+            raise step
+        return step
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def _transport(
+    monkeypatch: pytest.MonkeyPatch, *scripts: list[_Reply | Exception]
+) -> tuple[opa.SessionTransport, list[_Connection]]:
+    made: list[_Connection] = []
+    left = list(scripts)
+
+    def connect(_self: opa.SessionTransport, _host: str, _timeout: float) -> _Connection:
+        made.append(_Connection(left.pop(0)))
+        return made[-1]
+
+    monkeypatch.setattr(opa.SessionTransport, "connect", connect)
+    return opa.SessionTransport(), made
+
+
+URL = "https://court.example.gov/PublicAccess/default.aspx"
+
+
+def test_the_transport_keeps_one_connection_and_the_session_cookie(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    t, made = _transport(monkeypatch, [
+        _Reply(302, Location="Login.aspx", Set_Cookie="sid=1; path=/"),
+        _Reply(200, gzip.compress(b"landing"), Content_Encoding="gzip", Content_Type="text/html"),
+        _Reply(200, b"form"),
+    ])  # fmt: skip
+    assert t.get(URL, {"User-Agent": "x"}, 5) == (200, b"landing", "text/html")
+    assert t.post(URL, {"User-Agent": "x"}, b"a=1", 5)[1] == b"form"
+    [conn] = made
+    assert [(m, p) for m, p, _, _ in conn.sent] == [
+        ("GET", "/PublicAccess/default.aspx"), ("GET", "/PublicAccess/Login.aspx"),
+        ("POST", "/PublicAccess/default.aspx")]  # fmt: skip
+    assert conn.sent[1][3]["Cookie"] == "sid=1" and conn.sent[2][2] == b"a=1"
+
+
+def test_a_closed_connection_is_opened_again_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    gone = http.client.RemoteDisconnected("closed")
+    t, made = _transport(monkeypatch, [_Reply(200, b"1"), gone], [_Reply(200, b"2", close=True)],
+                         [gone])  # fmt: skip
+    assert [t.get(URL, {}, 5)[1], t.get(URL, {}, 5)[1]] == [b"1", b"2"]
+    assert [c.closed for c in made] == [True, True] and t.connections == {}
+    with pytest.raises(http.client.RemoteDisconnected):  # a new connection that fails is an error
+        t.get(URL, {}, 5)
+
+
+def test_redirects_end_and_never_leave_https(monkeypatch: pytest.MonkeyPatch) -> None:
+    loop: list[_Reply | Exception] = [_Reply(302, Location=URL) for _ in range(9)]
+    t, _ = _transport(monkeypatch, loop)
+    assert t.get(URL, {}, 5)[0] == 302
+    t, _ = _transport(monkeypatch, [_Reply(302, Location="http://court.example.gov/")])
+    with pytest.raises(RuntimeError, match="not an https URL"):
+        t.get(URL, {}, 5)
+
+
+def test_connections_go_through_the_proxy_when_one_is_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("urllib.request.proxy_bypass", lambda _h: False)
+    monkeypatch.setattr("urllib.request.getproxies", lambda: {"https": "http://127.0.0.1:8080"})
+    conn = opa.SessionTransport().connect("court.example.gov", 5)
+    assert (conn.host, conn.port) == ("127.0.0.1", 8080)
+    monkeypatch.setattr("urllib.request.getproxies", dict)
+    assert opa.SessionTransport().connect("court.example.gov", 5).host == "court.example.gov"

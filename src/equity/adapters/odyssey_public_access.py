@@ -42,11 +42,15 @@ or months after filing, and one entered after the day is read is not seen.
 from __future__ import annotations
 
 import html
+import http.client
+import http.cookiejar
 import json
 import re
+import urllib.parse
+import urllib.request
 from collections import Counter
 from collections.abc import Iterator, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, date
 from functools import cache
 from itertools import pairwise
@@ -56,8 +60,7 @@ from typing import Any, ClassVar
 import yaml
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.fl.citrus_civil import CookieTransport
-from equity.adapters.http import PoliteClient, Response
+from equity.adapters.http import PoliteClient, Response, decode_body
 from equity.adapters.obligors import AGAINST_DEFENDANTS, obligor_rows
 from equity.adapters.recorder_platform import challenge_marker, day_partitions, money, us_date
 from equity.adapters.rows import RecordContext, canonical_json
@@ -73,6 +76,7 @@ RULES = CONFIG_DIR / "odyssey_public_access.yaml"
 # The site answers from more than one server and now and then loses the session between two
 # requests (it returns the landing page): how often one step is tried again.
 SESSION_TRIES = 6
+MAX_REDIRECTS = 8
 CASE_KINDS = frozenset({"money", "eviction", "tax", "foreclosure"})
 JUDGMENT_TYPES = frozenset({"money", "deficiency", "default", "consent", "other"})
 
@@ -343,6 +347,83 @@ def names_match(party: str, awarded: Sequence[str]) -> bool:
     return False
 
 
+@dataclass
+class SessionTransport:
+    """GET and POST transports for PoliteClient that share one cookie jar and, as a browser
+    does, one open connection per host. A portal can run on several servers that do not share
+    sessions, and its load balancer keeps a connection on one of them: with a new connection
+    per request most Travis County requests landed on a server that did not know the session
+    (checked 2026-12-23)."""
+
+    jar: http.cookiejar.CookieJar = field(default_factory=http.cookiejar.CookieJar)
+    connections: dict[str, http.client.HTTPSConnection] = field(default_factory=dict)
+
+    def connect(self, host: str, timeout: float) -> http.client.HTTPSConnection:
+        proxy = urllib.request.getproxies().get("https")
+        if proxy and not urllib.request.proxy_bypass(host):
+            via = urllib.parse.urlsplit(proxy)
+            conn = http.client.HTTPSConnection(via.hostname or "", via.port, timeout=timeout)
+            conn.set_tunnel(host, 443)
+            return conn
+        return http.client.HTTPSConnection(host, timeout=timeout)
+
+    def _send(
+        self, req: urllib.request.Request, timeout: float
+    ) -> tuple[http.client.HTTPResponse, bytes]:
+        """One request on the host's open connection; a connection the server has closed since
+        is opened again once."""
+        host = req.host
+        for attempt in (1, 2):
+            fresh = host not in self.connections
+            if fresh:
+                self.connections[host] = self.connect(host, timeout)
+            conn = self.connections[host]
+            try:
+                conn.request(req.get_method(), req.selector, req.data, dict(req.header_items()))
+                resp = conn.getresponse()
+                body = resp.read()
+            except (http.client.HTTPException, OSError):
+                conn.close()
+                del self.connections[host]
+                if fresh or attempt == 2:
+                    raise
+                continue
+            if resp.will_close:
+                conn.close()
+                del self.connections[host]
+            return resp, body
+        raise AssertionError("unreachable")
+
+    def _open(
+        self, url: str, headers: Mapping[str, str], data: bytes | None, timeout: float
+    ) -> tuple[int, bytes, str]:
+        for _ in range(MAX_REDIRECTS):
+            if not url.startswith("https://"):
+                raise RuntimeError(f"not an https URL: {url}")
+            sent = {**headers, "Accept-Encoding": "gzip"}
+            if data is not None:
+                sent["Content-Type"] = "application/x-www-form-urlencoded"
+            req = urllib.request.Request(url, data=data, headers=sent)  # noqa: S310 - https only
+            self.jar.add_cookie_header(req)
+            resp, raw = self._send(req, timeout)
+            self.jar.extract_cookies(resp, req)
+            target = resp.headers.get("Location")
+            if resp.status in (301, 302, 303) and target:
+                url, data = urllib.parse.urljoin(url, target), None
+                continue
+            body = decode_body(raw, resp.headers.get("Content-Encoding"))
+            return resp.status, body, str(resp.headers.get("Content-Type", ""))
+        return 302, b"", "text/html"  # sent round in circles
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        return self._open(url, headers, None, timeout)
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        return self._open(url, headers, body, timeout)
+
+
 class OdysseyPublicAccess(Adapter):
     """One portal; subclasses (adapter_for) carry its config."""
 
@@ -355,7 +436,7 @@ class OdysseyPublicAccess(Adapter):
         self.rules = load_rules()
         if client is None:
             interval = float(source_params(self.source_id)["min_interval_s"])
-            transport = CookieTransport()
+            transport = SessionTransport()
             client = PoliteClient(
                 min_interval_s=interval,
                 timeout_s=120.0,
