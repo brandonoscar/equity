@@ -72,6 +72,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
+`tx.williamson.recorded_transfers` (521,569 recorded documents since 2003, no names) ties the
+clerk's document numbers to Williamson parcels: 253,838 parcels, 634,318 links.
 
 Statewide price coverage after batch 1: CT, FL (no names, not read by the run), IL, IN, MA,
 MD, NE, NJ, VT, plus CO and MN for the counties their open layers carry. Batch 2 wires
