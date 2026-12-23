@@ -21,6 +21,15 @@ Several hosts refused connections from this container (proxy 403 or DNS failure)
 `www.miamidade.gov`, `www2.miamidadeclerk.gov`, `api.us.socrata.com` and
 `catalog.data.gov`. Anything on those hosts is at best [SEARCH].
 
+## Open-data catalogs searched (2026-12-23)
+
+Socrata's national catalog (`api.us.socrata.com`: civil judgments, judgment liens, small claims,
+court filings, foreclosures, tax warrants, lis pendens, mortgages) and ArcGIS Online (judgments,
+foreclosures, lis pendens, recorded documents, tax liens; newest 50 per search). No court
+judgment dataset beyond those already configured. New but only yearly or quarterly totals:
+Cambridge MA `y82j-c2bw`, Colorado `chpv-m4xq` and `tn2f-pf3u`. data.gov's catalog API answered
+404, so it was not searched.
+
 ## Main finding
 
 No state publishes a free, statewide bulk file of civil court judgments. State court
