@@ -80,10 +80,12 @@ PLATFORM = "caselook_courts"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
 MAX_BROKEN = 2  # case pages a day may lack; more means the site is at fault
-# Records a day may list that the site itself says "could not be found", in two sessions, when no
-# other case of the day opens (Cambridge Municipal Court has lost the small claims of 2021-12-29).
-# When one does, the site is working and every lost record is flagged (2021-05-20).
+# Records a day may list that the site itself says "could not be found", in two sessions, with no
+# proof that the site works. Cambridge Municipal Court has lost its small claims of several days
+# (2020-11-24, 2021-05-20, 2021-12-29). Any number is flagged when another case opens: one of the
+# same day, or one of the WITNESS_DAYS before it.
 MAX_GONE = 5
+WITNESS_DAYS = 14
 # Waits before a new session: at once, then through a short outage of the site.
 SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
 
@@ -417,6 +419,18 @@ class CaseLook(Adapter):
             cases.setdefault(number, link)
         return int(total.group(1)), cases
 
+    def opens_near(self, day: date) -> bool:
+        """Whether the site opens a case filed in the days before (at most two tried a day)."""
+        for back in range(1, WITNESS_DAYS + 1):
+            _, links = self.day_cases(day - timedelta(days=back))
+            for number in [n for n in sorted(links) if self.wanted(n)][:2]:
+                try:
+                    self.read_case(number, links[number])
+                except RecordGone:
+                    continue
+                return True
+        return False
+
     def wanted(self, number: str) -> bool:
         code = re.match(r"[A-Z]+", number)
         return code is not None and code.group(0) in self.config.case_types
@@ -477,7 +491,7 @@ class CaseLook(Adapter):
                 left_out["creditor"] += 1
             else:
                 kept.append(case)
-        if len(gone) > MAX_GONE and not read:
+        if len(gone) > MAX_GONE and not read and not self.opens_near(day):
             raise RecordGone(f"the site has no record of a case it lists, {len(gone)} times")
         if again:
             raise SessionLost(f"no record of {len(gone)} listed cases")

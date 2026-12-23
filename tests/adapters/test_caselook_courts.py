@@ -363,6 +363,24 @@ def test_records_the_site_has_lost_are_flagged_after_a_second_session() -> None:
     rows = rows_of(Site({f"JL {i}": lost for i in range(6)} | {"JL 9": good}).adapter(LIENS))
     lost_ones = [i for i in rows["data_issue"] if i["issue_code"] == "case_page_unavailable"]
     assert len(lost_ones) == 6
+    # None of the day's cases opens, but one filed two days before does.
+    site = Site({f"JL {i}": lost for i in range(6)} | {"JL 9": good})
+    listed = site.answer
+
+    def by_day(url: str) -> str:
+        if "/records/" not in url:
+            return listed(url)
+        every, before = site.cases, "fileDate=2018-03-03" in url
+        site.cases = {k: v for k, v in every.items() if (k == "JL 9") == before}
+        try:
+            return listed(url)
+        finally:
+            site.cases = every
+
+    site.answer = by_day  # type: ignore[method-assign]
+    rows = rows_of(site.adapter(LIENS))
+    lost_ones = [i for i in rows["data_issue"] if i["issue_code"] == "case_page_unavailable"]
+    assert len(lost_ones) == 6 and "judgment" not in rows
 
 
 def test_rows_that_do_not_add_up() -> None:
