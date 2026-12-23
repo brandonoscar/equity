@@ -316,6 +316,7 @@ class CaseLook(Adapter):
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("name", "address", "city", "text")
     config: ClassVar[CaseLookConfig]
+    max_rows: ClassVar[int | None] = PER_PAGE  # rows a day's list can show; None: all
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         if client is None:
@@ -402,6 +403,12 @@ class CaseLook(Adapter):
         code = re.match(r"[A-Z]+", number)
         return code is not None and code.group(0) in self.config.case_types
 
+    def case_type(self, number: str) -> str:
+        return number.split(" ", 1)[0]
+
+    def read_case(self, number: str, link: str) -> dict[str, Any]:
+        return self.case(link)
+
     def case(self, link: str) -> dict[str, Any]:
         page = self._get(link)
         found = case_page(page)
@@ -429,7 +436,7 @@ class CaseLook(Adapter):
                 break
             if number not in read:
                 try:
-                    read[number] = self.case(links[number])
+                    read[number] = self.read_case(number, links[number])
                 except SessionLost:
                     failed[number] += 1
                     if failed[number] < 2:
@@ -445,7 +452,8 @@ class CaseLook(Adapter):
                 left_out["creditor"] += 1
             else:
                 kept.append(case)
-        return {"day": day.isoformat(), "total": total, "listed": min(total, PER_PAGE),
+        listed = total if self.max_rows is None else min(total, self.max_rows)
+        return {"day": day.isoformat(), "total": total, "listed": listed,
                 "cases_opened": len(numbers), "left_out": left_out, "broken": broken,
                 "cases": kept}  # fmt: skip
 
@@ -631,7 +639,7 @@ class CaseLook(Adapter):
         uid, number = self.case_uid(case), str(case["number"])
         yield ctx.fact(
             "court_case", case_uid=uid, court_id=self.config.case_prefix, case_number_raw=number,
-            case_number_norm="-".join(number.split()), case_type=number.split(" ", 1)[0],
+            case_number_norm="-".join(number.split()), case_type=self.case_type(number),
             nature_of_suit=case["cause"] or None, filed_on=day_of(case["filed"]), closed_on=None,
             status=None,
         )  # fmt: skip

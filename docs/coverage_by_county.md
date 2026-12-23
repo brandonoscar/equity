@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1561). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1561). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 9 | 40 | 51 | recorder (4), court (4), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 34 | 96 | 3 | parcels (18), recorder (4), sales (13), court (21), tax (17), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 35 | 99 | 3 | parcels (18), recorder (4), sales (13), court (24), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 23 | 66 | 6 | parcels (15), recorder (3), sales (7), court (16), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1085,7 +1085,10 @@ Cost model as the source rows state it: free (1561). Adapters never log in or pa
 | (state) | 39 | Parcels / owners | `oh.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 39 | Other | `oh.commerce.unclaimed_funds_owners` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 39 | Other | `oh.odnr.oil_gas_wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Allen County | 39003 | Court cases | `oh.allen.judgment_liens` | html | free | by hand |  |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Auglaize County | 39011 | Court cases | `oh.auglaize.judgment_liens` | html | free | by hand |  |  |  |  |  |
+| Auglaize County | 39011 | Court cases | `oh.auglaize.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Butler County | 39017 | Court cases | `oh.butler_area1.county_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Butler County | 39017 | Court cases | `oh.butler_area2.county_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Butler County | 39017 | Court cases | `oh.butler_area3.county_civil_judgments` | html | free | by hand |  |  |  |  |  |

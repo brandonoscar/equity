@@ -92,6 +92,12 @@ oh.crawford.judgment_liens:
   min_interval_s: 2.5
 oh.gallipolis.municipal_civil_judgments:
   min_interval_s: 2.5
+oh.allen.judgment_liens:
+  min_interval_s: 2.5
+oh.auglaize.judgment_liens:
+  min_interval_s: 2.5
+oh.auglaize.municipal_civil_judgments:
+  min_interval_s: 2.5
 oh.butler_area1.county_civil_judgments:
   min_interval_s: 2.5
 oh.butler_area2.county_civil_judgments:

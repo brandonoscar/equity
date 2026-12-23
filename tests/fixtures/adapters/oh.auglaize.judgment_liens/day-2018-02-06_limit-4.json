@@ -1,0 +1,177 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "02/06/2018",
+   "judged": "",
+   "judgments": [],
+   "liens": [
+    {
+     "awards": [],
+     "case": "",
+     "county": "",
+     "court": "",
+     "released": "",
+     "rendered": "",
+     "tax_amount": "$121.56",
+     "tax_released": "",
+     "tax_rendered": "01/27/2018"
+    }
+   ],
+   "number": "2018 TL 0039",
+   "parties": [
+    {
+     "address": "8637 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E5F71C",
+     "outcome": "",
+     "side": "Debtor"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Creditor"
+    }
+   ],
+   "status": "Open"
+  },
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "02/06/2018",
+   "judged": "",
+   "judgments": [],
+   "liens": [
+    {
+     "awards": [],
+     "case": "",
+     "county": "",
+     "court": "",
+     "released": "",
+     "rendered": "",
+     "tax_amount": "$3,331.18",
+     "tax_released": "",
+     "tax_rendered": "01/27/2018"
+    }
+   ],
+   "number": "2018 TL 0040",
+   "parties": [
+    {
+     "address": "4407 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 542527 INC",
+     "outcome": "",
+     "side": "Debtor"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Creditor"
+    }
+   ],
+   "status": "Open"
+  },
+  {
+   "cause": "",
+   "docket": [],
+   "filed": "02/06/2018",
+   "judged": "",
+   "judgments": [],
+   "liens": [
+    {
+     "awards": [],
+     "case": "",
+     "county": "",
+     "court": "",
+     "released": "",
+     "rendered": "",
+     "tax_amount": "$217.55",
+     "tax_released": "",
+     "tax_rendered": "01/27/2018"
+    }
+   ],
+   "number": "2018 TL 0041",
+   "parties": [
+    {
+     "address": "263 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 1D9FAA",
+     "outcome": "",
+     "side": "Debtor"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Creditor"
+    }
+   ],
+   "status": "Open"
+  },
+  {
+   "cause": "",
+   "docket": [
+    {
+     "day": "12/18/2018",
+     "text": "RELEASE AND SATISFACTION OF JUDGMENT FILED"
+    }
+   ],
+   "filed": "02/06/2018",
+   "judged": "",
+   "judgments": [],
+   "liens": [
+    {
+     "awards": [],
+     "case": "",
+     "county": "",
+     "court": "",
+     "released": "",
+     "rendered": "",
+     "tax_amount": "$11,421.12",
+     "tax_released": "12/18/2018",
+     "tax_rendered": "02/01/2018"
+    }
+   ],
+   "number": "2018 TL 0042",
+   "parties": [
+    {
+     "address": "8561 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER FDF2AF",
+     "outcome": "",
+     "side": "Debtor"
+    },
+    {
+     "address": "8561 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER CD5FB2",
+     "outcome": "",
+     "side": "Debtor"
+    },
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 7A8ED6",
+     "outcome": "",
+     "side": "Creditor"
+    }
+   ],
+   "status": "Closed"
+  }
+ ],
+ "cases_opened": 5,
+ "day": "2018-02-06",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 11,
+ "total": 11
+}

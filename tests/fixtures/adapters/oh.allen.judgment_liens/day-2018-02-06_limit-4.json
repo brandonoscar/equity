@@ -1,0 +1,64 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "",
+   "docket": [
+    {
+     "day": "02/06/2018",
+     "text": "CERTIFICATE OF JUDGMENT FILED"
+    }
+   ],
+   "filed": "02/06/2018",
+   "judged": "",
+   "judgments": [],
+   "liens": [
+    {
+     "awards": [
+      {
+       "Amount": "762.85",
+       "Cost": "120.00",
+       "From Date": "10/05/2017",
+       "Interest": "4%",
+       "Per": "ANNUM"
+      }
+     ],
+     "case": "17CVF01577",
+     "county": "ALLEN",
+     "court": "LIMA MUNICIPAL",
+     "released": "",
+     "rendered": "10/05/2017",
+     "tax_amount": "",
+     "tax_released": "",
+     "tax_rendered": ""
+    }
+   ],
+   "number": "JD 2018 0047",
+   "parties": [
+    {
+     "address": "4923 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER F88FF3 LLC",
+     "outcome": "",
+     "side": "CREDITOR"
+    },
+    {
+     "address": "3713 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 074E14",
+     "outcome": "",
+     "side": "DEBTOR"
+    }
+   ],
+   "status": "OPEN"
+  }
+ ],
+ "cases_opened": 1,
+ "day": "2018-02-06",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 2,
+ "total": 2
+}

@@ -1,0 +1,27 @@
+# Allen County Clerk of Courts: certificates of judgment (judgment liens) and state tax liens
+# (which print no amount), on CourtView eServices (equivant). Read by
+# src/equity/adapters/courtview_eservices.py (see its docstring).
+platform: courtview_eservices
+source_id: oh.allen.judgment_liens
+name: Allen County Clerk of Courts
+county_fips: "39003"  # Allen County
+base_url: https://courtvweb.allencountyohio.com/eservices/
+court: COMMON PLEAS COURT  # as its list of courts names it
+kind: liens
+court_level: superior
+case_types: [JD, TL]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 1
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases (certificates of the State alone or of a clerk of courts).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bCSEA\b'
+  - '^(THE\s+)?STATE\s+OF\s+OHIO$'
+  - '\bCLERK\s+OF\s+COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://courtvweb.allencountyohio.com/eservices/ui/
+  summary: "The clerk's public search ('To search public records. Click Here') on CourtView eServices, which offers the Common Pleas Court without a login. Its notice says the case information is public and carries no warranty; nothing in it limits automated reading, reuse or commercial use. No account, fee or CAPTCHA: the portal's own settings say the CAPTCHA is off (recaptchaInd false), and the adapter checks that in every session. The Probate Court's records need a login and are not read. There is no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

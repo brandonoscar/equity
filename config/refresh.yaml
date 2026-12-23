@@ -369,6 +369,8 @@ rules:
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              oh.allen.judgment_liens, oh.auglaize.judgment_liens,
+              oh.auglaize.municipal_civil_judgments,
               oh.butler_area1.county_civil_judgments, oh.butler_area2.county_civil_judgments,
               oh.butler_area3.county_civil_judgments,
               oh.cambridge.municipal_civil_judgments, oh.coshocton.municipal_civil_judgments,

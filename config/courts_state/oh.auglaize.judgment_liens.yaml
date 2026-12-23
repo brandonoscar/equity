@@ -1,0 +1,26 @@
+# Auglaize County Clerk of Courts: certificates of judgment (judgment liens) and state tax liens,
+# on CourtView eServices (equivant). Read by src/equity/adapters/courtview_eservices.py.
+platform: courtview_eservices
+source_id: oh.auglaize.judgment_liens
+name: Auglaize County Clerk of Courts
+county_fips: "39011"  # Auglaize County
+base_url: https://dockets.auglaizecounty.org/eservicesCRTV/
+court: CRTV
+kind: liens
+court_level: superior
+case_types: [CJ, TL]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 1
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases (certificates of the State alone or of a clerk of courts).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bCSEA\b'
+  - '^(THE\s+)?STATE\s+OF\s+OHIO$'
+  - '\bCLERK\s+OF\s+COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://dockets.auglaizecounty.org/eservicesCRTV/ui/
+  summary: "The court's public search ('To search public records. Click Here') on CourtView eServices. Its notice says the case information is public, carries no warranty and leaves out protection order cases; nothing in it limits automated reading, reuse or commercial use. No account, fee or CAPTCHA: the portal's own settings say the CAPTCHA is off (recaptchaInd false), and the adapter checks that in every session. There is no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
