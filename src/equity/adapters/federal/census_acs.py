@@ -161,7 +161,7 @@ class CensusAcs5(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()  # area statistics name nobody
 
     def __init__(self, client: RangeClient | None = None) -> None:
-        self.client = client or RangeClient(min_interval_s=1.0, timeout_s=900.0)
+        self.client = client or RangeClient(min_interval_s=2.0, timeout_s=900.0)
 
     def source_row(self) -> Mapping[str, Any]:
         return {

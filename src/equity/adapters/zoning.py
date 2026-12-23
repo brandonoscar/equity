@@ -47,7 +47,7 @@ class ZoningConfig:
     terms: Mapping[str, Any]
     order_by: str = "OBJECTID"
     page_size: int = 1000
-    min_interval_s: float = 1.0
+    min_interval_s: float = 2.0
 
     @property
     def state_fips(self) -> str:
@@ -73,7 +73,7 @@ def load_zoning_config(path: Path) -> ZoningConfig:
         terms=dict(data["terms"]),
         order_by=data.get("order_by", "OBJECTID"),
         page_size=int(data.get("page_size", 1000)),
-        min_interval_s=float(data.get("min_interval_s", 1.0)),
+        min_interval_s=float(data.get("min_interval_s", 2.0)),
     )
     cfg.state_fips  # noqa: B018 - raises KeyError on an unknown state
     if not cfg.source_id.endswith(".zoning"):
@@ -226,7 +226,7 @@ class LocalZoningAdapter(Adapter):
     page_size: ClassVar[int] = 1000
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0)
+        self.client = client or PoliteClient(min_interval_s=2.0)
         data = json.loads(self.catalog_path.read_text())
         loadable = set(data["loadable_license_classes"])
         self.items = {e["item_id"]: e for e in data["layers"] if e["license_class"] in loadable}

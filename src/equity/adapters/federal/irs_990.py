@@ -227,7 +227,7 @@ class IRS990Officers(Adapter):
     cache_dir: ClassVar[Path] = Path("data") / "work" / "us_irs_990_officers"
 
     def __init__(self, client: BulkClient | None = None) -> None:
-        self.client = client or BulkClient(min_interval_s=1.0, timeout_s=3600.0)
+        self.client = client or BulkClient(min_interval_s=2.0, timeout_s=3600.0)
 
     def source_row(self) -> Mapping[str, Any]:
         return {

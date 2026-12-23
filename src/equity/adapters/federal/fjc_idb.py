@@ -258,7 +258,7 @@ class FJCCivilJudgments(Adapter):
         """preferred: (name, keys) of the records another source loads instead (default:
         the FJC's own file, read from its manual path)."""
         self.config = load_config()
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=600.0)
         self.preferred = preferred or _fjc_direct_keys
 
     def source_row(self) -> Mapping[str, Any]:

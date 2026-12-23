@@ -234,7 +234,7 @@ class CourtListenerJudgmentRegistrations(Adapter):
     ) -> None:
         """judgments: the FJC judgments on cited (court, docket core) pairs (default: the lake)."""
         self.config = load_config()
-        self.client = client or RangeClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or RangeClient(min_interval_s=2.0, timeout_s=600.0)
         self.judgments = judgments or (lambda keys: lake_judgments(LAKE, keys))
 
     def source_row(self) -> Mapping[str, Any]:

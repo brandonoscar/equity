@@ -14,7 +14,7 @@ Config keys:
   oid_field               the layer's object id field (default OBJECTID)
   page_size, window       rows per page (<= the layer's maxRecordCount) and object ids per
                           partition (default 25000)
-  min_interval_s          seconds between requests to the host (default 1.0)
+  min_interval_s          seconds between requests to the host (default 2.0)
   uid                     the field(s) whose value keys a well within the layer (joined '-')
   fields                  {column: publisher field}: the oil_gas_well columns read as published
                           (api, permit_number, well_name, well_number, lease_name, field_name,
@@ -287,7 +287,7 @@ class WellAdapter(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ()
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        interval = float(self.config.get("min_interval_s", 1.0))
+        interval = float(self.config.get("min_interval_s", 2.0))
         self.client = client or PoliteClient(min_interval_s=interval, timeout_s=180.0)
 
     # source row and plan
