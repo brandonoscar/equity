@@ -51,11 +51,9 @@ class Rules:
 def rules() -> Rules:
     data = yaml.safe_load(RULES_PATH.read_text(encoding="utf-8"))
     names = [str(n) for n in data["tax_service_names"]]
-    starts = "|".join(re.escape(_words(n)) for n in names)
-    phrases = _any_word(data["tax_service_phrases"]).pattern
     return Rules(
         tax_service_names=tuple(names),
-        tax_service=re.compile(rf"^(?:{starts})\b|{phrases}"),
+        tax_service=_any_word([*names, *data["tax_service_phrases"]]),
         lender=_any_word(data["lender_words"]),
         not_lender=_any_word(data["not_lender_phrases"]),
     )

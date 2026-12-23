@@ -3,8 +3,8 @@
 # src/equity/adapters/lender_listing.py. Rules only look at the published text.
 #
 # tax_service_names: companies that receive and pay property tax bills for mortgage lenders and
-# servicers. A value is one of these when it is the name, or starts with it ('LERETA TEXAS
-# OPERATIONS (...)'). CoreLogic renamed itself Cotality in 2025, so rolls carry either name.
+# servicers. A value is one of these when it contains the name ('LERETA TEXAS OPERATIONS (...)',
+# 'NATIONAL TAX SEARCH/CORELOGIC COMMERCIAL'). CoreLogic renamed itself Cotality in 2025, so rolls carry either name.
 tax_service_names:
   - CORELOGIC
   - COTALITY
@@ -16,6 +16,6 @@ tax_service_names:
 tax_service_phrases: [TAX SERVICE, TAX SERVICES]
 # lender_words: a name with one of these words is a lender_name ...
 lender_words: [BANK, BANKING, BANC, SAVINGS, CREDIT UNION, FCU, MORTGAGE, HOME LOAN, HOME LOANS,
-               LOAN, LENDING, LENDER]
+               LOAN, LENDING, LENDER, FARM CREDIT, HOME FINANCE, HOME FUNDING, KEYBANK]
 # ... unless it has one of these phrases (a public land bank holds land, it does not lend).
 not_lender_phrases: [LAND BANK, FOOD BANK, BLOOD BANK]
