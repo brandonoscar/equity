@@ -415,6 +415,20 @@ def test_the_draft_loads_as_an_adapter_config(tmp_path: Path) -> None:
     assert "TODO(Brandon): confirm every mapping" in text
 
 
+def test_a_heading_with_a_colon_still_drafts_valid_yaml() -> None:
+    # Calaveras CA's search heading carries the office's phone ("... Phone: (209)...").
+    heading = "Test County Clerk-Recorder Phone: (000)000-0000 Fax: (000)000-0001 "
+    page = form("DOCSEARCH144S1").replace("<h1>", "<h1>" + heading)
+    found = run(site(**{BASE + "search/DOCSEARCH144S1": (200, page)}))
+    chosen = found.choose(None)
+    mapped = ts.map_types(chosen.types, "CA", ts.load_lexicon())
+    text = ts.render(
+        found, chosen, mapped, state="CA", county="Test", fips="06999",
+        checked_on=date(2026, 12, 23), terms_read=True,
+    )  # fmt: skip
+    assert "Phone: (000)000-0000" in yaml.safe_load(text)["name"]
+
+
 def test_an_unread_disclaimer_is_marked_and_other_states_get_a_todo() -> None:
     assert "NOT READ" in yaml.safe_load(_draft(terms_read=False))["terms"]["summary"]
     text = _draft(state="ID")

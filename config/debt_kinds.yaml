@@ -144,6 +144,7 @@ sources:
   tx.lavaca.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.humboldt.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.inyo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.calaveras.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service (county host)
   al.shelby.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   az.gila.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.del_norte.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service

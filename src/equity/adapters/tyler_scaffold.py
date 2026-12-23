@@ -673,7 +673,7 @@ def render(
     lines += [
         f"platform: {PLATFORM}",
         f"source_id: {sid}",
-        f"name: {office} official public records index (Tyler Self-Service)",
+        f"name: {q(office + ' official public records index (Tyler Self-Service)')}",
         f"state: {state}",
         f"county_name: {county}",
         f"fips: {q(fips)}",

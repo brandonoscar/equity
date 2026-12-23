@@ -178,7 +178,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 62
+    assert len(COUNTIES) == 63
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -243,6 +243,11 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "HEALTH CARE",
                     "DISSOLUTION",
                     "SUPPORT",
+                    # Calaveras CA abbreviations (support judgments, child-support lien, letters).
+                    "SUP JDGT",
+                    "CS LIEN",
+                    "LETTERS CONSERV",
+                    "LETTERS GUARD",
                     "CHILD",
                     "WELFARE",
                 )

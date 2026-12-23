@@ -249,6 +249,8 @@ ca.humboldt.recorder_index:
   min_interval_s: 3.0
 ca.inyo.recorder_index:
   min_interval_s: 3.0
+ca.calaveras.recorder_index:
+  min_interval_s: 3.0
 # Built on claude/clever-pasteur-uotygw (2026-12-15) and loaded into the shared lake there.
 al.shelby.recorder_index:
   min_interval_s: 3.0
