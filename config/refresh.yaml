@@ -106,6 +106,7 @@ rules:
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
+            ia.benton.delinquent_taxes,
             ia.johnson.delinquent_taxes,
             ia.woodbury.delinquent_taxes,
             il.lake.delinquent_taxes,
