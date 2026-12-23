@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "certificate_number": "16531",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AC85AF",
+   "parcel_number": "283300041",
+   "real_estate_due": "22712.27",
+   "sale_year": "2026",
+   "site_address": "592 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 33811F"
+  },
+  {
+   "certificate_number": "16532",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 7B5964",
+   "parcel_number": "284300030",
+   "real_estate_due": "2833.42",
+   "sale_year": "2026",
+   "site_address": "4070 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 706AE9"
+  },
+  {
+   "certificate_number": "16621",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER F6FE11",
+   "parcel_number": "293300003",
+   "real_estate_due": "191.21",
+   "sale_year": "2026",
+   "site_address": "6819 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 8D9E3D"
+  },
+  {
+   "certificate_number": "15445",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 8379A1",
+   "parcel_number": "321200071",
+   "real_estate_due": "8.18",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER C2F300"
+  },
+  {
+   "certificate_number": "16533",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 8379A1",
+   "parcel_number": "321200071",
+   "real_estate_due": "857.37",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "16579",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 3D2C87",
+   "parcel_number": "323200050",
+   "real_estate_due": "99.41",
+   "sale_year": "2026",
+   "site_address": "2274 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER B35D4F"
+  },
+  {
+   "certificate_number": "16580",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 296D98",
+   "parcel_number": "331300010",
+   "real_estate_due": "4269.04",
+   "sale_year": "2026",
+   "site_address": "1746 TEST ST",
+   "specials_due": "45",
+   "tax_description": "TESTOWNER 07AF59"
+  },
+  {
+   "certificate_number": "16534",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER C351A2",
+   "parcel_number": "391400040",
+   "real_estate_due": "2484.17",
+   "sale_year": "2026",
+   "site_address": "7611 TEST ST",
+   "specials_due": "178.42",
+   "tax_description": "TESTOWNER 3C7F3B"
+  },
+  {
+   "certificate_number": "15452",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 63BD8E",
+   "parcel_number": "403500130",
+   "real_estate_due": "1089.35",
+   "sale_year": "2025",
+   "site_address": "5395 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER D94116"
+  },
+  {
+   "certificate_number": "16535",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 63BD8E",
+   "parcel_number": "403500130",
+   "real_estate_due": "2780.96",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "14494",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AF1F53",
+   "parcel_number": "404001140",
+   "real_estate_due": "220.94",
+   "sale_year": "2024",
+   "site_address": "8528 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER ACA948"
+  },
+  {
+   "certificate_number": "15486",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AF1F53",
+   "parcel_number": "404001140",
+   "real_estate_due": "1228.68",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "191",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "16536",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AF1F53",
+   "parcel_number": "404001140",
+   "real_estate_due": "1284.26",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "205",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "14453",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 9BC89F",
+   "parcel_number": "404004500",
+   "real_estate_due": "1285.58",
+   "sale_year": "2024",
+   "site_address": "6875 TEST ST",
+   "specials_due": "177",
+   "tax_description": "TESTOWNER D88EE0"
+  },
+  {
+   "certificate_number": "15456",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 9BC89F",
+   "parcel_number": "404004500",
+   "real_estate_due": "1364.86",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "191",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "16593",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 9BC89F",
+   "parcel_number": "404004500",
+   "real_estate_due": "1465.2",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "205",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "15491",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER B4D75A",
+   "parcel_number": "404004880",
+   "real_estate_due": "500.06",
+   "sale_year": "2025",
+   "site_address": "6596 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 2E00D5"
+  },
+  {
+   "certificate_number": "16540",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER B4D75A",
+   "parcel_number": "404004880",
+   "real_estate_due": "1566.1",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "205",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "16594",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 588A82",
+   "parcel_number": "404005180",
+   "real_estate_due": "1311.46",
+   "sale_year": "2026",
+   "site_address": "3293 TEST ST",
+   "specials_due": "204.36",
+   "tax_description": "TESTOWNER 195411"
+  },
+  {
+   "certificate_number": "16541",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER 4CE0FB",
+   "parcel_number": "451000030",
+   "real_estate_due": "177.39",
+   "sale_year": "2026",
+   "site_address": "4766 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER E3F9EC"
+  },
+  {
+   "certificate_number": "14456",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AB0A54",
+   "parcel_number": "451500370",
+   "real_estate_due": "2153.1",
+   "sale_year": "2024",
+   "site_address": "1657 TEST ST",
+   "specials_due": "858.63",
+   "tax_description": "TESTOWNER 9E0817"
+  },
+  {
+   "certificate_number": "15459",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AB0A54",
+   "parcel_number": "451500370",
+   "real_estate_due": "2206.53",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "191",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "16542",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AB0A54",
+   "parcel_number": "451500370",
+   "real_estate_due": "2299.29",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "205",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "14457",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AB0A54",
+   "parcel_number": "451500380",
+   "real_estate_due": "487.72",
+   "sale_year": "2024",
+   "site_address": "6241 TEST ST",
+   "specials_due": "42",
+   "tax_description": "TESTOWNER 746711"
+  },
+  {
+   "certificate_number": "15493",
+   "municipality": "CITY OF SHAWANO",
+   "owner_s": "TESTOWNER AB0A54",
+   "parcel_number": "451500380",
+   "real_estate_due": "503.37",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "43",
+   "tax_description": ""
+  }
+ ],
+ "url": "https://ascent.co.shawano.wi.us/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

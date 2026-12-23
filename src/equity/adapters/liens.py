@@ -77,6 +77,9 @@ Config keys:
                       len(names) lines whose `require` columns match their regexes is a row
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
+  section_field       file apis: a row with a single non-empty cell is a section heading (a
+                      report's municipality heading): it is not a record, and its text is put
+                      in this field on the rows below it, up to the next heading
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
   skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
@@ -252,7 +255,11 @@ Config keys:
                          '02-24227' as '224227' does), suffix (optional text appended, e.g.
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
-                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00')}
+                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00'),
+                         prefix (optional {field, map}: map[the row's field] is put before
+                         the id, e.g. a report that prints '0011-00000' under the heading
+                         'City Of Baraboo' for the layer's '206-0011-00000'; a row whose
+                         field is not in the map keeps the id as printed)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -462,6 +469,10 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    prefix = (data.get("parcel") or {}).get("prefix")
+    if prefix is not None and not (isinstance(prefix, dict) and prefix.get("field")
+                                   and isinstance(prefix.get("map"), dict)):  # fmt: skip
+        raise LienConfigError(f"{path.name}: parcel prefix needs a field and a map")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
@@ -1577,8 +1588,16 @@ class LienAdapter(Adapter):
         above: dict[str, str] = {}
         note = cfg.get("split_note")
         skip = {str(k): re.compile(str(v)) for k, v in (cfg.get("skip_rows") or {}).items()}
+        section_field = cfg.get("section_field")
+        section = ""
         for row in table_rows(table):
             out: dict[str, Any] = dict(row)
+            if section_field:
+                cells = [v for v in row.values() if v]
+                if len(cells) == 1:
+                    section = cells[0]
+                    continue
+                out[str(section_field)] = section
             for f in cfg.get("fill_down") or ():
                 out[f] = row.get(f) or above.get(f, "")
                 above[f] = out[f]
@@ -1803,6 +1822,9 @@ class LienAdapter(Adapter):
             if pin and spec.get("rewrite"):  # {pattern, replace}: re.sub, applied once
                 rw = spec["rewrite"]
                 pin = re.sub(str(rw["pattern"]), str(rw["replace"]), pin, count=1) or None
+            if pin and spec.get("prefix"):  # {field, map}: a code looked up from a column
+                pre = spec["prefix"]
+                pin = str(pre["map"].get(_text(row.get(pre["field"])) or "", "")) + pin
             if pin is None or not pin.strip("0-. "):  # blank or a zeros placeholder
                 return None, None
                 return None, None

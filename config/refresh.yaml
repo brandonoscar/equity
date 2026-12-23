@@ -105,7 +105,7 @@ rules:
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
   # Wood WI delinquent real estate and Milwaukee delinquent personal property, monthly;
-  # eight WI counties' Ascent Counter Book delinquent reports, current as of each run):
+  # ten WI counties' Ascent Counter Book delinquent reports, current as of each run):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
@@ -116,7 +116,8 @@ rules:
             wi.milwaukee.delinquent_personal_property, wi.calumet.delinquent_taxes,
             wi.clark.delinquent_taxes, wi.lincoln.delinquent_taxes, wi.manitowoc.delinquent_taxes,
             wi.marathon.delinquent_taxes, wi.ozaukee.delinquent_taxes,
-            wi.trempealeau.delinquent_taxes, wi.walworth.delinquent_taxes]
+            wi.trempealeau.delinquent_taxes, wi.walworth.delinquent_taxes,
+            wi.sauk.delinquent_taxes, wi.shawano.delinquent_taxes]
     every_hours: 168
     mode: listing
     listing_table: instrument

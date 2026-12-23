@@ -613,13 +613,19 @@ link, one session cookie) and `report_sections` (drops the totals block). Built,
 number = `wi.statewide.parcels` PARCELID, in the `WI-COUNTIES` run: `wi.calumet`, `wi.clark`,
 `wi.lincoln`, `wi.manitowoc`, `wi.marathon`, `wi.ozaukee`, `wi.trempealeau` (dashes removed)
 and `wi.walworth` `.delinquent_taxes`. Manitowoc's disclaimer page has a heading and no text.
+Sauk and Shawano print the parcel number without the municipality code; `section_field`
+keeps each row's municipality heading and the pin's `prefix` map puts the code before the
+number (`wi.sauk` and `wi.shawano` `.delinquent_taxes`; 149 and 150 of 150 sampled join). Each
+map was built only from parcels both sources show in the same municipality (statewide
+PLACENAME): 38 and 36 codes, the WI DOR town/village/city codes.
 
 Not built:
 
 | State | Candidate | Reason |
 |---|---|---|
-| WI | Columbia, Sauk, Shawano, Winnebago Counter Book | parcel numbers printed without the municipality code (Columbia '9', PARCELID an internal number; Sauk '0151-00000' vs '149-0026-00000'); 0-5 of 100 sampled join. Needs the heading's municipality code joined in. |
-| WI | Menominee Counter Book | 64 of 100 sampled parcel numbers join after a leading zero is dropped; much of the county is tribal land. |
+| WI | Columbia Counter Book | the heading's 5-digit municipality code, a dash and the printed number is the statewide TAXPARCELID (472 of 475 parcels), but PARCELID, the key the layer is read by, is Columbia's internal 7-digit number, which the report does not print; 0 of 150 sampled join. |
+| WI | Winnebago Counter Book | towns, villages and Omro take a heading prefix (18 codes), but Oshkosh and Neenah print the id without its trailing zeros (right-padded to 11 digits) and Menasha with two digits swapped ('7010073' for '710007300'); prefix and padding join 128 of 150 sampled (88% of all parcels), short of 90%, and the Menasha swap is a rewrite, not a lookup. |
+| WI | Menominee Counter Book | 100 of 150 sampled parcel numbers join after the leading zero is dropped (128 of 187 parcels). The 59 others have no statewide row; the layer lists 2,257 tribal parcels as PARCELID 'TRIBAL' with no id, so none of the 59 can be shown to be tribal or trust land. |
 | WI | Polk County 'Tax Data and Delinquent Reports' | a SharePoint folder that redirects to a Microsoft login. |
 | WI | Burnett 'Delinquent Parcels' (DocumentCenter) | the host resets the connection; the county's DocumentCenter lists are PDFs. |
 | WI | Waushara delinquent parcel listing (municipalone.com) | 403 to plain requests. |

@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "certificate_number": "19117",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER E486A0",
+   "parcel_number": "0011-00000",
+   "real_estate_due": "1076.08",
+   "sale_year": "2024",
+   "site_address": "4703 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER B54C49"
+  },
+  {
+   "certificate_number": "19867",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER E486A0",
+   "parcel_number": "0011-00000",
+   "real_estate_due": "4750.93",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "19953",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER B47295",
+   "parcel_number": "0167-10000",
+   "real_estate_due": "2549.5",
+   "sale_year": "2025",
+   "site_address": "6769 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER A45591"
+  },
+  {
+   "certificate_number": "20810",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER B47295",
+   "parcel_number": "0167-10000",
+   "real_estate_due": "185.41",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "19954",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 3C1793",
+   "parcel_number": "0224-00000",
+   "real_estate_due": "2256.42",
+   "sale_year": "2025",
+   "site_address": "2714 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 6B4834"
+  },
+  {
+   "certificate_number": "20811",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 3C1793",
+   "parcel_number": "0224-00000",
+   "real_estate_due": "2311.03",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "150.6",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "20813",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 234379",
+   "parcel_number": "0272-00000",
+   "real_estate_due": "1209",
+   "sale_year": "2026",
+   "site_address": "8998 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 2BF58B"
+  },
+  {
+   "certificate_number": "20816",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 055DB4",
+   "parcel_number": "0777-00000",
+   "real_estate_due": "3509.41",
+   "sale_year": "2026",
+   "site_address": "7603 TEST ST",
+   "specials_due": "150.6",
+   "tax_description": "TESTOWNER 01AB49"
+  },
+  {
+   "certificate_number": "19958",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER F8ACE2",
+   "parcel_number": "0871-00000",
+   "real_estate_due": "4418.27",
+   "sale_year": "2025",
+   "site_address": "2872 TEST ST",
+   "specials_due": "92.2",
+   "tax_description": "TESTOWNER 5379AB"
+  },
+  {
+   "certificate_number": "19959",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 019155",
+   "parcel_number": "1040-10000",
+   "real_estate_due": "8851.54",
+   "sale_year": "2025",
+   "site_address": "5012 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER AC6BE0"
+  },
+  {
+   "certificate_number": "20787",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 019155",
+   "parcel_number": "1040-10000",
+   "real_estate_due": "13478",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "20817",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 26F3C9",
+   "parcel_number": "1080-00000",
+   "real_estate_due": "6454.96",
+   "sale_year": "2026",
+   "site_address": "397 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 25D679"
+  },
+  {
+   "certificate_number": "20818",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 26F3C9",
+   "parcel_number": "1080-00100",
+   "real_estate_due": "1031.66",
+   "sale_year": "2026",
+   "site_address": "4884 TEST ST",
+   "specials_due": "94.22",
+   "tax_description": "TESTOWNER B3D08F"
+  },
+  {
+   "certificate_number": "20819",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 2F52D1",
+   "parcel_number": "1080-04000",
+   "real_estate_due": "11283.91",
+   "sale_year": "2026",
+   "site_address": "8432 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER A0CD63"
+  },
+  {
+   "certificate_number": "20039",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 490A0E",
+   "parcel_number": "1215-10000",
+   "real_estate_due": "2172.16",
+   "sale_year": "2025",
+   "site_address": "7301 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER CB690D"
+  },
+  {
+   "certificate_number": "20807",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 490A0E",
+   "parcel_number": "1215-10000",
+   "real_estate_due": "2411.89",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "2108.36",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "19944",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 702D72",
+   "parcel_number": "1219-10000",
+   "real_estate_due": "860.94",
+   "sale_year": "2025",
+   "site_address": "4549 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 521A0A"
+  },
+  {
+   "certificate_number": "20842",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 702D72",
+   "parcel_number": "1219-10000",
+   "real_estate_due": "1881.15",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "1940.36",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "19128",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 62E21B",
+   "parcel_number": "1221-00000",
+   "real_estate_due": "2581.3",
+   "sale_year": "2024",
+   "site_address": "2150 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 1980D7"
+  },
+  {
+   "certificate_number": "19962",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 62E21B",
+   "parcel_number": "1221-00000",
+   "real_estate_due": "2764.11",
+   "sale_year": "2025",
+   "site_address": "",
+   "specials_due": "0",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "20820",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 62E21B",
+   "parcel_number": "1221-00000",
+   "real_estate_due": "2822.56",
+   "sale_year": "2026",
+   "site_address": "",
+   "specials_due": "150.6",
+   "tax_description": ""
+  },
+  {
+   "certificate_number": "20791",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER C69AB0",
+   "parcel_number": "1437-00000",
+   "real_estate_due": "3670.96",
+   "sale_year": "2026",
+   "site_address": "7815 TEST ST",
+   "specials_due": "227.56",
+   "tax_description": "TESTOWNER FA3B92"
+  },
+  {
+   "certificate_number": "20822",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 435EAE",
+   "parcel_number": "1535-00000",
+   "real_estate_due": "3272.3",
+   "sale_year": "2026",
+   "site_address": "7214 TEST ST",
+   "specials_due": "291.6",
+   "tax_description": "TESTOWNER 0C2C94"
+  },
+  {
+   "certificate_number": "19968",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER 26C38F",
+   "parcel_number": "1591-00000",
+   "real_estate_due": "471.01",
+   "sale_year": "2025",
+   "site_address": "7925 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER 68B649"
+  },
+  {
+   "certificate_number": "19099",
+   "municipality": "City Of Baraboo",
+   "owner_s": "TESTOWNER BF0E6F",
+   "parcel_number": "1665-00000",
+   "real_estate_due": "2371.43",
+   "sale_year": "2024",
+   "site_address": "1738 TEST ST",
+   "specials_due": "0",
+   "tax_description": "TESTOWNER CEAAA1"
+  }
+ ],
+ "url": "https://ascent.co.sauk.wi.us/AscentLandRecords/Reports/Taxation/CounterBook/CounterBook.aspx"
+}

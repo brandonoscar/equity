@@ -1934,3 +1934,40 @@ def test_report_viewer_posts_back_and_reads_a_counter_book(tmp_path: Path) -> No
     assert [(r["parcel_number"], r["sale_year"], r["real_estate_due"]) for r in rows] == [
         ("0101", "2025", "10.5"), ("0101", "2026", "20")]
     assert rows[1]["owner_s"].startswith("TESTOWNER A; TESTOWNER B\n")
+
+
+def test_section_field_and_pin_prefix_rebuild_the_layer_id(tmp_path: Path) -> None:
+    # A Counter Book that prints '0011-00000' under the heading 'City Of Test' for the layer's
+    # '206-0011-00000': the heading is kept on its rows and mapped to the municipality code; a
+    # heading the map does not name keeps the id as printed.
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/book.xlsx", portal=None, dataset=None,
+               released_on=None, county_fips="55111", section_field="municipality",
+               fill_down=["parcel_number", "owner_s"], skip_rows={"sale_year": r"^(?!\d{4}$)"},
+               year_dates=["sale_year"], date_field="sale_year",
+               uid=["parcel_number", "sale_year", "certificate_number"],
+               parcel={"kind": "pin", "field": "parcel_number", "county_fips": "55111",
+                       "prefix": {"field": "municipality",
+                                  "map": {"City Of Test": "206-", "Town of Test": "002-"}}},
+               parties=[{"role": "debtor", "name": "owner_s"}])  # fmt: skip
+    book = _xlsx([
+        ["Parcel Number", "Site Address", "Owner(s)", "  Sale Year", "  Certificate Number"],
+        ["", "City Of Test", "", "", ""],
+        ["0011-00000", "1 TEST ST", "TESTOWNER A", "2025", "11"],
+        ["", "", "", "2026", "12"],
+        ["", "Town of Test", "", "", ""],
+        ["0011-00000", "2 TEST ST", "TESTOWNER B", "2026", "13"],
+        ["", "Village of Elsewhere", "", "", ""],
+        ["0500-00000", "3 TEST ST", "TESTOWNER C", "2026", "14"],
+    ])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    out = _rows_of(cls, {"book.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "55111-206-0011-00000", "55111-206-0011-00000", "55111-002-0011-00000",
+        "55111-0500-00000"]  # fmt: skip
+    rows = json.loads(cls(_client({"book.xlsx": book})).fetch(
+        FetchRequest({"file": "all"})).content)["rows"]  # fmt: skip
+    assert [r["municipality"] for r in rows] == [
+        "City Of Test", "City Of Test", "Town of Test", "Village of Elsewhere"]
+    with pytest.raises(LienConfigError, match="prefix needs a field and a map"):
+        load_lien_config(_cfg(tmp_path, county_fips="55111", parcel={
+            "kind": "pin", "field": "p", "prefix": {"field": "m"}}))  # fmt: skip

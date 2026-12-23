@@ -2340,12 +2340,14 @@ STATES: dict[str, dict[str, Any]] = {
     # Wood transfer returns (eRETR copies: grantor, grantee, price) keyed as the same PARCELID.
     # Calumet, Clark, Lincoln, Manitowoc, Marathon, Ozaukee, Trempealeau and Walworth: each
     # county's Ascent Land Records Counter Book (delinquent tax certificates), parcel number
-    # = PARCELID (Trempealeau's without its dashes).
+    # = PARCELID (Trempealeau's without its dashes). Sauk and Shawano print it without the
+    # municipality code; the report's municipality heading maps to it (parcel prefix).
     "WI-COUNTIES": {"debtors": ["wi.wood.delinquent_taxes", "wi.calumet.delinquent_taxes",
                                 "wi.clark.delinquent_taxes", "wi.lincoln.delinquent_taxes",
                                 "wi.manitowoc.delinquent_taxes", "wi.marathon.delinquent_taxes",
                                 "wi.ozaukee.delinquent_taxes", "wi.trempealeau.delinquent_taxes",
-                                "wi.walworth.delinquent_taxes"],
+                                "wi.walworth.delinquent_taxes", "wi.sauk.delinquent_taxes",
+                                "wi.shawano.delinquent_taxes"],
                     "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS, "deeds": ["wi.wood.transfer_returns"]},
     "VA-RICHMOND": {"debtors": ["va.richmond.tax_delinquent"],
