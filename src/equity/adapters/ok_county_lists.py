@@ -4,6 +4,8 @@
   okco_delinquent   the September newspaper notice of real estate with taxes unpaid (68 O.S.
                     3106), a text PDF of seven columns a page: 'account / owner / Lot001
                     Blk002 / RE 2025 ...$1.00' under subdivision headings
+  okco_personal     the May newspaper notice of personal property taxes unpaid (68 O.S. 3102),
+                    a text PDF of three columns a page: 'OWNER / DBA TRADE NAME (account) 1.00'
   okco_excess       the resale excess money ledger (docs.oklahomacounty.org, ExcessMoney.asp)
   okco_owned        the county owned list (CountyOwnedList.asp): property no one bought at a
                     June resale
@@ -33,6 +35,13 @@ TAX = re.compile(r"(?:RE|SA|RF|(?:(?:RE|SA|RF) )?20[0-9]{2})"
 LEGAL = re.compile(r"(?:Lot|Blk)[0-9]")
 ISSUE = re.compile(r"([A-Z][a-z]+) ([0-9]{1,2}) & [0-9]{1,2}, (20[0-9]{2})")
 TOTALS = re.compile(r"(Count|Total): ?([0-9,]+)\.[0-9]{2}")
+PERSONAL_X = (18.0, 250.0, 482.0)
+PERSONAL_PAGE = re.compile(r"Page ([0-9]{1,2})\b")
+PERSONAL_ISSUE = re.compile(
+    r"Published in The Journal Record ([A-Z][a-z]+) ([0-9]{1,2}), (20[0-9]{2})"
+)
+PERSONAL_ROW = re.compile(r"(.*?)\s*\(([0-9]{7})\)\s*([0-9,]+\.[0-9]{2})")
+SECTIONS = ("BUSINESS PERSONAL", "BUSINESS PERSONAL FIRE", "PERSONAL ONLY", "PERSONAL ONLY FIRE")
 ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
 CELL = re.compile(r"<td\b[^>]*>(.*?)</td>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
@@ -118,6 +127,57 @@ def okco_delinquent(content: bytes) -> list[dict[str, Any]]:
     cents = sum(int(re.sub(r"[.,]", "", r["amount"])) for r in out)
     if totals.get("Count") != len(out) or abs(totals.get("Total", 0) * 100 - cents) > 100:
         raise ValueError(f"okco_delinquent: read {len(out)} rows and {cents} cents, the notice "
+                         f"prints {totals}")  # fmt: skip
+    return out
+
+
+def okco_personal(content: bytes) -> list[dict[str, Any]]:
+    """One dict per account and section: section (one of SECTIONS; a FIRE section repeats
+    accounts for the fire levy), account, owner, second_name (an entry's second line: 'DBA' and a
+    trade name, or a second name with no label), amount and list_date (publication). Every
+    line is printed twice in the file. The notice prints its own count and total; a reading
+    that does not equal both raises."""
+    texts = {(t.page, t.x, t.y, " ".join(t.text.split())) for t in page_texts(content)}
+    issued = next((m for x in texts if (m := PERSONAL_ISSUE.search(x[3]))), None)
+    if issued is None or issued[1] not in MONTHS:
+        return []
+    list_date = date(int(issued[3]), MONTHS.index(issued[1]), int(issued[2])).isoformat()
+    number: dict[int, int] = {}
+    lines = []
+    for page, x, y, text in texts:
+        if y > TOP:
+            m = PERSONAL_PAGE.search(text)
+            if m:
+                number[page] = int(m[1])
+        elif text:
+            column = min(range(3), key=lambda i: abs(PERSONAL_X[i] - x))
+            lines.append((page, column, -y, text))
+    if sorted(number.values()) != list(range(1, len({t.page for t in page_texts(content)}) + 1)):
+        raise ValueError("okco_personal: the notice's pages are not numbered 1 to the last")
+    section = None
+    names: list[str] = []
+    totals: dict[str, str] = {}
+    out: list[dict[str, Any]] = []
+    for *_, text in sorted((number[p], c, y, text) for p, c, y, text in lines):
+        total = re.fullmatch(r"(COUNT|TOTAL): *\$?([0-9.,]+)", text)
+        entry = PERSONAL_ROW.fullmatch(text)
+        if text in SECTIONS:
+            section, names = text, []
+        elif total:
+            totals[total[1]] = total[2]
+        elif section and entry:
+            names.append(entry[1])
+            out.append({
+                "section": section, "account": entry[2], "owner": names[0],
+                "second_name": " ".join(names[1:]) or None, "amount": entry[3],
+                "list_date": list_date,
+            })  # fmt: skip
+            names = []
+        elif section:
+            names.append(text)
+    cents = sum(int(re.sub(r"[.,]", "", r["amount"])) for r in out)
+    if totals != {"COUNT": f"{len(out):,}", "TOTAL": f"{cents // 100:,}.{cents % 100:02}"}:
+        raise ValueError(f"okco_personal: read {len(out)} rows and {cents} cents, the notice "
                          f"prints {totals}")  # fmt: skip
     return out
 

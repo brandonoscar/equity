@@ -11,7 +11,7 @@ import pytest
 from equity import refresh
 from equity.adapters import ok_county_lists
 from equity.adapters.base import Fetched
-from equity.adapters.ok_county_lists import okco_delinquent, okco_excess, okco_owned
+from equity.adapters.ok_county_lists import okco_delinquent, okco_excess, okco_owned, okco_personal
 from equity.adapters.pdf_table import Text
 from equity.adapters.registry import by_source_id
 from equity.matching.resolve import debt_kinds
@@ -19,6 +19,7 @@ from equity.matching.resolve import debt_kinds
 from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
 
 SIDS = {
+    "ok.oklahoma.personal_tax": "TAX_LIEN_STATE",
     "ok.oklahoma.tax_delinquent": "TAX_LIEN_STATE",
     "ok.oklahoma.excess_proceeds": "OTHER",
     "ok.oklahoma.county_owned": "OTHER",
@@ -72,6 +73,42 @@ def test_delinquent_notice_must_add_up(
         okco_delinquent(b"")
 
 
+def _personal(total: str = "$1,111.00", page: str = "Page 2 - x") -> list[Text]:
+    """Page 2 first in the file, every line printed twice, an entry running over a column."""
+    texts = [
+        Text(18.0, 1487.0, page, 0), Text(336.0, 1482.0, "LEGAL NOTICE TO THE PUBLIC", 0),
+        *_column(0, 18.0, "TESTOWNER D (0000004)  10.00", "PERSONAL ONLY FIRE",
+                 "TESTOWNER D (0000004)   1.00", f"TOTAL:      {total}", "COUNT:     4"),
+        Text(460.0, 1487.0, "   Thursday, May 21st, 2026 - Page 1", 1),
+        *_column(1, 23.5, "Published in The Journal Record May 21, 2026. Also appearing"),
+        *_column(1, 250.0, "BUSINESS PERSONAL", "TESTOWNER A", "DBA TEST CAFE  (0000001) 1,000.00",
+                 "TESTOWNER B"),
+        *_column(1, 482.0, "TEST SHOP (0000002)  100.00", "PERSONAL ONLY"),
+    ]  # fmt: skip
+    return texts + texts
+
+
+def test_personal_notice(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ok_county_lists, "page_texts", lambda _pdf: _personal())
+    a, b, c, d = okco_personal(b"")
+    assert a == {
+        "section": "BUSINESS PERSONAL", "account": "0000001", "owner": "TESTOWNER A",
+        "second_name": "DBA TEST CAFE", "amount": "1,000.00", "list_date": "2026-05-21",
+    }  # fmt: skip
+    assert (b["owner"], b["second_name"]) == ("TESTOWNER B", "TEST SHOP")
+    assert (c["section"], d["section"]) == ("PERSONAL ONLY", "PERSONAL ONLY FIRE")
+    assert c["account"] == d["account"] and d["amount"] == "1.00"
+
+
+@pytest.mark.parametrize("change", [{"total": "$1,111.01"}, {"page": "Page 3 - x"}])
+def test_personal_notice_must_add_up(
+    change: dict[str, str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(ok_county_lists, "page_texts", lambda _pdf: _personal(**change))
+    with pytest.raises(ValueError, match="okco_personal"):
+        okco_personal(b"")
+
+
 def _row(*cells: str) -> str:
     return "<tr>" + "".join(f"<td nowrap><font>\n {c}</font></td>" for c in cells) + "</tr>"
 
@@ -103,7 +140,8 @@ def test_recorded_fixture_and_wiring(sid: str, empty_db: duckdb.DuckDBPyConnecti
     rows = [(r.table, r.row) for r in by_source_id(sid)().normalize(f)]
     deeds = [r for t, r in rows if t == "instrument"]
     lots = [r["parcel_uid"] for t, r in rows if t == "instrument_parcel"]
-    assert {r["doc_type"] for r in deeds} == {SIDS[sid]} and len(lots) == len(deeds) == 12
+    assert {r["doc_type"] for r in deeds} == {SIDS[sid]} and len(deeds) == 12
+    assert len(lots) == (0 if sid.endswith("personal_tax") else 12)
     assert all(p.startswith("40109-R") for p in lots)
     rule = refresh.rule_for(sid, refresh.rules())
     assert rule is not None and rule.mode == "listing"
@@ -113,5 +151,7 @@ def test_recorded_fixture_and_wiring(sid: str, empty_db: duckdb.DuckDBPyConnecti
         assert debt_kinds()[sid] == "tax_delinquency" and stages == {"delinquent"}
     elif sid.endswith("excess_proceeds"):
         assert surplus == {"held", "paid"} and not stages
+    elif sid.endswith("personal_tax"):
+        assert debt_kinds()[sid] == "tax_delinquency" and not stages and not surplus
     else:
         assert stages == {"struck_off"} and not surplus

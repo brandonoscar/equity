@@ -1,0 +1,37 @@
+source_id: ok.oklahoma.personal_tax
+state: OK
+county_fips: "40109"   # Oklahoma County
+# Oklahoma County Treasurer's notice of delinquent personal property taxes (68 O.S. 3102 and
+# 3103), published each May and linked from the Treasurer's page as a 14-page text PDF: owner,
+# trade name, account and the amount due on 2026-05-11 for 2025 or prior years. 6,570 entries,
+# $11,102,874.23, published 2026-05-21; the rows read equal the count and total the notice prints, and
+# a reading that does not stops the build (ok_county_lists.okco_personal). Four sections:
+# business (5,050), business fire levy (32), personal only (1,444), personal only fire levy (44);
+# 69 accounts are in a section and again in its fire levy, with another amount.
+# The notice says a tax not paid within 30 days goes on the Treasurer's personal property tax lien
+# docket: this is the notice, not the docket, and a bill paid since May is still in the file. The
+# second line of an entry ('DBA' and a trade name, or a second name with no label) is kept as
+# printed and not made a debtor. No address, parcel or tax year is printed per entry. In no
+# matching run.
+api: listing
+parser: okco_personal
+url: https://oklahomacounty.org/Treasurer
+site_page: https://oklahomacounty.org/Treasurer
+sites:
+  Oklahoma: {county: Oklahoma, link: '/[^/]*(20[0-9]{2})[^/]*Personal[^/]*Publication[^/]*\.pdf'}
+row_key: [list_date, section, account]
+date_field: list_date
+uid: row_key
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Oklahoma County Treasurer delinquent personal property tax notice
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Oklahoma County Treasurer, person_names: false}
+extra_pii: [second_name]
+terms:
+  url: https://oklahomacounty.org/Terms-of-Use
+  summary: "Oklahoma County, OK website, public, no login, CAPTCHA or fee. Its Terms-of-Use page (a privacy and accessibility statement, read in full 2026-12-23) has no reproduction, commercial-use, automation or bulk limit. robots.txt of oklahomacounty.org and www.oklahomacounty.org: one * group that bars admin and system folders, not the pages used, and names no Claude crawler; docs.oklahomacounty.org has none (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -119,7 +119,8 @@ rules:
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds,
-            ok.oklahoma.tax_delinquent, ok.oklahoma.excess_proceeds, ok.oklahoma.county_owned]
+            ok.oklahoma.tax_delinquent, ok.oklahoma.excess_proceeds, ok.oklahoma.county_owned,
+            ok.oklahoma.personal_tax]
     every_hours: 168
     mode: listing
     listing_table: instrument
