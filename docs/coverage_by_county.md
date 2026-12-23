@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1566). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -21,7 +21,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 22 | 43 | 11 | recorder (12), court (7), tax (7), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -342,6 +342,8 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Hillsborough County | 12057 | Court cases | `fl.hillsborough.civil.filings` | bulk | free | by hand |  |  |  |  |  |
 | Hillsborough County | 12057 | Court cases | `fl.hillsborough.garnishment` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Indian River County | 12061 | Recorder index | `fl.indian_river.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lee County | 12071 | Tax | `fl.cape_coral.assessment_payoffs` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Lee County | 12071 | Liens / other debts | `fl.cape_coral.code_enforcement_balances` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lee County | 12071 | Liens / other debts | `fl.lee.nuisance_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lee County | 12071 | Other | `fl.cape_coral.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lee County | 12071 | Other | `fl.lee.surplus_lands` | arcgis | free | every 24 h, listing |  |  |  |  |  |

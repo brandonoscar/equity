@@ -492,6 +492,8 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "variance_type",
         "lots_proposed",
         "units_proposed",
+        # V0062: the mortgage a sales file lists with the sale.
+        "sale_mortgage",
     ),
     # V0061: what a tax roll's bank / lender column holds (adapters/lender_listing.py).
     ("parcel_lender_listing", "listing_kind"): (

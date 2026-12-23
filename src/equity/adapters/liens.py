@@ -583,7 +583,8 @@ def _check_amendments(path: Path, spec: Any) -> None:
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
 FACT_NUMBER = frozenset({"penalty_imposed", "paid_amount", "outstanding_mortgage",
                          "parcels_in_sale", "square_feet", "dwelling_units", "units_added",
-                         "units_removed", "lots_proposed", "units_proposed"})  # fmt: skip
+                         "units_removed", "lots_proposed", "units_proposed",
+                         "sale_mortgage"})  # fmt: skip
 FACT_DATE = frozenset({"case_status_on", "case_approved_on", "hearing_on"})
 
 
