@@ -1,0 +1,231 @@
+{
+ "layer": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003",
+ "rows": [
+  {
+   "OBJECTID": 1573800,
+   "ParcelNum": "032 137",
+   "Tax_Deed_Book": "12257",
+   "Tax_Deed_Page": "241",
+   "Tax_Last_Sale_Date": "11/12/2019",
+   "Tax_SaleAmount": 107900.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573853,
+   "ParcelNum": "053 312",
+   "Tax_Deed_Book": "12262",
+   "Tax_Deed_Page": "227",
+   "Tax_Last_Sale_Date": "11/13/2019",
+   "Tax_SaleAmount": 72000.0,
+   "Tax_SaleInstrument": "MORE3"
+  },
+  {
+   "OBJECTID": 1573862,
+   "ParcelNum": "067 695",
+   "Tax_Deed_Book": "11982",
+   "Tax_Deed_Page": "059",
+   "Tax_Last_Sale_Date": "05/31/2019",
+   "Tax_SaleAmount": 295000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573885,
+   "ParcelNum": "074 003V",
+   "Tax_Deed_Book": "12233",
+   "Tax_Deed_Page": "227",
+   "Tax_Last_Sale_Date": "10/29/2019",
+   "Tax_SaleAmount": 125000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573888,
+   "ParcelNum": "074 003U",
+   "Tax_Deed_Book": "12159",
+   "Tax_Deed_Page": "023",
+   "Tax_Last_Sale_Date": "09/12/2019",
+   "Tax_SaleAmount": 123500.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573890,
+   "ParcelNum": "074 003T",
+   "Tax_Deed_Book": "12159",
+   "Tax_Deed_Page": "189",
+   "Tax_Last_Sale_Date": "09/13/2019",
+   "Tax_SaleAmount": 125000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573904,
+   "ParcelNum": "067 711",
+   "Tax_Deed_Book": "12170",
+   "Tax_Deed_Page": "053",
+   "Tax_Last_Sale_Date": "09/20/2019",
+   "Tax_SaleAmount": 250000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573922,
+   "ParcelNum": "067 719",
+   "Tax_Deed_Book": "12122",
+   "Tax_Deed_Page": "238",
+   "Tax_Last_Sale_Date": "08/02/2019",
+   "Tax_SaleAmount": 240000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573944,
+   "ParcelNum": "053 286",
+   "Tax_Deed_Book": "11943",
+   "Tax_Deed_Page": "255",
+   "Tax_Last_Sale_Date": "05/10/2019",
+   "Tax_SaleAmount": 98000.0,
+   "Tax_SaleInstrument": "MHS"
+  },
+  {
+   "OBJECTID": 1573973,
+   "ParcelNum": "062 3245",
+   "Tax_Deed_Book": "12071",
+   "Tax_Deed_Page": "104",
+   "Tax_Last_Sale_Date": "07/26/2019",
+   "Tax_SaleAmount": 168900.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573995,
+   "ParcelNum": "033 007D",
+   "Tax_Deed_Book": "12263",
+   "Tax_Deed_Page": "275",
+   "Tax_Last_Sale_Date": "11/14/2019",
+   "Tax_SaleAmount": 195000.0,
+   "Tax_SaleInstrument": "MORE2"
+  },
+  {
+   "OBJECTID": 1573997,
+   "ParcelNum": "032 146",
+   "Tax_Deed_Book": "12102",
+   "Tax_Deed_Page": "216",
+   "Tax_Last_Sale_Date": "07/26/2019",
+   "Tax_SaleAmount": 115000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574013,
+   "ParcelNum": "074 003S",
+   "Tax_Deed_Book": "12159",
+   "Tax_Deed_Page": "213",
+   "Tax_Last_Sale_Date": "09/13/2019",
+   "Tax_SaleAmount": 129000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574046,
+   "ParcelNum": "066 797",
+   "Tax_Deed_Book": "11872",
+   "Tax_Deed_Page": "221",
+   "Tax_Last_Sale_Date": "03/22/2019",
+   "Tax_SaleAmount": 89900.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574060,
+   "ParcelNum": "074B103",
+   "Tax_Deed_Book": "11915",
+   "Tax_Deed_Page": "026",
+   "Tax_Last_Sale_Date": "04/26/2019",
+   "Tax_SaleAmount": 95900.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574102,
+   "ParcelNum": "079 181",
+   "Tax_Deed_Book": "11976",
+   "Tax_Deed_Page": "221",
+   "Tax_Last_Sale_Date": "05/24/2019",
+   "Tax_SaleAmount": 294900.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574111,
+   "ParcelNum": "G02 012C",
+   "Tax_Deed_Book": "12239",
+   "Tax_Deed_Page": "004",
+   "Tax_Last_Sale_Date": "10/25/2019",
+   "Tax_SaleAmount": 2942186.0,
+   "Tax_SaleInstrument": "QC"
+  },
+  {
+   "OBJECTID": 1574152,
+   "ParcelNum": "062 1213",
+   "Tax_Deed_Book": "11913",
+   "Tax_Deed_Page": "237",
+   "Tax_Last_Sale_Date": "04/16/2019",
+   "Tax_SaleAmount": 137000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574165,
+   "ParcelNum": "060 1056",
+   "Tax_Deed_Book": "12150",
+   "Tax_Deed_Page": "004",
+   "Tax_Last_Sale_Date": "08/15/2019",
+   "Tax_SaleAmount": 360000.0,
+   "Tax_SaleInstrument": "CORP"
+  },
+  {
+   "OBJECTID": 1574192,
+   "ParcelNum": "077H727",
+   "Tax_Deed_Book": "12318",
+   "Tax_Deed_Page": "093",
+   "Tax_Last_Sale_Date": "12/16/2019",
+   "Tax_SaleAmount": 300000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574210,
+   "ParcelNum": "051 994",
+   "Tax_Deed_Book": "11891",
+   "Tax_Deed_Page": "032",
+   "Tax_Last_Sale_Date": "04/09/2019",
+   "Tax_SaleAmount": 215255.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574246,
+   "ParcelNum": "067D024",
+   "Tax_Deed_Book": "12147",
+   "Tax_Deed_Page": "262",
+   "Tax_Last_Sale_Date": "09/10/2019",
+   "Tax_SaleAmount": 187500.0,
+   "Tax_SaleInstrument": "ESTAT"
+  },
+  {
+   "OBJECTID": 1574277,
+   "ParcelNum": "G18 128",
+   "Tax_Deed_Book": "12224",
+   "Tax_Deed_Page": "032",
+   "Tax_Last_Sale_Date": "10/16/2019",
+   "Tax_SaleAmount": 155531.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574342,
+   "ParcelNum": "062 1236",
+   "Tax_Deed_Book": "11905",
+   "Tax_Deed_Page": "177",
+   "Tax_Last_Sale_Date": "04/18/2019",
+   "Tax_SaleAmount": 98000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1574394,
+   "ParcelNum": "073K243",
+   "Tax_Deed_Book": "12310",
+   "Tax_Deed_Page": "223",
+   "Tax_Last_Sale_Date": "12/02/2019",
+   "Tax_SaleAmount": 205000.0,
+   "Tax_SaleInstrument": "FMV"
+  }
+ ],
+ "where": "(Tax_SaleAmount > 0 AND (Tax_SaleInstrument IS NULL OR Tax_SaleInstrument <> 'LEASE') AND (Tax_Last_Sale_Date NOT LIKE '%/2016%' OR Tax_Last_Sale_Date IN ('12/11/2016', '12/12/2016', '12/13/2016', '12/14/2016', '12/15/2016', '12/16/2016', '12/17/2016', '12/18/2016', '12/19/2016', '12/20/2016', '12/21/2016', '12/22/2016', '12/23/2016', '12/24/2016', '12/25/2016', '12/26/2016', '12/27/2016', '12/28/2016', '12/29/2016', '12/30/2016', '12/31/2016'))) AND (Tax_Last_Sale_Date LIKE '%/2019 %' OR Tax_Last_Sale_Date LIKE '%/2019')"
+}
