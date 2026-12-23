@@ -221,6 +221,16 @@ rules:
     every_hours: 720
     mode: listing
     listing_table: instrument
+  # New Jersey towns' tax sale certificates and overdue tax (equity.adapters.nj_wipp). A redeemed
+  # certificate or paid quarter leaves the page. A town takes 2 to 8 hours to walk: monthly.
+  - match: [nj.bridgeton.municipal_tax_liens,
+            nj.east_orange.municipal_tax_liens,
+            nj.hammonton.municipal_tax_liens,
+            nj.millville.municipal_tax_liens,
+            nj.pleasantville.municipal_tax_liens]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
   # Virginia treasurers' overdue real estate tickets (equity.adapters.va_treasurer). A paid ticket
   # leaves the list. A county takes 6 to 20 hours to walk, so quarterly dated copies.
   - match: [va.buchanan.delinquent_taxes,

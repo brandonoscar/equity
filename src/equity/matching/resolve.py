@@ -2725,7 +2725,12 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.middlesex.sheriff_sales", "nj.monmouth.sheriff_sales",
                        "nj.morris.sheriff_sales", "nj.passaic.sheriff_sales",
                        "nj.salem.sheriff_sales", "nj.union.sheriff_sales",
-                   "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale"],
+                   "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale",
+                       "nj.bridgeton.municipal_tax_liens",
+                       "nj.east_orange.municipal_tax_liens",
+                       "nj.hammonton.municipal_tax_liens",
+                       "nj.millville.municipal_tax_liens",
+                       "nj.pleasantville.municipal_tax_liens"],
            "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS,
            # Every recorded deed's SR1A (price, transfer fee, lots; names published blank).
            "deeds": ["nj.treasury.sr1a"]},
