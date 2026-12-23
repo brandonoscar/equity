@@ -326,6 +326,18 @@ nm.grant.recorder_index:
 ut.iron.recorder_index:
   min_interval_s: 3.0
 
+nc.johnston.recorder_index:
+  min_interval_s: 3.0
+
+ut.box_elder.recorder_index:
+  min_interval_s: 3.0
+
+ut.kane.recorder_index:
+  min_interval_s: 3.0
+
+ut.sevier.recorder_index:
+  min_interval_s: 3.0
+
 ut.summit.recorder_index:
   min_interval_s: 3.0
 
