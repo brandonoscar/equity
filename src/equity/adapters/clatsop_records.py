@@ -138,40 +138,46 @@ class ClatsopRecords(DayIndexAdapter):
             raise SearchRefused(f"{self.source_id}: no instruments list in the answer to {day}")
         return rows
 
-    def _letter(self, prefix: str, day: date) -> tuple[list[Mapping[str, Any]], int]:
-        """Every row whose last name starts with `prefix`, and the searches asked. An answer at
-        the cap is asked again one character deeper (A: AA .. A/); the deeper answers must
-        hold every instrument of the capped one, else a name continues with a character not asked
-        and the day is refused, not loaded short."""
+    def _letter(
+        self, prefix: str, day: date
+    ) -> tuple[list[Mapping[str, Any]], int, list[Mapping[str, Any]]]:
+        """Every row whose last name starts with `prefix`, the searches asked, and the rows of
+        any answer that reached the cap. A capped answer is asked again one character deeper
+        (A: AA .. A/)."""
         rows = self._ask(prefix, day)
         if len(rows) < CAP:
-            return rows, 1
+            return rows, 1, []
         if len(prefix) > 1:
             raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
                                 "cap; the day is not loaded short")  # fmt: skip
         deeper: list[Mapping[str, Any]] = []
         asked = 1
         for c in SECOND:
-            got, n = self._letter(prefix + c, day)
+            got, n, _ = self._letter(prefix + c, day)
             deeper += got
             asked += n
-        # By instrument: a row's `id` is the answer's own row number and differs between
-        # searches; an instrument comes with all its parties in any search that finds it.
-        have = {r.get("instrument_id") for r in deeper}
-        if any(r.get("instrument_id") not in have for r in rows):
-            raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
-                                "cap and the split searches miss some of its rows")  # fmt: skip
-        return deeper, asked
+        return deeper, asked, rows
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         # all_pages False (health, fixtures): the vowels only, a part of the day.
         prefixes = PREFIXES if all_pages else "AEIOU"
         rows: list[Mapping[str, Any]] = []
+        capped: list[Mapping[str, Any]] = []
         asked = 0
         for p in prefixes:
-            got, n = self._letter(p, day)
+            got, n, cut = self._letter(p, day)
             rows.extend(got)
+            capped.extend(cut)
             asked += n
+        # Every instrument of a capped answer must come back in the day's other answers (by
+        # instrument: a row's `id` is the answer's own row number). A search also matches a
+        # name it does not return (Clatsop's tax warrants answer R with only the collector's
+        # name), so the check is against the whole day, not the split alone; one missing
+        # refuses the day rather than load it short.
+        have = {r.get("instrument_id") for r in rows}
+        if any(r.get("instrument_id") not in have for r in capped):
+            raise SearchRefused(f"{self.source_id}: a capped answer on {day} holds instruments "
+                                "the split searches miss")  # fmt: skip
         docs = merge_rows(rows, day)
         return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=None,
                          pages=asked, docs=docs)  # fmt: skip
