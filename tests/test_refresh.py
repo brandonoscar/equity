@@ -60,6 +60,9 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
                # copy, read 2026-11-30, is kept.
                "co.saguache.tax_lien_sale",
+               # Each year's list replaces the last at the same address and prints no date: the
+               # config's sale date and the file are renewed together by hand each May.
+               "md.frederick.tax_sale",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip
 
 

@@ -88,6 +88,8 @@ Config keys:
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
+  first_filled        file apis: {new field: [fields]}: the first of the fields the row fills
+                      (after the date rewrites), e.g. the sale date, else the transfer date
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
@@ -1680,6 +1682,8 @@ class LienAdapter(Adapter):
                 out[f] = us_date(out.get(f))
             for f in cfg.get("us_short_dates") or ():
                 out[f] = us_short_date(out.get(f), datetime.now(UTC).date())
+            for name, fields in (cfg.get("first_filled") or {}).items():
+                out[name] = next((v for v in (out.get(f) for f in fields) if v), None)
             if split:
                 parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():

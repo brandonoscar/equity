@@ -716,3 +716,11 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_carroll_surplus_dates_by_transfer_when_no_sale_date_is_printed() -> None:
+    out = _fixture_rows("md.carroll.surplus_funds")
+    dates = {str(r["recorded_on"]) for t, r in out if t == "instrument"}
+    assert {"1972-05-05", "1982-12-15"} <= dates  # a sale date; a row with only a transfer date
+    uids = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "24013-0702180300" in uids and all(len(u) == 16 for u in uids)

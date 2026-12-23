@@ -2648,7 +2648,8 @@ STATES: dict[str, dict[str, Any]] = {
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
-                    "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes"],
+                    "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes",
+                    "va.roanoke_county.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
@@ -2705,7 +2706,7 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.williamson.parcels", "tx.travis.parcels"],
                     "record_owners": ["tx.collin.cad_building_permits"]},
     "MD-COUNTIES": {"debtors": ["md.mhic.guaranty_fund_awards",
-                    "md.st_marys.tax_sale"], "courts": FEDERAL_COURTS,
+                    "md.st_marys.tax_sale", "md.frederick.tax_sale"], "courts": FEDERAL_COURTS,
                     "owners": ["md.anne_arundel.parcels", "md.baltimore_county.parcels",
                                "md.carroll.parcels", "md.charles.parcels", "md.dorchester.parcels",
                                "md.harford.parcels", "md.montgomery.parcels",
