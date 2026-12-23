@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1566). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1573). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -20,7 +20,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
-| DE | 3 | 3 | 7 | 11 | parcels (3), recorder (2), court (2) | parcels (1), tax (2), other (8) |
+| DE | 3 | 3 | 7 | 12 | parcels (3), recorder (2), court (2) | parcels (1), tax (2), other (9) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 21 | 66 | 6 | parcels (15), recorder (4), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 23 | 71 | 6 | parcels (15), recorder (4), sales (9), court (16), tax (17), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
@@ -61,7 +61,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
-| WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
+| WV | 55 | 36 | 36 | 3 | parcels (1), recorder (34), tax (1) | parcels (1), tax (2) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
 ## Federal and national sources
@@ -306,6 +306,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | (state) | 10 | Other | `de.revenue.business_licenses` | api | free | by hand |  |  |  |  |  |
 | (state) | 10 | Other | `de.revenue.historical_business_licenses` | api | free | by hand |  |  |  |  |  |
 | (state) | 10 | Other | `de.sos.notaries` | api | free | by hand |  |  |  |  |  |
+| (state) | 10 | Other | `de.superior_court.sheriff_sale_surplus` | html | free | every 168 h, listing |  |  |  |  |  |
 | Kent County | 10001 | Parcels / owners | `de.kent.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | New Castle County | 10003 | Parcels / owners | `de.newcastle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | New Castle County | 10003 | Recorder index | `de.newcastle.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1260,7 +1261,9 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | Bucks County | 42017 | Parcels / owners | `pa.bucks.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 42019 | Recorder index | `pa.butler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Butler County | 42019 | Court cases | `pa.butler.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Carbon County | 42025 | Sales / transfers | `pa.carbon.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Carbon County | 42025 | Tax | `pa.carbon.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Carbon County | 42025 | Tax | `pa.carbon.repository_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Chester County | 42029 | Parcels / owners | `pa.chester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chester County | 42029 | Recorder index | `pa.chester.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Chester County | 42029 | Sales / transfers | `pa.chester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1279,12 +1282,14 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | Lancaster County | 42071 | Court cases | `pa.lancaster.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Lehigh County | 42077 | Court cases | `pa.lehigh.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Luzerne County | 42079 | Parcels / owners | `pa.luzerne.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lycoming County | 42081 | Tax | `pa.lycoming.judicial_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Mercer County | 42085 | Parcels / owners | `pa.mercer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Parcels / owners | `pa.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Sales / transfers | `pa.montgomery.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Court cases | `pa.montgomery.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Montgomery County | 42091 | Tax | `pa.montgomery.judicial_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Montgomery County | 42091 | Tax | `pa.montgomery.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Northampton County | 42095 | Court cases | `pa.northampton.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Philadelphia County | 42101 | Parcels / owners | `pa.philadelphia.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Philadelphia County | 42101 | Recorder index | `pa.philadelphia.rtt` | api | free | by hand | not stated |  |  |  |  |
 | Philadelphia County | 42101 | Court cases | `pa.philadelphia.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1296,6 +1301,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | Philadelphia County | 42101 | Other | `pa.philadelphia.demolitions` | api | free | by hand |  |  |  |  |  |
 | Philadelphia County | 42101 | Other | `pa.philadelphia.permits` | api | free | by hand |  |  |  |  |  |
 | Philadelphia County | 42101 | Other | `pa.philadelphia.violations` | api | free | by hand |  |  |  |  |  |
+| Pike County | 42103 | Sales / transfers | `pa.pike.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pike County | 42103 | Tax | `pa.pike.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Parcels / owners | `pa.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 42125 | Court cases | `pa.washington.sheriff_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1675,6 +1681,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 54 | Parcels / owners | `wv.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 54 | Tax | `wv.sao.certified_lands` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 54 | Tax | `wv.statewide.delinquent` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Boone County | 54005 | Recorder index | `wv.boone.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Brooke County | 54009 | Recorder index | `wv.brooke.recorder_index` | html | free | by hand | not stated |  |  |  |  |
