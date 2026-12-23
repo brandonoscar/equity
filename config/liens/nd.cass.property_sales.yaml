@@ -1,0 +1,55 @@
+source_id: nd.cass.property_sales
+state: ND
+county_fips: "38017"
+# Cass County ND "CassSales" (the county's map server, Public/CassSales layer 0; 12,578 rows on
+# 2026-12-23): the county's sale list outside Fargo (West Fargo is about two thirds), nearly all
+# from 2010 on, with the seller, buyer, recorder's document number, deed kind, date and price.
+# Only sales the county judged usable are here (arm's-length, partly built, vacant land), so
+# family transfers and foreclosures are missing.
+# Most references list North Dakota as a state whose deeds need not state the price, so a priced
+# sale list is scarce there.
+# AdjSale_Amnt is on every row and is the price read; Sale_Amnt is on 3,770 rows and differs from
+# it on 1,071 of them (the county's adjustment, e.g. for personal property), kept in the raw row.
+# DocNo is blank on 1,417 rows, so the parcel and date are part of the key: a sale of two parcels
+# is two instruments with the same document number (48 numbers repeat).
+# Names are as the county typed them ('GARY & DIANE DOE' or 'DOE, GARY').
+# Parcels: nd.statewide.parcels stores the id without its leading zero; all 300 of a random
+# sample are on that roll once the zero is dropped.
+api: arcgis
+layer_url: https://gisweb.casscountynd.gov/arcgis/rest/services/Public/CassSales/MapServer/0
+where: "Sale_Date > DATE '1900-01-02'"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELPIN, NUTC, Sale_Type, Sale_Date, DocNo, Sale_Amnt, AdjSale_Amnt,
+         MultiParc_Sale, Grantor, Grantee]
+date_field: Sale_Date
+single_partition: true
+uid: [PARCELPIN, Sale_Date, DocNo]
+doc_type:
+  field: Sale_Type
+  map:
+    DEED: DEED
+    WD: DEED                      # warranty deed
+    SPWD: DEED                    # special warranty deed
+    SPECIAL WARRANTY DEED: DEED
+    QUIT CLAIM: DEED
+    PERSONAL REP: DEED            # personal representative's deed
+    DEATH & PERSONAL REP: DEED
+    PRD: DEED
+    TRUSTEES DEED: DEED
+    TRUSD: DEED
+    AFFIDAVIT: AFFIDAVIT
+    CONTRACT: LAND_CONTRACT
+  default: OTHER                  # imported sales and codes the county does not name
+doc_type_raw: {field: Sale_Type}
+consideration: AdjSale_Amnt
+facts: {sale_validity: NUTC}
+parties:
+  - {role: grantor, name: Grantor}
+  - {role: grantee, name: Grantee}
+parcel: {kind: pin, field: PARCELPIN, lstrip_zeros: true, county_fips: "38017"}
+terms:
+  url: https://gisweb.casscountynd.gov/arcgis/rest/services/Public/CassSales/MapServer
+  summary: "Cass County ND public MapServer (Public/CassSales), no token, free, no login. Description, copyrightText and use constraints empty. gisweb.casscountynd.gov/robots.txt redirects to a page that answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

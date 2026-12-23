@@ -36,6 +36,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | ID | `id.bear_lake.property_transfers` | Bear Lake County | every transfer | most from 2000 on | 32,652 (718 priced) | seller, buyer | `ID` |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
+| IA | `ia.johnson.iowa_city_sales` | Iowa City | every listed sale | most from 1995 on | 37,283 (34,689 sales, one row per parcel) | sellers, buyers | `IA` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
@@ -44,6 +45,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
+| ND | `nd.cass.property_sales` | Cass County outside Fargo | sales the county judged usable | most from 2010 on | 12,578 | seller, buyer | `ND` |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
@@ -110,6 +112,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
+| NC | `nc.guilford.last_sale` | `nc.statewide.parcels` | 159,635 (223,605) | `PKG_SALE_DATE` (date field) | `PKG_SALE_PRICE` | none (the layer's deed book and page belong to the current deed) | none | `NC` |
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
 | OH | `oh.fairfield.last_sale` | `oh.fairfield.parcels` | 69,468 (75,141) | `SALEDT` (date field) | `PRICE` | `INSTRUNO`, `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
@@ -193,7 +196,7 @@ Feb. 2025); the statutes were not read in this batch.
 | MO | no statewide disclosure; some counties (sources name St. Louis County and Jackson County) require it | no price loaded |
 | MT | realty transfer certificate to the state; price not public | `mt.statewide.parcels`, no price |
 | NM | sworn transfer declaration to the assessor; not public | no price |
-| ND | listed as non-disclosure by most sources (one says it changed in 2013) | `nd.statewide.parcels`, no price column |
+| ND | listed as non-disclosure by most sources (one says it changed in 2013) | `nd.statewide.parcels`, no price column; `nd.cass.property_sales` has prices for Cass County outside Fargo |
 | TX | no price disclosure; appraisal districts' sale data are confidential | CAD rolls and `tx.harris.clerk.rp` carry no price |
 | UT | no price disclosure | `ut.utah.recorder_index` carries no price |
 | WY | statement of consideration to the assessor; not public | `wy.statewide.parcels` (its fields were not listed: the layer did not answer on 2026-12-10) |
