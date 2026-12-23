@@ -1069,8 +1069,8 @@ Cost model as the source rows state it: free (1635). Adapters never log in or pa
 | Dutchess County | 36027 | Recorder index | `ny.dutchess.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Recorder index | `ny.erie.clerk_index` | api | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Tax | `ny.erie.in_rem_delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
-| Nassau County | 36059 | Tax | `ny.nassau.delinquent_general_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
-| Nassau County | 36059 | Tax | `ny.nassau.delinquent_school_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Nassau County | 36059 | Tax | `ny.nassau.delinquent_general_taxes` | bulk | free | by hand |  |  |  |  |  |
+| Nassau County | 36059 | Tax | `ny.nassau.delinquent_school_taxes` | bulk | free | by hand |  |  |  |  |  |
 | New York County | 36061 | Court cases | `ny.nyc.evictions` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Court cases | `ny.nyc.hpd_litigation` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Tax | `ny.nyc.dof_property_tax_refunds` | api | free | every 720 h, rebuild |  |  |  |  |  |
