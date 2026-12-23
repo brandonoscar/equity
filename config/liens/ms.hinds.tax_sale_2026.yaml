@@ -1,0 +1,61 @@
+source_id: ms.hinds.tax_sale_2026
+state: MS
+county_fips: "28049"   # Hinds County (Jackson, Clinton)
+# Hinds County, MS 2026 tax sale: the Tax Collector's legal notice (Miss. Code 27-41-55) as printed
+# in The Mississippi Link, second printing (August 13-26, 2026), eight PDFs: sections B-H for the
+# First Judicial District, I for the Second. Each entry has the owner, parcel number and tax year,
+# street, legal description, and the county, city and school tax with interest and fees owed for
+# 2025, for the online sale of August 31, 2026. Unpaid Mississippi property tax is a lien on the
+# land; a senior lien, not a judgment. The notice does not say which parcels were paid before the
+# sale, sold, or redeemed since. Columns break words with a hyphen, so a rejoined name can lose a
+# hyphen of its own. The county's own spreadsheet is in a folder its robots.txt closes. One-off:
+# next year's notice is a new set of files. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://themississippilink.com/tax-sale-parcels/
+link_from:
+  page: https://themississippilink.com/tax-sale-parcels/
+  pattern: '/2026/08/2026-Tax-Sale-Parcels-[B-I]-1\.pdf$'
+  all: true
+header: (every line)
+pdf_blocks:
+  columns: '^#[A-Z0-9]'
+  start: '^ *#'
+  drop: '(?i)tax sale parcels|august 13 *- *26|mississippi link|^ *[B-I][0-9]{1,2} *$'
+  join_hyphens: true
+  fields:
+    owner: '^ ?# ?(.+?) ?[0-9]+-[0-9A-Z]+(?:-[0-9A-Z]+)* ?/ ?20[0-9]{2}'
+    parcel_id: '([0-9]+-[0-9A-Z]+(?:-[0-9A-Z]+)*) ?/ ?20[0-9]{2}'
+    tax_year: '[0-9]-[0-9A-Z-]+ ?/ ?(20[0-9]{2})'
+    item: '/ ?20[0-9]{2} (?:- )?([0-9]+) ?(?:•|LOCATION)'
+    location: 'LOCATION: ?0*([1-9][0-9]* [^•]+?) ?•'
+    total: 'TOTAL TAX & ?FEES ?\$ ?([0-9,]+\.[0-9]{2})'
+  require: [parcel_id, tax_year, total]
+listed_on: list_on
+list_date: 2026-08-05   # the Tax Collector's date on the notice
+date_field: list_on
+uid: [parcel_id, tax_year, item]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Hinds County notice of tax collector's sale (2025 tax)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, state_const: MS}   # the parcel, not a mailing address
+  - {role: creditor, const: Hinds County Tax Collector, person_names: false}
+# '4968-516-5' is ms.statewide.parcels '049680000516000005': 5, 7 and 6 digits.
+parcel:
+  kind: pin
+  field: parcel_id
+  county_fips: "28049"
+  rewrite:
+    - {pattern: '^([0-9]+)-([0-9]+)$', replace: '\1-\2-0'}
+    - {pattern: '^([0-9]+)-([0-9]+)-([0-9]+)$', replace: '0000\1-000000\2-00000\3'}
+    - {pattern: '^0*([0-9]{5})-0*([0-9]{7})-0*([0-9]{6})$', replace: '\1\2\3'}
+extra_pii: [location]
+terms:
+  url: https://themississippilink.com/tax-sale-parcels/
+  summary: "Hinds County MS Tax Collector's statutory public notice, free PDFs on the printing newspaper's site, no login, CAPTCHA or fee. The site has no terms of use page, only a copyright line (read 2026-12-23); only the notice's facts are taken. themississippilink.com/robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

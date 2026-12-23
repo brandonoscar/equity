@@ -2352,6 +2352,8 @@ STATES: dict[str, dict[str, Any]] = {
     "MS-HARRISON": {"debtors": ["ms.harrison.tax_sale_2026", "ms.harrison.tax_sale_parcels"],
                     "owners": ["ms.statewide.parcels"],
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    "MS-HINDS": {"debtors": ["ms.hinds.tax_sale_2026"], "owners": ["ms.statewide.parcels"],
+                 "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "AZ-PIMA": {"debtors": ["az.tucson.code_liens"], "owners": ["az.pima.parcels"],
                 "courts": FEDERAL_COURTS},
     "PA-WASHINGTON": {"debtors": ["pa.washington.sheriff_sales"],

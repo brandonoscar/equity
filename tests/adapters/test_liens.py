@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 import yaml
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
     LienConfigError,
@@ -20,6 +21,7 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    pdf_block_rows,
 )
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
@@ -758,6 +760,15 @@ def test_pin_rewrite_and_backslash_links(tmp_path: Path) -> None:
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
         "37067-6835-96-8778.00"
     ]
+
+
+def test_broken_words_and_numbers_are_rejoined(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Newspaper columns: 'WIL-' over 'LIAMS' is one word, '432-' over '174' keeps its hyphen."""
+    lines = ["#TESTOWNER WIL-", "LIAMS 432- ", "174/2025 1 - ", "TOTAL $5.00"]
+    monkeypatch.setattr(liens, "_block_lines", lambda *a: [
+        [liens.Text(0.0, -float(i), ln, 0)] for i, ln in enumerate(lines)])  # fmt: skip
+    spec = {"start": "^#", "join_hyphens": True, "fields": {"all": "(.*)"}}
+    assert pdf_block_rows(b"", spec)[1] == ["#TESTOWNER WILLIAMS 432-174/2025 1 - TOTAL $5.00"]
 
 
 def test_a_list_of_rewrites_pads_a_parcel_id(tmp_path: Path) -> None:

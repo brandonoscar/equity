@@ -71,7 +71,9 @@ Config keys:
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position).
+                      spaces between columns are kept so fields can be cut by position) and
+                      join_hyphens (true: newspaper columns that break words: 'JACK-' over 'SON'
+                      reads JACKSON, and a number keeps its hyphen, '432-' over '174' = 432-174).
                       end (a regex, in place of start): the block ends with the line matching
                       it (a parcel's total printed under its owner and years), and the next
                       line read begins the next one; lines after the last match, or above a
@@ -937,12 +939,19 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
+    hyphens = bool(spec.get("join_hyphens"))
     lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
         for ln in (c for c in chunk if c.strip()):
-            if parts:
+            broken = (
+                re.search(r"([A-Za-z0-9])-$", parts[-1].rstrip()) if hyphens and parts else None
+            )
+            if broken and re.match(r"\s*[A-Za-z0-9]", ln):
+                letters = broken[1].isalpha() and ln.lstrip()[0].isalpha()
+                parts[-1] = parts[-1].rstrip()[:-1] if letters else parts[-1].rstrip()
+            elif parts:
                 parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
             if spaced:  # a fixed-width report: the spaces between columns are kept
                 parts.append(ln.rstrip())
