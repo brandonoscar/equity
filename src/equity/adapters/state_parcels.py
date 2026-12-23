@@ -352,6 +352,10 @@ class StateConfig:
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict) and "join" in spec:
                 mapped |= {str(x) for x in spec["join"]}
+            elif isinstance(spec, dict) and "first_of" in spec:  # e.g. [Mail2_Addr, Mail_Addr]
+                mapped |= {str(x) for x in spec["first_of"]}
+            elif isinstance(spec, dict) and "match" in spec:
+                mapped |= {str(x) for x in _match_columns(spec["match"])}
         return tuple(sorted(mapped | set(self.extra_pii)))
 
 

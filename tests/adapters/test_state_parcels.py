@@ -787,6 +787,15 @@ def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:
     assert {"OWN", "A1", "A2"} <= set(cls.pii_fields)
 
 
+def test_first_of_and_match_columns_of_a_pii_field_are_all_pii(tmp_path: Path) -> None:
+    """mail_line1 from {first_of: [M2, M1]} or owner1 from {match: [...]} scrubs every column."""
+    fields = {"parcel_id": "PID", "owner1": {"match": ["O1", "O2"], "pattern": "([A-Z ]+)"},
+              "mail_line1": {"first_of": ["M2", "M1"]},
+              "total_value": "TV", "tax_year": {"const": 2025}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"O1", "O2", "M1", "M2"} <= set(cls.pii_fields)
+
+
 def test_values_without_a_tax_year_are_refused(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "total_value": "TV"}
     with pytest.raises(StateConfigError, match="need fields"):
