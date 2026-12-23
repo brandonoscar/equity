@@ -2393,6 +2393,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "mt.fergus.delinquent_taxes", "mt.hill.delinquent_taxes",
                        "mt.lewis_and_clark.delinquent_taxes", "mt.park.delinquent_taxes",
                        "mt.powell.delinquent_taxes", "mt.silver_bow.delinquent_taxes",
+                       "mt.daniels.delinquent_taxes", "mt.prairie.delinquent_taxes",
                        "mt.sweet_grass.delinquent_taxes", "mt.teton.delinquent_taxes"],
            "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     # States and counties whose parcel layers carry owner names and that have no county debt

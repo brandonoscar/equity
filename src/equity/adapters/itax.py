@@ -54,7 +54,7 @@ _ID = "_ctl0_ContentPlaceHolder1_"
 _SHOWN = re.compile(r"Displaying records ([\d,]+) to ([\d,]+) of ([\d,]+)")
 _ROW = re.compile(r'(?s)<tr[^>]*>\s*<td[^>]*><a href="detail\.aspx\?taxid=([^"&]+)"(.*?)</tr>')
 _LINK = re.compile(r"__doPostBack\('([^']*\$dgResults\$[^']*)',''\)\">([^<]*)</a>")
-_GEO = re.compile(r"Geo Code:\s*(\d\d-\d{4}-\d\d-\d-\d\d-\d\d-\d{4})")
+_GEO = re.compile(r"Geo Code:\s*(\d\d-\d{4}-\d\d-\d-\d\d-(?:\d\d-\d{4}|\d{3}-\d\d))(?![\d-])")
 _SITUS = re.compile(r"Property address:\s*(\d[^,]*?),\s*([^,]*?)\s+MT(?:\s+(\d{5}))?(?:-\d+)?\b")
 _CITY = re.compile(r"(.*?),?\s+([A-Z]{2})\s+(\d{5})(?:-?\d{4})?")
 
@@ -168,6 +168,12 @@ def unpaid(page: str) -> dict[str, str]:
     }
 
 
+def _geocode(shown: str) -> str:
+    """The state's 17 digits. Prairie County's site writes 45-2293-20-1-03-020-30 for
+    45229320103020300: without the last digit, which is 0 (182 of 186 are state parcels so)."""
+    return shown.replace("-", "").ljust(17, "0")
+
+
 def account(detail: str) -> dict[str, str]:
     """Owners, mailing address and geocodes of an account page."""
     legal = _text(detail[detail.find("Legal Records:") :]) if "Legal Records:" in detail else ""
@@ -183,7 +189,7 @@ def account(detail: str) -> dict[str, str]:
         "Site Address": situs.group(1) if situs else "",
         "Site City": situs.group(2) if situs else "",
         "Site Zip": (situs.group(3) or "") if situs else "",
-        "Geocodes": " ".join(dict.fromkeys(g.replace("-", "") for g in _GEO.findall(legal))),
+        "Geocodes": " ".join(dict.fromkeys(_geocode(g) for g in _GEO.findall(legal))),
     }
 
 

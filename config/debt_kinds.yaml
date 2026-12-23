@@ -487,6 +487,8 @@ sources:
   mt.powell.delinquent_taxes: tax_delinquency
   mt.silver_bow.delinquent_taxes: tax_delinquency
   mt.sweet_grass.delinquent_taxes: tax_delinquency
+  mt.daniels.delinquent_taxes: tax_delinquency
+  mt.prairie.delinquent_taxes: tax_delinquency
   mt.teton.delinquent_taxes: tax_delinquency
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
   nv.douglas.delinquent_taxes: tax_delinquency

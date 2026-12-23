@@ -14,7 +14,7 @@ import pytest
 
 from equity.adapters.base import FetchRequest
 from equity.adapters.http import Response
-from equity.adapters.itax import ItaxError, export_delinquent, is_lien, unpaid
+from equity.adapters.itax import ItaxError, account, export_delinquent, is_lien, unpaid
 from equity.adapters.registry import by_source_id
 
 AT = datetime(2026, 12, 23, tzinfo=UTC)
@@ -224,3 +224,9 @@ def test_a_county_config_loads_the_accounts() -> None:
     assert [r["parcel_uid"] for t, r in rows if t == "instrument_parcel"] == [
         "30097-05188830131010000", "30097-05188830131020000"
     ]  # fmt: skip
+
+
+def test_a_geocode_without_its_last_digit() -> None:
+    """Prairie County groups the end 3-2 and leaves out the last digit, a 0."""
+    page = "Legal Records: Geo Code: 45-2293-20-1-03-020-30 Deed Book: 1 Geo Code: 45-2173-16-4"
+    assert account(page)["Geocodes"] == "45229320103020300"
