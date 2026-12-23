@@ -347,6 +347,19 @@ def test_a_broken_case_page_is_flagged_and_several_stop_the_load() -> None:
         body(Site({f"JL {i}": bad for i in range(4)}).adapter(LIENS))
 
 
+def test_records_the_site_has_lost_are_flagged_after_a_second_session() -> None:
+    lost = ("<p>The case information could not be found. Please return to the search page</p>", "")
+    a = Site({f"JL {i}": lost for i in range(3)}).adapter(LIENS)
+    waits: list[float] = []
+    a.client.sleep = waits.append
+    rows = rows_of(a)
+    assert "judgment" not in rows
+    assert [i["detail"]["case"] for i in rows["data_issue"]] == ["JL0", "JL1", "JL2"]
+    assert 60.0 not in waits  # one new session told for all three
+    with pytest.raises(RuntimeError, match="no record of a case it lists"):
+        body(Site({f"JL {i}": lost for i in range(6)}).adapter(LIENS))
+
+
 def test_rows_that_do_not_add_up() -> None:
     with pytest.raises(RuntimeError, match="0 rows read of 4"):
         body(Site({}, total=4).adapter(LIENS))

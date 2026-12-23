@@ -80,6 +80,9 @@ PLATFORM = "caselook_courts"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
 MAX_BROKEN = 2  # case pages a day may lack; more means the site is at fault
+# Records a day may list that the site itself says "could not be found", in two sessions: Cambridge
+# Municipal Court has lost all three small claims of 2021-12-29.
+MAX_GONE = 5
 # Waits before a new session: at once, then through a short outage of the site.
 SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
 
@@ -94,6 +97,7 @@ _MATCHES = re.compile(r"(\d+)\s+Match(?:es)?\s+Found", re.IGNORECASE)
 _HIT = re.compile(
     r'(?s)<span class="badge badge-dark">\d+</span>(.*?)</h4>.*?href="([^"]+/record/[^"]+)"'
 )
+_GONE = re.compile(r"(?i)case information could not be found")
 _DOCKET = re.compile(r'href="([^"]+/docket/[^"]+)"')
 _PAIR = re.compile(r"(?s)<label[^>]*>(.*?)</label>(.*?)(?=<br|<label|</div>|</td>)")
 SIDE = re.compile(r"^([A-Za-z][A-Za-z -]*?) \d+:$")
@@ -148,6 +152,10 @@ _PLAIN = re.compile(
 
 class SessionLost(RuntimeError):
     """The site answered with a page other than the one asked for."""
+
+
+class RecordGone(SessionLost):
+    """The site says it has no record behind a case it lists."""
 
 
 @dataclass(frozen=True)
@@ -229,6 +237,8 @@ def case_page(page: str) -> dict[str, Any]:
     """What is kept of a case page."""
     title = _TITLE.search(page)
     if title is None:
+        if _GONE.search(page):
+            raise RecordGone("the site has no record of a case it lists")
         raise SessionLost("not a case page")
     parties: list[dict[str, str]] = []
     fields: dict[str, str] = {}
@@ -437,6 +447,8 @@ class CaseLook(Adapter):
         kept: list[dict[str, Any]] = []
         left_out = {"no_judgment": 0, "creditor": 0}
         broken: list[str] = []
+        gone: list[str] = []
+        again = False
         numbers = [n for n in sorted(links) if self.wanted(n)]
         for number in numbers:
             if limit and len(kept) >= limit:
@@ -444,6 +456,13 @@ class CaseLook(Adapter):
             if number not in read:
                 try:
                     read[number] = self.read_case(number, links[number])
+                except RecordGone:
+                    failed[number] += 1
+                    again = again or failed[number] < 2  # a new session tells, once for all of them
+                    gone.append(number)
+                    if len(gone) > MAX_GONE:
+                        raise
+                    continue
                 except SessionLost:
                     failed[number] += 1
                     if failed[number] < 2:
@@ -459,9 +478,11 @@ class CaseLook(Adapter):
                 left_out["creditor"] += 1
             else:
                 kept.append(case)
+        if again:
+            raise SessionLost(f"no record of {len(gone)} listed cases")
         listed = total if self.max_rows is None else min(total, self.max_rows)
         return {"day": day.isoformat(), "total": total, "listed": listed,
-                "cases_opened": len(numbers), "left_out": left_out, "broken": broken,
+                "cases_opened": len(numbers), "left_out": left_out, "broken": sorted(broken + gone),
                 "cases": kept}  # fmt: skip
 
     def fetch(self, request: FetchRequest) -> Fetched:
