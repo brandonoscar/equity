@@ -1,4 +1,8 @@
 source_id: ny.oswego.tax_auction_sales
+# HELD OUT (owner decision relayed 2026-12-23): the owner reads the County's licence as barring
+# passing the data on in digital form. Not registered, not refreshed; make no request to the
+# layer. The rows already uploaded wait for the owner's decision on deleting them.
+enabled: false
 state: NY
 county_fips: "36075"   # Oswego County
 # Oswego County, NY tax foreclosure auctions, 2020 to 2025: the winning bidder and bid on each

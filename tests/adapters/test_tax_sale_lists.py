@@ -18,6 +18,7 @@ from equity.adapters.liens import (
     LIENS_DIR,
     LienConfigError,
     _split_lines,
+    all_lien_adapters,
     lien_adapter_for,
     load_lien_config,
     ny_sbl,
@@ -866,6 +867,8 @@ def test_text_blocks_cut_the_page_text_into_notices() -> None:
 
 def test_oswego_foreclosure_deeds_and_auction_sales() -> None:
     """The County takes the lot by deed; a winning bid is a deed only once a deed is listed."""
+    live = {c.source_id for c in all_lien_adapters()}
+    assert not {s for s in live if s.startswith("ny.oswego.")}  # enabled: false
     taken = [r for t, r in _fixture_rows("ny.oswego.tax_foreclosures") if t == "instrument"]
     assert taken and {r["doc_type"] for r in taken} == {"DEED"}
     assert all(r["consideration"] is None for r in taken)

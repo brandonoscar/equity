@@ -160,7 +160,7 @@ rules:
             nj.little_egg_harbor.tax_sale, nj.mullica.tax_sale,
             nj.passaic_city.tax_sale, nj.red_bank.tax_sale, nj.teaneck.tax_sale,
             ny.monroe.tax_foreclosure_sale, ny.monroe.tax_lien_sale,
-            ny.buffalo.tax_arrears, ny.oswego.tax_foreclosures, ny.oswego.tax_auction_sales]
+            ny.buffalo.tax_arrears]
     every_hours: 168
     mode: listing
     listing_table: instrument
