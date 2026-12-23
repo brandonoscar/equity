@@ -65,7 +65,7 @@ from urllib.parse import urlencode, urljoin
 import yaml
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.http import PoliteClient
+from equity.adapters.http import PoliteClient, Response
 from equity.adapters.odyssey_public_access import SessionTransport
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address, parse_city_state_zip
@@ -86,22 +86,22 @@ _BREAK = re.compile(r"(?i)\s*<br\s*/?>\s*")
 _CHALLENGE = re.compile(r"(?i)recaptcha|hcaptcha|turnstile|just a moment")
 _ACCEPT = re.compile(r'href="([^"]+[?&]accept=[^"]+)"')
 _FORM = re.compile(r'(?s)<form[^>]*id="searchForm".*?</form>')
-_INPUT = re.compile(r"(?s)<input\b.*?>")
-_ATTR = re.compile(r'([\w-]+)="([^"]*)"')
+INPUT = re.compile(r"(?s)<input\b.*?>")
+ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 _MATCHES = re.compile(r"(\d+)\s+Match(?:es)?\s+Found", re.IGNORECASE)
 _HIT = re.compile(
     r'(?s)<span class="badge badge-dark">\d+</span>(.*?)</h4>.*?href="([^"]+/record/[^"]+)"'
 )
 _DOCKET = re.compile(r'href="([^"]+/docket/[^"]+)"')
 _PAIR = re.compile(r"(?s)<label[^>]*>(.*?)</label>(.*?)(?=<br|<label|</div>|</td>)")
-_SIDE = re.compile(r"^([A-Za-z][A-Za-z -]*?) \d+:$")
+SIDE = re.compile(r"^([A-Za-z][A-Za-z -]*?) \d+:$")
 _TITLE = re.compile(r"(?s)Case Information(.*?)</h4>")
 _GROUP = re.compile(r"(?s)<h4[^>]*>\s*(\d{1,2}/\d{1,2}/\d{4})\s*</h4>(.*?)(?=<h4|\Z)")
 _LINE = re.compile(r"(?s)<tr[^>]*>(.*?)</tr>")
 
 # The clerks' docket text is cut at a fixed width, inside numbers too: "$1,23<br>4.50".
-_CUT_NUMBER = re.compile(r"(?<=[\d.,/$])\s*<br\s*/?>\s*(?=[\d.,/])", re.IGNORECASE)
-_ABOUT = re.compile(r"JUDGE?MENT|SATISF|RELEASE|VACAT", re.IGNORECASE)
+CUT_NUMBER = re.compile(r"(?<=[\d.,/$])\s*<br\s*/?>\s*(?=[\d.,/])", re.IGNORECASE)
+ABOUT = re.compile(r"JUDGE?MENT|SATISF|RELEASE|VACAT", re.IGNORECASE)
 _MONEY = r"\$\s*([\d,]+(?:\s?\.\s?\d\s?\d)?)"
 _JUDGED = re.compile(
     r"JUDGE?MENT\b(?:(?!\$|RECEIPT).)*?(?:(?:AMOUNT|SUM)\s+OF|\bFOR)\s+" + _MONEY, re.IGNORECASE
@@ -123,14 +123,14 @@ _TAX_TYPES = {
     "PERSONALSCHOOLDISTRICTTAX": "PERSONAL SCHOOL DISTRICT TAX",
     "SALESTAX": "SALES TAX",
 }
-_LONG_NUMBER = re.compile(r"\b[A-Z]?\d{8,}\b", re.IGNORECASE)  # tax serial and account numbers
+LONG_NUMBER = re.compile(r"\b[A-Z]?\d{8,}\b", re.IGNORECASE)  # tax serial and account numbers
 # Sandusky County's clerk enters a release as "AND SATISFACTION OF LIEN FILED."
 _LIEN_RELEASED = re.compile(
     r"^(?:RELEASE\s+)?(?:(?:AND|&)\s+)?SATISFACTION\s+OF\s+(?:JUDGE?MENT\s+)?LIEN\b.*\bFILED"
     r"|^RELEASE\s+OF\s+(?:JUDGE?MENT\s+)?LIEN\b.*\bFILED", re.IGNORECASE,
 )  # fmt: skip
 _AGAINST = re.compile(r"AGAINST|DEFAULT", re.IGNORECASE)
-_ENDED = re.compile(r"DISMIS|VACAT|TRANSF|WITHDR", re.IGNORECASE)
+ENDED = re.compile(r"DISMIS|VACAT|TRANSF|WITHDR", re.IGNORECASE)
 _FOR = re.compile(r"\bFOR\b", re.IGNORECASE)
 _DATE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})$")
 _WORD = re.compile(r"[A-Za-z][A-Za-z']*")
@@ -182,10 +182,10 @@ def load_config(path: Path) -> CaseLookConfig:
     )  # fmt: skip
 
 
-def config_paths(directory: Path = COURTS_DIR) -> list[Path]:
+def config_paths(directory: Path = COURTS_DIR, platform: str = PLATFORM) -> list[Path]:
     return [
         p for p in sorted(directory.glob("*.yaml"))
-        if yaml.safe_load(p.read_text(encoding="utf-8")).get("platform") == PLATFORM
+        if yaml.safe_load(p.read_text(encoding="utf-8")).get("platform") == platform
     ]  # fmt: skip
 
 
@@ -232,7 +232,7 @@ def case_page(page: str) -> dict[str, Any]:
     fields: dict[str, str] = {}
     for raw_label, raw in _PAIR.findall(page[title.end() :]):
         label, value = text(raw_label), text(raw)
-        side = _SIDE.match(label)
+        side = SIDE.match(label)
         if side is not None:
             parties.append({"side": side.group(1), "name": value, "address": "", "city": "",
                             "outcome": ""})  # fmt: skip
@@ -259,9 +259,9 @@ def docket_lines(page: str) -> list[dict[str, str]]:
     out = []
     for day, block in _GROUP.findall(page):
         for row in _LINE.findall(block):
-            line = text(_BREAK.sub(" ", _CUT_NUMBER.sub("", row)))
-            if _ABOUT.search(line):
-                out.append({"day": day, "text": _LONG_NUMBER.sub("#", line)})
+            line = text(_BREAK.sub(" ", CUT_NUMBER.sub("", row)))
+            if ABOUT.search(line):
+                out.append({"day": day, "text": LONG_NUMBER.sub("#", line)})
     return out
 
 
@@ -346,7 +346,9 @@ class CaseLook(Adapter):
             day -= timedelta(days=1)
 
     def _get(self, url: str) -> str:
-        r = self.client.get(html.unescape(url))
+        return self._page(self.client.get(html.unescape(url)))
+
+    def _page(self, r: Response) -> str:
         page = r.content.decode("utf-8", "replace")
         if _CHALLENGE.search(page):
             raise RuntimeError(f"{self.source_id}: the site now shows a CAPTCHA; stop")
@@ -363,8 +365,8 @@ class CaseLook(Adapter):
         if form is None:
             raise SessionLost("no search form")
         fields, types = [], []
-        for tag in _INPUT.findall(form.group(0)):
-            a = {k: html.unescape(v) for k, v in _ATTR.findall(tag)}
+        for tag in INPUT.findall(form.group(0)):
+            a = {k: html.unescape(v) for k, v in ATTR.findall(tag)}
             if a.get("name") == "caseTypes[]":
                 codes = json.loads(a["value"])
                 if set(codes) & set(self.config.case_types):
@@ -527,7 +529,7 @@ class CaseLook(Adapter):
             sides = {p["side"].split()[0] for p in from_}
             return [
                 p for p in parties if p["side"].split()[0] not in sides
-                and not _ENDED.search(p["outcome"]) and not _FOR.search(p["outcome"])
+                and not ENDED.search(p["outcome"]) and not _FOR.search(p["outcome"])
             ]  # fmt: skip
 
         debtors = [p for p in parties if _AGAINST.search(p["outcome"])]
@@ -540,7 +542,7 @@ class CaseLook(Adapter):
         if creditors:
             return across(creditors), creditors, True
         # Nothing printed, or one code for both sides ("J-BOTH", "CONSENT", "OTHER").
-        live = [p for p in parties if not _ENDED.search(p["outcome"])]
+        live = [p for p in parties if not ENDED.search(p["outcome"])]
         return ([p for p in live if p["side"].startswith("Defendant")],
                 [p for p in live if p["side"].startswith("Plaintiff")], True)  # fmt: skip
 
@@ -558,7 +560,7 @@ class CaseLook(Adapter):
             return  # dismissed, or possession only
         outcomes = sorted({p["outcome"] for p in case["parties"] if p["outcome"]})
         if not debtors:
-            if not all(_ENDED.search(x) for x in outcomes):
+            if not all(ENDED.search(x) for x in outcomes):
                 yield ctx.fact(
                     "data_issue", issue_code="judgment_sides_unread", target_table="judgment",
                     detail={"case": case["number"], "outcomes": outcomes},

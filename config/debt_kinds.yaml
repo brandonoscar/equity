@@ -77,6 +77,9 @@ sources:
   oh.cambridge.municipal_civil_judgments: court_judgment
   oh.coshocton.municipal_civil_judgments: court_judgment
   oh.crawford.judgment_liens: court_judgment
+  oh.butler_area1.county_civil_judgments: court_judgment
+  oh.butler_area2.county_civil_judgments: court_judgment
+  oh.butler_area3.county_civil_judgments: court_judgment
   oh.gallipolis.municipal_civil_judgments: court_judgment
   oh.hillsboro.municipal_civil_judgments: court_judgment
   oh.portsmouth.municipal_civil_judgments: court_judgment

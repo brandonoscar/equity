@@ -21,6 +21,7 @@ from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
+from equity.adapters.caselook_forms import all_caselook_forms_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
@@ -271,6 +272,7 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_caselook_forms_adapters(),  # Butler County OH Area Courts, on the older CaseLook
     *all_caselook_adapters(),  # Ohio civil judgments and judgment liens on CaseLook
     *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
