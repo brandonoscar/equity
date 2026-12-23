@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "address": "7939 TEST ST",
+   "buyer": "TESTOWNER D6CBD1 LLC",
+   "buyer_is": "Plaintiff",
+   "case_number": "26CV0065",
+   "city": "Springfield",
+   "outcome": "Sold",
+   "price": "190,000",
+   "sale_date": "2026-12-11"
+  },
+  {
+   "address": "342 TEST ST",
+   "buyer": "TESTOWNER 0797C9 LLC",
+   "buyer_is": "",
+   "case_number": "25CV0463",
+   "city": "Springfield",
+   "outcome": "Sold",
+   "price": "160,000",
+   "sale_date": "2026-12-11"
+  },
+  {
+   "address": "3922 TEST ST",
+   "buyer": "TESTOWNER D53A56",
+   "buyer_is": "",
+   "case_number": "25CV0967",
+   "city": "Springfield",
+   "outcome": "Sold",
+   "price": "231,300",
+   "sale_date": "2026-12-11"
+  }
+ ],
+ "url": "https://www.clarkcountyohio.gov/DocumentCenter/View/9603"
+}

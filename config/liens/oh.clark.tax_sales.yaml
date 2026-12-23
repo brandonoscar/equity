@@ -1,0 +1,58 @@
+source_id: oh.clark.tax_sales
+state: OH
+county_fips: "39023"   # Clark County OH (Springfield)
+# Clark County OH "Delinquent Property Tax Sale" list (one PDF per pair of sale days, replaced
+# in place): each lot offered at the Sheriff's tax foreclosure sale: case number, parcel,
+# address, land use, size, minimum bid and status on the first and second day, buyer and sale
+# price. No owner is printed. One EXECUTION per case and parcel, dated by the first sale day
+# in the list's title, the County Treasurer as creditor, the buyer as a party and the price as
+# consideration. Each is also a forced_sale. A case's further lots print only parcel and
+# address and carry no status. Debt kind: foreclosure (a tax foreclosure).
+api: pdf
+url: https://www.clarkcountyohio.gov/DocumentCenter/View/9615
+append_polls: true
+header: Parcel Number
+pdf_blocks:
+  run_sep: ' '
+  start: '^\s*\d{2}[A-Z]{2}\d{4}'
+  drop: '^(?:DELINQUENT|NOTE|THE |Sale Dates|Status|Cancelled|cancelled|Case|Number|\s*Clark|\s*TO BE SOLD)|SHERIFF|MINIMUM BID|PURCHASE'
+  regions:
+    case: [0, 58]
+    parcel: [58, 145]
+    place: [145, 283]
+    status: [500, 655]
+    buyer: [655, 718]
+    price: [718, 9999]
+  fields:
+    case_number: {region: case, pattern: '^\s*(\d{2}[A-Z]{2}\d{4})'}
+    parcel: {region: parcel, pattern: '(\d{16})'}
+    address: {region: place, pattern: '^\s*(.+?)\s*$'}
+    outcome: {region: status, pattern: '((?:CANCELL?ED|NOT SOLD|SOLD).*?)\s*$'}
+    buyer: {region: buyer, pattern: '^\s*([A-Za-z].*?)\s*$'}
+    price: {region: price, pattern: '(\$\s*[0-9][0-9,]*\.\d{2})'}
+  doc_fields:
+    sale_date: 'TAX SALE\s*-\s*(\d{2}/\d{2}/\d{2})'
+  require: [case_number, parcel, sale_date]
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, parcel, sale_date]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Clark County OH delinquent property tax sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: outcome, map: {'cancel': cancelled, 'sold': held}, default: unknown}
+parties:
+  - {role: creditor, const: Clark County OH Treasurer, person_names: false}
+  - {role: other, name: buyer}
+property_address: {line1: address, state_const: OH}
+parcel: {kind: pin, field: parcel, county_fips: "39023"}
+extra_pii: [address, buyer]
+terms:
+  url: https://www.clarkcountyohio.gov/disclaimer
+  summary: "Clark County OH government site (CivicPlus), a free text PDF, no login, CAPTCHA or fee. The Disclaimer (read 2026-12-23 before the download) says as-is, no warranty and no liability, including for copying or distribution, and the Copyright page only 'All rights reserved'; neither limits copying, resale or automated reading. robots.txt asks for a 10 s delay (kept) and does not disallow /DocumentCenter for any crawler group."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

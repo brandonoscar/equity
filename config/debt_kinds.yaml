@@ -482,7 +482,10 @@ sources:
   oh.lorain.sheriff_sales: foreclosure
   oh.medina.sheriff_sales: foreclosure
   oh.clermont.sheriff_sale_results: foreclosure
+  oh.clark.sheriff_sales: foreclosure
+  oh.clark.tax_sales: foreclosure
   oh.marion.sheriff_sales: foreclosure
+  oh.tuscarawas.sheriff_sales: foreclosure
   oh.union.sheriff_sales: foreclosure
   oh.harrison.sheriff_sales: foreclosure
   oh.allen.sheriff_sales: foreclosure

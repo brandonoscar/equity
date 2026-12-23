@@ -1,0 +1,56 @@
+source_id: oh.tuscarawas.sheriff_sales
+state: OH
+county_fips: "39157"   # Tuscarawas County OH (New Philadelphia)
+# Tuscarawas County OH Sheriff's Office "Real Estate Sheriff Sales" (one short PDF, replaced in
+# place): each property set for a sheriff's sale: sale date, type (Mortgage Foreclosure or Tax
+# Foreclosure), common pleas case number, appraised value, deposit, parcel number(s) and
+# address. No owner, plaintiff or result is printed. One EXECUTION per case and sale date with
+# the Sheriff as the only party, and a scheduled forced_sale. A sale drops off the list once
+# held, so each poll adds rows. Debt kind: foreclosure.
+api: pdf
+url: https://www.co.tuscarawas.oh.us/_assets_/files/sheriffsale.pdf
+append_polls: true
+header: Sale Type
+pdf_blocks:
+  start: '^\s*\d{2}/\d{2}/\d{2}'
+  drop: '^Total |Page \d+ of \d+|^\s*Sale Date|^\s*Value'
+  regions:
+    sold: [40, 100]
+    kind: [100, 190]
+    case: [190, 280]
+    appraised: [280, 345]
+    parcels: [410, 490]
+    place: [490, 640]
+    city: [640, 9999]
+  fields:
+    sale_date: {region: sold, pattern: '(\d{2}/\d{2}/\d{2})'}
+    kind: {region: kind, pattern: '^\s*(.+?)\s*$'}
+    case_number: {region: case, pattern: '(20\d\d\s+[A-Z]{2}\s+\d{2}\s+\d{4})'}
+    appraised: {region: appraised, pattern: '(\$[0-9][0-9,]*\.\d{2})'}
+    parcel: {region: parcels, pattern: '^\s*(\d\d-\d{5}-\d{3})'}
+    parcel_2: {region: parcels, pattern: '^\s*(?:\d\d-\d{5}-\d{3}\D+){1}(\d\d-\d{5}-\d{3})'}
+    parcel_3: {region: parcels, pattern: '^\s*(?:\d\d-\d{5}-\d{3}\D+){2}(\d\d-\d{5}-\d{3})'}
+    address: {region: place, pattern: '^\s*(.+?)\s*$'}
+    city: {region: city, pattern: '^\s*(.+?)\s*$'}
+  require: [sale_date, case_number]
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, sale_date, parcel]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: {field: kind}
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: kind, map: {'foreclosure': scheduled}, default: scheduled}
+parties:
+  - {role: other, const: Tuscarawas County OH Sheriff, person_names: false}
+property_address: {line1: address, city: city, state_const: OH}
+parcel: {kind: pin, field: [parcel, parcel_2, parcel_3], county_fips: "39157"}
+extra_pii: [address]
+terms:
+  url: https://www.co.tuscarawas.oh.us/government/sheriff/current_sheriff_sales/index.php
+  summary: "Tuscarawas County OH Sheriff's Office list, a free text PDF linked from its Current Sheriff Sales page, no login, CAPTCHA or fee. No terms of use, licence or copying limit was found (page and footer read 2026-12-23 before the download). robots.txt is not published (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
