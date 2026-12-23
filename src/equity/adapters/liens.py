@@ -74,7 +74,8 @@ Config keys:
                       spaces between columns are kept so fields can be cut by position).
                       end (a regex, in place of start): the block ends with the line matching
                       it (a parcel's total printed under its owner and years), and the next
-                      line read begins the next one; lines after the last match are not a block
+                      line read begins the next one; lines after the last match, or above a
+                      carry heading, are not a block
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -952,6 +953,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
         if heads:
             held.update(heads)
+            if end is not None and blocks and not ended:  # text above a heading is no block
+                blocks.pop()
+                ended = True
             continue
         if start.search(line) if start is not None else ended:
             blocks.append(([], dict(held)))

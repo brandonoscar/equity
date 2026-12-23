@@ -266,6 +266,24 @@ def test_pdf_blocks_can_end_at_a_total_line() -> None:
         pdf_block_rows(_pdf(lines), {"fields": {"a": "x"}})
 
 
+def test_pdf_blocks_with_end_start_over_at_a_carry_heading() -> None:
+    """The notice text printed above a section heading is not part of the first block."""
+    lines = [(40, 700, "NOTICE TO OWNERS"), (40, 690, "DEFAULTED ON JUNE 30, 2019"),
+             (40, 680, "TESTOWNER ONE &"), (40, 670, "TWO"), (200, 670, "001-002"),
+             (300, 670, "$5.00"), (40, 660, "DEFAULTED ON JUNE 30, 2020"),
+             (40, 650, "TESTOWNER THREE"), (200, 650, "001-003"), (300, 650, "$6.00")]  # fmt: skip
+    spec = {
+        "end": r"\$[0-9.]+$",
+        "carry": {"defaulted_on": "DEFAULTED ON (.+)"},
+        "regions": {"left": [0, 150]},
+        "fields": {"owner": {"region": "left", "pattern": "^(.+)$"}, "apn": r"(\d{3}-\d{3})"},
+    }
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [
+        ["TESTOWNER ONE & TWO", "001-002", "JUNE 30, 2019"],
+        ["TESTOWNER THREE", "001-003", "JUNE 30, 2020"],
+    ]
+
+
 def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
     """regions: a field read from the runs between two x positions only; doc_run_sep: the
     document text joins runs with its own separator (a scanned cover, one run per glyph)."""

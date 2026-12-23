@@ -8,7 +8,7 @@ county_fips: "17051"
 # 17051-<ParcelNumber>: the il.fayette.parcels key. Placeholders (1900-01-01) and dates after today are left out.
 api: arcgis
 layer_url: https://services6.arcgis.com/Z4Q9ZsVmYEJy5ct5/arcgis/rest/services/Parcels_Fayette2/FeatureServer/0
-where: "SaleDate IS NOT NULL AND SaleDate <> ' '"
+where: "SaleDate IS NOT NULL AND SaleDate <> ' ' AND SaleDate NOT LIKE '%1900%'"   # 01/01/1900 is a blank
 order_by: [OBJECTID]
 select: [OBJECTID, ParcelNumber, SaleDate, NetConsideration, DocumentNumber]
 date_field: SaleDate

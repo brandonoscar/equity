@@ -634,6 +634,18 @@ sources:
   ky.jefferson.tax_sale_bills: tax_delinquency
   # County and municipal tax lists parsed from PDF and HTML (Erie, Sedgwick, North Bergen, Wayne)
   ny.erie.in_rem_delinquent_taxes: tax_lien
+  ia.monroe.tax_sale: tax_delinquency
+  il.cumberland.delinquent_taxes: tax_delinquency
+  il.macoupin.delinquent_taxes: tax_delinquency
+  il.schuyler.delinquent_taxes: tax_delinquency
+  oh.muskingum.delinquent_taxes: tax_delinquency
+  oh.noble.delinquent_taxes: tax_delinquency
+  ut.iron.delinquent_taxes: tax_delinquency
+  ut.wasatch.delinquent_taxes: tax_delinquency
+  va.staunton_city.delinquent_taxes: tax_delinquency
+  ca.imperial.impending_power_to_sell: tax_delinquency
+  ca.imperial.tax_default_list: tax_delinquency
+  ca.san_diego.impending_power_to_sell: tax_delinquency
   ks.sedgwick.delinquent_real_estate: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien

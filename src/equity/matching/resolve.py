@@ -2530,7 +2530,8 @@ STATES: dict[str, dict[str, Any]] = {
     # CDTFA) against the San Jose owner table, the only California owner source so far.
     # The four county rolls publish no owner names: their lots are found by property address
     # (nameless-lot review leads) and by the LA lists that name the parcel.
-    "CA": {"debtors": ["ca.sonoma.defaulted_tax",
+    "CA": {"debtors": ["ca.sonoma.defaulted_tax", "ca.imperial.impending_power_to_sell",
+                       "ca.imperial.tax_default_list", "ca.san_diego.impending_power_to_sell",
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
