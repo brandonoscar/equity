@@ -706,6 +706,9 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
     [
         ("al.macon.tax_lien_auction_2026", "01087", "2026-05-12", "TAX_LIEN_STATE"),
         ("ga.clayton.tax_sale_2026", "13063", "2026-09-01", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_06", "13063", "2026-06-02", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_07", "13063", "2026-07-07", "TAX_LIEN_STATE"),
+        ("ga.clayton.tax_sale_2026_08", "13063", "2026-08-04", "TAX_LIEN_STATE"),
         ("ga.douglas.delinquent_taxes", "13097", None, "TAX_LIEN_STATE"),
         ("ga.rockdale.delinquent_taxes", "13247", "2026-01-01", "TAX_LIEN_STATE"),
         ("ga.rockdale.tax_sale_properties", "13247", "2025-01-01", "TAX_LIEN_STATE"),
@@ -732,7 +735,8 @@ def test_southern_county_lists(
     """One instrument per list row, dated, with an amount, the county and a named debtor."""
     out = _fixture_rows(source_id)
     inst = [r for t, r in out if t == "instrument" and not r["instrument_number"].endswith("-SAT")]
-    assert len(inst) == 15 and len({r["instrument_uid"] for r in inst}) == 15
+    rows = 9 if source_id == "ga.clayton.tax_sale_2026_06" else 15  # the whole June list is 9
+    assert len(inst) == rows and len({r["instrument_uid"] for r in inst}) == rows
     assert {r["doc_type"] for r in inst} == {doc_type}
     assert {r["jurisdiction"] for r in inst} == {county}
     dates = {str(r["recorded_on"]) for r in inst}

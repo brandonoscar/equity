@@ -486,6 +486,9 @@ sources:
   al.mobile.tax_lien_auction_2021: tax_delinquency
   al.macon.tax_lien_auction_2026: tax_delinquency
   ga.clayton.tax_sale_2026: tax_delinquency
+  ga.clayton.tax_sale_2026_06: tax_delinquency
+  ga.clayton.tax_sale_2026_07: tax_delinquency
+  ga.clayton.tax_sale_2026_08: tax_delinquency
   ga.douglas.delinquent_taxes: tax_delinquency
   ga.rockdale.delinquent_taxes: tax_delinquency
   ga.rockdale.tax_sale_properties: tax_delinquency
