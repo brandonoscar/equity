@@ -31,8 +31,12 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
+| IA | `ia.warren.last_sale` | Warren County (copy of 2023-05) | latest sale | 2016-12 to 2023-05 | 15,800 | none | not read (no run has a Warren owner layer) |
+| IA | `ia.wayne.last_sale` | Wayne County (copy of 2024-01) | latest sale | 2016-12 to 2024-01 | 6,203 | none | not read (no run has a Wayne owner layer) |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
+| IL | `il.dekalb.parcel_sales` | DeKalb County | every sale | 2023 to 2026-09 | 3,518 | none | not read (`il.ptax.transfers` carries the same sales with names) |
+| IL | `il.whiteside.parcel_sales` | Whiteside County | every sale | 2023-11 to 2026-10 | 2,252 | none | not read (same reason) |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
