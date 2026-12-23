@@ -130,12 +130,28 @@ def test_only_a_stated_judgment_makes_one() -> None:
     got = {r.row["case_uid"][-1]: (r.row["judgment_type"], r.row["entered_on"], r.row["principal"])
            for r in rows if r.table == "judgment"}  # fmt: skip
     assert got == {"1": ("default", date(2026, 1, 16), None),
-                   "2": ("consent", date(2026, 1, 16), None)}  # fmt: skip
+                   "2": ("consent", date(2026, 1, 16), None),
+                   "4": ("default", date(2026, 1, 16), None)}  # fmt: skip
+    assert [(r.row["judgment_uid"].split(":")[1][-1], r.row["event"], r.row["event_date"])
+            for r in rows if r.table == "judgment_event"] == [
+        ("4", "satisfied", date(2026, 1, 16))]  # fmt: skip
     assert {r.row["case_uid"][-1]: r.row["status"] for r in rows if r.table == "court_case"} == {
         "1": None, "2": None, "4": "satisfied", "5": None}  # fmt: skip
     assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
         "judgment_date_missing"]  # fmt: skip
     assert json.loads(fetched.content)["writ_without_judgment_entry"] == 1
+
+
+def test_a_payment_on_no_date_makes_no_judgment_and_only_an_issued_writ_is_an_event() -> None:
+    rows = _rows(_fetch(_Client({
+        "MGCC2024000001": [_entry("DFJ"), _entry("SAT", stamp="")],
+        "MGCC2024000002": [_entry("DFJ"), {**_entry("FIF"), "PreDesc": "FI FA"}],
+        "MGCC2024000003": [_entry("DFJ"), {**_entry("FIFR"), "PreDesc": "REQUEST FOR FIFA"}],
+    })))  # fmt: skip
+    assert [r.row["case_uid"][-1] for r in rows if r.table == "judgment"] == ["2", "3"]
+    assert [(r.row["judgment_uid"].split(":")[1][-1], r.row["event"])
+            for r in rows if r.table == "judgment_event"] == [
+        ("2", "execution_issued")]  # fmt: skip
 
 
 def test_a_judgment_code_the_config_does_not_know_is_counted_not_loaded() -> None:

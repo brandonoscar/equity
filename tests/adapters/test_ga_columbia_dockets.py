@@ -1,5 +1,5 @@
-"""Columbia County GA superior court dockets: cases listed by filing date, a judgment only from a
-default disposition, and the recorded fixture."""
+"""Columbia County GA superior court dockets: cases listed by filing date, a judgment from a
+default disposition or from the docket's own judgment line, and the recorded fixture."""
 
 from __future__ import annotations
 
@@ -35,7 +35,8 @@ Case = tuple[str, str, str, str]  # filed, case number, disposition date, code
 
 
 def _row(i: int, c: Case) -> str:
-    cells = (c[1], "PRIVATE vs. PRIVATE", "PRIVATE", "CL", c[0], c[2], "NT", c[3], "CONTRACT")
+    kind = "GARNISHMENT" if c[1].endswith("9") else "CONTRACT"
+    cells = (c[1], "PRIVATE vs. PRIVATE", "PRIVATE", "CL", c[0], c[2], "NT", c[3], kind)
     return (f"<img onclick=\"javascript:GetChildGrid('{i}','COLUMBIA',2, 'civil');\" /> </td>"
             + "".join(f"<td>{x}</td>" for x in cells)
             + '<td class="InvisibleCol"> </td>')  # fmt: skip
@@ -136,20 +137,21 @@ def test_an_error_page_is_retried_once_and_an_empty_week_is_refused() -> None:
         _fetch(_Client([]))
 
 
-def test_only_an_open_default_judgment_makes_one() -> None:
+def test_a_default_disposition_is_a_judgment_with_its_later_events() -> None:
     day, on = "03/04/2024", "6/19/2024"
     fetched = _fetch(_Client(
         [
             (day, "2024ECV0001", on, "DEFJUD"), (day, "2024ECV0002", on, "DEFJUD"),
-            (day, "2024ECV0003", on, "DEFJUD"), (day, "2024ECV0004", on, "JUDPLE"),
+            (day, "2024ECV0003", on, "DEFJUD"), (day, "2024ECV0004", on, "DISMIS"),
             (day, "2024EDR0005", on, "DEFJUD"), (day, "2024CSR0006", on, "DEFJUD"),
             (day, "2024ECV0007", "", "DEFJUD"),
         ],
         {
             # a motion, and an order older than the judgment, change nothing
-            "2024ECV0001": _docket(("5/1/2024", "ORDER VACATING HEARING"),
+            "2024ECV0001": _docket(("5/1/2024", "ORDER VACATING DEFAULT JUDGMENT"),
                                    ("7/1/2024", "MOTION TO SET ASIDE DEFAULT JUDGMENT")),
             "2024ECV0002": _docket((on, "DEFAULT JUDGMENT"),
+                                   ("7/2/2024", "CLERKS NOTE: ORIGINAL FIFA AND LETTER"),
                                    ("8/1/2024", "eFiled Document: Satisfaction of Judgment")),
             "2024ECV0003": _docket(("8/1/2024", "ORDER SETTING ASIDE DEFAULT JUDGMENT")),
             "2024ECV0007": _docket(),
@@ -157,21 +159,71 @@ def test_only_an_open_default_judgment_makes_one() -> None:
     ))  # fmt: skip
     assert b"PRIVATE" not in fetched.content
     body = json.loads(fetched.content)
-    assert (body["listed"], body["civil"], body["judgment_direction_not_stated"]) == (7, 5, 1)
+    assert (body["listed"], body["civil"], body["no_judgment_line"]) == (7, 5, 0)
     rows = _rows(fetched)
     assert [(r.row["case_uid"][-1], r.row["entered_on"], r.row["judgment_type"],
              r.row["principal"]) for r in rows if r.table == "judgment"] == [
-        ("1", date(2024, 6, 19), "default", None)]  # fmt: skip
+        (n, date(2024, 6, 19), "default", None) for n in "123"]  # fmt: skip
+    assert _events(rows) == [
+        ("2", "execution_issued", date(2024, 7, 2)), ("2", "satisfied", date(2024, 8, 1)),
+        ("3", "vacated", date(2024, 8, 1))]  # fmt: skip
     assert {r.row["case_uid"][-1]: r.row["status"] for r in rows if r.table == "court_case"} == {
         "1": None, "2": "satisfied", "3": None, "7": None}  # fmt: skip
     assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
-        "judgment_order_vacated", "judgment_date_missing"]  # fmt: skip
+        "judgment_date_missing"]  # fmt: skip
     names = {r.row["party_id"]: r.row["raw_name"] for r in rows if r.table == "party"}
     assert set(names.values()) == {"TESTOWNER BANK, N.A.", "TESTOWNER, A"}
-    assert [names[r.row["party_id"]] for r in rows if r.table == "judgment_obligor"] == [
-        "TESTOWNER, A"]  # fmt: skip
-    assert [names[r.row["holder_party_id"]] for r in rows if r.table == "claim_holder"] == [
-        "TESTOWNER BANK, N.A."]  # fmt: skip
+    assert {names[r.row["party_id"]] for r in rows if r.table == "judgment_obligor"} == {
+        "TESTOWNER, A"}  # fmt: skip
+    assert {names[r.row["holder_party_id"]] for r in rows if r.table == "claim_holder"} == {
+        "TESTOWNER BANK, N.A."}  # fmt: skip
+
+
+def _events(rows: list[Any]) -> list[tuple[str, str, date]]:
+    return [(r.row["judgment_uid"].split(":")[1][-1], r.row["event"], r.row["event_date"])
+            for r in rows if r.table == "judgment_event"]  # fmt: skip
+
+
+WRIT = ("8/1/2024", "CLERKS NOTE: ORIGINAL FIFA AND LETTER")
+
+
+@pytest.mark.parametrize(
+    ("number", "lines", "stated"),
+    [
+        # number, docket lines after the disposition -> type, entry method, is the debtor stated
+        ("1", ["EFILED DOCUMENT: FINAL CONSENT JUDGMENT"], ("consent", "consent", False)),
+        ("1", ["E- FILED DOCUMENT:FINAL_JUDGMENT_BY_CONSENT"], ("consent", "consent", False)),
+        ("1", ["ORDER FOR DEFAULT FINAL JUDGMENT"], ("default", "default", True)),
+        ("1", ["ORDER FOR DEFAULT JUDGMENT AS TO PRIVATE ONLY"], ("default", "default", False)),
+        ("1", ["ORDER GRANTING PLAINTIFF'S MOTION FOR SUMMARY JUDGMENT"],
+         ("other", "summary", True)),
+        ("1", ["ORDER GRANTING JUDGMENT ON THE PLEADINGS"], ("other", "other", False)),
+        ("1", ["FINAL ORDER AND JUDGMENT"], ("other", "unknown", False)),
+        ("1", ["FINAL ORDER AND JUDGMENT", WRIT[1]], ("money", "unknown", False)),
+        ("9", ["DEFAULT AND JUDGMENT AS TO GARNISHEE", WRIT[1]], ("other", "unknown", False)),
+        ("1", ["PROPOSED CONSENT JUDGMENT", "PLAINTIFF'S MOTION FOR DEFAULT JUDGMENT"], None),
+        ("1", ["ORDER DENYING MOTION FOR DEFAULT JUDGMENT", "ORDER OF DISTRIBUTION"], None),
+        ("9", ["CONSENT ORDER VACATING JUDGMENT"], None),
+    ],
+)  # fmt: skip
+def test_the_docket_says_what_a_mixed_disposition_code_is(
+    number: str, lines: list[str], stated: tuple[str, str, bool] | None
+) -> None:
+    case = f"2024ECV000{number}"
+    docket = _docket(("5/1/2024", "CONSENT JUDGMENT"), *(("8/1/2024", x) for x in lines))
+    fetched = _fetch(_Client([("03/04/2024", case, "6/19/2024", "JUDPLE")], {case: docket}))
+    assert b"PRIVATE" not in fetched.content
+    rows = _rows(fetched)
+    kinds = [r.row["judgment_type"] for r in rows if r.table == "judgment"]
+    methods = [r.row["entry_method"] for r in rows if r.table == "judgment_detail"]
+    owed = any(r.table == "judgment_obligor" for r in rows)
+    if stated is None:
+        assert (kinds, json.loads(fetched.content)["no_judgment_line"]) == ([], 1)
+        assert not any(r.table == "court_case" for r in rows)
+        return
+    assert (kinds, methods, owed) == ([stated[0]], [stated[1]], stated[2])
+    issues = [r.row["issue_code"] for r in rows if r.table == "data_issue"]
+    assert issues == ([] if stated[2] else ["judgment_direction_not_stated"])
 
 
 def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
@@ -180,4 +232,4 @@ def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
     check_contract(ColumbiaCourtJudgments, files, empty_db)
     cases = [c for f in files for c in json.loads(f.read_text(encoding="utf-8"))["cases"]]
     assert cases and all(p["name"].startswith("TESTOWNER ") for c in cases for p in c["parties"])
-    assert not all(c["satisfied"] for c in cases)
+    assert {c["judgment"]["type"] for c in cases} >= {"default", "consent"}

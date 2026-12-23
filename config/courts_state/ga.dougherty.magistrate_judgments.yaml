@@ -18,7 +18,7 @@ stop_after: 25    # numbers in a row without a docket: past the year's last case
 judgment_codes:
   DFJ: {type: default, entry_method: default}  # DEFAULT JUDGMENT
   CJ: {type: consent, entry_method: consent}   # CONSENT JUDGEMENT
-paid_codes: [SAT, PAID]        # SATISFACTION OF JUDGEMENT, PAID IN FULL: no judgment row
+paid_codes: [SAT, PAID]        # SATISFACTION OF JUDGEMENT, PAID IN FULL: a 'satisfied' event
 writ_codes: [FIF, FIFR, AFIF]  # FI FA, REQUEST FOR FIFA, ALIAS FIFA: counted when no judgment is named
 terms:
   url: https://clerkofcourts.dougherty.ga.us/CourtsCMWS/CMWebSearch/CMWebHome

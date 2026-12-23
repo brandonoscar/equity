@@ -15,7 +15,7 @@ max_number: 500  # the highest number sampled with a docket is 300 (2017)
 stop_after: 25   # numbers in a row without a docket: past the year's last case
 judgment_codes:
   DJ: {type: default, entry_method: default}  # DEFAULT JUDGMENT
-paid_codes: [SAT]                    # SATISFACTION OF JUDGMENT: no judgment row
+paid_codes: [SAT]                    # SATISFACTION OF JUDGMENT: a 'satisfied' event
 writ_codes: [FIF, FI, FIFA, FREQ]    # FI FA, FI FA ISSUED, FIFA, FIFA REQUEST: counted when no judgment is named
 terms:
   url: https://oconeecountyga.com/CourtsCMWS/Account/ContinueAsGuest

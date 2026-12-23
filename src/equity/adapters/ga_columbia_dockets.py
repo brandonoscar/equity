@@ -1,4 +1,4 @@
-"""Columbia County GA superior court: default judgments from the clerk's public docket search
+"""Columbia County GA superior court: civil judgments from the clerk's public docket search
 (Icon, www.columbiaclerkofcourt.com).
 Config: config/courts_state/ga.columbia.court_judgments.yaml.
 
@@ -9,11 +9,20 @@ No login, no CAPTCHA, robots.txt 404. Cases are read by filing date, with no nam
     POST search.aspx?search=civil       the cases filed in a window, when they fit one page
     GET  CivilPublic.aspx?ID=...        one case's parties and docket (only for a judgment)
 
-The list gives each case's number, type, filing date and disposition (date and code). The
-disposition code states the judgment: DEFJUD is a default judgment, which is against the
-defendants. JUDPLE and SUMJUD name a judgment without saying for whom, so those cases are only
-counted. The docket shows no amount, so principal is empty. A case whose docket says the judgment
-was satisfied, or that an order vacated it, keeps its case and parties without a judgment row.
+The list gives each case's number, type, filing date and disposition (date and code). DEFJUD is a
+default judgment, against the defendants. The other judgment codes (JUDPLE, SUMJUD, ...) close any
+kind of case, so the docket's own judgment line decides, dated on or after the disposition:
+
+    CONSENT JUDGMENT, JUDGMENT BY CONSENT            consent
+    ORDER FOR DEFAULT JUDGMENT                       default, against the defendants
+    any other judgment, and a fi. fa. was issued     money
+    any other judgment                               other
+    a judgment in a garnishment                      other (it may bind the garnishee)
+
+A case with no such line (an order of distribution, a closed garnishment) is only counted. Who owes
+is stated only by a default judgment and by an order granting the plaintiff's motion; elsewhere the
+judgment names no obligor and a data_issue says so. The docket shows no amount, so principal is
+empty. Later docket lines give the events: a fi. fa. issued, a satisfaction, an order vacating it.
 Domestic and child support cases, attorneys and docket texts are not kept.
 A Georgia judgment is a lien only once its fi. fa. is recorded on the general execution docket.
 
@@ -72,10 +81,14 @@ class ColumbiaConfig:
     window_days: int
     court_types: tuple[str, ...]
     case_series: frozenset[str]
-    judgment_codes: Mapping[str, tuple[str, str]]  # disposition code -> (type, entry method)
-    undirected_codes: frozenset[str]
-    satisfied: re.Pattern[str]
-    vacated: re.Pattern[str]
+    default_codes: frozenset[str]
+    docket_codes: frozenset[str]  # codes whose judgment the docket has to state
+    asked: re.Pattern[str]  # docket lines that ask for something: no outcome
+    judgment_lines: tuple[tuple[re.Pattern[str], str, str, str], ...]  # line, label, type, method
+    plaintiff_won: re.Pattern[str]
+    one_party: re.Pattern[str]
+    garnishment: re.Pattern[str]
+    events: tuple[tuple[str, re.Pattern[str]], ...]
     terms: Mapping[str, Any]
 
 
@@ -84,13 +97,14 @@ def load_config() -> ColumbiaConfig:
     import yaml
 
     d = yaml.safe_load((CONFIG_DIR / CONFIG).read_text(encoding="utf-8"))
-    codes = {str(k): (str(v["type"]), str(v["entry_method"]))
-             for k, v in d["judgment_codes"].items()}  # fmt: skip
+    lines = tuple((re.compile(r["line"]), str(r["label"]), str(r["type"]), str(r["entry_method"]))
+                  for r in d["judgment_lines"])  # fmt: skip
     return ColumbiaConfig(
         str(d["base_url"]), date.fromisoformat(str(d["first_day"])), int(d["window_days"]),
-        tuple(str(t) for t in d["court_types"]), frozenset(d["case_series"]), codes,
-        frozenset(d["undirected_codes"]), re.compile(d["satisfied"]), re.compile(d["vacated"]),
-        dict(d["terms"]),
+        tuple(str(t) for t in d["court_types"]), frozenset(d["case_series"]),
+        frozenset(d["default_codes"]), frozenset(d["docket_codes"]), re.compile(d["asked"]), lines,
+        re.compile(d["plaintiff_won"]), re.compile(d["one_party"]), re.compile(d["garnishment"]),
+        tuple((str(k), re.compile(v)) for k, v in d["events"].items()), dict(d["terms"]),
     )  # fmt: skip
 
 
@@ -101,6 +115,12 @@ def cell(fragment: str) -> str:
 def party_name(raw: str) -> str:
     """'SMITH , JOHN A' and 'ACME, LLC. ,' as the page spaces them, without the stray commas."""
     return re.sub(r"\s+,", ",", raw).strip(" ,")
+
+
+def docket_line(raw: str) -> str:
+    """'EFILED DOCUMENT: FINAL_ORDER' and 'E- FILED DOCUMENT:ORDER' without the clerk's prefix."""
+    text = " ".join(raw.upper().replace("_", " ").split())
+    return re.sub(r"^E-? ?FILED DOCUMENTS?: ?", "", text)
 
 
 def listed_cases(page: str) -> list[dict[str, str]]:
@@ -117,7 +137,7 @@ def listed_cases(page: str) -> list[dict[str, str]]:
 
 class ColumbiaCourtJudgments(Adapter):
     source_id: ClassVar[str] = SOURCE_ID
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("name",)
 
@@ -229,22 +249,48 @@ class ColumbiaCourtJudgments(Adapter):
         if "Name Party Type" not in grids:
             raise SearchRefused(f"{self.source_id}: a case page has no party table")
         since = us_date(listed["disposed"])
-        entries = []
-        for r in grids.get("Date Court Date", []):
-            on = us_date(r[0])
-            if since is None or on is None or on >= since:
-                entries.append(r[2].upper())
+        dated = [(us_date(r[0]), docket_line(r[2])) for r in grids.get("Date Court Date", [])]
+        entries = [(on, text) for on, text in dated
+                   if on is not None and (since is None or on >= since)]  # fmt: skip
         return {
             **listed,
             "parties": [{"role": r[1], "name": party_name(r[0])}
                         for r in grids["Name Party Type"]
                         if r[1] in ("PLAINTIFF", "DEFENDANT")],
-            "satisfied": any(cfg.satisfied.search(e) for e in entries),
-            "vacated": any(cfg.vacated.search(e) for e in entries),
+            "judgment": self._judgment(listed["code"], entries),
+            "events": self._events(entries),
         }  # fmt: skip
 
+    def _judgment(self, code: str, entries: Sequence[tuple[date, str]]) -> dict[str, Any] | None:
+        """What the docket calls the judgment, by the rule's label (a line may name people).
+        None when a code that closes any kind of case has no judgment line."""
+        cfg = self.config
+        if code in cfg.default_codes:
+            return {"label": "default judgment", "type": "default", "entry_method": "default",
+                    "against_defendants": True, "one_party": False}  # fmt: skip
+        for rule, label, kind, method in cfg.judgment_lines:  # the most exact wording first
+            for _, text in entries:
+                if rule.search(text) and not cfg.asked.search(text):
+                    won = kind == "default" or cfg.plaintiff_won.search(text) is not None
+                    return {"label": label, "type": kind, "entry_method": method,
+                            "against_defendants": won,
+                            "one_party": cfg.one_party.search(text) is not None}  # fmt: skip
+        return None
+
+    def _events(self, entries: Sequence[tuple[date, str]]) -> list[dict[str, str]]:
+        """What became of the judgment, without the docket's own words."""
+        found = set()
+        for on, text in entries:
+            if self.config.asked.search(text):
+                continue
+            for event, rule in self.config.events:
+                if rule.search(text):
+                    found.add((on.isoformat(), event))
+                    break
+        return [{"on": on, "event": event} for on, event in sorted(found)]
+
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: from, to (filing dates); limit (fixtures): stop after N cases with a judgment."""
+        """params: from, to (filing dates); limit (fixtures): read N cases with a judgment code."""
         cfg = self.config
         start, end = (date.fromisoformat(request.params[k]) for k in ("from", "to"))
         limit = int(request.params["limit"]) if "limit" in request.params else None
@@ -253,13 +299,14 @@ class ColumbiaCourtJudgments(Adapter):
             raise SearchRefused(f"{self.source_id}: no case at all filed {start} to {end}")
         civil = [c for c in listed
                  if re.sub(r"[^A-Z]", "", c["case_number"]) in cfg.case_series]  # fmt: skip
-        judged = [c for c in civil if c["code"] in cfg.judgment_codes][:limit]
+        coded = [c for c in civil if c["code"] in cfg.default_codes | cfg.docket_codes]
+        read = [self._judged(c) for c in coded[:limit]]
         codes = Counter(c["code"] or "none" for c in civil)
         body = {
             "from": start.isoformat(), "to": end.isoformat(), "listed": len(listed),
             "civil": len(civil), "disposition_codes": dict(sorted(codes.items())),
-            "judgment_direction_not_stated": sum(codes[c] for c in cfg.undirected_codes),
-            "cases": [self._judged(c) for c in judged],
+            "no_judgment_line": sum(c["judgment"] is None for c in read),
+            "cases": [c for c in read if c["judgment"] is not None],
         }  # fmt: skip
         url = f"{cfg.base_url}{SEARCH}#filed={start.isoformat()}"
         now = self.client.now()
@@ -301,31 +348,32 @@ class ColumbiaCourtJudgments(Adapter):
         ctx = RecordContext(fetched, FIPS, number, "civil_case", dict(c))
         yield ctx.source_record()
         filed = us_date(c["filed"])
+        happened = {e["event"] for e in c["events"]}
         yield ctx.fact(
             "court_case", case_uid=uid, court_id="ga.superior.columbia",
             case_number_raw=number, case_number_norm=number, case_type="SUPERIOR CIVIL",
             nature_of_suit=c["case_type"] or None,
             filed_on=filed if filed is not None and filed <= today else None, closed_on=None,
-            status="satisfied" if c["satisfied"] else None,
+            status="satisfied" if "satisfied" in happened else None,
         )  # fmt: skip
         named = {side: [p["name"] for p in c["parties"] if p["role"] == role and p["name"]]
                  for side, role in (("plaintiff", "PLAINTIFF"),
                                     ("defendant", "DEFENDANT"))}  # fmt: skip
         plaintiffs = yield from self._parties(ctx, uid, "plaintiff", named["plaintiff"])
         defendants = yield from self._parties(ctx, uid, "defendant", named["defendant"])
-        if c["satisfied"]:
-            return
-        if c["vacated"]:
-            yield ctx.fact("data_issue", issue_code="judgment_order_vacated",
-                           target_table="judgment", detail={"case_uid": uid})  # fmt: skip
-            return
         judged = us_date(c["disposed"])
         if judged is None or judged > today:
             yield ctx.fact("data_issue", issue_code="judgment_date_missing",
                            target_table="judgment",
                            detail={"case_uid": uid, "on": c["disposed"]})  # fmt: skip
             return
-        kind, method = self.config.judgment_codes[c["code"]]
+        stated = c["judgment"]
+        kind, method = stated["type"], stated["entry_method"]
+        garnished = self.config.garnishment.search(c["case_type"]) is not None
+        if garnished:
+            kind = "other"
+        elif kind == "other" and "execution_issued" in happened:
+            kind = "money"
         jid = f"{uid}:{judged.isoformat()}:{c['code']}"
         yield ctx.fact(
             "judgment", judgment_uid=jid, case_uid=uid, entered_on=judged, principal=None,
@@ -337,15 +385,28 @@ class ColumbiaCourtJudgments(Adapter):
             defendant_represented=None, vacate_motion_on=None, vacate_result=None,
             appeal_filed_on=None, appeal_result=None,
         )  # fmt: skip
-        for party_id in defendants:
+        directed = stated["against_defendants"] and not garnished and not stated["one_party"]
+        if not directed:
+            yield ctx.fact("data_issue", issue_code="judgment_direction_not_stated",
+                           target_table="judgment",
+                           detail={"case_uid": uid, "label": stated["label"]})  # fmt: skip
+        for party_id in defendants if directed else []:
             yield ctx.fact("judgment_obligor", judgment_uid=jid, party_id=party_id,
                            role="principal", liability="unknown", liable_amount=None)  # fmt: skip
-        for party_id in plaintiffs:
+        for party_id in plaintiffs if directed else []:
             yield ctx.fact(
                 "claim_holder", claim_uid=jid, claim_kind="judgment", holder_party_id=party_id,
                 holder_type="original_creditor", held_from=judged, via="original", via_uid=None,
                 attorney_party_id=None,
             )  # fmt: skip
+        for e in c["events"]:
+            on = date.fromisoformat(e["on"])
+            if judged <= on <= today and e["event"] != "vacate_unclear":
+                yield ctx.fact("judgment_event", judgment_uid=jid, event=e["event"],
+                               event_date=on, amount=None)  # fmt: skip
+        if "vacate_unclear" in happened:
+            yield ctx.fact("data_issue", issue_code="judgment_order_unclear",
+                           target_table="judgment", detail={"case_uid": uid})  # fmt: skip
 
     def _parties(
         self, ctx: RecordContext, uid: str, role: str, names: Sequence[str]

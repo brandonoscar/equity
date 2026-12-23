@@ -18,9 +18,9 @@ defendant makes one: the config's judgment_codes (DEFAULT JUDGMENT, CONSENT JUDG
 does not say which way the case went, and a FI FA names no judgment date, so a case with only those
 makes no row; each part counts them. A docket code that mentions a judgment and is in none of the
 config's lists makes no row either; each part counts it by code. The docket shows no amount, so
-principal is empty. A case also marked satisfied or paid keeps its case and parties without a
-judgment row, as ga.magistrate.civil_judgments does. Free-text comments, addresses and birth dates
-are not kept.
+principal is empty. A satisfaction or paid entry and a fi. fa. issued after the judgment are its
+events; a case marked paid on no date keeps its case and parties without a judgment row. Free-text
+comments, addresses and birth dates are not kept.
 A Georgia magistrate judgment is a lien only once its fi. fa. is recorded with the superior court
 clerk.
 
@@ -294,7 +294,11 @@ class DoughertyMagistrateJudgments(Adapter):
         ctx = RecordContext(fetched, cfg.fips, number, "magistrate_case", dict(c))
         yield ctx.source_record()
         filed = us_date(c.get("filed") or "")
-        paid = any(e["code"] in cfg.paid_codes for e in c["docket"])
+        paid = [e["on"] for e in c["docket"] if e["code"] in cfg.paid_codes]
+        later = {("satisfied", date.fromisoformat(on)) for on in paid if on} | {
+            ("execution_issued", date.fromisoformat(e["on"])) for e in c["docket"]
+            if e["code"] in cfg.writ_codes and e["on"] and "REQ" not in e["description"].upper()
+        }  # fmt: skip
         yield ctx.fact(
             "court_case", case_uid=uid, court_id=cfg.court_id,
             case_number_raw=number, case_number_norm=number, case_type="CIVIL CLAIMS",
@@ -305,7 +309,7 @@ class DoughertyMagistrateJudgments(Adapter):
                  for side, code in (("plaintiff", "PL"), ("defendant", "DF"))}  # fmt: skip
         plaintiffs = yield from self._parties(ctx, uid, "plaintiff", named["plaintiff"])
         defendants = yield from self._parties(ctx, uid, "defendant", named["defendant"])
-        if paid:
+        if paid and not all(paid):
             return
         # One judgment per date; an entry that names a defendant is against that one.
         entries: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
@@ -343,6 +347,10 @@ class DoughertyMagistrateJudgments(Adapter):
                     holder_type="original_creditor", held_from=judged, via="original",
                     via_uid=None, attorney_party_id=None,
                 )  # fmt: skip
+            for event, day in sorted(later):
+                if judged <= day <= today:
+                    yield ctx.fact("judgment_event", judgment_uid=jid, event=event,
+                                   event_date=day, amount=None)  # fmt: skip
 
     def _parties(
         self, ctx: RecordContext, uid: str, role: str, names: Sequence[str]
