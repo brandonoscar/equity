@@ -145,7 +145,7 @@ def test_a_feed_that_cannot_be_pulled_is_skipped_and_not_recorded(
     lake.run_all(1, 0, [SID])
     assert refresh.main(["--lake", str(here), "finish", SID]) == 1  # nothing refreshed
     out = capsys.readouterr().out
-    assert "skipped" in out and "build not finished" in out
+    assert "skipped" in out and "last good build kept: not started" in out
     assert (here / SID / "_refreshed.json").read_text() == before
 
 

@@ -6,6 +6,8 @@ county_fips: "08109"
 # account, owner, owner mailing address and total due for each advertised account.
 # CAUTION: the account's organisation is not public; the parcels and the account prefix
 # (R00...) are Saguache County's. Treat as the county's list but confirm with the Treasurer.
+# The layer was gone on 2026-12-22 ("Invalid URL"), so config/refresh.yaml does not read it
+# again: the lake keeps the 900 rows read on 2026-11-30.
 api: arcgis
 layer_url: https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/2026_Tax_Sale/FeatureServer/204
 single_partition: true
