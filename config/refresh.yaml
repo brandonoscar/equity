@@ -105,9 +105,12 @@ rules:
     every_hours: 168
     mode: append
   # Berks County PA weekly deed reports (the page keeps the last four weeks), monthly sales
-  # workbooks, sheriff's sale results and tax sale sold lists: polled weekly in append mode so a week or month that leaves the page is kept.
+  # workbooks, sheriff's sale results and tax sale sold lists, and Butler and Centre County PA tax
+  # claim lists: polled weekly in append mode so a list that leaves the page is kept.
   - match: [pa.berks.deed_transactions, pa.berks.property_sales,
-            pa.berks.sheriff_sale_results, pa.berks.tax_sale_sold]
+            pa.berks.sheriff_sale_results, pa.berks.tax_sale_sold,
+            pa.butler.upset_sale, pa.butler.judicial_sales, pa.butler.repository_list,
+            pa.butler.tax_sale_surplus, pa.centre.upset_sale_results]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
@@ -116,12 +119,13 @@ rules:
   # Clayton GA excess funds, Worcester MD excess proceeds, Pasco FL tax deed surplus,
   # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
-  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change):
+  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
+  # York PA delinquent tax claims, printed daily, and Lancaster PA's monthly report):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
-            pa.cambria.tax_sale_surplus,
+            pa.cambria.tax_sale_surplus, pa.york.delinquent_taxes, pa.lancaster.delinquent_taxes,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds,
@@ -135,7 +139,7 @@ rules:
             pa.franklin.sheriff_sales, pa.lancaster.sheriff_sales, pa.lebanon.sheriff_sales,
             pa.monroe.sheriff_sales, pa.perry.sheriff_sales, pa.chester.sheriff_sales,
             pa.york.sheriff_sales, pa.mercer.sheriff_sales, pa.lawrence.sheriff_sales,
-            pa.carbon.repository_parcels, pa.lycoming.judicial_sale,
+            pa.carbon.repository_parcels, pa.cambria.unsold_tax_properties, pa.lycoming.judicial_sale,
             pa.wayne.repository_list, pa.wayne.private_sale_list,
             pa.warren.upset_sale, pa.warren.repository_list,
             pa.armstrong.upset_sale, pa.bucks.upset_sale, pa.bucks.tax_sale_results, pa.indiana.upset_sale,

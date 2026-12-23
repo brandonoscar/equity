@@ -1,0 +1,165 @@
+{
+ "rows": [
+  {
+   "last_sale_date": "2015-06-30",
+   "last_sale_price": "2,549.51",
+   "map_number": "020-1F120-6-0001",
+   "owner": "TESTOWNER 57D210 LLC",
+   "property_desc": "TESTOWNER DFACFA",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1995-05-02",
+   "last_sale_price": "600.00",
+   "map_number": "040-1F77-6D-0001",
+   "owner": "TESTOWNER CC4393",
+   "property_desc": "TESTOWNER 9621AC",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1995-05-02",
+   "last_sale_price": "600.00",
+   "map_number": "040-1F77-10C-0001",
+   "owner": "TESTOWNER BDBAA4",
+   "property_desc": "TESTOWNER 8381BB",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1997-02-26",
+   "last_sale_price": "600.00",
+   "map_number": "040-1F77-12B1-0000",
+   "owner": "TESTOWNER D6B549",
+   "property_desc": "TESTOWNER 6F9CAE",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1998-04-28",
+   "last_sale_price": "600.00",
+   "map_number": "040-1F79-1-0001",
+   "owner": "TESTOWNER 961AD3 INC",
+   "property_desc": "TESTOWNER 9D818A",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1998-04-28",
+   "last_sale_price": "600.00",
+   "map_number": "040-1F79-11-0001",
+   "owner": "TESTOWNER 961AD3 INC",
+   "property_desc": "TESTOWNER 95B0D8",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2019-06-06",
+   "last_sale_price": "2,861.84",
+   "map_number": "052-28-J308-0000",
+   "owner": "TESTOWNER F6BF2D",
+   "property_desc": "TESTOWNER E3DEBE",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2019-06-06",
+   "last_sale_price": "2,553.68",
+   "map_number": "052-38-A68-0000",
+   "owner": "TESTOWNER A04456",
+   "property_desc": "TESTOWNER 4DA620",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1995-05-02",
+   "last_sale_price": "600.00",
+   "map_number": "052-38-A130-0000",
+   "owner": "TESTOWNER EDB518",
+   "property_desc": "TESTOWNER 6E9C0E",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2019-06-06",
+   "last_sale_price": "1,948.43",
+   "map_number": "053-6-C49-0000",
+   "owner": "TESTOWNER 272AB3",
+   "property_desc": "TESTOWNER E1CF49",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2019-06-06",
+   "last_sale_price": "2,537.08",
+   "map_number": "053-16-CD-0000",
+   "owner": "TESTOWNER FD328E",
+   "property_desc": "TESTOWNER 19F045",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1997-02-26",
+   "last_sale_price": "600.00",
+   "map_number": "080-2F108-A15-0001",
+   "owner": "TESTOWNER 27D5EB",
+   "property_desc": "TESTOWNER A6E887",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1998-04-28",
+   "last_sale_price": "600.00",
+   "map_number": "100-1F88-6-0002",
+   "owner": "TESTOWNER 961AD3 INC",
+   "property_desc": "TESTOWNER FF451C",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2019-11-22",
+   "last_sale_price": "2,543.84",
+   "map_number": "180-4F102-6F-0000",
+   "owner": "TESTOWNER DBC06F",
+   "property_desc": "TESTOWNER C7789C",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1994-03-15",
+   "last_sale_price": "600.00",
+   "map_number": "190-2F10-33A1A-0000",
+   "owner": "TESTOWNER BC7FB7",
+   "property_desc": "TESTOWNER BBF056",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1997-02-26",
+   "last_sale_price": "600.00",
+   "map_number": "210-2F122-21-0000",
+   "owner": "TESTOWNER 0F5F84",
+   "property_desc": "TESTOWNER C92351",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1995-05-02",
+   "last_sale_price": "600.00",
+   "map_number": "230-2F90-19-0000",
+   "owner": "TESTOWNER 711AFE",
+   "property_desc": "TESTOWNER DC82A4",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1995-06-07",
+   "last_sale_price": "600.00",
+   "map_number": "230-3F59-21H-0000",
+   "owner": "TESTOWNER DEF7B3",
+   "property_desc": "TESTOWNER 47E331",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "2016-10-13",
+   "last_sale_price": "987.34",
+   "map_number": "270-S1-11-0000",
+   "owner": "TESTOWNER FD6AAA",
+   "property_desc": "TESTOWNER C50699",
+   "revised_on": "2026-10-01"
+  },
+  {
+   "last_sale_date": "1997-02-26",
+   "last_sale_price": "600.00",
+   "map_number": "270-3F49-26A-0000",
+   "owner": "TESTOWNER A7A3EE",
+   "property_desc": "TESTOWNER BD27FA",
+   "revised_on": "2026-10-01"
+  }
+ ],
+ "url": "https://www.butlercountypa.gov/356/Tax-Claim-Bureau"
+}

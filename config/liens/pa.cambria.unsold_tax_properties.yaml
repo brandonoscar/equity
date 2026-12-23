@@ -1,0 +1,41 @@
+source_id: pa.cambria.unsold_tax_properties
+state: PA
+county_fips: "42021"
+# Cambria County (Ebensburg) PA Tax Claim Bureau "Available Properties", the layer behind the
+# county GIS office's Tax Sale Properties map: 3,412 properties on 2026-12-23, last edited
+# 2026-12-02: 3,348 left unsold at an upset tax sale for unpaid property taxes, 50 in the
+# repository and 14 set for a private sale. Owner, map number, location, and whether the lot is
+# surface (S), mineral (M) or has no map number (N). No tax due, price or list date is published,
+# so there is no amount and each row is dated by the day the list was read. The map number is
+# written as the county's 'NN-NNN. -NNN.NNN' with the padding dropped ('17-001.-031.000'), as in
+# pa.cambria.tax_sale_surplus; '-000.-000.000' stands for no map number and links no parcel.
+# Mineral lots may share the surface lot's number. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/Tax_Claims/FeatureServer/0
+where: "1=1"
+single_partition: true
+order_by: [TDPK]
+select: [TDPK, MapNumber, TaxClaimStatus, TxControlID, OwnerName, SitusDescription, LandUseCode,
+         ParcelType, SaleType]
+min_interval_s: 2.0
+listed_on: listed_on
+date_field: listed_on
+uid: TxControlID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: SaleType}
+parties:
+  - {role: debtor, name: OwnerName, split: " & "}
+  - {role: creditor, const: Cambria County Tax Claim Bureau, person_names: false}
+parcel:
+  kind: pin
+  field: MapNumber
+  county_fips: "42021"
+  strip: " "
+  match: '(?!.*-000\.-000\.000$).+'
+extra_pii: [SitusDescription]
+terms:
+  url: https://www.cambriacountypa.gov/privacy-policy/
+  summary: "Cambria County PA GIS office's public hosted feature layer on ArcGIS Online (item 'map Tax Sale Properties', owner countygis), no login, token or fee. The item has no licence or credit text; the county website's privacy policy, the only policy page linked, has no copying, reuse or automated-access clause (read 2026-12-23). services1.arcgis.com/robots.txt answers 403 (no rules, RFC 9309)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

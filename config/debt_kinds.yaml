@@ -628,6 +628,13 @@ sources:
   pa.bucks.upset_sale: tax_delinquency
   pa.berks.sheriff_sale_results: foreclosure
   pa.berks.tax_sale_sold: tax_delinquency
+  pa.butler.upset_sale: tax_delinquency
+  pa.butler.judicial_sales: tax_delinquency
+  pa.butler.repository_list: tax_delinquency
+  pa.cambria.unsold_tax_properties: tax_delinquency
+  pa.centre.upset_sale_results: tax_delinquency
+  pa.york.delinquent_taxes: tax_delinquency
+  pa.lancaster.delinquent_taxes: tax_delinquency
   pa.bucks.tax_sale_results: tax_delinquency
   pa.warren.upset_sale: tax_delinquency
   pa.warren.repository_list: tax_delinquency

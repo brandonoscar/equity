@@ -26,8 +26,15 @@ from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.butler_tax_claim import (
+    ButlerJudicialSales,
+    ButlerRepositoryList,
+    ButlerTaxSaleSurplus,
+    ButlerUpsetSale,
+)
 from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
+from equity.adapters.centre_upset_sale import CentreUpsetSaleResults
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
@@ -204,6 +211,7 @@ from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
 from equity.adapters.wv_delinquent_lands import WvCertifiedLands
+from equity.adapters.york_tax_claims import YorkDelinquentTaxes
 from equity.adapters.zoning import LocalZoningAdapter, all_zoning_adapters
 
 _ALL: tuple[type[Adapter], ...] = (
@@ -247,6 +255,12 @@ _ALL: tuple[type[Adapter], ...] = (
     BerksPropertySales,  # Berks County PA assessment office's monthly sales workbooks
     BerksSheriffSaleResults,  # Berks County PA sheriff's sale results
     BerksTaxSaleSold,  # Berks County PA tax claim bureau's sold lists
+    ButlerUpsetSale,  # Butler County PA upset tax sale list
+    ButlerJudicialSales,  # Butler County PA judicial tax sales and their results
+    ButlerRepositoryList,  # Butler County PA tax claim repository list
+    ButlerTaxSaleSurplus,  # Butler County PA tax sale excess funds
+    CentreUpsetSaleResults,  # Centre County PA upset tax sale results
+    YorkDelinquentTaxes,  # York County PA delinquent property tax claims
     FayettePropertyTransfers,  # Fayette County PA recorder's weekly deed transfers
     *wayne_sale_list_adapters(),  # Wayne County PA repository and private tax sale lists
     AlleghenyAssessments,
