@@ -100,6 +100,8 @@ pa.cumberland.civil_judgments:
 # issue is two requests, the PDF about 0.6 MB. No rate is stated.
 pa.montgomery.civil_judgments:
   min_interval_s: 1.5
+pa.wayne.civil_judgments:
+  min_interval_s: 1.5
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

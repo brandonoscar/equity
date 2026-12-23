@@ -76,6 +76,7 @@ sources:
   pa.bradford.civil_judgments: court_judgment    # PA prothonotaries on the PSI viewer
   pa.cumberland.civil_judgments: court_judgment
   pa.montgomery.civil_judgments: court_judgment  # printed weekly in the county legal journal
+  pa.wayne.civil_judgments: court_judgment  # printed weekly in the county legal journal
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment

@@ -51,7 +51,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import Any, ClassVar, Protocol
 
 import yaml
 
@@ -270,16 +270,28 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
             "not_printed": not_printed}  # fmt: skip
 
 
-class LegalJournalJudgments(Adapter):
-    """Base class; adapter_for() makes one subclass per county config."""
+class JournalConfigLike(Protocol):
+    """What the site's code needs of a county's config."""
 
-    source_id: ClassVar[str] = "pa_legal_journal.base"
-    adapter_version: ClassVar[str] = "1"
+    @property
+    def slug(self) -> str: ...
+    @property
+    def fips(self) -> str: ...
+    @property
+    def oldest_issue(self) -> tuple[int, int]: ...
+    @property
+    def terms(self) -> Mapping[str, Any]: ...
+
+
+class JournalSite(Adapter):
+    """One county's journal on palegalads.org: its issues and their PDFs."""
+
     access_method: ClassVar[str] = "html"
-    pii_fields: ClassVar[tuple[str, ...]] = ("debtors", "creditors")
-    # Each refresh poll is a new part; rows already stored are dropped (equity.lake).
-    append_polls: ClassVar[bool] = True
-    config: ClassVar[JournalConfig]
+    config: ClassVar[Any]  # a JournalConfigLike
+
+    @property
+    def place(self) -> JournalConfigLike:
+        return self.config  # type: ignore[no-any-return]
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         params = source_params(self.source_id)
@@ -289,9 +301,9 @@ class LegalJournalJudgments(Adapter):
         )  # fmt: skip
 
     def source_row(self) -> Mapping[str, Any]:
-        t = self.config.terms
+        t = self.place.terms
         return {
-            "source_id": self.source_id, "kind": "court", "jurisdiction": self.config.fips,
+            "source_id": self.source_id, "kind": "court", "jurisdiction": self.place.fips,
             "access_method": self.access_method, "base_url": self.index_url(1),
             "terms_url": t["url"], "terms_summary": str(t["summary"]),
             "terms_checked_on": t["checked_on"], "robots_checked_on": t["robots_checked_on"],
@@ -300,7 +312,7 @@ class LegalJournalJudgments(Adapter):
 
     # -- fetching -------------------------------------------------------------------------
     def index_url(self, page: int) -> str:
-        return f"{SITE}/legal-ads/{self.config.slug}" + (f"/page/{page}" if page > 1 else "")
+        return f"{SITE}/legal-ads/{self.place.slug}" + (f"/page/{page}" if page > 1 else "")
 
     def _get(self, url: str) -> bytes:
         resp = self.client.get(url)
@@ -315,13 +327,13 @@ class LegalJournalJudgments(Adapter):
             raise ChallengeError(f"{self.source_id}: {marker} on {url}")
         return page
 
-    def partitions(self) -> Iterator[dict[str, str]]:
-        """One partition per issue from oldest_issue on, newest first. An issue put up twice is
-        read once; one whose title has no number is kept."""
+    def issues(self) -> Iterator[str]:
+        """The issues from oldest_issue on, newest first. An issue put up twice is read once; one
+        whose title has no number is kept."""
         seen: set[str] = set()
         numbers: set[tuple[int, int]] = set()
         for page in range(1, MAX_LIST_PAGES + 1):
-            new = [s for s in issue_links(self._page(self.index_url(page)), self.config.slug)
+            new = [s for s in issue_links(self._page(self.index_url(page)), self.place.slug)
                    if s not in seen]  # fmt: skip
             if not new:
                 if page == 1:
@@ -332,13 +344,13 @@ class LegalJournalJudgments(Adapter):
             for slug in new:
                 number = issue_number(slug)
                 if number is not None:
-                    if number < self.config.oldest_issue:
+                    if number < self.place.oldest_issue:
                         old += 1
                         continue
                     if number in numbers:
                         continue
                     numbers.add(number)
-                yield {"issue": slug}
+                yield slug
             if old == len(new):
                 return  # a whole page before the window: the rest is older
 
@@ -349,6 +361,31 @@ class LegalJournalJudgments(Adapter):
             raise RuntimeError(f"{self.source_id}: {issue} links no PDF")
         # The page writes its link as .../../journals/pdf/<file>.
         return f"{SITE}/journals/" + links[0].split("/journals/", 1)[1]
+
+    def health(self) -> HealthReport:
+        try:
+            found = issue_links(self._page(self.index_url(1)), self.place.slug)
+        except (RuntimeError, OSError, ValueError) as exc:
+            return HealthReport(self.source_id, False, self.client.now(), repr(exc))
+        return HealthReport(self.source_id, bool(found), self.client.now(),
+                            f"{len(found)} issues on the first page",
+                            ("issue",) if found else ())  # fmt: skip
+
+
+class LegalJournalJudgments(JournalSite):
+    """Base class; adapter_for() makes one subclass per county config."""
+
+    source_id: ClassVar[str] = "pa_legal_journal.base"
+    adapter_version: ClassVar[str] = "1"
+    pii_fields: ClassVar[tuple[str, ...]] = ("debtors", "creditors")
+    # Each refresh poll is a new part; rows already stored are dropped (equity.lake).
+    append_polls: ClassVar[bool] = True
+    config: ClassVar[JournalConfig]
+
+    def partitions(self) -> Iterator[dict[str, str]]:
+        """One partition per issue."""
+        for issue in self.issues():
+            yield {"issue": issue}
 
     def read_issue(self, issue: str) -> tuple[str, dict[str, Any]]:
         """(the PDF's address, its section read) of one issue."""
@@ -390,15 +427,6 @@ class LegalJournalJudgments(Adapter):
             for side in ("debtors", "creditors"):
                 e[side] = [pseudonym("name", n) for n in e[side]]
         return canonical_json(data)
-
-    def health(self) -> HealthReport:
-        try:
-            found = issue_links(self._page(self.index_url(1)), self.config.slug)
-        except (RuntimeError, OSError, ValueError) as exc:
-            return HealthReport(self.source_id, False, self.client.now(), repr(exc))
-        return HealthReport(self.source_id, bool(found), self.client.now(),
-                            f"{len(found)} issues on the first page",
-                            ("issue",) if found else ())  # fmt: skip
 
     # -- normalizing ----------------------------------------------------------------------
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:

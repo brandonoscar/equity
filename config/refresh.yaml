@@ -54,6 +54,11 @@ rules:
   - match: [pa.montgomery.civil_judgments]
     every_hours: 168
     mode: append
+  # Wayne County (PA) legal journal: a satisfaction can only be tied to its judgment with the whole
+  # archive read together (about 390 issues, 25 minutes), so it is read again monthly.
+  - match: [pa.wayne.civil_judgments]
+    every_hours: 720
+    mode: rebuild
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
