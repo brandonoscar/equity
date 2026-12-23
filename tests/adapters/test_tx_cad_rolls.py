@@ -7,6 +7,7 @@ from __future__ import annotations
 import io
 import json
 import struct
+import tracemalloc
 import zipfile
 from collections.abc import Mapping
 from datetime import UTC, datetime
@@ -18,7 +19,7 @@ import pytest
 from equity.adapters.base import FetchRequest, NormalizedRow
 from equity.adapters.http import RangeClient, Response
 from equity.adapters.tx import dallas_cad, harris_cad, travis_cad
-from equity.adapters.tx.cad_rolls import RemoteZip, central_directory, split_lines
+from equity.adapters.tx.cad_rolls import PIECE, RemoteZip, central_directory, split_lines
 
 AT = datetime(2026, 12, 2, 1, 0, tzinfo=UTC)
 
@@ -85,6 +86,26 @@ def test_remote_zip_checks_the_crc() -> None:
     z = RemoteZip(_Fake({}, {"u": bytes(body)}), "u")  # type: ignore[arg-type]
     with pytest.raises(RuntimeError, match="CRC"):
         list(z.lines("P.TXT"))
+
+
+def test_remote_zip_inflates_a_padded_member_in_small_pieces() -> None:
+    """A fixed-width roll is mostly blanks: one Range answer inflates to many times its size,
+    so it is handed on in PIECE-sized parts (Kaufman's first load once took 2.2 GB)."""
+    line = b"%09d" + b" " * 9_700 + b"\r\n"
+    data = b"".join(line % i for i in range(4_000))  # about 39 MB, far less when zipped
+    body = _zip({"P.TXT": data})
+    assert len(body) * 50 < len(data)
+    z = RemoteZip(_Fake({}, {"u": body}), "u")  # type: ignore[arg-type]
+    pieces = list(z.chunks("P.TXT"))
+    assert b"".join(pieces) == data and max(map(len, pieces)) <= PIECE
+    del pieces
+    tracemalloc.start()
+    try:
+        lines = sum(1 for _ in z.lines("P.TXT"))
+        peak = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    assert lines == 4_000 and peak < 8 * PIECE
 
 
 def test_split_lines_joins_chunks() -> None:
