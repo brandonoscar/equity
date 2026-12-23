@@ -33,6 +33,7 @@ from equity.matching.resolve import debt_kinds
 AT = datetime(2026, 12, 22, 12, tzinfo=UTC)
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "adapters"
 COUNTIES = {
+    "oh.hancock.judgment_liens": "39063",
     "oh.allen.judgment_liens": "39003", "oh.auglaize.judgment_liens": "39011",
     "oh.meigs.judgment_liens": "39105", "oh.washington.judgment_liens": "39167",
 }  # fmt: skip
@@ -85,14 +86,15 @@ class FakeSite:
         self.posts: list[tuple[str, dict[str, list[str]]]] = []
 
     def _results(self, first: int) -> str:
-        labels = ("", "Case Number", "File Date", "Party/Company")
-        rows = [(n, p) for n in self.cases for p in ("CREDITOR CO", "DOE, JANE")]
+        labels = ("", "Case Number", "File Date", "Party/Company", "Party Type")
+        rows = [(n, p) for n in self.cases for p in ("ACME BANK NA", "DOE, JANE")]
         out = f"<h1>Search Results</h1> filed {self.day:%m/%d/%Y} <table><tr>"
         out += "".join(f"<th>{h}</th>" for h in labels) + "</tr>"
         for n, p in rows[first : first + 3]:
             link = f'<a href="?x=case-{urllib.parse.quote(n)}">'
             out += (f"<tr><td></td><td>{link}{n}</a></td>"
-                    f"<td>{link}{self.day:%m/%d/%Y}</a></td><td>{p}</td></tr>")  # fmt: skip
+                    f"<td>{link}{self.day:%m/%d/%Y}</a></td><td>{p}</td>"
+                    f"<td>{'CREDITOR' if 'ACME' in p else 'DEBTOR'}</td></tr>")  # fmt: skip
         out += "</table>"
         if first + 3 < len(rows):
             out += (f'<a id="nextPaginationLink" href="#" onclick="var wcall=wicketAjaxGet('
@@ -164,7 +166,7 @@ def _one(page: str, sid: str = "oh.washington.judgment_liens") -> list[Normalize
     return _rows(adapter, adapter.fetch(FetchRequest({"day": DAY.isoformat()})))
 
 
-def test_four_counties_registered_with_configs_and_rates() -> None:
+def test_counties_registered_with_configs_and_rates() -> None:
     ids = {a.source_id for a in REGISTRY}
     for sid, fips in COUNTIES.items():
         assert sid in ids
@@ -299,6 +301,55 @@ def test_release_dates_from_the_docket_only_where_the_field_is_blank() -> None:
     assert _of(rows, "judgment_lien_filing")[1]["filed_on"] == date(2024, 7, 20)
 
 
+def _named(name: str, *lines: str) -> str:
+    adr = "".join(f'<div class="addrLn{i}">{x}</div>' for i, x in enumerate(lines[:-1], 1))
+    if lines:
+        adr += f'<div class="state-city-zip"> {lines[-1]} </div>'
+    return (f'<div class="rowodd"><span class="pty-name flex"> {name} </span>{adr}'
+            '<div class="column pty-ptyAtty"><li class="ptyAttyInfo">ROE, SAM</li>'
+            '<div class="addrLn1">9 LAW ST</div><div class="state-city-zip">LIMA , OH 45801</div>'
+            "</div></div>")  # fmt: skip
+
+
+def test_hancock_parties_take_their_kind_from_the_result_list() -> None:
+    # The page names the parties only; the list says who is the creditor. A name the list does not
+    # have is not guessed at, and an attorney's address is not a party's.
+    page = _case(
+        "CERTIFICATE OF JUDGMENT",
+        parties=_named("ACME BANK NA", "1 BANK ST", "FINDLAY , OH 45840")
+        + _named("DOE, JANE") + _named("DOE, JOHN", "2 ELM ST", "FINDLAY , OH 45840"),
+        docket=[
+            ("06/08/2022", "CERTIFICATE OF JUDGMENT ISSUED AND FILED (SEE CASE 2021 CV 9)"),
+            ("06/08/2022", "Civil Judgments (docket only) JUDGMENT DEBTOR: Original Court: "
+             "COMMON PLEAS Original Court Case Number: 2021 CV 9 Rendered Dt: 05/02/2022 "
+             "Jdgmt Aount: 12345.67 Interest Rate: 3.00 Per: ANNUM Interest Start Date: "
+             "05/02/2022 Cost: 80.00"),
+            ("07/01/2024", "EF_LIEN RELEASE FILED 07/01/2024 09:15"),
+        ],
+    )  # fmt: skip
+    listed = {"ACME BANK NA": "CREDITOR", "DOE, JANE": "DEBTOR"}
+    case = read_case(page, listed)
+    assert case["parties"] == [
+        {"role": "creditor", "name": "ACME BANK NA",
+         "address": ["1 BANK ST", "FINDLAY , OH 45840"]},
+        {"role": "debtor", "name": "DOE, JANE", "address": []},
+    ]  # fmt: skip
+    assert case["unread_parties"] == 1
+    assert case["lien"] == {"Court": "COMMON PLEAS", "Rendered Date": "05/02/2022"}
+    assert case["amounts"] == [
+        {"Amount": "12345.67", "Interest": "3.00", "Per": "ANNUM", "Cost": "80.00"}
+    ]
+    assert case["docket_released"] == ["07/01/2024"]
+    # Through the adapter: the list's kinds reach the page, and the unread name is an issue.
+    rows = _one(page, "oh.hancock.judgment_liens")
+    assert {r["role"] for r in _of(rows, "case_party")} == {"creditor", "debtor"}
+    (j,) = _of(rows, "judgment")
+    assert (j["principal"], j["entered_on"]) == (Decimal("12345.67"), date(2022, 5, 2))
+    assert [i["issue_code"] for i in _of(rows, "data_issue")] == ["party_role_unread"]
+    assert {f["filing_kind"] for f in _of(rows, "judgment_lien_filing")} == {
+        "certificate", "release"}  # fmt: skip
+
+
 def test_missing_amount_and_impossible_date_are_flagged() -> None:
     rows = _one(_case(lien={"Rendered Date": "06/08/2023"}))
     (j,) = _of(rows, "judgment")
@@ -342,7 +393,9 @@ def test_recorded_fixtures_normalize() -> None:
         for f in files:
             got = Fetched(sid, "fixture", AT, 200, f.read_bytes(), "application/json")
             rows = _rows(_adapter(FakeSite({}), sid), got)
-            assert _of(rows, "judgment") and all(j["principal"] for j in _of(rows, "judgment"))
+            priced = [bool(j["principal"]) for j in _of(rows, "judgment")]
+            # Hancock prices the certificates of its own common pleas court only.
+            assert any(priced) if "hancock" in sid else priced and all(priced)
             assert all(r["raw_name"].startswith("TESTOWNER") for r in _of(rows, "party"))
 
 
