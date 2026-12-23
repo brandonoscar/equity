@@ -101,6 +101,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | LA | `la.tangipahoa.last_sale` | `la.tangipahoa.parcels` | 75,329 (75,443) | `transfer_date` (date field) | `purchase_price` | `conv_book`, `conv_folio`, `instru_no` | none | `LA-COUNTIES` |
 | MD | `md.baltimore_city.last_sale` | `md.baltimore_city.parcels` | 237,515 (237,515) | `SALEDATE` (MMDDYYYY text (id windows)) | `SALEPRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `MD-BALTIMORE` |
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
+| ME | `me.statewide.last_sale` | `me.statewide.parcels` | 16,073 in the data window (8,945 priced), sent by some towns only: York 7,779 and Franklin 2,495 sales, one in Waldo | `LS_DATE` (date field) | `LS_PRICE` | none | none | `ME` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
@@ -121,6 +122,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | PA | `pa.franklin.last_sale` | `pa.franklin.parcels` | 69,098 (69,390) | `SALE_DATE` (date field) | `SLH_PRICE` | `SLH_DEED_B`, `Conveyance` | none | `PA` |
 | PA | `pa.montgomery.last_sale` | `pa.montgomery.parcels` | 302,343 (310,164) | `SALE_DATE_` (date field) | `CONSIDERAT` | `DEED_BOOK`, `DEED_PAGE` | none | `PA` |
 | PA | `pa.york.last_sale` | `pa.york.parcels` | 173,180 (176,509) | `SALEDT` (DD-MON-YYYY text (id windows)) | `PRICE` | `DEED_BK`, `DEED_PG` | seller | `PA` |
+| RI | `ri.cranston.last_sale` | `ri.cranston.parcels` | 20,830 in the data window (36,632) | `CAMAExtract_LastSaleDate` (date field) | `CAMAExtract_LastSalePrice` | `CAMAExtract_LastBook`, `CAMAExtract_LastPage` | none | `RI` |
 | RI | `ri.portsmouth.last_sale` | `ri.portsmouth.parcels` | 9,544 (9,574) | `SALE_DATE` (ISO text) | `PRICE` | `Book` | none | `RI` |
 | SC | `sc.beaufort.last_sale` | `sc.beaufort.parcels` | 138,522 (141,584) | `GisFile_SaleDate` (M/D/YYYY text) | `GisFile_SalePrice` | `GisFile_Book`, `GisFile_Page`, `GisFile_RecordDate` | none | `SC` |
 | SC | `sc.berkeley.last_sale` | `sc.berkeley.parcels` | 122,695 (123,521) | `SaleDate` (date field) | `SalePrice` | `DeedBook`, `DeedPage` | none | `SC` |
@@ -136,6 +138,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | VA | `va.chesterfield.last_sale` | `va.chesterfield.parcels` | 150,442 (151,040) | `SaleDate` (ISO text) | `SalePrice` | `DeedBook`, `Page` | none | `VA-COUNTIES` |
 | VA | `va.fauquier.last_sale` | `va.fauquier.parcels` | 36,328 (36,328) | `LASTSALEDA` (ISO text) | `LASTSALEPR` | none | none | `VA-COUNTIES` |
 | VA | `va.henrico.last_sale` | `va.henrico.parcels` | 124,391 (124,457) | `LAST_SALE_DATE` (date field) | `LAST_SALE_PRICE` | `DEED_BOOK`, `DEED_PAGE` | none | `VA-COUNTIES` |
+| VA | `va.montgomery.last_sale` | `va.montgomery.parcels` | 45,830 (45,841) | `SALE_DATE` (DD-MON-YY text (id windows)) | `NSALE_PRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `VA-COUNTIES` |
 | VA | `va.roanoke_county.last_sale` | `va.roanoke_county.parcels` | 47,261 (47,572) | `SaleDateYMD1` (date field) | `SalePrice1` | `SaleLegalReference1`, `SaleInstrumentType1` | none | `VA-COUNTIES` |
 | VA | `va.spotsylvania.last_sale` | `va.spotsylvania.parcels` | 69,550 (69,550) | `TRANSFERDATE` (M/D/YYYY text) | `SALEPRICE` | `BOOKNUM`, `PAGE` | none | `VA-COUNTIES` |
 | WA | `wa.thurston.last_sale` | `wa.thurston.parcels` | 82,564 (131,382) | `SALE_DATE` (M/D/YYYY text) | `SALE_PRICE` | none | seller | `WA` |
@@ -204,7 +207,7 @@ in batch 2 and not loaded, see below).
 | New York ORPTS SalesWeb (sales outside NYC, 10 years) | An application in the Municipal Data Portal behind a NY.gov ID login. No bulk file found. |
 | King County WA assessor sales | The data download page requires accepting an acknowledgment of RCW 42.56.070(9) (no use of lists of individuals for commercial purposes) before the files. Not loaded. |
 | Connecticut OPM "Real Estate Sales 2001-2024 GL" (data.ct.gov 5mzw-sjtu) | Town, address, price and dates, but no parcel id: it can be linked only by address. Checked in batch 2: not linked (see below). |
-| Maine GeoLibrary last sale (`me.statewide.parcels` LS_PRICE) | 66,078 of 522,253 rows have a price above zero. Deferred. |
+| Maine GeoLibrary last sale (`me.statewide.parcels` LS_PRICE) | 66,078 of 522,253 rows have a price above zero. Loaded 2026-12-23 as `me.statewide.last_sale`, sales from 2016-12-11 on. |
 | Wayne County MI parcel layer (sale_date, amt_sale_price; 273,969 priced) | Detroit's own sales are loaded (`mi.detroit.property_sales`); loaded in batch 2 as `mi.wayne.last_sale`. |
 | `nj.statewide.parcels` MOD-IV last sale (SALE_PRICE, DEED_DATE) | The SR1A file carries every deed since 2019 with its price. |
 

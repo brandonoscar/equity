@@ -1,0 +1,60 @@
+{
+ "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Parcels_Organized_Towns/FeatureServer/9",
+ "rows": [
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1735880400000,
+   "LS_PAGE": null,
+   "LS_PRICE": 750000,
+   "OBJECTID": 10065,
+   "STATE_ID": "25300_0R3-019-000"
+  },
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1742446800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 124000,
+   "OBJECTID": 10380,
+   "STATE_ID": "25300_0R5-005-000"
+  },
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1742446800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 181500,
+   "OBJECTID": 10408,
+   "STATE_ID": "25300_0R5-019-000"
+  },
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1735880400000,
+   "LS_PAGE": null,
+   "LS_PRICE": 0,
+   "OBJECTID": 22320,
+   "STATE_ID": "25300_0R9-025-000"
+  },
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1738213200000,
+   "LS_PAGE": null,
+   "LS_PRICE": 99900,
+   "OBJECTID": 23444,
+   "STATE_ID": "25300_0R1-006-000"
+  },
+  {
+   "GEOCODE": "25300",
+   "LS_BOOK": null,
+   "LS_DATE": 1737090000000,
+   "LS_PAGE": null,
+   "LS_PRICE": 0,
+   "OBJECTID": 25643,
+   "STATE_ID": "25300_0U1-007-000"
+  }
+ ],
+ "where": "(LS_DATE >= DATE '2016-12-11') AND LS_DATE >= DATE '2025-01-01' AND LS_DATE < DATE '2026-01-01'"
+}
