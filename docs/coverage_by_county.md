@@ -39,12 +39,12 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 5 | 6 | 1 | recorder (4), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
-| NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 18 | 26 | 2 | parcels (1), recorder (9), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 7 | 8 | 1 | parcels (6), tax (1), other (1) | tax (1) |
+| NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 8 | 19 | 0 | parcels (3), recorder (4), sales (2), court (2), tax (2), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
@@ -813,6 +813,7 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 | Mecklenburg County | 37119 | Other | `nc.charlotte.code_enforcement_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.charlotte.demolition_orders` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.mecklenburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
+| Orange County | 37135 | Recorder index | `nc.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 37135 | Tax | `nc.orange.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Pitt County | 37147 | Tax | `nc.pitt.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Randolph County | 37151 | Tax | `nc.randolph.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -960,7 +961,6 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 | Chaves County | 35005 | Parcels / owners | `nm.chaves.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Doña Ana County | 35013 | Parcels / owners | `nm.dona_ana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 35017 | Parcels / owners | `nm.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| San Miguel County | 35047 | Parcels / owners | `nm.san_miguel.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 

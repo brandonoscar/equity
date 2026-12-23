@@ -137,7 +137,9 @@ and no term bars automated reading:
 | Delaware PA Tax Claim Bureau | Upset sale list of 2026-12-10, 17 parcels (PDF) | **Built:** `pa.delaware.upset_sale` |
 | Monroe PA Tax Claim Bureau | Repository list of 2026-12-04, 879 parcels (PDF) | **Built:** `pa.monroe.repository_sales`. The 2026 judicial sale list was not added |
 | Benton AR assessor parcels | 176,878 rows with owner, mailing address and values | **Built:** `ar.benton.parcels` |
-| San Miguel NM assessor parcels | 29,804 polygons with owner | **Built:** `nm.san_miguel.parcels` |
+| San Miguel NM assessor parcels | 29,804 polygons with owner | Not built here: storage already holds `nm.san_miguel.parcels` (25,186 parcels, uploaded 2026-12-23) with no config on any branch |
+| Cape May NJ (PRESS, `press.capemaycountynj.gov`) | The home page answers again; the clerk search behind it answers HTTP 403, and the public land records host closes robots.txt | **Out** |
+| Westmoreland PA Recorder (DTS Public Access) | Answers again, with a username and password form | **Out** |
 | Cambria PA Tax Claim | The page answers but links no sale list | Nothing to load |
 | Wayne NC tax foreclosure sales | The page links each sale's notice (the latest 2026-12-09) under `/CivicAlerts.aspx`; robots.txt closes that path to a list of AI crawlers and sets a 10 s crawl delay for all others | **Out**: the notices were not read |
 | Lawrence and Richland OH, Curry and Jefferson OR, Skamania WA, Rankin and Madison MS | A web search found no published 2026 delinquent or tax sale list from the county | Nothing found |

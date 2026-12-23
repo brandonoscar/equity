@@ -2503,7 +2503,7 @@ STATES: dict[str, dict[str, Any]] = {
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
-                      "nm.grant.parcels", "nm.san_miguel.parcels", "nm.sandoval.parcels"]},
+                      "nm.grant.parcels", "nm.sandoval.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
