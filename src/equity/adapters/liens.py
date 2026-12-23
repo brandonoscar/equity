@@ -71,7 +71,10 @@ Config keys:
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position)
+                      spaces between columns are kept so fields can be cut by position) and
+                      lead (n: a block begins n lines above each line matching `start`, for a
+                      list whose record opens with an owner line that looks like any other line
+                      and is followed by a parcel number)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -937,6 +940,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     whole = text_of([doc_sep.join(t.text for t in runs) for runs in lines])
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
+    lead = int(spec.get("lead", 0))
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
     for runs in lines:
         line = "".join(t.text for t in runs)
@@ -947,6 +951,13 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             held.update(heads)
             continue
         if start.search(line):
+            above: list[list[Text]] = []
+            if lead and blocks:  # the lines above belong to this block, not to the last one
+                prior = blocks[-1][0]
+                above = prior[-lead:]
+                del prior[-lead:]
+            blocks.append((above, dict(held)))
+        elif lead and not blocks:  # lines above the first match
             blocks.append(([], dict(held)))
         if blocks:
             blocks[-1][0].append(runs)

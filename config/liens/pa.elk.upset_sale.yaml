@@ -1,0 +1,43 @@
+source_id: pa.elk.upset_sale
+state: PA
+county_fips: "42047"   # Elk County PA
+# Elk County PA Tax Claim Bureau advertised upset sale list of 2026-09-15: 43 parcels exposed to
+# the upset sale for unpaid real estate taxes (72 P.S. 5860.601), under a heading per township or
+# borough, four lines each: owner, parcel number / control number, property location and the
+# amount. A yearly list: a parcel paid or sold since is still on it, so the date is the list's,
+# not the day read. Debt kind: tax_delinquency.
+api: pdf
+url: https://countyofelkpa.gov/wp-content/uploads/TS_AdvertSaleList-9-15-26a.docx-.pdf
+header: NOTICE
+pdf_blocks:
+  start: '^[0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{3} ?- ?[0-9]'
+  lead: 1            # the owner line stands above the parcel number
+  line_sep: ' // '
+  carry:
+    municipality: '^(.*(?:TOWNSHIP|BOROUGH)|CITY OF .*)$'
+  fields:
+    owner: '^(.+?) // [0-9]{2} ?-'
+    parcel: ' // ([0-9]{2} ?- ?[0-9]{2} ?- ?[0-9]{3} ?- ?[0-9A-Z.]+)'
+    control: ' // [0-9]{2} ?-[^/]*/ ?([0-9]{4,})'
+    property_address: '/ ?[0-9]{4,} // (.*?) // \$'
+    amount: '\$ ?([0-9,]+\.[0-9]{2})'
+  require: [owner, parcel, control, amount]
+listed_on: listed_on
+list_date: 2026-09-15
+date_field: listed_on
+uid: control
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Elk County PA advertised upset tax sale parcel (2026)
+amount: amount
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: property_address, state_const: PA}   # the property
+  - {role: creditor, const: Elk County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel, strip: "- ", county_fips: "42047"}
+terms:
+  url: https://countyofelkpa.gov/terms-and-conditions
+  summary: "Elk County PA Tax Claim Bureau public sale list, a free text PDF on countyofelkpa.gov; no login or CAPTCHA. The site's Terms and Conditions (read 2026-12-23) are general website terms and say nothing about automated access, scraping, data mining or bulk copying. robots.txt has an empty Disallow (all allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

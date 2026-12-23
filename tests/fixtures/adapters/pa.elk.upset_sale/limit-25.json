@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "amount": "526.73",
+   "control": "001728",
+   "municipality": "",
+   "owner": "TESTOWNER 929523",
+   "parcel": "13-13-014-4341",
+   "property_address": "4054 TEST ST"
+  },
+  {
+   "amount": "481.59",
+   "control": "201459",
+   "municipality": "FOX TOWNSHIP",
+   "owner": "TESTOWNER D39F0F",
+   "parcel": "03-99-000-0000",
+   "property_address": "2706 TEST ST"
+  },
+  {
+   "amount": "556.34",
+   "control": "023653",
+   "municipality": "FOX TOWNSHIP",
+   "owner": "TESTOWNER 9CE652",
+   "parcel": "03-20-018-6359",
+   "property_address": "3535 TEST ST"
+  },
+  {
+   "amount": "1,179.97",
+   "control": "005881",
+   "municipality": "FOX TOWNSHIP",
+   "owner": "TESTOWNER 1DE094",
+   "parcel": "03-20-135-3163",
+   "property_address": "2052 TEST ST"
+  },
+  {
+   "amount": "6,162.00",
+   "control": "005582",
+   "municipality": "FOX TOWNSHIP",
+   "owner": "TESTOWNER 997BAA",
+   "parcel": "03-20-104-9248",
+   "property_address": "4048 TEST ST"
+  },
+  {
+   "amount": "6,963.68",
+   "control": "007307",
+   "municipality": "HORTON TOWNSHIP",
+   "owner": "TESTOWNER 5AD0D6",
+   "parcel": "05-19-311-9882",
+   "property_address": "3190 TEST ST"
+  },
+  {
+   "amount": "1,481.74",
+   "control": "008284",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER AEDD78",
+   "parcel": "06-21-010-5464.039",
+   "property_address": "4302 TEST ST"
+  },
+  {
+   "amount": "671.16",
+   "control": "008108",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER 2485EF",
+   "parcel": "06-20-340-2762",
+   "property_address": "3459 TEST ST"
+  },
+  {
+   "amount": "4,262.35",
+   "control": "007912",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER B7E943",
+   "parcel": "06-20-260-8882",
+   "property_address": "8236 TEST ST"
+  },
+  {
+   "amount": "905.21",
+   "control": "029149",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER 9261B1",
+   "parcel": "06-20-340-2245",
+   "property_address": "3459 TEST ST"
+  },
+  {
+   "amount": "889.29",
+   "control": "007786",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER 061495",
+   "parcel": "06-20-260-2797.001",
+   "property_address": "4771 TEST ST"
+  },
+  {
+   "amount": "6,041.19",
+   "control": "008510",
+   "municipality": "JAY TOWNSHIP",
+   "owner": "TESTOWNER 2DB65D",
+   "parcel": "06-21-266-1588",
+   "property_address": "1873 TEST ST"
+  },
+  {
+   "amount": "681.79",
+   "control": "013895",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER 8C180A",
+   "parcel": "11-12-110-5129",
+   "property_address": "3529 TEST ST"
+  },
+  {
+   "amount": "7,737.86",
+   "control": "014017",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER C12E0A",
+   "parcel": "11-12-110-6659",
+   "property_address": "5172 TEST ST"
+  },
+  {
+   "amount": "7,362.78",
+   "control": "014440",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER C48D82",
+   "parcel": "11-12-127-4364",
+   "property_address": "7187 TEST ST"
+  },
+  {
+   "amount": "12,982.97",
+   "control": "013715",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER 5CF286 LLC",
+   "parcel": "11-12-109-9998",
+   "property_address": "1191 TEST ST"
+  },
+  {
+   "amount": "5,287.72",
+   "control": "014239",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER FBBE79",
+   "parcel": "11-12-111-4823",
+   "property_address": "1866 TEST ST"
+  },
+  {
+   "amount": "4,037.24",
+   "control": "013463",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER D16245",
+   "parcel": "11-12-093-7133",
+   "property_address": "2299 TEST ST"
+  },
+  {
+   "amount": "3,364.65",
+   "control": "013127",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER B50E2B",
+   "parcel": "11-12-092-2673",
+   "property_address": "7637 TEST ST"
+  },
+  {
+   "amount": "6,567.20",
+   "control": "013317",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER C62C05",
+   "parcel": "11-12-093-2312",
+   "property_address": "5185 TEST ST"
+  },
+  {
+   "amount": "7,015.50",
+   "control": "014025",
+   "municipality": "JOHNSONBURG BOROUGH",
+   "owner": "TESTOWNER 4A7E26",
+   "parcel": "11-12-110-6732",
+   "property_address": "4417 TEST ST"
+  },
+  {
+   "amount": "6,594.61",
+   "control": "009030",
+   "municipality": "JONES TOWNSHIP",
+   "owner": "TESTOWNER 3EB6DA LLC",
+   "parcel": "07-06-010-2728",
+   "property_address": "5534 TEST ST"
+  },
+  {
+   "amount": "1,234.21",
+   "control": "019280",
+   "municipality": "JONES TOWNSHIP",
+   "owner": "TESTOWNER 3CFC83",
+   "parcel": "07-07-106-1228",
+   "property_address": "1023 TEST ST"
+  },
+  {
+   "amount": "1,324.44",
+   "control": "300753",
+   "municipality": "JONES TOWNSHIP",
+   "owner": "TESTOWNER A1E9D7",
+   "parcel": "07-06-188-2964.001",
+   "property_address": "1509 TEST ST"
+  },
+  {
+   "amount": "1,452.96",
+   "control": "010380",
+   "municipality": "MILLSTONE TOWNSHIP",
+   "owner": "TESTOWNER CBE44A",
+   "parcel": "08-10-013-8685.010",
+   "property_address": "948 TEST ST"
+  }
+ ],
+ "url": "https://countyofelkpa.gov/wp-content/uploads/TS_AdvertSaleList-9-15-26a.docx-.pdf"
+}
