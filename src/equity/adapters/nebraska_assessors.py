@@ -57,7 +57,7 @@ MAX_DEPTH = 6  # characters added to a slice before it is given up
 MAX_LOST = 0.03  # share of a cut slice its parts may miss
 # No '&': the site cuts a search there (', D&' finds what ', D' does, '& LLC' an error page).
 _NEXT = string.ascii_uppercase + " .'-/"
-_LAST = string.ascii_uppercase + string.digits + " .,'-)/"
+_LAST = string.ascii_uppercase + string.digits + " .,'-()/"
 _ROW = re.compile(r"(?s)<tr[^>]*>(.*?)</tr>")
 _CELL = re.compile(r"(?s)<td[^>]*>(.*?)</td>")
 _LINK = re.compile(r"__doPostBack\('([^']+)'[^>]*>(?:<font[^>]*>)?([^<]*)<")

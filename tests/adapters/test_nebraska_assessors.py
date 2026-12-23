@@ -121,9 +121,10 @@ def test_a_word_after_the_separator_is_split_by_the_letters_before_it() -> None:
 
 def test_a_company_word_inside_a_longer_one_is_found() -> None:
     names = [f"TEST{'ANR'[i % 3]} INC" for i in range(500)] + ["TESTOWNER, VINCENT"] * 60
+    names += ["TESTOWNER, A (INC)"] * 60
     site = Site([(f"{i:010d}", f"{n}<br />1 TEST ST") for i, n in enumerate(names)])
     found, hidden = _read(site, "INC")
-    assert (len(found), hidden) == (560, 0)
+    assert (len(found), hidden) == (620, 0)
 
 
 def test_a_company_word_is_split_by_the_letter_before_it() -> None:

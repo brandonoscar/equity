@@ -195,10 +195,13 @@ rules:
     every_hours: 720
     mode: listing
     listing_table: instrument
-  # Unpaid tax bills of Tennessee counties on tennesseetrustee.org (equity.adapters.tn_trustee):
+  # Unpaid tax bills of Tennessee counties and towns, tennesseetrustee.org (equity.adapters.tn_trustee):
   # a search per map number and a page per late bill. Dated monthly copies.
   - match: [tn.clay.delinquent_taxes, tn.fentress.delinquent_taxes, tn.macon.delinquent_taxes,
-            tn.rhea.delinquent_taxes, tn.sequatchie.delinquent_taxes, tn.trousdale.delinquent_taxes]
+            tn.rhea.delinquent_taxes, tn.sequatchie.delinquent_taxes, tn.trousdale.delinquent_taxes,
+            tn.dunlap.city_delinquent_taxes, tn.erwin.city_delinquent_taxes,
+            tn.martin.city_delinquent_taxes, tn.medina.city_delinquent_taxes,
+            tn.south_pittsburg.city_delinquent_taxes, tn.waverly.city_delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument

@@ -2560,11 +2560,15 @@ STATES: dict[str, dict[str, Any]] = {
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
-    # tennesseetrustee.org counties name the parcel by GISLINK, the tn.owners.parcels key.
+    # tennesseetrustee.org counties and towns name the parcel by GISLINK, the tn.owners.parcels key.
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes",
                        "tn.clay.delinquent_taxes", "tn.fentress.delinquent_taxes",
                        "tn.macon.delinquent_taxes", "tn.rhea.delinquent_taxes",
-                       "tn.sequatchie.delinquent_taxes", "tn.trousdale.delinquent_taxes"],
+                       "tn.sequatchie.delinquent_taxes", "tn.trousdale.delinquent_taxes",
+                       "tn.dunlap.city_delinquent_taxes", "tn.erwin.city_delinquent_taxes",
+                       "tn.martin.city_delinquent_taxes", "tn.medina.city_delinquent_taxes",
+                       "tn.south_pittsburg.city_delinquent_taxes",
+                       "tn.waverly.city_delinquent_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
