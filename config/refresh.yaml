@@ -447,6 +447,7 @@ publisher_updates:
   ca.siskiyou.recorder_index: null
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
+  fl.volusia.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
   pa.dauphin.recorder_index: null

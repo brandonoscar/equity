@@ -111,6 +111,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.fl.volusia_or import volusia_or_adapters
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
@@ -299,6 +300,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *volusia_or_adapters(),  # Volusia County clerk Official Records (FL)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)

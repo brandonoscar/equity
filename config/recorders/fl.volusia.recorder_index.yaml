@@ -1,4 +1,77 @@
-# CLAIMED 2026-12-23 by claude/great-fermi-hnt3kv: Volusia County FL Clerk of the Circuit Court,
-# Official Records index (https://app02.clerk.org/or_m/). Adapter being built. The Accept post
-# answers a page whose "Refresh: 0;url=inquiry.aspx" header leads to the search.
+# Volusia County (FL) Clerk of the Circuit Court, Official Records index
+# (https://app02.clerk.org/or_m/). Read by src/equity/adapters/fl/volusia_or.py (see its
+# docstring for the requests and for what is left out).
+#
+# Checked 2026-12-23. One recording day (2024-03-04) had 1,619 documents and 4,613 party rows.
+# On 2024-03-04 and 03-05, 216 JUDGMENT/ORDER documents: 135 had STATE OF FLORIDA as the direct
+# party. The 6 judgments for a business opened were all county civil (COCI, CODL). March 2024
+# had 2,992 judgment documents by this rule's counts, about 500 of them for a business.
+#
+# The index does not print a judgment's amount or case number; the detail page has the case
+# number, and no amount.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT/ORDER and AMENDED JUDGMENT/ORDER are JUDGMENT_LIEN (creditor, debtor), as in the
+#    other Florida counties; Fla. Stat. 55.10 conditions are not checked;
+#  - CERTIFICATE OF TITLE is DEED (as Highlands FL);
+#  - LIEN covers every kind of lien (city, HOA, contractor, tax): STATUTORY_LIEN;
+#  - not searched: FINAL JUDGMENT W/PRO and ORDERS W/REAL PROP (a judgment or order that names
+#    real property; may be a family or probate case), court papers, orders, notices of
+#    commencement and terminations, UCC, easements, affidavits, agreements and plats; death,
+#    marriage, military, dissolution and injunction types are never asked for.
+platform: volusia_or
 source_id: fl.volusia.recorder_index
+name: "Volusia County FL Clerk of the Circuit Court, Official Records index"
+state: FL
+county_name: Volusia
+county_fips: "12127"
+base_url: https://app02.clerk.org/or_m/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# The form showed "Last Verified Instrument ... On: 12/18/2026" on 2026-12-23.
+index_lag_days: 7
+skip_names: ["PUBLIC", "THE PUBLIC", "TO WHOM IT MAY CONCERN"]
+# The search form's document types, in the order they are loaded: every month of a group before
+# the next group starts.
+groups:
+  judgments: ["JUDGMENT/ORDER", "AMENDED JGMT ORDER"]
+  liens: ["LIEN", "LIS PENDENS", "SATISFACTION", "PARTIAL SATISFACTION", "RELEASE",
+          "ASSIGNMENT", "CERTIFICATE/TITLE"]
+  land: ["DEED", "DEED/MORTGAGE", "DEEDS WITH ASSUMPTIO", "MORTGAGE", "MODIFICATION"]
+# Patterns searched in a DIRECT party's name, by the type name a row prints. Case kinds read on
+# the detail pages of about 40 documents of March 2024 (counts only):
+#  - judgments for STATE OF FLORIDA: 5 of 5 criminal (CF, MM); for a city: 3 of 4 criminal (IN,
+#    MM); for the Department of Revenue: 4 of 4 family (FMCI); for the clerk: the 1 opened was
+#    family (FM);
+#  - satisfactions by the state, a city or the county: 4 of 6 criminal, 2 with no case number;
+#  - Department of Revenue LIEN and RELEASE documents: 12 of 12 with no court case (tax), kept.
+#    A release by the state itself was not opened: left out.
+drop_direct:
+  "JUDGMENT/ORDER": &government ["^STATE OF ", "DEPARTMENT OF REVENUE", "\\bCLERK\\b", "^CITY OF ",
+                                 "^COUNTY OF ", "^VOLUSIA COUNTY\\b"]
+  "AMENDED JUDGMENT/ORDER": *government
+  "SATISFACTION": *government
+  "PARTIAL SATISFACTION": *government
+  "RELEASE": ["^STATE OF FLORIDA$", "\\bCLERK\\b"]
+  "ASSIGNMENT": ["^STATE OF FLORIDA$", "\\bCLERK\\b"]
+org_direct_only: ["JUDGMENT/ORDER", "AMENDED JUDGMENT/ORDER"]
+# Keyed by the type name a row prints. A type not named here is not stored.
+codes:
+  "JUDGMENT/ORDER": {name: "JUDGMENT/ORDER", doc_type: JUDGMENT_LIEN, grantors: creditor, grantees: debtor}
+  "AMENDED JUDGMENT/ORDER": {name: "AMENDED JUDGMENT/ORDER", doc_type: JUDGMENT_LIEN, grantors: creditor, grantees: debtor}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "CERTIFICATE OF TITLE": {name: "CERTIFICATE OF TITLE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MODIFICATION": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: other, grantees: other}
+terms:
+  url: https://app02.clerk.org/or_m/
+  summary: "Volusia County Clerk of the Circuit Court Official Records inquiry: a click-through disclaimer (read in full 2026-12-23) about accuracy, liability and indemnity, 'intended for the personal use of the public for general informational purposes only', and barring 'reproducing, publishing on-line, selling, reselling or otherwise disseminating data ... except as permitted by law'. It names no limit on automated access, robots, scraping or data mining. No login (a Login link is never used), no CAPTCHA. app02.clerk.org/robots.txt answers HTTP 404 (no rules). Florida official records are public (Fla. Stat. ch. 119, 28.222)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-22: owner ruled that Volusia's no-redistribution disclaimer is not a bar to loading its index into the private lake (docs/sources/access-rulings.md); 2026-12-11: search-form posts and disclaimer click-throughs allowed"

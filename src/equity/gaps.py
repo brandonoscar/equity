@@ -39,6 +39,7 @@ from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
+from equity.adapters.fl.volusia_or import PLATFORM as VOLUSIA_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
@@ -98,9 +99,9 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
-# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land
-# records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State
+# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse Computer
+# Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land records, Volusia
+# FL records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State
 # Archives land records).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
@@ -109,6 +110,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        VOLUSIA_PLATFORM,
         HELION_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,

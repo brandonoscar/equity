@@ -1,0 +1,71 @@
+{
+ "cap": null,
+ "day": "2024-03-05",
+ "docs": [
+  {
+   "book": "8525",
+   "book_type": "OR",
+   "code": "JUDGMENT/ORDER",
+   "filed": "03/05/2024",
+   "grantees": [
+    "TESTOWNER D38860 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER B1ACD3 CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2024042423",
+   "page": "3000",
+   "status": "VERIFIED"
+  },
+  {
+   "book": "8525",
+   "book_type": "OR",
+   "code": "JUDGMENT/ORDER",
+   "filed": "03/05/2024",
+   "grantees": [
+    "TESTOWNER 3EF80E"
+   ],
+   "grantors": [
+    "TESTOWNER 6F6589 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2024043035",
+   "page": "4746",
+   "status": "VERIFIED"
+  },
+  {
+   "book": "8525",
+   "book_type": "OR",
+   "code": "JUDGMENT/ORDER",
+   "filed": "03/05/2024",
+   "grantees": [
+    "TESTOWNER 52C1C9"
+   ],
+   "grantors": [
+    "TESTOWNER 6F6589 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2024043036",
+   "page": "4747",
+   "status": "VERIFIED"
+  }
+ ],
+ "group": "judgments",
+ "last": "2024-03-05",
+ "left_out": {
+  "government_creditor": 2,
+  "judgment_kind_unread": 1
+ },
+ "pages": 2,
+ "partial": true,
+ "read": 25,
+ "total": 25,
+ "unit": "party rows"
+}

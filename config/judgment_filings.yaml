@@ -117,6 +117,7 @@ sources:
                               F JUDG: foreign_registration, FOREIGN: foreign_registration}
   fl.brevard.recorder_index: {JUDGMENT: certified_copy}
   fl.highlands.recorder_index: {FJ: certified_copy, J: certified_copy}
+  fl.volusia.recorder_index: {JUDGMENT/ORDER: certified_copy}
   # New York: a transcript of a judgment docketed with the county clerk (CPLR 5018); a
   # renewal judgment (CPLR 5014; 138 RENEWAL JUDGMENT, 138T) and an assignment of a judgment
   # (10A ASSIGN JUDGMENT; 103 ASSIGNMENT, in the clerk's judgment-family list) cite the

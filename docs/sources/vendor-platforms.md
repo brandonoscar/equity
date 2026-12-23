@@ -175,13 +175,15 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
   shows 100 documents an answer from a starting instrument number, in order, with both parties,
   date, type, book, page and legal (about 1,500 answers a year). robots.txt on app.pascoclerk.com
   is 404; no login, no CAPTCHA. Not built.
-- **Volusia FL terms.** The Official Records inquiry (app02.clerk.org/or_m/) opens on a
-  click-through disclaimer (read 2026-12-18) with the same clause as Pasco: "The User (you) are
-  expressly prohibited from reproducing, publishing on-line, selling, reselling or otherwise
-  disseminating data or information accessed pursuant to this Disclaimer Agreement, except as
-  permitted by law." robots.txt is 404, no CAPTCHA; the index runs from 1988-04-04. Held with
-  Pasco: the owner's answer on Pasco decides both. The disclaimer was not accepted and the
-  search was not probed.
+- **Volusia FL: built 2026-12-23** (`fl/volusia_or.py`, `fl.volusia.recorder_index`). The
+  Official Records inquiry (app02.clerk.org/or_m/) opens on a click-through disclaimer that bars
+  redistributing the data "except as permitted by law"; the owner ruled on 2026-12-22 that this
+  does not bar a private load. robots.txt is 404, no login, no CAPTCHA. The Accept button answers
+  a blank page whose Refresh header leads to the search form, which is why an earlier probe took
+  it for a dead end. Searches take a date range and a type with no name; judgments load first.
+  Left out: judgments for government bodies (mostly criminal fines and child support) and
+  judgments with only a person as creditor (some are family cases; the detail page, one request
+  each, prints the case number that would tell). The index prints no judgment amount.
 - **Hinds MS robots.** The county site (co.hinds.ms.us/pgs/newindex.asp) links the Chancery
   Clerk's General Index, sectional indexes, Judgment Roll and circuit and county civil cases, all
   under /pgs/apps/, which robots.txt disallows (with a 10-second crawl delay). Its one exception,
