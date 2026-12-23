@@ -279,7 +279,7 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin:
         if set(keep) != {"latest"} or not (isinstance(column, str) and column in columns):
             raise StateConfigError(f"{name}: csv.join.keep.latest is one of csv.join.columns")
         form = base.fields.get("deed_date")
-        if form is None or (isinstance(form, dict) and "date_of" in form):
+        if form is None or (isinstance(form, dict) and ("date_of" in form or "ymd_parts" in form)):
             raise StateConfigError(
                 f"{name}: csv.join.keep.latest reads dates with fields.deed_date's text form: "
                 "map deed_date"

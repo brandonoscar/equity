@@ -987,6 +987,36 @@ def test_mmddyyyy_deed_dates_are_read(tmp_path: Path) -> None:
     assert [r["recorded_on"] for t, r in out if t == "instrument"] == [date(2022, 9, 29)]
 
 
+def test_parse_ymd_parts() -> None:
+    from equity.adapters.state_parcels import parse_ymd_parts
+
+    assert parse_ymd_parts(2022, 4, 11) == date(2022, 4, 11)
+    assert parse_ymd_parts("2022", "04", " 11 ") == date(2022, 4, 11)
+    assert parse_ymd_parts(2022.0, 4.0, 11.0) == date(2022, 4, 11)
+    for bad in ((None, 4, 11), (2022, None, 11), (2022, 4, None), (22, 4, 11), (2023, 2, 29),
+                (2022, 13, 1), (2022, 0, 1), ("2022", "4a", "1"), (True, 4, 11), (0, 0, 0)):
+        assert parse_ymd_parts(*bad) is None, bad
+
+
+def test_ymd_parts_deed_dates_are_read(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG",
+              "deed_date": {"ymd_parts": ["YY", "MM", "DD"]}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))
+    assert {"YY", "MM", "DD"} <= set(cfg.source_fields)
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "BK": "2770", "PG": "0431", "YY": 2022, "MM": 4, "DD": 11},
+        {"OID": 2, "PID": "2", "BK": "369U", "PG": "327", "YY": None, "MM": None, "DD": None},
+        {"OID": 3, "PID": "3", "BK": "12", "PG": "3", "YY": 2023, "MM": 2, "DD": 29},
+    ])  # fmt: skip
+    assert [(r["book"], r["recorded_on"]) for t, r in out if t == "instrument"] == [
+        ("2770", date(2022, 4, 11))]
+    for bad in ({"ymd_parts": ["YY", "MM"]}, {"ymd_parts": "YY"},
+                {"ymd_parts": ["YY", "MM", "DD"], "century_pivot": 40}):
+        with pytest.raises(StateConfigError, match="ymd_parts"):
+            load_config(_cfg(tmp_path, fields={**fields, "deed_date": bad},
+                             county={"constant": "061"}))
+
+
 def test_mdyyyy_deed_date_config_is_checked(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_date": {"mdyyyy": "DD"}}
     cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))

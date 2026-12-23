@@ -54,6 +54,10 @@ The last recorded document (deed) of a parcel:
                          for both separators, '09-29-2022'), with an
                          optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
                          two-digit year, a date that does not exist or anything else is no date.
+    {ymd_parts: [year, month, day]}
+                         three fields holding the year (four digits), month and day as whole
+                         numbers or digit text (Chatham GA's Sale_YY / Sale_MM / Sale_DD). A
+                         missing part, a year before 1000 or a date that does not exist is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
@@ -338,6 +342,8 @@ class StateConfig:
                   for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in _DATE_FORMS if k in v}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "ymd_parts" in v for x in v["ymd_parts"]}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -502,11 +508,18 @@ _DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy")
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        parts = spec["ymd_parts"]
+        if set(spec) != {"ymd_parts"} or not (
+            isinstance(parts, list) and len(parts) == 3 and all(isinstance(x, str) for x in parts)
+        ):
+            raise StateConfigError(f"{name}: deed_date ymd_parts is [year, month, day] fields")
+        return
     forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
         raise StateConfigError(
             f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mmddyyyy}}, {{mdyyyy}}, "
-            "{mmddyy, century_pivot} or {yymmdd, century_pivot}"
+            "{ymd_parts}, {mmddyy, century_pivot} or {yymmdd, century_pivot}"
         )
     form = forms[0]
     pivoted = form in ("mmddyy", "yymmdd")
@@ -591,6 +604,27 @@ def parse_mdyyyy(text: Any) -> date | None:
     return _ymd(int(m.group(4)), int(m.group(1)), int(m.group(3)))
 
 
+def _whole(value: Any) -> int | None:
+    """A whole number from an int, an integral float or digit text; else None."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, int):
+        return value
+    raw = _text(value)
+    return int(raw) if raw is not None and raw.isdigit() else None
+
+
+def parse_ymd_parts(year: Any, month: Any, day: Any) -> date | None:
+    """(2022, 4, 11) or ('2022', '04', '11') -> 2022-04-11. A missing or non-numeric part, a
+    year before 1000 or a date that does not exist is None."""
+    y, m, d = _whole(year), _whole(month), _whole(day)
+    if y is None or m is None or d is None or y < 1000:
+        return None
+    return _ymd(y, m, d)
+
+
 def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
     """The date a deed_date spec (a field name or one of the date forms above) reads from the
     attributes `a`; None when it reads none."""
@@ -615,6 +649,8 @@ def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
         return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
     if isinstance(spec, dict) and "mdyyyy" in spec:
         return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        return parse_ymd_parts(*(a.get(str(x)) for x in spec["ymd_parts"]))
     return None
 
 

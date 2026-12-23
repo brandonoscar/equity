@@ -2,6 +2,7 @@
  "attributes": [
   {
    "Address_Number": "          ",
+   "DeedNumber": "675494              ",
    "OBJECTID_12": 41,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -10,11 +11,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1186012800000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 42,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -23,11 +26,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "724707              ",
    "OBJECTID_12": 43,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -36,11 +41,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1244505600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "879637              ",
    "OBJECTID_12": 44,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -49,11 +56,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1439769600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 45,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -62,11 +71,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "879637              ",
    "OBJECTID_12": 46,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -75,11 +86,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1439769600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 47,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -88,11 +101,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 48,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -101,11 +116,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "724707              ",
    "OBJECTID_12": 49,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -114,11 +131,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1244505600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "675494              ",
    "OBJECTID_12": 50,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -127,11 +146,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1186012800000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 51,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -140,11 +161,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 52,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -153,11 +176,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 53,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -166,11 +191,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "724707              ",
    "OBJECTID_12": 54,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -179,11 +206,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1244505600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "879637              ",
    "OBJECTID_12": 55,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -192,11 +221,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1439769600000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 56,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -205,11 +236,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": "TESTOWNER A69977"
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 57,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -218,11 +251,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 58,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -231,11 +266,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "675494              ",
    "OBJECTID_12": 60,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -244,11 +281,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1186012800000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 61,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -257,11 +296,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 62,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -270,11 +311,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 63,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -283,11 +326,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 64,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -296,11 +341,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": null
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "734134              ",
    "OBJECTID_12": 65,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -309,11 +356,13 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1255046400000,
    "Street_Direction": "  ",
    "Street_Name": "TESTOWNER A69977"
   },
   {
    "Address_Number": "          ",
+   "DeedNumber": "879637              ",
    "OBJECTID_12": 66,
    "Owner_Address": "1987 TEST ST",
    "Owner_CityStateZipCode": "ROWLETT TX 75088-0000",
@@ -322,10 +371,879 @@
    "ParcelType": "RE",
    "Physical_Address_City": "                    ",
    "Physical_Address_Zip_Code": "          ",
+   "SaleDate": 1439769600000,
    "Street_Direction": "  ",
    "Street_Name": null
   }
  ],
  "layer": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer/317",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -90.9409451,
+      30.2332826
+     ],
+     [
+      -90.9409397,
+      30.2329245
+     ],
+     [
+      -90.9412988,
+      30.2329204
+     ],
+     [
+      -90.9411101,
+      30.2332843
+     ],
+     [
+      -90.9410761,
+      30.233274
+     ],
+     [
+      -90.9410409,
+      30.233269
+     ],
+     [
+      -90.9410054,
+      30.2332693
+     ],
+     [
+      -90.9409704,
+      30.233275
+     ],
+     [
+      -90.9409451,
+      30.2332826
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9405302,
+      30.2329291
+     ],
+     [
+      -90.9407209,
+      30.232927
+     ],
+     [
+      -90.9407267,
+      30.2333132
+     ],
+     [
+      -90.940536,
+      30.2333154
+     ],
+     [
+      -90.9405302,
+      30.2329291
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9403395,
+      30.2329313
+     ],
+     [
+      -90.9405302,
+      30.2329291
+     ],
+     [
+      -90.940536,
+      30.2333154
+     ],
+     [
+      -90.9403454,
+      30.2333176
+     ],
+     [
+      -90.9403395,
+      30.2329313
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9401492,
+      30.2329335
+     ],
+     [
+      -90.9403395,
+      30.2329313
+     ],
+     [
+      -90.9403454,
+      30.2333176
+     ],
+     [
+      -90.9401547,
+      30.2333197
+     ],
+     [
+      -90.9401492,
+      30.2329335
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9399582,
+      30.2329356
+     ],
+     [
+      -90.9401492,
+      30.2329335
+     ],
+     [
+      -90.9401547,
+      30.2333197
+     ],
+     [
+      -90.939964,
+      30.2333219
+     ],
+     [
+      -90.9399582,
+      30.2329356
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9397361,
+      30.2331983
+     ],
+     [
+      -90.9397391,
+      30.2329381
+     ],
+     [
+      -90.9399582,
+      30.2329356
+     ],
+     [
+      -90.939964,
+      30.2333219
+     ],
+     [
+      -90.9396852,
+      30.2333251
+     ],
+     [
+      -90.9397361,
+      30.2331983
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9411101,
+      30.2332843
+     ],
+     [
+      -90.9412988,
+      30.2329204
+     ],
+     [
+      -90.9416341,
+      30.2329166
+     ],
+     [
+      -90.9416363,
+      30.2330558
+     ],
+     [
+      -90.9416377,
+      30.2331466
+     ],
+     [
+      -90.9412187,
+      30.2333846
+     ],
+     [
+      -90.9412077,
+      30.2333634
+     ],
+     [
+      -90.9411899,
+      30.2333393
+     ],
+     [
+      -90.9411741,
+      30.2333234
+     ],
+     [
+      -90.9411579,
+      30.2333103
+     ],
+     [
+      -90.9411439,
+      30.2333009
+     ],
+     [
+      -90.9411344,
+      30.2332955
+     ],
+     [
+      -90.941122,
+      30.2332893
+     ],
+     [
+      -90.9411101,
+      30.2332843
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9412187,
+      30.2333846
+     ],
+     [
+      -90.9416114,
+      30.2331613
+     ],
+     [
+      -90.9416377,
+      30.2331466
+     ],
+     [
+      -90.9416419,
+      30.2334169
+     ],
+     [
+      -90.9416435,
+      30.2335147
+     ],
+     [
+      -90.9412148,
+      30.2335196
+     ],
+     [
+      -90.9412238,
+      30.2334982
+     ],
+     [
+      -90.9412296,
+      30.2334757
+     ],
+     [
+      -90.9412319,
+      30.2334525
+     ],
+     [
+      -90.9412309,
+      30.2334293
+     ],
+     [
+      -90.9412265,
+      30.2334065
+     ],
+     [
+      -90.9412187,
+      30.2333846
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9412148,
+      30.2335196
+     ],
+     [
+      -90.9416435,
+      30.2335147
+     ],
+     [
+      -90.9416457,
+      30.2336533
+     ],
+     [
+      -90.9416461,
+      30.2336803
+     ],
+     [
+      -90.9411879,
+      30.2336851
+     ],
+     [
+      -90.9411874,
+      30.2336465
+     ],
+     [
+      -90.9411868,
+      30.233607
+     ],
+     [
+      -90.9411861,
+      30.2335607
+     ],
+     [
+      -90.9412019,
+      30.2335412
+     ],
+     [
+      -90.9412148,
+      30.2335196
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9408015,
+      30.2334517
+     ],
+     [
+      -90.9409282,
+      30.2334505
+     ],
+     [
+      -90.940943,
+      30.2334514
+     ],
+     [
+      -90.9409576,
+      30.2334543
+     ],
+     [
+      -90.9409714,
+      30.2334591
+     ],
+     [
+      -90.9409842,
+      30.2334657
+     ],
+     [
+      -90.9409956,
+      30.233474
+     ],
+     [
+      -90.9410054,
+      30.2334838
+     ],
+     [
+      -90.9410134,
+      30.2334948
+     ],
+     [
+      -90.9410192,
+      30.2335067
+     ],
+     [
+      -90.9410228,
+      30.2335192
+     ],
+     [
+      -90.9410242,
+      30.2335321
+     ],
+     [
+      -90.9410306,
+      30.2337928
+     ],
+     [
+      -90.9408082,
+      30.2337954
+     ],
+     [
+      -90.9408015,
+      30.2334517
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9406113,
+      30.2334534
+     ],
+     [
+      -90.9408015,
+      30.2334517
+     ],
+     [
+      -90.9408082,
+      30.2337954
+     ],
+     [
+      -90.9406334,
+      30.2337973
+     ],
+     [
+      -90.9406173,
+      30.2337975
+     ],
+     [
+      -90.9406113,
+      30.2334534
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.940421,
+      30.2334552
+     ],
+     [
+      -90.9406113,
+      30.2334534
+     ],
+     [
+      -90.9406173,
+      30.2337975
+     ],
+     [
+      -90.9404263,
+      30.2337997
+     ],
+     [
+      -90.940421,
+      30.2334552
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9402308,
+      30.2334569
+     ],
+     [
+      -90.940421,
+      30.2334552
+     ],
+     [
+      -90.9404263,
+      30.2337997
+     ],
+     [
+      -90.9402354,
+      30.2338019
+     ],
+     [
+      -90.9402308,
+      30.2334569
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9400405,
+      30.2334587
+     ],
+     [
+      -90.9402308,
+      30.2334569
+     ],
+     [
+      -90.9402354,
+      30.2338019
+     ],
+     [
+      -90.9400445,
+      30.233804
+     ],
+     [
+      -90.9400405,
+      30.2334587
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9398503,
+      30.2334604
+     ],
+     [
+      -90.9400405,
+      30.2334587
+     ],
+     [
+      -90.9400445,
+      30.233804
+     ],
+     [
+      -90.9400232,
+      30.2338043
+     ],
+     [
+      -90.9398535,
+      30.2338062
+     ],
+     [
+      -90.9398503,
+      30.2334604
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9396286,
+      30.2334624
+     ],
+     [
+      -90.9398503,
+      30.2334604
+     ],
+     [
+      -90.9398535,
+      30.2338062
+     ],
+     [
+      -90.9396297,
+      30.2338087
+     ],
+     [
+      -90.9396286,
+      30.2334624
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9411889,
+      30.233752
+     ],
+     [
+      -90.9411879,
+      30.2336851
+     ],
+     [
+      -90.9416461,
+      30.2336803
+     ],
+     [
+      -90.9416487,
+      30.2338459
+     ],
+     [
+      -90.9411905,
+      30.2338521
+     ],
+     [
+      -90.9411899,
+      30.2338162
+     ],
+     [
+      -90.9411889,
+      30.233752
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9406334,
+      30.2337973
+     ],
+     [
+      -90.9408082,
+      30.2337954
+     ],
+     [
+      -90.9410306,
+      30.2337928
+     ],
+     [
+      -90.9410333,
+      30.2339722
+     ],
+     [
+      -90.9409019,
+      30.2339737
+     ],
+     [
+      -90.9406361,
+      30.2339767
+     ],
+     [
+      -90.9406334,
+      30.2337973
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9411915,
+      30.2339184
+     ],
+     [
+      -90.9411905,
+      30.2338521
+     ],
+     [
+      -90.9416487,
+      30.2338459
+     ],
+     [
+      -90.9416497,
+      30.2339063
+     ],
+     [
+      -90.9416513,
+      30.2340114
+     ],
+     [
+      -90.9411929,
+      30.2340168
+     ],
+     [
+      -90.9411924,
+      30.2339787
+     ],
+     [
+      -90.9411915,
+      30.2339184
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9406361,
+      30.2339767
+     ],
+     [
+      -90.9408264,
+      30.2339745
+     ],
+     [
+      -90.9410333,
+      30.2339722
+     ],
+     [
+      -90.9410358,
+      30.2341378
+     ],
+     [
+      -90.9406386,
+      30.2341423
+     ],
+     [
+      -90.9406361,
+      30.2339767
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9400233,
+      30.2339881
+     ],
+     [
+      -90.93963,
+      30.2339882
+     ],
+     [
+      -90.9396298,
+      30.2338166
+     ],
+     [
+      -90.9396297,
+      30.2338087
+     ],
+     [
+      -90.9397569,
+      30.2338073
+     ],
+     [
+      -90.9398535,
+      30.2338062
+     ],
+     [
+      -90.9400232,
+      30.2338043
+     ],
+     [
+      -90.9400233,
+      30.2339881
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9411934,
+      30.2340483
+     ],
+     [
+      -90.9411929,
+      30.2340168
+     ],
+     [
+      -90.9416513,
+      30.2340114
+     ],
+     [
+      -90.9416539,
+      30.234177
+     ],
+     [
+      -90.9411954,
+      30.2341826
+     ],
+     [
+      -90.9411949,
+      30.234147
+     ],
+     [
+      -90.9411942,
+      30.2340976
+     ],
+     [
+      -90.9411934,
+      30.2340483
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9406386,
+      30.2341423
+     ],
+     [
+      -90.9410358,
+      30.2341378
+     ],
+     [
+      -90.9410383,
+      30.2343033
+     ],
+     [
+      -90.9406404,
+      30.234308
+     ],
+     [
+      -90.9406386,
+      30.2341423
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9396303,
+      30.2341537
+     ],
+     [
+      -90.9400233,
+      30.2341537
+     ],
+     [
+      -90.9400234,
+      30.2343193
+     ],
+     [
+      -90.9396306,
+      30.2343193
+     ],
+     [
+      -90.9396303,
+      30.2341537
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.9411961,
+      30.2342262
+     ],
+     [
+      -90.9411954,
+      30.2341826
+     ],
+     [
+      -90.9416539,
+      30.234177
+     ],
+     [
+      -90.9416565,
+      30.2343426
+     ],
+     [
+      -90.9411979,
+      30.2343467
+     ],
+     [
+      -90.9411973,
+      30.2343045
+     ],
+     [
+      -90.9411961,
+      30.2342262
+     ]
+    ]
+   ]
+  }
+ ],
  "where": "1=1"
 }

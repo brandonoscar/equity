@@ -31,9 +31,16 @@ fields:
   total_value: FairMarketValue
   assessed_value: Total_Assessment
   tax_year: {const: 2025}
+  # The deed of the last sale: book and page (older books carry a letter, '369U', kept as
+  # published) dated by Sale_YY / Sale_MM / Sale_DD, the sale date the Board of Assessors lists
+  # with it (not documented as the recording date). 111,422 of 125,326 rows have both a valid
+  # date (1904-09-14 to 2025-01-01) and a full book and page (2026-12-23). Sale_Quality (Q / U,
+  # sale qualification for ratio studies) is not a document type: the deed is untyped.
   deed_book: Sale_Book
   deed_page: Sale_Page
-value_basis: "FairMarketValue / FMV_Land / FMV_Building = Board of Assessors fair market value; Total_Assessment = assessed value (40% of FMV in Georgia). The layer is the 2025 tax-year digest (layer title 'Parcel Digest 2025'), so tax_year is the const 2025. Sale_Book / Sale_Page are the deed of the last sale. Sale price/date and the Stephens-Day base-year values are not mapped."
+  deed_date: {ymd_parts: [Sale_YY, Sale_MM, Sale_DD]}
+deed_label: "last sale deed of record (Sale_Book / Sale_Page; dated by the sale date)"
+value_basis: "FairMarketValue / FMV_Land / FMV_Building = Board of Assessors fair market value; Total_Assessment = assessed value (40% of FMV in Georgia). The layer is the 2025 tax-year digest (layer title 'Parcel Digest 2025'), so tax_year is the const 2025. Sale_Book / Sale_Page are the deed of the last sale, written as an instrument dated by Sale_YY / Sale_MM / Sale_DD (the sale date). Sale price, Sale_Quality and the Stephens-Day base-year values are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=4468534af02640768b2038f0c2d080d8
   summary: "SAGIS (Savannah Area Geographic Information System; service description 'Historical Parcel Digests for Chatham County SAGIS, BOA') ArcGIS Online item 'Parcel Digest 2025' (owner SAGISADMIN), public MapServer on pub.sagis.org, no login, token or fee; item modified 2026-02-25. licenseInfo (read 2026-11-24): 'Available for public use and download via the SAGIS Open Data website', no warranty; no resale, redistribution or mailing-list clause. pub.sagis.org/robots.txt answers 404 (no rules)."

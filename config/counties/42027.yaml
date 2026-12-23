@@ -15,7 +15,19 @@ fields:
   assessed_value: AssVal
   homestead: Homestead     # Y / N
   land_use_code: Type_
-value_basis: "AssVal = total assessed value (Centre County assesses on its base-year values; not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DeedBook (last deed book-page), DateSale and SalePrice are not mapped: with no owner rows a book-page has nowhere to go, and the sale date is not documented as the deed's recording date. No situs address in this layer."
+  # The last deed's Recorder book-page ('2294-0820') dated by DateSale (MM/DD/YYYY), the sale
+  # date the county lists with it, not documented as the recording date. With no owner names
+  # the deed is written as an instrument (DEED, no parties, no price) linked to the parcel.
+  # 57,065 rows give a date (1902-01-09 to 2026-12-02) and a book-page (2026-12-23). Left out:
+  # DeedBook with no page (4,047 rows, a bare number), and dates before 1902-01-02: the layer
+  # carries 1901-01-01 (2,341 rows), 1902-01-01 (924) and 1900-01-01 (8), placeholders, plus
+  # one 1800-06-26 and three real-looking 1901-1902 dates lost with them.
+  deed_ref: DeedBook
+  deed_date: {mdyyyy: DateSale}
+deed_ref_pattern: '^0*(?P<book>[0-9]+[A-Z]?)-0*(?P<page>[0-9]+)$'
+deed_date_min: "1902-01-02"
+deed_label: "last deed of record (DeedBook book-page; dated by DateSale, the last sale date)"
+value_basis: "AssVal = total assessed value (Centre County assesses on its base-year values; not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DeedBook (last deed book-page) is written as an instrument dated by DateSale (the last sale date, not documented as the recording date); SalePrice is not mapped. No situs address in this layer."
 terms:
   url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
   summary: "Centre County (PA) GIS ArcGIS Server, service OpenData (layer 'ParcelsPlus'). Public REST, no login, token or fee; 62,247 rows on 2026-12-18. No owner names in this layer (the PASDA copy's description: 'This contains NO ownership information'). No licence or use-restriction text on the service or layer (read 2026-12-18). gissites4.centrecountypa.gov/robots.txt answers 404 (RFC 9309: no rules)."

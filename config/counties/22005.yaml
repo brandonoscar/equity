@@ -21,7 +21,17 @@ fields:
   situs_state: {const: LA}
   situs_zip: Physical_Address_Zip_Code
   land_use_code: ParcelType   # 'RE', 'EX' ...
-value_basis: "Assessed_Value is the assessor's total assessed value (Louisiana assesses residential land and improvements at 10% of fair market value), but the layer has no tax-year or roll-date field, so no tax_year is mapped and no assessment facts are emitted; raw values stay in source records. DeedNumber, SaleDate/SalesPrice and Prior_Owner are not mapped."
+  # The last sale's deed: DeedNumber (the Clerk of Court's instrument number, space-padded)
+  # dated by SaleDate (an ArcGIS date, the sale date). 33,384 rows with an assessment number
+  # have both (2026-12-23). The sale columns are stale: dates run 1971-2017 (6 rows in 2018,
+  # 1 in 2021; 2029-01-05 and 2054-02-24 are later than the fetch day and dropped), so a
+  # parcel sold since 2017 shows an older deed or none. Numbers that are not a single number
+  # ('123456 & 123457', 7 rows) are left out by deed_number_pattern.
+  deed_number: DeedNumber
+  deed_date: {date_of: SaleDate}
+deed_number_pattern: '[0-9]+'
+deed_label: "last sale deed (DeedNumber; dated by SaleDate, the sale date)"
+value_basis: "Assessed_Value is the assessor's total assessed value (Louisiana assesses residential land and improvements at 10% of fair market value), but the layer has no tax-year or roll-date field, so no tax_year is mapped and no assessment facts are emitted; raw values stay in source records. DeedNumber is written as an instrument dated by SaleDate (the sale date); SalesPrice and Prior_Owner are not mapped."
 terms:
   url: https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer
   summary: "Ascension Parish Government GIS public MapServer, no login, token or fee. Service iteminfo description, licenseInfo and accessInformation are empty and the layer has no copyright text (read 2026-11-25); no use-constraint text found. gis.ascensionparishla.gov/robots.txt answers HTTP 404 (no rules)."

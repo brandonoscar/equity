@@ -25,8 +25,14 @@ fields:
   total_value: TotalValue_Full
   assessed_value: TotalValue_Assessed
   tax_year: Year             # layer lists the field as 'year'; query results key it 'Year'
+  # The deed holder's deed: Recorder book and page with DeedDate (YYYYMMDD text). 72,572 of
+  # 74,442 rows have a valid date and a full book and page (2026-12-23; 1851-06-23 onward;
+  # three dates later than the fetch day, e.g. 8504-03-02, are dropped by the adapter).
+  # ContractDate / ContractBook / ContractPage (1,127 rows: real-estate contracts) are not mapped.
   deed_book: DeedBook
   deed_page: DeedPage
+  deed_date: {yyyymmdd: DeedDate}
+deed_label: "deed of the deed holder (DeedBook / DeedPage / DeedDate)"
 value_basis: "LandValue_Full/TotalValue_Full = assessor's full (100% actual) value; TotalValue_Assessed = assessed value; TotalValue_Taxable (after rollback/credits) not mapped. Building value is split into BldgValue_Full and DwellValue_Full, so bldg_value is not mapped. Year = '2026' or null (distinct values 2026-11-18), the Jan 1 assessment year."
 terms:
   url: https://gis.johnsoncountyiowa.gov/arcgis/rest/services/Land_Records/MapServer

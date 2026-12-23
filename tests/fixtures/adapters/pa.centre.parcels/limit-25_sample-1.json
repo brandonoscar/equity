@@ -2,176 +2,226 @@
  "attributes": [
   {
    "AssVal": 20360.0,
+   "DateSale": "06/27/2022",
+   "DeedBook": "2294-0820",
    "Homestead": "N",
-   "OBJECTID": 164256779,
+   "OBJECTID": 164505768,
    "TAXIDNUM": "32-301-,002-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 16125.0,
+   "DateSale": "11/19/2021",
+   "DeedBook": "2283-0785",
    "Homestead": "N",
-   "OBJECTID": 164256780,
+   "OBJECTID": 164505769,
    "TAXIDNUM": "32-301-,003-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 43560.0,
+   "DateSale": "01/14/2010",
+   "DeedBook": "2050-0967",
    "Homestead": "N",
-   "OBJECTID": 164256781,
+   "OBJECTID": 164505770,
    "TAXIDNUM": "32-301-,011B,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 45090.0,
+   "DateSale": "08/05/2026",
+   "DeedBook": "2348-0427",
    "Homestead": "N",
-   "OBJECTID": 164256782,
+   "OBJECTID": 164505771,
    "TAXIDNUM": "32-301-,011C,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 53115.0,
+   "DateSale": "11/20/1995",
+   "DeedBook": "0839-0278",
    "Homestead": "Y",
-   "OBJECTID": 164256783,
+   "OBJECTID": 164505772,
    "TAXIDNUM": "32-301-,011D,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 41055.0,
+   "DateSale": "11/01/2022",
+   "DeedBook": "2300-0479",
    "Homestead": "N",
-   "OBJECTID": 164256784,
+   "OBJECTID": 164505773,
    "TAXIDNUM": "32-301-,011F,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 33685.0,
+   "DateSale": "10/14/2014",
+   "DeedBook": "2151-0962",
    "Homestead": "Y",
-   "OBJECTID": 164256785,
+   "OBJECTID": 164505774,
    "TAXIDNUM": "32-301-,012-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 32620.0,
+   "DateSale": "03/26/2018",
+   "DeedBook": "2213-0317",
    "Homestead": "Y",
-   "OBJECTID": 164256786,
+   "OBJECTID": 164505775,
    "TAXIDNUM": "32-301-,013-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 37970.0,
+   "DateSale": "04/24/2026",
+   "DeedBook": "2344-0141",
    "Homestead": "Y",
-   "OBJECTID": 164256787,
+   "OBJECTID": 164505776,
    "TAXIDNUM": "32-301-,014-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 38610.0,
+   "DateSale": "11/09/2002",
+   "DeedBook": "1439-0009",
    "Homestead": "Y",
-   "OBJECTID": 164256788,
+   "OBJECTID": 164505777,
    "TAXIDNUM": "32-301-,015-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 35380.0,
+   "DateSale": "02/04/2019",
+   "DeedBook": "2228-0256",
    "Homestead": "N",
-   "OBJECTID": 164256789,
+   "OBJECTID": 164505778,
    "TAXIDNUM": "32-301-,016-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 36240.0,
+   "DateSale": "03/07/2022",
+   "DeedBook": "2289-0086",
    "Homestead": "Y",
-   "OBJECTID": 164256790,
+   "OBJECTID": 164505779,
    "TAXIDNUM": "32-301-,017-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 34430.0,
+   "DateSale": "11/03/2021",
+   "DeedBook": "2282-0912",
    "Homestead": "N",
-   "OBJECTID": 164256791,
+   "OBJECTID": 164505780,
    "TAXIDNUM": "32-301-,018-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 31600.0,
+   "DateSale": "04/25/1986",
+   "DeedBook": "0441-0610",
    "Homestead": "Y",
-   "OBJECTID": 164256792,
+   "OBJECTID": 164505781,
    "TAXIDNUM": "32-301-,019-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 40220.0,
+   "DateSale": "03/23/2020",
+   "DeedBook": "2247-0877",
    "Homestead": "Y",
-   "OBJECTID": 164256793,
+   "OBJECTID": 164505782,
    "TAXIDNUM": "32-301-,020-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 36435.0,
+   "DateSale": "03/23/2012",
+   "DeedBook": "2097-0999",
    "Homestead": "N",
-   "OBJECTID": 164256794,
+   "OBJECTID": 164505783,
    "TAXIDNUM": "32-301-,021-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 27610.0,
+   "DateSale": "09/24/2001",
+   "DeedBook": "1280-0757",
    "Homestead": "N",
-   "OBJECTID": 164256795,
+   "OBJECTID": 164505784,
    "TAXIDNUM": "32-301-,025-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 14750.0,
+   "DateSale": "11/03/2006",
+   "DeedBook": "1975-0962",
    "Homestead": "N",
-   "OBJECTID": 164256796,
+   "OBJECTID": 164505785,
    "TAXIDNUM": "32-301-,026-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 33310.0,
+   "DateSale": "12/11/2015",
+   "DeedBook": "2174-0436",
    "Homestead": "Y",
-   "OBJECTID": 164256797,
+   "OBJECTID": 164505786,
    "TAXIDNUM": "32-301-,027-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 41605.0,
+   "DateSale": "12/03/1991",
+   "DeedBook": "0601-0843",
    "Homestead": "Y",
-   "OBJECTID": 164256798,
+   "OBJECTID": 164505787,
    "TAXIDNUM": "32-301-,028-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 20380.0,
+   "DateSale": "07/19/2021",
+   "DeedBook": "2276-0581",
    "Homestead": "N",
-   "OBJECTID": 164256799,
+   "OBJECTID": 164505788,
    "TAXIDNUM": "32-301-,029-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 29435.0,
+   "DateSale": "06/28/2023",
+   "DeedBook": "2308-0205",
    "Homestead": "N",
-   "OBJECTID": 164256800,
+   "OBJECTID": 164505789,
    "TAXIDNUM": "32-301-,030-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 22950.0,
+   "DateSale": "01/28/2022",
+   "DeedBook": "2287-0409",
    "Homestead": "Y",
-   "OBJECTID": 164256801,
+   "OBJECTID": 164505790,
    "TAXIDNUM": "32-301-,031-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 38830.0,
+   "DateSale": "03/23/2009",
+   "DeedBook": "2030-0671",
    "Homestead": "Y",
-   "OBJECTID": 164256802,
+   "OBJECTID": 164505791,
    "TAXIDNUM": "32-301-,032-,0000-",
    "Type_": "R"
   },
   {
    "AssVal": 48225.0,
+   "DateSale": "06/11/1999",
+   "DeedBook": "1093-1033",
    "Homestead": "Y",
-   "OBJECTID": 164256803,
+   "OBJECTID": 164505792,
    "TAXIDNUM": "32-301-,033-,0000-",
    "Type_": "R"
   }
