@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1659). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1662). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1659). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 15 | 40 | 1 | parcels (14), recorder (1), sales (4), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 26 | 36 | 4 | parcels (18), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
+| MN | 87 | 27 | 37 | 4 | parcels (18), sales (7), court (3), tax (4), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 8 | 21 | 12 | parcels (8), sales (1), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1659). Adapters never log in or pa
 | NM | 33 | 7 | 8 | 1 | parcels (6), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 50 | 129 | 3 | parcels (43), recorder (4), sales (32), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 50 | 131 | 3 | parcels (43), recorder (4), sales (32), court (10), tax (19), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 7 | 12 | 5 | parcels (6), recorder (1), sales (3), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 22 | 67 | 6 | parcels (16), recorder (3), sales (8), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -729,6 +729,7 @@ Cost model as the source rows state it: free (1659). Adapters never log in or pa
 | Brown County | 27015 | Parcels / owners | `mn.brown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Carlton County | 27017 | Tax | `mn.carlton.tax_forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Carver County | 27019 | Parcels / owners | `mn.carver.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clay County | 27027 | Tax | `mn.clay.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Dakota County | 27037 | Court cases | `mn.dakota.sheriff_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Faribault County | 27043 | Parcels / owners | `mn.faribault.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Goodhue County | 27049 | Parcels / owners | `mn.goodhue.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1213,6 +1214,7 @@ Cost model as the source rows state it: free (1659). Adapters never log in or pa
 | Meigs County | 39105 | Court cases | `oh.meigs.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Miami County | 39109 | Parcels / owners | `oh.miami.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Miami County | 39109 | Sales / transfers | `oh.miami.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Miami County | 39109 | Tax | `oh.miami.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Monroe County | 39111 | Parcels / owners | `oh.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 39111 | Sales / transfers | `oh.monroe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Muskingum County | 39119 | Parcels / owners | `oh.muskingum.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1242,6 +1244,7 @@ Cost model as the source rows state it: free (1659). Adapters never log in or pa
 | Wayne County | 39169 | Parcels / owners | `oh.wayne.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williams County | 39171 | Parcels / owners | `oh.williams.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williams County | 39171 | Sales / transfers | `oh.williams.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Williams County | 39171 | Tax | `oh.williams.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 
 ## OK
 

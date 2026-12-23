@@ -492,6 +492,9 @@ sources:
   oh.lorain.delinquent_taxes: tax_delinquency
   oh.lorain.forfeited_land_sale: tax_delinquency
   oh.medina.delinquent_taxes: tax_delinquency
+  oh.miami.delinquent_taxes: tax_delinquency
+  oh.williams.delinquent_taxes: tax_delinquency
+  mn.clay.delinquent_taxes: tax_delinquency
   oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
   oh.stark.civil_sales: foreclosure

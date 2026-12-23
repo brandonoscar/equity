@@ -1,0 +1,256 @@
+{
+ "layer": "https://services8.arcgis.com/KG1citvUsI75VegT/arcgis/rest/services/parcel_joined/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 23,
+   "OwnerAddr": "TESTOWNER D3F4BB",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 4381.14,
+   "PPOwner": "TESTOWNER 04F3AC",
+   "Text": "064-310-00-018.001"
+  },
+  {
+   "OBJECTID": 37,
+   "OwnerAddr": "TESTOWNER 5A97D4",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 980.01,
+   "PPOwner": "TESTOWNER BC2B1A",
+   "Text": "063-340-00-012.002"
+  },
+  {
+   "OBJECTID": 65,
+   "OwnerAddr": "TESTOWNER E6C27A",
+   "OwnerCity": "SHERWOOD",
+   "OwnerState": "OH",
+   "OwnerZip": 43556,
+   "PPDelqDue": 565.72,
+   "PPOwner": "TESTOWNER 6BA9F4",
+   "Text": "063-320-00-014.000"
+  },
+  {
+   "OBJECTID": 132,
+   "OwnerAddr": "TESTOWNER B4E59A",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 2373.99,
+   "PPOwner": "TESTOWNER DEDED0",
+   "Text": "062-340-02-012.000"
+  },
+  {
+   "OBJECTID": 227,
+   "OwnerAddr": "TESTOWNER 195C67",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPDelqDue": 2266.99,
+   "PPOwner": "TESTOWNER F0B9D3",
+   "Text": "064-330-00-005.001"
+  },
+  {
+   "OBJECTID": 307,
+   "OwnerAddr": "TESTOWNER C866BC",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPDelqDue": 1945.88,
+   "PPOwner": "TESTOWNER 5E82E6",
+   "Text": "064-350-00-018.002"
+  },
+  {
+   "OBJECTID": 420,
+   "OwnerAddr": "TESTOWNER 866880",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 5946.56,
+   "PPOwner": "TESTOWNER 958316",
+   "Text": "063-350-00-006.000"
+  },
+  {
+   "OBJECTID": 435,
+   "OwnerAddr": "TESTOWNER A6E8A6",
+   "OwnerCity": "PAULDING",
+   "OwnerState": "OH",
+   "OwnerZip": 45879,
+   "PPDelqDue": 2354.62,
+   "PPOwner": "TESTOWNER 9D23E5",
+   "Text": "062-310-00-010.000"
+  },
+  {
+   "OBJECTID": 614,
+   "OwnerAddr": "TESTOWNER 5C9556",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 4944.36,
+   "PPOwner": "TESTOWNER 4FA522",
+   "Text": "063-340-00-003.000"
+  },
+  {
+   "OBJECTID": 729,
+   "OwnerAddr": "TESTOWNER EFD2AD",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 1961.47,
+   "PPOwner": "TESTOWNER F5C970",
+   "Text": "061-330-01-003.003"
+  },
+  {
+   "OBJECTID": 780,
+   "OwnerAddr": "TESTOWNER 74950A",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 3.91,
+   "PPOwner": "TESTOWNER 29519F",
+   "Text": "061-330-01-001.001"
+  },
+  {
+   "OBJECTID": 830,
+   "OwnerAddr": "TESTOWNER 74950A",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 1350.63,
+   "PPOwner": "TESTOWNER 29519F",
+   "Text": "061-280-13-014.001"
+  },
+  {
+   "OBJECTID": 866,
+   "OwnerAddr": "TESTOWNER CC5D18",
+   "OwnerCity": "BUTLER",
+   "OwnerState": "IN",
+   "OwnerZip": 46721,
+   "PPDelqDue": 409.35,
+   "PPOwner": "TESTOWNER 8840DB",
+   "Text": "061-310-00-002.001"
+  },
+  {
+   "OBJECTID": 873,
+   "OwnerAddr": "TESTOWNER 1D7B6E",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 799.52,
+   "PPOwner": "TESTOWNER D9BFD8",
+   "Text": "061-270-22-005.000"
+  },
+  {
+   "OBJECTID": 980,
+   "OwnerAddr": "TESTOWNER 7441F0",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 3195.2,
+   "PPOwner": "TESTOWNER 44239D",
+   "Text": "063-270-00-019.000"
+  },
+  {
+   "OBJECTID": 982,
+   "OwnerAddr": "TESTOWNER 0DB555",
+   "OwnerCity": "STRYKER",
+   "OwnerState": "OH",
+   "OwnerZip": 43557,
+   "PPDelqDue": 2143.49,
+   "PPOwner": "TESTOWNER ADFB1F",
+   "Text": "064-280-00-023.000"
+  },
+  {
+   "OBJECTID": 1088,
+   "OwnerAddr": "TESTOWNER 944171",
+   "OwnerCity": "WAWAKA",
+   "OwnerState": "IN",
+   "OwnerZip": 46794,
+   "PPDelqDue": 1385.86,
+   "PPOwner": "TESTOWNER 245CCA",
+   "Text": "064-260-00-005.000"
+  },
+  {
+   "OBJECTID": 1360,
+   "OwnerAddr": "TESTOWNER 62E250",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 631.72,
+   "PPOwner": "TESTOWNER CD99F4",
+   "Text": "061-270-19-008.000"
+  },
+  {
+   "OBJECTID": 1363,
+   "OwnerAddr": "TESTOWNER D7E871",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 1950.2,
+   "PPOwner": "TESTOWNER A657FF",
+   "Text": "061-280-06-001.000"
+  },
+  {
+   "OBJECTID": 1420,
+   "OwnerAddr": "TESTOWNER F78289",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 15638.67,
+   "PPOwner": "TESTOWNER 21E224",
+   "Text": "061-270-23-006.000"
+  },
+  {
+   "OBJECTID": 1472,
+   "OwnerAddr": "TESTOWNER C90F86",
+   "OwnerCity": "EDON",
+   "OwnerState": "OH",
+   "OwnerZip": 43518,
+   "PPDelqDue": 419.73,
+   "PPOwner": "TESTOWNER FAFAA4 LLC",
+   "Text": "061-280-05-019.000"
+  },
+  {
+   "OBJECTID": 1548,
+   "OwnerAddr": "TESTOWNER 87A119",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 3.13,
+   "PPOwner": "TESTOWNER 021D4F",
+   "Text": "061-270-13-022.000"
+  },
+  {
+   "OBJECTID": 1663,
+   "OwnerAddr": "TESTOWNER 1A208C",
+   "OwnerCity": "PHILADELPHIA",
+   "OwnerState": "PA",
+   "OwnerZip": 19197,
+   "PPDelqDue": 6.13,
+   "PPOwner": "TESTOWNER 3EE8DF",
+   "Text": "061-280-03-020.000"
+  },
+  {
+   "OBJECTID": 1686,
+   "OwnerAddr": "TESTOWNER EFD2AD",
+   "OwnerCity": "EDGERTON",
+   "OwnerState": "OH",
+   "OwnerZip": 43517,
+   "PPDelqDue": 26.01,
+   "PPOwner": "TESTOWNER CF1D2B",
+   "Text": "061-270-10-016.000"
+  },
+  {
+   "OBJECTID": 1819,
+   "OwnerAddr": "TESTOWNER 0A000E",
+   "OwnerCity": "BRYAN",
+   "OwnerState": "OH",
+   "OwnerZip": 43506,
+   "PPDelqDue": 2587.2,
+   "PPOwner": "TESTOWNER 79BCD6",
+   "Text": "063-230-00-021.000"
+  }
+ ],
+ "where": "(PPDelqDue > 0)"
+}
