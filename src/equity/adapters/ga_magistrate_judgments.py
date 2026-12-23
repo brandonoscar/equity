@@ -18,10 +18,11 @@ STATEMENT OF CLAIM (a money claim) is searched: dispossessories (evictions), gar
 the abandoned vehicle, property and foreclosure files are not loaded.
 
 Each case is one court_case with its plaintiffs and defendants. A judgment type the config
-maps (CONSENT, DEFAULT, PLAINTIFF) with an amount is a judgment, owed by every defendant to the
-plaintiffs; DISMISSED and the other unmapped-to-null types give no judgment row; a type the
-config does not list is a data_issue. A Georgia magistrate judgment is a lien only once its
-fi. fa. is recorded with the superior court clerk, which this site does not show.
+maps (CONSENT, DEFAULT, DEFAULT ON CONSENT, PLAINTIFF) with an amount is a judgment, owed by
+every defendant to the plaintiffs; DISMISSED, SATISFIED and the other unmapped-to-null types
+give no judgment row; a type the config does not list is a data_issue. A Georgia magistrate
+judgment is a lien only once its fi. fa. is recorded with the superior court clerk, which this
+site does not show.
 
 Partitions: one per county and month of judgment, newest month first, back to the config's
 load_from. One page a case at one request every min_interval_s makes the whole window (first_day)
