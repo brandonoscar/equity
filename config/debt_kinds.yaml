@@ -73,6 +73,16 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
+  oh.cambridge.municipal_civil_judgments: court_judgment
+  oh.coshocton.municipal_civil_judgments: court_judgment
+  oh.crawford.judgment_liens: court_judgment
+  oh.lebanon.municipal_civil_judgments: court_judgment
+  oh.noble.county_civil_judgments: court_judgment
+  oh.perrysburg.municipal_civil_judgments: court_judgment
+  oh.rocky_river.municipal_civil_judgments: court_judgment
+  oh.sandusky.county_civil_judgments: court_judgment
+  oh.sandusky.judgment_liens: court_judgment
   ny.westchester.civil_judgments: court_judgment  # Westchester County NY Clerk judgment docket
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
   pa.centre.civil_judgments: court_judgment

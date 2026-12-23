@@ -82,6 +82,26 @@ pa.lycoming.civil_judgments:
   min_interval_s: 8.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio courts on CaseLook (src/equity/adapters/caselook.py): one search per filing day, then one or
+# two pages per case. The sites state no rate.
+oh.cambridge.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.coshocton.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.crawford.judgment_liens:
+  min_interval_s: 2.5
+oh.lebanon.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.noble.county_civil_judgments:
+  min_interval_s: 2.5
+oh.perrysburg.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.rocky_river.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.county_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.judgment_liens:
+  min_interval_s: 2.5
 # Westchester County NY Clerk, judgments docketed (src/equity/adapters/ny/westchester_judgments.py):
 # one search per file date, then one request per judgment. The site states no rate.
 ny.westchester.civil_judgments:

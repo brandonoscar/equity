@@ -1,0 +1,298 @@
+"""Ohio courts on CaseLook v3 (src/equity/adapters/caselook.py)."""
+
+from __future__ import annotations
+
+import json
+import re
+import urllib.parse
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from equity.adapters import caselook as c
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.http import PoliteClient
+from equity.quality.gates import provenance_violations
+from tests.test_adapter_contract import ADAPTER_FIXTURES, check_contract
+
+HOST = "https://caselook.sandusky-county.org"
+NOTICE = '<html>Notice<a href="{h}/search/{n}?accept=tok">Continue</a></html>'
+FORM = """<form action="{h}/records/{n}" method="get" id="searchForm">
+<input type="hidden" name="_token" value="abc">
+<input type="text" id="fullName" name="fullName" value="">
+<input type="date" id="fileDate" name="fileDate" value="">
+<input type="checkbox" name="caseTypes[]" value="[&quot;CR&quot;]" checked=&quot;checked&quot;>
+<input type="checkbox" name="caseTypes[]" value="[&quot;JL&quot;]" checked=&quot;checked&quot;>
+<input type="checkbox" name="caseTypes[]" value="[&quot;CVF&quot;,&quot;CVG&quot;]">
+<input type="radio" name="perPage" value="25"></form>"""
+CERTIFICATE = (
+    "CERTIFICATE OF JUDGMENT FILED FROM TESTVILLE MUNICIPAL COURT CASE<br>NUMBER 17CVF9 JUDGMENT "
+    "RENDERED ON 1/2/18 IN THE AMOUNT OF $1,23<br>4.50 WITH 5% INTEREST FROM 1/2/18 WITH $99.5<br>"
+    "0 COSTS, CLERK FEES $25.00 PAID BY ATTORNEY."
+)
+
+
+def party(side: str, name: str, outcome: str | None = None) -> str:
+    out = "" if outcome is None else f"<br><label>Judgment:</label> {outcome}"
+    return (f"<div><label>{side} 1:</label> {name}<br><label>D.B.A./A.K.A.:</label><br>"
+            "<label>Address:</label> 12 TEST ST<br><label>City/Sate/ZIP:</label> TESTVILLE, "
+            f"OH 43999<br></div><div><label>Attorney:</label> TESTLAW{out}<br></div>")  # fmt: skip
+
+
+def page(number: str, parties: str, judged: str = "", amount: str = "$0", satisfied: str = "",
+         rate: str = "") -> str:  # fmt: skip
+    return (
+        f"<main><h4>Test Court<br>Case Information - {number} - Civil </h4>"
+        f'<a href="{HOST}/docket/7201/d-{number.split()[1]}">docket</a>{parties}'
+        "<div><label>File Date:</label> 03/05/2018<br><label>Cause of Action:</label> ACCOUNT<br>"
+        f"<label>Judgment Date:</label> {judged}<br><label>Judgment Amount:</label> {amount}<br>"
+        f"<label>Satisfy Date:</label> {satisfied}<br><label>Interest Rate:</label> {rate}<br>"
+        "<table><tr><td><label>Judgment:</label></td><td>$0.00</td></tr></table></main>"
+    )
+
+
+def docket(*entries: tuple[str, str]) -> str:
+    return "".join(
+        f'<h4 class="mb-0">{day}</h4><table><tr><td></td><td>{line}<br></td></tr></table>'
+        for day, line in entries
+    )
+
+
+class Site:
+    def __init__(self, cases: dict[str, tuple[str, str]], total: int | None = None,
+                 lose: int = 0, twice: bool = False) -> None:  # fmt: skip
+        self.cases, self.total, self.lose, self.twice = cases, total, lose, twice
+        self.asked: list[str] = []
+
+    def answer(self, url: str) -> str:
+        at = urllib.parse.urlsplit(url)
+        if at.path.startswith("/search/"):
+            n = at.path.rsplit("/", 1)[1]
+            return (
+                (FORM if "accept=" in at.query else NOTICE).replace("{h}", HOST).replace("{n}", n)
+            )
+        if at.path.startswith("/records/"):
+            if self.lose:
+                self.lose -= 1
+                return "<html>Page Expired</html>"
+            self.query = urllib.parse.parse_qsl(at.query, keep_blank_values=True)
+            rows = [k for k in self.cases for _ in range(2 if self.twice else 1)]
+            hits = "".join(
+                f'<h4 class="mb-0"><span class="badge badge-dark">{i}</span>{k.replace(" ", "")}'
+                f'</h4><h4><a href="{HOST}/record/7201/{urllib.parse.quote(k)}">open</a></h4>'
+                for i, k in enumerate(rows, 1)
+            )
+            return f"<h4>{self.total or len(rows)} Matches Found</h4>{hits}"
+        name = urllib.parse.unquote(at.path.rsplit("/", 1)[1])
+        if at.path.startswith("/docket/"):
+            return next(d for k, (_, d) in self.cases.items() if k.split()[1] == name[2:])
+        return self.cases[name][0]
+
+    def get(self, url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("/robots.txt"):
+            return 200, b"User-agent: *\nDisallow:\n", "text/plain"
+        self.asked.append(url)
+        return 200, self.answer(url).encode(), "text/html"
+
+    def adapter(self, sid: str) -> c.CaseLook:
+        cls = next(a for a in c.all_caselook_adapters() if a.source_id == sid)
+        return cls(PoliteClient(transport=self.get, sleep=lambda s: None))
+
+
+LIENS, TRIAL = "oh.sandusky.judgment_liens", "oh.sandusky.county_civil_judgments"
+
+
+def body(a: c.CaseLook) -> dict[str, Any]:
+    out: dict[str, Any] = json.loads(a.fetch(FetchRequest({"day": "2018-03-05"})).content)
+    return out
+
+
+def rows_of(a: c.CaseLook) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in a.normalize(a.fetch(FetchRequest({"day": "2018-03-05"}))):
+        out.setdefault(r.table, []).append(dict(r.row))
+    return out
+
+
+def test_every_court_config_is_a_trial_or_lien_court() -> None:
+    configs = [a.config for a in c.all_caselook_adapters()]
+    assert len(configs) >= 9
+    assert all(x.case_types == ("JL",) for x in configs if x.kind == "liens")
+    assert all(all(t.startswith("CV") for t in x.case_types) for x in configs if x.kind == "trial")
+    assert all(x.first_day == date(2016, 12, 11) for x in configs)
+
+
+def test_a_certificate_of_judgment() -> None:
+    people = party("Plaintiff", "TESTOWNER BANK NA") + party("Defendant", "TESTOWNER, ANN")
+    site = Site({"JL 20180001": (page("JL 20180001", people), docket(
+        ("03/05/2018", CERTIFICATE), ("06/07/2019", "RELEASE AND SATISFACTION OF LIEN FILED.")))},
+        twice=True)  # fmt: skip
+    rows = rows_of(site.adapter(LIENS))
+    assert sum("/record/" in u for u in site.asked) == 1  # listed once per party, opened once
+    assert [v for k, v in site.query if k == "caseTypes[]"] == ['["JL"]']
+    (j,) = rows["judgment"]
+    assert (j["entered_on"], j["principal"]) == (date(2018, 1, 2), Decimal("1234.50"))
+    assert (j["costs"], j["rate"]) == (Decimal("99.50"), Decimal("0.050000"))
+    (f,) = rows["judgment_lien_filing"]
+    assert (f["filing_kind"], f["filed_on"]) == ("certificate", date(2018, 3, 5))
+    (e,) = rows["judgment_event"]
+    assert (e["event"], e["event_date"]) == ("satisfied", date(2019, 6, 7))
+    assert rows["address"][0]["zip5"] == "43999"
+    assert "data_issue" not in rows
+
+
+def test_a_certificate_the_rule_cannot_read_is_kept_and_flagged() -> None:
+    people = party("Plaintiff", "TESTOWNER LLC") + party("Defendant", "TESTOWNER, ANN")
+    entry = "CERTIFICATE OF JUDGMENT FILED. RECEIPT NO. 5 IN THE AMOUNT OF $ 30.00"
+    site = Site({"JL 2": (page("JL 2", people), docket(("03/05/2018", entry)))})
+    rows = rows_of(site.adapter(LIENS))
+    assert rows["judgment"][0]["principal"] is None
+    assert rows["judgment"][0]["entered_on"] == date(2018, 3, 5)  # the filing day
+    assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_amount_unread"]
+
+
+@pytest.mark.parametrize(
+    ("entry", "released"),
+    [
+        ("AND SATISFACTION OF LIEN FILED.", True),
+        ("RELEASE AND SATISFACTION OF JUDGMENT LIEN FILED", True),
+        ("RELEASE OF LIEN FILED BY TESTOWNER", True),
+        ("MOTION FOR SATISFACTION OF LIEN FILED", False),
+        ("PARTIAL SATISFACTION OF LIEN FILED", False),
+    ],
+)
+def test_what_counts_as_a_release(entry: str, released: bool) -> None:
+    assert bool(c._LIEN_RELEASED.search(entry)) is released
+
+
+def test_a_certificate_whose_amount_is_the_claim_amount() -> None:
+    people = party("Plaintiff", "TESTOWNER LLC") + party("Defendant", "TESTOWNER, ANN")
+    shown = page("JL 4", people, judged="02/01/2018").replace(
+        "<label>Judgment Date:", "<label>Claim Amount:</label> $2,345.67<br><label>Judgment Date:"
+    )
+    entry = "CERTIFICATE OF JUDGMENT FILED/ISSUED FROM 17CV1 $25.00 PAID BY TESTOWNER"
+    rows = rows_of(Site({"JL 4": (shown, docket(("03/05/2018", entry)))}).adapter(LIENS))
+    (j,) = rows["judgment"]
+    assert (j["principal"], j["entered_on"]) == (Decimal("2345.67"), date(2018, 2, 1))
+    assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_amount_from_claim"]
+
+
+def test_the_wording_of_the_amount_varies() -> None:
+    for words in ("SUM", "TOTAL SUM", "AMOUNT"):
+        found = c._CERTIFIED.search(f"JUDGMENT RENDERED ON 1/2/18 IN THE {words} OF $7.50 WITH 5%")
+        assert found is not None and found.group(1) == "7.50"
+
+
+@pytest.mark.parametrize(
+    "creditor",
+    ["STATE OF OHIO", "TEST COUNTY CLERK OF COURTS", "TEST COUNTY CHILD SUPPORT ENFORCEMENT"],
+)
+def test_support_and_court_cost_creditors_are_only_counted(creditor: str) -> None:
+    people = party("Plaintiff", creditor) + party("Defendant", "TESTOWNER, ANN")
+    got = body(Site({"JL 3": (page("JL 3", people), "")}).adapter(LIENS))
+    assert (got["cases"], got["left_out"]["creditor"]) == ([], 1)
+
+
+def trial(outcomes: tuple[str | None, str | None], entry: str = "", **kw: str) -> Site:
+    people = party("Plaintiff", "TESTOWNER LLC", outcomes[0]) + party(
+        "Defendant", "TESTOWNER, ANN", outcomes[1]
+    )
+    return Site({"CVF 1800001": (page("CVF 1800001", people, **kw), docket(("04/02/2018", entry)))})
+
+
+def test_a_trial_court_judgment_takes_its_cents_from_the_docket() -> None:
+    site = trial(("J-FOR", "J-DEFAULT"), judged="04/02/2018", amount="$1,235", rate="8.000",
+                 satisfied="05/01/2019",
+                 entry="JUDGMENT: TESTOWNER, ANN IN THE AMOUNT OF $1234.50 + COSTS.")  # fmt: skip
+    rows = rows_of(site.adapter(TRIAL))
+    (j,) = rows["judgment"]
+    assert (j["principal"], j["rate"]) == (Decimal("1234.50"), Decimal("0.080000"))
+    assert j["entered_on"] == date(2018, 4, 2)
+    assert rows["judgment_detail"][0]["entry_method"] == "default"
+    assert rows["judgment_event"][0]["event_date"] == date(2019, 5, 1)
+    assert "judgment_lien_filing" not in rows  # a lien only once a certificate is filed
+    assert {p["role"] for p in rows["case_party"]} == {"debtor", "creditor"}
+
+
+def test_a_judgment_against_the_plaintiff_makes_the_plaintiff_the_debtor() -> None:
+    rows = rows_of(trial(("AGAINST", "FOR"), judged="04/02/2018", amount="$50").adapter(TRIAL))
+    debtor = rows["judgment_obligor"][0]["party_id"]
+    assert {p["raw_name"] for p in rows["party"] if p["party_id"] == debtor} == {"TESTOWNER LLC"}
+
+
+def test_no_money_no_judgment() -> None:
+    for outcomes in (("DISMISSED", "DISMISSED"), ("For", "Against")):
+        rows = rows_of(trial(outcomes, judged="04/02/2018").adapter(TRIAL))
+        assert set(rows) == {"source_record"}
+    got = body(trial(("", "")).adapter(TRIAL))
+    assert (got["cases"], got["left_out"]["no_judgment"]) == ([], 1)
+
+
+def test_an_amount_only_the_docket_states_is_used_and_flagged() -> None:
+    site = trial(("For", "Against"), judged="04/02/2018",
+                 entry="ENTRY: JUDGEMENT FOR TESTOWNER FOR $310.00 AND COSTS")  # fmt: skip
+    rows = rows_of(site.adapter(TRIAL))
+    assert rows["judgment"][0]["principal"] == Decimal("310.00")
+    assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_amount_from_docket"]
+
+
+def test_a_court_without_outcomes_reads_the_defendants_as_debtors_and_says_so() -> None:
+    rows = rows_of(trial((None, None), judged="04/02/2018", amount="$900").adapter(TRIAL))
+    assert len(rows["judgment_obligor"]) == 1
+    assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_sides_assumed"]
+
+
+def test_a_motion_or_garnishment_is_not_the_judgment_amount() -> None:
+    lines = [{"text": "MOTION FOR DEFAULT JUDGMENT IN THE AMOUNT OF $5.00"},
+             {"text": "GARNISHMENT ON JUDGMENT IN THE SUM OF $6.00"},
+             {"text": "JUDGMENT IN THE SUM OF $7.00"}]  # fmt: skip
+    assert c.judged_amounts(lines) == [Decimal("7.00")]
+
+
+def test_a_captcha_stops_the_load_and_a_lost_session_is_opened_again() -> None:
+    site = Site({}, lose=1)
+    assert body(site.adapter(LIENS))["cases"] == []
+    with pytest.raises(RuntimeError, match="not a result page"):
+        body(Site({}, lose=9).adapter(LIENS))
+    site = Site({})
+    site.answer = lambda url: '<button class="g-recaptcha">'  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError, match="CAPTCHA"):
+        body(site.adapter(LIENS))
+
+
+def test_rows_that_do_not_add_up() -> None:
+    with pytest.raises(RuntimeError, match="0 rows read of 4"):
+        body(Site({}, total=4).adapter(LIENS))
+
+
+def test_the_fixture_keeps_no_docket_name() -> None:
+    raw = {
+        "cases": [
+            {
+                "parties": [{"name": "A B", "address": "1 X ST", "city": "Y, OH 1"}],
+                "docket": [{"day": "1/1/2020", "text": "JUDGMENT FOR SMITH FOR $5.00"}],
+            }
+        ]
+    }
+    out = json.loads(c.CaseLook.scrub_fixture(json.dumps(raw).encode()))
+    assert out["cases"][0]["docket"][0]["text"] == "JUDGMENT FOR TEST FOR $5.00"
+    assert re.match("TESTOWNER", out["cases"][0]["parties"][0]["name"])
+
+
+def test_recorded_courts_pass_the_source_contract(empty_db: Any) -> None:
+    for cls in c.all_caselook_adapters():
+        files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*.json"))
+        check_contract(cls, files, empty_db, gate=False)
+    assert provenance_violations(empty_db) == []
+
+
+def test_the_recorded_certificates() -> None:
+    cls = next(a for a in c.all_caselook_adapters() if a.source_id == LIENS)
+    (path,) = (ADAPTER_FIXTURES / LIENS).glob("*.json")
+    got = Fetched(LIENS, HOST, datetime(2026, 12, 23, tzinfo=UTC), 200, path.read_bytes(), "json")
+    rows = [(r.table, r.row) for r in cls(PoliteClient(sleep=lambda s: None)).normalize(got)]
+    assert all(r["principal"] for t, r in rows if t == "judgment")
+    assert sum(t == "judgment" for t, _ in rows) == 6
+    assert sum(t == "judgment_event" for t, _ in rows) == 4

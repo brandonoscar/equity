@@ -1,0 +1,98 @@
+{
+ "cases": [
+  {
+   "amount": "$809",
+   "cause": "CONTRACT/NOTE",
+   "claimed": "$809.00",
+   "docket": [
+    {
+     "day": "09/03/2025",
+     "text": "SATISFACTION ENTRY:JUDGEMENT RENDERED IN THE TEST CASE ON 09/18/2024 IN THE AMOUNT OF $959.00, PLUS COSTS & INTEREST TEST TEST SATISFIED. TEST/TEST TEST TEST"
+    },
+    {
+     "day": "09/02/2025",
+     "text": "SATISFACTION OF JUDGMENT $30.00 JUDGMENT RENDERED IN THE TEST TEST CASE ON 09/18/2024 IN THE AMOUNT OF $959.00, PLUS COSTS & INTEREST, TEST TEST SATISFIED. FILED BY TEST TEST. TEST"
+    },
+    {
+     "day": "08/26/2025",
+     "text": "RELEASE OF TEST TEST & TEST TEST TEST, TEST TO TEST TEST TEST TEST. TEST"
+    },
+    {
+     "day": "08/25/2025",
+     "text": "TEST FOR A RELEASE OF TEST FILED TEST TEST BY TEST TEST TEST. TEST"
+    },
+    {
+     "day": "09/18/2024",
+     "text": "JUDGMENT ENTRY: TEST-DEFAULT TEST, TEST IN THE AMOUNT OF $809.00. INTEREST FROM 09/18/2024 AT THE RATE OF 8.000% AND COSTS. TEST/TEST TEST. TEST, TEST"
+    },
+    {
+     "day": "09/16/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT $50.00 TEST MOTION FOR DEFAULT, TEST AND ENTRY FILED BY TEST TEST. TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "09/18/2024",
+   "number": "CVF 2400151",
+   "parties": [
+    {
+     "address": "3684 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER D235A3 LLC",
+     "outcome": "IJ-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7765 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 3F64E1",
+     "outcome": "IJ-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "8.000",
+   "satisfied": "09/03/2025"
+  },
+  {
+   "amount": "$0",
+   "cause": "EVICTIONS",
+   "claimed": "$0.00",
+   "docket": [],
+   "filed": "03/05/2024",
+   "judged": "03/21/2024",
+   "number": "CVG 2400150",
+   "parties": [
+    {
+     "address": "2822 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 67468E",
+     "outcome": "DISMIS-WP",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8209 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 0F8394",
+     "outcome": "DISMIS-WP",
+     "side": "Defendant"
+    },
+    {
+     "address": "8209 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 40FBF7",
+     "outcome": "DISMIS-WP",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 2,
+ "day": "2024-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 5,
+ "total": 5
+}

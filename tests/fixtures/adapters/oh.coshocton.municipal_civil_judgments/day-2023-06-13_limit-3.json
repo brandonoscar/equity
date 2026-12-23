@@ -1,0 +1,63 @@
+{
+ "cases": [
+  {
+   "amount": "$2,800",
+   "cause": "FORCIBLE DET W/CLAIM FOR RENT",
+   "claimed": "$2,800.00",
+   "docket": [
+    {
+     "day": "08/04/2023",
+     "text": "TEST THE TEST TEST TEST OF DEFAULT JUDGMENT ENTRY TEST TEST \"TEST TEST AS TEST\""
+    },
+    {
+     "day": "08/04/2023",
+     "text": "TEST TEST TEST TEST OF DEFAULT JUDGMENT ENTRY TEST TEST \"TEST TEST AS TEST\""
+    },
+    {
+     "day": "07/28/2023",
+     "text": "ENTRY: DEFENDANT IN DEFAULT OF TEST OR TEST TEST, JUDGEMENT FOR TEST FOR $2800.00 TEST/INTEREST AT 5% PER ANNUM TEST 07/28/2023 AND COSTS. TEST/TEST, TEST TEST: TEST FOR TEST & TEST ($6.26)"
+    },
+    {
+     "day": "07/27/2023",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED BY PLAINTIFF."
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "07/28/2023",
+   "number": "CVG 2300243",
+   "parties": [
+    {
+     "address": "3805 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 21E940 LLC",
+     "outcome": "For",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "8273 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 8C1759",
+     "outcome": "Against",
+     "side": "Defendant"
+    },
+    {
+     "address": "8273 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 020908",
+     "outcome": "Against",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "5.000",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 1,
+ "day": "2023-06-13",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 3,
+ "total": 3
+}

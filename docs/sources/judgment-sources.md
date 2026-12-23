@@ -106,9 +106,13 @@ Verdict key:
 | NC | None free. NCAOC extracts are paid and need a $5,000 bond | — | NONE (paid) |
 | ND | Court System bulk data (checked 2026-12-23): weekly CSVs of every public case since the early 1990s. The civil file has creditor, debtor, judgment amount, current amount due, interest rate, docketed, renewed, satisfied, vacated and bankruptcy dates, and addresses. $4,200 a year, a signed agreement and a $1M/$2M insurance certificate; no bulk resale and no "commercial solicitation of individuals" ([information](https://www.ndcourts.gov/Media/Default/court-administration/information-technology/bulk-data/Bulk%20Data%20-%20Information.pdf)) | Statewide | PAID (best value seen) |
 | OH | Franklin County Municipal Court eviction CSVs (nightly) | Franklin County Municipal Court | PARTIAL (evictions) |
+| OH | **Nine courts on CaseLook v3** (`oh.sandusky.judgment_liens`, `oh.crawford.judgment_liens`, `oh.{sandusky,noble}.county_civil_judgments`, `oh.{perrysburg,coshocton,rocky_river,cambridge,lebanon}.municipal_civil_judgments`; `src/equity/adapters/caselook.py`, built 2026-12-23): no account, search by filing day. The two Common Pleas courts give certificates of judgment (liens on land in the county), the others civil and small-claims judgments, with both sides' names and addresses, amount, interest and satisfaction. On the days sampled: Rocky River 10-23 rows a day (two or more rows per case), Perrysburg 2-8, Sandusky certificates 0-27 rows | Sandusky, Crawford, Noble counties; Perrysburg, Coshocton, Rocky River, Cambridge, Lebanon | **FREE-BULK** (by day) |
 | OH | Dayton Municipal Court (`clerkofcourt.daytonohio.gov/PA`, checked 2026-12-23): civil search by date, but the terms ban data mining and automated scraping | Dayton | NONE (terms) |
 | OH | Toledo Municipal (terms ban robots and data mining), Cleveland and Akron Municipal (Tyler cloud portals answer 403), Canton Municipal (CAPTCHA); checked 2026-12-23 | — | NONE |
 | OH | Summit County Clerk records search (`clerk.summitoh.net/RecordsSearch`, checked 2026-12-23): the disclaimer bars commercial use without the clerk's written consent | Summit County | HOLD (owner) |
+| OH | Other CaseLook v3 courts (checked 2026-12-23): Mason, Vinton County, Miamisburg and Celina show reCAPTCHA; Hamilton city and Lyndhurst have no date search; Lakewood and Middletown refuse in robots.txt; Sylvania's case pages all return a server error (try again later); Columbiana 1503 and Crawford 1703 are probate courts (not read) | — | NONE |
+| OH | Older Henschen sites (`recordSearch.php`: Brown, Clinton, Wyandot and others) show an image CAPTCHA; eServices sites in Lake (challenge page), Stow, Elyria, Geauga, Girard, Logan, Tuscarawas, Fairfield and Pickaway (robots.txt); Stark and Butler county clerks (robots.txt answers 403); checked 2026-12-23 | — | NONE |
+| FL | Benchmark sites of St. Lucie, Bay and Martin (CAPTCHA) and Escambia (robots.txt), checked 2026-12-23 | — | NONE |
 | OK | None (OSCN is case-by-case; 2009 directive restricts bulk; ODCR has a CAPTCHA and robots.txt disallows us, checked 2026-12-23) | — | NONE |
 | OR | data.oregon.gov monthly UCC list: IRS liens only | Statewide | PARTIAL (adjacent liens) |
 | PA | data.wprdc.org Allegheny tax liens and mortgage foreclosures (Philadelphia RTT already loaded) | Allegheny County | FREE-BULK (lien and foreclosure dockets) |
@@ -368,7 +372,8 @@ Each free source lists:
   - Judgment fields are [UNVERIFIED]. Evictions only.
   - **Host:** blocked here.
 - **Franklin Common Pleas, Cuyahoga and Hamilton:** their portals say they are not for bulk download. Data files go through public-records requests.
-- Ohio judgment liens are certificates of judgment filed with each county's Common Pleas clerk. No free bulk was found.
+- Ohio judgment liens are certificates of judgment filed with each county's Common Pleas clerk. No free bulk file was found; Sandusky and Crawford counties are read day by day from CaseLook.
+- **CaseLook** [LIVE]: the notice's Continue link opens a form that takes a filing date alone; case page, then its docket. Sandusky's certificate text carries the amount, date, rate and costs; Crawford's only the filing fee, so its claim amount is used and flagged. Rocky River prints no outcome per party, so its defendants are read as the debtors and flagged.
 
 ### Colorado and Oregon (adjacent lien data, no judgments)
 

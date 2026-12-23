@@ -1,0 +1,26 @@
+# Sandusky County Common Pleas Court: certificates of judgment (judgment liens on land), on CaseLook v3 (Henschen & Associates). Read by
+# src/equity/adapters/caselook.py (see its docstring).
+platform: caselook
+source_id: oh.sandusky.judgment_liens
+name: Sandusky County Common Pleas Court
+county_fips: "39143"  # Sandusky County
+base_url: https://caselook.sandusky-county.org/
+court: "7201"  # the site's number for the court
+kind: liens
+court_level: superior
+case_types: [JL]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 2
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases (certificates of the State alone or of a clerk of courts).
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT|\bCSEA\b'
+  - '^(THE\s+)?STATE\s+OF\s+OHIO$'
+  - '\bCLERK\s+OF\s+COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://caselook.sandusky-county.org/search/7201
+  summary: "The court's public record search on CaseLook. Its notice says the data may lag at least a day and is used at the reader's own risk, and points to the court for verified records; nothing in it limits automated reading, reuse or commercial use. 'Continue' accepts the notice: no account, fee or CAPTCHA. robots.txt allows every path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,126 @@
+{
+ "cases": [
+  {
+   "amount": "$0",
+   "cause": "EVICTION W/ CLAIMS",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "10/03/2023",
+     "text": "JUDGMENT TO PLAINTIFF AS TO TEST OF TEST. TEST TO TEST TEST TEST. TEST TEST TEST TEST ON 11-14-2023 AT 1:00 TEST. TEST AND DEFENDANT TEST, AND DEFENDANT(TEST) TEST."
+    },
+    {
+     "day": "07/24/2023",
+     "text": "TEST JUDGMENT ENTRY TEST BY TEST. TEST TO TEST FOR TEST."
+    },
+    {
+     "day": "07/24/2023",
+     "text": "TEST ENTRY OF TEST OR TEST OF TEST OF TEST TEST BY TEST TEST. TEST TEST TEST THE TEST ON OR TEST 09-30-2023. TEST TEST TEST ON OR TEST 09-30-2023, TEST 1TEST TEST TEST TEST TEST."
+    },
+    {
+     "day": "07/24/2023",
+     "text": "TEST DEFENDANTS TEST TEST TEST BY 09-30-2023, THE PLAINTIFF TEST TEST TEST A TEST OF TEST ON 10-01-2023. TEST TEST OF TEST TEST TEST TEST BY THE COURT."
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "10/03/2023",
+   "number": "CVG 2300291",
+   "parties": [
+    {
+     "address": "616 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E85D0F",
+     "outcome": "CT-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "1187 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 88CCF2",
+     "outcome": "CT-AGAINST",
+     "side": "Defendant"
+    },
+    {
+     "address": "1187 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 088FF4",
+     "outcome": "CT-AGAINST",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$0",
+   "cause": "INJUNCTION",
+   "claimed": "$0.00",
+   "docket": [],
+   "filed": "06/13/2023",
+   "judged": "12/05/2023",
+   "number": "CVH 2300289",
+   "parties": [
+    {
+     "address": "7507 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E66FD1",
+     "outcome": "IJ-DISMIS",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "1082 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER CEE79B",
+     "outcome": "IJ-DISMIS",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": ""
+  },
+  {
+   "amount": "$0",
+   "cause": "INJUNCTION",
+   "claimed": "$0.00",
+   "docket": [
+    {
+     "day": "10/02/2023",
+     "text": "CASE SATISFIED AS TO TEST 11, TEST."
+    },
+    {
+     "day": "08/24/2023",
+     "text": "MOTION FOR DEFAULT JUDGMENT FILED BY PLAINTIFF/TEST. MOTION TEST TEST TEST BY TEST TEST 14 TEST FROM TEST TEST."
+    }
+   ],
+   "filed": "06/13/2023",
+   "judged": "09/14/2023",
+   "number": "CVH 2300290",
+   "parties": [
+    {
+     "address": "7507 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER E66FD1",
+     "outcome": "J-FOR",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "3418 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER EEAFEC LLC",
+     "outcome": "J-DEFAULT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "",
+   "satisfied": "10/02/2023"
+  }
+ ],
+ "cases_opened": 4,
+ "day": "2023-06-13",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 9,
+ "total": 9
+}
