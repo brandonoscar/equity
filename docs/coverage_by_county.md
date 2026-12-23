@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1584). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1585). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1584). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 19 | 51 | 10 | parcels (5), recorder (7), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 14 | 22 | 11 | parcels (1), recorder (4), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 15 | 23 | 11 | parcels (1), recorder (5), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -249,6 +249,7 @@ Cost model as the source rows state it: free (1584). Adapters never log in or pa
 | Boulder County | 08013 | Other | `co.boulder.construction_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.rental_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.voter_file` | bulk | free | by hand |  |  |  |  |  |
+| Broomfield County | 08014 | Recorder index | `co.broomfield.recorder_index` | html | free | by hand |  |  |  |  |  |
 | Chaffee County | 08015 | Parcels / owners | `co.chaffee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Sales / transfers | `co.denver.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.business_licenses` | api | free | by hand |  |  |  |  |  |
