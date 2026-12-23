@@ -1,0 +1,37 @@
+source_id: sd.lincoln.property_sales
+state: SD
+county_fips: "46083"
+# Lincoln County SD Director of Equalization sales table LCDOESALESFULL (county ArcGIS Server,
+# Pro29/FullSales FeatureServer table 11, 100,659 rows on 2026-12-23, sale years 1997 on): every
+# transfer with its sequence number, date, seller, buyer, price, recorded book and page and
+# property class, transfers without a price (0) included. The map layers of the same service
+# hold only the last four sale years and answer paged queries with no rows, so the table is read.
+# Loaded as DEED instruments (grantor = seller, grantee = buyer) on the parcel; the table does
+# not state the kind of deed. SALE_DATE is a yyyymmdd number. A sale of several parcels has one
+# row per parcel. PARCEL_ID is the sd.lincoln.parcels Parcel_ID ('100.12.34.A123').
+api: arcgis
+layer_url: https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/FullSales/FeatureServer/11
+order_by: [OBJECTID]
+select: [OBJECTID, SEQUENCE, PARCEL_ID, SALE_DATE, SALE_YEAR, BOOK, PAGE, SELLERS_NAME,
+         BUYERS_NAME, SALE_PRICE, PROPERTY_CLASS, PROPERTY_TYPE, ADDRESS, CITY]
+date_field: SALE_DATE
+date_format: {SALE_DATE: ymd}
+partition: year
+first_year: 1990
+uid: [SEQUENCE, PARCEL_ID, SALE_DATE, BOOK, PAGE]   # SEQUENCE is 0 on a few rows and some repeat
+doc_type: DEED
+doc_type_raw: Lincoln County SD property sale
+consideration: SALE_PRICE
+parties:
+  - role: grantor
+    name: SELLERS_NAME
+  - role: grantee
+    name: BUYERS_NAME
+extra_pii: [ADDRESS]
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "46083"}   # = sd.lincoln.parcels Parcel_ID
+terms:
+  url: https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/FullSales/FeatureServer
+  summary: "Lincoln County SD public ArcGIS Server, free, no login, token or CAPTCHA. The service's description and copyright text are empty and no terms of use were found on it. gis.lincolncountysd.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

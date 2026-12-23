@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1568). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1570). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -36,7 +36,7 @@ Cost model as the source rows state it: free (1568). Adapters never log in or pa
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
-| MO | 115 | 8 | 20 | 12 | parcels (6), court (1), tax (3), other (10) | other (12) |
+| MO | 115 | 8 | 21 | 12 | parcels (6), sales (1), court (1), tax (3), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (1568). Adapters never log in or pa
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
-| SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
+| SD | 66 | 6 | 7 | 1 | parcels (6), sales (1) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
@@ -770,6 +770,7 @@ Cost model as the source rows state it: free (1568). Adapters never log in or pa
 | St. Louis County | 29189 | Court cases | `mo.st_louis_county.eviction_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | St. Louis County | 29189 | Tax | `mo.st_louis_county.post_third_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | St. Louis city | 29510 | Parcels / owners | `mo.st_louis_city.parcels` | bulk | free | by hand |  |  |  |  |  |
+| St. Louis city | 29510 | Sales / transfers | `mo.st_louis_city.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 
 ## MS
 
@@ -1363,6 +1364,7 @@ Cost model as the source rows state it: free (1568). Adapters never log in or pa
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Parcels / owners | `sd.codington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 46083 | Parcels / owners | `sd.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lincoln County | 46083 | Sales / transfers | `sd.lincoln.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Miner County | 46097 | Parcels / owners | `sd.miner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Minnehaha County | 46099 | Parcels / owners | `sd.minnehaha.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pennington County | 46103 | Parcels / owners | `sd.pennington.parcels` | arcgis | free | by hand |  |  |  |  |  |

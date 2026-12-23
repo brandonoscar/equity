@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 import yaml
 
-from equity.adapters.base import Fetched
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.deeds import (
     all_deed_adapters,
     deed_adapter_for,
@@ -19,6 +19,7 @@ from equity.adapters.deeds import (
     text_date,
     ymd_date,
 )
+from equity.adapters.http import PoliteClient
 from equity.adapters.liens import LienConfigError
 
 from ..test_adapter_contract import check_contract
@@ -218,3 +219,41 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_javascript_dates_are_read_in_utc() -> None:
+    # Midnight UTC of the sale day, printed in Central time (the evening before).
+    winter = "Mon Jan 05 2026 18:00:00 GMT-0600 (Central Standard Time)"
+    assert text_date(winter, "js") == "2026-01-06"
+    summer = "Thu Jul 16 2026 19:00:00 GMT-0500 (Central Daylight Time)"
+    assert text_date(summer, "js") == "2026-07-17"
+    assert text_date("2026-01-05", "js") is None and text_date(None, "js") is None
+
+
+def test_one_file_per_year(tmp_path: Path) -> None:
+    this_year = datetime.now(UTC).year
+    path = _cfg(tmp_path, api="csv", url="https://f.test/sales-{year}.csv", date_format={},
+                file_years=this_year - 1)  # fmt: skip
+    adapter = deed_adapter_for(load_deed_config(path))()
+    years = [str(this_year - 1), str(this_year)]
+    assert [p["file"] for p in adapter.partitions()] == years
+    assert adapter.file_url(years[0]) == f"https://f.test/sales-{years[0]}.csv"
+    adapter.client = PoliteClient(transport=lambda *_: (404, b"", "text/html"), min_interval_s=0)
+    # The new year's file is not published at once; a missing older file is an error.
+    empty = adapter.fetch(FetchRequest({"file": years[1]}))
+    assert json.loads(empty.content)["rows"] == []
+    with pytest.raises(LienConfigError):
+        adapter.fetch(FetchRequest({"file": years[0]}))
+
+
+def test_lincoln_sd_and_st_louis_sales() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    for sid, seller_buyer in (("sd.lincoln.property_sales", 6),
+                              ("mo.st_louis_city.property_sales", 0)):  # fmt: skip
+        (path,) = (FIXTURES / sid).glob("*.json")
+        out = _facts(by_id[sid], json.loads(path.read_text(encoding="utf-8"))["rows"])
+        deeds = [r for t, r in out if t == "instrument"]
+        assert len(deeds) == 3 and {d["doc_type"] for d in deeds} == {"DEED"}
+        assert sum(t == "instrument_party" for t, _ in out) == seller_buyer
+        fips = by_id[sid].config["county_fips"]
+        assert all(r["parcel_uid"].startswith(fips) for t, r in out if t == "instrument_parcel")

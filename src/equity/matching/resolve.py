@@ -2497,7 +2497,8 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
-                      "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels"]},
+                      "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels"],
+           "deeds": ["mo.st_louis_city.property_sales"]},
     "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
@@ -2532,7 +2533,8 @@ STATES: dict[str, dict[str, Any]] = {
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
-                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
+                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"],
+           "deeds": ["sd.lincoln.property_sales"]},
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,

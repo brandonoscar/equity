@@ -285,6 +285,9 @@ Config keys:
                       per month in no date order; then: [{pattern, pick}, ...] follows more
                       hops (a dated folder in a dated folder: each hop's link is the next
                       page)
+  file_years          file apis: the first year of a source published as one file per year, whose
+                      `url` holds '{year}': one partition per year ({file: year}) up to the
+                      current one, whose file may not exist yet in January (no rows then)
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -1273,6 +1276,10 @@ class LienAdapter(Adapter):
             for key in dict(self.file_links()):
                 yield {"file": key}  # one file per period, each replaced in full
             return
+        if self.api in FILE_APIS and self.config.get("file_years"):
+            for y in range(int(self.config["file_years"]), datetime.now(UTC).year + 1):
+                yield {"file": str(y)}  # one file per year, each replaced in full
+            return
         if self.api in FILE_APIS or self.config.get("single_partition"):
             yield {"file": "all"}  # one file or dataset, replaced in full each update
             return
@@ -1440,6 +1447,9 @@ class LienAdapter(Adapter):
         the last with pick: last, the latest month with pick: latest; with a key: the link for
         that key, link_from.all), then each `then` hop's link on the page found before it."""
         spec = self.config.get("link_from")
+        if self.config.get("file_years"):
+            year = key if key and key.isdigit() else str(datetime.now(UTC).year)
+            return str(self.config["url"]).replace("{year}", year)
         if not spec:
             return str(self.config["url"])
         url = str(spec["page"])
@@ -1730,9 +1740,12 @@ class LienAdapter(Adapter):
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
             resp = self.client.get(url)
-            if resp.status != 200:
+            this_year = str(datetime.now(UTC).year)
+            unborn = bool(self.config.get("file_years")) and resp.status == 404 and (
+                request.params.get("file") == this_year)  # fmt: skip
+            if resp.status != 200 and not unborn:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
-            rows_x = self._file_rows(resp.content)
+            rows_x = [] if unborn else self._file_rows(resp.content)
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,

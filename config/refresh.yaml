@@ -233,6 +233,7 @@ rules:
             mi.detroit.trades_permits, mi.detroit.vacant_property_registrations,
             mn.minneapolis.building_permits, mn.minneapolis.code_violations,
             mn.minneapolis.property_sales, mn.minneapolis.rental_licenses,
+            mo.st_louis_city.property_sales, sd.lincoln.property_sales,
             oh.cincinnati.building_permits, oh.cincinnati.permit_owner_contacts,
             oh.clermont.property_sales, oh.cleveland.boardup_permits,
             oh.cleveland.building_permits, oh.cleveland.building_violations,

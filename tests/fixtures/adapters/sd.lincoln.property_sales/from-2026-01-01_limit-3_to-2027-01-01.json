@@ -1,0 +1,54 @@
+{
+ "layer": "https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/FullSales/FeatureServer/11",
+ "rows": [
+  {
+   "ADDRESS": "2893 TEST ST",
+   "BOOK": "132",
+   "BUYERS_NAME": "TESTOWNER E7237B",
+   "CITY": "HUDSON",
+   "OBJECTID": 8983,
+   "PAGE": "227",
+   "PARCEL_ID": "096.49.04.A200",
+   "PROPERTY_CLASS": "27N",
+   "PROPERTY_TYPE": "Commercial",
+   "SALE_DATE": 20260130,
+   "SALE_PRICE": 175000,
+   "SALE_YEAR": 2026,
+   "SELLERS_NAME": "TESTOWNER 42F4CD",
+   "SEQUENCE": 20260231
+  },
+  {
+   "ADDRESS": "",
+   "BOOK": "132",
+   "BUYERS_NAME": "TESTOWNER E79787",
+   "CITY": "",
+   "OBJECTID": 9022,
+   "PAGE": "74",
+   "PARCEL_ID": "096.48.08.4020",
+   "PROPERTY_CLASS": "20A",
+   "PROPERTY_TYPE": "Agricultural",
+   "SALE_DATE": 20260108,
+   "SALE_PRICE": 0,
+   "SALE_YEAR": 2026,
+   "SELLERS_NAME": "TESTOWNER 66EC6A",
+   "SEQUENCE": 20260075
+  },
+  {
+   "ADDRESS": "",
+   "BOOK": "132",
+   "BUYERS_NAME": "TESTOWNER 9A8E82",
+   "CITY": "",
+   "OBJECTID": 9041,
+   "PAGE": "31",
+   "PARCEL_ID": "097.51.25.2010",
+   "PROPERTY_CLASS": "20A",
+   "PROPERTY_TYPE": "Agricultural",
+   "SALE_DATE": 20260107,
+   "SALE_PRICE": 650000,
+   "SALE_YEAR": 2026,
+   "SELLERS_NAME": "TESTOWNER AC711B",
+   "SEQUENCE": 20260032
+  }
+ ],
+ "where": "SALE_DATE >= 20260101 AND SALE_DATE < 20270101"
+}

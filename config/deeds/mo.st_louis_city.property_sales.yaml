@@ -1,0 +1,30 @@
+source_id: mo.st_louis_city.property_sales
+state: MO
+county_fips: "29510"
+# City of St. Louis Assessor's Office property sales (City open data, dataset 'Property Sales',
+# distribution 'Parcel Sales': "Parcel sales data from 2009 to the present", updated daily, one
+# CSV per year): parcel, sale number, date, price and the Assessor's note on how the property
+# was sold (blank on most rows). The files name no seller or buyer. Loaded as DEED instruments
+# without parties on the parcel. ParcelNumber is the 11-digit City handle, the
+# mo.st_louis_city.parcels parcel id. SalesDate is a JavaScript date text in Central time for
+# midnight UTC of the sale day: read as printed the 2026 file has sales on Sundays and none on
+# Fridays, read in UTC they fall on Monday to Friday.
+api: csv
+url: https://static.stlouis-mo.gov/open-data/ASSESSOR/sales_history/public-sales-history-{year}.csv
+file_years: 2009
+date_field: salesdate
+date_format: {salesdate: js}
+uid: [salesnumber, parcelnumber, salesdate]
+doc_type: DEED
+doc_type_raw: City of St. Louis property sale
+consideration: salesprice
+# what the source says about the sale, as an instrument_fact row (V0048)
+facts: {sale_validity: salestransactiontype}
+parties: []
+parcel: {kind: pin, field: parcelnumber, county_fips: "29510"}   # = mo.st_louis_city.parcels HANDLE
+terms:
+  url: https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=31
+  summary: "City of St. Louis open data, dataset 'Property Sales' (Assessor's Office), free public CSV files on static.stlouis-mo.gov, no login, key or CAPTCHA. No license or use restriction stated on the dataset page (read 2026-12-23). static.stlouis-mo.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
