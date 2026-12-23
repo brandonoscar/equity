@@ -157,6 +157,7 @@ Config keys:
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
                       date after the text `after` in the title rows above header_row (xlsx) or
                       in the page or document text (html, pdf) is put in `field` on every row
+  enabled             false holds the source out of the registry (say why in the config)
   select              optional field list: fetch only these (keeps free text out)
   date_field          the lien date (docketed / filed); rows without it are skipped
   partition           year (default) or month windows on date_field, from first_year; or,
@@ -2349,4 +2350,6 @@ def lien_adapter_for(cfg: LienConfig) -> type[LienAdapter]:
 
 
 def all_lien_adapters(directory: Path = LIENS_DIR) -> list[type[LienAdapter]]:
-    return [lien_adapter_for(load_lien_config(p)) for p in sorted(directory.glob("*.yaml"))]
+    """One adapter class per config, except one held out with `enabled: false` (still checked)."""
+    cfgs = [load_lien_config(p) for p in sorted(directory.glob("*.yaml"))]
+    return [lien_adapter_for(cfg) for cfg in cfgs if cfg.get("enabled", True) is not False]

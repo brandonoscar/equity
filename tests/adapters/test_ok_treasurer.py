@@ -16,7 +16,7 @@ import pytest
 from equity.adapters import ok_treasurer as ok
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import Response
-from equity.adapters.liens import lien_adapter_for, load_lien_config
+from equity.adapters.liens import all_lien_adapters, lien_adapter_for, load_lien_config
 
 ROOT = Path(__file__).resolve().parents[2]
 LIENS_DIR = ROOT / "config" / "liens"
@@ -274,3 +274,8 @@ def test_excess_fixture() -> None:
     sales = [r for t, r in out if t == "forced_sale"]
     assert len(sales) == len(inst)
     assert {(r["surplus_status"], r["surplus_holder"]) for r in sales} == {("held", "county")}
+
+
+def test_held_sources_are_not_registered() -> None:
+    # The owner decides on oktaxrolls.com's robots.txt comment (see the configs).
+    assert not [a for a in all_lien_adapters() if a.source_id.startswith("ok.county_treasurers.")]

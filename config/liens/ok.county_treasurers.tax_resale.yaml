@@ -1,4 +1,9 @@
 source_id: ok.county_treasurers.tax_resale
+# HELD 2026-12-23, the owner decides: robots.txt of oktaxrolls.com says tax-roll records "must not
+# be crawled or collected in bulk" and no terms of use were found. Not registered and not
+# refreshed; make no request to the site. If the owner clears it: enabled: true, and add it to
+# the weekly listing rule in config/refresh.yaml.
+enabled: false
 state: OK
 county_fips: "40"   # 15 counties; each row's county comes from its site (county_name_field)
 # Oklahoma county treasurers' June resale lists: real property with taxes unpaid for three
