@@ -366,6 +366,10 @@ sources:
   ma.malden.tax_takings: tax_lien
   ma.west_brookfield.tax_title: tax_lien
   ma.braintree.tax_titles: tax_lien
+  ma.bridgewater.tax_takings: tax_lien
+  ma.lunenburg.tax_takings: tax_lien
+  ma.gloucester.tax_takings: tax_lien
+  ma.wareham.tax_takings: tax_lien
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
   md.anne_arundel.tax_liens_remaining: tax_lien
@@ -390,6 +394,11 @@ sources:
   vt.shrewsbury.delinquent_taxes: tax_delinquency
   vt.warren.delinquent_taxes: tax_delinquency
   vt.west_fairlee.delinquent_taxes: tax_delinquency
+  vt.sandgate.delinquent_taxes: tax_delinquency
+  vt.peacham.delinquent_taxes: tax_delinquency
+  vt.rochester.delinquent_taxes: tax_delinquency
+  me.thomaston.delinquent_personal_property: tax_delinquency
+  me.thomaston.delinquent_real_estate: tax_delinquency
   me.durham.outstanding_taxes: tax_delinquency
   vt.dorset.delinquent_taxes: tax_delinquency
   me.chelsea.unpaid_real_estate_2024: tax_delinquency

@@ -315,6 +315,25 @@ row was checked on 2026-12-22 with the declared user agent.
 | Sedgwick ME annual report; Machias ME; Holland MA | Out | Cloudflare block or challenge (2026-12-23) |
 | Corinth VT, Lamoine ME | Out | Bot check (HTTP 202) (2026-12-23) |
 | Hingham MA town site | Out | Terms allow individual non-commercial use only (2026-12-23) |
+| Somerville MA delinquent tax, tax title and tax taking reports | Out | Site disclaimer: no user may download or copy any portion for commercial use without written consent (2026-12-23) |
+| Maryland Judiciary judgment and lien search (jportal.mdcourts.gov) | Held (owner) | Statewide, free, no login or CAPTCHA on the form, robots.txt 404. The linked terms of use could not be read (HTTP 403 bot wall on mdcourts.gov and courts.state.md.us); the Judiciary says it uses CAPTCHA to keep automated systems out of Case Search, and it sells District Court judgment data (DCA-107). No search was run (2026-12-23) |
+| Kennebec ME (Kofile CountyFusion) | Out | robots.txt disallows all (2026-12-23) |
+| Westport MA FY2024 tax takings | Not built | The takings are set for December 31, 2026 and have not happened; a parcel can still be paid. Text PDF, no terms found: look again in January 2027 (2026-12-23) |
+| Scituate and Rockland MA notices of tax taking | Not built | Taking dates still ahead; Rockland's other notices are old (2026-12-23) |
+| Leominster MA notice of tax taking | Not built | May 2024 notice whose words run together in the PDF text (2026-12-23) |
+| Yarmouth MA notice of tax taking | Not built | Scan text with broken amounts (2026-12-23) |
+| Millbury MA notice of tax taking | Not built | Scan with no readable text (2026-12-23) |
+| Ashburnham, Eastham and Rockport MA notices | Not built | Newest notice is from 2024 or earlier (2026-12-23) |
+| Georgetown MA tax title list | Not built | List is from January 2025 (2026-12-23) |
+| Hopedale MA notice | Not built | Five parcels (2026-12-23) |
+| Princeton MA tax title balances | Not built | 16 parcels as loose text on a web page; the list reader has no layout for it (2026-12-23) |
+| Belmont, Taunton, Douglas, Framingham, Beverly, Boxborough, Boxford, Boylston, Oakham, North Andover, Orleans, Oxford, Lanesborough and East Longmeadow MA tax title pages | Not built | Pages describe the process and carry no list (2026-12-23) |
+| Pownal VT delinquent list | Not built | Prints names without amounts (2026-12-23) |
+| Fredericksburg VA monthly property transfers layer | Skip | Another branch already has the city's last sales (origin config va.fredericksburg.last_sale) (2026-12-23) |
+| Boston MA tax title layer (TaxTitleNewDATA) | Not built | 5,227 parcels, last edited July 2016 (2026-12-23) |
+| Maryland foreclosure layers (Notices of Foreclosure 2025, Maryland_Statewide_Foreclosures) | Not built | Totals by census tract or quarter, no case or party (2026-12-23) |
+| Hopewell VA vacant and spot blight layers, Hagerstown MD vacant properties layer | Not built | 44 and 9 parcels in Hopewell; Hagerstown's 275 rows carry an address and unlabelled fields only (2026-12-23) |
+| Loudoun VA LandRecords map service | Not built | Tiles, addresses and roads, no recorded documents (2026-12-23) |
 | Orrington ME | Out | Terms allow personal non-commercial use only (2026-12-23) |
 | Arlington VA delinquent lists | Out | Terms allow personal non-commercial use and bar automated access (2026-12-23) |
 | Gloucester VA delinquent lists | Out | Terms bar reproduction without written permission (2026-12-23) |
