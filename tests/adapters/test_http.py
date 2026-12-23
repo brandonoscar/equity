@@ -276,3 +276,7 @@ def test_redirects_drop_an_explicit_https_default_port() -> None:
         "https://s3.amazonaws.com/b/k?X-Amz=1")  # fmt: skip
     assert drop_default_port("https://h.test:8443/x") == "https://h.test:8443/x"
     assert drop_default_port("http://h.test:443/x") == "http://h.test:443/x"
+
+
+def test_requests_are_two_seconds_apart_by_default() -> None:
+    assert PoliteClient().min_interval_s == 2.0

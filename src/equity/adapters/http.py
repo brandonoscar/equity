@@ -120,7 +120,7 @@ def _plain(text: str) -> str:
 
 @dataclass
 class PoliteClient:
-    min_interval_s: float = 1.0
+    min_interval_s: float = 2.0  # owner rule: at least 2 s between requests to a host
     # Transient failures (dropped connections, 429, 5xx) are retried with exponential
     # backoff: 2, 4, 8 s, then the error (or the last response) surfaces.
     retries: int = 3
