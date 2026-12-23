@@ -27,7 +27,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -331,7 +331,10 @@ def push(
         return done
 
     with ThreadPoolExecutor(WORKERS) as pool:
-        for done in pool.map(push_source, sources):
+        # Not pool.map: when one source fails it cancels the sources not yet started.
+        pushes = [pool.submit(push_source, src) for src in sources]
+        wait(pushes)
+        for done in (p.result() for p in pushes):
             report.uploaded += done.uploaded
             report.unchanged += done.unchanged
             report.too_big.extend(done.too_big)
