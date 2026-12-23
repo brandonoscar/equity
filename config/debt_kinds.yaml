@@ -508,6 +508,7 @@ sources:
   mn.clay.delinquent_taxes: tax_delinquency
   mn.morrison.delinquent_taxes: tax_delinquency
   mn.anoka.delinquent_taxes: tax_delinquency
+  il.vermilion.delinquent_taxes: tax_delinquency
   mo.dunklin.tax_sale_2026: tax_delinquency
   oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
