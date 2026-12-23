@@ -56,6 +56,11 @@ The last recorded document (deed) of a parcel:
                          for both separators, '09-29-2022'), with an
                          optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
                          two-digit year, a date that does not exist or anything else is no date.
+    {mon_d_yyyy: field}  text 'Mon D YYYY' with an English three-letter month, as SQL Server
+                         prints a datetime ('Sep 11 2026 12:00AM', 'Nov  3 2008 12:00AM': Fort
+                         Bend CAD's DEEDDATE); runs of spaces count as one and a trailing time
+                         is ignored. Any other month word, a date that does not exist or a year
+                         before 1000 is no date.
     {ymd_parts: [year, month, day]}
                          three fields holding the year (four digits), month and day as whole
                          numbers or digit text (Chatham GA's Sale_YY / Sale_MM / Sale_DD). A
@@ -540,7 +545,9 @@ def _iso_dates(name: str, value: Any) -> frozenset[date]:
     return frozenset(out)
 
 
-_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy", "yyyy_mmdd")
+_DATE_FORMS = (
+    "date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy", "yyyy_mmdd", "mon_d_yyyy",
+)  # fmt: skip
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
@@ -565,7 +572,8 @@ def _check_deed_date(name: str, spec: Any) -> None:
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
         raise StateConfigError(
             f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mmddyyyy}}, {{mdyyyy}}, "
-            "{yyyy_mmdd}, {ymd_parts}, {mmddyy, century_pivot} or {yymmdd, century_pivot}"
+            "{yyyy_mmdd}, {mon_d_yyyy}, {ymd_parts}, {mmddyy, century_pivot} or "
+            "{yymmdd, century_pivot}"
         )
     form = forms[0]
     pivoted = form in ("mmddyy", "yymmdd")
@@ -658,6 +666,23 @@ def parse_mdyyyy(text: Any) -> date | None:
     return _ymd(int(m.group(4)), int(m.group(1)), int(m.group(3)))
 
 
+_MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+_MON_D_YYYY = re.compile(
+    r"([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mon_d_yyyy(text: Any) -> date | None:
+    """'Sep 11 2026 12:00AM' or 'Nov  3 2008' -> 2026-09-11 / 2008-11-03 (SQL Server's default
+    datetime text; the time is ignored). Any other month word, a year before 1000 or a date
+    that does not exist is None."""
+    raw = _text(text)
+    m = _MON_D_YYYY.fullmatch(raw) if raw is not None else None
+    if m is None or m.group(1).upper() not in _MONTHS or int(m.group(3)) < 1000:
+        return None
+    return _ymd(int(m.group(3)), _MONTHS.index(m.group(1).upper()) + 1, int(m.group(2)))
+
+
 def _whole(value: Any) -> int | None:
     """A whole number from an int, an integral float or digit text; else None."""
     if isinstance(value, bool):
@@ -705,6 +730,8 @@ def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
         return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
     if isinstance(spec, dict) and "yyyy_mmdd" in spec:
         return parse_yyyy_mmdd(a.get(str(spec["yyyy_mmdd"])))
+    if isinstance(spec, dict) and "mon_d_yyyy" in spec:
+        return parse_mon_d_yyyy(a.get(str(spec["mon_d_yyyy"])))
     if isinstance(spec, dict) and "ymd_parts" in spec:
         year_spec, month, day = spec["ymd_parts"]
         if isinstance(year_spec, list):

@@ -1314,3 +1314,20 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
 def test_deed_date_and_type_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(StateConfigError, match=message):
         load_config(_cfg(tmp_path, **over))
+
+
+def test_parse_mon_d_yyyy() -> None:
+    from equity.adapters.state_parcels import parse_mon_d_yyyy
+
+    assert parse_mon_d_yyyy("Sep 11 2026 12:00AM") == date(2026, 9, 11)
+    assert parse_mon_d_yyyy("Nov  3 2008 12:00AM") == date(2008, 11, 3)  # SQL Server pads days
+    assert parse_mon_d_yyyy("feb 29 2024") == date(2024, 2, 29)
+    assert parse_mon_d_yyyy("Dec 31 1999 11:59PM") == date(1999, 12, 31)
+    assert parse_mon_d_yyyy("Feb 30 2023 12:00AM") is None  # no such date
+    assert parse_mon_d_yyyy("Sept 11 2026") is None  # not a three-letter month
+    assert parse_mon_d_yyyy("Abc 11 2026") is None
+    assert parse_mon_d_yyyy("Sep 11 26") is None  # two-digit year
+    assert parse_mon_d_yyyy("Sep 11 0999") is None
+    assert parse_mon_d_yyyy("2026-09-11") is None
+    assert parse_mon_d_yyyy(None) is None
+    assert parse_mon_d_yyyy("") is None

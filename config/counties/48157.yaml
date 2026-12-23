@@ -30,8 +30,21 @@ fields:
   land_use_code: Building_SPTB_Code   # Comptroller state property category of the improvement (A1 ...)
   year_built: YEARBUILT
   living_sqft: TOTSQFTLVG
+  # The last deed on the district's roll: INSTRUNUM = the County Clerk instrument number
+  # ('2026098523': the year and a 6-digit sequence on 206,646 rows; older 7-9 digit numbers),
+  # DEEDDATE = the deed date as SQL Server text ('Sep 11 2026 12:00AM'), written as an
+  # instrument (DEED, no parties, no price) linked to the parcel. The number's year equals the
+  # deed date's year on about 97% of dated 10-digit rows (2004: 3,607 of 3,705; 2024: 13,530 of
+  # 13,770). Only all-digit numbers of 7 to 10 digits are read (deed_number_pattern): court
+  # cause numbers ('HCV123456', '20-CCV-012345'), 11-digit typos and dates typed into the
+  # field write nothing. DEEDBOOK / DEEDPAGE (13,960 rows) carry a date on only 31 and are not
+  # mapped. Deed dates after the day read (years 2109, 3013, 5018) write nothing.
+  deed_number: INSTRUNUM
+  deed_date: {mon_d_yyyy: DEEDDATE}
+deed_number_pattern: '\d{7,10}'
+deed_label: "last deed of record (INSTRUNUM; dated by DEEDDATE)"
 extra_pii: [OADDR2, SITUSSNO, SITUSSNM]
-value_basis: "LANDVALUE / IMPVALUE / TOTALVALUE = Fort Bend CAD land, improvement and total market value (land + improvement = total on sampled rows); 1,796 rows have a zero or blank total. The layer has no tax-year field (the district's GIS page offers year-labelled certified and preliminary files separately), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a guessed roll year. EXEMPTIONS holds comma lists ('HS,OA'), which the exact-code lookup cannot read, so homestead is not mapped. The last deed (INSTRUNUM, DEEDDATE as text 'Sep 11 2026 12:00AM') is not mapped: the adapter reads no such date form. Land_State_Code is blank on sampled rows and is not mapped."
+value_basis: "LANDVALUE / IMPVALUE / TOTALVALUE = Fort Bend CAD land, improvement and total market value (land + improvement = total on sampled rows); 1,796 rows have a zero or blank total. The layer has no tax-year field (the district's GIS page offers year-labelled certified and preliminary files separately), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a guessed roll year. EXEMPTIONS holds comma lists ('HS,OA'), which the exact-code lookup cannot read, so homestead is not mapped. The last deed (INSTRUNUM, the County Clerk instrument number, dated by DEEDDATE, the deed date as text 'Sep 11 2026 12:00AM') is written as an instrument linked to the parcel; DEEDDATE is the district's deed date, not necessarily the recording date. Land_State_Code is blank on sampled rows and is not mapped."
 terms:
   url: https://www.fbcad.org/gis-data/
   summary: "Fort Bend Central Appraisal District ArcGIS Online item 'FBCAD Public Data' (item 1c1da7411ae64b1e99a0669e692afb3c): 'The data provided is intended for public use and contains both parcel and subdivision data'; public hosted feature layer, no login, token or fee; item licenseInfo empty. The district's GIS Data page (read 2026-12-19) offers the same data as free downloads with a disclaimer: data files provided 'as is' without warranty, the district is not liable for errors, and the user 'shall hold harmless, indemnify and defend' the district for use of the data; it quotes Tax Code 25.025 on confidential owners. No resale, redistribution, commercial-use or mailing-list clause found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.fbcad.org/robots.txt disallows only /wp-admin/."
