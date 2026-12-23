@@ -623,3 +623,12 @@ id.shoshone.excess_funds:
 
 or.dor.delinquent_taxpayers:
   min_interval_s: 3.0
+
+ak.ketchikan_gateway.delinquent_sales_tax:
+  min_interval_s: 10.0
+
+ak.juneau.delinquent_sales_tax:
+  min_interval_s: 2.5
+
+or.tillamook.tax_foreclosures:
+  min_interval_s: 10.0

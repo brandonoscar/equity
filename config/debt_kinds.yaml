@@ -618,6 +618,9 @@ sources:
   ny.dtf.top100_individuals: tax_delinquency      # snapshot lists: pointers (Q13)
   ny.dtf.top100_businesses: tax_delinquency
   or.dor.delinquent_taxpayers: tax_delinquency
+  ak.ketchikan_gateway.delinquent_sales_tax: tax_delinquency
+  ak.juneau.delinquent_sales_tax: tax_delinquency
+  or.tillamook.tax_foreclosures: tax_delinquency
   ma.boston.tax_takings: tax_lien
   dc.otr.tax_lien_sale: tax_lien
   ky.jefferson.delinquent_tangible_bills: tax_delinquency

@@ -1,0 +1,50 @@
+source_id: ak.ketchikan_gateway.delinquent_sales_tax
+state: AK
+county_fips: "02130"   # Ketchikan Gateway Borough
+# Ketchikan Gateway Borough's 'Listing of businesses not in compliance with borough sales tax
+# ordinances', one PDF replaced about quarterly: business, owner, amount due ('*' = estimated)
+# and how long delinquent. A second section, 'Businesses with active judgment and/or lien', has
+# no period; `section` (in doc_type_raw) says which one a row is in. The list does not say
+# whether a row there has a judgment, a lien or both. Unpaid sales tax is a borough lien on the
+# taxpayer's real and personal property (KGBC 4.50.320). The date is the list's 'UPDATED' date,
+# not a lien date, and a business can be on the list twice.
+api: pdf
+url: https://www.kgbak.us/DocumentCenter/View/16489/Delinquent-Publication-Both-Listing-March-26-Number
+link_from: {page: "https://www.kgbak.us/449/Sales-Taxes", pattern: '/DocumentCenter/View/[0-9]+/Delinquent-Publication-Both-Listing-[^/]*Number$'}
+header: Business
+pdf_engine: pdfminer   # the built-in reader joins the business, owner and amount
+pdf_blocks:
+  start: '\$\s*[0-9,]+\.[0-9]{2}'
+  drop: '^\s*(Estimate|Business Name|Any failure by|amounts or other|responsibility for|[0-9]{1,2}/[0-9]{1,2}/20[0-9]{2} )'
+  carry: {section: '^\s*(?:LISTING OF )?(BUSINESSES (?:NOT IN COMPLIANCE|WITH ACTIVE JUDGMENT AND/OR LIEN))'}
+  doc_fields: {updated: 'UPDATED\s*([0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})'}
+  run_sep: " "
+  regions:
+    business: [40, 255]
+    owner: [255, 440]
+    estimate: [440, 460]
+    amount: [460, 515]
+    period: [515, 600]
+  fields:
+    business_name: {region: business, pattern: '^(.+)$'}
+    owner_name: {region: owner, pattern: '^(.+)$'}
+    estimated: {region: estimate, pattern: '(\*)'}
+    amount_due: {region: amount, pattern: '([0-9,]+\.[0-9]{2})'}
+    delinquent_for: {region: period, pattern: '^(.+)$'}
+  require: [business_name, amount_due]
+us_dates: [updated]
+date_field: updated
+uid: [section, business_name, owner_name, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: section}
+amount: amount_due
+parties:
+  - {role: debtor, name: business_name}
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Ketchikan Gateway Borough, person_names: false}
+terms:
+  url: https://www.kgbak.us/449/Sales-Taxes
+  summary: "Ketchikan Gateway Borough's delinquent sales tax list, a free PDF linked from its Sales Taxes page, no login, CAPTCHA or fee. No terms of use page was found (/site/disclaimer is a 404), so no term on automated access was found either way. www.kgbak.us/robots.txt allows /DocumentCenter/View/ and asks for a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

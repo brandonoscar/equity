@@ -6,13 +6,13 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1575). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1578). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
-| AK | 30 | 6 | 11 | 1 | parcels (5), tax (5), other (1) | court (1) |
+| AK | 30 | 7 | 13 | 1 | parcels (5), tax (7), other (1) | court (1) |
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
@@ -49,7 +49,7 @@ Cost model as the source rows state it: free (1575). Adapters never log in or pa
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
-| OR | 36 | 18 | 29 | 10 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), tax (1), liens (1), business (1), other (6) |
+| OR | 36 | 18 | 30 | 10 | parcels (9), recorder (12), sales (5), court (2), tax (1), other (1) | court (1), tax (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
@@ -84,8 +84,10 @@ Cost model as the source rows state it: free (1575). Adapters never log in or pa
 | Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_business_property_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_mobile_home_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_property_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_sales_tax` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Parcels / owners | `ak.kenai_peninsula.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Other | `ak.kenai_peninsula.land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Ketchikan Gateway Borough | 02130 | Tax | `ak.ketchikan_gateway.delinquent_sales_tax` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kodiak Island Borough | 02150 | Tax | `ak.kodiak_island.delinquent_property_tax` | bulk | free | every 168 h, rebuild | not stated |  |  |  |  |
 | Matanuska-Susitna Borough | 02170 | Parcels / owners | `ak.matanuska_susitna.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -1231,6 +1233,7 @@ Cost model as the source rows state it: free (1575). Adapters never log in or pa
 | Multnomah County | 41051 | Other | `or.portland.residential_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Polk County | 41053 | Recorder index | `or.polk.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Tillamook County | 41057 | Recorder index | `or.tillamook.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Tillamook County | 41057 | Tax | `or.tillamook.tax_foreclosures` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Umatilla County | 41059 | Parcels / owners | `or.umatilla.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Umatilla County | 41059 | Recorder index | `or.umatilla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wasco County | 41065 | Recorder index | `or.wasco.recorder_index` | html | free | by hand | not stated |  |  |  |  |
