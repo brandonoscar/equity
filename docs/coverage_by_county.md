@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1574). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1580). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -54,7 +54,7 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
-| TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
+| TN | 95 | 12 | 22 | 2 | parcels (5), recorder (1), sales (4), tax (8), other (4) | parcels (2) |
 | TX | 254 | 47 | 89 | 23 | parcels (8), recorder (33), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
@@ -1394,19 +1394,25 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 47 | Parcels / owners | `tn.owners.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 47 | Parcels / owners | `tn.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clay County | 47027 | Tax | `tn.clay.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Davidson County | 47037 | Parcels / owners | `tn.davidson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Sales / transfers | `tn.davidson.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.property_standards_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.short_term_rental_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.trade_permits` | arcgis | free | by hand |  |  |  |  |  |
+| Fentress County | 47049 | Tax | `tn.fentress.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Hamilton County | 47065 | Parcels / owners | `tn.hamilton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hamilton County | 47065 | Sales / transfers | `tn.hamilton.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Hamilton County | 47065 | Tax | `tn.hamilton.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 47065 | Tax | `tn.hamilton.personal_property_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Macon County | 47111 | Tax | `tn.macon.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Rhea County | 47143 | Tax | `tn.rhea.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Rutherford County | 47149 | Parcels / owners | `tn.rutherford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rutherford County | 47149 | Sales / transfers | `tn.rutherford.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Sequatchie County | 47153 | Tax | `tn.sequatchie.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Shelby County | 47157 | Recorder index | `tn.shelby.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Trousdale County | 47169 | Tax | `tn.trousdale.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Washington County | 47179 | Parcels / owners | `tn.washington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washington County | 47179 | Sales / transfers | `tn.washington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 47187 | Parcels / owners | `tn.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |

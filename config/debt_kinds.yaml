@@ -393,6 +393,12 @@ sources:
   tx.tarrant.mineral_tax_delinquent: tax_delinquency
   tx.denton.mineral_tax_delinquent: tax_delinquency
   tx.dallas.mineral_tax_delinquent: tax_delinquency
+  tn.clay.delinquent_taxes: tax_delinquency
+  tn.fentress.delinquent_taxes: tax_delinquency
+  tn.macon.delinquent_taxes: tax_delinquency
+  tn.rhea.delinquent_taxes: tax_delinquency
+  tn.sequatchie.delinquent_taxes: tax_delinquency
+  tn.trousdale.delinquent_taxes: tax_delinquency
   tn.hamilton.delinquent_taxes: tax_delinquency
   tn.hamilton.personal_property_taxes: tax_delinquency
   ar.cosl.unsold_tax_parcels: tax_delinquency        # certified to the State, still redeemable

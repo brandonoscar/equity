@@ -37,6 +37,8 @@ Config keys:
                       or itax (+ url: a county's Tyler iTax site, slices: how many partitions its
                       account list is cut in): the accounts marked delinquent, with what is past
                       due (equity.adapters.itax)
+                      or tn_trustee (+ url, entity: a county or city on tennesseetrustee.org):
+                      its unpaid bills past March 1 (equity.adapters.tn_trustee)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -355,6 +357,7 @@ from equity.adapters.state_parcels import (
     parcel_config,
 )
 from equity.adapters.taxsifter import export_sales
+from equity.adapters.tn_trustee import export_unpaid
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
@@ -368,12 +371,18 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
-            "taxsifter": ("url", "first_day"), "itax": ("url", "slices")}  # fmt: skip
+            "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
+            "tn_trustee": ("url", "entity")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
-SEARCH_APIS = ("gsa_export", "taxsifter", "itax")  # a search read whole, session by session
+SEARCH_APIS = (
+    "gsa_export",
+    "taxsifter",
+    "itax",
+    "tn_trustee",
+)  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
-          "itax": "html"}  # fmt: skip
+          "itax": "html", "tn_trustee": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1256,6 +1265,10 @@ class LienAdapter(Adapter):
         if self.api == "gsa_export" and not self.config.get("date_fields"):
             yield {"file": "all"}
             return
+        if self.api == "tn_trustee":  # by the last character of the map number
+            for ends in (*"0123456789", "A-Z"):
+                yield {"ends": ends}
+            return
         if self.api == "itax":
             for i in range(int(self.config["slices"])):
                 yield {"slice": str(i), "slices": str(self.config["slices"])}
@@ -1786,6 +1799,9 @@ class LienAdapter(Adapter):
             found = export_sales(
                 self.client, self.base_url, date.fromisoformat(params["from"]), end
             )
+        elif self.api == "tn_trustee":
+            search = {"entity": str(cfg["entity"]), **params}
+            found = export_unpaid(self.client, self.base_url, search)
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)
