@@ -107,6 +107,7 @@ rules:
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             ia.benton.delinquent_taxes,
+            ia.buchanan.delinquent_taxes,
             ia.dubuque.delinquent_taxes,
             ia.johnson.delinquent_taxes,
             ia.woodbury.delinquent_taxes,
