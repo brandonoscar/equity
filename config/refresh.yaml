@@ -159,6 +159,7 @@ rules:
             az.navajo.back_tax_auction, az.yavapai.tax_sale, az.coconino.tax_liens,
             in.delaware.tax_sale, in.delaware.tax_sale_results, mn.dakota.sheriff_sales,
             mn.sherburne.foreclosure_sales, mn.winona.foreclosure_sales,
+            mn.wright.foreclosure_sales, il.adams.sheriff_sales, il.kane.sheriff_sales,
             wi.columbia.sheriff_sales, wi.manitowoc.sheriff_sales, wi.ozaukee.sheriff_sales,
             wi.wood.sheriff_sales,
             mn.wright.tax_forfeited_land, mn.mille_lacs.tax_forfeited_land,
