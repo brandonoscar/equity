@@ -2401,6 +2401,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "co.lake.delinquent_taxes",
                        "co.ouray.delinquent_taxes",
                        "co.saguache.delinquent_taxes",
+                       "ut.salt_lake.delinquent_taxes", "ut.weber.delinquent_taxes",
                        "nd.burleigh.delinquent_taxes", "nd.morton.delinquent_taxes",
                        "nd.ward.delinquent_taxes",
                        "nd.benson.delinquent_taxes", "nd.bottineau.delinquent_taxes",

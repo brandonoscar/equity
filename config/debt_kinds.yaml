@@ -489,6 +489,8 @@ sources:
   mt.sweet_grass.delinquent_taxes: tax_delinquency
   mt.daniels.delinquent_taxes: tax_delinquency
   mt.prairie.delinquent_taxes: tax_delinquency
+  ut.salt_lake.delinquent_taxes: tax_delinquency
+  ut.weber.delinquent_taxes: tax_delinquency
   co.bent.delinquent_taxes: tax_delinquency
   co.conejos.delinquent_taxes: tax_delinquency
   co.costilla.delinquent_taxes: tax_delinquency
