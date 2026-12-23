@@ -66,7 +66,9 @@ Config keys:
                       the block's start, and those lines are not read), regions ({name:
                       [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
                       line_sep, as another text: a field written {region, pattern} is read
-                      from it), join_wrapped (true: a line whose text ends in a space ran
+                      from it), tight (region names whose lines are joined with nothing: an
+                      amount too wide for its cell runs over, '$12,345.6' then '7'),
+                      join_wrapped (true: a line whose text ends in a space ran
                       over onto the next, so the two are joined with a space),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
@@ -914,6 +916,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
+    tight = {str(n) for n in spec.get("tight") or ()}
     start = re.compile(str(spec["start"]))
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
@@ -958,8 +961,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             None: text_of([run_sep.join(t.text for t in runs if t.x >= min_x) for runs in block])
         }
         for name, (x0, x1) in regions.items():
-            texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
-                                   for runs in block])  # fmt: skip
+            chunk = [run_sep.join(t.text for t in runs if x0 <= t.x < x1) for runs in block]
+            texts[name] = "".join(c.strip() for c in chunk) if name in tight else text_of(chunk)
         row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
