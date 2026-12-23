@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1573). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1576). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 13 | 22 | 12 | parcels (1), recorder (3), sales (4), court (2), tax (4), other (8) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
+| CO | 64 | 14 | 23 | 12 | parcels (1), recorder (3), sales (4), court (2), tax (4), other (9) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -25,7 +25,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
-| ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
+| ID | 44 | 9 | 9 | 1 | parcels (2), recorder (5), sales (1), court (1) | parcels (1) |
 | IL | 102 | 10 | 43 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
@@ -59,7 +59,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 30 | 55 | 11 | parcels (8), recorder (28), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 3 | 5 | 2 | court (1), tax (2), other (2) | parcels (1), other (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -265,6 +265,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 | Larimer County | 08069 | Court cases | `co.larimer.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| San Miguel County | 08113 | Other | `co.san_miguel.sales_documents` | arcgis | free | by hand |  |  |  |  |  |
 | Weld County | 08123 | Sales / transfers | `co.weld.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CT
@@ -450,6 +451,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 16 | Parcels / owners | `id.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ada County | 16001 | Recorder index | `id.ada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Bear Lake County | 16007 | Sales / transfers | `id.bear_lake.property_transfers` | arcgis | free | by hand |  |  |  |  |  |
 | Blaine County | 16013 | Recorder index | `id.blaine.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Bonneville County | 16019 | Parcels / owners | `id.bonneville.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Canyon County | 16027 | Court cases | `id.canyon.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1659,6 +1661,7 @@ Cost model as the source rows state it: free (1573). Adapters never log in or pa
 | Thurston County | 53067 | Recorder index | `wa.thurston.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 53067 | Sales / transfers | `wa.thurston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Thurston County | 53067 | Court cases | `wa.thurston.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Wahkiakum County | 53069 | Recorder index | `wa.wahkiakum.recorder_index` | arcgis | free | by hand |  |  |  |  |  |
 | Walla Walla County | 53071 | Recorder index | `wa.walla_walla.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Whatcom County | 53073 | Parcels / owners | `wa.whatcom.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whatcom County | 53073 | Recorder index | `wa.whatcom.archive_land_records` | html | free | by hand | not stated |  |  |  |  |

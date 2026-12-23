@@ -2212,7 +2212,8 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales", "co.statewide.last_sale",
+                     "co.douglas.property_sales", "co.san_miguel.sales_documents",
+                     "co.statewide.last_sale",
                      "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
@@ -2363,7 +2364,7 @@ STATES: dict[str, dict[str, Any]] = {
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
-           "courts": FEDERAL_COURTS},
+           "courts": FEDERAL_COURTS, "deeds": ["id.bear_lake.property_transfers"]},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],

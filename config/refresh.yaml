@@ -446,6 +446,8 @@ publisher_updates:
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null
   wa.pend_oreille.recorder_index: null
+  # One ArcGIS table of every document; edited the day it was read, no cadence stated.
+  wa.wahkiakum.recorder_index: null
   ky.fayette.recorder_index: null
   ms.desoto.recorder_index: null
   nj.union.recorder_index: null

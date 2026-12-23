@@ -582,6 +582,46 @@ def test_arcgis_epoch_dates() -> None:
 
     assert str(_date(1648771200000)) == "2022-04-01"
     assert _date(True) is None and _date(1e30) is None
+    # late 1966 to early 1973 is a short number either side of 1970
+    assert str(_date(86400000)) == "1970-01-02" and str(_date(-98726400000)) == "1966-11-15"
+    assert _date(0) is None and _date(20240705) is None and _date(-28800000) is None
+
+
+def test_party_role_by_doc_type_and_escaped_comma_names(tmp_path: Path) -> None:
+    """A whole recorder index: the first side is the borrower or the debtor by document type,
+    names are comma lists with '\\\\,' inside a name, and the county's own match is kept."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, date_field="on", uid="no", amount=None,
+               doc_type={"field": "type", "default": "OTHER",
+                         "map": {"DEED OF TRUST": "DEED_OF_TRUST", "LIEN": "STATUTORY_LIEN"}},
+               skip_names=["THE PUBLIC"],
+               parties=[{"role": "other", "name": "from", "comma_list": True,
+                         "role_by_type": {"DEED_OF_TRUST": "borrower", "STATUTORY_LIEN": "debtor"}},
+                        {"role": "other", "name": "to", "comma_list": True,
+                         "role_by_type": {"DEED_OF_TRUST": "lender"}}],
+               parcel={"kind": "pin", "field": "lot", "county_fips": "53069",
+                       "evidence": ["how", "via"]})  # fmt: skip
+    loan = ["1", "2020-01-02", "Deed Of Trust", "ROE\\, JO,ROE\\, ANN", "BIG BANK"]
+    rows = [["No", "On", "Type", "From", "To", "Lot", "How", "Via"],
+            [*loan, "9", "RELATED", "7"], [*loan, "8", "DIRECT", ""],
+            ["2", "2020-01-02", "Lien", "DOE LLC", "THE PUBLIC,HOA\\, INC", "9", "DIRECT", ""],
+            ["3", "2020-01-02", "Survey", "DOE LLC", "", "9", "LEGAL", ""]]  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": _xlsx(rows)})
+    names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+    sides = sorted((r["role"], names[r["party_id"]]) for t, r in out if t == "instrument_party")
+    assert sides == [
+        ("borrower", "ROE, ANN"),
+        ("borrower", "ROE, JO"),
+        ("debtor", "DOE LLC"),
+        ("lender", "BIG BANK"),
+        ("other", "DOE LLC"),
+        ("other", "HOA, INC"),
+    ]
+    links = sorted((r["parcel_uid"], json.dumps(r["evidence"]["row"])) for t, r in out
+                   if t == "instrument_parcel")  # fmt: skip
+    assert links == [("53069-8", '{"how": "DIRECT"}'), ("53069-9", '{"how": "DIRECT"}'),
+                     ("53069-9", '{"how": "LEGAL"}'),
+                     ("53069-9", '{"how": "RELATED", "via": "7"}')]  # fmt: skip
 
 
 def _rows_of(cls: Any, responses: dict[str, bytes]) -> list[tuple[str, dict[str, Any]]]:
