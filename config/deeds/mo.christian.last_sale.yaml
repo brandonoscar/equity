@@ -2,7 +2,7 @@ source_id: mo.christian.last_sale
 state: MO
 county_fips: "29043"
 # Christian County MO (Ozark) Assessor parcel layer: the sale date and price the Assessor has on
-# file (41,898 rows dated on 2026-12-23, 36,333 with a price). The layer's deed book and page belong
+# file (41,898 rows dated on 2026-12-23, 4,931 with a price). The layer's deed book and page belong
 # to the current deed, which can be another day's, so they are not read. Mistyped years (0203, 2926)
 # are not read.
 api: arcgis

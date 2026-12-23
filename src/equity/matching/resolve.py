@@ -2194,7 +2194,8 @@ STATES: dict[str, dict[str, Any]] = {
                     # Statewide last sales (prices, no names), keyed as these county rolls are;
                     # Lancaster's qualified sales 2013-2018.
                     "deeds": ["ne.statewide.last_sale",
-                              "ne.lancaster.property_sales_2013_2018"]},
+                              "ne.lancaster.property_sales_2013_2018",
+                              "ne.richardson.property_sales"]},
     "NE-DOUGLAS": {"debtors": ["ne.douglas.tax_liens", "ne.dor.delinquent_taxpayers"],
                    "owners": ["ne.douglas.parcels", "ne.sarpy.parcels"],
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS,
@@ -2698,7 +2699,7 @@ STATES: dict[str, dict[str, Any]] = {
 # layer keys its parcels), read as that run's deeds. docs/sources/sale-prices.md lists them.
 COUNTY_LAST_SALES: dict[str, list[str]] = {
     "AL": ["al.morgan.last_sale"],
-    "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale"],
+    "GA": ["ga.bibb.last_sale", "ga.chatham.last_sale", "ga.clayton.last_sale"],
     "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
     "IN": ["in.vanderburgh.last_sale"],
     "KY": ["ky.boone.last_sale"],

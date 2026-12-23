@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1621). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1623). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 43 | 11 | recorder (12), court (7), tax (7), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
+| GA | 159 | 14 | 30 | 0 | parcels (14), sales (3), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 17 | 3 | parcels (9), sales (2), court (4), tax (1), other (1) | court (1), liens (1), business (1) |
 | ID | 44 | 9 | 9 | 1 | parcels (2), recorder (5), sales (1), court (1) | parcels (1) |
@@ -41,7 +41,7 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 19 | 28 | 2 | parcels (1), recorder (8), sales (3), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 1 | 1 | 2 | sales (1) | parcels (1), other (1) |
-| NE | 93 | 64 | 69 | 4 | parcels (5), recorder (61), sales (2), tax (1) | parcels (1), sales (1), tax (2) |
+| NE | 93 | 65 | 70 | 4 | parcels (5), recorder (61), sales (3), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 8 | parcels (1), recorder (3), court (16), tax (1) | parcels (2), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
@@ -385,6 +385,7 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | Bibb County | 13021 | Parcels / owners | `ga.bibb.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Bibb County | 13021 | Sales / transfers | `ga.bibb.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Chatham County | 13051 | Parcels / owners | `ga.chatham.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Chatham County | 13051 | Sales / transfers | `ga.chatham.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Cherokee County | 13057 | Parcels / owners | `ga.cherokee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clarke County | 13059 | Parcels / owners | `ga.clarke.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clarke County | 13059 | Other | `ga.clarke.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -918,6 +919,7 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | Pierce County | 31139 | Recorder index | `ne.pierce.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Platte County | 31141 | Recorder index | `ne.platte.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Red Willow County | 31145 | Recorder index | `ne.red_willow.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Richardson County | 31147 | Sales / transfers | `ne.richardson.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Rock County | 31149 | Recorder index | `ne.rock.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Saline County | 31151 | Recorder index | `ne.saline.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarpy County | 31153 | Parcels / owners | `ne.sarpy.parcels` | arcgis | free | by hand |  |  |  |  |  |

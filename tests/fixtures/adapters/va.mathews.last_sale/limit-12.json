@@ -74,5 +74,5 @@
    "Sale1D": "09/15/2025"
   }
  ],
- "where": "(Sale1D LIKE '%/%/%')"
+ "where": "(Sale1D LIKE '%/%/%' AND Sale1D <> '01/01/1900')"
 }

@@ -74,5 +74,5 @@
    "parcel_number": "14-18-251-001"
   }
  ],
- "where": "(date_last_sale LIKE '%/%/%' AND parcel_number <> '')"
+ "where": "(date_last_sale LIKE '%/%/%' AND date_last_sale NOT LIKE '1/1/1900%' AND date_last_sale NOT LIKE '%/2060%' AND parcel_number <> '')"
 }

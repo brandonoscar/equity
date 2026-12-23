@@ -2,12 +2,13 @@ source_id: va.mathews.last_sale
 state: VA
 county_fips: "51115"
 # Mathews County VA parcel layer: each parcel's latest sale date ('01/14/2025' text) and price
-# (5,030 of 12,163 rows with a price on 2026-12-23). No document number.
+# (5,030 of 12,163 rows with a price on 2026-12-23). The 01/01/1900
+# placeholder is not read. No document number.
 api: arcgis
 layer_url: https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6
 order_by: [OBJECTID]
 select: [OBJECTID, MapID, Sale1D, Sale1Amt]
-where: "Sale1D LIKE '%/%/%'"
+where: "Sale1D LIKE '%/%/%' AND Sale1D <> '01/01/1900'"
 date_field: Sale1D
 partition: oid        # read whole: the date is no plain date column
 oid_window: 50000
