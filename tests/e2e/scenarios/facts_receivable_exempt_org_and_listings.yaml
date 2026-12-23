@@ -1,0 +1,130 @@
+name: facts_receivable_exempt_org_and_listings
+doc: 'The fact sheet (version 6) lists, as same-name leads: a land contract on another''s
+  parcel where a record under the debtor''s name is the vendor (held_as_creditor), an IRS EO
+  BMF organization of the debtor''s name (exempt_org_same_name: EIN and status as printed),
+  per parcel its listings by kind (a building permit naming the owner''s name key), and the
+  name in a rental registration name list (same_address when the list''s address is the
+  owner''s mailing address). The
+  index search debtor_holds_mortgage_or_contract finds the same land contract, and leaves
+  out a mortgage it holds on its own parcel and a released one unless asked.'
+sources:
+  oh.cuyahoga.parcels:
+    party:
+    - {party_id: o1, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org,
+       address_id: a1}
+    - {party_id: o2, raw_name: TESTOWNER GAMMA JONES}
+    address:
+    - {address_id: a1, line1: 1 ELM TEST ST, city: TESTVILLE, state: OH, zip5: '44101'}
+    owner_snapshot:
+    - {party_id: o1, parcel_uid: 39035-0001}
+    - {party_id: o2, parcel_uid: 39035-0002}
+    parcel:
+    - {parcel_uid: 39035-0001, jurisdiction: '39035', parid_raw: '0001'}
+    - {parcel_uid: 39035-0002, jurisdiction: '39035', parid_raw: '0002'}
+    parcel_assessment:
+    - {parcel_uid: 39035-0001, tax_year: 2025, appraised_total: 200000}
+    - {parcel_uid: 39035-0002, tax_year: 2025, appraised_total: 90000}
+  oh.cuyahoga.recorder:
+    party:
+    - {party_id: d1, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org}
+    - {party_id: c1, raw_name: TESTOWNER CREDIT LLC, party_kind: org}
+    - {party_id: v1, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org}
+    - {party_id: b1, raw_name: TESTOWNER GAMMA JONES}
+    instrument:
+    - {instrument_uid: j1, doc_type: JUDGMENT_LIEN, recorded_on: '2025-01-15',
+       principal_amount: 25000}
+    - {instrument_uid: lc1, doc_type: LAND_CONTRACT, recorded_on: '2022-03-01',
+       principal_amount: 80000}
+    - {instrument_uid: m8, doc_type: MORTGAGE, recorded_on: '2021-01-01',
+       principal_amount: 30000}
+    - {instrument_uid: m9, doc_type: MORTGAGE, recorded_on: '2020-01-01',
+       principal_amount: 40000}
+    - {instrument_uid: r9, doc_type: RELEASE, recorded_on: '2023-01-01'}
+    instrument_party:
+    - {instrument_uid: j1, party_id: d1, role: debtor}
+    - {instrument_uid: j1, party_id: c1, role: creditor}
+    - {instrument_uid: lc1, party_id: v1, role: grantor}
+    - {instrument_uid: lc1, party_id: b1, role: grantee}
+    - {instrument_uid: m8, party_id: v1, role: lender}
+    - {instrument_uid: m8, party_id: d1, role: borrower}
+    - {instrument_uid: m9, party_id: v1, role: lender}
+    - {instrument_uid: m9, party_id: b1, role: borrower}
+    instrument_parcel:
+    - {instrument_uid: j1, parcel_uid: 39035-0001}
+    - {instrument_uid: lc1, parcel_uid: 39035-0002}
+    - {instrument_uid: m8, parcel_uid: 39035-0001}
+    - {instrument_uid: m9, parcel_uid: 39035-0002}
+    instrument_ref:
+    - {from_uid: r9, to_uid: m9, ref_type: releases}
+  oh.cleveland.building_permits:
+    party:
+    - {party_id: q1, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org}
+    instrument:
+    - {instrument_uid: bp1, doc_type: OTHER, doc_type_raw: ROOF PERMIT,
+       recorded_on: '2024-07-01', consideration: 12000}
+    instrument_party:
+    - {instrument_uid: bp1, party_id: q1, role: applicant}
+    instrument_parcel:
+    - {instrument_uid: bp1, parcel_uid: 39035-0001}
+  oh.cleveland.rental_registrations:
+    party:
+    - {party_id: r1, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org,
+       address_id: a1}
+    - {party_id: r2, raw_name: TESTOWNER HELPING HANDS FOUNDATION, party_kind: org,
+       address_id: a2}
+    address:
+    - {address_id: a1, line1: 1 ELM TEST ST, city: TESTVILLE, state: OH, zip5: '44101'}
+    - {address_id: a2, line1: 9 OAK TEST ST, city: TESTVILLE, state: OH, zip5: '44102'}
+  us.irs.eo_bmf:
+    business:
+    - {sos_id: 'EIN:000000001', name: TESTOWNER HELPING HANDS FOUNDATION, org_form: exempt,
+       status: active}
+expect:
+- facts:
+    name: TESTOWNER HELPING HANDS FOUNDATION
+    state: OH
+    held_as_creditor:
+    - [document, 'oh.cuyahoga.recorder:v1', grantor, lc1, 80000]
+    - [document, 'oh.cuyahoga.recorder:v1', lender, m8, 30000]
+    - [document, 'oh.cuyahoga.recorder:v1', lender, m9, 40000]
+    fields:
+      sheet_version: '6'
+      exempt_org_same_name.0.sos_id: 'EIN:000000001'
+      exempt_org_same_name.0.status: active
+      exempt_org_same_name.0.match: same_name_key
+      parcels.0.listings.building_permit.listings: 1
+      parcels.0.listings.building_permit.owner_name_key_listings: 1
+      parcels.0.rental_name_list_matches:
+      - {ref: 'oh.cleveland.rental_registrations:r1', source_id: oh.cleveland.rental_registrations,
+         raw_name: TESTOWNER HELPING HANDS FOUNDATION, same_address: true,
+         match: same_name_key_and_address}
+      - {ref: 'oh.cleveland.rental_registrations:r2', source_id: oh.cleveland.rental_registrations,
+         raw_name: TESTOWNER HELPING HANDS FOUNDATION, same_address: false,
+         match: same_name_key}
+- saved_search:
+    name: debtor_holds_mortgage_or_contract
+    key: document_ref
+    params:
+      state: OH
+    rows: ['oh.cuyahoga.recorder:lc1']
+    on:
+      'oh.cuyahoga.recorder:lc1':
+        holder_ref: 'oh.cuyahoga.recorder:v1'
+        holder_role: grantor
+        doc_type: LAND_CONTRACT
+        released: false
+        debtor_name_owns_parcel: false
+        parcel_uids: [39035-0002]
+        obligor_names: [TESTOWNER GAMMA JONES]
+        match_label: name_match_lead
+- saved_search:
+    name: debtor_holds_mortgage_or_contract
+    key: document_ref
+    params:
+      state: OH
+      include_released: true
+      include_own_parcels: true
+    rows: ['oh.cuyahoga.recorder:lc1', 'oh.cuyahoga.recorder:m8', 'oh.cuyahoga.recorder:m9']
+    on:
+      'oh.cuyahoga.recorder:m8': {debtor_name_owns_parcel: true, released: false}
+      'oh.cuyahoga.recorder:m9': {debtor_name_owns_parcel: false, released: true}

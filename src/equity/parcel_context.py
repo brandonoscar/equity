@@ -74,6 +74,7 @@ class Settings:
     max_listed: int
     k: int
     max_m: float
+    rental_name_lists: tuple[str, ...] = ()
 
     def sources(self, kind: str | None = None) -> list[str]:
         return sorted(s for s, k in self.kinds.items() if kind is None or k == kind)
@@ -97,7 +98,11 @@ def load(path: Path = CONFIG) -> Settings:
         int(data.get("max_listed", 50))  # fmt: skip
     if k < 1 or not max_m > 0 or listed < 1:
         raise ValueError(f"{path.name}: nearest.k, nearest.max_m and max_listed must be positive")
-    return Settings(kinds, listed, k, max_m)
+    lists = tuple(data.get("rental_name_lists") or ())
+    for sid in lists:
+        if not isinstance(sid, str) or not _SOURCE_ID.fullmatch(sid):
+            raise ValueError(f"{path.name}: bad rental_name_lists source_id {sid!r}")
+    return Settings(kinds, listed, k, max_m, lists)
 
 
 @lru_cache(maxsize=1)
@@ -329,6 +334,29 @@ def loaded_sources(con: duckdb.DuckDBPyConnection) -> list[str]:
     """Listed sources that are in the index."""
     sql = f"SELECT source_id FROM sources WHERE source_id IN {_q(settings().sources())}"  # noqa: S608
     return sorted(str(r[0]) for r in con.execute(sql).fetchall())
+
+
+def rental_name_list_matches(con: duckdb.DuckDBPyConnection, key: str, state: str,
+                             address_ids: set[str]) -> list[dict[str, Any]]:  # fmt: skip
+    """Names in the rental registration name lists (rental_name_lists) of the state with this
+    name key (two or more words), each with same_address: its address_id is one of
+    address_ids (the owner's mailing and the parcel's situs). An objective name match, never
+    identity, and never a parcel: the lists name owners, not which parcel is let."""
+    from equity.search_index import not_restricted
+
+    lists = settings().rental_name_lists
+    if not key or len(key.split()) < 2 or not lists:
+        return []
+    rows = _rows(con, f"""
+        SELECT n.source_id || ':' || n.party_id AS ref, n.source_id, n.raw_name, n.address_id
+        FROM names n JOIN sources s USING (source_id)
+        WHERE n.name_key = ? AND n.name_flag IS NULL AND s.state = ?
+          AND n.source_id IN {_q(lists)} {not_restricted("n.source_id")}
+        ORDER BY n.source_id, n.party_id LIMIT 50""", [key, state])  # noqa: S608  # fmt: skip
+    for r in rows:
+        r["same_address"] = r.pop("address_id") in address_ids
+        r["match"] = "same_name_key_and_address" if r["same_address"] else "same_name_key"
+    return rows
 
 
 def same_name_listings(con: duckdb.DuckDBPyConnection, key: str,
