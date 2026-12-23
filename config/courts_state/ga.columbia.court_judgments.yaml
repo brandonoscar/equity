@@ -1,0 +1,22 @@
+# Columbia County GA superior court (Evans, Appling): default judgments in civil cases, from the
+# clerk's public docket search (Icon). Read by src/equity/adapters/ga_columbia_dockets.py.
+source_id: ga.columbia.court_judgments
+base_url: https://www.columbiaclerkofcourt.com/
+first_day: 2016-12-11
+window_days: 7       # filing dates per part; 42 to 71 cases a week in five sampled weeks
+court_types: ["1"]   # 'Superior Civil'; 'State Civil' (2) gave no cases in those weeks
+# The search also returns domestic (D, EDR) and child support (CSR) cases. Only the civil series
+# are kept, by the letters of the case number: 2024ECV0221.
+case_series: [CV, ECV]
+judgment_codes:
+  DEFJUD: {type: default, entry_method: default}
+# Judgments whose code does not say for whom they are: counted, never loaded as a judgment.
+undirected_codes: [JUDPLE, SUMJUD]
+satisfied: 'JUDGMENT SATISF|SATISFACTION OF (?:[A-Z]+ )*JUDGMENT'   # no judgment row
+vacated: 'ORDER .*(?:VACAT|SET(?:TING)? ASIDE|(?:RE-?)?OPEN(?:ING)? (?:THE )?DEFAULT)'  # neither
+terms:
+  url: https://www.columbiaclerkofcourt.com/Main.aspx
+  summary: "Columbia County (GA) Superior Court Clerk's public docket search, linked from the clerk's 'Court Case Info' page: search by case number, name or filing date. No login, CAPTCHA or fee; no terms of use, disclaimer, or bar on automated access or copying was found on the search or on the clerk's page (read 2026-12-23). robots.txt answers 404."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

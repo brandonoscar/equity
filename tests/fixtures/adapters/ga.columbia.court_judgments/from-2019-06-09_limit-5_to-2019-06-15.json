@@ -1,0 +1,125 @@
+{
+ "cases": [
+  {
+   "case_number": "2019ECV0318",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "10/21/2019",
+   "filed": "6/10/2019",
+   "id": "2018596258",
+   "parties": [
+    {
+     "name": "TESTOWNER C185F3 NA",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER F813B6",
+     "role": "DEFENDANT"
+    }
+   ],
+   "satisfied": true,
+   "status": "CL",
+   "vacated": false
+  },
+  {
+   "case_number": "2019ECV0319",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "12/11/2019",
+   "filed": "6/10/2019",
+   "id": "2018596259",
+   "parties": [
+    {
+     "name": "TESTOWNER 50585B",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 8A1EEA",
+     "role": "DEFENDANT"
+    }
+   ],
+   "satisfied": false,
+   "status": "CL",
+   "vacated": false
+  },
+  {
+   "case_number": "2019ECV0324",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "2/10/2020",
+   "filed": "6/13/2019",
+   "id": "2018596280",
+   "parties": [
+    {
+     "name": "TESTOWNER 50585B",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 70A457",
+     "role": "DEFENDANT"
+    }
+   ],
+   "satisfied": true,
+   "status": "CL",
+   "vacated": false
+  },
+  {
+   "case_number": "2019ECV0326",
+   "case_type": "OTHER GENERAL CIVIL",
+   "code": "DEFJUD",
+   "disposed": "7/22/2020",
+   "filed": "6/13/2019",
+   "id": "2018596285",
+   "parties": [
+    {
+     "name": "TESTOWNER 97F90F",
+     "role": "DEFENDANT"
+    },
+    {
+     "name": "TESTOWNER 9097F4",
+     "role": "PLAINTIFF"
+    }
+   ],
+   "satisfied": false,
+   "status": "CL",
+   "vacated": false
+  },
+  {
+   "case_number": "2019ECV0327",
+   "case_type": "CIVIL APPEAL",
+   "code": "DEFJUD",
+   "disposed": "3/24/2021",
+   "filed": "6/13/2019",
+   "id": "2018596286",
+   "parties": [
+    {
+     "name": "TESTOWNER 2F999A",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 7894BC",
+     "role": "DEFENDANT"
+    },
+    {
+     "name": "TESTOWNER CD3CE6",
+     "role": "DEFENDANT"
+    }
+   ],
+   "satisfied": true,
+   "status": "CL",
+   "vacated": false
+  }
+ ],
+ "civil": 13,
+ "disposition_codes": {
+  "DEFJUD": 7,
+  "DISMIS": 1,
+  "DISWOP": 2,
+  "DISWP": 2,
+  "JUDPLE": 1
+ },
+ "from": "2019-06-09",
+ "judgment_direction_not_stated": 1,
+ "listed": 42,
+ "to": "2019-06-15"
+}

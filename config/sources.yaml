@@ -409,6 +409,11 @@ ga.newton.recorder_index:
 # one page per case, 27 counties on one host.
 ga.magistrate.civil_judgments:
   min_interval_s: 2.5
+# Columbia County GA superior court dockets (src/equity/adapters/ga_columbia_dockets.py): the
+# clerk's own small site.
+ga.columbia.court_judgments:
+  min_interval_s: 3.0
+
 # Dougherty County GA magistrate court docket (src/equity/adapters/ga_dougherty_magistrate.py):
 # one JSON post per case number.
 ga.dougherty.magistrate_judgments:

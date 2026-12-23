@@ -638,6 +638,8 @@ publisher_updates:
   ga.newton.recorder_index: null
   # Georgia magistrate courts: county and month partitions; no cadence checked yet.
   ga.magistrate.civil_judgments: null
+  # Columbia County superior court (GA): weekly partitions by filing date; no cadence checked yet.
+  ga.columbia.court_judgments: null
   # Dougherty County magistrate court (GA): year and case number partitions; no cadence checked yet.
   ga.dougherty.magistrate_judgments: null
   # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.

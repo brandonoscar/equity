@@ -107,6 +107,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.ga_columbia_dockets import ColumbiaCourtJudgments
 from equity.adapters.ga_dougherty_magistrate import DoughertyMagistrateJudgments
 from equity.adapters.ga_magistrate_judgments import GeorgiaMagistrateJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
@@ -382,6 +383,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     HamiltonJudgmentDockets,
     GeorgiaMagistrateJudgments,
+    ColumbiaCourtJudgments,
     DoughertyMagistrateJudgments,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
