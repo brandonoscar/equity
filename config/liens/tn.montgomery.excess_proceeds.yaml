@@ -1,0 +1,44 @@
+source_id: tn.montgomery.excess_proceeds
+state: TN
+county_fips: "47125"   # Montgomery County (Clarksville)
+# Montgomery County TN Chancery Court Clerk & Master "Delinquent Tax Sale Excess Proceeds as of
+# November 24, 2026" (20 rows): what was left from each tax sale lot after taxes and costs, held
+# by the court for the former owner or other claimants: case, map and parcel, taxpayer, amount,
+# held-since date and the date of the order confirming the sale. SURPLUS FUNDS: no doc type
+# holds money owed back to an owner, so each row is OTHER with the amount held; the taxpayer is
+# named with role 'other' (a possible claimant, not a debtor). The page also lists the lots sold
+# on September 17, 2026 (a workbook with price and buyer); its lots are the DQ-25-1 rows here.
+# The file's address changes with each list. The printed '066E D 033.00' becomes
+# tn.montgomery.parcels' GISLINK (county number 063, map, group, parcel: '063066ED03300').
+api: pdf
+url: https://montgomerytn.gov/storage/departments/chancery/Excess%20Proceeds%2011-23-26%20.pdf
+header: Taxpayer Name
+pdf_columns:
+  names: [case_number, map_parcel, taxpayer, amount_held, held_since, confirmed_on]
+  cuts: [80, 155, 575, 645, 705]
+  require: {case_number: 'DQ-', map_parcel: '^[0-9]{3}', held_since: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$'}
+us_dates: [held_since, confirmed_on]
+date_field: held_since
+single_partition: true
+uid: [case_number, map_parcel]
+doc_type: OTHER
+doc_type_raw: Montgomery County TN delinquent tax sale excess proceeds
+amount: amount_held
+positive_amount: true
+# Each row is also a forced_sale (tax sale, excess held by the Clerk & Master).
+surplus: {sale_type: tax_deed, holder: clerk}
+parties:
+  - {role: other, name: taxpayer}
+  - {role: other, const: Montgomery County TN Chancery Court Clerk and Master, person_names: false}
+parcel:
+  kind: pin
+  field: map_parcel
+  county_fips: "47125"
+  strip: " -."
+  rewrite: {pattern: '^', replace: '063'}
+terms:
+  url: https://montgomerytn.gov/chancery/tax-sale
+  summary: "Montgomery County TN Clerk & Master's own list, a free PDF linked from the Tax Sale page, no login. The site links an accessibility statement and no terms of use, licence or copying limits. robots.txt has an empty Disallow (everything allowed). The site's contact form loads reCAPTCHA; the page and the PDF are served without a challenge."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

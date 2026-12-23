@@ -1,0 +1,35 @@
+source_id: ky.kenton.delinquent_tangible_bills
+state: KY
+county_fips: "21117"   # Kenton County (Covington)
+# Kenton County Clerk "2025 Tax Delinquent Tax Bills 7.15.26 (after the sale)": the business
+# (tangible personal property) bills at the end of the same list as ky.kenton.delinquent_tax_bills
+# (69 bills of tax year 2025). Their last number is a 9-digit account, not a parcel, so no parcel
+# is linked. Dated January 1 of the tax year, as there. Debt kind: tax_delinquency.
+api: pdf
+url: https://kentonkyclerk.gov/wp-content/uploads/2026/07/2025-Tax-Delinquent-Tax-Bills-7.15.26-after-the-sale.pdf
+# Every page has its own heading line; no line is matched as the header, so every line is read
+# and the headings are dropped by `require`. An address printed on two lines sits on the lines
+# above and below its bill and is left out (11 bills).
+header: (every line)
+pdf_columns:
+  names: [tax_year, bill, owner, address, pidn, amount]
+  cuts: [70, 125, 340, 480, 600]
+  require: {tax_year: '^20[0-9]{2}$', bill: '^[0-9]+$', pidn: '^[0-9]{9}$', amount: '^[0-9,]+([.][0-9]+)?$'}
+year_dates: [tax_year]
+date_field: tax_year
+uid: [tax_year, bill]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kenton County KY delinquent tangible personal property tax bill (unpaid after the certificate of delinquency sale)
+amount: amount
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: address, state_const: KY}   # the business (city not printed)
+  - {role: creditor, const: Kenton County Clerk (delinquent property tax), person_names: false}
+extra_pii: [address]
+terms:
+  url: https://kentonkyclerk.gov/delinquent-property-tax/
+  summary: "Kenton County KY Clerk's own list of unpaid tax bills, free PDF, no login or CAPTCHA. The page gives the sale's rules and fees for buyers and states no licence, copying or automated-access terms. robots.txt has an empty Disallow (everything allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

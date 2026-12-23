@@ -1,0 +1,44 @@
+source_id: tn.lawrence.delinquent_taxes
+state: TN
+county_fips: "47099"   # Lawrence County (Lawrenceburg)
+# Lawrence County TN "2024 delinquent taxes" list (updated December 14, 2026): the 175 properties
+# that still owe 2024 taxes to the county or the City of Lawrenceburg, already with the Clerk &
+# Master for suit: owner, property address and parcel. No amount is printed, so none is loaded.
+# The county posts a new PDF at a new address with each update; url and list_date are this one's.
+# The parcel is printed as district-map-group-controlmap-parcel-interest ('02-134 O -B -134 O
+# -001.00- -000'); parcel.rewrite makes it tn.owners.parcels' GISLINK (county number 050, map,
+# group, parcel: '050134OB00100'). A special interest other than 000 names no lot.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://lawrencecountytn.gov/wp-content/uploads/2026/12/2024-DT-Facebook-List.pdf
+header: Property Address
+pdf_columns:
+  names: [owner, address, parcel]
+  cuts: [420, 545]
+  require: {owner: '\S', parcel: '^[0-9]{2}-[0-9]{3}'}
+listed_on: listed_on
+list_date: "2026-12-14"
+single_partition: true
+date_field: listed_on
+uid: [parcel]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lawrence County TN delinquent property tax (2024 taxes)
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Lawrence County TN Trustee, person_names: false}
+property_address: {line1: address, state_const: TN}
+parcel:
+  kind: pin
+  field: parcel
+  county_fips: "47099"
+  match: '[0-9]{2}-[0-9]{3}.*-\s*000'
+  rewrite:
+    pattern: '^[0-9]{2}-([0-9]{3})\s*([A-Z]?)\s*-\s*([A-Z]?)\s*-.*-\s*([0-9]{3})\.([0-9]{2})\s*-\s*-\s*000$'
+    replace: '050\1\2\3\4\5'
+extra_pii: [address]
+terms:
+  url: https://lawrencecountytn.gov/2026/12/14/updated-list-of-delinquent-taxpayers-published-2/
+  summary: "Lawrence County TN government's own list, a free PDF on its news page, no login. The footer (read 2026-12-23) links no terms of use and says only '(c) 2026 Lawrence County, TN. All Rights Reserved.'; no copying, commercial-use or automation clause found. robots.txt disallows only /wp-admin/. The site's contact form plugin loads a Turnstile widget; the news page and the PDF are served without a challenge."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

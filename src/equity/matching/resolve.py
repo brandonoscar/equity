@@ -2454,11 +2454,13 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
                       "ks.shawnee.parcels", "ks.wyandotte.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
-    # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
+    # past) and Kenton's unpaid bills meet owners in the Northern Kentucky layers.
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
                     "ky.jefferson.delinquent_tax_bills", "ky.jefferson.delinquent_tangible_bills",
                        "ky.jefferson.commissioner_sale_results",
-                       "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
+                       "ky.jefferson.commissioner_sales",
+                       "ky.kenton.delinquent_tax_bills",
+                       "ky.kenton.delinquent_tangible_bills"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
                       "ky.pendleton.parcels"]},
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
@@ -2531,7 +2533,8 @@ STATES: dict[str, dict[str, Any]] = {
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
-    "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
+    "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes",
+                       "tn.lawrence.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",

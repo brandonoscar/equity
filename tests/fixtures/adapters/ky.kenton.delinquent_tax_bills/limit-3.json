@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "address": "",
+   "amount": "804.27",
+   "bill": "448",
+   "owner": "TESTOWNER 960546",
+   "pidn": "054-42-03-016.00",
+   "tax_year": "2025"
+  },
+  {
+   "address": "9012 TEST ST",
+   "amount": "210.11",
+   "bill": "741",
+   "owner": "TESTOWNER 86EE7C",
+   "pidn": "055-32-04-015.00",
+   "tax_year": "2025"
+  },
+  {
+   "address": "8504 TEST ST",
+   "amount": "264.08",
+   "bill": "786",
+   "owner": "TESTOWNER 18D551",
+   "pidn": "054-24-27-008.00",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://kentonkyclerk.gov/wp-content/uploads/2026/07/2025-Tax-Delinquent-Tax-Bills-7.15.26-after-the-sale.pdf"
+}
