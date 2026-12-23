@@ -1,0 +1,344 @@
+{
+ "attributes": [
+  {
+   "Address_Line_1": "5499 TEST ST",
+   "Book": "3779",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban - Vac",
+   "LOCN": "TESTOWNER F11573",
+   "OBJECTID": 1,
+   "Owner_Full_Name": "TESTOWNER 4043EC",
+   "PINFormat": "3-1G",
+   "Page": "1",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 63500,
+   "Total_Assessed_Parcel_Value": 63500,
+   "Total_Building_Value": 0,
+   "Total_Land_Value": 63500,
+   "Use_Code": "200V",
+   "ZONING": "RA",
+   "Zip": "20106-2139",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "128 TEST ST",
+   "Book": "329",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban",
+   "LOCN": "TESTOWNER DF6311",
+   "OBJECTID": 2,
+   "Owner_Full_Name": "TESTOWNER 8CC93F",
+   "PINFormat": "3-1A",
+   "Page": "152",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 507000,
+   "Total_Assessed_Parcel_Value": 507000,
+   "Total_Building_Value": 238100,
+   "Total_Land_Value": 254100,
+   "Use_Code": "200R",
+   "ZONING": "R1",
+   "Zip": "20106-2139",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": null,
+   "Book": null,
+   "City": null,
+   "City_PA": null,
+   "CoOwner_Full_Name": null,
+   "Description": null,
+   "LOCN": null,
+   "OBJECTID": 3,
+   "Owner_Full_Name": null,
+   "PINFormat": "ROW",
+   "Page": null,
+   "State": null,
+   "Total_Appraised_Parcel_Value": null,
+   "Total_Assessed_Parcel_Value": null,
+   "Total_Building_Value": null,
+   "Total_Land_Value": null,
+   "Use_Code": null,
+   "ZONING": "ROW",
+   "Zip": null,
+   "Zip_PA": null
+  },
+  {
+   "Address_Line_1": "128 TEST ST",
+   "Book": "530",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban - Vac",
+   "LOCN": "TESTOWNER F11573",
+   "OBJECTID": 4,
+   "Owner_Full_Name": "TESTOWNER A9CA5B",
+   "PINFormat": "3B-2-3",
+   "Page": "45",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 177600,
+   "Total_Assessed_Parcel_Value": 177600,
+   "Total_Building_Value": 0,
+   "Total_Land_Value": 177600,
+   "Use_Code": "200V",
+   "ZONING": "R1",
+   "Zip": "20106",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "128 TEST ST",
+   "Book": "329",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban",
+   "LOCN": "TESTOWNER DF6311",
+   "OBJECTID": 5,
+   "Owner_Full_Name": "TESTOWNER 8CC93F",
+   "PINFormat": "3-1A",
+   "Page": "152",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 507000,
+   "Total_Assessed_Parcel_Value": 507000,
+   "Total_Building_Value": 238100,
+   "Total_Land_Value": 254100,
+   "Use_Code": "200R",
+   "ZONING": "R1",
+   "Zip": "20106-2139",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "5499 TEST ST",
+   "Book": "3779",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban",
+   "LOCN": "TESTOWNER 58038C",
+   "OBJECTID": 6,
+   "Owner_Full_Name": "TESTOWNER 4043EC",
+   "PINFormat": "3-1H",
+   "Page": "1",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 534400,
+   "Total_Assessed_Parcel_Value": 534400,
+   "Total_Building_Value": 418100,
+   "Total_Land_Value": 115600,
+   "Use_Code": "200R",
+   "ZONING": "R1",
+   "Zip": "20106-2139",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "6421 TEST ST",
+   "Book": "274",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban - Vac",
+   "LOCN": "TESTOWNER E0D7CB",
+   "OBJECTID": 7,
+   "Owner_Full_Name": "TESTOWNER F5E4C9",
+   "PINFormat": "2L-1-5A",
+   "Page": "1",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 186600,
+   "Total_Assessed_Parcel_Value": 186600,
+   "Total_Building_Value": 0,
+   "Total_Land_Value": 186600,
+   "Use_Code": "200V",
+   "ZONING": "RA",
+   "Zip": "20106-2072",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "6421 TEST ST",
+   "Book": "274",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban",
+   "LOCN": "TESTOWNER B4DF20",
+   "OBJECTID": 8,
+   "Owner_Full_Name": "TESTOWNER F5E4C9",
+   "PINFormat": "2L-1-5",
+   "Page": "1",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 985700,
+   "Total_Assessed_Parcel_Value": 985700,
+   "Total_Building_Value": 753300,
+   "Total_Land_Value": 226800,
+   "Use_Code": "200R",
+   "ZONING": "RA",
+   "Zip": "20106-2072",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": null,
+   "Book": null,
+   "City": null,
+   "City_PA": null,
+   "CoOwner_Full_Name": null,
+   "Description": null,
+   "LOCN": null,
+   "OBJECTID": 9,
+   "Owner_Full_Name": null,
+   "PINFormat": "NO-DATA",
+   "Page": null,
+   "State": null,
+   "Total_Appraised_Parcel_Value": null,
+   "Total_Assessed_Parcel_Value": null,
+   "Total_Building_Value": null,
+   "Total_Land_Value": null,
+   "Use_Code": null,
+   "ZONING": "RA",
+   "Zip": null,
+   "Zip_PA": null
+  },
+  {
+   "Address_Line_1": null,
+   "Book": null,
+   "City": null,
+   "City_PA": null,
+   "CoOwner_Full_Name": null,
+   "Description": null,
+   "LOCN": null,
+   "OBJECTID": 10,
+   "Owner_Full_Name": null,
+   "PINFormat": "ROW",
+   "Page": null,
+   "State": null,
+   "Total_Appraised_Parcel_Value": null,
+   "Total_Assessed_Parcel_Value": null,
+   "Total_Building_Value": null,
+   "Total_Land_Value": null,
+   "Use_Code": null,
+   "ZONING": "ROW",
+   "Zip": null,
+   "Zip_PA": null
+  },
+  {
+   "Address_Line_1": "5868 TEST ST",
+   "Book": "3666",
+   "City": "AMISSVILLE",
+   "City_PA": "AMISSVILLE",
+   "CoOwner_Full_Name": null,
+   "Description": "SFD - Suburban",
+   "LOCN": "TESTOWNER DFE874",
+   "OBJECTID": 11,
+   "Owner_Full_Name": "TESTOWNER FB749E",
+   "PINFormat": "3B-2-2A",
+   "Page": "0",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 440400,
+   "Total_Assessed_Parcel_Value": 440400,
+   "Total_Building_Value": 314000,
+   "Total_Land_Value": 126400,
+   "Use_Code": "200R",
+   "ZONING": "R1",
+   "Zip": "20106-2175",
+   "Zip_PA": "20106"
+  },
+  {
+   "Address_Line_1": "7298 TEST ST",
+   "Book": "2974",
+   "City": "ARLINGTON",
+   "City_PA": "Amissville",
+   "CoOwner_Full_Name": null,
+   "Description": "Agricultural 20 - 99 AC - Res",
+   "LOCN": "TESTOWNER 28BE0D",
+   "OBJECTID": 12,
+   "Owner_Full_Name": "TESTOWNER 48E9A9",
+   "PINFormat": "2-11A",
+   "Page": "0",
+   "State": "VA",
+   "Total_Appraised_Parcel_Value": 750100,
+   "Total_Assessed_Parcel_Value": 563200,
+   "Total_Building_Value": 425100,
+   "Total_Land_Value": 320000,
+   "Use_Code": "500R",
+   "ZONING": "RA",
+   "Zip": "22207-2316",
+   "Zip_PA": "20106"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/Parcel_View/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -77.908291,
+    38.6959213
+   ]
+  },
+  {
+   "centroid": [
+    -77.9068837,
+    38.6957604
+   ]
+  },
+  {
+   "centroid": [
+    -77.9065413,
+    38.6955932
+   ]
+  },
+  {
+   "centroid": [
+    -77.9082888,
+    38.6948762
+   ]
+  },
+  {
+   "centroid": [
+    -77.9059629,
+    38.694221
+   ]
+  },
+  {
+   "centroid": [
+    -77.9065738,
+    38.6950516
+   ]
+  },
+  {
+   "centroid": [
+    -77.9351288,
+    38.6935501
+   ]
+  },
+  {
+   "centroid": [
+    -77.9339568,
+    38.6933919
+   ]
+  },
+  {
+   "centroid": [
+    -77.9382689,
+    38.693712
+   ]
+  },
+  {
+   "centroid": [
+    -77.9099679,
+    38.6943119
+   ]
+  },
+  {
+   "centroid": [
+    -77.909212,
+    38.6941293
+   ]
+  },
+  {
+   "centroid": [
+    -77.9307566,
+    38.6931316
+   ]
+  }
+ ],
+ "where": "OBJECTID>=0 AND OBJECTID<500"
+}
