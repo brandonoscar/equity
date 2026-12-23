@@ -27,6 +27,8 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
   orange_trust, trinity_resale
                   struck-off property, Orange and Trinity County, TX
                   (equity.adapters.tx_trust_lists).
+  trustee_notice  one Texas notice of trustee's sale per PDF, with sites' all: true
+                  (equity.adapters.tx_sale_notices).
   jeffco_sales    Jefferson County, TX notice of tax sale (equity.adapters.tx_jefferson_sales).
   hctax_sales, osage_sales, payne_sales
                   county tax and sheriff sale pages in TX and OK (equity.adapters.tx_ok_sales).
@@ -79,6 +81,7 @@ from equity.adapters.ok_tulsa_lists import tulsa_excess, tulsa_owned
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.tx_jefferson_sales import jeffco_sales
 from equity.adapters.tx_ok_sales import hctax_sales, osage_sales, payne_sales
+from equity.adapters.tx_sale_notices import trustee_notice
 from equity.adapters.tx_trust_lists import orange_trust, trinity_resale
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
@@ -1051,6 +1054,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "jeffco_sales": jeffco_sales,
     "orange_trust": orange_trust,
     "trinity_resale": trinity_resale,
+    "trustee_notice": trustee_notice,
     "tulsa_excess": tulsa_excess,
     "tulsa_owned": tulsa_owned,
     "hctax_sales": hctax_sales,

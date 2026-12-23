@@ -121,7 +121,9 @@ rules:
             fl.osceola.excess_funds, fl.volusia.excess_funds,
             ok.oklahoma.tax_delinquent, ok.oklahoma.excess_proceeds, ok.oklahoma.county_owned,
             ok.oklahoma.personal_tax, tx.orange.trust_property, tx.trinity.trust_property,
-            ok.tulsa.county_owned, ok.tulsa.excess_proceeds]
+            ok.tulsa.county_owned, ok.tulsa.excess_proceeds,
+            # Texas county websites' foreclosure notices: about 1,000 PDFs, one request each
+            tx.county_sites.sale_notices]
     every_hours: 168
     mode: listing
     listing_table: instrument

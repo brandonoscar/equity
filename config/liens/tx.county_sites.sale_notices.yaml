@@ -1,0 +1,66 @@
+source_id: tx.county_sites.sale_notices
+state: TX
+county_fips: "48"   # each row's county comes from its site (county_name_field)
+# Notices of trustee's (foreclosure) sale that Texas county clerks post on their own websites,
+# one PDF per notice (Tex. Prop. Code 51.002: filed with the clerk and posted 21 days before a
+# first-Tuesday sale). Read 2026-12-23. Most counties post scans with no text layer: those files
+# give no row, so a county here holds only the notices whose PDF carries text, never all of them.
+# A county that posts only scans is not listed.
+# One NOTICE_OF_SALE instrument per PDF (keyed by the file's hash), dated by the sale date printed
+# (the day the notice was filed is a stamp few text layers hold), the borrowers as debtor at the
+# property where the notice says its street address, the current mortgagee as creditor, and a
+# forced_sale row. 'scheduled' is what a notice says; whether the sale took place is not posted.
+# No amount: the notice prints the loan's original principal, not what is owed. That figure and
+# the deed of trust's recording number stay in the source record (original_amount,
+# deed_of_trust_no). Text layers come from scanners, so a name can be misread or missing.
+min_interval_s: 2.0
+api: listing
+parser: trustee_notice
+url: https://www.co.cooke.tx.us/page/cooke.ForeclosureNotices   # one of the pages below
+sites:   # each site: the page that links the notices; every PDF linked there is read,
+         # but those kept on newtools.cira.state.tx.us, a host not checked, and on
+         # tools.cira.state.tx.us, whose robots.txt disallows them (some of Jones's)
+  archer: {county: Archer, page: "https://www.co.archer.tx.us/page/archer.Foreclosure.Trustee.Notice", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  armstrong: {county: Armstrong, page: "https://www.co.armstrong.tx.us/page/armstrong.County.Clerk", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  brown: {county: Brown, page: "https://www.browncountytx.gov/page/brown.ForeclosureNotices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  cooke: {county: Cooke, page: "https://www.co.cooke.tx.us/page/cooke.ForeclosureNotices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  crane: {county: Crane, page: "https://www.co.crane.tx.us/page/crane.County.Clerk", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  dewitt: {county: DeWitt, page: "https://www.co.dewitt.tx.us/page/Foreclosures", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  franklin: {county: Franklin, page: "https://www.co.franklin.tx.us/page/franklin.Foreclosure", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  frio: {county: Frio, page: "https://www.co.frio.tx.us/page/co.noticeo-trustee-sales", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  gaines: {county: Gaines, page: "https://www.co.gaines.tx.us/page/gaines.ForeclosuresandSales", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  hansford: {county: Hansford, page: "https://www.co.hansford.tx.us/page/County.Clerk", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  hill: {county: Hill, page: "https://www.co.hill.tx.us/page/hill.Foreclosures", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  jones: {county: Jones, page: "https://www.co.jones.tx.us/page/jones.ForeclosureNotices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  kimble: {county: Kimble, page: "https://www.co.kimble.tx.us/page/ForeclosureNotice", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  kinney: {county: Kinney, page: "https://www.co.kinney.tx.us/page/Foreclosures", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  lamb: {county: Lamb, page: "https://www.co.lamb.tx.us/page/Forclosurenotices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  oldham: {county: Oldham, page: "https://www.co.oldham.tx.us/page/ForeclosureNotices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  san_patricio: {county: San Patricio, page: "https://www.sanpatriciocountytx.gov/page/county.clerk.foreclosures", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  sutton: {county: Sutton, page: "https://www.co.sutton.tx.us/page/sutton.Foreclosures", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  swisher: {county: Swisher, page: "https://www.co.swisher.tx.us/page/swisher.FORECLOSURETRUSTEESALES", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+  yoakum: {county: Yoakum, page: "https://www.co.yoakum.tx.us/page/Public.Notices", link: '(?i)^(?!https?://(?:new)?tools\.).*(\.pdf|/page/open/)', all: true}
+row_key: [county, notice_key]
+county_name_field: county
+date_field: sale_date
+first_day: 2016-12-11   # Gaines keeps notices back to 2014
+uid: row_key
+doc_type: NOTICE_OF_SALE
+doc_type_raw: Texas notice of trustee's sale (county clerk posting)
+forced_sale:
+  sale_type: {field: sale_kind, default: trustee_power_of_sale}   # hoa: an association's lien
+  date: sale_date
+  status: {default: scheduled}
+parties:
+  - role: debtor
+    name: grantors
+    split: " | "
+    address: {line1: prop_line1, city: prop_city, state_const: TX, zip: prop_zip}
+  - {role: creditor, name: mortgagee}
+extra_pii: [deed_of_trust_no]
+terms:
+  url: https://www.co.dewitt.tx.us/page/web-disclaimer
+  summary: "Free public county websites (Texas Association of Counties / ezTask), no login, fee or CAPTCHA on the pages used. Disclaimers read in full 2026-12-23 where a site links one (DeWitt, Hansford, Kimble, Kinney, Lamb, Oldham, San Patricio, Yoakum): general information only, no warranty, no liability; nothing on automated access, copying or reuse. The other sites link no terms. robots.txt is obeyed on every request. Counties whose disclaimer link does not open (Coleman, Hardin, Cottle, Sherman, Sterling, Wheeler) and Reagan (reCAPTCHA on the page) are left out."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

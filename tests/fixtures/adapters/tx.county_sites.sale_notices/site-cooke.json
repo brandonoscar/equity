@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "county": "Cooke",
+   "deed_of_trust_no": "2020-0001",
+   "grantors": "JANE TESTOWNER | JOHN TESTOWNER",
+   "listing_url": "https://www.co.cooke.tx.us/upload/page/0001/test1.pdf",
+   "mortgagee": "TEST BANK",
+   "notice_key": "0000000000000001",
+   "original_amount": "100000.00",
+   "prop_city": "GAINESVILLE",
+   "prop_line1": "1 TEST LANE",
+   "prop_zip": "76240",
+   "row_key": "Cooke-0000000000000001",
+   "sale_date": "2026-12-01"
+  },
+  {
+   "county": "Cooke",
+   "deed_of_trust_no": "2020-0001",
+   "grantors": "TESTOWNER HOLDINGS LLC",
+   "listing_url": "https://www.co.cooke.tx.us/upload/page/0001/test2.pdf",
+   "mortgagee": null,
+   "notice_key": "0000000000000002",
+   "original_amount": "100000.00",
+   "prop_city": null,
+   "prop_line1": null,
+   "prop_zip": null,
+   "row_key": "Cooke-0000000000000002",
+   "sale_date": "2026-11-03"
+  },
+  {
+   "county": "Cooke",
+   "deed_of_trust_no": null,
+   "grantors": null,
+   "listing_url": "https://www.co.cooke.tx.us/upload/page/0001/test3.pdf",
+   "mortgagee": "TEST BANK",
+   "notice_key": "0000000000000003",
+   "original_amount": null,
+   "prop_city": "GAINESVILLE",
+   "prop_line1": "1 TEST LANE",
+   "prop_zip": "76240",
+   "row_key": "Cooke-0000000000000003",
+   "sale_date": "2026-12-01"
+  }
+ ],
+ "site": "cooke",
+ "urls": [
+  "https://www.co.cooke.tx.us/upload/page/0001/test1.pdf",
+  "https://www.co.cooke.tx.us/upload/page/0001/test2.pdf",
+  "https://www.co.cooke.tx.us/upload/page/0001/test3.pdf"
+ ]
+}

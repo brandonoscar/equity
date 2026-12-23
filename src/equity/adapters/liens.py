@@ -31,9 +31,11 @@ Config keys:
                       from). site_urls: the pages read for each site, '{site}' standing for the
                       key. A site {county, link: regex} instead reads the first document linked
                       on site_page ('{site}' standing for the key) whose href matches (no such
-                      link: no rows, a list taken down); link_year: {into, field, year}
-                      fills the date field `into` with `field`, or, on a document that
-                      prints no date, with January 1 of the year in the file name (the
+                      link: no rows, a list taken down); with all: true it reads every
+                      document linked there (one notice per file; a dead link is skipped),
+                      and `page` is a page of its own instead of site_page; link_year:
+                      {into, field, year} fills the date field `into` with `field`, or, on a
+                      document that prints no date, with January 1 of the year in the file name (the
                       regex's first group: 'EXCESS_(26)'), and `year` with its year. A url
                       holding '{page}' is read for page 1, 2, ... until a page has no rows or
                       repeats the one before (at most max_pages, default 100)
@@ -162,6 +164,7 @@ Config keys:
   enabled             false holds the source out of the registry (say why in the config)
   select              optional field list: fetch only these (keeps free text out)
   date_field          the lien date (docketed / filed); rows without it are skipped
+  first_day           rows dated before this day are skipped (a page that keeps old papers)
   partition           year (default) or month windows on date_field, from first_year; or,
                       arcgis only, oid: windows of oid_window (default 2000) object ids
                       (the first order_by field) from the layer's lowest to its highest id,
@@ -207,7 +210,8 @@ Config keys:
                       later); status: the first map regex (case-blind) the rows' `field`
                       matches, else default, and unknown when its rows disagree. No case,
                       bid, buyer or surplus is written: the lists loaded print none.
-                      sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
+                      sale_type is one of VOCABULARIES[forced_sale.sale_type], or {field,
+                      default}: the type a parser wrote in `field`; each status of
                       [forced_sale.status]; not with surplus. status.field may be left out (a
                       list that prints no status: every sale is default); status.unmatched is
                       the status of a printed text no map regex matches (default: default).
@@ -480,10 +484,13 @@ def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
         return
     statuses = VOCABULARIES[("forced_sale", "status")]
     status = spec.get("status") if isinstance(spec, dict) else None
+    kind = spec.get("sale_type") if isinstance(spec, dict) else None
+    if isinstance(kind, dict):
+        kind = kind.get("default") if kind.get("field") else None
     if (
         surplus
         or not isinstance(spec, dict)
-        or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or kind not in VOCABULARIES[("forced_sale", "sale_type")]
         or not spec.get("date")
         or not isinstance(status, dict)
         or (status.get("map") and not status.get("field"))
@@ -1688,14 +1695,20 @@ class LienAdapter(Adapter):
 
     def _site_link(self, key: str) -> list[tuple[str, str]]:
         """(the link regex's first group, url) of the document one listing site links on its
-        site_page: the first match, or none. Read once per process."""
+        site_page (or its own `page`): the first match, or none; every match when the site has
+        `all: true`. Read once per process."""
         if key not in self._site_links:
-            page = str(self.config["site_page"]).replace("{site}", key)
-            self._site_links[key] = self._links_on(page, str(self.config["sites"][key]["link"]))[:1]
+            spec = self.config["sites"][key]
+            page = str(spec.get("page") or self.config["site_page"]).replace("{site}", key)
+            links = self._links_on(page, str(spec["link"]))
+            every = {url: (k, url) for k, url in links}  # a page can link one file twice
+            self._site_links[key] = list(every.values()) if spec.get("all") else links[:1]
         return self._site_links[key]
 
-    def _listing_page(self, url: str) -> list[dict[str, Any]]:
+    def _listing_page(self, url: str, dead_ok: bool = False) -> list[dict[str, Any]]:
         resp = self.client.get(url)
+        if dead_ok and resp.status in (404, 410):
+            return []  # one of many linked documents was taken down
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
         return self._parse_listing(resp.content)
@@ -1728,6 +1741,8 @@ class LienAdapter(Adapter):
         """Every row of one listing site: each of its pages, a '{page}' url page by page, with
         the site's county, the page url, row_key, split addresses and US dates added."""
         county, urls = self._site(key)
+        site = (self.config.get("sites") or {}).get(key)
+        many = isinstance(site, dict) and bool(site.get("all"))
         rows: list[dict[str, Any]] = []
         for template in urls:
             pages = range(1, int(self.config.get("max_pages", 100)) + 1)
@@ -1735,7 +1750,7 @@ class LienAdapter(Adapter):
             for n in pages if "{page}" in template else [0]:
                 url = template.replace("{page}", str(n))
                 grid = self.config.get("postback_grid")
-                got = self._grid_pages(url, str(grid)) if grid else self._listing_page(url)
+                got = self._grid_pages(url, str(grid)) if grid else self._listing_page(url, many)
                 if not got or got == before:
                     break
                 before = got
@@ -1774,7 +1789,10 @@ class LienAdapter(Adapter):
             rows_l = self.listing_rows(key, int(limit) if limit else None)
             _county, urls = self._site(key)
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
-            page = urls[0] if urls else str(self.config["site_page"]).replace("{site}", key)
+            home = (sites.get(key) or {}).get("page") if isinstance(sites.get(key), dict) else None
+            page = home or (
+                urls[0] if urls else str(self.config["site_page"]).replace("{site}", key)
+            )
             return Fetched(self.source_id, page, datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
@@ -1947,6 +1965,7 @@ class LienAdapter(Adapter):
         groups: dict[str, list[Mapping[str, Any]]] = {}
         amend = cfg.get("amendments")
         amended: dict[str, list[Mapping[str, Any]]] = {}
+        first_day = _date(str(cfg.get("first_day") or ""))
         for raw in json.loads(fetched.content).get("rows") or []:
             row = self._derive(raw)
             if cfg.get("listed_on"):  # a current list with no per-row date: the fetch date
@@ -1966,6 +1985,8 @@ class LienAdapter(Adapter):
                 and (due > fetched.retrieved_at.date() - timedelta(days=int(grace)))
             ):
                 continue  # a current bill, not yet delinquent: a balance, not a debt
+            if first_day and due is not None and due < first_day:
+                continue
             if uid_raw and due is not None:
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
@@ -2072,8 +2093,11 @@ class LienAdapter(Adapter):
         spec = self.config["forced_sale"]
         dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
         found = {self._sale_status(r) for r in rows}
+        kind = spec["sale_type"]
+        if isinstance(kind, dict):
+            kind = _text(rows[0].get(kind["field"])) or kind["default"]
         return ctx.fact(
-            "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,
+            "forced_sale", sale_uid=uid, sale_type=kind, parcel_uid=lot,
             case_uid=None, foreclosed_uid=uid, foreclosing_party_id=None,
             status=found.pop() if len(found) == 1 else "unknown",
             scheduled_on=max(dates) if dates else None, held_on=None, opening_bid=None,
