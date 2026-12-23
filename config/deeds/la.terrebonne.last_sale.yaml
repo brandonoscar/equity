@@ -1,0 +1,31 @@
+source_id: la.terrebonne.last_sale
+state: LA
+county_fips: "22109"
+# Terrebonne Parish LA assessor's parcel layer: each parcel's last sale, read only where it has a
+# price above zero (counts on 2026-12-23: 55552 rows, 13061 with a price and a sale date in the
+# window). Book and Page are the conveyance references; Qualified is the assessor's flag, kept in
+# the source record. A parcel in several polygons repeats its sale (one instrument). No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration, linked to 22109-<ParcelNumber>: the la.terrebonne.parcels key (that layer's config
+# is on branch claude/county-parcels-r2-1797615061 and does not carry the price). Only sales dated
+# 2016-12-11 on are read (the project's data window).
+api: arcgis
+layer_url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer/0
+where: "SalesPrice > 0 AND SaleDate >= DATE '2016-12-11'"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, SalesPrice, Book, Page, Qualified]
+date_field: SaleDate
+partition: year
+first_year: 2016     # the data window starts 2016-12-11 (see where)
+uid: [ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: Terrebonne Parish LA assessor last sale
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "22109"}   # = la.terrebonne.parcels parcel_id
+terms:
+  url: https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer
+  summary: "Terrebonne Parish Consolidated Government ArcGIS Server, 'Assessor' folder, public feature service, no login, token or fee. Service, layer and item-info descriptions, copyright and licence text are empty (read 2026-12-18 on branch claude/county-parcels-r2-1797615061); no use-constraint, resale, redistribution or automated-access text found. gis.tpcg.org/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free
