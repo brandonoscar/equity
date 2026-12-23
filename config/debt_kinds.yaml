@@ -438,6 +438,7 @@ sources:
   ny.nassau.delinquent_school_taxes: tax_delinquency
   il.lake.sheriff_sales: foreclosure
   il.kane.sheriff_sales: foreclosure
+  il.adams.sheriff_sales: foreclosure
   mn.stearns.sheriff_sales: foreclosure
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
