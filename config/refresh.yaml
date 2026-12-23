@@ -379,7 +379,7 @@ rules:
               oh.auglaize.municipal_civil_judgments,
               oh.columbiana.judgment_liens, oh.columbiana.municipal_civil_judgments,
               oh.warren.county_civil_judgments, oh.warren.judgment_liens,
-              oh.wayne.municipal_civil_judgments,
+              oh.wayne.judgment_liens, oh.wayne.municipal_civil_judgments,
               oh.butler_area1.county_civil_judgments, oh.butler_area2.county_civil_judgments,
               oh.butler_area3.county_civil_judgments,
               oh.cambridge.municipal_civil_judgments, oh.coshocton.municipal_civil_judgments,

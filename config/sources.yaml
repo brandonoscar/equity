@@ -94,6 +94,8 @@ oh.warren.county_civil_judgments:
   min_interval_s: 2.5
 oh.warren.judgment_liens:
   min_interval_s: 2.5
+oh.wayne.judgment_liens:
+  min_interval_s: 2.5
 oh.wayne.municipal_civil_judgments:
   min_interval_s: 2.5
 # More Ohio courts on CaseLook (src/equity/adapters/caselook_courts.py): one search per filing day,

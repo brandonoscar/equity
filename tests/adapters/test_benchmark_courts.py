@@ -20,7 +20,9 @@ from tests.test_adapter_contract import ADAPTER_FIXTURES, check_contract
 
 LIENS, NO_ADDRESS = "oh.columbiana.judgment_liens", "oh.warren.judgment_liens"
 CIVIL = "oh.wayne.municipal_civil_judgments"
-TYPES = ("JUDGMENT LIEN", "CERT OF JUDG", "CIVIL (MUNI)", "SMALL CLAIMS", "CRIMINAL (MUNI)")
+MIXED = "oh.wayne.judgment_liens"  # certificates among other miscellaneous cases
+TYPES = ("JUDGMENT LIEN", "CERT OF JUDG", "CIVIL (MUNI)", "SMALL CLAIMS", "CRIMINAL (MUNI)",
+         "MISC CIVIL CP")
 LIBRARY = '<script src="https://www.google.com/recaptcha/api.js"></script>'
 BOX = '<div class="g-recaptcha" data-sitekey="x"></div>'
 FORM = (
@@ -267,6 +269,35 @@ def test_a_certificate_with_addresses_and_a_creditor_that_is_not_kept() -> None:
     data = json.loads(raw.content)
     assert data["left_out"]["creditor"] == 1 and len(data["cases"]) == 1
     assert "address" in {r.table for r in a.normalize(raw)}
+
+
+def test_a_court_that_names_creditors_and_debtors_and_mixes_case_types() -> None:
+    creditor, debtor = ("CREDITOR", "TEST BANK"), ("DEBTOR", "TESTOWNER, ANN")
+    released = ("1/16/2025", "RELEASE OF CERTIFICATE OF JUDGMENT")
+    site = Site({
+        "2019 CVCJ-X 1": case(parties=(creditor, debtor), cause="CERTIFICATE OF JUDGMENT/STATE"),
+        "2019 CVCJ-X 2": case(released, parties=(creditor, debtor, BOB), status="CLOSED",
+                              cause="CERTIFICATE OF JUDGMENT"),
+        "2019 CVCJ-X 3": case(cause="MISCELLANEOUS CASES"),
+    })  # fmt: skip
+    a = site.adapter(MIXED)
+    raw = a.fetch(FetchRequest({"day": "2019-06-04"}))
+    data = json.loads(raw.content)
+    assert data["left_out"]["other_type"] == 1 and len(data["cases"]) == 2
+    rows = list(a.normalize(raw))
+    tables = [x.table for x in rows]
+    assert tables.count("judgment") == 2 and tables.count("judgment_obligor") == 3
+    assert tables.count("claim_holder") == 2 and "address" in tables
+    assert [x.row["event_date"] for x in rows if x.table == "judgment_event"] == [date(2025, 1, 16)]
+
+
+@pytest.mark.parametrize(
+    ("said", "side"),
+    [("DEBTOR", "Defendant"), ("CREDITOR", "Plaintiff"), ("PRIMARY DEF.", "Defendant"),
+     ("CREDITOR ATTORNEY", ""), ("JUDGE", ""), ("EMPLOYER", "")],
+)  # fmt: skip
+def test_the_side_a_party_is_on(said: str, side: str) -> None:
+    assert bc.side_of(said) == side
 
 
 def test_every_page_of_the_list_is_read() -> None:

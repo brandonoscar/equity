@@ -21,8 +21,9 @@ Two kinds of court (config `kind`):
   debtor's land in the county (ORC 2329.02). No page prints an amount (it is only in the scanned
   certificate, which is not read), so the judgment is kept without one. Warren County's pages
   show no address either, so its list of rows is all that is read; the docket is opened only for
-  a closed certificate, for the day it was released. Columbiana County's case page is read for
-  the addresses (config `addresses`).
+  a closed certificate, for the day it was released. Columbiana's and Wayne's case pages are
+  read for the addresses (config `addresses`). Wayne files certificates among other
+  miscellaneous cases, so only the case types that match config `causes` are kept.
 * trial (municipal and county courts): a judgment is a docket entry that says who won, with the
   amount, costs and interest it states. An entry that grants a judgment without an amount is kept
   for a money claim only (data_issue 'judgment_amount_unread', with the amount claimed); in an
@@ -165,23 +166,25 @@ _SMALL = re.compile(r"SMALL CLAIM|\(SC\)", re.IGNORECASE)
 @dataclass(frozen=True)
 class BenchmarkConfig(CaseLookConfig):
     addresses: bool = True  # whether the case page is worth opening for a lien
+    causes: re.Pattern[str] | None = None  # the case types kept, where a court type mixes them
 
 
 def load(path: Path) -> BenchmarkConfig:
     base = load_config(path)
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return BenchmarkConfig(**vars(base), addresses=bool(d["addresses"]))
+    causes = re.compile(d["causes"]) if d.get("causes") else None
+    return BenchmarkConfig(**vars(base), addresses=bool(d["addresses"]), causes=causes)
 
 
 # -- pages ----------------------------------------------------------------------------------
 def side_of(said: str) -> str:
-    """'PRIMARY DEF.' -> 'Defendant'; '' for judges, attorneys, employers and others."""
+    """'PRIMARY DEF.' or 'DEBTOR' -> 'Defendant'; '' for judges, attorneys, employers and others."""
     word = said.upper()
     if re.search(r"ATT|JUDGE", word):
         return ""
-    if re.search(r"\bDEF", word):
+    if re.search(r"\bDEF|\bDEBTOR", word):
         return "Defendant"
-    return "Plaintiff" if re.search(r"\bPL(?:AIN|T)", word) else ""
+    return "Plaintiff" if re.search(r"\bPL(?:AIN|T)|\bCREDITOR", word) else ""
 
 
 def listed_party(row: Mapping[str, Any]) -> dict[str, str] | None:
@@ -391,6 +394,10 @@ class BenchmarkCourt(CaseLook):
         body = super()._day(day, limit, read, failed)
         for case in body["cases"]:
             case["filed"] = case["filed"] or f"{day:%m/%d/%Y}"  # a certificate read off the list
+        if (causes := self.config.causes) is not None:
+            of_type = [c for c in body["cases"] if causes.search(c["cause"])]
+            body["left_out"]["other_type"] = len(body["cases"]) - len(of_type)
+            body["cases"] = of_type
         return body
 
     # -- normalizing ------------------------------------------------------------------------

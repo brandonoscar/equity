@@ -78,6 +78,7 @@ sources:
   oh.columbiana.municipal_civil_judgments: court_judgment
   oh.warren.county_civil_judgments: court_judgment
   oh.warren.judgment_liens: court_judgment
+  oh.wayne.judgment_liens: court_judgment
   oh.wayne.municipal_civil_judgments: court_judgment
   # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
   oh.cambridge.municipal_civil_judgments: court_judgment
