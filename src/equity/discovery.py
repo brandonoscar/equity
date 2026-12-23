@@ -98,7 +98,7 @@ def candidates(found: Iterable[dict[str, Any]], known: set[str], today: datetime
 def run(out: Path, client: PoliteClient | None = None, today: datetime | None = None,
         config_dir: Path | None = None) -> dict[str, Any]:  # fmt: skip
     cfg = _load("discovery.yaml", config_dir)
-    client = client or PoliteClient(min_interval_s=1.0)
+    client = client or PoliteClient(min_interval_s=2.0)
     now = today or datetime.now(UTC)
     found: list[dict[str, Any]] = []
     for term in cfg["terms"]:

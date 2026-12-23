@@ -64,7 +64,7 @@ class _CMSList(Adapter):
     npi_field: ClassVar[str] = "NPI"
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=300.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=300.0)
 
     @property
     def url(self) -> str:

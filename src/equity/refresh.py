@@ -341,7 +341,7 @@ def metadata_fetch() -> change_gate.Fetch:
     from equity.adapters.arcgis import get_json
     from equity.adapters.http import PoliteClient
 
-    client = PoliteClient(min_interval_s=1.0, timeout_s=60.0)
+    client = PoliteClient(min_interval_s=2.0, timeout_s=60.0)
     return lambda url, params: get_json(client, url, params)
 
 

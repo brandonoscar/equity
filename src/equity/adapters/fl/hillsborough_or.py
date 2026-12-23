@@ -128,7 +128,7 @@ class HillsboroughOfficialRecords(Adapter):
     single_store: ClassVar[bool] = True
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=120.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=120.0)
 
     def source_row(self) -> Mapping[str, Any]:
         return {
