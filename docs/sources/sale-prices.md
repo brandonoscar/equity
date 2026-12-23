@@ -238,6 +238,8 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | SC | `sc.anderson.property_sales` | `sc.anderson.parcels` | 43,886 sales | `SALEDATE` | `SAPRIC` | book/page | none | none yet |
 | VA | `va.albemarle.property_sales` | `va.albemarle.parcels` | 175,663 rows, every transfer | `saledate` | `saleprice` | book/page | none | `VA-COUNTIES` |
 | WA | `wa.cowlitz.parcel_sales` | `wa.cowlitz.parcels` | 10,959 sales | `SaleDate` | `SalePrice` | excise number | none | none yet |
+| WA | `wa.spokane.property_sales` | `wa.spokane.parcels` | about 153,000 sales, 2015 on | `document_date` | `gross_sale_price` | excise affidavit number | none | `WA` |
+| NC | `nc.forsyth.property_sales` | `nc.statewide.parcels` | 82,707 transfers since 2021 | `XFER_XFERDATE` | `XFER_SALEPRICE` | book, page | none | `NC` |
 
 ## Added in batch 1
 

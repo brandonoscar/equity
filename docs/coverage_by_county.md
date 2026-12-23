@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1733). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1737). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -27,7 +27,7 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | IA | 99 | 11 | 18 | 3 | parcels (10), sales (3), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 13 | 48 | 6 | parcels (13), recorder (8), sales (2), court (2), tax (4), liens (3), other (16) | sales (1), other (5) |
-| IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
+| IN | 92 | 10 | 16 | 3 | parcels (3), sales (1), court (3), tax (6), other (3) | parcels (2), sales (1) |
 | KS | 105 | 9 | 13 | 1 | parcels (7), sales (1), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 8 | 28 | 0 | parcels (7), sales (3), court (2), tax (2), liens (1), other (13) | — |
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | MO | 115 | 11 | 26 | 12 | parcels (8), sales (5), court (1), tax (2), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
-| NC | 100 | 19 | 29 | 2 | parcels (1), recorder (8), sales (2), tax (9), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 19 | 30 | 2 | parcels (1), recorder (8), sales (3), tax (9), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 69 | 4 | parcels (5), recorder (61), sales (1), tax (1), other (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -59,10 +59,10 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | UT | 29 | 6 | 7 | 3 | parcels (5), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 40 | 65 | 4 | parcels (26), sales (25), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 32 | 60 | 11 | parcels (12), recorder (27), sales (5), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 32 | 61 | 11 | parcels (12), recorder (27), sales (6), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
-| WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
+| WY | 23 | 2 | 2 | 1 | parcels (1), tax (1) | parcels (1) |
 
 ## Federal and national sources
 
@@ -540,6 +540,7 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | Delaware County | 18035 | Tax | `in.delaware.tax_sale_results` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Grant County | 18053 | Court cases | `in.grant.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Hamilton County | 18057 | Court cases | `in.hamilton.judgment_dockets` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Kosciusko County | 18085 | Tax | `in.kosciusko.tax_sale_2026` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lake County | 18089 | Parcels / owners | `in.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 18089 | Tax | `in.hammond.tax_sale_2027` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Marion County | 18097 | Parcels / owners | `in.marion.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -854,6 +855,7 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | Cumberland County | 37051 | Other | `nc.fayetteville.code_enforcement` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Durham County | 37063 | Other | `nc.durham.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Forsyth County | 37067 | Recorder index | `nc.forsyth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Forsyth County | 37067 | Sales / transfers | `nc.forsyth.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Forsyth County | 37067 | Tax | `nc.forsyth.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1815,6 +1817,7 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | Snohomish County | 53061 | Other | `wa.everett.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Parcels / owners | `wa.spokane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Recorder index | `wa.spokane.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
+| Spokane County | 53063 | Sales / transfers | `wa.spokane.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Thurston County | 53067 | Parcels / owners | `wa.thurston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Thurston County | 53067 | Recorder index | `wa.thurston.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 53067 | Sales / transfers | `wa.thurston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1885,4 +1888,5 @@ Cost model as the source rows state it: free (1733). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 56 | Parcels / owners | `wy.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Albany County | 56001 | Tax | `wy.albany.tax_sale_2026` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Natrona County | 56025 | Parcels / owners | `wy.natrona.parcels` | arcgis | free | by hand |  |  |  |  |  |

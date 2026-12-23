@@ -8,6 +8,7 @@ county_fips: "39027"
 # 39027-<Parcel_Number>: the oh.clinton.parcels key.
 api: arcgis
 layer_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/cntyparcelsRealPropData_gdb/FeatureServer/0
+where: "Consideration IS NULL OR Consideration < 1000000000"   # one row (sold 2026-01-09) carries its parcel number as the price
 order_by: [OBJECTID]
 select: [OBJECTID, Parcel_Number, Date_Conveyed, Consideration, Deed_Volume, Deed_Page, Valid_Sale]
 date_field: Date_Conveyed

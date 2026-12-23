@@ -2377,8 +2377,9 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
     # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
-    "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
-           "courts": FEDERAL_COURTS},
+    "WY": {"debtors": ["wy.albany.tax_sale_2026"],
+           "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
+           "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
                        "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
@@ -2718,8 +2719,8 @@ STATES: dict[str, dict[str, Any]] = {
     # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",
                        "in.st_joseph.tax_sale", "in.hammond.tax_sale_2027",
-                       "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
-                       "in.morgan.sheriff_sales"],
+                       "in.vanderburgh.tax_sale_2026", "in.kosciusko.tax_sale_2026",
+                       "in.grant.sheriff_sales", "in.morgan.sheriff_sales"],
            "owners": ["in.statewide.parcels", "in.dlgf.parcels", "in.marion.parcels",
                       "in.vanderburgh.parcels", "in.lake.parcels"],
            "parcel_on_lien": True,
@@ -2786,10 +2787,12 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
 # Sales histories (every sale, not only the latest) the same runs read as deeds.
 COUNTY_SALES_HISTORY: dict[str, list[str]] = {
     "CA": ["ca.alameda.ownership_transfers"],
+    "NC": ["nc.forsyth.property_sales"],
     "NE-COUNTIES": ["ne.lancaster.recent_sales"],
     "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.seneca.valid_sales"],
     "OH-COUNTIES": ["oh.lucas.parcel_sales"],
     "VA-COUNTIES": ["va.albemarle.property_sales"],
+    "WA": ["wa.spokane.property_sales"],
 }  # fmt: skip
 for _lists in (COUNTY_LAST_SALES, COUNTY_SALES_HISTORY):
     for _run, _sales in _lists.items():

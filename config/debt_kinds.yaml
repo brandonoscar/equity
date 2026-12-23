@@ -433,6 +433,8 @@ sources:
   ny.albany.delinquent_parcels: tax_delinquency
   in.hammond.tax_sale_2027: tax_delinquency
   in.vanderburgh.tax_sale_2026: tax_delinquency
+  in.kosciusko.tax_sale_2026: tax_delinquency
+  wy.albany.tax_sale_2026: tax_delinquency
   nc.guilford.tax_foreclosures: tax_delinquency
   nc.craven.delinquent_taxes: tax_delinquency
   nc.craven.tax_foreclosures: tax_delinquency
