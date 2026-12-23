@@ -2367,7 +2367,8 @@ STATES: dict[str, dict[str, Any]] = {
     # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
     "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
            "courts": FEDERAL_COURTS},
-    "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
+    "ME": {"debtors": ["me.cushing.unpaid_taxes", "me.cushing.tax_liens_2024"],
+           "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
                        "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land"],
@@ -2580,7 +2581,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.prince_william.parcels", "va.spotsylvania.parcels",
                                "va.suffolk_city.parcels", "va.virginia_beach_city.parcels",
                                "va.williamsburg_city.parcels", "va.york.parcels",
-                               "va.roanoke_county.parcels"],
+                               "va.roanoke_county.parcels", "va.culpeper.parcels",
+                               "va.westmoreland.parcels", "va.wise.parcels"],
                     # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
                     "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
                               "va.lynchburg.last_sale"],
@@ -2635,7 +2637,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
     "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
                                      "ri.cranston.parcels", "ri.warwick.parcels",
-                                     "ri.portsmouth.parcels"],
+                                     "ri.portsmouth.parcels", "ri.foster.parcels"],
            "courts": FEDERAL_COURTS, "registries": ["ri.sos.business"]},
     # New Jersey statewide: the 16 county sheriff-sale lists (defendants at the property
     # address) and the NJ labor judgments against the statewide parcels (owner names
@@ -2716,12 +2718,14 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
            "or.yamhill.last_sale"],
     "PA": ["pa.berks.last_sale", "pa.chester.last_sale", "pa.cumberland.last_sale",
            "pa.franklin.last_sale", "pa.montgomery.last_sale", "pa.york.last_sale"],
-    "RI": ["ri.cranston.last_sale", "ri.portsmouth.last_sale"],
+    "RI": ["ri.cranston.last_sale", "ri.foster.last_sale",
+           "ri.portsmouth.last_sale"],
     "SC": ["sc.beaufort.last_sale", "sc.berkeley.last_sale", "sc.dorchester.last_sale",
            "sc.georgetown.last_sale", "sc.greenville.last_sale", "sc.lexington.last_sale"],
     "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
     "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
-                    "va.chesterfield.last_sale", "va.fauquier.last_sale",
+                    "va.chesterfield.last_sale", "va.culpeper.last_sale",
+                    "va.fauquier.last_sale", "va.new_kent.last_sale",
                     "va.henrico.last_sale", "va.montgomery.last_sale",
                     "va.roanoke_county.last_sale", "va.spotsylvania.last_sale"],
     "WA": ["wa.thurston.last_sale"],

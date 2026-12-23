@@ -290,3 +290,24 @@ row was checked on 2026-12-22 with the declared user agent.
 | Wellesley MA FY25 tax titles notice | Not loaded | A handful of parcels in one notice (2026-12-23) |
 | Haverhill and Watertown MA notices of tax taking, Wellfleet MA tax title page, Oakland ME delinquency notice | Not loaded | The pages found by search answer 404 (2026-12-23) |
 | City of Fairfax VA business license and meals tax lists | Not loaded | Names without amounts |
+| Hancock County ME registry | Out | Acclaim with a reCAPTCHA (2026-12-23) |
+| Salem MA tax title pages | Out | Incapsula bot wall (2026-12-23) |
+| Garrett MD tax sale (`garrett.marylandtaxsale.com`) | Out | Bidder platform behind a login (2026-12-23) |
+| Turner ME tax lists; University of Maine Digital Commons (town reports) | Out | robots.txt disallows the paths (2026-12-23) |
+| Vernon VT town report (`www.vernonvt.org`) | Out | robots.txt disallows the path (2026-12-23) |
+| Wicomico MD tax sale (`wicomicocounty.org`) | Out | robots.txt disallows /220/Tax-Sale (2026-12-23) |
+| Boston and Virginia open data (`data.boston.gov`, `data.virginia.gov`) CKAN API | Out | robots.txt disallows /api/ (2026-12-23) |
+| `risegis.ri.gov` (the host `ri.statewide.parcels` reads) | Out | robots.txt now refuses it; the config on main predates that (2026-12-23) |
+| Corinth VT and Braintree VT town reports | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Norfolk MA notice of tax takings | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Virginia parcel tables at VIMS (`cmap22.vims.edu`, 131 localities) | Held | The tables carry owner names but are the 2022 Q3 state release; the parcel adapter would stamp four-year-old owners with the read date. Needs an as-of date and an owner decision (2026-12-23) |
+| Maryland MDE enforcement actions (Socrata `3mx4-ye7a`, `cjxm-kk5w`) | Not loaded | No usable penalty amount (2026-12-23) |
+| King William VA parcel layer | Not loaded | The public can edit the layer, so its content is not the county's alone (2026-12-23) |
+| Essex VA parcel layer | Out | The item claims the data as proprietary (2026-12-23) |
+| Bath, Grayson VA, City of Fairfax VA and South Kingstown RI parcel layers | Not loaded | No owner field (2026-12-23) |
+| Falls Church VA parcel layer | Not loaded | CC BY-NC-SA licence, and no owner names (2026-12-23) |
+| Moretown, Bridgewater and Holland VT town reports | Not loaded | Delinquent taxpayers named without amounts (2026-12-23) |
+| Tinmouth VT town report | Not loaded | 21 delinquent rows; the wrapped names cannot be read reliably (2026-12-23) |
+| Hartford ME town report | Not loaded | The address answers with a web page, not the PDF (2026-12-23) |
+| Belmont, Douglas, Framingham, Lunenburg, Maynard and Winthrop MA notices of tax taking | Not loaded | One or a few parcels a notice (2026-12-23) |
+| Middletown Springs VT town report | Not loaded | Prints a total only, no named taxpayers (2026-12-23) |

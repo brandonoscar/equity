@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1583). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1593). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -31,9 +31,9 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
-| MA | 14 | 5 | 8 | 4 | tax (6), other (2) | parcels (1), sales (1), tax (2) |
+| MA | 14 | 5 | 9 | 4 | tax (6), other (3) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 10 | 28 | 7 | parcels (9), sales (2), court (2), tax (5), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
-| ME | 16 | 1 | 1 | 2 | sales (1) | parcels (1), sales (1) |
+| ME | 16 | 2 | 3 | 2 | sales (1), tax (2) | parcels (1), sales (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
@@ -51,13 +51,13 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
-| RI | 5 | 2 | 5 | 6 | parcels (1), recorder (1), sales (2), other (1) | parcels (4), business (1), other (1) |
+| RI | 5 | 2 | 6 | 7 | parcels (1), recorder (1), sales (3), other (1) | parcels (5), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 28 | 54 | 4 | parcels (23), sales (11), tax (10), other (10) | other (4) |
+| VA | 133 | 32 | 59 | 4 | parcels (26), sales (13), tax (10), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -614,6 +614,7 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | Hampden County | 25013 | Tax | `ma.springfield.tax_takings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.littleton.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Tax | `ma.lowell.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Middlesex County | 25017 | Other | `ma.cambridge.housing_code_violations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Middlesex County | 25017 | Other | `ma.cambridge.short_term_rentals` | api | free | by hand |  |  |  |  |  |
 | Middlesex County | 25017 | Other | `ma.framingham.unclaimed_checks` | api | free | by hand |  |  |  |  |  |
 | Norfolk County | 25021 | Tax | `ma.randolph.tax_title` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -665,6 +666,8 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 23 | Parcels / owners | `me.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 23 | Sales / transfers | `me.statewide.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Knox County | 23013 | Tax | `me.cushing.tax_liens_2024` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
+| Knox County | 23013 | Tax | `me.cushing.unpaid_taxes` | bulk | free | every 8760 h, rebuild |  |  |  |  |  |
 | Penobscot County | 23019 | Sales / transfers | `me.bangor.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 
 ## MI
@@ -1319,6 +1322,7 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 44 | Parcels / owners | `ri.cranston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Parcels / owners | `ri.foster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.portsmouth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.warwick.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1328,6 +1332,7 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | Providence County | 44007 | Parcels / owners | `ri.providence.parcels` | api | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Recorder index | `ri.cumberland.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 | Providence County | 44007 | Sales / transfers | `ri.cranston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Providence County | 44007 | Sales / transfers | `ri.foster.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Other | `ri.providence.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 
 ## SC
@@ -1548,6 +1553,8 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | Chesterfield County | 51041 | Parcels / owners | `va.chesterfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chesterfield County | 51041 | Sales / transfers | `va.chesterfield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Colonial Heights city | 51570 | Tax | `va.colonial_heights.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Culpeper County | 51047 | Parcels / owners | `va.culpeper.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Culpeper County | 51047 | Sales / transfers | `va.culpeper.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax County | 51059 | Other | `va.fairfax.building_records` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax County | 51059 | Other | `va.fairfax.real_estate_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax city | 51600 | Tax | `va.fairfax_city.delinquent_personal_property` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1567,6 +1574,7 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | Lynchburg city | 51680 | Other | `va.lynchburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.code_violations` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 51121 | Sales / transfers | `va.montgomery.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| New Kent County | 51127 | Sales / transfers | `va.new_kent.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Newport News city | 51700 | Parcels / owners | `va.newport_news_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Parcels / owners | `va.norfolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Sales / transfers | `va.norfolk.property_transfers` | api | free | by hand |  |  |  |  |  |
@@ -1590,7 +1598,9 @@ Cost model as the source rows state it: free (1583). Adapters never log in or pa
 | Virginia Beach city | 51810 | Sales / transfers | `va.virginia_beach.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Virginia Beach city | 51810 | Tax | `va.virginia_beach.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Virginia Beach city | 51810 | Other | `va.virginia_beach.building_permit_applications` | arcgis | free | by hand |  |  |  |  |  |
+| Westmoreland County | 51193 | Parcels / owners | `va.westmoreland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williamsburg city | 51830 | Parcels / owners | `va.williamsburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wise County | 51195 | Parcels / owners | `va.wise.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 51199 | Parcels / owners | `va.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## VT

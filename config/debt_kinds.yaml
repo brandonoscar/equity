@@ -360,6 +360,8 @@ sources:
   ma.randolph.tax_title: tax_lien
   ma.springfield.tax_takings: tax_lien
   ma.methuen.tax_takings: tax_lien
+  me.cushing.unpaid_taxes: tax_delinquency
+  me.cushing.tax_liens_2024: tax_lien
   ma.dor.tax_delinquent_individuals: tax_delinquency
   ma.dor.tax_delinquent_businesses: tax_delinquency
   vt.tax.top100_individuals: tax_delinquency
