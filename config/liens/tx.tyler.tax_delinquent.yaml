@@ -6,7 +6,8 @@ county_fips: "48423"   # Smith County (City of Tyler)
 # accounts; 26 are drawn as several polygons with the same figures). Every row owes over
 # $1,000. No owner name, so a row matches by parcel only. No date per row, so the date is the
 # day the list was read. Unpaid taxes are a lien on the parcel (Tex. Tax Code 32.01); a senior
-# lien, not a judgment. Debt kind: tax_delinquency.
+# lien, not a judgment. The layer does not say who is owed: the Smith County Tax Office is
+# named because it collects the city's taxes (TODO(Brandon): confirm). Debt kind: tax_delinquency.
 api: arcgis
 layer_url: https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Delinquent_Properties/FeatureServer/0
 single_partition: true

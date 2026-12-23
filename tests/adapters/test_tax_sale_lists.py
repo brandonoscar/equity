@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -20,6 +21,7 @@ from equity.adapters.liens import (
     pdf_block_rows,
 )
 from equity.adapters.pdf_table import page_texts
+from equity.refresh import rule_for, rules
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -669,3 +671,33 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_city_lien_and_tax_map_layers_name_the_parcel_and_the_amount() -> None:
+    """Five ArcGIS lists: every row is one lien with an amount, on a parcel, owed to the public
+    body; only Tyler's long-delinquent taxes print no owner."""
+    lists = {
+        "ky.hopkinsville.city_liens": ("STATUTORY_LIEN", "City of Hopkinsville", r"21047-\d"),
+        "nd.ward.tax_foreclosures": ("TAX_LIEN_STATE", "Ward County", r"38101-[A-Z]{2}\w{12}"),
+        "oh.washington_twp.delinquent_taxes":
+            ("TAX_LIEN_STATE", "Montgomery County Treasurer", r"39113-O67\d{9}"),
+        "tx.tyler.tax_delinquent": ("TAX_LIEN_STATE", "Smith County Tax Office", r"48423-R\d{6}"),
+        "tx.tyler.unpaid_liens": ("STATUTORY_LIEN", "City of Tyler", r"48423-R\d{6}"),
+    }  # fmt: skip
+    for sid, (doc_type, creditor, parcel) in lists.items():
+        out = _fixture_rows(sid)
+        inst = [r for t, r in out if t == "instrument"]
+        assert len({r["instrument_uid"] for r in inst}) == len(inst) > 0
+        assert {r["doc_type"] for r in inst} == {doc_type}
+        assert all(r["principal_amount"] > 0 for r in inst), sid
+        links = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+        assert len(links) == len(inst) and all(re.match(parcel, p) for p in links), sid
+        names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+        roles = [(r["role"], names[r["party_id"]]) for t, r in out if t == "instrument_party"]
+        assert {n for role, n in roles if role == "creditor"} == {creditor}
+        assert any(role == "debtor" for role, _ in roles) == (sid != "tx.tyler.tax_delinquent")
+        rule = rule_for(sid, rules())
+        assert rule is not None and (rule.mode, rule.listing_table) == ("listing", "instrument")
+    # The township list says what date it is as of; the others are dated the day they were read.
+    out = _fixture_rows("oh.washington_twp.delinquent_taxes")
+    assert {str(r["recorded_on"]) for t, r in out if t == "instrument"} == {"2026-08-31"}

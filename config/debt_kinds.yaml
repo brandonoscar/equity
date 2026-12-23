@@ -489,6 +489,11 @@ sources:
   oh.franklin.tax_lien_sale: tax_lien
   oh.franklin.delinquent_taxes: tax_delinquency
   oh.greene.delinquent_taxes: tax_delinquency
+  oh.washington_twp.delinquent_taxes: tax_delinquency
+  nd.ward.tax_foreclosures: tax_delinquency
+  tx.tyler.tax_delinquent: tax_delinquency
+  tx.tyler.unpaid_liens: code_enforcement_lien       # purpose not stated on the layer
+  ky.hopkinsville.city_liens: code_enforcement_lien  # purpose not stated on the layer
   oh.lorain.delinquent_taxes: tax_delinquency
   oh.lorain.forfeited_land_sale: tax_delinquency
   oh.medina.delinquent_taxes: tax_delinquency

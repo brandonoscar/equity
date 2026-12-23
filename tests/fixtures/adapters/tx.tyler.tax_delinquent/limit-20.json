@@ -1,0 +1,206 @@
+{
+ "layer": "https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Delinquent_Properties/FeatureServer/0",
+ "rows": [
+  {
+   "ADDRESS": "2907 TEST ST",
+   "AccountNumber": "150000077307026010",
+   "DEVELOPED": "Y",
+   "OBJECTID": 1,
+   "PIN": "R064386",
+   "TotalAmountDue": 5652.73,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "6590 TEST ST",
+   "AccountNumber": "150000077306014010",
+   "DEVELOPED": "Y",
+   "OBJECTID": 2,
+   "PIN": "R064374",
+   "TotalAmountDue": 1129.86,
+   "YearsDelinquent": 7,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1528 TEST ST",
+   "AccountNumber": "150000077306014010",
+   "DEVELOPED": "Y",
+   "OBJECTID": 3,
+   "PIN": "R064374",
+   "TotalAmountDue": 1129.86,
+   "YearsDelinquent": 7,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "5732 TEST ST",
+   "AccountNumber": "150000077307016000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 8,
+   "PIN": "R064376",
+   "TotalAmountDue": 6290.49,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "726 TEST ST",
+   "AccountNumber": "150000076400006000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 15,
+   "PIN": "R064180",
+   "TotalAmountDue": 4607.21,
+   "YearsDelinquent": 9,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "3519 TEST ST",
+   "AccountNumber": "150000077303010000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 16,
+   "PIN": "R064355",
+   "TotalAmountDue": 2288.01,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1113 TEST ST",
+   "AccountNumber": "150000076600047000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 18,
+   "PIN": "R064221",
+   "TotalAmountDue": 14113.8,
+   "YearsDelinquent": 7,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "6461 TEST ST",
+   "AccountNumber": "150000076700056000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 23,
+   "PIN": "R064230",
+   "TotalAmountDue": 7138.13,
+   "YearsDelinquent": 17,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "7923 TEST ST",
+   "AccountNumber": "150000076300095000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 28,
+   "PIN": "R064167",
+   "TotalAmountDue": 12273.75,
+   "YearsDelinquent": 13,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "4374 TEST ST",
+   "AccountNumber": "150000076300096000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 29,
+   "PIN": "R064168",
+   "TotalAmountDue": 8478.08,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "2514 TEST ST",
+   "AccountNumber": "150000076300096000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 30,
+   "PIN": "R064168",
+   "TotalAmountDue": 8478.08,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1067 TEST ST",
+   "AccountNumber": "150000121800010000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 35,
+   "PIN": "R073955",
+   "TotalAmountDue": 19481.78,
+   "YearsDelinquent": 19,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "6298 TEST ST",
+   "AccountNumber": "150000068703003000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 51,
+   "PIN": "R062095",
+   "TotalAmountDue": 4183.46,
+   "YearsDelinquent": 8,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1535 TEST ST",
+   "AccountNumber": "150000050216010000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 63,
+   "PIN": "R056470",
+   "TotalAmountDue": 9596.85,
+   "YearsDelinquent": 12,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1786 TEST ST",
+   "AccountNumber": "150000076000198000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 68,
+   "PIN": "R064111",
+   "TotalAmountDue": 4124.84,
+   "YearsDelinquent": 8,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "7933 TEST ST",
+   "AccountNumber": "150000076900160000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 71,
+   "PIN": "R064275",
+   "TotalAmountDue": 1448.7,
+   "YearsDelinquent": 6,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "1622 TEST ST",
+   "AccountNumber": "150000050216006000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 77,
+   "PIN": "R056466",
+   "TotalAmountDue": 6021.5,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "7205 TEST ST",
+   "AccountNumber": "150000076100182000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 78,
+   "PIN": "R064121",
+   "TotalAmountDue": 7009.08,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "3364 TEST ST",
+   "AccountNumber": "150000050213023000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 79,
+   "PIN": "R056433",
+   "TotalAmountDue": 12906,
+   "YearsDelinquent": 24,
+   "ZIPCODE": 75702
+  },
+  {
+   "ADDRESS": "7324 TEST ST",
+   "AccountNumber": "150000076100183000",
+   "DEVELOPED": "Y",
+   "OBJECTID": 82,
+   "PIN": "R064122",
+   "TotalAmountDue": 7958.9,
+   "YearsDelinquent": 5,
+   "ZIPCODE": 75702
+  }
+ ],
+ "where": "1=1"
+}

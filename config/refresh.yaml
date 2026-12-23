@@ -121,6 +121,13 @@ rules:
     every_hours: 168
     mode: listing
     listing_table: instrument
+  # City lien and long-delinquent tax map layers replaced in place now and then: a weekly
+  # dated snapshot.
+  - match: [ky.hopkinsville.city_liens, nd.ward.tax_foreclosures,
+            oh.washington_twp.delinquent_taxes, tx.tyler.tax_delinquent, tx.tyler.unpaid_liens]
+    every_hours: 168
+    mode: listing
+    listing_table: instrument
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
