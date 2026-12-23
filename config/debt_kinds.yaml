@@ -112,6 +112,7 @@ sources:
   pa.cumberland.civil_judgments: court_judgment
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
+  oh.hancock.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment
   oh.meigs.judgment_liens: court_judgment
   oh.washington.judgment_liens: court_judgment

@@ -161,6 +161,8 @@ oh.allen.judgment_liens:
   min_interval_s: 3.0
 oh.auglaize.judgment_liens:
   min_interval_s: 3.0
+oh.hancock.judgment_liens:
+  min_interval_s: 3.0
 oh.meigs.judgment_liens:
   min_interval_s: 3.0
 oh.washington.judgment_liens:
