@@ -17,6 +17,7 @@ debtor can also have several rows on a list, for different taxes or periods. So 
 a row are the ones that make up its own total, and their types and periods identify the row; when no
 lines do, all of them are kept and the total identifies it.
 'Offc./Partner' is the department's label for a business's tax owed by an officer or partner.
+A foreign address keeps its street and city; its region and postal code are in the source record.
 The spouse-or-trade-name column does not say which it is, so it is an 'other' party.
 """
 
@@ -49,6 +50,9 @@ TABLE = "Dc-l5"
 COLUMNS = ("Name", "Spouse/DBA", "Amount Due")
 INCOME = "Indiv Income"
 PAGES_A_FETCH = 4
+STATES = frozenset(re.findall(
+    "..", "ALAKAZARCACOCTDEDCFLGAHIIDILINIAKSKYLAMEMDMAMIMNMSMOMTNENVNHNJNMNYNCNDOHOKORPARISCSDTN"
+    "TXUTVTVAWAWVWIWYPRVIGUASMPAAAEAP"))  # fmt: skip
 
 CONFIG = LienConfig({
     "source_id": "co.dor.delinquent_taxpayers",
@@ -94,8 +98,8 @@ def parse_debtor(page: str) -> dict[str, Any]:
     keys = list(values)
     at = keys.index(ids["Address"])
     address = [values[k] for k in keys[at : at + 5]]
-    if len(address) != 5 or not re.fullmatch(r"([A-Z]{2})?", address[3]):
-        raise PageChanged("the address fields are not in the order expected")
+    if len(address) != 5:
+        raise PageChanged("the address has other fields")
     lines = [{"tax_type": row.cells[0], "period": row.cells[1], "amount_due": money(row.cells[2])}
              for row in rows(page)
              if row.table != TABLE and len(row.cells) == 3 and row.cells[0]]  # fmt: skip
@@ -120,6 +124,10 @@ def own_lines(
     return None
 
 
+def us_address(region: str, postal: str) -> bool:
+    return region in STATES and re.fullmatch(r"\d{5}(\d{4})?", postal) is not None
+
+
 def _iso(printed: str) -> str | None:
     m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", printed)
     return f"{m[3]}-{m[1]}-{m[2]}" if m else None
@@ -129,7 +137,8 @@ def debtor_row(which: str, shown: dict[str, str], opened: dict[str, Any]) -> dic
     """One debtor's compact row, from its line in the list and its opened view."""
     if opened["name"] != shown["Name"]:
         raise PageChanged("the opened debtor is not the one pressed")
-    street, street2, city, state, zipc = opened["address"]
+    street, street2, city, region, postal = opened["address"]
+    here = us_address(region, postal)
     total = money(shown["Amount Due"])
     matched = own_lines(which, total, opened["lines"])
     lines = opened["lines"] if matched is None else matched
@@ -137,8 +146,8 @@ def debtor_row(which: str, shown: dict[str, str], opened: dict[str, Any]) -> dic
     return {
         "list": which, "name": shown["Name"], "other_name": shown["Spouse/DBA"] or None,
         "street": street or None, "street2": street2 or None, "city": city or None,
-        "state": state or None,
-        "zip": zipc[:5] if re.fullmatch(r"\d{5}(\d{4})?", zipc) else zipc or None,
+        "state": region if here else None, "zip": postal[:5] if here else None,
+        "foreign_region": None if here else f"{region} {postal}".strip() or None,
         "amount_due": total, "unmatched_total": total if matched is None else None,
         "tax_types": "; ".join(sorted({x["tax_type"] for x in lines})) or "Delinquent tax",
         "first_period": periods[0] if periods else None,
@@ -183,6 +192,8 @@ class ColoradoDelinquentTaxpayers(LienAdapter):
                 opened.append(debtor_row(which, row, parse_debtor(str(answer.get("html") or ""))))
         if not opened:
             raise PageChanged(f"{which}, page {first}: no debtors")
+        if sum(r["zip"] is not None for r in opened) * 2 < len(opened):
+            raise PageChanged("the address fields are not in the order expected")
         return Fetched(self.source_id, BASE, datetime.now(UTC), 200,
                        canonical_json({"list": which, "page": first, "rows": opened}),
                        "application/json")  # fmt: skip

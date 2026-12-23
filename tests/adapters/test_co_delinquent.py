@@ -16,8 +16,10 @@ from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.co_delinquent import (
     ColoradoDelinquentTaxpayers,
     PageChanged,
+    debtor_row,
     own_lines,
     parse_debtor,
+    us_address,
 )
 from equity.adapters.tyler_selfservice import SessionTransport
 
@@ -28,12 +30,13 @@ LISTED = {
     2: ("TESTOWNER A. ONE", "TESTOWNER SPOUSE", "100.00"),
     3: ("TESTOWNER A. ONE", "TESTOWNER SPOUSE", "999.00"),
 }
-ADDRESS = ("1 TEST ST", "UNIT 2", "DENVER", "CO", "802020001")
+ADDRESS = {"street": "1 TEST ST", "street2": "UNIT 2", "city": "DENVER", "state": "CO",
+           "zip": "802020001"}  # fmt: skip
 
 
-def _page(opened: int | None = None, last: str = "Amount Due", state: str = "CO") -> str:
+def _page(opened: int | None = None, last: str = "Amount Due") -> str:
     name = LISTED[opened][0] if opened else ""
-    values = (name, "", *ADDRESS[:3], state, ADDRESS[4]) if opened else ("",) * 7
+    values = (name, "", *ADDRESS.values()) if opened else ("",) * 7
     labels = ("Name", "", "Address", "", "", "", "")
     fields = "".join(
         f'<span id="caption2_Dc-{i}5" class="CTE">{label}</span>'
@@ -119,12 +122,23 @@ def test_a_list_keeps_its_own_kind_of_tax() -> None:
     assert own_lines("persons", "1.00", lines) is None
 
 
+def test_a_foreign_address_is_kept() -> None:
+    page = parse_debtor(_page(1))
+    page["address"] = ["1 TEST ST", "", "TEST CITY", "01", "2904"]
+    shown = {"Name": "TESTOWNER A. ONE", "Spouse/DBA": "", "Amount Due": "150.25"}
+    row = debtor_row("persons", shown, page)
+    assert (row["city"], row["state"], row["zip"]) == ("TEST CITY", None, None)
+    assert row["foreign_region"] == "01 2904"
+    assert us_address("CO", "80202") and not us_address("ON", "M5V2T6")
+
+
 def test_a_changed_page_stops_the_load(monkeypatch: pytest.MonkeyPatch) -> None:
     with pytest.raises(PageChanged, match="name or address"):
         parse_debtor("<p>nothing</p>")
-    with pytest.raises(PageChanged, match="order expected"):
-        parse_debtor(_page(1, state="Denver"))
     _site(monkeypatch)
+    monkeypatch.setitem(ADDRESS, "state", "DENVER")
+    with pytest.raises(PageChanged, match="order expected"):
+        ColoradoDelinquentTaxpayers().fetch(FetchRequest({"list": "persons", "page": "1"}))
     monkeypatch.setitem(LISTED, 1, ("SOMEONE", "", "150.25"))
     a = ColoradoDelinquentTaxpayers()
     with pytest.raises(PageChanged, match="no debtors"):
