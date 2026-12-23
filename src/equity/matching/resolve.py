@@ -2372,7 +2372,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land",
                        "mn.goodhue.delinquent_taxes", "mn.washington.delinquent_taxes",
-                       
+                       "mn.carlton.delinquent_taxes",
                        
                        "mn.dor.revoked_sales_tax_permits"],
            "owners": ["mn.statewide.parcels", "mn.metro.parcels", "mn.beltrami.parcels",
