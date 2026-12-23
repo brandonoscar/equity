@@ -216,12 +216,6 @@ nm.rio_arriba.recorder_index:
   min_interval_s: 3.0
 tx.potter.recorder_index:
   min_interval_s: 3.0
-pa.lancaster.recorder_index:
-  min_interval_s: 3.0
-pa.lackawanna.recorder_index:
-  min_interval_s: 3.0
-pa.beaver.recorder_index:
-  min_interval_s: 3.0
 
 # Recorder indexes searched one recording day at a time with no name (src/equity/adapters/
 # day_index.py and its vendors bis_lookup.py (NC), edoctec_records.py (TX) and duprocess.py (MS);

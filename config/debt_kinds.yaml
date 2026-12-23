@@ -131,9 +131,6 @@ sources:
   ok.oklahoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   nm.rio_arriba.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.potter.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
-  pa.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
-  pa.lackawanna.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
-  pa.beaver.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
