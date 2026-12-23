@@ -11,7 +11,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 359 | 46 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 43 | 18 | 1 | — |
-| 6 | `surplus_funds` Surplus funds | yes | 28 | 10 | 1 | — |
+| 6 | `surplus_funds` Surplus funds | yes | 30 | 11 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 149 | 17 | 1 | — |
@@ -88,7 +88,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.imperial.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.santa_cruz.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.chatham.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds` and 16 more | AZ, CA, FL, GA, MD, NV, OH, PA, TX, WA |
+| `excess_proceeds_list` | source_records | ok | `ar.cosl.excess_proceeds`, `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.imperial.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.santa_cruz.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.chatham.excess_funds`, `ga.clarke.excess_funds` and 18 more | AR, AZ, CA, FL, GA, MD, NV, OH, PA, TX, WA |
 
 Lists published by the holder (county) only; rows often name the parcel, not the former owner. Each list row loads as a forced_sale; the derived facts on it (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what these lists do not print (the enforced lien, the sale date, a claim deadline), so they are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 

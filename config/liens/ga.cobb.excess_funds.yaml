@@ -1,0 +1,37 @@
+source_id: ga.cobb.excess_funds
+state: GA
+county_fips: "13067"   # Cobb County (Marietta)
+# Cobb County GA Tax Commissioner excess funds list (a one-page text PDF, updated monthly):
+# sale date, purchaser, owner, parcel, the money left after the taxes and whether a claim is
+# pending (O.C.G.A. 48-4-5). It is owed to former owners and lienholders, so each row is OTHER
+# with the owner as role 'other' (a possible claimant, not a debtor); the purchaser and the
+# pending flag are kept in the raw row. The file's name changes each month.
+api: pdf
+url: https://cms9files.revize.com/cobbcounty/Excess%20Funds%20for%20web%20site%20Excel%20Template%20Seal_December%202026.pdf
+link_from:
+  page: https://www.cobbtax.gov/property/delinquent_taxes/index.php
+  pattern: '^Excess Funds for web .*\.pdf$'
+header: Date of Sale
+pdf_columns:
+  names: [sale_date, purchaser, owner, parcel_id, excess, claim_pending]
+  cuts: [128, 300, 490, 575, 655]
+  require: {sale_date: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$', excess: '[0-9]'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_id, sale_date]
+doc_type: OTHER
+doc_type_raw: Cobb County GA tax sale excess funds
+amount: excess
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Cobb County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "13067"}
+extra_pii: [purchaser]
+terms:
+  url: https://www.cobbtax.gov/property/delinquent_taxes/index.php
+  summary: "Cobb County GA Tax Commissioner excess funds list, a free text PDF linked from the Delinquent Taxes page, no login, CAPTCHA or fee; the page's disclaimer is about legal advice, with no limit on automated access, reuse or commercial use (read 2026-12-23). www.cobbtax.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md); cms9files.revize.com/robots.txt allows the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

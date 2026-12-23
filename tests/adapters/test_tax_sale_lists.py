@@ -813,3 +813,29 @@ def test_calhoun_sc_overages_name_the_taxpayer_and_the_parcel() -> None:
         re.fullmatch(r"45017-[0-9]{10,12}(\.[0-9]{2})?", p) for p in lots
     )
     assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+def test_arkansas_excess_proceeds_find_the_county_by_its_first_letters() -> None:
+    out = _fixture_rows("ar.cosl.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert {r["doc_type"] for r in inst} == {"OTHER"}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 12 and all(uid.startswith("05") for uid in lots)
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"state"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+def test_arkansas_county_codes_cover_every_county_once() -> None:
+    aliases = load_lien_config(LIENS_DIR / "ar.cosl.excess_proceeds.yaml")["county_aliases"]
+    assert len(aliases) == len(set(aliases.values())) == 75
+    assert aliases["STFR"] == "St. Francis" and aliases["HOT"] == "Hot Spring"
+
+
+def test_cobb_ga_excess_funds_name_the_owner_not_the_purchaser() -> None:
+    out = _fixture_rows("ga.cobb.excess_funds")
+    assert len({r["instrument_uid"] for t, r in out if t == "instrument"}) == 12
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 12 and all(uid.startswith("13067") for uid in lots)
+    assert len([r for t, r in out if t == "instrument_party"]) == 24  # owner and holder
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
