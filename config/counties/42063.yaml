@@ -20,18 +20,23 @@ fields:
   situs_line1: COMBINED_S
   situs_state: {const: PA}
   land_use_code: LAND_USE_C
-  # The last deed's recorder instrument number in its year-number form (DEED_REF '2013-245296'),
-  # dated by the sale date SALE_DATE (MM/DD/YYYY text, blank on most rows), not documented as
-  # the recording date. Written as an instrument (DEED, no parties, no price) linked to the
-  # parcel. DEED_REF also holds book-page forms ('1141-000027'); only a first part of 1900 or
-  # more followed by six digits counts as the year form: on the dated rows it equals the sale
-  # year on 98% (most others one year later), and every book number seen is below 1900. The
-  # book-page rows (939 dated) write nothing.
-  deed_number: DEED_REF
+  # The last deed from DEED_REF, dated by the sale date SALE_DATE (MM/DD/YYYY text, blank on
+  # most rows), not documented as the recording date, and written as an instrument (DEED, no
+  # parties, no price) linked to the parcel. DEED_REF holds the recorder instrument number in
+  # its year-number form ('2013-245296'; read by the match spec) or a book-page form
+  # ('1141-000027'; split by deed_ref_pattern). A first part of 1900 or more followed by six
+  # digits is the year form: on the dated rows it equals the sale year on 98% (most others one
+  # year later), and every book number seen is below 1900. Book numbers track the sale year
+  # through 1999 (book 1167 in 1999); on rows sold from 2000 they do not (books 1100-1170 on
+  # sales of 2000-2009, most dated in January), so they are a previous deed's reference:
+  # deed_number_from 2000-01-01 reads book-page only before 2000, the number only from 2000.
+  deed_ref: DEED_REF
+  deed_number: {match: DEED_REF, pattern: '((?:19|20)\d{2}-\d{6})'}
   deed_date: {mdyyyy: SALE_DATE}
-deed_number_pattern: '(19|20)\d{2}-\d{6}'
-deed_label: "last deed of record (DEED_REF year-number; dated by the sale date SALE_DATE)"
-value_basis: "Values are not mapped: the layer carries both OLD_MV_* and NEW_MV_* (old and new market values of the county's reassessment) and NEW_FMV_* / NEW_C_G_* figures, with an export date (EXPORT_DAT, 2021-05-05) and no roll-year field saying which set a given tax year used. DEED_REF ('1141-000027', '2013-245296') mixes book-page and year-instrument forms: the year-instrument form is written as the last deed dated by SALE_DATE, the sale date (not documented as the recording date); the book-page form and SALE_PRICE are not mapped."
+deed_ref_pattern: '^(?P<book>1[0-8]\d{2}|0\d{3}|\d{1,3})-(?P<page>\d{6})$'
+deed_number_from: "2000-01-01"
+deed_label: "last deed of record (DEED_REF year-number from 2000, book-page before; dated by the sale date SALE_DATE)"
+value_basis: "Values are not mapped: the layer carries both OLD_MV_* and NEW_MV_* (old and new market values of the county's reassessment) and NEW_FMV_* / NEW_C_G_* figures, with an export date (EXPORT_DAT, 2021-05-05) and no roll-year field saying which set a given tax year used. DEED_REF ('1141-000027', '2013-245296') mixes book-page and year-instrument forms: the year-instrument form on sales from 2000 and the book-page form on earlier sales are written as the last deed dated by SALE_DATE, the sale date (not documented as the recording date); SALE_PRICE is not mapped."
 terms:
   url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5
   summary: "Indiana County PA parcels (copyright 'Indiana County, Pennsylvania') served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 43,993 polygons on 2026-12-18. No licence or use-restriction text on the service or layer (read 2026-12-18). mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."

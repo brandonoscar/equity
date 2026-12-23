@@ -25,20 +25,25 @@ fields:
   tax_year: {const: "2020"}   # data last edited 2020-08-24: the 2020 roll values
   assessed_value: prop_val
   deed_ref: deed           # '1495-578' book-page
-  # The last sale's recorder instrument number (doc_number, nine digits: year and sequence,
-  # '200905647'), dated by sale_date (ISO text), not documented as the recording date. Written
-  # as an instrument (DEED, no parties, no price) linked to the parcel, with the deed field's
-  # book-page as published. Only nine-digit numbers count: book-page forms ('0816-43', on
-  # older deeds) and numbers with a '-1' suffix (meaning not
-  # published) write nothing. The number's year equals the sale year on 94% of rows.
-  # 1900-01-01 is the stand-in for no date; dates after the day read (typos) are left out.
-  deed_number: doc_number
+  # The last deed, dated by sale_date (ISO text), not documented as the recording date, and
+  # written as an instrument (DEED, no parties, no price) linked to the parcel. The recorder
+  # moved from books to instrument numbers in late 1998: on rows sold from 1998-12-01 the
+  # nine-digit doc_number (year and sequence, '200905647'; read by the match spec) is the
+  # deed, and on older rows the deed field's book-page. The switch is read off the rows: deed
+  # book numbers track the sale year through November 1998 (books 1984-1988 that month), and
+  # from December nearly every sale has a nine-digit number. A later sale's deed field still
+  # holds an older book-page ('0758-121' on a 2003 sale), or a year-number ('1999-1234'), so
+  # it is not read after the switch; numbers dated before it (sale dates far older than the
+  # number's year) and numbers that are not nine digits (book-page forms, a '-1' suffix
+  # meaning not published) are not read either. 1900-01-01 is the stand-in for no date; dates
+  # after the day read (typos) are left out.
+  deed_number: {match: doc_number, pattern: '(\d{9})'}
   deed_date: sale_date
 deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
-deed_number_pattern: '^\d{9}$'
+deed_number_from: "1998-12-01"
 deed_date_min: "1900-01-02"
-deed_label: "last deed of record (doc_number; dated by the sale date sale_date)"
-value_basis: "land_val / tot_bld_va / prop_val = Clearfield County assessed land, total building and total property values (base-year assessed values, not market value). The copy was last edited 2020-08-24 and has no roll-year field, so tax_year is the constant 2020, not the retrieval year. deed = last deed book-page, split by deed_ref_pattern. doc_number, when a nine-digit instrument number, is written as the last deed dated by sale_date (the sale date, not documented as the recording date; 1900-01-01 = none); its book-page and suffixed forms are not; sale_amoun and grantor are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+deed_label: "last deed of record (doc_number from 1998-12, deed book-page before; dated by the sale date sale_date)"
+value_basis: "land_val / tot_bld_va / prop_val = Clearfield County assessed land, total building and total property values (base-year assessed values, not market value). The copy was last edited 2020-08-24 and has no roll-year field, so tax_year is the constant 2020, not the retrieval year. deed = last deed book-page, split by deed_ref_pattern. doc_number, when a nine-digit instrument number, is written as the last deed dated by sale_date (the sale date, not documented as the recording date; 1900-01-01 = none); rows sold before 1998-12-01 (the switch from books to numbers, read off the rows) are written by the deed book-page instead; doc_number's book-page and suffixed forms are not read; sale_amoun and grantor are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://www.arcgis.com/home/item.html?id=dc750eaaa53f4942b9e98b0e5d821d2a
   summary: "ArcGIS Online org 'North Central Pa Regional Planning & Development' (urlKey NorthCentral, a regional council of governments serving Cameron, Clearfield, Elk, Jefferson, McKean and Potter counties), item 'clearfieldparcel', public hosted feature service, no login, token or fee; 69,274 rows, created and last edited 2020-08-24. No licenseInfo or use restriction on the item (read 2026-12-18). The county's own server (clearfieldco.org) answered HTTP 500 on 2026-12-18. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

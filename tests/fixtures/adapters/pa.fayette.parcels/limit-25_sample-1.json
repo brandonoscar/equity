@@ -11,6 +11,7 @@
    "FID": 1,
    "OWN1": "TESTOWNER F1B547",
    "OWN2": " ",
+   "SALEDATE": "2021-0817",
    "ZIP1": "15012",
    "taxidnum": "01-01-0001"
   },
@@ -25,6 +26,7 @@
    "FID": 2,
    "OWN1": "TESTOWNER F2E3DD",
    "OWN2": "TESTOWNER D05E5D",
+   "SALEDATE": "1992-0611",
    "ZIP1": "15012",
    "taxidnum": "01-01-0002"
   },
@@ -39,6 +41,7 @@
    "FID": 3,
    "OWN1": "TESTOWNER D2D56A",
    "OWN2": " ",
+   "SALEDATE": "2016-0429",
    "ZIP1": "15012",
    "taxidnum": "01-01-0003"
   },
@@ -53,6 +56,7 @@
    "FID": 4,
    "OWN1": "TESTOWNER 8DF85E",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0049"
   },
@@ -67,6 +71,7 @@
    "FID": 5,
    "OWN1": "TESTOWNER 678E46",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0050"
   },
@@ -81,6 +86,7 @@
    "FID": 6,
    "OWN1": "TESTOWNER 819B1D",
    "OWN2": "TESTOWNER DADA72",
+   "SALEDATE": "2068-0101",
    "ZIP1": "33755",
    "taxidnum": "02-06-0051"
   },
@@ -95,6 +101,7 @@
    "FID": 7,
    "OWN1": "TESTOWNER 955C89 LLC",
    "OWN2": "TESTOWNER E4CF43",
+   "SALEDATE": "2068-0101",
    "ZIP1": "19103",
    "taxidnum": "02-06-0052"
   },
@@ -109,6 +116,7 @@
    "FID": 8,
    "OWN1": "TESTOWNER 89EA9F",
    "OWN2": " ",
+   "SALEDATE": "1982-0825",
    "ZIP1": "15401",
    "taxidnum": "02-06-0053"
   },
@@ -123,6 +131,7 @@
    "FID": 9,
    "OWN1": "TESTOWNER 8DF810",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15314",
    "taxidnum": "02-06-0054"
   },
@@ -137,6 +146,7 @@
    "FID": 10,
    "OWN1": "TESTOWNER 061384",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0055"
   },
@@ -151,6 +161,7 @@
    "FID": 11,
    "OWN1": "TESTOWNER 849FB9 LLC",
    "OWN2": " ",
+   "SALEDATE": "2022-1116",
    "ZIP1": "43054",
    "taxidnum": "02-06-0056"
   },
@@ -165,6 +176,7 @@
    "FID": 12,
    "OWN1": "TESTOWNER 711EC7 LLC",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "21742",
    "taxidnum": "02-06-0057"
   },
@@ -179,6 +191,7 @@
    "FID": 13,
    "OWN1": "TESTOWNER 7BDF0B",
    "OWN2": "TESTOWNER 540EFE",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0058"
   },
@@ -193,6 +206,7 @@
    "FID": 14,
    "OWN1": "TESTOWNER F000DA",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0059"
   },
@@ -207,6 +221,7 @@
    "FID": 15,
    "OWN1": "TESTOWNER 5F1F8A",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0061"
   },
@@ -221,6 +236,7 @@
    "FID": 16,
    "OWN1": "TESTOWNER 9CB65E",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0062"
   },
@@ -235,6 +251,7 @@
    "FID": 17,
    "OWN1": "TESTOWNER 7D429B LLC",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15146",
    "taxidnum": "02-06-0063"
   },
@@ -249,6 +266,7 @@
    "FID": 18,
    "OWN1": "TESTOWNER DFE4C0",
    "OWN2": " ",
+   "SALEDATE": "2000-0218",
    "ZIP1": "15417",
    "taxidnum": "02-06-0064"
   },
@@ -263,6 +281,7 @@
    "FID": 19,
    "OWN1": "TESTOWNER DFE4C0",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15417",
    "taxidnum": "02-06-0065"
   },
@@ -277,6 +296,7 @@
    "FID": 20,
    "OWN1": "TESTOWNER F44583",
    "OWN2": " ",
+   "SALEDATE": "2010-0603",
    "ZIP1": "15401",
    "taxidnum": "02-06-0066"
   },
@@ -291,6 +311,7 @@
    "FID": 21,
    "OWN1": "TESTOWNER 04EF65",
    "OWN2": " ",
+   "SALEDATE": "2016-1130",
    "ZIP1": "15417",
    "taxidnum": "02-06-0067"
   },
@@ -305,6 +326,7 @@
    "FID": 22,
    "OWN1": "TESTOWNER F0BB90",
    "OWN2": " ",
+   "SALEDATE": "2018-0907",
    "ZIP1": "15417",
    "taxidnum": "02-06-0068"
   },
@@ -319,6 +341,7 @@
    "FID": 23,
    "OWN1": "TESTOWNER 385FF2",
    "OWN2": " ",
+   "SALEDATE": "2068-0101",
    "ZIP1": "15486",
    "taxidnum": "02-06-0069"
   },
@@ -333,6 +356,7 @@
    "FID": 24,
    "OWN1": "TESTOWNER 1BF4F6",
    "OWN2": " ",
+   "SALEDATE": "2017-1213",
    "ZIP1": "15022",
    "taxidnum": "01-01-0004"
   },
@@ -347,6 +371,7 @@
    "FID": 25,
    "OWN1": "TESTOWNER 89458C",
    "OWN2": " ",
+   "SALEDATE": "2021-0420",
    "ZIP1": "15425",
    "taxidnum": "02-06-0070"
   }

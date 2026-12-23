@@ -23,20 +23,25 @@ fields:
   land_use_code: LANDUSECD
   assessed_value: TOTLASSESS
   tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
-  # The last deed's recorder document number (DEED_BK_PG), dated by DEED_DATE (YYYYMMDD
-  # number; SALE_DATE equal on every row read), not documented as the recording date. Written
-  # as an instrument (DEED, no parties, no price) linked to the parcel. From 2001 the field
-  # holds the document number: seven digits ('6510301'; 2004-2009 eight with a leading zero,
-  # '05469760') and from 2024 eleven, year and sequence ('20260003958'). Before 2001 it holds
-  # the book and page run together without a separator ('3674558', '65920257') or with one
-  # ('3674-558', 'R-790339'), which cannot be split reliably: deed_date_min 2001-01-01 and the
-  # number pattern leave those out (and the 1900-01-01 stand-in for no date, 9,897 rows).
-  deed_number: DEED_BK_PG
+  # The last deed from DEED_BK_PG, dated by DEED_DATE (YYYYMMDD number; SALE_DATE equal on
+  # every row read), not documented as the recording date, and written as an instrument (DEED,
+  # no parties, no price) linked to the parcel. From 2001 the field holds the recorder's
+  # document number: seven digits ('6510301'; 2004-2009 eight with a leading zero,
+  # '05469760') and from 2024 eleven, year and sequence ('20260003958'), read by the match
+  # spec. Before 2001 it holds book and page: with a separator ('3674-558', '4531/647'; split
+  # by deed_ref_pattern) or run together ('3674558', '65920257'), which cannot be split
+  # reliably and look like document numbers, so deed_number_from 2001-01-01 reads no number
+  # before 2001 (and no book-page after it: 28 later rows carry an older book-page). Lettered
+  # forms ('W-70-501', 'T-960502') are not read. 1900-01-01 is the stand-in for no date
+  # (9,897 rows, deed_date_min).
+  deed_ref: DEED_BK_PG
+  deed_number: {match: DEED_BK_PG, pattern: '(0?\d{7}|\d{11})'}
   deed_date: {yyyymmdd: DEED_DATE}
-deed_number_pattern: '0?\d{7}|\d{11}'
-deed_date_min: "2001-01-01"
-deed_label: "last deed of record (DEED_BK_PG document number; dated by DEED_DATE)"
-value_basis: "TOTLASSESS = total assessed value (Lancaster County assesses at 100% of its 2018 base-year values, so this is not current market value); LANDASSESS / BLDGASSESS are its land and building parts and are not mapped (there are no assessed-component canonical columns). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a roll year. DEED_BK_PG is written as the last deed's document number from 2001 on, dated by DEED_DATE (not documented as the recording date); before 2001 it is book and page run together ('65920257') and is not mapped. ACT_319 (Clean and Green), TAX_EXEMPT, SALE_PRICE / SALE_DATE are not mapped."
+deed_ref_pattern: '^(?P<book>\d{3,4})[-/](?P<page>\d{1,4})$'
+deed_number_from: "2001-01-01"
+deed_date_min: "1900-01-02"
+deed_label: "last deed of record (DEED_BK_PG document number from 2001, book-page before; dated by DEED_DATE)"
+value_basis: "TOTLASSESS = total assessed value (Lancaster County assesses at 100% of its 2018 base-year values, so this is not current market value); LANDASSESS / BLDGASSESS are its land and building parts and are not mapped (there are no assessed-component canonical columns). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a roll year. DEED_BK_PG is written as the last deed's document number from 2001 on, and before 2001 as its book and page when they are separated ('3674-558'), dated by DEED_DATE (not documented as the recording date); book and page run together ('65920257') and lettered books are not mapped. ACT_319 (Clean and Green), TAX_EXEMPT, SALE_PRICE / SALE_DATE are not mapped."
 terms:
   url: https://arcgis.co.lancaster.pa.us/arcgis/rest/services/Land_Parcels/MapServer
   summary: "Lancaster County, PA 'Land_Parcels' map service on the county ArcGIS server (iteminfo snippet 'Land Parcels - should be by reference published'); free REST, no login; 189,165 rows on 2026-11-25. Service iteminfo has empty licenseInfo and accessInformation and no copyright text; no license, use restriction or mailing-list clause found. arcgis.co.lancaster.pa.us /robots.txt answers 301 to /portal, which serves the portal home page (HTTP 200 HTML, no robots directives; PoliteClient follows the redirect and parses it as no rules)."

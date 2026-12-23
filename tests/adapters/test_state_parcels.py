@@ -1103,6 +1103,108 @@ def test_deed_number_pattern_keeps_only_matching_document_types(tmp_path: Path) 
                          deed_number_pattern="WD"))  # fmt: skip
 
 
+def test_one_field_writes_book_page_or_number(tmp_path: Path) -> None:
+    """Tioga PA: one column holds book/page on older deeds and an instrument number on newer
+    ones; deed_ref splits the first form and a match spec reads the second."""
+    fields = {"parcel_id": "PID", "deed_ref": "REF",
+              "deed_number": {"match": "REF", "pattern": r"(\d{9})"},
+              "deed_date": {"mdyyyy": "DD"}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                           deed_ref_pattern=r"^(?P<book>\d{1,5})/(?P<page>\d{1,5})$"))
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "REF": "202100228", "DD": "9/29/2021"},
+        {"OID": 2, "PID": "2", "REF": "0381/0775", "DD": "5/2/1988"},
+        {"OID": 3, "PID": "3", "REF": "202000123/45", "DD": "9/29/2020"},  # neither form
+        {"OID": 4, "PID": "4", "REF": "0000/0000", "DD": "1/1/1901"},  # zeros: no reference
+        {"OID": 5, "PID": "5", "REF": "20210022", "DD": "9/29/2021"},  # eight digits
+    ])  # fmt: skip
+    assert [(r["instrument_number"], r["book"], r["page"], r["recorded_on"])
+            for t, r in out if t == "instrument"] == [
+        ("202100228", None, None, date(2021, 9, 29)),
+        (None, "0381", "0775", date(1988, 5, 2))]  # fmt: skip
+    links = {r["parcel_uid"]: r["evidence"]["deed"] for t, r in out if t == "instrument_parcel"}
+    assert links == {"54061-1": "202100228", "54061-2": "0381/0775"}
+
+
+def test_deed_number_from_reads_one_form_per_era(tmp_path: Path) -> None:
+    """Lancaster PA: before the switch the number-like values are book and page run together
+    (not a number) and only a separated book-page counts; from the switch only the number
+    counts, and an older book-page on a later sale is not that deed's."""
+    fields = {"parcel_id": "PID", "deed_ref": "REF",
+              "deed_number": {"match": "REF", "pattern": r"(0?\d{7}|\d{11})"},
+              "deed_date": {"yyyymmdd": "DD"}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                           deed_ref_pattern=r"^(?P<book>\d{3,4})[-/](?P<page>\d{1,4})$",
+                           deed_number_from="2001-01-01"))  # fmt: skip
+    assert cfg.deed_number_from == date(2001, 1, 1)
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "REF": "5626216", "DD": "19980220"},  # run together: nothing
+        {"OID": 2, "PID": "2", "REF": "3674-558", "DD": "19930401"},
+        {"OID": 3, "PID": "3", "REF": "6510301", "DD": "20010507"},
+        {"OID": 4, "PID": "4", "REF": "6270-491", "DD": "20160622"},  # stale book-page
+        {"OID": 5, "PID": "5", "REF": "20260003958", "DD": "20261203"},  # after the day read
+        {"OID": 6, "PID": "6", "REF": "20250008746", "DD": "20250311"},
+    ])  # fmt: skip
+    assert sorted((r["instrument_number"] or "", r["book"], r["page"], r["recorded_on"])
+                  for t, r in out if t == "instrument") == [
+        ("", "3674", "558", date(1993, 4, 1)),
+        ("20250008746", None, None, date(2025, 3, 11)),
+        ("6510301", None, None, date(2001, 5, 7))]  # fmt: skip
+    # A separate book column with a number column: the number wins from the switch on and
+    # the book and page are not written with it.
+    both = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG", "deed_number": "DOC",
+            "deed_date": {"yyyymmdd": "DD"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=both, county={"constant": "061"},
+                                       deed_number_from="1998-12-01")))  # fmt: skip
+    out = _rows(cls, [
+        {"OID": 1, "PID": "1", "BK": "0758", "PG": "121", "DOC": "200314908", "DD": "20030115"},
+        {"OID": 2, "PID": "2", "BK": "1984", "PG": "77", "DOC": "199812345", "DD": "19981102"},
+    ])  # fmt: skip
+    assert sorted((r["instrument_number"] or "", r["book"], r["page"])
+                  for t, r in out if t == "instrument") == [
+        ("", "1984", "77"), ("200314908", None, None)]  # fmt: skip
+    for over, msg in (({"deed_number_from": "2001-13-01"}, "deed_number_from must be"),
+                      ({"deed_number_from": "2001-01-01",
+                        "fields": {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG",
+                                   "deed_date": {"yyyymmdd": "DD"}}},
+                       "deed_number_from needs fields.deed_number")):  # fmt: skip
+        with pytest.raises(StateConfigError, match=msg):
+            load_config(_cfg(tmp_path, **{"fields": fields, "county": {"constant": "061"},
+                                          "deed_ref_pattern": r"^(?P<book>\d+)-(?P<page>\d+)$",
+                                          **over}))
+
+
+def test_parse_yyyy_mmdd() -> None:
+    from equity.adapters.state_parcels import parse_yyyy_mmdd
+
+    assert parse_yyyy_mmdd("2021-0817") == date(2021, 8, 17)
+    assert parse_yyyy_mmdd(" 2024-0229 ") == date(2024, 2, 29)
+    for bad in ("2023-0229", "2021-1301", "2021-0800", "0999-0101", "20210817", "2021-08-17",
+                "21-0817", "17-MAR-92", "2021-817", "", " ", None, 20210817):  # fmt: skip
+        assert parse_yyyy_mmdd(bad) is None, bad
+
+
+def test_yyyy_mmdd_deed_dates_are_read(tmp_path: Path) -> None:
+    """Fayette PA: SALEDATE 'YYYY-MMDD'; BOOK is eight characters wide, so only a shorter value
+    is a whole book and page."""
+    fields = {"parcel_id": "PID", "deed_ref": "BOOK", "deed_date": {"yyyy_mmdd": "SD"}}
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                           deed_ref_pattern=r"^(?=.{1,7}$)RB(?P<book>\d+)-(?P<page>\d+)$"))
+    assert "SD" in cfg.source_fields
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "BOOK": "RB651-12", "SD": "1989-0614"},  # eight: may be cut
+        {"OID": 2, "PID": "2", "BOOK": "RB942-1", "SD": "1990-0109"},
+        {"OID": 3, "PID": "3", "BOOK": "RB94-12", "SD": "2068-0101"},  # after the day read
+        {"OID": 4, "PID": "4", "BOOK": "RB95-12", "SD": "17-MAR-92"},
+    ])  # fmt: skip
+    assert [(r["book"], r["page"], r["recorded_on"]) for t, r in out if t == "instrument"] == [
+        ("942", "1", date(1990, 1, 9))]
+    with pytest.raises(StateConfigError, match="unknown keys"):
+        load_config(_cfg(tmp_path, fields={**fields, "deed_date": {"yyyy_mmdd": "SD", "x": 1}},
+                         county={"constant": "061"},
+                         deed_ref_pattern=r"^RB(?P<book>\d+)-(?P<page>\d+)$"))
+
+
 def test_last_deed_book_page_with_yymmdd_and_yyyymmdd_dates(tmp_path: Path) -> None:
     for spec, good, zeros in (({"yymmdd": "DD", "century_pivot": 40}, "220929", "000000"),
                               ({"yyyymmdd": "DD"}, "20220929", "00000000")):  # fmt: skip

@@ -22,9 +22,20 @@ fields:
   situs_state: {const: PA}
   tax_year: {const: "2023"}   # the copy's extract date (2023-09-14): the 2023 roll values
   assessed_value: ASSESSED_T
-  deed_ref: BOOK           # 'RB3483-1' (record book 3483, page 1); PAGE is empty
-deed_ref_pattern: '^RB(?P<book>\d+)-(?P<page>\d+)$'
-value_basis: "ASSESSED_L / ASSESSED_B / ASSESSED_T = Fayette County assessed land, building and total values (not market value) in the county's extract that PA AgMaps copied on 2023-09-14; there is no roll-year field, so tax_year is the constant 2023 (the year of that extract), not the retrieval year: the copy is not refreshed. BOOK = last deed record book and page ('RB3483-1'), split by deed_ref_pattern. SALEDATE / PRICE are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  # BOOK = record book and page of the last deed ('RB3483-1...'; PAGE is empty), in a field
+  # eight characters wide, so on almost every row the page is cut off: 'RB3483-1' is book 3483
+  # and a page starting with 1 (76,723 values fill all eight characters; record books track
+  # the sale year, the pages do not). Only a value of seven characters or fewer ('RB651-12')
+  # is whole, so deed_ref_pattern reads only those; 'DB' deed books, a separate series with
+  # overlapping numbers, are not read. The last deed is dated by the sale date SALEDATE
+  # ('2021-0817', YYYY-MMDD in a nine-character field), not documented as the recording date,
+  # and written as an instrument (DEED, no parties, no price) linked to the parcel. 2068-0101
+  # (43,256 rows) and other dates after the day read are left out.
+  deed_ref: BOOK
+  deed_date: {yyyy_mmdd: SALEDATE}
+deed_ref_pattern: '^(?=.{1,7}$)RB(?P<book>\d+)-(?P<page>\d+)$'
+deed_label: "last deed of record (BOOK record book-page; dated by the sale date SALEDATE)"
+value_basis: "ASSESSED_L / ASSESSED_B / ASSESSED_T = Fayette County assessed land, building and total values (not market value) in the county's extract that PA AgMaps copied on 2023-09-14; there is no roll-year field, so tax_year is the constant 2023 (the year of that extract), not the retrieval year: the copy is not refreshed. BOOK = last deed record book and page, eight characters wide, so the page is cut off on almost every row; only whole values (seven characters or fewer, 'RB651-12') are split by deed_ref_pattern and written as the last deed dated by SALEDATE (YYYY-MMDD, the sale date, not documented as the recording date). PRICE is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://www.arcgis.com/home/item.html?id=460d482b135e456086575f4b1bae66db
   summary: "ArcGIS Online item 'Fayette County Parcels' owned by PA_AgMaps_Admin (Pennsylvania Department of Agriculture AgMaps), public hosted feature service, no login, token or fee; 77,806 rows, created 2023-09-14. Item description: 'Downloaded directly from Fayette County's open source GIS server' (the county's public GeoServer WFS, which the ArcGIS adapter cannot read). No licenseInfo or use restriction on the item (read 2026-12-18). A state agency's public copy of the county's own open data, not a private republication. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

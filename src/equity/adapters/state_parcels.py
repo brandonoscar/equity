@@ -46,6 +46,8 @@ The last recorded document (deed) of a parcel:
                          not exist, or is later than the day the row was fetched, is no date.
     {yyyymmdd: field}    eight-digit text or number YYYYMMDD ('20220929')
     {mmddyyyy: field}    eight-digit text MMDDYYYY ('09292022', True Automation PACS exports)
+    {yyyy_mmdd: field}   text 'YYYY-MMDD' ('2021-0817', Fayette PA's nine-character SALEDATE);
+                         anything else, or a date that does not exist, is no date
     {yymmdd: field, century_pivot: P}
                          six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
                          For both, all zeros, placeholders and dates that do not exist are no
@@ -72,6 +74,17 @@ The last recorded document (deed) of a parcel:
   deed_number_pattern: regex the whole deed_number must match (e.g. the deed-type prefixes of a
     number that carries the document type, 'WD 12345'); a row whose number does not match, or
     that has none, writes no instrument (no number, no date).
+  One field holding both forms (book/page on older deeds, an instrument number on newer ones:
+    Tioga PA's SLH_BOOK_PG '1234/0567' or '202100228') maps to both: deed_ref with an anchored
+    deed_ref_pattern for the book/page form and deed_number as {match: field, pattern} for the
+    number form (or deed_book / deed_page as two match specs on the field). A value matching
+    neither writes nothing; leave deed_number_pattern out, since it drops every book/page row.
+  deed_number_from: ISO date the recorder moved from books to instrument numbers, read off the
+    source's own rows: a deed dated earlier reads only its book/page, one dated on or after it
+    only its number. For a field whose number-like values were another form before the switch
+    (Lancaster PA's DEED_BK_PG: book and page run together, '5626216', before 2001), and for a
+    book/page that cannot be the dated deed's (Clearfield PA's deed field still holds the
+    previous deed's book-page on rows sold after the switch, '0758-121' on a 2003 sale).
 
 Parcel location (one parcel_geometry row per parcel; methods in adapters/parcel_location.py,
 coverage in docs/sources/parcel-geometry.md). Either
@@ -302,6 +315,7 @@ class StateConfig:
     deed_label: str = "last deed of record"
     deed_date_min: date | None = None
     deed_date_exclude: frozenset[date] = frozenset()
+    deed_number_from: date | None = None
     # Parcel location from the layer's geometry: server_centroid | rings | point (module
     # docstring); None = none requested (or lat/lon/point columns, which need no request).
     location: str | None = None
@@ -421,6 +435,8 @@ def load_config(path: Path) -> StateConfig:
             re.compile(number_pattern)
         except re.error as exc:
             raise StateConfigError(f"{path.name}: deed_number_pattern: {exc}") from exc
+    if "deed_number_from" in data and "deed_number" not in data["fields"]:
+        raise StateConfigError(f"{path.name}: deed_number_from needs fields.deed_number")
     for canonical, spec in data["fields"].items():
         if isinstance(spec, dict) and "lookup" in spec:
             _check_lookup(path.name, canonical, spec)
@@ -466,6 +482,7 @@ def load_config(path: Path) -> StateConfig:
         deed_label=str(data.get("deed_label", "last deed of record")),
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
         deed_date_exclude=_iso_dates(path.name, data.get("deed_date_exclude")),
+        deed_number_from=_iso_date(path.name, data.get("deed_number_from"), "deed_number_from"),
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
     )
@@ -500,13 +517,13 @@ def _deed_types(name: str, data: Mapping[str, Any]) -> dict[str, tuple[str, str]
     return out
 
 
-def _iso_date(name: str, value: Any) -> date | None:
+def _iso_date(name: str, value: Any, key: str = "deed_date_min") -> date | None:
     if value is None or isinstance(value, date):
         return value
     try:
         return date.fromisoformat(str(value))
     except ValueError as exc:
-        raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
+        raise StateConfigError(f"{name}: {key} must be an ISO date") from exc
 
 
 def _iso_dates(name: str, value: Any) -> frozenset[date]:
@@ -523,7 +540,7 @@ def _iso_dates(name: str, value: Any) -> frozenset[date]:
     return frozenset(out)
 
 
-_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy")
+_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy", "yyyy_mmdd")
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
@@ -548,7 +565,7 @@ def _check_deed_date(name: str, spec: Any) -> None:
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
         raise StateConfigError(
             f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mmddyyyy}}, {{mdyyyy}}, "
-            "{ymd_parts}, {mmddyy, century_pivot} or {yymmdd, century_pivot}"
+            "{yyyy_mmdd}, {ymd_parts}, {mmddyy, century_pivot} or {yymmdd, century_pivot}"
         )
     form = forms[0]
     pivoted = form in ("mmddyy", "yymmdd")
@@ -616,6 +633,14 @@ def parse_mmddyyyy(text: Any) -> date | None:
     return _ymd(int(raw[4:]), int(raw[:2]), int(raw[2:4]))
 
 
+def parse_yyyy_mmdd(text: Any) -> date | None:
+    """'2021-0817' -> 2021-08-17. Anything but four digits, '-', four digits naming a real date
+    (year 1000 or later) is None."""
+    raw = _text(text)
+    m = re.fullmatch(r"(\d{4})-(\d{4})", raw) if raw is not None else None
+    return parse_yyyymmdd(m.group(1) + m.group(2)) if m else None
+
+
 # '/' or '-' between the parts, the same both times (PACS exports write '04-20-1997')
 _MDYYYY = re.compile(
     r"(\d{1,2})([/-])(\d{1,2})\2(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
@@ -678,6 +703,8 @@ def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
         return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
     if isinstance(spec, dict) and "mdyyyy" in spec:
         return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
+    if isinstance(spec, dict) and "yyyy_mmdd" in spec:
+        return parse_yyyy_mmdd(a.get(str(spec["yyyy_mmdd"])))
     if isinstance(spec, dict) and "ymd_parts" in spec:
         year_spec, month, day = spec["ymd_parts"]
         if isinstance(year_spec, list):
@@ -1217,7 +1244,13 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return  # the source's placeholder date
         if recorded in cfg.deed_date_exclude:
             return  # the source's stand-in for a year-only or unknown date
-        raw = (_text(self._get(a, "deed_number")), *self._deed(a))
+        number_raw, (book_raw, page_raw) = _text(self._get(a, "deed_number")), self._deed(a)
+        if cfg.deed_number_from is not None:  # one form per era: books before, numbers after
+            if recorded < cfg.deed_number_from:
+                number_raw = None
+            else:
+                book_raw = page_raw = None
+        raw = (number_raw, book_raw, page_raw)
         number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
         if not (number or (book and page)):
             return
