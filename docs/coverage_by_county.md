@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1642). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1643). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -37,7 +37,7 @@ Cost model as the source rows state it: free (1642). Adapters never log in or pa
 | MI | 83 | 16 | 42 | 2 | parcels (12), recorder (1), sales (8), court (1), tax (10), liens (1), other (9) | parcels (1), other (1) |
 | MN | 87 | 17 | 25 | 5 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (2) |
 | MO | 115 | 10 | 22 | 12 | parcels (6), sales (4), court (1), tax (1), other (10) | other (12) |
-| MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
+| MS | 82 | 5 | 6 | 1 | parcels (1), recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 20 | 29 | 2 | parcels (1), recorder (8), sales (4), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 1 | 1 | 2 | sales (1) | parcels (1), other (1) |
@@ -811,6 +811,7 @@ Cost model as the source rows state it: free (1642). Adapters never log in or pa
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_2026` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Lowndes County | 28087 | Recorder index | `ms.lowndes.recorder_index` | api | free | by hand | not stated |  |  |  |  |
+| Winston County | 28159 | Parcels / owners | `ms.winston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## MT
 
