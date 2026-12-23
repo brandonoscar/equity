@@ -20,7 +20,8 @@ DAY = "2025-02-04"
 FORM = '<input type="hidden" name="__VIEWSTATE" value="s&amp;1" />'
 LAND = f'<html><script src="jscripts/landsearch.js?b"></script>{FORM}</html>'
 HEAD = "".join(f"<th>{c}</th>" for c in ("Image", *wl.COLUMNS))
-GROUP_OF = {"DED": "1", "FTL": "2", "MTG": "3", "WLL": "4", "STM": "5"}
+GROUP_OF = {"DED": "1", "FTL": "2", "MTG": "3", "WLL": "4", "STM": "5", "COR": "5",
+            "PCR": "5"}  # fmt: skip
 
 
 def row(number: str, code: str, party: str, name: str, town: str = "Yonkers",
@@ -130,6 +131,23 @@ def test_a_full_day_is_read_once_per_document_group() -> None:
 def test_a_group_that_is_itself_full_is_reported() -> None:
     _, out = load(Site([*DEED, *MORTGAGE], cap=2))
     assert {i["issue_code"] for i in out["data_issue"]} == {"search_rows_missing", "search_capped"}
+
+
+def test_a_release_filed_under_its_liens_number_is_its_own_document() -> None:
+    release = [
+        row("57012/ 123", "COR", "1st", "TESTOWNER EVE", "Liens"),
+        row("57012/ 123", "COR", "2nd", "UNITED STATES OF AMERICA I R S", "Liens"),
+    ]
+    partial = [row("57012/ 123", "PCR", "1st", "TESTOWNER EVE", "Liens")]
+    _, out = load(Site([*TAX_LIEN, *release, *partial]))
+    lien = "ny.westchester.clerk_index:57012/123"
+    assert {i["instrument_uid"]: i["doc_type"] for i in out["instrument"]} == {
+        lien: "TAX_LIEN_FEDERAL", f"{lien}-COR-2025-02-04": "RELEASE",
+        f"{lien}-PCR-2025-02-04": "PARTIAL_RELEASE"}  # fmt: skip
+    assert {i["instrument_number"] for i in out["instrument"]} == {"57012/123"}
+    assert [(r["from_uid"], r["to_uid"], r["ref_type"]) for r in out["instrument_ref"]] == [
+        (f"{lien}-COR-2025-02-04", lien, "releases")]  # fmt: skip
+    assert len({r["party_id"] for r in out["party"]}) == 5
 
 
 def test_a_day_with_no_documents() -> None:

@@ -19,6 +19,10 @@
 #  - types the form lists with no document in ten years (Property Tax Lien, Torrens Deed, ...)
 #    are not mapped: one would load as OTHER with an unknown_doc_code issue.
 #  - UCC filings stay OTHER, as in ny.dutchess.clerk_index.
+#  - liens and UCCs: a later document carries the liber and page of the one it acts on, so it
+#    cites it ("ref"). Partial releases and withdrawals cite nothing (the index does not name
+#    the parcel); a revoked release (RDF, PRC) is linked as "modifies" and does not reopen the
+#    lien: say if it should.
 #  - excluded, as data minimization: wills, and "other federal liens" (district court charges:
 #    criminal fines) with their amendments and satisfactions.
 platform: westchester_land
@@ -50,16 +54,16 @@ codes:
   STM: {name: "Satisfaction Mortgage", doc_type: RELEASE, grantors: borrower, grantees: lender}
   RLS: {name: "Release Of Mortgage Premises", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   FTL: {name: "Federal Tax Lien -No Fee", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
-  COR: {name: "Certificate Of Release", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  COR: {name: "Certificate Of Release", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
   DOP: {name: "Discharge Of Property Only", doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}  # 150
-  AFL: {name: "Amendment Of Ftl", doc_type: OTHER, grantors: other, grantees: other}
+  AFL: {name: "Amendment Of Ftl", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}
   CNA: {name: "Certificate Of Non Attachment", doc_type: OTHER, grantors: other, grantees: other}  # 3
   NCC: {name: "Notice Of Common Charges", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
-  ANC: {name: "Amendment Of Notice Of Common Charges (anc)", doc_type: OTHER, grantors: other, grantees: other}
-  SCC: {name: "Satisfaction Of Common Charges", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  ANC: {name: "Amendment Of Notice Of Common Charges (anc)", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}
+  SCC: {name: "Satisfaction Of Common Charges", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
   U1C: {name: "Ucc-1 (original)", doc_type: OTHER, grantors: other, grantees: other}
-  U3C: {name: "Ucc-3 (modified)", doc_type: OTHER, grantors: other, grantees: other}
-  UTC: {name: "Ucc Termination", doc_type: OTHER, grantors: other, grantees: other}
+  U3C: {name: "Ucc-3 (modified)", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}
+  UTC: {name: "Ucc Termination", doc_type: OTHER, grantors: other, grantees: other, ref: releases}
   CUC: {name: "Coop Ucc-1", doc_type: OTHER, grantors: other, grantees: other}
   LAG: {name: "Lease Agreement", doc_type: LEASE, grantors: other, grantees: other}
   EAS: {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
@@ -82,17 +86,17 @@ codes:
   MTO: {name: "Mortgage Tax Order (mto)", doc_type: OTHER, grantors: other, grantees: other}  # 6
   MTP: {name: "Mortgage Tax Payment Only (mtp)", doc_type: OTHER, grantors: other, grantees: other}
   SFD: {name: "Sheriff's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}  # 23
-  SFL: {name: "Satisfaction Of Fed Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor}  # 124
+  SFL: {name: "Satisfaction Of Fed Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}  # 124
   PCR: {name: "Partial Certificate Of Release Of Ftl (pcr)", doc_type: PARTIAL_RELEASE, grantors: debtor, grantees: creditor}  # 783
-  PRC: {name: "Partial Revocation Of Certificate Of Release Of Ftl (prc)", doc_type: OTHER, grantors: other, grantees: other}  # 66
+  PRC: {name: "Partial Revocation Of Certificate Of Release Of Ftl (prc)", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}  # 66
   PWF: {name: "Partial Withdrawal Of Federal Tax Lien", doc_type: OTHER, grantors: other, grantees: other}  # 26
-  RDF: {name: "Revocation Of Discharge Of Federal Tax Lien", doc_type: OTHER, grantors: other, grantees: other}  # 160
+  RDF: {name: "Revocation Of Discharge Of Federal Tax Lien", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}  # 160
   MTX: {name: "Mortgage Tax Payment From Another County (mtx)", doc_type: OTHER, grantors: other, grantees: other}  # 245
   NPL: {name: "Negative Pledge", doc_type: OTHER, grantors: other, grantees: other}  # 51
   SIR: {name: "Stmt Id Of Real Property", doc_type: OTHER, grantors: other, grantees: other}  # 264
-  U5C: {name: "Ucc-5 (national Correction Statement) (u5c)", doc_type: OTHER, grantors: other, grantees: other}  # 8
+  U5C: {name: "Ucc-5 (national Correction Statement) (u5c)", doc_type: OTHER, grantors: other, grantees: other, ref: modifies}  # 8
   WAV: {name: "Waiver", doc_type: OTHER, grantors: other, grantees: other}  # 17
-  WFL: {name: "Withdrawal Of Federal Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor}  # 417
+  WFL: {name: "Withdrawal Of Federal Tax Lien", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}  # 417
 exclude_codes:
   WLL: "Will"
   OFL: "Other Federal Lien (district Ct Charges)"

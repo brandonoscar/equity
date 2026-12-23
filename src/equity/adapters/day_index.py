@@ -350,12 +350,18 @@ class DayIndexAdapter(Adapter):
         # A document once: by its key (the instrument uid's), which is its number unless the
         # site numbers per type or keys by book and page.
         done: set[str] = set()
-        for d in data["docs"]:
+        for d in self.stored_docs(data):
             ident = str(d.get("key") or d["number"])
             if self.config.drops(d) or ident in done:
                 continue
             done.add(ident)
             yield from self._document(fetched, today, d)
+
+    def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+        """The documents of a stored response. A site that files a later document under an
+        earlier one's number overrides this to give it a key of its own."""
+        docs: list[dict[str, Any]] = data["docs"]
+        return docs
 
     @classmethod
     def record_id(cls, d: Mapping[str, Any]) -> str:
@@ -424,7 +430,8 @@ class DayIndexAdapter(Adapter):
             # A document the index cites (Helion's References: a reconveyance's deed of
             # trust), by its number (or key) in this same index.
             for ref in dict.fromkeys(str(r).strip() for r in d.get("refs") or ()):
-                if ref and ref not in (number, key):
+                # A later document filed under the original's own number ("later") cites it.
+                if ref and ref != key and (ref != number or d.get("later")):
                     yield ctx.fact("instrument_ref", from_uid=uid, to_uid=f"{self.source_id}:{ref}",
                                    ref_type=spec.ref, scope_parcel_uid=None,
                                    method="index_xref")  # fmt: skip

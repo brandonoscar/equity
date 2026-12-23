@@ -22,19 +22,23 @@ The first party is the grantor, mortgagor (borrower) or debtor, the second the g
 lender or creditor. The index has no amounts, no property description beyond the town, and
 does not say which mortgage a satisfaction ends: only a mortgage's own detail page lists its
 satisfaction, one request each, and is not read. Images are paid for and not read.
+
+Liens and UCCs are filed by liber and page, and what is filed later on one (a release, an
+amendment, a termination) carries the SAME liber and page. So only the types of ORIGINALS own
+their number; a later document is keyed by number, type and date and cites that number.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from datetime import date
 from typing import Any, ClassVar
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, load_config, merge_party_rows
 from equity.adapters.http import PoliteClient
 from equity.adapters.ny.westchester_judgments import ANY_NAME, WroSession, grid_cells, js_date
-from equity.adapters.recorder_platform import platform_configs
+from equity.adapters.recorder_platform import platform_configs, us_date
 
 PLATFORM = "westchester_land"
 ANY = "-1"
@@ -44,6 +48,8 @@ NO_TOWN = ("", "Liens", "Miscellaneous")
 SIDES = {"1st": "grantor", "2nd": "grantee"}
 # The page's document groups: conveyances, liens, mortgage papers, miscellaneous, satisfactions.
 GROUPS = ("1", "2", "3", "4", "5")
+# The types that open a liber and page: federal tax lien, notice of common charges, UCC-1s.
+ORIGINALS = ("FTL", "NCC", "U1C", "CUC")
 
 
 def party_rows(data: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -97,13 +103,31 @@ class WestchesterLand(WroSession, DayIndexAdapter):
             answers = [self.ask_day(day, group=g) for g in GROUPS]
         full = [a for a in answers if int(a["totalCount"]) > int(a["displayCount"])]
         rows = [r for a in answers for r in party_rows(a)]
-        docs = merge_party_rows(rows)
-        first = {r["number"]: r for r in reversed(rows)}
-        for d in docs:
-            d["noted"] = first[d["number"]]["noted"]
+        # A lien and its release filed on one day share a number, not a type.
+        by_code: dict[str, list[dict[str, Any]]] = {}
+        for r in rows:
+            by_code.setdefault(r["code"], []).append(r)
+        docs = []
+        for some in by_code.values():
+            first = {r["number"]: r for r in reversed(some)}
+            for d in merge_party_rows(some):
+                docs.append({**d, "noted": first[d["number"]]["noted"]})
         # `cap` marks a day that is still cut: a group of its documents filled an answer.
         return DaySearch(total, "party rows", len(rows), cap if full else None,
                          len(answers), docs)  # fmt: skip
+
+    def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
+        for d in data["docs"]:
+            if d["page"] and d["code"] not in ORIGINALS:
+                filed = us_date(d["filed"])
+                key = f"{d['number']}-{d['code']}-{filed}"
+                yield {**d, "key": key, "refs": [d["number"]], "later": True}
+            else:
+                yield d
+
+    @classmethod
+    def record_id(cls, d: Mapping[str, Any]) -> str:
+        return str(d.get("key") or d["number"])
 
 
 def westchester_land_adapters() -> tuple[type[WestchesterLand], ...]:
