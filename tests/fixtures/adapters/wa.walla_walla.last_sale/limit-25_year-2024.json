@@ -1,0 +1,156 @@
+{
+ "layer": "https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 2425012,
+   "deed_book_dt": 1714953600000,
+   "deed_num": "2024-02366",
+   "geo_id": "360729640204"
+  },
+  {
+   "OBJECTID": 2425014,
+   "deed_book_dt": -252460800000,
+   "deed_num": "3010-438714",
+   "geo_id": "331126430004"
+  },
+  {
+   "OBJECTID": 2425015,
+   "deed_book_dt": 526262400000,
+   "deed_num": "1598-606879",
+   "geo_id": "340601210002"
+  },
+  {
+   "OBJECTID": 2425016,
+   "deed_book_dt": 1125619200000,
+   "deed_num": "2005-10968",
+   "geo_id": "340605110007"
+  },
+  {
+   "OBJECTID": 2425018,
+   "deed_book_dt": 1515456000000,
+   "deed_num": "2018-00276",
+   "geo_id": "331026310002"
+  },
+  {
+   "OBJECTID": 2425019,
+   "deed_book_dt": 1407196800000,
+   "deed_num": "2014-05573",
+   "geo_id": "340728510012"
+  },
+  {
+   "OBJECTID": 2425020,
+   "deed_book_dt": 994982400000,
+   "deed_num": "3160-107395",
+   "geo_id": "340729310006"
+  },
+  {
+   "OBJECTID": 2425021,
+   "deed_book_dt": 1400803200000,
+   "deed_num": "2014-03563",
+   "geo_id": "340733510014"
+  },
+  {
+   "OBJECTID": 2425022,
+   "deed_book_dt": 1781568000000,
+   "deed_num": "2026-03804",
+   "geo_id": "340734420007"
+  },
+  {
+   "OBJECTID": 2425023,
+   "deed_book_dt": 1708905600000,
+   "deed_num": "2024-00949",
+   "geo_id": "340734440002"
+  },
+  {
+   "OBJECTID": 2425024,
+   "deed_book_dt": 878774400000,
+   "deed_num": "2599-710866",
+   "geo_id": "340736510006"
+  },
+  {
+   "OBJECTID": 2425025,
+   "deed_book_dt": 1773273600000,
+   "deed_num": "2026-01521",
+   "geo_id": "340803110001"
+  },
+  {
+   "OBJECTID": 2425026,
+   "deed_book_dt": 1531440000000,
+   "deed_num": "2018-05676",
+   "geo_id": "360728710205"
+  },
+  {
+   "OBJECTID": 2425027,
+   "deed_book_dt": 1459900800000,
+   "deed_num": "2016-02508",
+   "geo_id": "370911560102"
+  },
+  {
+   "OBJECTID": 2425028,
+   "deed_book_dt": 1520294400000,
+   "deed_num": "2018-01776",
+   "geo_id": "360721650101"
+  },
+  {
+   "OBJECTID": 2425029,
+   "deed_book_dt": 1034812800000,
+   "deed_num": "2002-11700",
+   "geo_id": "300812550406"
+  },
+  {
+   "OBJECTID": 2425030,
+   "deed_book_dt": 1404777600000,
+   "deed_num": "2014-04722",
+   "geo_id": "310807560311"
+  },
+  {
+   "OBJECTID": 2425031,
+   "deed_book_dt": 1602201600000,
+   "deed_num": "2020-10443",
+   "geo_id": "360729510101"
+  },
+  {
+   "OBJECTID": 2425032,
+   "deed_book_dt": 1740096000000,
+   "deed_num": "2025-00909",
+   "geo_id": "360730540807"
+  },
+  {
+   "OBJECTID": 2425033,
+   "deed_book_dt": 1600214400000,
+   "deed_num": "2020-09497",
+   "geo_id": "360729870722"
+  },
+  {
+   "OBJECTID": 2425034,
+   "deed_book_dt": 1761523200000,
+   "deed_num": "2025-06618",
+   "geo_id": "360727500427"
+  },
+  {
+   "OBJECTID": 2425035,
+   "deed_book_dt": 1461888000000,
+   "deed_num": "2016-03197",
+   "geo_id": "300801540227"
+  },
+  {
+   "OBJECTID": 2425036,
+   "deed_book_dt": 1444089600000,
+   "deed_num": "2015-08769",
+   "geo_id": "300802510001"
+  },
+  {
+   "OBJECTID": 2425037,
+   "deed_book_dt": 238377600000,
+   "deed_num": "6405-67106",
+   "geo_id": "300811110005"
+  },
+  {
+   "OBJECTID": 2425038,
+   "deed_book_dt": -410227200000,
+   "deed_num": "2770-387840",
+   "geo_id": "320617000001"
+  }
+ ],
+ "where": "(((py_confidential_flag IS NULL OR py_confidential_flag <> 'T') AND (py_address_suppress_flag IS NULL OR py_address_suppress_flag NOT IN ('1','T'))) AND deed_book_dt > DATE '1900-01-02' AND deed_book_dt <= CURRENT_TIMESTAMP)"
+}

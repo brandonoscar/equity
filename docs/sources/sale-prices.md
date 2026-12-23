@@ -508,6 +508,17 @@ instrument (same parcel and sale date).
 | ME | `me.jay.last_sale` | `me.jay.parcels` | 1,841 (3,046) | `SaleDate` (date field) | `SalePrice` | `BookPage` | none | `ME` |
 | ME | `me.durham.last_sale` | `me.durham.parcels` | 1,633 (2,176) | `Sale_Date` (date field) | `Sale_Price` | `BookPage` | none | `ME` |
 | ME | `me.auburn.last_sale` | `me.auburn.parcels` | 9,304 (9,464) | `Assess_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Sale_Price` | `Assess_Legal_Reference_Number`, `Assess_NAL_Description` | `Assess_Grantor` | `ME` |
+| KY | `ky.campbell.last_sale` | `ky.campbell.parcels` | 37,309 (38,060) | `SALE_DATE` (date field) | `SALE_PRICE` | `DEED_BOOK_1`, `DEED_PAGE_1`, `SALES_CODE`, `SALES_CODE_NAME` | none | `KY` |
+| KY | `ky.pendleton.last_sale` | `ky.pendleton.parcels` | 8,888 (9,047) | `DeedDate` (date field) | none | `Deed` | none | `KY` |
+| MN | `mn.beltrami.last_sale` | `mn.beltrami.parcels` | 30,032 (41,632) | `SALE_DATE` (date field) | `SALE_VALUE` | none | none | `MN` |
+| MN | `mn.brown.last_sale` | `mn.brown.parcels` | 17,321 (18,486) | `LST_SALE_DTE` (date field) | none | none | none | `MN` |
+| SC | `sc.horry.last_sale` | `sc.horry.parcels` | 275,029 (303,003) | `SaleDate` (date field) | none | `DeedBook`, `DeedPage` | none | `SC` |
+| KS | `ks.shawnee.last_sale` | `ks.shawnee.parcels` | 58,827 (77,017) | `recordeddate` (date field) | none | none | none | `KS` |
+| IA | `ia.story.last_sale` | `ia.story.parcels` | 40,399 (42,146) | `DeededDate` (date field) | none | `DeededBook`, `DeededPage` | none | `IA` |
+| IA | `ia.linn.last_sale` | `ia.linn.parcels` | 104,727 (105,898) | `RecorderDate` (date field) | none | `RecorderInstrumentNumber` | none | `IA` |
+| WA | `wa.walla_walla.last_sale` | `wa.walla_walla.parcels` | 28,735 (31,112) | `deed_book_dt` (date field) | none | `deed_num` | none | `WA` |
+| VA | `va.prince_william.last_sale` | `va.prince_william.parcels` | 157,459 (160,182) | `RECORD_DATE` (date field) | none | `DEED_BOOK`, `DEED_PAGE` | none | `VA-COUNTIES` |
+| CA | `ca.losangeles.last_sale` | `ca.losangeles.parcels` | 2,412,409 (4,856,866) | `RecordingDate` (date field) | none | none | none | `CA` |
 | ME | `me.auburn.previous_sale` | `me.auburn.parcels` | 7,027 (9,464) | `Assess_Previous_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Previous_Sale_Price` | `Assess_Previous_Legal_Reference_Number`, `Assess_Previous_NAL_Description` | `Assess_Previous_Grantor` | `ME` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.

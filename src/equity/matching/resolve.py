@@ -2481,7 +2481,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
-    "IA": {"debtors": ["ia.linn.tax_sale_certificates",
+    "IA": {"debtors": ["ia.linn.tax_sale_certificates", "ia.monroe.tax_sale",
                        "ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
                        "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
            "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
@@ -2622,7 +2622,8 @@ STATES: dict[str, dict[str, Any]] = {
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
-    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index"],
+    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index",
+                       "ut.iron.delinquent_taxes"],
            "debtor_doc_types": {"ut.utah.recorder_index": [
                "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
                "STATUTORY_LIEN", "HOA_LIEN"]},
@@ -2641,7 +2642,8 @@ STATES: dict[str, dict[str, Any]] = {
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
-                    "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
+                    "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes"],
+                    "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
                                "va.henrico.parcels",
@@ -2785,11 +2787,14 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "AK": ["ak.anchorage.last_sale"],
     "AL": ["al.morgan.last_sale", "al.tuscaloosa.last_sale", "al.cullman.last_sale",
            "al.marshall.last_sale", "al.talladega.last_sale", "al.macon.last_sale"],
+    "CA": ["ca.losangeles.last_sale"],
     "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale", "ga.newton.last_sale"],
-    "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
+    "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale", "ia.story.last_sale",
+           "ia.linn.last_sale"],
     "IL-COUNTIES": ["il.macoupin.last_sale"],
     "IN": ["in.vanderburgh.last_sale"],
-    "KY": ["ky.boone.last_sale"],
+    "KS": ["ks.shawnee.last_sale"],
+    "KY": ["ky.boone.last_sale", "ky.campbell.last_sale", "ky.pendleton.last_sale"],
     "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale",
                     "la.st_bernard.last_sale"],
     "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
@@ -2798,6 +2803,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
            "me.durham.last_sale", "me.auburn.last_sale", "me.auburn.previous_sale"],
     "MI-COUNTIES": ["mi.grand_traverse.last_sale", "mi.cass.last_sale"],
     "MI-DETROIT": ["mi.wayne.last_sale"],
+    "MN": ["mn.beltrami.last_sale", "mn.brown.last_sale"],
     "MO": ["mo.bollinger.last_sale", "mo.jefferson.last_sale"],
     "NC": ["nc.swain.last_sale", "nc.statewide.last_sale", "nc.statewide.last_sale_text"],
     "NH": ["nh.rochester.last_sale", "nh.bristol.last_sale", "nh.londonderry.last_sale",
@@ -2827,7 +2833,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "SC": ["sc.beaufort.last_sale", "sc.berkeley.last_sale", "sc.dorchester.last_sale",
            "sc.georgetown.last_sale", "sc.greenville.last_sale", "sc.lexington.last_sale",
            "sc.mccormick.last_sale", "sc.dillon.last_sale", "sc.williamsburg.last_sale",
-           "sc.kershaw.last_sale", "sc.edgefield.last_sale"],
+           "sc.kershaw.last_sale", "sc.edgefield.last_sale", "sc.horry.last_sale"],
     "SD": ["sd.codington.last_sale", "sd.miner.last_sale"],
     "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
     "TX-COUNTIES": ["tx.travis.last_sale"],
@@ -2836,8 +2842,9 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
                     "va.roanoke_county.last_sale", "va.spotsylvania.last_sale",
                     "va.danville_city.last_sale", "va.lynchburg_city.last_sale",
                     "va.petersburg_city.last_sale", "va.salem_city.last_sale",
-                    "va.hopewell_city.last_sale", "va.wythe.last_sale"],
-    "WA": ["wa.thurston.last_sale"],
+                    "va.hopewell_city.last_sale", "va.wythe.last_sale",
+                    "va.prince_william.last_sale"],
+    "WA": ["wa.thurston.last_sale", "wa.walla_walla.last_sale"],
 }  # fmt: skip
 # Sales histories (every sale, not only the latest) the same runs read as deeds.
 COUNTY_SALES_HISTORY: dict[str, list[str]] = {

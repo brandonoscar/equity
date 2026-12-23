@@ -1,0 +1,28 @@
+source_id: mn.beltrami.last_sale
+state: MN
+county_fips: "27007"
+# Beltrami County MN parcel layer (the layer mn.beltrami.parcels reads;
+# 41,632 rows, 30,032 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, with its price. No seller is published. One DEED
+# instrument per parcel and date, linked to 27007-<PIN>: the mn.beltrami.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://arcgis.co.beltrami.mn.us/arcgis/rest/services/BeltramiData/BeltramiOpenData/MapServer/2
+where: "SALE_DATE > DATE '1900-01-02' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALE_DATE, SALE_VALUE]
+date_field: SALE_DATE
+partition: year
+first_year: 1901
+uid: [PIN, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Beltrami County MN assessor last sale
+consideration: SALE_VALUE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "27007"}   # = mn.beltrami.parcels parcel_id
+terms:
+  url: https://arcgis.co.beltrami.mn.us/arcgis/rest/services/BeltramiData/BeltramiOpenData/MapServer
+  summary: Beltrami County public ArcGIS REST, no login, token or fee. iteminfo licenseInfo and layer copyrightText are empty (read 2026-12-23). robots.txt answers 404 (no rules). No names are read here.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: ky.campbell.last_sale
+state: KY
+county_fips: "21037"
+# Campbell County KY parcel layer (the layer ky.campbell.parcels reads;
+# 38,060 rows, 37,309 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, with its price, deed book and page and the PVA's sale code. No seller is published. One DEED
+# instrument per parcel and date, linked to 21037-<PIDN>: the ky.campbell.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://maps.linkgis.org/server/rest/services/Parcel_QueryOnly/MapServer/0
+where: "SALE_DATE > DATE '1900-01-02' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIDN, SALE_DATE, SALE_PRICE, DEED_BOOK_1, DEED_PAGE_1, SALES_CODE, SALES_CODE_NAME]
+date_field: SALE_DATE
+partition: year
+first_year: 1901
+uid: [PIDN, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Campbell County KY assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIDN, county_fips: "21037"}   # = ky.campbell.parcels parcel_id
+terms:
+  url: https://linkgis.org/disclaimer/
+  summary: LINK-GIS public MapServer on maps.linkgis.org, no login, token or fee. Service iteminfo licenseInfo empty; linkgis.org/disclaimer (read 2026-12-23) is a no-warranty / no-liability notice. robots.txt answers 404 (no rules). No names are read here.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

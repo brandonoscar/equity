@@ -1,0 +1,156 @@
+{
+ "layer": "https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/RealEstateParcel/FeatureServer/0",
+ "rows": [
+  {
+   "GPN": "153447600100000",
+   "OBJECTID": 1,
+   "RecorderDate": 1719421200000,
+   "RecorderInstrumentNumber": "11523-02251"
+  },
+  {
+   "GPN": "150630201400000",
+   "OBJECTID": 2,
+   "RecorderDate": 922730400000,
+   "RecorderInstrumentNumber": "03876-00027"
+  },
+  {
+   "GPN": "180127600100000",
+   "OBJECTID": 3,
+   "RecorderDate": 1674496800000,
+   "RecorderInstrumentNumber": "11521-08156"
+  },
+  {
+   "GPN": "150635301200000",
+   "OBJECTID": 4,
+   "RecorderDate": 1576864800000,
+   "RecorderInstrumentNumber": "10534-00135"
+  },
+  {
+   "GPN": "142730400700000",
+   "OBJECTID": 5,
+   "RecorderDate": 1633712400000,
+   "RecorderInstrumentNumber": "11171-00640"
+  },
+  {
+   "GPN": "141135400800000",
+   "OBJECTID": 6,
+   "RecorderDate": 1465578000000,
+   "RecorderInstrumentNumber": "09561-00338"
+  },
+  {
+   "GPN": "141112601700000",
+   "OBJECTID": 7,
+   "RecorderDate": 1089910800000,
+   "RecorderInstrumentNumber": "05720-00125"
+  },
+  {
+   "GPN": "141847701400000",
+   "OBJECTID": 8,
+   "RecorderDate": 1649696400000,
+   "RecorderInstrumentNumber": "11329-00286"
+  },
+  {
+   "GPN": "140148401900000",
+   "OBJECTID": 9,
+   "RecorderDate": 982260000000,
+   "RecorderInstrumentNumber": "04247-00213"
+  },
+  {
+   "GPN": "140435601000000",
+   "OBJECTID": 10,
+   "RecorderDate": 1533834000000,
+   "RecorderInstrumentNumber": "10170-00100"
+  },
+  {
+   "GPN": "113245102900000",
+   "OBJECTID": 11,
+   "RecorderDate": 807987600000,
+   "RecorderInstrumentNumber": "03218-00015"
+  },
+  {
+   "GPN": "172515100100000",
+   "OBJECTID": 13,
+   "RecorderDate": 1643133600000,
+   "RecorderInstrumentNumber": "11270-00276"
+  },
+  {
+   "GPN": "140520501200000",
+   "OBJECTID": 14,
+   "RecorderDate": 1161277200000,
+   "RecorderInstrumentNumber": "06497-00617"
+  },
+  {
+   "GPN": "123610101500000",
+   "OBJECTID": 15,
+   "RecorderDate": 1649178000000,
+   "RecorderInstrumentNumber": "11324-00359"
+  },
+  {
+   "GPN": "162527700200000",
+   "OBJECTID": 16,
+   "RecorderDate": 1198692000000,
+   "RecorderInstrumentNumber": "06871-00380"
+  },
+  {
+   "GPN": "150637803000000",
+   "OBJECTID": 17,
+   "RecorderDate": 1208538000000,
+   "RecorderInstrumentNumber": "06963-00650"
+  },
+  {
+   "GPN": "140422900600000",
+   "OBJECTID": 18,
+   "RecorderDate": 1383588000000,
+   "RecorderInstrumentNumber": null
+  },
+  {
+   "GPN": "123610200800000",
+   "OBJECTID": 19,
+   "RecorderDate": 1427907600000,
+   "RecorderInstrumentNumber": "09207-00628"
+  },
+  {
+   "GPN": "142818600201008",
+   "OBJECTID": 20,
+   "RecorderDate": 1507568400000,
+   "RecorderInstrumentNumber": "09948-00291"
+  },
+  {
+   "GPN": "150422902000000",
+   "OBJECTID": 21,
+   "RecorderDate": 1703008800000,
+   "RecorderInstrumentNumber": "11522-36470"
+  },
+  {
+   "GPN": "200915100400000",
+   "OBJECTID": 22,
+   "RecorderDate": 1600362000000,
+   "RecorderInstrumentNumber": "10775-00304"
+  },
+  {
+   "GPN": "153410200200000",
+   "OBJECTID": 23,
+   "RecorderDate": 771958800000,
+   "RecorderInstrumentNumber": "03074-00577"
+  },
+  {
+   "GPN": "112732600400000",
+   "OBJECTID": 24,
+   "RecorderDate": 1383588000000,
+   "RecorderInstrumentNumber": null
+  },
+  {
+   "GPN": "142342908700000",
+   "OBJECTID": 25,
+   "RecorderDate": 1603472400000,
+   "RecorderInstrumentNumber": "10813-00184"
+  },
+  {
+   "GPN": "041017600100000",
+   "OBJECTID": 26,
+   "RecorderDate": 1671645600000,
+   "RecorderInstrumentNumber": "11519-00385"
+  }
+ ],
+ "where": "(RecorderDate > DATE '1900-01-02' AND RecorderDate <= CURRENT_TIMESTAMP)"
+}
