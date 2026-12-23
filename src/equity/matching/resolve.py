@@ -2212,8 +2212,8 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales", "co.san_miguel.sales_documents",
-                     "co.statewide.last_sale",
+                     "co.douglas.property_sales", "co.saguache.property_sales",
+                     "co.san_miguel.sales_documents", "co.statewide.last_sale",
                      "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
@@ -2536,7 +2536,8 @@ STATES: dict[str, dict[str, Any]] = {
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
-                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
+                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"],
+           "deeds": ["sd.lincoln.property_sales"]},
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,

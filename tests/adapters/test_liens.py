@@ -587,6 +587,16 @@ def test_arcgis_epoch_dates() -> None:
     assert _date(0) is None and _date(20240705) is None and _date(-28800000) is None
 
 
+def test_number_dates_are_yyyymmdd(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, date_field="on", uid="no", amount=None, number_dates=["on"],
+               parcel=None,
+               county_fips="46083", parties=[{"role": "grantor", "name": "who"}])  # fmt: skip
+    book = _xlsx([["No", "On", "Who"], ["1", "20211130", "ROE, JO"], ["2", "2161221", "ROE, JO"]])
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert [str(r["recorded_on"]) for t, r in out if t == "instrument"] == ["2021-11-30"]
+
+
 def test_party_role_by_doc_type_and_escaped_comma_names(tmp_path: Path) -> None:
     """A whole recorder index: the first side is the borrower or the debtor by document type,
     names are comma lists with '\\\\,' inside a name, and the county's own match is kept."""

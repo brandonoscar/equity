@@ -115,6 +115,7 @@ Config keys:
                       fetch (a list of past sales); a M/D/YYYY date in the same field (a list
                       that prints four-digit years on its newer rows) is read as printed
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  number_dates        fields holding a YYYYMMDD number (20211130), turned into ISO dates
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
@@ -2189,6 +2190,9 @@ class LienAdapter(Adapter):
             for f in years:
                 y = str(row.get(f) or "").strip()[:4]
                 row[f] = f"{y}-01-01" if y.isdigit() and len(y) == 4 else None
+        for f in self.config.get("number_dates") or ():
+            n = str(row.get(f) or "").strip()
+            row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}
         field = self.config.get("caption_field")
         if not field:
             return row

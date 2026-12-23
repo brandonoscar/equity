@@ -1,0 +1,150 @@
+{
+ "layer": "https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/ParcelSalesView/FeatureServer/0",
+ "rows": [
+  {
+   "Account": "R019981",
+   "Deed": "PRD",
+   "Grantee": "TESTOWNER C9D99E",
+   "Grantor": "TESTOWNER 04A7A7",
+   "ObjectId": 1,
+   "Parcel": 485305300128,
+   "Reception": "401612",
+   "Sale_Codes": "00R",
+   "Sale_Date": "2024-05-16",
+   "Sale_Price": 495000
+  },
+  {
+   "Account": "R015987",
+   "Deed": "QCD",
+   "Grantee": "TESTOWNER DA0EAF",
+   "Grantor": "TESTOWNER 3313D0",
+   "ObjectId": 2,
+   "Parcel": 485308100089,
+   "Reception": "402085",
+   "Sale_Codes": "0",
+   "Sale_Date": "2024-07-25",
+   "Sale_Price": 0
+  },
+  {
+   "Account": "R020211",
+   "Deed": "WD",
+   "Grantee": "TESTOWNER 9A6018",
+   "Grantor": "TESTOWNER 5D9E8E",
+   "ObjectId": 3,
+   "Parcel": 485308200129,
+   "Reception": "405960",
+   "Sale_Codes": "00V",
+   "Sale_Date": "2026-04-17",
+   "Sale_Price": 68400
+  },
+  {
+   "Account": "R015997",
+   "Deed": "QC",
+   "Grantee": "TESTOWNER A54A4B",
+   "Grantor": "TESTOWNER D1DDA7",
+   "ObjectId": 4,
+   "Parcel": 485308400086,
+   "Reception": "399120",
+   "Sale_Codes": "0",
+   "Sale_Date": "2023-05-05",
+   "Sale_Price": 0
+  },
+  {
+   "Account": "R015998",
+   "Deed": "SWDJT",
+   "Grantee": "TESTOWNER 5D6BF3",
+   "Grantor": "TESTOWNER 772DF2",
+   "ObjectId": 5,
+   "Parcel": 485308400087,
+   "Reception": "403279",
+   "Sale_Codes": "00R",
+   "Sale_Date": "2025-02-18",
+   "Sale_Price": 400000
+  },
+  {
+   "Account": "R016002",
+   "Deed": "CF",
+   "Grantee": "TESTOWNER 3E9BBA",
+   "Grantor": "TESTOWNER 4A5A5A",
+   "ObjectId": 6,
+   "Parcel": 485309300077,
+   "Reception": "400798",
+   "Sale_Codes": "0",
+   "Sale_Date": "2024-02-02",
+   "Sale_Price": 0
+  },
+  {
+   "Account": "R016002",
+   "Deed": "SWD",
+   "Grantee": "TESTOWNER DC6519",
+   "Grantor": "TESTOWNER F8D4CD",
+   "ObjectId": 7,
+   "Parcel": 485309300077,
+   "Reception": "403477",
+   "Sale_Codes": "14",
+   "Sale_Date": "2025-03-20",
+   "Sale_Price": 380000
+  },
+  {
+   "Account": "R016003",
+   "Deed": "SWD",
+   "Grantee": "TESTOWNER DC6519",
+   "Grantor": "TESTOWNER F8D4CD",
+   "ObjectId": 8,
+   "Parcel": 485309300078,
+   "Reception": "403477",
+   "Sale_Codes": "14",
+   "Sale_Date": "2025-03-20",
+   "Sale_Price": 380000
+  },
+  {
+   "Account": "R016003",
+   "Deed": "SWD",
+   "Grantee": "TESTOWNER 4AC8C5",
+   "Grantor": "TESTOWNER C398D6",
+   "ObjectId": 9,
+   "Parcel": 485309300078,
+   "Reception": "403637",
+   "Sale_Codes": "19",
+   "Sale_Date": "2025-03-20",
+   "Sale_Price": 380000
+  },
+  {
+   "Account": "R012574",
+   "Deed": "QC",
+   "Grantee": "TESTOWNER 926D7A",
+   "Grantor": "TESTOWNER B7A98F",
+   "ObjectId": 10,
+   "Parcel": 460508100445,
+   "Reception": "396626",
+   "Sale_Codes": "12",
+   "Sale_Date": "2022-04-29",
+   "Sale_Price": 1000
+  },
+  {
+   "Account": "R012574",
+   "Deed": "QC",
+   "Grantee": "TESTOWNER 7D5534",
+   "Grantor": "TESTOWNER 6868A4",
+   "ObjectId": 11,
+   "Parcel": 460508100445,
+   "Reception": "399867",
+   "Sale_Codes": "12",
+   "Sale_Date": "2023-08-29",
+   "Sale_Price": 0
+  },
+  {
+   "Account": "R012824",
+   "Deed": "SWD",
+   "Grantee": "TESTOWNER B3AD42",
+   "Grantor": "TESTOWNER 1E41F8",
+   "ObjectId": 12,
+   "Parcel": 460508100779,
+   "Reception": "407028",
+   "Sale_Codes": "00R",
+   "Sale_Date": "2026-10-01",
+   "Sale_Price": 200000
+  }
+ ],
+ "where": "1=1"
+}
