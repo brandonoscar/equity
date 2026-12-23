@@ -187,6 +187,26 @@ def test_a_lost_session_is_opened_again_once() -> None:
     assert adapter.case("24C1") is not None and site.sessions == 2
 
 
+def test_a_search_answered_with_other_dates_is_asked_once_more() -> None:
+    class Mixed(FakeSite):
+        wrong = 1
+
+        def answer(self, f: dict[str, str]) -> str:
+            page = super().answer(f)
+            if f["XEVENT"] == "POSTBACK" and self.wrong:
+                self.wrong -= 1
+                return page.replace("03/05/2024", "05/09/2023")
+            return page
+
+    site = Mixed([("24C1", DAY, DEBT, None)])
+    assert [r["number"] for r in _adapter(site).search(DAY, DAY)] == ["24C1"]
+    assert site.sessions == 2 and len(site.searches) == 2
+    site = Mixed([("24C1", DAY, DEBT, None)])
+    site.wrong = 2
+    with pytest.raises(RuntimeError, match="answered another date"):
+        _adapter(site).search(DAY, DAY)
+
+
 def test_an_answer_for_another_case_is_refused() -> None:
     site = FakeSite([("24C9", DAY, DEBT, JUDGED)])
     with pytest.raises(RuntimeError, match="answered another"):

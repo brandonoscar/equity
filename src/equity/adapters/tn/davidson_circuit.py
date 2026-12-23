@@ -128,6 +128,14 @@ _FAVOR = re.compile(r"\bFAVOR OF\s*((?:[PD]\d+[.,&\s]*)+)")
 _MISSING = "Information not found"
 
 
+def _within(rows: list[dict[str, str]], first: date, last: date) -> bool:
+    """Every listed case has a number and a filing date inside the dates asked for."""
+    days = [us_date(r.get("filed", "")) for r in rows]
+    return all(d is not None and first <= d <= last for d in days) and all(
+        r.get("number") for r in rows
+    )
+
+
 class SessionLost(RuntimeError):
     """The visitor session has ended; a new one is opened."""
 
@@ -439,6 +447,13 @@ class DavidsonCircuit(Adapter):
             self._main = None
             page = self._search(first, last)
         rows = read_search(page)
+        if not _within(rows, first, last):
+            # Now and then the site answers with other dates (seen twice in about 100 windows,
+            # 2026-12-23; the same search was right minutes later). Asked once more in a new
+            # session; a second wrong answer is an error.
+            self._main = None
+            page = self._search(first, last)
+            rows = read_search(page)
         said = alerts(page)
         if any("exceeded" in a for a in said):
             if first == last:
@@ -447,10 +462,8 @@ class DavidsonCircuit(Adapter):
             return self.search(first, middle) + self.search(middle + timedelta(days=1), last)
         if said and not rows and not any("no " in a.lower() for a in said):
             raise RuntimeError(f"{self.source_id}: search {first} to {last}: {said[0][:80]}")
-        for r in rows:
-            on = us_date(r.get("filed", ""))
-            if on is None or not first <= on <= last or not r.get("number"):
-                raise RuntimeError(f"{self.source_id}: search {first} answered another date")
+        if not _within(rows, first, last):
+            raise RuntimeError(f"{self.source_id}: search {first} answered another date")
         if len({r["number"] for r in rows}) != len(rows):
             raise RuntimeError(f"{self.source_id}: search {first} repeats a case")
         return rows
