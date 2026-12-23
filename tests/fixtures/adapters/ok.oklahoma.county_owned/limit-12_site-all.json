@@ -1,0 +1,116 @@
+{
+ "rows": [
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000001",
+   "parcel_no": "1000-00-000-0001",
+   "sale_time": "N/A",
+   "suggested_bid": "$470.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000002",
+   "parcel_no": "1000-00-000-0002",
+   "sale_time": "N/A",
+   "suggested_bid": "$445.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000003",
+   "parcel_no": "1000-00-000-0003",
+   "sale_time": "N/A",
+   "suggested_bid": "$585.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000004",
+   "parcel_no": "1000-00-000-0004",
+   "sale_time": "N/A",
+   "suggested_bid": "$790.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000005",
+   "parcel_no": "1000-00-000-0005",
+   "sale_time": "N/A",
+   "suggested_bid": "$410.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000006",
+   "parcel_no": "1000-00-000-0006",
+   "sale_time": "N/A",
+   "suggested_bid": "$525.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000007",
+   "parcel_no": "1000-00-000-0007",
+   "sale_time": "N/A",
+   "suggested_bid": "$400.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000008",
+   "parcel_no": "1000-00-000-0008",
+   "sale_time": "N/A",
+   "suggested_bid": "$410.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000009",
+   "parcel_no": "1000-00-000-0009",
+   "sale_time": "N/A",
+   "suggested_bid": "$425.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000010",
+   "parcel_no": "1000-00-000-0010",
+   "sale_time": "N/A",
+   "suggested_bid": "$835.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000011",
+   "parcel_no": "1000-00-000-0011",
+   "sale_time": "N/A",
+   "suggested_bid": "$555.00"
+  },
+  {
+   "address": "0 UNKNOWN OKC",
+   "initial_bid": "$0.00",
+   "listing_url": "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp",
+   "parcel": "R000000012",
+   "parcel_no": "1000-00-000-0012",
+   "sale_time": "N/A",
+   "suggested_bid": "$460.00"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp"
+ ]
+}

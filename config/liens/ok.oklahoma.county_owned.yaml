@@ -1,0 +1,29 @@
+source_id: ok.oklahoma.county_owned
+state: OK
+county_fips: "40109"   # Oklahoma County
+# Oklahoma County Treasurer's 'County Owned List': parcels no one bought at a June tax resale,
+# which passed to the county (68 O.S. 3135) and can be bought by bid. 193 parcels on 2026-12-23
+# with a suggested opening bid; no owner is named and no taking date is printed, so a row is
+# dated by the day the list was read. OTHER, offered by the county, and a tax-sale stage 'struck
+# off'. 184 of the addresses are placeholders ('0 UNKNOWN OKC'), so the address is kept in the
+# source record only. 170 of the 193 accounts are in ok.oklahoma.parcels.
+api: listing
+parser: okco_owned
+url: https://docs.oklahomacounty.org/treasurer/CountyOwnedList.asp
+listed_on: listed_on
+date_field: listed_on
+uid: parcel_no
+doc_type: OTHER
+doc_type_raw: Oklahoma County Treasurer county owned property
+parties:
+  - {role: grantor, const: Oklahoma County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "40109"}   # = ok.oklahoma.parcels parcel_id
+extra_pii: [address]
+tax_sale_events:
+  - {stage: struck_off, date: listed}
+terms:
+  url: https://oklahomacounty.org/Terms-of-Use
+  summary: "Oklahoma County, OK website, public, no login, CAPTCHA or fee. Its Terms-of-Use page (a privacy and accessibility statement, read in full 2026-12-23) has no reproduction, commercial-use, automation or bulk limit; the list's own notice disclaims accuracy only. robots.txt of oklahomacounty.org and www.oklahomacounty.org: one * group that bars admin and system folders, not the pages used, and names no Claude crawler; docs.oklahomacounty.org has none (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

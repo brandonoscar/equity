@@ -1,0 +1,39 @@
+source_id: ok.oklahoma.tax_delinquent
+state: OK
+county_fips: "40109"   # Oklahoma County
+# Oklahoma County Treasurer's 'Notice of sale of real estate for delinquent taxes' (68 O.S.
+# 3101 and 3106), published each September in seven newspapers and linked from the Treasurer's
+# page as a 104-page text PDF: account number, owner, lot and block (subdivision in the heading
+# above), tax codes and years, and the amount due with interest and costs. 19,079 accounts,
+# $39.2 million, first published 2026-09-03; the rows read equal the count and the total the
+# notice prints, and a reading that does not stops the build (ok_county_lists.okco_delinquent).
+# In no matching run. Nearly all are tax year 2025. The codes RE, SA and RF are not explained in the notice and are
+# kept as printed. A bill paid since September is still in the file: it is replaced yearly.
+# The account is the county's own parcel number with R before it (19,044 of 19,079 are in
+# ok.oklahoma.parcels). 21 entries described with no lot line have name and land printed
+# together, so no owner is read from them. No property or mailing address is printed.
+api: listing
+parser: okco_delinquent
+url: https://oklahomacounty.org/Treasurer
+site_page: https://oklahomacounty.org/Treasurer
+sites:
+  Oklahoma: {county: Oklahoma, link: '/(20[0-9]{2})[^/]*Sept[^/]*Pub[^/]*\.pdf'}
+row_key: [list_date, account]
+date_field: list_date
+uid: row_key
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Oklahoma County Treasurer delinquent real estate tax notice
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Oklahoma County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "40109"}   # = ok.oklahoma.parcels parcel_id
+extra_pii: [legal]
+tax_sale_events:
+  - {stage: delinquent, date: list_date, tax_year: tax_year, amount: amount}
+terms:
+  url: https://oklahomacounty.org/Terms-of-Use
+  summary: "Oklahoma County, OK website, public, no login, CAPTCHA or fee. Its Terms-of-Use page (a privacy and accessibility statement, read in full 2026-12-23) has no reproduction, commercial-use, automation or bulk limit. robots.txt of oklahomacounty.org and www.oklahomacounty.org: one * group that bars admin and system folders, not the pages used, and names no Claude crawler; docs.oklahomacounty.org has none (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

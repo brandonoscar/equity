@@ -1,0 +1,30 @@
+source_id: ok.oklahoma.excess_proceeds
+state: OK
+county_fips: "40109"   # Oklahoma County
+# Oklahoma County Treasurer's resale 'Excess Money Ledger': money left over when a parcel sold
+# at the June tax resale for more than its taxes and costs, held for the owner of record (68
+# O.S. 3131). 129 accounts of the June 2026 resale on 2026-12-23: account, owner of record,
+# excess, amount picked up and current balance. SURPLUS FUNDS: no doc type holds money owed back
+# to an owner, so each row is OTHER (amount = the balance still held) and a forced_sale with its
+# surplus, paid where all of it was picked up. The ledger prints the resale year only, so a row is
+# dated January 1 of it.
+api: listing
+parser: okco_excess
+url: https://docs.oklahomacounty.org/treasurer/ExcessMoney.asp
+date_field: resale_year
+year_dates: [resale_year]
+uid: entry
+doc_type: OTHER
+doc_type_raw: Oklahoma County Treasurer resale excess money
+amount: balance
+surplus: {sale_type: tax_deed, holder: county, paid: paid}
+parties:
+  - {role: other, name: owner, split: " | "}   # owner of record at the resale, owed the excess
+  - {role: other, const: Oklahoma County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "40109"}   # = ok.oklahoma.parcels parcel_id
+terms:
+  url: https://oklahomacounty.org/Terms-of-Use
+  summary: "Oklahoma County, OK website, public, no login, CAPTCHA or fee. Its Terms-of-Use page (a privacy and accessibility statement, read in full 2026-12-23) has no reproduction, commercial-use, automation or bulk limit. robots.txt of oklahomacounty.org and www.oklahomacounty.org: one * group that bars admin and system folders, not the pages used, and names no Claude crawler; docs.oklahomacounty.org has none (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
