@@ -48,6 +48,9 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
 | ND | `nd.ramsey.recorded_sales` | Ramsey County | recorded deeds the county lists | January 2017 to July 2024 (the table stops there) | 4,454 (loaded 2026-12-23) | seller, buyer | `ND` |
+| NM | `nm.colfax.last_deed` | Colfax County | last deed, where the layer has one | 2004 to 2010 | 616 (loaded 2026-12-23; no price) | none | `NM` |
+| NM | `nm.torrance.last_deed` | Torrance County | last deed of each parcel | 1964 to September 2023 | 13,903 (loaded 2026-12-23; no price) | none | `NM` |
+| NM | `nm.torrance.last_deed_2024` | Torrance County | last deed of each parcel, no type | September 2023 to 2024 | 1,089 (loaded 2026-12-23; no price) | none | `NM` |
 | ND | `nd.cass.property_sales` | Cass County, outside Fargo | every sale | 1981 on, mostly 2014 on | 23,832 (loaded 2026-12-23) | seller, buyer | none (no parcel layer here) |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
 | OH | `oh.cuyahoga.last_transfer` | Cuyahoga County | latest transfer | all years | 560,993 | seller, buyer | `OH-COUNTIES` |
@@ -61,6 +64,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
 | SD | `sd.beadle.last_deed`, `sd.deuel.last_deed`, `sd.edmunds.last_deed`, `sd.hamlin.last_deed`, `sd.hand.last_deed`, `sd.kingsbury.last_deed` | 6 counties | deed of record of each parcel | as the roll | 13,716; 4,649; 6,171; 6,710; 8,154; 6,570 (loaded 2026-12-23; prices only where the sale number is of the filing year, none in Deuel and Edmunds) | none | `SD` (Beadle) |
 | SD | `sd.dor.property_sales` | all 66 counties (state Department of Revenue) | every sale reported for the sales ratio study, with the state's verdict | assessment years 2023 to 2025 | 116,587 (loaded 2026-12-23) | none | `SD` |
+| SD | `sd.dor.property_sales_2021_2022` | all 66 counties (state Department of Revenue) | the same, with the kind of document; the instrument's date, no recording date | assessment years 2021 and 2022 | 95,501 (loaded 2026-12-23) | none | `SD` |
 | SD | `sd.grant.property_sales` | Grant County | recent sales | 2024 and 2025 | 250 (loaded 2026-12-23) | seller, buyer | not read (no run has a Grant owner layer) |
 | SD | `sd.pennington.last_deed` | Pennington County | last instrument of each parcel | 1927 on | 41,663 (loaded 2026-12-23; no price) | grantee | `SD` |
 | SD | `sd.minnehaha.property_sales`, `sd.minnehaha.residential_sales_2025`, `sd.minnehaha.commercial_sales_2025`, `sd.minnehaha.property_sales_2021`, `sd.minnehaha.property_sales_2020`, `sd.minnehaha.property_sales_2019`, `sd.minnehaha.property_sales_2018` | Minnehaha County | sales the assessor lists by year | November 2017 to October 2025, less November 2021 to October 2022 (no layer) | 5,517; 2,637; 112; 3,609; 3,747; 3,850; 3,932 (loaded 2026-12-23) | none | `SD` |
@@ -78,6 +82,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WY | `wy.sheridan.last_deed` | Sheridan County | last deed of each parcel | 1892 on | 17,376 (loaded 2026-12-23; no price) | none | `WY` |
 | WY | `wy.hot_springs.last_deed` | Hot Springs County | last deed of each parcel | to June 2026 | 3,273 (loaded 2026-12-23; no price) | none | `WY` |
 | WY | `wy.natrona.parcel_deeds` | Natrona County | recorded instrument noted on a parcel | mostly 2016 to May 2026 | 5,093 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.green_river.last_deed` | City of Green River | last deed of each parcel | to September 2026 | 4,642 (loaded 2026-12-23; no price) | none | `WY` |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -253,10 +258,13 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `nd.cass.property_sales` | none | GISPIN, 14 digits; no Cass County parcel layer is loaded on this branch |
 | `wy.converse.last_deed`, `wy.sheridan.last_deed`, `wy.hot_springs.last_deed` | `WY` | the 14-digit state parcel number = `wy.statewide.parcels` parcelnb (58, 59 and 56 of 60 tested, 2026-12-23) |
 | `wy.natrona.parcel_deeds` | `WY` | the same 14-digit number (57 of 60 tested, 2026-12-23) |
+| `wy.green_river.last_deed` | `WY` | the same 14-digit number (60 of 60 tested, 2026-12-23) |
+| `nm.colfax.last_deed`, `nm.torrance.last_deed`, `nm.torrance.last_deed_2024` | `NM` | UPC, the number of the county's own parcels in `nm.colfax.parcels` and `nm.torrance.parcels` |
 | `nd.ramsey.recorded_sales` | `ND` | PARCEL '26-0000-07161-000', the county tax roll's number (40 of 60 found in `nd.statewide.parcels`, 2026-12-23) |
 | `sd.minnehaha.*` sales (7) | `SD` | TAG = `sd.minnehaha.parcels` TAG inside Sioux Falls (26 to 36 of 40 tested per layer, 2026-12-23), `sd.minnehaha_county.parcels` TAG outside it |
 | `sd.lincoln.property_sales` | `SD` | PARCEL_ID = `sd.lincoln.parcels` Parcel_ID (45 of the 51 newest parcel ids tested were on the layer, 2026-12-23) |
 | `sd.dor.property_sales` | `SD` | StatePID: the county's own number in Beadle, Deuel, Edmunds, Grant, Hamlin, Hand, Kingsbury and Lincoln (51 to 94% of the 2025 numbers found, 2026-12-23), another number in Minnehaha and Pennington (none found), the rest not compared |
+| `sd.dor.property_sales_2021_2022` | `SD` | Parcel No., as in `sd.dor.property_sales`. Ids of 20 characters are cut off in the file and left unlinked |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |
 | `md.sdat.transfers_1`, `_2`, `_3` | `MD-COUNTIES` (added; `MD-BALTIMORE` already read them) | SDAT's acctid ('2201003739', '2305028280') = the Washington (CountyCode + TaxAccNo), Wicomico, Charles and St. Mary's layers' keys; Montgomery's DISTRICT + ACCT lacks SDAT's county code '16', so Montgomery gets `md.montgomery.last_sale` instead |

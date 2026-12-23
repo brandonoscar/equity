@@ -580,6 +580,8 @@ sources:
   mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
+  mo.ste_genevieve.tax_sale: tax_delinquency
+  mo.ste_genevieve.tax_sale_2025: tax_delinquency
   nd.eddy.tax_foreclosure: tax_delinquency
   nd.minot.special_assessments: special_assessment
   la.ebr.adjudicated_parcels: tax_delinquency

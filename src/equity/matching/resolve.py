@@ -2371,7 +2371,7 @@ STATES: dict[str, dict[str, Any]] = {
                                      "wy.hot_springs.parcels", "wy.laramie.parcels",
                                      "wy.sheridan.parcels"],
            "deeds": ["wy.converse.last_deed", "wy.sheridan.last_deed", "wy.hot_springs.last_deed",
-                     "wy.natrona.parcel_deeds"],
+                     "wy.natrona.parcel_deeds", "wy.green_river.last_deed"],
            "courts": FEDERAL_COURTS},
     "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
@@ -2499,7 +2499,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "mi.macomb.parcels", "mi.ottawa.parcels", "mi.allegan.parcels",
                                "mi.grand_traverse.parcels"]},
     "MO": {"debtors": ["mo.butler.tax_sale", "mo.macon.tax_sale", "mo.pettis.tax_sale",
-                       "mo.saline.tax_sale",
+                       "mo.saline.tax_sale", "mo.ste_genevieve.tax_sale",
+                       "mo.ste_genevieve.tax_sale_2025",
                        "mo.st_louis_county.post_third_sale"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
@@ -2510,8 +2511,11 @@ STATES: dict[str, dict[str, Any]] = {
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
-           "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
-                      "nm.grant.parcels", "nm.sandoval.parcels"]},
+           "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.cibola.parcels",
+                      "nm.colfax.parcels", "nm.dona_ana.parcels", "nm.grant.parcels",
+                      "nm.sandoval.parcels", "nm.torrance.parcels"],
+           "deeds": ["nm.colfax.last_deed", "nm.torrance.last_deed",
+                     "nm.torrance.last_deed_2024"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
@@ -2542,7 +2546,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels",
                       "sd.minnehaha_county.parcels", "sd.pennington.parcels"],
-           "deeds": ["sd.beadle.last_deed", "sd.dor.property_sales", "sd.lincoln.property_sales",
+           "deeds": ["sd.beadle.last_deed", "sd.dor.property_sales",
+                     "sd.dor.property_sales_2021_2022", "sd.lincoln.property_sales",
                      "sd.minnehaha.commercial_sales_2025", "sd.minnehaha.property_sales",
                      "sd.minnehaha.property_sales_2018", "sd.minnehaha.property_sales_2019",
                      "sd.minnehaha.property_sales_2020", "sd.minnehaha.property_sales_2021",

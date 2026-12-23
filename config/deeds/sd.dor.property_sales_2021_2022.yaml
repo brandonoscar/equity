@@ -1,0 +1,44 @@
+source_id: sd.dor.property_sales_2021_2022
+state: SD
+min_interval_s: 2.0
+# South Dakota Department of Revenue, every property sale the 66 counties reported for the sales
+# ratio studies of 2021 (50,301 rows) and 2022 (45,200 rows), one row per sale; the files
+# from 2023 on have other columns (sd.dor.property_sales). These two state the kind of document,
+# loaded by its printed name; TRUST DEED, PROBATE, terminations and OTHER load as OTHER. The date
+# is the instrument's own date: no recording date is given. The files name no seller or buyer;
+# the free-text Remarks and Legal columns are not loaded. 7,074 rows of 2021 and about 4,700 of
+# 2022 (most of Pennington's) have no parcel number.
+api: csv
+url: https://sdproptax.info/DataLink/3/Download?filename=2022_SD_SALES.csv
+link_from:
+  page: https://sdproptax.info/dh/Data
+  pattern: 'filename=(202[12])_SD_SALES\.csv'
+  all: true
+date_field: instrument_date
+rewrite:
+  # The files cut this field at 20 characters, in the middle of the number in Custer, Clark,
+  # McPherson, Perkins, Hanson and ten other counties: a value that long is not linked.
+  parcel_no: {pattern: '^(NULL|.{20,}|.*[;&*].*|[^,]*[^,\s] \S[^,]*)$', replace: ''}
+  verdict: {from: rejected, pattern: '^1$', replace: 'rejected for the ratio study'}
+uid: [county, sequence]
+doc_type:
+  field: doc_type
+  default: OTHER
+  map: {"WARRANTY DEED": DEED, "SPECIAL WARRANTY DEED": DEED, "QUITCLAIM DEED": DEED,
+        "TRUSTEE'S DEED": DEED, "PERSONAL REPRESENTATIVES DEED": DEED, "EXECUTOR'S DEED": DEED,
+        "ADMINISTRATOR'S DEED": DEED, "GUARDIAN'S DEED": DEED, "CORPORATE DEED": DEED,
+        "CORRECTION DEED": DEED, "SHERIFFS DEED": DEED, "TAX DEED": DEED,
+        "CONTRACT FOR DEED": LAND_CONTRACT, "EASEMENT": EASEMENT}
+doc_type_raw: {field: doc_type}
+consideration: selling_price
+facts: {sale_validity: verdict}
+parties: []
+extra_pii: [legal, remarks]   # free text, may name a person
+county_name_field: county
+parcel: {kind: pin, field: parcel_no, split: ","}   # the county's own parcel number
+terms:
+  url: https://sdproptax.info/dh/Data
+  summary: "South Dakota Department of Revenue, Property Tax Portal, 'Sales Ratio: Sales Detail Reports (CSV)', compiled from the reports each county submits: free public files, no login, key or CAPTCHA. The portal and dor.sd.gov state no licence and link no terms of use, only an sd.gov privacy page that is drawn by script and could not be read (2026-12-23). sdproptax.info/robots.txt answers 404 (no rules); dor.sd.gov allows all."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

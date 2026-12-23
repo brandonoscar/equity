@@ -368,7 +368,8 @@ def test_wyoming_last_deeds_type_only_plain_deed_codes() -> None:
 
 
 def test_south_dakota_state_sales() -> None:
-    """A blank state verdict is an accepted sale (DEED); a list of parcels is one link each."""
+    """A blank state verdict is an accepted sale (DEED); a list of parcels is one link each, and
+    an id the 2021 and 2022 files cut off at 20 characters is not linked."""
     by_id = {a.source_id: a for a in all_deed_adapters()}
     row = {"jurisdictionname": "Mc Cook", "jurisdictionfips": "46087", "sequence": "1",
            "document": "067-0452", "recordingdate": "2024-11-04", "saleprice": "87000"}  # fmt: skip
@@ -379,6 +380,17 @@ def test_south_dakota_state_sales() -> None:
     assert [r["doc_type"] for t, r in out if t == "instrument"] == ["DEED", "OTHER"]
     assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
         "46087-1345", "46087-1376", "46087-669"]  # fmt: skip
+    old = {"county": "CUSTER", "instrument_date": "2021-12-14", "selling_price": "0",
+           "rejected": "0"}  # fmt: skip
+    out = _facts(by_id["sd.dor.property_sales_2021_2022"], [
+        {**old, "sequence": "1", "doc_type": "CONTRACT FOR DEED", "parcel_no": "12, 13"},
+        {**old, "sequence": "2", "doc_type": "TAX DEED", "parcel_no": "01-0203-045-0607-089"},
+        {**old, "sequence": "3", "doc_type": "TRUST DEED", "parcel_no": "NULL"},
+    ])  # fmt: skip
+    assert [r["doc_type"] for t, r in out if t == "instrument"] == [
+        "LAND_CONTRACT", "DEED", "OTHER"]  # fmt: skip
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "46033-12", "46033-13"]  # fmt: skip
 
 
 def test_requests_are_two_seconds_apart_by_default(tmp_path: Path) -> None:
