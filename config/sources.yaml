@@ -418,6 +418,9 @@ ga.columbia.court_judgments:
 # one JSON post per case number.
 ga.dougherty.magistrate_judgments:
   min_interval_s: 2.1
+# Oconee County GA magistrate court docket: the same adapter and search.
+ga.oconee.magistrate_judgments:
+  min_interval_s: 2.1
 # DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
 # get per book, week and page of 100 documents.
 al.dekalb.recorder_index:

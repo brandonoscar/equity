@@ -1,7 +1,11 @@
 # Dougherty County GA magistrate court (Albany): default and consent judgments on civil claims,
 # from the county's CM Web Search. Read by src/equity/adapters/ga_dougherty_magistrate.py.
 source_id: ga.dougherty.magistrate_judgments
+fips: "13095"
+court_id: ga.magistrate.dougherty
 base_url: https://clerkofcourts.dougherty.ga.us/CourtsCMWS/CMWebSearch/
+home_url: https://clerkofcourts.dougherty.ga.us/CourtsCMWS/CMWebSearch/CMWebHome
+health_case: MGCC2024000500
 prefix: MGCC  # MG magistrate court, CC civil claims; evictions (CD) and garnishments (CG) are not read
 # Claims filed from this year on. The docket seems to name the judgment only lately: in about 100
 # cases filed 2017 to 2025 and sampled on 2026-12-23, only cases filed in 2023 or later had a

@@ -1,12 +1,13 @@
-"""Dougherty County GA magistrate court: default and consent judgments from the county's CM Web
-Search (Tyler, clerkofcourts.dougherty.ga.us/CourtsCMWS).
-Config: config/courts_state/ga.dougherty.magistrate_judgments.yaml.
+"""Georgia magistrate courts on Tyler's CM Web Search: default and consent judgments, from
+Dougherty County (clerkofcourts.dougherty.ga.us/CourtsCMWS) and Oconee County
+(oconeecountyga.com/CourtsCMWS). Config: config/courts_state/<source_id>.yaml.
 
-No login, no CAPTCHA, robots.txt 404. The home page shows a disclaimer and opens the session. The
+No account, no CAPTCHA, robots.txt 404. The home page shows a disclaimer and opens the session
+(Oconee's is behind the login page's "Continue as Guest" button, a plain link). The
 case number search takes a court, a division, a year and a number, so the civil claims (MGCC) are
 read by number, the way the page itself asks for them:
 
-    GET  CMWebSearch/CMWebHome                   the disclaimer; sets the session cookie
+    GET  the config's home_url                   the disclaimer; sets the session cookie
     GET  CMWebSearch/SearchByCaseNumber          the form and its request token
     POST CMWebSearch/CaseView/GetCaseProceedings the docket of one case, as JSON
     POST CMWebSearch/CaseView/GetCaseParties     its parties (only for a case with a judgment)
@@ -15,9 +16,11 @@ read by number, the way the page itself asks for them:
 A docket entry has a code, a date and a party. Only an entry that states a judgment against the
 defendant makes one: the config's judgment_codes (DEFAULT JUDGMENT, CONSENT JUDGEMENT). DISPOSITION
 does not say which way the case went, and a FI FA names no judgment date, so a case with only those
-makes no row; each part counts them. The docket shows no amount, so principal is empty. A case also
-marked satisfied or paid keeps its case and parties without a judgment row, as
-ga.magistrate.civil_judgments does. Free-text comments, addresses and birth dates are not kept.
+makes no row; each part counts them. A docket code that mentions a judgment and is in none of the
+config's lists makes no row either; each part counts it by code. The docket shows no amount, so
+principal is empty. A case also marked satisfied or paid keeps its case and parties without a
+judgment row, as ga.magistrate.civil_judgments does. Free-text comments, addresses and birth dates
+are not kept.
 A Georgia magistrate judgment is a lien only once its fi. fa. is recorded with the superior court
 clerk.
 
@@ -30,6 +33,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from collections import Counter
 from collections.abc import Generator, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -46,9 +50,8 @@ from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
 SOURCE_ID = "ga.dougherty.magistrate_judgments"
-CONFIG = f"courts_state/{SOURCE_ID}.yaml"
-FIPS = "13095"
-HOME, FORM = "CMWebHome", "SearchByCaseNumber"
+OCONEE_SOURCE_ID = "ga.oconee.magistrate_judgments"
+FORM = "SearchByCaseNumber"
 PAGE = 500  # docket entries asked for at once
 
 _TOKEN = re.compile(r'name="__RequestVerificationToken"[^>]*value="([^"]+)"')
@@ -61,8 +64,12 @@ class SearchRefused(RuntimeError):
 
 
 @dataclass(frozen=True)
-class DoughertyConfig:
+class MagistrateConfig:
+    fips: str
+    court_id: str
     base_url: str
+    home_url: str
+    health_case: str  # a case with a docket
     prefix: str  # court and division, the start of every case number
     load_from_year: int
     block: int
@@ -75,14 +82,15 @@ class DoughertyConfig:
 
 
 @cache
-def load_config() -> DoughertyConfig:
+def load_config(source_id: str = SOURCE_ID) -> MagistrateConfig:
     import yaml
 
-    d = yaml.safe_load((CONFIG_DIR / CONFIG).read_text(encoding="utf-8"))
+    d = yaml.safe_load((CONFIG_DIR / f"courts_state/{source_id}.yaml").read_text("utf-8"))
     codes = {str(k): (str(v["type"]), str(v["entry_method"]))
              for k, v in d["judgment_codes"].items()}  # fmt: skip
-    return DoughertyConfig(
-        str(d["base_url"]), str(d["prefix"]), int(d["load_from_year"]), int(d["block"]),
+    return MagistrateConfig(
+        str(d["fips"]), str(d["court_id"]), str(d["base_url"]), str(d["home_url"]),
+        str(d["health_case"]), str(d["prefix"]), int(d["load_from_year"]), int(d["block"]),
         int(d["max_number"]), int(d["stop_after"]), codes, frozenset(d["paid_codes"]),
         frozenset(d["writ_codes"]), dict(d["terms"]),
     )  # fmt: skip
@@ -107,12 +115,12 @@ class DoughertyMagistrateJudgments(Adapter):
     pii_fields: ClassVar[tuple[str, ...]] = ("name", "party")
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.config = load_config()
+        self.config = load_config(self.source_id)
         self.token: str | None = None
         if client is None:
             t = CookieTransport()
             client = PoliteClient(
-                min_interval_s=float(source_params(SOURCE_ID)["min_interval_s"]),
+                min_interval_s=float(source_params(self.source_id)["min_interval_s"]),
                 timeout_s=120.0, transport=t.get, post_transport=t.post,
             )  # fmt: skip
         self.client = client
@@ -122,7 +130,7 @@ class DoughertyMagistrateJudgments(Adapter):
         return {
             "source_id": self.source_id,
             "kind": "court",
-            "jurisdiction": FIPS,
+            "jurisdiction": self.config.fips,
             "access_method": self.access_method,
             "base_url": self.config.base_url + FORM,
             "terms_url": t["url"],
@@ -150,7 +158,7 @@ class DoughertyMagistrateJudgments(Adapter):
 
     def _open(self) -> None:
         """The disclaimer page, then the form whose token every post carries."""
-        self._checked(self.client.get(self.config.base_url + HOME))
+        self._checked(self.client.get(self.config.home_url))
         m = _TOKEN.search(self._checked(self.client.get(self.config.base_url + FORM)))
         if m is None:
             raise SearchRefused(f"{self.source_id}: the search form carries no token")
@@ -216,6 +224,8 @@ class DoughertyMagistrateJudgments(Adapter):
         limit = int(request.params["limit"]) if "limit" in request.params else None
         cases: list[dict[str, Any]] = []
         read = empty = writ_only = cut = 0
+        known = set(cfg.judgment_codes) | cfg.paid_codes | cfg.writ_codes
+        other: Counter[str] = Counter()
         for n in range(first, min(first + cfg.block, cfg.max_number + 1)):
             case_no = f"{cfg.prefix}{year}{n:06d}"
             total, docket = self._table("GetCaseProceedings", case_no)
@@ -227,6 +237,8 @@ class DoughertyMagistrateJudgments(Adapter):
             read, empty = read + 1, 0
             cut += total > len(docket)
             codes = {str(r.get("PreCode") or "").strip() for r in docket}
+            other.update({str(r.get("PreCode") or "").strip() for r in docket
+                          if "JUDG" in str(r.get("PreDesc") or "").upper()} - known)  # fmt: skip
             if codes & set(cfg.judgment_codes):
                 cases.append(self._judged(case_no, docket))
                 if limit is not None and len(cases) >= limit:
@@ -234,7 +246,8 @@ class DoughertyMagistrateJudgments(Adapter):
             elif codes & cfg.writ_codes:
                 writ_only += 1
         body = {"year": year, "first": first, "with_docket": read, "dockets_cut": cut,
-                "writ_without_judgment_entry": writ_only, "cases": cases}  # fmt: skip
+                "writ_without_judgment_entry": writ_only,
+                "other_judgment_codes": dict(sorted(other.items())), "cases": cases}  # fmt: skip
         url = f"{cfg.base_url}{FORM}#case={cfg.prefix}{year}{first:06d}"
         now = self.client.now()
         return Fetched(self.source_id, url, now, 200, canonical_json(body), "application/json")
@@ -252,10 +265,10 @@ class DoughertyMagistrateJudgments(Adapter):
         return canonical_json(data)
 
     def health(self) -> HealthReport:
-        """Live: civil claim 500 of 2024 has a docket."""
+        """Live: the config's health_case has a docket."""
         now = self.client.now()
         try:
-            total, rows = self._table("GetCaseProceedings", f"{self.config.prefix}2024000500")
+            total, rows = self._table("GetCaseProceedings", self.config.health_case)
         except (RuntimeError, OSError, ValueError) as exc:
             return HealthReport(self.source_id, False, now, repr(exc))
         shape = tuple(sorted(rows[0])) if rows else ()
@@ -266,7 +279,7 @@ class DoughertyMagistrateJudgments(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         counts = {k: v for k, v in data.items() if k != "cases"}
         ctx = RecordContext(
-            fetched, FIPS, f"block-{data['year']}-{data['first']}", "search", counts
+            fetched, self.config.fips, f"block-{data['year']}-{data['first']}", "search", counts
         )
         yield ctx.source_record()
         if data["dockets_cut"]:
@@ -277,13 +290,13 @@ class DoughertyMagistrateJudgments(Adapter):
 
     def _case(self, fetched: Fetched, today: date, c: Mapping[str, Any]) -> Iterator[NormalizedRow]:
         cfg, number = self.config, str(c["case_number"])
-        uid = f"{SOURCE_ID}:{number}"
-        ctx = RecordContext(fetched, FIPS, number, "magistrate_case", dict(c))
+        uid = f"{self.source_id}:{number}"
+        ctx = RecordContext(fetched, cfg.fips, number, "magistrate_case", dict(c))
         yield ctx.source_record()
         filed = us_date(c.get("filed") or "")
         paid = any(e["code"] in cfg.paid_codes for e in c["docket"])
         yield ctx.fact(
-            "court_case", case_uid=uid, court_id="ga.magistrate.dougherty",
+            "court_case", case_uid=uid, court_id=cfg.court_id,
             case_number_raw=number, case_number_norm=number, case_type="CIVIL CLAIMS",
             nature_of_suit=None, filed_on=filed if filed is not None and filed <= today else None,
             closed_on=None, status="satisfied" if paid else None,
@@ -347,3 +360,7 @@ class DoughertyMagistrateJudgments(Adapter):
             )  # fmt: skip
             yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
         return ids
+
+
+class OconeeMagistrateJudgments(DoughertyMagistrateJudgments):
+    source_id: ClassVar[str] = OCONEE_SOURCE_ID

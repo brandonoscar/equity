@@ -12,8 +12,9 @@ import pytest
 
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.ga_dougherty_magistrate import (
-    SOURCE_ID,
+    OCONEE_SOURCE_ID,
     DoughertyMagistrateJudgments,
+    OconeeMagistrateJudgments,
     SearchRefused,
     entry_date,
     filing_date,
@@ -55,7 +56,7 @@ class _Client:
         return NOW
 
     def get(self, url: str) -> Response:
-        self.opened += url.endswith("CMWebHome")
+        self.opened += url.endswith(("CMWebHome", "ContinueAsGuest"))
         return Response(url, 200, FORM.encode(), "text/html", NOW)
 
     def post_bytes(self, url: str, body: bytes, headers: dict[str, str]) -> Response:
@@ -137,6 +138,23 @@ def test_only_a_stated_judgment_makes_one() -> None:
     assert json.loads(fetched.content)["writ_without_judgment_entry"] == 1
 
 
+def test_a_judgment_code_the_config_does_not_know_is_counted_not_loaded() -> None:
+    odd = {**_entry("SJ"), "PreDesc": "SUMMARY JUDGMENT"}
+    body = json.loads(_fetch(_Client({"MGCC2024000001": [odd, odd]})).content)
+    assert (body["other_judgment_codes"], body["cases"]) == ({"SJ": 1}, [])
+
+
+def test_oconee_opens_as_a_guest_and_reads_its_own_codes() -> None:
+    client = _Client({"MGCC2024000001": [_entry("DJ")], "MGCC2024000002": [_entry("DFJ")]})
+    adapter = OconeeMagistrateJudgments(client=client)  # type: ignore[arg-type]
+    rows = list(adapter.normalize(adapter.fetch(FetchRequest({"year": "2024", "first": "1"}))))
+    assert client.opened == 1
+    assert [r.row["judgment_uid"] for r in rows if r.table == "judgment"] == [
+        f"{OCONEE_SOURCE_ID}:MGCC2024000001:2026-01-16:DJ"]  # fmt: skip
+    assert {r.row["court_id"] for r in rows if r.table == "court_case"} == {
+        "ga.magistrate.oconee"}  # fmt: skip
+
+
 def test_the_named_defendant_owes_or_all_of_them() -> None:
     rows = _rows(_fetch(_Client({
         "MGCC2024000001": [_entry("DFJ", "TESTOWNER, B")], "MGCC2024000002": [_entry("DFJ")],
@@ -150,12 +168,17 @@ def test_the_named_defendant_owes_or_all_of_them() -> None:
     assert "TESTOWNER LAW" not in names.values()
 
 
-def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
-    files = sorted((ADAPTER_FIXTURES / SOURCE_ID).glob("*.json"))
-    assert by_source_id(SOURCE_ID) is DoughertyMagistrateJudgments
-    check_contract(DoughertyMagistrateJudgments, files, empty_db)
+@pytest.mark.parametrize(
+    ("cls", "n"), [(DoughertyMagistrateJudgments, 4), (OconeeMagistrateJudgments, 2)]
+)
+def test_recorded_fixture_loads(
+    cls: type[DoughertyMagistrateJudgments], n: int, empty_db: duckdb.DuckDBPyConnection
+) -> None:
+    files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*.json"))
+    assert by_source_id(cls.source_id) is cls
+    check_contract(cls, files, empty_db)
     cases = json.loads(files[0].read_text(encoding="utf-8"))["cases"]
     for c in cases:
         assert all(p["name"].startswith("TESTOWNER ") for p in c["parties"])
         assert all(e["party"] is None or e["party"].startswith("TESTOWNER ") for e in c["docket"])
-    assert len(cases) == 4
+    assert len(cases) == n
