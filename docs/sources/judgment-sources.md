@@ -71,6 +71,7 @@ Verdict key:
 | AL | None (Alacourt is a paid subscription; judgments recorded with probate) | — | NONE |
 | AK | None (CourtView search; bulk at the administrative director's discretion, Admin R. 37.8) | — | NONE |
 | AZ | None free. Maricopa Justice Courts monthly bulk is $33/month plus a dissemination agreement and insurance; Recorder bulk is $250/day | — | NONE (paid) |
+| AZ | Pima County (checked 2026-12-23): the Consolidated Justice Court's case search has a reCAPTCHA; the Superior Court Clerk's public record search is closed by robots.txt | — | NONE |
 | AR | None (search only) [UNVERIFIED] | — | NONE |
 | CA | None. SOS JL1 judgment liens: paid bulk orders. Recorder abstracts: no open data found | — | NONE |
 | CA | County court portals checked 2026-12-23: San Benito, Kings and El Dorado need a login; Lake has a CAPTCHA on case search; no case-search link found for Merced or Tuolumne | — | NONE |
@@ -102,6 +103,7 @@ Verdict key:
 | MN | None. Court bulk extracts and SOS lien bulk are both paid | — | NONE (paid) |
 | MN | Minnesota Court Records Online judgment search (`publicaccess.courts.state.mn.us`, statewide, checked 2026-12-23): by debtor name, with amounts and satisfactions; the terms ban data mining, bots and commercial use | Statewide | NONE (terms) |
 | MS | None found free (checked 2026-12-23): judgment rolls are kept by each circuit clerk. The Harrison and Jones county sites answer 403, Hinds disallows its search in robots.txt, and Tippah, Lowndes and DeSoto are described as subscriptions (third-party listings; not opened) | — | NONE |
+| MS | Judgment rolls of Jones, Lafayette, Marion and Pike counties on Delta Computer Systems (searchable by enrollment date, no login): its terms of use bar automated access without written permission; checked 2026-12-23 | — | NONE (terms) |
 | MO | None (Case.net search) | — | NONE |
 | MT | None [UNVERIFIED] | — | NONE |
 | NE | None [UNVERIFIED] | — | NONE |
@@ -114,6 +116,7 @@ Verdict key:
 | NY | **Westchester County Clerk** notices of pendency (`ny.westchester.notices_of_pendency`, `src/equity/adapters/ny/westchester_pendency.py`, built 2026-12-23): the same search, one request per week of filings, about 26-43 notices a week on the weeks sampled, with plaintiff, defendants, town and cancellation date (no property address, no amount). Only notices filed by organizations are kept; about 8 in 100 are filed by private people (divorces, partitions) and are only counted | Westchester County | **FREE-BULK** (by week; foreclosures, not judgments) |
 | NY | Rockland County Clerk (checked 2026-12-23): the site refuses automated visitors (403). Monroe County needs a registration | — | NONE |
 | NY | County clerks on **SearchIQS** (Oneida, Saratoga, Chautauqua and others; checked 2026-12-23): robots.txt disallows us. Erie and Dutchess clerks are already loaded as recorder indexes (`ny.erie.clerk_index`, `ny.dutchess.clerk_index`) | — | NONE (robots) |
+| NY | Wayne County Clerk (Tyler Self-Service, checked 2026-12-23): the free search takes a name only; searching by date needs the $30 a month plan. Its server leaves out its intermediate certificate, which can be fetched from the issuer. Queens County Clerk (robots.txt 403), Nassau (robots.txt), Onondaga and Cattaraugus (Cott, CAPTCHA) | — | NONE |
 | NC | None free. NCAOC extracts are paid and need a $5,000 bond | — | NONE (paid) |
 | ND | Statewide public search (`publicsearch.ndcourts.gov`, Odyssey Public Access with a Judgments Search; checked 2026-12-23): no login, but the search form has a CAPTCHA, and Administrative Rule 41 sends bulk requests to the state court administrator (the paid file below). No search was run | Statewide | NONE |
 | ND | Court System bulk data (checked 2026-12-23): weekly CSVs of every public case since the early 1990s. The civil file has creditor, debtor, judgment amount, current amount due, interest rate, docketed, renewed, satisfied, vacated and bankruptcy dates, and addresses. $4,200 a year, a signed agreement and a $1M/$2M insurance certificate; no bulk resale and no "commercial solicitation of individuals" ([information](https://www.ndcourts.gov/Media/Default/court-administration/information-technology/bulk-data/Bulk%20Data%20-%20Information.pdf)) | Statewide | PAID (best value seen) |
@@ -139,9 +142,11 @@ Verdict key:
 | OH | Common pleas or county courts of Perry, Pike, Noble (common pleas) and Clinton counties on the older CaseLook: an image CAPTCHA on the search form. Clark and Miami counties (CourtView eServices): robots.txt disallows all; checked 2026-12-23 | — | NONE (CAPTCHA) |
 | OH | Older Henschen sites (`recordSearch.php`: Brown, Clinton, Wyandot and others) show an image CAPTCHA; Fairfield County Municipal and Bryan use the same version; eServices sites in Knox (CAPTCHA), Lake (challenge page), Stow, Elyria, Geauga, Girard, Logan, Tuscarawas, Fairfield and Pickaway (robots.txt); Lorain County clerk (robots.txt disallows all); Stark and Butler county clerks (robots.txt answers 403); checked 2026-12-23 | — | NONE |
 | OH | Lucas County General Division (checked 2026-12-23): moved in January 2026 to a system that needs an account | — | NONE (login) |
+| OH | Checked 2026-12-23: Darke and Huron counties (picture CAPTCHA), Hocking, Jackson, Mahoning, Erie, Muskingum and Butler county clerks (robots.txt), Monroe County Court (CAPTCHA). Sylvania Municipal Court has no CAPTCHA and lists civil cases by filing date, but every case page answers that the case was not found. Zanesville Municipal Court's search button is a reCAPTCHA without a key | — | NONE (Zanesville: HOLD, owner) |
 | FL | Polk (terms ban programmatic downloads), Sarasota (reCAPTCHA behind the anonymous access page), Lake and Alachua (CAPTCHA), Brevard court search (robots.txt), Lee (403); checked 2026-12-23. The Civitek site of 33 smaller counties has Turnstile | — | NONE |
 | FL | Benchmark sites of St. Lucie, Bay and Martin (CAPTCHA) and Escambia (robots.txt), checked 2026-12-23 | — | NONE |
 | FL | **Volusia County Clerk** Official Records (`fl.volusia.recorder_index`, built 2026-12-23): recorded judgments with a business as creditor, no amount; judgments load before liens and land records. The separate court case search (`ccms.clerk.org`) has a CAPTCHA. Gadsden County held for the owner: its pages carry a Cloudflare background script | `equity.adapters.fl.volusia_or` | **BUILT** |
+| FL | Official Records sites (checked 2026-12-23): robots.txt bars us at Alachua, Collier, Pinellas, Levy, Union, Flagler, Lake, Charlotte, Taylor, Seminole, Leon and the shared MyFloridaCounty site (22 counties), and answers 403 at Manatee; Marion (reCAPTCHA after five searches), Miami-Dade (Turnstile), Orange (reCAPTCHA, and its disclaimer bars automated tools). Pasco is open, but its terms bar reproducing the data (`vendor-platforms.md`) | — | NONE (Pasco: HOLD, owner) |
 | OK | None (OSCN is case-by-case; 2009 directive restricts bulk; ODCR has a CAPTCHA and robots.txt disallows us, checked 2026-12-23) | — | NONE |
 | OR | data.oregon.gov monthly UCC list: IRS liens only | Statewide | PARTIAL (adjacent liens) |
 | PA | Lackawanna County (Scranton): Clerk of Judicial Records judgment index on INFOCON (`www.lpa-homes.org`, checked 2026-12-23): judgments and state and federal tax liens by entry date, with debtors, creditor, amount, and whether satisfied or vacated; no street addresses (none of 29 debtors sampled); no login or CAPTCHA, robots.txt 404 | Lackawanna County | FREE-BULK, built (`infocon_prothonotary`) |
@@ -160,6 +165,7 @@ Verdict key:
 | SD | None free. The UJS Civil Judgment Query (`ujsjudgmentquery.sd.gov`, statewide, by name and date) is pay as you go behind a login (checked 2026-12-23) | — | NONE (paid) |
 | TN | None (Shelby Register is search only) | — | NONE |
 | TN | Shelby County (Memphis) General Sessions civil, Circuit and Chancery court searches (`gscivildata`, `circuitdata`, `chancerydata.shelbycountytn.gov`, checked 2026-12-23): robots.txt allows everyone but names our crawler among those it disallows. Not opened | Shelby County | HOLD (robots; owner may ask the clerks) |
+| TN | About 65 counties on `tncrtinfo.com`: robots.txt disallows all, and the search has a Turnstile check; checked 2026-12-23 | — | NONE (robots.txt) |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
 | TX | County-hosted **Odyssey Public Access** portals (checked 2026-12-22): anonymous civil search by filing day, then one page per case with parties, dispositions and events. **Denton** justice courts (`tx.denton.jp_civil_judgments`): amount, awarded to and against. **Denton** county courts at law (`tx.denton.county_civil_judgments`): kind and date only. **Travis** justice courts (`tx.travis.jp_civil_judgments`): the same plus mailing addresses. **Montgomery** district courts (`tx.montgomery.district_civil_judgments`): mailing addresses, judgment kind and date, an amount now and then. **Wise** justice, county and district courts (`tx.wise.civil_judgments`): kind and date only. A day is read 150 days after filing. Other hosts: `vendor-platforms.md` | Denton, Montgomery, Travis and Wise counties | BUILT |
 | TX | Checked 2026-12-23: Crane, Guadalupe and Comal counties need an account; the Ellis County guest search gives property records by name only | — | NONE (login) |
@@ -169,7 +175,7 @@ Verdict key:
 | WA | None. AOC data dissemination charges fees; JIS-Link is paid; King County Recorder is search only | — | NONE |
 | WA | Snohomish County daily Judgment Audit Report PDFs (checked 2026-12-23): text PDFs, robots.txt allows them at 10 s, back to about 2024; no amounts, and 9 of 10 cases in the sampled report are criminal sentences | Snohomish County | PARKED |
 | WV | None (see `wv-state-federal.md`) | — | NONE |
-| WI | None. WCCA REST interface is a paid subscription | — | NONE (paid) |
+| WI | None free. The statewide court site (`wcca.wicourts.gov`, checked 2026-12-23) has a docketed civil judgment report by county and docket date, seven days at a time, but its form requires a CAPTCHA that the site says is there against harvesting. The court sells a REST subscription for automated use | Statewide | NONE (paid) |
 | WY | None [UNVERIFIED] | — | NONE |
 | WY | Uinta and Hot Springs county recording searches (checked 2026-12-23): a type-the-code CAPTCHA | — | NONE (CAPTCHA) |
 
