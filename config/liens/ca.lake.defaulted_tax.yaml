@@ -1,0 +1,42 @@
+source_id: ca.lake.defaulted_tax
+state: CA
+county_fips: "06033"   # Lake County
+# Lake County Tax Collector 'Published Delinquent List' of September 2021 (Rev. & Tax. Code
+# 3371; PDF): real property declared in tax default on July 1, 2018 for fiscal year 2017-2018
+# taxes and still unpaid three years on: parcel, assessee and the amount to redeem as of
+# September 2021. The latest such list on the county's site (read 2026-12-23), so the amounts
+# are five years old and a parcel redeemed since is not marked. Dated by the list's month. Debt
+# kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.lakecountyca.gov/DocumentCenter/View/4155/Property-Tax-Default-List-September-2021-PDF
+header: (every line)
+pdf_columns:
+  names: [parcel_line, amount]
+  cuts: [244]
+  require: {parcel_line: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}', amount: '^\$\s*[0-9,]+\.[0-9]{2}$'}
+regex_fields:   # the parcel number and the assessee print as one run
+  apn: {field: parcel_line, pattern: '^(\S+)'}
+  assessee: {field: parcel_line, pattern: '^\S+(?:\s+(.*))?$'}
+listed_on: list_month
+list_date: 2021-09-01
+date_field: list_month
+uid: [apn, list_month]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lake County published delinquent list, September 2021
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Lake County Tax Collector, person_names: false}
+# ca.lake.parcels keys a lot by the first 8 digits: '002-009-230-000' is its '00200923'
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06033",
+         rewrite: {pattern: '^([0-9]{8})[0-9]{4}$', replace: '\1'}}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+extra_pii: [parcel_line]
+terms:
+  url: https://www.lakecountyca.gov/copyright
+  summary: "Lake County CA Tax Collector's published delinquent list, a free PDF linked from the Tax Collector page (/1109/Tax-Collector), no login, CAPTCHA or fee. The copyright page says only 'All rights reserved' (a bare notice, not a bar under docs/sources/access-rulings.md, 2026-12-15); the privacy page states no terms (read 2026-12-23). robots.txt (CivicPlus, Crawl-delay 10) names ClaudeBot and Claude-SearchBot but bars them only from admin, search, calendar, map, alert, bid and FAQ pages, not /DocumentCenter/View (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

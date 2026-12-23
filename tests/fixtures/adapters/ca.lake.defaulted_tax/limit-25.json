@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "amount": "$ 13,798.82",
+   "apn": "044-392-110-000",
+   "assessee": "TESTOWNER 83412D LLC",
+   "parcel_line": "TESTOWNER 353B1F LLC"
+  },
+  {
+   "amount": "$ 385.34",
+   "apn": "034-462-030-000",
+   "assessee": "TESTOWNER 308AEA",
+   "parcel_line": "TESTOWNER 0499E4"
+  },
+  {
+   "amount": "$ 11,244.45",
+   "apn": "430-102-140-000",
+   "assessee": "TESTOWNER 76F2B1",
+   "parcel_line": "TESTOWNER BE55BF"
+  },
+  {
+   "amount": "$ 7,822.73",
+   "apn": "050-601-020-000",
+   "assessee": "TESTOWNER D86A66",
+   "parcel_line": "TESTOWNER ABE700"
+  },
+  {
+   "amount": "$ 6,041.49",
+   "apn": "041-042-310-000",
+   "assessee": "TESTOWNER 13E523",
+   "parcel_line": "TESTOWNER FA84E0"
+  },
+  {
+   "amount": "$ 877.68",
+   "apn": "041-042-320-000",
+   "assessee": "TESTOWNER 13E523",
+   "parcel_line": "TESTOWNER A96E6D"
+  },
+  {
+   "amount": "$ 4,381.19",
+   "apn": "010-020-190-000",
+   "assessee": "TESTOWNER 8D5702",
+   "parcel_line": "TESTOWNER 45CCB7"
+  },
+  {
+   "amount": "$ 4,381.19",
+   "apn": "010-020-200-000",
+   "assessee": "TESTOWNER 8D5702",
+   "parcel_line": "TESTOWNER F4C7E1"
+  },
+  {
+   "amount": "$ 1,897.09",
+   "apn": "351-151-030-000",
+   "assessee": "TESTOWNER 8D5702",
+   "parcel_line": "TESTOWNER 9284FF"
+  },
+  {
+   "amount": "$ 6,428.25",
+   "apn": "042-095-340-000",
+   "assessee": "TESTOWNER D43917",
+   "parcel_line": "TESTOWNER 9E4EA9"
+  },
+  {
+   "amount": "$ 305.29",
+   "apn": "033-341-120-000",
+   "assessee": "TESTOWNER BDE893",
+   "parcel_line": "TESTOWNER B77D43"
+  },
+  {
+   "amount": "$ 294.45",
+   "apn": "034-743-160-000",
+   "assessee": "TESTOWNER 7DE7AB",
+   "parcel_line": "TESTOWNER C9A263"
+  },
+  {
+   "amount": "$ 3,611.10",
+   "apn": "041-144-150-000",
+   "assessee": "TESTOWNER D2D557",
+   "parcel_line": "TESTOWNER 7C97F6"
+  },
+  {
+   "amount": "$ 313.47",
+   "apn": "034-674-190-000",
+   "assessee": "TESTOWNER 214500",
+   "parcel_line": "TESTOWNER 1834D1"
+  },
+  {
+   "amount": "$ 1,211.45",
+   "apn": "062-062-120-000",
+   "assessee": "TESTOWNER 03629D",
+   "parcel_line": "TESTOWNER 6AA234"
+  },
+  {
+   "amount": "$ 693.13",
+   "apn": "041-142-300-000",
+   "assessee": "TESTOWNER F00EDF",
+   "parcel_line": "TESTOWNER 45C102"
+  },
+  {
+   "amount": "$ 6,284.32",
+   "apn": "041-142-310-000",
+   "assessee": "TESTOWNER F00EDF",
+   "parcel_line": "TESTOWNER 0DA1D2"
+  },
+  {
+   "amount": "$ 305.08",
+   "apn": "034-491-320-000",
+   "assessee": "TESTOWNER 940CA2",
+   "parcel_line": "TESTOWNER 09DEC8"
+  },
+  {
+   "amount": "$ 5,271.02",
+   "apn": "040-231-360-000",
+   "assessee": "TESTOWNER D75431",
+   "parcel_line": "TESTOWNER 4FC869"
+  },
+  {
+   "amount": "$ 720.05",
+   "apn": "002-029-020-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER 706F0D"
+  },
+  {
+   "amount": "$ 506.54",
+   "apn": "002-029-100-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER 62D88E"
+  },
+  {
+   "amount": "$ 385.96",
+   "apn": "002-029-110-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER CA0EDC"
+  },
+  {
+   "amount": "$ 1,199.41",
+   "apn": "002-030-240-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER F49A7F"
+  },
+  {
+   "amount": "$ 1,210.29",
+   "apn": "002-030-250-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER ED3E55"
+  },
+  {
+   "amount": "$ 1,524.94",
+   "apn": "002-030-260-000",
+   "assessee": "TESTOWNER D55E81",
+   "parcel_line": "TESTOWNER 5E2603"
+  }
+ ],
+ "url": "https://www.lakecountyca.gov/DocumentCenter/View/4155/Property-Tax-Default-List-September-2021-PDF"
+}

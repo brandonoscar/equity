@@ -336,6 +336,7 @@ sources:
   nj.dol.wall: administrative_judgment              # final judgments / orders, NJ labor
   nj.dol.wage_watchlist: administrative_judgment
   tx.tceq.administrative_orders: administrative_order
+  ca.waterboards.acl_penalties: administrative_order  # CA Water Boards civil liability orders
   pa.dli.bwc_noncompliance: administrative_order
   pa.dli.bllc_noncompliance: administrative_order
   us.dol.msha_assessed_penalties: administrative_order  # unpaid MSHA civil penalties past due
@@ -471,6 +472,9 @@ sources:
   nv.nye.delinquent_taxes: tax_delinquency
   ca.shasta.defaulted_tax: tax_delinquency
   ca.shasta.tax_auction: tax_delinquency
+  ca.lake.tax_auction: tax_delinquency
+  ca.lake.defaulted_tax: tax_delinquency
+  ca.tehama.defaulted_tax: tax_delinquency
   ca.inyo.tax_auction: tax_delinquency
   ca.san_luis_obispo.defaulted_tax: tax_delinquency
   ny.nyc.tax_lien_sale: tax_delinquency

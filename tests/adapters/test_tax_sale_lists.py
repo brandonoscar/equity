@@ -718,6 +718,41 @@ def test_shasta_auction_list_is_scheduled_sales_not_debts() -> None:
         ("tax_deed", "scheduled", "2027-02-26")}  # fmt: skip
 
 
+def test_lake_ca_sale_and_default_lists() -> None:
+    out = _fixture_rows("ca.lake.tax_auction")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and {r["doc_type"] for r in inst} == {"NOTICE_OF_SALE"}
+    assert all(r["principal_amount"] is None for r in inst)  # a minimum bid is not a debt
+    assert {str(r["scheduled_on"]) for t, r in out if t == "forced_sale"} == {"2027-02-19"}
+    out = _fixture_rows("ca.lake.defaulted_tax")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and all(r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} == {"2021-09-01"}
+    assert sum(r["role"] == "debtor" for t, r in out if t == "instrument_party") == 25
+
+
+def test_tehama_power_to_sell_keys_lots_as_the_parcel_layer_does() -> None:
+    out = _fixture_rows("ca.tehama.defaulted_tax")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 25 and all(r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} == {"2025-07-01"}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert all(re.fullmatch(r"06103-\d{3}-\d{3}-\d{3}-\d{3}", u) for u in lots)
+
+
+def test_ca_water_boards_penalties_keep_what_was_paid() -> None:
+    """Adopted orders only; a historical one is released on the day it became historical, and
+    a 'NaN' cell (the file's blank) is neither a name, an address nor an amount."""
+    out = _fixture_rows("ca.waterboards.acl_penalties")
+    orders = [r for t, r in out if t == "instrument" and r["doc_type"] == "COURT_ORDER"]
+    assert len(orders) == 25 and all(r["principal_amount"] > 0 for r in orders)
+    assert min(str(r["recorded_on"]) for r in orders) > "2016-12-10"
+    releases = [r for t, r in out if t == "instrument" and r["doc_type"] == "RELEASE"]
+    assert 0 < len(releases) < len(orders)
+    assert "paid_amount" in {r["fact"] for t, r in out if t == "instrument_fact"}
+    assert not any(str(r.get("name_raw")).upper() == "NAN" for t, r in out if t == "party")
+
+
 def test_nye_excess_proceeds_fixture() -> None:
     out = _fixture_rows("nv.nye.excess_proceeds")
     inst = [r for t, r in out if t == "instrument"]

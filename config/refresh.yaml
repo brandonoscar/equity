@@ -87,6 +87,11 @@ rules:
   - match: [ca.dir.labor_judgments]
     every_hours: 168
     mode: rebuild
+  # California Water Boards penalty orders: payments and statuses change in place in one file,
+  # read again whole weekly.
+  - match: [ca.waterboards.acl_penalties]
+    every_hours: 168
+    mode: rebuild
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
   # the last poll_days days (config/sources.yaml); a rebuild would download every week since
   # July 2015 again.
@@ -114,7 +119,8 @@ rules:
             nv.nye.delinquent_taxes, nv.nye.excess_proceeds,
             ca.san_luis_obispo.defaulted_tax, ca.inyo.tax_auction,
             ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds, nv.clark.excess_proceeds,
-            ca.orange.impending_power_to_sell, ca.orange.excess_proceeds]
+            ca.orange.impending_power_to_sell, ca.orange.excess_proceeds,
+            ca.lake.tax_auction]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or

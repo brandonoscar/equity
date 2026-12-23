@@ -1,0 +1,60 @@
+source_id: ca.waterboards.acl_penalties
+state: CA
+county_fips: "06"   # statewide; the row's county name is used when present
+# California State and Regional Water Boards, administrative civil liability orders (Water Code
+# penalties) adopted since 2016-12-11, from the daily "Wastewater Enforcement Actions" file.
+# An administrative order, not a court judgment. The amount is the cash liability assessed
+# (LIABILITY $ AMOUNT, without the value of a supplemental project); what has been paid is the
+# paid_amount fact. The data dictionary says a status of historical "means that the discharger
+# has fulfilled the requirements", so those orders load as satisfied on the date they became
+# historical. A complaint with no adoption date is a proposed penalty and is dropped, as are
+# withdrawn and superseded actions and three paid orders whose year is mistyped (0016, 0019).
+# The debtor is the agency (the discharger) as printed; about 4 in 100 orders print none. The
+# address is the regulated place, not a mailing address.
+# Rows in San Diego, Siskiyou, Modoc, Nevada and Contra Costa counties are left out until the
+# owner says how far the hold on those counties reaches.
+# TODO(Brandon): administrative orders are not liens; confirm how to treat them.
+api: csv
+url: https://publish.data.ca.gov/dataset/b2bda258-6433-49a0-958a-09b06c926f76
+link_from:   # the file name carries the day it was made
+  page: https://data.ca.gov/dataset/surface-water-water-quality-regulatory-information
+  pattern: 'publish\.data\.ca\.gov/.*/wastewater-enforcement-actions_\d{4}-\d\d-\d\d\.csv$'
+skip_rows:
+  enforcement_action_type: '^(?!Admin Civil Liability$)'
+  enf_action_status: '^(Withdrawn|Superceded)$'
+  liability_amount: '^(NaN|0(\.0+)?)?$'
+  adoption_issuance_date: '^(NaN)?$|/(0\d{3}|19\d\d|200\d|201[0-5])$|^(0\d|1[01])/\d\d/2016$|^12/(0\d|10)/2016$'
+  place_county: '^(San Diego|Siskiyou|Modoc|Nevada|Contra Costa)$'
+regex_fields:   # the file prints a blank as NaN
+  premises: {field: place_address, pattern: '^(?:NaN|(.*))$'}
+  premises_city: {field: place_city, pattern: '^(?:NaN|(.*))$'}
+  premises_zip: {field: place_zip, pattern: '^(?:NaN|(.*))$'}
+  paid: {field: liability_paid, pattern: '^(?:NaN|(.*))$'}
+us_dates: [adoption_issuance_date, enf_action_term_date]
+date_field: adoption_issuance_date
+single_partition: true
+uid: enforcement_id_eid
+doc_type: COURT_ORDER
+doc_type_raw: {field: enforcement_action_type}
+amount: liability_amount
+facts:
+  paid_amount: paid
+  compliance_status: enf_action_status
+released_on: enf_action_term_date
+satisfied_flag: enf_action_status
+satisfied_values: [historical]
+county_name_field: place_county
+property_address: {line1: premises, city: premises_city, state_const: CA, zip: premises_zip}
+parties:
+  - role: debtor
+    name: agency_name
+  - role: creditor
+    const: California State Water Resources Control Board
+skip_names: [NaN, NAN]
+extra_pii: [facility_name, title, description, place_address, place_latitude,
+            place_longitude, wdid, npdes_ca]   # permit numbers name the site too
+terms:
+  url: https://data.ca.gov/conditions-of-use
+  summary: "California Open Data portal: information is considered in the public domain unless otherwise indicated and may be distributed or copied as permitted by law. Free, no login. robots.txt of data.ca.gov and publish.data.ca.gov allow the dataset page and the file (the API paths are disallowed and not used)."
+  checked_on: 2026-12-23
+  cost_model: free
