@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "address": "2499 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 122414",
+   "opening_bid": "1,303.00",
+   "owner": "TESTOWNER BF0519",
+   "parcel": "010040322000"
+  },
+  {
+   "address": "3423 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER A4CAE1",
+   "opening_bid": "1,342.00",
+   "owner": "TESTOWNER 1A5DA8",
+   "parcel": "010050402000"
+  },
+  {
+   "address": "7023 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER FBB550",
+   "opening_bid": "1,282.00",
+   "owner": "TESTOWNER 55AABA",
+   "parcel": "020041204000"
+  },
+  {
+   "address": "8189 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 9D28AA",
+   "opening_bid": "1,301.00",
+   "owner": "TESTOWNER E511D0",
+   "parcel": "020041307000"
+  },
+  {
+   "address": "830 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 1F2BD3",
+   "opening_bid": "1,282.00",
+   "owner": "TESTOWNER 8A4670 LLC",
+   "parcel": "030020113000"
+  },
+  {
+   "address": "1611 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 5DA5A2",
+   "opening_bid": "1,387.00",
+   "owner": "TESTOWNER 8F930C",
+   "parcel": "030020311001"
+  },
+  {
+   "address": "6310 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER E7FF9C",
+   "opening_bid": "1,303.00",
+   "owner": "TESTOWNER 065AB2",
+   "parcel": "040010711000"
+  },
+  {
+   "address": "7053 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER B8F431",
+   "opening_bid": "1,282.00",
+   "owner": "TESTOWNER 9A152C",
+   "parcel": "040020301000"
+  },
+  {
+   "address": "4995 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 572A37",
+   "opening_bid": "1,322.00",
+   "owner": "TESTOWNER 54B8E5",
+   "parcel": "050010301000"
+  },
+  {
+   "address": "7335 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 29C8BB",
+   "opening_bid": "1,421.00",
+   "owner": "TESTOWNER E7485B",
+   "parcel": "050030811000"
+  },
+  {
+   "address": "8732 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 9B7B9D",
+   "opening_bid": "1,262.00",
+   "owner": "TESTOWNER 3F355F",
+   "parcel": "050030814000"
+  },
+  {
+   "address": "2598 TEST ST",
+   "city": "BEAVER FALLS",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 793FA9",
+   "opening_bid": "1,322.00",
+   "owner": "TESTOWNER A5F496",
+   "parcel": "050050619000"
+  }
+ ],
+ "url": "https://taxclaimvbx.beavercountypa.gov/SaleLists/Judicial%20Sale%20List.pdf"
+}

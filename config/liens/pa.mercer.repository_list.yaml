@@ -26,7 +26,7 @@ pdf_blocks:
   require: [control_number, owner, claim_balance]
 listed_on: listed_on
 date_field: listed_on
-uid: control_number
+uid: [control_number, map_number]   # control numbers repeat across districts
 doc_type: TAX_LIEN_STATE
 doc_type_raw: Mercer County PA tax claim repository parcel
 amount: claim_balance

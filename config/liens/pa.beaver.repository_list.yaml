@@ -1,0 +1,35 @@
+source_id: pa.beaver.repository_list
+state: PA
+county_fips: "42007"   # Beaver County
+# Beaver County PA Tax Claim repository list (a text PDF): parcels no one bought at the upset
+# and judicial tax sales, held for sale by the county (Real Estate Tax Sale Law, 72 P.S.
+# 5860.626-627), with parcel id, owner, address, legal description and COST_TOTAL, the
+# county's cost to buy the parcel, which is not the tax debt: it is kept in the raw row and
+# not loaded as an amount owed. The file prints no date; it is replaced at the same address.
+api: pdf
+pdf_engine: pdfminer   # the built-in reader runs the cells together
+url: https://taxclaimvbx.beavercountypa.gov/repository/repository.pdf
+header: PARID
+pdf_columns:
+  names: [parcel_owner, address, city, legal_description, dollar, cost_total]
+  cuts: [340, 450, 540, 675, 695]
+  require: {parcel_owner: '^[0-9]{9,}[0-9A-Z]* '}
+regex_fields:
+  parcel: {field: parcel_owner, pattern: '^([0-9A-Z]+) '}
+  owner: {field: parcel_owner, pattern: '^[0-9A-Z]+ +(.+)$'}
+listed_on: listed_on
+date_field: listed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Beaver County PA tax claim repository parcel
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Beaver County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "42007"}
+extra_pii: [address, parcel_owner, legal_description]
+terms:
+  url: https://beavercountypa.gov/departments/assessment-office/tax-claim-overview-cost-schedule
+  summary: "Beaver County PA Tax Claim repository list, a free text PDF linked from the county's tax claim page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file (read 2026-12-23). taxclaimvbx.beavercountypa.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

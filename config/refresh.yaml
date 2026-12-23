@@ -111,14 +111,15 @@ rules:
   # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
-  # Erie PA unclaimed tax sale funds):
+  # Erie, Berks and Monroe PA unclaimed tax sale funds):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds, pa.erie.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds, pa.erie.excess_funds,
+            pa.berks.excess_funds, pa.monroe.excess_funds]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -149,6 +150,7 @@ rules:
             md.baltimore_city.in_rem_candidates, ny.tompkins.foreclosure_parcels,
             pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.pike.judicial_sale, pa.carbon.judicial_sale,
             pa.montgomery.upset_sale, pa.erie.upset_sale, pa.mercer.repository_list,
+            pa.mercer.unsold_at_upset_sale, pa.beaver.repository_list, pa.beaver.judicial_sale,
             pa.pittsburgh.treasury_sales, pa.washington.judicial_sales,
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,

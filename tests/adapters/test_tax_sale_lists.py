@@ -675,7 +675,8 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
 @pytest.mark.parametrize(
     ("source_id", "fips", "pin"),
     [("pa.erie.upset_sale", "42049", r"[0-9A-Z]{14}"),
-     ("pa.mercer.repository_list", "42085", r"[0-9A-Z.]+")],
+     ("pa.mercer.repository_list", "42085", r"[0-9A-Z.]+"),
+     ("pa.mercer.unsold_at_upset_sale", "42085", r"[0-9A-Z.]+")],
 )  # fmt: skip
 def test_pa_tax_claim_lists_name_the_owner_amount_and_parcel(
     source_id: str, fips: str, pin: str
@@ -701,3 +702,35 @@ def test_erie_pa_unclaimed_tax_sale_checks() -> None:
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
     assert "debtor" not in {r["role"] for t, r in out if t == "instrument_party"}
+
+
+@pytest.mark.parametrize("source_id", ["pa.beaver.repository_list", "pa.beaver.judicial_sale"])
+def test_beaver_pa_lists_do_not_load_the_county_cost_as_the_debt(source_id: str) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 12 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {r["principal_amount"] for r in inst} == {None}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 12 and all(re.fullmatch(r"42007-[0-9A-Z]{9,}", p) for p in lots)
+
+
+@pytest.mark.parametrize(
+    ("source_id", "fips"), [("pa.berks.excess_funds", "42011"), ("pa.monroe.excess_funds", "42089")]
+)
+def test_pa_excess_funds_lists_name_the_payee_and_the_parcel(source_id: str, fips: str) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert all(r["principal_amount"] > 0 and r["recorded_on"].year >= 2020 for r in inst)
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == 12 and all(p.startswith(f"{fips}-") for p in lots)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    assert "debtor" not in {r["role"] for t, r in out if t == "instrument_party"}
+
+
+def test_monroe_pa_overbid_is_one_row_per_distributee_share() -> None:
+    rows = json.loads((FIX / "pa.monroe.excess_funds" / "limit-12.json").read_text())["rows"]
+    first = rows[1]  # the share still unclaimed, not the parcel's whole overbid
+    assert (first["amount"], first["overbid"]) == ("$4,755.29", "$15,844.96")
+    assert first["sale_date"] == "2021-09-15"

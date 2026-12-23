@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "address": "5693 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,841.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER C3C4E0",
+   "owner": "TESTOWNER BB5E09",
+   "parcel": "010030401000",
+   "parcel_owner": "TESTOWNER 0286B6"
+  },
+  {
+   "address": "7462 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,702.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 661F8E",
+   "owner": "TESTOWNER 8A15E5",
+   "parcel": "010030711000",
+   "parcel_owner": "TESTOWNER 245642"
+  },
+  {
+   "address": "302 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,296.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 084E6A",
+   "owner": "TESTOWNER ED446A",
+   "parcel": "010030715000",
+   "parcel_owner": "TESTOWNER 1E8944"
+  },
+  {
+   "address": "8384 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,986.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 2D6B56",
+   "owner": "TESTOWNER 3B60F3",
+   "parcel": "010030717000",
+   "parcel_owner": "TESTOWNER 3A3346"
+  },
+  {
+   "address": "4152 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,506.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 299887",
+   "owner": "TESTOWNER E79E77",
+   "parcel": "010040323000",
+   "parcel_owner": "TESTOWNER 46DCF0"
+  },
+  {
+   "address": "1238 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,845.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 450DFC",
+   "owner": "TESTOWNER 415B3F",
+   "parcel": "010040409000",
+   "parcel_owner": "TESTOWNER DCDAD0"
+  },
+  {
+   "address": "5165 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,845.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 52C695",
+   "owner": "TESTOWNER 415B3F",
+   "parcel": "010040411000",
+   "parcel_owner": "TESTOWNER 5ACAEF"
+  },
+  {
+   "address": "5110 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,900.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 5452A7",
+   "owner": "TESTOWNER ACCDF9",
+   "parcel": "010040413000",
+   "parcel_owner": "TESTOWNER 91BB60"
+  },
+  {
+   "address": "1109 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "784.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 5452A7",
+   "owner": "TESTOWNER 270035",
+   "parcel": "010040414000",
+   "parcel_owner": "TESTOWNER 7E398E"
+  },
+  {
+   "address": "5165 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,256.79",
+   "dollar": "$",
+   "legal_description": "TESTOWNER B685C6",
+   "owner": "TESTOWNER D445CA",
+   "parcel": "010040415000",
+   "parcel_owner": "TESTOWNER 03E4C0"
+  },
+  {
+   "address": "5165 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,808.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER 616974",
+   "owner": "TESTOWNER 7A46FE",
+   "parcel": "010040416000",
+   "parcel_owner": "TESTOWNER 754CFE"
+  },
+  {
+   "address": "5165 TEST ST",
+   "city": "BEAVER FALLS",
+   "cost_total": "1,632.00",
+   "dollar": "$",
+   "legal_description": "TESTOWNER EC805E",
+   "owner": "TESTOWNER 7A46FE",
+   "parcel": "010040417000",
+   "parcel_owner": "TESTOWNER EF9DBB"
+  }
+ ],
+ "url": "https://taxclaimvbx.beavercountypa.gov/repository/repository.pdf"
+}

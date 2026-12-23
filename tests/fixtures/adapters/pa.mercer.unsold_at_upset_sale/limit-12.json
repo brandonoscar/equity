@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "claim_balance": "$4,030.89",
+   "control_number": "619115",
+   "map_number": "01 150 086 .00 103",
+   "owner": "TESTOWNER 6ACB24",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER 69AB51"
+  },
+  {
+   "claim_balance": "$4,796.03",
+   "control_number": "619263",
+   "map_number": "01 124 055 .00 001",
+   "owner": "TESTOWNER A9E78B",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER 93B58E"
+  },
+  {
+   "claim_balance": "$2,770.41",
+   "control_number": "617345",
+   "map_number": "01 150 086 .00 057",
+   "owner": "TESTOWNER 516F2C",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER 530770"
+  },
+  {
+   "claim_balance": "$562.29",
+   "control_number": "618140",
+   "map_number": "01 150 086 .00 06A",
+   "owner": "TESTOWNER 516F2C",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER EFD417"
+  },
+  {
+   "claim_balance": "$1,511.92",
+   "control_number": "618305",
+   "map_number": "01 150 086 .00 030",
+   "owner": "TESTOWNER 516F2C",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER C85A5C"
+  },
+  {
+   "claim_balance": "$3,612.18",
+   "control_number": "618730",
+   "map_number": "01 150 086 .00 084",
+   "owner": "TESTOWNER 516F2C",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER CEC979"
+  },
+  {
+   "claim_balance": "$6,506.15",
+   "control_number": "16487",
+   "map_number": "01 150 086 .00 47A",
+   "owner": "TESTOWNER B6AB9B",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER B76681"
+  },
+  {
+   "claim_balance": "$1,580.40",
+   "control_number": "617855",
+   "map_number": "01 150 086 .00 096",
+   "owner": "TESTOWNER F2E904",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER 698822"
+  },
+  {
+   "claim_balance": "$710.80",
+   "control_number": "618000",
+   "map_number": "01 150 086 .00 054",
+   "owner": "TESTOWNER 1BB1F7",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER C81563"
+  },
+  {
+   "claim_balance": "$9,052.27",
+   "control_number": "616872",
+   "map_number": "01 150 086 .00 048",
+   "owner": "TESTOWNER 5D3942",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER F7C5A2"
+  },
+  {
+   "claim_balance": "$1,277.79",
+   "control_number": "619250",
+   "map_number": "01 150 086 .00 093",
+   "owner": "TESTOWNER C694D2",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER EF44AD"
+  },
+  {
+   "claim_balance": "$844.70",
+   "control_number": "617530",
+   "map_number": "01 150 086 .00 063",
+   "owner": "TESTOWNER 3E21C9",
+   "printed_on": "12-01-2026",
+   "property_description": "TESTOWNER AD526F"
+  }
+ ],
+ "url": "https://www.mercercountypa.gov/tax/Forms/PropertiesaleList.pdf"
+}
