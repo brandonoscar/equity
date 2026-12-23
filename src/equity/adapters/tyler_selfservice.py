@@ -90,6 +90,13 @@ THRESHOLD_HEADER = "isthresholdreached"
 MIN_INTERVAL_FLOOR_S = 2.0
 # Sample day used by health(): a weekday (the search itself is what is checked).
 HEALTH_DAY = date(2026, 12, 1)
+# The title that types a document listed under several (one number), in this order: the lien or
+# conveyance, then what clears it, then the debts; ancillary titles (assignments of rents,
+# requests for notice, fixture filings) never type a document that has one of these.
+PRIMARY_TYPES = ("MORTGAGE", "DEED_OF_TRUST", "LAND_CONTRACT", "DEED", "RELEASE",
+                 "PARTIAL_RELEASE", "ABSTRACT_OF_JUDGMENT", "JUDGMENT_LIEN", "TAX_LIEN_FEDERAL",
+                 "TAX_LIEN_STATE", "MECHANICS_LIEN", "STATUTORY_LIEN", "HOA_LIEN", "LIS_PENDENS",
+                 "MODIFICATION", "SUBORDINATION", "ASSIGNMENT")  # fmt: skip
 
 # Names that mark the creditor side of a tax or child support lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
@@ -142,8 +149,6 @@ _VOLREF = re.compile(
 _VOLREF_PAGES = re.compile(
     r"^(B:\s*(\S+)\s+V:\s*(\S+)\s+P:\s*\S+)(?:\s+B:\s*\2\s+V:\s*\3\s+P:\s*\S+)+$"
 )
-# Types that ride along with a main instrument recorded under the same number.
-_RIDER_TYPES = frozenset({"ASSIGNMENT_OF_RENTS", "FIXTURE_FILING", "OTHER"})
 TEST_APN = "000-000-00"  # what scrub_fixture writes for a parcel number
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
@@ -164,6 +169,11 @@ UNSIDED = "Party (side not indexed)"
 
 class CaptchaRequired(RuntimeError):
     """A page carries an active CAPTCHA or bot challenge: the adapter stops, never solves."""
+
+
+class SessionLost(RuntimeError):
+    """HTTP 405 mid-day: the site dropped the session (seen 2026-12-15 on five counties after
+    1 to 64 days; the same day then loads in a fresh session)."""
 
 
 class SearchRefused(RuntimeError):
@@ -646,9 +656,18 @@ class TylerIndexBase(Adapter):
         check_challenge(text, where)
         if self.client.threshold_reached():
             raise SearchRefused(f"{where}: the site reports its search threshold reached")
+        if resp.status == 405:
+            raise SessionLost(f"HTTP 405 from {where}")
         if resp.status != 200:
-            raise RuntimeError(f"HTTP {resp.status} from {where}")
+            # the page's own words, so a refusal can be told from a block page in the log
+            raise RuntimeError(f"HTTP {resp.status} from {where}: {_text(text)[:160]!r}")
         return text
+
+    def _new_session(self) -> None:
+        """Drop the cookies; the next search accepts the disclaimer again."""
+        if self.client.session is not None:
+            self.client.session.jar.clear()
+        self._ready = False
 
     def _handshake(self) -> None:
         """Accept the disclaimer and open the search form (once per session)."""
@@ -733,7 +752,18 @@ class TylerIndexBase(Adapter):
                 return
 
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
+        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type. A day
+        whose session is lost part way (HTTP 405) is read again, whole, in a new session once."""
+        for attempt in (0, 1):
+            try:
+                return self._fetch_day(request)
+            except SessionLost:
+                if attempt:
+                    raise
+                self._new_session()
+        raise AssertionError("unreachable")
+
+    def _fetch_day(self, request: FetchRequest) -> Fetched:
         cfg = self.cfg
         day = date.fromisoformat(request.params["day"])
         pages = self._search(day) or 0
@@ -839,25 +869,31 @@ class TylerIndexBase(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-
-        def rider(r: Mapping[str, Any]) -> bool:
-            spec = self.cfg.by_desc.get(self.cfg.key(r.get("desc") or ""))
-            return spec is None or spec.doc_type in _RIDER_TYPES
-
-        # One number listed once per type (Humboldt CA: a trust deed and its assignment of
-        # rents): the instrument takes the row of its main type, not a rider's.
-        chosen: dict[str, Mapping[str, Any]] = {}
+        docs: dict[str, list[Mapping[str, Any]]] = {}
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or self.cfg.key(r.get("desc") or "") in excluded:
+            if key:
+                docs.setdefault(key, []).append(r)
+        for key, rows in docs.items():
+            # One number, several titles (California: "DEED OF TRUST" and "ASSIGNMENT" of
+            # rents, DOC146S753/754; Humboldt "TRUST DEED" and "ASGT RENTS"): one instrument.
+            # A document any of whose titles is excluded is not loaded at all.
+            if any(self.cfg.key(r.get("desc") or "") in excluded for r in rows):
                 continue
-            if key not in chosen or (rider(chosen[key]) and not rider(r)):
-                chosen[key] = r
-        for r in data["rows"]:
-            key = r.get("number") or r.get("docid") or ""
-            pick = chosen.get(key)
-            if key and pick is not None and pick is r:
-                yield from self._row(fetched, day, today, key, pick)
+            yield from self._row(fetched, day, today, key, self.primary(rows), rows)
+
+    def primary(self, rows: list[Mapping[str, Any]]) -> Mapping[str, Any]:
+        """The title that types a document listed under several: the first in PRIMARY_TYPES
+        order (the deed of trust, not the assignment of rents that rides with it), else the
+        first listed."""
+        by_desc = self.cfg.by_desc
+
+        def rank(r: Mapping[str, Any]) -> int:
+            spec = by_desc.get(self.cfg.key(r.get("desc") or ""))
+            t = spec.doc_type if spec else ""
+            return PRIMARY_TYPES.index(t) if t in PRIMARY_TYPES else len(PRIMARY_TYPES)
+
+        return min(rows, key=rank)
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip
@@ -869,7 +905,13 @@ class TylerIndexBase(Adapter):
         return f"{self.source_id}:{docid}"
 
     def _row(
-        self, fetched: Fetched, day: date, today: date, key: str, r: Mapping[str, Any]
+        self,
+        fetched: Fetched,
+        day: date,
+        today: date,
+        key: str,
+        r: Mapping[str, Any],
+        doc: list[Mapping[str, Any]] | None = None,
     ) -> Iterator[NormalizedRow]:
         cfg = self.cfg
         ctx = RecordContext(fetched, cfg.fips, key, "recorder_entry", dict(r))
@@ -884,6 +926,9 @@ class TylerIndexBase(Adapter):
             )
 
         desc = r.get("desc") or ""
+        titles = [d.get("desc") or "" for d in doc or [r]]
+        if len(set(titles)) > 1:
+            yield issue("conflicting_doc_types", "instrument", doc_types=titles, typed_as=desc)
         rec_col = _column(r, "Recording Date")["values"]
         recorded_on = us_date(rec_col[0] if rec_col else r.get("stamp")) or day
         if not desc:

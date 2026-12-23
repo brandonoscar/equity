@@ -320,13 +320,19 @@ class TylerEagleWeb(TylerIndexBase):
         return super().instrument_uid(number, book, docid)
 
     def _row(
-        self, fetched: Fetched, day: date, today: date, key: str, r: Mapping[str, Any]
+        self,
+        fetched: Fetched,
+        day: date,
+        today: date,
+        key: str,
+        r: Mapping[str, Any],
+        doc: list[Mapping[str, Any]] | None = None,
     ) -> Iterator[NormalizedRow]:
         spec = self.cfg.by_desc.get(norm_desc(r.get("desc") or ""))
         # The base class reads Related Documents pages; here refs come from the row's own
         # related book/pages, so its ref handling is skipped and done below.
         base = dict(r, related=[])
-        for out in super()._row(fetched, day, today, key, base):
+        for out in super()._row(fetched, day, today, key, base, doc):
             if out.table == "data_issue" and out.row.get("issue_code") == "ref_target_not_found":
                 continue
             yield out
