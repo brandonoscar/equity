@@ -48,7 +48,7 @@ from equity.adapters.psi_prothonotary import plain, us_date
 from equity.adapters.recorder_platform import ChallengeError
 
 PLATFORM = "caselook"
-PER_PAGE = 250  # the largest page the form offers; the busiest day seen lists 11 cards
+PER_PAGE = 250  # the largest page the form offers; a busier day has more pages
 
 _S = re.DOTALL
 _ACCEPT = re.compile(r'href="([^"]*\?accept=[^"]*)"')
@@ -167,6 +167,15 @@ class Caselook(CourtviewEservices):
                     raise
         found = _FOUND.search(plain(page))
         cards = read_cards(page)
+        # The next pages belong to the session's last search.
+        number = 1
+        while found is not None and len(cards) < int(found.group(1)):
+            number += 1
+            path = f"records/{self.config.department}?page={number}"
+            more = read_cards(self._get("", path, f"search {day} page {number}"))
+            if not more:
+                break
+            cards += more
         if found is None or int(found.group(1)) != len(cards):
             raise RuntimeError(f"{self.source_id}: search {day} lists {len(cards)} cards, not all")
         cases: dict[str, str] = {}

@@ -78,6 +78,12 @@ from equity.schema.ids import stable_id
 PLATFORM = "psi"
 COURTS_DIR = CONFIG_DIR / "courts_state"
 PAGE_SIZE = 1000  # the page's own "Print All" link asks for this many
+# A search matching more cases than this says so in place of its count and lists only this many.
+_CAPPED = re.compile(r"more than 1000 \(please specify additional criteria\)")
+# A capped day's other cases are asked for by case number, outward from the listed ones, until
+# this many numbers in a row are not cases of the day.
+MISSES = 25
+_NUMBER = re.compile(r"(\d{4})-(\d{5})$")
 WRIT = "WRIT OF EXECUTION"
 HEADERS = {"Content-Type": "application/json;charset=utf-8", "Accept": "application/json"}
 
@@ -199,8 +205,9 @@ def table(fragment: str) -> list[dict[str, str]]:
     return rows
 
 
-def read_listing(page: str) -> tuple[int, list[dict[str, str]]]:
-    """(cases the search counts, the cases on this page) of a search answer."""
+def read_listing(page: str) -> tuple[int | None, list[dict[str, str]]]:
+    """(cases the search counts, the cases on this page) of a search answer; no count when the
+    search matches more than the site lists."""
     single = _PAGE_ID.search(page)
     if single is not None:
         d = detail_fields(page)
@@ -212,7 +219,7 @@ def read_listing(page: str) -> tuple[int, list[dict[str, str]]]:
     if "No results found for the specified criteria" in page:
         return 0, []
     total = _TOTAL.search(page)
-    if total is None:
+    if total is None and _CAPPED.search(page) is None:
         raise ValueError("not a search answer: no result count")
     grid = page[page.find("gridViewResults") :]
     heads = [plain(h) for h in _TH.findall(grid)]
@@ -227,7 +234,7 @@ def read_listing(page: str) -> tuple[int, list[dict[str, str]]]:
             "opened": plain(cells[at["Commenced"]]), "type": plain(cells[at["Case Type"]]),
             "judgment": plain(cells[at["Judgment"]]),
         })  # fmt: skip
-    return int(total.group(1).replace(",", "")), cases
+    return int(total.group(1).replace(",", "")) if total else None, cases
 
 
 def address_lines(cell: str) -> list[str]:
@@ -368,7 +375,7 @@ class PsiProthonotary(Adapter):
             yield {"day": day.isoformat()}
             day += timedelta(days=1)
 
-    def search_url(self, day: date, skip: int = 0) -> str:
+    def search_url(self, day: date, skip: int = 0, number: str = "") -> str:
         stamp = f"{day.month}/{day.day}/{day.year}"
         query = {"Q": "", "IncludeSoundsLike": "false", "fromAdv": "1", "CaseType": "",
                  "DateCommencedFrom": stamp, "DateCommencedTo": stamp,
@@ -376,6 +383,8 @@ class PsiProthonotary(Adapter):
                  "Grid": "true", "Count": str(PAGE_SIZE)}  # fmt: skip
         if skip:
             query["Skip"] = str(skip)
+        if number:
+            query["CaseNumber"] = number
         return f"{self.config.base_url}search/case?" + urllib.parse.urlencode(query, safe="/")
 
     def _body(self, resp: Response, what: str) -> str:
@@ -395,6 +404,10 @@ class PsiProthonotary(Adapter):
             total, got = read_listing(page)
             before = len(cases)
             cases.update((c["id"], c) for c in got)
+            if total is None:
+                for c in self._unlisted(day, [c["number"] for c in got]):
+                    cases[c["id"]] = c
+                break
             if len(cases) >= total:
                 break
             if len(cases) == before:
@@ -404,15 +417,45 @@ class PsiProthonotary(Adapter):
             raise RuntimeError(f"{self.source_id}: search {day} answered cases of {sorted(wrong)}")
         return sorted(cases.values(), key=lambda c: int(c["id"]))
 
+    def _unlisted(self, day: date, listed: Sequence[str]) -> Iterator[dict[str, str]]:
+        """The cases of a day the site lists only in part: every case number of the year between
+        the listed ones, then below and above them until MISSES in a row are not the day's."""
+        parts = [_NUMBER.match(n) for n in listed]
+        if not parts or any(m is None or m.group(1) != str(day.year) for m in parts):
+            raise RuntimeError(f"{self.source_id}: {day} is cut off and its numbers are not known")
+        have = {int(m.group(2)) for m in parts if m}
+
+        def ask(n: int) -> list[dict[str, str]]:
+            number = f"{day.year}-{n:05d}"
+            url = self.search_url(day, number=number)
+            _, got = read_listing(self._body(self.client.get(url), f"search {day} {number}"))
+            return [c for c in got if c["number"] == number]
+
+        low, high = min(have), max(have)
+        for n in range(low, high + 1):
+            if n not in have:
+                yield from ask(n)
+        for numbers in (range(low - 1, 0, -1), range(high + 1, 100_000)):
+            misses = 0
+            for n in numbers:
+                got = ask(n)
+                yield from got
+                misses = 0 if got else misses + 1
+                if misses == MISSES:
+                    break
+
     def case_data(self, case_id: str) -> dict[str, Any]:
-        """One case's kept fields. The answer is an error when the session has lapsed: the
-        case's own page renews it, then the data is asked for once more."""
+        """One case's kept fields. The answer is an error, or has no case detail, when the
+        session has lapsed: the case's own page renews it, then the data is asked for again."""
         url = f"{self.config.base_url}detail/Case/{int(case_id)}"
         resp = self.client.post_bytes(f"{url}/data", b"{}", HEADERS)
-        if resp.status != 200:
+        if resp.status != 200 or b'"Detail"' not in resp.content:
             self._body(self.client.get(url), f"case {case_id}")
             resp = self.client.post_bytes(f"{url}/data", b"{}", HEADERS)
-        return read_case(json.loads(self._body(resp, f"case {case_id} data")))
+        data = json.loads(self._body(resp, f"case {case_id} data"))
+        if "Detail" not in data:
+            raise RuntimeError(f"{self.source_id}: no detail in case {case_id}'s data")
+        return read_case(data)
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (cases opened that day); limit (fixtures: the first N kept cases)."""

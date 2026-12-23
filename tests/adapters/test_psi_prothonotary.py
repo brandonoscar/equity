@@ -226,6 +226,58 @@ def test_empty_single_and_paged_days() -> None:
     assert len(_adapter(portal).search(day)) == 5 and len(portal.gets) == 3
 
 
+class CappedPortal(FakePortal):
+    """Lists only its last `page_size` cases, without a count, and finds one by its number."""
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        asked = re.search(r"CaseNumber=([\d-]+)", url)
+        whole, size = self.cases, self.page_size
+        if asked:
+            self.cases = [c for c in whole if c["number"] == asked.group(1)]
+        elif "search/case" in url:
+            self.cases = whole[-size:]
+        status, body, kind = super().get(url, headers, timeout)
+        if not asked:
+            body = re.sub(rb"<b>\d+ Results</b>",
+                          b"more than 1000 (please specify additional criteria)", body)  # fmt: skip
+        self.cases = whole
+        return status, body, kind
+
+
+def test_a_day_with_more_cases_than_the_site_lists_is_completed_by_number() -> None:
+    # 00130 was opened another day; 00100-00129 are hidden, and 00141 is not in the list.
+    numbers = [n for n in range(100, 141) if n != 130]
+    cases = [_case(n, f"2025-{n:05d}", "JUDGMENT", []) for n in numbers]
+    portal = CappedPortal(cases, page_size=5)
+    found = _adapter(portal).search(date(2025, 6, 3))
+    assert [int(c["id"]) for c in found] == numbers
+    asked = [u for u in portal.gets if "CaseNumber=" in u]
+    assert "DateCommencedFrom=6/3/2025" in asked[0]
+    assert len(asked) == 36 + 25 + 25  # 135 down to 100, then 25 misses each way
+    portal.cases = [_case(n, f"25-{n}", "JUDGMENT", []) for n in range(3)]
+    with pytest.raises(RuntimeError, match="numbers are not known"):
+        _adapter(portal).search(date(2025, 6, 3))
+
+
+def test_data_without_its_detail_is_asked_for_once_more() -> None:
+    class Partial(FakePortal):
+        bad = 1
+
+        def post(self, url: str, headers: Mapping[str, str], body: bytes,
+                 timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+            status, data, kind = super().post(url, headers, body, timeout)
+            self.bad -= 1
+            return (200, b'{"Relates": []}', kind) if self.bad >= 0 else (status, data, kind)
+
+    cases = [_case(10, "2025-1", "JUDGMENT - MDJ", [ROW])]
+    f = _adapter(Partial(cases)).fetch(FetchRequest({"day": "2025-06-03"}))
+    assert len(json.loads(f.content)["cases"]) == 1
+    worse = Partial(cases)
+    worse.bad = 2
+    with pytest.raises(RuntimeError, match="no detail in case 10"):
+        _adapter(worse).fetch(FetchRequest({"day": "2025-06-03"}))
+
+
 def test_fetch_refuses_wrong_answers() -> None:
     cases = [_case(i, f"2025-{i}", "JUDGMENT", [ROW]) for i in (1, 2)]
     portal = FakePortal(cases)

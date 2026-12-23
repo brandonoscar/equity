@@ -55,12 +55,16 @@ def _docket(entries: Mapping[str, list[str]]) -> str:
 
 class FakeSite:
     def __init__(self, cases: Mapping[str, tuple[str, str]], found: int | None = None,
-                 lapse: bool = False, home: str = "") -> None:  # fmt: skip
+                 lapse: bool = False, home: str = "", per_page: int = 250) -> None:  # fmt: skip
         self.cases, self.found, self.lapse, self.home = dict(cases), found, lapse, home
         self.gets: list[str] = []
+        self.per_page, self.day = per_page, ""
 
-    def _results(self, day: str) -> str:
-        shown = f"{date.fromisoformat(day):%m/%d/%Y}"
+    def _results(self, query: Mapping[str, list[str]]) -> str:
+        """A search, or `?page=N` of the session's last one."""
+        self.day = query.get("fileDate", [self.day])[0]
+        start = (int(query.get("page", ["1"])[0]) - 1) * self.per_page
+        shown = f"{date.fromisoformat(self.day):%m/%d/%Y}"
         cards = [
             f'<div class="card card--results-case mb-3"><h4 class="mb-0"><span class="badge">1'
             f'</span>{n}</h4><a href="https://x.test/record/1701/{urllib.parse.quote(n)}"></a>'
@@ -69,7 +73,9 @@ class FakeSite:
             for who in ("ACME", "DOE")
         ]
         n = len(cards) if self.found is None else self.found
-        return f"<h5> {n} {'Match' if n == 1 else 'Matches'} Found </h5>" + "".join(cards)
+        return f"<h5> {n} {'Match' if n == 1 else 'Matches'} Found </h5>" + "".join(
+            cards[start : start + self.per_page]
+        )
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         parts = urllib.parse.urlsplit(url)
@@ -85,7 +91,7 @@ class FakeSite:
         elif kind == "records" and self.lapse:
             self.lapse, body = False, "Page expired"
         elif kind == "records":
-            body = self._results(urllib.parse.parse_qs(parts.query)["fileDate"][0])
+            body = self._results(urllib.parse.parse_qs(parts.query))
         else:
             body = self.cases[number][0 if kind == "record" else 1]
         return 200, body.encode(), "text/html"
@@ -131,6 +137,12 @@ def test_an_empty_day_and_a_lapsed_session() -> None:
     site = FakeSite({}, lapse=True)
     assert json.loads(_fetch(site).content)["cases"] == []
     assert len(site.gets) == 6  # opened, refused, opened again
+
+
+def test_a_busy_day_is_read_page_by_page() -> None:
+    site = FakeSite({f"JL {n}": (_record(), _docket({})) for n in range(5)}, per_page=4)
+    assert json.loads(_fetch(site).content)["listed"] == 5  # 10 cards: 4, 4 and 2
+    assert [u.split("?")[1] for u in site.gets if "?page=" in u] == ["page=2", "page=3"]
 
 
 def test_a_list_shorter_than_its_count_is_an_error() -> None:
