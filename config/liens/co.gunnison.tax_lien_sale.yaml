@@ -1,0 +1,40 @@
+source_id: co.gunnison.tax_lien_sale
+state: CO
+county_fips: "08051"
+# Gunnison County CO 2026 Delinquent Tax List, the treasurer's notice for the online tax lien
+# sale of 2026-11-17: a text PDF printed in four columns, one block per account: account number,
+# amount due, owner and short legal description. The county posts each year's list at a new
+# address. One instrument per account, dated by the sale. The list prints no parcel number and
+# the state's public parcel layer holds no accounts for the county, so the lien has no parcel
+# link. The county's separate mobile-home and personal-property lists are not read.
+api: pdf
+url: https://www.gunnisoncounty.org/DocumentCenter/View/17408
+header: Gunnison
+pdf_blocks:
+  columns: '^[A-Z][0-9]{6}\b'
+  start: '^\s*[A-Z][0-9]{6}\b'
+  line_sep: ' // '
+  unwrap: true
+  fields:
+    account: '^\s*([A-Z][0-9]{6})'
+    total_due: '^[^/]*?\$([0-9][0-9,]*\.[0-9]{2})'
+    owner: '^[^/]*?\$[0-9,.]+\s*//\s*(.+?)\s*(?://|$)'
+    legal: '^[^/]*?\$[0-9,.]+\s*//\s*.+?\s*//\s*(.+)$'
+  require: [account, owner, total_due]
+listed_on: listed_on
+list_date: "2026-11-17"
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Gunnison County 2026 delinquent tax list and tax lien sale
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Gunnison County Treasurer}
+extra_pii: [legal]
+terms:
+  url: https://www.gunnisoncounty.org/213/Online-Tax-Lien-Sale
+  summary: "Gunnison County CO public document linked from the treasurer's tax lien sale page, no login, CAPTCHA or fee. The page links a personal data privacy policy; no terms on automated access or reuse found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

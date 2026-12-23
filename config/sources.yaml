@@ -631,3 +631,42 @@ ut.beaver.delinquent_taxes:
 
 ut.millard.delinquent_taxes:
   min_interval_s: 2.5
+
+az.mohave.tax_deed_auction:
+  min_interval_s: 2.5
+
+co.adams.tax_lien_sale:
+  min_interval_s: 10.0   # robots.txt Crawl-delay
+
+co.alamosa.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.arapahoe.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.archuleta.tax_lien_sale:
+  min_interval_s: 30.0   # robots.txt Crawl-delay
+
+co.clear_creek.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.clear_creek.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.clear_creek.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.eagle.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.el_paso.county_held_tax_liens:
+  min_interval_s: 2.5
+
+co.el_paso.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.gunnison.tax_lien_sale:
+  min_interval_s: 2.5

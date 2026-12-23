@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "lien_date": "2024-11-26",
+   "lien_no": "2024490299",
+   "owner": "TESTOWNER A2B964",
+   "pin": "513715300145"
+  },
+  {
+   "lien_date": "2024-11-26",
+   "lien_no": "2024490300",
+   "owner": "TESTOWNER A2B964",
+   "pin": "513715300146"
+  },
+  {
+   "lien_date": "2024-11-26",
+   "lien_no": "2024490301",
+   "owner": "TESTOWNER C33EBE",
+   "pin": "541717229011"
+  }
+ ],
+ "url": "https://www.alamosacounty.org/DocumentCenter/View/1918"
+}

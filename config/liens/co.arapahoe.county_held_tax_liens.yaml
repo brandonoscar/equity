@@ -1,0 +1,47 @@
+source_id: co.arapahoe.county_held_tax_liens
+state: CO
+county_fips: "08005"
+# Arapahoe County CO treasurer's 'Tax Sale County Held Outstanding Report': the tax lien
+# certificates struck off to the county because no bidder took them, still unredeemed on the
+# day the report is run (12/15/2026: 518 certificates, $335,032.81). A text PDF, one line per
+# certificate: PIN (printed on the parcel's first line only), tax year, certificate number,
+# assessed value, sale date, original sale amount and interest rate, then situs or legal
+# description. No owner is printed; the parcel's PIN ties it to one. Each certificate is dated
+# by its sale. The county posts a new report under a new dated file name.
+api: pdf
+url: https://www.arapahoeco.gov/Your-County/County-Departments/Treasurer/Tax-Lien-Sale/Tax-Lien-Sale-Files
+link_from:
+  page: https://www.arapahoeco.gov/Your-County/County-Departments/Treasurer/Tax-Lien-Sale/Tax-Lien-Sale-Files
+  pattern: 'county-held-certificates-sold-report/[^"/]*\.pdf$'
+header: PTOC_RPT
+pdf_blocks:
+  start: '(?:19|20)[0-9]{2}[0-9]{4}[0-9,]*/[0-9]{1,2}/(?:19|20)[0-9]{2}\$'
+  run_sep: ' '
+  line_sep: ' // '
+  fields:
+    pin: '^\s*([0-9]{9})\s*/'
+    tax_year: '\b((?:19|20)[0-9]{2})\s+[0-9]{4,12}\s+[0-9,]*\s*[0-9]{1,2}/'
+    certificate: '\b(?:19|20)[0-9]{2}\s+([0-9]{4,12})\s+[0-9,]*\s*[0-9]{1,2}/'
+    sale_date: '([0-9]{1,2}/[0-9]{1,2}/(?:19|20)[0-9]{2})\s+\$'
+    amount: '/(?:19|20)[0-9]{2}\s+\$\s*([0-9][0-9,]*\.[0-9]{2})'
+    rate: '\$\s*[0-9][0-9,]*\.[0-9]{2}\s+([0-9.]+)'
+  require: [certificate, sale_date, amount]
+fill_down: [pin]
+us_dates: [sale_date]
+date_field: sale_date
+uid: certificate
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Arapahoe County tax lien certificate held by the county (unsold at the tax lien sale)
+amount: amount
+parties:
+  - {role: creditor, const: Arapahoe County (county-held tax lien certificate), person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "08005"}
+tax_sale_events:
+  - {stage: struck_off, date: sale_date, tax_year: tax_year, amount: amount,
+     certificate: certificate}
+terms:
+  url: https://www.arapahoeco.gov/Your-County/County-Departments/Information-Technology/Privacy-Policy
+  summary: "Arapahoe County CO public document, no login, CAPTCHA or fee. The site's privacy policy covers logging, cookies and links only; no terms on automated access or reuse found. robots.txt disallows staff and test pages, not the treasurer's pages or files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

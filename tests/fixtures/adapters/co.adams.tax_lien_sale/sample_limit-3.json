@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "R0216169",
+   "legal": "TESTOWNER B99541",
+   "owner": "TESTOWNER F9F9F2",
+   "pin": "0181500000304",
+   "total_due": "20.75"
+  },
+  {
+   "account": "R0216172",
+   "legal": "TESTOWNER B99541",
+   "owner": "TESTOWNER F9F9F2",
+   "pin": "0181500000304",
+   "total_due": "20.75"
+  },
+  {
+   "account": "R0216175",
+   "legal": "TESTOWNER B99541",
+   "owner": "TESTOWNER F9F9F2",
+   "pin": "0181500000304",
+   "total_due": "20.75"
+  }
+ ],
+ "url": "https://adamscountyco.gov/wp-content/uploads/2026/09/TPT-Real-Property-and-Mobile-Home-Publication-Header-FINAL-092926.pdf"
+}

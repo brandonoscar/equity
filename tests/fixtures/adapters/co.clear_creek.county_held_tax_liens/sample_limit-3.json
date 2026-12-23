@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "account": "R007019",
+   "amount": "60.23",
+   "certificate": "2026-02828",
+   "owner": "TESTOWNER 420B0D",
+   "pin": "183727100657",
+   "sale_date": "2026-11-14",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R007020",
+   "amount": "57.81",
+   "certificate": "2026-02829",
+   "owner": "TESTOWNER 420B0D",
+   "pin": "183727100660",
+   "sale_date": "2026-11-14",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R007094",
+   "amount": "63.87",
+   "certificate": "2026-02830",
+   "owner": "TESTOWNER 8C13A2",
+   "pin": "183728100617",
+   "sale_date": "2026-11-14",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://www.clearcreekcounty.us/DocumentCenter/View/4655"
+}

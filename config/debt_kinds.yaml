@@ -369,6 +369,10 @@ sources:
   az.cochise.tax_liens: tax_lien                 # certificate of purchase sold
   fl.broward.tax_certificates: tax_lien           # tax certificate sold: first lien
   fl.palm_beach.county_held_certificates: tax_lien
+  co.alamosa.county_held_tax_liens: tax_lien
+  co.arapahoe.county_held_tax_liens: tax_lien
+  co.clear_creek.county_held_tax_liens: tax_lien
+  co.el_paso.county_held_tax_liens: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.geauga.delinquent_taxes: tax_delinquency
   pa.allegheny.conservatorship_filings: housing_court_case
@@ -469,6 +473,14 @@ sources:
   ut.beaver.delinquent_taxes: tax_delinquency
   ut.millard.delinquent_taxes: tax_delinquency
   ut.utah.delinquent_taxes: tax_delinquency
+  az.mohave.tax_deed_auction: tax_delinquency
+  co.adams.tax_lien_sale: tax_delinquency
+  co.arapahoe.tax_lien_sale: tax_delinquency
+  co.archuleta.tax_lien_sale: tax_delinquency
+  co.clear_creek.tax_lien_sale: tax_delinquency
+  co.eagle.tax_lien_sale: tax_delinquency
+  co.el_paso.tax_lien_sale: tax_delinquency
+  co.gunnison.tax_lien_sale: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency
@@ -530,6 +542,7 @@ sources:
   co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
   co.arapahoe.foreclosure_notices: foreclosure     # public trustee: notices of election and demand
   co.arapahoe.foreclosure_sales: foreclosure       # public trustee: deeds of trust set for sale
+  co.clear_creek.foreclosure_notices: foreclosure   # public trustee: open foreclosures
   co.jefferson.foreclosure_notices: foreclosure    # public trustee: notices of election and demand
   az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
   nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount": "39.64",
+   "certificate": "222087",
+   "pin": "031101948",
+   "rate": "12",
+   "sale_date": "2022-11-03",
+   "tax_year": "2021"
+  },
+  {
+   "amount": "40.16",
+   "certificate": "212040",
+   "pin": "031101948",
+   "rate": "9",
+   "sale_date": "2021-11-04",
+   "tax_year": "2020"
+  },
+  {
+   "amount": "39.07",
+   "certificate": "202225",
+   "pin": "031101948",
+   "rate": "9",
+   "sale_date": "2020-11-05",
+   "tax_year": "2019"
+  }
+ ],
+ "url": "https://www.arapahoeco.gov/files/sharedassets/city/v/1/treasurer/documents/county-held-certificates-sold-report/certificate-sold-12152026.pdf"
+}

@@ -44,6 +44,20 @@ def test_notice_is_other_with_the_current_amount_and_its_sides(sid: str) -> None
     assert not [r for t, r in out if t == "forced_sale"]  # how a case ended is not printed
 
 
+def test_open_foreclosures_are_sales_on_the_continued_date() -> None:
+    sid = "co.clear_creek.foreclosure_notices"
+    out = _norm(sid)
+    (path,) = (FIXTURES / sid).glob("*.json")
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    insts = [r for t, r in out if t == "instrument"]
+    assert {i["doc_type"] for i in insts} == {"NOTICE_OF_SALE"} and len(insts) == len(rows)
+    assert {i["recorded_on"] for i in insts} == {
+        date.fromisoformat(r["original_sale_date"]) for r in rows}  # fmt: skip
+    sales = [r for t, r in out if t == "forced_sale"]
+    days = [r["continued_date"] or r["original_sale_date"] for r in rows]
+    assert sorted(s["scheduled_on"] for s in sales) == sorted(map(date.fromisoformat, days))
+
+
 def test_presale_list_is_a_scheduled_trustee_sale() -> None:
     out = _norm("co.arapahoe.foreclosure_sales")
     insts = [r for t, r in out if t == "instrument"]

@@ -1,0 +1,63 @@
+source_id: co.clear_creek.foreclosure_notices
+state: CO
+county_fips: "08019"
+# Clear Creek County, CO Public Trustee, 'Active Foreclosure Details': every deed-of-trust foreclosure
+# now open with the Public Trustee, one PDF replaced as cases change (8 cases on the report of
+# 2026-12-21). Per case: the Public Trustee file number, the original and the continued sale
+# date, the original principal, grantor (borrower), current beneficiary (lender), property
+# address and tax schedule number. Text layer, no OCR.
+# One NOTICE_OF_SALE instrument per file number, dated by the original sale date (the report
+# prints no filing date), with the original principal of the debt as the amount; each is also a
+# forced_sale (trustee_power_of_sale: a public trustee's sale under a deed of trust's power of
+# sale), status scheduled, on the continued date when there is one. A case leaves the report
+# when it is sold, cured or withdrawn, which the report does not say, so polls are kept. The
+# schedule number is the assessor's account; the parcel number (the statewide roll's key) is
+# looked up by it in the state's public parcel layer. Debt kind: foreclosure.
+api: pdf
+url: https://www.clearcreekcounty.us/DocumentCenter/View/13682/CURRENT-FORECLOSURES
+header: Clear Creek
+pdf_blocks:
+  start: '^\s*PT\s*File\s*#'
+  drop: '(?:Active Foreclosure Details|Page\s*[0-9]+\s*of\s*[0-9]+)'
+  fields:
+    foreclosure_no: '^PT\s*File\s*#\s*:\s*([0-9]{4}-[0-9]+?)\s*Orig(?:inal)?\s*Sale'
+    original_sale_date: 'Orig(?:inal)?\s*Sale\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    continued_date: 'Continued\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    # the continued sale date, or the original one of a case not continued
+    sale_date: '(?:Continued\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})|Orig(?:inal)?\s*Sale\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})(?=\s*Continued\s*Date:\s*Original))'
+    original_principal: 'Original\s*Principal:\s*\$?\s*([0-9][0-9,]*\.[0-9]{2})'
+    borrower: 'Grantor:\s*(.+?)\s*Current\s*Beneficiary:'
+    lender: 'Current\s*Beneficiary:\s*(.+?)\s*Property\s*Address:'
+    property: 'Property\s*Address:\s*(.+?)\s*Tax\s*Schedule'
+    account: 'Tax\s*Schedule\s*Number\s*:\s*(R[0-9]+)'
+  require: [foreclosure_no, original_sale_date, borrower]
+us_dates: [original_sale_date, continued_date, sale_date]
+address_split: {field: property, prefix: prop_}
+enrich:
+  arcgis: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+  key: account
+  field: account
+  columns: [parcel_id]
+  where: "countyFips IN ('019', '19')"
+  unique: true
+append_polls: true
+date_field: original_sale_date
+uid: foreclosure_no
+doc_type: NOTICE_OF_SALE
+doc_type_raw: Public trustee's sale (active foreclosure details)
+amount: original_principal
+forced_sale: {sale_type: trustee_power_of_sale, date: sale_date, status: {default: scheduled}}
+parties:
+  - {role: creditor, name: lender}
+  - role: debtor
+    name: borrower
+    split_people: true
+    address: {line1: prop_line1, city: prop_city, state: prop_state, zip: prop_zip}
+parcel: {kind: pin, field: parcel_id, county_fips: "08019"}
+extra_pii: [property]
+terms:
+  url: https://www.clearcreekcounty.us/privacy
+  summary: "Clear Creek County CO Public Trustee public document on the county's CivicPlus site, no login, CAPTCHA or fee. The site's privacy policy covers visitor data only; no terms on automated access or reuse found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

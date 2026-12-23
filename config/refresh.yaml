@@ -85,7 +85,7 @@ rules:
   # Colorado public trustee foreclosure reports: one PDF a week (Jefferson: a month, once
   # archived), older ones dropped from the page, so polled weekly in append mode.
   - match: [co.arapahoe.foreclosure_notices, co.arapahoe.foreclosure_sales,
-            co.jefferson.foreclosure_notices]
+            co.jefferson.foreclosure_notices, co.clear_creek.foreclosure_notices]
     every_hours: 168
     mode: append
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
@@ -132,6 +132,9 @@ rules:
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             co.grand.tax_lien_sale, co.routt.tax_lien_sale,
+            az.mohave.tax_deed_auction, co.adams.tax_lien_sale, co.arapahoe.tax_lien_sale,
+            co.archuleta.tax_lien_sale, co.clear_creek.tax_lien_sale, co.eagle.tax_lien_sale,
+            co.el_paso.tax_lien_sale, co.gunnison.tax_lien_sale,
             co.boulder.tax_lien_sale,
             co.jefferson.tax_lien_sale, ut.emery.delinquent_taxes,
             ut.beaver.delinquent_taxes, ut.millard.delinquent_taxes,
@@ -188,6 +191,8 @@ rules:
   - match: [fl.miami_dade.code_collections, tn.hamilton.personal_property_taxes,
             tx.tarrant.mineral_interests, il.cook.scavenger_sale, la.ebr.adjudicated_parcels,
             md.mhic.guaranty_fund_awards, ny.nyc.hpd_hwo_charges, ny.nyc.hpd_omo_charges,
+            co.alamosa.county_held_tax_liens, co.arapahoe.county_held_tax_liens,
+            co.clear_creek.county_held_tax_liens, co.el_paso.county_held_tax_liens,
             fl.palm_beach.county_held_certificates, fl.sarasota.county_held_certificates]
     every_hours: 168
     mode: rebuild

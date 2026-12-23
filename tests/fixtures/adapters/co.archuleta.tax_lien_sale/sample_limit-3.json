@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "R007083",
+   "legal": "TESTOWNER 2382CB",
+   "owner": "TESTOWNER E79A17 LLC",
+   "pin": "569915115002",
+   "total_due": "4,010.47"
+  },
+  {
+   "account": "R003273",
+   "legal": "TESTOWNER 522221",
+   "owner": "TESTOWNER 232AF0 INC",
+   "pin": "569311210015",
+   "total_due": "1,054.50"
+  },
+  {
+   "account": "R003274",
+   "legal": "TESTOWNER 633966",
+   "owner": "TESTOWNER 232AF0 INC",
+   "pin": "569311210041",
+   "total_due": "1,298.08"
+  }
+ ],
+ "url": "https://www.archuletacounty.gov/wp-content/uploads/2025/09/2026-09-02-R-ADVERTISING-UA.pdf"
+}

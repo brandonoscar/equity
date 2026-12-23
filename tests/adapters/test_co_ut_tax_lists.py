@@ -23,6 +23,11 @@ from .test_liens import _client
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 # source: county, amount field, parcel field, characters dropped from it, the list's date
 LISTS: dict[str, tuple[str, str, str, str, date]] = {
+    "az.mohave.tax_deed_auction": ("04015", "total_due", "pin", "", date(2026, 3, 6)),
+    "co.adams.tax_lien_sale": ("08001", "total_due", "pin", "", date(2026, 11, 6)),
+    "co.archuleta.tax_lien_sale": ("08007", "total_due", "pin", "", date(2026, 11, 5)),
+    "co.clear_creek.tax_lien_sale": ("08019", "total_due", "pin", "", date(2026, 11, 6)),
+    "co.eagle.tax_lien_sale": ("08037", "totaldue", "parcel_id", "", date(2026, 11, 10)),
     "co.boulder.tax_lien_sale": ("08013", "balance", "parcel_number", "", date(2026, 11, 13)),
     "co.grand.tax_lien_sale": ("08049", "total_due", "parcel_id", "", date(2026, 10, 31)),
     "co.jefferson.tax_lien_sale": ("08059", "total_due", "parcel_id", "", date(2026, 11, 12)),
@@ -106,3 +111,55 @@ def test_the_parcel_is_looked_up_by_account_in_its_own_county(
     rows = json.loads(a.fetch(FetchRequest({})).content)["rows"]
     assert [r["parcel_id"] for r in rows] == ["900000001", None]
     assert asked == ["account IN ('P0000002', 'R0000001') AND countyFips IN ('107')"]
+
+
+# source: county, amount field (None: not printed), parcel field; no owner on Arapahoe, El Paso
+UNNAMED = {
+    "co.arapahoe.tax_lien_sale": ("08005", None, "ain"),
+    "co.el_paso.tax_lien_sale": ("08041", "total_due", "schedule"),
+    "co.gunnison.tax_lien_sale": ("08051", "total_due", None),
+}
+HELD = {
+    "co.alamosa.county_held_tax_liens": ("08003", None, "pin"),
+    "co.arapahoe.county_held_tax_liens": ("08005", "amount", "pin"),
+    "co.clear_creek.county_held_tax_liens": ("08019", "amount", "pin"),
+    "co.el_paso.county_held_tax_liens": ("08041", "amount", "schedule"),
+}
+
+
+@pytest.mark.parametrize("sid", [*UNNAMED, *HELD])
+def test_lists_without_an_owner_an_amount_or_a_parcel(sid: str) -> None:
+    fips, total, pin = (UNNAMED | HELD)[sid]
+    (path,) = (FIXTURES / sid).glob("*.json")
+    f = Fetched(sid, "x", datetime(2026, 12, 23, tzinfo=UTC), 200, path.read_bytes(),
+                "application/json")  # fmt: skip
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    out = [(r.table, r.row) for r in by_source_id(sid)().normalize(f)]
+    insts = [r for t, r in out if t == "instrument"]
+    assert len(insts) == len(rows) == 3
+    assert {(i["doc_type"], i["jurisdiction"]) for i in insts} == {("TAX_LIEN_STATE", fips)}
+    assert sorted(i["principal_amount"] or 0 for i in insts) == sorted(
+        Decimal(r[total].replace(",", "")) if total else 0 for r in rows)  # fmt: skip
+    linked = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert linked == {f"{fips}-{r[pin]}" for r in rows if pin and r[pin]}
+    events = [r for t, r in out if t == "tax_sale_event"]
+    assert {e["status_raw"].split(":")[0] for e in events} == (
+        {"struck_off"} if sid in HELD else set()
+    )
+
+
+def test_text_off_the_page_is_not_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    def block(account: str, owner: str, total: str) -> list[str]:
+        return [f"{account} {owner}", "Parcel: 0100000000001", "LOT 1 TEST SUB",
+                f"Total Due: ${total}"]  # fmt: skip
+
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: _texts({
+        -145.0: block("R0000001", "TESTOWNER OLD", "1.00"),
+        36.0: block("R0000002", "TESTOWNER A", "2.00"),
+        216.0: block("M0000003", "TESTOWNER B", "3.00"),
+    }))  # fmt: skip
+    spec = by_source_id("co.adams.tax_lien_sale")().config["pdf_blocks"]
+    names, *rows = pdf_block_rows(b"", spec)
+    got = [dict(zip(names, r, strict=True)) for r in rows]
+    assert [(g["account"], g["owner"], g["total_due"]) for g in got] == [
+        ("R0000002", "TESTOWNER A", "2.00"), ("M0000003", "TESTOWNER B", "3.00")]  # fmt: skip

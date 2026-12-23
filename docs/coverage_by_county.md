@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1576). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1589). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -15,9 +15,9 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | AK | 30 | 5 | 7 | 1 | parcels (5), tax (1), other (1) | court (1) |
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
-| AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
+| AZ | 15 | 15 | 39 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (8), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 16 | 28 | 11 | parcels (1), recorder (3), sales (4), court (5), tax (7), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 20 | 40 | 11 | parcels (1), recorder (3), sales (4), court (6), tax (18), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -150,6 +150,7 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | Maricopa County | 04013 | Other | `az.scottsdale.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
 | Maricopa County | 04013 | Other | `az.tempe.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Mohave County | 04015 | Parcels / owners | `az.mohave.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mohave County | 04015 | Tax | `az.mohave.tax_deed_auction` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Mohave County | 04015 | Other | `az.mohave.excess_proceeds` | html | free | every 24 h, listing |  |  |  |  |  |
 | Navajo County | 04017 | Parcels / owners | `az.navajo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Navajo County | 04017 | Tax | `az.navajo.back_tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -244,13 +245,21 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | (state) | 08 | Other | `co.sos.name_changes` | api | free | by hand |  |  |  |  |  |
 | (state) | 08 | Other | `co.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | Adams County | 08001 | Sales / transfers | `co.adams.property_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Adams County | 08001 | Tax | `co.adams.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Alamosa County | 08003 | Tax | `co.alamosa.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Arapahoe County | 08005 | Court cases | `co.arapahoe.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Arapahoe County | 08005 | Court cases | `co.arapahoe.foreclosure_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Arapahoe County | 08005 | Tax | `co.arapahoe.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Arapahoe County | 08005 | Tax | `co.arapahoe.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Archuleta County | 08007 | Tax | `co.archuleta.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Tax | `co.boulder.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.construction_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.rental_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Boulder County | 08013 | Other | `co.boulder.voter_file` | bulk | free | by hand |  |  |  |  |  |
 | Chaffee County | 08015 | Parcels / owners | `co.chaffee.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Clear Creek County | 08019 | Court cases | `co.clear_creek.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Clear Creek County | 08019 | Tax | `co.clear_creek.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Clear Creek County | 08019 | Tax | `co.clear_creek.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Denver County | 08031 | Sales / transfers | `co.denver.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.commercial_permits` | arcgis | free | by hand |  |  |  |  |  |
@@ -260,9 +269,13 @@ Cost model as the source rows state it: free (1576). Adapters never log in or pa
 | Douglas County | 08035 | Court cases | `co.douglas.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Douglas County | 08035 | Tax | `co.douglas.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Eagle County | 08037 | Recorder index | `co.eagle.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Eagle County | 08037 | Tax | `co.eagle.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| El Paso County | 08041 | Tax | `co.el_paso.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| El Paso County | 08041 | Tax | `co.el_paso.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | El Paso County | 08041 | Other | `co.el_paso.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Grand County | 08049 | Recorder index | `co.grand.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grand County | 08049 | Tax | `co.grand.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Gunnison County | 08051 | Tax | `co.gunnison.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Jefferson County | 08059 | Court cases | `co.jefferson.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Jefferson County | 08059 | Tax | `co.jefferson.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Lake County | 08065 | Tax | `co.lake.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
