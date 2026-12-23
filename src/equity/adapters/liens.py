@@ -74,6 +74,9 @@ Config keys:
                       spaces between columns are kept so fields can be cut by position) and
                       join_hyphens (true: newspaper columns that break words: 'JACK-' over 'SON'
                       reads JACKSON, and a number keeps its hyphen, '432-' over '174' = 432-174).
+                      stream (true: each run is a line, in the order the file draws them, not by
+                      position: a table whose rows are drawn cell by cell, some pages with a hidden
+                      shifted copy under the text; the copy's rows then repeat the same uid)
                       end (a regex, in place of start): the block ends with the line matching
                       it (a parcel's total printed under its owner and years), and the next
                       line read begins the next one; lines after the last match, or above a
@@ -940,7 +943,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
     hyphens = bool(spec.get("join_hyphens"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    lines = ([[t] for t in page_texts(pdf)] if spec.get("stream")
+             else _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate"))))  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []

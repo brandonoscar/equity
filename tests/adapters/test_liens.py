@@ -771,6 +771,20 @@ def test_broken_words_and_numbers_are_rejoined(monkeypatch: pytest.MonkeyPatch) 
     assert pdf_block_rows(b"", spec)[1] == ["#TESTOWNER WILLIAMS 432-174/2025 1 - TOTAL $5.00"]
 
 
+def test_a_stream_block_list_reads_in_drawing_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A hidden copy drawn 1.5 rows lower does not mix into the rows it lies under."""
+    row = [(0.0, "TESTOWNER ONE"), (200.0, "11-1"), (700.0, "$5.00"),
+           (0.0, "TESTOWNER TWO"), (200.0, "22-2"), (700.0, "$6.00")]  # fmt: skip
+    drawn = [liens.Text(x, 100.0 - 9 * (i // 3) - down, s, 0)
+             for down in (0.0, 9.4) for i, (x, s) in enumerate(row)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"stream": True, "end": r"^\$", "fields": {
+        "who": {"region": "a", "pattern": "(.+)"}, "pin": {"region": "b", "pattern": "(.+)"}},
+        "regions": {"a": [0, 100], "b": [200, 300]}}  # fmt: skip
+    want = [["TESTOWNER ONE", "11-1"], ["TESTOWNER TWO", "22-2"]]
+    assert pdf_block_rows(b"", spec)[1:] == want * 2
+
+
 def test_a_list_of_rewrites_pads_a_parcel_id(tmp_path: Path) -> None:
     """Grafton MA prints '81-0-105' for the state layer's '081.0-0000-0105.0'."""
     cfg = load_lien_config(Path("config/liens/ma.grafton.tax_takings.yaml"))
