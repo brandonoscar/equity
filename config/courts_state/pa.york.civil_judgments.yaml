@@ -23,6 +23,9 @@ categories:
   "Judgment: Transcript (DJ) w/ Writ of Execution": {opens_with_judgment: true, court_level: justice, filing_kind: transcript}
   "Judgment: Commonwealth Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
   "Judgment: Municipal Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  # The county Tax Claim Bureau's yearly bulk filing (about 2,000 or more in one day). Opening each
+  # record took hours; 11 of 11 opened (2025-04-15) repeat the case's day, amount and disposition.
+  "Judgment: Tax Claim": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
   "Judgment: Federal Tax Liens 2019": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
   "Judgment: Incoming Exemplified Record": {opens_with_judgment: true, filing_kind: certified_copy}
   "Judgment Complaint & Confession of Judgment": {opens_with_judgment: true, entry_method: confession}
