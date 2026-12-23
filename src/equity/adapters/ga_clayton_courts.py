@@ -111,10 +111,20 @@ def load_config() -> ClaytonConfig:
               tuple(int(y) for y in c["years"]))
         for c in d["courts"]
     )  # fmt: skip
-    rules = ("possession", "satisfied", "partly_satisfied", "vacated", "vacate_unclear")
-    texts = (re.compile(d[k]) for k in rules)
-    return ClaytonConfig(str(d["base_url"]), courts, int(d["block"]), int(d["max_number"]),
-                         int(d["stop_after"]), kinds, *texts, dict(d["terms"]))  # fmt: skip
+    return ClaytonConfig(
+        base_url=str(d["base_url"]),
+        courts=courts,
+        block=int(d["block"]),
+        max_number=int(d["max_number"]),
+        stop_after=int(d["stop_after"]),
+        judgment_dispositions=kinds,
+        possession=re.compile(d["possession"]),
+        satisfied=re.compile(d["satisfied"]),
+        partly_satisfied=re.compile(d["partly_satisfied"]),
+        vacated=re.compile(d["vacated"]),
+        vacate_unclear=re.compile(d["vacate_unclear"]),
+        terms=dict(d["terms"]),
+    )
 
 
 def cell(fragment: str) -> str:
