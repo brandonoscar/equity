@@ -49,8 +49,8 @@ parties:
 parcel: {kind: pin, field: parcel_number, county_fips: "28033", rewrite: {pattern: '[ /]+', replace: ''}}
 extra_pii: [owner, mail_street, buyer, legal]
 tax_sale_events:
-  - {stage: certificate_sale, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: '(?i)^(?!STATE)'}}
-  - {stage: struck_off, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: '(?i)^STATE'}}
+  - {stage: certificate_sale, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: '(?!STATE OF MISSISSIPPI).+'}}
+  - {stage: struck_off, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: 'STATE OF MISSISSIPPI'}}
 terms:
   url: https://desotocountyms.gov/690/Tax-Sale-Information
   summary: "DeSoto County (MS) Tax Collector's tax sale information page, which links each year's report as a PDF in the county's Document Center, no login, CAPTCHA or fee. The site's Copyright Notices page names no bar on automated access, scraping, data mining or bulk copying, and no terms of use were found on the page or in the files (read 2026-12-23). robots.txt allows the page and the files."
