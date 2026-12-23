@@ -9,6 +9,10 @@ that owe property tax from past years.
     GET  <url>/treasurerweb/account.jsp?account=<id>&action=tx  per tax year: tax, interest,
                                                  penalty, other charges, tax lien, lien interest
 
+A site without the balance ranking (Morgan CO) is refused. Once a county has posted its new roll
+(December or January) nearly every account carries a balance, and the late ones no longer come
+first: the read stops with that message, and the county is read again after its late day.
+
 A search shows no more than 1,000 accounts, so account numbers are walked by prefix, one character
 longer wherever a search is full. After a digit only digits follow (the numbers are a letter or two
 and then digits; `prefixes` in the config lists how they begin). Within a prefix the accounts are
@@ -52,6 +56,7 @@ LATE_FROM = {"CO": (6, 16)}
 CAP = 1000  # accounts a search shows at most
 PAGE_ROWS = 20
 CLEAR = 3  # accounts in a row that owe nothing: the balances are done
+NEW_ROLL = 25  # accounts of a slice that owe only a bill not yet late: the new roll is posted
 _NEXT = string.digits + string.ascii_uppercase
 _FOUND = re.compile(r'pagebanner">\s*(One|[\d,]+) items? found')
 _LINK = re.compile(r"""account\.jsp\?account=([^'"&]+)['"]""")
@@ -70,7 +75,10 @@ def _text(fragment: str) -> str:
 def _page(resp: Response) -> str:
     if resp.status != 200:
         raise EagleTreasurerError(f"HTTP {resp.status} from {resp.url}")
-    return resp.content.decode("utf-8", errors="replace")
+    try:
+        return resp.content.decode("utf-8")
+    except UnicodeDecodeError:  # legal descriptions carry a Windows half and quarter sign
+        return resp.content.decode("cp1252", errors="replace")
 
 
 def _money(cell: str) -> Decimal:
@@ -131,6 +139,10 @@ class Site:
             number = re.search(r"searchId=(\d+)", page)
             if number is None:
                 raise EagleTreasurerError(f"no search number for {pattern}")
+            if (
+                "<option value='Balance'" not in page
+            ):  # Morgan CO: the list comes in no useful order
+                raise EagleTreasurerError("the results do not sort by balance")
             for at in range(1, -(-count // PAGE_ROWS) + 1):
                 page = _page(self.client.get(
                     f"{self.base}/treasurerweb/searchResults.jsp?searchId={number.group(1)}"
@@ -220,6 +232,7 @@ def export_overdue(client: Client, url: str, params: Mapping[str, str], prefixes
     part, parts = int(params.get("slice", 0)), int(params.get("slices", 1))
     site = Site(client, url)
     rows: dict[str, dict[str, str]] = {}
+    unripe = 0
     for at, pattern in enumerate(p for start in prefixes for p in site.leaves(start)):
         if at % parts != part:
             continue
@@ -231,6 +244,9 @@ def export_overdue(client: Client, url: str, params: Mapping[str, str], prefixes
                 break
             owed = debt(years, state, today)
             if owed is None:
+                unripe += clear == 0
+                if unripe >= NEW_ROLL:
+                    raise EagleTreasurerError("the new roll is posted: read after its late day")
                 continue
             row = details(site.account(number))
             if row["Account"] != urllib.parse.unquote(number):

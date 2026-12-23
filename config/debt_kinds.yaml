@@ -489,6 +489,15 @@ sources:
   mt.sweet_grass.delinquent_taxes: tax_delinquency
   mt.daniels.delinquent_taxes: tax_delinquency
   mt.prairie.delinquent_taxes: tax_delinquency
+  co.bent.delinquent_taxes: tax_delinquency
+  co.conejos.delinquent_taxes: tax_delinquency
+  co.costilla.delinquent_taxes: tax_delinquency
+  co.crowley.delinquent_taxes: tax_delinquency
+  co.gilpin.delinquent_taxes: tax_delinquency
+  co.jackson.delinquent_taxes: tax_delinquency
+  co.lake.delinquent_taxes: tax_delinquency
+  co.ouray.delinquent_taxes: tax_delinquency
+  co.saguache.delinquent_taxes: tax_delinquency
   nd.burleigh.delinquent_taxes: tax_delinquency
   nd.morton.delinquent_taxes: tax_delinquency
   nd.ward.delinquent_taxes: tax_delinquency

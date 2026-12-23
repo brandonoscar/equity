@@ -64,7 +64,7 @@ def _summary(account: str) -> str:
             "Owners": "TESTOWNER A &amp;<br>TESTOWNER B",
             "Address": "C/O TESTOWNER C<br>PO BOX 9 <br>TESTVILLE , KY 413011234",
             "Situs&nbsp;Address": "9 TEST RD",
-            "Legal": "LOT 8",
+            "Legal": "E½ LOT 8",
         }.items()
     )
 
@@ -79,7 +79,7 @@ class Eagle:
         self.searches: list[str] = []
 
     def _resp(self, url: str, body: str) -> Response:
-        return Response(url, 200, body.encode(), "text/html", AT)
+        return Response(url, 200, body.encode("cp1252"), "text/html", AT)
 
     def _balance(self, account: str) -> Decimal:
         years = self.accounts[account].values()
@@ -89,8 +89,9 @@ class Eagle:
         if not self.found:
             return "No accounts found, please refine your search Nothing found to display."
         n = "One item" if len(self.found) == 1 else f"{min(len(self.found), 1000):,} items"
+        ranks = self.odd.get("ranks", "<option value='Balance' >Balance</option>")
         return (
-            f'<a href="x?searchId=4">y</a><span class="pagebanner">{n} found, x</span>'
+            f'{ranks}<a href="x?searchId=4">y</a><span class="pagebanner">{n} found, x</span>'
             + "".join(f"<a href='account.jsp?account={urllib.parse.quote(r)}'>x</a>" for r in rows)
         )
 
@@ -147,6 +148,7 @@ def test_only_the_accounts_that_owe_are_opened() -> None:
     assert [(r["Account"], r["Past Due"]) for r in rows] == [("R099", "510.00"), ("R050", "70.00")]
     assert len(site.opened) == 2 + CLEAR
     assert (rows[0]["Lien Due"], rows[0]["Tax Years"]) == ("500.00", "2024")
+    assert rows[0]["Legal"] == "E½ LOT 8"  # sent in Windows-1252
 
 
 def test_slices_share_out_the_prefixes() -> None:
@@ -179,7 +181,7 @@ def test_an_account_page() -> None:
         "PO BOX 9", "TESTVILLE", "KY", "41301"
     ]  # fmt: skip
     assert (row["Parcel Number"], row["Site Address"], row["Legal"]) == (
-        "0900522111", "9 TEST RD", "LOT 8"
+        "0900522111", "9 TEST RD", "E½ LOT 8"
     )  # fmt: skip
 
 
@@ -190,12 +192,20 @@ def test_an_account_page() -> None:
         ({"login": GUEST + "g-recaptcha"}, "CAPTCHA"),
         ({"form": "<p>closed</p>"}, "no account search form"),
         ({"short": 1}, "19 accounts on page 1"),
+        ({"ranks": ""}, "do not sort by balance"),
         ({"answers": "R999"}, "asked for account R000, got R999"),
     ],
 )
 def test_an_answer_that_is_not_the_search_is_refused(odd: dict[str, Any], message: str) -> None:
     with pytest.raises(EagleTreasurerError, match=message):
         _export(Eagle({f"R{n:03d}": _owes(2025, "5.00") for n in range(40)}, **odd))
+
+
+def test_a_posted_new_roll_stops_the_read() -> None:
+    with pytest.raises(EagleTreasurerError, match="new roll is posted"):
+        _export(Eagle({f"R{n:03d}": _owes(2026, "90.00") for n in range(40)}))
+    few = {f"R{n:03d}": _owes(2026, "90.00") for n in range(5)} | {"R9": _owes(2025, "1.00")}
+    assert [r["Account"] for r in _export(Eagle(few))] == ["R9"]
 
 
 def test_changed_columns_and_unknown_states_are_refused() -> None:
