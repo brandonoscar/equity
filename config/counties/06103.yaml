@@ -1,0 +1,27 @@
+source_id: ca.tehama.parcels
+state: CA
+# Tehama County 'Tehama_County_Parcels_Public_2025_11_04' (the county's ArcGIS Online org;
+# 43,079 rows for 40,059 APNs on 2026-12-23): APN, situs street, Assessor land, structure and
+# exemption values and the roll year. NO OWNER NAMES and no mailing address. Rows sharing an
+# APN keep the lowest FID. Situs1 is a street line only (no city or ZIP field).
+layer_url: https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_County_Parcels_Public_2025_11_04/FeatureServer/0
+order_by: FID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "103"}
+fields:
+  parcel_id: LOWPARCELI    # '101-290-010-000'
+  situs_line1: Situs1
+  situs_state: {const: CA}
+  land_value: LandValue
+  bldg_value: StructureV
+  homestead: {positive: HOX}   # homeowners' exemption amount, 7000 or 0
+  tax_year: TaxYear        # '2023' on the rows sampled
+value_basis: "NO OWNER NAMES (the public layer has no owner field). LandValue / StructureV = Assessor's enrolled land and structure values for the roll year in TaxYear (Proposition 13 assessed values, not market value). Fixtures, growing and personal property values and other exemptions are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=618fe491381a4a6592fb9a67ebd557ed
+  summary: "Tehama County (ArcGIS Online) public hosted layer named as the public version of its parcels; free, no login, token or fee. The item has no license, use-constraint or description text (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1581). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1585). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1581). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 21 | 61 | 10 | parcels (5), recorder (5), sales (2), court (5), tax (10), other (34) | parcels (1), tax (3), other (6) |
+| CA | 58 | 24 | 65 | 10 | parcels (9), recorder (5), sales (2), court (5), tax (10), other (34) | parcels (1), tax (3), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -182,6 +182,7 @@ Cost model as the source rows state it: free (1581). Adapters never log in or pa
 | Alameda County | 06001 | Other | `ca.alameda.latest_document` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.berkeley.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Fresno County | 06019 | Other | `ca.fresno.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Humboldt County | 06023 | Parcels / owners | `ca.humboldt.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Inyo County | 06027 | Tax | `ca.inyo.tax_auction` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Los Angeles County | 06037 | Parcels / owners | `ca.losangeles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Court cases | `ca.los_angeles.lahd_eviction_notices` | api | free | by hand |  |  |  |  |  |
@@ -234,11 +235,14 @@ Cost model as the source rows state it: free (1581). Adapters never log in or pa
 | Shasta County | 06089 | Tax | `ca.shasta.defaulted_tax` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Shasta County | 06089 | Tax | `ca.shasta.tax_auction` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Shasta County | 06089 | Other | `ca.shasta.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Siskiyou County | 06093 | Parcels / owners | `ca.siskiyou.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Siskiyou County | 06093 | Recorder index | `ca.siskiyou.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sonoma County | 06097 | Sales / transfers | `ca.sonoma.last_sale` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Sonoma County | 06097 | Tax | `ca.sonoma.defaulted_tax` | api | free | every 24 h, listing |  |  |  |  |  |
 | Sonoma County | 06097 | Other | `ca.sonoma.prior_sale` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Stanislaus County | 06099 | Other | `ca.stanislaus.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Tehama County | 06103 | Parcels / owners | `ca.tehama.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Tulare County | 06107 | Parcels / owners | `ca.tulare.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CO
 

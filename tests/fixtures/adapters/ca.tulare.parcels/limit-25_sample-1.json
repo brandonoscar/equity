@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "APNFormatted": "014-132-014",
+   "OBJECTID": 1,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-132-015",
+   "OBJECTID": 2,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-132-017",
+   "OBJECTID": 3,
+   "UseCode": "1300",
+   "UseCodeDescription": "TRIPLEX - 3 FAMILY (RES)"
+  },
+  {
+   "APNFormatted": "014-132-018",
+   "OBJECTID": 4,
+   "UseCode": "1110",
+   "UseCodeDescription": "1 SFR WITH ADDITIONAL STRUCTURE(S)"
+  },
+  {
+   "APNFormatted": "014-133-001",
+   "OBJECTID": 5,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-133-002",
+   "OBJECTID": 6,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-560-010",
+   "OBJECTID": 7,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-560-011",
+   "OBJECTID": 8,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-560-013",
+   "OBJECTID": 9,
+   "UseCode": "1000",
+   "UseCodeDescription": "RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-001",
+   "OBJECTID": 10,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-002",
+   "OBJECTID": 11,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-003",
+   "OBJECTID": 12,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-004",
+   "OBJECTID": 13,
+   "UseCode": "1000",
+   "UseCodeDescription": "RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-005",
+   "OBJECTID": 14,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-006",
+   "OBJECTID": 15,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-007",
+   "OBJECTID": 16,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-008",
+   "OBJECTID": 17,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-009",
+   "OBJECTID": 18,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-010",
+   "OBJECTID": 19,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-011",
+   "OBJECTID": 20,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-012",
+   "OBJECTID": 21,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-013",
+   "OBJECTID": 22,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-014",
+   "OBJECTID": 23,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-015",
+   "OBJECTID": 24,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  },
+  {
+   "APNFormatted": "014-570-016",
+   "OBJECTID": 25,
+   "UseCode": "1100",
+   "UseCodeDescription": "SINGLE FAMILY RESIDENTIAL (RES)"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/Parcels_(Public_View)/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -119.3931575,
+    36.5491395
+   ]
+  },
+  {
+   "centroid": [
+    -119.3931641,
+    36.5493125
+   ]
+  },
+  {
+   "centroid": [
+    -119.393657,
+    36.549282
+   ]
+  },
+  {
+   "centroid": [
+    -119.3936514,
+    36.5490586
+   ]
+  },
+  {
+   "centroid": [
+    -119.3925133,
+    36.5493121
+   ]
+  },
+  {
+   "centroid": [
+    -119.3925115,
+    36.5491795
+   ]
+  },
+  {
+   "centroid": [
+    -119.4094109,
+    36.5565419
+   ]
+  },
+  {
+   "centroid": [
+    -119.4094078,
+    36.5567285
+   ]
+  },
+  {
+   "centroid": [
+    -119.4095939,
+    36.55603
+   ]
+  },
+  {
+   "centroid": [
+    -119.412442,
+    36.5526638
+   ]
+  },
+  {
+   "centroid": [
+    -119.4124367,
+    36.5524717
+   ]
+  },
+  {
+   "centroid": [
+    -119.4124377,
+    36.5522841
+   ]
+  },
+  {
+   "centroid": [
+    -119.4124391,
+    36.5520881
+   ]
+  },
+  {
+   "centroid": [
+    -119.4125724,
+    36.5516967
+   ]
+  },
+  {
+   "centroid": [
+    -119.4123496,
+    36.5516971
+   ]
+  },
+  {
+   "centroid": [
+    -119.4121442,
+    36.5516949
+   ]
+  },
+  {
+   "centroid": [
+    -119.4119386,
+    36.5516919
+   ]
+  },
+  {
+   "centroid": [
+    -119.4117329,
+    36.5516885
+   ]
+  },
+  {
+   "centroid": [
+    -119.4115272,
+    36.5516847
+   ]
+  },
+  {
+   "centroid": [
+    -119.4113154,
+    36.5516805
+   ]
+  },
+  {
+   "centroid": [
+    -119.4110891,
+    36.5516758
+   ]
+  },
+  {
+   "centroid": [
+    -119.4108687,
+    36.5516712
+   ]
+  },
+  {
+   "centroid": [
+    -119.4106629,
+    36.5516668
+   ]
+  },
+  {
+   "centroid": [
+    -119.410457,
+    36.5516624
+   ]
+  },
+  {
+   "centroid": [
+    -119.4102511,
+    36.551658
+   ]
+  }
+ ],
+ "where": "1=1"
+}

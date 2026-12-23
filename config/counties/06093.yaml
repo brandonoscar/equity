@@ -1,0 +1,22 @@
+source_id: ca.siskiyou.parcels
+state: CA
+# Siskiyou County 'Siskiyou Parcels Public' (the county GIS office's ArcGIS Online layer, 'for
+# public distribution and does not contain ownership information'; 53,720 rows for 53,367 APNs
+# on 2026-12-23): APN and the Assessor's land use code. NO OWNER NAMES, addresses or values.
+# Rows sharing an APN keep the lowest OBJECTID.
+layer_url: https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_Parcels_Public/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "093"}
+fields:
+  parcel_id: APN           # '011-560-200' (Asmt '011560200000')
+  land_use_code: LandUse1  # three digits; the layer has no code table
+value_basis: "The layer has no owner, address, value or exemption fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9a9d6df6fc6d4c929a3bced1dc234831
+  summary: "Siskiyou County GIS public hosted layer; the item says it 'is for public distribution and does not contain ownership information'; free, no login, token or fee. Its licenseInfo is a no-warranty statement with no license, resale or use restriction (read 2026-12-23). services3.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
