@@ -80,8 +80,9 @@ PLATFORM = "caselook_courts"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
 MAX_BROKEN = 2  # case pages a day may lack; more means the site is at fault
-# Records a day may list that the site itself says "could not be found", in two sessions: Cambridge
-# Municipal Court has lost all three small claims of 2021-12-29.
+# Records a day may list that the site itself says "could not be found", in two sessions, when no
+# other case of the day opens (Cambridge Municipal Court has lost the small claims of 2021-12-29).
+# When one does, the site is working and every lost record is flagged (2021-05-20).
 MAX_GONE = 5
 # Waits before a new session: at once, then through a short outage of the site.
 SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
@@ -460,8 +461,6 @@ class CaseLook(Adapter):
                     failed[number] += 1
                     again = again or failed[number] < 2  # a new session tells, once for all of them
                     gone.append(number)
-                    if len(gone) > MAX_GONE:
-                        raise
                     continue
                 except SessionLost:
                     failed[number] += 1
@@ -478,6 +477,8 @@ class CaseLook(Adapter):
                 left_out["creditor"] += 1
             else:
                 kept.append(case)
+        if len(gone) > MAX_GONE and not read:
+            raise RecordGone(f"the site has no record of a case it lists, {len(gone)} times")
         if again:
             raise SessionLost(f"no record of {len(gone)} listed cases")
         listed = total if self.max_rows is None else min(total, self.max_rows)

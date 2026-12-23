@@ -358,6 +358,11 @@ def test_records_the_site_has_lost_are_flagged_after_a_second_session() -> None:
     assert 60.0 not in waits  # one new session told for all three
     with pytest.raises(RuntimeError, match="no record of a case it lists"):
         body(Site({f"JL {i}": lost for i in range(6)}).adapter(LIENS))
+    # Another case of the day opens, so the site is working: every lost record is flagged.
+    good = (page("JL 9", party("Plaintiff", "TEST BANK")), docket(("03/05/2018", CERTIFICATE)))
+    rows = rows_of(Site({f"JL {i}": lost for i in range(6)} | {"JL 9": good}).adapter(LIENS))
+    lost_ones = [i for i in rows["data_issue"] if i["issue_code"] == "case_page_unavailable"]
+    assert len(lost_ones) == 6
 
 
 def test_rows_that_do_not_add_up() -> None:
