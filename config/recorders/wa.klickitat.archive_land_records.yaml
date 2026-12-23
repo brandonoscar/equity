@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-18 from the 57 document types seen in names starting A, M, S and W in 2016,
 # 2020 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, COURT_ORDER 1, DEED 2, DEED_OF_TRUST 2, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 2, MORTGAGE 1, OTHER 30, PARTIAL_RELEASE 3, RELEASE 5, STATUTORY_LIEN 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, COURT_ORDER 1, DEED 3, DEED_OF_TRUST 2, EASEMENT 1, EXECUTION 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 2, MORTGAGE 2, NOTICE_OF_SALE 1, OTHER 29, PARTIAL_RELEASE 3, RELEASE 5, STATUTORY_LIEN 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: trustees sales (signed by a trustee to the public: the notice, not the deed), the
+#    partial fulfillment deed (its Beneficiary is the grantee), second mortgage and writ of execution.
 platform: wa_digital_archives
 source_id: wa.klickitat.archive_land_records
 name: "Klickitat County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -116,6 +118,7 @@ codes:
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other, parties: {"Grantor": borrower, "Grantee": lender}}
   "NOTE": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PARTIAL FULFILLMENT DEED": {name: "PARTIAL FULFILLMENT DEED", doc_type: DEED, grantors: other, grantees: other, parties: {"Beneficiary": grantee}}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"Beneficiary": lender, "Grantor": borrower}}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PROMISSORY NOTE": {name: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
@@ -124,6 +127,7 @@ codes:
   "REMOVAL": {name: "REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "SECOND MORTGAGE": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other, parties: {"Mortgagor": borrower}}
   "SECURITY AGREEMENT COLLATERAL ASSIGN": {name: "SECURITY AGREEMENT COLLATERAL ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
   "SELLERS ASSIGN REAL ESTATE CONTRACT": {name: "SELLERS ASSIGN REAL ESTATE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "SHORT PLAT": {name: "SHORT PLAT", doc_type: OTHER, grantors: other, grantees: other}
@@ -135,6 +139,7 @@ codes:
   "TERMINATION OF AGENCY, NOTICE OF": {name: "TERMINATION OF AGENCY, NOTICE OF", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
   "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUSTEES SALE": {name: "TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEES SALE": {name: "TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "WATER RIGHT": {name: "WATER RIGHT", doc_type: OTHER, grantors: other, grantees: other}
   "WITHDRAWAL": {name: "WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT OF EXECUTION": {name: "WRIT OF EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other, parties: {"Defendant/Debtor": debtor}}

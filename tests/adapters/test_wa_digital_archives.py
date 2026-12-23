@@ -17,7 +17,7 @@ from equity.adapters import wa_digital_archives as wa
 from equity.adapters.base import Fetched
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
-from equity.adapters.registry import REGISTRY
+from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.rows import canonical_json
 
 AT = datetime(2026, 12, 18, 12, 0, tzinfo=UTC)
@@ -238,3 +238,46 @@ def test_allows_only_the_link_click_recaptcha_on_the_archive_results_page() -> N
     for url, text in refused:
         with pytest.raises(ChallengeError):
             page(url, text)
+
+
+@pytest.mark.parametrize(
+    ("county", "code", "doc_type", "roles"),
+    [
+        ("jefferson", "Reconveyance - Full", "RELEASE",
+         {"Owner": "borrower", "Beneficiary/Trustee": "other"}),
+        ("jefferson", "Reconveyance - Partial", "PARTIAL_RELEASE", {"Owner": "borrower"}),
+        ("jefferson", "Statutory Warr. Deed", "DEED", {"Seller": "grantor", "Buyer": "grantee"}),
+        ("jefferson", "Statutory Warr Deed", "DEED", {"Seller": "grantor", "Buyer": "grantee"}),
+        ("jefferson", "Release Lien", "RELEASE", {"Debtor": "debtor", "Claimant": "creditor"}),
+        ("jefferson", "Assignment Deed Of Trust", "ASSIGNMENT",
+         {"New Beneficiary": "assignee", "Beneficiary/borrowers": "other"}),
+        ("jefferson", "Assignment Of Rent", "ASSIGNMENT_OF_RENTS",
+         {"Borrower": "borrower", "Lender": "lender"}),
+        ("jefferson", "Lien Federal", "TAX_LIEN_FEDERAL",
+         {"Tax Payer": "debtor", "IRS": "creditor"}),
+        ("jefferson", "Trustees Sale", "NOTICE_OF_SALE", {"Owner": "other"}),
+        ("jefferson", "Lien", "OTHER", {"Debtor": "debtor", "Creditor": "creditor"}),
+        ("jefferson", "Homestead", "OTHER", {}),
+        ("pacific", "Resign/appt/sub/ Succ Trustee", "SUBSTITUTE_TRUSTEE",
+         {"new trustee": "trustee", "beneficiary/old trustee": "other"}),
+        ("klickitat", "TRUSTEES SALE", "NOTICE_OF_SALE", {"Public": "other"}),
+        ("klickitat", "PARTIAL FULFILLMENT DEED", "DEED",
+         {"Grantor": "grantor", "Beneficiary": "grantee"}),
+        ("klickitat", "MOBILE HOME TITLE ELIMINATION", "OTHER", {}),
+        ("adams", "Notice Of Real Estate Contract", "LAND_CONTRACT", {"Seller": "grantor"}),
+        ("adams", "Lien (Employment Security)", "STATUTORY_LIEN",
+         {"Debtor": "debtor", "State of Wash. Employment Sec.": "creditor"}),
+    ],
+)  # fmt: skip
+def test_county_labels_load_as_what_the_document_is(
+    county: str, code: str, doc_type: str, roles: dict[str, str]
+) -> None:
+    a = by_source_id(f"wa.{county}.archive_land_records")()
+    assert isinstance(a, wa.WADigitalArchives)
+    for label, role in (roles or {"Mystery": "other"}).items():
+        doc = {"record_id": "AA01", "code": code, "year": "2024", "legal": "",
+               "parties": [{"name": "TESTOWNER, ANN", "party_type": label}]}  # fmt: skip
+        out = _norm(a, {"year": 2024, "unresolved": [], "docs": [doc]})
+        assert [r["doc_type"] for t, r in out if t == "instrument_year"] == [doc_type]
+        assert [r["role"] for t, r in out if t == "instrument_year_party"] == [role]
+        assert "unknown_doc_code" not in [r.get("issue_code") for _, r in out]

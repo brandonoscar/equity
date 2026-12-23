@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 24 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, DEED 2, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 5, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, DEED 2, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 4, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,8 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: the resignation/appointment/substitution of a successor trustee.
 platform: wa_digital_archives
 source_id: wa.pacific.archive_land_records
 name: "Pacific County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -94,7 +95,7 @@ codes:
   "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release of Federal Tax Lien": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Resign/appt/sub/ Succ Trustee": {name: "Resign/appt/sub/ Succ Trustee", doc_type: OTHER, grantors: other, grantees: other}
+  "Resign/appt/sub/ Succ Trustee": {name: "Resign/appt/sub/ Succ Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee, parties: {"new trustee": trustee}}
   "Subordination": {name: "Subordination", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "Termination Of Lease": {name: "Termination Of Lease", doc_type: OTHER, grantors: other, grantees: other}
   "Transfer on Death Deed": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}

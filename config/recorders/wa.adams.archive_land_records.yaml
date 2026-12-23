@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-18 from the 53 document types seen in names starting A, M, S and W in 2016,
 # 2020 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 2, LAND_CONTRACT 1, LEASE 3, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 17, PARTIAL_RELEASE 3, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 2, LAND_CONTRACT 2, LEASE 3, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 16, PARTIAL_RELEASE 3, RELEASE 9, RESTRICTIVE_COVENANT 1, STATUTORY_LIEN 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: the notice of real estate contract (a memorandum of the contract), the satisfaction of
+#    judgment and the Employment Security liens and releases.
 platform: wa_digital_archives
 source_id: wa.adams.archive_land_records
 name: "Adams County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -92,6 +94,7 @@ codes:
   "Full Reconveyance": {name: "Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Lien": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Lien (Employment Security)": {name: "Lien (Employment Security)", doc_type: STATUTORY_LIEN, grantors: other, grantees: other, parties: {"State of Wash. Employment Sec.": creditor}}
   "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "Memorandum Of Lease": {name: "Memorandum Of Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Mobile Home Title Elimination": {name: "Mobile Home Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
@@ -100,7 +103,7 @@ codes:
   "Notice Of Discontinuance": {name: "Notice Of Discontinuance", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Federal Tax Lien": {name: "Notice Of Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "Notice Of Intent To Forfeit": {name: "Notice Of Intent To Forfeit", doc_type: OTHER, grantors: other, grantees: other}
-  "Notice Of Real Estate Contract": {name: "Notice Of Real Estate Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Of Real Estate Contract": {name: "Notice Of Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "Notice Of Trustee's Sale": {name: "Notice Of Trustee's Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Option To Purchase": {name: "Option To Purchase", doc_type: OTHER, grantors: other, grantees: other}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
@@ -113,10 +116,12 @@ codes:
   "Release Agreement": {name: "Release Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Release Of Assignment": {name: "Release Of Assignment", doc_type: OTHER, grantors: other, grantees: other}
   "Release Of Lien": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Release Of Lien (Employment Security)": {name: "Release Of Lien (Employment Security)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"State of Wash. Employment Sec.": creditor}}
   "Release Of Lis Pendens": {name: "Release Of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release Of Mortgage": {name: "Release Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Resignation & Appointment": {name: "Resignation & Appointment", doc_type: OTHER, grantors: other, grantees: other}
   "Right Of Way & Easement": {name: "Right Of Way & Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Satisfaction Of Judgment": {name: "Satisfaction Of Judgment", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Sellers Assignment": {name: "Sellers Assignment", doc_type: OTHER, grantors: other, grantees: other}
   "Special Warranty Deed": {name: "Special Warranty Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor, "Other Listed Parties": grantee}}
   "Statutory Warranty Deed": {name: "Statutory Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
