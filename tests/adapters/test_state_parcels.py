@@ -779,6 +779,16 @@ def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path)
     assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
 
 
+def test_the_default_request_gap_is_two_seconds(tmp_path: Path) -> None:
+    from equity.adapters.http import PoliteClient
+
+    raw = yaml.safe_load(_cfg(tmp_path).read_text(encoding="utf-8"))
+    raw.pop("min_interval_s", None)
+    path = tmp_path / "no_gap.yaml"
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    assert load_config(path).min_interval_s == PoliteClient().min_interval_s == 2.0
+
+
 def test_line_csz_mail_form_reads_a_city_with_no_comma_before_the_state(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "MF"}
     text = "12-345 COUNTY ROAD Z, NAPOLEON OH 43545"

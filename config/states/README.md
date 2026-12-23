@@ -9,7 +9,7 @@ state: AR
 layer_url: https://.../FeatureServer/6      # ArcGIS REST layer
 order_by: objectid                          # stable paging key (the OID field)
 page_size: 1000                             # <= the layer's maxRecordCount
-min_interval_s: 1.0                         # politeness
+min_interval_s: 2.0                         # politeness
 county:                                     # how to get the county FIPS for each row
   field: countyfips
   format: fips3                             # fips3 | fips5 | int | name | code_map

@@ -401,7 +401,7 @@ def load_config(path: Path) -> StateConfig:
         layer_url=str(data.get("layer_url") or layers[0].url).rstrip("/"),
         order_by=str(data["order_by"]),
         page_size=int(data.get("page_size", 1000)),
-        min_interval_s=float(data.get("min_interval_s", 1.0)),
+        min_interval_s=float(data.get("min_interval_s", 2.0)),
         county=county,
         fields=data["fields"],
         terms=data["terms"],
