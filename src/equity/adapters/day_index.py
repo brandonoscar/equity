@@ -395,12 +395,19 @@ class DayIndexAdapter(Adapter):
             done.add(ident)
             yield from self._document(fetched, today, d)
 
+    @classmethod
+    def record_id(cls, d: Mapping[str, Any]) -> str:
+        """What the document's source record and party ids are built on: its number. A site
+        that numbers per document type overrides this (two documents of one number)."""
+        return str(d["number"]).strip()
+
     def _document(
         self, fetched: Fetched, today: date, d: Mapping[str, Any]
     ) -> Iterator[NormalizedRow]:
         cfg = self.config
         number = str(d["number"]).strip()
-        ctx = RecordContext(fetched, cfg.county_fips, number or "no-number",
+        ident = self.record_id(d)
+        ctx = RecordContext(fetched, cfg.county_fips, ident or "no-number",
                             "recorder_document", dict(d))  # fmt: skip
         yield ctx.source_record()
 
@@ -464,7 +471,7 @@ class DayIndexAdapter(Adapter):
         yield from party_rows(
             ctx,
             self.source_id,
-            number,
+            ident,
             uid,
             (("grantor", first, grantors), ("grantee", second, grantees)),
             cfg.skip_names,

@@ -482,6 +482,25 @@ def test_a_day_without_documents_echoes_the_search_form() -> None:
         _adapter(sid, t, empty_day_echoes_form=False).fetch(FetchRequest({"day": "2026-12-01"}))
 
 
+def test_desoto_empty_day_echoes_both_dates() -> None:
+    # DeSoto (Sunday 2016-12-11): the document type form again, From and To filled in, no grid.
+    sid = "ms.desoto.recorder_index"
+    cfg = _cfg(sid)
+
+    def echo(start: str, end: str) -> str:
+        return (f'<form action="/AcclaimWeb/{cfg.search_path}" id="schfrm" method="post">'
+                f'<input class="t-input" id="RecordDateFrom" name="RecordDateFrom" type="text" '
+                f'value="{start}" /><input class="t-input" id="RecordDateTo" '
+                f'name="RecordDateTo" type="text" value="{end}" /></form>')  # fmt: skip
+
+    t = FakeAcclaim(cfg, [], search_page=echo("12/11/2016", "12/11/2016"))
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2016-12-11"})).content)
+    assert body["total"] == 0 and body["rows"] == []
+    t = FakeAcclaim(cfg, [], search_page=echo("12/11/2016", "12/12/2016"))
+    with pytest.raises(RuntimeError, match="no results grid"):
+        _adapter(sid, t).fetch(FetchRequest({"day": "2016-12-11"}))
+
+
 def test_duval_excludes_criminal_and_family_records() -> None:
     sid = "fl.duval.recorder_index"
     cfg = _cfg(sid)
