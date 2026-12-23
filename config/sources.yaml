@@ -124,7 +124,7 @@ nj.union.recorder_index:
 # post and one request per further 100 results.
 
 pa.chester.recorder_index:
-  min_interval_s: 4.0
+  min_interval_s: 2.5  # tx.tom_green read 3,651 days from the same server at 2.5 s (2026-12-23)
 
 ga.muscogee.recorder_index:
   min_interval_s: 2.5
