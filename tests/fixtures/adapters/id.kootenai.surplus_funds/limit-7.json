@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "ain": "127070",
+   "balance": "52,825.57",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER 06282D",
+   "parcel_number": "C472500D018A",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "105422",
+   "balance": "59,717.47",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER 06282D",
+   "parcel_number": "C472500D0190",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "252931",
+   "balance": "298.29",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER 44BD28 LLC",
+   "parcel_number": "47N04W281400",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "184261",
+   "balance": "8,703.78",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER 20BAF3 INC",
+   "parcel_number": "P81950010010",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "201053",
+   "balance": "53.78",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER C142DB INC",
+   "parcel_number": "P81970010060",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "175317",
+   "balance": "712.18",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "TESTOWNER F5EF9B",
+   "parcel_number": "50N04W354500 & 50N04W354505",
+   "sale_date": "2026-09-08"
+  },
+  {
+   "ain": "346232",
+   "balance": "6,237.46",
+   "claim_by": "2026-11-30",
+   "disposition": "",
+   "former_owner": "",
+   "parcel_number": "H045013035AK",
+   "sale_date": "2026-09-08"
+  }
+ ],
+ "url": "https://kcgov.us/DocumentCenter/View/4669"
+}

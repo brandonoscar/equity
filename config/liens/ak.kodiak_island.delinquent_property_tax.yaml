@@ -1,0 +1,52 @@
+source_id: ak.kodiak_island.delinquent_property_tax
+state: AK
+county_fips: "02150"   # Kodiak Island Borough
+# Kodiak Island Borough, delinquent property tax listing as published in the newspaper (AS
+# 29.45.330): tax for 2025 and prior years still due as of February 11, 2026, in four sections
+# kept as the document type text: real property, leases, mobile homes or buildings only, and
+# personal property. Each account has its property ID, geo ID, owner name and description, one
+# line per tax year (base tax, interest, penalty, fees, total due) and a Total line, the amount
+# owed. No address is printed; some may have paid since. An R geo ID is the
+# borough parcel number (KIB_Parcels geo_id); a P one (personal property) names no lot. Yearly.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://kodiakak.us/DocumentCenter/View/11782/Tax-Year-2024-Newspaper-Publication
+header: Property ID
+pdf_blocks:
+  start: '^\s*[0-9]{4,6}\s*\\?\s*[RP][0-9][0-9A-Z][0-9]{8}'
+  drop: '^Property ID|^Are you |^Please call|^Listed below'
+  carry:
+    section: '^\s*(DELINQUENT .+ TAX ACCOUNTS)'
+  run_sep: "|"
+  line_sep: " // "
+  regions:
+    ids: [0, 118]
+    owner: [118, 284]
+    legal: [284, 445]
+    amounts: [445, 9999]
+  fields:
+    property_id: {region: ids, pattern: '^([0-9]+)'}
+    geo_id: {region: ids, pattern: '([RP][0-9][0-9A-Z][0-9]{8})'}
+    owner: {region: owner, pattern: '^((?:(?! // ).)+)(?: // ((?:(?! // )[^!?.]){1,30})(?= //|$))?'}
+    legal: {region: legal, pattern: '^((?:(?! // ).)+)(?: // ((?:(?! // )[^!?|]){1,40})(?= //|$))?'}
+    first_year: {region: amounts, pattern: '^(20[0-9]{2})'}
+    amount_due: {region: amounts, pattern: 'Total\|.*\|\s*([0-9,]+\.[0-9]{2})(?: //|$)'}
+  require: [property_id, geo_id, owner, amount_due]
+listed_on: listed_on
+list_date: 2026-02-11
+date_field: listed_on
+uid: property_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: section}
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Kodiak Island Borough, person_names: false}
+parcel: {kind: pin, field: geo_id, match: 'R[0-9]{10}', county_fips: "02150"}
+extra_pii: [owner]
+terms:
+  url: https://kodiakak.us/site/copyright
+  summary: "Kodiak Island Borough's delinquent real property tax listing, a free PDF in the borough's Document Center on kodiakak.us, no login, CAPTCHA or fee. The Privacy Policy and Copyright Notices pages carry no text of their own and no terms of use page was found, so no term on automated access was found either way. kodiakak.us/robots.txt allows /DocumentCenter/View/ for all agents and in its AI-crawler group, with Crawl-delay: 10 (kept in config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

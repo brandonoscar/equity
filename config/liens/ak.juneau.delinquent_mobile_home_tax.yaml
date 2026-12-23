@@ -1,0 +1,46 @@
+source_id: ak.juneau.delinquent_mobile_home_tax
+state: AK
+county_fips: "02110"   # City and Borough of Juneau
+# City and Borough of Juneau 'Real Property Delinquent Account Report', mobile homes only: the
+# monthly PDF linked from the Finance page. Each owner is a heading, then one line per unpaid
+# tax bill (bill number, person id, parcel number, assessment year, total owed, taxes, interest,
+# penalty and legal fees) and an 'OWNER TOTAL' line (not read). One row per bill, with the total
+# owed as the amount; the parcel number is the tax_id of ak.juneau.parcels (its layers include
+# manufactured homes). The list is a snapshot at its report date and a paid bill drops off it.
+# The report's font needs pdfminer. Debt kind: tax_delinquency.
+api: pdf
+url: https://juneau.org/wp-content/uploads/2026/12/06-December-MH-RP-Delinquency-12-2-26.pdf
+link_from: {page: "https://juneau.org/finance", pattern: '/[0-9]+-[A-Za-z]+-MH-[A-Za-z0-9-]*\.pdf$'}
+pdf_engine: pdfminer
+header: PARCEL NUMBER
+pdf_blocks:
+  start: '^\s*[0-9]{7,9}\s.*\$'
+  drop: '^REPORT DATE|^CITY AND BOROUGH|^PROPERTY T(AX|YPE)|^REAL PROPERTY DEL|^NAME\s*$|PARCEL NUMBER|OWNER TOTAL|COUNT of PARCELS|\.rpt\s*$|^PAGE'
+  carry:
+    owner: '^(?!\s*[0-9]{7,9}\s.*\$)\s*(\S.*?)\s*$'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    bill_number: '^\s*([0-9]{7,9})'
+    parcel_number: '^[^|]*\|[^|]*\|\s*([0-9][0-9A-Z-]{5,})\s*\|'
+    tax_year: '^[^|]*\|[^|]*\|[^|]*\|\s*(20[0-9]{2})'
+    total_owed: '^(?:[^|]*\|){4}\s*\$([0-9,]+\.[0-9]{2})'
+    taxes: '^(?:[^|]*\|){5}\s*\$([0-9,]+\.[0-9]{2})'
+  require: [owner, bill_number, parcel_number, tax_year, total_owed]
+as_of: {field: report_date, after: "REPORT DATE"}
+date_field: report_date
+uid: bill_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Juneau delinquent mobile home tax
+amount: total_owed
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City and Borough of Juneau, person_names: false}
+parcel: {kind: pin, field: parcel_number, match: '[0-9][0-9A-Z]{11}', county_fips: "02110"}
+extra_pii: [owner]
+terms:
+  url: https://juneau.org/finance
+  summary: "City and Borough of Juneau Finance Department's monthly delinquent property tax reports, a free PDF linked from juneau.org/finance, no login, CAPTCHA or fee. No terms of use or privacy page was found on juneau.org (/privacy-policy answers 404), so no term on automated access was found either way. juneau.org/robots.txt allows /finance and /wp-content/uploads/ for all agents."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,42 @@
+source_id: ak.juneau.delinquent_business_property_tax
+state: AK
+county_fips: "02110"   # City and Borough of Juneau
+# City and Borough of Juneau 'Business Personal Property Delinquent Account Report', the monthly
+# PDF linked from the Finance page: one line per business and unpaid year (name, account number,
+# assessment year, total owed, taxes, interest, penalty and legal fees). The 'OWNER TOTAL' lines
+# are not read. No address or parcel is printed. A snapshot at its report date. The report's font
+# needs pdfminer. Debt kind: tax_delinquency.
+api: pdf
+url: https://juneau.org/wp-content/uploads/2026/12/06-December-BPP-Delinquency-Report-12-2-26.pdf
+link_from: {page: "https://juneau.org/finance", pattern: '/[0-9]+-[A-Za-z]+-BPP-[A-Za-z0-9-]*\.pdf$'}
+pdf_engine: pdfminer
+header: ACCOUNT NUMBER
+pdf_blocks:
+  start: '[0-9]{4,7}\s+20[0-9]{2}\s+\$'
+  drop: '^REPORT DATE|^CITY AND BOROUGH|^PROPERTY TAX|^BUSINESS PERSONAL PROPERTY DEL|ACCOUNT NUMBER|OWNER TOTAL|COUNT of|TOTAL of FIELDS|\.rpt\s*$'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    owner: '^\s*([^|]+?)\s*\|?\s*[0-9]{4,7}\s*\|'
+    account_number: '^[^|]+?\s*\|?\s*([0-9]{4,7})\s*\|\s*20[0-9]{2}\s*\|'
+    tax_year: '\|\s*(20[0-9]{2})\s*\|\s*\$'
+    total_owed: '\|\s*20[0-9]{2}\s*\|\s*\$([0-9,]+\.[0-9]{2})'
+    taxes: '\|\s*20[0-9]{2}\s*\|\s*\$[0-9,.]+\s*\|\s*\$([0-9,]+\.[0-9]{2})'
+    more: ' // (.+)$'
+  require: [owner, account_number, tax_year, total_owed]
+as_of: {field: report_date, after: "REPORT DATE"}
+date_field: report_date
+uid: [account_number, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Juneau delinquent business personal property tax
+amount: total_owed
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City and Borough of Juneau, person_names: false}
+extra_pii: [owner, more]
+terms:
+  url: https://juneau.org/finance
+  summary: "City and Borough of Juneau Finance Department's monthly delinquent property tax reports, a free PDF linked from juneau.org/finance, no login, CAPTCHA or fee. No terms of use or privacy page was found on juneau.org (/privacy-policy answers 404), so no term on automated access was found either way. juneau.org/robots.txt allows /finance and /wp-content/uploads/ for all agents."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
