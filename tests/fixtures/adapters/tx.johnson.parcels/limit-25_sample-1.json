@@ -2,6 +2,7 @@
  "attributes": [
   {
    "ACCOUNT": "R000000128",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "297045",
    "MAIL ADDRESS LINE 1": "1991 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -22,6 +23,7 @@
   },
   {
    "ACCOUNT": "R000000129",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "299205",
    "MAIL ADDRESS LINE 1": "5489 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -42,6 +44,7 @@
   },
   {
    "ACCOUNT": "R000000130",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "108000",
    "MAIL ADDRESS LINE 1": "1119 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -62,6 +65,7 @@
   },
   {
    "ACCOUNT": "R000000131",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "258313",
    "MAIL ADDRESS LINE 1": "2789 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -82,6 +86,7 @@
   },
   {
    "ACCOUNT": "R000000134",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "270315",
    "MAIL ADDRESS LINE 1": "5378 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -102,6 +107,7 @@
   },
   {
    "ACCOUNT": "R000000134",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "270315",
    "MAIL ADDRESS LINE 1": "5378 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -122,6 +128,7 @@
   },
   {
    "ACCOUNT": "R000000135",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "156150",
    "MAIL ADDRESS LINE 1": "4956 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -142,6 +149,7 @@
   },
   {
    "ACCOUNT": "R000000136",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "63000",
    "MAIL ADDRESS LINE 1": "4241 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -162,6 +170,7 @@
   },
   {
    "ACCOUNT": "R000000136",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "63000",
    "MAIL ADDRESS LINE 1": "4241 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -182,6 +191,7 @@
   },
   {
    "ACCOUNT": "R000000137",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "63000",
    "MAIL ADDRESS LINE 1": "4241 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -202,6 +212,7 @@
   },
   {
    "ACCOUNT": "R000000138",
+   "EXEMPT CD": "DVHS",
    "LAND MKT VALUE": "93150",
    "MAIL ADDRESS LINE 1": "7534 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -222,6 +233,7 @@
   },
   {
    "ACCOUNT": "R000000139",
+   "EXEMPT CD": "DISLOC",
    "LAND MKT VALUE": "93150",
    "MAIL ADDRESS LINE 1": "1497 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -242,6 +254,7 @@
   },
   {
    "ACCOUNT": "R000000139",
+   "EXEMPT CD": "DISLOC",
    "LAND MKT VALUE": "93150",
    "MAIL ADDRESS LINE 1": "1497 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -262,6 +275,7 @@
   },
   {
    "ACCOUNT": "R000000140",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "93150",
    "MAIL ADDRESS LINE 1": "6693 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -282,6 +296,7 @@
   },
   {
    "ACCOUNT": "R000000143",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "270000",
    "MAIL ADDRESS LINE 1": "774 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -302,6 +317,7 @@
   },
   {
    "ACCOUNT": "R000000144",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "93150",
    "MAIL ADDRESS LINE 1": "1742 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -322,6 +338,7 @@
   },
   {
    "ACCOUNT": "R000000145",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "253485",
    "MAIL ADDRESS LINE 1": "8093 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -342,6 +359,7 @@
   },
   {
    "ACCOUNT": "R000000146",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "147600",
    "MAIL ADDRESS LINE 1": "4701 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -362,6 +380,7 @@
   },
   {
    "ACCOUNT": "R000000146",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "147600",
    "MAIL ADDRESS LINE 1": "4701 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -382,6 +401,7 @@
   },
   {
    "ACCOUNT": "R000000147",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "36900",
    "MAIL ADDRESS LINE 1": "4701 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -402,6 +422,7 @@
   },
   {
    "ACCOUNT": "R000000149",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "95063",
    "MAIL ADDRESS LINE 1": "4774 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -422,6 +443,7 @@
   },
   {
    "ACCOUNT": "R000000150",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "166824",
    "MAIL ADDRESS LINE 1": "3053 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -442,6 +464,7 @@
   },
   {
    "ACCOUNT": "R000000151",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "315000",
    "MAIL ADDRESS LINE 1": "1306 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -462,6 +485,7 @@
   },
   {
    "ACCOUNT": "R000000152",
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "270000",
    "MAIL ADDRESS LINE 1": "4748 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -482,6 +506,7 @@
   },
   {
    "ACCOUNT": "R000000156",
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "463601",
    "MAIL ADDRESS LINE 1": "7371 TEST ST",
    "MAIL ADDRESS LINE 2": "",

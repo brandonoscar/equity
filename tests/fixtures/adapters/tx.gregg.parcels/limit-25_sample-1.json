@@ -1,6 +1,7 @@
 {
  "attributes": [
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "8818",
    "MAIL ADDRESS LINE 1": "4604 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -21,6 +22,7 @@
    "sale_date": ""
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "331085",
    "MAIL ADDRESS LINE 1": "6024 TEST ST",
    "MAIL ADDRESS LINE 2": "5126 TEST ST",
@@ -41,6 +43,7 @@
    "sale_date": "1988-03-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "55245",
    "MAIL ADDRESS LINE 1": "7545 TEST ST",
    "MAIL ADDRESS LINE 2": "8414 TEST ST",
@@ -61,6 +64,7 @@
    "sale_date": "1991-12-06"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "197890",
    "MAIL ADDRESS LINE 1": "2309 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -81,6 +85,7 @@
    "sale_date": "2015-11-16"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "26093",
    "MAIL ADDRESS LINE 1": "5814 TEST ST",
    "MAIL ADDRESS LINE 2": "5024 TEST ST",
@@ -101,6 +106,7 @@
    "sale_date": "1985-05-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "20531",
    "MAIL ADDRESS LINE 1": "6613 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -121,6 +127,7 @@
    "sale_date": ""
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "20601",
    "MAIL ADDRESS LINE 1": "8404 TEST ST",
    "MAIL ADDRESS LINE 2": "2425 TEST ST",
@@ -141,6 +148,7 @@
    "sale_date": ""
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "20600",
    "MAIL ADDRESS LINE 1": "829 TEST ST",
    "MAIL ADDRESS LINE 2": "5997 TEST ST",
@@ -161,6 +169,7 @@
    "sale_date": "2005-03-24"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "4495",
    "MAIL ADDRESS LINE 1": "250 TEST ST",
    "MAIL ADDRESS LINE 2": "5879 TEST ST",
@@ -181,6 +190,7 @@
    "sale_date": "1985-05-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "31890",
    "MAIL ADDRESS LINE 1": "611 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -201,6 +211,7 @@
    "sale_date": ""
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "31890",
    "MAIL ADDRESS LINE 1": "7738 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -221,6 +232,7 @@
    "sale_date": "1994-05-03"
   },
   {
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "81490",
    "MAIL ADDRESS LINE 1": "6979 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -241,6 +253,7 @@
    "sale_date": "1900-01-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "154260",
    "MAIL ADDRESS LINE 1": "1201 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -261,6 +274,7 @@
    "sale_date": "1990-03-27"
   },
   {
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "30700",
    "MAIL ADDRESS LINE 1": "8663 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -281,6 +295,7 @@
    "sale_date": "1900-01-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "163640",
    "MAIL ADDRESS LINE 1": "3773 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -301,6 +316,7 @@
    "sale_date": "2007-07-02"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "79480",
    "MAIL ADDRESS LINE 1": "8654 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -321,6 +337,7 @@
    "sale_date": "1986-04-10"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "7050",
    "MAIL ADDRESS LINE 1": "6118 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -341,6 +358,7 @@
    "sale_date": "1900-01-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "13170",
    "MAIL ADDRESS LINE 1": "4781 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -361,6 +379,7 @@
    "sale_date": "2002-12-02"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "233450",
    "MAIL ADDRESS LINE 1": "3782 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -381,6 +400,7 @@
    "sale_date": "1996-04-29"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "373260",
    "MAIL ADDRESS LINE 1": "7320 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -401,6 +421,7 @@
    "sale_date": "1900-01-01"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "17450",
    "MAIL ADDRESS LINE 1": "8609 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -421,6 +442,7 @@
    "sale_date": "1983-09-26"
   },
   {
+   "EXEMPT CD": "HSLOC",
    "LAND MKT VALUE": "146680",
    "MAIL ADDRESS LINE 1": "6004 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -441,6 +463,7 @@
    "sale_date": "1999-12-09"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "18810",
    "MAIL ADDRESS LINE 1": "1611 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -461,6 +484,7 @@
    "sale_date": "2006-07-18"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "227410",
    "MAIL ADDRESS LINE 1": "1611 TEST ST",
    "MAIL ADDRESS LINE 2": "",
@@ -481,6 +505,7 @@
    "sale_date": "2006-07-18"
   },
   {
+   "EXEMPT CD": "",
    "LAND MKT VALUE": "142540",
    "MAIL ADDRESS LINE 1": "5536 TEST ST",
    "MAIL ADDRESS LINE 2": "",

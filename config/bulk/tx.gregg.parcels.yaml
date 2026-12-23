@@ -2,9 +2,9 @@
 # 12 tab-delimited files on the district's Downloads page (https://gcad.org/downloads/, '2026
 # Certified Real Appraisal Data', posted 2026-10). Read by src/equity/adapters/csv_parcels.py from
 # externalnal.tab (one row per account: owner, mailing, situs, values), with three columns of
-# externalsale.tab (the district's sale history: instrument type code, date, number) joined on
-# the parcel id: the same export as tx.johnson.parcels. The other 10 members are not read. Point
-# layer_url at next year's file.
+# externalsale.tab (the district's sale history: instrument type code, date, number) and the
+# homestead exemption code of externalexemptions.tab joined on the parcel id: the same export as
+# tx.johnson.parcels. The other 9 members are not read. Point layer_url at next year's file.
 #
 # Why a separate source: StratMap 2026 (tx.statewide.parcels) already has Gregg's parcels with
 # owners and values, keyed on PROP_ID = this file's PARCEL ID; parcel_uid (48183-<id>) is the
@@ -30,9 +30,20 @@
 # Written: 34,690 deeds (WD 26,706, WDVL 7,361, QCD 441, CWD 83, DEED 79, WDLE 12, WDFC 8),
 # dated 1940s to 2026.
 #
+# Homestead: externalexemptions.tab has one row per parcel, exemption code and taxing unit
+# (178,612 rows for 27,895 parcels), each with the district's own description of the code
+# (EXEMPT CD DESC). The flag is set only from the codes the file describes as a homestead:
+# HS 'Homestead' (51,043 rows), HSLOC 'Homestead Local Option' (61,418), O65LOC 'Over65
+# Homestead Local Option' (38,792), DVHS 'Disabled Veteran Homestead' (2,883). O65 'Over 65',
+# DIS 'Disability', DISLOC 'Disability Local Option', DV1-DV4, DVO65, SS, EX (total exemptions,
+# public and charitable property), LIH, CHODO and the abatements do not say homestead and are
+# not mapped. A parcel's rows are in no code order (HS is never its first row), so join where
+# reads only the rows with one of the four codes; a parcel without one is unknown, never 'not a
+# homestead'. 25,513 parcels in the file have one (25,512 have HS); of the 61,708 kept parcels,
+# 25,062 are flagged (2026-12-23).
+#
 # Not mapped: NAME2, SITUS UNIT, SITUS STREET SFX, the second situs, the agent block, APPRAISED
-# VAL (after the caps), ASSESSED VALUE and the taxing-unit values; no homestead code in this
-# member (exemptions are in externalexemptions.tab).
+# VAL (after the caps), ASSESSED VALUE, HMS CAP EXEMPT VAL and the taxing-unit values.
 source_id: tx.gregg.parcels
 state: TX
 layer_url: "https://gcad.org/wp-content/uploads/sites/24/2026/10/2026-Certified-Real-Appraisal-Data.zip"
@@ -47,10 +58,14 @@ csv:
   exclude_prefix:
     PARCEL USE CD: [M]         # Comptroller category M: mobile homes (not land parcels)
   join:
-    member: externalsale.tab
+  - member: externalsale.tab
     key: parcel_id
     columns: [instr_cd, sale_date, instr_num]
     keep: last                 # the sale history is sorted oldest first per parcel
+  - member: externalexemptions.tab
+    key: parcel_id             # one row per parcel, exemption and taxing unit
+    columns: [EXEMPT CD]
+    where: {EXEMPT CD: [HS, HSLOC, O65LOC, DVHS]}   # the codes described as a homestead
 fields:
   parcel_id: PARCEL ID
   owner1: NAME
@@ -69,6 +84,7 @@ fields:
   deed_number: instr_num
   deed_date: sale_date
   deed_type: instr_cd
+  homestead: {lookup: [EXEMPT CD], codes: {HS: "Y", HSLOC: "Y", O65LOC: "Y", DVHS: "Y"}}
 deed_types:
   "WD": [DEED, "Warranty deed"]
   "WDVL": [DEED, "Warranty deed, Veterans Land Board"]

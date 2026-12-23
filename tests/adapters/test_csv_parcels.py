@@ -506,6 +506,58 @@ def test_join_key_pattern_reads_the_members_key_like_match(tmp_path: Path) -> No
             load_csv_config(path)
 
 
+def test_join_where_reads_only_the_rows_holding_a_listed_value(tmp_path: Path) -> None:
+    """where: a member of one row per parcel and exemption joins the parcel's listed code
+    wherever its row falls (first-row-wins alone would take whatever exemption comes first);
+    a parcel with no listed row gets blanks, so the lookup stays unknown."""
+    exemptions = (
+        "ACCOUNT\tEXEMPT CD\tJURISDICTION\r\n"
+        "R000000100\tHSLOC\tCITY\r\n"
+        "R000000100\ths \tISD\r\n"  # the listed code, not first, stripped and case-folded
+        "R000000200\tOA\tISD\r\n"  # no listed code: unknown
+        "R000000300\tHS\tISD\r\n"
+    )
+    with zipfile.ZipFile(io.BytesIO(_two_members())) as zf:
+        members = {n: zf.read(n) for n in zf.namelist()}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        for n, b in {**members, "externalexemptions.tab": exemptions.encode()}.items():
+            zf.writestr(n, b)
+    path = _join_cfg(tmp_path)
+    data = yaml.safe_load(path.read_text())
+    data["fields"]["homestead"] = {"lookup": ["EXEMPT CD"], "codes": {"HS": "Y"}}
+    ex = {"member": "externalexemptions.tab", "key": "ACCOUNT", "columns": ["EXEMPT CD"],
+          "key_pattern": "R0*([1-9][0-9]*)", "where": {"EXEMPT CD": ["HS"]}}  # fmt: skip
+    data["csv"]["join"] = [data["csv"]["join"], ex]
+    path.write_text(yaml.safe_dump(data))
+    a = _adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path)
+    assert a.csv_config.joins[1].where == ("EXEMPT CD", frozenset({"HS"})) and a.health().ok
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["ACCOUNT"], r["EXEMPT CD"]) for r in rows] == [
+        ("R000000100", "hs "), ("R000000200", ""), ("R000000200", ""), ("R000000300", "HS"),
+        ("R000000400", ""),
+    ]  # fmt: skip
+    flags = {r.row["parcel_uid"]: r.row["homestead"]
+             for r in a.normalize(a.fetch(FetchRequest()))
+             if r.table == "parcel_assessment"}  # fmt: skip
+    assert flags == {"48349-100": True, "48349-200": None, "48349-300": True, "48349-400": None}
+    # The where column need not be joined, but the member must have it.
+    ex["where"] = {"JURISDICTION": ["ISD"]}
+    path.write_text(yaml.safe_dump(data))
+    rows = _attrs(_adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path).fetch(FetchRequest()))
+    assert [r["EXEMPT CD"] for r in rows] == ["hs ", "OA", "OA", "HS", ""]
+    ex["where"] = {"STATUTE": ["X"]}
+    path.write_text(yaml.safe_dump(data))
+    bad = _adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path)
+    assert not bad.health().ok and "STATUTE" in bad.health().detail
+    for wrong in ({"EXEMPT CD": []}, {"EXEMPT CD": "HS"}, {"EXEMPT CD": [" "]},
+                  {"EXEMPT CD": ["HS"], "JURISDICTION": ["ISD"]}, ["HS"]):  # fmt: skip
+        ex["where"] = wrong
+        path.write_text(yaml.safe_dump(data))
+        with pytest.raises(StateConfigError, match="where is"):
+            load_csv_config(path)
+
+
 @pytest.mark.parametrize(
     ("keep", "deed_date", "message"),
     [

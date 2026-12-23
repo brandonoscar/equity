@@ -3,8 +3,9 @@
 # (https://johnsoncad.com/downloads/, '2026 Certified Records', 'Certified Appraisal Records
 # last updated 08-10-2026'). Read by src/equity/adapters/csv_parcels.py from externalnal.tab
 # (one row per account: owner, mailing, situs, values), with three columns of externalsale.tab
-# (one row per parcel: the district's last instrument and its type) joined on the parcel id.
-# The other 10 members (buildings, land, exemptions, legal, owners, dates...) are not read.
+# (one row per parcel: the district's last instrument and its type) and the homestead exemption
+# code of externalexemptions.tab joined on the parcel id. The other 9 members (buildings, land,
+# legal, owners, dates...) are not read.
 # The zip's file name (BATCH_896.all_.zip) is not dated: point layer_url at next year's file.
 #
 # Why a separate source: StratMap 2026 already has Johnson's 102,383 polygons with owners and
@@ -60,8 +61,20 @@
 # Not mapped: NAME2 (15,074 entries, 1,691 care-of lines), SITUS STREET SFX (holds numbers, not
 # suffixes), SITUS UNIT, the agent block, YEAR_BUILT and areas, APPRAISED VAL (after the caps),
 # ASSESSED VALUE and the taxing-unit values. SITUS STREET NUM is '0' on 901 rows (kept as
-# published: the line reads '0 <street>'). No homestead code in this member (exemptions are in
-# externalexemptions.tab).
+# published: the line reads '0 <street>'). HMS CAP EXEMPT VAL is not mapped.
+#
+# Homestead: externalexemptions.tab has one row per account, exemption code and taxing unit
+# (keyed on ACCOUNT, read with key_pattern like parcel_id), each with the district's own
+# description of the code (EXEMPT CD DESC). The flag is set only from the codes the file
+# describes as a homestead: HS 'Homestead (11.13(b))', HSLOC 'Homestead Local Option', O65
+# 'Over 65 Homestead (11.13 (c,d))', O65LOC 'Over 65 Homestead Local Option', DIS 'Disabled
+# Homestead (11.13 (c,d))', DISLOC 'Disabled Homestead Local Option', DVHS '100% Disabled Vet
+# Homestead'. DV1-DV4 ('Disabled Vet - 70%-100% disability'...), DVO65, SS, TOT ('Total
+# Exemption'), PWR, POL and the abatements do not say homestead and are not mapped. An
+# account's rows are in no code order (HS is its first row on 1 of 52,146), so join where reads
+# only the rows with one of the seven codes; an account without one is unknown, never 'not a
+# homestead'. 52,180 accounts in the file have one (52,146 have HS); of the 102,901 kept
+# parcel ids, 49,970 are flagged (2026-12-23).
 source_id: tx.johnson.parcels
 state: TX
 layer_url: "https://johnsoncad.com/wp-content/uploads/2026/08/BATCH_896.all_.zip"
@@ -75,9 +88,14 @@ csv:
   exclude_prefix:
     ACCOUNT: [M]               # mobile home accounts (not land parcels)
   join:
-    member: externalsale.tab
+  - member: externalsale.tab
     key: parcel_id             # the stripped id ('12345'), as fields.parcel_id reads ACCOUNT
     columns: [instr_cd, sale_date, instr_num]
+  - member: externalexemptions.tab
+    key: ACCOUNT               # 'R000012345': one row per account, exemption and taxing unit
+    key_pattern: "R0*([1-9][0-9]*)U?"   # read like parcel_id below
+    columns: [EXEMPT CD]
+    where: {EXEMPT CD: [HS, HSLOC, O65, O65LOC, DIS, DISLOC, DVHS]}   # described as homestead
 fields:
   parcel_id: {match: ACCOUNT, pattern: "R0*([1-9][0-9]*)U?"}   # = StratMap PROP_ID
   owner1: NAME
@@ -96,6 +114,8 @@ fields:
   deed_number: instr_num
   deed_date: sale_date         # ISO 'YYYY-MM-DD 00:00:00.000'
   deed_type: instr_cd
+  homestead: {lookup: [EXEMPT CD], codes: {HS: "Y", HSLOC: "Y", O65: "Y", O65LOC: "Y",
+                                           DIS: "Y", DISLOC: "Y", DVHS: "Y"}}
 deed_types:
   "WARRANTY D": [DEED, "Warranty deed (code WARRANTY D)"]
   "WARRANTY": [DEED, "Warranty deed (code WARRANTY)"]

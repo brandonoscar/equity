@@ -2,8 +2,9 @@
 # appraisal roll, published as a zip of CSV files on the district's Downloads page
 # (https://www.smithcad.org/downloads.html, '2026 Certified Data – Residential (Real) Property',
 # 'Standard Data (CSV)'). Read by src/equity/adapters/csv_parcels.py from the zip member
-# ..._Extract1.csv (one row per account; Extract2 is the exemption list, not read). The zip URL
-# carries the year: point layer_url and csv.member at next year's files.
+# ..._Extract1.csv (one row per account), with the homestead exemption code of ..._Extract2.csv
+# (the exemption list) joined on the account. The zip URL carries the year: point layer_url,
+# csv.member and the join member at next year's files.
 #
 # Why a separate source: StratMap 2026 already has Smith's 142,156 polygons with owners and
 # values, keyed on PROP_ID = this file's ACCOUNT NUM (126,457 of the file's 144,312 accounts are
@@ -28,8 +29,19 @@
 #     number ('WD 1 & 2', 'WD' alone). Codes whose meaning is not certain (DG, ED, TD, DWVL...)
 #     are dropped, not guessed. STREET_NUMBER is '0' or 'NULL' on 22,594 rows, so the one-string SITUS_ADDRESSS is
 # mapped instead (it omits the placeholder number). NAME2 (3,770 of its 17,928 entries are
-# care-of lines) and NAME3 are not fetched. No situs city or ZIP, no homestead code in this
-# member (exemptions are in Extract2).
+# care-of lines) and NAME3 are not fetched. No situs city or ZIP. HMS CAP EXEMPT VAL is not
+# mapped.
+#
+# Homestead: Extract2 has one row per account, exemption code and taxing unit (161,997 rows for
+# 55,492 accounts), each with the district's own description of the code (EXEMPT CD DESC). The
+# flag is set only from the codes the file describes as a homestead: HS 'Homestead (11.13(b))',
+# HS2 'Homestead (11.13(b)) Second', HSLOC 'Homestead Local Option', HS2LOC 'Homestead Local
+# Option Second', O65 'Over 65 Homestead (11.13 (c,d))', O65LOC 'Over 65 Homestead Local
+# Option', DIS 'Disabled Homestead (11.13 (c,d))', DISLOC 'Disabled Homestead Local Option'.
+# HST-CITY ('Historical City (11.24)') and the abatements are not mapped. An account's rows are
+# in no code order, so join where reads only the rows with one of the eight codes; an account
+# without one is unknown, never 'not a homestead'. 55,463 accounts in the file have one (55,460
+# have HS); of the 144,312 kept accounts, 55,136 are flagged (2026-12-23).
 source_id: tx.smith.parcels
 state: TX
 layer_url: "https://www.smithcad.org/data/2026/2026_Real_Property_Certifled_AppraisalRoll_cd.zip"
@@ -39,6 +51,11 @@ county: {constant: "423"}      # FIPS 48423
 csv:
   member: 2026SmithRealPropCertifiedAppraisalRoll_Extract1.csv
   encoding: cp1252           # one byte 0xD1 (Ñ) and 43,446 0xA0 (no-break spaces): not UTF-8
+  join:
+  - member: 2026SmithRealPropCertifiedAppraisalRoll_Extract2.csv
+    key: ACCOUNT               # = ACCOUNT NUM: one row per account, exemption and taxing unit
+    columns: [EXEMPT CD]
+    where: {EXEMPT CD: [HS, HS2, HSLOC, HS2LOC, O65, O65LOC, DIS, DISLOC]}   # homestead codes
 fields:
   parcel_id: ACCOUNT NUM       # district property id ('R' + 6 digits) = StratMap PROP_ID
   owner1: NAME
@@ -55,6 +72,8 @@ fields:
   land_use_code: USE CODE      # SCAD's own use code (A00, C00, E00...), not the Comptroller category
   deed_number: INSTRUMENT NUM
   deed_date: {mdyyyy: RECD DATE}
+  homestead: {lookup: [EXEMPT CD], codes: {HS: "Y", HS2: "Y", HSLOC: "Y", HS2LOC: "Y", O65: "Y",
+                                           O65LOC: "Y", DIS: "Y", DISLOC: "Y"}}
 deed_number_pattern: "(?i)(WD|SWD|WDVL|SWDVL|QCD|QD|CWD|CSWD|GWD|SPWD|GD|STD|TRD|D|DEED) ?[0-9]+"
 deed_date_min: "1900-01-02"    # 1/1/1900 is the district's placeholder
 deed_label: last deed of record

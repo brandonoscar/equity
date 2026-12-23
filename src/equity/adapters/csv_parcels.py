@@ -39,6 +39,10 @@ config as one of these:
                              #   file was read, never wins (a key with no such date keeps its
                              #   first row). A list of such mappings joins several members,
                              #   each on its own key; two may not join the same column
+      where: {EXEMPT CD: [HS]}   # optional: only the member's rows whose column (one; need not
+                             #   be joined) holds one of the values, case-folded, are read: a
+                             #   file of one row per parcel and exemption, where the first row
+                             #   of a key would be any exemption, joins the parcel's listed one
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -122,6 +126,7 @@ class CsvJoin:
     keep_last: bool = False  # csv.join.keep: last (the last row of a key wins)
     latest: Any = None  # csv.join.keep: {latest: column}: the deed_date spec that ranks rows
     key_pattern: re.Pattern[str] | None = None  # csv.join.key_pattern
+    where: tuple[str, frozenset[str]] | None = None  # csv.join.where: column, values (upper)
 
 
 @dataclass(frozen=True)
@@ -248,7 +253,8 @@ def _joins(name: str, spec: Any, member: Any, base: StateConfig) -> tuple[CsvJoi
 def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin:
     if member is None:
         raise StateConfigError(f"{name}: csv.join reads another member of the zip: set member")
-    required, optional = {"member", "key", "columns"}, {"fixed_width", "keep", "key_pattern"}
+    required = {"member", "key", "columns"}
+    optional = {"fixed_width", "keep", "key_pattern", "where"}
     if not isinstance(spec, dict) or set(spec) - optional != required:
         raise StateConfigError(f"{name}: csv.join needs exactly member, key and columns")
     other, key, columns = spec["member"], spec["key"], spec["columns"]
@@ -261,9 +267,11 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin:
     unmapped = sorted(set(columns) - set(base.source_fields))
     if unmapped:
         raise StateConfigError(f"{name}: csv.join.columns not mapped in fields: {unmapped}")
+    where = _where(name, spec.get("where"))
     layout = _layout(name, "csv.join.fixed_width", spec.get("fixed_width"))
     if layout is not None:
-        _positioned(name, "csv.join.fixed_width", layout, {key, *columns})
+        _positioned(name, "csv.join.fixed_width", layout,
+                    {key, *columns, *([where[0]] if where else [])})  # fmt: skip
     key_pattern = _key_pattern(name, spec.get("key_pattern"))
     keep = spec.get("keep", "first")
     if isinstance(keep, dict):
@@ -277,10 +285,24 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin:
                 "map deed_date"
             )
         return CsvJoin(other, key, tuple(columns), layout, latest=with_date_column(form, column),
-                       key_pattern=key_pattern)  # fmt: skip
+                       key_pattern=key_pattern, where=where)  # fmt: skip
     if keep not in ("first", "last"):
         raise StateConfigError(f"{name}: csv.join.keep is first or last, or {{latest: column}}")
-    return CsvJoin(other, key, tuple(columns), layout, keep == "last", key_pattern=key_pattern)
+    return CsvJoin(other, key, tuple(columns), layout, keep == "last", key_pattern=key_pattern,
+                   where=where)  # fmt: skip
+
+
+def _where(name: str, spec: Any) -> tuple[str, frozenset[str]] | None:
+    """csv.join.where: {column: [values]}, one column, values compared stripped and upper."""
+    if spec is None:
+        return None
+    items = list(spec.items()) if isinstance(spec, dict) else []
+    if len(items) == 1:
+        column, values = items[0]
+        if (isinstance(column, str) and column.strip() and isinstance(values, list) and values
+                and all(isinstance(v, str) and v.strip() for v in values)):  # fmt: skip
+            return column, frozenset(v.strip().upper() for v in values)
+    raise StateConfigError(f"{name}: csv.join.where is {{column: [values]}}: one column")
 
 
 def _key_pattern(name: str, spec: Any) -> re.Pattern[str] | None:
@@ -461,7 +483,7 @@ class CsvParcelAdapter(StateParcelAdapter):
             )
 
     def _join_required(self, join: CsvJoin) -> frozenset[str]:
-        return frozenset((*join.columns, join.key))
+        return frozenset((*join.columns, join.key, *([join.where[0]] if join.where else [])))
 
     def _join_table(self) -> dict[str, dict[str, str]]:
         """Every join member's columns by key, merged (a key one member lacks gets blanks
@@ -481,6 +503,8 @@ class CsvParcelAdapter(StateParcelAdapter):
         dated: dict[str, date] = {}  # keep: latest: the date of the row kept for a key
         for rec in self._records(data, required, join.member, join.fixed_width):
             if rec is None:
+                continue
+            if join.where is not None and rec[join.where[0]].strip().upper() not in join.where[1]:
                 continue
             key = rec[join.key].strip()
             if join.key_pattern is not None:
