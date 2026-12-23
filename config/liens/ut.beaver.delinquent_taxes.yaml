@@ -1,0 +1,38 @@
+source_id: ut.beaver.delinquent_taxes
+state: UT
+county_fips: "49001"
+# Beaver County UT '2025 Current Year Delinquencies', printed 2025-12-12 (Utah Code 59-2-1332.5:
+# published each December): one printed line per parcel whose 2025 taxes were unpaid: owner,
+# parcel number, total due. The county posts one file a year at a new address; the 2026 list was
+# not found on 2026-12-23. One instrument per parcel, dated by the print date.
+api: pdf
+url: https://www.beaverutahsheriff.gov/DocumentCenter/View/3569/2025-Delinquent-Property-Tax-List
+header: Beaver
+pdf_blocks:
+  start: '[0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{4}'
+  drop: '^(?!.*[0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{4})'
+  doc_run_sep: ' '
+  doc_fields:
+    printed_on: '([0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})\s+20[0-9]{2}\s+Current Year Delinq'
+  regions: {due: [290, 620]}
+  fields:
+    owner: '^\s*(.+?)\s*[0-9]{2}-[0-9A-Z]{4}-'
+    parcel: '([0-9]{2}-[0-9A-Z]{4}-[0-9A-Z]{4})'
+    amount: {region: due, pattern: '^\s*([0-9][0-9,]*\.[0-9]{2}|\.[0-9]{2})\s*$'}
+  require: [parcel, amount, printed_on]
+us_dates: [printed_on]
+date_field: printed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Beaver County 2025 current year delinquencies
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Beaver County Treasurer}
+parcel: {kind: pin, field: parcel, county_fips: "49001"}
+terms:
+  url: https://beaver.utah.gov/site/copyright
+  summary: "Beaver County UT public document (the county's CivicPlus site, also served on the sheriff's address), no login, CAPTCHA or fee. No terms of use found; the copyright page shows no notice text over plain HTTP. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

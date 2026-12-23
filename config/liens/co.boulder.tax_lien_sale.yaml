@@ -1,0 +1,30 @@
+source_id: co.boulder.tax_lien_sale
+state: CO
+county_fips: "08013"
+# Boulder County CO Treasurer 'Accounts Advertised for Tax Lien Sale' for the sale of 2026-11-13
+# (1,037 accounts on 2026-12-23, 432 of them marked PAID OR REMOVED at 0.00, which are not
+# loaded). Per account: parcel number, owner, balance and situs. One instrument per account,
+# dated by the sale. Parcel Number is the statewide parcel layer's parcel_id.
+api: xlsx
+url: https://assets.bouldercounty.gov/wp-content/uploads/2026/10/TR-tax-lien-web.xlsx
+header_row: 1
+skip_rows: {paid_or_removed: PAID}
+listed_on: listed_on
+list_date: "2026-11-13"
+date_field: listed_on
+uid: account_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Boulder County 2026 tax lien sale
+amount: balance
+positive_amount: true
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Boulder County Treasurer}
+parcel: {kind: pin, field: parcel_number, county_fips: "08013"}
+extra_pii: [situs, legal]
+terms:
+  url: https://bouldercounty.gov/property-and-land/treasurer/taxes/tax-lien-sale/
+  summary: "Boulder County CO public file, no login, CAPTCHA or fee; the page offers the list for download. The county's privacy policy (https://bouldercounty.gov/privacy-policy/) has no bar on automated access or copying; no separate terms of use found. bouldercounty.gov/robots.txt disallows nothing; assets.bouldercounty.gov/robots.txt answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

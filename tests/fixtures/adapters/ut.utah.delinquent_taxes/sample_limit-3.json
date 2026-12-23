@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "balance_due": "6,647.82",
+   "owner": "TESTOWNER F72CB2",
+   "serial": "01:006:0007",
+   "tax_balance": "6,238.97"
+  },
+  {
+   "balance_due": "1,762.54",
+   "owner": "TESTOWNER 040A80 LLC",
+   "serial": "01:008:0006",
+   "tax_balance": "1,745.09"
+  },
+  {
+   "balance_due": "1,973.68",
+   "owner": "TESTOWNER 212476",
+   "serial": "01:008:0019",
+   "tax_balance": "1,954.14"
+  }
+ ],
+ "url": "https://treasurer.utahcounty.gov/treasurer/reports/delinquent-property-tax-report.pdf"
+}

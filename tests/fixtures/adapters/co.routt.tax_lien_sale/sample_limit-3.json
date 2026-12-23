@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "account": "P7715145",
+   "interest": "86.52",
+   "legal": "TESTOWNER 1AB131",
+   "mail_csz": "STEAMBOAT SPRINGS, CO 80487",
+   "mail_line1": "TESTOWNER BB23CA",
+   "other": "70.00",
+   "owner": "TESTOWNER 27E9BB",
+   "parcel_id": null,
+   "penalty": "0.00",
+   "tax": "2,163.08",
+   "total_due": "2,319.60"
+  },
+  {
+   "account": "P7714643",
+   "interest": "159.36",
+   "legal": "TESTOWNER E77EAB",
+   "mail_csz": "HAYDEN, CO 81639",
+   "mail_line1": "TESTOWNER 0ECEE2",
+   "other": "20.00",
+   "owner": "TESTOWNER 68994B LLC",
+   "parcel_id": null,
+   "penalty": "0.00",
+   "tax": "2,656.00",
+   "total_due": "2,835.36"
+  },
+  {
+   "account": "P7711374",
+   "interest": "0.90",
+   "legal": "TESTOWNER 712BA4",
+   "mail_csz": "STEAMBOAT SPRINGS, CO 80487",
+   "mail_line1": "TESTOWNER 4C3E83",
+   "other": "20.00",
+   "owner": "TESTOWNER E15DE9",
+   "parcel_id": null,
+   "penalty": "0.00",
+   "tax": "44.87",
+   "total_due": "65.77"
+  }
+ ],
+ "url": "https://www.co.routt.co.us/DocumentCenter/View/20540/Routt-County-2026-Delinquent-Tax-List"
+}

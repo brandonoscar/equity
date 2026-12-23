@@ -461,6 +461,14 @@ sources:
   wi.milwaukee.foreclosure_sales: foreclosure          # sheriff sale; price and purchaser once sold
   oh.lucas.forfeited_land_sale: tax_delinquency
   co.lake.tax_lien_sale: tax_delinquency
+  co.grand.tax_lien_sale: tax_delinquency
+  co.routt.tax_lien_sale: tax_delinquency
+  co.boulder.tax_lien_sale: tax_delinquency
+  co.jefferson.tax_lien_sale: tax_delinquency
+  ut.emery.delinquent_taxes: tax_delinquency
+  ut.beaver.delinquent_taxes: tax_delinquency
+  ut.millard.delinquent_taxes: tax_delinquency
+  ut.utah.delinquent_taxes: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency
@@ -520,6 +528,9 @@ sources:
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
   co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
+  co.arapahoe.foreclosure_notices: foreclosure     # public trustee: notices of election and demand
+  co.arapahoe.foreclosure_sales: foreclosure       # public trustee: deeds of trust set for sale
+  co.jefferson.foreclosure_notices: foreclosure    # public trustee: notices of election and demand
   az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
   nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)
   wa.thurston.sheriff_sales: foreclosure           # sheriff sale under a writ (no names; in no run yet)

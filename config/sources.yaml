@@ -596,3 +596,38 @@ wv.wood.recorder_index:
 # request to search a day plus one per further 100 documents; one request every 2.5 seconds.
 ne.lancaster.recorder_index:
   min_interval_s: 2.5
+
+# Colorado public trustee foreclosure reports (config/liens; small county hosts): 2.5 seconds.
+co.arapahoe.foreclosure_notices:
+  min_interval_s: 2.5
+
+co.arapahoe.foreclosure_sales:
+  min_interval_s: 2.5
+
+co.jefferson.foreclosure_notices:
+  min_interval_s: 2.5
+
+# County delinquent tax lists (one PDF each) and the state parcel layer their accounts are looked up in.
+co.grand.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.routt.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.utah.delinquent_taxes:
+  min_interval_s: 2.5
+
+co.boulder.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.jefferson.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.emery.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.beaver.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.millard.delinquent_taxes:
+  min_interval_s: 2.5

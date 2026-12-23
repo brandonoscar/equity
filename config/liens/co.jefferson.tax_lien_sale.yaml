@@ -1,0 +1,39 @@
+source_id: co.jefferson.tax_lien_sale
+state: CO
+county_fips: "08059"
+# Jefferson County CO (Golden) '2025 Delinquent Property Taxes', the list of 2026-09-21 for the
+# tax lien sale of 2026-11-12 (2,106 PINs): owner, situs, interest, tax and total due. The county
+# does not update it after payments. One instrument per PIN, dated by the sale. PIN is '300' and
+# the six-digit schedule number the state's parcel layer has as `account`, where the parcel
+# number is looked up (checked on 150 PINs: all found, owners agree). The mobile home list
+# (28 rows, no parcel) is a separate file and is not loaded.
+api: xlsx
+url: https://www.jeffco.us/DocumentCenter/View/59088/2025-Delinquent-Real-Property-Taxes-Jefferson-County-Colorado-09212026
+regex_fields:
+  schedule: {field: pin, pattern: '^300([0-9]{6})$'}
+enrich:
+  arcgis: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+  key: account
+  field: schedule
+  columns: [parcel_id]
+  where: "countyFips IN ('59', '059')"
+  unique: true
+listed_on: listed_on
+list_date: "2026-11-12"
+date_field: listed_on
+uid: pin
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jefferson County 2026 tax lien sale (2025 delinquent property tax)
+amount: total_due
+positive_amount: true
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Jefferson County Treasurer}
+parcel: {kind: pin, field: parcel_id, county_fips: "08059"}
+extra_pii: [situs_address]
+terms:
+  url: https://www.jeffco.us/2845/Privacy-and-Site-Disclaimer
+  summary: "Jefferson County CO public file, no login, CAPTCHA or fee. The disclaimer is a copyright (all rights reserved) and accuracy notice; it does not mention copying limits or automated access. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account": "R090500",
+   "interest": "817.22",
+   "legal": "TESTOWNER BE18F9",
+   "other": "32.00",
+   "owner": "TESTOWNER 291431",
+   "parcel_id": "132932327001",
+   "penalty": "0.00",
+   "tax": "11,674.56",
+   "total_due": "12,523.78"
+  },
+  {
+   "account": "R093905",
+   "interest": "112.42",
+   "legal": "TESTOWNER 344F82",
+   "other": "32.00",
+   "owner": "TESTOWNER 22FCE8",
+   "parcel_id": "132931306004",
+   "penalty": "0.00",
+   "tax": "1,605.96",
+   "total_due": "1,750.38"
+  },
+  {
+   "account": "R311795",
+   "interest": "455.72",
+   "legal": "TESTOWNER 9A93E3",
+   "other": "32.00",
+   "owner": "TESTOWNER 2B608F LLC",
+   "parcel_id": "158732435006",
+   "penalty": "0.00",
+   "tax": "6,510.28",
+   "total_due": "6,998.00"
+  }
+ ],
+ "url": "https://www.co.grand.co.us/DocumentCenter/View/24193/Delinquent-Real-Property-Tax-List"
+}

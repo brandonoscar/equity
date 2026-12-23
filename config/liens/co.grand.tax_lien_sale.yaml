@@ -1,0 +1,54 @@
+source_id: co.grand.tax_lien_sale
+state: CO
+county_fips: "08049"
+# Grand County CO (Hot Sulphur Springs) 2026 tax lien sale notice: 2025 and prior-year
+# delinquent taxes on real estate and mobile homes (R and M accounts), for the internet sale of
+# 2026-10-31 to 2026-11-05. A text PDF printed in two columns, one block per account: account,
+# owner, the subdivision, lot and block, tax, interest, penalty, other and total due. The
+# county replaces the file at the same address; it holds one year's list.
+# One instrument per account, dated by the sale's first day. The parcel number (the statewide
+# roll's key) is looked up by account in the state's public parcel layer; an account that is
+# not there keeps no parcel link.
+api: pdf
+url: https://www.co.grand.co.us/DocumentCenter/View/24193/Delinquent-Real-Property-Tax-List
+header: Grand
+pdf_blocks:
+  columns: '^[RM][0-9]{2,6}'
+  start: '^\s*[RM][0-9]{6}(?![0-9])'
+  line_sep: ' // '
+  unwrap: true
+  fields:
+    account: '^\s*([RM][0-9]{6})'
+    owner: '^\s*[RM][0-9]{6}\s*(.+?)\s*//\s*(?:Subd|Sub\s*d|Tax|MOBILE|Title|[0-9.]+\s*AC(?:RES)?)\b'
+    legal: '//\s*(Subd:.+?)\s*//\s*Tax\s*\$'
+    tax: 'Tax\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    interest: 'Interest\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    penalty: 'Penalty\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    other: 'Other\s*(?://\s*)?\$([0-9][0-9,]*\.[0-9]{2})'
+    total_due: 'Total\s*Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+  require: [account, owner, total_due]
+enrich:   # the list prints the account; the parcel roll is keyed by the parcel number
+  arcgis: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+  key: account
+  field: account
+  columns: [parcel_id]
+  where: "countyFips IN ('49', '049')"
+  unique: true
+listed_on: listed_on
+list_date: "2026-10-31"
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Grand County 2026 tax lien sale (delinquent property tax)
+amount: total_due
+parties:
+  - {role: debtor, name: owner, cut_at: " c/o ", strip: "& "}
+  - {role: creditor, const: Grand County Treasurer}
+parcel: {kind: pin, field: parcel_id, county_fips: "08049"}
+extra_pii: [legal]
+terms:
+  url: https://www.co.grand.co.us/site/copyright
+  summary: "Grand County CO website document, public, no login, CAPTCHA or fee. The site's copyright page (/site/copyright) shows no notice text over plain HTTP; no terms on automated access or reuse found. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -59,7 +59,9 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
+                      column), crop ([x0, x1]: runs left of x0 or right of x1 are not read: a
+                      newspaper page's text layer can hold the clipped edge of the page before
+                      it), rotate (true: a page printed sideways, lines running down the
                       page), drop (a regex: lines matching it, e.g. a repeated header, are
                       not read), carry ({name: regex}: a section heading such as 'City of
                       X'; each block gets the groups of the last line matching it before
@@ -69,9 +71,11 @@ Config keys:
                       from it), join_wrapped (true: a line whose text ends in a space ran
                       over onto the next, so the two are joined with a space),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
-                      '' where a scanned cover page's text layer is one run per glyph) and
-                      keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position)
+                      '' where a scanned cover page's text layer is one run per glyph),
+                      unwrap (true: the line_sep left inside a field's value becomes a space:
+                      a name wrapped onto a second line) and keep_spaces (true: a fixed-width
+                      report printed as text lines, whose spaces between columns are kept so
+                      fields can be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -88,9 +92,9 @@ Config keys:
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
-  enrich              arcgis: {carto: SQL API url, table, key, field, columns} or {arcgis:
-                      another layer's url, key, field, columns}: add columns from that table
-                      or layer, looked up by the row's field (e.g. owner by case); zfill: N
+  enrich              arcgis, file apis: {carto: SQL API url, table, key, field, columns}
+                      or {arcgis: another layer's url, key, field, columns}: add columns from that
+                      table or layer, looked up by the row's field (e.g. owner by case); zfill: N
                       pads the row's value with leading zeros to N characters first (a list
                       that drops the zeros the other table keeps: '18359' -> '018359').
                       whole_layer: true (arcgis): a lookup of more than ENRICH_LOOKUP_MAX
@@ -100,7 +104,8 @@ Config keys:
                       layer. unique: true (arcgis,
                       carto): a key whose rows give different column values adds nothing,
                       so an id that names two lots ties none (a crosswalk where the other
-                      id is the parcel key).
+                      id is the parcel key). where (arcgis): a filter added to each lookup
+                      (one county of a statewide layer).
                       socrata (also a list of specs): {socrata: portal, dataset, key, field,
                       columns}: every row of that dataset whose key is the row's field; each
                       column's distinct values joined with ' | ' (read with split: ' | '),
@@ -113,6 +118,8 @@ Config keys:
                       fetch (a list of past sales); a M/D/YYYY date in the same field (a list
                       that prints four-digit years on its newer rows) is read as printed
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  year_end_dates      the same, read as Dec 31 of that year (Utah counties' lists of taxes
+                      delinquent at the year's end, published by December 31)
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
@@ -243,7 +250,9 @@ Config keys:
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
                                (optional text, or a list of them: keep only what comes
                                before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
-                               CANTON OH;'),
+                               CANTON OH;'), split_people (optional, true: a cell of people
+                               'Jane A Doe, John Doe Jr and Ann Roe' is one party each, an
+                               organization stays whole: see split_people),
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
@@ -279,6 +288,9 @@ Config keys:
                       With `all: true` every matching link is a partition {file: key}, the
                       key being the pattern's first group (e.g. the month or fiscal year in
                       the file name): a source published as one file per period.
+                      also (with all): [{page, pattern}, ...]: further pages whose matching
+                      links are partitions too (weekly files of the current month beside an
+                      archive of monthly ones); a key found twice keeps its first link
                       pick: last takes the last matching link instead, pick: latest the
                       link whose key (the pattern's first group, a 'Month YYYY' period such
                       as 'November 2026') is the latest month, for a page that lists one file
@@ -920,7 +932,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    unwrap = bool(spec.get("unwrap"))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")), spec.get("crop"))
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -963,7 +976,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
-            out.append(row)
+            out.append([v.replace(line_sep, " ") if v else v for v in row] if unwrap else row)
     return out
 
 
@@ -987,13 +1000,15 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(pdf: bytes, columns: Any, rotate: bool, crop: Any = None) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
+    column). crop: [x0, x1]: runs outside it are not read."""
     texts = page_texts(pdf)
+    if crop:
+        texts = [t for t in texts if float(crop[0]) <= t.x < float(crop[1])]
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
     head = re.compile(str(columns)) if columns else None
@@ -1182,6 +1197,32 @@ def _street_city_state(full: str) -> dict[str, str | None] | None:
         return {"line1": ", ".join(parts[:-1]), "city": city, "state": c["state"],
                 "zip": c["zip"] or zip5}  # fmt: skip
     return None
+
+
+_NAME_SUFFIX = re.compile(r"(?:JR|SR|II|III|IV|V)\.?", re.IGNORECASE)
+_VESTING = re.compile(r"(?:as|an?)\s.*|(?:in\s)?joint\s+tenan.*|husband|wife", re.IGNORECASE)
+
+
+def split_people(text: str) -> list[str]:
+    """The people in one cell ('Jane A Doe, John Doe Jr and Ann Roe'), split at commas, 'and'
+    and '&'. The cell stays whole when it, or any piece, reads as an organization, or when a
+    piece other than a suffix (', Jr.', kept on the name before it) is a single word: a company
+    name holds commas and 'and' too ('ROE, DOE AND COMPANY LLC'), and so does 'DOE, JANE'. How
+    title is held ('as joint tenants', 'a married man') is not a name and is dropped."""
+    whole = " ".join(text.split()).strip(" ,;")
+    if classify(whole).party_kind == "org":
+        return [whole]
+    out: list[str] = []
+    for piece in re.split(r"\s*[,;]\s*(?:and\s+)?|\s+and\s+|\s*&\s*", whole, flags=re.IGNORECASE):
+        if out and _NAME_SUFFIX.fullmatch(piece):
+            out[-1] = f"{out[-1]} {piece}"
+        elif out and _VESTING.fullmatch(piece):
+            continue
+        elif len(piece.split()) < 2 or classify(piece).party_kind == "org":
+            return [whole]
+        else:
+            out.append(piece)
+    return out
 
 
 class LienAdapter(Adapter):
@@ -1428,11 +1469,13 @@ class LienAdapter(Adapter):
         return out
 
     def file_links(self) -> list[tuple[str, str]]:
-        """link_from.all: (key, url) of every matching link on link_from.page, first per key."""
+        """link_from.all: (key, url) of every matching link on link_from.page (and on the pages
+        of link_from.also), first per key."""
         spec = self.config["link_from"]
         found: dict[str, str] = {}
-        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"])):
-            found.setdefault(key, url)
+        for one in [spec, *(spec.get("also") or [])]:
+            for key, url in self._links_on(str(one["page"]), str(one["pattern"])):
+                found.setdefault(key, url)
         return list(found.items())
 
     def file_url(self, key: str | None = None) -> str:
@@ -1442,6 +1485,11 @@ class LienAdapter(Adapter):
         spec = self.config.get("link_from")
         if not spec:
             return str(self.config["url"])
+        if spec.get("also") and key is not None and key != "all":
+            found = dict(self.file_links())
+            if key not in found:
+                raise LienConfigError(f"{self.source_id}: no link for file {key!r}")
+            return found[key]
         url = str(spec["page"])
         for i, hop in enumerate([spec, *(spec.get("then") or [])]):
             links = self._links_on(url, str(hop["pattern"]))
@@ -1568,7 +1616,8 @@ class LienAdapter(Adapter):
     ) -> list[dict[str, Any]]:
         if spec.get("arcgis"):
             data = get_json(self.client, str(spec["arcgis"]) + "/query", {
-                "where": f"{spec['key']} IN ({quoted})",
+                "where": f"{spec['key']} IN ({quoted})"
+                         + (f" AND {spec['where']}" if spec.get("where") else ""),
                 "outFields": ",".join([str(spec["key"]), *cols]),
                 "orderByFields": f"{spec['key']},{cols[0]}",
                 "returnGeometry": "false", "f": "json"})  # fmt: skip
@@ -1733,7 +1782,7 @@ class LienAdapter(Adapter):
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
-            rows_x = rows_x[: int(limit)] if limit else rows_x
+            rows_x = self._enrich(rows_x[: int(limit)] if limit else rows_x)
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
                            "application/json")  # fmt: skip
@@ -2157,12 +2206,10 @@ class LienAdapter(Adapter):
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
                 full = len(parts) == len(spec["fields"])
                 row[name] = str(spec.get("sep", "")).join(parts) if full else None
-        years = self.config.get("year_dates") or ()
-        if years:
-            row = dict(row)
-            for f in years:
+        for option, day in (("year_dates", "01-01"), ("year_end_dates", "12-31")):
+            for f in self.config.get(option) or ():
                 y = str(row.get(f) or "").strip()[:4]
-                row[f] = f"{y}-01-01" if y.isdigit() and len(y) == 4 else None
+                row = {**row, f: f"{y}-{day}" if y.isdigit() and len(y) == 4 else None}
         field = self.config.get("caption_field")
         if not field:
             return row
@@ -2216,6 +2263,8 @@ class LienAdapter(Adapter):
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
                 splitter = "|".join(re.escape(s) for s in seps)
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
+                if p.get("split_people") and raw:
+                    names = list(split_people(raw))
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
                 cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'

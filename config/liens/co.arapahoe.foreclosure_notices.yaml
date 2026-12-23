@@ -1,0 +1,72 @@
+source_id: co.arapahoe.foreclosure_notices
+state: CO
+county_fips: "08005"
+# Arapahoe County, CO Public Trustee, 'Election and Demand Notices Filed' reports: each notice of
+# election and demand for sale (NED) the Public Trustee recorded, which starts a Colorado
+# nonjudicial foreclosure of a deed of trust. One PDF per week, about four
+# months kept on the page (August 2026 on, read 2026-12-23), so each poll is kept.
+# Per notice: the foreclosure number, the NED's recording date and reception number, the
+# original sale date, the deed of trust's date, recording date and reception number, legal
+# description, property address, original and current amount, the current lender, the current
+# owner, and the lender and borrower on the deed of trust. Text layer, no OCR.
+# One OTHER instrument per foreclosure number, dated by the NED's recording date (the recorder
+# configs co.eagle, co.grand and co.montrose also hold a NED as OTHER: NOTICE_OF_DEFAULT is
+# defined by other states' notices), with the current amount the report prints as the amount
+# owed. The report does not say how a case ended: a later cure, withdrawal or sale is not here,
+# so no forced_sale row is written. Debt kind: foreclosure.
+# TODO(Brandon): confirm that a Colorado NED stays OTHER.
+api: pdf
+url: https://foreclosuresearch.arapahoegov.com/Foreclosure/report?t=2
+link_from:
+  page: https://foreclosuresearch.arapahoegov.com/Foreclosure/report?t=2
+  pattern: 'Report_Files/([0-9.]+) Notices of Election and Demand\.pdf$'
+  all: true
+header: Notices
+pdf_blocks:
+  start: '^\s*Foreclosure\s*Number\s*:'
+  drop: '^\s*(?:Notice of Election|From\s*[A-Z][a-z]+\s*[0-9]|Arapahoe County Public|reports?\s*\.|You should conduct|Page [0-9]+ of)'
+  fields:
+    foreclosure_no: '^Foreclosure\s*Number\s*:\s*([A-Z0-9-]+)'
+    ned_date: 'NED\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    ned_reception: 'NED\s*Date:\s*[0-9/]{8,10}\s*Reception\s*#:\s*([A-Z0-9-]+)'
+    original_sale_date: 'Original\s*Sale\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    dot_date: 'Deed\s*of\s*Trust\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    dot_recorded: 'Recording\s*Date:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    # the reception number prints after its label, or (Jefferson) between the date and the label
+    dot_reception: 'Recording\s*Date:\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}\s*(?:([A-Z0-9-]+?)\s*Reception\s*#:|Reception\s*#:\s*([A-Z0-9-]+))'
+    legal: 'Legal\s*:\s*(.+)\s*\bAddress\s*:'
+    property: '.*Address\s*:\s*(.+?)\s*Original\s*Note'
+    original_amount: 'Original\s*Note\s*Amt\s*:\s*\$?\s*([0-9][0-9,]*\.[0-9]{2})'
+    current_amount: 'Current\s*Amount\s*:\s*\$?\s*([0-9][0-9,]*\.[0-9]{2})'
+    amount_as_of: 'As\s*Of\s*:\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    lender: 'Current\s*Lender\s*\(Beneficiary\)\s*:\s*(.+?)\s*Current\s*Owner\s*:'
+    owner: 'Current\s*Owner\s*:\s*(.+?)\s*Grantee\s*\(Lender'
+    original_lender: 'Grantee\s*\(Lender\s*On\s*Deed\s*of\s*Trust\)\s*:\s*(.+?)\s*Grantor\s*\(Borrower'
+    borrower: 'Grantor\s*\(Borrower\s*On\s*Deed\s*of\s*Trust\)\s*:?\s*(.+?)\s*Publication\s*:'
+  require: [foreclosure_no, ned_date]
+us_dates: [ned_date, original_sale_date, dot_date, dot_recorded, amount_as_of]
+address_split: {field: property, prefix: prop_}
+append_polls: true
+date_field: ned_date
+uid: foreclosure_no
+doc_type: OTHER
+doc_type_raw: Notice of election and demand for sale (public trustee foreclosure)
+amount: current_amount
+parties:
+  - {role: creditor, name: lender}
+  - role: debtor
+    name: borrower
+    split_people: true
+    address: {line1: prop_line1, city: prop_city, state: prop_state, zip: prop_zip}
+  - role: owner
+    name: owner
+    split_people: true
+    address: {line1: prop_line1, city: prop_city, state: prop_state, zip: prop_zip}
+  - {role: other, name: original_lender}
+extra_pii: [property, legal]
+terms:
+  url: https://foreclosuresearch.arapahoegov.com/Foreclosure/report?t=2
+  summary: "Arapahoe County CO Public Trustee report page and PDFs, public, no login, token or fee. The reports state only that the Public Trustee makes no representations or warranties about their accuracy; nothing about automated access or reuse. The search form on the same host carries a reCAPTCHA and is not used; the report pages and files carry none. robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
