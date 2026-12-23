@@ -1,7 +1,7 @@
 -- Two more things a certificate of real estate value says about a sale, kept as instrument_fact
 -- rows (docs/definitions.md, `instrument_fact.fact`), copied as given:
---   financing_type  how the purchase was paid for (Minnesota: New Mortgage, Assumed Mortgage,
---                   Contract for Deed, Cash)
+--   financing_type  how the purchase was paid for (Wisconsin: Financial institution -
+--                   conventional, Obtained from seller, ...)
 --   down_payment    dollars the certificate prints as the down payment; not price minus loan:
 --                   many mortgaged sales print 0.00, which writes no row
 

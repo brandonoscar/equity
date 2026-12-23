@@ -686,9 +686,6 @@ publisher_updates:
   # Indiana sales disclosures: one zip per year on www.stats.indiana.edu/topic/sdf.asp; how
   # often a year's zip is replaced is not stated.
   in.dlgf.sales_disclosures: null
-  # Minnesota certificates of real estate value, read page by page from the state's public search;
-  # certificates appear as counties accept them, no cadence stated.
-  mn.revenue.ecrv: null
   # Wisconsin transfer returns: one file per month, offered once the month ends; a past month can
   # gain late or amended returns, no cadence stated.
   wi.revenue.retr: null

@@ -494,7 +494,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "units_proposed",
         # V0062: the mortgage a sales file lists with the sale.
         "sale_mortgage",
-        # V0063: how a certificate of value says the purchase was paid for.
+        # V0063: how a state sale return says the purchase was paid for.
         "financing_type",
         "down_payment",
     ),
