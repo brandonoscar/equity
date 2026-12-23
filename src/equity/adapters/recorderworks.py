@@ -87,6 +87,10 @@ _TAG = re.compile(r"<[^>]+>")
 HEALTH_DAY = date(2026, 12, 1)
 
 
+# Blocks of document numbers a day may take (Orange: about 25 of 100 numbers on a busy day).
+MAX_BLOCKS = 200
+
+
 class SearchTooLarge(RuntimeError):
     """The server refused a search as too large a range of documents."""
 
@@ -111,6 +115,9 @@ class RecorderWorksConfig:
     terms: Mapping[str, Any]
     # Rows naming a party that matches are dropped unstored (None: keep every row).
     exclude_parties: re.Pattern[str] | None = None
+    # Codes read by walking the day's document numbers instead of by type: a type search shows
+    # only so many documents, or never answers, for the codes a big county records most.
+    number_codes: frozenset[str] = frozenset()
 
     def by_name(self) -> dict[str, str]:
         return {spec.name: code for code, spec in self.codes.items() if spec.name}
@@ -127,6 +134,9 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
         raise ValueError(f"{where}: min_interval_s must be at least 2 s")
     patterns = [str(p) for p in d.get("exclude_parties") or ()]
     exclude = re.compile("|".join(f"(?:{p})" for p in patterns), re.I) if patterns else None
+    walked = frozenset(str(c) for c in d.get("number_codes") or ())
+    if walked - codes.keys():
+        raise ValueError(f"{where}: number_codes not in codes: {sorted(walked - codes.keys())}")
     return RecorderWorksConfig(
         source_id=str(d["source_id"]),
         name=str(d["name"]),
@@ -141,6 +151,7 @@ def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
         codes=codes,
         terms=d["terms"],
         exclude_parties=exclude,
+        number_codes=walked,
     )
 
 
@@ -347,6 +358,63 @@ class RecorderWorks(Adapter):
         searches.append(entry)
         rows.extend({**r, "found_by": list(codes)} for r in got)
 
+    def _numbers(self, first: int, last: int) -> list[dict[str, Any]]:
+        """Every document numbered first..last: one page, so nothing is paged or capped."""
+        query = {"FromDocNum": str(first), "ToDocNum": str(last), "ERetrievalGroup": "1",
+                 "SearchMode": "2"}  # fmt: skip
+        try:
+            total, rows = self._page(query, 1)
+        except SessionExpired:
+            self.open_session()
+            total, rows = self._page(query, 1)
+        if total != len(rows):
+            raise RuntimeError(f"{self.source_id}: numbers {first}-{last}: {len(rows)} of {total}")
+        return rows
+
+    def _walk_numbers(
+        self, day: date, all_blocks: bool, rows: list[dict[str, Any]],
+        searches: list[dict[str, Any]],
+    ) -> None:  # fmt: skip
+        """The day's documents of number_codes: document numbers run in recording order, so
+        blocks of them are read up and down from one of the day's until the day ends."""
+        cfg = self.config
+        size = cfg.rows_per_page
+        known = [r["number"] for r in rows]
+        if not known:  # a day without liens may still have deeds of trust; closed days have none
+            for code in sorted(cfg.number_codes)[:3]:
+                known = [r["number"] for r in self.search(day, (code,), False)[1]]
+                if known:
+                    break
+        if not known:
+            return
+        start = int(known[0])
+        ours: dict[str, dict[str, Any]] = {}
+        blocks = 0
+        for step in (size, -size):
+            first, blank = start if step > 0 else start - size, 0
+            while blank < 2:
+                got = self._numbers(first, first + size - 1)
+                blocks += 1
+                if blocks > MAX_BLOCKS:
+                    raise RuntimeError(f"{self.source_id}: {day} does not end in {blocks} blocks")
+                mine = [r for r in got if us_date(str(r["recorded"])) == day]
+                if got and not mine:
+                    break  # another day's documents
+                blank = 0 if mine else blank + 1
+                ours.update((r["number"], r) for r in mine)
+                first += step
+                if not all_blocks:
+                    break
+        names = {str(cfg.codes[c].name) for c in cfg.number_codes}
+        kept = [r for r in ours.values() if names & set(r["types"])]
+        if (drop := cfg.exclude_parties) is not None:
+            kept = [r for r in kept
+                    if not any(drop.search(n) for n in r["grantors"] + r["grantees"])]  # fmt: skip
+        searches.append({"codes": sorted(cfg.number_codes), "status": "ok", "by": "number",
+                         "total": len(ours), "rows": len(ours), "kept": len(kept),
+                         "pages": blocks})  # fmt: skip
+        rows.extend({**r, "found_by": []} for r in kept)
+
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): read only the first page of each search
         and keep at most N documents of each type."""
@@ -357,7 +425,10 @@ class RecorderWorks(Adapter):
         rows: list[dict[str, Any]] = []
         searches: list[dict[str, Any]] = []
         for group in cfg.search_groups:
-            self._search_group(day, group, limit is None, rows, searches)
+            if typed := tuple(c for c in group if c not in cfg.number_codes):
+                self._search_group(day, typed, limit is None, rows, searches)
+        if cfg.number_codes:
+            self._walk_numbers(day, limit is None, rows, searches)
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             kept = []

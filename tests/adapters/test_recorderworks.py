@@ -453,6 +453,46 @@ def test_a_capped_search_is_split_and_a_capped_code_is_kept_and_flagged() -> Non
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_capped"]
 
 
+class NumberSite(FakeSite):
+    """Deeds of trust 1001..1250 on the day, others before and after; 1003 is also a lien."""
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        if f.get("setOptions") == "true":
+            return 200, b"", "text/html"
+        self.posts.append(f)
+        lien = _row(1003, "1003", "NOTICE OF STATE TAX LIEN", ["ROE RICHARD"], ["TEST TAX AGENCY"])
+        if "DocumentTypes" in f:
+            return 200, (_answer(1, [lien]) if "SX" in f["DocumentTypes"] else EMPTY).encode(), ""
+        rows = []
+        for n in range(int(f["FromDocNum"]), int(f["ToDocNum"]) + 1):
+            if n == 1003:
+                rows.append(lien)
+            elif 900 <= n <= 1400:
+                day = "11/30/2026" if n < 1001 else "12/01/2026" if n <= 1250 else "12/02/2026"
+                kind = "DEED OF TRUST" if n % 2 else "BIRTH CERTIFICATE"
+                rows.append(_row(n, str(n), kind, ["DOE JANE"], ["TEST BANK NA"], day))
+        return 200, _answer(len(rows), rows).encode(), "text/html"
+
+
+def test_the_commonest_codes_are_read_by_walking_the_days_numbers() -> None:
+    cfg = {"search_groups": (("SX",), ("DT",)), "number_codes": frozenset({"DT"})}
+    a, site = _adapter(NumberSite(), **cfg)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [p["DocumentTypes"] for p in site.posts if "DocumentTypes" in p] == ["SX,"]
+    walk = body["searches"][-1]
+    assert (walk["by"], walk["total"], walk["kept"]) == ("number", 250, 124)
+    out = _of(_norm(body), "instrument")
+    assert len(out) == 125 and {i["doc_type"] for i in out} == {"TAX_LIEN_STATE", "DEED_OF_TRUST"}
+    assert "BIRTH" not in json.dumps(body)  # other documents are never stored
+    assert not _of(_norm(body), "data_issue")
+    # A closed day has no document to start from.
+    a, _ = _adapter(FakeSite(), search_groups=(("MLL",),), number_codes=frozenset({"ST"}))
+    assert json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)["rows"] == []
+
+
 def test_normalize_roles_and_types() -> None:
     a, _ = _adapter()
     out = _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content))
