@@ -627,6 +627,7 @@ sources:
   ia.benton.delinquent_taxes: tax_delinquency
   ia.buchanan.delinquent_taxes: tax_delinquency
   ia.dubuque.delinquent_taxes: tax_delinquency
+  il.madison.tax_sale_certificates: tax_lien
   ia.johnson.delinquent_taxes: tax_delinquency
   ia.woodbury.delinquent_taxes: tax_delinquency
   il.lake.delinquent_taxes: tax_delinquency
