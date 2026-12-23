@@ -370,7 +370,7 @@ def test_join_adds_another_members_columns_by_parcel_id(tmp_path: Path) -> None:
 def test_join_keep_last_takes_the_last_row_of_a_key(tmp_path: Path) -> None:
     """keep: last, for a sale history sorted oldest first per parcel: the newest row wins."""
     a = _adapter(_join_cfg(tmp_path, keep="last"), {ZIP_URL: _two_members()}, tmp_path)
-    assert a.csv_config.join is not None and a.csv_config.join.keep_last
+    assert len(a.csv_config.joins) == 1 and a.csv_config.joins[0].keep_last
     rows = _attrs(a.fetch(FetchRequest()))
     assert [(r["ACCOUNT"], r["instr_cd"], r["instr_num"]) for r in rows][3] == (
         "R000000300", "QUIT CLAIM", "10")  # fmt: skip
@@ -379,6 +379,44 @@ def test_join_keep_last_takes_the_last_row_of_a_key(tmp_path: Path) -> None:
     assert inst == [("2022-123", date(2022, 9, 29)), ("10", date(2020, 1, 2))]
     with pytest.raises(StateConfigError, match="keep is first or last"):
         load_csv_config(_join_cfg(tmp_path, keep="newest"))
+
+
+def test_join_list_merges_several_members_and_refuses_a_column_joined_twice(
+    tmp_path: Path,
+) -> None:
+    """csv.join as a list: each member joins on its own key and its columns merge into the
+    row (blank where that member lacks the parcel); a single mapping reads as a list of one."""
+    value = "pid\tland\r\nR100\t11\r\nR300\t33\r\nR300\t99\r\n"  # first row wins
+    with zipfile.ZipFile(io.BytesIO(_two_members())) as zf:
+        members = {n: zf.read(n) for n in zf.namelist()}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        for n, b in {**members, "value.tab": value.encode()}.items():
+            zf.writestr(n, b)
+    path = _join_cfg(tmp_path)
+    data = yaml.safe_load(path.read_text())
+    sale = data["csv"]["join"]
+    data["fields"]["land_value"] = "land"
+    data["csv"]["join"] = [sale, {"member": "value.tab", "key": "pid", "columns": ["land"],
+                                  "key_pattern": "R([0-9]+)"}]  # fmt: skip
+    path.write_text(yaml.safe_dump(data))
+    a = _adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path)
+    assert len(a.csv_config.joins) == 2 and a.health().ok
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["ACCOUNT"], r["instr_num"], r["land"]) for r in rows] == [
+        ("R000000100", "2022-123", "11"), ("R000000200", "2021-55", ""),
+        ("R000000200", "2021-55", ""), ("R000000300", "9", "33"), ("R000000400", "", ""),
+    ]  # fmt: skip
+    single = load_csv_config(_join_cfg(tmp_path)).joins  # rewrites path
+    one = yaml.safe_load(path.read_text())
+    one["csv"]["join"] = [sale]  # a list of one is the single mapping
+    path.write_text(yaml.safe_dump(one))
+    assert load_csv_config(path).joins == single and len(single) == 1
+    data["csv"]["join"] = [sale, {"member": "value.tab", "key": "pid",
+                                  "columns": ["land", "sale_date"]}]  # fmt: skip
+    path.write_text(yaml.safe_dump(data))
+    with pytest.raises(StateConfigError, match=r"joined twice: \['sale_date'\]"):
+        load_csv_config(path)
 
 
 def _history_zip() -> bytes:
@@ -427,8 +465,8 @@ def test_join_keep_latest_takes_the_row_with_the_greatest_date(tmp_path: Path) -
     """keep: {latest: column}, for a history in no date order: the greatest date wins, read
     with fields.deed_date's form; a tie goes to the later row; no date never wins."""
     a = _adapter(_latest_cfg(tmp_path), {ZIP_URL: _history_zip()}, tmp_path)
-    join = a.csv_config.join
-    assert join is not None and join.latest == {"mdyyyy": "sale_date"} and not join.keep_last
+    (join,) = a.csv_config.joins
+    assert join.latest == {"mdyyyy": "sale_date"} and not join.keep_last
     rows = _attrs(a.fetch(FetchRequest()))
     assert [(r["ACCOUNT"], r["instr_num"]) for r in rows] == [
         ("R000000100", "2022-2"), ("R000000200", "2021-5"), ("R000000300", "1990-7"),
@@ -441,7 +479,7 @@ def test_join_keep_latest_takes_the_row_with_the_greatest_date(tmp_path: Path) -
     # A plain deed_date field reads ISO dates: then only 400's ISO row has a date.
     iso = _adapter(_latest_cfg(tmp_path, deed_date="sale_date"), {ZIP_URL: _history_zip()},
                    tmp_path)  # fmt: skip
-    assert iso.csv_config.join is not None and iso.csv_config.join.latest == "sale_date"
+    assert iso.csv_config.joins[0].latest == "sale_date"
     assert [r["instr_num"] for r in _attrs(iso.fetch(FetchRequest()))][3] == "2019-11"
 
 

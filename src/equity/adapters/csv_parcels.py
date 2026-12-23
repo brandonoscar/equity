@@ -37,7 +37,8 @@ config as one of these:
                              #   ({mdyyyy} etc.; a history in no date order). A tie goes to the
                              #   later row; a date that does not parse, or is after the day the
                              #   file was read, never wins (a key with no such date keeps its
-                             #   first row)
+                             #   first row). A list of such mappings joins several members,
+                             #   each on its own key; two may not join the same column
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -131,7 +132,7 @@ class CsvParcelConfig:
     delimiter: str
     quote_none: bool  # csv.quoting: none
     fixed_width: Columns | None  # (name, 0-based start, end exclusive), in line order
-    join: CsvJoin | None
+    joins: tuple[CsvJoin, ...]  # csv.join: one mapping or a list of them
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
@@ -179,11 +180,11 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     if quoting not in _QUOTING:
         raise StateConfigError(f"{path.name}: csv.quoting is minimal or none")
     layout = _layout(path.name, "csv.fixed_width", spec.get("fixed_width"))
-    join = _join(path.name, spec.get("join"), member, base)
+    joins = _joins(path.name, spec.get("join"), member, base)
     if layout is not None:
         if {"delimiter", "quoting"} & set(spec):
             raise StateConfigError(f"{path.name}: csv.fixed_width has no delimiter or quoting")
-        joined = set(join.columns) if join else set()
+        joined = {c for j in joins for c in j.columns}
         need = (set(base.source_fields) - {ROW} - joined) | set(exclude)
         _positioned(path.name, "csv.fixed_width", layout, need)
     return CsvParcelConfig(
@@ -193,7 +194,7 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         delimiter=delimiter,
         quote_none=quoting == "none",
         fixed_width=layout,
-        join=join,
+        joins=joins,
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
@@ -231,9 +232,20 @@ def _member_ok(member: Any) -> bool:
         p.strip() and "/" not in p for p in parts)  # fmt: skip
 
 
-def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | None:
-    if spec is None:
-        return None
+def _joins(name: str, spec: Any, member: Any, base: StateConfig) -> tuple[CsvJoin, ...]:
+    """csv.join: one mapping or a list of them; a column joined twice is refused."""
+    specs = [] if spec is None else spec if isinstance(spec, list) and spec else [spec]
+    joins = tuple(_join(name, s, member, base) for s in specs)
+    seen: set[str] = set()
+    for j in joins:
+        twice = sorted(seen & set(j.columns))
+        if twice:
+            raise StateConfigError(f"{name}: csv.join columns joined twice: {twice}")
+        seen |= set(j.columns)
+    return joins
+
+
+def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin:
     if member is None:
         raise StateConfigError(f"{name}: csv.join reads another member of the zip: set member")
     required, optional = {"member", "key", "columns"}, {"fixed_width", "keep", "key_pattern"}
@@ -306,8 +318,7 @@ class CsvParcelAdapter(StateParcelAdapter):
 
     @property
     def _joined(self) -> frozenset[str]:
-        join = self.csv_config.join
-        return frozenset(join.columns) if join else frozenset()
+        return frozenset(c for j in self.csv_config.joins for c in j.columns)
 
     @property
     def _required(self) -> frozenset[str]:
@@ -453,11 +464,17 @@ class CsvParcelAdapter(StateParcelAdapter):
         return frozenset((*join.columns, join.key))
 
     def _join_table(self) -> dict[str, dict[str, str]]:
-        """The join member's columns by key (the first row of a key wins, the last with
+        """Every join member's columns by key, merged (a key one member lacks gets blanks
+        for its columns when the row is built)."""
+        merged: dict[str, dict[str, str]] = {}
+        for join in self.csv_config.joins:
+            for key, cols in self._one_join_table(join).items():
+                merged.setdefault(key, {}).update(cols)
+        return merged
+
+    def _one_join_table(self, join: CsvJoin) -> dict[str, dict[str, str]]:
+        """One join member's columns by key (the first row of a key wins, the last with
         keep: last, the latest dated with keep: {latest: column})."""
-        join = self.csv_config.join
-        if join is None:
-            return {}
         data, at = self._read(member=join.member)
         required = self._join_required(join)
         table: dict[str, dict[str, str]] = {}
@@ -551,8 +568,7 @@ class CsvParcelAdapter(StateParcelAdapter):
         try:
             data, _ = self._read(HEAD_BYTES)
             self._check(data, self._required, "the file", self.csv_config.fixed_width)
-            join = self.csv_config.join
-            if join is not None:
+            for join in self.csv_config.joins:
                 head, _ = self._read(HEAD_BYTES, join.member)
                 self._check(head, self._join_required(join), join.member, join.fixed_width)
         except (CsvParcelError, ValueError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
