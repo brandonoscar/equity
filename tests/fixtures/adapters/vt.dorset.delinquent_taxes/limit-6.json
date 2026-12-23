@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "amount": "4,390.65",
+   "taxpayer": "TESTOWNER FFD86F"
+  },
+  {
+   "amount": "2,887.99",
+   "taxpayer": "TESTOWNER C52EA8"
+  },
+  {
+   "amount": "21,866.84",
+   "taxpayer": "TESTOWNER DC2EE5"
+  },
+  {
+   "amount": "3,754.67",
+   "taxpayer": "TESTOWNER C10F9A"
+  },
+  {
+   "amount": "9,689.08",
+   "taxpayer": "TESTOWNER E8A447"
+  },
+  {
+   "amount": "26.62",
+   "taxpayer": "TESTOWNER 1E69BF"
+  }
+ ],
+ "url": "https://www.dorsetvt.org/uploads/3/5/3/5/35356792/2025_town_report_final.pdf"
+}
