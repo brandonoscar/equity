@@ -65,7 +65,7 @@ import itertools
 import json
 import re
 from collections.abc import Callable
-from datetime import UTC, date, datetime
+from datetime import date
 from html.parser import HTMLParser
 from typing import Any
 
@@ -949,25 +949,6 @@ def putnam_lands(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
-SUMTER_FIELDS = ("file", "cert", "parcel", "owner", "sale_date", "balance")
-
-
-def sumter_overbids(content: bytes) -> list[dict[str, Any]]:
-    """One dict per entry of Sumter County, FL's tax deed surplus page, whose <tax-deed-overbids>
-    element carries the list as JSON: file, cert, parcel, owner, sale_date (ISO) and balance.
-    The free-text notes name claimants, so they are left out."""
-    page = content.decode("utf-8", "replace")
-    found = re.search(r'<tax-deed-overbids\s+:taxdeeds="([^"]*)"', page)
-    if not found:
-        raise ValueError("no tax-deed-overbids list on the page")
-    out: list[dict[str, Any]] = []
-    for row in json.loads(html.unescape(found.group(1))):
-        cells = {k: html.unescape(str(row.get(k) or "")).strip() for k in SUMTER_FIELDS}
-        sold = datetime.strptime(cells.pop("sale_date"), "%b %d, %Y").replace(tzinfo=UTC)
-        out.append({**cells, "sale_date": sold.date().isoformat()})
-    return out
-
-
 def _table_rows(content: bytes) -> list[list[str]]:
     """The <td> cells (inner HTML) of every table row of a page."""
     page = content.decode("utf-8", "replace")
@@ -1003,6 +984,41 @@ def edgecombe_foreclosures(content: bytes) -> list[dict[str, Any]]:
             "status": cells[3] or None,
             "case_no": case.group(0),
             "sale_date": first_date(cells[3]),
+        })  # fmt: skip
+    return out
+
+
+# Counties whose parcel numbers on Kania's list are the statewide roll's own id (its parno);
+# the others print the roll's alternate id or a local number, which names no lot there.
+KANIA_ROLL_COUNTIES = frozenset({
+    "Anson", "Catawba", "Cherokee", "Cleveland", "Cumberland", "Mecklenburg", "Polk", "Rowan",
+    "Rutherford", "Surry", "Transylvania", "Union",
+})  # fmt: skip
+
+
+def kania_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """One dict per suit on the Kania Law Firm's list of NC tax foreclosure sales (JSON rows of
+    {options, value}): county, address, parcel_no as printed (', ' between several), roll_parcel
+    (the same where the county's numbers are the statewide roll's), case_no, sale_date, bid_ends
+    (ISO), opening_bid, current_bid and property_type. No owner or plaintiff is printed."""
+    out: list[dict[str, Any]] = []
+    for item in json.loads(content):
+        row = {k: str(v or "") for k, v in item["value"].items()}
+        parts = [_cell(p) for p in re.split(r"(?i)<br\s*/?>", row["parcel"])]
+        parcels = ", ".join(p for p in parts if re.search(r"[0-9]", p))
+        county = _cell(row["county"])
+        out.append({
+            "county": county,
+            "taxing_unit": f"Taxing unit in {county} County NC (named in the court file)",
+            "address": _cell(row["address"]) or None,
+            "parcel_no": parcels or None,
+            "roll_parcel": (parcels or None) if county in KANIA_ROLL_COUNTIES else None,
+            "case_no": _cell(row["courtfile"]),
+            "sale_date": first_date(_cell(row["saledatetime"])),
+            "bid_ends": first_date(_cell(row["closedate"])),
+            "opening_bid": _cell(row["openingbid"]) or None,
+            "current_bid": _cell(row["currentbid"]) or None,
+            "property_type": _cell(row["propertytype"]) or None,
         })  # fmt: skip
     return out
 
@@ -1204,7 +1220,6 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
 
 
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
-    "sumter_overbids": sumter_overbids,
     "okcounties": okcounties,
     "county_sales": county_sales,
     "jcso_pdf": jcso_pdf,
@@ -1215,6 +1230,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "volusia_surplus": volusia_surplus,
     "gulf_surplus": gulf_surplus,
     "edgecombe_foreclosures": edgecombe_foreclosures,
+    "kania_foreclosures": kania_foreclosures,
     "putnam_lands": putnam_lands,
     "charleston_master": charleston_master,
     "horry_master": horry_master,

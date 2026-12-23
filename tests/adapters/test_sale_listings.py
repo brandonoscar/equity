@@ -4,7 +4,6 @@ list; sites with pages, row keys and the instruments they become."""
 
 from __future__ import annotations
 
-import html
 import json
 import zlib
 from collections.abc import Mapping
@@ -31,9 +30,9 @@ from equity.adapters.sale_listings import (
     horry_master,
     jcso_pdf,
     json_rows,
+    kania_foreclosures,
     okcounties,
     putnam_lands,
-    sumter_overbids,
     volusia_surplus,
 )
 
@@ -376,32 +375,6 @@ def test_gulf_surplus_reads_only_cases_marked_surplus() -> None:
     ]
 
 
-def test_sumter_overbids_reads_the_embedded_list() -> None:
-    entry = {
-        "file": "5001",
-        "cert": "99 ",
-        "parcel": "D01A001",
-        "owner": "TESTOWNER A &amp; TESTOWNER B",
-        "sale_date": "Nov 9, 2026",
-        "balance": "61.48",
-        "notes": "TESTOWNER C 1 TEST ST",
-    }
-    attr = html.escape(json.dumps([entry]), quote=True)
-    page = f'<main><tax-deed-overbids :taxdeeds="{attr}"></tax-deed-overbids></main>'
-    assert sumter_overbids(page.encode()) == [
-        {
-            "file": "5001",
-            "cert": "99",
-            "parcel": "D01A001",
-            "owner": "TESTOWNER A & TESTOWNER B",
-            "balance": "61.48",
-            "sale_date": "2026-11-09",
-        }
-    ]
-    with pytest.raises(ValueError, match="no tax-deed-overbids"):
-        sumter_overbids(b"<main></main>")
-
-
 def test_edgecombe_foreclosures_reads_parcel_rows_only() -> None:
     def row(*cells: str) -> str:
         return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
@@ -486,3 +459,22 @@ def test_horry_master_takes_the_parcel_from_the_land_records_link() -> None:
         ("2026CP2600003", None, "3", "2027-01-04"),
     ]
     assert rows[0]["judgment"] == "$5.00"
+
+
+def test_kania_foreclosures_keeps_roll_parcels_only_where_the_numbers_match() -> None:
+    def item(county: str, parcel: str, sale: str, bid: str) -> dict[str, object]:
+        return {"options": {}, "value": {
+            "county": county, "address": "1 TEST St<br />2 TEST St", "parcel": parcel,
+            "saledatetime": sale, "openingbid": bid, "currentbid": "", "closedate": "",
+            "propertytype": "Acreage", "courtfile": "26CV009999-790", "ourfile": "1"}}  # fmt: skip
+
+    unset = "<span class='red'>Sale date not yet set</span>"
+    rows = kania_foreclosures(json.dumps([
+        item("Rowan", "503 021<br />034 017", "1/21/2027 11:00:00 AM", "$4,000.00"),
+        item("Caldwell", "09 98 2 6", unset, ""),
+        item("Rowan", "Multiple", unset, ""),
+    ]).encode())  # fmt: skip
+    assert [r["roll_parcel"] for r in rows] == ["503 021, 034 017", None, None]
+    assert [r["parcel_no"] for r in rows] == ["503 021, 034 017", "09 98 2 6", None]
+    assert [r["sale_date"] for r in rows] == ["2027-01-21", None, None]
+    assert rows[0]["address"] == "1 TEST St 2 TEST St" and rows[0]["opening_bid"] == "$4,000.00"

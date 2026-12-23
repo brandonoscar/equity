@@ -439,6 +439,7 @@ sources:
   nc.davie.tax_liens_2025: tax_delinquency
   nc.lincoln.tax_liens_2024: tax_delinquency
   nc.edgecombe.tax_foreclosures: tax_delinquency
+  nc.kania.tax_foreclosures: tax_delinquency
   ga.cobb.delinquent_taxes: tax_delinquency
   ny.nassau.delinquent_general_taxes: tax_delinquency
   ny.nassau.delinquent_school_taxes: tax_delinquency

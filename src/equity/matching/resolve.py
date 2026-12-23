@@ -2329,7 +2329,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "nc.forsyth.tax_liens_2025", "nc.randolph.tax_liens_2025",
                        "nc.nash.tax_liens_2024", "nc.mcdowell.tax_liens_2025",
                        "nc.davie.tax_liens_2025", "nc.lincoln.tax_liens_2024",
-                       "nc.edgecombe.tax_foreclosures"],
+                       "nc.edgecombe.tax_foreclosures", "nc.kania.tax_foreclosures"],
                     "owners": ["nc.statewide.parcels", "nc.swain.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS,
            "record_owners": ["nc.raleigh.building_permits"]},
