@@ -355,6 +355,11 @@ rules:
   - match: [fl.cape_coral.assessment_payoffs, fl.cape_coral.code_enforcement_balances]
     every_hours: 168
     mode: rebuild
+  # Oregon's delinquent taxpayer list: a resolved debt leaves it within 14 days. About two hours
+  # a read (each debtor is opened, one request a second), so every two weeks.
+  - match: [or.dor.delinquent_taxpayers]
+    every_hours: 336
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24

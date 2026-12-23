@@ -2510,7 +2510,7 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
     "OR": {"debtor_doc_types": {"or.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
-           "debtors": ["or.sos.ucc", "or.deschutes.sheriff_sales",
+           "debtors": ["or.sos.ucc", "or.dor.delinquent_taxpayers", "or.deschutes.sheriff_sales",
                        "or.josephine.sheriff_sales", "or.ossa.sheriff_sales"],
            "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",

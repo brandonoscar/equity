@@ -140,6 +140,7 @@ from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
+from equity.adapters.or_delinquent import OregonDelinquentTaxpayers
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
@@ -236,6 +237,7 @@ _ALL: tuple[type[Adapter], ...] = (
     NewJerseyModivLenders,
     MinnesotaEcrv,
     WisconsinTransferReturns,
+    OregonDelinquentTaxpayers,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

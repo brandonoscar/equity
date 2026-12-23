@@ -32,7 +32,6 @@ Calumet, Columbia, Crawford, Dane, Eau Claire, Iowa, Washington and Menominee co
 from __future__ import annotations
 
 import io
-import json
 import re
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -42,10 +41,9 @@ from datetime import UTC, datetime
 from typing import Any, ClassVar
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
-from equity.adapters.http import PoliteClient, Response
+from equity.adapters.gentax import GuestSession, PageChanged
 from equity.adapters.liens import LienAdapter, LienConfig
 from equity.adapters.rows import canonical_json
-from equity.adapters.tyler_selfservice import SessionTransport
 from equity.geo import county_by_fips
 
 START = "https://tap.revenue.wi.gov/RETRHistoric"
@@ -155,67 +153,26 @@ CONFIG = LienConfig({
     },
 })  # fmt: skip
 
-VERSION = re.compile(r"setVerLast\('([^']+)', '([^']*)'")
 YEAR = re.compile(r'id="caption2_Dc-b1-(\d+)"[^>]*>\s*(\d{4})\s*<')
 MONTH = re.compile(r'<a id="cl_(Dc-[c-n]1-(\d+))"[^>]*class="([^"]*)"[^>]*>\s*<span[^>]*>'
                    r"\s*([A-Z][a-z]+)\s*<")  # fmt: skip
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December")  # fmt: skip
 AGREE, FORMAT = "Dc-b", "Dc-s"
-WINDOW = "FWDC.WND-0000-0000-0000"  # the page names each browser window; any name will do
-
-
-class PageChanged(RuntimeError):
-    """The tool did not answer the way it did when this was written."""
 
 
 @dataclass
-class HistoricalData:
+class HistoricalData(GuestSession):
     """One guest session on the tool: opened, disclaimer accepted, XML chosen."""
 
-    client: PoliteClient
-    session: SessionTransport
-    version: str = ""
-    source: str = ""
-    calls: int = 0
+    start: str = START
+    base: str = BASE
     page: str = ""
     months: dict[str, str] = field(default_factory=dict)  # 'YYYY-MM' -> the link's id
 
-    def _tracking(self) -> dict[str, str]:
-        """The fields the page's own script adds to each request."""
-        self.calls += 1
-        now = int(self.client.now().timestamp() * 1000)
-        return {"LASTFOCUSFIELD__": "", "FAST_SCRIPT_VER__": "1", "FAST_VERLAST__": self.version,
-                "FAST_VERLAST_SOURCE__": self.source, "FAST_CLIENT_WHEN__": str(now),
-                "FAST_CLIENT_WINDOW__": WINDOW, "FAST_CLIENT_AJAX_ID__": str(self.calls),
-                "FAST_CLIENT_TRIGGER__": "", "FAST_CLIENT_SOURCE_ID__": ""}  # fmt: skip
-
-    def _read(self, resp: Response) -> dict[str, Any]:
-        if resp.status != 200:
-            raise PageChanged(f"{resp.url.split('?')[0]}: HTTP {resp.status}")
-        headers = self.session.last_headers
-        if headers.get("fast-ver-last"):
-            self.version = headers["fast-ver-last"]
-            self.source = headers.get("fast-ver-source") or "fwdcAjaxSuccessHeader"
-        try:
-            body = json.loads(resp.content)
-        except ValueError as exc:
-            raise PageChanged(f"{resp.url.split('?')[0]}: not the tool's JSON") from exc
-        return body if isinstance(body, dict) else {}
-
-    def _event(self, link: str, form: dict[str, str] | None = None) -> dict[str, Any]:
-        return self._read(self.client.post_form(f"{BASE}EventOccurred", {
-            **(form or {}), "DOC_MODAL_ID__": "0", "EVENT__": link, "TYPE__": "0",
-            "CLOSECONFIRMED__": "false", **self._tracking()}))  # fmt: skip
-
     def open(self) -> HistoricalData:
-        first = self.client.get(START)
-        found = VERSION.search(first.content.decode("utf-8", "replace"))
-        if first.status != 200 or found is None:
-            raise PageChanged(f"{START}: HTTP {first.status}, no session")
-        self.version, self.source = found[1], found[2]
-        self._read(self.client.get(BASE, {"Load": "1", **self._tracking()}))
-        self.page = str(self._event(AGREE).get("html") or "")
+        self.begin()
+        self.page = str(self.event(AGREE).get("html") or "")
         years = dict(YEAR.findall(self.page))
         self.months = {
             f"{years[row]}-{MONTHS.index(name) + 1:02d}": link
@@ -224,22 +181,20 @@ class HistoricalData:
         }
         if not self.months:
             raise PageChanged(f"{START}: no months offered")
-        self._read(self.client.post_form(f"{BASE}Recalc", {
-            FORMAT: "XML", "DOC_MODAL_ID__": "0", "RECALC_SOURCE__": FORMAT,
-            **self._tracking()}))  # fmt: skip
+        self.post("Recalc", {FORMAT: "XML", "RECALC_SOURCE__": FORMAT})
         return self
 
     def download(self, month: str) -> tuple[str, bytes]:
         """(address, XML) of one month's file."""
         if month not in self.months:
             raise PageChanged(f"{month} is not offered")
-        answer = self._event(self.months[month], {FORMAT: "XML"})
+        answer = self.event(self.months[month], {FORMAT: "XML"})
         paths = [str(f["parameters"][0]) for f in answer.get("postFunctions") or []
                  if f.get("name") == "OpenWindow" and f.get("parameters")]  # fmt: skip
         if not paths:
             raise PageChanged(f"{month}: the page named no file")
-        resp = self.client.get(urllib.parse.urljoin(BASE, paths[0]))
-        name = self.session.last_headers.get("content-disposition", "")
+        resp = self.http.get(urllib.parse.urljoin(BASE, paths[0]))
+        name = self.transport.last_headers.get("content-disposition", "")
         if resp.status != 200 or f"Report{month.replace('-', '')}.xml" not in name:
             raise PageChanged(f"{month}: HTTP {resp.status}, file {name[:80]!r}")
         return resp.url, resp.content
@@ -355,10 +310,7 @@ class WisconsinTransferReturns(LienAdapter):
 
     def _open(self) -> HistoricalData:
         """A new guest session: one lasts 15 minutes idle, and a month is one fetch."""
-        session = SessionTransport()
-        client = PoliteClient(min_interval_s=1.0, timeout_s=180.0, transport=session.get,
-                              post_transport=session.post)  # fmt: skip
-        return HistoricalData(client, session).open()
+        return HistoricalData().open()
 
     def partitions(self) -> Iterator[dict[str, str]]:
         for month in sorted(self._open().months, reverse=True):
