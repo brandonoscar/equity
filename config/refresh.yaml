@@ -88,6 +88,11 @@ rules:
   - match: [in.hamilton.judgment_dockets]
     every_hours: 168
     mode: append
+  # Dallas County Courts at Law: the clerk's page keeps about 20 months of reports, so a weekly
+  # poll reads the newest two and an old month is not lost when the page drops it.
+  - match: [tx.dallas.county_civil_judgments]
+    every_hours: 168
+    mode: append
   # Phoenix eviction filings: the layer holds the courts' latest filing report and is
   # replaced as it rolls forward, so it is polled weekly in append mode (rows already stored
   # dropped) and no filing is lost.

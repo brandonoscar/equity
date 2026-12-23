@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1602). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1605). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 49 | 95 | 23 | parcels (8), recorder (34), court (14), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 50 | 98 | 23 | parcels (8), recorder (34), court (17), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1447,6 +1447,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | (state) | 48 | Other | `tx.trec.real_estate` | api | free | by hand |  |  |  |  |  |
 | (state) | 48 | Other | `tx.txrc.licensees` | api | free | by hand |  |  |  |  |  |
 | Andrews County | 48003 | Recorder index | `tx.andrews.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Angelina County | 48005 | Court cases | `tx.angelina.district_civil_judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Aransas County | 48007 | Recorder index | `tx.aransas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Bell County | 48027 | Court cases | `tx.bell.eviction_cases` | arcgis | free | by hand |  |  |  |  |  |
 | Bexar County | 48029 | Court cases | `tx.bexar.mortgage_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1469,6 +1470,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | Coryell County | 48099 | Recorder index | `tx.coryell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dallam County | 48111 | Recorder index | `tx.dallam.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dallas County | 48113 | Parcels / owners | `tx.dallas.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Dallas County | 48113 | Court cases | `tx.dallas.county_civil_judgments` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Dallas County | 48113 | Tax | `tx.dallas.mineral_tax_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Dallas County | 48113 | Tax | `tx.dallas.personal_property_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Dallas County | 48113 | Tax | `tx.dallas.tax_roll_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1511,6 +1513,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | Rockwall County | 48397 | Recorder index | `tx.rockwall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Somervell County | 48425 | Recorder index | `tx.somervell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Tarrant County | 48439 | Court cases | `tx.tarrant.constable3_writ_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Tarrant County | 48439 | Court cases | `tx.tarrant.county_civil_judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Tarrant County | 48439 | Tax | `tx.tarrant.mineral_tax_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Tarrant County | 48439 | Tax | `tx.tarrant.personal_property_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Tarrant County | 48439 | Tax | `tx.tarrant.tax_roll_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |

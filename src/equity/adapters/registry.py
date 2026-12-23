@@ -183,6 +183,7 @@ from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
+from equity.adapters.tx.oca_reports import all_oca_reports_adapters
 from equity.adapters.tx.stratmap import TexasStratMapParcels
 from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
@@ -291,6 +292,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_benchmark_courts_adapters(),  # Ohio courts on Benchmark: Columbiana, Warren, Wayne
     *all_caselook_courts_adapters(),  # more Ohio courts on CaseLook
     *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals
+    *all_oca_reports_adapters(),  # Texas clerks' monthly court activity reports
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
     *all_courtview_adapters(),  # Ohio certificates of judgment on CourtView eServices
     *all_psi_adapters(),  # Pennsylvania prothonotary judgments on the PSI viewer

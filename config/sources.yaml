@@ -155,6 +155,15 @@ tx.travis.jp_civil_judgments:
   min_interval_s: 2.0
 tx.wise.civil_judgments:
   min_interval_s: 2.0
+# Texas clerks' monthly court activity reports (src/equity/adapters/tx/oca_reports.py): one PDF of
+# up to 16 MB a month. No rate is stated.
+tx.angelina.district_civil_judgments:
+  min_interval_s: 3.0
+tx.dallas.county_civil_judgments:
+  min_interval_s: 3.0
+  poll_days: 35
+tx.tarrant.county_civil_judgments:
+  min_interval_s: 3.0
 # Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
 # search per day filed (more over 25 parties) plus one page per case. No rate is stated.
 oh.allen.judgment_liens:

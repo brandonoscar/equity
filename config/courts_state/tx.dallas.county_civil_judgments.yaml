@@ -1,0 +1,20 @@
+# Dallas County (TX) Clerk: judgments of the County Courts at Law, from the clerk's monthly
+# activity reports to the state (src/equity/adapters/tx/oca_reports.py). The page lists the last
+# 20 months; an older month is not published. No amounts and no addresses.
+platform: tx_oca_reports
+source_id: tx.dallas.county_civil_judgments
+name: Dallas County Courts at Law
+county_fips: "48113"
+court_level: county
+uid_prefix: tx.dallas.county
+index: https://www.dallascounty.org/government/county-clerk/administration/oca-statutory.php
+# December 2025 sits in another folder than the rest.
+link: '(?i)/[a-z]+-20\d\d-(cc|oca|county-clerk)[a-z-]*combined(-\d)?\.pdf$'
+money_kinds: [Consumer/Commercial/Debt, Other Contract, Motor Vehicle, Other Injury or Damage]
+skip_kinds: []
+terms:
+  url: https://www.dallascounty.org/about-us/privacy-policy/
+  summary: "Dallas County Clerk page of monthly reports to the Office of Court Administration (Government Code 71.035): public PDF files, no login, fee or CAPTCHA. The site's privacy policy and the clerk's legal notices state no clause on automated access, scraping, bulk or commercial use (checked 2026-12-23). robots.txt allows the page and the files. Probate and criminal reports are not read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
