@@ -1,0 +1,149 @@
+# Pierce County, WA: the county auditor's recorded land records as the Washington State Archives
+# Digital Archives holds them (title 27, record series 14; https://digitalarchives.wa.gov/Collections/TitleInfo/27).
+# Read by src/equity/adapters/wa_digital_archives.py (platform: wa_digital_archives); documents load into
+# instrument_year (V0059): the index gives the year a document was recorded, not the day.
+#
+# Drafted on 2026-12-22 from the 60 document types seen in names starting A, M, S and W in
+# 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, DEED 6, DEED_OF_TRUST 2, EASEMENT 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 38, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 2, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party roles come from the index's own party labels (party_roles; a code's parties: map
+#    overrides them for that type). A label naming two roles (Beneficiary/Trustee,
+#    Borrower/Beneficiary, Grantee/Trustee) or no role (Signature, Other Listed Parties) is
+#    other unless the code says which party it is;
+#  - the index cites no related document, so a release or assignment carries its ref type but
+#    no instrument_ref is written;
+#  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+platform: wa_digital_archives
+source_id: wa.pierce.archive_land_records
+name: "Pierce County WA recorded land records (Washington State Archives, Digital Archives)"
+state: WA
+county_name: Pierce
+county_fips: "53053"
+base_url: https://digitalarchives.wa.gov/
+title_id: 27
+record_series_id: 14
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (the archive dates by year: from 2016)
+# A year is loaded once it ended this many days ago (the county sends the archive a year's
+# records after it ends; a built year is not re-read).
+index_lag_days: 90
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://digitalarchives.wa.gov/StaticContent/da_policies
+  summary: "The Washington State Archives' Digital Archives needs no login; its results page carries one reCAPTCHA v3 script, fired only when a result link is clicked, which the owner ruled on 2026-12-22 is not a gate (the adapter clicks nothing); robots.txt disallows /Record/, /Order/ and /include/ (the record pages are not read). The adapter posts the title's own detailed search with a blank name and one year, splits a year over the 5,000-row display cap by last-name prefix, and reads the results table 1,000 rows a page. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Bulk Records Export Requests: Thank you for requesting records from the Washington State Archives. The records you have requested are currently available free of charge at http://www.digitalarchives.wa.gov/ , consequently, we consider your request to be fulfilled. ... By accomplishing this goal, we are not only meeting the mandate of the Archives, but by displaying the records on-line where they can be searched, viewed, printed and downloaded free of charge, we are also meeting the public disclosure requirements of the State of Washington."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
+party_roles:
+  "Beneficiary": beneficiary
+  "Beneficiary / Lender": other
+  "Borrower": borrower
+  "Borrower / Grantor": other
+  "Borrower / Signature": other
+  "Borrower/Debtor": other
+  "Borrower/Debtor/Grantor": other
+  "Buyer": grantee
+  "Buyer / Grantee": other
+  "County / City": other
+  "County/City": other
+  "DSHS": other
+  "Defendant": other
+  "Grantee": grantee
+  "Grantor": grantor
+  "Lender": lender
+  "Lender / Signature": other
+  "Lender / Trustee": other
+  "Lessor": grantor
+  "New Lender": other
+  "New Name": other
+  "New Trustee": other
+  "Old Name": other
+  "Orig Beneficiary": other
+  "Owner": other
+  "Owner / Signature": other
+  "People": other
+  "Person being released": other
+  "Person being revoked as POA": other
+  "Person lien is against": other
+  "Person or Signer": other
+  "Person(s) lien is against": other
+  "Pierce County": other
+  "Plat / Public": other
+  "Public": other
+  "Seller": grantor
+  "Signature": other
+  "Signature / Borrower": other
+  "Signature / Debtor": other
+  "Signature / debtor": other
+  "Signatures": other
+  "Signer or filer of the lien": other
+  "Signor": other
+  "Sub / Landlord / Ten": other
+  "The Public/Person": other
+  "Trustee / Signature": other
+  "Trustor / Owner": other
+codes:
+  "Amend Covenants": {name: "Amend Covenants", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED TRUSTEE SALE": {name: "AMENDED TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "Appointment of Trustee": {name: "Appointment of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "Assign Deed of Trust": {name: "Assign Deed of Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "Assign of Rent & Lease": {name: "Assign of Rent & Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment of Lease": {name: "Assignment of Lease", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Assignment of Mortgage": {name: "Assignment of Mortgage", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "BARGAIN AND SALE DEED": {name: "BARGAIN AND SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "Declaration of Covenant": {name: "Declaration of Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION OF PAYMENT": {name: "DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Deed of Trust": {name: "Deed of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Deed of Trust w/Fixture Filing": {name: "Deed of Trust w/Fixture Filing", doc_type: OTHER, grantors: other, grantees: other}
+  "Discontinuance Tr Sale": {name: "Discontinuance Tr Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "Distraint": {name: "Distraint", doc_type: OTHER, grantors: other, grantees: other}
+  "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "Excise Tax Affidavit": {name: "Excise Tax Affidavit", doc_type: OTHER, grantors: other, grantees: other}
+  "Full Reconveyance": {name: "Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Lot Combination": {name: "Lot Combination", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "Mod Deed of Trust": {name: "Mod Deed of Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "Modification of Mortgage": {name: "Modification of Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
+  "MUNICIPALITY/STATE LIEN": {name: "MUNICIPALITY/STATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MUNICIPALITY/STATE LIS PENDENS": {name: "MUNICIPALITY/STATE LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "MUNICIPALITY/STATE SATISFACTION OF LIEN": {name: "MUNICIPALITY/STATE SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Trustee's Sale": {name: "Notice of Trustee's Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "PARTIAL RELEASE MUNICIPALITY/STATE LIS PENDENS": {name: "PARTIAL RELEASE MUNICIPALITY/STATE LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF NOTICE": {name: "PARTIAL RELEASE OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "PAUPER NAME CHANGE": {name: "PAUPER NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "Protect/Rest Covenants": {name: "Protect/Rest Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Release of Asmt of Rents": {name: "Release of Asmt of Rents", doc_type: OTHER, grantors: other, grantees: other}
+  "Release of Easement": {name: "Release of Easement", doc_type: OTHER, grantors: other, grantees: other}
+  "Release of Option": {name: "Release of Option", doc_type: OTHER, grantors: other, grantees: other}
+  "Resignation of Trustee": {name: "Resignation of Trustee", doc_type: OTHER, grantors: other, grantees: other}
+  "Rev Declaration of Trust": {name: "Rev Declaration of Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "Revocation of Power of Attorney": {name: "Revocation of Power of Attorney", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF TRANSFER ON DEATH DEED": {name: "REVOCATION OF TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "Satisfaction of Mortgage": {name: "Satisfaction of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Satisfaction of Sewer Lien": {name: "Satisfaction of Sewer Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Second Deed of Trust": {name: "Second Deed of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Sewer Lien": {name: "Sewer Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Special Warranty Deed": {name: "Special Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Statutory Warranty Deed": {name: "Statutory Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Subordination Agreement": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "Substitution of Trustee": {name: "Substitution of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "SUPPORT ENFORCEMENT LIEN": {name: "SUPPORT ENFORCEMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SUPPORT ENFORCEMENT PARTIAL SAT LIEN": {name: "SUPPORT ENFORCEMENT PARTIAL SAT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SUPPORT ENFORCEMENT SAT LIEN": {name: "SUPPORT ENFORCEMENT SAT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION OF AGREEMENT": {name: "TERMINATION OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "Title Notification": {name: "Title Notification", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
+  "TREASURER’S DEED": {name: "TREASURER’S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "Trustee's Deed": {name: "Trustee's Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Warranty Deed": {name: "Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Warranty Fulfillment Deed": {name: "Warranty Fulfillment Deed", doc_type: DEED, grantors: other, grantees: other}
+  "WETLAND BUFFER NOTICE": {name: "WETLAND BUFFER NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "WETLAND CERTIFICATION": {name: "WETLAND CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}

@@ -1,0 +1,385 @@
+{
+ "docs": [
+  {
+   "code": "Transfer on Death Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 95C406",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTEBB144E86FFDC69F",
+   "year": "2023"
+  },
+  {
+   "code": "Restriction",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER B4FFA2",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER 79675C",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST147456647EC16914",
+   "year": "2023"
+  },
+  {
+   "code": "Sub Of Trustee & Full Recon",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 829317",
+     "party_type": "Grantee"
+    },
+    {
+     "name": "TESTOWNER 7D25E0",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST80FC230D39828F5C",
+   "year": "2023"
+  },
+  {
+   "code": "Full Reconveyance",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 2E2A49",
+     "party_type": "Grantee"
+    },
+    {
+     "name": "TESTOWNER 2B91CE",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTE57F0DFAA6BC7287",
+   "year": "2023"
+  },
+  {
+   "code": "Warranty Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER EE5D4E INC",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTBAB0E639E9E78EFD",
+   "year": "2023"
+  },
+  {
+   "code": "Deed Of Trust",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 25765A CORP",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTAB10C70C80BBFE82",
+   "year": "2023"
+  },
+  {
+   "code": "Substitution Of Trustee",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 25765A CORP",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST6D319EA25F4B19FE",
+   "year": "2023"
+  },
+  {
+   "code": "Warranty Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 349B49",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER 41C9E5",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTD8638BA00B4FA73C",
+   "year": "2023"
+  },
+  {
+   "code": "Full Reconveyance",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E571C5",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTDE1FEB02F31064C7",
+   "year": "2023"
+  },
+  {
+   "code": "Deed Of Trust",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 945B80",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST5EB5F74DEEB2743F",
+   "year": "2023"
+  },
+  {
+   "code": "Transfer on Death Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 75EB67",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST85A1EA34D14C57BB",
+   "year": "2023"
+  },
+  {
+   "code": "Ucc2",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER DF0874",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTCFE2D181E34CCA18",
+   "year": "2023"
+  },
+  {
+   "code": "Quit Claim Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 447D30",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTB9F59C1089DBAAA0",
+   "year": "2023"
+  },
+  {
+   "code": "Appointment Of Successor Trustee",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3440E5 LLC",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTBD82B1C9AC91D5CF",
+   "year": "2023"
+  },
+  {
+   "code": "Appointment Of Successor Trustee",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3440E5 LLC",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST13C8C22BD89AC5F6",
+   "year": "2023"
+  },
+  {
+   "code": "Substitution Of Trustee",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 120FEA",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST7454D31B13C76901",
+   "year": "2023"
+  },
+  {
+   "code": "Notice Of Trustees Sale",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 97CEE3",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST25DA29EFA09D9712",
+   "year": "2023"
+  },
+  {
+   "code": "Quit Claim Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 5BE825",
+     "party_type": "Grantee"
+    },
+    {
+     "name": "TESTOWNER 19D0BB",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST829EDD8E720D0032",
+   "year": "2023"
+  },
+  {
+   "code": "Affidavit",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER D03E2C",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST75B7A58B6CEFD591",
+   "year": "2023"
+  },
+  {
+   "code": "Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 2B473B",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST477619CFA49C2EB7",
+   "year": "2023"
+  },
+  {
+   "code": "Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 2B473B",
+     "party_type": "Grantee"
+    },
+    {
+     "name": "TESTOWNER ECF991",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST547DE4A25A34D9B7",
+   "year": "2023"
+  },
+  {
+   "code": "Ucc2",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER AF3C19",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER D4DB4A",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST5E9C259228C73261",
+   "year": "2023"
+  },
+  {
+   "code": "Easement",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 7B1337",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER 81F52B",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTD84F3DEDB5EB5C9C",
+   "year": "2023"
+  },
+  {
+   "code": "Ucc Continuation",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 60D38B",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTEAA26B84D327AE2D",
+   "year": "2023"
+  },
+  {
+   "code": "Sub Of Trustee & Full Recon",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 6FE52A",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTFFC83606F585CDB7",
+   "year": "2023"
+  },
+  {
+   "code": "Easement",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 524F63",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER 210084",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTC0ED453124D9EA47",
+   "year": "2023"
+  },
+  {
+   "code": "Assignment Of Deed Of Trust",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 9513F6",
+     "party_type": "Assignee"
+    },
+    {
+     "name": "TESTOWNER 11AD33",
+     "party_type": "Assignee"
+    }
+   ],
+   "record_id": "TEST0014926FE31A9B05",
+   "year": "2023"
+  },
+  {
+   "code": "Trustees Deed",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 2DA340",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST09BD5DBDFD3D9FEB",
+   "year": "2023"
+  }
+ ],
+ "partial": true,
+ "requests": 2,
+ "rows": 147,
+ "unresolved": [],
+ "year": 2023
+}

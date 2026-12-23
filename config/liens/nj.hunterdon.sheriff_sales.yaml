@@ -10,6 +10,11 @@ county_fips: "34019"
 # the scheduled sale date, in no match run. The page lists open sales only (sold and
 # cancelled ones drop off), so it is refreshed whole and snapshotted daily (config/refresh).
 # No parcel number is published: the matcher finds the property by address.
+# Each sale is also a forced_sale row (adapter_version 2, the shared CivilView preset in
+# equity.adapters.liens): dated the sale date as printed, status from the page's printed
+# status where it shows one, else scheduled; type other (the page does not say which lien
+# each sale forecloses). The sheriff number stays the instrument number; no bid or buyer.
+adapter_version: "2"
 api: html
 url: https://salesweb.civilview.com/Sales/SalesSearch?countyId=32
 table: 1   # the second table on the page; the first is the page banner
@@ -19,6 +24,7 @@ date_field: sales_date
 uid: sheriff
 doc_type: EXECUTION
 doc_type_raw: Sheriff's sale (foreclosure listing)
+forced_sale: {preset: civilview}
 parties:
   - role: debtor
     name: defendant

@@ -1,0 +1,789 @@
+{
+ "docs": [
+  {
+   "code": "RELEASE OF FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 2B7BED",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TEST3ADF978D3F9AA69D",
+   "year": "2025"
+  },
+  {
+   "code": "RELEASE OF FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 2B7BED",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TEST5503BE54B5723D99",
+   "year": "2025"
+  },
+  {
+   "code": "FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 62E2DC",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TESTA6B73C79330D180F",
+   "year": "2025"
+  },
+  {
+   "code": "PROPERTY AND/OR PERSONAL RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 0B197B",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTBB1782E711E69A2D",
+   "year": "2025"
+  },
+  {
+   "code": "DEED",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 7AAA79",
+     "party_type": "Seller"
+    },
+    {
+     "name": "TESTOWNER 247A9A",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST8EE89694DECCFE40",
+   "year": "2025"
+  },
+  {
+   "code": "DEED OF TRUST",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 1B7D8C",
+     "party_type": "Borrower"
+    }
+   ],
+   "record_id": "TEST49B7701568B27EFC",
+   "year": "2025"
+  },
+  {
+   "code": "ASSIGNMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 1B7D8C",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTF104E74AF4680984",
+   "year": "2025"
+  },
+  {
+   "code": "EASEMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 07DD74",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTB9CEA4E6197A391A",
+   "year": "2025"
+  },
+  {
+   "code": "EASEMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 07DD74",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TEST6C183B57DDC2688A",
+   "year": "2025"
+  },
+  {
+   "code": "AMENDMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E31173",
+     "party_type": "Other Listed Parties"
+    }
+   ],
+   "record_id": "TESTA6640CE07D6DD7E1",
+   "year": "2025"
+  },
+  {
+   "code": "PROPERTY AND/OR PERSONAL RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E31173",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST8A25CE58A87284DA",
+   "year": "2025"
+  },
+  {
+   "code": "DEED OF TRUST",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER F76DCB",
+     "party_type": "Borrower"
+    }
+   ],
+   "record_id": "TEST3C2014AD0E79BF4B",
+   "year": "2025"
+  },
+  {
+   "code": "DEED",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER F76DCB",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST7795A2B876F64CEF",
+   "year": "2025"
+  },
+  {
+   "code": "LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 8F9ED5",
+     "party_type": "Claimant"
+    }
+   ],
+   "record_id": "TESTC707FB4FC4955909",
+   "year": "2025"
+  },
+  {
+   "code": "LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 8F9ED5",
+     "party_type": "Claimant"
+    }
+   ],
+   "record_id": "TESTEFE47E2FBF34EE60",
+   "year": "2025"
+  },
+  {
+   "code": "PERSONAL AND/OR PROPERTY LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER FF6B20",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTF675E13E39ACE301",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 1D86D5",
+     "party_type": "Debtor"
+    },
+    {
+     "name": "TESTOWNER 7A5560",
+     "party_type": "Debtor"
+    },
+    {
+     "name": "TESTOWNER 352593",
+     "party_type": "Debtor"
+    }
+   ],
+   "record_id": "TEST2212581605A21534",
+   "year": "2025"
+  },
+  {
+   "code": "FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 134DD4",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TESTC03E629728B7600E",
+   "year": "2025"
+  },
+  {
+   "code": "ASGN OF DEED OF TRUST/MORTGAGE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 38B063",
+     "party_type": "Assignee"
+    }
+   ],
+   "record_id": "TESTE019CDE3DAEBB2FB",
+   "year": "2025"
+  },
+  {
+   "code": "OPEN SPACE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 005DEB",
+     "party_type": "Owner"
+    }
+   ],
+   "record_id": "TEST4336DF9EE1DE9950",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E88F1A",
+     "party_type": "Debtor"
+    }
+   ],
+   "record_id": "TESTB13DAE91183DF61D",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 6BD0E0",
+     "party_type": "Debtor"
+    }
+   ],
+   "record_id": "TESTE83869E54365C7B1",
+   "year": "2025"
+  },
+  {
+   "code": "NOTICE OF TRUSTEE SALE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 6852A2",
+     "party_type": "Beneficiary"
+    }
+   ],
+   "record_id": "TEST7A9F1E7FD9CF11E7",
+   "year": "2025"
+  },
+  {
+   "code": "DISCONT / TR SALE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 5B634A",
+     "party_type": "Trustee"
+    }
+   ],
+   "record_id": "TESTDB68D8B153AFCE59",
+   "year": "2025"
+  },
+  {
+   "code": "APPOINTMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "Appointee"
+    }
+   ],
+   "record_id": "TEST7FA25571B55C089C",
+   "year": "2025"
+  },
+  {
+   "code": "APPOINTMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "Appointee"
+    }
+   ],
+   "record_id": "TEST3AA2D0DDD6A9091B",
+   "year": "2025"
+  },
+  {
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "New Trustee"
+    }
+   ],
+   "record_id": "TESTF7A2620AD2AA7659",
+   "year": "2025"
+  },
+  {
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "New Trustee"
+    },
+    {
+     "name": "TESTOWNER C43B23",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TEST56118D7B9E7C204F",
+   "year": "2025"
+  },
+  {
+   "code": "DISCONT / TR SALE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TESTC0A32C7BCDCE6F5F",
+   "year": "2025"
+  },
+  {
+   "code": "NOTICE OF TRUSTEE SALE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "Beneficiary"
+    }
+   ],
+   "record_id": "TEST08913A346877D015",
+   "year": "2025"
+  },
+  {
+   "code": "AMENDED NOTICE OF TRUSTEE SALE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 388374",
+     "party_type": "Current Beneficiary, Current Trustee, Mortgage Ser"
+    }
+   ],
+   "record_id": "TEST47E531090CA3FBDB",
+   "year": "2025"
+  },
+  {
+   "code": "ASSIGNMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER B01D7F",
+     "party_type": "Signature"
+    },
+    {
+     "name": "TESTOWNER 6CEC69",
+     "party_type": "Assignee"
+    }
+   ],
+   "record_id": "TESTC17352CF163553F3",
+   "year": "2025"
+  },
+  {
+   "code": "SUBORDINATION",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER B01D7F",
+     "party_type": "Lender"
+    }
+   ],
+   "record_id": "TEST4F76945823CA7CA4",
+   "year": "2025"
+  },
+  {
+   "code": "SUBORDINATION",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER B01D7F",
+     "party_type": "Lender"
+    },
+    {
+     "name": "TESTOWNER 3FEB1A",
+     "party_type": "Subordinator/Landlord/Tenant"
+    }
+   ],
+   "record_id": "TESTFDAB3CAAB182B03D",
+   "year": "2025"
+  },
+  {
+   "code": "PERSONAL AND/OR PROPERTY LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E79A50",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST2B496E9C97F74641",
+   "year": "2025"
+  },
+  {
+   "code": "MODIFICATION",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER D5DCED",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTE8EC9093133D22BA",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER AF5A4F",
+     "party_type": "Debtor"
+    }
+   ],
+   "record_id": "TEST60EF7BAF85587F21",
+   "year": "2025"
+  },
+  {
+   "code": "MODIFICATION",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER D80E73",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TEST7E3BB9D74A46C451",
+   "year": "2025"
+  },
+  {
+   "code": "MORTGAGE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Mortgagee"
+    }
+   ],
+   "record_id": "TESTB1191ABA4F8890AE",
+   "year": "2025"
+  },
+  {
+   "code": "MORTGAGE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Mortgagee"
+    }
+   ],
+   "record_id": "TEST07A7E2E46A5832E1",
+   "year": "2025"
+  },
+  {
+   "code": "PARTIAL RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTDFF4F3A7F23A4ABF",
+   "year": "2025"
+  },
+  {
+   "code": "AMENDMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Other Listed Parties"
+    }
+   ],
+   "record_id": "TEST50910E4AFA6B778B",
+   "year": "2025"
+  },
+  {
+   "code": "PARTIAL RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TEST4971BB35C658D012",
+   "year": "2025"
+  },
+  {
+   "code": "RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 9DB6AC",
+     "party_type": "Other Listed Party"
+    }
+   ],
+   "record_id": "TESTC34C16BAD0C82EA9",
+   "year": "2025"
+  },
+  {
+   "code": "COVENANTS",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER A43470",
+     "party_type": "Plat Name"
+    }
+   ],
+   "record_id": "TEST678093926E65753B",
+   "year": "2025"
+  },
+  {
+   "code": "ASGN OF DEED OF TRUST/MORTGAGE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 0C2FEC",
+     "party_type": "Assignee"
+    }
+   ],
+   "record_id": "TEST54C6EEF7968F2B3A",
+   "year": "2025"
+  },
+  {
+   "code": "REAL ESTATE CONTRACT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 1B947D",
+     "party_type": "Seller"
+    },
+    {
+     "name": "TESTOWNER 3EE50B",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TESTEDCC362DDC6D257B",
+   "year": "2025"
+  },
+  {
+   "code": "COVENANTS",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 959915",
+     "party_type": "Plat Name"
+    }
+   ],
+   "record_id": "TESTE6E87677652E4A5E",
+   "year": "2025"
+  },
+  {
+   "code": "LIS PENDENS",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 16050B",
+     "party_type": "Defendant"
+    }
+   ],
+   "record_id": "TEST9B7F3781C06769AA",
+   "year": "2025"
+  },
+  {
+   "code": "JUDGMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 149CB0 CO",
+     "party_type": "Plaintiff/Creditor"
+    }
+   ],
+   "record_id": "TEST7B218A643EEF40CB",
+   "year": "2025"
+  },
+  {
+   "code": "LIS PENDENS",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 055978",
+     "party_type": "Plaintiff"
+    }
+   ],
+   "record_id": "TEST5B9443CB2D223528",
+   "year": "2025"
+  },
+  {
+   "code": "OPEN SPACE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 007335",
+     "party_type": "Agency"
+    },
+    {
+     "name": "TESTOWNER C25529",
+     "party_type": "Agency"
+    }
+   ],
+   "record_id": "TEST16263427DB357CC3",
+   "year": "2025"
+  },
+  {
+   "code": "TRANSFER ON DEATH DEED",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER C2A248",
+     "party_type": "Seller"
+    },
+    {
+     "name": "TESTOWNER D74CD9",
+     "party_type": "Buyer"
+    },
+    {
+     "name": "TESTOWNER 480684",
+     "party_type": "Buyer"
+    },
+    {
+     "name": "TESTOWNER ABBB1B",
+     "party_type": "Seller"
+    }
+   ],
+   "record_id": "TEST20DC42C88EBA1E6A",
+   "year": "2025"
+  },
+  {
+   "code": "JUDGMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 76213B",
+     "party_type": "Plaintiff/Creditor"
+    }
+   ],
+   "record_id": "TEST1486BC303F040F69",
+   "year": "2025"
+  },
+  {
+   "code": "RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER E85439",
+     "party_type": "Other Listed Party"
+    }
+   ],
+   "record_id": "TEST9214FF39F8887CEC",
+   "year": "2025"
+  },
+  {
+   "code": "FULFILLMENT DEED",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER D4CB94",
+     "party_type": "Buyer"
+    },
+    {
+     "name": "TESTOWNER 105609",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST58BE1B7CCE6A0B47",
+   "year": "2025"
+  },
+  {
+   "code": "MEMORANDUM",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 5A767B",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST8CB5F78AF2D6F5D7",
+   "year": "2025"
+  },
+  {
+   "code": "REAL ESTATE CONTRACT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 41B6D5",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST7A42CD2A78BC6AAB",
+   "year": "2025"
+  },
+  {
+   "code": "SECURITY AGREEMENT",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 78D518",
+     "party_type": "Secured Party"
+    }
+   ],
+   "record_id": "TESTF28EABD395684DD4",
+   "year": "2025"
+  },
+  {
+   "code": "TRANSFER ON DEATH DEED",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER DE028F",
+     "party_type": "Seller"
+    }
+   ],
+   "record_id": "TEST1A917D03F0FD9C4C",
+   "year": "2025"
+  },
+  {
+   "code": "MEMORANDUM",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 9BE95C",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST524BDC84569F4FAD",
+   "year": "2025"
+  }
+ ],
+ "partial": true,
+ "requests": 2,
+ "rows": 957,
+ "unresolved": [],
+ "year": 2025
+}
