@@ -23,7 +23,8 @@ Config keys:
                       two-line headers) and kept when each `require` column matches its regex)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
-                      county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
+                      county_sales, jcso_pdf, ky_dtax) or parser json (+ rows_key); url: the one
+                      page (missing_page: empty reads a 404 as a county with no list),
                       or the platform's home when `sites` is given)
                       or gsa_export (+ url: a county's GSA Corp. records search, export: t (tax
                       accounts) or s (sales), search: {form field: value}: one search read
@@ -1693,6 +1694,8 @@ class LienAdapter(Adapter):
 
     def _listing_page(self, url: str) -> list[dict[str, Any]]:
         resp = self.client.get(url)
+        if resp.status == 404 and self.config.get("missing_page") == "empty":
+            return []  # the site posts no list for this county now
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
         parser = str(self.config["parser"])

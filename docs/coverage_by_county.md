@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1643). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1644). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -29,7 +29,7 @@ Cost model as the source rows state it: free (1643). Adapters never log in or pa
 | IL | 102 | 12 | 45 | 6 | parcels (12), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
-| KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
+| KY | 120 | 6 | 17 | 2 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | tax (1), other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 3 | 4 | 2 | tax (1), liens (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
@@ -558,6 +558,7 @@ Cost model as the source rows state it: free (1643). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 21 | Tax | `ky.county_clerks.delinquent_tax_bills` | html | free | every 720 h, listing |  |  |  |  |  |
 | (state) | 21 | Other | `ky.kgs.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Boone County | 21015 | Parcels / owners | `ky.boone.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Boone County | 21015 | Sales / transfers | `ky.boone.last_sale` | arcgis | free | by hand |  |  |  |  |  |

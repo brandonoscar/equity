@@ -56,6 +56,7 @@ from datetime import date
 from html.parser import HTMLParser
 from typing import Any
 
+from equity.adapters.ky_dtax import ky_dtax
 from equity.adapters.pdf_lists import pdf_lines
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
@@ -1019,4 +1020,5 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "ky_dtax": ky_dtax,
 }

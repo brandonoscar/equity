@@ -2486,6 +2486,7 @@ STATES: dict[str, dict[str, Any]] = {
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
                     "ky.jefferson.delinquent_tax_bills", "ky.jefferson.delinquent_tangible_bills",
+                       "ky.county_clerks.delinquent_tax_bills",
                        "ky.jefferson.commissioner_sale_results",
                        "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",

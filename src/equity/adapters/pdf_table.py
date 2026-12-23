@@ -370,7 +370,7 @@ def _glyph_run(run: list[Any], page: int, space: float) -> Text:
                 float(run[-1].x1))  # fmt: skip
 
 
-def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
+def page_texts(pdf: bytes, advance: bool = False, gap: float = 1.0) -> list[Text]:
     """Every text run on every page, with its starting position in user space.
 
     advance=True also measures each run with its font's glyph widths (size, character and
@@ -378,9 +378,9 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     it, as a viewer does, so a second run shown without a new position starts where the
     first ended. Off by default: callers that read columns by x keep the start positions
     they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
-    and always carry their end."""
+    and always carry their end; there a step over `gap` x the font size starts a new run."""
     if _ENGINE.get() == "pdfminer":
-        return _pdfminer_texts(pdf)
+        return _pdfminer_texts(pdf, gap)
     objs = _objects(pdf)
     out: list[Text] = []
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]

@@ -221,6 +221,12 @@ rules:
     every_hours: 720
     mode: listing
     listing_table: instrument
+  # Kentucky county clerks' delinquent tax lists (equity.adapters.ky_dtax): one PDF per county,
+  # replaced through the summer and after each sale. Dated monthly copies.
+  - match: [ky.county_clerks.delinquent_tax_bills]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
   # Illinois parcel lists from DEVNET wEdge searches (equity.adapters.devnet_wedge): a few requests.
   - match: [il.coles.parcels, il.ogle.parcels]
     every_hours: 720
