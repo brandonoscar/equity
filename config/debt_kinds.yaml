@@ -652,6 +652,7 @@ sources:
   mn.carlton.delinquent_taxes: tax_delinquency
   mn.chippewa.delinquent_taxes: tax_delinquency
   mn.goodhue.delinquent_taxes: tax_delinquency
+  wi.burnett.delinquent_taxes: tax_delinquency
   wi.sawyer.in_rem_tax_liens: tax_delinquency
   mn.koochiching.delinquent_taxes: tax_delinquency
   mn.norman.delinquent_taxes: tax_delinquency
