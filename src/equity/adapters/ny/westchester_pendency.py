@@ -5,7 +5,8 @@ how it is reached: no account), asked for "LPML" records between two file dates.
 everything read here, one row per notice and defendant, so no record is opened:
 
     file number (the action's index number), defendant, plaintiff, file date, town, date and
-    code of the last amendment (CAX the notice was cancelled, AMD amended), type LP
+    code of the last amendment (CAX the notice was cancelled, VAC vacated, AMD amended, MIS
+    others, such as a defendant added by order), type LP
 
 Partitions: one per week (about 110 to 330 rows; at most 1,000 come back, with the true number,
 and a week over that is searched day by day). The notices of a built week are not read again, so
@@ -15,6 +16,10 @@ A notice of pendency tells the world that a suit affects the title to land (CPLR
 states no property address, only the town. Kept: notices whose plaintiff is recognizably an
 organization (a lender, a tax district, an association). Any other may be a person's (a divorce, a
 partition between relatives), so it is counted, not kept.
+
+The site codes each defendant's row; on the weeks sampled (190 notices) a cancellation was on all
+of a notice's rows or on none. A notice is ended here only when every row says so; one cancelled
+for some defendants is a data_issue ('notice_partly_cancelled').
 
 Rows: court_case with case_party (plaintiff, defendant, as listed; a foreclosure also names junior
 lienholders and the State as defendants, so a defendant is not always the borrower), instrument
@@ -52,8 +57,9 @@ from equity.schema.ids import stable_id
 SOURCE_ID = "ny.westchester.notices_of_pendency"
 CONFIG = "courts_state/ny.westchester.notices_of_pendency.yaml"
 NOTICE = "LP"
-CANCELLED = "CAX"
-CODES = ("", CANCELLED, "AMD")
+# Amendment codes, with the words the site's detail page prints for them.
+ENDED = {"CAX": "CANCELLED", "VAC": "VACATED"}
+OTHER_CODES = ("", "AMD", "MIS")  # amended; others ("ADDED AS CO-DEFT BY ORDER")
 WEEK = timedelta(days=6)
 
 
@@ -111,11 +117,15 @@ class WestchesterPendency(WestchesterJudgments):
         notices: dict[tuple[str, str, str], dict[str, Any]] = {}
         left_out = {"plaintiff_not_an_organization": 0, "defendant_names_nobody": 0}
         for r in rows:
-            key = (r["file_no"], r["filed"], r["plaintiff"])
-            n = notices.setdefault(key, {**{k: v for k, v in r.items() if k != "defendant"},
-                                         "defendants": []})  # fmt: skip
-            if r["code"] == CANCELLED:  # an amendment is printed on the row it was filed for
-                n.update(amended=r["amended"], code=r["code"])
+            # Rows of one notice can spell the plaintiff differently ("BANK N.A.", "BANK NA").
+            key = (r["file_no"], r["filed"], clean(r["plaintiff"]))
+            n = notices.setdefault(key, {
+                "file_no": r["file_no"], "filed": r["filed"], "plaintiff": r["plaintiff"],
+                "town": r["town"], "defendants": [], "amendments": [],
+            })  # fmt: skip
+            amendment = {"code": r["code"], "date": r["amended"]}
+            if amendment not in n["amendments"]:
+                n["amendments"].append(amendment)
             if self.nobody.search(r["defendant"]) or not clean(r["defendant"]):
                 left_out["defendant_names_nobody"] += 1
             elif r["defendant"] not in n["defendants"]:
@@ -196,14 +206,21 @@ class WestchesterPendency(WestchesterJudgments):
                 yield ctx.fact("case_party", case_uid=case, party_id=pid, role=role)
                 yield ctx.fact("instrument_party", instrument_uid=uid, party_id=pid, role="other",
                                seq=seq)  # fmt: skip
-        if n["code"] not in CODES:
-            yield ctx.fact("data_issue", issue_code="notice_amendment_unmapped",
-                           target_table="instrument", detail={"code": n["code"]})  # fmt: skip
-        if n["code"] == CANCELLED:
-            done = day_of(n["amended"])
-            gone = f"{uid}:{CANCELLED}"
-            yield self._instrument(ctx, gone, n["file_no"], "NOTICE OF PENDENCY CANCELLED",
-                                   "RELEASE", done)  # fmt: skip
+        codes = {a["code"] for a in n["amendments"]}
+        issues = [("notice_amendment_unmapped", {"code": c})
+                  for c in sorted(codes - set(ENDED) - set(OTHER_CODES))]  # fmt: skip
+        if codes & set(ENDED) and codes - set(ENDED):
+            issues.append(("notice_partly_cancelled", {"codes": sorted(codes)}))
+        for issue, detail in issues:
+            yield ctx.fact("data_issue", issue_code=issue, target_table="instrument",
+                           detail=detail)  # fmt: skip
+        if codes <= set(ENDED):
+            # Ended for the last defendant on the latest date.
+            last = max(n["amendments"], key=lambda a: day_of(a["date"]) or date.min)
+            gone = f"{uid}:{last['code']}"
+            yield self._instrument(ctx, gone, n["file_no"],
+                                   f"NOTICE OF PENDENCY {ENDED[last['code']]}", "RELEASE",
+                                   day_of(last["date"]))  # fmt: skip
             yield ctx.fact("instrument_ref", from_uid=gone, to_uid=uid, ref_type="releases",
                            scope_parcel_uid=None, method="index_xref")  # fmt: skip
 

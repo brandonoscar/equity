@@ -71,20 +71,40 @@ def test_only_an_organizations_notice_is_kept(plaintiff: str, kept: int) -> None
     assert ("TESTOWNER ANN" in json.dumps(data)) == bool(kept)
 
 
-def test_a_cancelled_notice_is_released() -> None:
-    _, rows, _ = load(row("1-25", "TESTOWNER ANN"),
-                      row("1-25", "TESTOWNER BOB", amended="2025/06/01", code="CAX"))  # fmt: skip
+@pytest.mark.parametrize(("code", "words"), [("CAX", "CANCELLED"), ("VAC", "VACATED")])
+def test_an_ended_notice_is_released_on_its_last_date(code: str, words: str) -> None:
+    _, rows, _ = load(row("1-25", "TESTOWNER ANN", amended="2025/06/01", code=code),
+                      row("1-25", "TESTOWNER BOB", amended="2025/06/03", code=code))  # fmt: skip
     notice, gone = table(rows, "instrument")
-    assert (gone["doc_type"], gone["recorded_on"]) == ("RELEASE", date(2025, 6, 1))
+    assert (gone["doc_type"], gone["recorded_on"]) == ("RELEASE", date(2025, 6, 3))
+    assert gone["doc_type_raw"] == f"NOTICE OF PENDENCY {words}"
     (ref,) = table(rows, "instrument_ref")
     assert (ref["from_uid"], ref["to_uid"], ref["ref_type"]) == (
         gone["instrument_uid"], notice["instrument_uid"], "releases",
     )  # fmt: skip
 
 
-def test_an_unknown_amendment_is_an_issue() -> None:
-    _, rows, _ = load(row("1-25", "TESTOWNER ANN", amended="2025/06/01", code="ZZZ"))
-    assert [i["issue_code"] for i in table(rows, "data_issue")] == ["notice_amendment_unmapped"]
+def test_a_notice_cancelled_for_one_defendant_stays_open() -> None:
+    _, rows, _ = load(row("1-25", "TESTOWNER ANN"),
+                      row("1-25", "TESTOWNER BOB", amended="2025/06/01", code="CAX"))  # fmt: skip
+    assert [i["doc_type"] for i in table(rows, "instrument")] == ["LIS_PENDENS"]
+    assert [i["issue_code"] for i in table(rows, "data_issue")] == ["notice_partly_cancelled"]
+
+
+@pytest.mark.parametrize(("code", "issues"), [("MIS", 0), ("AMD", 0), ("ZZZ", 1)])
+def test_only_an_unknown_amendment_is_an_issue(code: str, issues: int) -> None:
+    _, rows, _ = load(row("1-25", "TESTOWNER ANN", amended="2025/06/01", code=code))
+    assert [i["issue_code"] for i in table(rows, "data_issue")] == (
+        ["notice_amendment_unmapped"] * issues
+    )
+    assert len(table(rows, "instrument")) == 1
+
+
+def test_two_spellings_of_the_plaintiff_are_one_notice() -> None:
+    _, rows, _ = load(row("1-25", "TESTOWNER ANN", "TESTOWNER BANK, NA"),
+                      row("1-25", "TESTOWNER BOB", "TESTOWNER BANK NA"))  # fmt: skip
+    assert len(table(rows, "source_record")) == len(table(rows, "instrument")) == 1
+    assert [x["role"] for x in table(rows, "case_party")] == ["plaintiff"] + ["defendant"] * 2
 
 
 def test_two_notices_in_one_action_share_the_case() -> None:

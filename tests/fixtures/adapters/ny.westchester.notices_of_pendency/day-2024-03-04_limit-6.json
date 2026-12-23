@@ -7,8 +7,16 @@
  "listed": 332,
  "notices": [
   {
-   "amended": "",
-   "code": "",
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    },
+    {
+     "code": "MIS",
+     "date": "2025/11/19"
+    }
+   ],
    "defendants": [
     "TESTOWNER 9EB912 CORP",
     "TESTOWNER 10D652 LLC",
@@ -159,8 +167,12 @@
    "town": "WHITE PLAINS"
   },
   {
-   "amended": "",
-   "code": "",
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
    "defendants": [
     "TESTOWNER F5E60A"
    ],
@@ -170,8 +182,12 @@
    "town": "RYE TOWN"
   },
   {
-   "amended": "",
-   "code": "",
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
    "defendants": [
     "TESTOWNER E08C8A",
     "TESTOWNER D1597E",
@@ -186,8 +202,12 @@
    "town": "MAMARONECK"
   },
   {
-   "amended": "",
-   "code": "",
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
    "defendants": [
     "TESTOWNER C6A26F",
     "TESTOWNER 1F7246"
@@ -198,8 +218,12 @@
    "town": "HARRISON"
   },
   {
-   "amended": "",
-   "code": "",
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
    "defendants": [
     "TESTOWNER 5294CD",
     "TESTOWNER F0B8F4",
@@ -215,8 +239,12 @@
    "town": "NEW CASTLE"
   },
   {
-   "amended": "2024/05/14",
-   "code": "CAX",
+   "amendments": [
+    {
+     "code": "CAX",
+     "date": "2024/05/14"
+    }
+   ],
    "defendants": [
     "TESTOWNER 0C4465",
     "TESTOWNER 83A015",
