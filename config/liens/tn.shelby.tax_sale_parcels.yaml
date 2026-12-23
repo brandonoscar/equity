@@ -1,0 +1,31 @@
+source_id: tn.shelby.tax_sale_parcels
+state: TN
+county_fips: "47157"   # Shelby County (Memphis)
+# Shelby County Trustee "Tax Sale Schedule" extract (TaxSaleExtract.csv): the parcels set for
+# the Chancery Court's online delinquent tax sale, with parcel number, street address and the
+# sale's number (496 parcels of sale TS2302 on 2026-12-23). No owner, amount or sale date is
+# printed; the owner and unpaid tax are in tn.shelby.delinquent_taxes for the parcels on both.
+# The Trustee takes a parcel off the extract when it is paid, so the list is dated the day it is
+# read and each poll is kept (append_polls). Debt kind: tax_delinquency.
+api: csv
+url: https://scgpublic.s3.amazonaws.com/TaxSaleExtract.csv
+listed_on: listed_on
+single_partition: true
+append_polls: true
+date_field: listed_on
+uid: [tax_sale, parcelid]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Shelby County TN tax sale schedule parcel
+parties:
+  - {role: creditor, const: "Shelby County, Tennessee", person_names: false}
+property_address: {line1: [street_number, street_name], state_const: TN}
+parcel: {kind: pin, field: parcelid, county_fips: "47157"}
+extra_pii: [street_number, street_name, register_gis]
+tax_sale_events:
+  - {stage: offered, date: listed, certificate: tax_sale}
+terms:
+  url: https://shelbycountytrustee.com/191/Tax-Sale-Schedule
+  summary: "Shelby County TN Trustee's own extract, a free .csv linked from its Tax Sale Schedule page, no login, CAPTCHA or fee. Read 2026-12-23 before the download: the Copyright Notices page says only 'All content (c) 2006-2026 Shelby County Trustee, TN and its representatives. All rights reserved', with no copying, commercial-use or automation clause; no terms of use page. The file's host (scgpublic.s3.amazonaws.com) answers 403 for robots.txt (no rules); the site's robots.txt has Crawl-delay 10 and does not disallow the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

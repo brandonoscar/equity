@@ -304,7 +304,7 @@ The owner approved four held sources (API keys stay on hold):
 | Oklahoma County Treasurer active resale list | The 2026 resale is complete ("See You Next Year"); the list is empty until the next resale. Revisit in May. |
 | Knox County TN Trustee Tax Sale 25 results (trustee.knoxcounty.org) | 4-page PDF of the June 2026 sale: defendants, minimum bid and excess proceeds (about 100 parcels). Knox is outside the TN Comptroller's statewide parcel system and no Knox owner layer is loaded, so it would match no parcel; small. Not loaded for now (excess proceeds are a possible lead type later). |
 | Nashville (Davidson) Clerk and Master delinquent tax sales | The sale lists are published only in the Nashville Ledger; the page gives dates, no list. |
-| Shelby County TN delinquent tax sale list | No list on the Trustee's or Land Bank's sites; notices run in the Memphis Daily News. |
+| Shelby County TN delinquent tax sale list | **Built 2026-12-23:** the Trustee's site now links two files: `tn.shelby.delinquent_taxes` (the lawsuit list: owner, mailing address, unpaid tax) and `tn.shelby.tax_sale_parcels` (parcels set for the next sale). |
 | Greenville County SC Forfeited Land Commission list, Oconee SC sale list | Greenville's FLC list online is from 2020 (stale); Oconee's sale-list page links no file. |
 | Yellowstone County MT delinquent parcel list (Treasurer, Tax Sales) | The page says the list is posted "at the bottom of this web page" in the assignment season; not posted on 2026-12-02. Revisit in July. |
 | Larimer County CO tax lien sale list | larimer.gov answers a Cloudflare challenge (403): not fetched. |

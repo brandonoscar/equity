@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "alt_parcel": "07508700000570",
+   "parcelid": "075087  00057",
+   "register_gis": "TESTOWNER E09FDE",
+   "street_name": "TESTOWNER C95587",
+   "street_number": "TESTOWNER E7F201",
+   "tax_sale": "TS2302"
+  },
+  {
+   "alt_parcel": "01304800000080",
+   "parcelid": "013048  00008",
+   "register_gis": "TESTOWNER AA8FF1",
+   "street_name": "TESTOWNER 93F625",
+   "street_number": "TESTOWNER 2FD778",
+   "tax_sale": "TS2302"
+  },
+  {
+   "alt_parcel": "05403100000090",
+   "parcelid": "054031  00009",
+   "register_gis": "TESTOWNER FE4BA6",
+   "street_name": "TESTOWNER 6E95D8",
+   "street_number": "TESTOWNER E747A8",
+   "tax_sale": "TS2302"
+  }
+ ],
+ "url": "https://scgpublic.s3.amazonaws.com/TaxSaleExtract.csv"
+}
