@@ -44,7 +44,6 @@ from equity.adapters.tyler_selfservice import (
     TylerClient,
     TylerConfig,
     TylerIndexBase,
-    book_page,
     config_paths,
     load_config,
     norm_desc,
@@ -340,7 +339,7 @@ class TylerEagleWeb(TylerIndexBase):
             )
         if spec is None or spec.ref is None:
             return
-        uid = self.instrument_uid(r.get("number"), book_page(r), r.get("docid"))
+        uid = self._uid(r)
         targets = []
         for vol, page in r.get("related_book_pages") or []:
             to_uid = f"{self.source_id}:V{vol}-{page}"

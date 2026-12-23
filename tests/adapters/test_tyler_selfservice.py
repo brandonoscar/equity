@@ -452,6 +452,49 @@ def test_a_release_without_a_linked_lien_is_reported() -> None:
     assert "ref_target_not_found" in {i["issue_code"] for i in _of(rows, "data_issue")}
 
 
+def test_a_document_with_two_titles_keeps_both_and_repeated_rows_collapse() -> None:
+    two_titles = [
+        _row("DOC7", ["2025000107", "DEED OF TRUST"],
+             _col("Recording Date", ["06/02/2025 09:30 AM"]) + _col("Grantor", ["TESTOWNER HH"])
+             + _col("Grantee", ["TESTOWNER BANK NA"])),
+        _row("DOC7", ["2025000107", "FEDERAL TAX LIEN"],
+             _col("Recording Date", ["06/02/2025 09:30 AM"]) + _col("Grantor", ["TESTOWNER HH"])
+             + _col("Grantee", ["INTERNAL REVENUE SERVICE"])),
+    ]  # fmt: skip
+    # Page 2 repeats the last row of page 1 and the deed of trust's row (an overlap).
+    page = (
+        "<div>Recording Date is between Jun 2, 2025 and Jun 2, 2025</div>"
+        '<ul class="selfServiceSearchResultList">{}</ul>'
+    )
+    site = FakeSite({
+        "/web/searchPost/DOCSEARCH402S1 POST": (
+            200, '{"validationMessages":{},"totalPages":2,"currentPage":1}'),
+        "/web/searchResults/DOCSEARCH402S1 GET": [
+            (200, page.format(ROWS[0] + two_titles[0])),
+            (200, page.format(two_titles[0] + ROWS[0] + two_titles[1] + two_titles[0])),
+        ],
+    })  # fmt: skip
+    a, _ = _adapter(site)
+    rows = _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    inst = {i["instrument_uid"]: i for i in _of(rows, "instrument")}
+    assert len(_of(rows, "instrument")) == len(inst) == 3
+    assert {u: (i["instrument_number"], i["doc_type"]) for u, i in inst.items()} == {
+        f"{SID}:2025000101": ("2025000101", "ABSTRACT_OF_JUDGMENT"),
+        f"{SID}:2025000107": ("2025000107", "DEED_OF_TRUST"),
+        f"{SID}:2025000107~2": ("2025000107", "TAX_LIEN_FEDERAL"),
+    }
+    records = [r["source_record_id"] for r in _of(rows, "source_record")]
+    assert len(records) == len(set(records)) == 3
+    parties = {p["party_id"]: p["raw_name"] for p in _of(rows, "party")}
+    links = {(ip["instrument_uid"], parties[ip["party_id"]]): ip["role"]
+             for ip in _of(rows, "instrument_party")}  # fmt: skip
+    assert links[(f"{SID}:2025000107", "TESTOWNER BANK NA")] == "lender"
+    assert links[(f"{SID}:2025000107~2", "INTERNAL REVENUE SERVICE")] == "creditor"
+    assert links[(f"{SID}:2025000107~2", "TESTOWNER HH")] == "debtor"
+    # The same name under each title is a party of each, with its own id.
+    assert len({p for p, n in parties.items() if n == "TESTOWNER HH"}) == 2
+
+
 def test_side_roles_follow_the_government_party() -> None:
     spec = CodeSpec("FTL", "FEDERAL TAX LIEN", "TAX_LIEN_FEDERAL", "creditor", "debtor", None,
                     "us_government")  # fmt: skip

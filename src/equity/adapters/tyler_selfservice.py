@@ -43,12 +43,14 @@ hCaptcha or Turnstile widget) or a bot challenge raises CaptchaRequired: the ada
 tries to pass one. The fetched body is the parsed rows as JSON; rows of excluded document
 types (vital, family, medical and military records) are dropped before anything is stored.
 
-Instruments are <source_id>:<document number>. Rows carry the type description, mapped to a
-DOC_TYPE through the county's codes; a description not in the config loads as OTHER with the
-description kept (an unknown_doc_code data_issue). Party roles come from the code's grantors /
-grantees, except that a code with creditor_side makes the side naming the government (the
-IRS, the State, the Attorney General) the creditor when exactly one side does (counties index
-tax and child support liens both ways round). The index has no parcel id and no amount.
+Instruments are <source_id>:<document number>; a document recorded with two or more titles
+is listed once per title, and its second and later titles are <source_id>:<number>~2, ~3.
+Rows carry the type description, mapped to a DOC_TYPE through the county's codes; a
+description not in the config loads as OTHER with the description kept (an unknown_doc_code
+data_issue). Party roles come from the code's grantors / grantees, except that a code with
+creditor_side makes the side naming the government (the IRS, the State, the Attorney General)
+the creditor when exactly one side does (counties index tax and child support liens both ways
+round). The index has no parcel id and no amount.
 """
 
 from __future__ import annotations
@@ -794,13 +796,29 @@ class TylerIndexBase(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-        done: set[str] = set()
+        # A document recorded with two titles (a deed and a lien, "ASSIGNMENT" and "RELEASE")
+        # is listed once per title under one number: each title is kept, and a row seen again
+        # with the same title (a page overlap) is not. The first title keeps the plain key;
+        # the second and later ones add ~2, ~3 to the key and the instrument uid.
+        done: set[tuple[str, str]] = set()
+        titles: dict[str, int] = defaultdict(int)
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or self.cfg.key(r.get("desc") or "") in excluded:
+            desc = self.cfg.key(r.get("desc") or "")
+            if not key or (key, desc) in done or desc in excluded:
                 continue
-            done.add(key)
-            yield from self._row(fetched, day, today, key, r)
+            done.add((key, desc))
+            titles[key] += 1
+            n = titles[key]
+            if n == 1:
+                yield from self._row(fetched, day, today, key, r)
+            else:
+                yield from self._row(fetched, day, today, f"{key}~{n}", dict(r, title_seq=n))
+
+    def _uid(self, r: Mapping[str, Any]) -> str:
+        """A row's instrument uid: instrument_uid, with ~N for a document's Nth title."""
+        uid = self.instrument_uid(r.get("number"), book_page(r), r.get("docid"))
+        return f"{uid}~{r['title_seq']}" if r.get("title_seq") else uid
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip
@@ -849,7 +867,7 @@ class TylerIndexBase(Adapter):
         )
         number = r.get("number")
         bp = book_page(r)
-        uid = self.instrument_uid(number, bp, r.get("docid"))
+        uid = self._uid(r)
         digits = re.sub(r"\D", "", number or "")
         yield ctx.fact(
             "instrument",
