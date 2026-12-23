@@ -12,8 +12,8 @@ where: "RECORD_DATE > DATE '1900-01-02' AND RECORD_DATE <= CURRENT_TIMESTAMP"
 order_by: [objectid]
 select: [objectid, GPIN, RECORD_DATE, DEED_BOOK, DEED_PAGE]
 date_field: RECORD_DATE
-partition: year
-first_year: 1901
+partition: oid        # paging deep into one year takes the server minutes; id windows take a second
+oid_window: 1000
 uid: [GPIN, RECORD_DATE]
 doc_type: DEED
 doc_type_raw: Prince William County VA assessor last sale
