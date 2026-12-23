@@ -65,6 +65,8 @@ sources:
   # No debts of its own: every party (co-defendants included) of the district civil debt cases
   # of tx.harris.district.civil_judgments, on the same case_uid (like us.courtlistener.dockets).
   tx.harris.district.civil_case_parties: court_judgment
+  # No debts of its own: party addresses of the same district civil debt cases (same case_uid).
+  tx.harris.district.civil_party_addresses: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment
   fl.hillsborough.civil.cases: court_judgment
