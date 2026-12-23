@@ -701,6 +701,23 @@ def test_computer_arts_reads_an_empty_day_and_refuses_other_answers() -> None:
         c.search(DAY)
 
 
+def test_computer_arts_keeps_a_blank_index_entry_as_a_data_issue() -> None:
+    """A row with no type, no description and no document page does not stop the day."""
+
+    def handler(method: str, url: str, form: Any) -> tuple[int, str]:
+        return 200, ("<p>nothing</p>" if "InstDetails" in url else _ca_day([_ca_row(5, "", "")]))
+
+    a, _ = _adapter(ca.ComputerArts, handler, base_url=CA_BASE, state="ID",
+                    county_fips="16087")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read) == (1, 1)
+    rows = list(a.normalize(a.fetch(FetchRequest({"day": DAY.isoformat()}))))
+    assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
+        "missing_doc_type_or_recorded_date"
+    ]
+    assert not [r for r in rows if r.table == "instrument"]
+
+
 # --- BIS name-pick (Forsyth) ----------------------------------------------------------------
 
 BNP_BASE = "https://deeds.test/"
