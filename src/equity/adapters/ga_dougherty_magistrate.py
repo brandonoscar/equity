@@ -316,6 +316,7 @@ class DoughertyMagistrateJudgments(Adapter):
         for e in c["docket"]:
             if e["code"] in cfg.judgment_codes:
                 entries.setdefault((str(e["on"] or ""), e["code"]), []).append(e)
+        unclear = False
         for (on, code), group in sorted(entries.items()):
             judged = date.fromisoformat(on) if on else None
             if judged is None or judged > today:
@@ -337,11 +338,16 @@ class DoughertyMagistrateJudgments(Adapter):
                 defendant_appeared=None, defendant_represented=None, vacate_motion_on=None,
                 vacate_result=None, appeal_filed_on=None, appeal_result=None,
             )  # fmt: skip
-            for party_id in owing or list(defendants.values()):
+            if kind == "other" and not unclear:  # a bare JUDGMENT does not say who won
+                unclear = True
+                yield ctx.fact("data_issue", issue_code="judgment_direction_not_stated",
+                               target_table="judgment",
+                               detail={"case_uid": uid, "code": code})  # fmt: skip
+            for party_id in [] if kind == "other" else owing or list(defendants.values()):
                 yield ctx.fact("judgment_obligor", judgment_uid=jid, party_id=party_id,
                                role="principal", liability="unknown",
                                liable_amount=None)  # fmt: skip
-            for party_id in plaintiffs.values():
+            for party_id in [] if kind == "other" else plaintiffs.values():
                 yield ctx.fact(
                     "claim_holder", claim_uid=jid, claim_kind="judgment", holder_party_id=party_id,
                     holder_type="original_creditor", held_from=judged, via="original",
@@ -372,3 +378,4 @@ class DoughertyMagistrateJudgments(Adapter):
 
 class OconeeMagistrateJudgments(DoughertyMagistrateJudgments):
     source_id: ClassVar[str] = OCONEE_SOURCE_ID
+    adapter_version: ClassVar[str] = "2"

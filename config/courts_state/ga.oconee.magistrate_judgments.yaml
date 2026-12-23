@@ -1,4 +1,4 @@
-# Oconee County GA magistrate court (Watkinsville): default judgments on civil claims, from the
+# Oconee County GA magistrate court (Watkinsville): judgments on civil claims, from the
 # county's CM Web Search. Read by src/equity/adapters/ga_dougherty_magistrate.py.
 source_id: ga.oconee.magistrate_judgments
 fips: "13219"
@@ -15,6 +15,9 @@ max_number: 500  # the highest number sampled with a docket is 300 (2017)
 stop_after: 25   # numbers in a row without a docket: past the year's last case
 judgment_codes:
   DJ: {type: default, entry_method: default}  # DEFAULT JUDGMENT
+  CJ: {type: consent, entry_method: consent}  # CONSENT JUDGMENT
+  JMT: {type: other, entry_method: unknown}   # JUDGMENT: who won is not stated, so nobody is
+  JUD: {type: other, entry_method: unknown}   # JUDGMENT  loaded as owing or owed
 paid_codes: [SAT]                    # SATISFACTION OF JUDGMENT: a 'satisfied' event
 writ_codes: [FIF, FI, FIFA, FREQ]    # FI FA, FI FA ISSUED, FIFA, FIFA REQUEST: counted when no judgment is named
 terms:

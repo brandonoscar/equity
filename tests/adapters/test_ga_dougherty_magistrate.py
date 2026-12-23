@@ -171,6 +171,21 @@ def test_oconee_opens_as_a_guest_and_reads_its_own_codes() -> None:
         "ga.magistrate.oconee"}  # fmt: skip
 
 
+def test_oconee_consent_names_the_debtor_and_a_bare_judgment_nobody() -> None:
+    client = _Client({"MGCC2024000001": [_entry("CJ")], "MGCC2024000002": [_entry("JUD")],
+                      "MGCC2024000003": [_entry("JMT"), _entry("JUD")]})  # fmt: skip
+    adapter = OconeeMagistrateJudgments(client=client)  # type: ignore[arg-type]
+    rows = list(adapter.normalize(adapter.fetch(FetchRequest({"year": "2024", "first": "1"}))))
+    kinds = {r.row["judgment_uid"]: r.row["judgment_type"] for r in rows if r.table == "judgment"}
+    assert list(kinds.values()) == ["consent", "other", "other", "other"]
+    for table in ("judgment_obligor", "claim_holder"):
+        uids = {r.row.get("judgment_uid") or r.row.get("claim_uid") for r in rows
+                if r.table == table}  # fmt: skip
+        assert {kinds[u] for u in uids} == {"consent"}
+    assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
+        "judgment_direction_not_stated"] * 2  # fmt: skip
+
+
 def test_the_named_defendant_owes_or_all_of_them() -> None:
     rows = _rows(_fetch(_Client({
         "MGCC2024000001": [_entry("DFJ", "TESTOWNER, B")], "MGCC2024000002": [_entry("DFJ")],
