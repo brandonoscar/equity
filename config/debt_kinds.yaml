@@ -657,3 +657,4 @@ sources:
   ca.los_angeles.special_assessment_liens: special_assessment
   oh.clermont.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien
+  pa.scranton.delinquent_refuse_fees: utility_lien

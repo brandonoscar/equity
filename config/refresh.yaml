@@ -133,6 +133,7 @@ rules:
             pa.wayne.repository_list, pa.wayne.private_sale_list,
             pa.warren.upset_sale, pa.warren.repository_list,
             pa.armstrong.upset_sale, pa.bucks.upset_sale, pa.bucks.tax_sale_results,
+            pa.scranton.delinquent_refuse_fees,
             pa.franklin.upset_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
