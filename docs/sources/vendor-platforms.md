@@ -285,4 +285,8 @@ row was checked on 2026-12-22 with the declared user agent.
 | Dracut MA notice of tax taking | Not loaded | The names and amounts are in a font the in-house PDF reader cannot decode |
 | Cambridge MA notices of tax taking | Not loaded | Eight notices, one page each |
 | Springfield MA "Properties with Tax Liens" page | Not loaded | /finance/tax-liens and /finance/taxtitle both answer 404 (2026-12-23); the city's November 2026 notices of tax taking are loaded instead (`ma.springfield.tax_takings`) |
+| Merrimac MA tax title balance report (May 2026) | Out | townofmerrimac.com answers 403 to the declared user agent (2026-12-23) |
+| Hingham MA notice of tax taking (October 2025) | Not loaded | A scanned notice whose text layer misreads names, parcel ids and amounts (2026-12-23) |
+| Wellesley MA FY25 tax titles notice | Not loaded | A handful of parcels in one notice (2026-12-23) |
+| Haverhill and Watertown MA notices of tax taking, Wellfleet MA tax title page, Oakland ME delinquency notice | Not loaded | The pages found by search answer 404 (2026-12-23) |
 | City of Fairfax VA business license and meals tax lists | Not loaded | Names without amounts |
