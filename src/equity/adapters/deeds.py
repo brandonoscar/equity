@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -95,7 +95,7 @@ def text_date(value: Any, fmt: str, today: date | None = None) -> str | None:
         if not m or not (month := MONTHS.get(m.group(2).upper())):
             return None
         year = 2000 + int(m.group(3))
-        if year > (today or date.today()).year:
+        if year > (today or datetime.now(tz=UTC).date()).year:
             year -= 100
         return _iso(str(year), month, m.group(1))
     m = (DD_MON_YYYY if fmt == "dd-mon-yyyy" else MON_D_YYYY).match(text)

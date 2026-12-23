@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1579). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1583). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -33,7 +33,7 @@ Cost model as the source rows state it: free (1579). Adapters never log in or pa
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 5 | 8 | 4 | tax (6), other (2) | parcels (1), sales (1), tax (2) |
 | MD | 24 | 10 | 28 | 7 | parcels (9), sales (2), court (2), tax (5), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
-| ME | 16 | 0 | 0 | 1 | — | parcels (1) |
+| ME | 16 | 1 | 1 | 2 | sales (1) | parcels (1), sales (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
@@ -51,13 +51,13 @@ Cost model as the source rows state it: free (1579). Adapters never log in or pa
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
-| RI | 5 | 2 | 4 | 6 | parcels (1), recorder (1), sales (1), other (1) | parcels (4), business (1), other (1) |
+| RI | 5 | 2 | 5 | 6 | parcels (1), recorder (1), sales (2), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 27 | 53 | 4 | parcels (23), sales (10), tax (10), other (10) | other (4) |
+| VA | 133 | 28 | 54 | 4 | parcels (23), sales (11), tax (10), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -664,6 +664,8 @@ Cost model as the source rows state it: free (1579). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 23 | Parcels / owners | `me.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 23 | Sales / transfers | `me.statewide.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Penobscot County | 23019 | Sales / transfers | `me.bangor.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 
 ## MI
 
@@ -1325,6 +1327,7 @@ Cost model as the source rows state it: free (1579). Adapters never log in or pa
 | Newport County | 44005 | Sales / transfers | `ri.portsmouth.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Parcels / owners | `ri.providence.parcels` | api | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Recorder index | `ri.cumberland.recorder_index` | api | free | by hand | not stated |  |  |  |  |
+| Providence County | 44007 | Sales / transfers | `ri.cranston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Other | `ri.providence.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 
 ## SC
@@ -1563,6 +1566,7 @@ Cost model as the source rows state it: free (1579). Adapters never log in or pa
 | Lynchburg city | 51680 | Sales / transfers | `va.lynchburg.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.code_violations` | arcgis | free | by hand |  |  |  |  |  |
+| Montgomery County | 51121 | Sales / transfers | `va.montgomery.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Newport News city | 51700 | Parcels / owners | `va.newport_news_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Parcels / owners | `va.norfolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Sales / transfers | `va.norfolk.property_transfers` | api | free | by hand |  |  |  |  |  |
