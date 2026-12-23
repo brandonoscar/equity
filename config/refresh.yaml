@@ -110,6 +110,7 @@ rules:
             ia.buchanan.delinquent_taxes,
             ia.dallas.delinquent_taxes,
             ia.dubuque.delinquent_taxes,
+            il.jefferson.tax_sale_certificates,
             il.madison.tax_sale_certificates,
             ia.johnson.delinquent_taxes,
             ia.woodbury.delinquent_taxes,
