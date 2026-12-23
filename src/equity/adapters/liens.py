@@ -1696,8 +1696,8 @@ class LienAdapter(Adapter):
         content, out, before = first, list(rows), rows
         for page in range(2, int(self.config.get("max_pages", 100)) + 2):
             text = content.decode("utf-8", errors="replace")
-            if "Page$" not in html.unescape(text):
-                return out  # one page only: no page links
+            if not re.search(rf"Page\${page}\b", html.unescape(text)):
+                return out  # the last page has no link to a next one
             fields = {**form_hidden_fields(text), "__EVENTTARGET": str(self.config["gridview"]),
                       "__EVENTARGUMENT": f"Page${page}"}  # fmt: skip
             resp = self.client.post_form(url, fields)

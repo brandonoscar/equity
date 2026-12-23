@@ -341,17 +341,18 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
 
 
 def test_aspnet_grid_pages(tmp_path: Path) -> None:
-    """Config gridview: page links are followed by their own form post until a page repeats."""
+    """Config gridview: page links are followed by their own form post to the last page."""
 
-    def page(rows: list[str]) -> bytes:
+    def page(rows: list[str], link: int) -> bytes:
         body = "".join(f"<tr><td>{r}</td><td>1 Main St</td></tr>" for r in rows)
         return (
             '<input type="hidden" name="__VIEWSTATE" value="a&amp;b" /><table>'
             "<tr><th>Cited</th><th>Address</th></tr>" + body + "</table>"
-            '<a href="javascript:__doPostBack(&#39;grid&#39;,&#39;Page$2&#39;)">2</a>'
+            f'<a href="javascript:__doPostBack(&#39;grid&#39;,&#39;Page${link}&#39;)">{link}</a>'
         ).encode()
 
-    pages = {"Page$2": page(["12-20-2026"]), "Page$3": page(["12-20-2026"])}
+    # The last page links back only; asking for the page after it is an HTTP 500 there.
+    pages = {"Page$2": page(["12-20-2026"], 3), "Page$3": page(["12-19-2026"], 2)}
     posted: list[dict[str, str]] = []
 
     def post(url: str, hdrs: Any, body: bytes, timeout: float) -> tuple[int, bytes, str]:
@@ -360,7 +361,7 @@ def test_aspnet_grid_pages(tmp_path: Path) -> None:
 
     def get(url: str, hdrs: Any, timeout: float) -> tuple[int, bytes, str]:
         return (404, b"", "") if url.endswith("robots.txt") else (
-            200, page(["12-21-2026", "12-21-2026"]), "text/html")  # fmt: skip
+            200, page(["12-21-2026", "12-21-2026"], 2), "text/html")  # fmt: skip
 
     cls = lien_adapter_for(load_lien_config(_cfg(
         tmp_path, api="html", parser=None, url="https://c.test/list", sites=None, site_urls=None,
@@ -369,6 +370,7 @@ def test_aspnet_grid_pages(tmp_path: Path) -> None:
         address_split=None, gridview="grid")))  # fmt: skip
     a = cls(PoliteClient(min_interval_s=0, transport=get, post_transport=post))
     rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
-    assert [r["cited"] for r in rows] == ["2026-12-21", "2026-12-21", "2026-12-20"]
+    assert [r["cited"] for r in rows] == ["2026-12-21", "2026-12-21", "2026-12-20", "2026-12-19"]
+    assert len(posted) == 2
     assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
                          "__EVENTARGUMENT": "Page$2"}  # fmt: skip
