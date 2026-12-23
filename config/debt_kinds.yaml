@@ -638,6 +638,11 @@ sources:
   nj.jackson.tax_sale: tax_lien
   nj.little_egg_harbor.tax_sale: tax_lien
   nj.manalapan.tax_sale: tax_lien
+  nj.englishtown.tax_sale: tax_lien
+  nj.pompton_lakes.tax_sale: tax_lien
+  nj.clinton_town.tax_sale: tax_lien
+  nj.middlesex_boro.tax_sale: tax_lien
+  nj.mansfield_warren.tax_sale: tax_lien
   nj.south_toms_river.tax_sale: tax_lien
   nj.west_new_york.tax_sale: tax_lien
   nj.west_orange.tax_sale: tax_lien

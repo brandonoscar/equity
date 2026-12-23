@@ -9,7 +9,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 1 | `money_judgments` Money judgments | yes | 135 | 23 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 239 | 26 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 396 | 46 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 401 | 46 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 44 | 19 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 20 | 8 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
@@ -17,7 +17,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 9 | `mechanics_liens` Mechanic's liens | yes | 150 | 17 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
 | 11 | `fraudulent_transfers` Fraudulent transfers | yes | 350 | 40 | 2 | — |
-| 12 | `abandoned_property` Abandoned or vacant property | yes | 93 | 26 | 3 | 1 |
+| 12 | `abandoned_property` Abandoned or vacant property | yes | 95 | 27 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 186 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 364 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 191 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 369 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -153,7 +153,7 @@ A parcel the records show as vacant, condemned, under code enforcement, held by 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `co.el_paso.code_violations` and 80 more | AL, AZ, CA, CO, DC, FL, GA, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
+| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `co.el_paso.code_violations` and 82 more | AL, AZ, CA, CO, CT, DC, FL, GA, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 

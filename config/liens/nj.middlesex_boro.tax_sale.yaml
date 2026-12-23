@@ -1,0 +1,51 @@
+source_id: nj.middlesex_boro.tax_sale
+state: NJ
+county_fips: "34023"   # Middlesex County (Borough of Middlesex)
+# Borough of Middlesex Tax Collector's notice of the November 18, 2026 tax sale: 23 properties,
+# $106,465.51. Unpaid municipal charges are a lien on the land, which the Collector sells as a tax
+# sale certificate. The date is the sale date. Block, lot and qualifier with the municipality code
+# make the PAMS_PIN of nj.statewide.parcels. One list per sale: a later sale's list is another
+# file.
+api: pdf
+min_interval_s: 2.5
+url: https://www.middlesexboro-nj.gov/s/2026-Tax-Sale-Notice-for-2025-charges.pdf
+header: Block
+pdf_blocks:
+  start: '^ *[0-9]+[0-9. ]*[^a-z]*[0-9]\.[0-9]{2}'
+  drop: '^ *(?:Grand )?Totals?(?![A-Z])'
+  regions: {block: [78, 130], lot: [130, 155], qual: [155, 176], owner: [176, 360], amount: [360, 424], place: [462, 620]}   # the columns' x positions
+  line_sep: " >> "
+  fields:
+    block: {region: block, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?: >> |$)'}
+    lot: {region: lot, pattern: '^ *([0-9]+(?:\.[0-9]+)?)\.? *(?:,[^>]*)?(?: >> |$)'}
+    qualifier: {region: qual, pattern: '^[ -]*([A-Z][A-Z0-9]*)[ -]*(?: >> |$)'}
+    owner: {region: owner, pattern: '^ *(.+?) *(?: >> |$)'}
+    location: {region: place, pattern: '^ *(.+?) *(?: >> |$)'}
+    total: {region: amount, pattern: '^[ $]*([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    list_date: 'on (November 18, 2026) at'
+  require: [block, lot, owner, total, list_date]
+text_dates: [list_date]
+date_field: list_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "1210_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Borough of Middlesex NJ tax sale list (2025 municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: list_date, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+    address: {line1: location, city_const: MIDDLESEX, state_const: NJ}   # the property
+  - {role: creditor, const: Borough of Middlesex Tax Collector, person_names: false}
+extra_pii: [owner, location]
+parcel: {kind: pin, field: pin, county_fips: "34023"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://www.middlesexboro-nj.gov/terms-and-conditions
+  summary: "Borough of Middlesex NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.middlesexboro-nj.gov/robots.txt does not disallow the file's path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

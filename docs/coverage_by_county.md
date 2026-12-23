@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1609). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1616). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -18,7 +18,7 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
-| CT | 8 | 0 | 0 | 10 | — | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
+| CT | 8 | 1 | 2 | 10 | other (2) | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
@@ -43,7 +43,7 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 19 | 57 | 7 | parcels (1), recorder (4), court (16), tax (36) | parcels (1), sales (1), liens (2), other (3) |
+| NJ | 21 | 20 | 62 | 7 | parcels (1), recorder (4), court (16), tax (41) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 11 | 45 | 51 | recorder (3), sales (1), court (2), tax (16), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
@@ -279,6 +279,8 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | (state) | 09 | Other | `ct.opm.equalized_grand_list` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Other | `ct.osc.open_expenditures` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 09 | Other | `ct.sos.name_changes` | api | free | by hand |  |  |  |  |  |
+| Hartford County | 09003 | Other | `ct.hartford.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Hartford County | 09003 | Other | `ct.hartford.code_enforcement_archive` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 
 ## DC
 
@@ -955,15 +957,18 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | Hudson County | 34017 | Tax | `nj.north_bergen.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hudson County | 34017 | Tax | `nj.west_new_york.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hunterdon County | 34019 | Court cases | `nj.hunterdon.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Hunterdon County | 34019 | Tax | `nj.clinton_town.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hunterdon County | 34019 | Tax | `nj.lebanon_twp.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Mercer County | 34021 | Tax | `nj.ewing.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Mercer County | 34021 | Tax | `nj.hightstown.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Middlesex County | 34023 | Court cases | `nj.middlesex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Middlesex County | 34023 | Tax | `nj.east_brunswick.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Middlesex County | 34023 | Tax | `nj.middlesex_boro.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Middlesex County | 34023 | Tax | `nj.sayreville.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Monmouth County | 34025 | Parcels / owners | `nj.monmouth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Monmouth County | 34025 | Recorder index | `nj.monmouth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Monmouth County | 34025 | Court cases | `nj.monmouth.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Monmouth County | 34025 | Tax | `nj.englishtown.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Monmouth County | 34025 | Tax | `nj.long_branch.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Monmouth County | 34025 | Tax | `nj.manalapan.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Monmouth County | 34025 | Tax | `nj.red_bank.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -977,12 +982,14 @@ Cost model as the source rows state it: free (1609). Adapters never log in or pa
 | Ocean County | 34029 | Tax | `nj.south_toms_river.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Passaic County | 34031 | Court cases | `nj.passaic.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Passaic County | 34031 | Tax | `nj.passaic_city.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Passaic County | 34031 | Tax | `nj.pompton_lakes.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Salem County | 34033 | Court cases | `nj.salem.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Salem County | 34033 | Tax | `nj.alloway.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Somerset County | 34035 | Tax | `nj.warren_twp.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Union County | 34039 | Recorder index | `nj.union.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Union County | 34039 | Court cases | `nj.union.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Union County | 34039 | Tax | `nj.kenilworth.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Warren County | 34041 | Tax | `nj.mansfield_warren.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 
 ## NM
 

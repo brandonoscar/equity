@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 778597",
+   "lot": "15",
+   "owner": "TESTOWNER CF7883",
+   "qualifier": "",
+   "total": "3,259.33"
+  },
+  {
+   "block": "6",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 6F0D46",
+   "lot": "21",
+   "owner": "TESTOWNER 0485B9",
+   "qualifier": "",
+   "total": "1,256.78"
+  },
+  {
+   "block": "9",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 917E88",
+   "lot": "4",
+   "owner": "TESTOWNER C70B6E",
+   "qualifier": "",
+   "total": "16,467.68"
+  },
+  {
+   "block": "11",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER ACD44A",
+   "lot": "5.01",
+   "owner": "TESTOWNER CC8424 LLC",
+   "qualifier": "",
+   "total": "1,977.68"
+  },
+  {
+   "block": "11",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER C5E28E",
+   "lot": "13",
+   "owner": "TESTOWNER 69FC12",
+   "qualifier": "",
+   "total": "302.09"
+  },
+  {
+   "block": "13",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER BB4258",
+   "lot": "1",
+   "owner": "TESTOWNER 32C67B LLC",
+   "qualifier": "",
+   "total": "2,701.18"
+  },
+  {
+   "block": "13",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER C489AE",
+   "lot": "19",
+   "owner": "TESTOWNER 13FED6",
+   "qualifier": "",
+   "total": "1,256.78"
+  },
+  {
+   "block": "13",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 071C7D",
+   "lot": "20",
+   "owner": "TESTOWNER C71FE0 LLC",
+   "qualifier": "",
+   "total": "2,622.90"
+  },
+  {
+   "block": "14",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 490CC4",
+   "lot": "11",
+   "owner": "TESTOWNER BC8359",
+   "qualifier": "",
+   "total": "1,431.16"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER D81046",
+   "lot": "28",
+   "owner": "TESTOWNER BFBADB",
+   "qualifier": "",
+   "total": "8,552.85"
+  },
+  {
+   "block": "16",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 4A07E5",
+   "lot": "20.24",
+   "owner": "TESTOWNER BC74C9",
+   "qualifier": "",
+   "total": "2,153.32"
+  },
+  {
+   "block": "21",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER B18297",
+   "lot": "13",
+   "owner": "TESTOWNER B1EF8A",
+   "qualifier": "",
+   "total": "28.05"
+  },
+  {
+   "block": "21",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 12784F",
+   "lot": "34",
+   "owner": "TESTOWNER 97CA53 LLC",
+   "qualifier": "",
+   "total": "870.20"
+  },
+  {
+   "block": "22",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER D4DB76",
+   "lot": "15",
+   "owner": "TESTOWNER 4FC01E",
+   "qualifier": "",
+   "total": "922.88"
+  },
+  {
+   "block": "23",
+   "list_date": "2026-12-02",
+   "location": "TESTOWNER 1C65D3",
+   "lot": "13",
+   "owner": "TESTOWNER D56F8D LLC",
+   "qualifier": "",
+   "total": "259.08"
+  }
+ ],
+ "url": "https://www.clintonnj.gov/DocumentCenter/View/6385"
+}

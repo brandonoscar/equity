@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "7.01",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 54725B",
+   "lot": "2",
+   "owner": "TESTOWNER C2B744",
+   "qualifier": "",
+   "total": "6,194.55"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER BC9FD9",
+   "lot": "6",
+   "owner": "TESTOWNER CDCA76",
+   "qualifier": "",
+   "total": "341.22"
+  },
+  {
+   "block": "70.04",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 164061",
+   "lot": "12",
+   "owner": "TESTOWNER 77AAFB",
+   "qualifier": "",
+   "total": "40.76"
+  },
+  {
+   "block": "86.02",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 70C7B7",
+   "lot": "8",
+   "owner": "TESTOWNER FBBB22",
+   "qualifier": "",
+   "total": "985.93"
+  },
+  {
+   "block": "95",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 1B03DF",
+   "lot": "30",
+   "owner": "TESTOWNER A0416E",
+   "qualifier": "",
+   "total": "4,719.37"
+  },
+  {
+   "block": "116",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER BE1440",
+   "lot": "10",
+   "owner": "TESTOWNER C4FF5B LLC",
+   "qualifier": "",
+   "total": "7,823.99"
+  },
+  {
+   "block": "122",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 28BFC3",
+   "lot": "4.01",
+   "owner": "TESTOWNER EB4C60 LLC",
+   "qualifier": "",
+   "total": "12,594.21"
+  },
+  {
+   "block": "141",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER AB9698",
+   "lot": "28.01",
+   "owner": "TESTOWNER F79D90",
+   "qualifier": "",
+   "total": "413.72"
+  },
+  {
+   "block": "150",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 90ED5F",
+   "lot": "57",
+   "owner": "TESTOWNER 064082",
+   "qualifier": "",
+   "total": "3,342.61"
+  },
+  {
+   "block": "190",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 89614B",
+   "lot": "1",
+   "owner": "TESTOWNER 6CD7CF",
+   "qualifier": "",
+   "total": "75.41"
+  },
+  {
+   "block": "239.01",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 0E7E49",
+   "lot": "11",
+   "owner": "TESTOWNER 4F1FCA",
+   "qualifier": "",
+   "total": "14,178.52"
+  },
+  {
+   "block": "242",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 961BE7",
+   "lot": "9",
+   "owner": "TESTOWNER F788C8",
+   "qualifier": "",
+   "total": "10,639.89"
+  },
+  {
+   "block": "249",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 869BE5",
+   "lot": "6.01",
+   "owner": "TESTOWNER 28C72F INC",
+   "qualifier": "",
+   "total": "2,608.79"
+  },
+  {
+   "block": "255",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER FFA093",
+   "lot": "46.02",
+   "owner": "TESTOWNER 2073F6",
+   "qualifier": "",
+   "total": "157.10"
+  },
+  {
+   "block": "273",
+   "list_date": "2026-11-18",
+   "location": "TESTOWNER 75CCFF",
+   "lot": "20",
+   "owner": "TESTOWNER A4A233",
+   "qualifier": "",
+   "total": "11,939.10"
+  }
+ ],
+ "url": "https://www.middlesexboro-nj.gov/s/2026-Tax-Sale-Notice-for-2025-charges.pdf"
+}

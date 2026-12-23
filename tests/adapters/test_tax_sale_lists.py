@@ -707,6 +707,11 @@ def test_pdf_blocks_end_reads_run_on_newspaper_entries(monkeypatch: pytest.Monke
 
 
 NJ_LISTS = {
+    "nj.englishtown.tax_sale": ("2026-12-14", "34025-1313_"),
+    "nj.pompton_lakes.tax_sale": ("2026-10-15", "34031-1609_"),
+    "nj.clinton_town.tax_sale": ("2026-12-02", "34019-1005_"),
+    "nj.middlesex_boro.tax_sale": ("2026-11-18", "34023-1210_"),
+    "nj.mansfield_warren.tax_sale": ("2026-11-19", "34041-2116_"),
     "nj.south_toms_river.tax_sale": ("2026-12-07", "34029-1530_"),
     "nj.west_new_york.tax_sale": ("2026-12-08", "34017-0912_"),
     "nj.west_orange.tax_sale": ("2026-10-30", "34013-0722_"),
@@ -800,6 +805,15 @@ def test_monroe_and_buffalo_fixtures() -> None:
     assert {r["doc_type"] for t, r in cited if t == "instrument"} == {"OTHER"}
     court = _fixture_rows("ny.buffalo.housing_court_cases")
     assert {r["role"] for t, r in court if t == "instrument_party"} == {"other"}
+
+
+def test_hartford_code_enforcement_fixtures() -> None:
+    for source_id in ("ct.hartford.code_enforcement", "ct.hartford.code_enforcement_archive"):
+        out = _fixture_rows(source_id)
+        assert {r["doc_type"] for t, r in out if t == "instrument"} == {"OTHER"}
+        assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+        lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+        assert lots and all(re.fullmatch("09003-37070-[0-9]{9}", p) for p in lots)
 
 
 def test_ny_sbl_and_map_fields() -> None:
