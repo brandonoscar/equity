@@ -7,7 +7,6 @@ county_fips: "38101"   # Ward County
 # Payoffs are as of as_of. North Dakota taxes fall due on 1 March and 15 October of the next year.
 # type RE (real estate): the account number is the parcel number. The state layer
 # (nd.statewide.parcels) writes it without punctuation or leading zeros. Other types name no parcel.
-# The state layer holds only 2,204 Ward County parcels: most accounts link to no owner there.
 # A current list: dated the day read.
 # Debt kind: tax_delinquency.
 api: itax

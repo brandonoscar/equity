@@ -38,6 +38,9 @@ Config keys:
                       or itax (+ url: a county's Tyler iTax site, slices: how many partitions its
                       account list is cut in): the accounts marked delinquent, with what is past
                       due (equity.adapters.itax)
+                      or eagle_treasurer (+ url: a county's Tyler EagleWeb treasurer site,
+                      prefixes: how its account numbers begin, slices): the accounts that owe
+                      tax of past years (equity.adapters.eagle_treasurer)
                       or tn_trustee (+ url, entity: a county or city on tennesseetrustee.org):
                       its unpaid bills past March 1 (equity.adapters.tn_trustee)
                       or qpaybill (+ url, a South Carolina county's <name>.qpaybill.com):
@@ -352,7 +355,14 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
-from equity.adapters import nj_wipp, qpaybill, tax_sale_events, va_treasurer, wv_sheriff
+from equity.adapters import (
+    eagle_treasurer,
+    nj_wipp,
+    qpaybill,
+    tax_sale_events,
+    va_treasurer,
+    wv_sheriff,
+)
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -387,6 +397,7 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
             "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
+            "eagle_treasurer": ("url", "slices", "prefixes"),
             "tn_trustee": ("url", "entity"), "qpaybill": ("url",),
             "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts"),
             "nj_wipp": ("url", "town", "starts", "collector")}  # fmt: skip
@@ -397,6 +408,7 @@ SEARCH_APIS = (
     "gsa_export",
     "taxsifter",
     "itax",
+    "eagle_treasurer",
     "tn_trustee",
     "qpaybill",
     "wv_sheriff",
@@ -405,7 +417,7 @@ SEARCH_APIS = (
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
-          "itax": "html", "tn_trustee": "html", "qpaybill": "html",
+          "itax": "html", "eagle_treasurer": "html", "tn_trustee": "html", "qpaybill": "html",
           "wv_sheriff": "html", "va_treasurer": "html", "nj_wipp": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
@@ -1308,7 +1320,7 @@ class LienAdapter(Adapter):
             for y in range(this_year - qpaybill.YEARS, this_year):
                 yield {"year": str(y)}
             return
-        if self.api == "itax":
+        if self.api in ("itax", "eagle_treasurer"):
             for i in range(int(self.config["slices"])):
                 yield {"slice": str(i), "slices": str(self.config["slices"])}
             return
@@ -1873,6 +1885,11 @@ class LienAdapter(Adapter):
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)
+        elif self.api == "eagle_treasurer":
+            search = dict(params)
+            found = eagle_treasurer.export_overdue(
+                self.client, self.base_url, params, [str(p) for p in cfg["prefixes"]],
+                str(cfg["state"]), datetime.now(UTC).date())  # fmt: skip
         else:
             found = export_csv(self.client, self.base_url, str(cfg["export"]), search,
                                pages=cfg.get("read") == "pages")  # fmt: skip
