@@ -2361,7 +2361,10 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels", "ar.craighead.delinquent_real_estate",
-                       "ar.craighead.delinquent_personal_property"],
+                       "ar.craighead.delinquent_personal_property",
+                       "ar.garland.delinquent_real_estate",
+                       "ar.garland.delinquent_personal_property",
+                       "ar.garland.delinquent_business_property"],
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},

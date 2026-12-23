@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1585). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1589). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -14,7 +14,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 |---|---|---|---|---|---|---|
 | AK | 30 | 5 | 7 | 1 | parcels (5), tax (1), other (1) | court (1) |
 | AL | 67 | 17 | 27 | 1 | parcels (16), recorder (1), sales (4), tax (5), liens (1) | tax (1) |
-| AR | 75 | 2 | 3 | 2 | parcels (1), tax (2) | parcels (1), tax (1) |
+| AR | 75 | 3 | 6 | 2 | parcels (1), tax (5) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
@@ -37,7 +37,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
-| MS | 82 | 4 | 10 | 1 | recorder (3), tax (7) | parcels (1) |
+| MS | 82 | 5 | 11 | 1 | recorder (3), tax (8) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
@@ -126,6 +126,9 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | (state) | 05 | Tax | `ar.cosl.unsold_tax_parcels` | api | free | every 24 h, listing |  |  |  |  |  |
 | Craighead County | 05031 | Tax | `ar.craighead.delinquent_personal_property` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Craighead County | 05031 | Tax | `ar.craighead.delinquent_real_estate` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Garland County | 05051 | Tax | `ar.garland.delinquent_business_property` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Garland County | 05051 | Tax | `ar.garland.delinquent_personal_property` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Garland County | 05051 | Tax | `ar.garland.delinquent_real_estate` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Pulaski County | 05119 | Parcels / owners | `ar.pulaski.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## AZ
@@ -799,6 +802,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | DeSoto County | 28033 | Tax | `ms.desoto.tax_sale_2026` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_2026` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Lamar County | 28073 | Tax | `ms.lamar.tax_sale_2026` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Lowndes County | 28087 | Recorder index | `ms.lowndes.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 
 ## MT

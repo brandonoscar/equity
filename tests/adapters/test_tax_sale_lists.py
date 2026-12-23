@@ -680,11 +680,15 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         ("al.mobile.tax_lien_auction_2024", "01097", None, "TAX_LIEN_STATE"),
         ("ar.craighead.delinquent_personal_property", "05031", None, "TAX_LIEN_STATE"),
         ("ar.craighead.delinquent_real_estate", "05031", "2026-11-20", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_business_property", "05051", "2026-11-19", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_personal_property", "05051", "2026-11-19", "TAX_LIEN_STATE"),
+        ("ar.garland.delinquent_real_estate", "05051", "2026-11-19", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2022", "28033", "2022-08-29", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2023", "28033", "2023-08-28", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2024", "28033", "2024-08-26", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2025", "28033", "2025-08-25", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2026", "28033", "2026-08-31", "TAX_LIEN_STATE"),
+        ("ms.lamar.tax_sale_2026", "28073", "2026-08-06", "TAX_LIEN_STATE"),
     ],
 )
 def test_southern_county_lists(

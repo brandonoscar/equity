@@ -485,6 +485,10 @@ sources:
   al.mobile.tax_lien_auction_2024: tax_delinquency
   ar.craighead.delinquent_personal_property: tax_delinquency
   ar.craighead.delinquent_real_estate: tax_delinquency
+  ar.garland.delinquent_business_property: tax_delinquency
+  ar.garland.delinquent_personal_property: tax_delinquency
+  ar.garland.delinquent_real_estate: tax_delinquency
+  ms.lamar.tax_sale_2026: tax_delinquency
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   in.delaware.tax_sale: tax_delinquency

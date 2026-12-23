@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "account_number": "P224216",
+   "amount_due": "533.40",
+   "owner": "TESTOWNER 969936 LLC",
+   "school_district": "050"
+  },
+  {
+   "account_number": "P202505",
+   "amount_due": "164.34",
+   "owner": "TESTOWNER 793C7D",
+   "school_district": "050"
+  },
+  {
+   "account_number": "P227447",
+   "amount_due": "53.88",
+   "owner": "TESTOWNER 433253",
+   "school_district": "461"
+  },
+  {
+   "account_number": "P182988",
+   "amount_due": "45.19",
+   "owner": "TESTOWNER B839CC",
+   "school_district": "180"
+  },
+  {
+   "account_number": "P36378",
+   "amount_due": "47.68",
+   "owner": "TESTOWNER 31E6E2",
+   "school_district": "460"
+  },
+  {
+   "account_number": "P218746",
+   "amount_due": "19.38",
+   "owner": "TESTOWNER 1A9E4D",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P221928",
+   "amount_due": "248.78",
+   "owner": "TESTOWNER E06861",
+   "school_district": "180"
+  },
+  {
+   "account_number": "P206911",
+   "amount_due": "52.06",
+   "owner": "TESTOWNER 80595D",
+   "school_district": "091"
+  },
+  {
+   "account_number": "P106969",
+   "amount_due": "465.47",
+   "owner": "TESTOWNER BF61FA",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P218246",
+   "amount_due": "52.45",
+   "owner": "TESTOWNER 0AB976",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P213248",
+   "amount_due": "99.21",
+   "owner": "TESTOWNER 5F7FC6",
+   "school_district": "050"
+  },
+  {
+   "account_number": "P105409",
+   "amount_due": "73.87",
+   "owner": "TESTOWNER 20E347",
+   "school_district": "050"
+  },
+  {
+   "account_number": "P220161",
+   "amount_due": "74.95",
+   "owner": "TESTOWNER 36441D",
+   "school_district": "050"
+  },
+  {
+   "account_number": "P237966",
+   "amount_due": "48.18",
+   "owner": "TESTOWNER 0DA3D5",
+   "school_district": "090"
+  },
+  {
+   "account_number": "P240172",
+   "amount_due": "13.78",
+   "owner": "TESTOWNER A7F33E",
+   "school_district": "061"
+  }
+ ],
+ "url": "https://www.garlandcounty.org/DocumentCenter/View/8621"
+}

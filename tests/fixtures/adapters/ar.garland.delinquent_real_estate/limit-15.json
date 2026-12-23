@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "11.80",
+   "owner": "TESTOWNER 0AB0E1 LLC",
+   "parcel_number": "R61944",
+   "school_district": "010"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 0AB0E1 LLC",
+   "parcel_number": "R70663",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 0AB0E1 LLC",
+   "parcel_number": "R71110",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 0AB0E1 LLC",
+   "parcel_number": "R71609",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "243.31",
+   "owner": "TESTOWNER 7D64B5",
+   "parcel_number": "R13366",
+   "school_district": "050"
+  },
+  {
+   "amount_due": "14,501.78",
+   "owner": "TESTOWNER 118572 LLC",
+   "parcel_number": "R7494",
+   "school_district": "050"
+  },
+  {
+   "amount_due": "35.32",
+   "owner": "TESTOWNER 7820CC INC",
+   "parcel_number": "R43208",
+   "school_district": "061"
+  },
+  {
+   "amount_due": "242.14",
+   "owner": "TESTOWNER 5BC7D5",
+   "parcel_number": "R43210",
+   "school_district": "061"
+  },
+  {
+   "amount_due": "2,445.24",
+   "owner": "TESTOWNER 064F51 LLC",
+   "parcel_number": "R102664",
+   "school_district": "061"
+  },
+  {
+   "amount_due": "3,352.13",
+   "owner": "TESTOWNER 064F51 LLC",
+   "parcel_number": "R55665",
+   "school_district": "061"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 11E686 LLC",
+   "parcel_number": "R66340",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 11E686 LLC",
+   "parcel_number": "R71151",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 11E686 LLC",
+   "parcel_number": "R71253",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "10.94",
+   "owner": "TESTOWNER 11E686 LLC",
+   "parcel_number": "R71704",
+   "school_district": "180"
+  },
+  {
+   "amount_due": "11.80",
+   "owner": "TESTOWNER 11E686 LLC",
+   "parcel_number": "R73335",
+   "school_district": "010"
+  }
+ ],
+ "url": "https://www.garlandcounty.org/DocumentCenter/View/8620"
+}

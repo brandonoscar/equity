@@ -111,10 +111,12 @@ rules:
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds,
-            # Craighead AR: the year's published lists, replaced each November;
+            # Craighead and Garland AR: the year's published lists, replaced each November;
             # DeSoto MS: the newest sale report,
             # which is reprinted as parcels are redeemed (older years are closed)
             ar.craighead.delinquent_real_estate, ar.craighead.delinquent_personal_property,
+            ar.garland.delinquent_real_estate, ar.garland.delinquent_personal_property,
+            ar.garland.delinquent_business_property,
             ms.desoto.tax_sale_2026]
     every_hours: 168
     mode: listing
