@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1956). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1963). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,13 +16,13 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | AL | 67 | 25 | 35 | 1 | parcels (17), sales (16), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 22 | 63 | 11 | parcels (6), recorder (5), sales (1), court (5), tax (11), other (35) | parcels (2), tax (3), other (6) |
+| CA | 58 | 23 | 67 | 11 | parcels (7), recorder (5), sales (1), court (5), tax (12), other (37) | parcels (2), tax (3), other (6) |
 | CO | 64 | 16 | 24 | 11 | parcels (1), recorder (3), sales (7), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 21 | 39 | 0 | parcels (17), sales (9), tax (5), other (8) | — |
+| GA | 159 | 21 | 40 | 0 | parcels (17), sales (9), tax (6), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 13 | 22 | 3 | parcels (11), sales (5), court (4), tax (2) | court (1), liens (1), business (1) |
 | ID | 44 | 9 | 9 | 1 | parcels (2), recorder (5), sales (1), court (1) | parcels (1) |
@@ -30,11 +30,11 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | IN | 92 | 11 | 17 | 3 | parcels (3), sales (2), court (3), tax (6), other (3) | parcels (2), sales (1) |
 | KS | 105 | 14 | 19 | 1 | parcels (9), sales (5), court (1), tax (4) | other (1) |
 | KY | 120 | 7 | 20 | 1 | parcels (4), recorder (2), sales (4), court (3), tax (3), liens (3), other (1) | other (1) |
-| LA | 64 | 10 | 30 | 0 | parcels (7), sales (5), court (2), tax (2), liens (1), other (13) | — |
+| LA | 64 | 11 | 31 | 0 | parcels (7), sales (5), court (2), tax (3), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 13 | 30 | 7 | parcels (12), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 5 | 7 | 24 | parcels (1), sales (5), other (1) | parcels (24) |
-| MI | 83 | 21 | 46 | 1 | parcels (15), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | other (1) |
+| MI | 83 | 21 | 46 | 2 | parcels (15), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | parcels (1), other (1) |
 | MN | 87 | 27 | 39 | 4 | parcels (18), sales (9), court (3), tax (4), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 19 | 35 | 12 | parcels (8), sales (14), court (1), tax (2), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
@@ -204,6 +204,8 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | Imperial County | 06025 | Tax | `ca.imperial.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Imperial County | 06025 | Tax | `ca.imperial.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Imperial County | 06025 | Other | `ca.imperial.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Lassen County | 06035 | Tax | `ca.lassen.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Lassen County | 06035 | Other | `ca.lassen.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Parcels / owners | `ca.losangeles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Sales / transfers | `ca.losangeles.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Court cases | `ca.los_angeles.lahd_eviction_notices` | api | free | by hand |  |  |  |  |  |
@@ -224,7 +226,9 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | Marin County | 06041 | Other | `ca.marin.building_permits` | api | free | by hand |  |  |  |  |  |
 | Merced County | 06047 | Parcels / owners | `ca.merced.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Modoc County | 06049 | Recorder index | `ca.modoc.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nevada County | 06057 | Parcels / owners | `ca.nevada.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nevada County | 06057 | Other | `ca.nevada.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -437,6 +441,7 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | Fulton County | 13121 | Other | `ga.fulton.vendor_payments` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Gwinnett County | 13135 | Parcels / owners | `ga.gwinnett.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gwinnett County | 13135 | Tax | `ga.gwinnett.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Gwinnett County | 13135 | Tax | `ga.sugar_hill.tax_sale` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Gwinnett County | 13135 | Other | `ga.gwinnett.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Henry County | 13151 | Parcels / owners | `ga.henry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lowndes County | 13185 | Parcels / owners | `ga.lowndes.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -682,6 +687,7 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 | Orleans Parish | 22071 | Other | `la.nola.str_permit_applications` | api | free | by hand |  |  |  |  |  |
 | St. Bernard Parish | 22087 | Parcels / owners | `la.st_bernard.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Bernard Parish | 22087 | Sales / transfers | `la.st_bernard.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| St. John the Baptist Parish | 22095 | Tax | `la.st_john_the_baptist.delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Parcels / owners | `la.tangipahoa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Sales / transfers | `la.tangipahoa.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Terrebonne Parish | 22109 | Sales / transfers | `la.terrebonne.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -778,6 +784,7 @@ Cost model as the source rows state it: free (1956). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 26 | Parcels / owners | `mi.ypsilanti_township.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 26 | Other | `mi.egle.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Allegan County | 26005 | Parcels / owners | `mi.allegan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Barry County | 26015 | Parcels / owners | `mi.barry.parcels` | arcgis | free | by hand |  |  |  |  |  |
