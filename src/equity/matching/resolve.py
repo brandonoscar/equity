@@ -3124,14 +3124,14 @@ STATES: dict[str, dict[str, Any]] = {
 # layer keys its parcels), read as that run's deeds. docs/sources/sale-prices.md lists them.
 COUNTY_LAST_SALES: dict[str, list[str]] = {
     "AL": ["al.morgan.last_sale"],
-    "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale"],
+    "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale", "ga.floyd.sales"],
     "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
     "IN": ["in.vanderburgh.last_sale"],
     "KY": ["ky.boone.last_sale"],
     "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale"],
     "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
     "MD-COUNTIES": ["md.montgomery.last_sale"],
-    "MI-COUNTIES": ["mi.grand_traverse.last_sale"],
+    "MI-COUNTIES": ["mi.grand_traverse.last_sale", "mi.midland.parcel_sales"],
     "MI-DETROIT": ["mi.wayne.last_sale"],
     "NV-WASHOE": ["nv.washoe.last_sale"],
     "OH": ["oh.mahoning.last_sale"],

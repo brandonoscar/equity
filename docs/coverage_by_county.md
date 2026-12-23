@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1962). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1964). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1962). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 65 | 80 | 0 | parcels (65), sales (2), tax (5), other (8) | — |
+| GA | 159 | 65 | 81 | 0 | parcels (65), sales (3), tax (5), other (8) | — |
 | HI | 5 | 4 | 7 | 1 | parcels (6), other (1) | parcels (1) |
 | IA | 99 | 20 | 27 | 3 | parcels (20), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
@@ -34,7 +34,7 @@ Cost model as the source rows state it: free (1962). Adapters never log in or pa
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
-| MI | 83 | 37 | 61 | 1 | parcels (36), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
+| MI | 83 | 37 | 62 | 1 | parcels (36), recorder (1), sales (4), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 18 | 26 | 4 | parcels (8), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 64 | 76 | 12 | parcels (64), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
@@ -468,6 +468,7 @@ Cost model as the source rows state it: free (1962). Adapters never log in or pa
 | Evans County | 13109 | Parcels / owners | `ga.evans.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fayette County | 13113 | Parcels / owners | `ga.fayette.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Floyd County | 13115 | Parcels / owners | `ga.floyd.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Floyd County | 13115 | Sales / transfers | `ga.floyd.sales` | arcgis | free | by hand |  |  |  |  |  |
 | Forsyth County | 13117 | Parcels / owners | `ga.forsyth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fulton County | 13121 | Parcels / owners | `ga.fulton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fulton County | 13121 | Other | `ga.fulton.superior_pending_civil` | api | free | every 24 h, listing |  |  |  |  |  |
@@ -888,6 +889,7 @@ Cost model as the source rows state it: free (1962). Adapters never log in or pa
 | Manistee County | 26101 | Parcels / owners | `mi.manistee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mason County | 26105 | Parcels / owners | `mi.mason.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Midland County | 26111 | Parcels / owners | `mi.midland.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Midland County | 26111 | Sales / transfers | `mi.midland.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 26115 | Parcels / owners | `mi.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montcalm County | 26117 | Parcels / owners | `mi.montcalm.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Muskegon County | 26121 | Parcels / owners | `mi.muskegon.parcels` | arcgis | free | by hand |  |  |  |  |  |

@@ -93,6 +93,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | AL | `al.morgan.last_sale` | `al.morgan.parcels` | 73,864 (76,972) | `LastSalesDate` (date field) | `SoldTotalPrice` | `LastDeed`, `Book1`, `Page1` | none | `AL` |
 | GA | `ga.bibb.last_sale` | `ga.bibb.parcels` | 68,347 (71,505) | `SALEDATE` (date field) | `SALEPRICE` | `DEEDPAGE` | none | `GA` |
 | GA | `ga.clayton.last_sale` | `ga.clayton.parcels` | 92,099 (92,100) | `SALEDATE` (yyyymmdd text) | `SALEPRICE` | `CURRENTDEEDBOOK`, `CURRENTDEEDPAGE`, `DEEDYEAR` | none | `GA` |
+| GA | `ga.floyd.sales` | `ga.floyd.parcels` | 309,941 sales, 1901 to 2025-02 (snapshot 2025-07-17; zero books and UNREC/WILL/DEATH CERT refs dropped) | `SALEDATE` (date field) | `SALEPRICE` | `DEEDPAGE` (book-page) | grantor, grantee | `GA` |
 | IA | `ia.scott.last_sale` | `ia.scott.parcels` | 34,234 (75,501) | `SaleDate` (date field) | `SalePrice` | `Instr_Number`, `DeedDoc` | none | `IA` |
 | IA | `ia.woodbury.last_sale` | `ia.woodbury.parcels` | 45,348 (55,596) | `sales_date` (ISO text) | `sale_price` | `deed_roll`, `deed_image`, `deed_filed_date` | none | `IA` |
 | IN | `in.vanderburgh.last_sale` | `in.vanderburgh.parcels` | 61,110 (79,407) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IN` |
@@ -102,6 +103,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | MD | `md.baltimore_city.last_sale` | `md.baltimore_city.parcels` | 237,515 (237,515) | `SALEDATE` (MMDDYYYY text (id windows)) | `SALEPRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `MD-BALTIMORE` |
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
+| MI | `mi.midland.parcel_sales` | `mi.midland.parcels` | 23,860 sales, 1950-2026 (one confidential row not read; loaded as OTHER, codes undefined) | `SaleDate` (date field) | `SalePrice` | `LiberPage` (instrument number from 2025) | grantor, grantee | `MI-COUNTIES` |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
 | OH | `oh.fairfield.last_sale` | `oh.fairfield.parcels` | 69,468 (75,141) | `SALEDT` (date field) | `PRICE` | `INSTRUNO`, `BOOK`, `PAGE` | none | `OH-COUNTIES` |
