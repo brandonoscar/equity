@@ -6,14 +6,14 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1783). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1816). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
 | AK | 30 | 5 | 8 | 1 | parcels (5), sales (1), tax (1), other (1) | court (1) |
-| AL | 67 | 24 | 33 | 1 | parcels (16), sales (15), tax (1), liens (1) | tax (1) |
+| AL | 67 | 25 | 35 | 1 | parcels (17), sales (16), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 18 | 51 | 11 | parcels (6), recorder (5), court (5), tax (3), other (32) | parcels (2), tax (3), other (6) |
@@ -22,19 +22,19 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 20 | 38 | 0 | parcels (16), sales (9), tax (5), other (8) | — |
+| GA | 159 | 21 | 39 | 0 | parcels (17), sales (9), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 11 | 18 | 3 | parcels (10), sales (3), court (4), tax (1) | court (1), liens (1), business (1) |
+| IA | 99 | 12 | 19 | 3 | parcels (11), sales (3), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
-| IL | 102 | 13 | 48 | 6 | parcels (13), recorder (8), sales (2), court (2), tax (4), liens (3), other (16) | sales (1), other (5) |
+| IL | 102 | 16 | 52 | 6 | parcels (14), recorder (8), sales (2), court (2), tax (7), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 11 | 17 | 3 | parcels (3), sales (2), court (3), tax (6), other (3) | parcels (2), sales (1) |
-| KS | 105 | 12 | 16 | 1 | parcels (7), sales (4), court (1), tax (4) | other (1) |
+| KS | 105 | 14 | 18 | 1 | parcels (9), sales (4), court (1), tax (4) | other (1) |
 | KY | 120 | 7 | 18 | 1 | parcels (4), recorder (2), sales (2), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 10 | 30 | 0 | parcels (7), sales (5), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
-| MI | 83 | 20 | 45 | 1 | parcels (14), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | other (1) |
+| MI | 83 | 21 | 46 | 1 | parcels (15), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 27 | 37 | 4 | parcels (18), sales (7), court (3), tax (4), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 19 | 34 | 12 | parcels (8), sales (13), court (1), tax (2), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
@@ -44,7 +44,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | NE | 93 | 64 | 69 | 4 | parcels (5), recorder (61), sales (1), tax (1), other (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 8 | 9 | 1 | parcels (6), sales (1), tax (1), other (1) | tax (1) |
+| NM | 33 | 9 | 10 | 1 | parcels (7), sales (1), tax (1), other (1) | tax (1) |
 | NV | 17 | 7 | 18 | 0 | parcels (3), recorder (3), sales (3), court (2), tax (1), other (6) | — |
 | NY | 62 | 9 | 38 | 51 | recorder (3), sales (1), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 50 | 137 | 3 | parcels (43), recorder (4), sales (37), court (10), tax (19), liens (3), other (21) | parcels (1), other (2) |
@@ -52,12 +52,12 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | OR | 36 | 20 | 32 | 9 | parcels (9), recorder (12), sales (8), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 34 | 81 | 6 | parcels (16), recorder (3), sales (20), court (16), tax (16), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 21 | 36 | 0 | parcels (16), recorder (3), sales (13), tax (3), other (1) | — |
+| SC | 46 | 25 | 45 | 0 | parcels (21), recorder (3), sales (17), tax (3), other (1) | — |
 | SD | 66 | 12 | 14 | 1 | parcels (6), sales (3), other (5) | tax (1) |
 | TN | 95 | 9 | 19 | 2 | parcels (5), recorder (1), sales (7), tax (2), other (4) | parcels (2) |
 | TX | 254 | 50 | 94 | 23 | parcels (8), recorder (34), sales (4), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 6 | 7 | 3 | parcels (5), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 42 | 68 | 4 | parcels (26), sales (28), tax (4), other (10) | other (4) |
+| VA | 133 | 50 | 80 | 4 | parcels (34), sales (32), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 32 | 61 | 11 | parcels (12), recorder (27), sales (6), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -108,6 +108,8 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Lauderdale County | 01077 | Parcels / owners | `al.lauderdale.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lauderdale County | 01077 | Sales / transfers | `al.lauderdale.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | Lawrence County | 01079 | Sales / transfers | `al.lawrence.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Macon County | 01087 | Parcels / owners | `al.macon.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Macon County | 01087 | Sales / transfers | `al.macon.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 01089 | Parcels / owners | `al.madison.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Madison County | 01089 | Sales / transfers | `al.madison.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | Marshall County | 01095 | Parcels / owners | `al.marshall.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -420,6 +422,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Gwinnett County | 13135 | Parcels / owners | `ga.gwinnett.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gwinnett County | 13135 | Tax | `ga.gwinnett.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Gwinnett County | 13135 | Other | `ga.gwinnett.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Henry County | 13151 | Parcels / owners | `ga.henry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lowndes County | 13185 | Parcels / owners | `ga.lowndes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Newton County | 13217 | Parcels / owners | `ga.newton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Newton County | 13217 | Sales / transfers | `ga.newton.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -448,6 +451,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | (state) | 19 | Liens / other debts | `ia.dnr.ust_liens` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Bremer County | 19017 | Parcels / owners | `ia.bremer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Parcels / owners | `ia.johnson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Court cases | `ia.johnson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -491,6 +495,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | (state) | 17 | Other | `il.idph.asbestos_workers` | api | free | by hand |  |  |  |  |  |
 | (state) | 17 | Other | `il.idph.lead_inspectors` | api | free | by hand |  |  |  |  |  |
 | Adams County | 17001 | Parcels / owners | `il.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Bond County | 17005 | Parcels / owners | `il.bond.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cook County | 17031 | Parcels / owners | `il.cook.parcels` | api | free | by hand |  |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2011` | api | free | by hand | fixed extract |  |  |  |  |
 | Cook County | 17031 | Recorder index | `il.cook.recorder_foreclosures_2012` | api | free | by hand | fixed extract |  |  |  |  |
@@ -524,6 +529,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Cook County | 17031 | Other | `il.cook.me_indigent_cremations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.me_unclaimed_persons` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Cook County | 17031 | Other | `il.cook.registered_businesses` | api | free | by hand |  |  |  |  |  |
+| Cumberland County | 17035 | Tax | `il.cumberland.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | DuPage County | 17043 | Parcels / owners | `il.dupage.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kane County | 17089 | Parcels / owners | `il.kane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kendall County | 17093 | Parcels / owners | `il.kendall.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -531,9 +537,11 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Lake County | 17097 | Court cases | `il.lake.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Macoupin County | 17117 | Parcels / owners | `il.macoupin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Macoupin County | 17117 | Sales / transfers | `il.macoupin.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Macoupin County | 17117 | Tax | `il.macoupin.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Madison County | 17119 | Parcels / owners | `il.madison.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McHenry County | 17111 | Parcels / owners | `il.mchenry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Peoria County | 17143 | Parcels / owners | `il.peoria.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Schuyler County | 17169 | Tax | `il.schuyler.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Tazewell County | 17179 | Parcels / owners | `il.tazewell.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whiteside County | 17195 | Parcels / owners | `il.whiteside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whiteside County | 17195 | Tax | `il.whiteside.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -571,6 +579,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | (state) | 20 | Other | `ks.kgs.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Atchison County | 20005 | Sales / transfers | `ks.atchison.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 20015 | Parcels / owners | `ks.butler.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cowley County | 20035 | Parcels / owners | `ks.cowley.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Doniphan County | 20043 | Sales / transfers | `ks.doniphan.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 20045 | Parcels / owners | `ks.douglas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Harper County | 20077 | Parcels / owners | `ks.harper.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -583,6 +592,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Sedgwick County | 20173 | Tax | `ks.sedgwick.delinquent_real_estate` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Shawnee County | 20177 | Parcels / owners | `ks.shawnee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Shawnee County | 20177 | Court cases | `ks.shawnee.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Sumner County | 20191 | Parcels / owners | `ks.sumner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Wyandotte County | 20209 | Parcels / owners | `ks.wyandotte.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Wyandotte County | 20209 | Tax | `ks.wyandotte.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
@@ -710,6 +720,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Bay County | 26017 | Parcels / owners | `mi.bay.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cass County | 26027 | Parcels / owners | `mi.cass.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Cass County | 26027 | Sales / transfers | `mi.cass.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Clinton County | 26037 | Parcels / owners | `mi.clinton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Eaton County | 26045 | Parcels / owners | `mi.eaton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Eaton County | 26045 | Tax | `mi.eaton.tax_foreclosure_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Genesee County | 26049 | Parcels / owners | `mi.genesee.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1046,6 +1057,7 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Lea County | 35025 | Sales / transfers | `nm.lea.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Otero County | 35035 | Parcels / owners | `nm.otero.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Santa Fe County | 35049 | Parcels / owners | `nm.santa_fe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## NV
@@ -1497,8 +1509,12 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Berkeley County | 45015 | Sales / transfers | `sc.berkeley.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Charleston County | 45019 | Parcels / owners | `sc.charleston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Colleton County | 45029 | Parcels / owners | `sc.colleton.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Dillon County | 45033 | Parcels / owners | `sc.dillon.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Dillon County | 45033 | Sales / transfers | `sc.dillon.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Parcels / owners | `sc.dorchester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Sales / transfers | `sc.dorchester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Edgefield County | 45037 | Parcels / owners | `sc.edgefield.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Edgefield County | 45037 | Sales / transfers | `sc.edgefield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Parcels / owners | `sc.georgetown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Sales / transfers | `sc.georgetown.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Parcels / owners | `sc.greenville.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1509,6 +1525,8 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Horry County | 45051 | Parcels / owners | `sc.horry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Recorder index | `sc.horry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Tax | `sc.horry.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Kershaw County | 45055 | Parcels / owners | `sc.kershaw.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Kershaw County | 45055 | Sales / transfers | `sc.kershaw.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lancaster County | 45057 | Parcels / owners | `sc.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Laurens County | 45059 | Sales / transfers | `sc.laurens.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1517,10 +1535,13 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | McCormick County | 45065 | Sales / transfers | `sc.mccormick.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Parcels / owners | `sc.pickens.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Recorder index | `sc.pickens.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Richland County | 45079 | Parcels / owners | `sc.richland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richland County | 45079 | Other | `sc.columbia.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Parcels / owners | `sc.spartanburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Sales / transfers | `sc.spartanburg.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | Sumter County | 45085 | Parcels / owners | `sc.sumter.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Williamsburg County | 45089 | Parcels / owners | `sc.williamsburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Williamsburg County | 45089 | Sales / transfers | `sc.williamsburg.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Parcels / owners | `sc.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Sales / transfers | `sc.york.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Tax | `sc.york.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1723,10 +1744,12 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Botetourt County | 51023 | Sales / transfers | `va.botetourt.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Bristol city | 51520 | Sales / transfers | `va.bristol.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Campbell County | 51031 | Sales / transfers | `va.campbell.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Caroline County | 51033 | Parcels / owners | `va.caroline.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chesapeake city | 51550 | Parcels / owners | `va.chesapeake_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chesapeake city | 51550 | Sales / transfers | `va.chesapeake_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Chesterfield County | 51041 | Parcels / owners | `va.chesterfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chesterfield County | 51041 | Sales / transfers | `va.chesterfield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Colonial Heights city | 51570 | Parcels / owners | `va.colonial_heights_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Danville city | 51590 | Parcels / owners | `va.danville_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Danville city | 51590 | Sales / transfers | `va.danville_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfax County | 51059 | Other | `va.fairfax.building_records` | arcgis | free | by hand |  |  |  |  |  |
@@ -1741,6 +1764,8 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Henrico County | 51087 | Parcels / owners | `va.henrico.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Sales / transfers | `va.henrico.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Highland County | 51091 | Parcels / owners | `va.highland.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hopewell city | 51670 | Parcels / owners | `va.hopewell_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hopewell city | 51670 | Sales / transfers | `va.hopewell_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Isle of Wight County | 51093 | Parcels / owners | `va.isle_of_wight.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | James City County | 51095 | Parcels / owners | `va.james_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Loudoun County | 51107 | Parcels / owners | `va.loudoun.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1763,16 +1788,21 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Norfolk city | 51710 | Other | `va.norfolk.permits` | api | free | by hand |  |  |  |  |  |
 | Norfolk city | 51710 | Other | `va.norfolk.short_term_rentals` | api | free | by hand |  |  |  |  |  |
 | Orange County | 51137 | Sales / transfers | `va.orange.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Petersburg city | 51730 | Parcels / owners | `va.petersburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Petersburg city | 51730 | Sales / transfers | `va.petersburg_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pittsylvania County | 51143 | Sales / transfers | `va.pittsylvania.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Portsmouth city | 51740 | Parcels / owners | `va.portsmouth_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Prince William County | 51153 | Parcels / owners | `va.prince_william.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pulaski County | 51155 | Sales / transfers | `va.pulaski.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Radford city | 51750 | Parcels / owners | `va.radford_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond city | 51760 | Parcels / owners | `va.richmond_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond city | 51760 | Tax | `va.richmond.tax_delinquent` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Richmond city | 51760 | Other | `va.richmond.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Roanoke County | 51161 | Parcels / owners | `va.roanoke_county.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Roanoke County | 51161 | Sales / transfers | `va.roanoke_county.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Roanoke city | 51770 | Sales / transfers | `va.roanoke_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Salem city | 51775 | Parcels / owners | `va.salem_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Salem city | 51775 | Sales / transfers | `va.salem_city.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Shenandoah County | 51171 | Sales / transfers | `va.shenandoah.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Smyth County | 51173 | Sales / transfers | `va.smyth.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Spotsylvania County | 51177 | Parcels / owners | `va.spotsylvania.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1783,6 +1813,9 @@ Cost model as the source rows state it: free (1783). Adapters never log in or pa
 | Virginia Beach city | 51810 | Tax | `va.virginia_beach.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Virginia Beach city | 51810 | Other | `va.virginia_beach.building_permit_applications` | arcgis | free | by hand |  |  |  |  |  |
 | Williamsburg city | 51830 | Parcels / owners | `va.williamsburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wise County | 51195 | Parcels / owners | `va.wise.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wythe County | 51197 | Parcels / owners | `va.wythe.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wythe County | 51197 | Sales / transfers | `va.wythe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 51199 | Parcels / owners | `va.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## VT

@@ -474,6 +474,15 @@ instrument (same parcel and sale date).
 | `va.spotsylvania.last_sale` | sales dated 2025 | 4,720 | 4,711 | 3,053 | 4,711 |
 | `wa.thurston.last_sale` | sales dated 2025 | 4,159 | 4,061 | 4,061 | 4,061 |
 | `ok.tulsa.last_sale` | object ids 0-1,999 | 1,118 | 1,118 | 923 | 1,118 |
+| VA | `va.petersburg_city.last_sale` | `va.petersburg_city.parcels` | 14,385 (14,721) | `Sale_Date` (date field) | `Sale_Price` | `Document`, `Sale_Type` | none | `VA-COUNTIES` |
+| VA | `va.salem_city.last_sale` | `va.salem_city.parcels` | 10,519 (10,683) | `date_of_transfer` (M/D/YYYY text) | `sale_price` | `deed_book_ref` | `prev_owner` | `VA-COUNTIES` |
+| VA | `va.hopewell_city.last_sale` | `va.hopewell_city.parcels` | 10,249 (10,271) | `Sale1D` (M/D/YYYY text) | `Sale1Amt` | `Doc1Num`, `Doc1Ref` | none | `VA-COUNTIES` |
+| AL | `al.macon.last_sale` | `al.macon.parcels` | 15,679 (18,517) | `DEED_DATE` (date field) | none | `DEED_BOOK`, `DEED_PAGE` | none | `AL` |
+| VA | `va.wythe.last_sale` | `va.wythe.parcels` | 25,159 (28,460) | `LS_DATE` (date field) | `LS_PRICE` | `LS_BOOK`, `LS_PAGE` | none | `VA-COUNTIES` |
+| SC | `sc.dillon.last_sale` | `sc.dillon.parcels` | 20,921 (20,921) | `taxSaleDat` (M/D/YYYY text) | `taxSalesPr` | `taxDeedBoo`, `taxDeedPag` | `taxPrevOwn` | `SC` |
+| SC | `sc.williamsburg.last_sale` | `sc.williamsburg.parcels` | 18,927 (28,824) | `taxSaleDat` (M/D/YYYY text) | `taxSalesPr` | `taxDeedBoo`, `taxDeedPag` | none | `SC` |
+| SC | `sc.kershaw.last_sale` | `sc.kershaw.parcels` | 40,294 (42,968) | `taxSaleDat` (date field) | `taxSalePri` | `taxDeedBoo`, `taxSaleTyp` | `taxGrantor` | `SC` |
+| SC | `sc.edgefield.last_sale` | `sc.edgefield.parcels` | 19,400 (19,438) | `Instrmnt_D` (YYYYMMDD number) | `Considerat` | `Deed_Book`, `Deed_Page` | `Prev_Owner` | `SC` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
 

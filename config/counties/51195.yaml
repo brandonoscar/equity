@@ -1,0 +1,34 @@
+source_id: va.wise.parcels
+state: VA
+# Wise County (VA) parcels joined to the Commissioner of the Revenue's records, the county GIS
+# office's own layer: owner, mailing address, site street, land and total assessment (37,607 rows
+# on 2026-12-23, data last edited 2026-12).
+layer_url: https://services7.arcgis.com/Ae2apjWUMm5bph7e/arcgis/rest/services/Parcels_with_Database/FeatureServer/0
+filter: "PARCEL_ID IS NOT NULL AND PARCEL_ID <> '' AND PrimaryOwn > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "195"}
+fields:
+  tax_year: {as_retrieved: true}   # Year_ reads 0: values as observed on retrieval
+  parcel_id: PARCEL_ID    # the county's account id, '004589'
+  owner1: PrimaryOwn
+  owner2: SecondaryO
+  mail_line1: Address      # care-of line, mostly blank
+  mail_line2: Address2     # street line
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: SitusAddre   # street name, no house number
+  situs_state: {const: VA}
+  land_value: Land
+  total_value: TotalAsses
+  land_use_code: ClassCode
+value_basis: "TotalAsses is the total assessment and Land its land part (Virginia assesses at 100%). XFOBBLDG (extra features and buildings) is not mapped; ReservedMi and DevelopedM are mineral values. The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=18ceea208d1a4ffeab19e20be041e713
+  summary: "Wise County (VA) GIS ArcGIS Online organization (owner gio_wisecogis), item 'Parcels with Database' ('Wise County Parcels with Database'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,33 @@
+source_id: mi.clinton.parcels
+state: MI
+# Clinton County (MI) 2026 parcels, the county map's own layer: owner, mailing address, property
+# address, assessed value and class (36,198 rows on 2026-12-23, data last edited 2026-10).
+layer_url: https://services5.arcgis.com/nax8we6GhQgsO77P/arcgis/rest/services/Clinton_Parcels_2026/FeatureServer/0
+filter: "PARCEL_NUM IS NOT NULL AND ONERNAME1 > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "037"}
+fields:
+  tax_year: {const: 2026}    # the item is the 2026 roll ('Clinton Parcels 2026')
+  parcel_id: PARCEL_NUM   # '010-277-000-069-00'
+  owner1: ONERNAME1
+  owner2: ONERNAME2
+  mail_line1: OTADDRESS
+  mail_city: OWNERCITY
+  mail_state: ONERSTATE
+  mail_zip: ORZIPCODE
+  situs_line1: {join: [PSSNUMBER, PDRESSDIR, PSSSTREET]}
+  situs_city: PRESSCITY
+  situs_state: PESSSTATE
+  situs_zip: PDRESSZIP
+  assessed_value: ASS
+  land_use_code: PRTYCLASS   # Michigan property class ('401' residential improved)
+value_basis: "ASS is the 2026 assessed value (Michigan assesses at half of true cash value), recorded as assessed and never doubled. TAX (taxable value) is not mapped. The field names lost letters in the county's export."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8e33568bd8df4078a3bef4e03a384a35
+  summary: "ArcGIS Online organization of the 'Clinton County Map', item 'Clinton Parcels 2026', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

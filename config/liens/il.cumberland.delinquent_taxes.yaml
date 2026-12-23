@@ -1,0 +1,37 @@
+source_id: il.cumberland.delinquent_taxes
+state: IL
+county_fips: "17035"
+# Cumberland County IL unpaid property tax bills: the county parcel layer (the layer
+# il.cumberland.parcels reads, with the county tax system's bill and payment columns; data of
+# 2026-12-18) filtered to parcels whose tax-year-2025 bill (payable in 2026) shows a tax and no
+# payment on either installment (92 parcels on 2026-12-23; the newest payment in the layer is
+# dated 2026-10-23, after the second installment was due). Parcels with only the second
+# installment open are left out: the layer has no installment amounts, so what they owe cannot be
+# read. One TAX_LIEN_STATE per parcel and year; the amount is tax_billed, the year's full bill
+# without interest or costs. The lien attaches on January 1 of the tax year (35 ILCS 200/21-75),
+# which is the date. A senior lien on the parcel, not a judgment; whether the parcel was offered
+# or sold at the county's tax sale is not published. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/wLNQBWR5Fy6KPoGg/arcgis/rest/services/Parcel_CumberlandIL/FeatureServer/0
+single_partition: true
+where: "tax_billed > 0 AND install_1_paid_by = '' AND install_2_paid_by = '' AND install_2_paid_date = ''"
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, owner1_name, mailto_address1, mailto_address2, mailto_csz, tax_billed, taxbill_year]
+date_field: taxbill_year
+year_dates: [taxbill_year]
+uid: [parcel_number, taxbill_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Cumberland County unpaid property tax bill
+amount: tax_billed
+parties:
+  - role: debtor
+    name: owner1_name
+    address: {line1: mailto_address1, line2: mailto_address2, csz: mailto_csz}
+  - {role: creditor, const: Cumberland County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17035"}   # = il.cumberland.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3cf1ae0d32bf4d0f9f540b83acb0dc90
+  summary: "Public hosted feature service in the Cumberland County, IL GIS ArcGIS Online org (urlKey cumberlandcoil, item owner cumberlandcoil, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience a9b99ff31b794f79936608e22b50effa) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Cumberland County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

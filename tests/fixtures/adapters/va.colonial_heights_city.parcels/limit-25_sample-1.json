@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Address1": "4633 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 1,
+   "OwnerName1": "TESTOWNER 4E6DCF",
+   "OwnerName2": null,
+   "ParcelID": "6812140K012",
+   "State": "VA",
+   "Street_Address": "2849 TEST ST",
+   "TotalAssessedValue": 339800,
+   "TotalBldgValue": 266800,
+   "TotalLandValue": 73000,
+   "YearBuilt": 1963,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "8973 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 2,
+   "OwnerName1": "TESTOWNER 91D9A0",
+   "OwnerName2": "TESTOWNER B9B69F",
+   "ParcelID": "6811060B001",
+   "State": "VA",
+   "Street_Address": "7791 TEST ST",
+   "TotalAssessedValue": 202400,
+   "TotalBldgValue": 144400,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1971,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "4750 TEST ST",
+   "Address2": null,
+   "City": "PITTSBORO",
+   "LandUseCode": "111",
+   "OBJECTID_12": 3,
+   "OwnerName1": "TESTOWNER 0ADA55",
+   "OwnerName2": "TESTOWNER 051C49",
+   "ParcelID": "6801020I004",
+   "State": "NC",
+   "Street_Address": "8585 TEST ST",
+   "TotalAssessedValue": 200400,
+   "TotalBldgValue": 142400,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1960,
+   "ZipCode": "27312"
+  },
+  {
+   "Address1": "6324 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 4,
+   "OwnerName1": "TESTOWNER 16DFD6",
+   "OwnerName2": null,
+   "ParcelID": "6801010F014",
+   "State": "VA",
+   "Street_Address": "2425 TEST ST",
+   "TotalAssessedValue": 194500,
+   "TotalBldgValue": 136500,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1959,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "2146 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 5,
+   "OwnerName1": "TESTOWNER 32C8EF LLC",
+   "OwnerName2": null,
+   "ParcelID": "6811060B002",
+   "State": "VA",
+   "Street_Address": "2293 TEST ST",
+   "TotalAssessedValue": 211900,
+   "TotalBldgValue": 153900,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1971,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5536 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 6,
+   "OwnerName1": "TESTOWNER 6D0C0D LLC",
+   "OwnerName2": null,
+   "ParcelID": "6811060B003",
+   "State": "VA",
+   "Street_Address": "7279 TEST ST",
+   "TotalAssessedValue": 205300,
+   "TotalBldgValue": 147300,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1971,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5479 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 7,
+   "OwnerName1": "TESTOWNER 323723",
+   "OwnerName2": null,
+   "ParcelID": "6801010F012",
+   "State": "VA",
+   "Street_Address": "381 TEST ST",
+   "TotalAssessedValue": 164300,
+   "TotalBldgValue": 106300,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1959,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "7609 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 8,
+   "OwnerName1": "TESTOWNER DBB6C9",
+   "OwnerName2": "TESTOWNER 984D4D",
+   "ParcelID": "6811060B004",
+   "State": "VA",
+   "Street_Address": "4646 TEST ST",
+   "TotalAssessedValue": 188300,
+   "TotalBldgValue": 130300,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1971,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "8948 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 9,
+   "OwnerName1": "TESTOWNER 8270EA",
+   "OwnerName2": null,
+   "ParcelID": "6801020E004",
+   "State": "VA",
+   "Street_Address": "7663 TEST ST",
+   "TotalAssessedValue": 183000,
+   "TotalBldgValue": 125000,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1960,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5580 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 10,
+   "OwnerName1": "TESTOWNER 7A5473",
+   "OwnerName2": "TESTOWNER 34440F",
+   "ParcelID": "6801020E009",
+   "State": "VA",
+   "Street_Address": "490 TEST ST",
+   "TotalAssessedValue": 207600,
+   "TotalBldgValue": 149600,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1960,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "254 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 11,
+   "OwnerName1": "TESTOWNER 11AFB2",
+   "OwnerName2": null,
+   "ParcelID": "6801010A023",
+   "State": "VA",
+   "Street_Address": "1988 TEST ST",
+   "TotalAssessedValue": 193200,
+   "TotalBldgValue": 135200,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1963,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5201 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 12,
+   "OwnerName1": "TESTOWNER 994BFA",
+   "OwnerName2": "TESTOWNER 832F6C",
+   "ParcelID": "6811060B005",
+   "State": "VA",
+   "Street_Address": "8643 TEST ST",
+   "TotalAssessedValue": 187000,
+   "TotalBldgValue": 129000,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1971,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "4884 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 13,
+   "OwnerName1": "TESTOWNER 522D8F",
+   "OwnerName2": null,
+   "ParcelID": "6811060D023",
+   "State": "VA",
+   "Street_Address": "572 TEST ST",
+   "TotalAssessedValue": 194400,
+   "TotalBldgValue": 136400,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1965,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "7918 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 14,
+   "OwnerName1": "TESTOWNER CEE843",
+   "OwnerName2": null,
+   "ParcelID": "6808160C002",
+   "State": "VA",
+   "Street_Address": "1444 TEST ST",
+   "TotalAssessedValue": 376700,
+   "TotalBldgValue": 236700,
+   "TotalLandValue": 140000,
+   "YearBuilt": 1999,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "7501 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 15,
+   "OwnerName1": "TESTOWNER BD96F7",
+   "OwnerName2": null,
+   "ParcelID": "6808160B004",
+   "State": "VA",
+   "Street_Address": "3418 TEST ST",
+   "TotalAssessedValue": 247500,
+   "TotalBldgValue": 177500,
+   "TotalLandValue": 70000,
+   "YearBuilt": 1966,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "4454 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 16,
+   "OwnerName1": "TESTOWNER CBDF97",
+   "OwnerName2": "TESTOWNER C1DD24",
+   "ParcelID": "6811060D11A",
+   "State": "VA",
+   "Street_Address": "326 TEST ST",
+   "TotalAssessedValue": 148300,
+   "TotalBldgValue": 90300,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1965,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "6713 TEST ST",
+   "Address2": null,
+   "City": "N. DINWIDDIE",
+   "LandUseCode": "111",
+   "OBJECTID_12": 17,
+   "OwnerName1": "TESTOWNER BC2385",
+   "OwnerName2": "TESTOWNER DA3F1E",
+   "ParcelID": "6801010B014",
+   "State": "VA",
+   "Street_Address": "6356 TEST ST",
+   "TotalAssessedValue": 181700,
+   "TotalBldgValue": 123700,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1952,
+   "ZipCode": "23805"
+  },
+  {
+   "Address1": "7513 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 18,
+   "OwnerName1": "TESTOWNER 15E38B",
+   "OwnerName2": "TESTOWNER BEF213",
+   "ParcelID": "6811060D022",
+   "State": "VA",
+   "Street_Address": "958 TEST ST",
+   "TotalAssessedValue": 234300,
+   "TotalBldgValue": 176300,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1965,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "8718 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 19,
+   "OwnerName1": "TESTOWNER FA012C",
+   "OwnerName2": "TESTOWNER 0194B7",
+   "ParcelID": "6808160B002",
+   "State": "VA",
+   "Street_Address": "8399 TEST ST",
+   "TotalAssessedValue": 268100,
+   "TotalBldgValue": 198100,
+   "TotalLandValue": 70000,
+   "YearBuilt": 1968,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5819 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 20,
+   "OwnerName1": "TESTOWNER 284AD7",
+   "OwnerName2": "TESTOWNER 8BC348",
+   "ParcelID": "6808160B003",
+   "State": "VA",
+   "Street_Address": "7444 TEST ST",
+   "TotalAssessedValue": 246300,
+   "TotalBldgValue": 176300,
+   "TotalLandValue": 70000,
+   "YearBuilt": 1968,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "5184 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 21,
+   "OwnerName1": "TESTOWNER 9F8AB2",
+   "OwnerName2": null,
+   "ParcelID": "68101100041",
+   "State": "VA",
+   "Street_Address": "1418 TEST ST",
+   "TotalAssessedValue": 245900,
+   "TotalBldgValue": 175900,
+   "TotalLandValue": 70000,
+   "YearBuilt": 1964,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "3607 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 22,
+   "OwnerName1": "TESTOWNER DE3404",
+   "OwnerName2": null,
+   "ParcelID": "6801010D026",
+   "State": "VA",
+   "Street_Address": "4439 TEST ST",
+   "TotalAssessedValue": 185200,
+   "TotalBldgValue": 127200,
+   "TotalLandValue": 58000,
+   "YearBuilt": 1962,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "726 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 23,
+   "OwnerName1": "TESTOWNER 1086FA",
+   "OwnerName2": "TESTOWNER 858A10",
+   "ParcelID": "6701020E005",
+   "State": "VA",
+   "Street_Address": "9055 TEST ST",
+   "TotalAssessedValue": 312800,
+   "TotalBldgValue": 239800,
+   "TotalLandValue": 73000,
+   "YearBuilt": 1989,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "7744 TEST ST",
+   "Address2": "4635 TEST ST",
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "781",
+   "OBJECTID_12": 24,
+   "OwnerName1": "TESTOWNER 50425A",
+   "OwnerName2": null,
+   "ParcelID": "6702030L002",
+   "State": "VA",
+   "Street_Address": "4126 TEST ST",
+   "TotalAssessedValue": 1419500,
+   "TotalBldgValue": 880400,
+   "TotalLandValue": 539100,
+   "YearBuilt": 1991,
+   "ZipCode": "23834"
+  },
+  {
+   "Address1": "7092 TEST ST",
+   "Address2": null,
+   "City": "COLONIAL HEIGHTS",
+   "LandUseCode": "111",
+   "OBJECTID_12": 25,
+   "OwnerName1": "TESTOWNER 858BD0",
+   "OwnerName2": "TESTOWNER F48413",
+   "ParcelID": "6701020H003",
+   "State": "VA",
+   "Street_Address": "384 TEST ST",
+   "TotalAssessedValue": 309500,
+   "TotalBldgValue": 236500,
+   "TotalLandValue": 73000,
+   "YearBuilt": 1989,
+   "ZipCode": "23834"
+  }
+ ],
+ "layer": "https://services.arcgis.com/xg1QZ4hgUiwl9v6R/arcgis/rest/services/City_Of_Colonial_Heights_Published_Parcel_Map_WFL1/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -77.3882703,
+    37.2637098
+   ]
+  },
+  {
+   "centroid": [
+    -77.3931141,
+    37.2648642
+   ]
+  },
+  {
+   "centroid": [
+    -77.4007748,
+    37.264967
+   ]
+  },
+  {
+   "centroid": [
+    -77.4041237,
+    37.2649946
+   ]
+  },
+  {
+   "centroid": [
+    -77.3934329,
+    37.2649024
+   ]
+  },
+  {
+   "centroid": [
+    -77.3936888,
+    37.2649349
+   ]
+  },
+  {
+   "centroid": [
+    -77.4037792,
+    37.2650239
+   ]
+  },
+  {
+   "centroid": [
+    -77.3939429,
+    37.2649686
+   ]
+  },
+  {
+   "centroid": [
+    -77.4023517,
+    37.2650492
+   ]
+  },
+  {
+   "centroid": [
+    -77.4014733,
+    37.265049
+   ]
+  },
+  {
+   "centroid": [
+    -77.405842,
+    37.2651497
+   ]
+  },
+  {
+   "centroid": [
+    -77.3941977,
+    37.2650017
+   ]
+  },
+  {
+   "centroid": [
+    -77.3920832,
+    37.2666016
+   ]
+  },
+  {
+   "centroid": [
+    -77.3800197,
+    37.266517
+   ]
+  },
+  {
+   "centroid": [
+    -77.3823413,
+    37.2665071
+   ]
+  },
+  {
+   "centroid": [
+    -77.3948579,
+    37.2666842
+   ]
+  },
+  {
+   "centroid": [
+    -77.4024694,
+    37.2666967
+   ]
+  },
+  {
+   "centroid": [
+    -77.3923213,
+    37.2666621
+   ]
+  },
+  {
+   "centroid": [
+    -77.3830025,
+    37.2665901
+   ]
+  },
+  {
+   "centroid": [
+    -77.3826612,
+    37.2665701
+   ]
+  },
+  {
+   "centroid": [
+    -77.3846384,
+    37.2665686
+   ]
+  },
+  {
+   "centroid": [
+    -77.4052226,
+    37.2667541
+   ]
+  },
+  {
+   "centroid": [
+    -77.4031348,
+    37.26971
+   ]
+  },
+  {
+   "centroid": [
+    -77.3985327,
+    37.2692201
+   ]
+  },
+  {
+   "centroid": [
+    -77.4013527,
+    37.2697136
+   ]
+  }
+ ],
+ "where": "(ParcelID IS NOT NULL AND OwnerName1 IS NOT NULL) AND (1=1)"
+}
