@@ -11,7 +11,8 @@ was cut. The map box matches the END of the map number ('1' finds 001, 011, 101)
 the start of the name, so a cut answer is asked again with one more character to the left, and a
 whole map that is still cut is split by owner name. Every bill seen in a cut answer must come back
 in the smaller ones: a few late ones that do not are counted as hidden, more than a few refuse the
-partition, as do over MAX_GONE of all bills (this year's leave the list as people pay).
+partition, as do over MAX_GONE of all bills (this year's leave the list as people pay). A bill with
+no map number (6 of Loudon's 3,992) is in no partition.
 
 Some bills' own pages answer HTTP 500 (Trousdale's of 2016-2018, on 2026-12-23). Those bills are
 kept with what the list shows: owner, address, amount. They get no parcel: the list prints
@@ -56,7 +57,9 @@ HEADS = ("Owner/Co-Owner", "Property Address", "Receipt Number", "Receipt Year",
          "Group", "Parcel", "Sl", "Subdivision")  # fmt: skip
 MAX_ROWS = 500
 MAP_CHARS = string.digits + string.ascii_uppercase + "-"
-NAME_CHARS = string.ascii_uppercase + string.digits + " &'.,-(#/\"*"
+# A name search with a space loses its map filter, and one with an apostrophe is an error on the
+# site, so neither is sent.
+NAME_CHARS = string.ascii_uppercase + string.digits + '&.,-(#/"*'
 MAX_NAME = 8  # characters of an owner's name tried before a slice is given up
 MAX_LOST = 0.01  # share of a partition's late bills that may show only in a cut answer (or 2)
 MAX_GONE = 0.05  # the same, of all its bills: this year's are being paid while we read
@@ -146,7 +149,7 @@ class _Search:
         text = page.decode("utf-8", "replace")
         rows = search_rows(text)
         for row in rows:
-            if not row["map"].endswith(map_end):
+            if not row["map"].upper().endswith(map_end):
                 raise TrusteeError(f"map {row['map']!r} does not end in {map_end!r}")
         if rows:
             self.updated = as_of(text)
@@ -170,8 +173,6 @@ class _Search:
         if len(start) >= MAX_NAME:
             raise TrusteeError(f"map {map_end}: over {MAX_ROWS} bills for one owner name")
         for c in NAME_CHARS:
-            if start and c == " " and start.endswith(" "):
-                continue
             if not self.ask(map_end, start + c):
                 self.by_owner(map_end, start + c)
 

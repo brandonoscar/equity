@@ -65,8 +65,8 @@ class Site:
         assert fields["showAll"] == "on"
         end, start = fields["search[6]"], fields["search[15]"]
         self.asked.append((end, start))
-        hits = [b for b in self.bills
-                if b["map"].endswith(end) and b["owner"].upper().startswith(start)]  # fmt: skip
+        named = [b for b in self.bills if b["owner"].upper().startswith(start)]
+        hits = [b for b in named if b["map"].upper().endswith(end)]
         hits = sorted(hits, key=lambda b: -b["year"])[: self.odd.get("cap", 500)]
         rows = "".join(
             f"<tr><td>{b['owner']}</td><td>9 TEST ST</td><!--<td>x</td>--><td>{b['id']}</td>"
@@ -95,6 +95,14 @@ def test_a_cut_answer_is_split_by_map_then_by_owner() -> None:
     assert ("010", "B") in site.asked
     assert ("120", "A") not in site.asked  # that map came back whole
     assert site.opened == [1001, 1000]
+
+
+def test_searches_the_site_cannot_answer_are_not_sent() -> None:
+    bills = [_bill(i, "010", f"S{'ABC'[i % 3]} TEST", 2025) for i in range(1, 700)]
+    site = Site([*bills, _bill(900, "01o", "TESTOWNER A", 2025)])
+    found = export_unpaid(site, URL, {"entity": "TEST", "ends": "0O"})
+    assert (len(found.content.splitlines()), found.hidden) == (701, 0)  # '01o' is map 01O
+    assert not [o for _, o in site.asked if " " in o or "'" in o]
 
 
 def test_only_unpaid_bills_past_march_1_are_kept() -> None:
