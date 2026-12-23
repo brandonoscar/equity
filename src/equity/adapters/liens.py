@@ -62,9 +62,11 @@ Config keys:
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
                       column), rotate (true: a page printed sideways, lines running down the
-                      page), drop (a regex: lines matching it, e.g. a repeated header, are
-                      not read), carry ({name: regex}: a section heading such as 'City of
-                      X'; each block gets the groups of the last line matching it before
+                      page), pages (a regex: only pages whose text matches it are read,
+                      e.g. the unpaid-tax list inside a town's annual report), drop (a
+                      regex: lines matching it, e.g. a repeated header, are not read),
+                      carry ({name: regex}: a section heading such as 'City of X'; each
+                      block gets the groups of the last line matching it before
                       the block's start, and those lines are not read), regions ({name:
                       [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
                       line_sep, as another text: a field written {region, pattern} is read
@@ -922,7 +924,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")), spec.get("pages"))
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -989,13 +991,21 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(pdf: bytes, columns: Any, rotate: bool, pages: Any = None) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
+    column). pages: a regex; only pages whose text (in reading order)
+    matches it are read."""
     texts = page_texts(pdf)
+    if pages:
+        wanted = re.compile(str(pages), re.IGNORECASE)
+        by_page: dict[int, list[str]] = {}
+        for t in sorted(texts, key=lambda t: (-round(t.y), t.x)):  # as read, not as stored
+            by_page.setdefault(t.page, []).append(t.text)
+        keep = {n for n, runs in by_page.items() if wanted.search(" ".join(" ".join(runs).split()))}
+        texts = [t for t in texts if t.page in keep]
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
     head = re.compile(str(columns)) if columns else None

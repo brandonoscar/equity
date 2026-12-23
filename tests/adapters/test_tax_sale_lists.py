@@ -274,6 +274,17 @@ def test_pdf_blocks_read_a_sideways_fixed_width_report() -> None:
     assert rows[1:] == [["1", "DOE", "12 MAIN"], ["2", "ROE", "5 OAK"]]
 
 
+def test_pdf_blocks_read_only_the_pages_asked_for() -> None:
+    """pages: a list inside a longer report is read from its own pages; a page whose text does
+    not match gives no rows."""
+    lines = [(40, 750, "2025 Outstanding"), (120, 750, "Taxes"),
+             (40, 700, "DOE JANE"), (300, 700, "10.00")]  # fmt: skip
+    spec = {"start": r"[0-9]\.[0-9]{2}$", "run_sep": " ", "pages": "outstanding taxes",
+            "fields": {"owner": r"^(.+?) [0-9.]+$", "due": r"([0-9.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [["DOE JANE", "10.00"]]
+    assert pdf_block_rows(_pdf(lines), {**spec, "pages": "tax liens"})[1:] == []
+
+
 def test_erie_in_rem_fixture_links_parcels_by_swis_sbl() -> None:
     out = _fixture_rows("ny.erie.in_rem_delinquent_taxes")
     inst = [r for t, r in out if t == "instrument"]
