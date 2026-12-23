@@ -84,6 +84,13 @@ _ROW = re.compile(
 )
 _SHOWING = re.compile(r"Showing (\d+) to (\d+)")
 _NEXT = re.compile(r"id=\"nextPaginationLink\"[^>]*wicketAjaxGet\('([^']+)'")
+# When a day's rows fill the last page, its "Next" link leads to an empty page: the page the
+# pager says it is on is its last, the row count is blank and "Next" is no longer a link.
+_EMPTY_LAST = re.compile(
+    r'(?s)<div class="data-table-status" id="\w+">\s*</div>.*?'
+    r'<option selected="selected" value="\d+">(\d+)</option>\s*</select>\s*'
+    r'<span class="btn btn-link" id="nextPaginationLink">'
+)
 _HEADER = re.compile(
     r"Case Type:(.*?)Case Status:(.*?)File Date:\s*(\d{1,2}/\d{1,2}/\d{4})", re.DOTALL
 )
@@ -121,6 +128,12 @@ def result_page(page: str) -> tuple[int, int, dict[str, str], str | None]:
         cases.setdefault(number, link)
     after = _NEXT.search(page)
     return first, last, cases, html.unescape(after.group(1)) if after else None
+
+
+def ends_before(page: str, number: int) -> bool:
+    """Whether `page` is the empty page a full last page links to, as page `number`."""
+    said = _EMPTY_LAST.search(page)
+    return said is not None and int(said.group(1)) == number and not _ROW.search(page)
 
 
 def judgment_entry(day: str, raw: str) -> dict[str, str] | None:
@@ -229,10 +242,13 @@ class CourtViewMunicipal(CaseLook):
         page = self._page(self.client.post_bytes(self._url(action), body.encode(), FORM_POST))
         if "No records found" in page:
             return 0, {}
-        total, cases, after = 0, dict[str, str](), "first"
+        total, pages, cases, after = 0, 0, dict[str, str](), "first"
         while after:
+            pages += 1
             if total:
                 page = self._get(self._url(RESULTS + after))
+                if ends_before(page, pages):
+                    break
             first, last, found, link = result_page(page)
             if first != total + 1:
                 raise SessionLost(f"rows {first} to {last} after row {total}")

@@ -35,6 +35,15 @@ SHELL = "<title>eServices</title>"
 PER_PAGE = 25
 
 
+# the page after a full last page, as the live site sends it (2026-11-30, 25 rows)
+EMPTY_LAST = """<table><tbody id="grid"></tbody></table>
+<div class="data-table-status" id="id1b2"></div> </div> <div class="data-table-pagination">
+<a class="btn btn-link" id="prevPaginationLink" href="#">&laquo; Previous</a>
+<select name="pageDropDown" id="id1b3"> <option value="0">1</option>
+<option selected="selected" value="1">{number}</option> </select>
+<span class="btn btn-link" id="nextPaginationLink"><em>Next &raquo;</em></span>"""
+
+
 def cookie(value: str) -> http.cookiejar.Cookie:
     return http.cookiejar.Cookie(
         0, "S", value, None, False, "dockets.auglaizecounty.org", True, False, "/", True, True,
@@ -89,6 +98,8 @@ class Site:
 
     def list_page(self, start: int) -> str:
         shown = self.rows[start : start + PER_PAGE]
+        if start and not shown:
+            return EMPTY_LAST.format(number=start // PER_PAGE + 1)
         rows = "".join(
             f'<td id="grid~row-{i}~cell-3" class="x"><a href="?x=case{n.replace(" ", "")}" '
             f'id="g"><i id="i"></i>{n}</a></td><td id="grid~row-{i}~cell-9">01/02/1960</td>'
@@ -97,7 +108,7 @@ class Site:
         end = start + len(shown)
         after = (
             f"""<a id="nextPaginationLink" href="#" onclick="var w=wicketAjaxGet('?x=page{end}',"""
-            'function() { })">Next</a>' if end < len(self.rows)
+            'function() { })">Next</a>' if len(shown) == PER_PAGE
             else '<span id="nextPaginationLink">Next</span>'
         )  # fmt: skip
         return f"{rows}<div>Showing {start + 1} to {end}</div>{after}"
@@ -230,6 +241,15 @@ def test_every_page_of_a_day_is_read_before_a_case_is_opened() -> None:
     assert len(rows["judgment"]) == 31 and "data_issue" not in rows
     opened = [i for i, x in enumerate(site.asked) if "x=case" in x]
     assert [i for i, x in enumerate(site.asked) if "x=page" in x] == [opened[0] - 2, opened[0] - 1]
+
+
+def test_a_day_that_fills_its_last_page_ends_at_the_empty_page() -> None:
+    site = Site({})
+    site.rows = [f"2019 CVF {i}" for i in range(2 * PER_PAGE)]
+    total, cases = site.adapter(MUNICIPAL).day_cases(date(2019, 6, 4))
+    assert (total, len(cases)) == (2 * PER_PAGE, 2 * PER_PAGE)
+    assert not cv.ends_before(EMPTY_LAST.format(number=2), 3)
+    assert not cv.ends_before(site.list_page(0), 1)
 
 
 def test_a_page_without_its_rows_is_an_error() -> None:
