@@ -287,8 +287,9 @@ class EagleWeb(DayIndexAdapter):
             url = f"{eagle}viewDoc.jsp?node={r['node']}"
             resp = self.client.get(url)
             text = resp.content.decode("utf-8", "replace")
-            if resp.status >= 500 and challenge_marker(text) is None:
-                # One document's page fails (Box Elder's DOC1746S29: HTTP 500): the document
+            if (resp.status == 404 or resp.status >= 500) and challenge_marker(text) is None:
+                # One document's page fails (Box Elder's DOC1746S29: HTTP 500, DOC1746S30:
+                # 404; a 403 or 429 still stops the build): the document
                 # is kept from its result row (number, type, day) with a data issue, not
                 # retried; too many such pages refuse the day below.
                 failed += 1

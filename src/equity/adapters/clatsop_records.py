@@ -141,7 +141,7 @@ class ClatsopRecords(DayIndexAdapter):
     def _letter(self, prefix: str, day: date) -> tuple[list[Mapping[str, Any]], int]:
         """Every row whose last name starts with `prefix`, and the searches asked. An answer at
         the cap is asked again one character deeper (A: AA .. A/); the deeper answers must
-        hold every row of the capped one, else a name continues with a character not asked
+        hold every instrument of the capped one, else a name continues with a character not asked
         and the day is refused, not loaded short."""
         rows = self._ask(prefix, day)
         if len(rows) < CAP:
@@ -155,8 +155,10 @@ class ClatsopRecords(DayIndexAdapter):
             got, n = self._letter(prefix + c, day)
             deeper += got
             asked += n
-        have = {json.dumps(r, sort_keys=True, default=str) for r in deeper}
-        if any(json.dumps(r, sort_keys=True, default=str) not in have for r in rows):
+        # By instrument: a row's `id` is the answer's own row number and differs between
+        # searches; an instrument comes with all its parties in any search that finds it.
+        have = {r.get("instrument_id") for r in deeper}
+        if any(r.get("instrument_id") not in have for r in rows):
             raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
                                 "cap and the split searches miss some of its rows")  # fmt: skip
         return deeper, asked
