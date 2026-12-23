@@ -1354,6 +1354,11 @@ def test_epoch_milliseconds_before_1970_are_read() -> None:
     assert _date(-2208988800000) == date(1900, 1, 1)
     assert _date(-631152000000) == date(1950, 1, 1)
     assert _date(1700000000000) == date(2023, 11, 14)
+    assert _date(46587600000) == date(1971, 6, 24)  # 1966 to 1973 has fewer digits
+    assert _date(-46587600000) == date(1968, 7, 10)
+    assert _date(5288400000) == date(1970, 3, 3)
+    assert _date(1700000000) is None  # epoch seconds
+    assert _date(20240131) is None  # yyyymmdd is read by date_format
     assert _date(-5) is None  # a small number is neither a year nor epoch milliseconds
 
 

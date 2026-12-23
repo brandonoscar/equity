@@ -628,7 +628,10 @@ def _date(value: Any) -> date | None:
         v = int(value)
         if 1800 <= v <= 2200:
             return date(v, 1, 1)
-        if abs(v) > 10**11:  # epoch milliseconds; negative before 1970 (deeds back to 1880)
+        # Epoch milliseconds; negative before 1970 (deeds back to 1880). 1966 to 1973 has fewer
+        # digits. Within four months of 1970 a number could be epoch seconds, so only a whole
+        # hour, as a day's midnight is, counts there.
+        if abs(v) >= 10**10 or (abs(v) > 10**8 and v % 3_600_000 == 0):
             try:
                 return (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=v)).date()
             except (OverflowError, OSError, ValueError):
