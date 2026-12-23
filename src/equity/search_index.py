@@ -215,6 +215,10 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
+-- value it is, never a recorded mortgage.
+CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
+    listed_as VARCHAR, listing_kind VARCHAR, tax_year INTEGER, observed_on DATE);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -762,6 +766,7 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
+             ("lender_listings", "parcel_uid"),
              ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
@@ -1252,6 +1257,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "lender_listings": ("parcel_lender_listing", ("source_id", "parcel_uid", "listed_as",
+                        "listing_kind", "tax_year", "observed_on"), ()),
     "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),

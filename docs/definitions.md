@@ -347,6 +347,27 @@ means the institution is exempt from reporting the field.
 | `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
 | `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
 
+### Lender named on the tax roll (`parcel_lender_listing`; V0061)
+The bank, mortgage company or tax service a parcel's tax or assessment roll names, one row per
+parcel, as published. Rolls keep it so the bill reaches whoever pays it out of a mortgage escrow
+account. It is **not a recorded mortgage**: the roll prints no amount, date, borrower or document
+number, so it never enters net equity or a lien stack. No row means the roll names nobody, which
+is not "no mortgage": an owner can have a mortgage and pay the taxes directly. The name is
+usually the company that pays taxes for the lender, not the lender.
+
+| Column | Definition |
+|---|---|
+| `listed_as` | the published value (runs of spaces made one) |
+| `listing_kind` | `tax_service`: starts with a company name in `config/lender_listings.yaml` `tax_service_names` (CoreLogic / Cotality, Lereta, ...) or contains "TAX SERVICE". `lender_name`: any other name with one of its `lender_words` (bank, savings, credit union, mortgage, loan, ...) and none of its `not_lender_phrases` (land bank, ...). `code`: the source prints codes it does not explain, and the value is not a tax service's name (New York: each town's own codes; a run of nines may be a town's "other bank"). `none_stated`: the publisher says there is no lender (Cuyahoga `NO LENDER`). `other_name`: any other name; often the owner, a manager or a public body that gets its own bill, and sometimes a lender whose name has none of the words |
+| `source_field` | the publisher's column (`lender`, `MORTGAGE_COMPANY`, `MORTGAGECO`, `bank`) |
+| `tax_year` | the roll year the source gives, else empty |
+| `observed_on` | the first date we saw this value; a changed value supersedes the row |
+
+Values that only fill the column (zeros, `NONE`, "UNDELIVERABLE TAX BILL"; each config's `filler`)
+give no row. Sources: `ny.local_rolls.parcels`, `oh.cuyahoga.parcels`, `oh.stark.parcels`,
+`dc.statewide.parcels`; what each publisher says about its column is in its config. A search for
+parcels whose roll names a lender while no open mortgage is loaded is a search, not a stored flag.
+
 ### Tax-sale stages (`tax_sale_event`; V0006)
 
 What a tax-sale list loaded as a lien source (`tax_sale_events` in its `config/liens/` file,

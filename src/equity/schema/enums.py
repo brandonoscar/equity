@@ -493,6 +493,14 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "lots_proposed",
         "units_proposed",
     ),
+    # V0061: what a tax roll's bank / lender column holds (adapters/lender_listing.py).
+    ("parcel_lender_listing", "listing_kind"): (
+        "tax_service",
+        "lender_name",
+        "code",
+        "none_stated",
+        "other_name",
+    ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,
     # V0038: the subject and point of a flood zone assignment (equity.flood_zones).

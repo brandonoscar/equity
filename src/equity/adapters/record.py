@@ -71,6 +71,8 @@ def main(argv: list[str]) -> int:
         config = getattr(adapter, "config", None)
         get = getattr(config, "get", None)  # a lien config: skip_names lists placeholders
         skips = get("skip_names", []) if callable(get) else []
+        hook = getattr(cls, "fixture_placeholders", None)
+        skips = [*skips, *(hook() if callable(hook) else ())]
         keep = frozenset(str(s).strip().upper() for s in skips)
         data = scrub(json.loads(fetched.content), pii, keep)
     name = "_".join(f"{k}-{v.replace('/', '')}" for k, v in sorted(params.items())) or "sample"

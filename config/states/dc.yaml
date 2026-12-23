@@ -23,6 +23,9 @@ fields:
   bldg_value: PHASEBUILD        # "Current Build"
   total_value: ASSESSMENT       # "Current Assessed Value Total"
   tax_year: CY1YEAR             # "Current Year Description" (e.g. "2026")
+# 'Mortgage Company' (the table's own alias): 61 names on 2026-12-23: CoreLogic 108,209 lots,
+# Lereta 8,596; most of the rest are owners or managers of large buildings, and a few people.
+lender_listing: {field: MORTGAGECO, values: names}
 value_basis: "PHASELAND/PHASEBUILD/ASSESSMENT = OCFO current-year assessed land, building and total (source aliases 'Current Land', 'Current Build', 'Current Assessed Value Total'); NEWTOTAL (proposed) and CAPCURR (capped assessment) not mapped; tax year = CY1YEAR"
 terms:
   url: https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Property_and_Land/MapServer/53/metadata

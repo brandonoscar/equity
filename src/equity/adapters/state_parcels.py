@@ -81,6 +81,7 @@ from equity.adapters.base import Fetched, FetchRequest, HealthReport, Normalized
 from equity.adapters.building import PARCEL_COLUMNS as BUILDING_COLUMNS
 from equity.adapters.building import parcel_facts
 from equity.adapters.http import PoliteClient
+from equity.adapters.lender_listing import LenderListing, lender_listing
 from equity.adapters.parcel_location import (
     LOCATION_MODES,
     location,
@@ -278,6 +279,8 @@ class StateConfig:
     # docstring); None = none requested (or lat/lon/point columns, which need no request).
     location: str | None = None
     keep_polygon: bool = False
+    # The bank / lender / mortgage-company column of the roll (adapters/lender_listing.py).
+    lender_listing: LenderListing | None = None
 
     def layer(self, index: int) -> LayerSpec:
         return self.layers[index] if self.layers else LayerSpec(self.layer_url)
@@ -300,6 +303,8 @@ class StateConfig:
     @property
     def source_fields(self) -> tuple[str, ...]:
         names = {self.order_by}
+        if self.lender_listing is not None:
+            names.add(self.lender_listing.field)
         names |= {v for v in self.fields.values() if isinstance(v, str)}
         names |= {str(x) for v in self.fields.values() if isinstance(v, list) for x in v}
         names |= {str(v["year_of"]) for v in self.fields.values()
@@ -333,6 +338,9 @@ class StateConfig:
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict) and "join" in spec:
                 mapped |= {str(x) for x in spec["join"]}
+        # a named "lender" is sometimes the owner or another person
+        if self.lender_listing is not None and self.lender_listing.values == "names":
+            mapped.add(self.lender_listing.field)
         return tuple(sorted(mapped | set(self.extra_pii)))
 
 
@@ -418,7 +426,19 @@ def load_config(path: Path) -> StateConfig:
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
+        lender_listing=_lender_listing(path.name, data.get("lender_listing")),
     )
+
+
+def _lender_listing(name: str, spec: Any) -> LenderListing | None:
+    if spec is None:
+        return None
+    if not isinstance(spec, dict):
+        raise StateConfigError(f"{name}: lender_listing is a mapping")
+    try:
+        return lender_listing(spec)
+    except ValueError as exc:
+        raise StateConfigError(f"{name}: lender_listing {exc}") from exc
 
 
 def _check_location(name: str, data: Mapping[str, Any]) -> None:
@@ -876,6 +896,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                                party_id=party_id, deed_book=book, deed_page=page,
                                owner_type=owner_type, observed_on=observed)  # fmt: skip
             yield from self._last_deed(ctx, a, uid, local_id, observed)
+            yield from self._lender(ctx, a, uid, observed)
             as_retrieved = self._as_retrieved
             year_raw = str(observed.year) if as_retrieved else _text(self._get(a, "tax_year"))
             values = {
@@ -894,6 +915,27 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                                    valid_from=start,
                                    homestead=parse_homestead(self._get(a, "homestead")),
                                    **values)  # fmt: skip
+
+    def _lender(
+        self, ctx: RecordContext, a: Mapping[str, Any], uid: str, observed: date
+    ) -> Iterator[NormalizedRow]:
+        """The bank, mortgage company or tax service the roll names, when the config maps one."""
+        spec = self.config.lender_listing
+        read = spec.read(a.get(spec.field)) if spec is not None else None
+        if spec is None or read is None:
+            return
+        listed_as, kind = read
+        year = (_text(self._get(a, "tax_year")) or "").split(".")[0]
+        yield ctx.fact("parcel_lender_listing", parcel_uid=uid, listed_as=listed_as,
+                       listing_kind=kind, source_field=spec.field,
+                       tax_year=int(year) if year.isdigit() and 1800 <= int(year) <= 2200 else None,
+                       observed_on=observed)  # fmt: skip
+
+    @classmethod
+    def fixture_placeholders(cls) -> tuple[str, ...]:
+        """Values of a pseudonymized column that name nobody (a tax service, 'NO LENDER')."""
+        spec = cls.config.lender_listing
+        return spec.public_values if spec is not None else ()
 
     def _building(self, a: Mapping[str, Any], observed: date) -> dict[str, Any]:
         """Building and land facts (equity.adapters.building) from the mapped fields. A year
