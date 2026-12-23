@@ -42,6 +42,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
 | MO | `mo.st_louis_city.property_sales` | St. Louis City | every sale | 2009 to 2026-07 | 111,969 | none | `MO` |
+| MO | `mo.saline.last_deed` | Saline County | last deed of each parcel | 1902 on | 15,573 (loaded 2026-12-23; no price) | none | not read (no run has a Saline owner layer) |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |

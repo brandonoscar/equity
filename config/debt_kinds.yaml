@@ -575,10 +575,12 @@ sources:
   de.new_castle.sheriff_sales: foreclosure
   de.sussex.sheriff_sales: foreclosure
   ks.linn.tax_sale: tax_delinquency
+  ks.leavenworth.tax_sale: tax_delinquency
   mo.butler.tax_sale: tax_delinquency
   mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
+  nd.eddy.tax_foreclosure: tax_delinquency
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency
   nj.atlantic.sheriff_sales: foreclosure

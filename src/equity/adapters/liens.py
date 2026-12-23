@@ -76,6 +76,9 @@ Config keys:
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
+  html_text_rows      html: {names, row, more}: a list typed as spaced text, one record per
+                      line that `row` matches (one group per name); the lines right after it
+                      that `more` matches continue its first column
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
@@ -884,6 +887,30 @@ def html_blocks(content: bytes, names: list[str],
     return [list(names), *rows]
 
 
+def html_text_rows(content: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """html_text_rows: a list typed as spaced text on a web page. A header row and one row per
+    text line that `row` matches (one group per name in `names`); a line right after a row that
+    `more` matches is the rest of the row's first column."""
+    names = [str(n) for n in spec["names"]]
+    row_re = re.compile(str(spec["row"]))
+    more = re.compile(str(spec["more"])) if spec.get("more") else None
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", content.decode("utf-8", "replace"))
+    text = " ".join(text.replace("&nbsp;", "\xa0").splitlines())
+    text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"(?i)<(br|/p|/div)\b[^>]*>", "\n", text)))
+    rows: list[list[str]] = []
+    open_row = False
+    for line in text.split("\n"):
+        m = row_re.search(line)
+        if m:
+            rows.append([" ".join(g.split()) for g in m.groups("")])
+        elif open_row and more and more.search(line):
+            rows[-1][0] += " " + " ".join(line.split())
+        elif not line.strip():
+            continue
+        open_row = bool(m) or (open_row and bool(more and more.search(line)))
+    return [names, *rows]
+
+
 def notice_text(pdf: bytes) -> str:
     """A PDF's text line by line, the runs of a line joined with no space added: a word
     processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
@@ -1638,6 +1665,8 @@ class LienAdapter(Adapter):
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
+            if cfg.get("html_text_rows"):
+                table = html_text_rows(content, cfg["html_text_rows"])
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)

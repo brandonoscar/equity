@@ -2363,7 +2363,8 @@ STATES: dict[str, dict[str, Any]] = {
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
-    "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
+    "ND": {"debtors": ["nd.eddy.tax_foreclosure"], "owners": ["nd.statewide.parcels"],
+           "courts": FEDERAL_COURTS},
     # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
     "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
            "courts": FEDERAL_COURTS},
@@ -2448,7 +2449,7 @@ STATES: dict[str, dict[str, Any]] = {
     "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
                                "il.whiteside.parcels", "il.winnebago.parcels"]},
-    "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
+    "KS": {"debtors": ["ks.leavenworth.tax_sale", "ks.linn.tax_sale", "ks.wyandotte.tax_sale",
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",

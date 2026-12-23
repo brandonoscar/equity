@@ -11,7 +11,7 @@ equity.adapters.liens) plus:
                   '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
                   year). An mdy date in a source read whole (a file api,
                   single_partition, partition none or oid) needs no window and any api works.
-                  Four more text forms have no year window, so a source using one on its
+                  More forms have no year window, so a source using one on its
                   date_field must be read whole (partition oid or none, a file api):
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
@@ -22,6 +22,9 @@ equity.adapters.liens) plus:
                     mmddyy       '112024' (Pennington County SD): 19yy when 20yy has not come
                                  yet; otherwise 20yy only when the document number named in
                                  century_field starts with that year, else no date
+                    epoch_ms     milliseconds since 1970, every value: the plain reader skips
+                                 numbers under 10**11 (1966-11-01 to 1973-03-03), which other
+                                 layers use for things that are not dates
   century_field   {field: number field}: for mmddyy, the document number whose first four
                   digits are the recording year (202413302)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
@@ -40,7 +43,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -56,13 +59,15 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js", "mmddyy")
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js", "mmddyy",
+                "epoch_ms")  # fmt: skip
 WHOLE_ONLY_FORMATS = (
     "mmddyyyy",
     "dd-mon-yyyy",
     "mon d yyyy",
     "js",
     "mmddyy",
+    "epoch_ms",
 )  # no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
@@ -112,9 +117,20 @@ def _iso(year: str, month: int, day: str) -> str | None:
 
 def text_date(value: Any, fmt: str) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
-    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy), a JavaScript date (js);
-    anything else (blank, '00000000', another form) -> None."""
+    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy), a JavaScript date (js),
+    milliseconds since 1970 (epoch_ms); anything else (blank, another form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
+    if fmt == "epoch_ms":
+        if not re.fullmatch(r"-?[0-9]+(\.0+)?", text):
+            return None
+        try:
+            return (
+                (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=float(text)))
+                .date()
+                .isoformat()
+            )
+        except OverflowError:
+            return None
     if fmt == "js":
         try:
             at = datetime.strptime(text.split(" (")[0].strip(), "%a %b %d %Y %H:%M:%S GMT%z")

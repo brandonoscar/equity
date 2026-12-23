@@ -216,6 +216,48 @@ def test_mo_butler_and_macon_tax_sales_read_the_owner_before_the_parcel_number()
         assert {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
 
 
+def test_spaced_text_rows_of_a_web_page() -> None:
+    """Eddy County ND types its foreclosure list as text spaced with &nbsp;: a description's
+    second line joins its row, and headings and city names are not rows."""
+    from equity.adapters.liens import html_text_rows
+
+    cfg = load_lien_config(LIENS_DIR / "nd.eddy.tax_foreclosure.yaml")
+    gap = "&nbsp; " * 4
+    page = f"""<p>PROPERTY{gap}NAME{gap}AMOUNT</p>
+    <p>Lot 1, Block 2{gap}JOHN DOE{gap}1,010.00&nbsp;<br>
+    Section 9, T1N, R2W</p><p>City of Sample</p><p>Lots 3 &amp; 4{gap}ACME LLC{gap}20.00</p>
+    <p>Given on July 14, 2026.</p>"""
+    head, *rows = html_text_rows(page.encode(), cfg["html_text_rows"])
+    assert head == ["legal", "owner", "amount"]
+    assert rows == [["Lot 1, Block 2 Section 9, T1N, R2W", "JOHN DOE", "1,010.00"],
+                    ["Lots 3 & 4", "ACME LLC", "20.00"]]  # fmt: skip
+    inst = [r for t, r in _fixture_rows("nd.eddy.tax_foreclosure") if t == "instrument"]
+    assert len(inst) == 41 and {str(r["recorded_on"]) for r in inst} == {"2026-07-14"}
+
+
+def test_leavenworth_auction_pages() -> None:
+    """One page per parcel: the judgment amount, the owner and the parcel number, each dated by
+    the auction day on the title page."""
+    cfg = load_lien_config(LIENS_DIR / "ks.leavenworth.tax_sale.yaml")
+    lines = ["Auction Date: ", "June 15, 2026", "Cause of Action No.  01",
+             "CAMA No: 001 - 02 - 0 - 03 - 04 - 005.00 - 0 Tax ID No: 1 - 00001 "
+             "Tax Lien Judgment: $ 1,010.00", "Owner(s) of Record:  JOHN DOE & ANN ROE",
+             "Approximate Property Address: 9 MAIN ST SAMPLE 60000", "Legal Description: LOT 1",
+             "Cause of Action No.  03",
+             "CAMA No: 001-02-0-03-04-006.00-0 Tax ID No: 1 - 00002 Tax Lien Judgment: $ 20.00",
+             "Owner(s) of Record:  ACME LLC", "Approximate Property Address: 0 MAIN ST",
+             "Legal Description: LOT 2"]  # fmt: skip
+    page = [(27, 700 - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["cause"], r["owner"], r["judgment"], r["auction"]) for r in got] == [
+        ("01", "JOHN DOE & ANN ROE", "1,010.00", "June 15 2026"),
+        ("03", "ACME LLC", "20.00", "June 15 2026"),
+    ]  # fmt: skip
+    inst = [r for t, r in _fixture_rows("ks.leavenworth.tax_sale") if t == "instrument"]
+    assert len(inst) == 11 and {str(r["recorded_on"]) for r in inst} == {"2026-06-15"}
+
+
 def test_rowspan_cells_fill_the_rows_below() -> None:
     """A taxpayer's rank, tax type and total are printed once over its warrants (rowspan);
     each warrant row gets them, and abbreviated month names read as dates."""
