@@ -1,0 +1,42 @@
+source_id: wi.columbia.sheriff_sales
+state: WI
+county_fips: "55021"
+# Columbia County WI Sheriff's Office sales page: the foreclosure sales now listed (5 on
+# 2026-12-23), each with the sale date, court case number, caption ('BANK v. OWNER') and
+# property address. A Wisconsin sheriff's sale follows a circuit court's judgment of
+# foreclosure (Wis. Stat. 846.16): one EXECUTION per case, dated by the sale, and a
+# forced_sale with the status the page prints. No judgment amount is printed; the lender's
+# attorney and phone stay in the source record. Current sales only: each poll is a snapshot.
+# Debt kind: foreclosure.
+adapter_version: "2"
+api: html
+url: https://www.co.columbia.wi.us/columbiacounty/sheriff/Sheriffs-Office/Foreclosures
+html_tables:
+  names: [listing, case_number, caption, address, attorney, posting, tax_link]
+  require: {listing: '^\d{1,2}[/-]\d{1,2}[/-]\d{4}', case_number: '\d'}
+regex_fields:
+  sale_date: {field: listing, pattern: '^(\S+)'}
+us_dates: [sale_date]
+address_split: {field: address, prefix: prop_, form: street_city}
+caption_field: caption
+skip_names: [ET AL, Et Al, et al]
+date_field: sale_date
+uid: case_number
+doc_type: EXECUTION
+doc_type_raw: Columbia County WI sheriff's sale
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {field: listing, map: {'cancel': cancelled, 'adjourn|postpone': postponed}, default: scheduled, unmatched: scheduled}
+parties:
+  - role: debtor
+    name: caption_defendant
+    address: {line1: prop_line1, city: prop_city, state_const: WI, zip: prop_zip}
+  - {role: creditor, name: caption_plaintiff}
+extra_pii: [address, caption, attorney]
+terms:
+  url: https://www.co.columbia.wi.us/columbiacounty/sheriff/Sheriffs-Office/Foreclosures
+  summary: "Columbia County WI Sheriff's public page, no login, CAPTCHA or fee on it. No terms of use are linked from the page (read 2026-12-23). robots.txt allows it."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
