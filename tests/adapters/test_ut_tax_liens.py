@@ -89,7 +89,7 @@ def test_every_file_is_read_under_its_county() -> None:
         (_a("1")[:100], "not as published"),
         (_a("1", "Q") + "\n" + _n("1", "TESTOWNER"), "a warrant is not as published"),
         (_a("1", dates="26-1-1") + "\n" + _n("1", "TESTOWNER"), "not YYMMDD"),
-        ("\n".join([_a("1"), *(_n("1", f"TESTOWNER {i}") for i in range(5))]), "names 5 debtors"),
+        ("\n".join([_a("1"), *(_n("1", f"TESTOWNER {i}") for i in range(11))]), "names 11 debtors"),
     ],
 )
 def test_a_changed_layout_is_refused_without_showing_the_record(text: str, message: str) -> None:

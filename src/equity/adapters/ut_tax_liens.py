@@ -36,7 +36,7 @@ from decimal import Decimal
 
 from equity.adapters.gsa_search import Client, Export
 
-NAMES = 4  # debtors a warrant may name here
+NAMES = 10  # debtors a warrant may name here (7 seen)
 _DEBTOR = ("Name", "Kind", "Street", "City", "State", "Zip")
 FIELDS = ("Court", "Case Number", "County", "Status", "Warrant Number", "Cause", "Amount",
           "Docketed", "Released", "File",
