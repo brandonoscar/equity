@@ -115,7 +115,7 @@ rules:
   # Santa Cruz and Imperial CA excess proceeds, one list a sale,
   # Franklin OH foreclosure sale proceeds, Grady GA excess funds, Calhoun SC overages,
   # Arkansas statewide excess proceeds, Cobb GA excess funds,
-  # Montgomery OH clerk excess funds, held for terms):
+  # Montgomery OH clerk excess funds):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,

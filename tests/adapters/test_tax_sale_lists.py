@@ -842,10 +842,9 @@ def test_cobb_ga_excess_funds_name_the_owner_not_the_purchaser() -> None:
     assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
 
 
-def test_montgomery_oh_excess_funds_wait_for_the_owners_ruling() -> None:
+def test_montgomery_oh_excess_funds_load_since_the_owners_ruling() -> None:
     adapter = by_source_id("oh.montgomery.excess_funds")()
-    with pytest.raises(LienConfigError, match="terms_approved is not set"):
-        next(iter(adapter.partitions()))
+    assert next(iter(adapter.partitions())) is not None  # ruled 2026-12-23: load it
     out = _fixture_rows("oh.montgomery.excess_funds")
     inst = [r for t, r in out if t == "instrument"]
     assert len({r["instrument_uid"] for r in inst}) == 12

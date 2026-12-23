@@ -35,11 +35,10 @@ parties:
   - {role: other, name: defendant}
   - {role: other, const: Montgomery County Clerk of Courts, person_names: false}
 extra_pii: [caption]
-# TODO(Brandon): may we load this list? The clerk's site disclaimer covers its records search
-# (the PRO System): it bars bulk download and mining of PRO data and says the information is
-# 'not intended for distribution by other entities'. This PDF is a separate free download, but
-# the disclaimer does not say it is exempt. Held until you rule.
-terms_approved: null
+# Owner ruling 2026-12-23: load it. The clerk's site disclaimer covers its records search (the PRO
+# System): it bars bulk download and mining of PRO data and says the information is 'not intended
+# for distribution by other entities'. This PDF is a separate free download it does not name.
+terms_approved: true
 terms:
   url: https://www.montgomerycountyclerkoh.gov/
   summary: "Montgomery County OH Clerk of Courts excess funds list, a free text PDF linked from the clerk's menu, no login, CAPTCHA or fee. The site's disclaimer is about the PRO records search: no bulk download or mining of PRO data without approval, not intended for distribution by other entities; it does not name this PDF (read 2026-12-23). robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
