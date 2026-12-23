@@ -13,6 +13,14 @@ config as one of these:
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
+    gsa_search:              # the file is the export of a search on a GSA Corp. records site
+      all: {field: value}    #   (equity.adapters.gsa_search; layer_url is the site): the
+      sample: {field: value} #   search for the whole county, and a small one for fixtures and
+                             #   health checks
+    remove: {Property ID: "-"}   # characters taken out of a column's values, so a parcel number
+                             #   is written as the county's other sources write it
+    blank_if: {Site Address: "0( .*)?"}   # a column's values wholly matching the pattern are
+                             #   read as empty (a house number 0: no street address)
     slice_rows: 50000        # rows per partition (default: the whole file in one). Only for
                              # files with one row per parcel: a parcel's rows must not straddle
                              # two partitions.
@@ -34,9 +42,10 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 import zipfile
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any, ClassVar
@@ -45,6 +54,8 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
 from equity.adapters.federal.bulk_files import BulkClient, remote_zip
+from equity.adapters.fl.citrus_civil import CookieTransport
+from equity.adapters.gsa_search import export_parcels
 from equity.adapters.rows import canonical_json
 from equity.adapters.state_parcels import (
     StateConfig,
@@ -58,7 +69,8 @@ CSV_DIR = CONFIG_DIR / "bulk"
 ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
-_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows"})
+_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows",
+                   "gsa_search", "remove", "blank_if"})  # fmt: skip
 
 
 class CsvParcelError(RuntimeError):
@@ -73,6 +85,9 @@ class CsvParcelConfig:
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
+    gsa_search: Mapping[str, Mapping[str, str]] | None = None
+    remove: Mapping[str, str] = field(default_factory=dict)
+    blank_if: Mapping[str, re.Pattern[str]] = field(default_factory=dict)
 
 
 def is_csv_config(path: Path) -> bool:
@@ -105,7 +120,17 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    gsa = spec.get("gsa_search")
+    if gsa is not None and (
+        member is not None or set(gsa) != {"all", "sample"} or not all(gsa.values())
+    ):
+        raise StateConfigError(f"{path.name}: gsa_search needs all and sample, and no member")
     return CsvParcelConfig(
+        blank_if={str(k): re.compile(str(v)) for k, v in (spec.get("blank_if") or {}).items()},
+        remove={str(k): str(v) for k, v in (spec.get("remove") or {}).items()},
+        gsa_search={k: {str(f): str(x) for f, x in v.items()} for k, v in gsa.items()}
+        if gsa
+        else None,
         base=base,
         member=None if member is None else str(member),
         encoding=str(spec.get("encoding", "utf-8-sig")),
@@ -124,6 +149,10 @@ class CsvParcelAdapter(StateParcelAdapter):
 
     def __init__(self, client: BulkClient | None = None) -> None:
         self.params = {"page_size": self.config.page_size}
+        if client is None and self.csv_config.gsa_search:
+            t = CookieTransport()  # the export answers for the session's last search
+            client = BulkClient(min_interval_s=self.config.min_interval_s, timeout_s=600.0,
+                                transport=t.get, post_transport=t.post)  # fmt: skip
         self.client: BulkClient = client or BulkClient(
             min_interval_s=self.config.min_interval_s, timeout_s=600.0
         )
@@ -162,6 +191,10 @@ class CsvParcelAdapter(StateParcelAdapter):
         """The CSV's bytes (only about the first `prefix` bytes, cut after the last complete
         line, when given) and when they were retrieved."""
         url = self.config.layer_url
+        gsa = self.csv_config.gsa_search
+        if gsa is not None:
+            search = gsa["all" if prefix is None else "sample"]
+            return export_parcels(self.client, url, search), self.client.now()
         if self.csv_config.member is not None:
             with self._zip() as zf, zf.open(self._member_name(zf)) as f:
                 data = f.read() if prefix is None else f.read(prefix)
@@ -228,6 +261,11 @@ class CsvParcelAdapter(StateParcelAdapter):
             if any(cell(rec, col).strip().upper().startswith(pre) for col, pre in exclude):
                 continue
             row = {c: cell(rec, c) for c in self._columns}
+            for col, chars in self.csv_config.remove.items():
+                row[col] = row[col].translate({ord(c): None for c in chars})
+            for col, pattern in self.csv_config.blank_if.items():
+                if pattern.fullmatch(row[col].strip()):
+                    row[col] = ""
             row[ROW] = str(n)
             rows.append(row)
         return rows

@@ -6,7 +6,7 @@ county_fips: "12121"   # Suwannee County
 # its CSV export is an empty file:
 # rows from 2016-12-11 on. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
 # Documents are cited by Official Records book and page. CT is the clerk's certificate of title
 # after a foreclosure sale. Codes the county prints with no description (CW, SW, CQ, LE, CF, DL,

@@ -2395,7 +2395,9 @@ STATES: dict[str, dict[str, Any]] = {
                     "nv.lander.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
-                    "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
+                    "owners": ["nv.clark.parcels", "nv.lyon.parcels", "nv.douglas.assessor_roll",
+                               "nv.elko.assessor_roll", "nv.humboldt.assessor_roll",
+                               "nv.lander.assessor_roll"],
                     # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
                     "deeds": ["nv.clark.property_sales", "nv.douglas.property_sales",
                               "nv.eureka.property_sales", "nv.humboldt.property_sales",

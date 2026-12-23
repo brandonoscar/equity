@@ -6,9 +6,9 @@ county_fips: "32011"   # Eureka County
 # its CSV export is an empty file:
 # rows from 2016-12-11 on. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
-# REC (a reconveyance), COR, MIS and ABD are OTHER. No sale code is shown.
+# Reconveyances and the county's 'correction deed/document' are OTHER. No sale code is shown.
 # The search counts a few sales it lists on no page (up to about 2%): each shortfall is a
 # data_issue search_rows_missing.
 # Left out: sale_note (free text) and the current owner's mailing address (not part of the sale).
@@ -24,10 +24,17 @@ date_field: sale_date
 uid: [instrument_number, book, page, property_id, sale_date, instrument_code]
 book_page: [book, page]
 doc_type:
-  field: instrument_code
-  map: {"GBS": DEED, "QCD": DEED, "GRA": DEED, "WAR": DEED, "TTD": DEED, "TRD": DEED,
-        "DEE": DEED, "BAD": DEED, "DOC": DEED, "TRU": DEED, "DIL": DEED, "CTO": COURT_ORDER,
-        "AFF": AFFIDAVIT, "AFD": AFFIDAVIT, "DUD": TRANSFER_ON_DEATH_DEED}
+  field: instrument_description
+  map: {"GRANT BARGAIN SALE DEED": DEED, "QUITCLAIM DEED": DEED, "DEED": DEED,
+        "WARRANTY DEED": DEED, "GRANT DEED": DEED, "TREASURERS TAX DEED": DEED,
+        "TRUSTEES DEED": DEED, "DEED TO A TRUST": DEED, "EXECUTORS/ADMINISTRATORS DEED": DEED,
+        "JOINT TENANCY DEED": DEED, "BOUNDARY ADJUSTMENT DEED": DEED,
+        "DEED OF CORRECTION": DEED, "DEED (OLD RECORDS)": DEED,
+        "DEED IN LIEU OF FORCLOSURE": DEED, "ESTATE/DECREE OF DISTRIBUTION": COURT_ORDER,
+        "AMEND ESTATE/DECREE DISTRIB": COURT_ORDER, "COURT ORDER": COURT_ORDER,
+        "ORD CONFIRMING SALE REAL PROP": COURT_ORDER, "AFFIDAVIT TERM JOINT TENANCY": AFFIDAVIT,
+        "AFFIDAVIT OF DEATH": AFFIDAVIT, "DEED UPON DEATH": TRANSFER_ON_DEATH_DEED,
+        "QUIET TITLE ACTION": LIS_PENDENS, "CONTRACT OR AGREEMENT OF SALE": LAND_CONTRACT}
   default: OTHER
 doc_type_raw: {field: [instrument_description, instrument_code]}
 consideration: sale_price

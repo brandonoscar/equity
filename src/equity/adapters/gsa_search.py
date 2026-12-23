@@ -6,8 +6,9 @@ every result, so a county's delinquent tax accounts, or a year of its sales, are
 
     GET  <url>/                      the search page: each form carries a session `token`
     POST <url>/search/tax            type=t and the form's fields (tax accounts), or
-         <url>/search/adv            type=s (sales): a results page, '(396 results, page 1 of 7)'
-    GET  <url>/export/adv/<t|s>      the session's last search, all of it, as CSV
+         <url>/search/adv            type=s (sales) or r (parcels): a results page,
+                                      '(396 results, page 1 of 7)'
+    GET  <url>/export/adv/<t|s|r>     the session's last search, all of it, as CSV
 
 The export answers for the search the session made last, so it is checked against the count on the
 results page: accounts for a tax search (an account with several bills has several rows), rows for a
@@ -23,9 +24,12 @@ the rows are kept and the shortfall is returned, to be recorded as a data_issue.
 
 Amount filters are read as whole dollars: a minimum of 0.01 is read as 0 and returns every account.
 
-Used by equity.adapters.liens (`api: gsa_export`). Not every county allows it: robots.txt
-disallows the search for Garfield, Logan and Sedgwick CO, and Pueblo CO's terms prohibit commercial
-use without written permission (read 2026-12-22).
+Used by equity.adapters.liens (`api: gsa_export`) and, for a county's whole roll (parcels, owners,
+mailing addresses, values), equity.adapters.csv_parcels (`csv.gsa_search`).
+
+Not every county allows it: robots.txt disallows the search for Garfield, Logan and Sedgwick CO, and
+Pueblo CO's terms prohibit commercial use without written permission (read 2026-12-22;
+docs/sources/vendor-platforms.md has the rest).
 """
 
 from __future__ import annotations
@@ -42,6 +46,7 @@ from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient, Response
 
 SEARCH = {"t": "/search/tax", "s": "/search/adv"}
+PARCEL = "Property ID"
 ACCOUNT = "Account ID"  # what a tax search counts
 COUNT = re.compile(r"\(([\d,]+) results?\b")
 NONE_FOUND = "No records found."
@@ -92,6 +97,26 @@ def _page(resp: Response, what: str) -> str:
     if resp.status != 200:
         raise GsaSearchError(f"{what}: HTTP {resp.status} from {resp.url}")
     return resp.content.decode("utf-8", errors="replace")
+
+
+def export_parcels(client: Client, url: str, search: Mapping[str, str]) -> bytes:
+    """Every parcel of an advanced search ("Find Parcels") as CSV, one row per parcel. The search
+    needs at least one filter. Its count is of results, and a parcel can be several (20 results,
+    18 parcels), so the file can only be checked to hold no more parcels than that, each once."""
+    base = url.rstrip("/")
+    form = search_form(_page(client.get(f"{base}/"), "search page"), "s") | {"type": "r"}
+    unknown = sorted(set(search) - set(form))
+    if unknown or not any(search.values()):
+        raise GsaSearchError(f"a parcel search needs a filter the form has, not {unknown}")
+    found = COUNT.search(_page(client.post_form(base + SEARCH["s"], {**form, **search}), "search"))
+    if found is None:
+        raise GsaSearchError("results page without a count")
+    resp = client.get(f"{base}/export/adv/r")
+    text = _page(resp, "export").removeprefix("\ufeff")
+    ids = [r.get(PARCEL) for r in csv.DictReader(io.StringIO(text, newline=""))]
+    if not ids or len(ids) != len(set(ids)) or len(ids) > int(found.group(1).replace(",", "")):
+        raise GsaSearchError(f"export holds {len(ids)} rows for a search of {found.group(1)}")
+    return resp.content
 
 
 def search_form(page: str, kind: str) -> dict[str, str]:

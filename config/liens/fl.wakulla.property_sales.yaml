@@ -6,7 +6,7 @@ county_fips: "12129"   # Wakulla County
 # its CSV export is an empty file:
 # rows from 2016-12-11 on. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
 # Documents are cited by Official Records book and page. fl.wakulla.recorder_index has
 # the clerk's own index, with no price or parcel. The state's sale qualification reason is kept in words. fl.dor.sdf has the state's
@@ -26,9 +26,19 @@ date_field: sale_date
 uid: [instrument_number, book, page, property_id, sale_date, instrument_code]
 book_page: [book, page]
 doc_type:
-  field: instrument_code
-  map: {"WD": DEED, "QC": DEED, "CT": DEED, "CR": DEED, "PR": DEED, "LD": DEED, "TD": DEED,
-        "GD": DEED, "SA": COURT_ORDER, "OD": COURT_ORDER, "OR": COURT_ORDER}
+  field: instrument_description
+  map: {"WARRANTY DEED": DEED, "QUIT CLAIM DEED": DEED, "CORRECTIVE DEED": DEED,
+        "PERSONAL REPR": DEED, "TAX DEED": DEED, "LIFE ESTATE DEED": DEED,
+        "CERTIFICATE OF TITLE": DEED, "TRUSTEE DEED": DEED, "DEED": DEED,
+        "IN LIEU OF FORECLOSR": DEED, "DEED OF FORECLOSURE": DEED, "FEE SIMPLE DEED": DEED,
+        "GUARDIANS DEED": DEED, "EXECUTORS DEED": DEED, "BANKRUPTCY DEED": DEED,
+        "COUNTY DEED": DEED, "INDENTURE": DEED, "EXCHANGE DEED": DEED,
+        "RIGHT OF WAY DEED": DEED, "ASSENT DEED": DEED, "SURVIVORSHIP DEED": DEED,
+        "ADMINISTRATORS DEED": DEED, "SHERIFFS DEED": DEED, "RECEIVERS DEED": DEED,
+        "DEED OF GIFT": DEED, "SUMMARY ADMIN": COURT_ORDER, "ORDER OF SUMMARY": COURT_ORDER,
+        "ORDER": COURT_ORDER, "FINAL JUDGEMENT": COURT_ORDER,
+        "ORDER ADMITTING WILL": COURT_ORDER, "CONTRACT FOR DEED": LAND_CONTRACT,
+        "AGREEMENT FOR DEED": LAND_CONTRACT, "CONSERVATION EASEMEN": EASEMENT}
   default: OTHER
 doc_type_raw: {field: [instrument_description, instrument_code]}
 consideration: sale_price

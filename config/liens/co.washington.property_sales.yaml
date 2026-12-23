@@ -5,7 +5,7 @@ county_fips: "08121"   # Washington County
 # (Advanced Search for Sales), exported as CSV:
 # 6,935 rows from 2016-12-11 to 2026-12-22. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
 # TO (Torrens take-out), DC (death certificate), DE (deed or decree) and RV (revoked beneficiary
 # deed) are OTHER. The price is blank or 0 on two rows in three.

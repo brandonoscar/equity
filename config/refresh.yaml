@@ -175,13 +175,14 @@ rules:
   - match: [ma.bristol_north.recorder_liens]
     every_hours: 720
     mode: rebuild
-  # Sales by parcel from the GSA records searches (equity.adapters.gsa_search): a few requests a
+  # Sales by parcel and Nevada assessor rolls from the GSA records searches (equity.adapters.gsa_search): a few requests a
   # year, up to about 90 pages where the export is empty, so all of it is read again monthly (the
   # county adds and corrects older rows).
   - match: [co.washington.property_sales, fl.franklin.property_sales,
             fl.gilchrist.property_sales, fl.suwannee.property_sales, fl.wakulla.property_sales,
             nv.douglas.property_sales, nv.eureka.property_sales, nv.humboldt.property_sales,
-            nv.lander.property_sales]
+            nv.lander.property_sales, nv.douglas.assessor_roll, nv.elko.assessor_roll,
+            nv.humboldt.assessor_roll, nv.lander.assessor_roll]
     every_hours: 720
     mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.

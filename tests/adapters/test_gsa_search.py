@@ -10,12 +10,20 @@ from typing import Any
 import pytest
 
 from equity.adapters.base import FetchRequest
-from equity.adapters.gsa_search import GsaSearchError, export_csv, sales_rows, search_form
+from equity.adapters.csv_parcels import CSV_DIR, csv_adapter_for, load_csv_config
+from equity.adapters.gsa_search import (
+    GsaSearchError,
+    export_csv,
+    export_parcels,
+    sales_rows,
+    search_form,
+)
 from equity.adapters.http import PoliteClient
 from equity.adapters.liens import LIENS_DIR, LienConfigError, lien_adapter_for, load_lien_config
 
 FORMS = """<form action="/search/u" method="post"><input name="token" value="no"></form>
 <form role="search" action="/search/adv" method="post"><input type="hidden" name="token" value="tk">
+<input name="query[parcel][strap_min]" value=""><input name="query[parcel][strap_max]" value="">
 <input name="query[sale][dos_min]" type="date" value=""><input
  name="query[sale][dos_max]" type="date" value=""></form>
 <form role="search" action="/search/tax" method="post"><input type="hidden" name="token" value="tk">
@@ -251,3 +259,51 @@ def test_book_and_page_are_kept_when_there_is_no_instrument_number() -> None:
     assert [r["parcel_uid"] for r in _of(rows, "instrument_parcel")] == [
         "12037-2806S01W105100010020"
     ]
+
+
+ROLL = (
+    '"Property ID","Site Address","Site City","Owner Name","Mail Address 1","Mail Address 2",'
+    '"Mail City","Mail State","Mail Zip","Total Land Value (h)","Building Value (h)",'
+    '"Taxable Value (h)","Net Assessed Value (h)","Tax Year (h)","Use Code",'
+    '"Use Code Description"\n'
+    '001-08A-001,"0 T34N R55E","ELKO CITY","TESTOWNER A","9 TEST ST",,ELKO,NV,89801-2930,'
+    "50000,100000,160000,56000,2027,200,House\n"
+    '001-08A-002,"12 TEST ST","ELKO CITY","TESTOWNER B","9 TEST ST",,ELKO,NV,89801,0,0,0,0,2027,'
+    "100,Vacant\n"
+)
+
+
+def _roll(site: Site, **params: str) -> list[tuple[str, dict[str, Any]]]:
+    cls = csv_adapter_for(load_csv_config(CSV_DIR / "nv.elko.assessor_roll.yaml"))
+    a = cls(site.client())  # type: ignore[arg-type]
+    return [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest(params)))]
+
+
+def test_a_county_roll_is_one_parcel_search(tmp_path: Any, monkeypatch: Any) -> None:
+    monkeypatch.chdir(tmp_path)  # the whole file is cached under data/work while it is read
+    site = Site(ROLL, "(3 results, page 1 of 1)")  # a parcel can be several results
+    rows = _roll(site)
+    form = site.posts[0][1]
+    assert (form["type"], form["query[parcel][strap_min]"]) == ("r", "000")
+    assert [p["parcel_uid"] for p in _of(rows, "parcel")] == ["32007-00108A001", "32007-00108A002"]
+    values = {v["parcel_uid"]: v for v in _of(rows, "parcel_assessment")}
+    assert values["32007-00108A001"]["appraised_total"] == "160000.00"
+    assert values["32007-00108A001"]["assessed_value"] == "56000.00"
+    assert "T34N" not in str(rows)  # house number 0: not a street address
+    site = Site(ROLL, "(3 results, page 1 of 1)")
+    _roll(site, limit="1")
+    assert site.posts[0][1]["query[parcel][strap_max]"] == "001-083-020"
+
+
+def test_a_roll_export_that_cannot_be_the_search_is_refused() -> None:
+    every = {"query[parcel][strap_min]": "000"}
+    for export, found, message in (
+        (ROLL, "(1 results, page 1 of 1)", "2 rows for a search of 1"),
+        ("\n", "(4,684 results, page 1 of 79)", "0 rows"),
+        (ROLL + ROLL.split("\n", 1)[1], "(9 results, page 1 of 1)", "4 rows"),
+        (ROLL, "", "without a count"),
+    ):
+        with pytest.raises(GsaSearchError, match=message):
+            export_parcels(Site(export, found).client(), "https://x.test", every)
+    with pytest.raises(GsaSearchError, match="needs a filter"):
+        export_parcels(Site(ROLL, "").client(), "https://x.test", {})

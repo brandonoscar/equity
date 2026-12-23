@@ -225,7 +225,7 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | Source | Run | Key check |
 |---|---|---|
 | `nv.clark.property_sales` | `NV-COUNTIES` | PARCEL is the 11-digit APN padded with spaces; `nv.clark.parcels` PARCEL the same digits (whitespace is removed from both) |
-| `nv.douglas.property_sales` | `NV-COUNTIES` | Property ID as printed; no Douglas parcel layer is loaded yet |
+| `nv.douglas.property_sales` | `NV-COUNTIES` | Property ID = `nv.douglas.assessor_roll` Property ID (19,158 of 19,759 parcels) |
 | `co.washington.property_sales` | `CO` | Property ID = `co.statewide.parcels` parcel_id (73 of 80 sampled) |
 | `fl.franklin.property_sales` | `FL` | Property ID without dashes = `fl.statewide.parcels` PARCEL_ID (79 of 80 sampled) |
 | `nv.humboldt.property_sales` | `NV-COUNTIES` | Property ID without dashes = `nv.humboldt.parcels` Name (90 of 90 sampled) |

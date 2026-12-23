@@ -5,7 +5,7 @@ county_fips: "12037"   # Franklin County
 # (Advanced Search for Sales), exported as CSV:
 # 18,700 rows from 2016-12-11 to 2026-12-22. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
 # Half the rows give the Official Records book and page instead of an instrument number. CT is
 # the clerk's certificate of title after a foreclosure sale. transaction_description is the

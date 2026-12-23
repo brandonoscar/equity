@@ -6,7 +6,7 @@ county_fips: "12041"   # Gilchrist County
 # its CSV export is an empty file:
 # rows from 2016-12-11 on. One row per parcel and recorded document: number, date,
 # document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
-# documents are mapped by code below, and a code not listed is OTHER, never a deed. Whether the
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
 # date is the deed's or the recording's is not stated.
 # CT is the clerk's certificate of title after a foreclosure sale. The state's sale qualification reason is kept in words. fl.dor.sdf has the state's
 # sales with no names.
@@ -25,9 +25,12 @@ date_field: sale_date
 uid: [instrument_number, book, page, property_id, sale_date, instrument_code]
 book_page: [book, page]
 doc_type:
-  field: instrument_code
-  map: {"WD": DEED, "QC": DEED, "CT": DEED, "DD": DEED, "TD": DEED, "PR": DEED,
-        "OR": COURT_ORDER, "CD": LAND_CONTRACT, "AD": LAND_CONTRACT, "LE": LEASE}
+  field: instrument_description
+  map: {"WARRANTY DEED": DEED, "QUIT CLAIM DEED": DEED, "TAX DEED": DEED,
+        "CERTIFICATE OF TITLE": DEED, "PERS REPRESENTATIVE": DEED, "DEED": DEED,
+        "FEE SIMPLE DEED": DEED, "ORDER": COURT_ORDER, "FINAL JUDGMENT": COURT_ORDER,
+        "CONTRACT FOR DEED": LAND_CONTRACT, "AGREEMENT FOR DEED": LAND_CONTRACT,
+        "LEASE AGMT": LEASE, "EASEMENT": EASEMENT}
   default: OTHER
 doc_type_raw: {field: [instrument_description, instrument_code]}
 consideration: sale_price
