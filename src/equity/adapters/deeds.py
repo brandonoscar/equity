@@ -19,6 +19,10 @@ equity.adapters.liens) plus:
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
+  book_search     {books, date_from}: url is a SvelteKit form page that searches one parcel
+                  book at a time (Mohave County AZ's affidavit of value search). One POST and
+                  one partition per book, sales from date_from (M/D/YYYY) to the fetch date.
+                  A deed's own lot and its associated lots are joined with ';' in `parcels`
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -26,12 +30,15 @@ parties, the price as consideration), linked to the parcel the row names.
 
 from __future__ import annotations
 
+import json
 import re
-from collections.abc import Mapping
-from datetime import date
+import urllib.parse
+from collections.abc import Iterator, Mapping
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
     FILE_APIS,
     LienAdapter,
@@ -40,6 +47,7 @@ from equity.adapters.liens import (
     load_lien_config,
 )
 from equity.adapters.liens import us_date as _us_date
+from equity.adapters.rows import canonical_json
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
@@ -151,9 +159,54 @@ class DeedAdapter(LienAdapter):
         return super()._derive(out)
 
 
+def book_search_rows(content: bytes) -> list[dict[str, Any]]:
+    """The sales in a SvelteKit action result: `data` is a JSON list whose items point at each
+    other by index ([{success, results}, true, [3, ...], {saleParcel: 4, ...}, ...])."""
+    body = json.loads(content)
+    if body.get("type") != "success":
+        raise LienConfigError(f"book search answered {body.get('type')!r}")
+    flat = json.loads(body["data"])
+    rows = []
+    for i in flat[flat[0]["results"]]:
+        row = {k: flat[v] for k, v in flat[i].items()}
+        lots = [row["saleParcel"], *(flat[j] for j in row.pop("associatedParcels") or [])]
+        rows.append({**row, "parcels": ";".join(dict.fromkeys(str(x) for x in lots if x))})
+    return rows
+
+
+class BookSearchAdapter(DeedAdapter):
+    """Config book_search: one form post per parcel book."""
+
+    def partitions(self) -> Iterator[dict[str, str]]:
+        for book in self.config["book_search"]["books"]:
+            yield {"book": str(book)}
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        spec, url = self.config["book_search"], str(self.config["url"])
+        book = str(request.params.get("book") or spec["books"][0])
+        form = {"search_type": "Book Search", "book": book, "property_type_code": "0",
+                "date_from": str(spec["date_from"]),
+                "date_to": f"{datetime.now(UTC):%m/%d/%Y}"}  # fmt: skip
+        site = urllib.parse.urlsplit(url)
+        resp = self.client.post_bytes(
+            url + "?/search",
+            urllib.parse.urlencode(form).encode(),
+            {"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json",
+             "Origin": f"{site.scheme}://{site.netloc}", "x-sveltekit-action": "true"},
+        )  # fmt: skip
+        if resp.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        rows = book_search_rows(resp.content)
+        limit = request.params.get("limit")
+        body = canonical_json({"url": url, "book": book,
+                               "rows": rows[: int(limit)] if limit else rows})  # fmt: skip
+        return Fetched(self.source_id, url, resp.retrieved_at, 200, body, "application/json")
+
+
 def deed_adapter_for(cfg: LienConfig) -> type[DeedAdapter]:
     sid = cfg["source_id"]
-    return type("Deeds_" + sid.replace(".", "_"), (DeedAdapter,),
+    base = BookSearchAdapter if cfg.get("book_search") else DeedAdapter
+    return type("Deeds_" + sid.replace(".", "_"), (base,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
                  "__module__": __name__})  # fmt: skip
 

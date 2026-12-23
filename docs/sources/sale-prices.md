@@ -22,6 +22,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | AL | `al.houston.last_deed` | Houston County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AL | `al.lauderdale.last_deed` | Lauderdale County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AZ | `az.maricopa.last_sale` (new) | Maricopa County | latest deed and sale | DEED_DATE, all years | 1,760,318 deeds, 871,170 with a price | none | `AZ-MARICOPA` |
+| AZ | `az.mohave.affidavit_sales` | Mohave County | every sale with an affidavit of value (month) | 2016-12-11 on | 119,872 | none | not read yet |
 | CO | `co.statewide.last_sale` (new) | 22 of the 44 public counties send a sale | latest sale | all years | 1,414,187 dated sales | none | `CO` |
 | CO | `co.adams.property_sales` | Adams County | every sale | 1901 on | 770,885 | seller, buyer | `CO` |
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |

@@ -59,7 +59,11 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), crop ([x0, x1]: runs left of x0 or right of x1 are not read: a
+                      column), column_edges ([x, ...]: the columns' left edges where no
+                      heading prints them), end (a regex, instead of start: a block closes
+                      with the line that completes a match in the block's joined lines, for a
+                      list printing a varying number of owner lines above each
+                      parcel), crop ([x0, x1]: runs left of x0 or right of x1 are not read: a
                       newspaper page's text layer can hold the clipped edge of the page before
                       it), rotate (true: a page printed sideways, lines running down the
                       page), drop (a regex: lines matching it, e.g. a repeated header, are
@@ -926,14 +930,16 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
-    start = re.compile(str(spec["start"]))
+    end = re.compile(str(spec["end"])) if spec.get("end") else None
+    start = None if end is not None else re.compile(str(spec["start"]))
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
     unwrap = bool(spec.get("unwrap"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")), spec.get("crop"))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")), spec.get("crop"),
+                         spec.get("column_edges"))  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -951,6 +957,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    joined = ""  # end: the open block's lines so far
     for runs in lines:
         line = "".join(t.text for t in runs)
         if drop is not None and drop.search(line):
@@ -959,10 +966,14 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         if heads:
             held.update(heads)
             continue
-        if start.search(line):
+        if start.search(line) if start is not None else not joined:
             blocks.append(([], dict(held)))
         if blocks:
             blocks[-1][0].append(runs)
+        if end is not None:
+            joined = f"{joined} {line}"
+            if end.search(joined):
+                joined = ""
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]
@@ -1000,12 +1011,15 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool, crop: Any = None) -> list[list[Text]]:
+def _block_lines(
+    pdf: bytes, columns: Any, rotate: bool, crop: Any = None, column_edges: Any = None
+) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column). crop: [x0, x1]: runs outside it are not read."""
+    column). column_edges: the same left edges, fixed for every page. crop: [x0, x1]: runs
+    outside it are not read."""
     texts = page_texts(pdf)
     if crop:
         texts = [t for t in texts if float(crop[0]) <= t.x < float(crop[1])]
@@ -1026,7 +1040,7 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, crop: Any = None) -> li
             edges[page] = full
     groups: dict[tuple[int, int], list[Text]] = {}
     for t in texts:
-        cuts = sorted(edges.get(t.page, []))
+        cuts = sorted(column_edges or edges.get(t.page, []))
         col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
         groups.setdefault((t.page, col), []).append(t)
     out: list[list[Text]] = []

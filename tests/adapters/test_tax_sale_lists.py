@@ -237,6 +237,29 @@ def test_pdf_blocks_read_newspaper_columns_with_carried_headings() -> None:
     ]
 
 
+def test_pdf_blocks_close_on_an_end_match_in_fixed_columns() -> None:
+    """end: a varying number of owner lines comes above each parcel, and the amount prints
+    before or after it; column_edges: two columns no heading marks."""
+    lines = [(40, 750, "DOE JANE"), (40, 740, "ROE JOHN"), (40, 730, "01:001:0001 $10.00"),
+             (40, 720, "ACME LLC $20.00"), (40, 710, "01:001:0002"),
+             (300, 750, "POE ANN"), (300, 740, "02:001:0001 $30.00")]  # fmt: skip
+    spec = {
+        "column_edges": [30, 265],
+        "end": r"(?=.*[0-9]{2}:[0-9]{3}:[0-9]{4})(?=.*\$[0-9.]+)",
+        "run_sep": " ",
+        "fields": {
+            "parcel": r"([0-9]{2}:[0-9]{3}:[0-9]{4})",
+            "owner": r"^(.*?)\s*(?:\$|[0-9]{2}:)",
+            "amount": r"\$([0-9.]+)",
+        },
+    }
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [
+        ["01:001:0001", "DOE JANE ROE JOHN", "10.00"],
+        ["01:001:0002", "ACME LLC", "20.00"],
+        ["02:001:0001", "POE ANN", "30.00"],
+    ]
+
+
 def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
     """regions: a field read from the runs between two x positions only; doc_run_sep: the
     document text joins runs with its own separator (a scanned cover, one run per glyph)."""

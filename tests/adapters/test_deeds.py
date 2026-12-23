@@ -13,15 +13,17 @@ from typing import Any
 import pytest
 import yaml
 
-from equity.adapters.base import Fetched
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.deeds import (
     all_deed_adapters,
+    book_search_rows,
     deed_adapter_for,
     load_deed_config,
     mdy_date,
     text_date,
     ymd_date,
 )
+from equity.adapters.http import Response
 from equity.adapters.liens import LienConfigError
 
 from ..test_adapter_contract import check_contract
@@ -252,3 +254,38 @@ def test_colorado_assessor_sales_keep_the_window_and_the_land_sales() -> None:
     # a mobile home's title transfer is not a deed of the land
     assert {(r["doc_type_raw"], r["doc_type"]) for r in out} == {
         ("WD", "DEED"), ("QC", "DEED"), ("TTRN", "OTHER")}  # fmt: skip
+
+
+def test_book_search_posts_one_book_and_links_every_parcel_of_the_deed() -> None:
+    (cls,) = [c for c in all_deed_adapters() if c.source_id == "az.mohave.affidavit_sales"]
+    flat = [{"success": 1, "results": 2}, True, [3, 10],
+            {"saleParcel": 4, "associatedParcels": 5, "salePropertyType": 7, "salePrice": 8,
+             "saleDate": 9, "receptionNumber": 14},
+            "110-04-030", [6], "110-04-031A", "Vacant Land", "$32,000", "03/01/2026",
+            {"saleParcel": 11, "associatedParcels": 12, "salePropertyType": 7, "salePrice": 13,
+             "saleDate": 9, "receptionNumber": 15},
+            "110-05-001", [], "$52,000", "2026000643", "2026000644"]  # fmt: skip
+    answer = json.dumps({"type": "success", "status": 200, "data": json.dumps(flat)}).encode()
+    sent: list[tuple[str, bytes, dict[str, str]]] = []
+
+    class Client:
+        def post_bytes(self, url: str, body: bytes, headers: dict[str, str]) -> Response:
+            sent.append((url, body, headers))
+            return Response(url, 200, answer, "application/json", AT)
+
+    a = cls(Client())  # type: ignore[call-arg]
+    parts = list(a.partitions())
+    assert parts[0] == {"book": "101"} and len(parts) == 116
+    got = a.fetch(FetchRequest({"book": "110"}))
+    url, body, headers = sent[0]
+    assert url.endswith("/affidavit_of_value_search?/search")
+    assert b"book=110&" in body and b"date_from=12%2F11%2F2016" in body
+    assert headers["Origin"] == "https://appsweb.mohave.gov"
+    rows = [(r.table, r.row) for r in a.normalize(got)]
+    deeds = [r for t, r in rows if t == "instrument"]
+    assert [(d["doc_type"], str(d["recorded_on"]), str(d["consideration"])) for d in deeds] == [
+        ("DEED", "2026-03-01", "32000"), ("DEED", "2026-03-01", "52000")]  # fmt: skip
+    assert {r["parcel_uid"] for t, r in rows if t == "instrument_parcel"} == {
+        "04015-11004030", "04015-11004031A", "04015-11005001"}  # fmt: skip
+    with pytest.raises(LienConfigError, match="book search answered"):
+        book_search_rows(b'{"type":"failure","status":400}')

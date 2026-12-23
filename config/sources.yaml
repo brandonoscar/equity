@@ -707,6 +707,15 @@ ut.box_elder.delinquent_taxes:
 ut.summit.delinquent_taxes:
   min_interval_s: 2.5
 
+ut.uintah.delinquent_taxes:
+  min_interval_s: 10.0
+
+az.mohave.affidavit_sales:
+  min_interval_s: 2.5
+
+co.el_paso.parcels:
+  min_interval_s: 2.5
+
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
 

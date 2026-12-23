@@ -38,6 +38,7 @@ LISTS: dict[str, tuple[str, str, str, str, date]] = {
     "ut.millard.delinquent_taxes": ("49027", "amount", "parcel", "", date(2025, 12, 31)),
     "ut.summit.delinquent_taxes": ("49043", "amount", "parcel", "", date(2025, 12, 31)),
     "ut.tooele.delinquent_taxes": ("49045", "amount", "parcel", "", date(2026, 1, 31)),
+    "ut.uintah.delinquent_taxes": ("49047", "amount", "parcel", ":", date(2025, 12, 11)),
     "ut.utah.delinquent_taxes": ("49049", "balance_due", "serial", ":", date(2026, 12, 23)),
 }  # fmt: skip
 

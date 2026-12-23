@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "amount": "88.63",
+   "owner": "TESTOWNER 98B922 LLC",
+   "parcel": "13:029:0002"
+  },
+  {
+   "amount": "30.64",
+   "owner": "TESTOWNER 98B922 LLC",
+   "parcel": "13:029:0009"
+  },
+  {
+   "amount": "32.04",
+   "owner": "TESTOWNER 98B922 LLC",
+   "parcel": "13:029:0012"
+  }
+ ],
+ "url": "https://www.uintah.gov/DocumentCenter/View/509"
+}

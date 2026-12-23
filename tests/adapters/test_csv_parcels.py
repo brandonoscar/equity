@@ -182,6 +182,27 @@ def test_slices_share_one_cached_read_and_detect_a_changed_file(tmp_path: Path) 
     assert list(whole.partitions()) == [{"slice": "0", "slices": "1"}]
 
 
+def test_a_dated_tab_file_is_found_by_link_and_split_records_are_put_back(tmp_path: Path) -> None:
+    page = b'<a href="/about">x</a> <a href="/d/Roll-20261222.csv">Roll</a>'
+    text = (CSV.split("\r\n")[0].replace(",", "\t") + "\r\n"
+            + "100\t1\tANN LEE\t1 MAIN ST\tAUS\r\n"  # cut inside the city
+            + "TIN\tTX\t78701\t1000\t2026\tR1\tx\r\n"
+            + "200\t1\tACME LLC\t2 OAK ST\tWACO\tTX\t78702\t2000\t2026\tR2\tx\r\n")  # fmt: skip
+    path = _cfg(tmp_path, order_by="_row", csv={
+        "delimiter": "\t", "join_split": True, "slice_rows": 1,
+        "link_from": {"page": "https://files.test/data", "pattern": r"Roll-[0-9]{8}\.csv"},
+    })  # fmt: skip
+    files = {"https://files.test/data": page,
+             "https://files.test/d/Roll-20261222.csv": text.encode()}  # fmt: skip
+    a = _adapter(path, files, tmp_path)
+    got = [r for p in list(a.partitions()) for r in _attrs(a.fetch(FetchRequest(p)))]
+    assert [(r["Parcel_ID"], r["City"], r["Year"]) for r in got] == [
+        ("100", "AUS TIN", "2026"), ("200", "WACO", "2026")]  # fmt: skip
+    none = _adapter(path, {"https://files.test/data": b"<p>moved</p>"}, tmp_path)
+    with pytest.raises(CsvParcelError, match="no link matches"):
+        none.fetch(FetchRequest())
+
+
 def test_fixture_limit_reads_the_start_of_the_file(tmp_path: Path) -> None:
     big = CSV + "".join(f"{i},1,NAME {i},1 ST,X,TX,78701,1,2026,R,x\r\n" for i in range(9000))
     a = _adapter(_cfg(tmp_path), {URL: big.encode()}, tmp_path)
