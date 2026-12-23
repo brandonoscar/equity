@@ -161,13 +161,18 @@ def test_an_unknown_status_is_refused() -> None:
 
 
 def test_bills_that_show_only_in_cut_answers_are_counted_or_refused() -> None:
-    bills = [_bill(i, "010", f"A{i}") for i in range(1, 600)]
-    odd = _bill(2000, "010", "~X", 2027)  # a name no split asks for
-    found = export_unpaid(Site([*bills, odd]), URL, {"entity": "TEST", "ends": "0"})
-    assert found.hidden == 1
-    many = [_bill(2000 + i, "010", "~X", 2027) for i in range(9)]
-    with pytest.raises(TrusteeError, match="show only in answers that were cut"):
-        export_unpaid(Site([*bills, *many]), URL, {"entity": "TEST", "ends": "0"})
+    def hidden(n: int, year: int) -> int:
+        bills = [_bill(i, "010", f"A{i}", 2024) for i in range(1, 600)]
+        # a name no split asks for
+        bills += [_bill(2000 + i, "010", "~X", year) for i in range(n)]
+        return export_unpaid(Site(bills), URL, {"entity": "TEST", "ends": "0"}).hidden
+
+    assert hidden(1, 2025) == 1
+    assert hidden(9, 2027) == 0  # not late yet: people pay these while we read
+    with pytest.raises(TrusteeError, match="9 of 608 late bills show only in answers that were"):
+        hidden(9, 2025)
+    with pytest.raises(TrusteeError, match="40 of 639 bills show only in answers that were cut"):
+        hidden(40, 2027)
 
 
 def test_a_bill_whose_page_fails_is_kept_from_the_list_without_a_parcel() -> None:

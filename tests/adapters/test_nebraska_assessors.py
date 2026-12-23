@@ -106,18 +106,26 @@ def test_a_long_answer_is_split_and_its_missing_parcels_counted() -> None:
 
 
 def test_parts_that_miss_too_much_are_refused() -> None:
-    odd = [(f"9{i:09d}", "TESTOWNER, J<br />1 TEST ST") for i in range(100)]
+    odd = [(f"9{i:09d}", "TESTOWNER], J<br />1 TEST ST") for i in range(100)]
     with pytest.raises(AssessorSearchError, match="hold 390 of 490 parcels"):
         _read(Site([*_people(390), *odd]), ", J")
 
 
+def test_a_word_after_the_separator_is_split_by_the_letters_before_it() -> None:
+    rows = [(f"{i:010d}", f"TEST {['FARM', 'RANCH', 'CROP'][i % 3]}S, LLC<br />1 TEST ST")
+            for i in range(500)]  # fmt: skip
+    rows += [(f"8{i:09d}", f"TEST {['OIL', 'WELL', 'FUND'][i % 3]}, LLC") for i in range(120)]
+    found, hidden = _read(Site([(p, n.replace("CROPS", "CROP")) for p, n in rows]), ", L")
+    assert (len(found), hidden) == (620, 0)
+
+
 def test_a_company_word_is_split_by_the_letter_before_it() -> None:
-    assert next(iter(parts("LLC", ", ", 0))) == "A LLC"
-    assert next(iter(parts("N LLC", ", ", 1))) == "AN LLC"
-    assert next(iter(parts("L P", "/", 0))) == "A L P"
-    assert next(iter(parts(" CO", "/", 0))) == "A CO"
-    assert next(iter(parts(" J", " ", 0))) == " JA"
-    assert next(iter(parts("/J", "/", 0))) == "/JA"
+    assert next(parts("LLC", ", ", 0))[0] == "A LLC"
+    assert next(parts("N LLC", ", ", 1))[0] == "AN LLC"
+    assert next(parts("L P", "/", 0))[0] == "A L P"
+    assert next(parts(" CO", "/", 0))[0] == "A CO"
+    assert next(parts(" J", " ", 0))[0] == " JA"
+    assert next(parts("/J", "/", 0))[0] == "/JA"
 
 
 @pytest.mark.parametrize(
@@ -178,7 +186,8 @@ def test_each_county_s_way_of_writing_names(style: str, cell: str, owner: str, s
 
 def test_no_search_holds_an_ampersand() -> None:
     assert not [t for s in STYLES for t in slices(s) if "&" in t]
-    assert not [t for d in (0, 1) for n in (", J", "LLC") for t in parts(n, ", ", d) if "&" in t]
+    assert not [t for d in (0, 1) for n in (", J", "LLC") for ts in parts(n, ", ", d)
+                for t in ts if "&" in t]  # fmt: skip
 
 
 def test_the_slices_follow_the_county_s_style() -> None:

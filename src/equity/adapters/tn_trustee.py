@@ -10,7 +10,8 @@ the county's own page. An answer holds at most 500 bills, newest year first, and
 was cut. The map box matches the END of the map number ('1' finds 001, 011, 101) and the owner box
 the start of the name, so a cut answer is asked again with one more character to the left, and a
 whole map that is still cut is split by owner name. Every bill seen in a cut answer must come back
-in the smaller ones: a few that do not are counted as hidden, more than a few refuse the partition.
+in the smaller ones: a few late ones that do not are counted as hidden, more than a few refuse the
+partition, as do over MAX_GONE of all bills (this year's leave the list as people pay).
 
 Some bills' own pages answer HTTP 500 (Trousdale's of 2016-2018, on 2026-12-23). Those bills are
 kept with what the list shows: owner, address, amount. They get no parcel: the list prints
@@ -57,7 +58,8 @@ MAX_ROWS = 500
 MAP_CHARS = string.digits + string.ascii_uppercase + "-"
 NAME_CHARS = string.ascii_uppercase + string.digits + " &'.,-(#/\"*"
 MAX_NAME = 8  # characters of an owner's name tried before a slice is given up
-MAX_LOST = 0.01  # share of a partition's bills that may show only in a cut answer (or 2)
+MAX_LOST = 0.01  # share of a partition's late bills that may show only in a cut answer (or 2)
+MAX_GONE = 0.05  # the same, of all its bills: this year's are being paid while we read
 SKIPPED = {"PENDING", "DISMISSED"}
 _ROW = re.compile(r"(?s)<tr>(.*?)</tr>")
 _CELL = re.compile(r"(?s)<td[^>]*>(.*?)</td>")
@@ -253,7 +255,7 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
         found.by_map(c)
     lost = {i: b for i, b in found.cut.items() if i not in found.whole}
     bills = found.whole | lost
-    if len(lost) > max(2, MAX_LOST * len(bills)):
+    if len(lost) > max(2, MAX_GONE * len(bills)):
         raise TrusteeError(f"{len(lost)} of {len(bills)} bills show only in answers that were cut")
     late = []
     for bill in bills.values():
@@ -263,6 +265,9 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
         assert found.updated is not None
         if status == "UNPAID" and is_late(bill["year"], found.updated):
             late.append(bill)
+    unseen = sum(b["id"] in lost for b in late)
+    if unseen > max(2, MAX_LOST * len(late)):
+        raise TrusteeError(f"{unseen} of {len(late)} late bills show only in answers that were cut")
     late.sort(key=lambda b: (b["year"], int(b["id"])))
     out = io.StringIO()
     writer = csv.DictWriter(out, FIELDS, lineterminator="\n")
@@ -283,4 +288,4 @@ def export_unpaid(client: Client, base: str, search: Mapping[str, str]) -> Expor
             "As Of": found.updated.isoformat() if found.updated else "",
             **(tax_card(page, bill) if resp.status < 500 else listed_only(bill)),
         })  # fmt: skip
-    return Export(out.getvalue().encode(), hidden=len(lost))
+    return Export(out.getvalue().encode(), hidden=unseen)

@@ -12,8 +12,9 @@ Each county writes people its own way (`names` in the config, STYLES): 'LAST, FI
 letter after it (', A' to ', Z'), finds people by first name, then ', JA', ', JB'...; WORDS finds
 companies, trusts and public bodies, then by the letter that ends the word before ('N LLC').
 Where only a space stands between, ' A' to ' Z' finds every name of two words or more, companies
-too. The smaller answers must hold what the larger one counted: up to MAX_LOST missing is
-counted as hidden, more refuses the slice.
+too. Where the letters after a slice do not find it all (', LLC' ends 'FARMS, LLC'), those before
+it are asked too. The smaller answers must hold what the larger one counted: up to MAX_LOST missing
+is counted as hidden, more refuses the slice.
 
 Of Banner County's 2,220 parcels, slices like these found 2,173 on 2026-12-23 (97.9%). A name with
 neither the separator nor one of WORDS is what is missed.
@@ -52,7 +53,7 @@ WORDS = ("LLC", "INC", "STATE", "TRUST", "COMPANY", "COUNTY", "ENERGY", "L P", "
 STYLES = (", ", ",", "/", "/ ", " ")  # what stands between a person's last and first name
 PAGE = 20
 MAX_FOUND = 400  # parcels in an answer read page by page
-MAX_DEPTH = 4  # characters added to a slice before it is given up
+MAX_DEPTH = 6  # characters added to a slice before it is given up
 MAX_LOST = 0.03  # share of a cut slice its parts may miss
 # No '&': the site cuts a search there (', D&' finds what ', D' does, '& LLC' an error page).
 _NEXT = string.ascii_uppercase + " .'-/"
@@ -143,13 +144,13 @@ def result_rows(
     return int(found[1].replace(",", "")), rows
 
 
-def parts(term: str, style: str, depth: int) -> Iterator[str]:
-    """The smaller slices of one that found too many."""
+def parts(term: str, style: str, depth: int) -> Iterator[list[str]]:
+    """Sets of smaller slices of one that found too many: the next where one is not enough."""
     if term not in WORDS and term.startswith(style):  # ', J' -> ', JA'
-        yield from (term + c for c in _NEXT)
-    else:  # 'LLC' -> 'N LLC' -> 'IN LLC'; ' CO' -> 'N CO'
-        gap = "" if depth or term.startswith(" ") else " "
-        yield from (f"{c}{gap}{term}" for c in _LAST)
+        yield [term + c for c in _NEXT]
+    # 'LLC' -> 'N LLC' -> 'IN LLC'; ' CO' -> 'N CO'; ', LLC' -> 'S, LLC'
+    gap = " " if term in WORDS and not depth and not term.startswith(" ") else ""
+    yield [f"{c}{gap}{term}" for c in _LAST]
 
 
 class _County:
@@ -206,10 +207,14 @@ class _County:
         if depth == MAX_DEPTH:
             raise AssessorSearchError(f"{term!r} still finds {total} parcels")
         out: dict[str, dict[str, str]] = {}
-        for part in parts(term, self.style, depth):
-            out |= self.slice(part, limit, depth + 1)
-        lost = max(0, total - len(out))
-        if lost > max(5, MAX_LOST * total):
+        lost, most = total, max(5, MAX_LOST * total)
+        for smaller in parts(term, self.style, depth):
+            for part in smaller:
+                out |= self.slice(part, limit, depth + 1)
+            lost = max(0, total - len(out))
+            if lost <= most:
+                break
+        if lost > most:
             raise AssessorSearchError(f"the parts of {term!r} hold {len(out)} of {total} parcels")
         self.hidden += lost if depth == 0 else 0
         return out
