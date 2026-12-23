@@ -181,3 +181,10 @@ sources:
   ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
   tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  az.gila.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
+  ca.inyo.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code 89
+  co.rio_grande.recorder_index: {ASSIGNMENT OF TRANSCRIPT OF JUDGMENT: assignment}  # code ASTJ
+  fl.okaloosa.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # codes AJ, AJH
+  id.bonneville.recorder_index: {JUDGMENT ASSIGNMENT: assignment}  # code 868
+  ok.oklahoma.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AJDG
+  tx.potter.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code ASJ

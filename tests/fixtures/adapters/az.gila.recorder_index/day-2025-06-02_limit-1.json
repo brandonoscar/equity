@@ -1,0 +1,722 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 48,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 0577DA",
+      "TESTOWNER E7ECC1",
+      "TESTOWNER BFFAE7"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 0577DA",
+      "TESTOWNER E7ECC1",
+      "TESTOWNER BFFAE7"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:13 PM"
+     ]
+    }
+   },
+   "desc": "Aff Of Erroneous Recording",
+   "docid": "DOC2316S1375",
+   "number": "2025-005118",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 0A344E",
+      "TESTOWNER 904C80",
+      "TESTOWNER 473148"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50B840"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:13 PM"
+     ]
+    }
+   },
+   "desc": "Notice Of Trustee Sale",
+   "docid": "DOC2316S1360",
+   "number": "2025-005117",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 8EA36B CORP",
+      "TESTOWNER 5B7777 CO",
+      "TESTOWNER 41D419 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 92C295"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:12 PM"
+     ]
+    }
+   },
+   "desc": "Deed Of Trust",
+   "docid": "DOC2316S1359",
+   "number": "2025-005116",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50B840"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 681EE8",
+      "TESTOWNER 0FA6C1",
+      "TESTOWNER 904C80",
+      "TESTOWNER 473148"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:12 PM"
+     ]
+    }
+   },
+   "desc": "Substitution Of Trustee",
+   "docid": "DOC2316S1358",
+   "number": "2025-005115",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Deed Of Trust",
+     "number": "2022-009455",
+     "recorded": "07/26/2022"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 55DA4B INC",
+      "TESTOWNER 6D02A5",
+      "TESTOWNER F5FF4A",
+      "TESTOWNER 645E6B",
+      "TESTOWNER EC5F8C INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E79C80"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:11 PM"
+     ]
+    }
+   },
+   "desc": "Corrected Deed Of Trust",
+   "docid": "DOC2316S1342",
+   "number": "2025-005114",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E79C80"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 6D02A5",
+      "TESTOWNER F5FF4A",
+      "TESTOWNER 645E6B"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:11 PM"
+     ]
+    }
+   },
+   "desc": "Corrected Warranty Deed",
+   "docid": "DOC2316S1341",
+   "number": "2025-005113",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER A3FDB6",
+      "TESTOWNER 09CF05"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5C627D",
+      "TESTOWNER A2F14E"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:02 PM"
+     ]
+    }
+   },
+   "desc": "Trustees Deed",
+   "docid": "DOC2316S1340",
+   "number": "2025-005112",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 0420A0",
+      "TESTOWNER 27FB03",
+      "TESTOWNER 836183"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1A7228"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:02 PM"
+     ]
+    }
+   },
+   "desc": "Warranty Deed",
+   "docid": "DOC2316S1339",
+   "number": "2025-005111",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4F6234"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8F7542",
+      "TESTOWNER 39310F"
+     ]
+    },
+    "Legal": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:03 PM"
+     ]
+    }
+   },
+   "desc": "Certificate Of Purchase",
+   "docid": "DOC2316S1374",
+   "number": "2025-005110",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 05DF81 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8F7542"
+     ]
+    },
+    "Legal": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:03 PM"
+     ]
+    }
+   },
+   "desc": "Redemption Certificate",
+   "docid": "DOC2316S1371",
+   "number": "2025-005107",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 727AB5"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D4CDF9"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:08 PM"
+     ]
+    }
+   },
+   "desc": "Judgment",
+   "docid": "DOC2316S1357",
+   "number": "2025-005096",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 54A333",
+      "TESTOWNER B937ED INC",
+      "TESTOWNER C5C6C6"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2D30AA"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:05 PM"
+     ]
+    }
+   },
+   "desc": "Notice And Claim Of AHCCCS Lien",
+   "docid": "DOC2316S1356",
+   "number": "2025-005095",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 094EFC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 54A333",
+      "TESTOWNER C5C6C6"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:05 PM"
+     ]
+    }
+   },
+   "desc": "Release Of AHCCCS Lien",
+   "docid": "DOC2316S1352",
+   "number": "2025-005091",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Notice And Claim Of AHCCCS Lien",
+     "number": "2023-007122",
+     "recorded": "08/14/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F9FCAE"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 21EC0D"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:57 PM"
+     ]
+    }
+   },
+   "desc": "Letters Of Personal Rep",
+   "docid": "DOC2316S1351",
+   "number": "2025-005090",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0666AA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2FBC58"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:53 PM"
+     ]
+    }
+   },
+   "desc": "Lis Pendens",
+   "docid": "DOC2316S1350",
+   "number": "2025-005089",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4A782B LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER A52D02",
+      "TESTOWNER AD1026",
+      "TESTOWNER F7B8AB"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:46 PM"
+     ]
+    }
+   },
+   "desc": "Letters",
+   "docid": "DOC2316S1346",
+   "number": "2025-005085",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 18C0E5"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B8F182",
+      "TESTOWNER 18C0E5"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:03 PM"
+     ]
+    }
+   },
+   "desc": "Deed of Distribution",
+   "docid": "DOC2316S1343",
+   "number": "2025-005083",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 662F39",
+      "TESTOWNER 25B836"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 836379",
+      "TESTOWNER 16E05A CORP"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:37 AM"
+     ]
+    }
+   },
+   "desc": "Deed Of Release",
+   "docid": "DOC2316S1338",
+   "number": "2025-005082",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Power Of Attorney",
+     "number": "2022-014140",
+     "recorded": "12/15/2022"
+    },
+    {
+     "book_page": "",
+     "desc": "Deed Of Trust",
+     "number": "2008-012314",
+     "recorded": "09/18/2008"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8A63B9",
+      "TESTOWNER D82615"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8A63B9",
+      "TESTOWNER D82615"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:36 AM"
+     ]
+    }
+   },
+   "desc": "Affidavit",
+   "docid": "DOC2316S1335",
+   "number": "2025-005079",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH2242S1",
+ "total": 48
+}

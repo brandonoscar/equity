@@ -4,6 +4,7 @@ Offline: a fake site answers the disclaimer, search and result requests."""
 from __future__ import annotations
 
 import dataclasses
+import http.cookiejar
 import json
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
@@ -26,6 +27,7 @@ from equity.adapters.tyler_selfservice import (
     CodeSpec,
     ConfigError,
     SearchRefused,
+    SessionLost,
     SessionTransport,
     TylerClient,
     TylerSelfService,
@@ -176,7 +178,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 33
+    assert len(COUNTIES) == 63
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -199,23 +201,58 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
     # Excluded types are not also mapped, and they are what data minimization says.
     assert not set(cfg.excluded) & set(cfg.codes)
     for desc in cfg.excluded.values():
-        assert any(
-            w in desc.upper()
-            for w in (
-                "DIVORCE",
-                "MARRIAGE",
-                "DEATH",
-                "BIRTH",
-                "ADOPTION",
-                "GUARDIAN",
-                "MEDICAL",
-                "MILITARY",
-                "DD214",
-                "VETERAN",
-                "DISCHARGE PAPERS",
-                "DISCLOSURE OF DISCHARGE",
-                "HEALTH DIRECTIVE",
+        assert (
+            any(
+                w in desc.upper()
+                for w in (
+                    "DIVORCE",
+                    "MARRIAGE",
+                    "DEATH",
+                    "BIRTH",
+                    "ADOPTION",
+                    "GUARDIAN",
+                    "MEDICAL",
+                    "MILITARY",
+                    "DD214",
+                    "VETERAN",
+                    "DISCHARGE PAPERS",
+                    "DISCLOSURE OF DISCHARGE",
+                    "HEALTH DIRECTIVE",
+                    # As in ok.canadian: child support (Oklahoma Human Services judgments), the
+                    # report of physician, tort claims, bail and cash bonds; conservatorships,
+                    # living wills and a bare "Discharge" (military: Rio Arriba NM, Potter TX).
+                    "(DHS)",
+                    "PHYSICIAN",
+                    "TORT CLAIM",
+                    "APPEARANCE BOND",
+                    "CASH BOND",
+                    "CASH BD",
+                    "CONSERVATORSHIP",
+                    "LIVING WILL",
+                    # Medical-assistance liens, marital agreements and abbreviated guardianship
+                    # and conservatorship types (Bonneville ID, Lavaca TX, Humboldt CA).
+                    "MEDICAID",
+                    "INDIGENT",
+                    "NUPTIAL",
+                    "GRDN",
+                    "LTRS CONSERV",
+                    # The counties built on claude/clever-pasteur-uotygw (2026-12-15).
+                    "BIRTH",
+                    "PROTECTION",
+                    "CONSERVAT",
+                    "HEALTH CARE",
+                    "DISSOLUTION",
+                    "SUPPORT",
+                    # Calaveras CA abbreviations (support judgments, child-support lien, letters).
+                    "SUP JDGT",
+                    "CS LIEN",
+                    "LETTERS CONSERV",
+                    "LETTERS GUARD",
+                    "CHILD",
+                    "WELFARE",
+                )
             )
+            or desc.upper() == "DISCHARGE"
         ), desc
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
     assert all(s.creditor_side == "us_government" for s in feds)
@@ -323,6 +360,30 @@ def test_an_expired_session_accepts_the_disclaimer_again() -> None:
     assert site.requests().count("POST /web/user/disclaimer") == 2
 
 
+def test_a_lost_session_reads_the_day_again_once() -> None:
+    related = "/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST"
+    site = FakeSite({related: [(405, "Method Not Allowed"), (200, RELATED)]})
+    site.jar.set_cookie(_cookie())
+    a, _ = _adapter(site)
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert len(body["rows"]) == 5 and body["rows"][1]["related"]
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+    assert site.requests().count("POST /web/searchPost/DOCSEARCH402S1") == 2
+    assert not list(site.jar)  # the old session's cookies were dropped
+    site = FakeSite({related: (405, "Method Not Allowed")})
+    a, _ = _adapter(site)
+    with pytest.raises(SessionLost, match="HTTP 405"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def _cookie() -> http.cookiejar.Cookie:
+    return http.cookiejar.Cookie(
+        0, "ASP.NET_SessionId", "old", None, False, "example.test", False, False, "/", True,
+        False, None, False, None, None, {},
+    )  # fmt: skip
+
+
 def test_a_refused_disclaimer_raises() -> None:
     a, _ = _adapter(FakeSite({"/web/user/disclaimer POST": (200, "false")}))
     with pytest.raises(SearchRefused, match="disclaimer accept"):
@@ -347,6 +408,7 @@ def test_a_captcha_on_the_disclaimer_raises_before_anything_is_posted() -> None:
         '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>',
         '<div class="cf-turnstile"></div>',
         "<title>Just a moment...</title><script src='/cdn-cgi/challenge-platform/x.js'></script>",
+        '<body id="PAGE_CHECK_HUMAN" class="ui-mobile-viewport">',  # Tyler's "check human" page
     ],
 )
 def test_captcha_and_bot_challenges_are_detected(page: str) -> None:
@@ -437,6 +499,34 @@ def test_normalize_roles_refs_and_issues() -> None:
     )
 
 
+def test_one_number_with_several_titles_is_one_instrument_typed_by_its_lien() -> None:
+    a, _ = _adapter(sid="ca.lake.recorder_index")
+
+    def row(number: str, docid: str, desc: str) -> dict[str, Any]:
+        cols = {"Grantor": {"count": 1, "values": ["TESTOWNER A"]},
+                "Grantee": {"count": 1, "values": ["TESTOWNER B BANK"]},
+                "Recording Date": {"count": 1, "values": ["06/02/2025 04:24 PM"]}}  # fmt: skip
+        return {"number": number, "docid": docid, "desc": desc, "stamp": None, "volref": None,
+                "related": [], "cols": cols}  # fmt: skip
+
+    rows = [row("2025000001", "D2", "ASSIGNMENT"), row("2025000001", "D1", "DEED OF TRUST"),
+            row("2025000002", "D3", "ABSTRACT OF JUDGMENT"),
+            row("2025000002", "D4", "ABSTRACT OF JUDGMENT CHILD SUPPORT"),
+            row("2025000003", "D5", "REQUEST FOR NOTICE OF DEFAULT")]  # fmt: skip
+    body = {"day": "2025-06-02", "limited": False, "listed": 5, "total": 5, "rows": rows}
+    out = _rows(a, json.dumps(body).encode())
+    inst = {i["instrument_number"]: i for i in _of(out, "instrument")}
+    # the deed of trust types the document, listed second; the assignment of rents is reported
+    assert set(inst) == {"2025000001", "2025000003"}  # a child support title drops the whole doc
+    assert inst["2025000001"]["doc_type"] == "DEED_OF_TRUST"
+    assert inst["2025000001"]["doc_type_raw"] == "DEED OF TRUST"
+    (issue,) = [i for i in _of(out, "data_issue") if i["issue_code"] == "conflicting_doc_types"]
+    assert issue["detail"]["doc_types"] == ["ASSIGNMENT", "DEED OF TRUST"]
+    roles = {p["role"] for p in _of(out, "instrument_party")
+             if p["instrument_uid"] == inst["2025000001"]["instrument_uid"]}  # fmt: skip
+    assert roles == {"borrower", "lender"}
+
+
 def test_a_release_without_a_linked_lien_is_reported() -> None:
     site = FakeSite({"/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST": (200, "")})
     a, _ = _adapter(site)
@@ -485,6 +575,12 @@ def test_heading_and_book_page_shapes() -> None:
         + _row("D8", ["981557", "BT: REAL ESTATE", "QUIT CLAIM DEED"], "")
         # Michigan's liber after the type (Wexford).
         + _row("D9", ["2025-4410", "DIS MTG", "L: 699 P: 1775"], "")
+        # Every page as its own group in one book and volume (Lavaca): the first is the volume.
+        + _row("D10", ["267384", "B: ORB V: 1043 P: 23 B: ORB V: 1043 P: 24", "WARRANTY DEED"], "")
+        # Groups in different volumes are not one instrument's pages: left in the heading.
+        + _row("D11", ["267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1", "DEED"], "")
+        # The number alone in the heading and the type in a Description column (Humboldt).
+        + _row("D12", ["2025-007038"], _col("Description", ["DEED"]))
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
@@ -496,6 +592,9 @@ def test_heading_and_book_page_shapes() -> None:
         ("2025-13596", "SPECIAL WARRANTY DEED", "06/02/2025 04:49 PM"),
         ("981557", "QUIT CLAIM DEED", None),
         ("2025-4410", "DIS MTG", None),
+        ("267384", "WARRANTY DEED", None),
+        ("267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1 | DEED", None),
+        ("2025-007038", "DEED", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
@@ -507,6 +606,9 @@ def test_heading_and_book_page_shapes() -> None:
         (None, None, None),
         (None, None, None),
         (None, "699", "1775"),
+        ("ORB", "1043", "23"),
+        (None, None, None),
+        (None, None, None),
     ]
     assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)
     assert us_date("12/01/2026 08:07 AM") == date(2026, 12, 1) and us_date("x") is None
@@ -545,6 +647,12 @@ def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:
     dot = next(r for r in data["rows"] if r["number"] == "2025000104")
     assert dot["cols"]["Legal Description"]["values"] == [
         "LOT 1 TEST SUBDIVISION", "NO LEGAL DESCRIPTION"]  # fmt: skip
+
+
+def test_scrub_fixture_replaces_parcel_numbers() -> None:
+    raw = {"rows": [{"desc": "DEED", "cols": {"APN": {"count": 2, "values": ["12-345-67", "8"]}}}]}
+    data = json.loads(TylerSelfService.scrub_fixture(json.dumps(raw).encode()))
+    assert data["rows"][0]["cols"]["APN"]["values"] == ["000-000-00", "000-000-00"]
 
 
 # --- parties in the heading (Garfield WA) -------------------------------------------------
@@ -692,6 +800,29 @@ def test_parties_heading_needs_the_name_fields_on_the_form() -> None:
         a.fetch(FetchRequest({"day": "2025-06-02"}))
 
 
+def test_legal_heading_reads_the_number_column_and_keeps_the_legal() -> None:
+    """Rio Arriba NM: "[legal •] type" headings over a Document Number column."""
+    rows = parse_rows(
+        _row("D1", ["Section: 8 Township: 21N Range: 8E", "Warranty Deed"],
+             _col("Document Number", ["2025-02463"]) + _col("Grantor", ["TESTOWNER AA"]))
+        + _row("D2", ["Easement"], _col("Document Number", ["2025-02461"]))
+        + _row("D3", ["Lot 66 Unit: 6", "Subdivision TEST", "Release Of Lien"], ""),
+        "legal_heading",
+    )  # fmt: skip
+    assert [(r["number"], r["desc"], r["volref"], r["stamp"]) for r in rows] == [
+        ("2025-02463", "Warranty Deed", None, None),
+        ("2025-02461", "Easement", None, None),
+        (None, "Release Of Lien", None, None),
+    ]
+    assert rows[0]["cols"]["Legal Description"] == {
+        "count": 1, "values": ["Section: 8 Township: 21N Range: 8E"]}  # fmt: skip
+    assert "Legal Description" not in rows[1]["cols"]
+    assert rows[2]["cols"]["Legal Description"]["values"] == ["Lot 66 Unit: 6", "Subdivision TEST"]
+    # The default layout would read the legal as the number.
+    assert parse_rows(_row("D1", ["Lot 1", "Deed"], ""))[0]["number"] == "Lot 1"
+    assert parse_rows(_row("D0", [], ""), "legal_heading")[0]["desc"] is None
+
+
 def test_config_rejects_an_unknown_row_layout(tmp_path: Path) -> None:
     src = (CONFIG_DIR / "recorders" / f"{GSID}.yaml").read_text()
     bad = tmp_path / f"{GSID}.yaml"
@@ -731,10 +862,22 @@ def test_recorded_fixture_is_pseudonymized_and_parses(sid: str) -> None:
     a, _ = _adapter(sid=sid)
     rows = _rows(a, content)
     inst = _of(rows, "instrument")
-    assert len(inst) == len(data["rows"])
+    # One instrument per number: a county can list a number once per type (Humboldt).
+    assert len(inst) == len({r["number"] or r["docid"] for r in data["rows"]})
     assert all(i["instrument_uid"].startswith(sid + ":") for i in inst)
     assert all(i["recorded_on"] == date(2025, 6, 2) for i in inst)
     assert "unknown_doc_code" not in {i["issue_code"] for i in _of(rows, "data_issue")}
+
+
+def test_a_number_listed_once_per_type_takes_its_main_type() -> None:
+    # Humboldt lists a trust deed and its assignment of rents as two rows of one number.
+    sid = "ca.humboldt.recorder_index"
+    content = _fixture(sid)
+    pair = [r["desc"] for r in json.loads(content)["rows"] if r["number"] == "2025-007031"]
+    assert pair == ["ASGT RENTS", "TRUST DEED"]
+    inst = _of(_rows(_adapter(sid=sid)[0], content), "instrument")
+    one = [i for i in inst if i["instrument_number"] == "2025-007031"]
+    assert [i["doc_type"] for i in one] == ["DEED_OF_TRUST"]
 
 
 def test_recorded_fixtures_cover_dates_books_and_refs() -> None:
