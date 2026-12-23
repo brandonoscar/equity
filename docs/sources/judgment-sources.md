@@ -79,6 +79,7 @@ Verdict key:
 | DE | None [UNVERIFIED] | — | NONE |
 | DC | None (Recorder of Deeds search runs on a vendor site; Superior Court search only) | — | NONE |
 | FL | Broward Official Records FTP index [UNVERIFIED free] (Hillsborough already loaded) | Broward | CANDIDATE |
+| GA | Augusta-Richmond County: Superior and State Court civil dockets (`cocaugustaga.com`, checked 2026-12-23): search by filing date in a guest session, case type, disposition and date on the list, parties and docket (judgment, fi.fa. issued) on the case; no amounts or addresses; no login or CAPTCHA, robots.txt 404, the city's disclaimer covers accuracy only | Richmond County | BUILDING (`augusta_dockets`) |
 | GA | None (GSCCCA lien index is a subscription) | — | NONE |
 | HI | None (bulk at the administrative director's discretion, Rule 10.17) | — | NONE |
 | ID | None [UNVERIFIED] | — | NONE |
