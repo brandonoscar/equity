@@ -543,6 +543,8 @@ sources:
   ny.tompkins.foreclosure_parcels: tax_delinquency
   pa.allegheny.delinquent_real_estate_taxes: tax_delinquency
   pa.berks.upset_sale_unsold: tax_delinquency
+  pa.erie.upset_sale: tax_delinquency
+  pa.mercer.repository_list: tax_delinquency
   pa.montgomery.judicial_sale: tax_delinquency
   pa.montgomery.upset_sale: tax_delinquency
   pa.philadelphia.tax_delinquencies: tax_delinquency

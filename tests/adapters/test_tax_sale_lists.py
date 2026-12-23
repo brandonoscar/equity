@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -669,3 +670,34 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+@pytest.mark.parametrize(
+    ("source_id", "fips", "pin"),
+    [("pa.erie.upset_sale", "42049", r"[0-9A-Z]{14}"),
+     ("pa.mercer.repository_list", "42085", r"[0-9A-Z.]+")],
+)  # fmt: skip
+def test_pa_tax_claim_lists_name_the_owner_amount_and_parcel(
+    source_id: str, fips: str, pin: str
+) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 12 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {r["jurisdiction"] for r in inst} == {fips}
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    # written as the county's parcel layer writes them: no dashes, points or spaces
+    assert len(lots) == 12 and all(re.fullmatch(rf"{fips}-{pin}", p) for p in lots)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("debtor") >= 12 and roles.count("creditor") == 12
+
+
+def test_erie_pa_unclaimed_tax_sale_checks() -> None:
+    out = _fixture_rows("pa.erie.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert {r["doc_type"] for r in inst} == {"OTHER"}
+    assert min(str(r["recorded_on"]) for r in inst) == "2021-05-25"  # the check's date
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    assert "debtor" not in {r["role"] for t, r in out if t == "instrument_party"}

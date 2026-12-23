@@ -1,0 +1,35 @@
+source_id: pa.erie.upset_sale
+state: PA
+county_fips: "42049"   # Erie County
+# Erie County PA Tax Claim Bureau '2026 UPSET TAX SALE LISTING' (text PDF): parcels with
+# delinquent property taxes set for the 2026-09-28 upset sale, as the list stood on
+# 2026-09-24 (460 rows read 2026-12-23): district, parcel, owner, property description and
+# upset price (the taxes, municipal claims and costs the sale must bring; Real Estate Tax
+# Sale Law, 72 P.S. 5860.605). Which parcels sold is not printed. One list a year, at a new address,
+# so next year's needs its url and list_date set here.
+api: pdf
+pdf_engine: pdfminer   # the built-in reader runs the parcel and owner cells together
+url: https://eriecountypa.gov/wp-content/uploads/2026/09/Tax-Sale-09-24-2026-1713-3.pdf
+header: DISTRICT
+pdf_columns:
+  names: [district, parcel, owner, property_description, upset]
+  cuts: [110, 185, 345, 480]
+  require: {parcel: '^[0-9]{2}-[0-9]{3}-[0-9]{3}\.[0-9]-[0-9]{3}\.[0-9A-Z]{2}', upset: '[0-9]\.[0-9]{2}$'}
+listed_on: listed_on
+list_date: 2026-09-24   # printed in the title as 09-24-2026
+date_field: listed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Erie County PA upset tax sale parcel (2026)
+amount: upset
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Erie County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: parcel, strip: "-.", county_fips: "42049"}
+extra_pii: [property_description]
+terms:
+  url: https://eriecountypa.gov/terms-of-use/
+  summary: "Erie County PA Tax Claim Bureau upset sale list, a free text PDF linked from the bureau's Tax Sales page on eriecountypa.gov, no login, CAPTCHA or fee. The site's Terms of Use say its information is there to allow access to public information and disclaim accuracy; nothing on automated access, reuse or commercial use (read 2026-12-23). eriecountypa.gov/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

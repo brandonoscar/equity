@@ -1,0 +1,89 @@
+{
+ "rows": [
+  {
+   "district": "ALBION BORO",
+   "owner": "TESTOWNER 2E7767",
+   "parcel": "01-003-040.0-001.00",
+   "property_description": "TESTOWNER 142C41",
+   "upset": "9,034.62"
+  },
+  {
+   "district": "ALBION BORO",
+   "owner": "TESTOWNER 4BE65E",
+   "parcel": "01-005-001.0-023.00",
+   "property_description": "TESTOWNER 0EC5DB",
+   "upset": "17,215.80"
+  },
+  {
+   "district": "AMITY TWP",
+   "owner": "TESTOWNER 66DA8E",
+   "parcel": "02-001-003.0-002.08",
+   "property_description": "TESTOWNER 3D89DE",
+   "upset": "5,703.74"
+  },
+  {
+   "district": "AMITY TWP",
+   "owner": "TESTOWNER 66DA8E",
+   "parcel": "02-001-003.0-002.09",
+   "property_description": "TESTOWNER F347A2",
+   "upset": "3,615.42"
+  },
+  {
+   "district": "AMITY TWP",
+   "owner": "TESTOWNER DE7DEF",
+   "parcel": "02-001-003.0-002.51",
+   "property_description": "TESTOWNER 56B075",
+   "upset": "5,146.90"
+  },
+  {
+   "district": "CONCORD TOWNSHIP",
+   "owner": "TESTOWNER 0CE5B0",
+   "parcel": "03-002-002.0-005.00",
+   "property_description": "TESTOWNER 045E48",
+   "upset": "3,284.24"
+  },
+  {
+   "district": "CONCORD TOWNSHIP",
+   "owner": "TESTOWNER 8D5010",
+   "parcel": "03-003-005.0-018.38",
+   "property_description": "TESTOWNER 2E2221",
+   "upset": "2,012.60"
+  },
+  {
+   "district": "CONCORD TOWNSHIP",
+   "owner": "TESTOWNER 4E3C3E",
+   "parcel": "03-017-024.0-009.51",
+   "property_description": "TESTOWNER 4DA5B9",
+   "upset": "2,246.87"
+  },
+  {
+   "district": "CONNEAUT TWP",
+   "owner": "TESTOWNER 0C2331",
+   "parcel": "04-011-032.0-008.00",
+   "property_description": "TESTOWNER 178501",
+   "upset": "3,727.69"
+  },
+  {
+   "district": "CONNEAUT TWP",
+   "owner": "TESTOWNER 0C2331",
+   "parcel": "04-011-032.0-009.00",
+   "property_description": "TESTOWNER 543218",
+   "upset": "2,734.75"
+  },
+  {
+   "district": "CONNEAUT TWP",
+   "owner": "TESTOWNER 3CC922",
+   "parcel": "04-019-064.0-006.00",
+   "property_description": "TESTOWNER 55F1BC",
+   "upset": "11,585.97"
+  },
+  {
+   "district": "CONNEAUT TWP",
+   "owner": "TESTOWNER 030F21",
+   "parcel": "04-021-074.0-016.01",
+   "property_description": "TESTOWNER 0795BE",
+   "upset": "3,853.39"
+  }
+ ],
+ "url": "https://eriecountypa.gov/wp-content/uploads/2026/09/Tax-Sale-09-24-2026-1713-3.pdf"
+}

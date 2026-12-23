@@ -2264,6 +2264,7 @@ STATES: dict[str, dict[str, Any]] = {
     "PA": {"debtors": ["pa.lehigh.sheriff_sales", "pa.montgomery.sheriff_sales",
                        "pa.pike.judicial_sale", "pa.carbon.judicial_sale",
                        "pa.philadelphia.sheriff_sales",
+                       "pa.erie.upset_sale", "pa.mercer.repository_list",
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",
                        "pa.dli.uc_liens", "pa.montgomery.judicial_sale",
