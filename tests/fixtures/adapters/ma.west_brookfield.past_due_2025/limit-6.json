@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "102",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER F104B1",
+   "owner": "TESTOWNER ED23EE",
+   "parcel_number": "022.0-0013-0000.0",
+   "total_due": "5,685.26"
+  },
+  {
+   "account": "256",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER C0D5E7",
+   "owner": "TESTOWNER 0B95B1",
+   "parcel_number": "055.0-0012-0000.0",
+   "total_due": "65.96"
+  },
+  {
+   "account": "265",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 4C12E9",
+   "owner": "TESTOWNER 8D7A8E",
+   "parcel_number": "051.0-0053-0000.0",
+   "total_due": "74.22"
+  },
+  {
+   "account": "342",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 03F33E",
+   "owner": "TESTOWNER 58C422",
+   "parcel_number": "051.0-0039-0000.0",
+   "total_due": "71.49"
+  },
+  {
+   "account": "386",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 5D1BC6",
+   "owner": "TESTOWNER CCE939",
+   "parcel_number": "017.0-0012-0002.0",
+   "total_due": "2,417.38"
+  },
+  {
+   "account": "408",
+   "list_as_of": "2026-11-09",
+   "location": "TESTOWNER 9A9DC3",
+   "owner": "TESTOWNER E1301B",
+   "parcel_number": "051.0-0083-0000.0",
+   "total_due": "75.29"
+  }
+ ],
+ "url": "https://storage.googleapis.com/juniper-media-library/43/2026/11/2025%20Past%20Due%20Real%20Estate%20Taxes.pdf"
+}
