@@ -1,5 +1,6 @@
-"""Delinquent tax rolls four Texas districts that collect their county's property tax post with
-their downloads (all read 2026-12-23): Gillespie, Hood, Kendall and Walker. Each account with
+"""Delinquent tax rolls that four Texas districts collecting their county's property tax
+(Gillespie, Hood, Kendall and Walker) and one county tax office (Angelina) post with their
+downloads (all read 2026-12-23). Each account with
 past-due tax is one instrument owed by its owner, as in equity.adapters.tx.tarrant_taxroll,
 whose normalization is shared: TAX_LIEN_STATE dated January 1 of the earliest unpaid year, or
 COURT_ORDER dated the judgment where the roll prints one. Amounts are the base tax still due,
@@ -15,6 +16,12 @@ without penalty, interest or fees.
   tx.kendall                a spreadsheet with one row per account whose columns are numbered,
       not named: 1 account, 2 property type, 3-4 owner, 5-9 mailing address, 12 base tax,
       13 tax with penalty and interest (never below 12), 14 the years ('2016-2025').
+  tx.angelina               the tax office's TRW file (the layout of equity.adapters.tx.dallas_trw,
+      one record per account, year and taxing unit), with a report of its own record count and
+      levy due that the reading must equal. The file is a snapshot (the one posted on
+      2026-12-23 was run 2025-11-04), so 'past due' is judged on its run date, and bills
+      paid since are still in it. A suit code (A or J) has no stated meaning beyond 'suit is
+      pending': kept in the raw label, not read as a judgment.
 
 All property types are loaded; the type is in the raw label. Only real property (R) is linked to
 a parcel: its account is the district's property id, PROP_ID in tx.statewide.parcels.
@@ -23,17 +30,22 @@ a parcel: its account is the district's property id, PROP_ID in tx.statewide.par
 from __future__ import annotations
 
 import csv
+import io
 import re
+import zipfile
 from abc import abstractmethod
 from collections.abc import Iterable, Mapping
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, ClassVar
+from urllib.parse import urljoin
 
+from equity.adapters import fixed_width
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import RangeClient
 from equity.adapters.liens import xlsx_table
 from equity.adapters.rows import canonical_json
+from equity.adapters.tx import dallas_trw
 from equity.adapters.tx.cad_rolls import RemoteZip, mdy
 from equity.adapters.tx.pacs_districts import ANCHOR, SHEET, newest_export
 from equity.adapters.tx.tarrant_taxroll import TarrantTaxRollDelinquent
@@ -49,6 +61,10 @@ TYPES = {"R": "real property", "P": "business personal property", "MH": "mobile 
          "MN": "mineral", "M": "mobile home", "N": "mineral", "Z": "other property"}  # fmt: skip
 # Stand-ins for an owner who is unknown or withheld: the account is not loaded.
 NOBODY = re.compile(r"\W*(UNKNOWN|CONFIDENTIAL|WITHHELD)\b", re.I)
+
+
+TRW = (*(f for f in dallas_trw.FIELDS if f[0] != "total_due"),
+       ("levy_due", 111, 121), ("deferral", 219, 219))  # fmt: skip
 
 
 def _dec(v: str) -> Decimal:
@@ -103,7 +119,9 @@ class Accounts:
                         "prop_type": a["prop_type"],
                         "judged": a["judged"].isoformat() if a["judged"] else None,
                         "lawsuits": sorted(a["lawsuits"]), "codes": sorted(a["codes"]),
-                        "deferred": a["deferred"], "installment": a["installment"]})  # fmt: skip
+                        "deferred": a["deferred"], "installment": a["installment"],
+                        **({"bankruptcies": sorted(a["bankruptcies"])}
+                           if a.get("bankruptcies") else {})})  # fmt: skip
         return out
 
 
@@ -177,6 +195,44 @@ def kendall_accounts(table: Iterable[list[str]]) -> list[dict[str, Any]]:
                     "years": sorted({int(years[1]), int(years[2])}),
                     "prop_type": r[2].strip()})  # fmt: skip
     return sorted(out, key=lambda x: str(x["account"]))
+
+
+def trw_accounts(content: bytes) -> list[dict[str, Any]]:
+    """A TRW zip's unpaid levy per account, past due on the day the file was run. The unpaid
+    accounts report in the zip gives the file's record count and levy due: a reading that does
+    not equal both raises."""
+    z = zipfile.ZipFile(io.BytesIO(content))
+    names = {n.rsplit("/", 1)[-1].split(".")[0]: n for n in z.namelist()}
+    ran = re.search(r"flat404\.[^/]*\.(20[0-9]{6})\.", names.get("flat404", ""))
+    if ran is None or "tcs404p" not in names:
+        raise ValueError("trw_accounts: no dated data file or no report in the zip")
+    report = z.read(names["tcs404p"]).decode("cp1252", "replace")
+    final = re.search(r"Final Totals +([0-9,]+) +[0-9,.]+ +([0-9,.]+)", report)
+    acc = Accounts()
+    count, total = 0, Decimal(0)
+    with z.open(names["flat404"]) as raw:
+        for b in raw:
+            line = b.decode("cp1252", "replace")
+            r = fixed_width.cut(line, fixed_width.inclusive(TRW))
+            if not r["account"] or not r["year"].isdigit():
+                continue
+            due = _dec(r["levy_due"]) / 100
+            count, total = count + 1, total + due
+            if r["due_date"] >= ran[1]:
+                continue
+            acc.add(r["account"], int(r["year"]), due,
+                    {"owner1": _words(r["owner"]), "addr1": _words(r["addr2"]),
+                     "addr2": _words(r["addr3"], r["addr4"]), "city": _words(r["city"]),
+                     "state": r["state"], "zip": r["zip"]},
+                    r["roll"], suit=_words(r["suit"], r["cause"]),
+                    deferred=r["deferral"] == "D", installment=r["agreement"] == "Y")  # fmt: skip
+            if r["bankrupt"]:
+                acc.rows[r["account"]].setdefault("bankruptcies", set()).add(
+                    r["bankrupt_no"] or "on file")  # fmt: skip
+    if final is None or (final[1], final[2]) != (f"{count:,}", f"{total:,.2f}"):
+        raise ValueError(f"trw_accounts: read {count} records and {total}, the report prints "
+                         f"{final.groups() if final else None}")  # fmt: skip
+    return acc.result()
 
 
 class DistrictDelinquent(TarrantTaxRollDelinquent):
@@ -322,4 +378,38 @@ class KendallDelinquent(DistrictDelinquent):
         return kendall_accounts(xlsx_table(resp.content))
 
 
-DISTRICT_DELINQUENT = (GillespieDelinquent, HoodDelinquent, KendallDelinquent, WalkerDelinquent)
+class AngelinaDelinquent(DistrictDelinquent):
+    source_id: ClassVar[str] = "tx.angelina.tax_roll_delinquent"
+    county: ClassVar[str] = "48005"
+    label: ClassVar[str] = "Angelina County"
+    creditor: ClassVar[str] = "Angelina County Tax Assessor-Collector"
+    page: ClassVar[str] = "https://www.angelinacounty.net/tax/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r'href="([^"]*/trwfile\.([0-9]{2})([0-9]{2})([0-9]{2})\.zip)"', re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Angelina County Tax Assessor-Collector page, Links > Delinquent Tax Roll: a free zip, "
+        "no login, CAPTCHA or fee; no limit on use or automated access stated there, and no "
+        "terms, disclaimer or privacy page linked from the site. robots.txt (2xx): one * group, "
+        "disallows /wp-admin/ and /wp-content/uploads/wpforms/ only."
+    )
+
+    def file_url(self) -> str:
+        resp = self.ranges.get(self.page)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {self.page}")
+        found: list[tuple[str, str]] = [
+            (m[4] + m[2] + m[3], urljoin(self.page, m[1]))
+                 for m in self.link.finditer(resp.content.decode("utf-8", "replace"))]  # fmt: skip
+        if not found:
+            raise RuntimeError(f"{self.source_id}: no delinquent roll link on {self.page}")
+        return max(found)[1]
+
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        resp = self.ranges.get(url)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {url}")
+        return trw_accounts(resp.content)
+
+
+DISTRICT_DELINQUENT = (AngelinaDelinquent, GillespieDelinquent, HoodDelinquent, KendallDelinquent,
+                       WalkerDelinquent)  # fmt: skip

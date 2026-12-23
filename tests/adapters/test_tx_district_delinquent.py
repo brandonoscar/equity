@@ -2,20 +2,28 @@
 
 from __future__ import annotations
 
+import io
 import json
+import zipfile
 from datetime import UTC, date, datetime
+from types import SimpleNamespace
 from typing import Any
+
+import pytest
 
 from equity.adapters.base import Fetched
 from equity.adapters.tx.district_delinquent import (
     COLL,
     DISTRICT_DELINQUENT,
+    TRW,
+    AngelinaDelinquent,
     HoodDelinquent,
     KendallDelinquent,
     WalkerDelinquent,
     hood_accounts,
     kendall_accounts,
     pacs_accounts,
+    trw_accounts,
 )
 from equity.adapters.tx.pacs_districts import newest_export
 
@@ -107,6 +115,58 @@ def test_kendall_columns() -> None:
     assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == ["48259-9"]
 
 
+def _trw(count: str = "6", due: str = "151.50") -> bytes:
+    base = {"account": "42", "year": "2024", "due_date": "20250201", "owner": "TESTOWNER ONE",
+            "addr2": "1 TEST ST", "city": "LUFKIN", "state": "TX", "zip": "759010000",
+            "roll": "R", "agreement": "N", "levy_due": "00000010000"}  # fmt: skip
+    lines = []
+    for f in (
+        {"year": "2019", "due_date": "20200201", "levy_due": "00000004050", "suit": "J",
+         "cause": "T-1", "owner": "TESTOWNER OLD", "deferral": "D"},
+        {},
+        {"year": "2025", "due_date": "20260201", "levy_due": "00000000100"},  # not due that day
+        {"account": "43", "roll": "M", "levy_due": "00000000500", "bankrupt": "B",
+         "bankrupt_no": "B-1"},
+        {"account": "44", "roll": "N", "levy_due": "00000000300", "agreement": "Y"},
+        {"account": "45", "owner": "UNKNOWN", "levy_due": "00000000200"},
+    ):  # fmt: skip
+        line = [" "] * 534
+        for k, a, _ in TRW:
+            v = {**base, **f}.get(k, "")
+            line[a - 1 : a - 1 + len(v)] = list(v)
+        lines.append("".join(line))
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        z.writestr("usr2/act/flat404.TEST.20251104.1", "\n".join(lines) + "\n")
+        z.writestr("usr2/act/tcs404p.TEST.20251104.1", f"Final Totals   {count}   999.99  {due}\n")
+    return out.getvalue()
+
+
+def test_trw_unpaid_levy_as_of_the_run_date() -> None:
+    a, b, c = trw_accounts(_trw())
+    assert (a["account"], a["amount"], a["years"], a["owner1"], a["lawsuits"], a["deferred"]) == (
+        "42", "140.50", [2019, 2024], "TESTOWNER ONE", ["J T-1"], True)  # fmt: skip
+    assert "bankruptcies" not in a and b["bankruptcies"] == ["B-1"] and c["installment"]
+    out = _tables(AngelinaDelinquent, [a, b, c])
+    inst = {x["instrument_number"]: x for t, x in out if t == "instrument"}
+    assert {x["doc_type"] for x in inst.values()} == {"TAX_LIEN_STATE"}  # a suit is no judgment
+    assert "mobile home" in inst["43"]["doc_type_raw"]
+    assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == ["48005-42"]
+
+
+@pytest.mark.parametrize("change", [{"count": "7"}, {"due": "151.51"}])
+def test_trw_must_equal_its_report(change: dict[str, str]) -> None:
+    with pytest.raises(ValueError, match="the report prints"):
+        trw_accounts(_trw(**change))
+
+
+def test_angelina_newest_link() -> None:
+    page = b"".join(b'<a href="/files/x/trwfile.%s.zip">' % d for d in (b"120124", b"110125"))
+    a = AngelinaDelinquent()
+    a.ranges = SimpleNamespace(get=lambda _u: SimpleNamespace(status=200, content=page))  # type: ignore[assignment]
+    assert a.file_url() == "https://www.angelinacounty.net/files/x/trwfile.110125.zip"
+
+
 def test_the_newest_prior_year_roll_is_read() -> None:
     base = "https://hoodcad.net/wp-content/uploads/2026/"
     page = "".join(f'<a href="{base}{p}">Download</a>' for p in (
@@ -119,4 +179,4 @@ def test_the_newest_prior_year_roll_is_read() -> None:
     page = f'<a href="{sheet}">Delinquent Tax Roll</a>'
     k = KendallDelinquent
     assert newest_export(page, k.page, k.link, k.anchor) == sheet
-    assert len({c.county for c in DISTRICT_DELINQUENT}) == 4
+    assert len({c.county for c in DISTRICT_DELINQUENT}) == 5

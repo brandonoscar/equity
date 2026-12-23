@@ -2178,9 +2178,10 @@ STATES: dict[str, dict[str, Any]] = {
                               "tx.denton.mineral_tax_delinquent"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
-    # Smaller Texas counties whose appraisal district collects the tax and posts its delinquent
+    # Smaller Texas counties whose appraisal district or tax office posts its delinquent
     # roll; an account's district property id is PROP_ID in the statewide parcels.
-    "TX-CAD-TAX": {"debtors": ["tx.gillespie.tax_roll_delinquent",
+    "TX-CAD-TAX": {"debtors": ["tx.angelina.tax_roll_delinquent",
+                               "tx.gillespie.tax_roll_delinquent",
                                "tx.hood.tax_roll_delinquent",
                                "tx.kendall.tax_roll_delinquent",
                                "tx.walker.tax_roll_delinquent"],
