@@ -88,6 +88,9 @@ sources:
   tx.llano.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.mitchell.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
   tx.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  # Tyler EagleWeb result lists.
+  tx.lubbock.recorder_index: {ABSTRACT OF JUDGMENT: abstract, STATE ABSTRACT OF JUDGMENT: abstract}
+  tx.tom_green.recorder_index: {ABSTRACT JUDGMENT: abstract, ABSTRACT JUDGMENT STATE: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
   ca.orange.recorder_index: {ABSTRACT JUDGMT: abstract, ABSTRACT JDMT NO-FEE: abstract,

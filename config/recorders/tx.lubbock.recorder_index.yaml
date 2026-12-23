@@ -1,0 +1,171 @@
+# Lubbock County, TX: county clerk land records index on Tyler EagleWeb
+# (https://erecord.lubbockcounty.gov/recorder/web/). Read by the generic adapter
+# src/equity/adapters/eagleweb_list.py (platform: eagleweb_list).
+#
+# Drafted on 2026-12-23 from the site's own document type list with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler config,
+# lexicon_conflict = same name, roles differ by county; rule = a name pattern; default = OTHER;
+# hand = set by hand from the rows read):
+# default 25, excluded 7, hand 4, lexicon 91, rule 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction, read on 28 days from 2016-12-12 to 2026-12-01: Grantor is the borrower on
+#    deeds of trust, the creditor on releases, abstracts of judgment and state and federal tax
+#    liens, and the owner on mechanic's liens (Grantee: a supplier, builder or the city);
+#  - POSTING is a notice of foreclosure sale: recorded for the $2 posting fee (Tex. Prop. Code
+#    51.002), by a trustee, against an owner, citing the deed of trust;
+#  - MECHANICS LIEN: many name a city as Grantee; the index does not say what those secure;
+#  - CHILD SUPPORT, HOSPITAL DOCUMENT, APPOINTMENT, CERT, TRANSFER, TERMINATION and CONTINUATION
+#    stay OTHER: the name does not say which document it is.
+#  - exclude_codes: vital, family and guardianship records are dropped before anything is
+#    stored (data minimization). The clerk's marriage, birth and death rows carry no recording
+#    date and are never read past their type.
+platform: eagleweb_list
+source_id: tx.lubbock.recorder_index
+name: "Lubbock County TX Clerk land records index (EagleWeb)"
+state: TX
+county_name: Lubbock
+county_fips: "48303"
+base_url: https://erecord.lubbockcounty.gov/recorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://erecord.lubbockcounty.gov/recorder/web/
+  summary: "The disclaimer (read in full 2026-12-23) disclaims accuracy and liability and cites Tex. Prop. Code 11.008(k); no clause on automated access, robots, scraping or bulk copying. Index search is free: the I Acknowledge button opens a guest session with no account, password or CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions with no account and no CAPTCHA"
+codes:
+  "ABANDONMENT": {name: "ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ABSTRACT OF JUDGMENT": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "ACCEPTANCE": {name: "ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ACKNOWLEDGE": {name: "ACKNOWLEDGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ADDENDUM": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPEAL": {name: "APPEAL", doc_type: OTHER, grantors: other, grantees: other}
+  "APPLICATION": {name: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES": {name: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMED NAME ABANDONMENT": {name: "ASSUMED NAME ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION": {name: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "AUTHORIZE": {name: "AUTHORIZE", doc_type: OTHER, grantors: other, grantees: other}
+  "AWARD": {name: "AWARD", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BYLAWS": {name: "BYLAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION OF DEPUTATION": {name: "CANCELLATION OF DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CATTLE BRAND": {name: "CATTLE BRAND", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {name: "CERT", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFIED COPY": {name: "CERTIFIED COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFIED_COPY": {name: "CERTIFIED_COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE": {name: "CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHILD SUPPORT": {name: "CHILD SUPPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM": {name: "CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDOMINIUM": {name: "CONDOMINIUM", doc_type: OTHER, grantors: other, grantees: other}
+  "CONFIRMATION": {name: "CONFIRMATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVEYANCE": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION": {name: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLINATION": {name: "DECLINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE": {name: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEDICATION": {name: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEPUTATION": {name: "DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION": {name: "DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DIRECTIVE": {name: "DIRECTIVE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DISSOLUTION": {name: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DISTRIBUTION": {name: "DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESTRAY": {name: "ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
+  "EXTENSION": {name: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "FAMILY CEMETERY": {name: "FAMILY CEMETERY", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FIELD NOTES": {name: "FIELD NOTES", doc_type: OTHER, grantors: other, grantees: other}
+  "FORFEITURE": {name: "FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
+  "HEIRSHIP": {name: "HEIRSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL DOCUMENT": {name: "HOSPITAL DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND RECORDS": {name: "LAND RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTER": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "MASTER MORTGAGE": {name: "MASTER MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MERGER": {name: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MINUTES": {name: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS FILINGS": {name: "MISCELLANEOUS FILINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "NOTE": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFICIAL BOND": {name: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL, GAS LEASE": {name: "OIL, GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL, GAS, MINERAL LEASE": {name: "OIL, GAS, MINERAL LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMIT / LICENSE": {name: "PERMIT / LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "PETITION": {name: "PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AND DEDICATION": {name: "PLAT AND DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "POA MGMT CERT": {name: "POA MGMT CERT", doc_type: OTHER, grantors: other, grantees: other}
+  "POSTING": {name: "POSTING", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROBATE": {name: "PROBATE", doc_type: OTHER, grantors: other, grantees: other}
+  "PUBLIC WAREHOUSE OPERATOR": {name: "PUBLIC WAREHOUSE OPERATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "PUBLIC WEIGHER'S BOND": {name: "PUBLIC WEIGHER'S BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RECEIPT": {name: "RECEIPT", doc_type: OTHER, grantors: other, grantees: other}
+  "REFUSAL": {name: "REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE FTL": {name: "RELEASE FTL", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RELEASE OF STATE TAX LIEN": {name: "RELEASE OF STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
+  "REMOVE / REMOVAL": {name: "REMOVE / REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST": {name: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCIND / RESCISSION": {name: "RESCIND / RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTION": {name: "RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIDER": {name: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "STATE ABSTRACT OF JUDGMENT": {name: "STATE ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "STATEMENT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "STIPULATION": {name: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TEST": {name: "TEST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER": {name: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UNUSED FILE NUMBER": {name: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "UNUSED FILE NUMBER ABN": {name: "UNUSED FILE NUMBER ABN", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATE": {name: "VACATE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT": {name: "WRIT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "ADOPTION": "ADOPTION"
+  "BIRTH CERTIFICATE": "BIRTH CERTIFICATE"
+  "DEATH CERTIFICATE": "DEATH CERTIFICATE"
+  "DIVORCE": "DIVORCE"
+  "GUARDIANSHIP": "GUARDIANSHIP"
+  "MARRIAGE CERTIFICATE": "MARRIAGE CERTIFICATE"
+  "UNUSED MARRIAGE RECORD": "UNUSED MARRIAGE RECORD"

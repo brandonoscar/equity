@@ -37,6 +37,7 @@ from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
+from equity.adapters.eagleweb_list import PLATFORM as EAGLEWEB_LIST_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
@@ -121,6 +122,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
+        EAGLEWEB_LIST_PLATFORM,
         WA_ARCHIVES_PLATFORM,
     )
     for d in platform_configs(platform)

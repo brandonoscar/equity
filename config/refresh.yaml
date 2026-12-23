@@ -612,6 +612,9 @@ publisher_updates:
   # cogov.net (OK) and eDocTec WebForms (TX): the sites say they are updated daily; not measured.
   ok.canadian.recorder_index: null
   tx.fayette.recorder_index: null
+  # Tyler EagleWeb result lists (Lubbock and Tom Green TX): no cadence checked yet.
+  tx.lubbock.recorder_index: null
+  tx.tom_green.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.

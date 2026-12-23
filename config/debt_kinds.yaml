@@ -266,6 +266,8 @@ sources:
   wa.whatcom.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   ok.canadian.recorder_index: recorded_judgment_or_lien   # cogov.net (Dimensional Concepts)
   tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
+  tx.lubbock.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
+  tx.tom_green.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search

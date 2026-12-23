@@ -25,6 +25,7 @@ from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_list as ewl
 from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import greenwood_docsearch as gw
@@ -182,6 +183,7 @@ FACTORIES = (
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,
+    ewl.eagleweb_list_adapters,
 )
 
 

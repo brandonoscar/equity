@@ -345,6 +345,14 @@ ok.canadian.recorder_index:
 tx.fayette.recorder_index:
   min_interval_s: 5.0
 
+# Tyler EagleWeb result lists (src/equity/adapters/eagleweb_list.py; Lubbock and Tom Green TX):
+# two to six requests a recording day.
+tx.lubbock.recorder_index:
+  min_interval_s: 2.5
+
+tx.tom_green.recorder_index:
+  min_interval_s: 2.5
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
