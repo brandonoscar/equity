@@ -1,0 +1,43 @@
+source_id: vt.sandgate.delinquent_taxes
+state: VT
+county_fips: "50003"   # Bennington County (Sandgate)
+# Town of Sandgate 2025 town report, 'Breakdown of delinquent taxes as of December 31, 2025':
+# 15 rows, $44,183.36, equal to the printed total.
+# Each row is the name, parcel and total for the tax year in the heading above it. The list
+# is a snapshot of that date: a debt on it may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://sandgatevermont.org/wp-content/uploads/2026/02/2025_Town_Report.pdf
+header: 'DELINQUENT TAX'
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '(?s)[0-9]{6}-[0-9A-Z]{3}.*TOTAL'
+  run_sep: ''
+  start: '[0-9]{6}-[0-9A-Z]{3}'
+  drop: '^(?!\s*20[0-9]{2}\s*$)(?!.*[0-9]{6}-[0-9A-Z]{3})'
+  carry:
+    tax_year: '^\s*(20[0-9]{2})\s*$'
+  regions:
+    name: [70, 245]
+    parcel: [245, 400]
+    due: [470, 570]
+  fields:
+    parcel_number: {region: parcel, pattern: '^\s*([0-9]{6}-[0-9A-Z]{3})'}
+    taxpayer: {region: name, pattern: '^\s*(\S.*?)\s*$'}
+    amount: {region: due, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+listed_on: listed_on
+list_date: 2025-12-31
+date_field: listed_on
+positive_amount: true
+uid: [parcel_number, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Sandgate delinquent property tax
+amount: amount
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Sandgate, person_names: false}
+terms:
+  url: https://sandgatevermont.org/
+  summary: "Town of Sandgate VT annual report, a free PDF, no login, CAPTCHA or fee. No terms of use found on the site (home page links read 2026-12-23: none on automated access, scraping, data mining, bulk copying or non-commercial use); robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

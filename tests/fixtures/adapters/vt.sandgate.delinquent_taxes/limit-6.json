@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount": "12,582.52",
+   "parcel_number": "119000-00R",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER A8B07F LLC"
+  },
+  {
+   "amount": "464.93",
+   "parcel_number": "146000-00R",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER EC6393"
+  },
+  {
+   "amount": "5,508.61",
+   "parcel_number": "426500-00L",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER D436AF"
+  },
+  {
+   "amount": "1,742.98",
+   "parcel_number": "307500-00R",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 93158D"
+  },
+  {
+   "amount": "3,430.70",
+   "parcel_number": "148500-00R",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 323103"
+  },
+  {
+   "amount": "227.55",
+   "parcel_number": "704700-00L",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER BFB453"
+  }
+ ],
+ "url": "https://sandgatevermont.org/wp-content/uploads/2026/02/2025_Town_Report.pdf"
+}
