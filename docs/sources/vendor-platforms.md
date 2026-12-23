@@ -115,6 +115,11 @@ Raw probe responses were kept out of the repository (they hold real names).
 | Forsyth County GA court pages (`www.forsythclerk.com`, `resolution.forsythco.com`) | 1 (GA) | **Out** | Checked 2026-12-23: the clerk's case search page sends the public to the registration-based re:Search; the other host only answers an internal redirect page. |
 | Oconee County GA court docket | 1 (GA) | **Out** | Checked 2026-12-23: asks for a username and password. |
 | Hall County GA excess funds list (`hallcountytax.org`) | 1 (GA) | **Not built** | Checked 2026-12-23: a PDF of about 45 sales; on its second page the date, buyer, owner and address columns run into each other, so owner and address cannot be split without guessing. |
+| Newton County GA delinquent tax bills (`newtoncountytax.com`) | 1 (GA) | **Out** | Checked 2026-12-23: the page answers a CAPTCHA challenge (HTTP 202) instead of the quarterly list. |
+| Rockdale County GA excess funds list (`www.rockdaletaxoffice.org`) | 1 (GA) | **Not built** | Checked 2026-12-23: a scanned PDF with no text in it. The delinquent tax file and the tax sale properties on the same site are built. |
+| Douglas County GA court search (`courts.dcga.us/WebSearch`) and DeKalb County GA portal (`portal-gadekalb.tylertech.cloud`) | 2 (GA) | **Out** | Checked 2026-12-23: Douglas opens on a user name and password form; DeKalb answers 403. |
+| Louisiana clerks: East Baton Rouge, Lafayette, Iberville, Orleans | 4 (LA) | **Out** | Checked 2026-12-23: East Baton Rouge sends its searches to Clerk Connect (subscription); Lafayette's land records are Cott eSearch with a CAPTCHA and its court records need a login; Iberville's site answers a CAPTCHA challenge; Orleans's land records page is disallowed by robots.txt. |
+| DeSoto County MS public records (`records.desotocountyms.gov`) | 1 (MS) | **Out** | Checked 2026-12-23: robots.txt disallows it. |
 | Gwinnett County GA case search | 1 (GA) | **Out** | Checked 2026-12-22: robots.txt disallows it. |
 | PeachCourt and re:SearchGA | state (GA) | **Out** | Checked 2026-12-22: both need an account. |
 | Syscon County Remote Access (`psearch.syscononline.com`) | 6 (MS) | **Out** | Checked 2026-12-23: the app's code has a sign-in route guard and reCAPTCHA. |

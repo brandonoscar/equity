@@ -110,7 +110,7 @@ rules:
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds, ga.forsyth.excess_funds,
+            fl.osceola.excess_funds, fl.volusia.excess_funds, ga.forsyth.excess_funds, ga.douglas.excess_funds,
             # Craighead and Garland AR: the year's published lists, replaced each November;
             # DeSoto MS: the newest sale report,
             # which is reprinted as parcels are redeemed (older years are closed)
