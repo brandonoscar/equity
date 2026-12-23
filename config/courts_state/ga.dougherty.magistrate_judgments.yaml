@@ -1,0 +1,24 @@
+# Dougherty County GA magistrate court (Albany): default and consent judgments on civil claims,
+# from the county's CM Web Search. Read by src/equity/adapters/ga_dougherty_magistrate.py.
+source_id: ga.dougherty.magistrate_judgments
+base_url: https://clerkofcourts.dougherty.ga.us/CourtsCMWS/CMWebSearch/
+prefix: MGCC  # MG magistrate court, CC civil claims; evictions (CD) and garnishments (CG) are not read
+# Claims filed from this year on. The docket seems to name the judgment only lately: in about 100
+# cases filed 2017 to 2025 and sampled on 2026-12-23, only cases filed in 2023 or later had a
+# DEFAULT JUDGMENT or CONSENT JUDGEMENT entry, and the earliest such entry seen is of April 2024.
+# Older cases say DISPOSITION, which does not say who won.
+load_from_year: 2023
+block: 100        # case numbers per part
+max_number: 3600  # a year has about 3,000 civil claims (2017: 3,260; 2024: 2,940)
+stop_after: 25    # numbers in a row without a docket: past the year's last case
+judgment_codes:
+  DFJ: {type: default, entry_method: default}  # DEFAULT JUDGMENT
+  CJ: {type: consent, entry_method: consent}   # CONSENT JUDGEMENT
+paid_codes: [SAT, PAID]        # SATISFACTION OF JUDGEMENT, PAID IN FULL: no judgment row
+writ_codes: [FIF, FIFR, AFIF]  # FI FA, REQUEST FOR FIFA, ALIAS FIFA: counted when no judgment is named
+terms:
+  url: https://clerkofcourts.dougherty.ga.us/CourtsCMWS/CMWebSearch/CMWebHome
+  summary: "Dougherty County Public Records' court case search (Tyler CM Web Search): the disclaimer presents the site as a service to the public, gives no warranty of accuracy, and asks anyone who does not accept it to leave. No login, CAPTCHA or fee; no clause on automated access, copying or reuse; the only other link is the vendor's privacy notice, which was not opened (read 2026-12-23). robots.txt answers 404."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

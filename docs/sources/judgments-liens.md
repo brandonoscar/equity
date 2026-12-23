@@ -29,6 +29,7 @@ number the Official Records index carries in its legal column.
 | Source id | What it holds |
 |---|---|
 | `ga.magistrate.civil_judgments` | Civil judgments of 27 Georgia magistrate courts on Magistrate Public Records (georgiamagistraterecords.com): statements of claim with a judgment date, one case page each (parties, judgment type, date and amount). Dismissed cases are kept as cases without a judgment. Evictions, garnishments and abandoned-vehicle files are not searched. Loaded from the config's `load_from` (2026-09) only: the ten-year window is an estimated 100 hours at one request every 2.5 s. |
+| `ga.dougherty.magistrate_judgments` | Default and consent judgments on civil claims in Dougherty County's magistrate court (Albany), from the county's CM Web Search: case number, filing date, plaintiffs, defendants and the judgment date. The docket gives no amount. Claims filed from 2023 on: in the older cases sampled the docket says only DISPOSITION, not who won, and such a case makes no judgment. Satisfied and paid cases are kept without a judgment. Evictions and garnishments are not read. |
 
 A magistrate judgment becomes a lien in Georgia only when its fi. fa. is recorded with the
 superior court clerk; this site does not show that.

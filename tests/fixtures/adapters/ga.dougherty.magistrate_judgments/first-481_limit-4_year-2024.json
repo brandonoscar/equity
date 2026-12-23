@@ -1,0 +1,223 @@
+{
+ "cases": [
+  {
+   "case_number": "MGCC2024000487",
+   "docket": [
+    {
+     "code": "AFF",
+     "description": "AFFIDAVIT",
+     "on": "2024-03-04",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2024-03-06",
+     "party": null
+    },
+    {
+     "code": "EMAIL",
+     "description": "Email Confirmation",
+     "on": "2024-03-25",
+     "party": null
+    },
+    {
+     "code": "EMAIL",
+     "description": "Email Confirmation",
+     "on": "2024-03-25",
+     "party": null
+    },
+    {
+     "code": "LDTA",
+     "description": "LAST DATE TO ANSWER",
+     "on": "2024-04-05",
+     "party": null
+    },
+    {
+     "code": "DFJ",
+     "description": "DEFAULT JUDGMENT",
+     "on": "2024-05-20",
+     "party": null
+    },
+    {
+     "code": "EMAIL",
+     "description": "Email Confirmation",
+     "on": "2024-07-03",
+     "party": null
+    },
+    {
+     "code": "MOT",
+     "description": "MOTION",
+     "on": "2026-07-06",
+     "party": null
+    },
+    {
+     "code": "ORD",
+     "description": "ORDER",
+     "on": "2026-07-09",
+     "party": null
+    }
+   ],
+   "filed": "3/4/2024",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER DD79F5 LLP"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER 9BDD94"
+    }
+   ]
+  },
+  {
+   "case_number": "MGCC2024000490",
+   "docket": [
+    {
+     "code": "AFF",
+     "description": "AFFIDAVIT",
+     "on": "2024-03-04",
+     "party": null
+    },
+    {
+     "code": "SEOS",
+     "description": "SHERIFFS ENTRY OF SERVICE",
+     "on": "2024-03-05",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2024-03-11",
+     "party": null
+    },
+    {
+     "code": "RDJ",
+     "description": "REQUEST FOR DEFAULT JDGMT",
+     "on": "2024-04-26",
+     "party": null
+    },
+    {
+     "code": "DFJ",
+     "description": "DEFAULT JUDGMENT",
+     "on": "2024-04-29",
+     "party": null
+    }
+   ],
+   "filed": "3/4/2024",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER 55F12B"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER F0BCD7"
+    }
+   ]
+  },
+  {
+   "case_number": "MGCC2024000491",
+   "docket": [
+    {
+     "code": "AFF",
+     "description": "AFFIDAVIT",
+     "on": "2024-03-04",
+     "party": null
+    },
+    {
+     "code": "SEOS",
+     "description": "SHERIFFS ENTRY OF SERVICE",
+     "on": "2024-03-05",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2024-03-12",
+     "party": null
+    },
+    {
+     "code": "LDTA",
+     "description": "LAST DATE TO ANSWER",
+     "on": "2024-04-11",
+     "party": null
+    },
+    {
+     "code": "RDJ",
+     "description": "REQUEST FOR DEFAULT JDGMT",
+     "on": "2024-04-26",
+     "party": null
+    },
+    {
+     "code": "DFJ",
+     "description": "DEFAULT JUDGMENT",
+     "on": "2024-04-29",
+     "party": null
+    }
+   ],
+   "filed": "3/4/2024",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER 55F12B"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER 7E3B52"
+    }
+   ]
+  },
+  {
+   "case_number": "MGCC2024000492",
+   "docket": [
+    {
+     "code": "AFF",
+     "description": "AFFIDAVIT",
+     "on": "2024-03-04",
+     "party": null
+    },
+    {
+     "code": "SEOS",
+     "description": "SHERIFFS ENTRY OF SERVICE",
+     "on": "2024-03-05",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2024-03-18",
+     "party": null
+    },
+    {
+     "code": "CJ",
+     "description": "CONSENT JUDGEMENT",
+     "on": "2024-04-16",
+     "party": null
+    },
+    {
+     "code": "LDTA",
+     "description": "LAST DATE TO ANSWER",
+     "on": "2024-04-17",
+     "party": null
+    }
+   ],
+   "filed": "3/4/2024",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER E435A7 CO"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER F775A3"
+    }
+   ]
+  }
+ ],
+ "dockets_cut": 0,
+ "first": 481,
+ "with_docket": 12,
+ "writ_without_judgment_entry": 1,
+ "year": "2024"
+}

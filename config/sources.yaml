@@ -406,6 +406,10 @@ ga.dougherty.recorder_index:
 # one page per case, 27 counties on one host.
 ga.magistrate.civil_judgments:
   min_interval_s: 2.5
+# Dougherty County GA magistrate court docket (src/equity/adapters/ga_dougherty_magistrate.py):
+# one JSON post per case number.
+ga.dougherty.magistrate_judgments:
+  min_interval_s: 2.1
 # DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
 # get per book, week and page of 100 documents.
 al.dekalb.recorder_index:
