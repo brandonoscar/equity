@@ -1,0 +1,44 @@
+source_id: co.prowers.tax_lien_sale
+state: CO
+county_fips: "08099"
+# Prowers County CO '2025 Advertising List for 2026', the treasurer's notice of the tax lien sale
+# of 2026-11-04 for unpaid 2025 taxes: a text PDF of newspaper columns. 502 entries, $200,219.70:
+# 306 real property (class R) and 196 severed minerals (class M), numbered 1 to 306 and 1 to 196.
+# Each entry prints its number and tax district, then parcel, class and amount, then the owner,
+# address and legal description. One instrument per parcel, dated by the sale. It is the list
+# before the sale: which liens sold is not on it. The county-held certificate lists, the
+# treasurer's deed auction and the foreclosure list on the same page are scans: not read.
+api: pdf
+url: https://www.prowersco.gov/media/treasurer-and-public-trustee/2025%20Advertising%20List%20for%202026.pdf
+header: TREASURER
+pdf_blocks:
+  # parcels are printed flush right and start a little left of their column
+  column_edges: [20, 135, 252, 369, 485]
+  start: '^\s*[0-9]{9,10}\s*[RM]\s*\$'
+  line_sep: ' // '
+  unwrap: true
+  fields:
+    parcel: '^\s*([0-9]{9,10})'
+    class: '^\s*[0-9]{9,10}\s*([RM])'
+    amount: '^[^$]*\$\s*([0-9][0-9,]*\.[0-9]{2})'
+# the line under the amount (what is glued to the amount is the next column's); a name ending
+    # in '&' runs onto the next line when that line has no digits (else it is the address)
+    owner: '^[^$]*\$(?:(?!//).)*//\s*((?:(?!//)(?-i:[^a-z]))+?(?:(?:&|\bOF|-)\s*//\s*(?:(?!//)[^0-9])+?)?)\s*&?\s*(?://|$|(?-i:[a-z]))'
+  require: [parcel, amount, owner]
+listed_on: listed_on
+list_date: "2026-11-04"
+date_field: listed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Prowers County 2026 tax lien sale advertising list
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Prowers County Treasurer}
+parcel: {kind: pin, field: parcel, county_fips: "08099"}
+terms:
+  url: https://www.prowersco.gov/departments/treasurer
+  summary: "Prowers County CO public document, no login, CAPTCHA or fee. No terms, disclaimer or copyright page is linked on the home or treasurer page. robots.txt allows /media/ and names no Claude crawler."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

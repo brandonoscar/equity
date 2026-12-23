@@ -58,6 +58,7 @@ MIN_INTERVAL_S = 2.0
 
 # The legal text a fixture's legal lines become (they can locate a home).
 TEST_LEGAL = "LOT 1 TEST SUBDIVISION"
+TEST_PARCEL = "TESTPARCEL"  # and the parcel numbers
 
 # Names that mark the creditor side of a tax lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
@@ -123,6 +124,14 @@ class DayIndexConfig:
     # Books dropped whole whatever a document's type: the letters its number starts with.
     excluded_prefixes: frozenset[str] = frozenset()
 
+    # Leading zeros cut from a document's parcel numbers, where the county's parcel layer
+    # writes them without (only read where the documents carry `parcels`).
+    parcel_strip_zeros: bool = False
+
+    def is_excluded(self, code: str) -> bool:
+        """Whether a type is dropped by its key alone (before a document's page is read)."""
+        return code in self.excluded
+
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
         letters = re.match(r"[A-Z]*", str(d["number"]).strip().upper())
@@ -133,7 +142,8 @@ class DayIndexConfig:
 
 STATE_FIPS = {
     "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NE": "31", "NJ": "34", "NV": "32",
-    "NY": "36", "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "WA": "53",
+    "NY": "36", "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "UT": "49",
+    "WA": "53",
 }  # fmt: skip
 
 
@@ -177,6 +187,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         terms=d["terms"],
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
+        parcel_strip_zeros=bool(d.get("parcel_strip_zeros", False)),
     )
 
 
@@ -329,6 +340,8 @@ class DayIndexAdapter(Adapter):
                 d[side] = [n if n.strip().upper() in cls.config.skip_names
                            else pseudonym("name", n) for n in d[side]]  # fmt: skip
             d["legal"] = [TEST_LEGAL for _ in d["legal"]]
+            if d.get("parcels"):
+                d["parcels"] = [f"{TEST_PARCEL}{i}" for i, _ in enumerate(d["parcels"], 1)]
         return canonical_json(data)
 
     # --- rows -----------------------------------------------------------------------------
@@ -378,6 +391,9 @@ class DayIndexAdapter(Adapter):
         if recorded_on > today:
             yield issue("recorded_after_retrieval", recorded=str(recorded_on))
             return
+        if d.get("detail_error"):
+            # The document's own page failed: loaded from its result row, parties unread.
+            yield issue("detail_page_unavailable", error=str(d["detail_error"]))
         spec = cfg.codes.get(code)
         if spec is None:
             yield issue("unknown_doc_code", code=code)
@@ -421,6 +437,14 @@ class DayIndexAdapter(Adapter):
                     yield ctx.fact("instrument_ref", from_uid=uid, to_uid=f"{self.source_id}:{ref}",
                                    ref_type=spec.ref, scope_parcel_uid=None,
                                    method="index_xref")  # fmt: skip
+        for parcel in dict.fromkeys(str(p).strip() for p in d.get("parcels") or ()):
+            # the state layer drops the zeros of an all-digit id and keeps a lettered one whole
+            plain = cfg.parcel_strip_zeros and parcel.isdigit()
+            local = parcel.lstrip("0") if plain else parcel
+            if local:
+                yield ctx.fact("instrument_parcel", instrument_uid=uid,
+                               parcel_uid=f"{cfg.county_fips}-{local}", method="index_parcel_id",
+                               evidence={"parcel_number": parcel})  # fmt: skip
         grantors, grantees = list(d["grantors"]), list(d["grantees"])
         first, second = side_roles(cfg.creditor_sides.get(code), spec, grantors, grantees)
         yield from party_rows(

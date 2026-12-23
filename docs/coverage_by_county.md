@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1606). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1609). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 41 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (9), liens (1), other (11) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 24 | 51 | 11 | parcels (2), recorder (3), sales (8), court (6), tax (20), other (12) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 25 | 52 | 11 | parcels (2), recorder (3), sales (8), court (6), tax (21), other (12) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -56,7 +56,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
-| UT | 29 | 11 | 14 | 3 | parcels (4), recorder (1), tax (9) | parcels (2), other (1) |
+| UT | 29 | 13 | 16 | 3 | parcels (4), recorder (3), tax (9) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
@@ -293,6 +293,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | Mesa County | 08077 | Sales / transfers | `co.mesa.last_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Park County | 08093 | Tax | `co.park.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Prowers County | 08099 | Tax | `co.prowers.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Routt County | 08107 | Tax | `co.routt.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Teller County | 08119 | Sales / transfers | `co.teller.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1550,8 +1551,10 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | Box Elder County | 49003 | Tax | `ut.box_elder.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Emery County | 49015 | Tax | `ut.emery.delinquent_taxes` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Iron County | 49021 | Parcels / owners | `ut.iron.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Juab County | 49023 | Recorder index | `ut.juab.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Millard County | 49027 | Tax | `ut.millard.delinquent_taxes` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Salt Lake County | 49035 | Parcels / owners | `ut.salt_lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Sanpete County | 49039 | Recorder index | `ut.sanpete.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Summit County | 49043 | Tax | `ut.summit.delinquent_taxes` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Tooele County | 49045 | Tax | `ut.tooele.delinquent_taxes` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Uintah County | 49047 | Tax | `ut.uintah.delinquent_taxes` | bulk | free | every 24 h, listing |  |  |  |  |  |

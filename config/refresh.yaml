@@ -134,6 +134,7 @@ rules:
             co.grand.tax_lien_sale, co.routt.tax_lien_sale,
             az.mohave.tax_deed_auction, co.adams.tax_lien_sale, co.arapahoe.tax_lien_sale,
             co.archuleta.tax_lien_sale, co.clear_creek.tax_lien_sale, co.eagle.tax_lien_sale,
+            co.prowers.tax_lien_sale,
             co.el_paso.tax_lien_sale, co.gunnison.tax_lien_sale,
             co.boulder.tax_lien_sale, co.douglas.tax_liens,
             az.greenlee.tax_lien_sale, ut.tooele.delinquent_taxes,
@@ -523,6 +524,8 @@ publisher_updates:
   ne.keith.recorder_index: null
   ne.knox.recorder_index: null
   ne.lancaster.recorder_index: null
+  ut.juab.recorder_index: null
+  ut.sanpete.recorder_index: null
   ne.madison.recorder_index: null
   ne.merrick.recorder_index: null
   ne.nance.recorder_index: null

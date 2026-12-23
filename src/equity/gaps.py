@@ -37,6 +37,7 @@ from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
+from equity.adapters.eagleweb import PLATFORM as EAGLEWEB_PLATFORM
 from equity.adapters.eagleweb_filing import PLATFORM as EAGLEWEB_FILING_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
@@ -108,6 +109,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        EAGLEWEB_PLATFORM,
         HELION_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
         EAGLEWEB_FILING_PLATFORM,

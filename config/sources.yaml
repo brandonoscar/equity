@@ -597,6 +597,13 @@ wv.wood.recorder_index:
 ne.lancaster.recorder_index:
   min_interval_s: 2.5
 
+# Tyler EagleWeb recorders read as a public guest (src/equity/adapters/eagleweb.py; UT): four
+# requests to open a day, then one per document.
+ut.juab.recorder_index:
+  min_interval_s: 2.5
+ut.sanpete.recorder_index:
+  min_interval_s: 2.5
+
 # Colorado public trustee foreclosure reports (config/liens; small county hosts): 2.5 seconds.
 co.arapahoe.foreclosure_notices:
   min_interval_s: 2.5
@@ -645,6 +652,9 @@ co.arapahoe.county_held_tax_liens:
   min_interval_s: 2.5
 
 co.arapahoe.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.prowers.tax_lien_sale:
   min_interval_s: 2.5
 
 co.archuleta.tax_lien_sale:

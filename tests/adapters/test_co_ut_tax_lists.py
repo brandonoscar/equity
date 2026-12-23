@@ -32,6 +32,7 @@ LISTS: dict[str, tuple[str, str, str, str, date]] = {
     "co.boulder.tax_lien_sale": ("08013", "balance", "parcel_number", "", date(2026, 11, 13)),
     "co.grand.tax_lien_sale": ("08049", "total_due", "parcel_id", "", date(2026, 10, 31)),
     "co.jefferson.tax_lien_sale": ("08059", "total_due", "parcel_id", "", date(2026, 11, 12)),
+    "co.prowers.tax_lien_sale": ("08099", "amount", "parcel", "", date(2026, 11, 4)),
     "co.routt.tax_lien_sale": ("08107", "total_due", "parcel_id", "", date(2026, 10, 30)),
     "ut.beaver.delinquent_taxes": ("49001", "amount", "parcel", "-", date(2025, 12, 12)),
     "ut.emery.delinquent_taxes": ("49015", "amount", "parcel", "", date(2025, 12, 30)),

@@ -173,6 +173,8 @@ sources:
   ne.keith.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.knox.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb
+  ut.juab.recorder_index: recorded_judgment_or_lien        # Tyler EagleWeb
+  ut.sanpete.recorder_index: recorded_judgment_or_lien     # Tyler EagleWeb
   ne.madison.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.merrick.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.nance.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
@@ -478,6 +480,7 @@ sources:
   co.adams.tax_lien_sale: tax_delinquency
   co.arapahoe.tax_lien_sale: tax_delinquency
   co.archuleta.tax_lien_sale: tax_delinquency
+  co.prowers.tax_lien_sale: tax_delinquency
   co.clear_creek.tax_lien_sale: tax_delinquency
   co.eagle.tax_lien_sale: tax_delinquency
   co.el_paso.tax_lien_sale: tax_delinquency
