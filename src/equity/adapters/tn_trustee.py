@@ -57,9 +57,9 @@ HEADS = ("Owner/Co-Owner", "Property Address", "Receipt Number", "Receipt Year",
          "Group", "Parcel", "Sl", "Subdivision")  # fmt: skip
 MAX_ROWS = 500
 MAP_CHARS = string.digits + string.ascii_uppercase + "-"
-# A name search with a space loses its map filter, and one with an apostrophe is an error on the
-# site, so neither is sent.
-NAME_CHARS = string.ascii_uppercase + string.digits + '&.,-(#/"*'
+# A name search with a space loses its map filter, a comma finds every name, and an apostrophe is
+# an error on the site, so none is sent.
+NAME_CHARS = string.ascii_uppercase + string.digits + '&.-(#/"*'
 MAX_NAME = 8  # characters of an owner's name tried before a slice is given up
 MAX_LOST = 0.01  # share of a partition's late bills that may show only in a cut answer (or 2)
 MAX_GONE = 0.05  # the same, of all its bills: this year's are being paid while we read

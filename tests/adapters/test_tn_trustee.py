@@ -102,7 +102,7 @@ def test_searches_the_site_cannot_answer_are_not_sent() -> None:
     site = Site([*bills, _bill(900, "01o", "TESTOWNER A", 2025)])
     found = export_unpaid(site, URL, {"entity": "TEST", "ends": "0O"})
     assert (len(found.content.splitlines()), found.hidden) == (701, 0)  # '01o' is map 01O
-    assert not [o for _, o in site.asked if " " in o or "'" in o]
+    assert not [o for _, o in site.asked if set(o) & set(" ',")]
 
 
 def test_only_unpaid_bills_past_march_1_are_kept() -> None:
