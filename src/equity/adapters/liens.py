@@ -23,7 +23,8 @@ Config keys:
                       two-line headers) and kept when each `require` column matches its regex)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
-                      county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
+                      county_sales, jcso_pdf) or parser json (+ rows_key; key_field: the
+                      field that takes each key of an object of objects); url: the one page,
                       or the platform's home when `sites` is given)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
@@ -288,6 +289,9 @@ Config keys:
   file_years          file apis: the first year of a source published as one file per year, whose
                       `url` holds '{year}': one partition per year ({file: year}) up to the
                       current one, whose file may not exist yet in January (no rows then)
+  gridview            html: the control name of an ASP.NET grid that shows one page of rows at a
+                      time: the other pages are asked for as its own page links do (a form
+                      post with the page's hidden fields) until a page has no new rows
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -1058,15 +1062,31 @@ def text_date(text: str | None, after: str = "") -> str | None:
     return None
 
 
-US_DATE_TIME = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:[AP]M)?)?",
-                          re.IGNORECASE)  # fmt: skip
+HIDDEN_INPUT = re.compile(r"""<input[^>]*type=["']hidden["'][^>]*>""", re.IGNORECASE)
+
+
+def form_hidden_fields(page: str) -> dict[str, str]:
+    """The page's hidden form fields (an ASP.NET form's state), {name: value}."""
+    out: dict[str, str] = {}
+    for tag in HIDDEN_INPUT.findall(page):
+        name = re.search(r"""\bname=["']([^"']*)["']""", tag)
+        value = re.search(r"""\bvalue=["']([^"']*)["']""", tag)
+        if name:
+            out[name.group(1)] = html.unescape(value.group(1)) if value else ""
+    return out
+
+
+US_DATE_TIME = re.compile(
+    r"(\d{1,2}([/-])\d{1,2}\2\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:[AP]M)?)?", re.IGNORECASE
+)
 
 
 def us_date(value: Any) -> str | None:
     """'08/20/2025' -> '2025-08-20', also with a time of day after it ('12/04/2026 10:00 AM',
-    as sheriff sale listings print the sale); text that is not one such date -> None."""
+    as sheriff sale listings print the sale) or with dashes ('12-04-2026'); text that is not
+    one such date -> None."""
     m = US_DATE_TIME.fullmatch(_text(value) or "")
-    return text_date(m.group(1)) if m else None
+    return text_date(m.group(1).replace("-", "/")) if m else None
 
 
 US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})")
@@ -1669,6 +1689,26 @@ class LienAdapter(Adapter):
             rows.append(out)
         return rows
 
+    def _grid_pages(
+        self, url: str, first: bytes, rows: list[dict[str, Any]]
+    ) -> list[dict[str, Any]]:
+        """Config gridview: `rows` (the first page's) and the rows of every page after it."""
+        content, out, before = first, list(rows), rows
+        for page in range(2, int(self.config.get("max_pages", 100)) + 2):
+            text = content.decode("utf-8", errors="replace")
+            if "Page$" not in html.unescape(text):
+                return out  # one page only: no page links
+            fields = {**form_hidden_fields(text), "__EVENTTARGET": str(self.config["gridview"]),
+                      "__EVENTARGUMENT": f"Page${page}"}  # fmt: skip
+            resp = self.client.post_form(url, fields)
+            if resp.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+            content, new = resp.content, self._file_rows(resp.content)
+            if not new or new == before:  # past the last page the grid is empty or repeats
+                return out
+            out, before = out + new, new
+        raise LienConfigError(f"{self.source_id}: more than max_pages pages")
+
     def _site(self, key: str) -> tuple[str | None, list[str]]:
         """(county name, page urls) of one listing site; with no `sites`, the config url."""
         sites = self.config.get("sites") or {}
@@ -1688,7 +1728,8 @@ class LienAdapter(Adapter):
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
         parser = str(self.config["parser"])
         if parser == "json":
-            return json_rows(resp.content, self.config.get("rows_key"))
+            return json_rows(resp.content, self.config.get("rows_key"),
+                             self.config.get("key_field"))  # fmt: skip
         if parser not in PARSERS:
             raise LienConfigError(f"{self.source_id}: unknown listing parser {parser!r}")
         return PARSERS[parser](resp.content)
@@ -1746,6 +1787,8 @@ class LienAdapter(Adapter):
             if resp.status != 200 and not unborn:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = [] if unborn else self._file_rows(resp.content)
+            if self.config.get("gridview") and not limit:
+                rows_x = self._grid_pages(url, resp.content, rows_x)
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,

@@ -1,0 +1,28 @@
+source_id: mo.st_louis_city.vacant_buildings
+state: MO
+county_fips: "29510"
+# City of St. Louis Building Division vacant buildings (City open data, dataset 'Vacant
+# Buildings', distribution 'Vacant building overview'): one JSON object keyed by the 11-digit
+# City parcel handle, 9,188 parcels on 2026-12-23, live. Each value has five short fields the
+# City does not document: mo, vmin, vmaj, csb and unpd (above zero on 2,365 parcels). They are
+# kept in the raw row only. unpd reads like an unpaid balance (the dataset "includes list of
+# violations and invoices"), but nothing published says so, so no amount is loaded.
+# Loaded as OTHER, dated the day the list was read (it carries no date), with no parties.
+# The dataset's detail endpoint (GetAllVacantBuildings) did not answer within 400 seconds.
+api: listing
+parser: json
+key_field: handle
+url: https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview
+listed_on: listed_on
+date_field: listed_on
+uid: handle
+doc_type: OTHER
+doc_type_raw: City of St. Louis vacant building
+parties: []
+parcel: {kind: pin, field: handle, county_fips: "29510"}   # = mo.st_louis_city.parcels HANDLE
+terms:
+  url: https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=108
+  summary: "City of St. Louis open data, dataset 'Vacant Buildings' (Building Commissioner), public JSON web service on www.stlcitypermits.com, no login, key or CAPTCHA. No license or use restriction stated on the dataset page (read 2026-12-23); it asks callers not to repeat a running query, and the list is one request. www.stlcitypermits.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

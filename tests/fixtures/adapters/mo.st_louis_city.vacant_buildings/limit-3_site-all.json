@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "csb": 1,
+   "handle": "11760000440",
+   "listing_url": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+   "mo": 111,
+   "unpd": 0.0,
+   "vmaj": 2,
+   "vmin": 7
+  },
+  {
+   "csb": 0,
+   "handle": "11579000120",
+   "listing_url": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+   "mo": 111,
+   "unpd": 0.0,
+   "vmaj": 0,
+   "vmin": 0
+  },
+  {
+   "csb": 0,
+   "handle": "11642000300",
+   "listing_url": "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview",
+   "mo": 111,
+   "unpd": 0.0,
+   "vmaj": 0,
+   "vmin": 0
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.stlcitypermits.com/API/VacantBuilding/GetVacantBuildingOverview"
+ ]
+}

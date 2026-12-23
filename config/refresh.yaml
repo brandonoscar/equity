@@ -48,6 +48,11 @@ rules:
   - match: [ia.polk.sheriff_writs]
     every_hours: 24
     mode: append
+  # Sioux Falls (SD) code citations: the list covers one year, so it is polled weekly in append
+  # mode and older citations stay in the lake.
+  - match: [sd.sioux_falls.code_citations]
+    every_hours: 168
+    mode: append
   # Fayette County (KY) Clerk Daily Notebook: the page lists only the current day's instruments,
   # so it is polled daily in append mode (each poll a new part, rows already stored dropped).
   # Poll after the clerk's afternoon update ("Last update: 02:56:30 PM" on 2026-12-10, unchanged
@@ -146,6 +151,7 @@ rules:
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
             md.baltimore_city.vacant_building_notices, ny.syracuse.rental_registry,
+            mo.st_louis_city.vacant_buildings,
             ny.syracuse.vacant_properties, fl.orange.tax_deed_sales, oh.stark.civil_sales,
             ar.cosl.unsold_tax_parcels,
             # sheriff and commissioner sale pages naming the judgment's parties

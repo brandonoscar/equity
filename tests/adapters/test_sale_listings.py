@@ -5,6 +5,7 @@ list; sites with pages, row keys and the instruments they become."""
 from __future__ import annotations
 
 import json
+import urllib.parse
 import zlib
 from collections.abc import Mapping
 from pathlib import Path
@@ -14,6 +15,7 @@ import pytest
 import yaml
 
 from equity.adapters.base import FetchRequest
+from equity.adapters.http import PoliteClient
 from equity.adapters.liens import (
     LienConfigError,
     lien_adapter_for,
@@ -135,6 +137,9 @@ def test_small_helpers() -> None:
     assert first_date("2/30/26") is None and first_date("soon") is None
     assert json_rows(b'{"allSales": [{"case": "CJ-1"}, 3]}', "allSales") == [{"case": "CJ-1"}]
     assert json_rows(b'[{"a": 1}]') == [{"a": 1}]
+    # An object of objects keyed by parcel (mo.st_louis_city.vacant_buildings).
+    keyed = json_rows(b'{"0117": {"mo": 3}, "note": 1}', None, "handle")
+    assert keyed == [{"mo": 3, "handle": "0117"}]
     assert split_address("1831 Hale Ave. 40210", "street_zip") == {
         "line1": "1831 Hale Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
     assert split_address("No zip here", "street_zip")["line1"] == "No zip here"
@@ -253,8 +258,6 @@ def _cfg(tmp_path: Path, **over: Any) -> Path:
 
 
 def _client(routes: Mapping[str, bytes], seen: list[str] | None = None) -> Any:
-    from equity.adapters.http import PoliteClient
-
     def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("robots.txt"):
             return 404, b"", ""
@@ -335,3 +338,37 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+def test_aspnet_grid_pages(tmp_path: Path) -> None:
+    """Config gridview: page links are followed by their own form post until a page repeats."""
+
+    def page(rows: list[str]) -> bytes:
+        body = "".join(f"<tr><td>{r}</td><td>1 Main St</td></tr>" for r in rows)
+        return (
+            '<input type="hidden" name="__VIEWSTATE" value="a&amp;b" /><table>'
+            "<tr><th>Cited</th><th>Address</th></tr>" + body + "</table>"
+            '<a href="javascript:__doPostBack(&#39;grid&#39;,&#39;Page$2&#39;)">2</a>'
+        ).encode()
+
+    pages = {"Page$2": page(["12-20-2026"]), "Page$3": page(["12-20-2026"])}
+    posted: list[dict[str, str]] = []
+
+    def post(url: str, hdrs: Any, body: bytes, timeout: float) -> tuple[int, bytes, str]:
+        posted.append(dict(urllib.parse.parse_qsl(body.decode())))
+        return 200, pages[posted[-1]["__EVENTARGUMENT"]], "text/html"
+
+    def get(url: str, hdrs: Any, timeout: float) -> tuple[int, bytes, str]:
+        return (404, b"", "") if url.endswith("robots.txt") else (
+            200, page(["12-21-2026", "12-21-2026"]), "text/html")  # fmt: skip
+
+    cls = lien_adapter_for(load_lien_config(_cfg(
+        tmp_path, api="html", parser=None, url="https://c.test/list", sites=None, site_urls=None,
+        row_key=None, county_name_field=None, county_fips="46099", uid="cited", parties=[],
+        us_dates=["cited"], date_field="cited", consideration=None, amount=None, parcel=None,
+        address_split=None, gridview="grid")))  # fmt: skip
+    a = cls(PoliteClient(min_interval_s=0, transport=get, post_transport=post))
+    rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert [r["cited"] for r in rows] == ["2026-12-21", "2026-12-21", "2026-12-20"]
+    assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
+                         "__EVENTARGUMENT": "Page$2"}  # fmt: skip
