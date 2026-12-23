@@ -3011,6 +3011,7 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.winkler.parcels",
                                "tx.smith.parcels",
                                "tx.johnson.parcels",
+                               "tx.guadalupe.parcels",
                                "tx.williamson.parcels", "tx.travis.parcels",
                                "tx.jefferson.parcels",
                                "tx.cameron.parcels",

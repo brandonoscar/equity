@@ -314,6 +314,81 @@ def test_default_quoting_reads_a_stray_quote_as_the_start_of_a_field(tmp_path: P
     assert rows[0]["instr_cd"] == "WARRANTY D" and rows[0]["instr_num"] == ""  # swallowed
 
 
+def _fixed(*recs: tuple[str, str, str, str, str]) -> bytes:
+    """Fixed-width lines: id 1-6, type 7-8, filler 9-10, name 11-20, value 21-26, date 27-34."""
+    return "".join(f"{a:<6}{t:<2}XX{n:<10}{v:>6}{d:<8}\r\n" for a, t, n, v, d in recs).encode()
+
+
+FIXED = {"prop_id": [1, 6], "type": [7, 2], "name": [11, 10], "market": [21, 6],
+         "deed_dt": [27, 8]}  # fmt: skip
+FIXED_FIELDS = {"parcel_id": "prop_id", "owner1": "name", "total_value": "market",
+                "tax_year": {"const": 2026}, "deed_number": "prop_id",
+                "deed_date": {"mmddyyyy": "deed_dt"}}  # fmt: skip
+
+
+def test_fixed_width_lines_are_cut_into_the_mapped_columns(tmp_path: Path) -> None:
+    data = _fixed(("1", "R", "ANN LEE", "1000", "09292022")) + b"   \r\n" + _fixed(
+        ("2", "P", "ACME INC", "50", ""), ("3", "R", "CAL DOE", "3000", "01011900"),
+        ("4", "MN", "DEE FOX", "7", ""))  # fmt: skip
+    path = _cfg(tmp_path, csv={"fixed_width": FIXED, "exclude_prefix": {"type": ["P", "M"]}},
+                fields=FIXED_FIELDS, order_by="_row", deed_date_min="1900-01-02")  # fmt: skip
+    a = _adapter(path, {URL: data}, tmp_path)
+    assert a.csv_config.fixed_width is not None and a.health().ok
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert rows == [
+        {"prop_id": "1", "name": "ANN LEE", "market": "1000", "deed_dt": "09292022", "_row": "0"},
+        {"prop_id": "3", "name": "CAL DOE", "market": "3000", "deed_dt": "01011900", "_row": "3"},
+    ]  # the blank line, personal property and mineral rows are dropped; type is not kept
+    out = list(a.normalize(a.fetch(FetchRequest())))
+    assert sorted(r.row["parcel_uid"] for r in out if r.table == "parcel") == [
+        "48349-1", "48349-3"]  # fmt: skip
+    assert [(r.row["instrument_number"], r.row["recorded_on"])
+            for r in out if r.table == "instrument"] == [("1", date(2022, 9, 29))]  # fmt: skip
+    # A line that ends before the last column is not this layout.
+    short = _adapter(path, {URL: b"1     R XX\r\n"}, tmp_path)
+    assert not short.health().ok and "before column 27" in short.health().detail
+
+
+def test_fixed_width_join_member(tmp_path: Path) -> None:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("PROP.TXT", _fixed(("1", "R", "ANN LEE", "1000", ""),
+                                       ("2", "R", "BOB RAY", "2000", "")))  # fmt: skip
+        zf.writestr("DEED.TXT", "     1 09292022\r\n     1 01022020\r\n     9 01022020\r\n")
+    fields = {**FIXED_FIELDS, "deed_date": {"mmddyyyy": "recorded"}}
+    csv = {"member": "PROP.TXT", "fixed_width": FIXED,
+           "join": {"member": "DEED.TXT", "key": "pid", "columns": ["recorded"],
+                    "fixed_width": {"pid": [1, 6], "recorded": [8, 8]}}}  # fmt: skip
+    a = _adapter(_cfg(tmp_path, csv=csv, fields=fields, layer_url=ZIP_URL, order_by="_row"),
+                 {ZIP_URL: buf.getvalue()}, tmp_path)  # fmt: skip
+    assert a.health().ok
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["prop_id"], r["recorded"]) for r in rows] == [("1", "09292022"), ("2", "")]
+
+
+@pytest.mark.parametrize(
+    ("csv", "message"),
+    [
+        ({"fixed_width": {"prop_id": [1, 6]}}, r"no position for \['deed_dt', 'market', 'name'\]"),
+        ({"fixed_width": {**FIXED, "name": [5, 10]}}, "prop_id and name overlap"),
+        ({"fixed_width": {**FIXED, "name": [0, 10]}}, r"\[start, length\]"),
+        ({"fixed_width": {**FIXED, "name": [11]}}, r"\[start, length\]"),
+        ({"fixed_width": {**FIXED, "name": [11, True]}}, r"\[start, length\]"),
+        ({"fixed_width": {}}, r"\[start, length\]"),
+        ({"fixed_width": FIXED, "delimiter": "\t"}, "no delimiter or quoting"),
+        ({"fixed_width": FIXED, "quoting": "none"}, "no delimiter or quoting"),
+        ({"fixed_width": FIXED, "exclude_prefix": {"kind": ["P"]}}, r"no position for \['kind'\]"),
+        ({"member": "a.txt", "fixed_width": FIXED,
+          "join": {"member": "b.txt", "key": "pid", "columns": ["market"],
+                   "fixed_width": {"pid": [1, 6]}}}, r"join\.fixed_width has no position"),
+    ],
+)  # fmt: skip
+def test_fixed_width_config_validation(tmp_path: Path, csv: dict[str, Any], message: str
+                                       ) -> None:  # fmt: skip
+    with pytest.raises(StateConfigError, match=message):
+        load_csv_config(_cfg(tmp_path, csv=csv, fields=FIXED_FIELDS, order_by="_row"))
+
+
 @pytest.mark.parametrize(
     ("csv", "over", "message"),
     [

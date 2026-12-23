@@ -45,6 +45,7 @@ The last recorded document (deed) of a parcel:
                          '122019' as 2019-12-20 and '081766' as 1966-08-17). A date that does
                          not exist, or is later than the day the row was fetched, is no date.
     {yyyymmdd: field}    eight-digit text or number YYYYMMDD ('20220929')
+    {mmddyyyy: field}    eight-digit text MMDDYYYY ('09292022', True Automation PACS exports)
     {yymmdd: field, century_pivot: P}
                          six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
                          For both, all zeros, placeholders and dates that do not exist are no
@@ -490,7 +491,7 @@ def _iso_date(name: str, value: Any) -> date | None:
         raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
 
 
-_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mdyyyy")
+_DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy")
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
@@ -499,7 +500,7 @@ def _check_deed_date(name: str, spec: Any) -> None:
     forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
         raise StateConfigError(
-            f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mdyyyy}}, "
+            f"{name}: deed_date is a field, {{date_of}}, {{yyyymmdd}}, {{mmddyyyy}}, {{mdyyyy}}, "
             "{mmddyy, century_pivot} or {yymmdd, century_pivot}"
         )
     form = forms[0]
@@ -557,6 +558,15 @@ def parse_yyyymmdd(text: Any) -> date | None:
     if raw is None or int(raw[:4]) < 1000:
         return None
     return _ymd(int(raw[:4]), int(raw[4:6]), int(raw[6:]))
+
+
+def parse_mmddyyyy(text: Any) -> date | None:
+    """'09292022' -> 2022-09-29. Anything but eight digits naming a real date (year 1000 or
+    later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[4:]) < 1000:
+        return None
+    return _ymd(int(raw[4:]), int(raw[:2]), int(raw[2:4]))
 
 
 _MDYYYY = re.compile(
@@ -1077,6 +1087,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
         if isinstance(spec, dict) and "yyyymmdd" in spec:
             return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
+        if isinstance(spec, dict) and "mmddyyyy" in spec:
+            return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
         if isinstance(spec, dict) and "mdyyyy" in spec:
             return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
         return None

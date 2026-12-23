@@ -941,6 +941,25 @@ def test_parse_mdyyyy() -> None:
         assert parse_mdyyyy(bad) is None, bad
 
 
+def test_parse_mmddyyyy() -> None:
+    from equity.adapters.state_parcels import parse_mmddyyyy
+
+    assert parse_mmddyyyy("09292022") == date(2022, 9, 29)
+    assert parse_mmddyyyy(" 02292024 ") == date(2024, 2, 29)
+    assert parse_mmddyyyy("01011900") == date(1900, 1, 1)  # placeholders: deed_date_min
+    for bad in ("13012022", "09312022", "02292023", "00000000", "09290999", "9292022",
+                "092920221", "20220929", "9/29/2022", "", None, 9292022):  # fmt: skip
+        assert parse_mmddyyyy(bad) is None, bad
+
+
+def test_mmddyyyy_deed_dates_are_read(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_date": {"mmddyyyy": "DD"}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"})))
+    out = _rows(cls, [{"OID": 1, "PID": "1", "DOC": "2022-5", "DD": "09292022"},
+                      {"OID": 2, "PID": "2", "DOC": "2022-6", "DD": "9/29/2022"}])  # fmt: skip
+    assert [r["recorded_on"] for t, r in out if t == "instrument"] == [date(2022, 9, 29)]
+
+
 def test_mdyyyy_deed_date_config_is_checked(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_date": {"mdyyyy": "DD"}}
     cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))
