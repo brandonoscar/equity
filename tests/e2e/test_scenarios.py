@@ -78,6 +78,18 @@ def _check_fields(where: str, got: dict[str, Any], want: dict[str, Any]) -> list
             if not _same(got.get(k), v)]  # fmt: skip
 
 
+def _walk(got: Any, path: str) -> Any:
+    """A dotted path into nested dicts and lists (a list index is a number)."""
+    for part in path.split("."):
+        if isinstance(got, dict):
+            got = got.get(part)
+        elif isinstance(got, list) and part.isdigit() and int(part) < len(got):
+            got = got[int(part)]
+        else:
+            return None
+    return got
+
+
 RULES = {"court_land": lambda lake: court_land.run(lake, log=lambda _m: None, computed_on=AS_OF)}
 
 
@@ -201,9 +213,14 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                    for h in sheet["held_as_creditor"]]  # fmt: skip
             if not _same(got, x["held_as_creditor"]):
                 out.append(f"facts.held_as_creditor: {got}, want {x['held_as_creditor']}")
+        if "bankruptcy_facts" in x:  # [fact, subject_id, related_id], in order
+            got = [[f["fact"], f["subject_id"], f["related_id"]]
+                   for f in sheet["bankruptcy_facts"]]  # fmt: skip
+            if got != x["bankruptcy_facts"]:
+                out.append(f"facts.bankruptcy_facts: {got}, want {x['bankruptcy_facts']}")
         return out
     if kind == "saved_search":  # a config/searches file over the scenario's derived run
-        return _check_saved_search(x, cfg.parent / "derived")
+        return _check_saved_search(x, cfg.parent / "derived", con)
     if kind == "parcel":
         recs = search.show_parcel(con, x["parcel"])
         if not recs:
@@ -211,8 +228,7 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         out = []
         for path, want in x.get("fields", {}).items():
             got = recs[0]
-            for part in path.split("."):
-                got = got.get(part) if isinstance(got, dict) else None
+            got = _walk(got, path)
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out
@@ -263,16 +279,23 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
     raise AssertionError(f"unknown expectation {kind}")
 
 
-def _check_saved_search(x: dict[str, Any], derived: Path) -> list[str]:
+def _check_saved_search(x: dict[str, Any], derived: Path,
+                        con: duckdb.DuckDBPyConnection) -> list[str]:  # fmt: skip
     """Run one saved search (its file's params, with the scenario's on top) on the run
-    `x['run']` and compare the `key` column of its rows, in order, and fields of some rows."""
+    `x['run']` (or, for an `over: index` search, on the scenario's search index) and compare
+    the `key` column of its rows, in order, and fields of some rows."""
     name, key = x["name"], x.get("key", "claim_uid")
     spec = searches.load(searches.SEARCH_DIR / f"{name}.yaml")
-    spec["params"] = {**spec["params"], **x.get("params", {})}
-    res = searches.run_search(spec, x["run"], derived)
+    if searches.over(spec) == "index":
+        out_dir = derived.parent / "index_searches"
+        res = searches.run_index_search(spec, con, out_dir, x.get("params", {}))
+        path = out_dir / f"{name}.parquet"
+    else:
+        spec["params"] = {**spec["params"], **x.get("params", {})}
+        res = searches.run_search(spec, x["run"], derived)
+        path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
     if "skipped" in res:
         return [f"saved search {name}: skipped ({res['skipped']})"]
-    path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
     c = duckdb.connect()
     cur = c.execute("SELECT * FROM read_parquet(?)", [path.as_posix()])
     cols = [d[0] for d in cur.description]

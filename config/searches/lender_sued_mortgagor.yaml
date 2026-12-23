@@ -1,0 +1,104 @@
+# The lender of an open mortgage suing its borrower (docs/definitions.md "Searches"; buyer's
+# case answers #33): an unreleased MORTGAGE or DEED_OF_TRUST of the state (no release or
+# satisfaction pointing at it, not marked "(satisfied)") whose lender's name is the name of a
+# plaintiff on a court case of the state filed after the mortgage was recorded, where a
+# defendant of that case has the name of the mortgage's borrower. Names compare as the
+# bankruptcy facts compare them: two organizations by org_key (punctuation and legal form
+# ignored, not a placeholder), two other records by name_key when the name carries no
+# name_flag. The lender of record only: a later assignee is not read. Computed when the search
+# runs (no stored fact). A name match is a lead, not proof that the suit is on this mortgage:
+# a foreclosure, a deficiency, a note suit or another debt look alike here, so each row cites
+# the mortgage, both parties and the case to read. Over the search index; state is required.
+name: lender_sued_mortgagor
+description: Open mortgages whose lender later sued the borrower by name (name-match leads)
+over: index
+requires: [instruments, instrument_parties, instrument_parcels, instrument_refs, names, cases,
+           case_parties, judgments, sources, restricted_sources]
+params:
+  state: null
+  lender_roles: [lender, beneficiary]
+  borrower_roles: [borrower, grantor]
+  plaintiff_roles: [plaintiff, petitioner]
+  defendant_roles: [defendant, respondent]
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), m AS (
+      SELECT i.source_id, i.instrument_uid, i.doc_type, i.recorded_on, i.amount
+      FROM instruments i
+      WHERE i.source_id IN (SELECT source_id FROM st)
+        AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+  ), mp AS (
+      SELECT m.*, ip.role, ip.source_id || ':' || ip.party_id AS ref, n.raw_name,
+             CASE WHEN n.party_kind = 'org' THEN
+                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
+                                 AND org_key(n.raw_name) <> ''
+                            THEN 'org:' || org_key(n.raw_name) END
+                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM m JOIN instrument_parties ip
+        ON ip.source_id = m.source_id AND ip.instrument_uid = m.instrument_uid
+      JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE list_contains($lender_roles, ip.role) OR list_contains($borrower_roles, ip.role)
+  ), lender AS (
+      SELECT * FROM mp WHERE list_contains($lender_roles, role) AND mkey IS NOT NULL
+  ), borrower AS (
+      SELECT * FROM mp WHERE list_contains($borrower_roles, role) AND mkey IS NOT NULL
+  ), cp AS (
+      SELECT k.source_id, k.case_uid, k.court_id, k.case_number, k.case_type, k.filed_on,
+             c.role, c.source_id || ':' || c.party_id AS ref, n.raw_name,
+             CASE WHEN n.party_kind = 'org' THEN
+                       CASE WHEN coalesce(n.name_flag, '') <> 'placeholder'
+                                 AND org_key(n.raw_name) <> ''
+                            THEN 'org:' || org_key(n.raw_name) END
+                  WHEN n.name_flag IS NULL AND coalesce(n.name_key, '') <> ''
+                  THEN 'person:' || n.name_key END AS mkey
+      FROM cases k JOIN case_parties c ON c.source_id = k.source_id AND c.case_uid = k.case_uid
+      JOIN names n ON n.source_id = c.source_id AND n.party_id = c.party_id
+      WHERE k.source_id IN (SELECT source_id FROM st) AND coalesce(k.case_type, '') <> 'bk'
+        AND k.filed_on IS NOT NULL
+        AND (list_contains($plaintiff_roles, c.role) OR list_contains($defendant_roles, c.role))
+        AND (n.name_key IN (SELECT split_part(mkey, ':', 2) FROM mp)
+             OR n.party_kind = 'org')
+  ), plaintiff AS (
+      SELECT * FROM cp WHERE list_contains($plaintiff_roles, role) AND mkey IS NOT NULL
+        AND mkey IN (SELECT mkey FROM lender)
+  ), defendant AS (
+      SELECT * FROM cp WHERE list_contains($defendant_roles, role) AND mkey IS NOT NULL
+        AND mkey IN (SELECT mkey FROM borrower)
+  ), hit AS (
+      SELECT DISTINCT l.source_id || ':' || l.instrument_uid AS mortgage_ref, l.source_id,
+             l.instrument_uid, l.doc_type, l.recorded_on AS mortgage_recorded_on,
+             l.amount AS mortgage_amount, l.ref AS lender_ref, l.raw_name AS lender_name,
+             b.ref AS borrower_ref, b.raw_name AS borrower_name,
+             p.source_id || ':' || p.case_uid AS case_ref, p.source_id AS case_source_id,
+             p.case_uid, p.court_id,
+             p.case_number, p.case_type, p.filed_on AS case_filed_on,
+             date_diff('day', l.recorded_on, p.filed_on) AS days_mortgage_to_suit,
+             p.ref AS plaintiff_ref, d.ref AS defendant_ref,
+             CASE WHEN starts_with(l.mkey, 'org:') THEN 'org_name' ELSE 'person_name' END
+                 AS lender_match_rule,
+             CASE WHEN starts_with(b.mkey, 'org:') THEN 'org_name' ELSE 'person_name' END
+                 AS borrower_match_rule
+      FROM lender l
+      JOIN borrower b ON b.source_id = l.source_id AND b.instrument_uid = l.instrument_uid
+       AND b.mkey <> l.mkey
+      JOIN plaintiff p ON p.mkey = l.mkey AND p.filed_on > l.recorded_on
+      JOIN defendant d ON d.source_id = p.source_id AND d.case_uid = p.case_uid
+       AND d.mkey = b.mkey
+  )
+  SELECT h.*,
+         EXISTS (SELECT 1 FROM judgments j WHERE j.source_id = h.case_source_id
+                 AND j.case_uid = h.case_uid) AS case_has_judgment,
+         (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
+          WHERE x.source_id = h.source_id AND x.instrument_uid = h.instrument_uid
+            AND x.parcel_uid IS NOT NULL) AS mortgage_parcels,
+         'name_match_lead' AS match_label
+  FROM hit h
+  ORDER BY h.case_filed_on DESC, h.mortgage_ref, h.case_ref, h.lender_ref, h.borrower_ref,
+           h.plaintiff_ref, h.defendant_ref

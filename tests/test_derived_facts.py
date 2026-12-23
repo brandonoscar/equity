@@ -1425,6 +1425,7 @@ def test_every_saved_search_file_is_valid() -> None:
     ({"params": {"n": {"a": 1}}}, "must be a number"),
     ({"requires": ["Bad-Table"]}, "requires"),
     ({"order": "x"}, "unknown keys"),
+    ({"over": "lake"}, "over must be"),
 ])  # fmt: skip
 def test_search_files_are_checked(change: dict[str, Any], error: str) -> None:
     spec = {"name": "ok", "sql": "SELECT $n AS n", "params": {"n": 1}, **change}
@@ -1480,6 +1481,16 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "unmatched_instruments": 1,
         "unmatched_releases": 0,  # R1 is matched to M1
         "surplus_with_junior_of_record": 0,  # no forced sale in this lake
+        # over the search index (equity.rules.searches --index), not a run
+        **{
+            name: "over the search index (equity.rules.searches --index)"
+            for name in (
+                "debtor_plaintiff_pending",
+                "lender_sued_mortgagor",
+                "tax_lien_vs_value",
+                "upcoming_sale_with_junior",
+            )
+        },
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])

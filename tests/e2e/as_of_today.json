@@ -83,6 +83,7 @@
      }
     },
     "last_deed_on": null,
+    "mortgages_between_recordings": [],
     "partial_satisfaction_text": null,
     "partial_satisfied_on": null,
     "releases_or_satisfactions": [],
@@ -298,6 +299,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -329,6 +331,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -359,6 +362,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -387,6 +391,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -430,6 +435,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -461,6 +467,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -491,6 +498,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -536,6 +544,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -574,6 +583,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -614,6 +624,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -663,6 +674,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -694,6 +706,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -724,6 +737,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -752,6 +766,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -795,6 +810,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -826,6 +842,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -856,6 +873,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -895,6 +913,7 @@
     "m3"
    ],
    "lien": "i1",
+   "mortgages_between_recordings": [],
    "rank": 2,
    "recorded_on": "2022-03-01",
    "same_day_as_lien": [],
@@ -922,6 +941,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -960,6 +980,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1000,6 +1021,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1072,6 +1094,7 @@
     "instrument_uid": "m1",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -1104,6 +1127,7 @@
     "instrument_uid": "m2",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1135,6 +1159,7 @@
     "instrument_uid": "i9",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -1164,6 +1189,7 @@
     "instrument_uid": "lp2",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1208,6 +1234,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -1240,6 +1267,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1271,6 +1299,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"

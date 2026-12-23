@@ -1,0 +1,95 @@
+# A dated forced sale still to come on a parcel with open liens of record behind the lien it
+# enforces (docs/definitions.md "Searches"; buyer's answers #162). Each forced_sales row of
+# the state (a sale list as printed: sheriff, tax deed, trustee) whose status is in statuses
+# and whose scheduled date is on or after as_of, on a parcel the list names. Liens of record
+# on that parcel: open MORTGAGE, DEED_OF_TRUST and debt documents (judgment liens, abstracts,
+# executions, mechanics, statutory and federal tax liens, court orders; not lis pendens, and
+# not TAX_LIEN_STATE, senior by statute) with no release or satisfaction pointing at them,
+# other than the enforced one.
+#   liens_basis junior_by_recording_date  the list names the enforced lien and the index holds
+#               its recording date: only liens recorded after it (same day: order unknown,
+#               left out, as in the stack)
+#   liens_basis order_unknown             the list names no enforced lien, or one the index
+#               has no recording date for: every open lien of record on the parcel, with no
+#               claim about which is junior (kept only while include_order_unknown)
+# Recording order is not priority: a purchase-money mortgage or a statute can reorder it, so
+# each row is a lead to read against the title. Nothing says a junior holder is owed notice
+# or surplus. The value is the parcel's latest tax year as the source gives it (appraised,
+# else assessed), never adjusted. as_of: 'today' or a date (YYYY-MM-DD); state is required.
+name: upcoming_sale_with_junior
+description: Scheduled forced sales on parcels with open liens of record behind the enforced lien
+over: index
+requires: [forced_sales, instruments, instrument_parcels, instrument_refs, parcel_values,
+           sources, restricted_sources]
+params:
+  state: null
+  as_of: today
+  statuses: [scheduled, postponed]
+  include_order_unknown: true
+sql: |
+  WITH day AS (
+      SELECT CASE WHEN $as_of = 'today' THEN current_date ELSE try_cast($as_of AS DATE) END AS d
+  ), st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), s AS (
+      SELECT DISTINCT f.source_id, f.sale_uid, f.sale_type, f.status, f.scheduled_on,
+             f.parcel_uid, f.case_uid, f.foreclosed_uid, CAST(f.opening_bid AS DOUBLE)
+                 AS opening_bid, day.d AS as_of
+      FROM forced_sales f CROSS JOIN day
+      WHERE f.source_id IN (SELECT source_id FROM st) AND f.parcel_uid IS NOT NULL
+        AND list_contains($statuses, f.status) AND f.scheduled_on >= day.d
+  ), enf AS (
+      SELECT s.sale_uid, s.source_id, min(i.source_id || ':' || i.instrument_uid) AS enforced_ref,
+             min(i.recorded_on) AS enforced_on
+      FROM s JOIN instruments i ON i.instrument_uid = s.foreclosed_uid
+      WHERE i.recorded_on IS NOT NULL
+      GROUP BY s.sale_uid, s.source_id
+  ), enc AS (
+      SELECT DISTINCT s.source_id AS sale_source, s.sale_uid,
+             i.source_id || ':' || i.instrument_uid AS ref, i.doc_type, i.recorded_on,
+             i.amount, e.enforced_on
+      FROM s JOIN instrument_parcels x ON x.parcel_uid = s.parcel_uid
+      JOIN instruments i ON i.source_id = x.source_id AND i.instrument_uid = x.instrument_uid
+      LEFT JOIN enf e ON e.sale_uid = s.sale_uid AND e.source_id = s.source_id
+      WHERE i.source_id NOT IN (SELECT source_id FROM restricted_sources)
+        AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'JUDGMENT_LIEN', 'ABSTRACT_OF_JUDGMENT',
+                           'EXECUTION', 'MECHANICS_LIEN', 'STATUTORY_LIEN', 'TAX_LIEN_FEDERAL',
+                           'COURT_ORDER')
+        AND i.instrument_uid IS DISTINCT FROM s.foreclosed_uid
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+        AND (e.enforced_on IS NULL OR i.recorded_on > e.enforced_on)
+  ), agg AS (
+      SELECT sale_source, sale_uid, count(*) AS liens, list(ref ORDER BY recorded_on, ref)
+                 AS lien_refs,
+             list(doc_type ORDER BY recorded_on, ref) AS lien_doc_types,
+             sum(amount) AS lien_amount_stated,
+             count(*) FILTER (WHERE amount IS NULL) AS liens_without_amount
+      FROM enc GROUP BY sale_source, sale_uid
+  ), val AS (
+      SELECT parcel_uid, source_id AS value_source_id, tax_year AS value_tax_year,
+             coalesce(appraised_total, assessed_value) AS value,
+             CASE WHEN appraised_total IS NOT NULL THEN 'appraised' ELSE 'assessed' END
+                 AS value_basis
+      FROM parcel_values
+      WHERE parcel_uid IN (SELECT parcel_uid FROM s)
+        AND coalesce(appraised_total, assessed_value) IS NOT NULL
+      QUALIFY row_number() OVER (PARTITION BY parcel_uid
+                                 ORDER BY tax_year DESC NULLS LAST, source_id) = 1
+  )
+  SELECT s.source_id || ':' || s.sale_uid AS sale_ref, s.sale_uid, s.source_id, s.sale_type,
+         s.status, s.scheduled_on, date_diff('day', s.as_of, s.scheduled_on) AS days_to_sale,
+         s.as_of, s.parcel_uid, s.case_uid, s.foreclosed_uid, e.enforced_ref,
+         e.enforced_on AS enforced_recorded_on,
+         CASE WHEN e.enforced_on IS NOT NULL THEN 'junior_by_recording_date'
+              ELSE 'order_unknown' END AS liens_basis,
+         a.liens, a.lien_refs, a.lien_doc_types, a.lien_amount_stated, a.liens_without_amount,
+         s.opening_bid, v.value, v.value_basis, v.value_tax_year, v.value_source_id
+  FROM s JOIN agg a ON a.sale_source = s.source_id AND a.sale_uid = s.sale_uid
+  LEFT JOIN enf e ON e.sale_uid = s.sale_uid AND e.source_id = s.source_id
+  LEFT JOIN val v ON v.parcel_uid = s.parcel_uid
+  WHERE e.enforced_on IS NOT NULL OR $include_order_unknown
+  ORDER BY s.scheduled_on, sale_ref

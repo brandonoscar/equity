@@ -1,0 +1,123 @@
+name: saved_search_upcoming_sale_with_junior
+doc: 'upcoming_sale_with_junior (over the index) lists a scheduled forced sale still to come
+  on a parcel with open liens of record behind the lien it enforces (recorded after it; a
+  senior lien, a released one and the enforced one left out); a sale naming no enforced lien
+  lists the parcel''s open liens as order_unknown, dropped when include_order_unknown is
+  false; past and cancelled sales are not listed.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+    - party_id: o2
+      raw_name: TESTOWNER BETA JONES
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+    - party_id: o2
+      parcel_uid: 39001-0002
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+    - parcel_uid: 39001-0002
+      jurisdiction: '39001'
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 200000
+  oh.testcounty.recorder:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+    - party_id: d2
+      raw_name: TESTOWNER BETA JONES
+    - party_id: b1
+      raw_name: TESTOWNER BANK NA
+      party_kind: org
+    instrument:
+    - instrument_uid: j0
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2010-02-01'
+      principal_amount: 9000
+    - instrument_uid: m1
+      doc_type: MORTGAGE
+      recorded_on: '2015-06-01'
+      principal_amount: 150000
+    - instrument_uid: j1
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2019-03-01'
+      principal_amount: 20000
+    - instrument_uid: j2
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2020-03-01'
+      principal_amount: 4000
+    - instrument_uid: r2
+      doc_type: RELEASE
+      recorded_on: '2021-03-01'
+    - instrument_uid: j3
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2021-04-01'
+    instrument_party:
+    - {instrument_uid: j0, party_id: d1, role: debtor}
+    - {instrument_uid: m1, party_id: d1, role: borrower}
+    - {instrument_uid: m1, party_id: b1, role: lender}
+    - {instrument_uid: j1, party_id: d1, role: debtor}
+    - {instrument_uid: j2, party_id: d1, role: debtor}
+    - {instrument_uid: j3, party_id: d2, role: debtor}
+    instrument_parcel:
+    - {instrument_uid: j0, parcel_uid: 39001-0001}
+    - {instrument_uid: m1, parcel_uid: 39001-0001}
+    - {instrument_uid: j1, parcel_uid: 39001-0001}
+    - {instrument_uid: j2, parcel_uid: 39001-0001}
+    - {instrument_uid: j3, parcel_uid: 39001-0002}
+    instrument_ref:
+    - {from_uid: r2, to_uid: j2, ref_type: releases}
+  oh.testcounty.sheriff_sales:
+    forced_sale:
+    - {sale_uid: s1, parcel_uid: 39001-0001, foreclosed_uid: m1, scheduled_on: '2026-12-15',
+       sale_type: mortgage_judicial, record_key: '1'}
+    - {sale_uid: s2, parcel_uid: 39001-0002, scheduled_on: '2027-01-10', status: postponed,
+       record_key: '2'}
+    - {sale_uid: s3, parcel_uid: 39001-0001, foreclosed_uid: m1, scheduled_on: '2026-10-01',
+       record_key: '3'}
+    - {sale_uid: s4, parcel_uid: 39001-0001, foreclosed_uid: m1, scheduled_on: '2027-02-01',
+       status: cancelled, record_key: '4'}
+expect:
+- saved_search:
+    name: upcoming_sale_with_junior
+    key: sale_uid
+    params:
+      state: OH
+      as_of: '2026-11-27'
+    rows: [s1, s2]
+    on:
+      s1:
+        sale_ref: oh.testcounty.sheriff_sales:s1
+        liens_basis: junior_by_recording_date
+        enforced_ref: oh.testcounty.recorder:m1
+        liens: 1
+        lien_refs: [oh.testcounty.recorder:j1]
+        lien_amount_stated: 20000
+        days_to_sale: 18
+        value: 200000
+        value_basis: appraised
+        value_tax_year: 2025
+      s2:
+        liens_basis: order_unknown
+        lien_refs: [oh.testcounty.recorder:j3]
+        liens_without_amount: 1
+        value: null
+- saved_search:
+    name: upcoming_sale_with_junior
+    key: sale_uid
+    params:
+      state: OH
+      as_of: '2026-11-27'
+      include_order_unknown: false
+    rows: [s1]
+- parcel:
+    parcel: 39001-0001
+    fields:
+      forced_sales.0.sale_ref: oh.testcounty.sheriff_sales:s4
+      forced_sales.0.status: cancelled
+      forced_sales.1.sale_uid: s1
