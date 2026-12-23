@@ -322,9 +322,6 @@ wa.whatcom.recorder_index:
 ca.mendocino.recorder_index:
   min_interval_s: 3.0
 
-co.morgan.recorder_index:
-  min_interval_s: 3.0
-
 mt.lewis_and_clark.recorder_index:
   min_interval_s: 3.0
 
