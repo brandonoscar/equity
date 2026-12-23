@@ -1,0 +1,33 @@
+source_id: al.houston.tax_lien_auction_2025
+state: AL
+county_fips: "01069"   # Houston County (Dothan)
+# Houston County AL Revenue Commissioner tax lien auction list for tax year 2025 (Excel, the
+# update of April 30, 2026, for the auction of May 4, 2026): every parcel with a delinquent tax
+# lien listed for the auction (Ala. Code 40-10-180 ff.), with the owner, mailing address, parcel,
+# property location, values and the taxes due for all years. One row per lien (LienNum). The list
+# is what was owed when it was published: a lien paid before the auction, sold or since redeemed
+# is still on it. The date is the file name's own (04302026). AllYearsTotal is the amount.
+# Parcel '01-04-19-0-000-001.000' without its punctuation is the al.houston.parcels ParcelNum.
+# Debt kind: tax_lien.
+api: xlsx
+url: https://houstoncountyal.gov/files/revenue/2026_tax_lien_auction_parcels_for_2025_tax_year_update_04302026_73842.xlsx
+listed_on: listed_on
+list_date: 2026-04-30
+date_field: listed_on
+uid: [saleyear, liennum]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Houston County AL tax lien auction list, tax year 2025
+amount: allyearstotal
+parties:
+  - role: debtor
+    name: assessedto
+    address: {line1: mailaddr1, city: mailcity, state: mailst, zip: mailzip}
+  - {role: creditor, const: Houston County Revenue Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "01069", rewrite: {pattern: '[-.]', replace: ''}}
+extra_pii: [careof, legal, mailaddr2, proploc]
+terms:
+  url: https://houstoncountyal.gov/revenue/tax_sale
+  summary: "Houston County (AL) Revenue Office tax sale page, which links the list as an Excel download, no login, CAPTCHA or fee (bidding itself is on another site and is not used). No terms of use, licence, or bar on automated access, copying or reuse found on the page or in the file (read 2026-12-23). robots.txt allows the page and the file."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
