@@ -1,0 +1,84 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Kingsbury/kingsburymapnetpro/FeatureServer/4",
+ "rows": [
+  {
+   "BOOK": "103",
+   "DEED_TYPE": " ",
+   "FILED_DATE": "08/08/2000",
+   "INSTRUMENT": "08/07/2000",
+   "OBJECTID": 1,
+   "PAGE": "693",
+   "RECORD": "4655",
+   "SALE_PR": "0",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "109",
+   "DEED_TYPE": " ",
+   "FILED_DATE": "06/24/2008",
+   "INSTRUMENT": "05/30/2008",
+   "OBJECTID": 2,
+   "PAGE": "745",
+   "RECORD": "4290",
+   "SALE_PR": "0",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "108",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "01/19/2007",
+   "INSTRUMENT": "01/09/2007",
+   "OBJECTID": 4,
+   "PAGE": "692",
+   "RECORD": "3895",
+   "SALE_PR": "0",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "116",
+   "DEED_TYPE": "PR DEED",
+   "FILED_DATE": "02/21/2017",
+   "INSTRUMENT": "02/17/2017",
+   "OBJECTID": 5,
+   "PAGE": "103",
+   "RECORD": "4465",
+   "SALE_PR": "0",
+   "SALE_SEQUE": "44",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2017"
+  },
+  {
+   "BOOK": "111",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "06/02/2011",
+   "INSTRUMENT": "05/27/2011",
+   "OBJECTID": 6,
+   "PAGE": "688",
+   "RECORD": "4478",
+   "SALE_PR": "0",
+   "SALE_SEQUE": "156",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2011"
+  },
+  {
+   "BOOK": "105",
+   "DEED_TYPE": " ",
+   "FILED_DATE": "05/05/2003",
+   "INSTRUMENT": "04/30/2003",
+   "OBJECTID": 7,
+   "PAGE": "742",
+   "RECORD": "4645",
+   "SALE_PR": "0",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  }
+ ],
+ "where": "(FILED_DATE LIKE '%/19__' OR FILED_DATE LIKE '%/20__') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

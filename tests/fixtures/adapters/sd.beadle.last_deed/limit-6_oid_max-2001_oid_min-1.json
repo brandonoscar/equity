@@ -1,0 +1,84 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Beadle/beadlemapnetpro/FeatureServer/1",
+ "rows": [
+  {
+   "BOOK": "1J",
+   "DEED_TYPE": "TD",
+   "FILED_DATE": "11/06/2023",
+   "INSTRUMENT": "11/06/2023",
+   "OBJECTID": 1,
+   "PAGE": 360.0,
+   "RECORD": "2392",
+   "SALE_PR": 1280950.0,
+   "SALE_SEQUE": "23-0728",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2024.0
+  },
+  {
+   "BOOK": "1J",
+   "DEED_TYPE": "PD",
+   "FILED_DATE": "04/28/2020",
+   "INSTRUMENT": "04/23/2020",
+   "OBJECTID": 2,
+   "PAGE": 543.0,
+   "RECORD": "2405",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "20-0215",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2020.0
+  },
+  {
+   "BOOK": "1H",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "07/15/2014",
+   "INSTRUMENT": "07/11/2014",
+   "OBJECTID": 3,
+   "PAGE": 24.0,
+   "RECORD": "2630",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "14-0481",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2014.0
+  },
+  {
+   "BOOK": "1J",
+   "DEED_TYPE": "CR",
+   "FILED_DATE": "03/21/2024",
+   "INSTRUMENT": "12/19/2023",
+   "OBJECTID": 4,
+   "PAGE": 114.0,
+   "RECORD": "2693",
+   "SALE_PR": 1197600.0,
+   "SALE_SEQUE": "24-0207",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2024.0
+  },
+  {
+   "BOOK": "1H",
+   "DEED_TYPE": "OT",
+   "FILED_DATE": "12/03/2013",
+   "INSTRUMENT": "11/22/2013",
+   "OBJECTID": 5,
+   "PAGE": 593.0,
+   "RECORD": "2566",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "13-0885",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2014.0
+  },
+  {
+   "BOOK": "1G",
+   "DEED_TYPE": "TRUSTEES DEED",
+   "FILED_DATE": "01/18/2007",
+   "INSTRUMENT": "12/12/2006",
+   "OBJECTID": 6,
+   "PAGE": 948.0,
+   "RECORD": "77",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": 0.0,
+   "SALE_YEAR": 0.0
+  }
+ ],
+ "where": "(FILED_DATE LIKE '%/19__' OR FILED_DATE LIKE '%/20__') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

@@ -19,9 +19,18 @@ equity.adapters.liens) plus:
                     js           'Mon Jan 05 2026 18:00:00 GMT-0600 (Central Standard Time)'
                                  (a JavaScript date's text: midnight UTC of the day meant,
                                  printed in local time, so the day is read in UTC)
+                    mmddyy       '112024' (Pennington County SD): 19yy when 20yy has not come
+                                 yet; otherwise 20yy only when the document number named in
+                                 century_field starts with that year, else no date
+  century_field   {field: number field}: for mmddyy, the document number whose first four
+                  digits are the recording year (202413302)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
+  price_needs_year  a sale number field that starts with the sale's two-digit year ('24-0431'):
+                  the consideration is read only when that is the year of date_field, so a
+                  price left from an earlier sale is not put on a later deed (First District
+                  counties, SD); the row's own price stays in the source record
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -40,14 +49,21 @@ from equity.adapters.liens import (
     LienAdapter,
     LienConfig,
     LienConfigError,
+    _date,
     load_lien_config,
 )
 from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js")
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js")  # no year window is written
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js", "mmddyy")
+WHOLE_ONLY_FORMATS = (
+    "mmddyyyy",
+    "dd-mon-yyyy",
+    "mon d yyyy",
+    "js",
+    "mmddyy",
+)  # no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
@@ -71,6 +87,20 @@ def mdy_date(value: Any) -> str | None:
     if value is None:
         return None
     return _us_date(str(value).strip().split(" ")[0])
+
+
+def mmddyy_date(value: Any, number: Any, today: date) -> str | None:
+    """'112267' -> '1967-11-22'; '112024' with document number 202413302 -> '2024-11-20'. A
+    two-digit year that could be 19yy or 20yy, with no number that settles it, is no date."""
+    m = re.fullmatch(r"\s*(\d{2})(\d{2})(\d{2})\s*", str(value or ""))
+    if not m:
+        return None
+    month, day, yy = m.groups()
+    if int(yy) > today.year % 100:
+        return _iso(f"19{yy}", int(month), day) if 1 <= int(month) <= 12 else None
+    if not str(number or "").startswith(f"20{yy}") or not 1 <= int(month) <= 12:
+        return None
+    return _iso(f"20{yy}", int(month), day)
 
 
 def _iso(year: str, month: int, day: str) -> str | None:
@@ -150,6 +180,10 @@ class DeedAdapter(LienAdapter):
         out = dict(row)
         for field, fmt in (self.config.get("date_format") or {}).items():
             value = row.get(field)
+            if fmt == "mmddyy":
+                number = row.get((self.config.get("century_field") or {}).get(field, ""))
+                out[field] = mmddyy_date(value, number, datetime.now(UTC).date())
+                continue
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
                           else text_date(value, fmt))  # fmt: skip
         for field, spec in (self.config.get("rewrite") or {}).items():
@@ -157,13 +191,19 @@ class DeedAdapter(LienAdapter):
             if value is not None:
                 text = str(value).strip()
                 out[field] = re.sub(str(spec["pattern"]), str(spec["replace"]), text, count=1)
-        return super()._derive(out)
+        done = super()._derive(out)
+        if number := self.config.get("price_needs_year"):
+            when = _date(done.get(self.config["date_field"]))
+            if when is None or not str(done.get(number) or "").startswith(f"{when:%y}-"):
+                done = {**done, str(self.config["consideration"]): None}
+        return done
 
 
 def deed_adapter_for(cfg: LienConfig) -> type[DeedAdapter]:
     sid = cfg["source_id"]
     return type("Deeds_" + sid.replace(".", "_"), (DeedAdapter,),
                 {"config": cfg, "source_id": sid, "pii_fields": cfg.pii_fields,
+                 "append_polls": bool(cfg.get("append_polls")),
                  "__module__": __name__})  # fmt: skip
 
 

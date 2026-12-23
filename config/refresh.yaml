@@ -48,9 +48,13 @@ rules:
   - match: [ia.polk.sheriff_writs]
     every_hours: 24
     mode: append
-  # Sioux Falls (SD) code citations: the list covers one year, so it is polled weekly in append
-  # mode and older citations stay in the lake.
+  # Sioux Falls (SD) code citations: the City says the list covers one year (it shows more), so
+  # it is polled weekly in append mode and older citations stay in the lake.
   - match: [sd.sioux_falls.code_citations]
+    every_hours: 168
+    mode: append
+  # Grant County (SD) parcel sales: only recent sales are shown, so older ones are kept here.
+  - match: [sd.grant.property_sales]
     every_hours: 168
     mode: append
   # Fayette County (KY) Clerk Daily Notebook: the page lists only the current day's instruments,
@@ -138,6 +142,7 @@ rules:
             nm.valencia.tax_auction, ks.linn.tax_sale, pa.cumberland.tax_sales, sc.york.tax_sale,
             sc.horry.delinquent_tax_sale, ms.harrison.tax_sale_2026,
             mo.st_louis_county.post_third_sale, mo.saline.tax_sale, mo.pettis.tax_sale,
+            mo.butler.tax_sale, mo.macon.tax_sale,
             mi.genesee.land_bank, mo.kansas_city.land_bank,
             il.chicago.city_owned_land, wa.seattle.city_properties, fl.lee.surplus_lands,
             ca.los_angeles.defaulted_tax,
@@ -240,6 +245,9 @@ rules:
             mn.minneapolis.building_permits, mn.minneapolis.code_violations,
             mn.minneapolis.property_sales, mn.minneapolis.rental_licenses,
             mo.st_louis_city.property_sales, sd.lincoln.property_sales,
+            sd.beadle.last_deed, sd.deuel.last_deed, sd.edmunds.last_deed,
+            sd.hamlin.last_deed, sd.hand.last_deed, sd.kingsbury.last_deed,
+            sd.pennington.last_deed,
             oh.cincinnati.building_permits, oh.cincinnati.permit_owner_contacts,
             oh.clermont.property_sales, oh.cleveland.boardup_permits,
             oh.cleveland.building_permits, oh.cleveland.building_violations,

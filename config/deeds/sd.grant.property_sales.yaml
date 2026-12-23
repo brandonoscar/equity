@@ -1,0 +1,32 @@
+source_id: sd.grant.property_sales
+state: SD
+county_fips: "46051"
+# Grant County SD "Parcel Sales" layer of the First District Association of Local Governments
+# (the county's public GIS application; 251 rows on 2026-12-23, 249 of them of 2024 and 2025):
+# sales with seller, buyer, price, sale date and the Register of Deeds book and page. The layer does not say what
+# kind of deed was used; one DEED instrument per parcel and sale (grantor = seller, grantee =
+# buyer). It looks like a rolling list, so it is polled in append mode and older rows are kept.
+api: arcgis
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Grant/grantmapnetpro/FeatureServer/14
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, SALE_DATE_YMD, SELLERS_NAME, BUYERS_NAME, BOOK, PAGE, SALE_TYPE, SALE_PRICE]
+date_field: SALE_DATE_YMD
+where: "SALE_DATE_YMD < DATE '2100-01-01'"   # one row has a mistyped year (2507): not read
+partition: none
+append_polls: true
+uid: [PARCEL, SALE_DATE_YMD, BOOK, PAGE]
+doc_type: DEED
+doc_type_raw: Grant County SD property sale
+consideration: SALE_PRICE
+parties:
+  - role: grantor
+    name: SELLERS_NAME
+  - role: grantee
+    name: BUYERS_NAME
+parcel: {kind: pin, field: PARCEL, county_fips: "46051"}   # = sd.grant.parcels PARCEL
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Grant/grantmapnetpro/FeatureServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server for Grant County, free, no login, token or CAPTCHA. No licence, use limit or terms were found on the service, on www.1stdistrict.org or on the 1stdistrictmapnet.com page that lists the county applications. www.1stdistrict.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

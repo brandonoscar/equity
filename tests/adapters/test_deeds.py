@@ -16,6 +16,7 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    mmddyy_date,
     text_date,
     ymd_date,
 )
@@ -257,3 +258,37 @@ def test_lincoln_sd_and_st_louis_sales() -> None:
         assert sum(t == "instrument_party" for t, _ in out) == seller_buyer
         fips = by_id[sid].config["county_fips"]
         assert all(r["parcel_uid"].startswith(fips) for t, r in out if t == "instrument_parcel")
+
+
+def test_two_digit_year_dates() -> None:
+    """Pennington County SD: the century comes from the calendar or the document number."""
+    today = date(2026, 12, 23)
+    assert mmddyy_date("112267", 202000184, today) == "1967-11-22"
+    assert mmddyy_date("112024", 202413302, today) == "2024-11-20"
+    assert mmddyy_date("010501", 0, today) is None and mmddyy_date("010501", None, today) is None
+    assert mmddyy_date("133267", 0, today) is None and mmddyy_date("      ", 0, today) is None
+
+
+def test_price_needs_the_sale_number_of_the_filing_year(tmp_path: Path) -> None:
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "mdy"}, partition="oid", price_needs_year="seq",
+        doc_type={"field": "kind", "map": {"WD": "DEED"}, "default": "OTHER"})))  # fmt: skip
+    rows = [{"doc": "1", "rec": "03/21/2024", "seq": "24-0207", "price": 5000, "kind": "WD"},
+            {"doc": "2", "rec": "03/21/2024", "seq": "19-0207", "price": 5000, "kind": "wd "},
+            {"doc": "3", "rec": "03/21/2024", "seq": None, "price": 5000, "kind": "T"}]  # fmt: skip
+    out = [r for t, r in _facts(cls, rows) if t == "instrument"]
+    assert [(r["doc_type"], r["consideration"] and int(r["consideration"])) for r in out] == [
+        ("DEED", 5000), ("DEED", None), ("OTHER", None)]  # fmt: skip
+
+
+def test_first_district_sd_last_deeds() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    counties = ("beadle", "deuel", "edmunds", "hamlin", "hand", "kingsbury")
+    for county in counties:
+        cls = by_id[f"sd.{county}.last_deed"]
+        (path,) = (FIXTURES / cls.source_id).glob("*.json")
+        out = _facts(cls, json.loads(path.read_text(encoding="utf-8"))["rows"])
+        fips = cls.config["county_fips"]
+        lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+        assert lots and all(u.startswith(f"{fips}-") and "." not in u for u in lots)
+        assert not [t for t, _ in out if t == "party"]
