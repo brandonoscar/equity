@@ -31,6 +31,12 @@ def _count(con: duckdb.DuckDBPyConnection, sql: str) -> int:
     return 0 if row is None else int(row[0])
 
 
+def table_rows(con: duckdb.DuckDBPyConnection, tables: list[str]) -> dict[str, int]:
+    """Rows of each table, in one query."""
+    sql = " UNION ALL ".join(f"SELECT '{t}', count(*) FROM {t}" for t in tables)  # noqa: S608
+    return {str(t): int(n) for t, n in con.execute(sql).fetchall()} if tables else {}
+
+
 def _tables_present(con: duckdb.DuckDBPyConnection) -> set[str]:
     rows = con.execute("SELECT table_name FROM information_schema.tables").fetchall()
     return {str(r[0]) for r in rows}
@@ -96,8 +102,13 @@ def provenance_violations(
 
 def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) -> list[Violation]:
     out: list[Violation] = []
+    rows = table_rows(con, sorted(FACT_TABLES))
 
     def check(name: str, table: str, sql: str, detail: str) -> None:
+        # Every check counts rows of `table`, so an empty one breaks none: most of a daily
+        # part's tables are empty, and 200 queries on them took a third of its CPU time.
+        if rows.get(table) == 0:
+            return
         n = _count(con, sql)
         if n:
             out.append(Violation(name, table, n, detail))

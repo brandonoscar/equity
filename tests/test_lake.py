@@ -11,7 +11,9 @@ from equity import lake
 from equity.config import doc_types
 from equity.pipeline import run_manifest
 from equity.quality.gates import invariant_violations, provenance_violations
-from equity.schema.migrate import connect
+from equity.schema.catalog import all_tables
+from equity.schema.clock import system_clock
+from equity.schema.migrate import connect, migrate
 
 from .conftest import SYNTHETIC_MANIFEST
 
@@ -329,3 +331,22 @@ def test_replay_renormalizes_from_raw_responses_without_fetching(
         f.unlink()
     with pytest.raises(RuntimeError, match="raw responses missing"):
         lake.replay("test.tiny", raw_dir=raw)
+
+
+def test_scratch_databases_are_copies_of_one_blank(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(lake, "WORK", tmp_path / "work")
+    first, second = tmp_path / "work" / "a-1.duckdb", tmp_path / "work" / "a-2.duckdb"
+    lake.new_work_db(first)
+    con = connect(str(first))
+    con.execute("CREATE TABLE leftover (x INTEGER)")
+    con.close()
+    lake.new_work_db(second)
+    con = connect(str(second))
+    assert migrate(con, system_clock) == []  # nothing left to apply
+    names = {r[0] for r in con.execute("SELECT table_name FROM information_schema.tables")
+             .fetchall()}  # fmt: skip
+    con.close()
+    assert set(all_tables()) <= names and "leftover" not in names
+    assert len(list((tmp_path / "work").glob("*.blank"))) == 1

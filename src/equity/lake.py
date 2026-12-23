@@ -15,7 +15,9 @@ in seconds and every query sees all loaded sources.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -31,7 +33,7 @@ import duckdb
 from equity.lake_sync import START_FAILED
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
-from equity.schema.migrate import connect, migrate
+from equity.schema.migrate import connect, discover, migrate
 
 DATA = Path("data")
 LAKE = DATA / "lake"
@@ -63,15 +65,12 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
     the part. Invariant violations are written to out_dir/_quality/<part>.json and logged,
     so real data that breaks one is visible without stopping every build."""
     from equity.config import doc_types
-    from equity.quality.gates import invariant_violations, provenance_violations
+    from equity.quality.gates import invariant_violations, provenance_violations, table_rows
 
-    present = [
-        t for t in sorted(FACT_TABLES)
-        if (row := con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [t]
-        ).fetchone()) and row[0]
-        and (n := con.execute(f"SELECT count(*) FROM {t}").fetchone()) and n[0]  # noqa: S608
-    ]  # fmt: skip
+    names = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM information_schema.tables").fetchall()}  # fmt: skip
+    rows = table_rows(con, sorted(names & set(FACT_TABLES)))
+    present = [t for t, n in sorted(rows.items()) if n]
     hard = provenance_violations(con, present)
     soft = invariant_violations(con, doc_types())
     if soft or hard:
@@ -86,17 +85,35 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
         raise QualityError(f"{out_dir.name} {part}: " + "; ".join(str(v) for v in hard))
 
 
+def new_work_db(work_db: Path) -> None:
+    """An empty scratch DB with every migration applied, copied from one made once per schema
+    version (and DuckDB version): applying them all took a third of a daily part's CPU time."""
+    schema = " ".join([duckdb.__version__, *(m.checksum for m in discover())])
+    blank = WORK / f"{hashlib.sha256(schema.encode()).hexdigest()[:16]}.blank"
+    WORK.mkdir(parents=True, exist_ok=True)
+    if not blank.exists():
+        tmp = WORK / f"{blank.stem}-{os.getpid()}.tmp"
+        tmp.unlink(missing_ok=True)
+        con = connect(str(tmp))
+        migrate(con, system_clock)
+        con.close()
+        tmp.replace(blank)  # whole or not at all: other builds start at the same time
+    work_db.unlink(missing_ok=True)
+    Path(f"{work_db}.wal").unlink(missing_ok=True)
+    shutil.copyfile(blank, work_db)
+
+
 def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
     """Copy every non-empty table of a scratch DB to out_dir/<table>/<part>.parquet (zstd),
     split into <part>_<i>.parquet chunks when one file would exceed SPLIT_BYTES. The quality
     gates run first (check_part)."""
+    from equity.quality.gates import table_rows
+
     con = duckdb.connect(str(work_db), read_only=True)
     counts: dict[str, int] = {}
     try:
         check_part(con, out_dir, part)
-        for table in all_tables():
-            row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
-            n = 0 if row is None else int(row[0])
+        for table, n in sorted(table_rows(con, all_tables()).items()):
             if n == 0:
                 continue
             table_dir = out_dir / table
@@ -219,7 +236,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         if marker.exists():
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
-        work_db.unlink(missing_ok=True)
+        new_work_db(work_db)
         run(adapter, str(work_db), raw_dir, [params])
         if getattr(adapter, "append_polls", False):
             drop_known(work_db, out)
@@ -266,9 +283,8 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     WORK.mkdir(parents=True, exist_ok=True)
     for part, raws in plans.items():
         work_db = WORK / f"{source_id}-{part}.duckdb"
-        work_db.unlink(missing_ok=True)
+        new_work_db(work_db)
         con = connect(str(work_db))
-        migrate(con, system_clock)
         for raw in raws:
             meta = json.loads(raw.with_suffix(".json").read_text())
             with gzip.open(raw, "rb") as fh:
