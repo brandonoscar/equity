@@ -1,0 +1,175 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 7,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0572F1"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 34DAF1",
+      "TESTOWNER 723B2E",
+      "TESTOWNER 6494D6",
+      "TESTOWNER 516F40"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:29 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC616S3",
+   "number": "239371",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 723B2E",
+      "TESTOWNER 34DAF1",
+      "TESTOWNER 516F40",
+      "TESTOWNER 6494D6"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 723B2E",
+      "TESTOWNER 516F40"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:29 AM"
+     ]
+    }
+   },
+   "desc": "SPECIAL WARRANTY DEED",
+   "docid": "DOC616S1",
+   "number": "239369",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 6,
+     "values": [
+      "TESTOWNER EE5657",
+      "TESTOWNER F5ADEE",
+      "TESTOWNER 5D92E3",
+      "TESTOWNER BD3AFC",
+      "TESTOWNER 4D1FD4"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER EE5657",
+      "TESTOWNER F5ADEE",
+      "TESTOWNER BD3AFC",
+      "TESTOWNER 4D1FD4"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:29 AM"
+     ]
+    }
+   },
+   "desc": "QUITCLAIM DEED",
+   "docid": "DOC612S132",
+   "number": "239365",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 674C72",
+      "TESTOWNER B5B17D",
+      "TESTOWNER B1F355"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 922893 LP",
+      "TESTOWNER F08D0C",
+      "TESTOWNER 10FA4B",
+      "TESTOWNER F05071"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:18 AM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION OF DEED OF TRUST",
+   "docid": "DOC616S4",
+   "number": "239364",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "MODIFICATION OF DEED OF TRUST",
+     "number": "238744",
+     "recorded": "02/11/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH422S1",
+ "total": 7
+}

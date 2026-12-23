@@ -158,6 +158,10 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             rel = sorted(d["instrument_uid"] for d in s["encumbrances"] if d["released"])
             if rel != sorted(x["released"]):
                 out.append(f"stack {x['parcel']}: released {rel}, want {x['released']}")
+        for path, want in x.get("fields", {}).items():  # the whole stack, by dotted path
+            got = _walk(s, path)
+            if not _same(got, want):
+                out.append(f"stack {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out + _check_fields("stack.position", s.get("position") or {},
                                    x.get("position", {}))  # fmt: skip
     if kind == "badges":
@@ -213,6 +217,10 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                    for h in sheet["held_as_creditor"]]  # fmt: skip
             if not _same(got, x["held_as_creditor"]):
                 out.append(f"facts.held_as_creditor: {got}, want {x['held_as_creditor']}")
+        for path, want in x.get("fields", {}).items():  # the sheet, by dotted path
+            got = _walk(sheet, path)
+            if not _same(got, want):
+                out.append(f"facts.{path}: got {got!r}, want {want!r}")
         if "bankruptcy_facts" in x:  # [fact, subject_id, related_id], in order
             got = [[f["fact"], f["subject_id"], f["related_id"]]
                    for f in sheet["bankruptcy_facts"]]  # fmt: skip
@@ -270,6 +278,22 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         got = [(r["creditor"], int(r["leads"])) for r in rows]
         want = [tuple(w) for w in x["creditors"]]
         return [] if got == want else [f"portfolios: {got}, want {want}"]
+    if kind == "network":  # edges [from, to, kind] the walk must and must not have
+        g = search.network(con, x["ref"], x.get("hops", 2))
+        have = {(e["from"], e["to"], e["kind"]) for e in g["edges"]}
+        out = [f"network: missing edge {tuple(w)}" for w in x.get("edges_include", [])
+               if tuple(w) not in have]  # fmt: skip
+        out += [f"network: must not have edge {tuple(w)}" for w in x.get("edges_exclude", [])
+                if tuple(w) in have]  # fmt: skip
+        return out
+    if kind == "rights_map":  # forensic.rights_map on a petition date, by dotted path
+        m = forensic.rights_map(con, x["debtor"], date.fromisoformat(str(x["as_of_petition"])))
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got = _walk(m, path)
+            if not _same(got, want):
+                out.append(f"rights_map.{path}: got {got!r}, want {want!r}")
+        return out
     if kind == "timeline":
         kinds = [ev["kind"] for ev in forensic.timeline(con, x["debtor"])["events"]]
         it = iter(kinds)

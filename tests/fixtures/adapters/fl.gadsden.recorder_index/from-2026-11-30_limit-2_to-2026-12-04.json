@@ -1,0 +1,649 @@
+{
+ "from": "2026-11-30",
+ "partial": true,
+ "rows": [
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER CAE520"
+   ],
+   "grantors": [
+    "TESTOWNER 4D35BD",
+    "TESTOWNER F28B7A"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008146",
+   "page": "461",
+   "pages": "1",
+   "type": "NOTICE OF COMMENCEMENT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 81A6A6",
+    "TESTOWNER E7E270"
+   ],
+   "grantors": [
+    "TESTOWNER 38C266 INC",
+    "TESTOWNER 3D7290",
+    "TESTOWNER 208780"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008147",
+   "page": "462",
+   "pages": "1",
+   "type": "SATISFACTION OF MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 1F2F1D LLC",
+    "TESTOWNER 5875CA"
+   ],
+   "grantors": [
+    "TESTOWNER 7016F8",
+    "TESTOWNER 8C52EC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008150",
+   "page": "485",
+   "pages": "1",
+   "type": "NOTICE OF COMMENCEMENT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 7C995F",
+    "TESTOWNER 008B5E"
+   ],
+   "grantors": [
+    "TESTOWNER 7D45DA",
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008152",
+   "page": "487",
+   "pages": "1",
+   "type": "SATISFACTION OF MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 127974",
+    "TESTOWNER 098BE3"
+   ],
+   "grantors": [
+    "TESTOWNER CD06EC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008153",
+   "page": "488",
+   "pages": "15",
+   "type": "MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 9E1467",
+    "TESTOWNER C66FB4",
+    "TESTOWNER 836379",
+    "TESTOWNER 12B150",
+    "TESTOWNER 93D209"
+   ],
+   "grantors": [
+    "TESTOWNER FAA458",
+    "TESTOWNER 300B21"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008155",
+   "page": "505",
+   "pages": "2",
+   "type": "LIS PENDENS (IN COUNTY)"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER A168C7"
+   ],
+   "grantors": [
+    "TESTOWNER 85C11F",
+    "TESTOWNER 121858"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008161",
+   "page": "515",
+   "pages": "14",
+   "type": "MORTGAGE Re-Record"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 3BAD85"
+   ],
+   "grantors": [
+    "TESTOWNER C0E44E"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008162",
+   "page": "529",
+   "pages": "2",
+   "type": "FINAL JUDGMENT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 70F2D1"
+   ],
+   "grantors": [
+    "TESTOWNER 1EA78C",
+    "TESTOWNER 3E927F"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008164",
+   "page": "533",
+   "pages": "22",
+   "type": "MORTGAGE (INTANGIBLE EXEMPT)"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 467F3A",
+    "TESTOWNER 0ADBDC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008165",
+   "page": "555",
+   "pages": "2",
+   "type": "PROBATE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 2DF168",
+    "TESTOWNER 0D769D",
+    "TESTOWNER 6157DF"
+   ],
+   "grantors": [
+    "TESTOWNER 0D769D"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008166",
+   "page": "557",
+   "pages": "2",
+   "type": "WARRANTY DEED"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 57DE52",
+    "TESTOWNER 4798F5",
+    "TESTOWNER D3105D",
+    "TESTOWNER F91395",
+    "TESTOWNER 97B4A3"
+   ],
+   "grantors": [
+    "TESTOWNER 6D2AF3"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008167",
+   "page": "559",
+   "pages": "7",
+   "type": "PROBATE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 756FD3"
+   ],
+   "grantors": [
+    "TESTOWNER 0D2369",
+    "TESTOWNER EB5C8F"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008168",
+   "page": "566",
+   "pages": "2",
+   "type": "FINANCE STATEMENT CONTINUATION"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 4AB82D",
+    "TESTOWNER 2213C0"
+   ],
+   "grantors": [
+    "TESTOWNER 1CA715"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008169",
+   "page": "568",
+   "pages": "2",
+   "type": "QUIT CLAIM DEED"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 756FD3"
+   ],
+   "grantors": [
+    "TESTOWNER B0C438",
+    "TESTOWNER 84D3A3"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008170",
+   "page": "570",
+   "pages": "2",
+   "type": "FINANCE STATEMENT CONTINUATION"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER A44037",
+    "TESTOWNER 027D6B",
+    "TESTOWNER 0F2C0F",
+    "TESTOWNER F2E30B"
+   ],
+   "grantors": [
+    "TESTOWNER 87CA01"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008171",
+   "page": "572",
+   "pages": "3",
+   "type": "WARRANTY DEED"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 8DEEB8"
+   ],
+   "grantors": [
+    "TESTOWNER 943F18"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008173",
+   "page": "576",
+   "pages": "3",
+   "type": "DEED"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 8FAC4D INC"
+   ],
+   "grantors": [
+    "TESTOWNER 99DA4D",
+    "TESTOWNER 4AEBA2",
+    "TESTOWNER 72611F"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008177",
+   "page": "585",
+   "pages": "3",
+   "type": "AFFIDAVIT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 69ADDC"
+   ],
+   "grantors": [
+    "TESTOWNER 91957A"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008188",
+   "page": "610",
+   "pages": "3",
+   "type": "DEED"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 69BA29 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 3A8CDF"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008189",
+   "page": "613",
+   "pages": "4",
+   "type": "FINANCING STATEMENT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 23C1E4"
+   ],
+   "grantors": [
+    "TESTOWNER D2F998"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008190",
+   "page": "617",
+   "pages": "3",
+   "type": "FINANCING STATEMENT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER B71E5D",
+    "TESTOWNER 704FE4 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1EA0BC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008192",
+   "page": "622",
+   "pages": "1",
+   "type": "RELEASE"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER B3F65A",
+    "TESTOWNER 9A6868",
+    "TESTOWNER 002DBE",
+    "TESTOWNER 0F5C3C"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008193",
+   "page": "623",
+   "pages": "4",
+   "type": "AFFIDAVIT"
+  },
+  {
+   "book": "992",
+   "filed": "11/30/2026",
+   "grantees": [
+    "TESTOWNER 138D01"
+   ],
+   "grantors": [
+    "TESTOWNER 138D01"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008197",
+   "page": "639",
+   "pages": "5",
+   "type": "QUIT CLAIM DEED"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER A7195E"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008198",
+   "page": "644",
+   "pages": "1",
+   "type": "TAX LIEN"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER C0FD7F"
+   ],
+   "grantors": [
+    "TESTOWNER 4ADCC0 CO",
+    "TESTOWNER D5D419",
+    "TESTOWNER 9ECCFD INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008199",
+   "page": "645",
+   "pages": "1",
+   "type": "ASSIGNMENT OF MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 4F5FAA LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7093F9",
+    "TESTOWNER 4F5FAA LLC",
+    "TESTOWNER 75280D",
+    "TESTOWNER 9ECCFD INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008200",
+   "page": "646",
+   "pages": "4",
+   "type": "ASSIGNMENT OF MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER C42F75"
+   ],
+   "grantors": [
+    "TESTOWNER 568F02"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008201",
+   "page": "650",
+   "pages": "5",
+   "type": "MORTGAGE"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 131E1C INC"
+   ],
+   "grantors": [
+    "TESTOWNER 1F2F1D LLC",
+    "TESTOWNER 5875CA"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008204",
+   "page": "658",
+   "pages": "1",
+   "type": "RELEASE OF LIEN"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 581298"
+   ],
+   "grantors": [
+    "TESTOWNER 02D4FA"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008209",
+   "page": "690",
+   "pages": "2",
+   "type": "CORRECTIVE DEED"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 3161B3"
+   ],
+   "grantors": [
+    "TESTOWNER BB3C55 NA"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008219",
+   "page": "734",
+   "pages": "1",
+   "type": "FINANCE STATEMENT TERMINATION"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 037714",
+    "TESTOWNER 54A59E",
+    "TESTOWNER 850CA1",
+    "TESTOWNER 77302C",
+    "TESTOWNER 0DD0AE"
+   ],
+   "grantors": [
+    "TESTOWNER 54A59E",
+    "TESTOWNER E05228"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008222",
+   "page": "751",
+   "pages": "7",
+   "type": "RESTRICTIVE COVENANTS"
+  },
+  {
+   "book": "992",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER B8BBA9"
+   ],
+   "grantors": [
+    "TESTOWNER CD5206",
+    "TESTOWNER E314BC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008228",
+   "page": "766",
+   "pages": "9",
+   "type": "MORTGAGE Re-Record"
+  },
+  {
+   "book": "992",
+   "filed": "12/2/2026",
+   "grantees": [
+    "TESTOWNER 1EDCAB"
+   ],
+   "grantors": [
+    "TESTOWNER 6F6589 INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008240",
+   "page": "817",
+   "pages": "1",
+   "type": "FINAL JUDGMENT"
+  },
+  {
+   "book": "992",
+   "filed": "12/3/2026",
+   "grantees": [
+    "TESTOWNER 450D37",
+    "TESTOWNER 6D6DB3",
+    "TESTOWNER D6EF82",
+    "TESTOWNER 84A38A",
+    "TESTOWNER C3DD97",
+    "TESTOWNER 6993D1",
+    "TESTOWNER 127F28",
+    "TESTOWNER 278937",
+    "TESTOWNER 92667E",
+    "TESTOWNER A2821C",
+    "TESTOWNER C1F9AC",
+    "TESTOWNER 601276"
+   ],
+   "grantors": [
+    "TESTOWNER 635423",
+    "TESTOWNER 98EE33"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008271",
+   "page": "944",
+   "pages": "3",
+   "type": "LIS PENDENS (IN COUNTY)"
+  },
+  {
+   "book": "992",
+   "filed": "12/3/2026",
+   "grantees": [
+    "TESTOWNER EA18C8"
+   ],
+   "grantors": [
+    "TESTOWNER 7BECDB"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008272",
+   "page": "947",
+   "pages": "2",
+   "type": "NOTICE OF DISMISSAL"
+  },
+  {
+   "book": "992",
+   "filed": "12/3/2026",
+   "grantees": [
+    "TESTOWNER D8BDD6"
+   ],
+   "grantors": [
+    "TESTOWNER 332E1D",
+    "TESTOWNER 34DF36"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008275",
+   "page": "953",
+   "pages": "3",
+   "type": "NOTICE"
+  },
+  {
+   "book": "992",
+   "filed": "12/3/2026",
+   "grantees": [
+    "TESTOWNER EE9353"
+   ],
+   "grantors": [
+    "TESTOWNER FE68C0 INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008284",
+   "page": "986",
+   "pages": "2",
+   "type": "LIEN"
+  },
+  {
+   "book": "992",
+   "filed": "12/3/2026",
+   "grantees": [
+    "TESTOWNER 542E34"
+   ],
+   "grantors": [
+    "TESTOWNER FE68C0 INC"
+   ],
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "number": "260008285",
+   "page": "988",
+   "pages": "2",
+   "type": "LIEN"
+  }
+ ],
+ "rows_read": 137,
+ "to": "2026-12-04",
+ "total": 137
+}
