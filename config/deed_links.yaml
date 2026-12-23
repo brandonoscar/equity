@@ -34,6 +34,8 @@
 # prints a deed for sales since 2025 only; buyer or seller agrees on 92.8% (Duval) to 96.7%.
 # Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
 # prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
+# Linked and stored, not listed yet: DeKalb AL (al.dekalb.parcels) and Gadsden FL
+# (fl.statewide.parcels); add them when their recorder adapters are merged.
 # No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
 # each book type on its own, so 6,151 of its documents do (a deed book against another book);
 # those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
@@ -42,16 +44,10 @@
 # Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
 # Robeson 37155, whose roll prints the parcel id, not the deed.
 recorders:
-  al.dekalb.recorder_index:
-    parcels: al.dekalb.parcels
-    doc_types: [DEED]
   fl.brevard.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
   fl.duval.recorder_index:
-    parcels: fl.statewide.parcels
-    doc_types: [DEED]
-  fl.gadsden.recorder_index:
     parcels: fl.statewide.parcels
     doc_types: [DEED]
   fl.santa_rosa.recorder_index:
