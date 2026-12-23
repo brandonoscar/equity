@@ -612,10 +612,13 @@ publisher_updates:
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.
   nc.forsyth.recorder_index: null
-  # mtcounty.com Document Search (Lincoln, Valley, Liberty MT): no cadence checked yet.
+  # mtcounty.com Document Search (Lincoln, Valley, Liberty, Glacier, Golden Valley, Mineral MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
   mt.valley.recorder_index: null
   mt.liberty.recorder_index: null
+  mt.glacier.recorder_index: null
+  mt.golden_valley.recorder_index: null
+  mt.mineral.recorder_index: null
   # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
   tn.shelby.recorder_index: null
   # Missoula County Land Records Research (MT): no cadence checked yet.

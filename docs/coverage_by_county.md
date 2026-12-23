@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1543). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1546). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -38,7 +38,7 @@ Cost model as the source rows state it: free (1543). Adapters never log in or pa
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
-| MT | 56 | 4 | 4 | 2 | recorder (4) | parcels (1), other (1) |
+| MT | 56 | 7 | 7 | 2 | recorder (7) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
@@ -788,8 +788,11 @@ Cost model as the source rows state it: free (1543). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 30 | Parcels / owners | `mt.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 30 | Other | `mt.bogc.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Glacier County | 30035 | Recorder index | `mt.glacier.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Golden Valley County | 30037 | Recorder index | `mt.golden_valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Liberty County | 30051 | Recorder index | `mt.liberty.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lincoln County | 30053 | Recorder index | `mt.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mineral County | 30061 | Recorder index | `mt.mineral.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Missoula County | 30063 | Recorder index | `mt.missoula.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Valley County | 30105 | Recorder index | `mt.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 

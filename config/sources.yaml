@@ -363,6 +363,16 @@ mt.valley.recorder_index:
 mt.liberty.recorder_index:
   min_interval_s: 3.0
 
+# Glacier, Golden Valley and Mineral MT share the same host (customer numbers 59, 410 and 105): run one at a time.
+mt.glacier.recorder_index:
+  min_interval_s: 3.0
+
+mt.golden_valley.recorder_index:
+  min_interval_s: 3.0
+
+mt.mineral.recorder_index:
+  min_interval_s: 3.0
+
 # BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
 # requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
 # every 3 seconds.

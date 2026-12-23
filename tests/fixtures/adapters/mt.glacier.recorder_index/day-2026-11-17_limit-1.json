@@ -1,0 +1,83 @@
+{
+ "cap": null,
+ "day": "2026-11-17",
+ "docs": [
+  {
+   "book": null,
+   "code": "MISC",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER AAEE53"
+   ],
+   "grantors": [
+    "TESTOWNER D2A729"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "292480",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MISC FILED",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER AAEE53"
+   ],
+   "grantors": [
+    "TESTOWNER D7B328",
+    "TESTOWNER 4185FA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "292481",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEEDS",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 0EC709"
+   ],
+   "grantors": [
+    "TESTOWNER 114EAC",
+    "TESTOWNER 869B32"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "292483",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 9BABAD"
+   ],
+   "grantors": [
+    "TESTOWNER 0EC709"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "292484",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 7,
+ "total": 7,
+ "unit": "documents"
+}

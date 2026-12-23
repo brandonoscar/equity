@@ -1,0 +1,65 @@
+# Glacier County, MT: county Clerk and Recorder index on mtcounty.com Document Search (https://webx.mtcounty.com/bmsrdl.php?customer_id=59). Read by the generic adapter
+# src/equity/adapters/mtcounty_webx.py (platform: mtcounty_webx).
+#
+# Drafted on 2026-12-23 from the document types of 14 sampled recording months, 2016-12 to 2026-11 (1,468 rows; the site lists no types); types not yet seen load as OTHER.
+# Codes also in mt.lincoln.recorder_index or mt.liberty.recorder_index keep their mapping (PATENTS keeps
+# mt.valley.recorder_index's OTHER); new codes load as OTHER unless the abbreviation plainly names
+# the same instrument as a mapped code. Glacier files most documents under a few broad codes
+# (MISC, MISC FILED, DEEDS), so OTHER is a large share here.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: the list's Grantor column is the grantor side, Grantee the grantee side;
+#    in the sampled rows MORTGAGE runs from people to organizations (borrower/lender) and
+#    SAT/MTGE from organizations; releases keep other/other roles;
+#  - MT: judgment liens are docketed with the clerk of district court (MCA 25-9-301), not
+#    recorded here; no judgment_filings.yaml entry.
+#  - new codes mapped as plainly named: DEEDS (deed), SAT/MTGE (satisfaction of mortgage, ref
+#    releases), ASSN/MTGE (assignment of mortgage, ref assigns).
+#  - new codes left OTHER until their documents are read: MISC and MISC FILED (the two largest
+#    after DEEDS), ORDER/DECR (which court order or decree is not named), FS and FS-TERM
+#    (financing statements), MIN/DEED and ASSN/OIL (mineral, oil and gas). LIENS stays OTHER
+#    (which lien needs the documents), as Lincoln's LIENS does.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization): DD 214 (military discharge, as Lincoln).
+platform: mtcounty_webx
+source_id: mt.glacier.recorder_index
+name: "Glacier County MT recorder index (mtcounty.com Document Search)"
+state: MT
+county_name: Glacier
+county_fips: "30035"
+base_url: https://webx.mtcounty.com/
+# The county's account on the shared host: bmsrdl.php?customer_id=59.
+customer_id: "59"
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://webx.mtcounty.com/bmsrdl.php?customer_id=59&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+  summary: "Glacier County's Document Search on webx.mtcounty.com shows no disclaimer or terms, no login, no fee text and no CAPTCHA; the only notice is a copyright footer (owner ruling 2026-12-15: a bare copyright footer is not a bar). robots.txt is 404 (RFC 9309: no restrictions). The same host and app as mt.lincoln.recorder_index; the county was found by its customer number on the host (2026-12-22, when it answered one day of 19) and answered a day and six sample periods on 2026-12-23. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "(No disclaimer or terms page: the Document Search form opens directly. The footer reads \"© Copyright 2026. All Rights Reserved.\")"
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "ASSN/MTGE": {name: "ASSN/MTGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSN/OIL": {name: "ASSN/OIL", doc_type: OTHER, grantors: other, grantees: other}
+  "COS": {name: "COS", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDS": {name: "DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FS": {name: "FS", doc_type: OTHER, grantors: other, grantees: other}
+  "FS-TERM": {name: "FS-TERM", doc_type: OTHER, grantors: other, grantees: other}
+  "LIENS": {name: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDEN": {name: "LIS PENDEN", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MIN/DEED": {name: "MIN/DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {name: "MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC FILED": {name: "MISC FILED", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "OIL & GAS": {name: "OIL & GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER/DECR": {name: "ORDER/DECR", doc_type: OTHER, grantors: other, grantees: other}
+  "PATENTS": {name: "PATENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POA", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "SAT/MTGE": {name: "SAT/MTGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+exclude_codes:
+  "DD 214": "DD 214"

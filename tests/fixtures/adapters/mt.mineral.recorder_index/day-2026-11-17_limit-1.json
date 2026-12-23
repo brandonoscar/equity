@@ -1,0 +1,55 @@
+{
+ "cap": null,
+ "day": "2026-11-17",
+ "docs": [
+  {
+   "book": null,
+   "code": "SATIS MTG",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 271114",
+    "TESTOWNER 88FE54"
+   ],
+   "grantors": [
+    "TESTOWNER 2D16D0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "133502",
+   "page": null,
+   "refs": [
+    "115626"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYAN",
+   "filed": "11/17/2026",
+   "grantees": [
+    "TESTOWNER 48A502",
+    "TESTOWNER 1B7A5D",
+    "TESTOWNER 4F82E9",
+    "TESTOWNER 6926CB",
+    "TESTOWNER 3723CA LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 28187B",
+    "TESTOWNER 56A64C PLLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "133503",
+   "page": null,
+   "refs": [
+    "129778"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 2,
+ "total": 2,
+ "unit": "documents"
+}
