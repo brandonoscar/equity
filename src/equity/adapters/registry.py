@@ -126,6 +126,7 @@ from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.missoula_research import missoula_research_adapters
+from equity.adapters.mn_ecrv import MinnesotaEcrv
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
@@ -232,6 +233,7 @@ _ALL: tuple[type[Adapter], ...] = (
     IndianaSalesDisclosures,
     NewJerseySR1A,
     NewJerseyModivLenders,
+    MinnesotaEcrv,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

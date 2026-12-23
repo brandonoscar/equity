@@ -181,7 +181,7 @@ class NewJerseyModivLenders(Adapter):
                 f"{self.source_id}: no MOD-IV zip linked on {PAGE} "
                 f"({len(page.content)} bytes; the site's bot check?)"
             )
-        return names[-1]
+        return str(names[-1])
 
     def partitions(self) -> Iterator[dict[str, str]]:
         name = self.latest()
