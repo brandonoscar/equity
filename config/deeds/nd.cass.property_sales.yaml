@@ -26,7 +26,9 @@ doc_type:
   field: Sale_Type
   default: OTHER
   map: {"DEED": DEED, "WD": DEED, "QCD": DEED, "QUIT CLAIM": DEED, "TRUSD": DEED,
-        "TRUSTEES DEED": DEED, "SPWD": DEED, "SPECIAL WARRANTY DEED": DEED,
+        "TRUSTEES DEED": DEED,
+        "SPWD": DEED,   # pragma: allowlist secret (a deed code, not a password)
+        "SPECIAL WARRANTY DEED": DEED,
         "SPECIAL CORP WARRANTY": DEED, "LTWD": DEED, "LIMITED WARRANTY": DEED,
         "PRD": DEED, "PERSONAL REP": DEED, "SHFD": DEED, "AUDTD": DEED}
 doc_type_raw: {field: Sale_Type}
