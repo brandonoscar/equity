@@ -10,6 +10,11 @@ config as one of these:
     member: 2025.csv         # a zip archive: the member to read, matched by file name
                              # (omit for a plain CSV)
     encoding: utf-8-sig      # default utf-8-sig (a byte-order mark is dropped)
+    delimiter: "|"           # default ","
+    split: {columns: [DeededOwner, OwnName], at: " J/S ", into: [Owner_1, Owner_2]}
+                             # co-owners printed in one cell: the first filled column's text,
+                             # cut at each `at`, into new columns (text left over after the
+                             # last one stays in it; an `at` the text ends with is dropped)
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -58,7 +63,8 @@ CSV_DIR = CONFIG_DIR / "bulk"
 ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
-_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows"})
+_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows",
+                   "delimiter", "split"})  # fmt: skip
 
 
 class CsvParcelError(RuntimeError):
@@ -73,6 +79,17 @@ class CsvParcelConfig:
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
+    delimiter: str = ","
+    split: tuple[tuple[str, ...], str, tuple[str, ...]] | None = None  # columns, at, into
+
+
+def split_cell(text: str, at: str, n: int) -> list[str]:
+    """'ANN LEE J/S BO LEE' cut at ' J/S ' into n texts, '' where there are fewer parts."""
+    text = text.strip()
+    if text.endswith(at.rstrip()):
+        text = text[: -len(at.rstrip())].rstrip()
+    parts = [p.strip() for p in text.split(at, n - 1)]
+    return parts + [""] * (n - len(parts))
 
 
 def is_csv_config(path: Path) -> bool:
@@ -105,6 +122,18 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    delimiter = str(spec.get("delimiter", ","))
+    if len(delimiter) != 1:
+        raise StateConfigError(f"{path.name}: csv.delimiter is one character")
+    split = spec.get("split")
+    if split is not None and (
+        not isinstance(split, dict)
+        or set(split) != {"columns", "at", "into"}
+        or not split["columns"]
+        or len(split["into"]) < 2
+        or not str(split["at"]).strip()
+    ):
+        raise StateConfigError(f"{path.name}: csv.split needs columns, at and two or more into")
     return CsvParcelConfig(
         base=base,
         member=None if member is None else str(member),
@@ -112,6 +141,10 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
+        delimiter=delimiter,
+        split=None
+        if split is None
+        else (tuple(map(str, split["columns"])), str(split["at"]), tuple(map(str, split["into"]))),
     )
 
 
@@ -137,8 +170,17 @@ class CsvParcelAdapter(StateParcelAdapter):
         return tuple(f for f in self.fields if f != ROW)
 
     @property
+    def _split_into(self) -> tuple[str, ...]:
+        return self.csv_config.split[2] if self.csv_config.split else ()
+
+    @property
     def _required(self) -> frozenset[str]:
-        return frozenset(self._columns) | set(self.csv_config.exclude_prefix)
+        split = self.csv_config.split
+        return (
+            frozenset(self._columns) - set(self._split_into)
+            | set(self.csv_config.exclude_prefix)
+            | set(split[0] if split else ())
+        )
 
     # -- reading the file ---------------------------------------------------------------
     def _member_name(self, zf: zipfile.ZipFile) -> str:
@@ -211,7 +253,8 @@ class CsvParcelAdapter(StateParcelAdapter):
     def _rows(self, data: bytes) -> list[dict[str, str]]:
         """Kept rows, mapped columns only, in file order. Blank lines and excluded rows are
         dropped; `_row` stays the record's index in the file either way."""
-        reader = csv.reader(io.StringIO(data.decode(self.csv_config.encoding), newline=""))
+        reader = csv.reader(io.StringIO(data.decode(self.csv_config.encoding), newline=""),
+                            delimiter=self.csv_config.delimiter)  # fmt: skip
         header = self._header(reader)
         at = {h: i for i, h in reversed(list(enumerate(header)))}  # first column of a name
 
@@ -227,7 +270,11 @@ class CsvParcelAdapter(StateParcelAdapter):
                 continue
             if any(cell(rec, col).strip().upper().startswith(pre) for col, pre in exclude):
                 continue
-            row = {c: cell(rec, c) for c in self._columns}
+            row = {c: cell(rec, c) for c in self._columns if c not in self._split_into}
+            if self.csv_config.split:
+                cols, sep, into = self.csv_config.split
+                text = next((v for v in (cell(rec, c) for c in cols) if v.strip()), "")
+                row.update(zip(into, split_cell(text, sep, len(into)), strict=True))
             row[ROW] = str(n)
             rows.append(row)
         return rows
@@ -276,7 +323,8 @@ class CsvParcelAdapter(StateParcelAdapter):
         try:
             data, _ = self._read(HEAD_BYTES)
             text = data.decode(self.csv_config.encoding, "replace")
-            self._header(iter(csv.reader(io.StringIO(text, newline=""))))
+            self._header(iter(csv.reader(io.StringIO(text, newline=""),
+                                         delimiter=self.csv_config.delimiter)))  # fmt: skip
         except (CsvParcelError, ValueError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
             return HealthReport(self.source_id, False, self.client.now(), repr(exc))
         return HealthReport(self.source_id, True, self.client.now(), "ok",

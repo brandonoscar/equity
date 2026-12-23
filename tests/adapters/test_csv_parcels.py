@@ -24,6 +24,7 @@ from equity.adapters.csv_parcels import (
     csv_adapter_for,
     csv_config_paths,
     load_csv_config,
+    split_cell,
 )
 from equity.adapters.http import Response
 from equity.adapters.state_parcels import StateConfigError
@@ -257,3 +258,33 @@ def test_navarro_keys_match_texas_statewide_parcel_uids() -> None:
     f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
     uids = [r.row["parcel_uid"] for r in cls().normalize(f) if r.table == "parcel"]
     assert uids and all(u.startswith("48349-") and u[6:].isdigit() for u in uids)
+
+
+def test_split_cell_cuts_co_owners() -> None:
+    assert split_cell("ANN LEE J/S BO LEE", " J/S ", 2) == ["ANN LEE", "BO LEE"]
+    assert split_cell("ANN LEE J/S ", " J/S ", 2) == ["ANN LEE", ""]
+    assert split_cell("A J/S B J/S C", " J/S ", 2) == ["A", "B J/S C"]
+    assert split_cell("", " J/S ", 2) == ["", ""]
+
+
+def test_delimiter_and_split_columns(tmp_path: Path) -> None:
+    body = (
+        b'"Parcel_ID"|"Seq"|"Deeded"|"Name"|"Year"|"Market"\r\n'
+        b'"100"|"1"|"ANN LEE J/S BO LEE"|"ANN LEE J/S"|"2026"|"1000"\r\n'
+        b'"200"|"1"|" "|"ACME LLC"|"2026"|"2000"\r\n'
+    )
+    split = {"columns": ["Deeded", "Name"], "at": " J/S ", "into": ["O1", "O2"]}
+    fields = {"parcel_id": "Parcel_ID", "owner1": "O1", "owner2": "O2", "total_value": "Market",
+              "tax_year": "Year"}  # fmt: skip
+    cfg = load_csv_config(_cfg(tmp_path, csv={"delimiter": "|", "split": split}, fields=fields))
+    rows = csv_adapter_for(cfg)()._rows(body)
+    assert [(r["Parcel_ID"], r["O1"], r["O2"]) for r in rows] == [
+        ("100", "ANN LEE", "BO LEE"),
+        ("200", "ACME LLC", ""),
+    ]
+
+
+@pytest.mark.parametrize("bad", [{"delimiter": "||"}, {"split": {"columns": ["A"], "at": "/"}}])
+def test_bad_delimiter_or_split_is_refused(tmp_path: Path, bad: dict[str, Any]) -> None:
+    with pytest.raises(StateConfigError):
+        load_csv_config(_cfg(tmp_path, csv=bad))

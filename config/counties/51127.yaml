@@ -1,0 +1,24 @@
+source_id: va.new_kent.parcels
+state: VA
+# New Kent County VA GIS Office 'Parcels_Vision' (ArcGIS Online): 18,879 polygons for 18,713 tax
+# map numbers on 2026-12-23, 14,378 with an owner name. No mailing address, situs street or value:
+# owners can be matched by name (and property ZIP) only.
+layer_url: https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/Parcels_Vision/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  parcel_id: TAXMAPID        # tax map number, '19G1-9-5-21'; GPIN is the grid id
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  situs_state: {const: VA}
+  situs_zip: ZIPCODE
+value_basis: "No values are emitted: the layer has no assessment. REC_DATE (a plat or record date, undocumented) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0327ae81e1544a90a0695bce1d18f691
+  summary: "New Kent County, VA GIS Office ArcGIS Online organization (urlKey NewKentGIS), public hosted feature service 'New Kent County Parcel Layer'; no login, token or fee, no licenseInfo (read 2026-12-23), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

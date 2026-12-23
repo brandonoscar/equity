@@ -1,0 +1,26 @@
+source_id: sc.florence.parcels
+state: SC
+# Florence County SC 'County Tax Parcel' on the City of Florence mapping portal (ArcGIS Online):
+# 70,098 polygons for 69,986 tax map numbers on 2026-12-23, 69,985 with an owner; owner, mailing
+# address and situs. Last changed 2026-04.
+layer_url: https://services1.arcgis.com/40L6yX6OtdCifNez/arcgis/rest/services/County_Tax_Parcel/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "041"}
+fields:
+  parcel_id: TMS             # tax map number, '00101-01-746'
+  owner1: OWNERNAME
+  # ADD1 is a second owner or care-of line (often blank), ADD2 the street, ADD3 'CITY     SC29501'.
+  mail_line1: ADD2
+  mail_city_state_zip: ADD3
+  situs_line1: ADDR_SITE     # 5,153 lots list every address on them, separated by ';' (kept as published)
+  situs_state: {const: SC}
+value_basis: "No values are emitted: TOTBDGVAL (building value, no land or total and no year) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=753977856b8d40939c11b833d2592e6a
+  summary: "City of Florence, SC ArcGIS Online organization ('City Mapping Portal'), public hosted feature service of the county tax parcels, no login, token or fee; no licenseInfo or accessInformation (read 2026-12-23), so no use restriction was found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

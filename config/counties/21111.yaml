@@ -1,0 +1,28 @@
+source_id: ky.jefferson.parcels
+state: KY
+# Jefferson County (Louisville) 'Address Points' of the Louisville/Jefferson County Information
+# Consortium (LOJIC): 452,054 address sites on 275,958 parcels on 2026-12-23, each with the PVA
+# parcel id, street address, ZIP and coordinates, rebuilt nightly. Used as the county's parcel
+# source because LOJIC's own parcel layer (OpenDataPVA/1, 293,488 lots) has ids and shapes only.
+# NO OWNER NAMES, MAILING ADDRESS or VALUES. A lot with several addresses keeps one per
+# load slice (310,786 rows for 275,957 lots); the others stay in the county's layer. Lots without an address site (about 6 percent) are not here.
+layer_url: https://gis.lojic.org/maps/rest/services/LojicSolutions/OpenDataAddresses/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "111"}
+fields:
+  parcel_id: PARCELID        # 12 characters, '329700840000'; tax bills put a 2-digit district in front
+  situs_line1: [HOUSENO, HAFHOUSE, DIR, STRNAME, TYPE, APT]
+  situs_city: MUNI_NAME
+  situs_state: {const: KY}
+  situs_zip: ZIPCODE
+  lat: LATITUDE
+  lon: LONGITUDE
+value_basis: "No values are emitted: the layer has none."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7a6a07df6c8d4dd4b5e8b5c769157abf
+  summary: "LOJIC public open-data ArcGIS Server, item 'Jefferson County KY Address Points' (owner LOJICData), free, no login, token or fee. Item licence (read 2026-12-23): limitation of liability, 'owned by the LOJIC participants and is protected by United States Copyright laws'; no redistribution, commercial-use or automated-access clause. gis.lojic.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

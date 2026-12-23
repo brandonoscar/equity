@@ -81,6 +81,8 @@ Config keys:
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
   skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
                       line superseded by its reset line further down)
+  keep_rows           csv: {column: regex}: only rows whose column matches are read (with
+                      select, a large file is cut to them while it is parsed)
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
@@ -88,7 +90,8 @@ Config keys:
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
-  enrich              arcgis: {carto: SQL API url, table, key, field, columns} or {arcgis:
+  enrich              arcgis and file apis: {carto: SQL API url, table, key, field, columns}
+                      or {arcgis:
                       another layer's url, key, field, columns}: add columns from that table
                       or layer, looked up by the row's field (e.g. owner by case); zfill: N
                       pads the row's value with leading zeros to N characters first (a list
@@ -315,7 +318,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
@@ -752,10 +755,31 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
     return out
 
 
-def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
-    """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped)."""
+def csv_table(
+    content: bytes,
+    delimiter: str = ",",
+    select: Sequence[str] = (),
+    keep: Mapping[str, str] | None = None,
+) -> list[list[str]]:
+    """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped). With
+    `select` or `keep` (config keep_rows) the first row is the header, and only the selected
+    columns of the rows whose fields match every regex are held in memory."""
     text = content.decode("utf-8-sig", errors="replace")
-    return [list(r) for r in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)]
+    reader = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)
+    if not select and not keep:
+        return [list(r) for r in reader]
+    header = [h.strip() for h in next(reader, [])]
+    cols = [str(c) for c in select] or header
+    missing = sorted({*cols, *(keep or {})} - set(header))
+    if missing:
+        raise LienConfigError(f"columns missing from the file: {missing}")
+    at = [header.index(c) for c in cols]
+    tests = [(header.index(f), re.compile(rx)) for f, rx in (keep or {}).items()]
+    out = [cols]
+    for r in reader:
+        if len(r) == len(header) and all(rx.search(r[i]) for i, rx in tests):
+            out.append([r[i] for i in at])
+    return out
 
 
 class _TableParser(HTMLParser):
@@ -1612,7 +1636,9 @@ class LienAdapter(Adapter):
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
         elif self.api == "csv":
-            table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
+            keep = {str(k): str(v) for k, v in (cfg.get("keep_rows") or {}).items()}
+            table, banner = csv_table(content, str(cfg.get("delimiter", ",")),
+                                      cfg.get("select") or (), keep), ""  # fmt: skip
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)
@@ -1733,7 +1759,7 @@ class LienAdapter(Adapter):
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
-            rows_x = rows_x[: int(limit)] if limit else rows_x
+            rows_x = self._enrich(rows_x[: int(limit)] if limit else rows_x)
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
                            "application/json")  # fmt: skip

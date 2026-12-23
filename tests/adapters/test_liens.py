@@ -1671,6 +1671,14 @@ def test_a_csv_with_carriage_return_line_ends_is_read_row_by_row() -> None:
     assert csv_table(b"A,B\r\n1,2\r\n") == csv_table(b"A,B\n1,2\n") == [["A", "B"], ["1", "2"]]
 
 
+def test_csv_table_selects_columns_and_keeps_matching_rows() -> None:
+    data = b'"A"|"B"|"D"\r\n"1"|"x"|"2009-10-01"\r\n"2"|"y"|"2010-01-04"\r\n"short"\r\n'
+    assert csv_table(data, "|", ["D", "A"], {"D": "^20[1-9]"}) == [["D", "A"], ["2010-01-04", "2"]]
+    assert csv_table(data, "|", keep={"A": "1"}) == [["A", "B", "D"], ["1", "x", "2009-10-01"]]
+    with pytest.raises(LienConfigError, match="columns missing"):
+        csv_table(data, "|", ["Z"])
+
+
 def _ucc_cfg(tmp_path: Path, **over: Any) -> Path:
     """A CT-style UCC list: one row per party pair, amendments naming their original."""
     parties = [

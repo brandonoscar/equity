@@ -7,8 +7,7 @@ county_fips: "39049"   # Franklin County (Columbus)
 # delinquent year (CDQ Year), net tax due, net lien value and fee. Certified delinquent taxes
 # are a lien on the parcel (ORC 5721.10); a senior lien, not a judgment. The date is Jan 1 of
 # the CDQ year. The list's parcel number carries the extension ('010-000034-00'), which
-# oh.franklin.parcels drops ('010-280536'), so no parcel link is made: owners are matched by
-# name and mailing address. Debt kind: tax_lien.
+# oh.franklin.parcels drops ('010-280536'), so it is cut here. Debt kind: tax_lien.
 api: csv
 url: https://treasurer.franklincountyohio.gov/files/assets/treasurer/v/1/documents/final-tax-lien-list-2025.csv
 link_from:
@@ -25,6 +24,11 @@ parties:
     name: owner_name_1
     address: {line1: mail_address_1, city: mail_city, state: mail_state, zip: mail_zip}
   - {role: creditor, const: Franklin County Treasurer}
+parcel:
+  kind: pin
+  field: dist_parc_ext
+  county_fips: "39049"
+  rewrite: {pattern: '-[0-9]{2}$', replace: ''}
 extra_pii: [location_address]
 terms:
   url: https://treasurer.franklincountyohio.gov/Delinquent-Taxes/Tax-Lien-Sale

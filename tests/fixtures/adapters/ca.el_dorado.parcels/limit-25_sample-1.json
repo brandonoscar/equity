@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "LAND_VAL": 15204,
+   "OBJECTID": 719536,
+   "PRCL_ADDR": "TESTOWNER 2AAB62",
+   "PRCL_ID": "015034021",
+   "STRUCT_VAL": 126213,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 216485,
+   "OBJECTID": 719537,
+   "PRCL_ADDR": "TESTOWNER F10CD1",
+   "PRCL_ID": "014284011",
+   "STRUCT_VAL": 1522980,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 208080,
+   "OBJECTID": 719538,
+   "PRCL_ADDR": "TESTOWNER 12AAC8",
+   "PRCL_ID": "015323028",
+   "STRUCT_VAL": 494190,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 173000,
+   "OBJECTID": 719539,
+   "PRCL_ADDR": "TESTOWNER 47F64A",
+   "PRCL_ID": "014292012",
+   "STRUCT_VAL": 312000,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 173000,
+   "OBJECTID": 719540,
+   "PRCL_ADDR": "TESTOWNER 379E13",
+   "PRCL_ID": "014292012",
+   "STRUCT_VAL": 312000,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 31199,
+   "OBJECTID": 719541,
+   "PRCL_ADDR": "TESTOWNER 9986B3",
+   "PRCL_ID": "015351026",
+   "STRUCT_VAL": 129734,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 37442,
+   "OBJECTID": 719542,
+   "PRCL_ADDR": "TESTOWNER 4491E7",
+   "PRCL_ID": "016461011",
+   "STRUCT_VAL": 0,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 24931,
+   "OBJECTID": 719543,
+   "PRCL_ADDR": "TESTOWNER 310645",
+   "PRCL_ID": "015351004",
+   "STRUCT_VAL": 102454,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 9614,
+   "OBJECTID": 719544,
+   "PRCL_ADDR": "TESTOWNER 0C3934",
+   "PRCL_ID": "015034019",
+   "STRUCT_VAL": 73392,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 9614,
+   "OBJECTID": 719545,
+   "PRCL_ADDR": "TESTOWNER 0C3934",
+   "PRCL_ID": "015034019",
+   "STRUCT_VAL": 73392,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 118905,
+   "OBJECTID": 719546,
+   "PRCL_ADDR": "TESTOWNER E13C30",
+   "PRCL_ID": "015381003",
+   "STRUCT_VAL": 475639,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 229500,
+   "OBJECTID": 719547,
+   "PRCL_ADDR": "TESTOWNER F4CB67",
+   "PRCL_ID": "015062021",
+   "STRUCT_VAL": 1708500,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 225060,
+   "OBJECTID": 719548,
+   "PRCL_ADDR": "TESTOWNER BE8302",
+   "PRCL_ID": "014232003",
+   "STRUCT_VAL": 0,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 94048,
+   "OBJECTID": 719549,
+   "PRCL_ADDR": "TESTOWNER 32A69A",
+   "PRCL_ID": "016371011",
+   "STRUCT_VAL": 415431,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 41093,
+   "OBJECTID": 719550,
+   "PRCL_ADDR": "TESTOWNER 5C72A5",
+   "PRCL_ID": "015381008",
+   "STRUCT_VAL": 164557,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 128282,
+   "OBJECTID": 719551,
+   "PRCL_ADDR": "TESTOWNER 02A7C6",
+   "PRCL_ID": "015034022",
+   "STRUCT_VAL": 93701,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": null,
+   "LAND_VAL": null,
+   "OBJECTID": 719552,
+   "PRCL_ADDR": null,
+   "PRCL_ID": "UN0035027",
+   "STRUCT_VAL": null,
+   "USE_CD_LITPRI": null,
+   "USE_CD_PRI": null
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 3526,
+   "OBJECTID": 719553,
+   "PRCL_ADDR": "TESTOWNER BE8302",
+   "PRCL_ID": "015324004",
+   "STRUCT_VAL": 0,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 14092,
+   "OBJECTID": 719554,
+   "PRCL_ADDR": "TESTOWNER 3A694D",
+   "PRCL_ID": "014286006",
+   "STRUCT_VAL": 167282,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "HomeOwners Exemption     ",
+   "LAND_VAL": 56982,
+   "OBJECTID": 719555,
+   "PRCL_ADDR": "TESTOWNER 92C67C",
+   "PRCL_ID": "015331014",
+   "STRUCT_VAL": 154705,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 150000,
+   "OBJECTID": 719556,
+   "PRCL_ADDR": "TESTOWNER 4A019C",
+   "PRCL_ID": "014233010",
+   "STRUCT_VAL": 295000,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 0,
+   "OBJECTID": 719557,
+   "PRCL_ADDR": "TESTOWNER BE8302",
+   "PRCL_ID": "016532006",
+   "STRUCT_VAL": 0,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 195324,
+   "OBJECTID": 719558,
+   "PRCL_ADDR": "TESTOWNER DDAACA",
+   "PRCL_ID": "015381007",
+   "STRUCT_VAL": 455759,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 0,
+   "OBJECTID": 719559,
+   "PRCL_ADDR": "TESTOWNER BE8302",
+   "PRCL_ID": "016532008",
+   "STRUCT_VAL": 0,
+   "USE_CD_LITPRI": "VACANT RES. LAND <=2.5 AC. 1-3 UNITS    ",
+   "USE_CD_PRI": "00  "
+  },
+  {
+   "HO_XMPT": "                         ",
+   "LAND_VAL": 276500,
+   "OBJECTID": 719560,
+   "PRCL_ADDR": "TESTOWNER 139ECC",
+   "PRCL_ID": "014231009",
+   "STRUCT_VAL": 468500,
+   "USE_CD_LITPRI": "SINGLE FAM. RES. <=2.5 AC.(INC. MAN. HMS",
+   "USE_CD_PRI": "11  "
+  }
+ ],
+ "layer": "https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -120.1304773,
+    39.0671051
+   ]
+  },
+  {
+   "centroid": [
+    -120.1424603,
+    39.0672259
+   ]
+  },
+  {
+   "centroid": [
+    -120.1286274,
+    39.0650361
+   ]
+  },
+  {
+   "centroid": [
+    -120.1374507,
+    39.0671345
+   ]
+  },
+  {
+   "centroid": [
+    -120.1374507,
+    39.0671345
+   ]
+  },
+  {
+   "centroid": [
+    -120.1267496,
+    39.0669074
+   ]
+  },
+  {
+   "centroid": [
+    -120.125132,
+    39.0149007
+   ]
+  },
+  {
+   "centroid": [
+    -120.1258032,
+    39.0670989
+   ]
+  },
+  {
+   "centroid": [
+    -120.1308076,
+    39.0671051
+   ]
+  },
+  {
+   "centroid": [
+    -120.1308076,
+    39.0671051
+   ]
+  },
+  {
+   "centroid": [
+    -120.1276124,
+    39.0671238
+   ]
+  },
+  {
+   "centroid": [
+    -120.132863,
+    39.0651404
+   ]
+  },
+  {
+   "centroid": [
+    -120.1398197,
+    39.0671046
+   ]
+  },
+  {
+   "centroid": [
+    -120.1208655,
+    39.0149468
+   ]
+  },
+  {
+   "centroid": [
+    -120.1274238,
+    39.0668769
+   ]
+  },
+  {
+   "centroid": [
+    -120.1303672,
+    39.0671052
+   ]
+  },
+  {
+   "centroid": [
+    -120.1074099,
+    38.95195
+   ]
+  },
+  {
+   "centroid": [
+    -120.128124,
+    39.0650366
+   ]
+  },
+  {
+   "centroid": [
+    -120.1434436,
+    39.067179
+   ]
+  },
+  {
+   "centroid": [
+    -120.1268118,
+    39.0648796
+   ]
+  },
+  {
+   "centroid": [
+    -120.1389184,
+    39.0670989
+   ]
+  },
+  {
+   "centroid": [
+    -120.1234428,
+    39.0448787
+   ]
+  },
+  {
+   "centroid": [
+    -120.1274863,
+    39.0669171
+   ]
+  },
+  {
+   "centroid": [
+    -120.1228522,
+    39.0446719
+   ]
+  },
+  {
+   "centroid": [
+    -120.1406442,
+    39.0671517
+   ]
+  }
+ ],
+ "where": "1=1"
+}
