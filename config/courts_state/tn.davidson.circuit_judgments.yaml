@@ -1,0 +1,28 @@
+# Davidson County (Nashville, TN) Circuit Court Clerk: civil judgments from the clerk's free
+# General CaseSearch (https://caselink.nashville.gov/public/). Read by
+# src/equity/adapters/tn/davidson_circuit.py (see its docstring).
+platform: caselink
+source_id: tn.davidson.circuit_judgments
+county: Davidson
+fips: "47037"
+base_url: https://caselink.nashville.gov
+office: davcir            # the form's Office choices: davgs General Sessions, davcir, davpro
+devpath: /INNOVISION/DAVIDSON/DAV.CASELINK
+first_day: 2016-12-11     # the 10-year window the owner chose for the Tyler counties (2026-12-11)
+index_lag_days: 3
+window_days: 14
+health_day: 2024-03-05
+# A case type is read when it holds one of keep_types and none of drop_types. These are the types
+# whose dockets end in money judgments: contract and debt complaints (also as appeals from or
+# transfers of General Sessions cases), other courts' judgments filed here, distress warrants and
+# arbitration awards. One case is one read of about five seconds, so the types that rarely carry
+# an amount are left for later: injury complaints (a third of all cases, 1 of 68 sampled) and
+# "CIVIL COMPLAINT" (0 of 5). Families, estates and minors' settlements are not read at all.
+keep_types: ["CONTRACT/DEBT", "FOREIGN JUDGMENT", "REAL ESTATE COMPLAINT", "DISTRESS WARRANT", "CONFIRM ARBITRATION"]
+drop_types: ["DIVORCE", "DOMESTIC", "CHILD", "CUSTODY", "PATERNITY", "PROTECTION", "ADOPTION", "SETTLEMENT", "MINOR", "NAME CHANGE"]
+terms:
+  url: https://caselink.nashville.gov/public/TermsandConditions.html
+  summary: "Metropolitan Nashville-Davidson County Circuit Court Clerk, General CaseSearch: a free public search by party name, office and file date. Its terms page (read 2026-12-23) says the information is given as is, without warranty, and may change; it does not mention automated access, scraping or copying. caselink.nashville.gov/robots.txt answers HTTP 404 (no rules). The first page opens the search for every visitor by itself as its built-in GUEST; no account, key, CAPTCHA or fee. The clerk's paid CaseLink subscription is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

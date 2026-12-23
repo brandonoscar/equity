@@ -8,6 +8,10 @@ import zlib
 from pathlib import Path
 from typing import Any
 
+import pytest
+import yaml
+
+from equity.adapters import liens
 from equity.adapters.base import FetchRequest
 from equity.adapters.liens import (
     html_blocks,
@@ -16,7 +20,8 @@ from equity.adapters.liens import (
     notice_text,
     split_address,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
+from equity.config import CONFIG_DIR
 from tests.adapters.test_liens import _cfg, _client, _pdf, _rows_of
 
 
@@ -202,3 +207,40 @@ def test_douglas_style_notice_one_row_per_file(tmp_path: Path) -> None:
     assert sorted(r["raw_name"] for t, r in one if t == "party") == ["ANN LEE", "BO RAY"]
     scan = a.fetch(FetchRequest({"file": "26002185"}))
     assert list(a.normalize(scan)) == []
+
+
+def _notice(sid: str, lines: list[str], monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
+    spec = yaml.safe_load((CONFIG_DIR / f"liens/{sid}.yaml").read_text(encoding="utf-8"))
+    monkeypatch.setattr(liens, "_block_lines",
+                        lambda *_: [[Text(0.0, 0.0, t, 0)] for t in lines])  # fmt: skip
+    head, row = liens.pdf_block_rows(b"", spec["pdf_blocks"])
+    return dict(zip(head, row, strict=True))
+
+
+def test_henry_sheriff_notice_names_run_over_the_lines_above_their_label(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    row = _notice("oh.henry.sheriff_sales", [
+        "TUESDAY, MAY 8, 2018 AND TUESDAY, MAY 22, 2018 (IF NEEDED)",
+        "FIRST FLOOR 10:00 AM", "TESTBANK ", "MORTGAGE ", "PLAINTIFF:LLC",
+        "TESTOWNER A, ", "DEFENDANT:ET AL", "CASE #:18CV0001", "ADDRESS:1 TEST ST, NAPOLEON",
+        "PARCEL #:11-222222.0100; 11-222222.0200", "APPRAISED: $1.00", "START BID:$1.00",
+        "PLAINTIFF ATTORNEY:TESTCOUNSEL", "SALE STATUS:WITHDRAWN 05/04/18",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["plaintiff"], row["defendant"], row["case_number"]) == (
+        "MAY 8, 2018", "TESTBANK MORTGAGE LLC", "TESTOWNER A, ET AL", "18CV0001")  # fmt: skip
+    assert (row["address"], row["outcome"]) == ("1 TEST ST, NAPOLEON", "WITHDRAWN 05/04/18")
+    assert row["parcels"] == "11-222222.0100; 11-222222.0200"
+
+
+def test_henry_tax_sale_notice(monkeypatch: pytest.MonkeyPatch) -> None:
+    row = _notice("oh.henry.tax_sales", [
+        "DELINQUENT LAND TAX SALES", "PLAINTIFFTESTCLERK, TREASURER", "DEFENDANTTESTOWNER B, ",
+        "UNKNOWN HEIRS", "CASE #:18CV0002", "FIRST SALE DATE:TUESDAY, JULY 10, 2018",
+        "SECOND SALE DATE:TUESDAY, JULY 24, 2018", "PARCEL NUMBERADDRESSAMOUNT OF JUDGMENT",
+        "11-222222.0300 1 TEST RD, NAPOLEON$1,234.56", "SALE STATUS:SOLD TO 3PARTY FOR $6,000.00",
+    ], monkeypatch)  # fmt: skip
+    assert (row["sale_day"], row["defendant"]) == ("JULY 10, 2018", "TESTOWNER B, UNKNOWN HEIRS")
+    assert (row["case_number"], row["parcel"], row["address"], row["amount"]) == (
+        "18CV0002", "11-222222.0300", "1 TEST RD, NAPOLEON", "$1,234.56")  # fmt: skip
+    assert row["outcome"] == "SOLD TO 3PARTY FOR $6,000.00"

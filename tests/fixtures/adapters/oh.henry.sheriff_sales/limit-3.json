@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "address": "1266 TEST ST",
+   "case_number": "26CV0054",
+   "defendant": "TESTOWNER F9932C",
+   "outcome": "UPCOMING",
+   "parcel": "17-100056.0000",
+   "parcels": "17-100056.0000; 17-100088.0100",
+   "plaintiff": "TESTOWNER C982E3 INC",
+   "price": "UPCOMING",
+   "sale_day": "2027-01-05",
+   "second_parcel": "17-100088.0100",
+   "third_parcel": null
+  },
+  {
+   "address": "8102 TEST ST",
+   "case_number": "26CV0026",
+   "defendant": "TESTOWNER 1952F5",
+   "outcome": "UPCOMING",
+   "parcel": "41-009723.0400",
+   "parcels": "41-009723.0400; 41-009723.0420; 41-009723.0440",
+   "plaintiff": "TESTOWNER C982E3 INC",
+   "price": "UPCOMING",
+   "sale_day": "2027-01-05",
+   "second_parcel": "41-009723.0420",
+   "third_parcel": "41-009723.0440"
+  },
+  {
+   "address": "4556 TEST ST",
+   "case_number": "25CV0107",
+   "defendant": "TESTOWNER 31A637",
+   "outcome": "UPCOMING",
+   "parcel": "41-009391.0600",
+   "parcels": "41-009391.0600",
+   "plaintiff": "TESTOWNER F7C4D3",
+   "price": "UPCOMING",
+   "sale_day": "2027-01-05",
+   "second_parcel": null,
+   "third_parcel": null
+  }
+ ],
+ "url": "https://www.henrycountyohio.gov/DocumentCenter/View/4607/01-05-2027-Sheriff-Sale-pdf"
+}

@@ -168,7 +168,7 @@ rules:
     listing_table: instrument
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
   - match: [ky.jefferson.commissioner_sale_results, oh.harrison.sheriff_sales,
-            oh.union.sheriff_sales, oh.clark.sheriff_sales,
+            oh.union.sheriff_sales, oh.clark.sheriff_sales, oh.henry.sheriff_sales,
             oh.hancock.sheriff_sales_archive, tn.montgomery.tax_sale_results]
     every_hours: 168
     mode: rebuild
@@ -400,7 +400,10 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
-    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]
+    # tn.davidson.circuit_judgments reads ten years of dockets one by one (about 7 hours), so it
+    # is loaded once and refreshed by hand.
+    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              "tn.davidson.circuit_judgments"]
     every_hours: 168
     mode: rebuild
 

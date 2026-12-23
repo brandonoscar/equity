@@ -96,6 +96,10 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Nashville (Davidson County TN) Circuit Court Clerk CaseSearch (src/equity/adapters/tn/
+# davidson_circuit.py): one search per two weeks filed plus two requests per case. No rate is stated.
+tn.davidson.circuit_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

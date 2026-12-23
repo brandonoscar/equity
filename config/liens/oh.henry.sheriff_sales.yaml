@@ -1,0 +1,63 @@
+source_id: oh.henry.sheriff_sales
+state: OH
+county_fips: "39069"   # Henry County OH (Napoleon)
+# Henry County OH Sheriff "Sheriff Sale Dates": one text PDF of foreclosure sale notices per sale
+# day since February 2017 (older ones are outside the data window). Per notice: a first and a
+# second sale day (the second only if needed), plaintiff, defendant, common pleas case number,
+# address, parcel numbers, appraised value, start bid, attorney and status (sold, usually with the
+# price; withdrawn; rescheduled; or still "UPCOMING" where the file was not changed after the
+# sale: unknown). One EXECUTION per case and first sale day, defendant as debtor, plaintiff as
+# creditor, the sale price as consideration, no amount (the notice prints no debt); each is also
+# a forced_sale. Only the county's own PDFs are read, not the auction site they point to.
+# Debt kind: foreclosure.
+api: pdf
+url: https://www.henrycountyohio.gov/198/Sheriff-Sale-Dates
+link_from:
+  page: https://www.henrycountyohio.gov/198/Sheriff-Sale-Dates
+  pattern: '(?i)^/DocumentCenter/View/(?!30[1-9]/|31\d/|320/)\d+/'
+  all: true
+header: PARCEL
+pdf_blocks:
+  start: '(?i)^\s*(?:MON|TUES|WEDNES|THURS|FRI)DAY,'
+  drop: '^\s*_+\s*$'
+  line_sep: " ¦ "
+  fields:
+    sale_day: '^[^¦]*?((?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*\d{1,2},?\s*20\d{2})'
+    # a long name runs over the lines above its label's line
+    plaintiff: '[AP]M(?: \([^¦)]*\))? ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ )?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?PLAINTIFF:([^¦]*)'
+    defendant: 'PLAINTIFF:[^¦]*¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ (?:(?!PLAINTIFF|DEFENDANT)([^¦]+) ¦ )?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?)?DEFENDANTS?:([^¦]*)'
+    case_number: 'CASE #:\s*(\d{2}\s?[A-Z]{1,3}\s?\d+)'
+    address: 'ADDRESS:\s*([^¦]*)'
+    parcels: 'PARCEL #S?:\s*(.*?) ¦ APPRAISED'
+    outcome: 'SALE ?STATUS:\s*([^¦]*)'
+  require: [sale_day, case_number]
+regex_fields:
+  price: {field: outcome, pattern: '(?i)^(?:sold|purchased).*?(\$[0-9,]+(?:\.[0-9]{2})?)'}
+  parcel: {field: parcels, pattern: '^[^0-9]*([0-9]{2}-[0-9]{6}\.[0-9]{4})'}
+  second_parcel: {field: parcels, pattern: '(?:[0-9]{2}-[0-9]{6}\.[0-9]{4}[^0-9]+)([0-9]{2}-[0-9]{6}\.[0-9]{4})|$'}
+  third_parcel: {field: parcels, pattern: '(?:[0-9]{2}-[0-9]{6}\.[0-9]{4}[^0-9]+){2}([0-9]{2}-[0-9]{6}\.[0-9]{4})|$'}
+text_dates: [sale_day]
+date_field: sale_day
+uid: [case_number, sale_day]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Henry County OH sheriff's sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_day
+  status: {field: outcome, map: {'(?i)^bid withdrawn': unknown, '(?i)withdrawn|cancel|vacated|dismiss|redeem': cancelled, '(?i)resched|postpon|continued': postponed, '(?i)no bid|no sale|not sold|^sold|^purchased': held}, default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL", ", et al", " et al"]
+    address: {line1: address, state_const: OH}
+  - {role: creditor, name: plaintiff}
+parcel: {kind: pin, field: [parcel, second_parcel, third_parcel], county_fips: "39069", strip: "-.", match: "[0-9]{12}"}
+extra_pii: [address]
+terms:
+  url: https://www.henrycountyohio.gov/copyright
+  summary: "Henry County OH government site (CivicPlus), free text PDFs, no login, CAPTCHA or fee. NO USE TERMS FOUND: the Copyright page says only All rights reserved and the Privacy Policy page says to contact the county (both read 2026-12-23 before any list); neither limits copying, resale or automated reading. robots.txt asks for a 10 s delay (kept) and disallows neither /DocumentCenter nor these pages for any crawler group, ClaudeBot included."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

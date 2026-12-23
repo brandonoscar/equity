@@ -75,6 +75,7 @@ sources:
   pa.greene.civil_judgments: court_judgment
   pa.bradford.civil_judgments: court_judgment    # PA prothonotaries on the PSI viewer
   pa.cumberland.civil_judgments: court_judgment
+  tn.davidson.circuit_judgments: court_judgment
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment
@@ -372,6 +373,9 @@ sources:
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.guernsey.delinquent_taxes: tax_delinquency
+  oh.henry.delinquent_taxes: tax_delinquency
+  oh.henry.delinquent_manufactured_homes: tax_delinquency
+  tn.hamilton.tax_sale_parcels: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2020: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2021: tax_delinquency
   tn.chattanooga.delinquent_tax_suit_2022: tax_delinquency
@@ -490,6 +494,8 @@ sources:
   oh.clermont.sheriff_sale_results: foreclosure
   oh.clark.sheriff_sales: foreclosure
   oh.clark.tax_sales: foreclosure
+  oh.henry.sheriff_sales: foreclosure
+  oh.henry.tax_sales: foreclosure
   tn.montgomery.tax_sale_results: foreclosure
   oh.hancock.sheriff_sales: foreclosure
   oh.hancock.sheriff_sales_archive: foreclosure

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "address": "2865 TEST ST",
+   "amount": "$2,188.52",
+   "docket": "11255",
+   "item": "2530",
+   "list_date": "2026-06-04",
+   "map_parcel": "137I E 018"
+  },
+  {
+   "address": "2865 TEST ST",
+   "amount": "$1,505.25",
+   "docket": "11255",
+   "item": "2569",
+   "list_date": "2026-06-04",
+   "map_parcel": "137I E 020"
+  },
+  {
+   "address": "6414 TEST ST",
+   "amount": "$10,918.70",
+   "docket": "11255",
+   "item": "2907",
+   "list_date": "2026-06-04",
+   "map_parcel": "100A D 022"
+  }
+ ],
+ "url": "https://www.hamiltontn.gov/Clerkmasterforms/taxsale/2026TaxSale/DELINQUENT%20TAX%20SALE%20LIST%202026.pdf"
+}

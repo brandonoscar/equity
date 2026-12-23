@@ -150,6 +150,7 @@ from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
+from equity.adapters.tn.davidson_circuit import DavidsonCircuit
 from equity.adapters.tn.hamilton_delinquent import (
     HamiltonTNDelinquentTaxes,
     HamiltonTNPersonalPropertyTaxes,
@@ -278,6 +279,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
     *all_courtview_adapters(),  # Ohio certificates of judgment on CourtView eServices
+    DavidsonCircuit,  # Nashville Circuit Court judgments on the clerk's free CaseSearch
     *all_psi_adapters(),  # Pennsylvania prothonotary judgments on the PSI viewer
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
