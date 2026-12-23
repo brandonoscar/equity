@@ -106,6 +106,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
 | OH | `oh.fairfield.last_sale` | `oh.fairfield.parcels` | 69,468 (75,141) | `SALEDT` (date field) | `PRICE` | `INSTRUNO`, `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
+| OH | `oh.henry.last_sale` | `oh.henry.parcels` | 18,975 (19,833) | `SALEDATE` (date field; 858 rows are 1900-01-01) | `PURPRICE` | `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.holmes.last_sale` | `oh.holmes.parcels` | 28,548 (28,902) | `Sales_Date` (date field) | `Sales_Amount` | `Conveyance_Number`, `Sales_Count` | none | `OH-COUNTIES` |
 | OH | `oh.lorain.last_sale` | `oh.lorain.parcels` | 152,607 (202,027) | `LASTSALEDATE` (date field) | `LASTSALEPRICE` | `INSTRUMENTNUM` | none | `OH-COUNTIES` |
 | OH | `oh.mahoning.last_sale` | `oh.mahoning.parcels` | 159,000 (160,739) | `SALEDATE` (date field) | `SALEAMOUNT` | `DEEDNUMBER` | none | `OH`, `OH-COUNTIES` |

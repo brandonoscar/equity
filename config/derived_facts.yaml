@@ -59,6 +59,7 @@ residential_land_use:
   oh.fairfield.parcels: *ohio_dte
   oh.franklin.parcels: *ohio_dte
   oh.greene.parcels: *ohio_dte
+  oh.henry.parcels: *ohio_dte
   oh.licking.parcels: *ohio_dte
   oh.lorain.parcels: *ohio_dte
   oh.lucas.parcels: *ohio_dte

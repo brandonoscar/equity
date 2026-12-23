@@ -25,6 +25,7 @@ Config keys (see config/states/README.md):
            and listed codes that disagree across the fields give nothing)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
+  mail_form: line_csz when fields.mail_full prints 'LINE, CITY ST ZIP'
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
 
 The last recorded document (deed) of a parcel:
@@ -257,6 +258,9 @@ class StateConfig:
     # How a one-string situs is laid out when it is not 'LINE, CITY, ST ZIP':
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
     situs_form: str | None = None
+    # How fields.mail_full is laid out when it is not 'LINE, CITY, ST ZIP': line_csz =
+    # 'LINE, CITY ST ZIP' (one comma before the city, none before the state).
+    mail_form: str | None = None
     # Regex with named groups `book` and `page` for a combined deed reference ("282 - 520").
     deed_ref_pattern: str | None = None
     # Split the layer into object-id windows of this many ids instead of one request per
@@ -409,6 +413,7 @@ def load_config(path: Path) -> StateConfig:
         paginate=bool(data.get("paginate", True)),
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
+        mail_form=_mail_form(path.name, data.get("mail_form")),
         deed_ref_pattern=data.get("deed_ref_pattern"),
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
@@ -419,6 +424,12 @@ def load_config(path: Path) -> StateConfig:
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
     )
+
+
+def _mail_form(name: str, form: str | None) -> str | None:
+    if form not in (None, "line_csz"):
+        raise StateConfigError(f"{name}: mail_form must be line_csz")
+    return form
 
 
 def _check_location(name: str, data: Mapping[str, Any]) -> None:
@@ -1041,6 +1052,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         full = _text(self._get(a, "mail_full"))
         if full and not (lines or city or zip5):
             line, city, st, zip5 = parse_full_address(full)
+            if zip5 is None and self.config.mail_form == "line_csz" and "," in full:
+                street, tail = full.rsplit(",", 1)
+                city, st, zip5 = parse_city_state_zip(tail)
+                line = " ".join((street if zip5 else full).split())
+                if zip5 is None:
+                    city = st = None
             lines = [line]
         if not (lines or city or zip5):
             return None

@@ -244,3 +244,26 @@ def test_henry_tax_sale_notice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert (row["case_number"], row["parcel"], row["address"], row["amount"]) == (
         "18CV0002", "11-222222.0300", "1 TEST RD, NAPOLEON", "$1,234.56")  # fmt: skip
     assert row["outcome"] == "SOLD TO 3PARTY FOR $6,000.00"
+
+
+def test_coshocton_past_sales_name_printed_in_the_parcel_run(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    config = yaml.safe_load(
+        (CONFIG_DIR / "liens" / "oh.coshocton.sheriff_sales.yaml").read_text(encoding="utf-8")
+    )
+    page = [
+        [(3, "2020 CI 0001"), (56, "001-00000001-00-   Tester, Ann ( Del Tax )"), (262, "1 CR 1"),
+         (333, "Warsaw"), (492, "$1,000.00 9/4/2020 & 9/18/2020"), (638, "no bid")],
+        [(56, "001-00000002-00")],
+        [(3, "20CI0002"), (56, "001-00000003-00"), (126, "Tester, Bob"), (262, "2 CR 2"),
+         (333, "Warsaw"), (532, "9/4/2020 & 9/18/2020"), (638, "Buyer"), (744, "$12,34.00")],
+    ]  # fmt: skip
+    runs = [[Text(x, 100.0 - i, s, 0) for x, s in line] for i, line in enumerate(page)]
+    monkeypatch.setattr(liens, "_block_lines", lambda *_: runs)
+    head, *rows = liens.pdf_block_rows(b"", config["pdf_blocks"])
+    first, second = (dict(zip(head, r, strict=True)) for r in rows)
+    assert (first["owner"].strip(), first["second_parcel"]) == ("Tester, Ann", "001-00000002-00")
+    assert (first["purchaser"], first["price"], first["sale_day"]) == ("no bid", "", "9/4/2020")
+    assert (second["owner"].strip(), second["tax_foreclosure"]) == ("Tester, Bob", "")
+    assert second["price"] == ""  # a misprinted amount is not guessed at

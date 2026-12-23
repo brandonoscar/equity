@@ -1,0 +1,31 @@
+source_id: oh.coshocton.delinquent_manufactured_homes
+state: OH
+county_fips: "39031"   # Coshocton County OH
+# Coshocton County Auditor "Delinquent Taxes" page, the manufactured home list (.xlsx, first
+# advertising of November 2026: 261 homes, $56,814.71): owner, home number, description and
+# amount. The tax is on the home, which has no land parcel, so none is linked. The list prints
+# no date per row, so the date is the day it was read. A new file each year. Debt kind:
+# tax_delinquency.
+api: xlsx
+url: https://www.coshoctoncounty.net/auditor/delinquent-taxes/
+link_from:
+  page: https://www.coshoctoncounty.net/auditor/delinquent-taxes/
+  pattern: '(?i)/uploads/sites/3/(\d{4}/\d{2})/[^/]*Advertising[^/]*MH[^/]*\.xlsx$'
+listed_on: listed_on
+date_field: listed_on
+uid: [property_number]
+number: property_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Coshocton County OH delinquent manufactured home tax
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Coshocton County OH Treasurer, person_names: false}
+extra_pii: [legal_description]
+terms:
+  url: https://www.coshoctoncounty.net/disclaimer/
+  summary: "Coshocton County OH government site, free file, no login, CAPTCHA or fee. The site's Disclaimer covers accuracy and liability only, with no limit on copying, resale or automated reading (read 2026-12-23 before any list). robots.txt bars /wp-admin/ only; no Claude or Anthropic crawler is named."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

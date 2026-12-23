@@ -373,6 +373,8 @@ sources:
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.guernsey.delinquent_taxes: tax_delinquency
+  oh.coshocton.delinquent_taxes: tax_delinquency
+  oh.coshocton.delinquent_manufactured_homes: tax_delinquency
   oh.henry.delinquent_taxes: tax_delinquency
   oh.henry.delinquent_manufactured_homes: tax_delinquency
   tn.hamilton.tax_sale_parcels: tax_delinquency
@@ -494,6 +496,7 @@ sources:
   oh.clermont.sheriff_sale_results: foreclosure
   oh.clark.sheriff_sales: foreclosure
   oh.clark.tax_sales: foreclosure
+  oh.coshocton.sheriff_sales: foreclosure
   oh.henry.sheriff_sales: foreclosure
   oh.henry.tax_sales: foreclosure
   tn.montgomery.tax_sale_results: foreclosure

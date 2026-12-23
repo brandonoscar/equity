@@ -779,6 +779,23 @@ def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path)
     assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
 
 
+def test_line_csz_mail_form_reads_a_city_with_no_comma_before_the_state(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "MF"}
+    text = "12-345 COUNTY ROAD Z, NAPOLEON OH 43545"
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, mail_form="line_csz")))
+    row = {"OID": 1, "PID": "1", "CO": "061", "OWN": "TESTER ANN"}
+    got = [r for t, r in _rows(cls, [{**row, "MF": text}]) if t == "address"]
+    assert [(r["line1"], r["city"], r["state"], r["zip5"]) for r in got] == [
+        ("12 345 COUNTY ROAD Z", "NAPOLEON", "OH", "43545")]  # fmt: skip
+    # no ZIP after the last comma: the whole text stays on the line, nothing is guessed
+    odd = [r for t, r in _rows(cls, [{**row, "MF": "PO BOX 1, C/O BANK"}]) if t == "address"]
+    assert (odd[0]["city"], odd[0]["zip5"]) == (None, None) and "BANK" in odd[0]["line1"]
+    plain = adapter_for(load_config(_cfg(tmp_path, fields=fields)))  # opt-in only
+    assert [r["zip5"] for t, r in _rows(plain, [{**row, "MF": text}]) if t == "address"] == [None]
+    with pytest.raises(StateConfigError, match="mail_form"):
+        load_config(_cfg(tmp_path, fields=fields, mail_form="other"))
+
+
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:
     """situs_line1: [A1, A2] joins two columns; both must be scrubbed from fixtures."""
     fields = {"parcel_id": "PID", "owner1": "OWN", "situs_line1": ["A1", "A2"],

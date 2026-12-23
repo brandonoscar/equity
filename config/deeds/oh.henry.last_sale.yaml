@@ -1,0 +1,27 @@
+source_id: oh.henry.last_sale
+state: OH
+county_fips: "39069"
+# Henry County OH parcel layer (the layer oh.henry.parcels reads; 19,833 rows on 2026-12-23, 858
+# of them with the 1900-01-01 placeholder date): each parcel's latest sale as the layer carries
+# it, with the deed's book and page in the row. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration ($0.00 = none),
+# linked to 39069-<PARCEL>: the oh.henry.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, SALEDATE, PURPRICE, BOOK, PAGE]
+date_field: SALEDATE
+partition: year
+first_year: 1901     # 1900-01-01 placeholders are not read
+uid: [PARCEL, SALEDATE]
+doc_type: DEED
+doc_type_raw: Henry County OH parcel layer last sale
+consideration: PURPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL, county_fips: "39069"}   # = oh.henry.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4cfb4340c43545e1acd5dc118cb76d6d
+  summary: "Item HenryParcels (owner HenryCountyEngineer), public hosted feature service, no login, token or fee. NO USE TERMS FOUND: the item has no licence text, the county's Copyright page says only All rights reserved and its Privacy Policy page says to contact the county (read 2026-12-23). services.arcgis.com/robots.txt answers 4xx (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
