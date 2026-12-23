@@ -1,0 +1,67 @@
+source_id: pa.chester.sheriff_sales
+state: PA
+county_fips: "42029"
+# Chester County (West Chester) PA Sheriff: the monthly real estate sale handbills, one PDF per sale
+# month, one page per property: sale number, writ of execution number, judgment ("DEBT"), sale date,
+# tax parcel, plaintiff, defendants and address. 22 months, January 2024 to November 2025 (no sales in
+# December), 21 and 31 properties in the two files read on 2026-12-23; the page's one 2026 file
+# (February) is a scan with no text and gives no rows. The handbill is printed before the sale and
+# never updated, so a sale's status is unknown: it may have been stayed, postponed or held. The
+# monthly addenda (sales postponed from earlier months, printed in two columns) are not read, and
+# neither is the sheriff's status page (sheriffsales.chesco.org), whose robots.txt could not be read
+# or bars it. Parcel: the assessor's UPI ('39-4A-7'), or the same id padded with zeros: a January
+# 2024 page prints both, '38-05C-0086.070/ 38-5C-86.7', so the zeros are dropped to that form; a
+# 14-digit form ('5304R0037000') is not converted and names no lot. Debt kind: foreclosure.
+api: pdf
+url: https://www.chesco.org/DocumentCenter/View/79617/2025-May-Sheriff-Sales
+link_from:
+  page: https://www.chesco.org/3262/Sheriff-Sales
+  pattern: '/DocumentCenter/View/[0-9]+/(20[0-9]{2}-[A-Z][a-z]+)-Sheriff-Sales'
+  all: true
+header: SALE NO
+pdf_blocks:
+  start: 'SALE\s*NO[:.]'
+  run_sep: ' '
+  fields:
+    sale_number: 'SALE\s*NO[:.]?\s*([0-9]{2}-[0-9]{1,2}-[0-9]+[A-Z]?)'
+    debt: 'DEBT\s*-?\s*(\$ ?[0-9,]+\.[0-9]{2})'
+    writ_number: 'Writ of Execution No\.? ?([0-9]{4}-[0-9]+)'
+    sale_date: '([A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2}) @'
+    parcel: '(?:Tax Parcel|Parcel(?: ID| No\.?| Number)?|UPI)[^0-9]{0,14}([0-9]{1,2}-[0-9]{1,2}[A-Z]?-[0-9]+[A-Z]?(?:\.[0-9]+[A-Z]?)?)'
+    plaintiff: 'PLAINTIFF: ?(.+?) VS\b'
+    defendant: 'DEFENDANT: ?(.+?) SALE ADDRESS'
+    sale_address: 'SALE ADDRESS: ?(.+?) PLAINTIFF ATTORNEY'
+    sale_street: 'SALE ADDRESS: ?(.+?), ?[^,]+, ?PA\b'
+    sale_city: 'SALE ADDRESS: ?.+?, ?([^,]+), ?PA\b'
+  require: [sale_number, debt, sale_date, defendant]
+min_interval_s: 10.0   # robots.txt: Crawl-delay 10
+text_dates: [sale_date]
+date_field: sale_date
+uid: [sale_number]
+doc_type: EXECUTION
+doc_type_raw: Chester County PA sheriff real estate sale
+amount: debt
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    split: ";"
+    cut_at: [", Solely", " Solely in", ", Deceased", ", Individually", " AKA ", " A/K/A "]
+    address: {line1: sale_street, city: sale_city, state_const: PA}
+  - {role: creditor, name: plaintiff}
+extra_pii: [sale_address, sale_street, sale_city]
+parcel:
+  kind: pin
+  field: parcel
+  county_fips: "42029"   # = pa.chester.parcels parcel_id (UPI)
+  match: '[0-9]{1,2}-[0-9]{1,2}[A-Z]?-(?:[0-9]+[A-Z]?|[0-9]+\.[0-9]{2}0|[1-9][0-9]*\.[1-9][0-9]?[A-Z]?)'
+  rewrite: {pattern: '(?<=-)0+(?=[0-9])|(?<=\.)0(?=[0-9]0$)|(?<=\.[0-9]{2})0$', replace: ''}
+terms:
+  url: https://www.chesco.org/copyright
+  summary: "Chester County PA Sheriff's sale handbills, free PDFs on the county site, no login, CAPTCHA or fee; the notices posted on each property. The county's Copyright Notices page (read 2026-12-23) holds only 'All rights reserved' notices, and no terms-of-use, copying or automated-access clause was found on the page or home page. www.chesco.org/robots.txt allows the paths with Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
