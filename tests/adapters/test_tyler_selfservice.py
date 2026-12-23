@@ -176,7 +176,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 36
+    assert len(COUNTIES) == 41
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -227,6 +227,13 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "CASH BD",
                     "CONSERVATORSHIP",
                     "LIVING WILL",
+                    # Medical-assistance liens, marital agreements and abbreviated guardianship
+                    # and conservatorship types (Bonneville ID, Lavaca TX, Humboldt CA).
+                    "MEDICAID",
+                    "INDIGENT",
+                    "NUPTIAL",
+                    "GRDN",
+                    "LTRS CONSERV",
                 )
             )
             or desc.upper() == "DISCHARGE"
@@ -500,6 +507,12 @@ def test_heading_and_book_page_shapes() -> None:
         + _row("D8", ["981557", "BT: REAL ESTATE", "QUIT CLAIM DEED"], "")
         # Michigan's liber after the type (Wexford).
         + _row("D9", ["2025-4410", "DIS MTG", "L: 699 P: 1775"], "")
+        # Every page as its own group in one book and volume (Lavaca): the first is the volume.
+        + _row("D10", ["267384", "B: ORB V: 1043 P: 23 B: ORB V: 1043 P: 24", "WARRANTY DEED"], "")
+        # Groups in different volumes are not one instrument's pages: left in the heading.
+        + _row("D11", ["267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1", "DEED"], "")
+        # The number alone in the heading and the type in a Description column (Humboldt).
+        + _row("D12", ["2025-007038"], _col("Description", ["DEED"]))
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
@@ -511,6 +524,9 @@ def test_heading_and_book_page_shapes() -> None:
         ("2025-13596", "SPECIAL WARRANTY DEED", "06/02/2025 04:49 PM"),
         ("981557", "QUIT CLAIM DEED", None),
         ("2025-4410", "DIS MTG", None),
+        ("267384", "WARRANTY DEED", None),
+        ("267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1 | DEED", None),
+        ("2025-007038", "DEED", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
@@ -522,6 +538,9 @@ def test_heading_and_book_page_shapes() -> None:
         (None, None, None),
         (None, None, None),
         (None, "699", "1775"),
+        ("ORB", "1043", "23"),
+        (None, None, None),
+        (None, None, None),
     ]
     assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)
     assert us_date("12/01/2026 08:07 AM") == date(2026, 12, 1) and us_date("x") is None
@@ -560,6 +579,12 @@ def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:
     dot = next(r for r in data["rows"] if r["number"] == "2025000104")
     assert dot["cols"]["Legal Description"]["values"] == [
         "LOT 1 TEST SUBDIVISION", "NO LEGAL DESCRIPTION"]  # fmt: skip
+
+
+def test_scrub_fixture_replaces_parcel_numbers() -> None:
+    raw = {"rows": [{"desc": "DEED", "cols": {"APN": {"count": 2, "values": ["12-345-67", "8"]}}}]}
+    data = json.loads(TylerSelfService.scrub_fixture(json.dumps(raw).encode()))
+    assert data["rows"][0]["cols"]["APN"]["values"] == ["000-000-00", "000-000-00"]
 
 
 # --- parties in the heading (Garfield WA) -------------------------------------------------
@@ -769,10 +794,22 @@ def test_recorded_fixture_is_pseudonymized_and_parses(sid: str) -> None:
     a, _ = _adapter(sid=sid)
     rows = _rows(a, content)
     inst = _of(rows, "instrument")
-    assert len(inst) == len(data["rows"])
+    # One instrument per number: a county can list a number once per type (Humboldt).
+    assert len(inst) == len({r["number"] or r["docid"] for r in data["rows"]})
     assert all(i["instrument_uid"].startswith(sid + ":") for i in inst)
     assert all(i["recorded_on"] == date(2025, 6, 2) for i in inst)
     assert "unknown_doc_code" not in {i["issue_code"] for i in _of(rows, "data_issue")}
+
+
+def test_a_number_listed_once_per_type_takes_its_main_type() -> None:
+    # Humboldt lists a trust deed and its assignment of rents as two rows of one number.
+    sid = "ca.humboldt.recorder_index"
+    content = _fixture(sid)
+    pair = [r["desc"] for r in json.loads(content)["rows"] if r["number"] == "2025-007031"]
+    assert pair == ["ASGT RENTS", "TRUST DEED"]
+    inst = _of(_rows(_adapter(sid=sid)[0], content), "instrument")
+    one = [i for i in inst if i["instrument_number"] == "2025-007031"]
+    assert [i["doc_type"] for i in one] == ["DEED_OF_TRUST"]
 
 
 def test_recorded_fixtures_cover_dates_books_and_refs() -> None:

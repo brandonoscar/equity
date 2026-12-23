@@ -579,6 +579,11 @@ publisher_updates:
   ok.oklahoma.recorder_index: null
   nm.rio_arriba.recorder_index: null
   tx.potter.recorder_index: null
+  id.bonneville.recorder_index: null
+  nv.nye.recorder_index: null
+  tx.lavaca.recorder_index: null
+  ca.humboldt.recorder_index: null
+  ca.inyo.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null

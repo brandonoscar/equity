@@ -1,0 +1,262 @@
+# Humboldt, CA: Humboldt County Clerk Recorder official records index on Tyler Technologies
+# Self-Service (https://humboldtcountyca-web.tylerhost.net/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-22 from the
+# site's own lists: search DOCSEARCH201S8 (of 9 search form(s)
+# linked from the records menu) and its 211 document types
+# (POST search/documentTypes/DOCSEARCH201S8).
+# How each type was mapped: default 189, lexicon 16, lexicon_conflict 1, rule 5 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - hand-mapped 2026-12-23 by description where the draft left them OTHER: deeds by kind,
+#    releases and partial releases (neutral roles), deed-of-trust and mortgage changes, liens
+#    and judgments with neutral roles (a recorded judgment is a COURT_ORDER, as reviewed
+#    configs have it), state tax liens, and federal tax liens with the United States as
+#    creditor. Reviewed lexicon mappings are kept as they are (a full reconveyance and a bare
+#    satisfaction stay OTHER);
+#  - CA: which recorded documents are judgment liens under CA law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: ca.humboldt.recorder_index
+name: Humboldt County Clerk Recorder official public records index (Tyler Self-Service)
+state: CA
+county_name: Humboldt
+fips: "06023"
+base_url: https://humboldtcountyca-web.tylerhost.net/web/
+search_id: DOCSEARCH201S8
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://humboldtcountyca-web.tylerhost.net/web/user/disclaimer
+  summary: "Humboldt County Clerk Recorder disclaimer (read in full 2026-12-22): Search Disclaimer This website is provided as a public service to our customers. We make no warranty or guarantee regarding the accuracy or reliability of the content on this site or other sites to which we are linked.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AF": {desc: "AFF", doc_type: OTHER, grantors: other, grantees: other}
+  "AF01": {desc: "AFF DEATH JT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AF02": {desc: "AFF DEATH LT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AF03": {desc: "AFF DEATH TR", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AF04": {desc: "AFF SURVIVING SPOUSE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AF05": {desc: "AFF RE PROP", doc_type: OTHER, grantors: other, grantees: other}
+  "AF06": {desc: "AFF TR", doc_type: OTHER, grantors: other, grantees: other}
+  "AF07": {desc: "AFF DEATH", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AF99": {desc: "AFF (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "AG": {desc: "AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "AG01": {desc: "AGM & ASGT", doc_type: OTHER, grantors: other, grantees: other}
+  "AG02": {desc: "SUBORD AGM", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "AG03": {desc: "CONVEY & AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "AG04": {desc: "SUBORD AGM & SUBST TR", doc_type: OTHER, grantors: other, grantees: other}
+  "AG05": {desc: "MEMO AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "AG99": {desc: "AGM (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "AJ": {desc: "ABST JDG", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AJ01": {desc: "ABST SUPP JDG", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AJ02": {desc: "APP & RENEW JDG", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "AJ03": {desc: "ABST JDG (GOVT)", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AJ99": {desc: "ABST JDG (OTHER)", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AS": {desc: "ASGT", doc_type: OTHER, grantors: other, grantees: other}
+  "AS01": {desc: "ASGT T DEED", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AS02": {desc: "ASGT RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "AS03": {desc: "SUBST TR & ASGT T DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "AS99": {desc: "ASGT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "BC": {desc: "BUILDING CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "BO": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO01": {desc: "NOTARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO02": {desc: "PROCESS SERVER BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO03": {desc: "LDA BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO04": {desc: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO05": {desc: "BOND LOST T DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BO06": {desc: "UDA BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO07": {desc: "PROFESSIONAL PHOTOCOPIER BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BO99": {desc: "BOND (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {desc: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "CD01": {desc: "FIN DISTRIB", doc_type: OTHER, grantors: other, grantees: other}
+  "CD02": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "CD03": {desc: "ORD", doc_type: OTHER, grantors: other, grantees: other}
+  "CD04": {desc: "JDG", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "CD05": {desc: "JDG QUIET TTL", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "CD06": {desc: "WITHDRAWAL LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "CD07": {desc: "SUBST PAYEE", doc_type: OTHER, grantors: other, grantees: other}
+  "CD08": {desc: "LTRS ADMIN", doc_type: OTHER, grantors: other, grantees: other}
+  "CD10": {desc: "LTRS TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "CD11": {desc: "REL LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "CD99": {desc: "COURT DECREE (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "CLKBOND": {desc: "FILED BOND MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "DE": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DE01": {desc: "EASEMENT DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DE02": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DE03": {desc: "CONSERVATION EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DE04": {desc: "ENVIRONMENTAL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DE05": {desc: "EASEMENT AGM", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DE06": {desc: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "DE07": {desc: "REVOKE TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DE08": {desc: "RESCN DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DE09": {desc: "REVOKE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DE99": {desc: "DEED (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "EA": {desc: "EXECUTION & ATTACHMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "EA99": {desc: "EXECUTION & ATTACHMENT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "FISH": {desc: "CLERK FISH AND WILDLIFE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "FS": {desc: "FIN STMNT", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FS01": {desc: "FIN STMNT CONT", doc_type: OTHER, grantors: other, grantees: other}
+  "FS02": {desc: "FIN STMNT REL", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "FS03": {desc: "FIN STMNT ASGT", doc_type: OTHER, grantors: other, grantees: other}
+  "FS04": {desc: "FIN STMNT TERM", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "FS05": {desc: "FIN STMNT AMEND", doc_type: OTHER, grantors: other, grantees: other}
+  "FS06": {desc: "SEC AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "FS07": {desc: "FIN STMNT (NON STANDARD)", doc_type: OTHER, grantors: other, grantees: other}
+  "FS08": {desc: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FS99": {desc: "FIN STMNT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "FT": {desc: "TAX LIEN (FEDERAL)", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FT99": {desc: "TAX LIEN (FEDERAL) (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "GR": {desc: "REL LIEN (GOVT)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GR01": {desc: "RESCN NT PWR SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "GR02": {desc: "SFN JDG (GOVT)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GR03": {desc: "REMOVE INVALID LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "GR04": {desc: "CANC INVALID NT PWR SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "GR05": {desc: "SFN JDG MATURED INSTALL", doc_type: OTHER, grantors: other, grantees: other}
+  "GR06": {desc: "SUBST TR & RECON (GOVT)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GR07": {desc: "RECON (GOVT)", doc_type: OTHER, grantors: other, grantees: other}
+  "GR08": {desc: "REL NT NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "GR09": {desc: "NT CORRECT ABATE", doc_type: OTHER, grantors: other, grantees: other}
+  "GR10": {desc: "SFN LIEN (GOVT)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GR11": {desc: "CERT COMPLY", doc_type: OTHER, grantors: other, grantees: other}
+  "GR12": {desc: "RELEASE LIEN (FEDERAL)", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "GR13": {desc: "RELEASE LIEN (STATE)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "GR99": {desc: "REL LIEN (OTHER)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "LE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LE01": {desc: "MEMO LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LE99": {desc: "LEASE (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "MA": {desc: "MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "MA06": {desc: "HIGHWAY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "MA99": {desc: "MAP (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "MI": {desc: "MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "MI01": {desc: "SUBST TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "MI03": {desc: "CERT SUBD COMPLY", doc_type: OTHER, grantors: other, grantees: other}
+  "MI04": {desc: "DECL TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MI05": {desc: "HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "MI06": {desc: "REQ NT DFLT", doc_type: OTHER, grantors: other, grantees: other}
+  "MI07": {desc: "RESCN NT DFLT", doc_type: OTHER, grantors: other, grantees: other}
+  "MI08": {desc: "MODIF T DEED", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MI09": {desc: "AMEND T DEED", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MI10": {desc: "CERT CMPLT", doc_type: OTHER, grantors: other, grantees: other}
+  "MI11": {desc: "ADVANCE T DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MI12": {desc: "RESOLUTION NO", doc_type: OTHER, grantors: other, grantees: other}
+  "MI13": {desc: "REQ NT DELINQ", doc_type: OTHER, grantors: other, grantees: other}
+  "MI14": {desc: "DECL C C&R", doc_type: OTHER, grantors: other, grantees: other}
+  "MI15": {desc: "MODIF AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "MI16": {desc: "RESCN TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MI17": {desc: "CANC NT DFLT", doc_type: OTHER, grantors: other, grantees: other}
+  "MI18": {desc: "CERT CORRECT", doc_type: OTHER, grantors: other, grantees: other}
+  "MI19": {desc: "CERT TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MI20": {desc: "ABANDON HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "MI21": {desc: "COND CERT SUBD COMPLY", doc_type: OTHER, grantors: other, grantees: other}
+  "MI22": {desc: "PAYMENT OF CONTRACTUAL ASSESSMENT REQUIRED", doc_type: OTHER, grantors: other, grantees: other}
+  "MI23": {desc: "SUBST TR (GOVT)", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "MI24": {desc: "DEED RESTRICT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "MI25": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "MI26": {desc: "Restrictive Covenant Modification", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "MI99": {desc: "MISC (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "ML": {desc: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "ML99": {desc: "MECHANICS LIEN (OTHER)", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MOP": {desc: "MEMO OPTION AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTI": {desc: "MULTI-TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTIGOVT": {desc: "MULTI-TITLE GOVT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NC": {desc: "NT CMPLT", doc_type: OTHER, grantors: other, grantees: other}
+  "NC01": {desc: "NT CMPLT (GOVT)", doc_type: OTHER, grantors: other, grantees: other}
+  "NC99": {desc: "NT CMPLT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "ND": {desc: "NT DFLT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "ND99": {desc: "NT DFLT (OTHER)", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NL": {desc: "NT LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NL99": {desc: "NT LOCATION (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "NT": {desc: "NT", doc_type: OTHER, grantors: other, grantees: other}
+  "NT01": {desc: "NT INT TRNSFR", doc_type: OTHER, grantors: other, grantees: other}
+  "NT02": {desc: "NT BULK TRNSFR", doc_type: OTHER, grantors: other, grantees: other}
+  "NT03": {desc: "PWR ATTY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "NT04": {desc: "NT TRS SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NT05": {desc: "NT DEVEL PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "NT06": {desc: "NT LOT LINE ADJ", doc_type: OTHER, grantors: other, grantees: other}
+  "NT07": {desc: "NT LOT LINE ADJ & CERT SUBD COMPLY", doc_type: OTHER, grantors: other, grantees: other}
+  "NT08": {desc: "NT MERGER & CERT SUBD COMPLY", doc_type: OTHER, grantors: other, grantees: other}
+  "NT09": {desc: "NT INSTALL", doc_type: OTHER, grantors: other, grantees: other}
+  "NT10": {desc: "NT DEVEL PLAN & GEOLOGIC RPT", doc_type: OTHER, grantors: other, grantees: other}
+  "NT11": {desc: "NT NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "NT12": {desc: "NT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NT13": {desc: "NT RESTRICT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "NT14": {desc: "NT HISTORIC", doc_type: OTHER, grantors: other, grantees: other}
+  "NT15": {desc: "REVOKE PWR ATTY", doc_type: OTHER, grantors: other, grantees: other}
+  "NT16": {desc: "NT LIEN (GOVT)", doc_type: OTHER, grantors: other, grantees: other}
+  "NT17": {desc: "NT LEVY", doc_type: OTHER, grantors: other, grantees: other}
+  "NT18": {desc: "NT ABATE", doc_type: OTHER, grantors: other, grantees: other}
+  "NT19": {desc: "NT ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NT20": {desc: "NT ASSESS & PAYMENT CONTRACTUAL ASSESS REQ", doc_type: OTHER, grantors: other, grantees: other}
+  "NT21": {desc: "NT MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "NT22": {desc: "NT DELINQ", doc_type: OTHER, grantors: other, grantees: other}
+  "NT99": {desc: "NT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "OP": {desc: "OPTION AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "PCOR": {desc: "PCOR", doc_type: OTHER, grantors: other, grantees: other}
+  "PL": {desc: "PROOF OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "PL99": {desc: "PROOF OF LABOR (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "RC": {desc: "RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "RC01": {desc: "SUBST TR & RECON", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RC02": {desc: "PTL RECON", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "RC03": {desc: "REL T DEED", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RC04": {desc: "MODIF T DEED & PTL RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "RC05": {desc: "SUBST TR & RECON & REL ASGT & REL AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "RC06": {desc: "SUBST TR & RECON & REL ASGT", doc_type: OTHER, grantors: other, grantees: other}
+  "RC99": {desc: "RECON (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "REGUDA": {desc: "CLERK UNLAWFUL DETAINER ASSIST REG", doc_type: OTHER, grantors: other, grantees: other}
+  "RL": {desc: "REL", doc_type: OTHER, grantors: other, grantees: other}
+  "RL01": {desc: "REL LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL02": {desc: "REL ASGT", doc_type: OTHER, grantors: other, grantees: other}
+  "RL03": {desc: "SFN JDG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL04": {desc: "REL MECHANICS LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL05": {desc: "SFN LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL06": {desc: "REL ABST JDG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL07": {desc: "REL AGM", doc_type: OTHER, grantors: other, grantees: other}
+  "RL08": {desc: "WITHDRAWAL LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL09": {desc: "REL NT ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RL10": {desc: "REL LIEN OUT OF STATE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL99": {desc: "REL (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "TD": {desc: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD01": {desc: "TRUST DEED & ASGT RENTS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD02": {desc: "TRUST DEED & ASGT RENTS & REQ NT DFLT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD03": {desc: "TRUST DEED & REQ NT DFLT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD04": {desc: "TRUST DEED & ASGT RENTS & FIN STMNT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD05": {desc: "TRUST DEED & ASGT RENTS & FIN STMNT & SEC AG", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD06": {desc: "TRUST DEED & SEC AGM & FIN STMNT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD19": {desc: "TRUST DEED & ASGT RENTS & SEC AGM", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD99": {desc: "TRUST DEED (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "TE": {desc: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TE99": {desc: "TRUSTEE DEED (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "TL": {desc: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TL01": {desc: "TAX LIEN STATE", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "TL02": {desc: "TAX LIEN COUNTY", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "TL03": {desc: "TAX LIEN CITY", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "TL04": {desc: "TAX LIEN ALL OTHERS", doc_type: OTHER, grantors: other, grantees: other}
+  "TL05": {desc: "AGM REIMBURSE", doc_type: OTHER, grantors: other, grantees: other}
+  "TL06": {desc: "NT PWR TO SELL", doc_type: OTHER, grantors: other, grantees: other}
+  "TL07": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TL08": {desc: "GRANT OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TL09": {desc: "NT SPECIAL TAX LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "TL10": {desc: "TAX LIEN OUT OF STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "TL99": {desc: "TAX LIEN (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "UD": {desc: "UNDEFINED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UD99": {desc: "UNDEFINED DOCUMENT (OTHER)", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+
+exclude_codes:
+  "CD09": "LTRS CONSERV"

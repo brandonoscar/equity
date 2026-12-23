@@ -136,6 +136,15 @@ _VOLREF = re.compile(
     r"(?:B(?:ook)?:\s*([^\s:]+)\s*)?(?:(?:V(?:ol(?:ume)?)?|L(?:iber)?):\s*([^\s:]*)\s*)?"
     r"(?:P(?:age)?:\s*([^\s:]*))?$"
 )
+# Every page of the instrument as its own group, all in one book and volume (Lavaca TX):
+# "B: ORB V: 1043 P: 23 B: ORB V: 1043 P: 24 B: ORB V: 1043 P: 25". The first group is the
+# instrument's own volume and first page.
+_VOLREF_PAGES = re.compile(
+    r"^(B:\s*(\S+)\s+V:\s*(\S+)\s+P:\s*\S+)(?:\s+B:\s*\2\s+V:\s*\3\s+P:\s*\S+)+$"
+)
+# Types that ride along with a main instrument recorded under the same number.
+_RIDER_TYPES = frozenset({"ASSIGNMENT_OF_RENTS", "FIXTURE_FILING", "OTHER"})
+TEST_APN = "000-000-00"  # what scrub_fixture writes for a parcel number
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
@@ -429,8 +438,17 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
         # The recorded stamp ends the heading in most counties and follows the number in
         # others (Ada ID, Yuma AZ); either way it is not part of the type.
         stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
-        volref = next((p for p in parts[1:] if _VOLREF.match(p) or _BOOK_TYPE.match(p)), None)
-        rest = [p for p in parts[1:] if p not in (volref, stamp)]
+        volpart = next(
+            (
+                p
+                for p in parts[1:]
+                if _VOLREF.match(p) or _BOOK_TYPE.match(p) or _VOLREF_PAGES.match(p)
+            ),
+            None,
+        )
+        pages = _VOLREF_PAGES.match(volpart or "")
+        volref = pages.group(1) if pages else volpart
+        rest = [p for p in parts[1:] if p not in (volpart, stamp)]
         cols: dict[str, dict[str, Any]] = {}
         for col in _COLUMN.findall(chunk):
             label_m = _LABEL.search(col)
@@ -444,6 +462,10 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             cols[name] = {"count": len(values) if count is None else count, "values": values}
         cols.update(names)
         number = parts[0] if parts else None
+        desc = " | ".join(rest) if rest else None
+        if desc is None and layout == "columns":
+            # A heading with the number alone and the type in a Description column (Humboldt CA).
+            desc = next(iter(cols.get("Description", {}).get("values") or []), None)
         if layout == "legal_heading":
             number = next(iter(cols.get("Document Number", {}).get("values") or []), None)
             if legal and "Legal Description" not in cols:
@@ -453,7 +475,7 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
                 "docid": docid.group(1) if docid else None,
                 "number": number,
                 "volref": volref,
-                "desc": " | ".join(rest) if rest else None,
+                "desc": desc,
                 "stamp": stamp,
                 "cols": cols,
             }
@@ -791,6 +813,9 @@ class TylerIndexBase(Adapter):
                         v if v.upper().startswith("NO LEGAL") else "LOT 1 TEST SUBDIVISION"
                         for v in col["values"]
                     ]
+                elif label.upper().startswith(("APN", "PARCEL")):
+                    # A parcel number locates a home as a legal description does (Nye NV).
+                    col["values"] = [TEST_APN for _ in col["values"]]
         return canonical_json(data)
 
     # -- normalize ------------------------------------------------------------------------
@@ -814,13 +839,25 @@ class TylerIndexBase(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-        done: set[str] = set()
+
+        def rider(r: Mapping[str, Any]) -> bool:
+            spec = self.cfg.by_desc.get(self.cfg.key(r.get("desc") or ""))
+            return spec is None or spec.doc_type in _RIDER_TYPES
+
+        # One number listed once per type (Humboldt CA: a trust deed and its assignment of
+        # rents): the instrument takes the row of its main type, not a rider's.
+        chosen: dict[str, Mapping[str, Any]] = {}
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or self.cfg.key(r.get("desc") or "") in excluded:
+            if not key or self.cfg.key(r.get("desc") or "") in excluded:
                 continue
-            done.add(key)
-            yield from self._row(fetched, day, today, key, r)
+            if key not in chosen or (rider(chosen[key]) and not rider(r)):
+                chosen[key] = r
+        for r in data["rows"]:
+            key = r.get("number") or r.get("docid") or ""
+            pick = chosen.get(key)
+            if key and pick is not None and pick is r:
+                yield from self._row(fetched, day, today, key, pick)
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip
