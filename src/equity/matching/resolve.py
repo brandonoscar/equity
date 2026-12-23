@@ -2442,7 +2442,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
                        "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales",
                        "ia.johnson.delinquent_taxes", "ia.woodbury.delinquent_taxes",
-                       "ia.benton.delinquent_taxes", "ia.buchanan.delinquent_taxes",
+                       "ia.buchanan.delinquent_taxes",
                        "ia.dallas.delinquent_taxes", "ia.dubuque.delinquent_taxes"],
            "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
            "registries": ["ia.sos.business"],
