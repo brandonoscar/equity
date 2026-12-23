@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1949). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1956). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1949). Adapters never log in or pa
 | AL | 67 | 25 | 35 | 1 | parcels (17), sales (16), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 19 | 56 | 11 | parcels (6), recorder (5), sales (1), court (5), tax (6), other (33) | parcels (2), tax (3), other (6) |
+| CA | 58 | 22 | 63 | 11 | parcels (6), recorder (5), sales (1), court (5), tax (11), other (35) | parcels (2), tax (3), other (6) |
 | CO | 64 | 16 | 24 | 11 | parcels (1), recorder (3), sales (7), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -199,6 +199,8 @@ Cost model as the source rows state it: free (1949). Adapters never log in or pa
 | Alameda County | 06001 | Other | `ca.alameda.ownership_transfers` | arcgis | free | by hand |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.berkeley.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Fresno County | 06019 | Other | `ca.fresno.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Humboldt County | 06023 | Tax | `ca.humboldt.tax_auction_results` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Humboldt County | 06023 | Other | `ca.humboldt.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Imperial County | 06025 | Tax | `ca.imperial.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Imperial County | 06025 | Tax | `ca.imperial.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Imperial County | 06025 | Other | `ca.imperial.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -236,6 +238,7 @@ Cost model as the source rows state it: free (1949). Adapters never log in or pa
 | San Bernardino County | 06071 | Court cases | `ca.san_bernardino.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | San Diego County | 06073 | Parcels / owners | `ca.sandiego.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Tax | `ca.san_diego.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
+| San Diego County | 06073 | Tax | `ca.san_diego.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.code_enforcement` | bulk | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.short_term_rentals` | bulk | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Court cases | `ca.san_francisco.eviction_notices` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -243,11 +246,15 @@ Cost model as the source rows state it: free (1949). Adapters never log in or pa
 | San Francisco County | 06075 | Other | `ca.san_francisco.businesses` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_complaints` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_violations` | api | free | by hand |  |  |  |  |  |
+| San Joaquin County | 06077 | Tax | `ca.san_joaquin.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
+| San Joaquin County | 06077 | Tax | `ca.san_joaquin.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | San Mateo County | 06081 | Recorder index | `ca.san_mateo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_active` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_expired` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_under_inspection` | bulk | free | by hand |  |  |  |  |  |
+| Shasta County | 06089 | Tax | `ca.shasta.tax_default_list` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Siskiyou County | 06093 | Recorder index | `ca.siskiyou.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Siskiyou County | 06093 | Other | `ca.siskiyou.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Sonoma County | 06097 | Tax | `ca.sonoma.defaulted_tax` | api | free | every 24 h, listing |  |  |  |  |  |
 | Stanislaus County | 06099 | Other | `ca.stanislaus.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 
