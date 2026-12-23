@@ -127,6 +127,7 @@ rules:
             pa.centre.sheriff_sales, pa.cumberland.sheriff_sales, pa.dauphin.sheriff_sales,
             pa.franklin.sheriff_sales, pa.lancaster.sheriff_sales, pa.lebanon.sheriff_sales,
             pa.monroe.sheriff_sales, pa.perry.sheriff_sales, pa.chester.sheriff_sales,
+            pa.york.sheriff_sales,
             pa.carbon.repository_parcels, pa.lycoming.judicial_sale,
             pa.franklin.upset_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,

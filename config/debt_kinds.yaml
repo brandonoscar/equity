@@ -609,6 +609,7 @@ sources:
   pa.lebanon.sheriff_sales: foreclosure
   pa.monroe.sheriff_sales: foreclosure
   pa.perry.sheriff_sales: foreclosure
+  pa.york.sheriff_sales: foreclosure
   pa.chester.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency

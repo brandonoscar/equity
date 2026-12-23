@@ -105,6 +105,13 @@ SITES: dict[str, dict[str, str]] = {
         "terms": "No terms of use found on the county website (footer and robots.txt read "
                  "2026-12-23) or on the sale page.",
     },
+    "york": {
+        "fips": "42133",
+        "root": "https://attorneyportal.yorkcountypa.gov/Sheriff.SaleListing/",
+        "parcel": "",  # none printed
+        "terms_url": "https://www.yorkcountypa.gov/copyright",
+        "terms": f"{CIVICPLUS}, and its privacy page nothing on use of the data.",
+    },
 }  # fmt: skip
 STATUS = {"^Cancelled": "cancelled", "^Postponed": "postponed", "passed$": "unknown",
           "^Active": "scheduled"}  # fmt: skip
