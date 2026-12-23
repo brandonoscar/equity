@@ -2374,7 +2374,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "mn.goodhue.delinquent_taxes", "mn.washington.delinquent_taxes",
                        "mn.brown.delinquent_taxes", "mn.carlton.delinquent_taxes",
                        "mn.chippewa.delinquent_taxes", "mn.koochiching.delinquent_taxes",
-                       "mn.dor.revoked_sales_tax_permits"],
+                       "mn.norman.delinquent_taxes", "mn.dor.revoked_sales_tax_permits"],
            "owners": ["mn.statewide.parcels", "mn.metro.parcels", "mn.beltrami.parcels",
                       "mn.carver.parcels", "mn.goodhue.parcels", "mn.kandiyohi.parcels",
                       "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels"],
