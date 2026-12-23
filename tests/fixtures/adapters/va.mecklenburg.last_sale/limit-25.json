@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/MeckParcels_TammyTest20221101/FeatureServer/0",
+ "rows": [
+  {
+   "Consideration": 0,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-240-615",
+   "OBJECTID": 1,
+   "PRN": 14383,
+   "TransferDate": 157766400000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 095788",
+   "InstrumentNumber": "LR-20-1110",
+   "OBJECTID": 2,
+   "PRN": 13527,
+   "TransferDate": 1585324329000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 943447",
+   "InstrumentNumber": "DEED B&P-510-42",
+   "OBJECTID": 3,
+   "PRN": 14539,
+   "TransferDate": 883612800000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-217-654",
+   "OBJECTID": 4,
+   "PRN": 16638,
+   "TransferDate": 94694400000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER EB712C",
+   "InstrumentNumber": "LR-24-5698",
+   "OBJECTID": 5,
+   "PRN": 12656,
+   "TransferDate": 1734687846000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 4A7416",
+   "InstrumentNumber": "LR-25-4570",
+   "OBJECTID": 6,
+   "PRN": 12768,
+   "TransferDate": 1762356052000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 4A7416",
+   "InstrumentNumber": "LR-25-4570",
+   "OBJECTID": 7,
+   "PRN": 16147,
+   "TransferDate": 1762355918000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER A73153",
+   "InstrumentNumber": "WF-26-441",
+   "OBJECTID": 8,
+   "PRN": 14833,
+   "TransferDate": 1796389477000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER A87869",
+   "InstrumentNumber": "LR-8-2616",
+   "OBJECTID": 9,
+   "PRN": 14534,
+   "TransferDate": 1213142400000
+  },
+  {
+   "Consideration": 1000,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-316-531",
+   "OBJECTID": 10,
+   "PRN": 14533,
+   "TransferDate": 473385600000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-532-161",
+   "OBJECTID": 11,
+   "PRN": 33687,
+   "TransferDate": 877564800000
+  },
+  {
+   "Consideration": 2000,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-316-529",
+   "OBJECTID": 12,
+   "PRN": 14532,
+   "TransferDate": 473385600000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 8CEFE7",
+   "InstrumentNumber": "LR-2-2455",
+   "OBJECTID": 13,
+   "PRN": 14531,
+   "TransferDate": 1019088000000
+  },
+  {
+   "Consideration": 2000,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-316-529",
+   "OBJECTID": 14,
+   "PRN": 19987,
+   "TransferDate": 473385600000
+  },
+  {
+   "Consideration": 45000,
+   "Grantor": "TESTOWNER BD35E4",
+   "InstrumentNumber": "LR-7-298",
+   "OBJECTID": 15,
+   "PRN": 16150,
+   "TransferDate": 1169164800000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-213-276",
+   "OBJECTID": 16,
+   "PRN": 13812,
+   "TransferDate": 63072000000
+  },
+  {
+   "Consideration": 500,
+   "Grantor": "TESTOWNER 059143",
+   "InstrumentNumber": "DEED B&P-349-333",
+   "OBJECTID": 17,
+   "PRN": 14699,
+   "TransferDate": 539654400000
+  },
+  {
+   "Consideration": 2500,
+   "Grantor": "TESTOWNER 547C6F",
+   "InstrumentNumber": "LR-7-289",
+   "OBJECTID": 18,
+   "PRN": 14530,
+   "TransferDate": 1169164800000
+  },
+  {
+   "Consideration": 1500,
+   "Grantor": "TESTOWNER 587721",
+   "InstrumentNumber": "LR-24-286",
+   "OBJECTID": 19,
+   "PRN": 14529,
+   "TransferDate": 1706278416000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 419553",
+   "InstrumentNumber": "LR-8-3254",
+   "OBJECTID": 20,
+   "PRN": 14308,
+   "TransferDate": 1247443200000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER 1EA3B9",
+   "InstrumentNumber": "WF-23-239",
+   "OBJECTID": 21,
+   "PRN": 14374,
+   "TransferDate": 1686328375000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER EC2F72",
+   "InstrumentNumber": "DEED B&P-207-191",
+   "OBJECTID": 22,
+   "PRN": 13261,
+   "TransferDate": 1284336000000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER F64F3E",
+   "InstrumentNumber": "LR-8-429",
+   "OBJECTID": 23,
+   "PRN": 13709,
+   "TransferDate": 1201737600000
+  },
+  {
+   "Consideration": 2000,
+   "Grantor": "",
+   "InstrumentNumber": "DEED B&P-301-539",
+   "OBJECTID": 24,
+   "PRN": 14490,
+   "TransferDate": 410227200000
+  },
+  {
+   "Consideration": 0,
+   "Grantor": "TESTOWNER C3CE0E",
+   "InstrumentNumber": "LR-12-2134",
+   "OBJECTID": 25,
+   "PRN": 29562,
+   "TransferDate": 1339632000000
+  }
+ ],
+ "where": "(TransferDate >= DATE '1901-01-01' AND TransferDate <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,231 @@
+{
+ "layer": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003",
+ "rows": [
+  {
+   "OBJECTID": 1573745,
+   "ParcelNum": "051 2462",
+   "Tax_Deed_Book": "15934",
+   "Tax_Deed_Page": "0104",
+   "Tax_Last_Sale_Date": "01/15/2026",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "HOA"
+  },
+  {
+   "OBJECTID": 1573746,
+   "ParcelNum": "074C060J",
+   "Tax_Deed_Book": "10851",
+   "Tax_Deed_Page": "244",
+   "Tax_Last_Sale_Date": "04/10/2017",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "QC"
+  },
+  {
+   "OBJECTID": 1573747,
+   "ParcelNum": "054A031",
+   "Tax_Deed_Book": "15111",
+   "Tax_Deed_Page": "0148",
+   "Tax_Last_Sale_Date": "04/03/2024",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "ESTAT"
+  },
+  {
+   "OBJECTID": 1573748,
+   "ParcelNum": "054A033",
+   "Tax_Deed_Book": "8834",
+   "Tax_Deed_Page": "058",
+   "Tax_Last_Sale_Date": "03/20/2013",
+   "Tax_SaleAmount": 22000.0,
+   "Tax_SaleInstrument": "BANK"
+  },
+  {
+   "OBJECTID": 1573749,
+   "ParcelNum": "054 027D",
+   "Tax_Deed_Book": "10830",
+   "Tax_Deed_Page": "019",
+   "Tax_Last_Sale_Date": "03/02/2017",
+   "Tax_SaleAmount": 115000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573751,
+   "ParcelNum": "043 088D",
+   "Tax_Deed_Book": "3457",
+   "Tax_Deed_Page": "094",
+   "Tax_Last_Sale_Date": "01/27/2003",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "CORRE"
+  },
+  {
+   "OBJECTID": 1573752,
+   "ParcelNum": "049 071A",
+   "Tax_Deed_Book": "13820",
+   "Tax_Deed_Page": "0259",
+   "Tax_Last_Sale_Date": "09/07/2021",
+   "Tax_SaleAmount": 640000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573753,
+   "ParcelNum": "063 005",
+   "Tax_Deed_Book": "6493",
+   "Tax_Deed_Page": "205",
+   "Tax_Last_Sale_Date": "04/16/2008",
+   "Tax_SaleAmount": 70000.0,
+   "Tax_SaleInstrument": "QC"
+  },
+  {
+   "OBJECTID": 1573755,
+   "ParcelNum": "043 060P",
+   "Tax_Deed_Book": "14620",
+   "Tax_Deed_Page": "0262",
+   "Tax_Last_Sale_Date": "02/08/2023",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "CORRE"
+  },
+  {
+   "OBJECTID": 1573756,
+   "ParcelNum": "043 088E",
+   "Tax_Deed_Book": "3457",
+   "Tax_Deed_Page": "094",
+   "Tax_Last_Sale_Date": "01/27/2003",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "CORRE"
+  },
+  {
+   "OBJECTID": 1573757,
+   "ParcelNum": "065 1261",
+   "Tax_Deed_Book": "14932",
+   "Tax_Deed_Page": "0198",
+   "Tax_Last_Sale_Date": "10/12/2023",
+   "Tax_SaleAmount": 44801090.0,
+   "Tax_SaleInstrument": "MORE"
+  },
+  {
+   "OBJECTID": 1573758,
+   "ParcelNum": "033 001",
+   "Tax_Deed_Book": "1898",
+   "Tax_Deed_Page": "069",
+   "Tax_Last_Sale_Date": "03/26/1997",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "LEGAL"
+  },
+  {
+   "OBJECTID": 1573759,
+   "ParcelNum": "032 080",
+   "Tax_Deed_Book": "11499",
+   "Tax_Deed_Page": "156",
+   "Tax_Last_Sale_Date": "06/25/2018",
+   "Tax_SaleAmount": 10.0,
+   "Tax_SaleInstrument": "QC"
+  },
+  {
+   "OBJECTID": 1573761,
+   "ParcelNum": "043 060C",
+   "Tax_Deed_Book": "1558",
+   "Tax_Deed_Page": "114",
+   "Tax_Last_Sale_Date": "05/31/1995",
+   "Tax_SaleAmount": 99500.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573762,
+   "ParcelNum": "043 034",
+   "Tax_Deed_Book": "000",
+   "Tax_Deed_Page": "000",
+   "Tax_Last_Sale_Date": "01/08/1999",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "MORE"
+  },
+  {
+   "OBJECTID": 1573763,
+   "ParcelNum": "043 114",
+   "Tax_Deed_Book": "7192",
+   "Tax_Deed_Page": "018",
+   "Tax_Last_Sale_Date": "12/01/2009",
+   "Tax_SaleAmount": 16046.0,
+   "Tax_SaleInstrument": "NOFMV"
+  },
+  {
+   "OBJECTID": 1573764,
+   "ParcelNum": "043 065",
+   "Tax_Deed_Book": "1949",
+   "Tax_Deed_Page": "052",
+   "Tax_Last_Sale_Date": "12/17/1997",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "KIN"
+  },
+  {
+   "OBJECTID": 1573767,
+   "ParcelNum": "043 036",
+   "Tax_Deed_Book": "9595",
+   "Tax_Deed_Page": "251",
+   "Tax_Last_Sale_Date": "10/30/2014",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "AFFID"
+  },
+  {
+   "OBJECTID": 1573770,
+   "ParcelNum": "043 083A",
+   "Tax_Deed_Book": "2412",
+   "Tax_Deed_Page": "051",
+   "Tax_Last_Sale_Date": "02/18/2000",
+   "Tax_SaleAmount": 7000.0,
+   "Tax_SaleInstrument": "CHANG"
+  },
+  {
+   "OBJECTID": 1573771,
+   "ParcelNum": "032 095A",
+   "Tax_Deed_Book": "9095",
+   "Tax_Deed_Page": "228",
+   "Tax_Last_Sale_Date": "09/09/2013",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "DA"
+  },
+  {
+   "OBJECTID": 1573772,
+   "ParcelNum": "043 037B",
+   "Tax_Deed_Book": "0580",
+   "Tax_Deed_Page": "089",
+   "Tax_Last_Sale_Date": "05/01/1987",
+   "Tax_SaleAmount": 14400.0,
+   "Tax_SaleInstrument": "R"
+  },
+  {
+   "OBJECTID": 1573773,
+   "ParcelNum": "032 096",
+   "Tax_Deed_Book": "16003",
+   "Tax_Deed_Page": "0296",
+   "Tax_Last_Sale_Date": "03/09/2026",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "QC"
+  },
+  {
+   "OBJECTID": 1573774,
+   "ParcelNum": "043 118",
+   "Tax_Deed_Book": "14302",
+   "Tax_Deed_Page": "0293",
+   "Tax_Last_Sale_Date": "05/27/2022",
+   "Tax_SaleAmount": 130000.0,
+   "Tax_SaleInstrument": "FMV"
+  },
+  {
+   "OBJECTID": 1573775,
+   "ParcelNum": "057 002",
+   "Tax_Deed_Book": "9381",
+   "Tax_Deed_Page": "133",
+   "Tax_Last_Sale_Date": "05/30/2014",
+   "Tax_SaleAmount": 525000.0,
+   "Tax_SaleInstrument": "TIMBE"
+  },
+  {
+   "OBJECTID": 1573776,
+   "ParcelNum": "043 037",
+   "Tax_Deed_Book": "6317",
+   "Tax_Deed_Page": "183",
+   "Tax_Last_Sale_Date": "09/13/2006",
+   "Tax_SaleAmount": 0.0,
+   "Tax_SaleInstrument": "QC"
+  }
+ ],
+ "where": "(Tax_Last_Sale_Date > ' ')"
+}

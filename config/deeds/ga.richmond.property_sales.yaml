@@ -1,0 +1,31 @@
+source_id: ga.richmond.property_sales
+state: GA
+county_fips: "13245"
+# Augusta-Richmond County GA 'All Sales' layer (114,741 rows on 2026-12-23): the tax assessor's
+# sales with date, price, deed book and page, seller and buyer. reason (QUIT CLAIM DEED, RELATED
+# PARTIES, FAIR MARKET VALUE ...) is kept as doc_type_raw, salequal (Qualified / Unqualified) as
+# a fact. One DEED instrument per sale key and parcel, linked to 13245-<pin>: the
+# ga.richmond.parcels key.
+api: arcgis
+layer_url: https://gismap.augustaga.gov/arcgis/rest/services/Map_LayersTS/MapServer/404
+where: "saledate >= DATE '1901-01-01' AND saledate <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, salekey, pin, saledate, saleprice, deedpage, grantor, grantee, reason, salequal]
+date_field: saledate
+uid: [salekey, pin]
+doc_type: DEED
+doc_type_raw: {field: reason}
+consideration: saleprice
+facts: {sale_qualified: salequal}
+parties:
+  - {role: grantor, name: grantor}
+  - {role: grantee, name: grantee}
+parcel: {kind: pin, field: pin, county_fips: "13245"}   # = ga.richmond.parcels parcel_id
+terms:
+  url: https://gismap.augustaga.gov/arcgis/rest/services/Map_LayersTS/MapServer/info/iteminfo
+  summary: "Augusta, GA (consolidated government) GIS ArcGIS Server, Map_LayersTS layer 316 'Parcels'; public MapServer, no login, token or fee. Service licence (read 2026-11-25): accuracy disclaimer and 'It is strictly forbidden to sell or reproduce these maps or data for any reason without the written consent of the Augusta-Richmond County Commission': recorded as no_resale and no_redistribution (the project keeps the data internal). gismap.augustaga.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free
+use_restrictions: [no_redistribution, no_resale]

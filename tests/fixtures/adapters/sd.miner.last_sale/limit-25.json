@@ -1,0 +1,206 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Miner/minerparcelswfs/MapServer/0",
+ "rows": [
+  {
+   "BOOK": "100",
+   "DEED_TYPE": "TD",
+   "INSTRUMENT": "4/8/2014",
+   "OBJECTID": 1,
+   "PAGE": 97.0,
+   "RECORD": "2404"
+  },
+  {
+   "BOOK": "91",
+   "DEED_TYPE": "WARRANTY DEED",
+   "INSTRUMENT": "11/6/2003",
+   "OBJECTID": 2,
+   "PAGE": 489.0,
+   "RECORD": "4646"
+  },
+  {
+   "BOOK": "100",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "5/25/2022",
+   "OBJECTID": 3,
+   "PAGE": 102.0,
+   "RECORD": "2409"
+  },
+  {
+   "BOOK": "90",
+   "DEED_TYPE": "WARRANTY DEED",
+   "INSTRUMENT": "11/7/2005",
+   "OBJECTID": 4,
+   "PAGE": 658.0,
+   "RECORD": "2416"
+  },
+  {
+   "BOOK": "101",
+   "DEED_TYPE": "TD",
+   "INSTRUMENT": "3/2/2025",
+   "OBJECTID": 5,
+   "PAGE": 695.0,
+   "RECORD": "2467"
+  },
+  {
+   "BOOK": " ",
+   "DEED_TYPE": " ",
+   "INSTRUMENT": "/  /",
+   "OBJECTID": 6,
+   "PAGE": 0.0,
+   "RECORD": "2446"
+  },
+  {
+   "BOOK": "93",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "1/16/2010",
+   "OBJECTID": 7,
+   "PAGE": 174.0,
+   "RECORD": "2866"
+  },
+  {
+   "BOOK": "91",
+   "DEED_TYPE": "PER.REP.",
+   "INSTRUMENT": "3/23/2006",
+   "OBJECTID": 8,
+   "PAGE": 183.0,
+   "RECORD": "2527"
+  },
+  {
+   "BOOK": "99",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "5/14/2021",
+   "OBJECTID": 9,
+   "PAGE": 267.0,
+   "RECORD": "2686"
+  },
+  {
+   "BOOK": "97",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "2/20/2017",
+   "OBJECTID": 10,
+   "PAGE": 44.0,
+   "RECORD": "2010"
+  },
+  {
+   "BOOK": "97",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "3/15/2017",
+   "OBJECTID": 11,
+   "PAGE": 57.0,
+   "RECORD": "2003"
+  },
+  {
+   "BOOK": "102",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "5/12/2025",
+   "OBJECTID": 12,
+   "PAGE": 14.0,
+   "RECORD": "1990"
+  },
+  {
+   "BOOK": "96",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "4/17/2015",
+   "OBJECTID": 13,
+   "PAGE": 186.0,
+   "RECORD": "1986"
+  },
+  {
+   "BOOK": "100",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "7/16/2022",
+   "OBJECTID": 14,
+   "PAGE": 166.0,
+   "RECORD": "2089"
+  },
+  {
+   "BOOK": "97",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "5/12/2017",
+   "OBJECTID": 15,
+   "PAGE": 120.0,
+   "RECORD": "1168"
+  },
+  {
+   "BOOK": " ",
+   "DEED_TYPE": " ",
+   "INSTRUMENT": "/  /",
+   "OBJECTID": 16,
+   "PAGE": 0.0,
+   "RECORD": "1166"
+  },
+  {
+   "BOOK": "99",
+   "DEED_TYPE": "TD",
+   "INSTRUMENT": "1/8/2021",
+   "OBJECTID": 17,
+   "PAGE": 30.0,
+   "RECORD": "984"
+  },
+  {
+   "BOOK": "94",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "12/9/2011",
+   "OBJECTID": 18,
+   "PAGE": 210.0,
+   "RECORD": "756"
+  },
+  {
+   "BOOK": "91",
+   "DEED_TYPE": "WARRANTY DEED",
+   "INSTRUMENT": "10/12/2006",
+   "OBJECTID": 19,
+   "PAGE": 345.0,
+   "RECORD": "952"
+  },
+  {
+   "BOOK": "97",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "11/1/2018",
+   "OBJECTID": 20,
+   "PAGE": 630.0,
+   "RECORD": "782"
+  },
+  {
+   "BOOK": "99",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "3/24/2021",
+   "OBJECTID": 21,
+   "PAGE": 249.0,
+   "RECORD": "1370"
+  },
+  {
+   "BOOK": "99",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "8/5/2021",
+   "OBJECTID": 22,
+   "PAGE": 396.0,
+   "RECORD": "1447"
+  },
+  {
+   "BOOK": "101",
+   "DEED_TYPE": "TD",
+   "INSTRUMENT": "12/5/2024",
+   "OBJECTID": 23,
+   "PAGE": 534.0,
+   "RECORD": "1177"
+  },
+  {
+   "BOOK": "95",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "5/8/2014",
+   "OBJECTID": 24,
+   "PAGE": 551.0,
+   "RECORD": "1185"
+  },
+  {
+   "BOOK": "100",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "2/28/2023",
+   "OBJECTID": 25,
+   "PAGE": 512.0,
+   "RECORD": "985"
+  }
+ ],
+ "where": "(INSTRUMENT > ' ')"
+}

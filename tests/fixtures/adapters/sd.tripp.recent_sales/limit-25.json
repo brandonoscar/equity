@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.districtiii.org/server/rest/services/TRIPP_TODD_WEB_LAYERS/MapServer/20",
+ "rows": [
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER A65354",
+   "DATE_RS": "2025-12-10",
+   "OBJECTID": 19,
+   "PAGE1": "620",
+   "PARCEL": "19.07.4000",
+   "SALE_AMOUNT_int": 704000,
+   "SELLER1": "TESTOWNER 8F5515",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 272B92 CO",
+   "DATE_RS": "2025-10-03",
+   "OBJECTID": 20,
+   "PAGE1": "576",
+   "PARCEL": "15.11.4000",
+   "SALE_AMOUNT_int": 688000,
+   "SELLER1": "TESTOWNER 9E46B9",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 1EBBBB",
+   "DATE_RS": "2025-10-03",
+   "OBJECTID": 21,
+   "PAGE1": "575",
+   "PARCEL": "15.14.1000",
+   "SALE_AMOUNT_int": 1360000,
+   "SELLER1": "TESTOWNER 9E46B9",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 2DE4B3",
+   "DATE_RS": "2025-12-10",
+   "OBJECTID": 22,
+   "PAGE1": "606",
+   "PARCEL": "24.36.3000",
+   "SALE_AMOUNT_int": 1376000,
+   "SELLER1": "TESTOWNER 828BFC",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER DFA25D",
+   "DATE_RS": "2025-07-30",
+   "OBJECTID": 23,
+   "PAGE1": "549",
+   "PARCEL": "28.17.1000",
+   "SALE_AMOUNT_int": 900000,
+   "SELLER1": "TESTOWNER 59A200 LLC",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 22774A",
+   "DATE_RS": "2025-09-11",
+   "OBJECTID": 24,
+   "PAGE1": "569",
+   "PARCEL": "21.04.1000",
+   "SALE_AMOUNT_int": 1767360,
+   "SELLER1": "TESTOWNER 19A9E7",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "39M",
+   "BUYER1": "TESTOWNER A91B08",
+   "DATE_RS": "2024-07-17",
+   "OBJECTID": 25,
+   "PAGE1": "94",
+   "PARCEL": "03.03.4000",
+   "SALE_AMOUNT_int": 0,
+   "SELLER1": "TESTOWNER BEB9A0",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "39M",
+   "BUYER1": "TESTOWNER A91B08",
+   "DATE_RS": "2024-07-17",
+   "OBJECTID": 26,
+   "PAGE1": "94",
+   "PARCEL": "03.03.3000",
+   "SALE_AMOUNT_int": 0,
+   "SELLER1": "TESTOWNER BEB9A0",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 2D87E0",
+   "DATE_RS": "2025-12-31",
+   "OBJECTID": 27,
+   "PAGE1": "622",
+   "PARCEL": "17.21.2200",
+   "SALE_AMOUNT_int": 285000,
+   "SELLER1": "TESTOWNER C4FFAD",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER D10436",
+   "DATE_RS": "2024-12-31",
+   "OBJECTID": 28,
+   "PAGE1": "478",
+   "PARCEL": "33.25.3500",
+   "SALE_AMOUNT_int": 1141104,
+   "SELLER1": "TESTOWNER 4761D0",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER E17DD7 LLC",
+   "DATE_RS": "2024-11-27",
+   "OBJECTID": 29,
+   "PAGE1": "434",
+   "PARCEL": "11.01.1000",
+   "SALE_AMOUNT_int": 800000,
+   "SELLER1": "TESTOWNER 29F7ED LLC",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 53DD5A LLC",
+   "DATE_RS": "2023-07-06",
+   "OBJECTID": 30,
+   "PAGE1": "170",
+   "PARCEL": "22.20.1000",
+   "SALE_AMOUNT_int": 640000,
+   "SELLER1": "TESTOWNER 334B91",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 53DD5A LLC",
+   "DATE_RS": "2023-07-06",
+   "OBJECTID": 31,
+   "PAGE1": "170",
+   "PARCEL": "22.20.2000",
+   "SALE_AMOUNT_int": 640000,
+   "SELLER1": "TESTOWNER 334B91",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER EEAE04",
+   "DATE_RS": "2023-09-06",
+   "OBJECTID": 32,
+   "PAGE1": "195",
+   "PARCEL": "40.05.4000",
+   "SALE_AMOUNT_int": 1640000,
+   "SELLER1": "TESTOWNER 4A9A47",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER EEAE04",
+   "DATE_RS": "2023-09-06",
+   "OBJECTID": 33,
+   "PAGE1": "195",
+   "PARCEL": "40.08.1000",
+   "SALE_AMOUNT_int": 1640000,
+   "SELLER1": "TESTOWNER 4A9A47",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER EEAE04",
+   "DATE_RS": "2023-09-06",
+   "OBJECTID": 34,
+   "PAGE1": "195",
+   "PARCEL": "40.08.1500",
+   "SALE_AMOUNT_int": 1640000,
+   "SELLER1": "TESTOWNER 4A9A47",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER CECA9E",
+   "DATE_RS": "2025-11-24",
+   "OBJECTID": 35,
+   "PAGE1": "597",
+   "PARCEL": "02.25.2000",
+   "SALE_AMOUNT_int": 282450,
+   "SELLER1": "TESTOWNER B9854B",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER CECA9E",
+   "DATE_RS": "2025-11-24",
+   "OBJECTID": 36,
+   "PAGE1": "597",
+   "PARCEL": "14.30.1000",
+   "SALE_AMOUNT_int": 282450,
+   "SELLER1": "TESTOWNER B9854B",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER FE3D02",
+   "DATE_RS": "2023-08-02",
+   "OBJECTID": 37,
+   "PAGE1": "194",
+   "PARCEL": "32.37.4000",
+   "SALE_AMOUNT_int": 600000,
+   "SELLER1": "TESTOWNER 48EC39",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER EEAE04",
+   "DATE_RS": "2023-09-06",
+   "OBJECTID": 38,
+   "PAGE1": "195",
+   "PARCEL": "40.05.3000",
+   "SALE_AMOUNT_int": 1640000,
+   "SELLER1": "TESTOWNER 4A9A47",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER A5586F",
+   "DATE_RS": "2023-06-05",
+   "OBJECTID": 39,
+   "PAGE1": "151",
+   "PARCEL": "25.03.1400",
+   "SALE_AMOUNT_int": 399500,
+   "SELLER1": "TESTOWNER 32F717",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "39M",
+   "BUYER1": "TESTOWNER 0D2DD0",
+   "DATE_RS": "2023-10-30",
+   "OBJECTID": 40,
+   "PAGE1": "50",
+   "PARCEL": "30.08.2000",
+   "SALE_AMOUNT_int": 0,
+   "SELLER1": "TESTOWNER 5F8A94",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER D10436",
+   "DATE_RS": "2024-12-31",
+   "OBJECTID": 41,
+   "PAGE1": "478",
+   "PARCEL": "33.25.3000",
+   "SALE_AMOUNT_int": 1141104,
+   "SELLER1": "TESTOWNER 4761D0",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER E975CD",
+   "DATE_RS": "2023-11-10",
+   "OBJECTID": 42,
+   "PAGE1": "231",
+   "PARCEL": "43.20.1000",
+   "SALE_AMOUNT_int": 549000,
+   "SELLER1": "TESTOWNER 2FB39C",
+   "TYPE1": "W"
+  },
+  {
+   "BOOK1": "97",
+   "BUYER1": "TESTOWNER 22774A",
+   "DATE_RS": "2025-09-11",
+   "OBJECTID": 43,
+   "PAGE1": "569",
+   "PARCEL": "21.04.2000",
+   "SALE_AMOUNT_int": 1767360,
+   "SELLER1": "TESTOWNER 19A9E7",
+   "TYPE1": "W"
+  }
+ ],
+ "where": "(TRIPP_TODD_COUNTY_CODE = '61')"
+}

@@ -1,0 +1,28 @@
+source_id: wa.skagit.last_sale
+state: WA
+county_fips: "53057"
+# Skagit County WA parcel layer (the layer wa.skagit.parcels reads; 83,103 rows, 69,454 with
+# SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. SaleDeedType
+# (WARRANTY DEED ...) is kept as doc_type_raw. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 53057-<PARCELID>: the wa.skagit.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.skagitcountywa.gov/arcgis/rest/services/OpenData/AssessorDataParcels/FeatureServer/0
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, SaleDate, SalePrice, SaleDeedType]
+date_field: SaleDate
+single_partition: true
+uid: [PARCELID, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: SaleDeedType}
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "53057"}   # = wa.skagit.parcels parcel_id
+terms:
+  url: https://gis.skagitcountywa.gov/arcgis/rest/services/OpenData/AssessorDataParcels/FeatureServer
+  summary: "Skagit County GIS public ArcGIS Server FeatureServer in its OpenData folder, free, no login, token or fee. The service description (read 2026-12-14) is a disclaimer only: maps and data are approximate, 'for informational purposes only', not a boundary survey and not to be used for conveyances, use is the user's responsibility; no license, resale, redistribution or mailing-list clause. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists (as for the other WA counties) and no_mailing_list, no_resale. gis.skagitcountywa.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list, no_resale]

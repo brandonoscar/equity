@@ -1,0 +1,206 @@
+{
+ "layer": "https://www.laurenscountygis.org/arcgis/rest/services/Baselayers/MapServer/84",
+ "rows": [
+  {
+   "Deed_Book": "1976",
+   "Deed_Page": "235",
+   "OBJECTID": 1,
+   "Sale_Date": "20260113",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-006"
+  },
+  {
+   "Deed_Book": "1977",
+   "Deed_Page": "66",
+   "OBJECTID": 2,
+   "Sale_Date": "20260208",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-098"
+  },
+  {
+   "Deed_Book": "1401",
+   "Deed_Page": "318",
+   "OBJECTID": 3,
+   "Sale_Date": "20180827",
+   "Sale_Price": "250,000",
+   "TMS": "148-00-00-064"
+  },
+  {
+   "Deed_Book": "1491",
+   "Deed_Page": "34",
+   "OBJECTID": 4,
+   "Sale_Date": "20200203",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-103"
+  },
+  {
+   "Deed_Book": "1928",
+   "Deed_Page": "188",
+   "OBJECTID": 5,
+   "Sale_Date": "20250725",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-016"
+  },
+  {
+   "Deed_Book": "1153",
+   "Deed_Page": "88",
+   "OBJECTID": 6,
+   "Sale_Date": "20140219",
+   "Sale_Price": "74,000",
+   "TMS": "148-00-00-009"
+  },
+  {
+   "Deed_Book": "1999",
+   "Deed_Page": "209",
+   "OBJECTID": 7,
+   "Sale_Date": "20260530",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-027"
+  },
+  {
+   "Deed_Book": "1639",
+   "Deed_Page": "88",
+   "OBJECTID": 8,
+   "Sale_Date": "20220314",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-079"
+  },
+  {
+   "Deed_Book": "1992",
+   "Deed_Page": "235",
+   "OBJECTID": 9,
+   "Sale_Date": "20260402",
+   "Sale_Price": "260,000",
+   "TMS": "148-00-00-078"
+  },
+  {
+   "Deed_Book": "1648",
+   "Deed_Page": "42",
+   "OBJECTID": 10,
+   "Sale_Date": "20220304",
+   "Sale_Price": "100,000",
+   "TMS": "181-00-00-147"
+  },
+  {
+   "Deed_Book": "1224",
+   "Deed_Page": "181",
+   "OBJECTID": 11,
+   "Sale_Date": "20150821",
+   "Sale_Price": "78,500",
+   "TMS": "181-00-00-148"
+  },
+  {
+   "Deed_Book": "1583",
+   "Deed_Page": "56",
+   "OBJECTID": 12,
+   "Sale_Date": "20210615",
+   "Sale_Price": "125,000",
+   "TMS": "148-00-00-080"
+  },
+  {
+   "Deed_Book": "1697",
+   "Deed_Page": "224",
+   "OBJECTID": 13,
+   "Sale_Date": "20221130",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-011"
+  },
+  {
+   "Deed_Book": "1484",
+   "Deed_Page": "208",
+   "OBJECTID": 14,
+   "Sale_Date": "20191216",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-077"
+  },
+  {
+   "Deed_Book": "1819",
+   "Deed_Page": "148",
+   "OBJECTID": 15,
+   "Sale_Date": "20240216",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-081"
+  },
+  {
+   "Deed_Book": "1702",
+   "Deed_Page": "160",
+   "OBJECTID": 18,
+   "Sale_Date": "20220920",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-048"
+  },
+  {
+   "Deed_Book": "1228",
+   "Deed_Page": "291",
+   "OBJECTID": 19,
+   "Sale_Date": "20150423",
+   "Sale_Price": "10",
+   "TMS": "148-00-00-041"
+  },
+  {
+   "Deed_Book": "1104",
+   "Deed_Page": "71",
+   "OBJECTID": 22,
+   "Sale_Date": "20130212",
+   "Sale_Price": "5,300",
+   "TMS": "148-00-00-082"
+  },
+  {
+   "Deed_Book": "297",
+   "Deed_Page": "246",
+   "OBJECTID": 23,
+   "Sale_Date": "19930920",
+   "Sale_Price": "7,650",
+   "TMS": "148-00-00-045"
+  },
+  {
+   "Deed_Book": "1906",
+   "Deed_Page": "72",
+   "OBJECTID": 25,
+   "Sale_Date": "20250514",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-084"
+  },
+  {
+   "Deed_Book": "1815",
+   "Deed_Page": "45",
+   "OBJECTID": 26,
+   "Sale_Date": "20240419",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-010"
+  },
+  {
+   "Deed_Book": "1702",
+   "Deed_Page": "29",
+   "OBJECTID": 27,
+   "Sale_Date": "20221215",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-031"
+  },
+  {
+   "Deed_Book": "1653",
+   "Deed_Page": "200",
+   "OBJECTID": 28,
+   "Sale_Date": "20220407",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-074"
+  },
+  {
+   "Deed_Book": "1966",
+   "Deed_Page": "176",
+   "OBJECTID": 29,
+   "Sale_Date": "20251230",
+   "Sale_Price": "15",
+   "TMS": "148-00-00-072"
+  },
+  {
+   "Deed_Book": "1561",
+   "Deed_Page": "61",
+   "OBJECTID": 30,
+   "Sale_Date": "20210317",
+   "Sale_Price": "278,100",
+   "TMS": "148-00-00-071"
+  }
+ ],
+ "where": "(Sale_Date >= '19010101')"
+}

@@ -1,0 +1,31 @@
+source_id: sd.davison.recent_sales
+state: SD
+county_fips: "46035"
+# Davison County SD recent sales layer (1,201 'good' and the rejected rows on 2026-12-23): date,
+# price, seller, buyer, deed book and page of each recently sold parcel. The assessor's GOOD
+# SALES and REJECTED SALES layers: a rejected sale is a real transfer the assessor leaves out of
+# ratio studies (REJECT 1, kept as a fact). One DEED instrument per parcel, date and deed, linked
+# to the sd.davison.parcels key.
+api: arcgis
+layer_urls:
+  - https://gis.districtiii.org/server/rest/services/DAVISON_COUNTY_WEB_LAYERS1/MapServer/5
+  - https://gis.districtiii.org/server/rest/services/DAVISON_COUNTY_WEB_LAYERS1/MapServer/38
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, SALE_DATE, SALE_AMOUNT, SELLER, BUYER, BOOK, PAGE, REJECT]
+date_field: SALE_DATE
+uid: [PARCEL_ID, SALE_DATE, BOOK, PAGE]
+doc_type: DEED
+doc_type_raw: Davison County SD recorded sale
+consideration: SALE_AMOUNT
+facts: {sale_validity: REJECT}
+parties:
+  - {role: grantor, name: SELLER}
+  - {role: grantee, name: BUYER}
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "46035"}   # = sd.davison.parcels parcel_id
+terms:
+  url: https://gis.districtiii.org/server/rest/services/DAVISON_COUNTY_WEB_LAYERS1/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Davison County's web layers; the county's Property Information page (www.davisoncounty.org/property-information/) links the viewer gis.districtiii.org/DAVISON/ (research notes county_check13.md, entry 46035). Free, no login, token or fee. Service description and copyright text are empty (documentInfo Subject 'Davison County Web Viewer'); no data-sale or no-redistribution text found (read 2026-12-14). gis.districtiii.org/robots.txt and /llms.txt answer 404 (no rules); davisoncounty.org/robots.txt has only /wp-admin/ rules."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

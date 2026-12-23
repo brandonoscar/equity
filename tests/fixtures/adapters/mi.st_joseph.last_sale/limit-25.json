@@ -1,0 +1,131 @@
+{
+ "layer": "https://services5.arcgis.com/jvZ2ldpSLd1kK0tx/arcgis/rest/services/StJoeCoParcelsAGOWM/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "SSALEDATE": 1244433600000,
+   "Tax_ID": "001 001 001 00"
+  },
+  {
+   "OBJECTID": 2,
+   "SSALEDATE": 1230181200000,
+   "Tax_ID": "001 001 002 00"
+  },
+  {
+   "OBJECTID": 3,
+   "SSALEDATE": 1078722000000,
+   "Tax_ID": "001 001 002 10"
+  },
+  {
+   "OBJECTID": 4,
+   "SSALEDATE": 1230181200000,
+   "Tax_ID": "001 001 002 20"
+  },
+  {
+   "OBJECTID": 6,
+   "SSALEDATE": 1230181200000,
+   "Tax_ID": "001 001 003 00"
+  },
+  {
+   "OBJECTID": 8,
+   "SSALEDATE": 1283832000000,
+   "Tax_ID": "001 001 004 00"
+  },
+  {
+   "OBJECTID": 9,
+   "SSALEDATE": 1283832000000,
+   "Tax_ID": "001 001 005 00"
+  },
+  {
+   "OBJECTID": 10,
+   "SSALEDATE": 1042520400000,
+   "Tax_ID": "001 001 006 00"
+  },
+  {
+   "OBJECTID": 11,
+   "SSALEDATE": 943851600000,
+   "Tax_ID": "001 001 008 00"
+  },
+  {
+   "OBJECTID": 12,
+   "SSALEDATE": 1042520400000,
+   "Tax_ID": "001 001 009 00"
+  },
+  {
+   "OBJECTID": 13,
+   "SSALEDATE": 1244433600000,
+   "Tax_ID": "001 001 011 00"
+  },
+  {
+   "OBJECTID": 14,
+   "SSALEDATE": 1036645200000,
+   "Tax_ID": "001 002 001 00"
+  },
+  {
+   "OBJECTID": 15,
+   "SSALEDATE": 1529035200000,
+   "Tax_ID": "001 002 001 10"
+  },
+  {
+   "OBJECTID": 19,
+   "SSALEDATE": 1287979200000,
+   "Tax_ID": "001 002 002 00"
+  },
+  {
+   "OBJECTID": 20,
+   "SSALEDATE": 706593600000,
+   "Tax_ID": "001 002 003 00"
+  },
+  {
+   "OBJECTID": 21,
+   "SSALEDATE": 1222401600000,
+   "Tax_ID": "001 002 004 00"
+  },
+  {
+   "OBJECTID": 22,
+   "SSALEDATE": 1752465600000,
+   "Tax_ID": "001 002 004 10"
+  },
+  {
+   "OBJECTID": 23,
+   "SSALEDATE": 1150689600000,
+   "Tax_ID": "001 002 004 20"
+  },
+  {
+   "OBJECTID": 24,
+   "SSALEDATE": 1546923600000,
+   "Tax_ID": "001 002 004 30"
+  },
+  {
+   "OBJECTID": 25,
+   "SSALEDATE": 1185163200000,
+   "Tax_ID": "001 002 005 00"
+  },
+  {
+   "OBJECTID": 26,
+   "SSALEDATE": 1112587200000,
+   "Tax_ID": "001 002 007 00"
+  },
+  {
+   "OBJECTID": 27,
+   "SSALEDATE": 706593600000,
+   "Tax_ID": "001 002 008 00"
+  },
+  {
+   "OBJECTID": 28,
+   "SSALEDATE": 1229317200000,
+   "Tax_ID": "001 002 008 10"
+  },
+  {
+   "OBJECTID": 29,
+   "SSALEDATE": 433051200000,
+   "Tax_ID": "001 002 008 20"
+  },
+  {
+   "OBJECTID": 30,
+   "SSALEDATE": 975474000000,
+   "Tax_ID": "001 002 008 30"
+  }
+ ],
+ "where": "(SSALEDATE >= DATE '1901-01-01' AND SSALEDATE <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,29 @@
+source_id: ga.sumter.last_sale
+state: GA
+county_fips: "13261"
+# Sumter County GA parcel layer (the layer ga.sumter.parcels reads; 16,367 rows, 16,367 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is
+# M/D/YYYY text. One DEED instrument per parcel and sale date, the seller as grantor, the price
+# as consideration (0 or blank = none), linked to 13261-<PARCELID>: the ga.sumter.parcels key.
+# Read whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Sumter_Web_Map_WFL1/FeatureServer/2
+where: "SALEDATE > ' '"
+order_by: [FID]
+select: [FID, PARCELID, SALEDATE, SALEPRICE, GRANTOR]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+single_partition: true
+uid: [PARCELID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Sumter County GA assessor last sale
+consideration: SALEPRICE
+parties:
+  - {role: grantor, name: GRANTOR}
+parcel: {kind: pin, field: PARCELID, county_fips: "13261"}   # = ga.sumter.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fd3eecf2160740298477c6cb8e595f8a
+  summary: "ArcGIS Online item 'Sumter_Web_Map_WFL1' (owner Trudy_Umfuhrer), a public hosted feature service in the organization that also publishes the GMASS_* project and rural-land layers for Georgia county assessment offices; no login, token or fee. Item description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

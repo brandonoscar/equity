@@ -1,0 +1,27 @@
+source_id: sd.turner.recent_sales
+state: SD
+county_fips: "46125"
+# Turner County SD recent sales layer (723 rows on 2026-12-23): date, price, seller, buyer, deed
+# book and page of each recently sold parcel. One DEED instrument per parcel, date and deed,
+# linked to the sd.turner.parcels key.
+api: arcgis
+layer_url: https://gis.districtiii.org/server/rest/services/TURNER_COUNTY_LAYERS/MapServer/10
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_id, RS_DATE, RS_PRICE, SALE_SELLER_1, SALE_BUYER_1, SALE_BOOK_1,
+         SALE_PAGE_1]
+date_field: RS_DATE
+uid: [parcel_id, RS_DATE, SALE_BOOK_1, SALE_PAGE_1]
+doc_type: DEED
+doc_type_raw: Turner County SD recorded sale
+consideration: RS_PRICE
+parties:
+  - {role: grantor, name: SALE_SELLER_1}
+  - {role: grantee, name: SALE_BUYER_1}
+parcel: {kind: pin, field: parcel_id, county_fips: "46125"}   # = sd.turner.parcels parcel_id
+terms:
+  url: https://gis.districtiii.org/server/rest/services/TURNER_COUNTY_LAYERS/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Turner County's layers; the county Equalization page (turner.sdcounties.org/equalization.html) links the viewer gis.districtiii.org/turner (county research pass, 2026-12-15). Free, no login, token or fee. Service description and copyright text are empty; the county page has no sale, fee or redistribution text (read 2026-12-15). gis.districtiii.org/robots.txt answers 404 (no rules; 2026-12-16) and /llms.txt answers 404."
+  checked_on: 2026-12-16
+  robots_checked_on: 2026-12-16
+  cost_model: free

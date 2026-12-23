@@ -1,0 +1,26 @@
+source_id: tx.travis.last_sale
+state: TX
+county_fips: "48453"
+# Travis County TX parcel layer (the layer tx.travis.parcels reads; 373,683 rows, 360,384 with
+# deed_date on 2026-12-23): each parcel's latest sale as the layer carries it. deed_num is the
+# clerk's document number, deed_book_id / deed_book_page the older volume and page. Texas sale
+# prices are not public. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, linked to 48453-<PROP_ID>: the tx.travis.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer/0
+where: "deed_date >= DATE '1901-01-01' AND deed_date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PROP_ID, deed_date, deed_num, deed_book_id, deed_book_page]
+date_field: deed_date
+single_partition: true
+uid: [PROP_ID, deed_date]
+doc_type: DEED
+doc_type_raw: Travis County TX assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PROP_ID, county_fips: "48453"}   # = tx.travis.parcels parcel_id
+terms:
+  url: https://taxmaps.traviscountytx.gov/arcgis/rest/services/Parcels/MapServer
+  summary: "Travis County (TX) tax maps ArcGIS Server (taxmaps.traviscountytx.gov), Parcels MapServer layer 0; public, no login, token or fee. No copyright, licence or use-restriction text on the service, layer or item info (read 2026-11-25). taxmaps.traviscountytx.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free
