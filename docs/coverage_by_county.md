@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1555). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1562). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -59,7 +59,7 @@ Cost model as the source rows state it: free (1555). Adapters never log in or pa
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 17 | 33 | 11 | parcels (8), recorder (6), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 21 | 40 | 11 | parcels (8), recorder (6), sales (10), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -1620,9 +1620,13 @@ Cost model as the source rows state it: free (1555). Adapters never log in or pa
 | Clark County | 53011 | Other | `wa.clark.taxlot_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Cowlitz County | 53015 | Recorder index | `wa.cowlitz.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Douglas County | 53017 | Recorder index | `wa.douglas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Douglas County | 53017 | Sales / transfers | `wa.douglas.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
+| Ferry County | 53019 | Sales / transfers | `wa.ferry.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Garfield County | 53023 | Recorder index | `wa.garfield.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Garfield County | 53023 | Sales / transfers | `wa.garfield.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Grant County | 53025 | Parcels / owners | `wa.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 53025 | Sales / transfers | `wa.grant.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Grays Harbor County | 53027 | Sales / transfers | `wa.grays_harbor.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Island County | 53029 | Parcels / owners | `wa.island.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | King County | 53033 | Tax | `wa.king.rp_tax_receivables` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | King County | 53033 | Tax | `wa.king.tax_foreclosure_parcels` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1636,10 +1640,13 @@ Cost model as the source rows state it: free (1555). Adapters never log in or pa
 | Kitsap County | 53035 | Parcels / owners | `wa.kitsap.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kitsap County | 53035 | Other | `wa.kitsap.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lincoln County | 53043 | Recorder index | `wa.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lincoln County | 53043 | Sales / transfers | `wa.lincoln.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
+| Pacific County | 53049 | Sales / transfers | `wa.pacific.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Pend Oreille County | 53051 | Recorder index | `wa.pend_oreille.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pierce County | 53053 | Parcels / owners | `wa.pierce.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Other | `wa.pierce.permits` | api | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Other | `wa.tacoma.code_violations` | arcgis | free | by hand |  |  |  |  |  |
+| Skamania County | 53059 | Sales / transfers | `wa.skamania.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Snohomish County | 53061 | Parcels / owners | `wa.snohomish.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Snohomish County | 53061 | Court cases | `wa.snohomish.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Snohomish County | 53061 | Other | `wa.everett.business_licenses` | api | free | by hand |  |  |  |  |  |

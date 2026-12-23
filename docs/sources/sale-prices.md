@@ -249,7 +249,8 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 
 Not wired: `va.fairfax.real_estate_sales` (no run has a Fairfax owner layer),
 `wa.benton.sales_history` (no Benton owner layer) and `wa.clark.taxlot_sales` (keyed to
-`wa.statewide.parcels`, which no run reads as owners). These configs did not change, so no
+`wa.statewide.parcels`, which no run reads as owners). The seven `wa.<county>.property_sales`
+(TaxSifter) wait for a parcel layer of their counties. These configs did not change, so no
 live fetch was made for them.
 
 ## Batch 2: county layers checked and not mapped

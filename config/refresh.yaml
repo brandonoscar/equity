@@ -185,6 +185,14 @@ rules:
             nv.humboldt.assessor_roll, nv.lander.assessor_roll]
     every_hours: 720
     mode: rebuild
+  # Assessor's sales by parcel from Washington TaxSifter sites (equity.adapters.taxsifter): one
+  # search a year, 50 rows a page, up to an hour or so a county; prices and document numbers are
+  # filled in later, so all of it is read again monthly.
+  - match: [wa.douglas.property_sales, wa.ferry.property_sales, wa.garfield.property_sales,
+            wa.grays_harbor.property_sales, wa.lincoln.property_sales,
+            wa.pacific.property_sales, wa.skamania.property_sales]
+    every_hours: 720
+    mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
   - match: [ky.jefferson.commissioner_sale_results]
     every_hours: 168

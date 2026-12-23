@@ -31,6 +31,9 @@ Config keys:
                       equity.adapters.gsa_search). With date_fields: [first,
                       last] (the form's date fields) one search per calendar year from
                       first_day (YYYY-MM-DD); without, one partition
+                      or taxsifter (+ url: a county's TaxSifter assessor site, first_day): its
+                      Sales Search, one search per calendar year
+                      (equity.adapters.taxsifter)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -166,6 +169,8 @@ Config keys:
                       pages by offset over a full scan (MassGIS took about 50 seconds a
                       page at offset 5,000 on 2026-12-10; an id window about 2)
   uid                 field (or list of fields joined with '-') unique within the dataset
+  number              field holding the recording number, kept as instrument_number (default,
+                      and when it is blank: the whole uid)
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
   doc_type_raw        constant label, or {field: name or [names]: the first filled}, or
@@ -345,6 +350,7 @@ from equity.adapters.state_parcels import (
     normalized_address,
     parcel_config,
 )
+from equity.adapters.taxsifter import export_sales
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
@@ -357,10 +363,11 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
-            "listing": ("url", "parser"), "gsa_export": ("url", "export")}  # fmt: skip
+            "listing": ("url", "parser"), "gsa_export": ("url", "export"),
+            "taxsifter": ("url", "first_day")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html", "gsa_export": "html"}  # fmt: skip
+          "listing": "html", "gsa_export": "html", "taxsifter": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1153,7 +1160,7 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        if client is None and self.api == "gsa_export":
+        if client is None and self.api in ("gsa_export", "taxsifter"):
             client = session_client(ua)
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
 
@@ -1188,7 +1195,7 @@ class LienAdapter(Adapter):
             return f"{self.config['portal']}/datastore/{self.config['resource_id']}"
         if self.api == "arcgis":
             return str(self.config.get("layer_url") or self.config["layer_urls"][0])
-        if self.api in (*FILE_APIS, "listing", "gsa_export"):
+        if self.api in (*FILE_APIS, "listing", "gsa_export", "taxsifter"):
             return str(self.config["url"])
         if self.api == "carto":
             return f"{self.config['carto']}?table={self.config['table']}"
@@ -1243,7 +1250,7 @@ class LienAdapter(Adapter):
         if self.api == "gsa_export" and not self.config.get("date_fields"):
             yield {"file": "all"}
             return
-        if self.api == "gsa_export":
+        if self.api in ("gsa_export", "taxsifter"):
             start = date.fromisoformat(str(self.config["first_day"]))
             for y in range(start.year, datetime.now(UTC).year + 1):
                 yield {"from": str(max(start, date(y, 1, 1))), "to": f"{y + 1}-01-01"}
@@ -1580,7 +1587,7 @@ class LienAdapter(Adapter):
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
-        elif self.api in ("csv", "gsa_export"):
+        elif self.api in ("csv", "gsa_export", "taxsifter"):
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
@@ -1696,7 +1703,7 @@ class LienAdapter(Adapter):
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
             return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
-        if self.api == "gsa_export":
+        if self.api in ("gsa_export", "taxsifter"):
             return self._gsa_export(request.params)
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
@@ -1753,16 +1760,25 @@ class LienAdapter(Adapter):
                        "application/json")  # fmt: skip
 
     def _gsa_export(self, params: Mapping[str, str]) -> Fetched:
-        """One search of a GSA records site, whole: the config's filters and, for a year's
-        partition, its first and last day. Only the `select` columns are kept."""
+        """One search of a GSA records or TaxSifter site, whole: the config's filters and, for a
+        year's partition, its first and last day. Only the `select` columns are kept."""
         cfg, limit = self.config, params.get("limit")
         search = {str(k): str(v) for k, v in (cfg.get("search") or {}).items()}
         if cfg.get("date_fields") and "from" in params:
             first, last = (str(f) for f in cfg["date_fields"])
             end = date.fromisoformat(params["to"]) - timedelta(days=1)  # both days are included
             search |= {first: params["from"], last: str(end)}
-        found = export_csv(self.client, self.base_url, str(cfg["export"]), search,
-                             pages=cfg.get("read") == "pages")  # fmt: skip
+        if self.api == "taxsifter":
+            search = {"from": params["from"], "to": params["to"]}
+            end = min(
+                date.fromisoformat(params["to"]) - timedelta(days=1), datetime.now(UTC).date()
+            )
+            found = export_sales(
+                self.client, self.base_url, date.fromisoformat(params["from"]), end
+            )
+        else:
+            found = export_csv(self.client, self.base_url, str(cfg["export"]), search,
+                               pages=cfg.get("read") == "pages")  # fmt: skip
         rows = self._file_rows(found.content) if found.content else []
         keep = [str(f) for f in cfg.get("select") or ()]
         absent = sorted(f for f in keep if rows and f not in rows[0])
@@ -1954,8 +1970,10 @@ class LienAdapter(Adapter):
             if premises_row is not None:
                 yield NormalizedRow("address", premises_row)
             yield ctx.fact(
-                "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
-                book=book, page=page, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
+                "instrument", instrument_uid=uid,
+                instrument_number=_text(first.get(cfg.get("number") or "")) or uid_raw,
+                book_type=None, book=book, page=page, doc_type_raw=doc_raw,
+                doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,

@@ -2563,7 +2563,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels", "wa.pierce.parcels"],
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
-           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
+           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer. Nor
+           # are the TaxSifter sales (Douglas, Ferry, Garfield, Grays Harbor, Lincoln, Pacific
+           # and Skamania wa.<county>.property_sales) until those counties have one.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,

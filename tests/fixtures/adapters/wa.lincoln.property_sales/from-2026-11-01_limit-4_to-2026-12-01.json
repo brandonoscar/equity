@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "0.00000",
+   "city": "Odessa",
+   "date": "2026-11-30",
+   "document_number": "504280",
+   "document_type": "",
+   "parcel_number": "0502019005000",
+   "price": "15000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 13BA83",
+   "unnumbered_parcel": "",
+   "zip": "99159"
+  },
+  {
+   "acres": "160.00000",
+   "city": "Odessa",
+   "date": "2026-11-30",
+   "document_number": "504295",
+   "document_type": "",
+   "parcel_number": "2133028200000",
+   "price": "0",
+   "statecode": "83 - Resource - Agriculture Cu",
+   "street": "TESTOWNER 63D7F6",
+   "unnumbered_parcel": "",
+   "zip": "99159"
+  },
+  {
+   "acres": "79.00000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "504295",
+   "document_type": "",
+   "parcel_number": "2133020800020",
+   "price": "0",
+   "statecode": "83 - Resource - Agriculture Cu",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "79.00000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "504295",
+   "document_type": "",
+   "parcel_number": "2133020800010",
+   "price": "0",
+   "statecode": "83 - Resource - Agriculture Cu",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-01",
+  "to": "2026-12-01"
+ },
+ "url": "https://lincolnwa-taxsifter.publicaccessnow.com"
+}
