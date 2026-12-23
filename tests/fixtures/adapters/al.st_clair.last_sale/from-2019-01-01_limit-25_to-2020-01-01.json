@@ -1,0 +1,256 @@
+{
+ "layer": "https://web3.kcsgis.com/kcsgis/rest/services/StClair/Public/MapServer/57",
+ "rows": [
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "11592",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 25,
+   "PARCELID": "3105220001009007",
+   "SALE_DATE": 1569477600000,
+   "SALE_PRICE": 163650.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "11864",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 30,
+   "PARCELID": "2909301000022000",
+   "SALE_DATE": 1569909600000,
+   "SALE_PRICE": 160000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "7272",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 46,
+   "PARCELID": "2703070000057013",
+   "SALE_DATE": 1561356000000,
+   "SALE_PRICE": 16000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "3778",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 48,
+   "PARCELID": "2703070000057014",
+   "SALE_DATE": 1550296800000,
+   "SALE_PRICE": 18000.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "4159",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 82,
+   "PARCELID": "3108280002009000",
+   "SALE_DATE": 1554962400000,
+   "SALE_PRICE": 150000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "897",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 115,
+   "PARCELID": "3108280002006000",
+   "SALE_DATE": 1548828000000,
+   "SALE_PRICE": 60890.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "13023",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 140,
+   "PARCELID": "2909290001024007",
+   "SALE_DATE": 1571637600000,
+   "SALE_PRICE": 180000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "10539",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 211,
+   "PARCELID": "2606140001009001",
+   "SALE_DATE": 1566799200000,
+   "SALE_PRICE": 54090.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "8318",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 233,
+   "PARCELID": "2905150001013042",
+   "SALE_DATE": 1562738400000,
+   "SALE_PRICE": 18000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "11820",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 263,
+   "PARCELID": "2807254001002005",
+   "SALE_DATE": 1568354400000,
+   "SALE_PRICE": 180000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "1446",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 284,
+   "PARCELID": "2409300001041015",
+   "SALE_DATE": 1549864800000,
+   "SALE_PRICE": 175760.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "15463",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 360,
+   "PARCELID": "2409290000031000",
+   "SALE_DATE": 1577080800000,
+   "SALE_PRICE": 155000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "12248",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 454,
+   "PARCELID": "1609310003034000",
+   "SALE_DATE": 1570600800000,
+   "SALE_PRICE": 18000.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "2554",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 460,
+   "PARCELID": "2605150001012040",
+   "SALE_DATE": 1551420000000,
+   "SALE_PRICE": 127090.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "12335",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 465,
+   "PARCELID": "2605161001035002",
+   "SALE_DATE": 1569391200000,
+   "SALE_PRICE": 94500.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "5647",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 477,
+   "PARCELID": "2902040001017005",
+   "SALE_DATE": 1557900000000,
+   "SALE_PRICE": 189000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "13629",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 494,
+   "PARCELID": "3102030001001034",
+   "SALE_DATE": 1572588000000,
+   "SALE_PRICE": 218000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "9867",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 525,
+   "PARCELID": "2601020001009054",
+   "SALE_DATE": 1566194400000,
+   "SALE_PRICE": 137000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "15438",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 618,
+   "PARCELID": "2606140002041000",
+   "SALE_DATE": 1576735200000,
+   "SALE_PRICE": 350000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "4336",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 627,
+   "PARCELID": "2605161001034000",
+   "SALE_DATE": 1551852000000,
+   "SALE_PRICE": 60870.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "7740",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 662,
+   "PARCELID": "2807260001024002",
+   "SALE_DATE": 1561701600000,
+   "SALE_PRICE": 392000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "6395",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 682,
+   "PARCELID": "2905150001013078",
+   "SALE_DATE": 1552543200000,
+   "SALE_PRICE": 299000.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "4361",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 788,
+   "PARCELID": "2602030002015000",
+   "SALE_DATE": 1554789600000,
+   "SALE_PRICE": 151500.0,
+   "SaleType": 1
+  },
+  {
+   "GOOD_SALE": " ",
+   "LAST_DEED1": "1090",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 855,
+   "PARCELID": "2701020000040005",
+   "SALE_DATE": 1549260000000,
+   "SALE_PRICE": 11000.0,
+   "SaleType": 0
+  },
+  {
+   "GOOD_SALE": "Y",
+   "LAST_DEED1": "10477",
+   "LAST_DEED_": "2019",
+   "OBJECTID": 953,
+   "PARCELID": "2605161001035011",
+   "SALE_DATE": 1566799200000,
+   "SALE_PRICE": 157000.0,
+   "SaleType": 1
+  }
+ ],
+ "where": "(SALE_PRICE > 0 AND SALE_DATE >= DATE '2016-12-11') AND SALE_DATE >= DATE '2019-01-01' AND SALE_DATE < DATE '2020-01-01'"
+}
