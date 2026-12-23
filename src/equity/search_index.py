@@ -205,6 +205,11 @@ CREATE TABLE IF NOT EXISTS ownership_sales (source_id VARCHAR, parcel_uid VARCHA
 -- market_estimate, sale_price, broker_opinion), as given, never adjusted.
 CREATE TABLE IF NOT EXISTS value_estimates (source_id VARCHAR, parcel_uid VARCHAR,
     basis VARCHAR, provider VARCHAR, as_of DATE, value DECIMAL(14,2));
+-- What a recorded judgment's index entry says it is (judgment_lien_filing.judgment_class, V0061,
+-- config/judgment_classes.yaml): state or federal money judgment, judgment lien, criminal case's
+-- fines and costs, ..., or unclear. Only sources a rule set covers have rows.
+CREATE TABLE IF NOT EXISTS judgment_classes (source_id VARCHAR, instrument_uid VARCHAR,
+    judgment_class VARCHAR);
 -- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
 -- V0048): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
@@ -761,7 +766,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
-             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
+             ("instrument_facts", "instrument_uid"), ("judgment_classes", "instrument_uid"),
+             ("bankruptcy_events", "case_uid"),
              ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
@@ -1244,6 +1250,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
+    "judgment_classes": ("judgment_lien_filing", ("source_id", "instrument_uid",
+                         "judgment_class"), ("judgment_class",)),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
     "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
@@ -1266,7 +1274,7 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
 }  # fmt: skip
 # Lake tables rules write after a source's build (not in its _counts.json, and not part of its
 # version): their supplements load whenever the files a table reads change (Source.stamp).
-RULE_TABLES = frozenset({"instrument_case", "rule_output"})
+RULE_TABLES = frozenset({"instrument_case", "judgment_lien_filing", "rule_output"})
 # Supplements that read only some files of their lake table (by file name).
 SUPPLEMENT_FILES: dict[str, str] = {"court_land": "court_land.parquet"}
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the

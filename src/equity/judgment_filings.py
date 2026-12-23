@@ -6,7 +6,7 @@ config/judgment_filings.yaml.
     uv run python -m equity.judgment_filings backfill                # write them into the lake
     uv run python -m equity.judgment_filings backfill --source fl.putnam.or
 
-Rule judgment_filings.recorded_judgment, version 2:
+Rule judgment_filings.recorded_judgment, version 3:
   * An instrument row of a listed source whose doc_type_raw is listed (compared upper-cased
     with runs of whitespace as one space; then with trailing digits removed) is one filing:
     county_fips = the row's jurisdiction (5 digits; any other jurisdiction gives no row),
@@ -20,6 +20,11 @@ Rule judgment_filings.recorded_judgment, version 2:
     same source with the kind's ref_type (renewal, revival: extends; assignment: assigns),
     judgment_uid = that ref's to_uid, one row per cited record. No citation: no row (the
     document is not tied to a judgment by its name or anything else).
+  * judgment_class (V0061) is what the index entry prints the judgment to be, by the first
+    rule of config/judgment_classes.yaml (chosen by the source_id's prefix) that matches its
+    document type or its index text; no rule matches: unclear. A source no rule set covers:
+    NULL. An entry of a family-court case (data minimization), or one whose text says it is a
+    release, gives no row (class: drop).
   * Provenance columns are the instrument row's: the filing is the same record, restated.
   * Nothing is inferred: no link to a court case, no lien claimed, satisfactions and
     releases not listed (no index here cites the judgment they end in a way this reads).
@@ -37,6 +42,7 @@ import re
 import sys
 import tempfile
 from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -47,16 +53,19 @@ from equity.config import _load
 from equity.schema.enums import VOCABULARIES
 
 CONFIG = "judgment_filings.yaml"
+CLASSES = "judgment_classes.yaml"
 LAKE = Path("data/lake")
 RULE_ID = "judgment_filings.recorded_judgment"
-RULE_VERSION = "2"
+RULE_VERSION = "3"
 # Kinds that act on an earlier judgment: the instrument_ref type that ties the document to it.
 CITED_BY = {"renewal": "extends", "revival": "extends", "assignment": "assigns"}
 REF_COLS = ("from_uid", "to_uid", "ref_type")
 PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
               "retrieved_at", "content_sha256")  # fmt: skip
 INSTRUMENT_COLS = ("instrument_uid", "instrument_number", "book_type", "book", "page",
-                   "doc_type_raw", "recorded_on", *PROVENANCE)  # fmt: skip
+                   "doc_type_raw", "recorded_on", "legal_desc_raw", *PROVENANCE)  # fmt: skip
+UNCLEAR = "unclear"  # the entry does not say which kind of judgment it is
+DROP = "drop"  # a rule's outcome: the entry is no filing here (family court, releases)
 _FIPS = re.compile(r"\d{5}")
 _DIGITS = re.compile(r"\d+$")
 
@@ -99,6 +108,48 @@ def kind_for(raw: str | None, codes: Mapping[str, str]) -> str | None:
     return codes.get(stripped) if stripped and stripped != key else None
 
 
+@dataclass(frozen=True)
+class ClassRule:
+    """One line of a rule set: outcome (a judgment_class or DROP) when `pattern` is found in
+    the entry's document type (field type) or its index text (field text)."""
+
+    outcome: str
+    field: str
+    pattern: re.Pattern[str]
+
+
+def parse_classes(data: Mapping[str, Any]) -> dict[str, tuple[ClassRule, ...]]:
+    """{source_id prefix: rules in order}; raises on an unknown class or field."""
+    classes = (*VOCABULARIES[("judgment_lien_filing", "judgment_class")], DROP)
+    out: dict[str, tuple[ClassRule, ...]] = {}
+    for prefix, rules in (data.get("rule_sets") or {}).items():
+        parsed = []
+        for r in rules:
+            if r["class"] not in classes or r["in"] not in ("type", "text"):
+                raise ValueError(f"{CLASSES}: {prefix}: bad rule {r!r}")
+            parsed.append(ClassRule(r["class"], r["in"], re.compile(r["pattern"])))
+        out[str(prefix)] = tuple(parsed)
+    return out
+
+
+@cache
+def load_classes(config_dir: Path | None = None) -> dict[str, tuple[ClassRule, ...]]:
+    return parse_classes(_load(CLASSES, config_dir))
+
+
+def judgment_class(row: Mapping[str, Any],
+                   rule_sets: Mapping[str, tuple[ClassRule, ...]]) -> str | None:  # fmt: skip
+    """What the entry prints the judgment to be: a judgment_class, DROP, UNCLEAR when no rule
+    of its rule set matches, or None when no rule set covers the source."""
+    source_id = str(row.get("source_id") or "")
+    rules = next((r for p, r in rule_sets.items() if source_id.startswith(p)), None)
+    if rules is None:
+        return None
+    printed = {"type": norm(str(row.get("doc_type_raw") or "")),
+               "text": norm(str(row.get("legal_desc_raw") or ""))}  # fmt: skip
+    return next((r.outcome for r in rules if r.pattern.search(printed[r.field])), UNCLEAR)
+
+
 def index_reference(row: Mapping[str, Any]) -> str | None:
     parts = []
     book, page = row.get("book"), row.get("page")
@@ -124,10 +175,13 @@ def filings(
     instruments: Iterable[Mapping[str, Any]],
     config: Mapping[str, Mapping[str, str]],
     refs: Mapping[tuple[str, str], list[str]] | None = None,
+    classes: Mapping[str, tuple[ClassRule, ...]] | None = None,
 ) -> Iterator[dict[str, Any]]:
     """judgment_lien_filing rows (without row_id and load columns) for instrument rows; refs
-    (cited()) ties a renewal, revival or assignment to the judgment it cites."""
+    (cited()) ties a renewal, revival or assignment to the judgment it cites; classes are the
+    shipped rule sets unless given."""
     seen: set[tuple[str, str]] = set()
+    rule_sets = load_classes() if classes is None else classes
     for row in instruments:
         codes = config.get(str(row.get("source_id")))
         if codes is None:
@@ -139,6 +193,9 @@ def filings(
             continue
         if not uid:
             continue
+        label = judgment_class(row, rule_sets)
+        if label == DROP:
+            continue
         ref_type = CITED_BY.get(kind)
         targets = [uid] if ref_type is None else (refs or {}).get((uid, ref_type), [])
         for judgment_uid in targets:
@@ -147,7 +204,7 @@ def filings(
             seen.add((judgment_uid, uid))
             yield {"judgment_uid": judgment_uid, "county_fips": county, "venue": "land_records",
                    "filing_kind": kind, "filed_on": row["recorded_on"], "instrument_uid": uid,
-                   "index_reference": index_reference(row),
+                   "judgment_class": label, "index_reference": index_reference(row),
                    **{k: row[k] for k in PROVENANCE}}  # fmt: skip
 
 
@@ -206,32 +263,34 @@ def backfill(lake: Path = LAKE, only: list[str] | None = None,
     config = load()
     written: dict[str, int] = {}
     reader = duckdb.connect()
-    for source_id in sorted(only or config):
-        if source_id not in config:
-            raise SystemExit(f"{source_id}: not in config/{CONFIG}")
-        out_dir = lake / source_id / "judgment_lien_filing"
-        refs = (
-            lake_refs(reader, lake, source_id)
-            if set(config[source_id].values()) & set(CITED_BY)
-            else {}
-        )
-        for part in parts(lake, source_id):
-            rows = list(filings(_read(reader, part), config, refs))
-            target = out_dir / part.name
-            if not rows:
-                target.unlink(missing_ok=True)
-                continue
-            with tempfile.TemporaryDirectory(prefix="equity-jlf-") as tmp:
-                con = connect(str(Path(tmp) / "w.duckdb"))
-                migrate(con, system_clock)
-                load_bulk(con, "judgment_lien_filing", rows, system_clock)
+    with tempfile.TemporaryDirectory(prefix="equity-jlf-") as tmp:
+        writer = connect(str(Path(tmp) / "w.duckdb"))  # one migrated database, emptied per part
+        migrate(writer, system_clock)
+        for source_id in sorted(only or config):
+            if source_id not in config:
+                raise SystemExit(f"{source_id}: not in config/{CONFIG}")
+            out_dir = lake / source_id / "judgment_lien_filing"
+            refs = (
+                lake_refs(reader, lake, source_id)
+                if set(config[source_id].values()) & set(CITED_BY)
+                else {}
+            )
+            for part in parts(lake, source_id):
+                rows = list(filings(_read(reader, part), config, refs))
+                target = out_dir / part.name
+                if not rows:
+                    target.unlink(missing_ok=True)
+                    continue
+                writer.execute("DELETE FROM judgment_lien_filing")
+                load_bulk(writer, "judgment_lien_filing", rows, system_clock)
                 out_dir.mkdir(parents=True, exist_ok=True)
-                sql = (f"COPY (SELECT * FROM judgment_lien_filing ORDER BY row_id) TO "  # noqa: S608
-                       f"'{target.as_posix()}' (FORMAT parquet, COMPRESSION zstd)")  # fmt: skip
-                con.execute(sql)
-                con.close()
-            written[source_id] = written.get(source_id, 0) + len(rows)
-        log(f"{source_id}: {written.get(source_id, 0)} filings")
+                writer.execute(
+                    f"COPY (SELECT * FROM judgment_lien_filing ORDER BY row_id) TO "  # noqa: S608
+                    f"'{target.as_posix()}' (FORMAT parquet, COMPRESSION zstd)"
+                )
+                written[source_id] = written.get(source_id, 0) + len(rows)
+            log(f"{source_id}: {written.get(source_id, 0)} filings")
+        writer.close()
     return written
 
 

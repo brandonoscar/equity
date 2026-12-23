@@ -765,6 +765,10 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY c.filed_on DESC NULLS LAST, c.case_uid
     """, [source_id, party_id])  # fmt: skip
     add_case_obligors(con, source_id, e.cases)
+    classes = judgment_classes(con, [(source_id, d["instrument_uid"]) for d in e.documents])
+    for d in e.documents:
+        if (source_id, d["instrument_uid"]) in classes:
+            d["judgment_class"] = classes[(source_id, d["instrument_uid"])]
     links = case_links(con, [(source_id, d["instrument_uid"]) for d in e.documents])
     for d in e.documents:
         d["linked_cases"] = links.get((source_id, d["instrument_uid"]), [])
@@ -866,6 +870,23 @@ def court_land_facts(con: duckdb.DuckDBPyConnection,
         j[key] = json.loads(r["result"])
         j["refs"].append(f"court_land:{r['row_id']}")
     return {c: list(js.values()) for c, js in out.items()}
+
+
+def judgment_classes(
+    con: duckdb.DuckDBPyConnection, docs: Iterable[tuple[str, str]]
+) -> dict[tuple[str, str], str]:
+    """{(source_id, instrument_uid): judgment_class} of the recorded judgments among docs whose
+    index entry says what they are (config/judgment_classes.yaml): state_money_judgment,
+    federal_money_judgment, judgment_lien, tax_lien, other_lien, criminal_case_judgment, or
+    unclear. A document without one has no labelling rule; it is not shown to be of any kind."""
+    want = {(s, u) for s, u in docs if s and u}
+    if not want or not _has(con, "judgment_classes"):
+        return {}
+    rows = _rows(con, f"""
+        SELECT DISTINCT source_id, instrument_uid, judgment_class FROM judgment_classes
+        WHERE instrument_uid IN {_in(u for _s, u in want)}""", [])  # noqa: S608  # fmt: skip
+    return {(r["source_id"], r["instrument_uid"]): str(r["judgment_class"]) for r in rows
+            if (r["source_id"], r["instrument_uid"]) in want}  # fmt: skip
 
 
 def case_links(
@@ -1162,6 +1183,7 @@ def show_parcel(
                 f"{name} ({r['role']})"
             )
     docs = []
+    classes = judgment_classes(con, inst)
     hidden = restricted_sources()  # restricted debt kinds: listed, flagged, parties withheld
     for x in links:
         d = inst.get((x["source_id"], x["instrument_uid"]))
@@ -1180,6 +1202,7 @@ def show_parcel(
                 # as the source gives them; a declared outstanding mortgage is shown, never
                 # netted from equity (only recorded open mortgages are)
                 "facts": facts.get(key, {}),
+                **({"judgment_class": classes[key]} if key in classes else {}),
             }
         )
     docs.sort(key=lambda d: (d["recorded_on"] is None, -(d["recorded_on"].toordinal())

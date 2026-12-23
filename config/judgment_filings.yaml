@@ -181,3 +181,55 @@ sources:
   ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
   tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  # West Virginia: a judgment is docketed with the county clerk, whose judgment lien docket
+  # makes the lien good against a buyer of land (W. Va. Code 38-3-5 to 38-3-7). Owner ruling
+  # 2026-12-23: count every recorded judgment and label its exact type
+  # (config/judgment_classes.yaml; much of what these clerks file as JUDGMENT is a criminal
+  # case's fines and costs). Not listed: affidavits, amendments, vacating orders, executions,
+  # abstracts of orders, Ritchie's D/JUDGMENT and assignments (they cite no judgment).
+  wv.boone.recorder_index: {JUDGMENT: docketed, JUDGMENT NO FEE: docketed}
+  wv.brooke.recorder_index: {JUDGEMENT NO FEE: docketed, "JUDGEMENT-PROSECUTING ATT": docketed,
+                             JUDGMENT: docketed}
+  wv.cabell.recorder_index: {JUDGMENT: docketed}
+  wv.doddridge.recorder_index: {JUDGMENT LIEN: docketed}
+  wv.fayette.recorder_index: {JUDGEMENT: docketed, JUDGEMENT NO FEE: docketed}
+  wv.gilmer.recorder_index: {JUDGEMENT NO FEE: docketed, "JUDGEMENT-PROSECUTING ATT": docketed,
+                             JUDGMENT: docketed}
+  wv.grant.recorder_index: {JUDGMENT: docketed, "JUDGMENT (NO FEE)": docketed}
+  wv.greenbrier.recorder_index: {JUDGMENT: docketed, JUDGMENT NO FEE: docketed}
+  wv.hancock.recorder_index: {IRS JUDGMNT: docketed, JUDGE NO FE: docketed, JUDGMENT: docketed}
+  wv.jefferson.recorder_index: {JUDGEMENT: docketed, JUDGEMENT ORDER: docketed}
+  wv.lewis.recorder_index: {JUDGMENT: docketed, JUDGMENT BACK INDEXED DOCUMENT: docketed,
+                            JUDGMENT NO FEE: docketed}
+  wv.lincoln.recorder_index: {CIRCUIT COURT ORDER JUDGMENT: docketed, JUDGEMENT NO FEE: docketed,
+                              JUDGMENT: docketed}
+  wv.logan.recorder_index: {JUDGMENT: docketed, JUDGNOFEE: docketed}
+  wv.marion.recorder_index: {JUDGEMENT: docketed, JUDGMENT NC: docketed}
+  wv.marshall.recorder_index: {JUDGEMENTS: docketed, STATE JUDGEMENTS: docketed,
+                               STATE JUDGEMENTS WITH FEE: docketed}
+  wv.mason.recorder_index: {JUDGMENT LIEN: docketed, JUDGMENT LIEN NO FEE: docketed}
+  wv.mineral.recorder_index: {"JUDGMENT,TAX LIENS": docketed}
+  wv.mingo.recorder_index: {JUDGMENT: docketed}
+  wv.nicholas.recorder_index: {JUDGMENT: docketed, JUDGMENT ORDER: docketed}
+  wv.ohio.recorder_index: {JUDGEMENT STATE TAX: docketed, JUDGMENT EMPLOYM SERVICES: docketed,
+                           JUDGMENT LIEN: docketed}
+  wv.pendleton.recorder_index: {JUDGEMENT: docketed, STATE JUDGEMENTS: docketed,
+                                STATE JUDGEMENTS WITH FEE: docketed}
+  wv.pleasants.recorder_index: {JUDGMENT: docketed}
+  wv.pocahontas.recorder_index: {JUDGMENT: docketed, JUDGMENT NO CHARGE: docketed,
+                                 STATE OF WV JUDGMENT: docketed}
+  wv.preston.recorder_index: {CIRCUIT COURT ORDER JUDG: docketed, "JUDGEMENT -NO FEE": docketed,
+                              JUDGMENT: docketed}
+  wv.randolph.recorder_index: {CIRCUIT COURT ORDER JUDGMENT: docketed, JUDGEMENT: docketed,
+                               JUDGEMENT NO FEE: docketed}
+  wv.ritchie.recorder_index: {"JUDG/LIEN": docketed, "JUDG/LN NC": docketed, JUDGEMENT: docketed,
+                              JUDGMENT: docketed}
+  wv.roane.recorder_index: {JUDGMENT: docketed}
+  wv.summers.recorder_index: {COURT ORDER JUDGMENT: docketed, JUDGMENT: docketed}
+  wv.taylor.recorder_index: {JUDGEMENT NO FEE: docketed, "JUDGEMENT-PROSECUTING ATT": docketed,
+                             JUDGMENT: docketed}
+  wv.tucker.recorder_index: {JUDGMENT LIEN: docketed}
+  wv.tyler.recorder_index: {"JUDGEMENTS, ABSTRACTS": docketed}
+  wv.wayne.recorder_index: {JUDGMENT LIEN: docketed}
+  wv.wirt.recorder_index: {JUDGMENT: docketed}
+  wv.wood.recorder_index: {COUNTY JUDGMENT LIEN: docketed, JUDGMENT LIEN: docketed}
