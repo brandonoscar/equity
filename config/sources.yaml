@@ -405,6 +405,49 @@ sc.greenwood.recorder_index:
 wa.cowlitz.recorder_index:
   min_interval_s: 2.0
 
+# Washington State Archives Digital Archives land records (src/equity/adapters/
+# wa_digital_archives.py): one search and its results pages per year and name prefix.
+wa.adams.archive_land_records:
+  min_interval_s: 2.0
+wa.klickitat.archive_land_records:
+  min_interval_s: 2.0
+wa.benton.archive_land_records:
+  min_interval_s: 2.0
+wa.clallam.archive_land_records:
+  min_interval_s: 2.0
+wa.clark.archive_land_records:
+  min_interval_s: 2.0
+wa.franklin.archive_land_records:
+  min_interval_s: 2.0
+wa.grays_harbor.archive_land_records:
+  min_interval_s: 2.0
+wa.island.archive_land_records:
+  min_interval_s: 2.0
+wa.jefferson.archive_land_records:
+  min_interval_s: 2.0
+wa.lewis.archive_land_records:
+  min_interval_s: 2.0
+wa.mason.archive_land_records:
+  min_interval_s: 2.0
+wa.okanogan.archive_land_records:
+  min_interval_s: 2.0
+wa.pacific.archive_land_records:
+  min_interval_s: 2.0
+wa.pierce.archive_land_records:
+  min_interval_s: 2.0
+wa.snohomish.archive_land_records:
+  min_interval_s: 2.0
+wa.spokane.archive_land_records:
+  min_interval_s: 2.0
+wa.thurston.archive_land_records:
+  min_interval_s: 2.0
+wa.walla_walla.archive_land_records:
+  min_interval_s: 2.0
+wa.whatcom.archive_land_records:
+  min_interval_s: 2.0
+wa.whitman.archive_land_records:
+  min_interval_s: 2.0
+
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
 de.sussex.recorder_index:

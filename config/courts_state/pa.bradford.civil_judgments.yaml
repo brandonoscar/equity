@@ -10,7 +10,7 @@ county: Bradford
 fips: "42015"
 base_url: https://records.bradfordco.org/PSI/v/
 # The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
-# too. The viewer holds a few cases opened in 2012 and full months from 2013. TODO(Brandon): confirm the window for judgments.
+# too. The viewer holds a few cases opened in 2012 and full months from 2013. Ten years confirmed by the owner 2026-12-22.
 first_day: 2016-12-11
 index_lag_days: 3
 health_day: 2025-06-02

@@ -10,7 +10,7 @@ county: Cumberland
 fips: "42041"
 base_url: https://onbaseweb.ccpa.net/psi/v/
 # The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
-# too. The viewer holds cases opened since about January 2015. TODO(Brandon): confirm the window for judgments.
+# too. The viewer holds cases opened since about January 2015. Ten years confirmed by the owner 2026-12-22.
 first_day: 2016-12-11
 index_lag_days: 3
 health_day: 2025-06-03

@@ -1,0 +1,81 @@
+# Snohomish County, WA: the county auditor's recorded land records as the Washington State Archives
+# Digital Archives holds them (title 2883, record series 14; https://digitalarchives.wa.gov/Collections/TitleInfo/2883).
+# Read by src/equity/adapters/wa_digital_archives.py (platform: wa_digital_archives); documents load into
+# instrument_year (V0059): the index gives the year a document was recorded, not the day.
+#
+# Drafted on 2026-12-22 from the 37 document types seen in names starting A, M, S and W in
+# 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 1, DEED_OF_TRUST 2, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 21, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party roles come from the index's own party labels (party_roles; a code's parties: map
+#    overrides them for that type). A label naming two roles (Beneficiary/Trustee,
+#    Borrower/Beneficiary, Grantee/Trustee) or no role (Signature, Other Listed Parties) is
+#    other unless the code says which party it is;
+#  - the index cites no related document, so a release or assignment carries its ref type but
+#    no instrument_ref is written;
+#  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+platform: wa_digital_archives
+source_id: wa.snohomish.archive_land_records
+name: "Snohomish County WA recorded land records (Washington State Archives, Digital Archives)"
+state: WA
+county_name: Snohomish
+county_fips: "53061"
+base_url: https://digitalarchives.wa.gov/
+title_id: 2883
+record_series_id: 14
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (the archive dates by year: from 2016)
+# A year is loaded once it ended this many days ago (the county sends the archive a year's
+# records after it ends; a built year is not re-read).
+index_lag_days: 90
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://digitalarchives.wa.gov/StaticContent/da_policies
+  summary: "The Washington State Archives' Digital Archives needs no login; its results page carries one reCAPTCHA v3 script, fired only when a result link is clicked, which the owner ruled on 2026-12-22 is not a gate (the adapter clicks nothing); robots.txt disallows /Record/, /Order/ and /include/ (the record pages are not read). The adapter posts the title's own detailed search with a blank name and one year, splits a year over the 5,000-row display cap by last-name prefix, and reads the results table 1,000 rows a page. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Bulk Records Export Requests: Thank you for requesting records from the Washington State Archives. The records you have requested are currently available free of charge at http://www.digitalarchives.wa.gov/ , consequently, we consider your request to be fulfilled. ... By accomplishing this goal, we are not only meeting the mandate of the Archives, but by displaying the records on-line where they can be searched, viewed, printed and downloaded free of charge, we are also meeting the public disclosure requirements of the State of Washington."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
+party_roles:
+  "GRANTEE": grantee
+  "GRANTOR": other
+codes:
+  "AMENDMENT OF COVENANTS": {name: "AMENDMENT OF COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF D-TRUST ADDL REF": {name: "ASSIGNMENT OF D-TRUST ADDL REF", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF DEED OF TRUST": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "CERTIFICATE OF SALE": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT-WATER USE": {name: "COVENANT-WATER USE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CRITICAL AREA SITE PLAN": {name: "CRITICAL AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "DEEDS(EXCEPT QCDS)": {name: "DEEDS(EXCEPT QCDS)", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCONTINUANCE TRUSTEES SALE": {name: "DISCONTINUANCE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "EXCISE AFFIDAVIT": {name: "EXCISE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "FULL DISPERSION AREA SITE PLAN": {name: "FULL DISPERSION AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CLASSIFICATION": {name: "LAND CLASSIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LEVY": {name: "LEVY", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEES SALE": {name: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEES SALE COMMERCIAL": {name: "NOTICE OF TRUSTEES SALE COMMERCIAL", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "PARTIAL RELEASE LIS-PENDENS": {name: "PARTIAL RELEASE LIS-PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SAT OF MORTGAGE": {name: "PARTIAL SAT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PROOF OF LABOR-MINING": {name: "PROOF OF LABOR-MINING", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: other, grantees: other}
+  "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE OF EASEMENT": {name: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF TRANS OF DEED UPON DEATH": {name: "REVOCATION OF TRANS OF DEED UPON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT TO FARM DISCLOSURE": {name: "RIGHT TO FARM DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION EXEMPT FROM $40 SRCHG": {name: "SATISFACTION EXEMPT FROM $40 SRCHG", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF MORTGAGE": {name: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "TRANSFER OF DEED UPON DEATH": {name: "TRANSFER OF DEED UPON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "USE BINDER": {name: "USE BINDER", doc_type: OTHER, grantors: other, grantees: other}

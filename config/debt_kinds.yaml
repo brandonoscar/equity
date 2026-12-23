@@ -300,6 +300,26 @@ sources:
   or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
   sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
+  wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.benton.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.clallam.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.clark.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.franklin.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.grays_harbor.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.island.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.jefferson.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.lewis.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.mason.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.okanogan.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.pacific.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.pierce.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.snohomish.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.spokane.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.thurston.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.walla_walla.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.whatcom.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.whitman.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
