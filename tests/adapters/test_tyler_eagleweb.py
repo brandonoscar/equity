@@ -20,6 +20,7 @@ from equity.adapters.tyler_eagleweb import (
     book_pages,
     parse_results,
     parse_total,
+    plain_names,
     split_names,
 )
 from equity.adapters.tyler_selfservice import (
@@ -36,6 +37,7 @@ from equity.schema.enums import DOC_TYPES, REF_TYPES
 
 AT = datetime(2026, 12, 17, 12, tzinfo=UTC)
 SID = "pa.chester.recorder_index"
+MUSCOGEE = "ga.muscogee.recorder_index"
 
 SPLASH = "<html>DISCLAIMER ... <form action='../web/login.jsp'><input value='I Acknowledge'>"
 LOGIN = (
@@ -125,8 +127,10 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 def test_chester_is_registered_and_not_a_self_service_county() -> None:
     sids = [c.source_id for c in all_tyler_eagleweb_adapters()]
-    assert sids == [SID]
-    assert [c.source_id for c in REGISTRY if issubclass(c, TylerEagleWeb)] == [SID]
+    assert sorted(sids) == [MUSCOGEE, SID]
+    registered = [c.source_id for c in REGISTRY if issubclass(c, TylerEagleWeb)]
+    assert sorted(registered) == [MUSCOGEE, SID]
+    assert MUSCOGEE in INSTRUMENT_SOURCES
     assert not issubclass(by_source_id(SID), TylerSelfService)
     assert SID in INSTRUMENT_SOURCES
     assert float(source_params(SID)["min_interval_s"]) >= 2.0
@@ -246,3 +250,54 @@ def test_normalize_keys_by_book_page_and_links_refs() -> None:
     assert ("party_list_split_ambiguous", "12152820") in issues
     assert ("unknown_doc_code", "12152820") in issues
     assert not any(code == "ref_target_not_found" for code, _ in issues)
+
+
+def test_plain_names_split_at_every_comma_but_keep_a_company_tail() -> None:
+    assert plain_names("DOE JANE A, ROE RICHARD, TESTBANK, N.A.") == (
+        ["DOE JANE A", "ROE RICHARD", "TESTBANK, N.A."],
+        False,
+    )
+
+
+def _new_row(node: str, desc: str, number: str, related: str, grantor: str, grantee: str) -> str:
+    """A result row of the 2026 version: no link in the heading, a labelled legal line."""
+    return (
+        f'<tr class="odd"> <td><strong>{desc}<br/> {number}</strong></td> <td>'
+        f"<a href='../eagleweb/viewDoc.jsp?node={node}'><b>Rec Date: </b>06/04/2025 10:55:41 AM"
+        f"&nbsp;&nbsp;<b>BookPage: </b>B: 926 P: 222 &nbsp;&nbsp;Pages: 1&nbsp;&nbsp;"
+        f'<b>Related: </b>{related} &nbsp;<table width="100%"><tr><td valign="top"><b>Grantor: '
+        f'</b> {grantor}&nbsp;</td><td valign="top"><b>Grantee: </b> {grantee}&nbsp;</td></tr>'
+        '<tr><td valign="top">&nbsp;</td><td valign="top"><b>Legal: </b>TEST SD Lot: 12 &nbsp;'
+        "</td></tr></table></a></td> <td></td></tr>"
+    )
+
+
+def test_2026_version_row() -> None:
+    page = _new_row("DOC9", "CANCELLATION OF LIEN", "20250009564", "B: 900 P: 12",
+                    "DOE, JANE", "TESTBANK NA")  # fmt: skip
+    (row,) = parse_results(page)
+    assert (row["desc"], row["number"]) == ("CANCELLATION OF LIEN", "20250009564")
+    assert row["volref"] == "V: 926 P: 222" and row["stamp"].startswith("06/04/2025")
+    assert row["related_book_pages"] == [["900", "12"]]
+    assert row["cols"]["Grantor"]["values"] == ["DOE, JANE"]
+    assert row["cols"]["Legal Description"]["values"] == ["TEST SD Lot: 12"]
+    old = parse_results(page.replace("DOE, JANE", "DOE JANE, ROE RICHARD"), plain=True)[0]
+    assert old["cols"]["Grantor"]["values"] == ["DOE JANE", "ROE RICHARD"]
+
+
+def test_later_pages_use_the_search_id_of_this_search() -> None:
+    first = PAGE1.replace(
+        "<a href='../eagleweb/docSearchResults.jsp?searchId=0&c=1'>*3 results</a>",
+        "<a href='docSearchResults.jsp?searchId=7&c=1'>*101 results</a></li>"
+        "<li><a href='docSearchResults.jsp?searchId=0&c=1'>3 results</a>",
+    )
+    site = FakeSite(
+        {
+            "/ChesterRecorder/eagleweb/docSearchPOST.jsp POST": (200, first),
+            "/ChesterRecorder/eagleweb/docSearchResults.jsp GET": (200, PAGE1),
+        }
+    )
+    adapter, _ = _adapter(site)
+    adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    asked = [u for _, u, _ in site.calls if "docSearchResults" in u]
+    assert len(asked) == 1 and asked[0].endswith("?searchId=7&page=2")

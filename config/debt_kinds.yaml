@@ -300,6 +300,7 @@ sources:
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
   or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
   al.dekalb.recorder_index: recorded_judgment_or_lien  # DeKalb AL Judge of Probate records
+  ga.muscogee.recorder_index: recorded_judgment_or_lien  # Muscogee GA fi. fas and liens
   ga.dougherty.recorder_index: recorded_judgment_or_lien  # Dougherty GA fi. fas and liens
   sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink

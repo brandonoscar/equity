@@ -626,6 +626,7 @@ publisher_updates:
   # DeKalb County Judge of Probate records (AL): weekly partitions; no cadence checked yet.
   al.dekalb.recorder_index: null
   # Dougherty County superior court clerk (GA): quarterly partitions; no cadence checked yet.
+  ga.muscogee.recorder_index: null
   ga.dougherty.recorder_index: null
   # Georgia magistrate courts: county and month partitions; no cadence checked yet.
   ga.magistrate.civil_judgments: null

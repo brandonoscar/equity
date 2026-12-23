@@ -18,7 +18,13 @@ satisfaction's mortgage), grantor and grantee names and one location line (munic
 parcel UPI). Names of one side are joined with ", " and every person is "LAST, FIRST": the
 list is split back into names by split_names (a recognized company name stands alone, any
 other name takes the next part as its first name); a part left without a partner is kept as
-a name and the row gets a party_list_split_ambiguous data_issue.
+a name and the row gets a party_list_split_ambiguous data_issue. The 2026 version (Muscogee GA)
+prints the same fields with a labelled legal description and the related documents' book and
+page in the Related column. A county whose older rows write "SMITH JOHN, DOE JANE" gives the
+day that stopped as plain_names_before: until then every comma separates two parties.
+
+A session numbers its searches, so later pages are asked for by the searchId the first page
+names: page 2 of searchId=0 is page 2 of the session's first day.
 
 Instruments are <source_id>:V<book>-<first page>, the key the related-document column uses, so
 a satisfaction or assignment links to its mortgage by book and page. Parsing, roles, excluded
@@ -59,17 +65,21 @@ _HIDDEN = re.compile(r"<input[^>]*>")
 _FORM = re.compile(r"<form[^>]*docSearchPOST[^>]*>(.*?)</form>", re.S)
 _TOTAL = re.compile(r">\*?\s*([\d,]+) results?\s*<")
 _ROW_START = re.compile(r'<tr class="(?:odd|even)">')
-_TYPE_NUMBER = re.compile(r"<strong><a [^>]*>(.*?)<br\s*/?>\s*([^<]*)</a></strong>", re.S)
+_TYPE_NUMBER = re.compile(
+    r"<strong>(?:<a [^>]*>)?([^<]*)<br\s*/?>\s*([^<]*)(?:</a>)?</strong>", re.S
+)
 _NODE = re.compile(r"viewDoc\.jsp\?node=(\w+)")
 _FIELD = {
-    "recorded": re.compile(r"<b>\s*Rec\. Date:\s*</b>([^<]*)"),
-    "book_page": re.compile(r"<b>\s*Book Page:\s*</b>([^<]*)"),
+    "recorded": re.compile(r"<b>\s*Rec\.? Date:\s*</b>([^<]*)"),
+    "book_page": re.compile(r"<b>\s*Book ?Page:\s*</b>([^<]*)"),
     "related": re.compile(r"<b>\s*Related:\s*</b>([^<]*)"),
     "rel_book_page": re.compile(r"<b>\s*Rel Book Page:\s*</b>([^<]*)"),
 }
 _GRANTOR = re.compile(r"<b>\s*Grantor:\s*</b>(.*?)</td>\s*<td[^>]*>(.*?)</td>", re.S)
 _GRANTEE = re.compile(r"<b>\s*Grantee:\s*</b>(.*?)</td>", re.S)
+_LEGAL = re.compile(r"<b>\s*Legal:\s*</b>(.*?)</td>", re.S)
 _BP = re.compile(r"B:\s*(\w+)\s*P:\s*(\w+)")
+_SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 _TAG = re.compile(r"<[^>]+>")
 
 # Parts that end the name before them instead of starting a new one.
@@ -139,12 +149,23 @@ def split_names(joined: str) -> tuple[list[str], bool]:
     return names, ambiguous
 
 
+def plain_names(joined: str) -> tuple[list[str], bool]:
+    """'SMITH JOHN A, ACME BANK, N.A.' -> the names; only a company's tail is joined back."""
+    names: list[str] = []
+    for part in (p.strip() for p in joined.split(",")):
+        if names and clean(part) in ORG_TAILS:
+            names[-1] = f"{names[-1]}, {part}"
+        elif part:
+            names.append(part)
+    return names, False
+
+
 def book_pages(text: str) -> list[tuple[str, str]]:
     """'B: 11691 P: 1207, B: 11691 P: 1208' -> [('11691', '1207'), ('11691', '1208')]."""
     return [(b, p) for b, p in _BP.findall(text or "") if b.strip("0") and p.strip("0")]
 
 
-def parse_results(page: str) -> list[dict[str, Any]]:
+def parse_results(page: str, plain: bool = False) -> list[dict[str, Any]]:
     """Rows of one result page, in the tyler_selfservice row shape (number, volref, desc,
     stamp, cols) plus the raw name lists, the split flag and related book/pages."""
     rows: list[dict[str, Any]] = []
@@ -159,10 +180,12 @@ def parse_results(page: str) -> list[dict[str, Any]]:
         g = _GRANTOR.search(chunk)
         e = _GRANTEE.search(chunk)
         grantor_raw = _text(g.group(1)) if g else ""
-        location = _text(g.group(2)) if g else ""
+        legal = _LEGAL.search(chunk)
+        location = _text(legal.group(1)) if legal else _text(g.group(2)) if g else ""
         grantee_raw = _text(e.group(1)) if e else ""
-        grantors, amb_g = split_names(grantor_raw)
-        grantees, amb_e = split_names(grantee_raw)
+        split = plain_names if plain else split_names
+        grantors, amb_g = split(grantor_raw)
+        grantees, amb_e = split(grantee_raw)
         pages = book_pages(fields["book_page"])
         node = _NODE.search(chunk)
         rows.append(
@@ -185,7 +208,9 @@ def parse_results(page: str) -> list[dict[str, Any]]:
                 "grantee_raw": grantee_raw,
                 "split_ambiguous": amb_g or amb_e,
                 "related_numbers": fields["related"] or None,
-                "related_book_pages": [list(bp) for bp in book_pages(fields["rel_book_page"])],
+                "related_book_pages": [
+                    list(bp) for bp in book_pages(fields["rel_book_page"] or fields["related"])
+                ],
             }
         )
     return rows
@@ -255,13 +280,17 @@ class TylerEagleWeb(TylerIndexBase):
         """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
         cfg = self.cfg
         day = date.fromisoformat(request.params["day"])
+        plain = cfg.plain_names_before is not None and day < cfg.plain_names_before
         first = self._first_page(day)
         total = parse_total(first)
-        rows = parse_results(first)
+        rows = parse_results(first, plain)
         pages = 1 if total is None else max(1, -(-total // PAGE_SIZE))
+        # Searches of the same session stay listed on the page: this one has the highest number.
+        search_id = max((int(s) for s in _SEARCH_ID.findall(first)), default=0)
         for n in range(2, pages + 1):
-            url = self._url(f"eagleweb/docSearchResults.jsp?searchId=0&page={n}")
-            rows.extend(parse_results(self._checked(self.client.get_with(url, {}), url)))
+            url = self._url(f"eagleweb/docSearchResults.jsp?searchId={search_id}&page={n}")
+            page = self._checked(self.client.get_with(url, {}), url)
+            rows.extend(parse_results(page, plain))
         listed = len(rows)
         kept = [r for r in rows if norm_desc(r.get("desc") or "") not in cfg.excluded_desc]
         limit = request.params.get("limit")

@@ -114,7 +114,7 @@ Raw probe responses were kept out of the repository (they hold real names).
 | Fulton County GA portals (`portal-gafulton.tylertech.cloud`) | 1 (GA) | **Out** | Checked 2026-12-23: HTTP 403. |
 | Fayette GA courts | 1 (GA) | **Out** | Checked 2026-12-23: the docket site opens to a login; robots.txt disallows the clerk's county site. |
 | Cobb County GA superior and state courts | 1 (GA) | **Out** | Checked 2026-12-23: the superior case search opens to a login; the state court search's terms stop bulk downloads, data mining and self-built URLs; the clerk's deed search is a Landmark site (excluded). |
-| Muscogee GA recorder (`er-web.muscogeecourts.com`) | 1 (GA) | **Held** | Checked 2026-12-23: the site answers with a database error. |
+| Tyler EagleWeb: Muscogee GA (`er-web.muscogeecourts.com/recorder/`) | 1 (GA) | **Built** (`tyler_eagleweb.py`), daily partitions | Checked 2026-12-23 (an earlier try the same day met a database error): credential-free "Public Login" guest search, allowed by the owner's 2026-12-22 guest-session ruling, which names EagleWeb; entry page has no terms, robots.txt 404, no CAPTCHA. All types come back in one search by recording day. Later result pages must name this search's own `searchId`: asking for `searchId=0` returns the session's first day. |
 | Benton AR circuit clerk search | 1 (AR) | **Out** | Checked 2026-12-23: robots.txt disallows it. |
 | Washington AR "Chronicle" | 1 (AR) | **Out** | Checked 2026-12-23: free, but its records end in 1991. |
 | Sebastian AR iSeries | 1 (AR) | **Out** | Checked 2026-12-23: HTTP 401, sign-in required. |
