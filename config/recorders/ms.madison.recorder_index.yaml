@@ -56,6 +56,7 @@ codes:
   "AMENDED DECLARATION - [DEED 29": {name: "AMENDED DECLARATION - [DEED 29", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED PROTECTIVE C - [DEED O": {name: "AMENDED PROTECTIVE C - [DEED O", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT OF OIL & G - [DEED 5": {name: "AMENDMENT OF OIL & G - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF OIL G - [DEED 5": {name: "AMENDMENT OF OIL G - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT OF OIL G - [DEED 56W": {name: "AMENDMENT OF OIL G - [DEED 56W", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT TO LEASE - [DEED 59W": {name: "AMENDMENT TO LEASE - [DEED 59W", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT(T) - [DEED OF TRUST": {name: "AMENDMENT(T) - [DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -63,6 +64,7 @@ codes:
   "ARCHITECTURAL REVIEW - [DEED A": {name: "ARCHITECTURAL REVIEW - [DEED A", doc_type: OTHER, grantors: other, grantees: other}
   "ASSESSMENT LIEN - [DEED 63W]": {name: "ASSESSMENT LIEN - [DEED 63W]", doc_type: HOA_LIEN, grantors: creditor, grantees: debtor}
   "ASSIGN OIL GAS & MIN - [DEED 3": {name: "ASSIGN OIL GAS & MIN - [DEED 3", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN OIL GAS MIN - [DEED 3": {name: "ASSIGN OIL GAS MIN - [DEED 3", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGN OIL GAS MIN - [DEED 38W": {name: "ASSIGN OIL GAS MIN - [DEED 38W", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT - DEEDS - [DEED 54W": {name: "ASSIGNMENT - DEEDS - [DEED 54W", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT - [DEED OF TRUST 47": {name: "ASSIGNMENT - [DEED OF TRUST 47", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
@@ -110,6 +112,7 @@ codes:
   "MAP - [DEED 74W]": {name: "MAP - [DEED 74W]", doc_type: OTHER, grantors: other, grantees: other}
   "MINERAL DEED - [DEED 17W]": {name: "MINERAL DEED - [DEED 17W]", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "MINERAL RIGHT & ROYA - [DEED 2": {name: "MINERAL RIGHT & ROYA - [DEED 2", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL RIGHT ROYA - [DEED 2": {name: "MINERAL RIGHT ROYA - [DEED 2", doc_type: OTHER, grantors: other, grantees: other}
   "MINERAL RIGHT ROYA - [DEED 20W": {name: "MINERAL RIGHT ROYA - [DEED 20W", doc_type: OTHER, grantors: other, grantees: other}
   "MISCELLANEOUS \"C\" - [CONSTRUCT": {name: "MISCELLANEOUS \"C\" - [CONSTRUCT", doc_type: OTHER, grantors: other, grantees: other}
   "MISCELLANEOUS \"T\" - [DEED OF T": {name: "MISCELLANEOUS \"T\" - [DEED OF T", doc_type: OTHER, grantors: other, grantees: other}
@@ -147,14 +150,17 @@ codes:
   "RELEASE OF HOMESTEAD - [DEED A": {name: "RELEASE OF HOMESTEAD - [DEED A", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF LIS PENDI - [LIS PE": {name: "RELEASE OF LIS PENDI - [LIS PE", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF OIL GAS & - [DEED 5": {name: "RELEASE OF OIL GAS & - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF OIL GAS - [DEED 5": {name: "RELEASE OF OIL GAS - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF OIL GAS - [DEED 55W": {name: "RELEASE OF OIL GAS - [DEED 55W", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF RIGHT OF - [DEED 72": {name: "RELEASE OF RIGHT OF - [DEED 72", doc_type: OTHER, grantors: other, grantees: other}
   "RENTAL ASSIGNMENT - [DEED 19W]": {name: "RENTAL ASSIGNMENT - [DEED 19W]", doc_type: OTHER, grantors: other, grantees: other}
   "RENTAL DIVISION ORDE - [DEED 4": {name: "RENTAL DIVISION ORDE - [DEED 4", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION & CANCELL - [DEED 5": {name: "REVOCATION & CANCELL - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION CANCELL - [DEED 5": {name: "REVOCATION CANCELL - [DEED 5", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION CANCELL - [DEED 50W": {name: "REVOCATION CANCELL - [DEED 50W", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF WAY - [DEED 12W]": {name: "RIGHT OF WAY - [DEED 12W]", doc_type: EASEMENT, grantors: other, grantees: other}
   "ROYALTY DEED - [DEED A7W]": {name: "ROYALTY DEED - [DEED A7W]", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "SEALED": {name: "SEALED", doc_type: OTHER, grantors: other, grantees: other}
   "SUBDIVISION PLATS - [SUBDIVISI": {name: "SUBDIVISION PLATS - [SUBDIVISI", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION - [DEED OF TRUST": {name: "SUBORDINATION - [DEED OF TRUST", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
   "SUBSTITUTE TRUSTEE - [DEED OF": {name: "SUBSTITUTE TRUSTEE - [DEED OF", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}

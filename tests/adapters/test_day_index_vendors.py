@@ -460,6 +460,43 @@ def test_duprocess_skips_the_list_on_an_empty_day_and_refuses_bad_answers() -> N
         a.search(DAY)
 
 
+def test_duprocess_searches_a_day_over_the_limit_by_party_initial() -> None:
+    def row(i: int) -> dict[str, Any]:
+        return dict(_dup_row(i, "DEED"), inst_num=str(100 + i), book_reel="20171", page=str(i))
+
+    asked: list[str] = []
+
+    def site(rest: dict[str, list[dict[str, Any]]]) -> Handler:
+        def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+            if "isLoginRequired" in url:
+                return 200, _OPEN
+            if "CriteriaSearchCount" in url:
+                return 200, json.dumps({"Count": 3, "Max": 2})
+            (c,) = json.loads(form["criteria_array"])
+            if not c["full_name"]:
+                assert c["name_direction"] is True
+                return 200, json.dumps([row(1), row(2)])
+            assert c["name_direction"] is False
+            asked.append(c["direction"] + c["full_name"])
+            return 200, json.dumps(rest.get(asked[-1], []))
+
+        return handler
+
+    where = {"base_url": "https://x.test/D/", "state": "MS", "county_fips": "28029"}
+    a, _ = _adapter(dup.DuProcess, site({"FB": [row(2), row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked == ["FA", "FB"]  # stops once the day's count is reached
+    assert [d["number"] for d in found.docs] == ["101", "102", "103"]
+    assert (found.read, found.total, found.cap) == (3, 3, None)
+    asked.clear()  # one initial over the limit too: split by the second letter
+    a, _ = _adapter(dup.DuProcess, site({"FP": [row(1), row(2)], "FPB": [row(3)]}), **where)
+    found = a.search(DAY)
+    assert asked[-3:] == ["T9", "FPA", "FPB"] and (found.read, found.cap) == (3, None)
+    a, _ = _adapter(dup.DuProcess, site({}), **where)
+    found = a.search(DAY)  # nothing more: the day stays marked as capped and short
+    assert (found.read, found.total, found.cap) == (2, 3, 2)
+
+
 def test_duprocess_numbers_a_row_without_inst_num_by_its_record_id() -> None:
     rows = [dict(_dup_row(0, "DEED"), inst_num="0"), dict(_dup_row(1, "DEED"), inst_num="")]
     rows.append(dict(_dup_row(2, "DEED"), inst_num="0", gin=0))

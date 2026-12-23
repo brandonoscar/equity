@@ -14,6 +14,12 @@ criteria (the day as both file dates, every other field blank):
                                                         returns (1,000 to 20,000 by county)
     GET Home/CriteriaSearch?criteria_array=[...]        the instruments, one JSON object each
 
+A day over the limit (Madison's yearly tax sale: 3,248 instruments on 2017-08-28, limit 2,000)
+is searched again by the first letter or digit of the grantor's name, then of the grantee's, and
+by two letters where one is over the limit too (an official named on every tax sale row), until
+the day's count is reached (that day: all 3,248, 2026-12-23); a day still short is marked
+search_rows_missing.
+
 An instrument gives its number (inst_num, or DuProcess's record id where a county prints 0),
 the filing time, the book and page, the type name, the first grantor (from_party) and the
 first grantee (to_party), the county's parcel id, and
@@ -42,6 +48,10 @@ PLATFORM = "duprocess"
 # The county's type list (Lookup/InstrumentTypeLookup) cuts names at this many characters;
 # rows carry up to 30 ("APPOINTMENT OF SUBSTITUTED TRU").
 LOOKUP_NAME_CHARS = 20
+# The first characters of a party's name an over-limit day is searched by.
+INITIALS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+# How many characters it is split by where one answer is itself cut at the limit.
+MAX_PREFIX = 2
 
 # The criteria object the page sends (home_index.js), every field blank but the dates.
 _BLANK = ("direction", "full_name", "inst_type", "inst_book_type_id", "location_id",
@@ -54,11 +64,15 @@ _FALSE = ("greater_than_page", "q_ne", "q_nw", "q_se", "q_sw", "q_q_ne", "q_q_nw
           "q_q_sw", "q_q_search_type")  # fmt: skip
 
 
-def criteria(day: date) -> str:
+def criteria(day: date, side: str = "", prefix: str = "") -> str:
+    """One day's search; side F (grantor) or T (grantee) asks only for names on that side
+    that start with prefix."""
     us = day.strftime("%m/%d/%Y")
     c: dict[str, Any] = dict.fromkeys(_BLANK, "")
     c.update(dict.fromkeys(_FALSE, False))
     c.update(name_direction=True, file_date_start=us, file_date_end=us)
+    if side:
+        c.update(direction=side, full_name=prefix, name_direction=False)
     return json.dumps([c], separators=(",", ":"), sort_keys=True)
 
 
@@ -146,9 +160,9 @@ class DuProcess(DayIndexAdapter):
         short = name[:LOOKUP_NAME_CHARS].rstrip()
         return short if short in cfg.codes or short in cfg.excluded else name
 
-    def _get(self, path: str, day: date) -> Any:
+    def _get(self, path: str, day: date, side: str = "", prefix: str = "") -> Any:
         url = self.config.base_url + path
-        params = {"criteria_array": criteria(day), "user_id": ""}
+        params = {"criteria_array": criteria(day, side, prefix), "user_id": ""}
         return _json(self.page(url, self.client.get(url, params)))
 
     def login_required(self) -> bool:
@@ -170,13 +184,34 @@ class DuProcess(DayIndexAdapter):
         rows = self._get("Home/CriteriaSearch", day) if total else []
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
+        docs = self._docs(rows)
+        pages = 1
+        seen = {(d["number"], d["book"], d["page"]) for d in docs}
+        queue = [(s, c) for s in "FT" for c in INITIALS] if all_pages and total > cap else []
+        while queue and len(docs) < total:
+            side, prefix = queue.pop(0)
+            more = self._get("Home/CriteriaSearch", day, side, prefix)
+            pages += 1
+            if not isinstance(more, list):
+                raise SearchRefused(f"{self.source_id}: the rest of {day} is not a list")
+            if len(more) >= cap and len(prefix) < MAX_PREFIX:
+                queue += [(side, prefix + c) for c in INITIALS[:26]]
+            for d in self._docs(more):
+                ident = (d["number"], d["book"], d["page"])
+                if ident not in seen:
+                    seen.add(ident)
+                    docs.append(d)
+        whole = total > cap and len(docs) == total
+        return DaySearch(total=total, unit="documents", read=len(docs),
+                         cap=None if whole else cap, pages=pages, docs=docs)  # fmt: skip
+
+    def _docs(self, rows: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
         docs = parse_rows(rows)
         for d, r in zip(docs, rows, strict=True):
             d["code"] = self.code_key(d["code"])
             if self.related:
                 d["refs"] = cited_numbers(r)
-        return DaySearch(total=total, unit="documents", read=len(docs), cap=cap, pages=1,
-                         docs=docs)  # fmt: skip
+        return docs
 
 
 def duprocess_adapters() -> tuple[type[DayIndexAdapter], ...]:
