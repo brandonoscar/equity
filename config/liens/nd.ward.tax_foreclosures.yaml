@@ -1,0 +1,34 @@
+source_id: nd.ward.tax_foreclosures
+state: ND
+county_fips: "38101"   # Ward County (Minot)
+# Ward County ND 'Ward County ND Foreclosures' layer (WardCountyGIS): the parcels in the
+# county's 2026 tax foreclosure, with the legal owner, property address and the minimum price.
+# 72 parcels on 2026-12-23, last edited 2026-03-02. The county forecloses tax liens itself
+# (N.D.C.C. ch. 57-28) and MinPrice is the minimum sale price it set, not the tax alone. No
+# date per row, so the date is the day the list was read. The layer itself only says
+# 'Foreclosures': that these are the tax foreclosures is inferred from the publisher and the
+# minimum price (TODO(Brandon): confirm). The PINs are the county's own; none
+# was in the state parcel layer on 2026-12-23 (it holds 2,204 Ward parcels), so owners are
+# matched by name. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services2.arcgis.com/tvgNL3LD8EYwagwG/arcgis/rest/services/WC_Foreclosures/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, LEGAL_OWNE, PROPERTY_L, ADDRESS, MinPrice]
+listed_on: listed_on
+date_field: listed_on
+uid: PIN
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Ward County ND tax foreclosure
+amount: MinPrice
+parties:
+  - {role: debtor, name: LEGAL_OWNE}
+  - {role: creditor, const: Ward County, person_names: false}
+parcel: {kind: pin, field: PIN, county_fips: "38101"}
+extra_pii: [ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fd87ed3bd8394d498d54368d553807a0
+  summary: "Ward County ND public ArcGIS layer, free, no login or token; the item has no licenseInfo and states no use restriction. services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

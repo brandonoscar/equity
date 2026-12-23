@@ -1,0 +1,33 @@
+source_id: ky.hopkinsville.city_liens
+state: KY
+county_fips: "21047"   # Christian County (City of Hopkinsville)
+# City of Hopkinsville 'Lien_Property' layer: parcels with city liens, joined to the property
+# valuation roll's owner, mailing address and location, with the amount due. 509 rows on
+# 2026-12-23 (508 parcels), $4.47M in all, last edited 2026-03-13. No lien date, so the date is
+# the day the list was read. What the liens are for is not stated.
+# Debt kind: code_enforcement_lien (TODO(Brandon): confirm).
+api: arcgis
+layer_url: https://services9.arcgis.com/IQlUcmqslgffs5GD/arcgis/rest/services/LienProperty/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, PARCEL_ID, Year, Account, Name, Address1, Address2, City, State, ZipCode, Location,
+         Deed, Amount_Due]
+listed_on: listed_on
+date_field: listed_on
+uid: PARCEL_ID
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Hopkinsville lien property
+amount: Amount_Due
+parties:
+  - role: debtor
+    name: Name
+    address: {line1: Address1, line2: Address2, city: City, state: State, zip: ZipCode}
+  - {role: creditor, const: City of Hopkinsville, person_names: false}
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "21047"}
+extra_pii: [Location]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7a9e6a54b9df48cd8471bad269efc985
+  summary: "City of Hopkinsville KY public ArcGIS layer, free, no login or token; the item has no licenseInfo and states no use restriction. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
