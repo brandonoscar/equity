@@ -2109,6 +2109,7 @@ STATES: dict[str, dict[str, Any]] = {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
                     "ny.nyc.hpd_omo_charges",
                     "ny.dtf.child_support_warrants", "ny.dtf.tax_warrants", "ny.nyc.acris.real",
+                    "ny.steuben.delinquent_taxes",
                     # DTF top-100 pages: warrants older than the open data (newer ones skipped)
                     "ny.dtf.top100_individuals", "ny.dtf.top100_businesses",
                     "ny.nyc.hpd_litigation", "ny.nyc.oath.judgments",

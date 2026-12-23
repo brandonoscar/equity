@@ -437,6 +437,25 @@ def test_xlsx_reads_sheets_in_tab_order_and_dates_as_iso() -> None:
     assert excel_date("2024-07-05") == "2024-07-05"
 
 
+@pytest.mark.parametrize(
+    ("text", "want"),
+    [
+        ("Testowner John F Testowner Mary E", ("Testowner John F", "Testowner Mary E")),
+        ("Testowner John F  Jr Testowner Mary", ("Testowner John F Jr", "Testowner Mary")),
+        ("Testowner John F", ("Testowner John F", None)),
+        ("Testowner Amy M Otherowner Kim A", ("Testowner Amy M Otherowner Kim A", None)),
+        ("Testowner John Testowner", ("Testowner John Testowner", None)),
+        ("Testowner John Testowner Jr", ("Testowner John Testowner Jr", None)),
+        ("Testowner John Testowner Family Trust", ("Testowner John Testowner Family Trust", None)),
+        ("Testowner John C/O Testowner Mary", ("Testowner John C/O Testowner Mary", None)),
+    ],
+)
+def test_split_couple(text: str, want: tuple[str, str | None]) -> None:
+    from equity.adapters.liens import split_couple
+
+    assert split_couple(text) == want
+
+
 def test_xlsx_tabs_reads_one_tab_per_county() -> None:
     from equity.adapters.liens import xlsx_tabs
 

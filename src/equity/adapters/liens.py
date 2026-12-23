@@ -118,6 +118,12 @@ Config keys:
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
+  value_codes         file apis: {new field: {field, codes: {printed value: code}}}: a printed
+                      name turned into the code another layer keys by ('Bath Village' ->
+                      '462401'); a value not in codes stops the load, so none is missed
+  couples             file apis: {field: co_field}: a cell printing a couple as one text, the
+                      surname before each ('Doe John F Doe Mary E'), is cut in two at the
+                      repeated surname (see split_couple); any other cell stays whole
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
@@ -987,6 +993,32 @@ def _groups(m: re.Match[str] | None) -> str:
     return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
 
 
+NOT_A_COUPLE = {
+    "LLC", "INC", "CORP", "CO", "COMPANY", "LP", "LLP", "LTD", "TRUST", "TRUSTEE", "TRUSTEES",
+    "ESTATE", "EST", "REVOCABLE", "IRREVOCABLE", "LIVING", "FAMILY", "LIFE", "CHURCH", "BANK",
+    "FARM", "FARMS", "OF", "THE", "AND",
+}  # fmt: skip
+
+
+def split_couple(text: str) -> tuple[str, str | None]:
+    """'Doe John F Doe Mary E' -> ('Doe John F', 'Doe Mary E'): two people of one surname, last
+    name first, printed as one text. Cut only when the first word comes back exactly once, each
+    side is a surname and at least one more name, and every word is a plain name (no digits, '&',
+    ',', '/' or business and trust words); otherwise the text is returned whole, with None."""
+    words = text.split()
+    whole = " ".join(words)
+    if not all(re.fullmatch(r"[A-Za-z][A-Za-z.'-]*", w) for w in words):
+        return whole, None
+    if NOT_A_COUPLE & {w.upper().strip(".") for w in words}:
+        return whole, None
+    again = [i for i, w in enumerate(words) if i and w.upper() == words[0].upper()]
+    if len(again) != 1 or again[0] < 2 or len(words) - again[0] < 2:
+        return whole, None
+    if words[again[0] + 1].upper().strip(".") in {"JR", "SR", "II", "III", "IV"}:
+        return whole, None
+    return " ".join(words[: again[0]]), " ".join(words[again[0] :])
+
+
 def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
     fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
@@ -1774,6 +1806,13 @@ class LienAdapter(Adapter):
                 value = str(out.get(spec["field"]) or "")
                 m = re.search(str(spec["pattern"]), value)
                 out[name] = m.group(1) if m else value
+            for name, spec in (cfg.get("value_codes") or {}).items():
+                printed = str(out.get(spec["field"]) or "").strip()
+                if printed not in spec["codes"]:
+                    raise ValueError(f"{cfg['source_id']}: no {name} code for {printed!r}")
+                out[name] = str(spec["codes"][printed])
+            for f, co in (cfg.get("couples") or {}).items():
+                out[f], out[co] = split_couple(str(out.get(f) or ""))
             for f in cfg.get("text_dates") or ():
                 out[f] = text_date(str(out.get(f) or ""))
             for f in cfg.get("excel_dates") or ():
