@@ -1,0 +1,39 @@
+source_id: tx.jefferson.sheriff_sales
+state: TX
+county_fips: "48245"   # Jefferson County (Beaumont)
+# Jefferson County Tax Office's notice of the Sheriff's delinquent tax sale (three original
+# sales a year; text PDF, 19 pages): cause number, judgment and order dates, tax office account,
+# style, legal description, address, adjudged value, taxes since the judgment and minimum bid.
+# 132 properties for the 2026-12-01 sale, 31 of them pulled; the numbers run 1 to 132. The
+# file is the last one before the sale ('Bids Completed' = the minimum bids are filled in), so a
+# property not pulled is `scheduled`: no result is printed. One EXECUTION instrument per cause and
+# account, dated by the sale. No amount: the minimum bid is the lesser of the judgment and the
+# value. The account is the tax office's number; tx.jefferson.parcels is keyed by another id,
+# so no parcel is linked. Resale lists of struck-off property are a separate file, not read.
+# In no matching run.
+api: listing
+parser: jeffco_sales
+url: https://jeffcotax.com/property-tax/delinquent-tax-sale/
+site_page: https://jeffcotax.com/property-tax/delinquent-tax-sale/
+sites:
+  Jefferson: {county: Jefferson, link: '/uploads/(20[0-9]{2})/[0-9]{2}/[^/]*Notice-of-Sale[^/]*\.pdf'}
+date_field: sale_date
+uid: sale_key
+doc_type: EXECUTION
+doc_type_raw: Jefferson County Sheriff's delinquent tax sale
+forced_sale:
+  sale_type: sheriff_execution
+  date: sale_date
+  status: {field: status, map: {PULLED: cancelled}, default: scheduled, unmatched: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: line1, city: city, state_const: TX, zip: zip}   # the property's address
+  - {role: creditor, name: plaintiff, person_names: false}   # the taxing units
+extra_pii: [line1, legal]
+terms:
+  url: https://jeffcotax.com/property-tax/delinquent-tax-sale/
+  summary: "Jefferson County, TX Tax Office site, public PDF, no login, CAPTCHA or fee. No terms of use, disclaimer or privacy page is linked (none found, 2026-12-23); the sale page is bidding rules, sold as is, no warranty. The county's main site carries an accuracy disclaimer only. jeffcotax.com/robots.txt: one * group, 'Disallow:' empty; no Claude crawler named."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

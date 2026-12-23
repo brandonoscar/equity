@@ -22,6 +22,7 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
   ok_excess       an Oklahoma county treasurer's list of money left over from the resale (same).
   okco_delinquent, okco_excess, okco_owned
                   the Oklahoma County, OK Treasurer's lists (equity.adapters.ok_county_lists).
+  jeffco_sales    Jefferson County, TX notice of tax sale (equity.adapters.tx_jefferson_sales).
   hctax_sales, osage_sales, payne_sales
                   county tax and sheriff sale pages in TX and OK (equity.adapters.tx_ok_sales).
   json            a JSON document: the list under `rows_key` (each item one sale).
@@ -65,6 +66,7 @@ from typing import Any
 from equity.adapters.ok_county_lists import okco_delinquent, okco_excess, okco_owned
 from equity.adapters.ok_treasurer import excess_list, resale_list
 from equity.adapters.pdf_lists import pdf_lines
+from equity.adapters.tx_jefferson_sales import jeffco_sales
 from equity.adapters.tx_ok_sales import hctax_sales, osage_sales, payne_sales
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
@@ -1033,6 +1035,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okco_delinquent": okco_delinquent,
     "okco_excess": okco_excess,
     "okco_owned": okco_owned,
+    "jeffco_sales": jeffco_sales,
     "hctax_sales": hctax_sales,
     "osage_sales": osage_sales,
     "payne_sales": payne_sales,

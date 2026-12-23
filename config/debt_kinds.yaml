@@ -521,6 +521,7 @@ sources:
   ok.oklahoma.tax_delinquent: tax_delinquency        # county treasurer, yearly newspaper notice
   ok.osage.sheriff_sales: foreclosure
   ok.payne.sheriff_sales: foreclosure               # no names: address and case number
+  tx.jefferson.sheriff_sales: tax_delinquency        # sheriff sale on tax judgments, names the owner
   tx.harris.constable_sales: tax_delinquency        # no names: HCAD account; a few are writs of execution
   ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
   ky.jefferson.commissioner_sale_results: foreclosure
