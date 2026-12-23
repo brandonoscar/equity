@@ -1276,7 +1276,7 @@ Cost model as the source rows state it: free (1574). Adapters never log in or pa
 | Dauphin County | 42043 | Recorder index | `pa.dauphin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Dauphin County | 42043 | Court cases | `pa.dauphin.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Delaware County | 42045 | Tax | `pa.delaware.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
-| Elk County | 42047 | Tax | `pa.elk.upset_sale` | bulk | free | by hand |  |  |  |  |  |
+| Elk County | 42047 | Tax | `pa.elk.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Erie County | 42049 | Parcels / owners | `pa.erie.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Parcels / owners | `pa.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Sales / transfers | `pa.franklin.last_sale` | arcgis | free | by hand |  |  |  |  |  |

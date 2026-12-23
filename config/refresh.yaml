@@ -140,7 +140,7 @@ rules:
             "*.sheriff_sales", "*.constable_sales",
             md.baltimore_city.in_rem_candidates, ny.tompkins.foreclosure_parcels,
             pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.pike.judicial_sale, pa.carbon.judicial_sale,
-            pa.montgomery.upset_sale, pa.delaware.upset_sale, pa.monroe.repository_sales,
+            pa.montgomery.upset_sale, pa.delaware.upset_sale, pa.elk.upset_sale, pa.monroe.repository_sales,
             pa.pittsburgh.treasury_sales, pa.washington.judicial_sales,
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
