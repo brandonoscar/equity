@@ -2330,7 +2330,8 @@ STATES: dict[str, dict[str, Any]] = {
                    "courts": FEDERAL_COURTS},
     "VA-RICHMOND": {"debtors": ["va.richmond.tax_delinquent"],
                     "owners": ["va.richmond_city.parcels"], "parcel_on_lien": True,
-                    "courts": FEDERAL_COURTS},
+                    "courts": FEDERAL_COURTS,
+                    "deeds": ["va.richmond_city.property_sales"]},
     # North Carolina: Guilford and Buncombe unpaid property taxes, Charlotte municipal liens.
     "NC": {"debtors": ["nc.guilford.tax_foreclosures", "nc.guilford.tax_delinquent",
                        "nc.buncombe.unpaid_bills", "nc.charlotte.municipal_liens",
@@ -2558,7 +2559,8 @@ STATES: dict[str, dict[str, Any]] = {
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
-    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index"],
+    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.morgan.delinquent_taxes",
+                       "ut.utah.recorder_index"],
            "debtor_doc_types": {"ut.utah.recorder_index": [
                "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
                "STATUTORY_LIEN", "HOA_LIEN"]},
@@ -2579,6 +2581,7 @@ STATES: dict[str, dict[str, Any]] = {
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
+                               "va.charles_city.parcels",
                                "va.henrico.parcels",
                                "va.chesapeake_city.parcels", "va.chesterfield.parcels",
                                "va.fauquier.parcels", "va.franklin_city.parcels",
@@ -2592,7 +2595,7 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.roanoke_county.parcels"],
                     # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
                     "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
-                              "va.lynchburg.last_sale"],
+                              "va.lynchburg.last_sale", "va.charles_city.property_sales"],
                     "record_owners": ["va.lynchburg.building_permits",
                                       "va.lynchburg.code_violations"]},
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.

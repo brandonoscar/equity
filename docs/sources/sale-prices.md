@@ -72,6 +72,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
 | VA | `va.virginia_beach.property_sales` | Virginia Beach | every sale | all years | 598,161 | none | `VA-COUNTIES` |
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |
+| VA | `va.richmond_city.property_sales` | Richmond City | every transfer | Oct 2021 to Oct 2024 | 13,938, all priced | none | `VA-RICHMOND` |
+| VA | `va.charles_city.property_sales` | Charles City County | sales history | 1900 on | 3,459 (1,333 priced) | buyer | `VA-COUNTIES` |
 | VA | `va.bedford.transfers_1`, `_2`, `_3` | Bedford County | latest three sales, one source each | most from 1991 on | 43,484; 34,251; 24,719 (26,502; 19,392; 13,260 priced) | seller | not read yet (its owner layer is on another branch) |
 | VA | `va.roanoke_city.property_transfers` | Roanoke City | every transfer | 1901 on | 214,866 (129,667 priced) | seller, buyer | not read yet (its owner layer is on another branch) |
 | VA | `va.lynchburg.last_sale` | Lynchburg | latest sale | as the roll | 32,620 | seller, owner | `VA-COUNTIES` |
