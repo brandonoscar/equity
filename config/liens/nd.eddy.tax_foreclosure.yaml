@@ -1,5 +1,6 @@
 source_id: nd.eddy.tax_foreclosure
 state: ND
+min_interval_s: 2.0
 county_fips: "38027"
 # Eddy County, ND Auditor, "Notice of Foreclosure of Tax Lien" (NDCC ch. 57-28), given July 14,
 # 2026: the 41 parcels with a delinquent 2023 tax lien that the county would foreclose on October

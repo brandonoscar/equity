@@ -1,5 +1,6 @@
 source_id: mo.butler.tax_sale
 state: MO
+min_interval_s: 2.0
 county_fips: "29023"
 # Butler County, MO Collector, the published notice of the 2026 delinquent land tax sale (RSMo
 # 140.170; third publication, sale from August 24, 2026; 267 tracts, two newspaper columns a

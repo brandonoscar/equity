@@ -1,5 +1,6 @@
 source_id: nd.cass.property_sales
 state: ND
+min_interval_s: 2.0
 county_fips: "38017"
 # Cass County ND sales outside the City of Fargo, from the Director of Tax Equalization's sales
 # layer on the county's ArcGIS Server ("Recent Improved Sales", the data of the county's Property

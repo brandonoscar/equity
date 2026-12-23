@@ -1,5 +1,6 @@
 source_id: sd.sioux_falls.code_citations
 state: SD
+min_interval_s: 2.0
 county_fips: "46099"
 # City of Sioux Falls code enforcement citations (City Attorney's Office, one page of 100 rows
 # at a time, newest first): the date cited, the address, the complaint type and which citation

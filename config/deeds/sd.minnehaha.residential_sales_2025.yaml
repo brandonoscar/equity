@@ -1,5 +1,6 @@
 source_id: sd.minnehaha.residential_sales_2025
 state: SD
+min_interval_s: 2.0
 county_fips: "46099"
 # Minnehaha County SD residential sales, late 2024 and 2025 (2,637 rows on 2026-12-23).
 # The Director of Equalization's sales layers, one per year: each parcel sold with the day of the

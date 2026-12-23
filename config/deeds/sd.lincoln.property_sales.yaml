@@ -1,5 +1,6 @@
 source_id: sd.lincoln.property_sales
 state: SD
+min_interval_s: 2.0
 county_fips: "46083"
 # Lincoln County SD Director of Equalization sales table LCDOESALESFULL (county ArcGIS Server,
 # Pro29/FullSales FeatureServer table 11, 100,659 rows on 2026-12-23, sale years 1997 on): every

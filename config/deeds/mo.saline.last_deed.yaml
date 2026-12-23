@@ -1,5 +1,6 @@
 source_id: mo.saline.last_deed
 state: MO
+min_interval_s: 2.0
 county_fips: "29195"
 # Saline County MO parcel layer on IntegrityGIS (16,101 rows, 15,826 with DEEDDATE1 on
 # 2026-12-23): the last deed the Assessor holds for each parcel, with its date, book and page.

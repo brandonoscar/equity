@@ -1,0 +1,61 @@
+{
+ "layer": "https://services1.arcgis.com/Ppx8SK7eYa16HHRW/arcgis/rest/services/BX_Report_Export_view/FeatureServer/0",
+ "rows": [
+  {
+   "ConsiderationAmount": 140000,
+   "DOCUMENT": 266776,
+   "DateTransaction": 1482926400000,
+   "DeedType": "DEED",
+   "FID": 1,
+   "Grantee": "TESTOWNER D1AA29",
+   "Grantor": "TESTOWNER 4F05EC",
+   "PARCEL": "39-1503-00017-000",
+   "RECORD_DATE": 1483531200000
+  },
+  {
+   "ConsiderationAmount": 15000,
+   "DOCUMENT": 266784,
+   "DateTransaction": 1483099200000,
+   "DeedType": "DEED",
+   "FID": 2,
+   "Grantee": "TESTOWNER FB8976",
+   "Grantor": "TESTOWNER 7DE021",
+   "PARCEL": "40-0000-09534-000",
+   "RECORD_DATE": 1483617600000
+  },
+  {
+   "ConsiderationAmount": 15000,
+   "DOCUMENT": 266789,
+   "DateTransaction": 1481284800000,
+   "DeedType": "DEED",
+   "FID": 3,
+   "Grantee": "TESTOWNER AF9261",
+   "Grantor": "TESTOWNER F7F378 LLC",
+   "PARCEL": "30-4008-00154-000",
+   "RECORD_DATE": 1483704000000
+  },
+  {
+   "ConsiderationAmount": 77000,
+   "DOCUMENT": 266787,
+   "DateTransaction": 1483444800000,
+   "DeedType": "DEED",
+   "FID": 4,
+   "Grantee": "TESTOWNER D0BD96",
+   "Grantor": "TESTOWNER 5FD6A4",
+   "PARCEL": "39-1505-00118-000",
+   "RECORD_DATE": 1483704000000
+  },
+  {
+   "ConsiderationAmount": 79000,
+   "DOCUMENT": 266792,
+   "DateTransaction": 1483444800000,
+   "DeedType": "DEED",
+   "FID": 5,
+   "Grantee": "TESTOWNER F6C4B2",
+   "Grantor": "TESTOWNER 879C60",
+   "PARCEL": "39-1301-00013-000",
+   "RECORD_DATE": 1483704000000
+  }
+ ],
+ "where": "(RECORD_DATE >= DATE '1901-01-01')"
+}

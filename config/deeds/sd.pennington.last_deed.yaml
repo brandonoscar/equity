@@ -1,5 +1,6 @@
 source_id: sd.pennington.last_deed
 state: SD
+min_interval_s: 2.0
 county_fips: "46103"
 # Pennington County SD parcel layer of the Rapid City / Pennington County open data (the layer
 # sd.pennington.parcels reads; 54,804 rows on 2026-12-23): the last recorded instrument of each

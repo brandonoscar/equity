@@ -1,5 +1,6 @@
 source_id: mo.macon.tax_sale
 state: MO
+min_interval_s: 2.0
 county_fips: "29121"
 # Macon County, MO Collector, the published notice of the 2026 delinquent land tax sale (RSMo
 # 140.170; dated July 13, 2026, sale August 24, 2026; the file name says updated 8-17-26): owner(s),

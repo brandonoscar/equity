@@ -1,5 +1,6 @@
 source_id: wy.sheridan.last_deed
 state: WY
+min_interval_s: 2.0
 county_fips: "56033"
 # Sheridan County WY parcels, the county's own digital parcel layer (assessor and GIS): the last
 # deed of each parcel with its date, book, document code and page ('567 WD 89') and, on most

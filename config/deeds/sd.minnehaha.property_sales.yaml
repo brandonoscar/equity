@@ -1,5 +1,6 @@
 source_id: sd.minnehaha.property_sales
 state: SD
+min_interval_s: 2.0
 county_fips: "46099"
 # Minnehaha County SD residential and commercial sales, late 2022 to 2024 (5,520 rows on
 # 2026-12-23).

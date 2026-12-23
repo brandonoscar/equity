@@ -1,5 +1,6 @@
 source_id: sd.deuel.last_deed
 state: SD
+min_interval_s: 2.0
 county_fips: "46039"
 # Deuel County SD parcel layer of the First District Association of Local Governments (the
 # county's public GIS application; 6,987 rows, 4,662 with FILED_DATE on 2026-12-23): the deed

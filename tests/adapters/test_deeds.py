@@ -365,3 +365,25 @@ def test_wyoming_last_deeds_type_only_plain_deed_codes() -> None:
         lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
         assert len(lots) == len(deeds) and all(u.startswith(f"{fips}-") for u in lots)
         assert not [t for t, _ in out if t == "party"]  # the layers name the owner, not the deed
+
+
+def test_south_dakota_state_sales() -> None:
+    """A blank state verdict is an accepted sale (DEED); a list of parcels is one link each."""
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    row = {"jurisdictionname": "Mc Cook", "jurisdictionfips": "46087", "sequence": "1",
+           "document": "067-0452", "recordingdate": "2024-11-04", "saleprice": "87000"}  # fmt: skip
+    out = _facts(by_id["sd.dor.property_sales"], [
+        {**row, "statepid": "1345, 1376, 669", "rejectstatus": "NULL"},
+        {**row, "sequence": "2", "statepid": "NULL", "rejectstatus": "5 - No money exchanged"},
+    ])  # fmt: skip
+    assert [r["doc_type"] for t, r in out if t == "instrument"] == ["DEED", "OTHER"]
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "46087-1345", "46087-1376", "46087-669"]  # fmt: skip
+
+
+def test_requests_are_two_seconds_apart_by_default(tmp_path: Path) -> None:
+    cls = deed_adapter_for(load_deed_config(_cfg(tmp_path)))
+    assert cls().client.min_interval_s == 2.0
+    slow = deed_adapter_for(load_deed_config(_cfg(tmp_path, min_interval_s=3)))
+    assert slow().client.min_interval_s == 3.0
+    assert min(a().client.min_interval_s for a in all_deed_adapters()) >= 2.0

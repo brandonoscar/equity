@@ -1,5 +1,6 @@
 source_id: sd.minnehaha.property_sales_2018
 state: SD
+min_interval_s: 2.0
 county_fips: "46099"
 # Minnehaha County SD sales, late 2017 and 2018 (3,934 rows on 2026-12-23).
 # The Director of Equalization's sales layers, one per year: each parcel sold with the day of the

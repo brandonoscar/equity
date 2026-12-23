@@ -1,5 +1,6 @@
 source_id: wy.converse.last_deed
 state: WY
+min_interval_s: 2.0
 county_fips: "56009"
 # Converse County WY 'Ownership' table in the county's public ArcGIS organisation (the layer its
 # property map reads, republished daily): the last deed of each parcel, with its date and the

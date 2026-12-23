@@ -1,5 +1,6 @@
 source_id: sd.grant.property_sales
 state: SD
+min_interval_s: 2.0
 county_fips: "46051"
 # Grant County SD "Parcel Sales" layer of the First District Association of Local Governments
 # (the county's public GIS application; 251 rows on 2026-12-23, 249 of them of 2024 and 2025):

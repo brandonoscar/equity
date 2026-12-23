@@ -1,5 +1,6 @@
 source_id: mo.st_louis_city.vacant_buildings
 state: MO
+min_interval_s: 2.0
 county_fips: "29510"
 # City of St. Louis Building Division vacant buildings (City open data, dataset 'Vacant
 # Buildings', distribution 'Vacant building overview'): one JSON object keyed by the 11-digit

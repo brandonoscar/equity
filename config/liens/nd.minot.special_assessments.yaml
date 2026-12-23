@@ -1,5 +1,6 @@
 source_id: nd.minot.special_assessments
 state: ND
+min_interval_s: 2.0
 county_fips: "38101"   # Ward County
 # City of Minot ND special assessments, the layer behind the city's public 'Special Assessment
 # Districts' map: one row per parcel and assessment district (PARCELID + District is unique) with

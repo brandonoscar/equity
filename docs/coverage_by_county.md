@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1602). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1606). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -40,7 +40,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 3 | 3 | 2 | sales (1), tax (2) | parcels (1), other (1) |
+| ND | 53 | 4 | 4 | 2 | sales (1), tax (2), other (1) | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
-| SD | 66 | 12 | 24 | 1 | parcels (7), sales (14), other (3) | tax (1) |
+| SD | 66 | 12 | 24 | 2 | parcels (7), sales (14), other (3) | sales (1), tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
@@ -62,7 +62,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
-| WY | 23 | 5 | 8 | 1 | parcels (5), sales (3) | parcels (1) |
+| WY | 23 | 6 | 10 | 1 | parcels (6), sales (3), other (1) | parcels (1) |
 
 ## Federal and national sources
 
@@ -837,6 +837,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | (state) | 38 | Other | `nd.dmr.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Cass County | 38017 | Sales / transfers | `nd.cass.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Eddy County | 38027 | Tax | `nd.eddy.tax_foreclosure` | html | free | every 24 h, listing |  |  |  |  |  |
+| Ramsey County | 38071 | Other | `nd.ramsey.recorded_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Ward County | 38101 | Tax | `nd.minot.special_assessments` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## NE
@@ -1368,6 +1369,7 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 46 | Sales / transfers | `sd.dor.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 46 | Tax | `sd.dor.top_delinquent_business` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beadle County | 46005 | Sales / transfers | `sd.beadle.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1752,6 +1754,8 @@ Cost model as the source rows state it: free (1602). Adapters never log in or pa
 | Converse County | 56009 | Sales / transfers | `wy.converse.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Hot Springs County | 56017 | Parcels / owners | `wy.hot_springs.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hot Springs County | 56017 | Sales / transfers | `wy.hot_springs.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Laramie County | 56021 | Parcels / owners | `wy.laramie.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Natrona County | 56025 | Parcels / owners | `wy.natrona.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Natrona County | 56025 | Other | `wy.natrona.parcel_deeds` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Sheridan County | 56033 | Parcels / owners | `wy.sheridan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sheridan County | 56033 | Sales / transfers | `wy.sheridan.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |

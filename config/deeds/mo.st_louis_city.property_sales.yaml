@@ -1,5 +1,6 @@
 source_id: mo.st_louis_city.property_sales
 state: MO
+min_interval_s: 2.0
 county_fips: "29510"
 # City of St. Louis Assessor's Office property sales (City open data, dataset 'Property Sales',
 # distribution 'Parcel Sales': "Parcel sales data from 2009 to the present", updated daily, one

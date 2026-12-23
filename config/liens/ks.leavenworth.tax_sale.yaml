@@ -1,5 +1,6 @@
 source_id: ks.leavenworth.tax_sale
 state: KS
+min_interval_s: 2.0
 county_fips: "20103"
 # Leavenworth County KS, results of the tax lien foreclosure auction of June 15, 2026 (K.S.A.
 # 79-2801 ff., one case for the whole sale): one page per parcel with the cause of action

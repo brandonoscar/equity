@@ -1,5 +1,6 @@
 source_id: wy.hot_springs.last_deed
 state: WY
+min_interval_s: 2.0
 county_fips: "56017"
 # Hot Springs County WY assessor parcels, the county GIS office's public view ("Contains Assessor
 # parcels and lot lines ... Updated weekly from Greenwood Map Data"; last edited 2026-06-30): the

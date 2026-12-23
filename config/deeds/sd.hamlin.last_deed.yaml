@@ -1,5 +1,6 @@
 source_id: sd.hamlin.last_deed
 state: SD
+min_interval_s: 2.0
 county_fips: "46057"
 # Hamlin County SD parcel layer of the First District Association of Local Governments (the
 # county's public GIS application; 8,059 rows, 6,722 with FILED_DATE on 2026-12-23): the deed

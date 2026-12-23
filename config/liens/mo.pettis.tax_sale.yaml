@@ -1,5 +1,6 @@
 source_id: mo.pettis.tax_sale
 state: MO
+min_interval_s: 2.0
 county_fips: "29159"
 # Pettis County, MO Collector of Revenue, the published notice of the 2026 delinquent land tax
 # sale (RSMo 140.170; third publication, sale August 24, 2026; 46 parcels, three newspaper
