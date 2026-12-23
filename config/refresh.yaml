@@ -106,7 +106,7 @@ rules:
     mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists, King County WA excess funds lists, and Santa Cruz,
-  # Shasta, San Luis Obispo and San Diego CA and Lander, Lincoln and Nye NV tax sale lists: each page
+  # Shasta, Inyo, Orange, Lake and Sierra CA and Lander, Lincoln, Nye and Clark NV lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
@@ -119,7 +119,7 @@ rules:
             nv.nye.delinquent_taxes, nv.nye.excess_proceeds,
             ca.sierra.impending_power_to_sell,
             ca.inyo.tax_auction,
-            ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds, nv.clark.excess_proceeds,
+            nv.clark.excess_proceeds,
             ca.orange.impending_power_to_sell, ca.orange.excess_proceeds,
             ca.lake.tax_auction]
     every_hours: 168
@@ -395,7 +395,8 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
-    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]
+    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              "ca.san_diego.*"]   # San Diego: no refreshes until the owner decides
     every_hours: 168
     mode: rebuild
 
