@@ -94,7 +94,7 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
-  # Sugar Hill GA tax sale notices, Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # Sugar Hill GA and St. John the Baptist LA tax sale notices, Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists, Imperial, San Diego, Humboldt, San Joaquin
   # and Lassen County CA power-to-sell,
   # tax default and excess proceeds lists and King County WA excess funds lists: each page
@@ -109,7 +109,8 @@ rules:
             ca.san_joaquin.impending_power_to_sell, ca.san_joaquin.tax_default_list,
             ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
             ca.lassen.impending_power_to_sell,
-            ga.sugar_hill.tax_sale]
+            ga.sugar_hill.tax_sale,
+            la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or

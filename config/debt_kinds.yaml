@@ -485,6 +485,7 @@ sources:
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   ga.sugar_hill.tax_sale: tax_delinquency
+  la.st_john_the_baptist.delinquent_taxes: tax_delinquency
   in.delaware.tax_sale: tax_delinquency
   mi.eaton.tax_foreclosure_sale: tax_delinquency
   mi.kalamazoo.delinquent_taxes: tax_delinquency

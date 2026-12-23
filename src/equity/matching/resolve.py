@@ -2523,6 +2523,7 @@ STATES: dict[str, dict[str, Any]] = {
                "owners": ["la.eastbatonrouge.parcels"]},
     "LA-LAFAYETTE": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.lafayette.parcels"]},
     "LA-COUNTIES": {"debtors": ["la.shreveport.adjudicated_property",
+                                "la.st_john_the_baptist.delinquent_taxes",
                     "la.ascension.sheriff_sales"], "courts": FEDERAL_COURTS,
                     "owners": ["la.ascension.parcels", "la.livingston.parcels",
                                "la.st_bernard.parcels", "la.tangipahoa.parcels"]},
