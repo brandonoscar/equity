@@ -29,6 +29,7 @@ parties:
     address: {line1: mailto_address1, line2: mailto_address2, csz: mailto_csz}
   - {role: creditor, const: Schuyler County Collector, person_names: false}
 parcel: {kind: pin, field: parcel_number, county_fips: "17169"}   # = il.schuyler.parcels parcel_id
+extra_pii: [mailto_address2]   # a second line is sometimes the street
 terms:
   url: https://www.arcgis.com/home/item.html?id=fc990ea9d8e549feb814234dcb29d5a2
   summary: "Public hosted feature service in Schuyler County's ArcGIS Online org (item owner SuzetteR, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience 84b4ea1f84604c8fa506ade5c0c95959) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Schuyler County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

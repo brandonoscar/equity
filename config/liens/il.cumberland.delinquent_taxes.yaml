@@ -29,6 +29,7 @@ parties:
     address: {line1: mailto_address1, line2: mailto_address2, csz: mailto_csz}
   - {role: creditor, const: Cumberland County Collector, person_names: false}
 parcel: {kind: pin, field: parcel_number, county_fips: "17035"}   # = il.cumberland.parcels parcel_id
+extra_pii: [mailto_address2]   # a second line is sometimes the street
 terms:
   url: https://www.arcgis.com/home/item.html?id=3cf1ae0d32bf4d0f9f540b83acb0dc90
   summary: "Public hosted feature service in the Cumberland County, IL GIS ArcGIS Online org (urlKey cumberlandcoil, item owner cumberlandcoil, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience a9b99ff31b794f79936608e22b50effa) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Cumberland County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
