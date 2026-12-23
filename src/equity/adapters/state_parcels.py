@@ -1096,7 +1096,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         'LINE, CITY, ST ZIP' layout; otherwise it is kept whole as the street line."""
         spec = self.config.fields.get("situs_line1")
         if isinstance(spec, list):  # house number, prefix, street, suffix: joined, gaps skipped
-            line = _text(" ".join(p for p in (_text(a.get(str(f))) for f in spec) if p))
+            # A numeric column gives 2106.0: the house number is '2106', never '21060'.
+            line = _text(" ".join(_WHOLE.sub(r"\1", p)
+                                  for p in (_text(a.get(str(f))) for f in spec) if p))  # fmt: skip
         else:
             line = _text(self._get(a, "situs_line1"))
         city, st = _text(self._get(a, "situs_city")), _text(self._get(a, "situs_state"))

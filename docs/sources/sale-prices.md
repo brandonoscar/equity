@@ -495,6 +495,7 @@ instrument (same parcel and sale date).
 | OH | `oh.perry.last_sale` | `oh.perry.parcels` | 2,439 (30,500) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.ross.last_sale` | `oh.ross.parcels` | 3,295 (45,164) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.ashtabula.last_sale` | `oh.ashtabula.parcels` | 16,876 (16,876) | `Sale_Date` (date field) | `Sale_Price_Int` | none | none | `OH` |
+| NH | `nh.rochester.last_sale` | `nh.rochester.parcels` | 13,328 (13,748) | `LegalRefDate` (date field) | `SalePrice` | `LegalReference`, `Salecode` | `Grantor` | `NH` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
 

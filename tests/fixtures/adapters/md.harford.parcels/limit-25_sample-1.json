@@ -1,0 +1,708 @@
+{
+ "attributes": [
+  {
+   "FEATURE": "01000012",
+   "FOLIO_1": "0353",
+   "LANDUSE": "C",
+   "LIBER_1": "05656",
+   "OBJECTID": 1,
+   "OWN_1": "TESTOWNER EB14C3 LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 4F9398",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BALTIMORE",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21218",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 7C6F6A",
+   "P_ST_NO": 2106.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 3626F7",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000020",
+   "FOLIO_1": "0361",
+   "LANDUSE": "R",
+   "LIBER_1": "14836",
+   "OBJECTID": 2,
+   "OWN_1": "TESTOWNER E5862E",
+   "OWN_2": "TESTOWNER C379DC",
+   "OWN_AD_1": "TESTOWNER 78CAD0",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BEL AIR",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21015",
+   "P_CITY": "BEL AIR",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 698447",
+   "P_ST_NO": 1015.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21015"
+  },
+  {
+   "FEATURE": "01000039",
+   "FOLIO_1": "0529",
+   "LANDUSE": "C",
+   "LIBER_1": "03287",
+   "OBJECTID": 3,
+   "OWN_1": "TESTOWNER E8B22F LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 6BD110",
+   "OWN_AD_2": "",
+   "OWN_CITY": "EDGEWOOD",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21040",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 7C6F6A",
+   "P_ST_NO": 2007.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 3626F7",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000047",
+   "FOLIO_1": "0198",
+   "LANDUSE": "R",
+   "LIBER_1": "12734",
+   "OBJECTID": 4,
+   "OWN_1": "TESTOWNER BA2651",
+   "OWN_2": "TESTOWNER 6977C9",
+   "OWN_AD_1": "TESTOWNER AF7151",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABINGDON",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21009",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 0D56B0",
+   "P_ST_NO": 48.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER A602D1",
+   "P_Z_1": "21009"
+  },
+  {
+   "FEATURE": "01000063",
+   "FOLIO_1": "0094",
+   "LANDUSE": "R",
+   "LIBER_1": "09207",
+   "OBJECTID": 5,
+   "OWN_1": "TESTOWNER 8C16AF",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 5F01CB",
+   "OWN_AD_2": "",
+   "OWN_CITY": "SANTA MONICA",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "CA",
+   "OWN_Z_1": "90405",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER E7CA40",
+   "P_ST_NO": 0.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000071",
+   "FOLIO_1": "0335",
+   "LANDUSE": "TH",
+   "LIBER_1": "12682",
+   "OBJECTID": 6,
+   "OWN_1": "TESTOWNER 282274",
+   "OWN_2": "TESTOWNER 78F8BE",
+   "OWN_AD_1": "TESTOWNER D9916C",
+   "OWN_AD_2": "",
+   "OWN_CITY": "EDGEWOOD",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21040",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 640EF2",
+   "P_ST_NO": 2837.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000098",
+   "FOLIO_1": "0506",
+   "LANDUSE": "R",
+   "LIBER_1": "07418",
+   "OBJECTID": 7,
+   "OWN_1": "TESTOWNER C1F6FC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 67EE08",
+   "OWN_AD_2": "",
+   "OWN_CITY": "JOPPA",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21085",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 2F0DCF",
+   "P_ST_NO": 3401.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000101",
+   "FOLIO_1": "0142",
+   "LANDUSE": "R",
+   "LIBER_1": "00987",
+   "OBJECTID": 8,
+   "OWN_1": "TESTOWNER 48AA42",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 8D812E",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABINGDON",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21009",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 062607",
+   "P_ST_NO": 33.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21009"
+  },
+  {
+   "FEATURE": "01000128",
+   "FOLIO_1": "0364",
+   "LANDUSE": "R",
+   "LIBER_1": "16883",
+   "OBJECTID": 9,
+   "OWN_1": "TESTOWNER 384D7A",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER B14866",
+   "OWN_AD_2": "",
+   "OWN_CITY": "EDGEWOOD",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21014",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER ED1D7B",
+   "P_ST_NO": 3460.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER C404D4",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000136",
+   "FOLIO_1": "0243",
+   "LANDUSE": "CR",
+   "LIBER_1": "12499",
+   "OBJECTID": 10,
+   "OWN_1": "TESTOWNER EF349D LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER B172F9",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BALTIMORE",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21220",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 84831B",
+   "P_ST_NO": 1015.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 7D3CD1",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000144",
+   "FOLIO_1": "0243",
+   "LANDUSE": "C",
+   "LIBER_1": "12499",
+   "OBJECTID": 11,
+   "OWN_1": "TESTOWNER EF349D LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER B172F9",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BALTIMORE",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21220",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 84831B",
+   "P_ST_NO": 0.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 7D3CD1",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000152",
+   "FOLIO_1": "0069",
+   "LANDUSE": "TH",
+   "LIBER_1": "12976",
+   "OBJECTID": 12,
+   "OWN_1": "TESTOWNER 9A9AEA",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER E458A6",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BELCAMP",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21017",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 2B0284",
+   "P_ST_NO": 1024.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 34352C",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000160",
+   "FOLIO_1": "0001",
+   "LANDUSE": "C",
+   "LIBER_1": "15887",
+   "OBJECTID": 13,
+   "OWN_1": "TESTOWNER D61D59 LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 7A6913",
+   "OWN_AD_2": "",
+   "OWN_CITY": "GLEN ARM",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21057",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 866834",
+   "P_ST_NO": 405.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000179",
+   "FOLIO_1": "0001",
+   "LANDUSE": "R",
+   "LIBER_1": "15428",
+   "OBJECTID": 14,
+   "OWN_1": "TESTOWNER 6AEAA1",
+   "OWN_2": "TESTOWNER 2AC3AD",
+   "OWN_AD_1": "TESTOWNER F9941C",
+   "OWN_AD_2": "",
+   "OWN_CITY": "JOPPA",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21085",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 7D9846",
+   "P_ST_NO": 1904.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000187",
+   "FOLIO_1": "0426",
+   "LANDUSE": "R",
+   "LIBER_1": "16100",
+   "OBJECTID": 15,
+   "OWN_1": "TESTOWNER 2C2E94",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 4F5088",
+   "OWN_AD_2": "",
+   "OWN_CITY": "JOPPA",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21085",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 0BFD3B",
+   "P_ST_NO": 902.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000195",
+   "FOLIO_1": "0641",
+   "LANDUSE": "TH",
+   "LIBER_1": "06232",
+   "OBJECTID": 16,
+   "OWN_1": "TESTOWNER B134B6",
+   "OWN_2": "TESTOWNER C67261",
+   "OWN_AD_1": "TESTOWNER 4DCAA1",
+   "OWN_AD_2": "",
+   "OWN_CITY": "EDGEWOOD",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21040",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER AE195D",
+   "P_ST_NO": 1301.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000209",
+   "FOLIO_1": "0437",
+   "LANDUSE": "R",
+   "LIBER_1": "09341",
+   "OBJECTID": 17,
+   "OWN_1": "TESTOWNER 849407",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 67FECE",
+   "OWN_AD_2": "",
+   "OWN_CITY": "JOPPA",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21085",
+   "P_CITY": "JOPPA",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 63F3C8",
+   "P_ST_NO": 2808.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 904DB3",
+   "P_Z_1": "21085"
+  },
+  {
+   "FEATURE": "01000217",
+   "FOLIO_1": "0636",
+   "LANDUSE": "R",
+   "LIBER_1": "01135",
+   "OBJECTID": 18,
+   "OWN_1": "TESTOWNER F4326C",
+   "OWN_2": "TESTOWNER ECB8BE",
+   "OWN_AD_1": "TESTOWNER 798C66",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABINGDON",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21009",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 525419",
+   "P_ST_NO": 2910.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER E0AAE8",
+   "P_Z_1": "21009"
+  },
+  {
+   "FEATURE": "01000225",
+   "FOLIO_1": "0178",
+   "LANDUSE": "R",
+   "LIBER_1": "01658",
+   "OBJECTID": 19,
+   "OWN_1": "TESTOWNER 76A894",
+   "OWN_2": "TESTOWNER 448F44",
+   "OWN_AD_1": "TESTOWNER 2A2404",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABINGDON",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21009",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER B3E8CC",
+   "P_ST_NO": 309.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21009"
+  },
+  {
+   "FEATURE": "01000233",
+   "FOLIO_1": "0636",
+   "LANDUSE": "TH",
+   "LIBER_1": "07695",
+   "OBJECTID": 20,
+   "OWN_1": "TESTOWNER F4AE2D",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER F43742",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABERDEEN",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21001",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 5985CC",
+   "P_ST_NO": 1856.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER C404D4",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000268",
+   "FOLIO_1": "1042",
+   "LANDUSE": "R",
+   "LIBER_1": "02583",
+   "OBJECTID": 21,
+   "OWN_1": "TESTOWNER 28CECB",
+   "OWN_2": "TESTOWNER 41E9CC INC",
+   "OWN_AD_1": "TESTOWNER F88402 INC",
+   "OWN_AD_2": "TESTOWNER 3CB196",
+   "OWN_CITY": "BEL AIR",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21014",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 395FF6",
+   "P_ST_NO": 0.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21009"
+  },
+  {
+   "FEATURE": "01000276",
+   "FOLIO_1": "0707",
+   "LANDUSE": "R",
+   "LIBER_1": "07861",
+   "OBJECTID": 22,
+   "OWN_1": "TESTOWNER 6DF10A",
+   "OWN_2": "TESTOWNER E99B22",
+   "OWN_AD_1": "TESTOWNER DBB362",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BEL AIR",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21014",
+   "P_CITY": "BEL AIR",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 9DB4DB",
+   "P_ST_NO": 1008.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21015"
+  },
+  {
+   "FEATURE": "01000284",
+   "FOLIO_1": "0168",
+   "LANDUSE": "R",
+   "LIBER_1": "07874",
+   "OBJECTID": 23,
+   "OWN_1": "TESTOWNER 9093DE",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER 00A21D",
+   "OWN_AD_2": "",
+   "OWN_CITY": "BEL AIR",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21015",
+   "P_CITY": "BEL AIR",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 9DB4DB",
+   "P_ST_NO": 1006.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER 8921E6",
+   "P_Z_1": "21015"
+  },
+  {
+   "FEATURE": "01000292",
+   "FOLIO_1": "0263",
+   "LANDUSE": "U",
+   "LIBER_1": "15241",
+   "OBJECTID": 24,
+   "OWN_1": "TESTOWNER 506FF3 LLC",
+   "OWN_2": "",
+   "OWN_AD_1": "TESTOWNER D09256",
+   "OWN_AD_2": "",
+   "OWN_CITY": "SYKESVILLE",
+   "OWN_OC_COD": "N",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21784",
+   "P_CITY": "EDGEWOOD",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER BB8E74",
+   "P_ST_NO": 803.0,
+   "P_ST_SUF": "TESTOWNER E142E0",
+   "P_ST_TYPE": "TESTOWNER C404D4",
+   "P_Z_1": "21040"
+  },
+  {
+   "FEATURE": "01000306",
+   "FOLIO_1": "0093",
+   "LANDUSE": "R",
+   "LIBER_1": "03407",
+   "OBJECTID": 25,
+   "OWN_1": "TESTOWNER AD84A6",
+   "OWN_2": "TESTOWNER 4C3A88",
+   "OWN_AD_1": "TESTOWNER 62C289",
+   "OWN_AD_2": "",
+   "OWN_CITY": "ABINGDON",
+   "OWN_OC_COD": "H",
+   "OWN_STATE": "MD",
+   "OWN_Z_1": "21009",
+   "P_CITY": "ABINGDON",
+   "P_ST_DIREC": "",
+   "P_ST_NAME": "TESTOWNER 0D56B0",
+   "P_ST_NO": 42.0,
+   "P_ST_SUF": " ",
+   "P_ST_TYPE": "TESTOWNER A602D1",
+   "P_Z_1": "21009"
+  }
+ ],
+ "layer": "https://hcggis.harfordcountymd.gov/arcgis/rest/services/County_Data/Cadastral/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.3083179,
+    39.4365606
+   ]
+  },
+  {
+   "centroid": [
+    -76.2910977,
+    39.5103136
+   ]
+  },
+  {
+   "centroid": [
+    -76.3106741,
+    39.4354164
+   ]
+  },
+  {
+   "centroid": [
+    -76.3049894,
+    39.4823377
+   ]
+  },
+  {
+   "centroid": [
+    -76.3664194,
+    39.4531068
+   ]
+  },
+  {
+   "centroid": [
+    -76.2865663,
+    39.4427631
+   ]
+  },
+  {
+   "centroid": [
+    -76.3408195,
+    39.4605859
+   ]
+  },
+  {
+   "centroid": [
+    -76.3071671,
+    39.4824762
+   ]
+  },
+  {
+   "centroid": [
+    -76.2648429,
+    39.4289547
+   ]
+  },
+  {
+   "centroid": [
+    -76.3495101,
+    39.4253795
+   ]
+  },
+  {
+   "centroid": [
+    -76.3499428,
+    39.4263979
+   ]
+  },
+  {
+   "centroid": [
+    -76.3119203,
+    39.4342398
+   ]
+  },
+  {
+   "centroid": [
+    -76.2723748,
+    39.4330769
+   ]
+  },
+  {
+   "centroid": [
+    -76.340316,
+    39.4753205
+   ]
+  },
+  {
+   "centroid": [
+    -76.3473886,
+    39.4247524
+   ]
+  },
+  {
+   "centroid": [
+    -76.3212963,
+    39.4201936
+   ]
+  },
+  {
+   "centroid": [
+    -76.3584389,
+    39.4445386
+   ]
+  },
+  {
+   "centroid": [
+    -76.3011143,
+    39.4812452
+   ]
+  },
+  {
+   "centroid": [
+    -76.3084332,
+    39.4910262
+   ]
+  },
+  {
+   "centroid": [
+    -76.3141154,
+    39.4339789
+   ]
+  },
+  {
+   "centroid": [
+    -76.2986344,
+    39.4904777
+   ]
+  },
+  {
+   "centroid": [
+    -76.2940667,
+    39.5135905
+   ]
+  },
+  {
+   "centroid": [
+    -76.2943635,
+    39.5133014
+   ]
+  },
+  {
+   "centroid": [
+    -76.3198196,
+    39.4269223
+   ]
+  },
+  {
+   "centroid": [
+    -76.3056299,
+    39.4822336
+   ]
+  }
+ ],
+ "where": "(FEATURE > '0' AND OWN_1 > ' ') AND (1=1)"
+}

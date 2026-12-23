@@ -827,6 +827,13 @@ def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path)
     assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
 
 
+def test_a_whole_number_column_keeps_its_digits(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "situs_line1": ["NO", "ST"]}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))
+    situs = cls()._situs({"NO": 2106.0, "ST": "PULASKI HWY"})
+    assert situs is not None and situs["line1"] == "2106 PULASKI HWY"
+
+
 @pytest.mark.parametrize(("text", "expected"), [
     ("1175 TWP RD 1996 ASHLAND OH 44805", ("1175 TWP RD 1996", "ASHLAND", "OH", "44805")),
     ("100 N. US ROUTE 23 S WAVERLY OH 45690", ("100 N. US ROUTE 23 S", "WAVERLY", "OH", "45690")),

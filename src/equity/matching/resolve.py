@@ -2550,7 +2550,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels",
                       "mo.bollinger.parcels",
                       "mo.boone.parcels"]},
-    "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
+    "NH": {"debtors": [], "courts": FEDERAL_COURTS,
+           "owners": ["nh.nrpc.parcels", "nh.rochester.parcels"]},
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
@@ -2681,11 +2682,14 @@ STATES: dict[str, dict[str, Any]] = {
     "MD-COUNTIES": {"debtors": ["md.mhic.guaranty_fund_awards",
                     "md.st_marys.tax_sale"], "courts": FEDERAL_COURTS,
                     "owners": ["md.anne_arundel.parcels", "md.baltimore_county.parcels",
-                               "md.charles.parcels", "md.montgomery.parcels", "md.st_marys.parcels",
-                               "md.washington.parcels", "md.wicomico.parcels"],
+                               "md.carroll.parcels", "md.charles.parcels", "md.dorchester.parcels",
+                               "md.harford.parcels", "md.montgomery.parcels",
+                               "md.st_marys.parcels", "md.washington.parcels",
+                               "md.wicomico.parcels"],
                    "parcel_on_lien": True,
                    # SDAT's three latest transfers per account: keyed 24<county>-<acctid>, which
-                   # is the Charles, St. Mary's, Washington and Wicomico layers' key.
+                   # is the Carroll, Charles, Dorchester, Harford, St. Mary's, Washington and
+                   # Wicomico layers' key.
                    "deeds": ["md.sdat.transfers_1", "md.sdat.transfers_2", "md.sdat.transfers_3"]},
     # NJ wage-theft lists name employers; Monmouth's parcel layer names owners (SR-1A is blank).
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,
@@ -2697,7 +2701,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
     "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
                                      "ri.cranston.parcels", "ri.warwick.parcels",
-                                     "ri.portsmouth.parcels"],
+                                     "ri.portsmouth.parcels", "ri.north_kingstown.parcels"],
            "courts": FEDERAL_COURTS, "registries": ["ri.sos.business"]},
     # New Jersey statewide: the 16 county sheriff-sale lists (defendants at the property
     # address) and the NJ labor judgments against the statewide parcels (owner names
@@ -2774,6 +2778,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "MI-DETROIT": ["mi.wayne.last_sale"],
     "MO": ["mo.bollinger.last_sale", "mo.jefferson.last_sale"],
     "NC": ["nc.swain.last_sale"],
+    "NH": ["nh.rochester.last_sale"],
     "NV-WASHOE": ["nv.washoe.last_sale"],
     "OH": ["oh.mahoning.last_sale", "oh.auglaize.last_sale", "oh.columbiana.last_sale",
            "oh.erie.last_sale", "oh.clinton.last_sale", "oh.logan.last_sale",
