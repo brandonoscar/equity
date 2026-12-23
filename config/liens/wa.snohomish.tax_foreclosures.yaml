@@ -5,7 +5,8 @@ county_fips: "53061"   # Snohomish County
 # 26-2-04940-31, filed 2026-05-14; 41 pages, 143 parcels): each parcel three or more years
 # delinquent and put into tax foreclosure (RCW 84.64.050), with its site address, use code, the
 # tax years owed and the amount due (the amount). A parcel can be redeemed until the day before
-# the sale (RCW 84.64.060); the certificate does not say which ones were.
+# the sale (RCW 84.64.060); the certificate does not say which ones were. One parcel is printed
+# with $ 0 due (it goes with the parcel next to it) and is not a row, so 142 load.
 # The certificate prints taxpayer and owner names. They are NOT read: the Treasurer's page asks
 # anyone requesting a list of individuals to swear it is not for commercial use (RCW
 # 42.56.070(8)), so only parcel facts are kept and the match run names the owner of record.
@@ -13,10 +14,10 @@ api: pdf
 url: https://www.snohomishcountywa.gov/DocumentCenter/View/148889
 header: "#"
 pdf_blocks:
-  start: '^# ?[0-9]{15,17} *$'
+  start: '^# ?[0-9]{1,3} *[0-9]{14} *$'
   line_sep: " // "
   fields:
-    parcel_number: '^# ?[0-9]{1,3}?([0-9]{14})(?: |$)'
+    parcel_number: '^# ?[0-9]{1,3} ?([0-9]{14})(?: |$)'
     situs: ' // Situs: ?(.+?) // TCA:'
     use_code: 'Use Code: ?([0-9]{3})'
     tax_years: 'Tax Years: ?((?:[0-9]{4}[ -]*)+)'
@@ -33,6 +34,7 @@ doc_type_raw: Snohomish County WA certificate of delinquency (RCW 84.64.050)
 amount: amount_due
 parties:
   - {role: creditor, const: Snohomish County Treasurer, person_names: false}
+extra_pii: [situs]
 parcel: {kind: pin, field: parcel_number, county_fips: "53061"}   # = wa.snohomish.parcels parcel_id
 terms:
   url: https://www.snohomishcountywa.gov/3399

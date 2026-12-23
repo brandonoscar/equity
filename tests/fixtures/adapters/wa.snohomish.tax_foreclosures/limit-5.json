@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "amount_due": "6,526.55",
+   "case_number": "26-2-04940-31",
+   "parcel_number": "32043000301200",
+   "situs": "TESTOWNER 188C41",
+   "tax_years": "2022 -2023 -2024 -2025 -2026",
+   "use_code": "111"
+  },
+  {
+   "amount_due": "19,622.19",
+   "case_number": "26-2-04940-31",
+   "parcel_number": "32062800201800",
+   "situs": "TESTOWNER 8184BC",
+   "tax_years": "2023 -2024 -2025 -2026",
+   "use_code": "118"
+  },
+  {
+   "amount_due": "27,672.91",
+   "case_number": "26-2-04940-31",
+   "parcel_number": "32080100400900",
+   "situs": "TESTOWNER BD3F05",
+   "tax_years": "2023 -2024 -2025 -2026",
+   "use_code": "111"
+  },
+  {
+   "amount_due": "15,008.26",
+   "case_number": "26-2-04940-31",
+   "parcel_number": "30041300300900",
+   "situs": "TESTOWNER 01350C",
+   "tax_years": "2023 -2024 -2025 -2026",
+   "use_code": "118"
+  },
+  {
+   "amount_due": "1,860.26",
+   "case_number": "26-2-04940-31",
+   "parcel_number": "30050900303900",
+   "situs": "TESTOWNER 4794C3",
+   "tax_years": "2022 -2023 -2024 -2025 -2026",
+   "use_code": "539"
+  }
+ ],
+ "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/148889"
+}

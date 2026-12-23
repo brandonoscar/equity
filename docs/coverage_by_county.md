@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1572). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -49,7 +49,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
-| OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
+| OR | 36 | 20 | 34 | 9 | parcels (9), recorder (12), sales (5), court (2), tax (5), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
@@ -59,7 +59,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
-| WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
+| WA | 39 | 30 | 57 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (3), other (14) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
@@ -1200,9 +1200,11 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | (state) | 41 | Other | `or.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | Benton County | 41003 | Recorder index | `or.benton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clatsop County | 41007 | Recorder index | `or.clatsop.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Crook County | 41013 | Tax | `or.crook.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Deschutes County | 41017 | Parcels / owners | `or.deschutes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Deschutes County | 41017 | Court cases | `or.deschutes.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Harney County | 41025 | Recorder index | `or.harney.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Hood River County | 41027 | Tax | `or.hood_river.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Jackson County | 41029 | Parcels / owners | `or.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 41029 | Sales / transfers | `or.jackson.latest_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Josephine County | 41033 | Parcels / owners | `or.josephine.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1213,7 +1215,9 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Klamath County | 41035 | Sales / transfers | `or.klamath.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lane County | 41039 | Parcels / owners | `or.lane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 41041 | Recorder index | `or.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lincoln County | 41041 | Tax | `or.lincoln.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Malheur County | 41045 | Recorder index | `or.malheur.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Malheur County | 41045 | Tax | `or.malheur.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Marion County | 41047 | Parcels / owners | `or.marion.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Multnomah County | 41051 | Parcels / owners | `or.multnomah.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Multnomah County | 41051 | Sales / transfers | `or.multnomah.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1227,6 +1231,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Yamhill County | 41071 | Parcels / owners | `or.yamhill.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Yamhill County | 41071 | Recorder index | `or.yamhill.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Yamhill County | 41071 | Sales / transfers | `or.yamhill.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Yamhill County | 41071 | Tax | `or.yamhill.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 
 ## PA
 
@@ -1638,6 +1643,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Okanogan County | 53047 | Recorder index | `wa.okanogan.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Pacific County | 53049 | Recorder index | `wa.pacific.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Pend Oreille County | 53051 | Recorder index | `wa.pend_oreille.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pend Oreille County | 53051 | Other | `wa.pend_oreille.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Pierce County | 53053 | Parcels / owners | `wa.pierce.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Recorder index | `wa.pierce.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Pierce County | 53053 | Other | `wa.pierce.permits` | api | free | by hand |  |  |  |  |  |
@@ -1645,6 +1651,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Snohomish County | 53061 | Parcels / owners | `wa.snohomish.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Snohomish County | 53061 | Recorder index | `wa.snohomish.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Snohomish County | 53061 | Court cases | `wa.snohomish.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Snohomish County | 53061 | Tax | `wa.snohomish.tax_foreclosures` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Snohomish County | 53061 | Other | `wa.everett.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Parcels / owners | `wa.spokane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Recorder index | `wa.spokane.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
@@ -1657,6 +1664,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Whatcom County | 53073 | Recorder index | `wa.whatcom.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Whatcom County | 53073 | Recorder index | `wa.whatcom.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Whitman County | 53075 | Recorder index | `wa.whitman.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
+| Yakima County | 53077 | Other | `wa.yakima.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 
 ## WI
 

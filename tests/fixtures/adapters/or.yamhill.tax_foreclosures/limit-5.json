@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "account": "13773",
+   "mail_city": "YAMHILL",
+   "mail_city_state_zip": "TESTOWNER C8F3FD",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 941FD7",
+   "mail_zip": "97148",
+   "map_taxlot": "R2427 01601",
+   "owner": "TESTOWNER 7814EF",
+   "total": "103.51"
+  },
+  {
+   "account": "476844",
+   "mail_city": "MCMINNVILLE",
+   "mail_city_state_zip": "TESTOWNER 6B7CBA",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER BC59F4",
+   "mail_zip": "97128",
+   "map_taxlot": "R4420CC 02600",
+   "owner": "TESTOWNER D0BCCC",
+   "total": "15,963.64"
+  },
+  {
+   "account": "490186",
+   "mail_city": "DUNDEE",
+   "mail_city_state_zip": "TESTOWNER 98ABD2",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER A3D878",
+   "mail_zip": "97115",
+   "map_taxlot": "R3336BB 00307",
+   "owner": "TESTOWNER 742D5D",
+   "total": "6,819.81"
+  },
+  {
+   "account": "240046",
+   "mail_city": "WILLAMINA",
+   "mail_city_state_zip": "TESTOWNER BC02CE",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 4FD8F6",
+   "mail_zip": "97396",
+   "map_taxlot": "R6701DA 00300",
+   "owner": "TESTOWNER 6FA7E0",
+   "total": "6,117.17"
+  },
+  {
+   "account": "138158",
+   "mail_city": "DAYTON",
+   "mail_city_state_zip": "TESTOWNER C66544",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 28F544",
+   "mail_zip": "97114",
+   "map_taxlot": "R4416DC 02200",
+   "owner": "TESTOWNER F9BADF",
+   "total": "17,892.82"
+  }
+ ],
+ "url": "https://www.yamhillcounty.gov/DocumentCenter/View/21040/2026-Complaint-for-Tax-Foreclosure-and-List-PDF"
+}

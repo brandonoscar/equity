@@ -4,13 +4,17 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
+from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 
+from equity import refresh
 from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     LIENS_DIR,
@@ -20,6 +24,7 @@ from equity.adapters.liens import (
     pdf_block_rows,
 )
 from equity.adapters.pdf_table import page_texts
+from equity.matching.resolve import STATES, debt_kinds
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -669,3 +674,85 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+@pytest.mark.parametrize(
+    ("county", "fips", "day", "parcel", "amount"),
+    [
+        ("crook", "41013", "2026-08-18", "41013-7125", "9234.13"),
+        ("hood_river", "41027", "2026-09-02", "41027-1683", "4047.21"),
+        ("lincoln", "41041", "2026-10-05", "41041-R131123", None),
+        ("malheur", "41045", "2026-09-02", "41045-15106", "39939.98"),
+        ("yamhill", "41071", "2026-08-28", "41071-13773", "103.51"),
+    ],
+)
+def test_oregon_tax_foreclosure_fixture_rows(
+    county: str, fips: str, day: str, parcel: str, amount: str | None
+) -> None:
+    out = _fixture_rows(f"or.{county}.tax_foreclosures")
+    inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+    assert len(inst) == 5 and {r["doc_type"] for r in inst.values()} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst.values()} == {day}
+    lots = {r["parcel_uid"]: r["instrument_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(u.startswith(f"{fips}-") for u in lots)
+    got = inst[lots[parcel]].get("principal_amount")
+    assert got == (Decimal(amount) if amount else None)  # Lincoln prints no amounts
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("creditor") == 5 and roles.count("debtor") >= 5
+
+
+@pytest.mark.parametrize(
+    ("lines", "want"),
+    [
+        ("TESTOWNER JANE // 12 NW ELM ST // ", "TESTOWNER JANE"),
+        ("TESTOWNER RANCH HOLDINGS // LLC // PO BOX 9 // ", "TESTOWNER RANCH HOLDINGS LLC"),
+        ("TESTOWNER JOHN AND SMITH // MARY A // 9 ELM ST // ", "TESTOWNER JOHN AND SMITH MARY A"),
+        ("TESTOWNER JOHN // DOE JANE Q // 9 ELM ST // ", "TESTOWNER JOHN // DOE JANE Q"),
+    ],
+)
+def test_crook_owner_pattern_joins_wrapped_names(lines: str, want: str) -> None:
+    raw = yaml.safe_load((LIENS_DIR / "or.crook.tax_foreclosures.yaml").read_text("utf-8"))
+    m = re.search(raw["pdf_blocks"]["fields"]["owner"]["pattern"], lines, re.IGNORECASE)
+    assert m and " ".join(g for g in m.groups() if g) == want
+
+
+def test_snohomish_certificate_fixture_has_no_taxpayer_names() -> None:
+    out = _fixture_rows("wa.snohomish.tax_foreclosures")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 5 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-05-14"}
+    assert {r["raw_name"] for t, r in out if t == "party"} == {"Snohomish County Treasurer"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "53061-32043000301200" in lots
+
+
+def test_yakima_and_pend_oreille_surplus_fixtures() -> None:
+    out = _fixture_rows("wa.yakima.excess_proceeds")
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert len(sales) == 5 and all(r["surplus_amount"] > 0 for r in sales)
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    out = _fixture_rows("wa.pend_oreille.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert {str(r["recorded_on"]) for r in inst} == {"2025-11-18", "2026-11-17"}
+    sales = {r["parcel_uid"]: r for t, r in out if t == "forced_sale"}
+    assert len(sales) == 7
+    # the starred row: its note gives what is left of the excess
+    assert sales["53051-463119520062"]["surplus_amount"] == Decimal("84399.06")
+    assert sales["53051-463119520062"]["winning_bid"] == Decimal("95100.00")
+
+
+def test_oregon_and_washington_tax_lists_are_registered() -> None:
+    lists = [f"or.{c}.tax_foreclosures"
+             for c in ("crook", "hood_river", "lincoln", "malheur", "yamhill")]  # fmt: skip
+    kinds, rules = debt_kinds(), refresh.rules()
+    for sid in [*lists, "wa.snohomish.tax_foreclosures"]:
+        assert kinds[sid] == "tax_delinquency"
+        rule = refresh.rule_for(sid, rules)
+        assert rule is not None and rule.mode == "listing"
+    assert set(lists) <= set(STATES["OR"]["debtors"]) and STATES["OR"]["parcel_on_lien"] is True
+    # the certificate has no debtor names, so it matches by parcel only
+    assert STATES["WA-SNOHOMISH"]["debtors"] == ["wa.snohomish.tax_foreclosures"]
+    assert STATES["WA-SNOHOMISH"]["parcel_on_lien"] is True
+    for sid in ("wa.yakima.excess_proceeds", "wa.pend_oreille.excess_proceeds"):
+        rule = refresh.rule_for(sid, rules)
+        assert rule is not None and (rule.mode, rule.every) == ("listing", timedelta(hours=168))

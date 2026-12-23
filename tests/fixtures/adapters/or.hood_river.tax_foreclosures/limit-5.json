@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "account": "13373",
+   "mail_city": "HOOD RIVER",
+   "mail_city_state_zip": "TESTOWNER 3D1F05",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER C82DE2",
+   "mail_zip": "97031",
+   "map_taxlot": "2N10E26BB00202",
+   "owner": "TESTOWNER 2A3632",
+   "total": "7.72"
+  },
+  {
+   "account": "1682",
+   "mail_city": "HOOD RIVER",
+   "mail_city_state_zip": "TESTOWNER 3D1F05",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER F07FB0",
+   "mail_zip": "97031",
+   "map_taxlot": "2N10E26C006200",
+   "owner": "TESTOWNER F6FEBE",
+   "total": "401.01"
+  },
+  {
+   "account": "1683",
+   "mail_city": "HOOD RIVER",
+   "mail_city_state_zip": "TESTOWNER 3D1F05",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER F07FB0",
+   "mail_zip": "97031",
+   "map_taxlot": "2N10E26C006200",
+   "owner": "TESTOWNER F6FEBE",
+   "total": "4,047.21"
+  },
+  {
+   "account": "2229",
+   "mail_city": "MT HOOD PARKDALE",
+   "mail_city_state_zip": "TESTOWNER 0D6EC5",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 4729EA",
+   "mail_zip": "97041",
+   "map_taxlot": "1N10E29D000500",
+   "owner": "TESTOWNER 059B86 LLC",
+   "total": "20,334.64"
+  },
+  {
+   "account": "11735",
+   "mail_city": "REDMOND",
+   "mail_city_state_zip": "TESTOWNER C10D9B",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 6C0760",
+   "mail_zip": "97756",
+   "map_taxlot": "1N10E100001101",
+   "owner": "TESTOWNER 9E1A10",
+   "total": "148.53"
+  }
+ ],
+ "url": "https://hoodriveror.govoffice2.com/vertical/Sites/%7B4BB5BFDA-3709-449E-9B16-B62A0A0DD6E4%7D/uploads/26_FRC_PUBLICATION.pdf"
+}

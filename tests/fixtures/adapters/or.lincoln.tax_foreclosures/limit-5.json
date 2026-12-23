@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "account": "M40728",
+   "case_number": "26CV45839",
+   "map_taxlot": "12-11-22-00-00207-00",
+   "owner": "TESTOWNER 8502E6"
+  },
+  {
+   "account": "M534330",
+   "case_number": "26CV45839",
+   "map_taxlot": "06-10-33-AD-09400-00",
+   "owner": "TESTOWNER 124B87"
+  },
+  {
+   "account": "R131123",
+   "case_number": "26CV45839",
+   "map_taxlot": "12-11-22-00-00207-00",
+   "owner": "TESTOWNER A43387"
+  },
+  {
+   "account": "R195334",
+   "case_number": "26CV45839",
+   "map_taxlot": "14-12-11-AC-01300-00",
+   "owner": "TESTOWNER 643D0D"
+  },
+  {
+   "account": "R197721",
+   "case_number": "26CV45839",
+   "map_taxlot": "14-12-11-AC-01301-00",
+   "owner": "TESTOWNER 643D0D"
+  }
+ ],
+ "url": "https://www.co.lincoln.or.us/DocumentCenter/View/8853"
+}

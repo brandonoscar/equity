@@ -601,6 +601,12 @@ sources:
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
+  wa.snohomish.tax_foreclosures: tax_delinquency
+  or.crook.tax_foreclosures: tax_delinquency
+  or.hood_river.tax_foreclosures: tax_delinquency
+  or.lincoln.tax_foreclosures: tax_delinquency
+  or.malheur.tax_foreclosures: tax_delinquency
+  or.yamhill.tax_foreclosures: tax_delinquency
   # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
   oh.cincinnati.code_enforcement: code_enforcement_charge
   # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)

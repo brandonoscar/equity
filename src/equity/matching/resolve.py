@@ -2511,8 +2511,11 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
     "OR": {"debtor_doc_types": {"or.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "debtors": ["or.sos.ucc", "or.deschutes.sheriff_sales",
-                       "or.josephine.sheriff_sales", "or.ossa.sheriff_sales"],
-           "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
+                       "or.josephine.sheriff_sales", "or.ossa.sheriff_sales",
+                       "or.crook.tax_foreclosures", "or.hood_river.tax_foreclosures",
+                       "or.lincoln.tax_foreclosures", "or.malheur.tax_foreclosures",
+                       "or.yamhill.tax_foreclosures"],
+           "courts": FEDERAL_COURTS, "parcel_on_lien": True, "registries": ["or.sos.business"],
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
                       "or.klamath.parcels", "or.umatilla.parcels"],
@@ -2556,6 +2559,10 @@ STATES: dict[str, dict[str, Any]] = {
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},
+    # Snohomish County's certificate of delinquency names a parcel and no debtor (its names are
+    # not read), so it needs parcel_on_lien, which the WA run does not have.
+    "WA-SNOHOMISH": {"debtors": ["wa.snohomish.tax_foreclosures"],
+                     "owners": ["wa.snohomish.parcels"], "parcel_on_lien": True},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,

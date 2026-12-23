@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "account": "7125",
+   "mail_city": "PRINEVILLE",
+   "mail_city_state_zip": "TESTOWNER D62746",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 7923A1",
+   "mail_zip": "97754",
+   "map_taxlot": "141631DC00600",
+   "owner": "TESTOWNER E6F545",
+   "total": "9234.13"
+  },
+  {
+   "account": "6457",
+   "mail_city": "ANDERSON",
+   "mail_city_state_zip": "TESTOWNER C489B3",
+   "mail_line1": null,
+   "mail_state": "CA",
+   "mail_street": "TESTOWNER 353222",
+   "mail_zip": "96007",
+   "map_taxlot": "1816180000800",
+   "owner": "TESTOWNER 0B8174",
+   "total": "318.50"
+  },
+  {
+   "account": "9217",
+   "mail_city": "BEND",
+   "mail_city_state_zip": "TESTOWNER F9A77A",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 323109",
+   "mail_zip": "97701",
+   "map_taxlot": "1415220000500",
+   "owner": "TESTOWNER BEE9AE LLC",
+   "total": "9002.93"
+  },
+  {
+   "account": "9218",
+   "mail_city": "BEND",
+   "mail_city_state_zip": "TESTOWNER F9A77A",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 323109",
+   "mail_zip": "97701",
+   "map_taxlot": "1415220000600",
+   "owner": "TESTOWNER BEE9AE LLC",
+   "total": "2915.58"
+  },
+  {
+   "account": "13128",
+   "mail_city": "BEND",
+   "mail_city_state_zip": "TESTOWNER 4C5CB2",
+   "mail_line1": null,
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER 323109",
+   "mail_zip": "97701",
+   "map_taxlot": "1415000001000",
+   "owner": "TESTOWNER BEE9AE LLC",
+   "total": "4203.65"
+  }
+ ],
+ "url": "https://crookcountyor.gov/DocumentCenter/View/13530/2026-Foreclosure-List-PDF"
+}

@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "account": "13019",
+   "map_taxlot": "17S446000",
+   "owner": "TESTOWNER 0CC2AE",
+   "total": "9,772.50"
+  },
+  {
+   "account": "15106",
+   "map_taxlot": "16S47100",
+   "owner": "TESTOWNER 54D4DB",
+   "total": "39,939.98"
+  },
+  {
+   "account": "11947",
+   "map_taxlot": "31S4125700",
+   "owner": "TESTOWNER DFB961",
+   "total": "64.94"
+  },
+  {
+   "account": "3224",
+   "map_taxlot": "18S4710BD4600",
+   "owner": "TESTOWNER DD75C0",
+   "total": "3,803.61"
+  },
+  {
+   "account": "2960",
+   "map_taxlot": "18S4710BA1500",
+   "owner": "TESTOWNER 0E8AED",
+   "total": "4,798.75"
+  }
+ ],
+ "url": "https://malheurco.org/wp-content/uploads/6C-FC-List-2026-For-Web-update-and-convert.pdf"
+}

@@ -1,0 +1,54 @@
+{
+ "rows": [
+  {
+   "excess": "49,500.00",
+   "minimum_bid": "5,900.00",
+   "parcel_number": "433706550038",
+   "sale_amount": "55,400.00",
+   "sale_date": "2025-11-18"
+  },
+  {
+   "excess": "30,700.00",
+   "minimum_bid": "3,300.00",
+   "parcel_number": "443001629001",
+   "sale_amount": "34,000.00",
+   "sale_date": "2025-11-18"
+  },
+  {
+   "excess": "84,399.06",
+   "minimum_bid": "7,500.00",
+   "parcel_number": "463119520062",
+   "sale_amount": "95,100.00",
+   "sale_date": "2025-11-18"
+  },
+  {
+   "excess": "22,900.00",
+   "minimum_bid": "3,500.00",
+   "parcel_number": "433115510002",
+   "sale_amount": "26,400.00",
+   "sale_date": "2026-11-17"
+  },
+  {
+   "excess": "19,600.00",
+   "minimum_bid": "4,600.00",
+   "parcel_number": "433704520004",
+   "sale_amount": "24,200.00",
+   "sale_date": "2026-11-17"
+  },
+  {
+   "excess": "57,799.00",
+   "minimum_bid": "2,500.00",
+   "parcel_number": "443035220001",
+   "sale_amount": "60,299.00",
+   "sale_date": "2026-11-17"
+  },
+  {
+   "excess": "5,500.00",
+   "minimum_bid": "2,600.00",
+   "parcel_number": "443035220002",
+   "sale_amount": "8,100.00",
+   "sale_date": "2026-11-17"
+  }
+ ],
+ "url": "https://www.pendoreille.gov/sites/g/files/vyhlif14901/files/media/treasurers-office/file/35516/Tax%20Foreclosure%20Excess%20Funds.pdf"
+}
