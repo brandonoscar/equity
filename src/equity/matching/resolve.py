@@ -2436,7 +2436,8 @@ STATES: dict[str, dict[str, Any]] = {
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
     "IA": {"debtors": ["ia.linn.tax_sale_certificates",
                        "ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
-                       "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
+                       "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales",
+                       "ia.johnson.delinquent_taxes"],
            "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
            "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
