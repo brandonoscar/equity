@@ -389,6 +389,9 @@ mt.missoula.recorder_index:
 # seconds.
 nc.surry.recorder_index:
   min_interval_s: 3.0
+# Orange NC: the same two requests a day (180 to 380 rows).
+nc.orange.recorder_index:
+  min_interval_s: 2.0
 
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
 # form GET and one search POST per document type (211), plus 100-row pages; the site notes a

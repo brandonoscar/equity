@@ -141,6 +141,15 @@ and no term bars automated reading:
 | Cambria PA Tax Claim | The page answers but links no sale list | Nothing to load |
 | Wayne NC tax foreclosure sales | The page links each sale's notice (the latest 2026-12-09) under `/CivicAlerts.aspx`; robots.txt closes that path to a list of AI crawlers and sets a 10 s crawl delay for all others | **Out**: the notices were not read |
 | Lawrence and Richland OH, Curry and Jefferson OR, Skamania WA, Rankin and Madison MS | A web search found no published 2026 delinquent or tax sale list from the county | Nothing found |
+| Orange NC Register of Deeds (Courthouse Computer Systems, `rod.orangecountync.gov/OrangeNCNW/`) | Timed out behind Cloudflare on 2026-12-10; answers now without a challenge. Whole index from 1932 | **Built:** `nc.orange.recorder_index` (`ccs_asp.py`) |
+| Oktibbeha, Lauderdale MS (DuProcess) | Unreachable on 2026-12-11; `isLoginRequired` answers true | **Out** |
+| Androscoggin ME (ALIS), Bastrop and Cass TX (county-hosted) | Answer now; robots.txt is `Disallow: /` | **Out** |
+| Canyon ID (Digital Research Room), Montgomery OH clerk (PRO), Philadelphia PA court dockets | Answer now, with a CAPTCHA | **Out** |
+| Polk TX | Answers with a password form | **Out** |
+| Chesapeake VA (Logan Systems) | Answers now; a Blazor app that runs over a live connection the polite client cannot hold | **Out** without a browser |
+| Carbon WY (ArcaSearch) | "Temporary Service Interruption" | Recheck |
+| searchiqs.com (ME, NJ, NY counties) | HTTP 403 with a Cloudflare challenge | **Out** |
+| Canyon ID daily files, Darlington SC, Lawrence OH clerk, Cambria PA and Berks PA prothonotaries | robots.txt does not answer | Unreachable; recheck |
 | Clearfield, Westmoreland PA; White Pine NV | A web search found no published 2026 delinquent list | Nothing found |
 | West Virginia State Auditor delinquent land search | Back, robots.txt gives no rules, no CAPTCHA; the terms say the data is "for individual use only" and may not be resold | **Out** unless the owner rules otherwise |
 | Nevada statewide parcel layer (`arcgis.water.nv.gov`) | No owner field; the layer says its parcel data cannot be shared outside the department | **Out** |

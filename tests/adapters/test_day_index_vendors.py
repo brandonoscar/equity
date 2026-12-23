@@ -1229,6 +1229,17 @@ def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
     assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
 
 
+def test_ccs_reads_a_citation_printed_as_the_whole_description() -> None:
+    """Orange NC leaves rki/rbk/rpg empty and prints '6593/208' or 'Other:6593/208'; a legal
+    description that only mentions a book and page is not a citation."""
+    orange = next(c for c in ccs.ccs_asp_adapters() if c.source_id == "nc.orange.recorder_index")
+    pattern = getattr(orange, "legal_citation")  # noqa: B009 (set per county)
+    texts = ("6593/0208", "Other:6593/208", "LOT: 4 SUB: ELM Other:P99/12", "6593/208 & 6594/1")
+    rows = [{"ref": None, "legal": [t]} for t in texts] + [{"ref": "RBK-1-2", "legal": ["3/4"]}]
+    ccs.cite_from_legal(rows, pattern)
+    assert [r["ref"] for r in rows] == ["RBK-6593-208", "RBK-6593-208", None, None, "RBK-1-2"]
+
+
 def test_ccs_reads_every_page_and_marks_a_day_at_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(ccs, "PAGE_SIZE", 2)
     monkeypatch.setattr(ccs, "ANSWER_CAP", 5)

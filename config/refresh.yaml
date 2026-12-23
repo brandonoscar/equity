@@ -622,6 +622,7 @@ publisher_updates:
   mt.missoula.recorder_index: null
   # Courthouse Computer Systems ASP land index (Surry NC): no cadence checked yet.
   nc.surry.recorder_index: null
+  nc.orange.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
