@@ -176,7 +176,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 40
+    assert len(COUNTIES) == 41
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -215,6 +215,13 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                 "DISCHARGE PAPERS",
                 "DISCLOSURE OF DISCHARGE",
                 "HEALTH DIRECTIVE",
+                # Sonoma CA: a military discharge certificate, family decrees, a name change
+                # and a Medi-Cal lien.
+                "CTF DISCHARGE",
+                "ANNULMENT",
+                "SEPARATE MAIN",
+                "CHANGING NAME",
+                "MED CAL",
             )
         ), desc
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]

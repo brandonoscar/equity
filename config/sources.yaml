@@ -221,6 +221,9 @@ wa.klickitat.recorder_index:
 ca.mariposa.recorder_index:
   min_interval_s: 3.0
 
+ca.sonoma.recorder_index:
+  min_interval_s: 3.0
+
 tx.orange.recorder_index:
   min_interval_s: 3.0
 

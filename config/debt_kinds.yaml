@@ -132,6 +132,7 @@ sources:
   tx.hamilton.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.klickitat.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.mariposa.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.sonoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.orange.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.panola.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.tioga.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service

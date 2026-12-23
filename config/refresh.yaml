@@ -571,6 +571,7 @@ publisher_updates:
   tx.orange.recorder_index: null
   tx.panola.recorder_index: null
   ny.tioga.recorder_index: null
+  ca.sonoma.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null
