@@ -73,7 +73,9 @@ Verdict key:
 | AZ | None free. Maricopa Justice Courts monthly bulk is $33/month plus a dissemination agreement and insurance; Recorder bulk is $250/day | — | NONE (paid) |
 | AR | None (search only) [UNVERIFIED] | — | NONE |
 | CA | None. SOS JL1 judgment liens: paid bulk orders. Recorder abstracts: no open data found | — | NONE |
+| CA | County court portals checked 2026-12-23: San Benito, Kings and El Dorado need a login; Lake has a CAPTCHA on case search; no case-search link found for Merced or Tuolumne | — | NONE |
 | CO | data.colorado.gov UCC filing data: IRS, hospital and statutory liens, no judgments | Statewide | PARTIAL (adjacent liens) |
+| CO | Denver County Court (checked 2026-12-23): searches by case number or name only | — | NONE |
 | CT | data.ct.gov `xfev-8smz`: SOTS lien filings, including judgment liens on personal property and municipal liens | Statewide | FREE-BULK (small judgment slice) |
 | CT | Judicial Branch civil and small-claims case look-up (`civilinquiry.jud.ct.gov`, `www.jud2.ct.gov`, checked 2026-12-23): robots.txt disallows all but the legal notice list | — | NONE (robots) |
 | DE | None [UNVERIFIED] | — | NONE |
@@ -136,8 +138,10 @@ Verdict key:
 | OH | Other CaseLook v3 courts (checked 2026-12-23): Mason, Vinton County, Miamisburg, Celina, Barberton, Washington Court House and Harrison County show reCAPTCHA; Cleveland Heights a challenge page; Bellevue, Muskingum County, Wadsworth and Zanesville did not answer with a search page (try again later); Hamilton city and Lyndhurst have no date search; Lakewood and Middletown refuse in robots.txt; Sylvania's case pages all return a server error (try again later); Columbiana 1503 and Crawford 1703 are probate courts (not read) | — | NONE |
 | OH | Common pleas or county courts of Perry, Pike, Noble (common pleas) and Clinton counties on the older CaseLook: an image CAPTCHA on the search form. Clark and Miami counties (CourtView eServices): robots.txt disallows all; checked 2026-12-23 | — | NONE (CAPTCHA) |
 | OH | Older Henschen sites (`recordSearch.php`: Brown, Clinton, Wyandot and others) show an image CAPTCHA; Fairfield County Municipal and Bryan use the same version; eServices sites in Knox (CAPTCHA), Lake (challenge page), Stow, Elyria, Geauga, Girard, Logan, Tuscarawas, Fairfield and Pickaway (robots.txt); Lorain County clerk (robots.txt disallows all); Stark and Butler county clerks (robots.txt answers 403); checked 2026-12-23 | — | NONE |
+| OH | Lucas County General Division (checked 2026-12-23): moved in January 2026 to a system that needs an account | — | NONE (login) |
 | FL | Polk (terms ban programmatic downloads), Sarasota (reCAPTCHA behind the anonymous access page), Lake and Alachua (CAPTCHA), Brevard court search (robots.txt), Lee (403); checked 2026-12-23. The Civitek site of 33 smaller counties has Turnstile | — | NONE |
 | FL | Benchmark sites of St. Lucie, Bay and Martin (CAPTCHA) and Escambia (robots.txt), checked 2026-12-23 | — | NONE |
+| FL | **Volusia County Clerk** Official Records (`fl.volusia.recorder_index`, built 2026-12-23): recorded judgments with a business as creditor, no amount; judgments load before liens and land records. The separate court case search (`ccms.clerk.org`) has a CAPTCHA. Gadsden County held for the owner: its pages carry a Cloudflare background script | `equity.adapters.fl.volusia_or` | **BUILT** |
 | OK | None (OSCN is case-by-case; 2009 directive restricts bulk; ODCR has a CAPTCHA and robots.txt disallows us, checked 2026-12-23) | — | NONE |
 | OR | data.oregon.gov monthly UCC list: IRS liens only | Statewide | PARTIAL (adjacent liens) |
 | PA | Lackawanna County (Scranton): Clerk of Judicial Records judgment index on INFOCON (`www.lpa-homes.org`, checked 2026-12-23): judgments and state and federal tax liens by entry date, with debtors, creditor, amount, and whether satisfied or vacated; no street addresses (none of 29 debtors sampled); no login or CAPTCHA, robots.txt 404 | Lackawanna County | FREE-BULK, built (`infocon_prothonotary`) |
@@ -149,6 +153,7 @@ Verdict key:
 | PA | Perry County Prothonotary (`perryco.org`, checked 2026-12-23): a weekly PDF of civil judgments, linked from the county page to one Google Drive file; Drive's robots.txt disallows downloads | Perry County | HOLD (robots; the county could send the file) |
 | PA | Monroe County (C-Track, `public-prod.43rdjdpacivilcms.us`, linked from the county page as a public user search with a judgment index; checked 2026-12-23 08:40 UTC): the portal answered 502, robots.txt included; try again. The terms are a notice of accuracy | Monroe County | CANDIDATE |
 | PA | Bucks, Crawford and Schuylkill counties (robots.txt disallows all), Montgomery County (CAPTCHA before the search), Clearfield and Westmoreland counties, Berks, Cambria and Elk counties (no answer or a server error, robots.txt included; try again); checked 2026-12-23 | — | NONE |
+| PA | Snyder County (checked 2026-12-23): needs an account | — | NONE (login) |
 | RI | None. The statewide portal answers 403 (checked 2026-12-23) | — | NONE |
 | SC | None. sccourts.org robots.txt disallows the case search (checked 2026-12-23) | — | NONE |
 | SC | Counties that host their own copy of the Public Index (checked 2026-12-23): Greenville (robots.txt disallows `/SCJD/PublicIndex/`), Lexington (robots.txt names our crawler), Dorchester (403), Charleston (answers robots.txt with a page that prints the visitor's address, not a robots file); Richland, Horry, York, Spartanburg, Berkeley and Florence did not answer at the addresses tried | — | NONE |
@@ -157,6 +162,7 @@ Verdict key:
 | TN | Shelby County (Memphis) General Sessions civil, Circuit and Chancery court searches (`gscivildata`, `circuitdata`, `chancerydata.shelbycountytn.gov`, checked 2026-12-23): robots.txt allows everyone but names our crawler among those it disallows. Not opened | Shelby County | HOLD (robots; owner may ask the clerks) |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
 | TX | County-hosted **Odyssey Public Access** portals (checked 2026-12-22): anonymous civil search by filing day, then one page per case with parties, dispositions and events. **Denton** justice courts (`tx.denton.jp_civil_judgments`): amount, awarded to and against. **Denton** county courts at law (`tx.denton.county_civil_judgments`): kind and date only. **Travis** justice courts (`tx.travis.jp_civil_judgments`): the same plus mailing addresses. **Montgomery** district courts (`tx.montgomery.district_civil_judgments`): mailing addresses, judgment kind and date, an amount now and then. **Wise** justice, county and district courts (`tx.wise.civil_judgments`): kind and date only. A day is read 150 days after filing. Other hosts: `vendor-platforms.md` | Denton, Montgomery, Travis and Wise counties | BUILT |
+| TX | Checked 2026-12-23: Crane, Guadalupe and Comal counties need an account; the Ellis County guest search gives property records by name only | — | NONE (login) |
 | UT | None. Xchange is a subscription; bulk fee is set by the State Court Administrator | — | NONE (paid) |
 | VT | None. The statewide portal answers 403 (checked 2026-12-23) | — | NONE |
 | VA | None. The General District Court search has a CAPTCHA; virginiacourtdata.org gives the public only files without names or case numbers, last updated 2025-04 (checked 2026-12-23) | — | NONE |
@@ -165,6 +171,7 @@ Verdict key:
 | WV | None (see `wv-state-federal.md`) | — | NONE |
 | WI | None. WCCA REST interface is a paid subscription | — | NONE (paid) |
 | WY | None [UNVERIFIED] | — | NONE |
+| WY | Uinta and Hot Springs county recording searches (checked 2026-12-23): a type-the-code CAPTCHA | — | NONE (CAPTCHA) |
 
 ## Federal: full party names for the FJC IDB judgments (CourtListener dockets)
 
