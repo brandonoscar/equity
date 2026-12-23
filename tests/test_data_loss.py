@@ -23,7 +23,7 @@ import pytest
 import equity
 from equity import lake, poll_index
 from equity.adapters.base import Adapter, Fetched, FetchRequest, NormalizedRow
-from equity.adapters.day_index import DayIndexAdapter, merge_party_rows
+from equity.adapters.day_index import DayIndexAdapter, SearchRefused, merge_party_rows
 from equity.adapters.http import Response
 from equity.adapters.recorder_platform import us_date
 from equity.adapters.registry import REGISTRY
@@ -631,3 +631,23 @@ def test_keys_of_old_polls_without_a_time_still_drop_what_is_known(
     assert poll("sold") == ["sold"]
     assert poll("active") == ["sold", "active"]  # an old version again, after a timed one
     assert poll("active") == ["sold", "active"]
+
+
+def test_missoulas_empty_list_is_believed_only_while_the_site_answers_other_days() -> None:
+    """The site says [] for a Sunday and for an outage; 30 working days were lost to the second."""
+    make: Any = next(c for c in REGISTRY if c.source_id == "mt.missoula.recorder_index")
+    document = {"DateFiled": "2026-12-01T00:00:00", "DocumentTitle": "1", "DocumentType": "DEED"}
+
+    class Site(DownSite):
+        up = True
+
+        def get(self, url: str, *args: Any, **kw: Any) -> Response:
+            page = json.dumps([document] if self.up and "startdate=12012026" in url else [])
+            return Response(url, 200, page.encode(), "application/json", NOW)
+
+    site = Site(b"")
+    sunday = FetchRequest({"day": "2026-12-06"})
+    assert json.loads(make(client=site).fetch(sunday).content)["docs"] == []
+    site.up = False
+    with pytest.raises(SearchRefused, match="so is a day that is not"):
+        make(client=site).fetch(sunday)

@@ -1229,7 +1229,8 @@ def test_missoula_searches_a_capped_day_one_type_at_a_time(
 
 
 def test_missoula_reads_an_empty_day_and_refuses_other_answers() -> None:
-    a, _ = _mr_adapter(lambda m, u, f: (200, "[]"))
+    up = json.dumps([_mr_row(1, "D/T", 1001)])
+    a, _ = _mr_adapter(lambda m, u, f: (200, up if "startdate=12012026" in u else "[]"))
     found = a.search(DAY)
     assert (found.total, found.docs, found.cap) == (0, [], None)
     for body in ("<html>Search</html>", '{"Message": "error"}', '[{"Error": "timeout"}]'):

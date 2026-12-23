@@ -126,6 +126,11 @@ class MissoulaResearch(DayIndexAdapter):
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         rows = self._answer(day)
+        # An empty list is also what the site answers when its index is not reachable: 30 working
+        # days were stored empty that way (2021-04-12 to 05-14 and 2026-08-26 to 09-01 have
+        # documents). A day known to have documents tells the two apart.
+        if not rows and day != self.health_day and not self._answer(self.health_day):
+            raise SearchRefused(f"{self.source_id}: {day} is empty, and so is a day that is not")
         docs: dict[str, Mapping[str, Any]] = {r["number"]: r for r in rows}
         answers, capped = 1, False
         if all_pages and len(rows) >= ANSWER_CAP:
