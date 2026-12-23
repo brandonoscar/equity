@@ -14,14 +14,9 @@ uid_prefix: tx.montgomery.district
 result_cap: 200  # a twelve-day search stopped at exactly 200 (2026-12-22)
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 index_lag_days: 150
-# Case types as the search lists them ("Commerical" is the site's spelling).
+# Case types as the search lists them. Debt and contract suits are read by the shared rule
+# (money_types): their names carry a dollar limit that has changed ($250,000, then $325,000).
 case_types:
-  Consumer/Commercial Debt - Under $250,000: money
-  Consumer/Commercial Debt - Over $250,000: money
-  Consumer/Commerical Debt - Under $250,000: money
-  Consumer/Commerical Debt - Over $250,000: money
-  Other Contract - Under $250,000: money
-  Other Contract - Over $250,000: money
   Tax Case: tax
   Historical Tax Case: tax
   Foreclosure - Other Foreclosure: foreclosure

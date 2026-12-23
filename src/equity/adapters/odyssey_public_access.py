@@ -12,9 +12,9 @@ The site cuts a long answer at `result_cap` cases without saying so (it prints t
 record count; checked 2026-12-22: 200 or 400 by portal). An answer that reaches the cap is
 searched again court by court, and a single court that reaches it is refused.
 
-Only cases of a configured type are read, and not those whose listed status says they ended
-without a judgment (`skip_statuses`); the rest are counted by type. Family, probate, criminal and
-protective cases are never opened.
+Only cases of a configured type, or of a type naming a debt or contract, are read, and not
+those whose listed status says they ended without a judgment (`skip_statuses`); the rest are
+counted by type. Family, probate, criminal and protective cases are never opened.
 
 A case page gives the parties (role, name, mailing address), DISPOSITIONS (date, name, and
 sometimes "Judgment of $N", "Awarded To", "Awarded Against") and OTHER EVENTS AND HEARINGS
@@ -117,6 +117,7 @@ class Rules:
     events: tuple[tuple[re.Pattern[str], str | None], ...]
     court_levels: tuple[tuple[re.Pattern[str], str], ...]
     skip_statuses: re.Pattern[str]
+    money_types: re.Pattern[str]
 
     @staticmethod
     def _judgment(rules: Sequence[JudgmentRule], label: str) -> JudgmentRule | None:
@@ -182,7 +183,7 @@ def load_rules(path: Path = RULES) -> Rules:
     if bad := {lvl for _, lvl in court_levels} - set(levels):
         raise ValueError(f"{path.name}: unknown court level {sorted(bad)}")
     return Rules(judgments("judgments"), judgments("event_judgments"), events, court_levels,
-                 re.compile(d["skip_statuses"]))  # fmt: skip
+                 re.compile(d["skip_statuses"]), re.compile(d["money_types"]))  # fmt: skip
 
 
 def load_config(path: Path) -> OdysseyConfig:
@@ -579,6 +580,13 @@ class OdysseyPublicAccess(Adapter):
             self._lost_session(wait)
         raise RuntimeError(f"{self.source_id}: no case page after {SESSION_TRIES} tries: {url}")
 
+    def _kind(self, case_type: str) -> str | None:
+        """The configured kind, or money for any other type that names a debt or a contract:
+        clerks rename types ("... Debt - Under $250,000" became "$325,000" in Montgomery)."""
+        if kind := self.config.case_types.get(case_type):
+            return kind
+        return "money" if self.rules.money_types.search(case_type.upper()) else None
+
     def _keep_event(self, label: str) -> bool:
         return self.rules.event(label) is not None or (
             self.config.event_judgments and self.rules.event_judgment(label) is not None
@@ -601,7 +609,7 @@ class OdysseyPublicAccess(Adapter):
         for case in sorted(  # one search's cases together, so that no search is repeated
             found.values(), key=lambda c: (self._listed[c["case_id"]][0], int(c["case_id"]))
         ):
-            if case["type"] not in cfg.case_types:
+            if self._kind(case["type"]) is None:
                 skipped[case["type"]] += 1  # never opened
             elif self.rules.skip_statuses.search(case["status"].upper()):
                 ended[case["status"]] += 1
@@ -654,7 +662,7 @@ class OdysseyPublicAccess(Adapter):
     def _judgments(self, case: Mapping[str, Any], today: date) -> list[dict[str, Any]]:
         """The case's judgments by date: from its dispositions, or (event_judgments) from the
         first event that is a judgment code when no disposition is one."""
-        kind = self.config.case_types[case["type"]]
+        kind = self._kind(case["type"])
         out: list[dict[str, Any]] = []
 
         def add(entry: Mapping[str, Any], rule: JudgmentRule | None) -> None:
@@ -720,7 +728,7 @@ class OdysseyPublicAccess(Adapter):
         today = fetched.retrieved_at.astimezone(UTC).date()
         for case in json.loads(fetched.content)["cases"]:
             number = re.sub(r"\s+", "", case["number"].upper())
-            if case["type"] not in cfg.case_types or not number:
+            if self._kind(case["type"]) is None or not number:
                 continue
             uid = f"{cfg.uid_prefix}:{number}"
             ctx = RecordContext(fetched, cfg.county_fips, number, "civil_case", case)

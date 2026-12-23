@@ -267,6 +267,16 @@ def test_event_codes_count_only_where_the_portal_is_configured_for_them() -> Non
     assert "judgment" not in _tables(a, a.fetch(DAY))
 
 
+def test_a_debt_or_contract_type_missing_from_the_config_is_read_as_money() -> None:
+    renamed = "Consumer/Commercial Debt - Under $325,000"
+    site = Site({"10,20": _results([_row(11, "JP1", renamed, "Disposed")])})
+    a = _adapter(site)
+    fetched = a.fetch(DAY)
+    assert json.loads(fetched.content)["kept"] == 1
+    assert _tables(a, fetched)["judgment"]
+    assert [a._kind(t) for t in ("Other Contract", "Tax Case", "Divorce")] == ["money", "tax", None]
+
+
 def test_a_list_at_the_cap_is_searched_court_by_court() -> None:
     lists = {"10,20": _results(ALL[:2]), "10": _results(ALL[:1]), "20": _results(ALL[1:2])}
     site = Site(lists)

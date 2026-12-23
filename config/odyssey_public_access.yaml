@@ -49,3 +49,7 @@ court_levels:
 
 # Listed statuses of cases that ended without a judgment: counted, not opened.
 skip_statuses: '^(DISMISSED|NON-?SUIT)'
+
+# Case types read as money in every portal even when its config does not list them, so that a
+# renamed type is not missed.
+money_types: 'DEBT|CONTRACT'
