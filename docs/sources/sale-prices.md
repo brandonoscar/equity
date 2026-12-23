@@ -142,21 +142,17 @@ filled, of all rows); they count parcel rows, not distinct sales.
 
 ## Assessor layers' last sales, southern counties (2026-12-23)
 
-Thirteen more county parcel layers in Alabama, Georgia and Louisiana, read the same way: one DEED
-per parcel and sale date, the price as printed, no parties unless named. Two differences from the
-tables above: only sales dated 2016-12-11 on are read (the project's data window), and, except in
-Sumter, Douglas and Effingham, only rows with a price above zero. No run reads them yet: their
-parcel keys are those of configs on branch `claude/county-parcels-r2-1797615061`, not on main.
+Nine more county parcel layers in Alabama and Louisiana, read the same way: one DEED per parcel
+and sale date, the price as printed, no parties. Two differences from the tables above: only sales
+dated 2016-12-11 on are read (the project's data window), and only rows with a price above zero.
+No run reads them yet: their parcel keys are those of configs on branch
+`claude/county-parcels-r2-1797615061`, not on main.
 Counts were taken on 2026-12-23.
 
 | State | Source id | Rows with a price in the window (of all) | Date | Price | Reference | Parties |
 |---|---|---|---|---|---|---|
 | AL | `al.calhoun.last_sale` | 26,430 (75,194); many nominal prices | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_BOOK`, `LAST_DEED_PAGE` | none |
 | AL | `al.st_clair.last_sale` | 19,323 (61,242) | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_`, `LAST_DEED1` | none |
-| GA | `ga.columbia.last_sale` | 41,458 (69,013) | `Tax_Last_Sale_Date` (M/D/YYYY text) | `Tax_SaleAmount` | `Tax_Deed_Book`, `Tax_Deed_Page` | none |
-| GA | `ga.douglas.last_sale` | 33,591 priced, any date (55,769); last edited 2024-02-13 | `DEED_DATE` ('Mon D YYYY' text, id windows) | `SALEPRICE` | none | none |
-| GA | `ga.effingham.last_sale` | no price published (34,373) | `SalesDate` | none | `DEEDPAGE` | none |
-| GA | `ga.sumter.last_sale` | 8,461 priced, any date (16,367) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | seller, buyer |
 | LA | `la.acadia.last_sale` | 15,933 priced, any date (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
 | LA | `la.de_soto.last_sale` | 3,882 (42,019) | `SaleDate` | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
 | LA | `la.jefferson_davis.last_sale` | 3,602 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
