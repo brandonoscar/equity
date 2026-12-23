@@ -43,6 +43,8 @@ Config keys:
                       tax of past years (equity.adapters.eagle_treasurer)
                       or salt_lake_tax (+ url): Salt Lake County UT's delinquent list by first
                       letter (equity.adapters.salt_lake_tax)
+                      or ut_tax_liens (+ url): the Utah courts' weekly files of state tax
+                      warrants and releases (equity.adapters.ut_tax_liens)
                       or tn_trustee (+ url, entity: a county or city on tennesseetrustee.org):
                       its unpaid bills past March 1 (equity.adapters.tn_trustee)
                       or qpaybill (+ url, a South Carolina county's <name>.qpaybill.com):
@@ -363,6 +365,7 @@ from equity.adapters import (
     qpaybill,
     salt_lake_tax,
     tax_sale_events,
+    ut_tax_liens,
     va_treasurer,
     wv_sheriff,
 )
@@ -404,7 +407,7 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "tn_trustee": ("url", "entity"), "qpaybill": ("url",),
             "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts"),
             "nj_wipp": ("url", "town", "starts", "collector"),
-            "salt_lake_tax": ("url",)}  # fmt: skip
+            "salt_lake_tax": ("url",), "ut_tax_liens": ("url",)}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 # tn_trustee reads map numbers ending in a letter in these groups: all at once outlasts a run.
 TN_LETTERS = ("ABCD", "EFGH", "IJKL", "MNOP", "QRSTUV", "WXYZ")
@@ -419,12 +422,13 @@ SEARCH_APIS = (
     "va_treasurer",
     "nj_wipp",
     "salt_lake_tax",
+    "ut_tax_liens",
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
           "itax": "html", "eagle_treasurer": "html", "tn_trustee": "html", "qpaybill": "html",
           "wv_sheriff": "html", "va_treasurer": "html", "nj_wipp": "html",
-          "salt_lake_tax": "html"}  # fmt: skip
+          "salt_lake_tax": "html", "ut_tax_liens": "bulk"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1894,6 +1898,9 @@ class LienAdapter(Adapter):
         elif self.api == "salt_lake_tax":
             search = dict(params)
             found = salt_lake_tax.export_letter(self.client, self.base_url, params)
+        elif self.api == "ut_tax_liens":
+            search = dict(params)
+            found = ut_tax_liens.export_liens(self.client, self.base_url, params)
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)

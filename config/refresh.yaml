@@ -36,6 +36,10 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 168
     mode: append
+  # Utah state tax warrants: weekly files, each up for about six weeks.
+  - match: [ut.courts.tax_liens]
+    every_hours: 168
+    mode: append
   # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
   # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
   # part, rows already stored dropped): no day is lost.

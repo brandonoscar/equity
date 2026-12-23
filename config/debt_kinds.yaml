@@ -316,6 +316,7 @@ sources:
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: child_support_warrant
   fl.dor.tax_warrants: tax_warrant
+  ut.courts.tax_liens: tax_warrant
   # A top-100 list is a snapshot list: a pointer to the warrants behind it, never the warrant
   # itself (answers 2026-12-01, Q13).
   ok.otc.top100_delinquencies: tax_delinquency
