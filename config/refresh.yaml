@@ -111,7 +111,7 @@ rules:
   # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
   # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
-  # Erie, Berks and Monroe PA unclaimed tax sale funds):
+  # Erie, Berks and Monroe PA unclaimed tax sale funds, Lake OH sheriff's sale excess):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
@@ -119,7 +119,7 @@ rules:
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds, pa.erie.excess_funds,
-            pa.berks.excess_funds, pa.monroe.excess_funds]
+            pa.berks.excess_funds, pa.monroe.excess_funds, oh.lake.excess_funds]
     every_hours: 168
     mode: listing
     listing_table: instrument

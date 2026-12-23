@@ -734,3 +734,14 @@ def test_monroe_pa_overbid_is_one_row_per_distributee_share() -> None:
     first = rows[1]  # the share still unclaimed, not the parcel's whole overbid
     assert (first["amount"], first["overbid"]) == ("$4,755.29", "$15,844.96")
     assert first["sale_date"] == "2021-09-15"
+
+
+def test_lake_oh_excess_funds_are_held_by_the_clerk_for_the_named_debtor() -> None:
+    out = _fixture_rows("oh.lake.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 12
+    assert {(r["doc_type"], str(r["recorded_on"])) for r in inst} == {("OTHER", "2026-10-29")}
+    assert all(r["principal_amount"] > 0 for r in inst)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("other", "clerk")}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
