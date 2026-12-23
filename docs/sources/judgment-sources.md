@@ -101,18 +101,18 @@ Verdict key:
 | ME | None verified (SOS personal-property judgment liens exist) | — | NONE |
 | MD | None loaded. The Judiciary's statewide Judgment and Liens Search (`jportal.mdcourts.gov/judgment`, checked 2026-12-23) searches by county and filing date with no login or CAPTCHA and has no robots.txt, but its terms page answers 403 to automated visitors, so the terms are unread and no search was run. District Court civil-judgment bulk costs $2,775 up front plus $500 per update | Statewide | HOLD (owner: terms) |
 | MA | None. The Trial Court's eServices search (`masscourts.org`, statewide, checked 2026-12-23) answers with a browser challenge and asks crawlers to wait 60 seconds between requests; the Trial Court otherwise publishes only aggregate eviction reports (PDF and Tableau) | — | NONE |
-| MI | None [UNVERIFIED] | — | NONE |
+| MI | None. The statewide case search (`micourt.courts.michigan.gov`, checked 2026-12-23) opens without an account, but its script asks for an hCaptcha token with every search | — | NONE (CAPTCHA) |
 | MN | None. Court bulk extracts and SOS lien bulk are both paid | — | NONE (paid) |
 | MN | Minnesota Court Records Online judgment search (`publicaccess.courts.state.mn.us`, statewide, checked 2026-12-23): by debtor name, with amounts and satisfactions; the terms ban data mining, bots and commercial use | Statewide | NONE (terms) |
 | MS | None found free (checked 2026-12-23): judgment rolls are kept by each circuit clerk. The Harrison and Jones county sites answer 403, Hinds disallows its search in robots.txt, and Tippah, Lowndes and DeSoto are described as subscriptions (third-party listings; not opened) | — | NONE |
 | MS | Judgment rolls of Jones, Lafayette, Marion and Pike counties on Delta Computer Systems (searchable by enrollment date, no login): its terms of use bar automated access without written permission; checked 2026-12-23 | — | NONE (terms) |
 | MO | None. Case.net's robots.txt says automated querying is prohibited, and it uses reCAPTCHA. The Department of Revenue's tax lien search also requires a CAPTCHA; checked 2026-12-23 | — | NONE |
-| MT | None [UNVERIFIED] | — | NONE |
-| NE | None [UNVERIFIED] | — | NONE |
+| MT | None. The two state portals (`dcportal`, `coljportal.pubcourts.mt.gov`, checked 2026-12-23) are, by the courts' access rules, an index of case number, type, parties and court, searched by court, name or number: no filing-date search and no amounts | — | NONE |
+| NE | None free. The JUSTICE one-time trial court search costs $17 and its terms bar redistribution (checked 2026-12-23) | — | NONE (paid) |
 | NV | Clark County justice courts of Henderson, North Las Vegas, Boulder, Bunkerville, Goodsprings, Laughlin, Mesquite, Moapa, Moapa Valley and Searchlight (`cvpublicaccess.clarkcountynv.gov`, CourtView, checked 2026-12-23): civil cases by filing day, no login or CAPTCHA; case pages print the judgment's amount, fees, costs, balance, type, date and the parties it is for and against, and the address the summons was served at. North Las Vegas shows only the parties and the disposition ("DEFAULT JUDGMENT FOR PLAINTIFF", dated): no amount, no address. Cases back to at least March 2017. Evictions are not asked for. **Built** as `nv.clark.justice_civil_judgments` (`nv_clark_justice.py`) | Clark County outside Las Vegas township | FREE |
 | NV | Las Vegas Justice Court (`lvjcpa.clarkcountynv.gov`, checked 2026-12-23): the civil search form requires a CAPTCHA | — | NONE (CAPTCHA) |
 | NV | Washoe County (checked 2026-12-23): the Reno and Sparks justice courts' case search (`justicecourts.washoecounty.gov`) answers 403 to our requests; the Second Judicial District Court's (`www.washoecourts.com/Cases/Search`) carries a CAPTCHA | — | NONE (refused; CAPTCHA) |
-| NH | None [UNVERIFIED] | — | NONE |
+| NH | None. The state courts' portal (`odypa.nhecourt.us`): robots.txt refused or did not answer (checked 2026-12-23) | — | NONE |
 | NJ | None free. The public judgment search sits behind a bot challenge (checked 2026-12-23). Civil Judgment and Order Docket bulk reports are sold | — | NONE (paid) |
 | NM | None. Bulk download is prohibited by Supreme Court Orders 10-8500 and 13-8500 | — | NONE |
 | NY | data.ny.gov tax and child-support warrants; data.cityofnewyork.us OATH docketed judgments, Evictions, HPD Housing Litigations (ACRIS already loaded) | Statewide (warrants), NYC | **FREE-BULK** |
