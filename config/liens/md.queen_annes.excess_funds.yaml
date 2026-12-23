@@ -8,7 +8,9 @@ county_fips: "24035"   # Queen Anne's County
 # neither a payment note nor an amount turned over are loaded: the money still held for a
 # claimant (a row paid in part is left out, as the list does not print what remains). The list
 # does not say which of the two names is the owner and which the tax sale buyer, so each is
-# loaded with role 'other'. The file is replaced under a new number each year.
+# loaded with role 'other'. The 21 rows add up to $697,267.28; the county's printed balance is
+# $564,005.49 and no set of rows explains the gap, so an older row (2015-2017, $246,242.57 in all)
+# may have been paid without a note. The file is replaced under a new number each year.
 api: pdf
 url: https://www.qac.org/DocumentCenter/View/26848
 header: (every line)
