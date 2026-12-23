@@ -9,7 +9,7 @@ county_fips: "01097"   # Mobile County
 # redeemed is still on it, and the county publishes no result per lien.
 # The file prints no list date, so the date is the tax year (Jan 1).
 # ParcelNo ('02 08 28 0 000 002.XXX') prints X for each unused digit of the suffix; the
-# al.mobile.parcels key writes 0 ('0208280000002.000'). Debt kind: tax_lien.
+# al.mobile.parcels key writes '0208280000002.000', and '.01X' as '.01'. Debt kind: tax_delinquency.
 api: csv
 url: https://mobilecopropertytax.com/wp-content/uploads/2023/04/Taxyear2022-Official-Taxlien-Auction-List.csv
 year_dates: [recordyear]
@@ -23,7 +23,7 @@ parties:
     name: ownername
     address: {line1: owneraddress1, city: ownercity, state: ownerstate, zip: ownerzip}
   - {role: creditor, const: Mobile County Revenue Commission, person_names: false}
-parcel: {kind: pin, field: parcelno, county_fips: "01097", strip: ' ', rewrite: {pattern: 'X', replace: '0'}}
+parcel: {kind: pin, field: parcelno, county_fips: "01097", strip: ' ', rewrite: [{pattern: '\.XXX$', replace: '.000'}, {pattern: 'X$', replace: ''}]}
 extra_pii: [legal1, legal2, legal3, legal4, legal5, owneraddress1, owneraddress2, owneraddress3, propertyaddress]
 terms:
   url: https://mobilecopropertytax.com/taxliensale

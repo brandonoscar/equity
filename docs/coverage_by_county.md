@@ -6,14 +6,14 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1591). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1584). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
 | AK | 30 | 5 | 7 | 1 | parcels (5), tax (1), other (1) | court (1) |
-| AL | 67 | 19 | 31 | 1 | parcels (16), recorder (1), sales (6), tax (7), liens (1) | tax (1) |
+| AL | 67 | 17 | 27 | 1 | parcels (16), recorder (1), sales (4), tax (5), liens (1) | tax (1) |
 | AR | 75 | 2 | 3 | 2 | parcels (1), tax (2) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 15 | 32 | 1 | parcels (14), recorder (2), sales (2), tax (5), other (9) | court (1) |
+| GA | 159 | 15 | 31 | 1 | parcels (14), recorder (2), sales (2), tax (5), other (8) | court (1) |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
@@ -30,7 +30,7 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
-| LA | 64 | 15 | 34 | 0 | parcels (7), sales (9), court (2), tax (2), liens (1), other (13) | — |
+| LA | 64 | 13 | 32 | 0 | parcels (7), sales (7), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
@@ -92,7 +92,6 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | (state) | 01 | Tax | `al.dor.state_held_tax_land` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Baldwin County | 01003 | Parcels / owners | `al.baldwin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Blount County | 01009 | Parcels / owners | `al.blount.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Calhoun County | 01015 | Sales / transfers | `al.calhoun.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Cullman County | 01043 | Parcels / owners | `al.cullman.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | DeKalb County | 01049 | Parcels / owners | `al.dekalb.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | DeKalb County | 01049 | Recorder index | `al.dekalb.recorder_index` | api | free | by hand | not stated |  |  |  |  |
@@ -100,7 +99,6 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | Etowah County | 01055 | Parcels / owners | `al.etowah.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Houston County | 01069 | Parcels / owners | `al.houston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Houston County | 01069 | Sales / transfers | `al.houston.last_deed` | arcgis | free | by hand |  |  |  |  |  |
-| Houston County | 01069 | Tax | `al.houston.tax_lien_auction_2025` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Jefferson County | 01073 | Parcels / owners | `al.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lauderdale County | 01077 | Parcels / owners | `al.lauderdale.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lauderdale County | 01077 | Sales / transfers | `al.lauderdale.last_deed` | arcgis | free | by hand |  |  |  |  |  |
@@ -112,13 +110,11 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | Mobile County | 01097 | Tax | `al.mobile.tax_lien_auction_2022` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Mobile County | 01097 | Tax | `al.mobile.tax_lien_auction_2023` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Mobile County | 01097 | Tax | `al.mobile.tax_lien_auction_2024` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
-| Mobile County | 01097 | Tax | `al.mobile.tax_lien_auction_2025` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Montgomery County | 01101 | Parcels / owners | `al.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 01101 | Liens / other debts | `al.montgomery.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Morgan County | 01103 | Parcels / owners | `al.morgan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Morgan County | 01103 | Sales / transfers | `al.morgan.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Shelby County | 01117 | Tax | `al.shelby.tax_sale_parcels` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
-| St. Clair County | 01115 | Sales / transfers | `al.st_clair.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Talladega County | 01121 | Parcels / owners | `al.talladega.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscaloosa County | 01125 | Parcels / owners | `al.tuscaloosa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -390,7 +386,6 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | Bibb County | 13021 | Parcels / owners | `ga.bibb.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Bibb County | 13021 | Sales / transfers | `ga.bibb.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Chatham County | 13051 | Parcels / owners | `ga.chatham.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Chatham County | 13051 | Other | `ga.chatham.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Cherokee County | 13057 | Parcels / owners | `ga.cherokee.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clarke County | 13059 | Parcels / owners | `ga.clarke.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clarke County | 13059 | Other | `ga.clarke.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -593,7 +588,6 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | Ascension Parish | 22005 | Parcels / owners | `la.ascension.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ascension Parish | 22005 | Court cases | `la.ascension.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Caddo Parish | 22017 | Tax | `la.shreveport.adjudicated_property` | arcgis | free | every 24 h, listing |  |  |  |  |  |
-| De Soto Parish | 22031 | Sales / transfers | `la.de_soto.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Parcels / owners | `la.eastbatonrouge.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Tax | `la.ebr.adjudicated_parcels` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Other | `la.baton_rouge.condemnations` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -620,7 +614,6 @@ Cost model as the source rows state it: free (1591). Adapters never log in or pa
 | St. James Parish | 22093 | Sales / transfers | `la.st_james.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Parcels / owners | `la.tangipahoa.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tangipahoa Parish | 22105 | Sales / transfers | `la.tangipahoa.last_sale` | arcgis | free | by hand |  |  |  |  |  |
-| Terrebonne Parish | 22109 | Sales / transfers | `la.terrebonne.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | West Baton Rouge Parish | 22121 | Sales / transfers | `la.west_baton_rouge.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | West Feliciana Parish | 22125 | Sales / transfers | `la.west_feliciana.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 

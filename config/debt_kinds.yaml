@@ -478,12 +478,10 @@ sources:
   ak.fairbanks_north_star.tax_foreclosures: tax_delinquency
   az.coconino.tax_liens: tax_lien
   az.yavapai.tax_sale: tax_delinquency
-  al.houston.tax_lien_auction_2025: tax_lien
-  al.mobile.tax_lien_auction_2021: tax_lien
-  al.mobile.tax_lien_auction_2022: tax_lien
-  al.mobile.tax_lien_auction_2023: tax_lien
-  al.mobile.tax_lien_auction_2024: tax_lien
-  al.mobile.tax_lien_auction_2025: tax_lien
+  al.mobile.tax_lien_auction_2021: tax_delinquency
+  al.mobile.tax_lien_auction_2022: tax_delinquency
+  al.mobile.tax_lien_auction_2023: tax_delinquency
+  al.mobile.tax_lien_auction_2024: tax_delinquency
   ar.craighead.delinquent_personal_property: tax_delinquency
   ar.craighead.delinquent_real_estate: tax_delinquency
   ga.albany.delinquent_taxes: tax_delinquency

@@ -674,15 +674,12 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
 @pytest.mark.parametrize(
     ("source_id", "county", "listed", "doc_type"),
     [
-        ("al.houston.tax_lien_auction_2025", "01069", "2026-04-30", "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2024", "01097", None, "TAX_LIEN_STATE"),
-        ("al.mobile.tax_lien_auction_2025", "01097", None, "TAX_LIEN_STATE"),
         ("ar.craighead.delinquent_personal_property", "05031", None, "TAX_LIEN_STATE"),
         ("ar.craighead.delinquent_real_estate", "05031", "2026-11-20", "TAX_LIEN_STATE"),
-        ("ga.chatham.excess_funds", "13051", None, "OTHER"),
         ("ms.desoto.tax_sale_2022", "28033", "2022-08-29", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2023", "28033", "2023-08-28", "TAX_LIEN_STATE"),
         ("ms.desoto.tax_sale_2024", "28033", "2024-08-26", "TAX_LIEN_STATE"),

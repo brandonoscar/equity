@@ -2403,9 +2403,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ak.anchorage.parcels", "ak.fairbanks_north_star.parcels",
                       "ak.juneau.parcels", "ak.kenai_peninsula.parcels",
                       "ak.matanuska_susitna.parcels"]},
-    # Mobile and Houston: the newest year's list only (older lists' liens may be long redeemed).
-    "AL": {"debtors": ["al.dor.state_held_tax_land", "al.shelby.tax_sale_parcels",
-                       "al.mobile.tax_lien_auction_2025", "al.houston.tax_lien_auction_2025"],
+    "AL": {"debtors": ["al.dor.state_held_tax_land", "al.shelby.tax_sale_parcels"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["al.blount.parcels", "al.cullman.parcels", "al.dekalb.parcels",

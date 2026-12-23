@@ -142,7 +142,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 
 ## Assessor layers' last sales, southern counties (2026-12-23)
 
-Nine more county parcel layers in Alabama and Louisiana, read the same way: one DEED per parcel
+Five more county parcel layers in Louisiana, read the same way: one DEED per parcel
 and sale date, the price as printed, no parties. Two differences from the tables above: only sales
 dated 2016-12-11 on are read (the project's data window), and only rows with a price above zero.
 No run reads them yet: their parcel keys are those of configs on branch
@@ -151,13 +151,9 @@ Counts were taken on 2026-12-23.
 
 | State | Source id | Rows with a price in the window (of all) | Date | Price | Reference | Parties |
 |---|---|---|---|---|---|---|
-| AL | `al.calhoun.last_sale` | 26,430 (75,194); many nominal prices | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_BOOK`, `LAST_DEED_PAGE` | none |
-| AL | `al.st_clair.last_sale` | 19,323 (61,242) | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_`, `LAST_DEED1` | none |
 | LA | `la.acadia.last_sale` | 15,933 priced, any date (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
-| LA | `la.de_soto.last_sale` | 3,882 (42,019) | `SaleDate` | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
 | LA | `la.jefferson_davis.last_sale` | 3,602 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
 | LA | `la.st_james.last_sale` | 3,536 priced, any date (10,489) | `TransferDa` | `Purchase_P` | `Instrument`, `Book`, `Page` | none |
-| LA | `la.terrebonne.last_sale` | 13,061 (55,552) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
 | LA | `la.west_baton_rouge.last_sale` | 1,867 (13,181) | `AISSaleDat` | `AISSalesPr` | `AISDeedNum`, `AISBook`, `AISPage` | none |
 | LA | `la.west_feliciana.last_sale` | 1,670 (6,611) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
 
