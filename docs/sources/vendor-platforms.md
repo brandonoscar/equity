@@ -275,9 +275,8 @@ row was checked on 2026-12-22 with the declared user agent.
 | Fairhaven MA tax title list | Out | A "checking your browser" page (HTTP 403) |
 | Prince George's MD tax sale site | Out | robots.txt disallows everything |
 | Vermont towns on `lr-1.com` (Windham, Wells, Jamaica, Londonderry, Vernon, Wardsboro, Westminster) | Held | Free index, no login, CAPTCHA or robots.txt. The list shows one name a row without its side; grantor and grantee come only from a record page that also sends the scanned page the site sells. About 3 hours a town. Types include liens, tax levies, tax sale reports and foreclosure judgments |
-| Howard MD tax sale list | Not available | Listed only in the sale season, to registered bidders |
 | Carroll MD 2026 tax sale notice | Not loaded | Terms only, no list |
-| Dorchester MD 2026 tax sale list and results, Talbot MD 2026 results, Worcester MD 2026 sale ad | Not available | The published addresses no longer serve the files |
+| Talbot MD 2026 results, Worcester MD 2026 sale ad | Not available | The published addresses no longer serve the files |
 | Worcester MD over-the-counter liens | Not loaded | Eight liens, some marked redeemed |
 | Queen Anne's MD 2026 tax sale results | Not loaded | 126 liens with parcel, buyer and amount, but no owner is named and no Queen Anne's owner layer is loaded |
 | North Providence, East Providence, Westerly RI 2026 tax sale notices | Not loaded | Names and parcels without amounts; North Providence's return of sale is a scan |
@@ -293,7 +292,7 @@ row was checked on 2026-12-22 with the declared user agent.
 | Hancock County ME registry | Out | Acclaim with a reCAPTCHA (2026-12-23) |
 | Salem MA tax title pages | Out | Incapsula bot wall (2026-12-23) |
 | Garrett MD tax sale (`garrett.marylandtaxsale.com`) | Out | Bidder platform behind a login (2026-12-23) |
-| Turner ME tax lists; University of Maine Digital Commons (town reports) | Out | robots.txt disallows the paths (2026-12-23) |
+| University of Maine Digital Commons (town reports) | Out | robots.txt disallows the paths (2026-12-23) |
 | Vernon VT town report (`www.vernonvt.org`) | Out | robots.txt disallows the path (2026-12-23) |
 | Wicomico MD tax sale (`wicomicocounty.org`) | Out | robots.txt disallows /220/Tax-Sale (2026-12-23) |
 | Boston and Virginia open data (`data.boston.gov`, `data.virginia.gov`) CKAN API | Out | robots.txt disallows /api/ (2026-12-23) |
@@ -311,3 +310,34 @@ row was checked on 2026-12-22 with the declared user agent.
 | Hartford ME town report | Not loaded | The address answers with a web page, not the PDF (2026-12-23) |
 | Belmont, Douglas, Framingham, Lunenburg, Maynard and Winthrop MA notices of tax taking | Not loaded | One or a few parcels a notice (2026-12-23) |
 | Middletown Springs VT town report | Not loaded | Prints a total only, no named taxpayers (2026-12-23) |
+| Newton MA tax pages | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Gorham ME town site | Out | Bot challenge page (HTTP 403) (2026-12-23) |
+| Sedgwick ME annual report; Machias ME; Holland MA | Out | Cloudflare block or challenge (2026-12-23) |
+| Corinth VT, Lamoine ME | Out | Bot check (HTTP 202) (2026-12-23) |
+| Hingham MA town site | Out | Terms allow individual non-commercial use only (2026-12-23) |
+| Orrington ME | Out | Terms allow personal non-commercial use only (2026-12-23) |
+| Arlington VA delinquent lists | Out | Terms allow personal non-commercial use and bar automated access (2026-12-23) |
+| Gloucester VA delinquent lists | Out | Terms bar reproduction without written permission (2026-12-23) |
+| New Bedford MA | Out | Cloudflare (2026-12-23) |
+| Somerset MD tax sale; Charlotte VA delinquent list; Alleghany VA | Out | robots.txt disallows the site (2026-12-23) |
+| Wilmington VT town report | Not loaded | 10 names, $58,555.24 (2026-12-23) |
+| Holyoke, Tewksbury, Monson MA | Not loaded | No tax title list link found on the city or town site (2026-12-23) |
+| Shrewsbury MA tax title list | Not loaded | The posted list is as of 7/31/2018 (2026-12-23) |
+| Acushnet MA notice of tax taking | Not loaded | Prints no list or amounts (2026-12-23) |
+| Warren MA | Not loaded | Prints no balances (2026-12-23) |
+| Calais VT, Minot ME town reports | Not loaded | No amount per taxpayer (2026-12-23) |
+| Roxbury VT notice | Not loaded | A scan with no text (2026-12-23) |
+| East Montpelier VT, Vershire VT, Winthrop ME, Lincoln ME reports | Not loaded | No list of named taxpayers found in the report (2026-12-23) |
+| Marlboro VT report | Not loaded | The link answers with a web page (2026-12-23) |
+| Fort Fairfield ME lien list | Not loaded | Account numbers only (2026-12-23) |
+| Penobscot ME, Rockport ME reports | Not loaded | Lists as of 12/31/2024, two years old (2026-12-23) |
+| Islesboro ME report | Not checked | The PDF did not parse in time (2026-12-23) |
+| Andover ME report | Not loaded | 19 rows, $19,388.66, with amounts run into names (2026-12-23) |
+| Harford MD tax sale results | Not loaded | Show bids, not debts (2026-12-23) |
+| Queen Anne's MD tax sale list | Not loaded | One parcel (2026-12-23) |
+| Howard MD tax sale surplus list | Not loaded | 40 rows, $1,168,734.81; left for later (2026-12-23) |
+| Montgomery MD code enforcement dataset | Not loaded | No party, address or parcel (2026-12-23) |
+| Baltimore County MD code complaints (CivicData) | Not loaded | Complaints, not violations (2026-12-23) |
+| Tiverton, Warren, Coventry, Pawtucket RI 2026 tax sale notices | Not loaded | Print no amounts (2026-12-23) |
+| Maryland Judiciary Case Search; Rhode Island courts portal | Out | DataDome bot wall (2026-12-23) |
+| Vermont courts portal; Virginia general district courts | Out | reCAPTCHA; CAPTCHA (2026-12-23) |
