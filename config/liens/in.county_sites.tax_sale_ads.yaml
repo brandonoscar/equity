@@ -5,7 +5,8 @@ state: IN
 # county posts on its own site. All are printed from one template: three columns a page, each
 # entry the sale number, the parcel number, the amount (taxes, special assessments, penalties
 # and costs), then the owner and the property address or legal description in one run of text.
-# 1,179 entries, $2,602,403.63 (2026-12-23). The owner is read only where it can be cut out
+# 1,221 entries, $2,748,225.48 (2026-12-23); Adams prints 20 and 18 are read (one has no
+# amount), the other seven match the total they print. The owner is read only where it can be cut out
 # safely (the text before a house number, with no word of a road or legal description); the
 # other entries are loaded with the county as the only party. The date is the sale's, printed
 # after 'Local Time,'. Delinquent Indiana property taxes are a lien on the parcel (IC
@@ -17,7 +18,7 @@ state: IN
 # owner's decision of 2026-11-28 (docs/sources/blocked-alternatives.md). Debt kind:
 # tax_delinquency. New files each year.
 api: pdf
-min_interval_s: 2.0
+min_interval_s: 10.0   # Adams County's Crawl-delay
 url: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
 files:
   Henry: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
@@ -26,6 +27,8 @@ files:
   Shelby: http://auditor.shelby.in.datapitstop.us/DATA/REPORTS/FLD00004/00011867.PDF
   Starke: https://starke.in.gov/wp-content/uploads/2026/08/Revised-Starke-County-2026-Tax-Sale-Advertisement.pdf
   Steuben: https://cms2.revize.com/revize/steubencountyin/Steuben%20County%202026%20Tax%20Sale%20Ad%202%20FINAL.pdf
+  Adams: https://www.co.adams.in.us/DocumentCenter/View/48071/Adams-County-2026-Tax-Sale--Advertisement
+  Benton: https://www.bentoncounty.in.gov/_files/ugd/918579_1a674bf239c34dd386b1462b63d77d8c.pdf
 header: NOTICE OF REAL PROPERTY
 pdf_blocks:
   column_edges: [66, 236, 404]
@@ -54,7 +57,7 @@ extra_pii: [owner]
 use_restrictions: [no_commercial_name_address_lists]
 terms:
   url: https://henrycounty.in.gov/DocumentCenter/View/928/Notice-of-Real-Property-Tax-Sale---2026-PDF
-  summary: "Statutory public notices (IC 6-1.1-24-3) posted as free PDFs on the counties' own sites, no login, CAPTCHA or fee; no license or reuse restriction stated in the files, and no terms of use linked from the home page of any of the six counties (read 2026-12-23). Each host's robots.txt allows the file. Indiana IC 5-14-3-3(f) limits commercial name and address lists from agencies: tagged, as in.hammond.tax_sale_2027 is."
+  summary: "Statutory public notices (IC 6-1.1-24-3) posted as free PDFs on the counties' own sites, no login, CAPTCHA or fee; no license or reuse restriction stated in the files, and no terms of use linked from the home page of any of the eight counties (read 2026-12-23). Each host's robots.txt allows the file. Indiana IC 5-14-3-3(f) limits commercial name and address lists from agencies: tagged, as in.hammond.tax_sale_2027 is."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free

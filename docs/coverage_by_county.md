@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1603). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1612). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -26,7 +26,7 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 19 | 29 | 3 | parcels (10), sales (4), court (4), tax (11) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
-| IL | 102 | 20 | 58 | 6 | parcels (10), recorder (8), sales (2), court (2), tax (16), liens (3), other (17) | sales (1), other (5) |
+| IL | 102 | 20 | 60 | 6 | parcels (10), recorder (8), sales (2), court (4), tax (16), liens (3), other (17) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 4 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1), tax (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 22 | 32 | 5 | parcels (7), sales (7), court (3), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
+| MN | 87 | 24 | 35 | 5 | parcels (7), sales (7), court (6), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -60,7 +60,7 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
-| WI | 72 | 4 | 6 | 1 | court (1), tax (3), other (2) | parcels (1) |
+| WI | 72 | 8 | 10 | 1 | court (5), tax (3), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
@@ -478,6 +478,7 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | (state) | 17 | Other | `il.idph.asbestos_workers` | api | free | by hand |  |  |  |  |  |
 | (state) | 17 | Other | `il.idph.lead_inspectors` | api | free | by hand |  |  |  |  |  |
 | Adams County | 17001 | Parcels / owners | `il.adams.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Adams County | 17001 | Court cases | `il.adams.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Bond County | 17005 | Tax | `il.bond.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Boone County | 17007 | Tax | `il.boone.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Cook County | 17031 | Parcels / owners | `il.cook.parcels` | api | free | by hand |  |  |  |  |  |
@@ -520,6 +521,7 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | Franklin County | 17055 | Tax | `il.franklin.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Jefferson County | 17081 | Tax | `il.jefferson.tax_sale_certificates` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Kane County | 17089 | Parcels / owners | `il.kane.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Kane County | 17089 | Court cases | `il.kane.sheriff_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Kane County | 17089 | Tax | `il.kane.tax_judgments` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lake County | 17097 | Parcels / owners | `il.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 17097 | Court cases | `il.lake.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -765,10 +767,13 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 | Ramsey County | 27123 | Other | `mn.st_paul.vacant_buildings` | arcgis | free | by hand |  |  |  |  |  |
 | Rice County | 27131 | Parcels / owners | `mn.rice.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Scott County | 27139 | Parcels / owners | `mn.scott.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Sherburne County | 27141 | Court cases | `mn.sherburne.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | St. Louis County | 27137 | Court cases | `mn.st_louis.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Stearns County | 27145 | Parcels / owners | `mn.stearns.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stearns County | 27145 | Court cases | `mn.stearns.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 27163 | Tax | `mn.washington.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Winona County | 27169 | Court cases | `mn.winona.foreclosure_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Wright County | 27171 | Court cases | `mn.wright.foreclosure_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Wright County | 27171 | Tax | `mn.wright.tax_forfeited_land` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## MO
@@ -1701,11 +1706,15 @@ Cost model as the source rows state it: free (1603). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 55 | Parcels / owners | `wi.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Burnett County | 55013 | Tax | `wi.burnett.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Columbia County | 55021 | Court cases | `wi.columbia.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Dane County | 55025 | Other | `wi.madison.outstanding_checks` | bulk | free | by hand |  |  |  |  |  |
+| Manitowoc County | 55071 | Court cases | `wi.manitowoc.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Milwaukee County | 55079 | Court cases | `wi.milwaukee.foreclosure_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Milwaukee County | 55079 | Tax | `wi.milwaukee.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Milwaukee County | 55079 | Other | `wi.milwaukee.vacant_buildings` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Ozaukee County | 55089 | Court cases | `wi.ozaukee.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Sawyer County | 55113 | Tax | `wi.sawyer.in_rem_tax_liens` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Wood County | 55141 | Court cases | `wi.wood.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 
 ## WV
 
