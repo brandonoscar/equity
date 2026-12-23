@@ -1,0 +1,35 @@
+source_id: tx.tyler.unpaid_liens
+state: TX
+county_fips: "48423"   # Smith County (City of Tyler)
+# City of Tyler 'Unpaid Liens' layer: parcels with unpaid city liens, joined to the appraisal
+# district's owner and mailing address. 47 rows on 2026-12-23 (43 parcels; 4 are drawn as
+# several polygons with the same figures). TotalLienAmount is the sum of the parcel's liens;
+# 46 rows total about $10,700 and ONE shows $455,833, which may be a data entry error: it is
+# kept as printed. The layer has no lien date, so the date is the day it was read. What the
+# liens are for is not stated. Debt kind: code_enforcement_lien (TODO(Brandon): confirm).
+api: arcgis
+layer_url: https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Unpaid_Liens/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, LocalGovernment_GIS_TaxParcels_ACCOUNT, LocalGovernment_GIS_TaxParcels_PIN, LocalGovernment_GIS_TaxParcels_ADDRESS, dbo__CurrCAMA_15_OWN1, dbo__CurrCAMA_15_ADDR1,
+         dbo__CurrCAMA_15_CITYNAME, dbo__CurrCAMA_15_STATECODE, dbo__CurrCAMA_15_ZIP1, Combined_Output_csv_RowCount,
+         Combined_Output_csv_TotalLienAmount]
+listed_on: listed_on
+date_field: listed_on
+uid: LocalGovernment_GIS_TaxParcels_ACCOUNT
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Tyler unpaid lien
+amount: Combined_Output_csv_TotalLienAmount
+parties:
+  - role: debtor
+    name: dbo__CurrCAMA_15_OWN1
+    address: {line1: dbo__CurrCAMA_15_ADDR1, city: dbo__CurrCAMA_15_CITYNAME, state: dbo__CurrCAMA_15_STATECODE, zip: dbo__CurrCAMA_15_ZIP1}
+  - {role: creditor, const: City of Tyler, person_names: false}
+parcel: {kind: pin, field: LocalGovernment_GIS_TaxParcels_PIN, county_fips: "48423"}
+extra_pii: [LocalGovernment_GIS_TaxParcels_ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bb7e2551271240e2811949663ba93988
+  summary: "City of Tyler TX public ArcGIS layer, free, no login or token; the item has no licenseInfo and states no use restriction. services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

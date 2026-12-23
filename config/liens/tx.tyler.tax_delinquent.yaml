@@ -1,0 +1,30 @@
+source_id: tx.tyler.tax_delinquent
+state: TX
+county_fips: "48423"   # Smith County (City of Tyler)
+# City of Tyler 'Delinquent Properties' layer: Tyler parcels five or more years behind on
+# property tax, with the total due and the years delinquent. 468 rows on 2026-12-23 (438
+# accounts; 26 are drawn as several polygons with the same figures). Every row owes over
+# $1,000. No owner name, so a row matches by parcel only. No date per row, so the date is the
+# day the list was read. Unpaid taxes are a lien on the parcel (Tex. Tax Code 32.01); a senior
+# lien, not a judgment. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Delinquent_Properties/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, AccountNumber, PIN, ADDRESS, ZIPCODE, DEVELOPED, TotalAmountDue, YearsDelinquent]
+listed_on: listed_on
+date_field: listed_on
+uid: AccountNumber
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Tyler tax delinquent property
+amount: TotalAmountDue
+parties:
+  - {role: creditor, const: Smith County Tax Office, person_names: false}
+parcel: {kind: pin, field: PIN, county_fips: "48423"}
+extra_pii: [ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3265dc82b6414bccbca3ac7ecc452b11
+  summary: "City of Tyler TX public ArcGIS layer, free, no login or token; the item has no licenseInfo and states no use restriction. services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,37 @@
+source_id: oh.washington_twp.delinquent_taxes
+state: OH
+county_fips: "39113"   # Montgomery County (Washington Township)
+# Washington Township (Montgomery County OH) GIS 'WashTwpDelinquency' table: the county tax
+# duplicate's lines for township parcels with delinquent taxes as of 2026-08-31. Only rows
+# with a net delinquency (NETDELQ > 0; 126 of 340 on 2026-12-23) are read: the others owe only
+# the current half or nothing. Unpaid taxes are a lien on the parcel (ORC 5721.10); a senior
+# lien, not a judgment. CERTDLQYR is the year the delinquency was certified.
+# Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/zfU4OP7x8VRbXrlu/arcgis/rest/services/Twp_Tax_Delinquencies_08_26_WFL1/FeatureServer/2
+where: "NETDELQ > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, TAXPINNO, NETDELQ, FULLYRAMTDUE, OWNERNAME1, OWNERNAME2, PARCELLOCATION,
+         PADDR1, PADDR3, LUC, CERTDLQYR, FRCLSR]
+listed_on: listed_on
+list_date: "2026-08-31"
+date_field: listed_on
+uid: TAXPINNO
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Washington Township (Montgomery County OH) delinquent real estate tax
+amount: NETDELQ
+parties:
+  - role: debtor
+    name: OWNERNAME1
+    address: {line1: PADDR1, csz: PADDR3}
+  - {role: debtor, name: OWNERNAME2}
+  - {role: creditor, const: Montgomery County Treasurer, person_names: false}
+parcel: {kind: pin, field: TAXPINNO, county_fips: "39113"}   # = oh.statewide.parcels LocalParcelID
+extra_pii: [PARCELLOCATION]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b96c867804754321b0edd65b22cf9a69
+  summary: "Washington Township (Montgomery County, OH) public ArcGIS layer, free, no login or token; the item has no licenseInfo and states no use restriction. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
