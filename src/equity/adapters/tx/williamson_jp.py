@@ -5,8 +5,10 @@ Anonymous (no login): the landing page opens the session; a location is chosen b
 NodeID to Search.aspx?ID=200, and that form is posted back as a civil "Date Filed" search for
 one day. The answer lists every case filed that day at that court (case number, filed date and
 court, case type and status) with a CaseDetail.aspx?CaseID= link; a page whose record count
-differs from the cases listed is refused. Cases of a configured type (debt claims, small
-claims, evictions) are read one by one; other types are counted and never read.
+differs from the cases listed is refused, and so is one at the site's result cap (the search
+cuts its answer there silently and prints the cut as the count). Cases of a configured type
+(debt claims, small claims, evictions) are read one by one; other types are counted and never
+read.
 
 A case page gives the case type, filing date and court, the parties with their roles
 (Plaintiff, Defendant) and the events: DISPOSITIONS (a date, a name such as "Default Judgment",
@@ -68,6 +70,7 @@ class WilliamsonConfig:
     base_url: str
     county_fips: str
     courts: Mapping[str, str]
+    result_cap: int
     first_day: date | None
     index_lag_days: int
     case_types: Mapping[str, str]
@@ -93,6 +96,7 @@ def load_config() -> WilliamsonConfig:
         base_url=d["base_url"],
         county_fips=str(d["county_fips"]),
         courts=strs("courts"),
+        result_cap=int(d["result_cap"]),
         first_day=date.fromisoformat(str(first)) if first else None,
         index_lag_days=int(d["index_lag_days"]),
         case_types=strs("case_types"),
@@ -298,6 +302,9 @@ class WilliamsonJpCivil(Adapter):
             if count is None or count != len(found):
                 raise RuntimeError(f"{self.source_id}: {court} {day}: record count {count}, "
                                    f"{len(found)} cases listed")  # fmt: skip
+            if count >= cfg.result_cap:
+                raise RuntimeError(f"{self.source_id}: {court} {day}: {count} cases, at the "
+                                   f"site's cut of {cfg.result_cap}; incomplete")  # fmt: skip
             listed[court] = count
             read = 0
             for case in found:

@@ -7,6 +7,7 @@ import json
 import urllib.parse
 from collections import Counter
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from typing import Any
 
@@ -197,3 +198,12 @@ def test_names_match_reads_first_last_against_last_first() -> None:
     assert wj.names_match("TESTLENDER FUNDING LLC", ["TESTLENDER FUNDING LLC"])
     assert not wj.names_match("TESTOWNER, ANN", ["CARL TESTOWNER"])
     assert not wj.names_match("TESTOWNER, ANN", ["TESTOWNER"])  # a surname alone is not enough
+
+
+def test_a_day_at_the_result_cap_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = [_row(100 + i, f"2DC-25-{i:04d}", "JP2", "Debt Claim", "Open") for i in range(3)]
+    monkeypatch.setitem(RESULTS, "302", _results(rows))
+    a = _adapter(Site())
+    a.config = replace(a.config, result_cap=3)
+    with pytest.raises(RuntimeError, match="cut of 3"):
+        a.fetch(FetchRequest({"day": "2025-03-04"}))

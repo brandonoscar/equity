@@ -11,6 +11,10 @@ courts:
   "302": JP2
   "303": JP3
   "304": JP4
+# The search cuts its answer at this many cases without a warning, and prints the cut number as
+# the Record Count (JP4, 2026-01-01..06-30: exactly 2000; 2026-07-01..09-30: 1633; checked
+# 2026-12-22). A day at or above it is refused as incomplete; one court-day is about 40 cases.
+result_cap: 2000
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A day is read by filing date; a case's judgment comes weeks or months after filing, so a day
 # is read this many days after it (a judgment entered later than that is not seen).
