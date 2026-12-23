@@ -1,0 +1,29 @@
+source_id: il.whiteside.parcel_sales
+state: IL
+county_fips: "17195"
+# Whiteside County IL 'Tax Parcel Sales' (county org, layer 0 TaxParcelSale: 2,260 rows, sales from
+# late 2023, last edited 2026-11-19): the parcel, the sale date and price, the document number
+# (DOCNAME) and the assessor's sales ratio. No seller or buyer. One DEED instrument per parcel,
+# sale date and document. The same sales reach the state's PTAX-203 file (il.ptax.transfers),
+# which carries the names; this layer is in no match run.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Tax_Parcel_Sales_Only_v2/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, TRANSDT, SALEAMNT, DOCNAME, SALESRATIO]
+date_field: TRANSDT
+partition: year
+first_year: 2016
+where: "TRANSDT >= DATE '2016-12-11'"
+uid: [PARCELID, TRANSDT, DOCNAME]
+doc_type: DEED
+doc_type_raw: Whiteside County IL tax parcel sale
+consideration: SALEAMNT
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PARCELID, county_fips: "17195"}   # = il.whiteside.parcels PARCELID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ed51361ea0554dd2a14828c57d0beb1f
+  summary: "Whiteside County IL public ArcGIS Online item 'Tax Parcel Sales - Whiteside County', hosted feature service, no login, token or fee. Item licenseInfo empty; the description invites use by property and real estate analysts and states no reuse or automation limit (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
