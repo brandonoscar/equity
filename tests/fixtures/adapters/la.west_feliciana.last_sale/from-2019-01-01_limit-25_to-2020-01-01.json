@@ -1,0 +1,231 @@
+{
+ "layer": "https://services5.arcgis.com/SkttgSmcq6CPonms/arcgis/rest/services/Tax_Parcels_view/FeatureServer/250",
+ "rows": [
+  {
+   "Assessment": "40034500",
+   "Book": "227",
+   "OBJECTID_12": 31,
+   "Page": "716",
+   "Qualified": 1,
+   "SaleDate": 1575352800000,
+   "SalesPrice": 410000
+  },
+  {
+   "Assessment": "100001085",
+   "Book": "225",
+   "OBJECTID_12": 170,
+   "Page": "221",
+   "Qualified": 1,
+   "SaleDate": 1555909200000,
+   "SalesPrice": 235000
+  },
+  {
+   "Assessment": "100000757",
+   "Book": "225",
+   "OBJECTID_12": 210,
+   "Page": "411",
+   "Qualified": 1,
+   "SaleDate": 1556859600000,
+   "SalesPrice": 178000
+  },
+  {
+   "Assessment": "11027310",
+   "Book": "227",
+   "OBJECTID_12": 231,
+   "Page": "873",
+   "Qualified": 0,
+   "SaleDate": 1577080800000,
+   "SalesPrice": 15000
+  },
+  {
+   "Assessment": "30036950",
+   "Book": "225",
+   "OBJECTID_12": 455,
+   "Page": "167",
+   "Qualified": 1,
+   "SaleDate": 1555045200000,
+   "SalesPrice": 360000
+  },
+  {
+   "Assessment": "40012430",
+   "Book": "226",
+   "OBJECTID_12": 488,
+   "Page": "382",
+   "Qualified": 1,
+   "SaleDate": 1564030800000,
+   "SalesPrice": 210000
+  },
+  {
+   "Assessment": "31000150",
+   "Book": "224",
+   "OBJECTID_12": 548,
+   "Page": "546",
+   "Qualified": 0,
+   "SaleDate": 1551420000000,
+   "SalesPrice": 159500
+  },
+  {
+   "Assessment": "11017200",
+   "Book": "225",
+   "OBJECTID_12": 618,
+   "Page": "60",
+   "Qualified": 1,
+   "SaleDate": 1554354000000,
+   "SalesPrice": 159000
+  },
+  {
+   "Assessment": "30018400",
+   "Book": "226",
+   "OBJECTID_12": 625,
+   "Page": "207",
+   "Qualified": 0,
+   "SaleDate": 1562043600000,
+   "SalesPrice": 850000
+  },
+  {
+   "Assessment": "11026550",
+   "Book": "227",
+   "OBJECTID_12": 749,
+   "Page": "297",
+   "Qualified": 1,
+   "SaleDate": 1570424400000,
+   "SalesPrice": 351000
+  },
+  {
+   "Assessment": "100001561",
+   "Book": "225",
+   "OBJECTID_12": 760,
+   "Page": "947",
+   "Qualified": 1,
+   "SaleDate": 1561093200000,
+   "SalesPrice": 226290
+  },
+  {
+   "Assessment": "40028492",
+   "Book": "225",
+   "OBJECTID_12": 770,
+   "Page": "693",
+   "Qualified": 1,
+   "SaleDate": 1559106000000,
+   "SalesPrice": 172500
+  },
+  {
+   "Assessment": "40003840",
+   "Book": "225",
+   "OBJECTID_12": 807,
+   "Page": "27",
+   "Qualified": 1,
+   "SaleDate": 1555045200000,
+   "SalesPrice": 140000
+  },
+  {
+   "Assessment": "70008100",
+   "Book": "224",
+   "OBJECTID_12": 826,
+   "Page": "133",
+   "Qualified": 1,
+   "SaleDate": 1548741600000,
+   "SalesPrice": 360500
+  },
+  {
+   "Assessment": "100001048",
+   "Book": "225",
+   "OBJECTID_12": 1003,
+   "Page": "333",
+   "Qualified": 0,
+   "SaleDate": 1559106000000,
+   "SalesPrice": 110000
+  },
+  {
+   "Assessment": "31007200",
+   "Book": "225",
+   "OBJECTID_12": 1004,
+   "Page": "18",
+   "Qualified": 1,
+   "SaleDate": 1554094800000,
+   "SalesPrice": 188500
+  },
+  {
+   "Assessment": "20019745B",
+   "Book": "226",
+   "OBJECTID_12": 1012,
+   "Page": "224",
+   "Qualified": 0,
+   "SaleDate": 1562130000000,
+   "SalesPrice": 450000
+  },
+  {
+   "Assessment": "10003720",
+   "Book": "227",
+   "OBJECTID_12": 1318,
+   "Page": "649",
+   "Qualified": 0,
+   "SaleDate": 1574748000000,
+   "SalesPrice": 250000
+  },
+  {
+   "Assessment": "40045200",
+   "Book": "226",
+   "OBJECTID_12": 1351,
+   "Page": "583",
+   "Qualified": 1,
+   "SaleDate": 1565931600000,
+   "SalesPrice": 385000
+  },
+  {
+   "Assessment": "20004108",
+   "Book": "227",
+   "OBJECTID_12": 1366,
+   "Page": "348",
+   "Qualified": 1,
+   "SaleDate": 1571029200000,
+   "SalesPrice": 315000
+  },
+  {
+   "Assessment": "100000513",
+   "Book": "227",
+   "OBJECTID_12": 1420,
+   "Page": "713",
+   "Qualified": 1,
+   "SaleDate": 1575352800000,
+   "SalesPrice": 340000
+  },
+  {
+   "Assessment": "11020800",
+   "Book": "226",
+   "OBJECTID_12": 1508,
+   "Page": "616",
+   "Qualified": 1,
+   "SaleDate": 1566536400000,
+   "SalesPrice": 125000
+  },
+  {
+   "Assessment": "100001783",
+   "Book": "226",
+   "OBJECTID_12": 1571,
+   "Page": "455",
+   "Qualified": 1,
+   "SaleDate": 1564981200000,
+   "SalesPrice": 226500
+  },
+  {
+   "Assessment": "1020011159",
+   "Book": "227",
+   "OBJECTID_12": 1736,
+   "Page": "769",
+   "Qualified": 1,
+   "SaleDate": 1575957600000,
+   "SalesPrice": 416000
+  },
+  {
+   "Assessment": "11031850",
+   "Book": "227",
+   "OBJECTID_12": 1797,
+   "Page": "475",
+   "Qualified": 1,
+   "SaleDate": 1571893200000,
+   "SalesPrice": 933800
+  }
+ ],
+ "where": "(SalesPrice > 0 AND SaleDate >= DATE '2016-12-11') AND SaleDate >= DATE '2019-01-01' AND SaleDate < DATE '2020-01-01'"
+}
