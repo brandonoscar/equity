@@ -101,12 +101,12 @@ def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
         for table in all_tables():
             row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
             n = 0 if row is None else int(row[0])
-            if n == 0:
-                continue
             table_dir = out_dir / table
-            table_dir.mkdir(parents=True, exist_ok=True)
             for old in _part_files(table_dir, part):  # an earlier export of this part
                 old.unlink()
+            if n == 0:
+                continue
+            table_dir.mkdir(parents=True, exist_ok=True)
             # Write under a temporary name and rename when complete, so a build stopped
             # mid-write never leaves a truncated part for the catalog or the storage sync.
             whole = table_dir / f"{part}.parquet.tmp"
@@ -142,11 +142,13 @@ def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
 
 def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
     """For a polled feed (append_polls: each poll is a new part of the same source): delete
-    from the new poll's scratch DB every fact row already stored, unchanged, in an earlier
-    part (same domain key and fact_hash; from the parts themselves or, for parts not local,
-    from equity.poll_index's keys), then the source records nothing points at any more.
-    The fetch_log row stays, so every poll is on record. Returns rows dropped per table."""
-    from equity.poll_index import known_file
+    from the new poll's scratch DB every fact row that is still what the feed last said of its
+    domain key (the newest stored version has the same fact_hash), then the source records
+    nothing points at any more. A value that changed and changed back is kept: its newest stored
+    version is another. Stored versions come from the parts themselves or, for parts not local,
+    from equity.poll_index's keys. The fetch_log row stays, so every poll is on record. Returns
+    rows dropped per table."""
+    from equity.poll_index import known_file, versions
 
     con = duckdb.connect(str(work_db))
     dropped: dict[str, int] = {}
@@ -166,13 +168,15 @@ def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
                 prior.append(known)  # the keys of parts that need not be local
             if not prior:
                 continue
-            cols = ["source_id", *spec.domain_key, "fact_hash"]
-            paths = ", ".join(f"'{p.as_posix()}'" for p in prior)
-            same = " AND ".join(f"p.{c} IS NOT DISTINCT FROM t.{c}" for c in cols)
-            # Catalog table/column names and lake paths only.
+            key = ["source_id", *spec.domain_key]
+            same = " AND ".join(f"p.{c} IS NOT DISTINCT FROM t.{c}" for c in [*key, "fact_hash"])
+            # Catalog table/column names and lake paths only. A row the new poll itself already
+            # superseded is no current value: any stored copy of it will do.
             delete = (
                 f"DELETE FROM {table} t WHERE EXISTS (SELECT 1 FROM "  # noqa: S608
-                f"read_parquet([{paths}], union_by_name = true) p WHERE {same})"
+                f"(SELECT *, max(seen) OVER (PARTITION BY {', '.join(key)}) AS latest "
+                f"FROM ({versions(con, table, prior)})) p WHERE {same} "
+                "AND (t.superseded_at IS NOT NULL OR p.seen IS NOT DISTINCT FROM p.latest))"
             )
             row = con.execute(delete).fetchone()
             if row and row[0]:
@@ -248,6 +252,13 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
         if marker.exists():
+            made_for = json.loads(marker.read_text()).get("params", params)
+            if made_for != params:
+                raise RuntimeError(
+                    f"{source_id} {part}: finished as {made_for}, but the plan here has {params}. "
+                    "This plan is not the one the stored parts were built from: skipping by "
+                    "number would leave a partition unread"
+                )
             in_a_row = 0  # a finished partition between two failures: not in a row
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
@@ -279,8 +290,58 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     for m in done_dir.glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
             total[t] += n
+    if not getattr(adapter, "append_polls", False):
+        note_repeats(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
+
+
+# Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.
+MAX_COMPARED_ROWS = 20_000_000
+
+
+def note_repeats(out: Path) -> dict[str, int]:
+    """Records stored by more than one part of a source, per fact table, written to
+    _quality/repeats.json with examples and logged (nothing is removed: which copy is right is
+    not known here). Each part is checked on its own as it is built, so only this sees a
+    document that two partitions both returned. Compares the parts on this machine; those a
+    resumed build left in storage are not read."""
+    report: dict[str, dict[str, Any]] = {}
+    con = duckdb.connect()
+    for table, spec in sorted(FACT_TABLES.items()):
+        files = sorted((out / table).glob("*.parquet"))
+        if table == "data_issue" or len({f.stem.split("_")[0] for f in files}) < 2:
+            continue
+        paths = ", ".join(f"'{f.as_posix()}'" for f in files)
+        source = f"read_parquet([{paths}], union_by_name = true, filename = true)"
+        rows = con.execute(f"SELECT count(*) FROM {source}").fetchall()[0][0]  # noqa: S608
+        if rows > MAX_COMPARED_ROWS:
+            print(f"repeats not checked {out.name} {table}: {rows:,} rows", flush=True)
+            continue
+        key = ", ".join(["source_id", *spec.domain_key])
+        found = con.execute(
+            "SELECT count(*) OVER (), * FROM (SELECT list(DISTINCT "  # noqa: S608
+            r"regexp_extract(filename, '(\d+)(_\d+)?\.parquet$', 1)) AS parts, "
+            f"{key} FROM {source} WHERE superseded_at IS NULL GROUP BY {key} "
+            "HAVING len(parts) > 1) ORDER BY parts LIMIT 5"
+        ).fetchall()
+        if found:
+            n = int(found[0][0])
+            examples = [{"parts": sorted(r[1]), "key": [str(v) for v in r[2:]]} for r in found]
+            report[table] = {"records": n, "examples": examples}
+            where = ", ".join(examples[0]["parts"])
+            print(
+                f"quality warning {out.name}: {n:,} {table} records are in more than one part, "
+                f"e.g. parts {where}",
+                flush=True,
+            )
+    con.close()
+    path = out / "_quality" / "repeats.json"
+    path.unlink(missing_ok=True)
+    if report:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(report, indent=1))
+    return {t: r["records"] for t, r in report.items()}
 
 
 def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
@@ -356,15 +417,30 @@ def _build_single_store(
 ) -> dict[str, int]:
     """Snapshot series (weekly lists, daily files with corrections): one key can come back in
     a later partition, so every partition is loaded in order into ONE store, where the loader
-    supersedes or keeps rows, and exported as one part. Rebuilt whole each time."""
+    supersedes or keeps rows, and exported as one part. Rebuilt whole each time. The new part is
+    made and checked aside; only then does it take the place of the last build."""
     from equity.ingest import run
 
     work_db = WORK / f"{source_id}-all.duckdb"
     work_db.unlink(missing_ok=True)
     run(adapter, str(work_db), raw_dir, requests)
+    aside = WORK / f"{source_id}-new" / source_id
+    shutil.rmtree(aside.parent, ignore_errors=True)
+    aside.mkdir(parents=True)
+    try:
+        counts = export_part(work_db, aside, "00000")
+    finally:
+        shutil.rmtree(out / "_quality", ignore_errors=True)
+        if (aside / "_quality").exists():
+            shutil.copytree(aside / "_quality", out / "_quality")
+    # Unfinished while the files change places: a stop here must not pass for a whole build.
+    (out / "_counts.json").unlink(missing_ok=True)
     for old in out.glob("*/*.parquet"):
         old.unlink()
-    counts = export_part(work_db, out, "00000")
+    for new in sorted(aside.glob("*/*.parquet")):
+        (out / new.parent.name).mkdir(exist_ok=True)
+        shutil.move(new, out / new.parent.name / new.name)
+    shutil.rmtree(aside.parent, ignore_errors=True)
     work_db.unlink(missing_ok=True)
     Path(str(work_db) + ".wal").unlink(missing_ok=True)
     (out / "_counts.json").write_text(json.dumps(counts, indent=2, sort_keys=True))
@@ -392,7 +468,8 @@ def replan(source_id: str, lake: Path | None = None) -> tuple[int, int]:
     """Re-cut the unfinished partitions of a source that is part-way built, keeping every
     finished part. Finished parts are renumbered to the front of the new plan (Parquet files
     and markers renamed to match); each unfinished partition is replaced by the adapter's
-    split_partition() pieces. Returns (kept, new partitions)."""
+    split_partition() pieces. Returns (kept, new partitions). Refuses when a finished part's
+    Parquet is not on this machine: storage would keep it under the number a new part takes."""
     from equity.adapters.registry import by_source_id
 
     out = (lake or LAKE) / source_id
@@ -402,6 +479,16 @@ def replan(source_id: str, lake: Path | None = None) -> tuple[int, int]:
     adapter = by_source_id(source_id)()
     split = getattr(adapter, "split_partition", None)
     kept = [i for i in range(len(plan)) if i in done]
+    absent = [
+        f"{i:05d}" for i in kept
+        for t, n in json.loads((done_dir / f"{i:05d}.json").read_text()).get("counts", {}).items()
+        if n and not _part_files(out / t, f"{i:05d}")
+    ]  # fmt: skip
+    if absent:
+        raise RuntimeError(
+            f"{source_id}: finished parts {sorted(set(absent))[:3]} are not on this machine, and "
+            f"renumbering them would lose them; run `equity.lake_sync pull-parts {source_id}` first"
+        )
     # Windows from an earlier replan are folded back into their county first, so replanning
     # again re-cuts them instead of keeping the old cut.
     todo: list[dict[str, str]] = []

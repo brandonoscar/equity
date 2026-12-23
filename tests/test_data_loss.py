@@ -1,8 +1,7 @@
 """Ways a load can lose or repeat records while calling itself finished.
 
 A finished part is never read again, so each of these is silent: nothing fails, and the records
-are gone. Tests marked xfail are faults in the code today, each reproduced here. The marks are
-strict: the test starts failing when its fault is fixed, and then only the mark has to go.
+are gone. Each test reproduces a fault that was in the code, or holds in place what kept one out.
 """
 
 from __future__ import annotations
@@ -22,9 +21,9 @@ import duckdb
 import pytest
 
 import equity
-from equity import lake
+from equity import lake, poll_index
 from equity.adapters.base import Adapter, Fetched, FetchRequest, NormalizedRow
-from equity.adapters.day_index import DayIndexAdapter
+from equity.adapters.day_index import DayIndexAdapter, merge_party_rows
 from equity.adapters.http import Response
 from equity.adapters.recorder_platform import us_date
 from equity.adapters.registry import REGISTRY
@@ -194,12 +193,6 @@ def test_an_upload_that_fails_anywhere_never_promises_a_part_it_lacks(
 # --- a finished marker that does not mean what it says -----------------------------------------
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="build() skips a finished part number without comparing "
-    "the partition its marker names with the plan's",
-)
 def test_a_marker_for_another_day_does_not_finish_this_one(
     machine: Callable[..., Path],
 ) -> None:
@@ -229,12 +222,6 @@ def test_a_marker_for_another_day_does_not_finish_this_one(
     assert sorted(parcels(b)) == ["1", "2", "3", "9"]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="replan() renumbers the markers of finished parts whose "
-    "Parquet is only in storage, under the old numbers",
-)
 def test_replan_on_a_computer_without_the_parts_loses_none(machine: Callable[..., Path]) -> None:
     """A new part is stored over a finished one's file, and the finished one's records are gone."""
     down = {"1", "3"}
@@ -276,12 +263,6 @@ def test_replan_on_a_computer_without_the_parts_loses_none(machine: Callable[...
     assert sorted(parcels(reader)) == ["1", "2", "3", "4"]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="_build_single_store() deletes the last good Parquet "
-    "before the new build has passed its checks",
-)
 def test_a_failed_rebuild_keeps_the_last_good_build(
     machine: Callable[..., Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -305,12 +286,6 @@ def test_a_failed_rebuild_keeps_the_last_good_build(
 # --- records that stay, repeat or never arrive -------------------------------------------------
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="export_part() passes over a table that is now empty "
-    "before it deletes that table's old file",
-)
 def test_replaying_a_part_removes_the_rows_it_no_longer_makes(
     machine: Callable[..., Path],
 ) -> None:
@@ -330,12 +305,6 @@ def test_replaying_a_part_removes_the_rows_it_no_longer_makes(
     assert parcels(where) == []
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="drop_known() compares a poll with every earlier part, "
-    "not with the latest version of the record",
-)
 def test_a_polled_value_that_changes_back_is_kept(machine: Callable[..., Path]) -> None:
     """A sale goes active, postponed, active: the third poll is dropped as already known, so the
     newest row on file still says postponed. (test_loader covers this for a single store.)"""
@@ -363,12 +332,6 @@ def test_a_polled_value_that_changes_back_is_kept(machine: Callable[..., Path]) 
     assert parcels(where)[-1] == "active"
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="nothing compares the parts of a source with each other: "
-    "each has its own scratch database and its own checks",
-)
 def test_a_record_in_two_parts_is_removed_or_reported(machine: Callable[..., Path]) -> None:
     """One document read in two partitions is stored twice, both rows current."""
 
@@ -424,14 +387,6 @@ class DownSite:
         return answer
 
 
-# Sources that store such a page as a period with no records, and never ask for it again. Take a
-# name off when its adapter refuses a page that is not an answer; do not add one.
-DOWN_READ_AS_EMPTY = {
-    "tx.harris.clerk.rp", "tx.harris.jp.civil_judgments", "tx.harris.jp.judgments",
-    "ut.utah.recorder_index",
-}  # fmt: skip
-
-
 def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
     """Every source that is read day by day (or window by window) from its site."""
     asked, silent = 0, set()
@@ -453,7 +408,7 @@ def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
                 rows = list(adapter.normalize(got))
                 if not any(r.table == "data_issue" for r in rows):
                     silent.add(cls.source_id)
-    assert silent == DOWN_READ_AS_EMPTY
+    assert silent == set()
     assert asked > 300, "the sweep no longer reaches the sources it was written for"
 
 
@@ -520,12 +475,6 @@ def loaded(cls: type[DayIndexAdapter], body: Mapping[str, Any]) -> tuple[int, se
             {r.row["issue_code"] for r in rows if r.table == "data_issue"})  # fmt: skip
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="DayIndexAdapter never compares a document's date with the "
-    "day it asked for (the Tyler adapters do: recorded_date_mismatch)",
-)
 def test_a_document_of_another_day_is_reported() -> None:
     """How Chester PA filled its days with the first day's documents."""
     silent, checked = [], 0
@@ -539,11 +488,6 @@ def test_a_document_of_another_day_is_reported() -> None:
     assert silent == []
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AssertionError,
-    reason="DayIndexAdapter.normalize() drops the second document of a number without a data_issue",
-)
 def test_a_dropped_document_of_the_same_number_is_reported() -> None:
     """Westchester NY's fault, for the platforms whose numbers nobody has shown to be unique: if
     a lien and its release do share one, the day must keep both or say that one was dropped."""
@@ -557,13 +501,6 @@ def test_a_dropped_document_of_the_same_number_is_reported() -> None:
             silent.append(cls.source_id)
     assert checked > 35
     assert silent == []
-
-
-# Counties whose site answers one day with another day's documents too, unreported. Falls: the
-# search runs from the day to the next day, which that site includes, so each day also stores
-# the next day's documents and they are on file twice. Take it off when the adapter keeps to
-# the day it asked for; do not add one.
-ANSWERS_WITH_OTHER_DAYS = {"tx.falls.recorder_index"}
 
 
 def test_a_recorded_day_holds_only_its_own_documents() -> None:
@@ -582,4 +519,115 @@ def test_a_recorded_day_holds_only_its_own_documents() -> None:
             if dates - {day} and "recorded_date_mismatch" not in issues:
                 other.add(cls.source_id)
     assert checked > 60, "the samples are no longer read"
-    assert other == ANSWERS_WITH_OTHER_DAYS
+    assert other == set()
+
+
+def test_a_day_without_records_is_still_accepted() -> None:
+    """What these sites really answer when nothing was recorded (seen live on 2026-12-23, for
+    Sunday 2026-12-06): refusing it would stop their loads for good."""
+    header = b'"Case Number","JP Court ID","Case Type"\r\n'
+    sunday = {
+        "ut.utah.recorder_index": ({"day": "2026-12-06"}, b"<html><body><h1>Document Recordings "
+                                   b"for: 12/06/2026</h1><table></table></body></html>"),
+        "tx.harris.clerk.rp": ({"day": "2026-12-06", "type": "A/J"},
+                               b"<html><span>No records found.</span></html>"),
+        "tx.harris.jp.judgments": ({"from": "2026-12-06", "to": "2026-12-06"}, header),
+        "tx.harris.jp.civil_judgments": ({"from": "2026-12-06", "to": "2026-12-06"}, header),
+    }  # fmt: skip
+    found = {cls.source_id: cls for cls in REGISTRY if cls.source_id in sunday}
+    assert set(found) == set(sunday)
+    for sid, (params, page) in sunday.items():
+        make: Any = found[sid]
+        adapter = make(client=DownSite(page))
+        assert list(adapter.normalize(adapter.fetch(FetchRequest(params)))) == [], sid
+
+
+def test_the_next_days_documents_are_left_to_the_next_day() -> None:
+    """Falls County's search includes its end date: each document loads on its own day only."""
+    cls, body = next(d for d in day_index_days() if d[0].source_id == "tx.falls.recorder_index")
+    doc = body["docs"][0]
+    both = {**body, "docs": [doc, {**doc, "number": "TEST-2", "filed": "06/03/2025"}]}
+    assert body["day"] == "2025-06-02"
+    assert loaded(cls, both) == loaded(cls, body)
+    assert loaded(cls, {**both, "day": "2025-06-03", "docs": both["docs"][1:]})[0] == 1
+
+
+def test_party_rows_that_disagree_on_a_numbers_type_are_reported() -> None:
+    """One row per party: a second document's rows used to melt into the first one's."""
+    row = {"number": "1", "filed": "06/02/2025", "code": "LIEN", "side": "grantor", "names": ["A"]}
+    same, other = merge_party_rows([row, row]), merge_party_rows([row, {**row, "code": "RELEASE"}])
+    assert "conflicts" not in same[0]
+    assert other[0]["conflicts"] == [{"code": "RELEASE", "filed": "06/02/2025"}]
+    cls, body = next(day_index_days())
+    doc = {**body["docs"][0], "conflicts": other[0]["conflicts"]}
+    assert "number_repeated" in loaded(cls, {**body, "docs": [doc]})[1]
+
+
+def test_a_part_remade_without_a_table_is_not_read_from_storage(
+    machine: Callable[..., Path],
+) -> None:
+    """A push adds and replaces files but deletes none, so the old one stays in storage."""
+    where = machine("a", Planned)
+    build(where)
+    bucket = FakeBucket()
+    push(make_store(bucket), where)
+    marker = where / SID / "_parts" / "00001.json"
+    made = json.loads(marker.read_text())
+    del made["counts"]["parcel"]
+    marker.write_text(json.dumps(made))
+    (where / SID / "parcel" / "00001.parquet").unlink()
+    push(make_store(bucket), where)
+    reader = where.parent / "reader"
+    pull_parts(make_store(bucket), reader, [SID])
+    assert parcels(reader) == ["1"]
+
+
+def test_keys_of_old_polls_without_a_time_still_drop_what_is_known(
+    machine: Callable[..., Path],
+) -> None:
+    """_known files stored before `seen` existed are used as they are, not made again (that
+    downloads every old part): an unchanged row is dropped, and a timed version beats them."""
+    statuses = ["active", "postponed"]
+
+    class Polled(Tiny):
+        append_polls: ClassVar[bool] = True
+
+        def partitions(self) -> Iterator[dict[str, str]]:
+            yield from ({"poll": str(n)} for n in range(len(statuses)))
+
+        def fetch(self, request: FetchRequest) -> Fetched:
+            n = int(request.params["poll"])
+            got = super().fetch(request)
+            when = got.retrieved_at + timedelta(days=n)
+            text = json.dumps(statuses[n]).encode()
+            return dataclasses.replace(got, content=text, retrieved_at=when)
+
+        def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
+            ctx = RecordContext(fetched, "99001", "1", "row", {"id": "1"})
+            yield ctx.source_record()
+            yield ctx.fact("parcel", parcel_uid="99001-1", parid_raw=json.loads(fetched.content))
+
+    where = machine("a", Polled)
+    build(where)
+    src = where / SID
+    poll_index.update(src)
+    known = src / "_known" / "parcel.parquet"
+    old = src / "old.parquet"
+    duckdb.sql(f"SELECT * EXCLUDE (seen) FROM '{known.as_posix()}'").write_parquet(old.as_posix())
+    old.replace(known)
+    for f in src.glob("parcel/*.parquet"):
+        f.unlink()  # as on a runner: only the keys are local
+
+    def poll(status: str) -> list[str]:
+        statuses.append(status)
+        (src / "_plan.json").write_text(
+            json.dumps([{"poll": str(n)} for n in range(len(statuses))])
+        )
+        build(where)
+        poll_index.update(src)
+        return parcels(where)
+
+    assert poll("postponed") == []  # known, though not when
+    assert poll("sold") == ["sold"]
+    assert poll("active") == ["sold", "active"]  # an old version again, after a timed one
+    assert poll("active") == ["sold", "active"]
