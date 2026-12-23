@@ -49,6 +49,11 @@ rules:
   - match: [ak.courts.general_civil_filed]
     every_hours: 24
     mode: append
+  # Judgments printed weekly in Pennsylvania legal journals: the backfill is one part per issue;
+  # then a weekly poll reads the newest four issues, rows already stored dropped.
+  - match: [pa.montgomery.civil_judgments]
+    every_hours: 168
+    mode: append
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.

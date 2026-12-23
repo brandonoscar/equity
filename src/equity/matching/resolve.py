@@ -2278,7 +2278,11 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
                       "pa.luzerne.parcels",
                       "pa.northumberland.parcels"],
-           "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
+           "parcel_on_lien": True, "street_town": True,
+           # The four county prothonotaries whose parcel layers (with owners) are above.
+           "courts": ["pa.montgomery.civil_judgments", "pa.lancaster.civil_judgments",
+                      "pa.york.civil_judgments", "pa.cumberland.civil_judgments",
+                      *FEDERAL_COURTS],
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
            "deeds": ["pa.philadelphia.rtt"], "mortgages": ["pa.philadelphia.rtt"],
