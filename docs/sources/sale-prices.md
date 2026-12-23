@@ -32,6 +32,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | IA | `ia.butler.last_sale` | Butler County (2026-06) | latest sale | 2024-01 to 2026-05 | 2,277 | none | not read (the layer names no owner) |
+| IA | `ia.clinton.last_sale` | Clinton County, part (copy of 2024) | latest sale | 2016-12 to 2024-11 | 5,727 | none | not read (dated copy) |
 | IA | `ia.warren.last_sale` | Warren County (copy of 2023-05) | latest sale | 2016-12 to 2023-05 | 15,800 | none | not read (no run has a Warren owner layer) |
 | IA | `ia.wayne.last_sale` | Wayne County (copy of 2024-01) | latest sale | 2016-12 to 2024-01 | 6,203 | none | not read (no run has a Wayne owner layer) |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
