@@ -568,3 +568,38 @@ Not built:
 | NC | Mecklenburg delinquent tax lists (widen.net) | `Content-Signal: use=reference`; property taxes already covered. |
 | CO | Adams County county-held lien PDF | account ids only. |
 | IL | Chicago 'Employee Indebtedness to the City' | not a property debt; employees' debts. |
+
+### County treasurer delinquent tax lists, open-data pass (2026-12-23)
+
+Socrata catalog, ArcGIS Online and Hub searches (delinquent, tax sale, tax lien, by state for
+AR, IA, IN, KS, KY, MN, MS, NC, OK, SD, TN, TX, WI, WV) turned up nothing new beyond configured
+layers. Built from county sites:
+
+- `wi.wood.delinquent_taxes`: Wood County WI Treasurer's monthly delinquent real estate file
+  (CSV text, 1,418 parcel-year rows on 881 parcels, tax years 2020-2025, $2.41M), parcel-linked
+  to `wi.statewide.parcels` (150/150 sampled), in a new `WI-COUNTIES` run with
+  `wi.wood.transfer_returns` as its deeds. The file's link is an opaque FileID told apart from
+  its PDF twin only by the link text: new lien option `link_from.text`.
+- `wi.milwaukee.delinquent_personal_property`: City of Milwaukee Treasurer's delinquent personal
+  property accounts (CKAN .xlsx, CC-BY, 2,349 accounts, levy years 2020-2024, $0.66M), owed by
+  the business assessed, in the `WI-MILWAUKEE` run by name and mailing address.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| IA | Scott County tax sale lists (.xlsx) | still a Cloudflare challenge (403) on the page and robots.txt. |
+| IA | Polk, Johnson, Grundy, Ida, Hardin and other Iowa Treasurer tax sale lists | PDF or newspaper proofs only (Polk links terms, no list). |
+| OK | Oklahoma County Treasurer active resale list (HTML) | the 2026 resale is complete; the page lists no accounts. Recheck before the 2027 resale. Other counties' resale lists are PDFs on oktaxrolls.com (a vendor host). |
+| KY | Kenton County Clerk weekly delinquent bills | the clerk charges $0.10 per delinquency record exported (the office sells the data). |
+| KY | Boone County Clerk tax sale information | PDFs only. |
+| NC | Nash County delinquent tax list | a PDF. |
+| NC | Wake County tax foreclosure page | four properties, account links only. |
+| MN | Anoka, Goodhue, Redwood, Dakota, Washington delinquent lists | newspaper notices and PDFs only. |
+| TN | Lawrence, Campbell trustee and clerk lists | PDFs only. |
+| KS | Johnson County Treasurer | says it keeps no public list; auction lists only about 30 days before a sale. |
+| TX | Henderson County delinquent roll | the linked document answers 404. |
+| MS | County tax sale lists | on GovEase or newspaper PDFs; no county file found. |
+| NE | Adams County 2026 tax sale list (.xlsx, 317 parcels) | the same parcels are in `ne.dor.delinquent_real_property` (statewide, February). |
+| IL | St. Clair County Treasurer delinquent real estate | files are under `/Portals/`, which robots.txt disallows. |
+| WI | Oconto, Fond du Lac delinquent files | sold ($35, $100). |

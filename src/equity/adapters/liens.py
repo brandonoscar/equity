@@ -264,7 +264,9 @@ Config keys:
                       as 'November 2026') is the latest month, for a page that lists one file
                       per month in no date order; then: [{pattern, pick}, ...] follows more
                       hops (a dated folder in a dated folder: each hop's link is the next
-                      page)
+                      page). text (on any hop): a regex the link's own text must also match,
+                      case-blind, for a page whose file links are opaque ids told apart only
+                      by their text ('December Delinquent Real Estate txt')
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -1319,20 +1321,35 @@ class LienAdapter(Adapter):
                            tuple(self.config.get("order_by") or ("OBJECTID",)),
                            page)  # fmt: skip
 
-    def _links_on(self, page_url: str, pattern: str) -> list[tuple[str, str]]:
+    def _links_on(self, page_url: str, pattern: str,
+                  text: str | None = None) -> list[tuple[str, str]]:
         """(key, absolute url) of every link on the page whose href matches `pattern`, in page
         order. The key is the pattern's first group (the whole match when it has none). Spaces
-        and other unsafe characters in the href are %-quoted."""
+        and other unsafe characters in the href are %-quoted. With `text`, only <a> links whose
+        text (tags removed, spaces collapsed) also matches that regex, case-blind, are kept:
+        a page whose file links are opaque ids ('GetFile.aspx?FileID=<guid>') told apart only
+        by their text."""
         page = self.client.get(page_url)
         if page.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page_url}")
-        text = page.content.decode("utf-8", errors="replace")
+        page_text = page.content.decode("utf-8", errors="replace")
         # Relative links resolve against the page's <base href> when it has one, as browsers
         # resolve them (Cobb County's page links its PDF relative to its base).
-        base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE)
+        base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", page_text,
+                             re.IGNORECASE)
         base = urllib.parse.urljoin(page_url, base_tag.group(1)) if base_tag else page_url
         out: list[tuple[str, str]] = []
-        for href in re.findall(r"""href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE):
+        if text is None:
+            hrefs = re.findall(r"""href\s*=\s*["']([^"']+)["']""", page_text, re.IGNORECASE)
+        else:
+            hrefs = [
+                m.group(1) for m in re.finditer(
+                    r"""<a\s[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a\s*>""",
+                    page_text, re.IGNORECASE | re.DOTALL)
+                if re.search(text, " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
+                                            .split()), re.IGNORECASE)
+            ]  # fmt: skip
+        for href in hrefs:
             # A backslash in an http(s) href is a path separator, as browsers read it
             # ('assets\documents\A-F.pdf').
             href = html.unescape(href).replace("\\", "/")
@@ -1347,7 +1364,8 @@ class LienAdapter(Adapter):
         """link_from.all: (key, url) of every matching link on link_from.page, first per key."""
         spec = self.config["link_from"]
         found: dict[str, str] = {}
-        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"])):
+        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"]),
+                                       spec.get("text")):
             found.setdefault(key, url)
         return list(found.items())
 
@@ -1360,7 +1378,7 @@ class LienAdapter(Adapter):
             return str(self.config["url"])
         url = str(spec["page"])
         for i, hop in enumerate([spec, *(spec.get("then") or [])]):
-            links = self._links_on(url, str(hop["pattern"]))
+            links = self._links_on(url, str(hop["pattern"]), hop.get("text"))
             if i == 0 and key is not None and spec.get("all") and key != "all":
                 links = [(k, u) for k, u in links if k == key]
             if hop.get("pick") == "latest":

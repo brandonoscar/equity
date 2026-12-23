@@ -96,7 +96,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.yakima.sales_history` (batch 4) | Yakima County | assessor sales (excise affidavit number), 3 layers | 2010 to 2024 | 23,340 + 1,911 + 3,440 | seller | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WI | `wi.outagamie.sales_history` (batch 3) | Outagamie County | every recorded sale | 1997 to 2026-12 | 41,029 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
 | WI | `wi.waupaca.comparative_sales` (batch 4) | Waupaca County | every recorded conveyance (document number, instrument type) | 2013 to 2026-12 | 24,993 | none | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
-| WI | `wi.wood.transfer_returns` (batch 4) | Wood County | every transfer return (eRETR copy) | 2020 to 2026-10 | 20,023 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
+| WI | `wi.wood.transfer_returns` (batch 4) | Wood County | every transfer return (eRETR copy) | 2020 to 2026-10 | 20,023 | seller, buyer | `WI-COUNTIES` deeds (with `wi.wood.delinquent_taxes`) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -421,11 +421,12 @@ checks against the owner layer, from a live sample of both ids:
 | `ia.pottawattamie.assessor_sales` | `IA` | GISNUM ('754425356006') = `ia.pottawattamie.parcels` PIN |
 | `ne.sarpy.parcel_sales` | `NE-COUNTIES` | PIN ('011183179') = `ne.sarpy.parcels` PARCELID |
 | `il.whiteside.parcel_sales` | `IL-COUNTIES` | PARCELID ('1419151015') = `il.whiteside.parcels` PARCELID |
+| `wi.wood.transfer_returns` | `WI-COUNTIES` | ParcelNumber without dashes ('34-04092' -> '3404092') = `wi.statewide.parcels` PARCELID |
 
 Not wired: `wa.douglas.parcel_sales` and `wa.yakima.sales_history` (ParcelNumb and ASSESSOR_N
 = `wa.statewide.parcels` ORIG_PARCEL_ID, which no run reads), `wi.waupaca.comparative_sales`
-(PAR_NUM = `wi.statewide.parcels` PARCELID) and `wi.wood.transfer_returns` (ParcelNumber
-without dashes = PARCELID): only the Milwaukee run reads the Wisconsin layer.
+(PAR_NUM = `wi.statewide.parcels` PARCELID): only the Milwaukee and Wood County
+(`WI-COUNTIES`) runs read the Wisconsin layer, and Waupaca has no debt list in either.
 
 Checked and not added:
 

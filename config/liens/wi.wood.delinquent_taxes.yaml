@@ -1,0 +1,41 @@
+source_id: wi.wood.delinquent_taxes
+state: WI
+county_fips: "55141"   # Wood County (Wisconsin Rapids, Marshfield)
+# Wood County Treasurer 'Delinquent Real Estate' file (Tax Data Files page, a comma-separated
+# .txt replaced at the start of each month, beside a PDF copy): one row per parcel and tax year
+# still unpaid, with the municipality code, the parcel number, the owner of record and mailing
+# address (up to six 'Owner Line' cells: names first, then the street and the city line, so
+# where the address starts varies by row), the general tax, special assessments, interest and
+# penalty, other charges and the total due. 1,418 rows on 881 parcels on the 2026-12-01 file,
+# tax years 2020-2025, $2.41M total due ($1.98M general tax). Delinquent real estate taxes are
+# a lien on the parcel (Wis. Stat. 70.01, 74.11); a senior lien, not a judgment. The date is
+# January 1 of the tax year. Only Owner Line 1 is read as the debtor, as a later line can be
+# a co-owner or the street; the other lines stay in the raw row. The 'Property Number' is
+# PARCELID in wi.statewide.parcels for PARCELFIPS 141 (150 of 150 sampled ids found on
+# 2026-12-23). The file's link is an opaque FileID that changes with each upload, so it is
+# found by its link text. No paid or redeemed flag: a parcel paid since drops off the next
+# month's file. Debt kind: tax_delinquency.
+api: csv
+url: https://www.woodcountywi.gov/FileService/GetFile.aspx?FileID=27c1c84f-63e8-4754-94ed-a76c507c0039
+link_from:
+  page: https://www.woodcountywi.gov/Departments/Treasurer/TaxFiles.aspx
+  pattern: 'GetFile\.aspx\?FileID=[0-9a-fA-F-]+$'
+  text: 'Delinquent Real Estate txt$'
+year_dates: [tax_year]
+date_field: tax_year
+uid: [property_number, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wood County delinquent real estate tax
+amount: total
+parties:
+  - role: debtor
+    name: owner_line_1
+  - {role: creditor, const: Wood County Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "55141"}
+extra_pii: [owner_line_2, owner_line_3, owner_line_4, owner_line_5, owner_line_6]
+terms:
+  url: https://www.woodcountywi.gov/Departments/Treasurer/TaxFiles.aspx
+  summary: "Wood County WI Treasurer's Tax Data Files page: free downloads, no login, 'intended for use by businesses and individuals that utilize public records on a bulk basis'. Its only terms are accuracy disclaimers (not an official record; 'By using this service, you agree to the terms above'); no license, use or redistribution restriction stated. www.woodcountywi.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

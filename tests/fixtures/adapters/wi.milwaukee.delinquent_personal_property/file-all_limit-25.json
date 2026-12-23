@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2021",
+   "owner_s_mailing_address": "2207 TEST ST",
+   "owner_s_name": "TESTOWNER 527373 INC",
+   "property_address": "5738 TEST ST",
+   "state": "WI",
+   "tax_key": "80012062",
+   "total_tax_principal": "14.35",
+   "zip": "53220-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "3975 TEST ST",
+   "owner_s_name": "TESTOWNER 2B130E",
+   "property_address": "594 TEST ST",
+   "state": "WI",
+   "tax_key": "80046496",
+   "total_tax_principal": "4.8",
+   "zip": "53212-0000"
+  },
+  {
+   "city": "BROOKFIELD",
+   "levy_year": "2021",
+   "owner_s_mailing_address": "134 TEST ST",
+   "owner_s_name": "TESTOWNER 78C28C INC",
+   "property_address": "9076 TEST ST",
+   "state": "WI",
+   "tax_key": "80092508",
+   "total_tax_principal": "125.93",
+   "zip": "53005"
+  },
+  {
+   "city": "WHITEFISH BAY",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "8576 TEST ST",
+   "owner_s_name": "TESTOWNER 80F1FF",
+   "property_address": "4979 TEST ST",
+   "state": "WI",
+   "tax_key": "80128075",
+   "total_tax_principal": "70.59",
+   "zip": "53217-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "4298 TEST ST",
+   "owner_s_name": "TESTOWNER 3A9E3F",
+   "property_address": "5474 TEST ST",
+   "state": "WI",
+   "tax_key": "80128520",
+   "total_tax_principal": "5",
+   "zip": "53208"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "5994 TEST ST",
+   "owner_s_name": "TESTOWNER 862CA0 INC",
+   "property_address": "3496 TEST ST",
+   "state": "WI",
+   "tax_key": "80171809",
+   "total_tax_principal": "129.98",
+   "zip": "53224-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2022",
+   "owner_s_mailing_address": "2114 TEST ST",
+   "owner_s_name": "TESTOWNER 3B1B1C INC",
+   "property_address": "1946 TEST ST",
+   "state": "WI",
+   "tax_key": "80186590",
+   "total_tax_principal": "449.08",
+   "zip": "532020000"
+  },
+  {
+   "city": "OAK BROOK",
+   "levy_year": "2021",
+   "owner_s_mailing_address": "2189 TEST ST",
+   "owner_s_name": "TESTOWNER D56A00 CO",
+   "property_address": "5445 TEST ST",
+   "state": "IL",
+   "tax_key": "80207381",
+   "total_tax_principal": "13.33",
+   "zip": "605224747"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "6191 TEST ST",
+   "owner_s_name": "TESTOWNER 4C5808",
+   "property_address": "1946 TEST ST",
+   "state": "WI",
+   "tax_key": "80263674",
+   "total_tax_principal": "7.17",
+   "zip": "53202"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "5516 TEST ST",
+   "owner_s_name": "TESTOWNER 0D7085 INC",
+   "property_address": "5575 TEST ST",
+   "state": "WI",
+   "tax_key": "80283267",
+   "total_tax_principal": "139.43",
+   "zip": "532213604"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "1088 TEST ST",
+   "owner_s_name": "TESTOWNER 7DF376 CORP",
+   "property_address": "6182 TEST ST",
+   "state": "WI",
+   "tax_key": "80313890",
+   "total_tax_principal": "83.46",
+   "zip": "53218"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2021",
+   "owner_s_mailing_address": "1088 TEST ST",
+   "owner_s_name": "TESTOWNER 7DF376 CORP",
+   "property_address": "6182 TEST ST",
+   "state": "WI",
+   "tax_key": "80313890",
+   "total_tax_principal": "180.46",
+   "zip": "53218"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2022",
+   "owner_s_mailing_address": "1088 TEST ST",
+   "owner_s_name": "TESTOWNER 7DF376 CORP",
+   "property_address": "6182 TEST ST",
+   "state": "WI",
+   "tax_key": "80313890",
+   "total_tax_principal": "196.44",
+   "zip": "53218"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "1088 TEST ST",
+   "owner_s_name": "TESTOWNER 7DF376 CORP",
+   "property_address": "6182 TEST ST",
+   "state": "WI",
+   "tax_key": "80313890",
+   "total_tax_principal": "178.51",
+   "zip": "53218"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "7359 TEST ST",
+   "owner_s_name": "TESTOWNER DCC5A0",
+   "property_address": "3137 TEST ST",
+   "state": "WI",
+   "tax_key": "80354111",
+   "total_tax_principal": "759.03",
+   "zip": "53215-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "6875 TEST ST",
+   "owner_s_name": "TESTOWNER D0156E",
+   "property_address": "1212 TEST ST",
+   "state": "WI",
+   "tax_key": "80370731",
+   "total_tax_principal": "1084.53",
+   "zip": "53218"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "5339 TEST ST",
+   "owner_s_name": "TESTOWNER DC6096 INC",
+   "property_address": "2555 TEST ST",
+   "state": "WI",
+   "tax_key": "80552758",
+   "total_tax_principal": "52.02",
+   "zip": "53215-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "2157 TEST ST",
+   "owner_s_name": "TESTOWNER 208E1C",
+   "property_address": "6942 TEST ST",
+   "state": "WI",
+   "tax_key": "80784576",
+   "total_tax_principal": "13.74",
+   "zip": "53209"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2022",
+   "owner_s_mailing_address": "103 TEST ST",
+   "owner_s_name": "TESTOWNER 4428F1 INC",
+   "property_address": "5854 TEST ST",
+   "state": "WI",
+   "tax_key": "80924456",
+   "total_tax_principal": "241.44",
+   "zip": "53218-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "103 TEST ST",
+   "owner_s_name": "TESTOWNER 4428F1 INC",
+   "property_address": "5854 TEST ST",
+   "state": "WI",
+   "tax_key": "80924456",
+   "total_tax_principal": "219.32",
+   "zip": "53218-0000"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "176 TEST ST",
+   "owner_s_name": "TESTOWNER 49D018",
+   "property_address": "5761 TEST ST",
+   "state": "WI",
+   "tax_key": "80933843",
+   "total_tax_principal": "185.13",
+   "zip": "53210"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2021",
+   "owner_s_mailing_address": "176 TEST ST",
+   "owner_s_name": "TESTOWNER 49D018",
+   "property_address": "5761 TEST ST",
+   "state": "WI",
+   "tax_key": "80933843",
+   "total_tax_principal": "187.27",
+   "zip": "53210"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2020",
+   "owner_s_mailing_address": "5390 TEST ST",
+   "owner_s_name": "TESTOWNER 1D455B",
+   "property_address": "6304 TEST ST",
+   "state": "WI",
+   "tax_key": "81033561",
+   "total_tax_principal": "10.78",
+   "zip": "53204"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2022",
+   "owner_s_mailing_address": "312 TEST ST",
+   "owner_s_name": "TESTOWNER 7534F2",
+   "property_address": "8284 TEST ST",
+   "state": "WI",
+   "tax_key": "81045719",
+   "total_tax_principal": "32.07",
+   "zip": "53202"
+  },
+  {
+   "city": "MILWAUKEE",
+   "levy_year": "2023",
+   "owner_s_mailing_address": "312 TEST ST",
+   "owner_s_name": "TESTOWNER 7534F2",
+   "property_address": "8284 TEST ST",
+   "state": "WI",
+   "tax_key": "81045719",
+   "total_tax_principal": "28.57",
+   "zip": "53202"
+  }
+ ],
+ "url": "https://data.milwaukee.gov/dataset/72052cc0-93af-4562-963d-906d3297d16e/resource/098495f3-0ef3-4e32-bb78-cc11eb1c024f/download/delqppweb.xlsx"
+}

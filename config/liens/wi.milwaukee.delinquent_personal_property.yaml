@@ -1,0 +1,37 @@
+source_id: wi.milwaukee.delinquent_personal_property
+state: WI
+county_fips: "55079"   # Milwaukee County (City of Milwaukee)
+# City of Milwaukee Treasurer: delinquent personal property tax accounts (the business
+# equipment and fixtures roll), one row per personal property account and levy year, with the
+# owner, the business location, the owner's mailing address and the unpaid principal; the
+# workbook's tab carries the balance date ('Balance as of 12-01-26'), refreshed monthly.
+# 2,349 accounts on that file, levy years 2020-2024, $0.66M. Wisconsin exempted personal
+# property from tax from 2024 assessments on (2023 Act 12), so the list only shrinks. Unpaid
+# personal property tax is owed by the person or business assessed (Wis. Stat. 74.11, 74.55),
+# not a lien on real property, so no parcel is linked: the tax key is the personal property
+# account number. The levy year is read as Jan 1 of that year. A second owner-name cell has no
+# column title and is not read. Same portal and terms as wi.milwaukee.delinquent_taxes
+# (robots.txt disallows /api/, so the published .xlsx download is read). Debt kind:
+# tax_delinquency.
+api: xlsx
+url: https://data.milwaukee.gov/dataset/72052cc0-93af-4562-963d-906d3297d16e/resource/098495f3-0ef3-4e32-bb78-cc11eb1c024f/download/delqppweb.xlsx
+sheet: 0
+year_dates: [levy_year]
+date_field: levy_year
+uid: [tax_key, levy_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Milwaukee delinquent personal property tax
+amount: total_tax_principal
+parties:
+  - role: debtor
+    name: owner_s_name
+    address: {line1: owner_s_mailing_address, city: city, state: state, zip: zip}
+  - role: creditor
+    const: City of Milwaukee Treasurer
+extra_pii: [property_address]
+terms:
+  url: https://data.milwaukee.gov/dataset/delinquent-personal-property-tax-accounts
+  summary: "City of Milwaukee Open Data Portal (CKAN), CC-BY, free, no login, monthly .xlsx download (redirects to the portal's S3 bucket). data.milwaukee.gov/robots.txt disallows /api/ and other paths, not /dataset/*/resource/*/download; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

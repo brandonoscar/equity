@@ -327,6 +327,8 @@ sources:
   de.revenue.top_delinquent_business: tax_delinquency
   de.revenue.top_delinquent_personal: tax_delinquency
   wi.milwaukee.delinquent_taxes: tax_delinquency
+  wi.milwaukee.delinquent_personal_property: tax_delinquency  # business personal property
+  wi.wood.delinquent_taxes: tax_delinquency
   oh.hamilton.delinquent_taxes: tax_delinquency
   dc.otr.delinquent_taxes: tax_delinquency
   az.maricopa.unsold_tax_liens: tax_lien

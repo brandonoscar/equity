@@ -2328,10 +2328,19 @@ STATES: dict[str, dict[str, Any]] = {
            # Montgomery qualified sales (price, no names), keyed as oh.statewide LocalParcelID.
            "deeds": ["oh.clermont.property_sales", "oh.montgomery.qualified_sales"]},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
+    # Milwaukee delinquent personal property taxes: owed by the business assessed (no parcel),
+    # matched by name and mailing address.
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
-                                 "wi.milwaukee.foreclosure_sales"],
+                                 "wi.milwaukee.foreclosure_sales",
+                                 "wi.milwaukee.delinquent_personal_property"],
                      "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS},
+    # Wood County Treasurer's monthly delinquent real estate file: owner and parcel number
+    # (= wi.statewide.parcels PARCELID in Wood). Kept out of WI-MILWAUKEE, a city run.
+    # Wood transfer returns (eRETR copies: grantor, grantee, price) keyed as the same PARCELID.
+    "WI-COUNTIES": {"debtors": ["wi.wood.delinquent_taxes"],
+                    "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
+                    "courts": FEDERAL_COURTS, "deeds": ["wi.wood.transfer_returns"]},
     "VA-RICHMOND": {"debtors": ["va.richmond.tax_delinquent"],
                     "owners": ["va.richmond_city.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},

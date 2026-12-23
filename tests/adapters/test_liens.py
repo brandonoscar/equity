@@ -869,6 +869,26 @@ def test_link_from_finds_the_current_file(tmp_path: Path) -> None:
         cls(_client({})).file_url()
 
 
+def test_link_from_text_picks_an_opaque_link_by_its_text(tmp_path: Path) -> None:
+    # Wood County WI: every file is 'GetFile.aspx?FileID=<guid>'; only the link text says which.
+    cfg = _cfg(tmp_path, api="csv", url="https://w.test/old", portal=None, dataset=None,
+               parcel=None, county_fips="55141", released_on=None, date_field="d", uid="n",
+               link_from={"page": "https://w.test/Tax/Files.aspx",
+                          "pattern": r"GetFile\.aspx\?FileID=[0-9a-f-]+$",
+                          "text": "Delinquent Real Estate txt$"},
+               parties=[{"role": "debtor", "name": "n"}])  # fmt: skip
+    page = (b'<a href="../FileService/GetFile.aspx?FileID=aa-1">2026 Real Estate Taxes</a>'
+            b'<a class="B" href="../FileService/GetFile.aspx?FileID=bb-2">\n  December '
+            b'<b>Delinquent</b> Real Estate txt</a>'
+            b'<a href="../FileService/GetFile.aspx?FileID=cc-3">December Delinquent Real '
+            b'Estate pdf</a>')  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    assert cls(_client({"Files.aspx": page})).file_url() == (
+        "https://w.test/FileService/GetFile.aspx?FileID=bb-2")
+    with pytest.raises(LienConfigError, match="no link"):
+        cls(_client({"Files.aspx": page.replace(b"txt</a>", b"zip</a>")})).file_url()
+
+
 def test_link_from_all_makes_one_partition_per_file(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
                parcel=None, county_fips="39049", released_on=None, date_field="d", uid="n",
