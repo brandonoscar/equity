@@ -1,0 +1,39 @@
+source_id: ca.el_dorado.parcels
+state: CA
+# El Dorado County (CA) master parcels, compiled from the county's data by Our EGG (a non-profit
+# initiative of the El Dorado Community Foundation) for its Working Lands Economic Accelerator
+# (item 'Administrative - Cadastral - Static - Polygon - El Dorado County Master Parcels', v2026-MVP;
+# 115,731 rows on 2026-12-23, owner on 111,030, data last edited 2026-07): owner, mailing address,
+# parcel address, assessed values, homeowners' exemption and use. A static 2026 copy.
+layer_url: https://services1.arcgis.com/5b2oZtu5Eo64aE20/arcgis/rest/services/wlemp_master_parcels_info/FeatureServer/0
+filter: "PRCL_ID IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PRCL_ID         # '109320053' (APN without dashes)
+  owner1: OWNER_NAME
+  mail_line1: MAIL_ADDR1
+  mail_city_state_zip: MAIL_ADDR2   # 'SHINGLE SPRINGS CA 95682-7642'
+  situs_line1: PRCL_ADDR
+  situs_city: PO_NAME
+  situs_state: {const: CA}
+  situs_zip: ZIP_CODE
+  land_value: LAND_VAL
+  bldg_value: STRUCT_VAL
+  assessed_value: TOTAL_VAL
+  homestead: {lookup: [HO_XMPT], codes: {HomeOwners Exemption: 'Y'}}   # California homeowners' exemption (principal residence); blank = unknown
+  land_use_code: USE_CD_PRI
+  land_use_desc: USE_CD_LITPRI
+  zoning: ZONEDES
+  living_sqft: IMPR_SQ_FT
+value_basis: "TOTAL_VAL, LAND_VAL and STRUCT_VAL are the county's assessed values (Proposition 13 base-year values, usually below market), recorded as assessed and never scaled. The layer states no roll year, so they are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=677df440f19f4f8e9781cd8650458c93
+  summary: "Our EGG (El Dorado Community Foundation) ArcGIS Online organization, public hosted feature service, no login, token or fee. Licence on the item (read 2026-12-23): CC BY-SA 4.0, attribution and share-alike; source named there: El Dorado County. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

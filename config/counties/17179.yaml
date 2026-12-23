@@ -1,0 +1,29 @@
+source_id: il.tazewell.parcels
+state: IL
+# Tazewell County (IL) parcels as published by the City of Pekin, the county seat (item
+# 'Parcels_County AGOL', 'Tazewell County Parcels, published to AGOL'; 68,083 rows on 2026-12-23,
+# data last edited 2026-12-14): owner, owner address, site address and class. The filter drops the
+# 847 shapes with no parcel number and no record. mailto_* and taxbill_* (tax-bill addressees, who
+# can differ from the owner) are not mapped.
+layer_url: https://services1.arcgis.com/zF57IEmKEOzdoQDi/arcgis/rest/services/Parcels_County/FeatureServer/0
+filter: "PIN IS NOT NULL AND PIN <> '' AND current_as > 0"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "179"}
+fields:
+  parcel_id: PIN             # '04-10-01-405-001'
+  owner1: owner1_nam
+  mail_line1: owner1_add
+  mail_city_state_zip: owner1_csz   # 'PEKIN IL 61554'
+  situs_line1: site_addre
+  situs_state: {const: IL}
+  land_use_code: class       # Illinois property class code ('0040')
+value_basis: "non_farm_l, non_farm_b, farm_land and farm_build are assessed values (Illinois assesses non-farm property at one third of market value), but the layer has no total column, so no values are mapped and no assessment facts are emitted. current_as is 2025. hel_flag and the other exemption flags have no published code table and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d821a500fdb24a9b89b97f905dd64ac8
+  summary: "City of Pekin (IL) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,32 @@
+source_id: ok.cleveland.parcels
+state: OK
+# Cleveland County (OK) ownership parcels as published by the City of Norman (item 'Cleveland County
+# Ownership October 2023', layer 28, 'Current as of October 2023'; 120,227 rows on 2026-12-23,
+# OWNER1 on 120,224): owners, billing address, property address. Owners are as of October 2023, not
+# today; the city has published no newer countywide copy.
+layer_url: https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Cleveland_County_Ownership_October_2023/FeatureServer/28
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: ACCOUNT         # assessor account 'R0053135' (GEONUMBER is the map number)
+  owner1: OWNER1             # 'LAST, FIRST & SPOUSE'
+  owner2: OWNER2
+  mail_line1: BILLING_ADDRESS1
+  mail_city: BILLING_CITY
+  mail_state: BILLING_STATE
+  mail_zip: BILLING_ZIPCODE
+  situs_line1: LOCATIONADDRESS
+  situs_city: LOCATIONCITY
+  situs_state: {const: OK}
+  situs_zip: LOCATIONZIP
+  land_use_desc: ACCOUNT_TYPE
+value_basis: "The layer has no value or roll-year column, so no assessment facts are emitted. LAST_SALE_DATE and LAST_DOC_DATE carry no price or document number and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=43d7c30dee0e4ebe86979309b2a06e34
+  summary: "City of Norman (OK) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
