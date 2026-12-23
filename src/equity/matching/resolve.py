@@ -2279,11 +2279,13 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.luzerne.parcels",
                       "pa.northumberland.parcels"],
            "parcel_on_lien": True, "street_town": True,
-           # The four county prothonotaries whose parcel layers (with owners) are above; Wayne's
-           # layer may not be read, so its judgments match nothing until another gives owners.
+           # County prothonotaries. A county whose parcel layer (with owners) is not above
+           # matches nothing until it is; Wayne's layer may not be read.
            "courts": ["pa.montgomery.civil_judgments", "pa.lancaster.civil_judgments",
                       "pa.york.civil_judgments", "pa.cumberland.civil_judgments",
-                      "pa.wayne.civil_judgments",
+                      "pa.wayne.civil_judgments", "pa.dauphin.civil_judgments",
+                      "pa.butler.civil_judgments", "pa.bradford.civil_judgments",
+                      "pa.greene.civil_judgments",
                       *FEDERAL_COURTS],
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2333,7 +2335,12 @@ STATES: dict[str, dict[str, Any]] = {
                       "oh.shelby.parcels", "oh.van_wert.parcels", "oh.washington.parcels",
                       "oh.williams.parcels", "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
-           "parcel_on_lien": True, "courts": FEDERAL_COURTS,
+           "parcel_on_lien": True,
+           # Certificates of judgment. Crawford and Meigs match nothing until an owner layer
+           # names their owners.
+           "courts": ["oh.allen.judgment_liens", "oh.auglaize.judgment_liens",
+                      "oh.crawford.judgment_liens", "oh.meigs.judgment_liens",
+                      "oh.washington.judgment_liens", *FEDERAL_COURTS],
            "deeds": ["oh.clermont.property_sales"]},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
@@ -2789,7 +2796,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["in.statewide.parcels", "in.dlgf.parcels", "in.marion.parcels",
                       "in.vanderburgh.parcels", "in.lake.parcels"],
            "parcel_on_lien": True,
-           "courts": FEDERAL_COURTS,
+           "courts": ["in.hamilton.judgment_dockets", *FEDERAL_COURTS],
            "deeds": ["in.st_joseph.transfer_history"],
            "record_owners": ["in.dlgf.sales_disclosures"]},
     # DC: prior-year real property tax owed by the lot's owner (OTR extract, keyed by SSL).
