@@ -1,0 +1,59 @@
+source_id: ms.desoto.tax_sale_2024
+state: MS
+county_fips: "28033"   # DeSoto County
+# DeSoto County MS Tax Collector land sale report of 2024 (PDF, 1,089 rows, only the sales of
+# August 26, 2024 still unredeemed when it was printed; its 'taxes first sold' date, the oldest
+# unredeemed sale of the parcel, is kept in the source record on 2026-12-23): each parcel sold for
+# unpaid property tax at the county's yearly tax sale (Miss. Code 27-41-59), with the owner,
+# mailing address, legal description, receipt number, taxes, interest, total due, whether it was
+# sold to an individual or struck off to the State, the buyer, and the bid in excess of the taxes.
+# A parcel the report marks redeemed is loaded as satisfied; the report prints no redemption date.
+# The report is as of the day it was printed: later redemptions are not in it. The date is the
+# sale date it prints. The buyer is named with role 'other'. Parcel '408614010 0050700' is the
+# county's parcel and PPIN pair as printed; its match to the ms.statewide.parcels PARNO is not
+# verified. Debt kind: tax_delinquency.
+api: pdf
+url: https://desotocountyms.gov/DocumentCenter/View/8780/2024-tax-sale
+header: LAND SALE
+pdf_blocks:
+  start: '^[0-9]{9} +[0-9]{7} '
+  drop: '^(={10}|NON|.*DESOTO COUNTY +[0-9]|.*LAND SALE|INDIVIDUALS AND|NAME/PARCEL| +PROPERTY +TAXES| {60})'
+  keep_spaces: true
+  line_sep: "\n"
+  fields:
+    parcel_number: '\A([0-9]{9} +[0-9]{7})'
+    receipt: '\A[0-9]{9} +[0-9]{7} +([0-9]{4} [0-9]{9} [0-9]{2})'
+    taxes: '\A.*?[0-9]{4} [0-9]{9} [0-9]{2} +([0-9,]+\.[0-9]{2})'
+    total_due: '\A.* ([0-9,]*\.[0-9]{2})'
+    owner: '\A.*\n(.{1,32})'
+    mail_street: '\A.*\n.*\n(?:.*\n)*?(.{1,32}).*\n.{0,30} [A-Z]{2} +[0-9]{5}'
+    mail_csz: '\A.*\n.*\n(?:.*\n)*?(.{0,30} [A-Z]{2} +[0-9]{5}(?:-[0-9]{4})?)'
+    legal: '\A.*\n.{32}(.{1,33})'
+    bid_excess: 'BID EXCESS +([0-9,]*\.[0-9]{2})'
+    sale_date: 'DELQ: +[0-9/]+ +SOLD: +([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    taxes_first_sold: 'FIRST SOLD: +([0-9/]+)'
+    buyer: '/[0-9]{4} +SOLD: +[0-9/]+ +(\S.*)'
+  require: [parcel_number, owner, total_due]
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, receipt]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: DeSoto County MS tax land sale 2024
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, csz: mail_csz}
+  - {role: other, name: buyer}
+  - {role: creditor, const: DeSoto County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "28033", rewrite: {pattern: '[ /]+', replace: ''}}
+extra_pii: [owner, mail_street, buyer, legal]
+tax_sale_events:
+  - {stage: certificate_sale, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: '(?i)^(?!STATE)'}}
+  - {stage: struck_off, date: sale_date, amount: total_due, certificate: receipt, when: {buyer: '(?i)^STATE'}}
+terms:
+  url: https://desotocountyms.gov/690/Tax-Sale-Information
+  summary: "DeSoto County (MS) Tax Collector's tax sale information page, which links each year's report as a PDF in the county's Document Center, no login, CAPTCHA or fee. The site's Copyright Notices page names no bar on automated access, scraping, data mining or bulk copying, and no terms of use were found on the page or in the files (read 2026-12-23). robots.txt allows the page and the files."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
