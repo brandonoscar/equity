@@ -91,6 +91,15 @@ def test_the_section_is_read_entry_by_entry() -> None:
     assert {e["week_ending"] for e in body["entries"]} == {"2026-12-08"}
 
 
+def test_an_entry_may_end_in_a_word_instead_of_an_amount() -> None:
+    word = "DOE, JANE - Inn, L.P.; 202000001; Complaint In Confession of Judgment; WRIT/EXEC."
+    body = lj.read_section([*LINES[2:4], (L, word), (L, f"{word[:-10]}unclear.")],
+                           CFG.entry_edges, CFG)  # fmt: skip
+    got = [(e["kind"], e["amount"], e["amount_word"]) for e in body["entries"]]
+    assert got == [("COMPLAINT IN CONFESSION OF JUDGMENT", None, "WRIT/EXEC")]
+    assert body["unread"] == 1
+
+
 def test_an_entry_that_does_not_read_is_counted_and_a_missing_section_raises() -> None:
     lines = [*LINES[2:4], (L, "DOE, JANE; no number here; $5.00."), (L, "DOE; 202600005; $5.00.")]
     body = lj.read_section(lines, CFG.entry_edges, CFG)

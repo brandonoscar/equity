@@ -89,9 +89,10 @@ _NOT_PRINTED = re.compile(r"^not available\b", re.I)  # the week's list missed t
 _WEEK = re.compile(r"Week Ending ([A-Z][a-z]+ \d{1,2}, \d{4})")
 _CAPTION = re.compile(r"Defendant.{0,3} Name Appears|First in Capital Letters", re.I)
 _CLAIMS = re.compile(r"(?P<who>.+?) ?- ?entered (?P<what>[a-z ]*?claims?) against:?")
+# The last part is the amount, or in capitals what the judgment is for ('POSSESSION').
 _ENTRY = re.compile(
     r"(?P<debtors>[^;]+?)(?: - (?P<creditors>[^;]+?))?; ?(?P<number>(?:19|20)\d{7}); ?"
-    r"(?:(?P<kind>[^;$]+); ?)?\$ ?(?P<amount>[^;]*?)\.?"
+    r"(?:(?P<kind>[^;$]+); ?)?(?:\$ ?|(?=[A-Z]{4}[A-Z ./]*$))(?P<amount>[^;]*?)\.?"
 )
 _MONEY = re.compile(r"([\d,]+)(?:\. ?(\d\d))?")
 _FURNITURE = re.compile(r"^— ?\d+ ?—$|^Copyright ©|LAW REPORTER|^\d{1,2}/\d{1,2}/\d{4}|^Vol\. ?\d")

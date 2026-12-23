@@ -2659,16 +2659,23 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels", "ut.weber.parcels",
                       "ut.iron.parcels", "ut.sevier.parcels"],
            "deeds": ["ut.utah.recorder_index"], "mortgages": ["ut.utah.recorder_index"]},
+    # Pend Oreille County's recorder index prints the parcel number the owner layer uses: its
+    # federal tax liens and lien notices are debts, its deeds of trust and releases the open
+    # mortgages, its deeds the transfers.
     "WA": {"debtors": ["wa.king.tax_foreclosure_parcels", "wa.king.rp_tax_receivables",
-                       "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
+                       "wa.snohomish.sheriff_sales", "wa.pend_oreille.recorder_index"],
+           "debtor_doc_types": {"wa.pend_oreille.recorder_index": [
+               "TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
+           "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels", "wa.pierce.parcels", "wa.chelan.parcels",
                       "wa.skamania.parcels", "wa.wahkiakum.parcels",
-                      "wa.walla_walla.parcels"],
+                      "wa.walla_walla.parcels", "wa.pend_oreille.parcels"],
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
-           "deeds": ["wa.grant.parcel_sales"]},
+           "deeds": ["wa.grant.parcel_sales", "wa.pend_oreille.recorder_index"],
+           "mortgages": ["wa.pend_oreille.recorder_index"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
@@ -2882,7 +2889,8 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
                     "va.hopewell_city.last_sale", "va.wythe.last_sale",
                     "va.prince_william.last_sale", "va.amherst.last_sale",
                     "va.lexington_city.last_sale"],
-    "WA": ["wa.thurston.last_sale", "wa.walla_walla.last_sale", "wa.jefferson.last_sale"],
+    "WA": ["wa.thurston.last_sale", "wa.walla_walla.last_sale", "wa.jefferson.last_sale",
+           "wa.pend_oreille.last_sale"],
 }  # fmt: skip
 # Sales histories (every sale, not only the latest) the same runs read as deeds.
 COUNTY_SALES_HISTORY: dict[str, list[str]] = {

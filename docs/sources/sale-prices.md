@@ -545,6 +545,7 @@ instrument (same parcel and sale date).
 | SC | `sc.saluda.last_sale` | `sc.saluda.parcels` | 12,333 (15,628) | `Deed_Ref_Dt_YYYYMMDD` (YYYYMMDD number) | `Consideration__` | `Deed_Book`, `Deed_Page` | `Prev_Owner` | `SC` |
 | MO | `mo.st_louis_city.last_sale` | `mo.st_louis_city.parcels` | 70,741 (134,290) | `ResSaleDate` (date field) | `ResSalePrice` | `RecBookNum`, `RecPageNum` | none | `MO` |
 | WA | `wa.jefferson.last_sale` | `wa.jefferson.parcels` | 15,565 (32,832) | `Sale_Date` (date field) | `Sale_Price` | `Sale_Reet`, `Sale_Deed`, `Sale_RCode`, `Sale_RDesc` | none | `WA` |
+| WA | `wa.pend_oreille.last_sale` | `wa.pend_oreille.parcels` | 15,640 (16,840) | `sl_dt` (M/D/YYYY text) | `sl_price` | `deed_number` (Auditor File Number) | none | `WA` |
 | AK | `ak.lakepen.last_sale` | `ak.lakepen.parcels` | 2,939 (4,186) | `DeedRecordDate` (date field) | none | `DeedType`, `DeedRecordNumber`, `RecordDistrict` | none | `AK` |
 | ME | `me.auburn.previous_sale` | `me.auburn.parcels` | 7,027 (9,464) | `Assess_Previous_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Previous_Sale_Price` | `Assess_Previous_Legal_Reference_Number`, `Assess_Previous_NAL_Description` | `Assess_Previous_Grantor` | `ME` |
 
