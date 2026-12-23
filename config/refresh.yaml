@@ -414,6 +414,7 @@ publisher_updates:
   wa.chelan.recorder_index: null
   wa.douglas.recorder_index: null
   fl.osceola.recorder_index: null
+  ri.cumberland.recorder_index: null
   ca.modoc.recorder_index: null
   ca.siskiyou.recorder_index: null
   fl.brevard.recorder_index: null
