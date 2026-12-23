@@ -1,0 +1,212 @@
+"""Mortgages and deeds printed in the Susquehanna County (PA) Legal Journal. Offline: made-up
+lines, and a fixture that is one live issue with pseudonymized names."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.http import PoliteClient
+from equity.adapters.pa import susquehanna_journal as sj
+from equity.adapters.pdf_table import Text
+from equity.adapters.registry import by_source_id
+from equity.adapters.rows import canonical_json
+
+from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
+
+SID = "pa.susquehanna.journal_deeds"
+AT = datetime(2026, 12, 23, 12, tzinfo=UTC)
+PERIOD = (9, [(55.0, "RECORDED FROM DECEMBER 23, 2021 TO DECEMBER 30, 2021", 300.0)])
+
+
+def line(left: str, right: str = "") -> sj.Line:
+    return 9, [(36.0, left, 150.0), *([(198.0, right, 280.0)] if right else [])]
+
+
+MORTGAGE = [
+    line("Information:", "Consideration: $125,000.00"),
+    line("Mortgagor: DOE, JANE", "Mortgagee: EXAMPLE FEDERAL"),
+    (9, [(229.0, "BANK (MERS)", 280.0)]),
+    (9, [(57.0, "2 - DOE,JOHN (AKA)", 150.0), (220.0, "2 - ACME ELECTRONIC", 300.0)]),
+    line("Locations: Parcel #", "Municipality"),
+    (9, [(57.0, "1 - 123.00-1,023.00,000.", 150.0), (198.0, "RUSH TOWNSHIP", 280.0)]),
+    (9, [(57.0, "2 - 123.00-1.024.00,000.", 150.0), (198.0, "RUSH TOWNSHIP", 280.0)]),
+]
+FURNITURE = [
+    (9, [(36.0, "January 7, 2022 • Vol. 6, No. 40", 170.0), (330.0, "9", 335.0)]),
+    (10, [(133.0, "* MORTGAGES AND DEEDS *", 260.0)]),
+    line("DEEDS"),
+]
+DEED = [
+    line("information:", "consideration: $1.00"),
+    line("Grantor: roe, richard (estate)", "Grantee: acme widgets llc"),
+    line("Locations: Parcel #", "Municipality"),
+    (10, [(57.0, "1 - n/a", 90.0), (198.0, "NeW MiLforD toWNshiP", 280.0)]),
+]
+LINES = [PERIOD, *MORTGAGE, *FURNITURE, *DEED]
+
+
+def _adapter(pages: dict[str, bytes] | None = None) -> sj.SusquehannaJournalDeeds:
+    def answer(url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("/robots.txt"):
+            return 404, b"", "text/plain"
+        return 200, (pages or {})[url], "text/html"
+
+    client = PoliteClient(transport=answer, min_interval_s=0, now=lambda: AT)
+    return sj.SusquehannaJournalDeeds(client=client)
+
+
+def _rows(issues: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    content = canonical_json({"issues": issues})
+    fetched = Fetched(SID, "https://x.test/", AT, 200, content, "application/json")
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for r in _adapter().normalize(fetched):
+        rows.setdefault(r.table, []).append(dict(r.row))
+    return rows
+
+
+def test_an_issue_is_read_across_its_two_columns() -> None:
+    got = sj.read_issue(LINES)
+    assert (got["from"], got["to"]) == ("2021-12-23", "2021-12-30")
+    mortgage, deed = got["entries"]
+    assert (mortgage["kind"], mortgage["amount"], mortgage["page"]) == ("MORTGAGE", "125000.00", 9)
+    assert mortgage["from"] == ["DOE, JANE", "DOE, JOHN (AKA)"]
+    assert mortgage["to"] == ["EXAMPLE FEDERAL BANK (MERS)", "ACME ELECTRONIC"]
+    assert mortgage["parcels"] == ["123.00-1,023.00,000.", "123.00-1.024.00,000."]
+    # A font whose small capitals read as lower-case letters is put back in capitals.
+    assert (deed["kind"], deed["from"], deed["to"], deed["places"]) == (
+        "DEED", ["ROE, RICHARD (ESTATE)"], ["ACME WIDGETS LLC"], ["NEW MILFORD TOWNSHIP"]
+    )  # fmt: skip
+
+
+def test_a_lot_beside_the_amount_goes_with_the_land() -> None:
+    lot = (10, [(36.0, "Information: LOT 6 EXAMPLE ACRES Consideration: $85.000.00", 290.0)])
+    entry = sj.read_entries([lot, *DEED[1:]])[0]
+    assert (entry["about"], entry["amount"]) == ("LOT 6 EXAMPLE ACRES", "85000.00")
+    assert (entry["from"], entry["to"]) == (["ROE, RICHARD (ESTATE)"], ["ACME WIDGETS LLC"])
+    rows = _rows([{"issue": "2022-01-07", "from": "2021-12-23", "to": "2021-12-30",
+                   "entries": [entry, {**entry, "amount": None}]}])  # fmt: skip
+    assert rows["instrument"][0]["legal_desc_raw"] == "NEW MILFORD TOWNSHIP; LOT 6 EXAMPLE ACRES"
+    assert [r["issue_code"] for r in rows["data_issue"]] == ["amount_unreadable"]
+
+
+@pytest.mark.parametrize(
+    ("text", "amount"),
+    [("$1.00", "1.00"), ("$250.000.00", "250000.00"), ("$1,250,000", "1250000.00"),
+     ("$90,000,.50", "90000.50"), ("", None), ("N/A", None)],
+)  # fmt: skip
+def test_amounts(text: str, amount: str | None) -> None:
+    assert sj.printed_amount(text) == amount
+
+
+def test_columns_that_touch_are_split_at_the_label_or_flagged() -> None:
+    head, _, *rest = DEED
+    touching = (10, [(36.0, "Grantor: ROE FAMILY TRUST (TRUST BY TRUSTEE) Grantee: DOE", 260.0)])
+    entry = sj.read_entries([head, touching, *rest])[0]
+    assert entry["from"] == ["ROE FAMILY TRUST (TRUST BY TRUSTEE)"]
+    assert (entry["to"], entry["run_on"]) == (["DOE"], False)
+    items = (10, [(57.0, "2 - ROE, A VERY LONG NAME 2 - POE, ANN", 290.0)])
+    entry = sj.read_entries([head, DEED[1], items, *rest])[0]
+    assert (entry["from"][1], entry["to"][1]) == ("ROE, A VERY LONG NAME", "POE, ANN")
+    unclear = (10, [(57.0, "2 - ROE, A VERY LONG NAME AND THE REST", 290.0)])
+    entry = sj.read_entries([head, DEED[1], unclear, *rest])[0]
+    assert entry["run_on"] and len(entry["to"]) == 1
+    rows = _rows([{"issue": "2022-01-07", "from": "2021-12-23", "to": "2021-12-30",
+                   "entries": [entry]}])  # fmt: skip
+    assert [r["issue_code"] for r in rows["data_issue"]] == ["columns_run_together"]
+
+
+@pytest.mark.parametrize(
+    ("lines", "says"),
+    [
+        (LINES[1:], "no recording period"),
+        ([(9, [(55.0, "RECORDED FROM MAY 9, 2022 TO MAY 2, 2022", 300.0)]), *DEED], "reads"),
+        ([PERIOD], "no entries"),
+        ([PERIOD, *DEED[:2]], "1 of 1 entries are not whole"),
+        ([PERIOD, DEED[0], line("Grantor: ROE", "x"), *DEED[2:]], "no grantee"),
+        ([PERIOD, line("Information:")], "no consideration"),
+    ],
+)
+def test_a_print_that_does_not_read_raises(lines: list[sj.Line], says: str) -> None:
+    with pytest.raises(ValueError, match=says):
+        sj.read_issue(lines)
+
+
+def test_rows_of_a_mortgage_and_a_deed() -> None:
+    issue = {"issue": "2022-01-07", **sj.read_issue(LINES)}
+    rows = _rows([issue, {**issue, "issue": "2022-01-14"}])  # the period printed twice
+    mortgage, deed = rows["instrument"]
+    assert (mortgage["doc_type"], mortgage["principal_amount"], mortgage["consideration"]) == (
+        "MORTGAGE", Decimal("125000.00"), None)  # fmt: skip
+    assert (deed["doc_type"], deed["principal_amount"], deed["consideration"]) == (
+        "DEED", None, Decimal("1.00"))  # fmt: skip
+    assert mortgage["recorded_on"] == date(2021, 12, 30)
+    assert mortgage["legal_desc_raw"].startswith("123.00-1,023.00,000. RUSH TOWNSHIP; ")
+    assert deed["legal_desc_raw"] == "NEW MILFORD TOWNSHIP"
+    assert (mortgage["instrument_number"], mortgage["book_type"], mortgage["page"]) == (
+        None, "law_journal", "9")  # fmt: skip
+    roles = [(p["instrument_uid"] == deed["instrument_uid"], p["role"])
+             for p in rows["instrument_party"]]  # fmt: skip
+    assert roles == [(False, "borrower")] * 2 + [(False, "lender")] * 2 + [
+        (True, "grantor"), (True, "grantee")]  # fmt: skip
+    names = [p["raw_name"] for p in rows["party"]]
+    assert "DOE, JOHN" in names and "ROE, RICHARD (ESTATE)" in names  # an alias mark goes
+    assert [p["parcel_uid"] for p in rows["instrument_parcel"]] == [
+        "42115-12300102300000", "42115-12300102400000"]  # fmt: skip
+
+
+def test_two_entries_alike_in_one_issue_are_two_documents() -> None:
+    issue = {"issue": "2022-01-07", **sj.read_issue([PERIOD, *DEED, *DEED])}
+    uids = [i["instrument_uid"] for i in _rows([issue])["instrument"]]
+    assert len(set(uids)) == 2 and uids[1] == f"{uids[0]}-2"
+
+
+def test_an_odd_parcel_number_is_reported_and_a_later_day_is_not_stored() -> None:
+    issue = {"issue": "2022-01-07", **sj.read_issue([PERIOD, *DEED])}
+    issue["entries"][0]["parcels"] = ["12-34"]
+    rows = _rows([issue])
+    assert "instrument_parcel" not in rows
+    assert rows["data_issue"][0]["issue_code"] == "unparsable_parcel_number"
+    rows = _rows([{**issue, "to": "2027-01-02"}])
+    assert "instrument" not in rows
+    assert rows["data_issue"][0]["issue_code"] == "recorded_after_retrieval"
+
+
+def test_issues_are_listed_newest_first_and_a_poll_reads_four(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    base = sj.SITE + sj.INDEX
+    files = [f"guid{n}/{name}.pdf" for n, name in enumerate(
+        ["December-2-2016", "January-6-2017", "January-13-2017", "January-20-2017",
+         "January-27-2017", "Index-of-notices"])]  # fmt: skip
+    pages = {
+        base: f'<a href="{sj.INDEX}/2016-2017">'.encode(),
+        f"{base}/2016-2017": "".join(f'<a href="/getmedia/{f}">' for f in files).encode(),
+        **{f"{sj.SITE}/getmedia/{f}": b"%PDF" for f in files},
+    }
+    lines = [(p, [Text(x, 0.0, t, p, end) for x, t, end in runs]) for p, runs in LINES]
+    monkeypatch.setattr(sj, "pdf_lines", lambda pdf: lines)
+    adapter = _adapter(pages)
+    assert [p["issue"] for p in adapter.partitions()] == [
+        "2017-01-27", "2017-01-20", "2017-01-13", "2017-01-06"]  # fmt: skip
+    assert adapter.health().ok
+    fetched = adapter.fetch(FetchRequest({"poll": AT.isoformat()}))
+    issues = json.loads(fetched.content)["issues"]
+    assert [i["issue"] for i in issues] == [p["issue"] for p in adapter.partitions()]
+    one = adapter.fetch(FetchRequest({"issue": "2017-01-27", "file": files[4]}))
+    assert json.loads(one.content)["issues"] == issues[:1]
+    pages[base] = b"<html>moved</html>"
+    assert not adapter.health().ok
+
+
+def test_registered_and_its_fixture_meets_the_contract(empty_db: Any) -> None:
+    assert by_source_id(SID) is sj.SusquehannaJournalDeeds
+    assert _adapter().source_row()["kind"] == "recorder"
+    files = sorted((ADAPTER_FIXTURES / SID).glob("*.json"))
+    assert files
+    check_contract(sj.SusquehannaJournalDeeds, files, empty_db)

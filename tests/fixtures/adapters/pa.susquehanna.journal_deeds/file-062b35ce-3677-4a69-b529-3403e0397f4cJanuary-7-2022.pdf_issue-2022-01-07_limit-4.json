@@ -1,0 +1,173 @@
+{
+ "issues": [
+  {
+   "entries": [
+    {
+     "about": null,
+     "amount": "158336.00",
+     "from": [
+      "TESTOWNER F2C282",
+      "TESTOWNER 66953B"
+     ],
+     "kind": "MORTGAGE",
+     "page": 9,
+     "parcels": [
+      "112.00-1,036.03,000."
+     ],
+     "places": [
+      "JACKSON TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER D86726",
+      "TESTOWNER 576E81 LLC"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "50000.00",
+     "from": [
+      "TESTOWNER 44EE56"
+     ],
+     "kind": "MORTGAGE",
+     "page": 9,
+     "parcels": [
+      "N/A"
+     ],
+     "places": [
+      "NEW MILFORD TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER C4FA55"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "265500.00",
+     "from": [
+      "TESTOWNER 397604"
+     ],
+     "kind": "MORTGAGE",
+     "page": 9,
+     "parcels": [
+      "194.00-1,005.00,000."
+     ],
+     "places": [
+      "RUSH TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 9BC70C LLC"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "23000.00",
+     "from": [
+      "TESTOWNER 4A2876",
+      "TESTOWNER 247CA8"
+     ],
+     "kind": "MORTGAGE",
+     "page": 9,
+     "parcels": [
+      "050.07-1,042.00,000."
+     ],
+     "places": [
+      "HALLSTEAD BOROUGH"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER 7E6CB3"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "1.00",
+     "from": [
+      "TESTOWNER ADEB40",
+      "TESTOWNER 144C05"
+     ],
+     "kind": "DEED",
+     "page": 17,
+     "parcels": [
+      "N/A"
+     ],
+     "places": [
+      "NEW MILFORD BOROUGH"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER 643D47"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "179000.00",
+     "from": [
+      "TESTOWNER B0AC7B"
+     ],
+     "kind": "DEED",
+     "page": 17,
+     "parcels": [
+      "N/A"
+     ],
+     "places": [
+      "BROOKLYN TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER E9299F",
+      "TESTOWNER 3ADAF5"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "300000.00",
+     "from": [
+      "TESTOWNER CD01EF",
+      "TESTOWNER F84984"
+     ],
+     "kind": "DEED",
+     "page": 17,
+     "parcels": [
+      "245.00-3,005.00,000."
+     ],
+     "places": [
+      "CLIFFORD TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER F6CE9C"
+     ]
+    },
+    {
+     "about": null,
+     "amount": "285000.00",
+     "from": [
+      "TESTOWNER 45CAE2"
+     ],
+     "kind": "DEED",
+     "page": 17,
+     "parcels": [
+      "N/A"
+     ],
+     "places": [
+      "LENOX TOWNSHIP"
+     ],
+     "run_on": false,
+     "to": [
+      "TESTOWNER F292C6",
+      "TESTOWNER 2B1FEA",
+      "TESTOWNER 499A09"
+     ]
+    }
+   ],
+   "from": "2021-12-23",
+   "issue": "2022-01-07",
+   "to": "2021-12-30"
+  }
+ ]
+}

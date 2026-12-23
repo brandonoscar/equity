@@ -491,6 +491,11 @@ fl.volusia.recorder_index:
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
 
+# Susquehanna County PA legal journal (src/equity/adapters/pa/susquehanna_journal.py): one PDF
+# per weekly issue from the county's site; one request every 2.5 seconds.
+pa.susquehanna.journal_deeds:
+  min_interval_s: 2.5
+
 # Clatsop County OR Records search (src/equity/adapters/clatsop_records.py): one GraphQL
 # request a day, split by time of day when an answer reaches 250 rows.
 or.clatsop.recorder_index:

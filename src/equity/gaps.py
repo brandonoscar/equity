@@ -59,7 +59,8 @@ LOCAL_ZONING = Path(__file__).resolve().parents[2] / "config" / "zoning" / "loca
 
 # Source-id prefixes for the non-parcel layers. A source counts for its state's two-letter
 # prefix; us.* federal court feeds name their district (us.flmb -> FL).
-_LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
+_LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds",
+           "fl.hillsborough.or",
            "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
            "il.cook.recorder_", "ut.utah.recorder_index", "md.sdat.",
            "in.dlgf.sales_disclosures", "tx.harris.clerk.rp", "ky.fayette.recorder_",

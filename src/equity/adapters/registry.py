@@ -152,6 +152,7 @@ from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
+from equity.adapters.pa.susquehanna_journal import SusquehannaJournalDeeds
 from equity.adapters.person_lists import all_person_list_adapters
 from equity.adapters.pjm_queue import PJMInterconnectionQueue
 from equity.adapters.psi_prothonotary import all_psi_adapters
@@ -240,6 +241,7 @@ _ALL: tuple[type[Adapter], ...] = (
     MauiOwners,
     AcrisPersonalProperty,
     PhiladelphiaRTT,
+    SusquehannaJournalDeeds,
     IndianaSalesDisclosures,
     NewJerseySR1A,
     AlleghenyAssessments,

@@ -88,6 +88,11 @@ rules:
   - match: [in.hamilton.judgment_dockets]
     every_hours: 168
     mode: append
+  # Susquehanna County PA's weekly legal journal: the backfill is one part per issue; a refresh
+  # reads the newest four issues, rows already stored dropped.
+  - match: [pa.susquehanna.journal_deeds]
+    every_hours: 168
+    mode: append
   # Dallas County Courts at Law: the clerk's page keeps about 20 months of reports, so a weekly
   # poll reads the newest two and an old month is not lost when the page drops it.
   - match: [tx.dallas.county_civil_judgments]
