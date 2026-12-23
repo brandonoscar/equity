@@ -1,0 +1,54 @@
+source_id: ct.towns.tax_deed_notices
+state: CT
+county_fips: "09"   # statewide list; the notice names the town, not a county
+# Connecticut Tax Sales (cttaxsales.com, kept by the law firm that runs tax sales for many
+# Connecticut towns): the page of upcoming sales, by town and date, links one 'Notice of Levy
+# and Sale of Real Estate' (Conn. Gen. Stat. 12-155 and after) per property, a PDF. Each notice
+# prints the selling municipality or tax district, the delinquent taxpayers, the property
+# address, the land records volume and page, the date and time of the sale and the total amount
+# due with the date it runs through. One notice is one row: the taxpayers as debtors, the
+# municipality as creditor, the amount due, dated the amount's own date (the notice prints no
+# issue date). The other parties with an interest named further down the notice are not read.
+# Connecticut's land records are by town, and no county is printed, so no county is given and no
+# parcel link is made. A notice leaves the page after its sale, or when the taxes are paid, so
+# each poll is kept (append_polls).
+api: pdf
+min_interval_s: 3.0
+url: https://cttaxsales.com/upcoming-tax-sales/
+link_from:
+  page: https://cttaxsales.com/upcoming-tax-sales/
+  pattern: '/wp-content/uploads/[0-9]{4}/[0-9]{2}/([^"/]+-CT[^"/]*)\.pdf$'
+  all: true
+header: NOTICE
+pdf_fields:
+  fields:
+    municipality: 'LEVYING MUNICIPALITY:\s*(.+?)\s*DELINQUENT TAXPAYER'
+    taxpayers: 'DELINQUENT TAXPAYERS?(?:\(S\))?:\s*(.+?)\s*ADDRESS OF REAL'
+    property: 'ADDRESS OF REAL ESTATE:\s*(.+?)\s*PROPERTY BOUNDARIES'
+    prop_street: 'ADDRESS OF REAL ESTATE:\s*(.+?),\s*[A-Z][A-Za-z .-]+?,?\s+CT\b'
+    prop_city: 'ADDRESS OF REAL ESTATE:\s*.+?,\s*([A-Z][A-Za-z .-]+?),?\s+CT\b'
+    volume_page: 'PROPERTY BOUNDARIES:\s*(?:See)?\s*(Vol(?:ume|\.)\s*[0-9]+,?\s*(?:at\s*)?Page\s*[0-9]+)'
+    sale_date: 'PLACE OF SALE:.{0,60}?([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+    total: 'TOTAL AMOUNT DUE:\s*(\$[0-9,]+\.[0-9]{2})'
+    due_through: 'TOTAL AMOUNT DUE:\s*\$[0-9,]+\.[0-9]{2}\s+through\s+([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [municipality, taxpayers, sale_date, total, due_through]
+text_dates: [sale_date, due_through]
+append_polls: true
+date_field: due_through
+uid: [municipality, property, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Notice of levy and sale of real estate for unpaid municipal taxes or charges (Conn. Gen. Stat. 12-155)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: total}
+property_address: {line1: prop_street, city: prop_city, state_const: CT}
+parties:
+  - {role: debtor, name: taxpayers}
+  - {role: creditor, name: municipality, person_names: false}
+extra_pii: [property, prop_street]
+terms:
+  url: https://cttaxsales.com/upcoming-tax-sales/
+  summary: "Statutory tax sale notices of Connecticut towns and tax districts, posted as free PDFs by the law firm that runs the sales; no login, active CAPTCHA or fee. No terms of use page found on the site; the notice form carries a copyright line of its author. cttaxsales.com/robots.txt disallows query strings and the /calendar/action and /events/action paths, with Crawl-delay: 3, obeyed; the pages and files used are allowed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

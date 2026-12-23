@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "account": "105.50-2-15",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8A8777",
+   "property": "TESTOWNER 460922",
+   "total": "168.85"
+  },
+  {
+   "account": "120.67-3-20",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 2A8834 LLC",
+   "property": "TESTOWNER 561B6A",
+   "total": "1,191.71"
+  },
+  {
+   "account": "120.34-1-56",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8227DB INC",
+   "property": "TESTOWNER AD0176",
+   "total": "491.66"
+  },
+  {
+   "account": "120.34-1-59.002",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8227DB INC",
+   "property": "TESTOWNER C8AA57",
+   "total": "1,039.17"
+  },
+  {
+   "account": "120.68-3-42",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 9B6B44 INC",
+   "property": "TESTOWNER 54070C",
+   "total": "993.37"
+  },
+  {
+   "account": "120.68-2-1",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 92BF51 LLC",
+   "property": "TESTOWNER A37AB2",
+   "total": "744.36"
+  },
+  {
+   "account": "090.34-2-38",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 56B33F LLC",
+   "property": "TESTOWNER 1CB044",
+   "total": "149.06"
+  },
+  {
+   "account": "091.73-2-52",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8BFBDF LLC",
+   "property": "TESTOWNER 8D11F5",
+   "total": "827.37"
+  },
+  {
+   "account": "091.78-1-78",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8BFBDF LLC",
+   "property": "TESTOWNER 69E841",
+   "total": "1,125.66"
+  },
+  {
+   "account": "105.67-2-61",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8BFBDF LLC",
+   "property": "TESTOWNER 6F134C",
+   "total": "1,197.71"
+  },
+  {
+   "account": "105.67-2-66",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8BFBDF LLC",
+   "property": "TESTOWNER 69482E",
+   "total": "93.04"
+  },
+  {
+   "account": "106.21-2-23",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8BFBDF LLC",
+   "property": "TESTOWNER 42E390",
+   "total": "1,238.71"
+  },
+  {
+   "account": "091.78-1-49",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 676BC5 LLC",
+   "property": "TESTOWNER 611651",
+   "total": "1,075.91"
+  },
+  {
+   "account": "105.43-2-75",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8D9682 LLC",
+   "property": "TESTOWNER B0A328",
+   "total": "1,367.74"
+  },
+  {
+   "account": "105.60-1-10",
+   "city": "ROCHESTER",
+   "municipality": "CITY OF ROCHESTER",
+   "notice_date": "2026-08-15",
+   "owner": "TESTOWNER 8D9682 LLC",
+   "property": "TESTOWNER 638634",
+   "total": "4,955.81"
+  }
+ ],
+ "url": "https://www.monroecounty.gov/files/finance/Monroe%20Tax%20Sale%202026-final-small.pdf"
+}

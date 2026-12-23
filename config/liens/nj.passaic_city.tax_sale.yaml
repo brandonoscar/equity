@@ -1,0 +1,54 @@
+source_id: nj.passaic_city.tax_sale
+state: NJ
+county_fips: "34031"   # Passaic County (City of Passaic)
+# City of Passaic Tax Collector, tax sale notice and list for the sale of December 16, 2025 (2025
+# and prior year taxes and other municipal charges): block, lot, qualifier, owner, amount and
+# charge types (T property tax, W water, S sewer, A special assessment, 1 miscellaneous). The list
+# prints no property location. The date is the sale date printed in the notice, since the file has
+# no report date. Unpaid municipal charges are a lien on the land, which the Collector sells as a
+# tax sale certificate. Block, lot and qualifier with the municipality code make the PAMS_PIN of
+# nj.statewide.parcels. One list per sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://cityofpassaic.com/DocumentCenter/View/11541/2025-Tax-Sale-Ad--PDF
+header: Block
+pdf_blocks:
+  # a qualifier or lot too long for its cell is printed on the line above its row, so a row
+  # whose qualifier cell holds only the wrapped '-' does not start a block
+  line_sep: ""
+  start: '^ *-C[0-9]|^114\.0$|^(?! 40541)(?! [0-9. ]+-(?![0-9]|C[0-9])) [0-9]{3}'
+  drop: '^Block|^Total|^[A-Z] - '
+  regions: {block: [80, 135], lot: [135, 170], qual: [170, 220], owner: [220, 415], total: [415, 465], type: [465, 500]}   # the columns' x positions
+  fields:
+    block: {region: block, pattern: '([0-9]+(?:\.[0-9]+)?)'}
+    lot: {region: lot, pattern: '([0-9]+(?:\.[0-9]+)?)'}
+    qualifier: {region: qual, pattern: '-?\s*([A-Z0-9]+)'}
+    owner: {region: owner, pattern: '(.+)'}
+    total: {region: total, pattern: '([0-9,]+\.[0-9]{2})'}
+    charge_types: {region: type, pattern: '^([A-Z0-9]{1,6})$'}
+  doc_fields:
+    sale_date: '(DECEMBER 16, 2025)'
+  require: [block, lot, owner, total, charge_types, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "1607_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Passaic NJ tax sale list (2025 and prior year municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+  - {role: creditor, const: City of Passaic Tax Collector, person_names: false}
+extra_pii: [owner]
+parcel: {kind: pin, field: pin, county_fips: "34031"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://cityofpassaic.com/DocumentCenter/View/11541/2025-Tax-Sale-Ad--PDF
+  summary: "City of Passaic NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. cityofpassaic.com/robots.txt (CivicPlus) allows /DocumentCenter/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

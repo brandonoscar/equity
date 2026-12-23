@@ -7,17 +7,17 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
 | 1 | `money_judgments` Money judgments | yes | 135 | 23 | 3 | — |
-| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 238 | 26 | 1 | — |
+| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 239 | 26 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 354 | 46 | 3 | — |
-| 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
+| 4 | `tax_liens` Tax liens | yes | 366 | 46 | 3 | — |
+| 5 | `tax_deeds` Tax deeds | yes | 43 | 19 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 20 | 8 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
-| 9 | `mechanics_liens` Mechanic's liens | yes | 149 | 17 | 1 | — |
+| 9 | `mechanics_liens` Mechanic's liens | yes | 150 | 17 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 348 | 40 | 2 | — |
-| 12 | `abandoned_property` Abandoned or vacant property | yes | 92 | 26 | 3 | 1 |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 350 | 40 | 2 | — |
+| 12 | `abandoned_property` Abandoned or vacant property | yes | 93 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
@@ -47,7 +47,7 @@ A recorded mortgage or deed of trust with no recorded release, older than the ow
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `open_mortgage_older_than` | open_mortgage_age | ok | `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `co.montrose.recorder_index`, `de.sussex.recorder_index`, `fl.brevard.recorder_index`, `fl.duval.recorder_index` and 226 more | AZ, CA, CO, DE, FL, ID, IL, MI, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, WA, WV |
+| `open_mortgage_older_than` | open_mortgage_age | ok | `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `co.montrose.recorder_index`, `de.sussex.recorder_index`, `fl.brevard.recorder_index`, `fl.duval.recorder_index` and 227 more | AZ, CA, CO, DE, FL, ID, IL, MI, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, WA, WV |
 
 "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 145 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 322 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 156 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 334 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -78,7 +78,7 @@ A county or state sale, forfeiture or taking that conveys title for unpaid taxes
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_deed_sale_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.navajo.back_tax_auction`, `fl.orange.tax_deed_sales`, `la.ebr.adjudicated_parcels`, `la.shreveport.adjudicated_property`, `ma.boston.tax_takings`, `md.baltimore_city.in_rem_candidates`, `mi.eaton.tax_foreclosure_sale`, `mi.kalamazoo.forfeited_2018` and 29 more | AK, AL, AR, AZ, FL, LA, MA, MD, MI, MN, MO, NC, NM, NY, OH, PA, TX, WA |
+| `tax_deed_sale_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.navajo.back_tax_auction`, `ct.towns.tax_deed_notices`, `fl.orange.tax_deed_sales`, `la.ebr.adjudicated_parcels`, `la.shreveport.adjudicated_property`, `ma.boston.tax_takings`, `md.baltimore_city.in_rem_candidates`, `mi.eaton.tax_foreclosure_sale` and 31 more | AK, AL, AR, AZ, CT, FL, LA, MA, MD, MI, MN, MO, NC, NM, NY, OH, PA, TX, WA |
 
 Sources are chosen by what their names say the sale is (deed, forfeiture, taking, tax foreclosure, upset or judicial sale, repository). A plain "tax_sale" list is a lien certificate sale in some states and a deed sale in others; those stay in tax_liens until the owner classifies them by state (TODO(Brandon)).
 
@@ -121,7 +121,7 @@ A lien recorded by a contractor, subcontractor or supplier for unpaid work or ma
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `mechanics_lien_open` | doc_type | ok | `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `fl.highlands.recorder_index`, `id.blaine.recorder_index`, `id.valley.recorder_index`, `id.washington.recorder_index` and 137 more | AZ, CA, CO, FL, ID, MS, MT, NE, NJ, NV, NY, OH, OK, OR, SC, TX, WV |
+| `mechanics_lien_open` | doc_type | ok | `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `fl.highlands.recorder_index`, `id.blaine.recorder_index`, `id.valley.recorder_index`, `id.washington.recorder_index` and 138 more | AZ, CA, CO, FL, ID, MS, MT, NE, NJ, NV, NY, OH, OK, OR, SC, TX, WV |
 
 No loaded source maps any record to MECHANICS_LIEN (NYC mechanic's liens are filed with the County Clerk, not ACRIS). md.mhic.guaranty_fund_awards is a contractor's debt to the Guaranty Fund, not a lien on a parcel.
 
@@ -143,7 +143,7 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.statewide.last_sale`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.dor.sdf` and 93 more | AL, AZ, CO, CT, DC, FL, GA, IA, IL, IN, KY, LA, MA, MD, MI, MN, NE, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.adams.property_sales` and 333 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA, WV |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.adams.property_sales` and 335 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA, WV |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 
@@ -153,7 +153,7 @@ A parcel the records show as vacant, condemned, under code enforcement, held by 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `co.el_paso.code_violations` and 79 more | AL, AZ, CA, CO, DC, FL, GA, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
+| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `co.el_paso.code_violations` and 80 more | AL, AZ, CA, CO, DC, FL, GA, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 

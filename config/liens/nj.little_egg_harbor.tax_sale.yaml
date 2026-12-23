@@ -1,0 +1,52 @@
+source_id: nj.little_egg_harbor.tax_sale
+state: NJ
+county_fips: "34029"   # Ocean County (Township of Little Egg Harbor)
+# Little Egg Harbor Township Tax Collector, 'Tax Sale Listing By Block/Lot/Qual' (report of
+# November 14, 2025). Unpaid municipal charges are a lien on the land, which the Collector sells
+# as a tax sale certificate. The amount is the property's total printed in the list, the date the
+# report date printed at the top of each page. The letters after the amount are the charge types
+# (T property tax, W water, S sewer, A special assessment, 1 miscellaneous). Block, lot and
+# qualifier with the municipality code make the PAMS_PIN of nj.statewide.parcels. One list per
+# sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://www.leht.com/wp-content/uploads/2025/11/WEBLISTMCSJ-Doc.pdf
+header: Block
+pdf_blocks:
+  keep_spaces: true   # a fixed-width report: owner at column 37
+  start: '^ *[0-9]+(?:\.[0-9]+)?\.? +[0-9]+(?:\.[0-9]+)?\.?\s.*[0-9]\.[0-9]{2} [A-Z0-9]{1,6}(?: |$)'
+  drop: '^[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4} |^[0-9]{2}:[0-9]{2} [AP]M|^Block +Lot|^ +Additional Lot|^Sale Date|^[A-Z0-9]-[A-Z]|^List Type|^ *-{5}|^Total|^Note|^(?:Property Tax|Water|Sewer|Misc|Total Amount)'
+  line_sep: " >> "
+  fields:
+    block: '^\s*([0-9]+(?:\.[0-9]+)?)\.?\s'
+    lot: '^\s*\S+\s+([0-9]+(?:\.[0-9]+)?)\.?\s'
+    qualifier: '^\s*\S+\s+\S+\s+-([A-Z0-9]+)-'
+    owner: '^.{37}(.*?) +[0-9,]+\.[0-9]{2} [A-Z0-9]{1,6}(?: |$)'
+    total: '^.{37}.*? ([0-9,]+\.[0-9]{2}) [A-Z0-9]{1,6}(?: |$)'
+    charge_types: '^.{37}.*? [0-9,]+\.[0-9]{2} ([A-Z0-9]{1,6})(?: |$)'
+  doc_fields:
+    report_date: '([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}) '
+  require: [block, lot, owner, total, report_date]
+text_dates: [report_date]
+date_field: report_date
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "1517_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Township of Little Egg Harbor NJ tax sale list (2024 and prior year municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: report_date, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+  - {role: creditor, const: Township of Little Egg Harbor Tax Collector, person_names: false}
+extra_pii: [owner]
+parcel: {kind: pin, field: pin, county_fips: "34029"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://www.leht.com/wp-content/uploads/2025/11/WEBLISTMCSJ-Doc.pdf
+  summary: "Township of Little Egg Harbor NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.leht.com/robots.txt allows the file, with Crawl-delay: 30, obeyed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

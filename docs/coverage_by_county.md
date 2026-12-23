@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1579). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -18,7 +18,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
-| CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
+| CT | 8 | 0 | 0 | 10 | — | parcels (1), sales (1), tax (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
@@ -43,10 +43,10 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
+| NJ | 21 | 17 | 29 | 7 | parcels (1), recorder (4), court (16), tax (8) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
-| NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 9 | 43 | 51 | recorder (3), sales (1), court (2), tax (14), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
@@ -271,6 +271,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 09 | Parcels / owners | `ct.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 09 | Sales / transfers | `ct.cama.sales` | api | free | by hand |  |  |  |  |  |
+| (state) | 09 | Tax | `ct.towns.tax_deed_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | (state) | 09 | Liens / other debts | `ct.sots.liens` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 09 | Business registry | `ct.sos.business` | api | free | by hand | every 24 h |  |  |  |  |
 | (state) | 09 | Other | `ct.dcp.licenses` | api | free | by hand |  |  |  |  |  |
@@ -926,10 +927,14 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | (state) | 34 | Other | `nj.treasury.agency_purchasing` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 34 | Other | `nj.treasury.unclaimed_owners` | bulk | free | by hand |  |  |  |  |  |
 | Atlantic County | 34001 | Court cases | `nj.atlantic.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Atlantic County | 34001 | Tax | `nj.atlantic_city.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Atlantic County | 34001 | Tax | `nj.mullica.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Bergen County | 34003 | Court cases | `nj.bergen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Bergen County | 34003 | Tax | `nj.teaneck.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Burlington County | 34005 | Recorder index | `nj.burlington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Burlington County | 34005 | Court cases | `nj.burlington.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Camden County | 34007 | Court cases | `nj.camden.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Camden County | 34007 | Tax | `nj.camden_city.municipal_liens` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Cape May County | 34009 | Court cases | `nj.cape_may.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Cumberland County | 34011 | Court cases | `nj.cumberland.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Essex County | 34013 | Court cases | `nj.essex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -940,9 +945,13 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Hunterdon County | 34019 | Court cases | `nj.hunterdon.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Middlesex County | 34023 | Court cases | `nj.middlesex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Monmouth County | 34025 | Parcels / owners | `nj.monmouth.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Monmouth County | 34025 | Recorder index | `nj.monmouth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Monmouth County | 34025 | Court cases | `nj.monmouth.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Monmouth County | 34025 | Tax | `nj.red_bank.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Morris County | 34027 | Court cases | `nj.morris.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Ocean County | 34029 | Tax | `nj.little_egg_harbor.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Passaic County | 34031 | Court cases | `nj.passaic.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Passaic County | 34031 | Tax | `nj.passaic_city.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Salem County | 34033 | Court cases | `nj.salem.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Union County | 34039 | Recorder index | `nj.union.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Union County | 34039 | Court cases | `nj.union.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1044,7 +1053,13 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Albany County | 36001 | Liens / other debts | `ny.dtf.child_support_warrants` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Dutchess County | 36027 | Recorder index | `ny.dutchess.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Recorder index | `ny.erie.clerk_index` | api | free | by hand | not stated |  |  |  |  |
+| Erie County | 36029 | Sales / transfers | `ny.buffalo.last_sale` | api | free | by hand |  |  |  |  |  |
+| Erie County | 36029 | Tax | `ny.buffalo.tax_arrears` | api | free | every 168 h, listing |  |  |  |  |  |
 | Erie County | 36029 | Tax | `ny.erie.in_rem_delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Erie County | 36029 | Other | `ny.buffalo.code_violations` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Erie County | 36029 | Other | `ny.buffalo.housing_court_cases` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Monroe County | 36055 | Tax | `ny.monroe.tax_foreclosure_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Monroe County | 36055 | Tax | `ny.monroe.tax_lien_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Nassau County | 36059 | Tax | `ny.nassau.delinquent_general_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Nassau County | 36059 | Tax | `ny.nassau.delinquent_school_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Court cases | `ny.nyc.evictions` | api | free | every 168 h, rebuild |  |  |  |  |  |

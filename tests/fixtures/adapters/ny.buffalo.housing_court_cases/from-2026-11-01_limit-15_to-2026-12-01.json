@@ -1,0 +1,141 @@
+{
+ "dataset": "k3vq-gzry",
+ "rows": [
+  {
+   "adddttm": "2026-11-02",
+   "address": "1336 TEST ST",
+   "caseno": "CRT26-9587934",
+   "contact": "TESTOWNER 3DEC2C LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14213"
+  },
+  {
+   "adddttm": "2026-11-04",
+   "address": "5871 TEST ST",
+   "caseno": "CRT26-9588011",
+   "contact": "TESTOWNER 7C312A LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14213"
+  },
+  {
+   "adddttm": "2026-11-04",
+   "address": "375 TEST ST",
+   "caseno": "CRT26-9588019",
+   "contact": "TESTOWNER B6E3E4 LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14207"
+  },
+  {
+   "adddttm": "2026-11-04",
+   "address": "2314 TEST ST",
+   "caseno": "CRT26-9588020",
+   "contact": "TESTOWNER B809E8",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14208"
+  },
+  {
+   "adddttm": "2026-11-05",
+   "address": "4132 TEST ST",
+   "caseno": "CRT26-9588073",
+   "contact": "TESTOWNER 4BB6FC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14207"
+  },
+  {
+   "adddttm": "2026-11-06",
+   "address": "5475 TEST ST",
+   "caseno": "CRT26-9588129",
+   "contact": "TESTOWNER 766307",
+   "milestone": "Supervisor Review",
+   "status": "Open",
+   "zip": "14207"
+  },
+  {
+   "adddttm": "2026-11-06",
+   "address": "5475 TEST ST",
+   "caseno": "CRT26-9588130",
+   "contact": "TESTOWNER 766307",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14207"
+  },
+  {
+   "adddttm": "2026-11-09",
+   "address": "5393 TEST ST",
+   "caseno": "CRT26-9588154",
+   "contact": "TESTOWNER AD9E7F",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14207"
+  },
+  {
+   "adddttm": "2026-11-12",
+   "address": "7512 TEST ST",
+   "caseno": "CRT26-9588273",
+   "contact": "TESTOWNER FD34FC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14215"
+  },
+  {
+   "adddttm": "2026-11-13",
+   "address": "5615 TEST ST",
+   "caseno": "CRT26-9588299",
+   "contact": "TESTOWNER 62BC20 LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14206"
+  },
+  {
+   "adddttm": "2026-11-13",
+   "address": "5648 TEST ST",
+   "caseno": "CRT26-9588328",
+   "contact": "TESTOWNER DFA945 LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14208"
+  },
+  {
+   "adddttm": "2026-11-16",
+   "address": "8274 TEST ST",
+   "caseno": "CRT26-9588354",
+   "contact": "TESTOWNER 4E9433 LLC",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14201"
+  },
+  {
+   "adddttm": "2026-11-16",
+   "address": "8274 TEST ST",
+   "caseno": "CRT26-9588355",
+   "contact": "TESTOWNER 1E2FA9",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14201"
+  },
+  {
+   "adddttm": "2026-11-16",
+   "address": "408 TEST ST",
+   "caseno": "CRT26-9588365",
+   "contact": "TESTOWNER E6BCE1",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14212"
+  },
+  {
+   "adddttm": "2026-11-17",
+   "address": "4161 TEST ST",
+   "caseno": "CRT26-9588441",
+   "contact": "TESTOWNER 01CCA4",
+   "milestone": "Initial Staff Review",
+   "status": "Open",
+   "zip": "14215"
+  }
+ ],
+ "where": "adddttm >= '2026-11-01T00:00:00' AND adddttm < '2026-12-01T00:00:00'"
+}

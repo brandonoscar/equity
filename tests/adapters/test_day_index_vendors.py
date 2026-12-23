@@ -1392,6 +1392,38 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
         b.search(DAY)
 
 
+def test_monmouth_grid_heads_the_parties_by_type_and_has_no_qualifier() -> None:
+    heads = ("Type", "MORTGAGOR", "MORTGAGEE", "Instrument #", "Recorded", "Town Name", "Block",
+             "Lot", "Book", "Page", "Action")  # fmt: skip
+    cells = ("MORTGAGE", "TESTOWNER A", "TESTOWNER BANK", "2025042570", "6/2/2025", "TEST TWP",
+             "100", "1.02", "OR-9740", "4835", "View")  # fmt: skip
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in (heads, cells))
+    page = ('<input name="__VIEWSTATE" type="hidden" id="__VIEWSTATE" value="s&amp;1" />'
+            '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">'
+            f"<tr><td><span>1</span></td></tr>{rows}</table>")  # fmt: skip
+    assert bp.hidden_fields(page) == {"__VIEWSTATE": "s&1"}
+    grid = bp.parse_grid(page)
+    assert grid is not None
+    [row] = grid[1]
+    assert (row["grantor"], row["grantee"]) == ("TESTOWNER A", "TESTOWNER BANK")
+    assert row["legal"] == "TEST TWP BLOCK 100 LOT 1.02"
+    assert (row["book_type"], row["book"], row["page"]) == ("OR", "9740", "4835")
+    assert bp.parse_grid(page.replace("Block", "Odd")) is None  # a column missing: refused
+
+
+def test_monmouth_fixture_types_and_directions() -> None:
+    cls = next(c for c in bp.burlington_press_adapters()
+               if c.source_id == "nj.monmouth.recorder_index")  # fmt: skip
+    codes = cls.config.codes
+    assert (codes["MTG"].first, codes["MTG"].second) == ("borrower", "lender")
+    assert (codes["ILIEN"].doc_type, codes["ILIEN"].first) == ("TAX_LIEN_FEDERAL", "debtor")
+    assert codes["MTGDIS"].doc_type == "RELEASE" and codes["LISPENFO"].doc_type == "LIS_PENDENS"
+    fixture = CONFIG_DIR.parent / "tests/fixtures/adapters/nj.monmouth.recorder_index"
+    body = json.loads((fixture / "day-2025-06-02_limit-2.json").read_text())
+    assert {d["code"] for d in body["docs"]} <= set(codes)
+    assert all(d["number"] and d["filed"] for d in body["docs"])
+
+
 DC_BASE = "https://search.test/County-Clerk-Document-Search/"
 DC_IDS = {"DEED": "4", "TRANSCRIPT OF JUDGMENT": "19", "CLERK'S MINUTES": "5",
           "CONVICTION": "12"}  # fmt: skip

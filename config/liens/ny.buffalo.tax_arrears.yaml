@@ -1,0 +1,39 @@
+source_id: ny.buffalo.tax_arrears
+state: NY
+county_fips: "36029"   # Erie County (City of Buffalo)
+# City of Buffalo "2026 - 2027 Tax Roll" (data.buffalony.gov u2tj-xe34): the parcels whose
+# City tax bill carries unpaid earlier years: taxarrears ('previously unpaid, overdue tax
+# payments', $27,942,222.12) and sewerarrears ('previously unpaid, overdue sewer rent
+# payments', $3,665,055.07), 10,361 parcels on 2026-12-23. The amount is the two together;
+# this year's tax is not read. No owner is published, so the creditor is the only party and
+# the debt is tied to its parcel: SWIS + the 16-digit SBL + '0000' is ny.statewide.parcels
+# SWIS_SBL_ID. The roll prints no date: it is dated the start of the fiscal year, July 1.
+# One roll per year, each a new dataset; the 2017-18 to 2025-26 rolls carry the same columns
+# and are not loaded, since the same debt would count once per roll.
+portal: https://data.buffalony.gov
+dataset: u2tj-xe34
+min_interval_s: 2.0
+where: "taxarrears > 0 OR sewerarrears > 0"
+order_by: [sbl, ":id"]
+select: [sbl, swis, billnum, housefrom, parcelname, taxarrears, sewerarrears, arrears_ta]
+single_partition: true
+listed_on: listed_on
+list_date: 2026-07-01
+date_field: listed_on
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+uid: [sbl, billnum]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Buffalo NY tax and sewer rent arrears on the 2026-27 tax roll
+amount: [taxarrears, sewerarrears]
+property_address: {line1: [housefrom, parcelname], city_const: BUFFALO, state_const: NY, address_row: false}
+parties:
+  - {role: creditor, const: City of Buffalo, person_names: false}
+extra_pii: [housefrom, parcelname]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36029", suffix: "0000", match: '^140200[0-9]{16}$'}
+terms:
+  url: https://data.buffalony.gov/d/u2tj-xe34
+  summary: "City of Buffalo OpenData (Socrata), Department of Assessment and Taxation; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404 and no other terms page was found. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

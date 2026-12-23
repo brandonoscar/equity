@@ -94,6 +94,11 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
+  # Connecticut town tax sale notices (cttaxsales.com): one PDF per property, taken down
+  # after the sale or on payment, so polled weekly in append mode.
+  - match: [ct.towns.tax_deed_notices]
+    every_hours: 168
+    mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
@@ -117,7 +122,12 @@ rules:
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds,
+            nj.atlantic_city.tax_sale, nj.camden_city.municipal_liens,
+            nj.little_egg_harbor.tax_sale, nj.mullica.tax_sale,
+            nj.passaic_city.tax_sale, nj.red_bank.tax_sale, nj.teaneck.tax_sale,
+            ny.monroe.tax_foreclosure_sale, ny.monroe.tax_lien_sale,
+            ny.buffalo.tax_arrears]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -249,6 +259,7 @@ rules:
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
             oh.stark.property_sales, il.chicago.building_violations,
+            ny.buffalo.code_violations, ny.buffalo.housing_court_cases,
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
             mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
@@ -626,6 +637,8 @@ publisher_updates:
   nc.surry.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
+  # Monmouth County Clerk OPRS (NJ, PRESS): monthly partitions; no cadence checked yet.
+  nj.monmouth.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
   ny.dutchess.clerk_index: null
   # Clatsop County Records search (OR): daily partitions; no cadence checked yet.

@@ -1,0 +1,40 @@
+source_id: ny.buffalo.last_sale
+state: NY
+county_fips: "36029"   # Erie County (City of Buffalo)
+# City of Buffalo "2026 Final Assessment Roll (Current)" (data.buffalony.gov 4t8s-9yih, 93,568
+# parcels, 75,999 with a deed date, on 2026-12-23): each parcel's latest deed as the assessor carries
+# it, with deed type, book and page (Erie County Clerk), date, price, the owner and the
+# previous owner. The previous owner is read as the seller and the owner(s) as the buyer:
+# checked 2026-12-23 on 400 parcels deeded since June 2023 against the 2023 roll, where of
+# 196 with a newer deed the previous owner is the 2023 roll's owner in 168 (it can lag a
+# quick second transfer). TODO(Brandon): confirm that reading. Date 9999-09-09 means no deed
+# on file and is not read. One DEED instrument per parcel and deed, the price as
+# consideration (0 = none). SWIS + the 16-digit SBL + '0000' is ny.statewide.parcels
+# SWIS_SBL_ID. The mailing address and building data are not read; ny.statewide.parcels has
+# the owner. The 2017 to 2025 rolls keep earlier deeds and are not loaded.
+portal: https://data.buffalony.gov
+dataset: 4t8s-9yih
+min_interval_s: 2.0
+where: "deed_date < '2100-01-01'"
+order_by: [sbl, ":id"]
+select: [sbl, swis, deed_type_code, deed_type_description, deed_book, deed_page, deed_date,
+         sale_price, previous_owner, owner1, owner2]
+date_field: deed_date
+partition: year
+first_year: 1972
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+uid: [sbl, deed_date, deed_book, deed_page]
+doc_type: DEED
+doc_type_raw: {field: [deed_type_description, deed_type_code]}
+consideration: sale_price
+parties:
+  - {role: grantor, name: previous_owner}
+  - {role: grantee, name: [owner1, owner2]}
+parcel: {kind: pin, field: swis_sbl, county_fips: "36029", suffix: "0000", match: '^140200[0-9]{16}$'}
+terms:
+  url: https://data.buffalony.gov/d/4t8s-9yih
+  summary: "City of Buffalo OpenData (Socrata), Department of Assessment and Taxation; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404 and no other terms page was found. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,34 @@
+source_id: ny.buffalo.housing_court_cases
+state: NY
+county_fips: "36029"   # Erie County (City of Buffalo)
+# City of Buffalo "Housing Court Cases" (data.buffalony.gov k3vq-gzry, 14,293 cases entered
+# 2010-01 to 2026-12-22 on 2026-12-23, updated daily): the housing code cases that reach
+# arraignment in Buffalo City Court, with the case's primary contact, its property address,
+# milestone (Fined, Case Dismissed, Bench Warrant Issued ...) and status. The date is the day
+# the inspector entered the case, not a court date. The dataset does not say who the primary
+# contact is (11,494 different names in 14,293 cases, so not the inspector), so the contact is
+# read as an 'other' party, not a defendant. No fine amount and no parcel id are published:
+# one OTHER instrument per case, in no match run, the property found by its address.
+portal: https://data.buffalony.gov
+dataset: k3vq-gzry
+min_interval_s: 2.0
+order_by: [caseno, ":id"]
+select: [caseno, address, zip, contact, adddttm, milestone, status]
+date_field: adddttm
+partition: year
+first_year: 2010
+uid: caseno
+doc_type: OTHER
+doc_type_raw: {field: milestone}
+parties:
+  - {role: other, name: contact}
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: BUFFALO, state_const: NY, zip: zip}
+extra_pii: [address]
+terms:
+  url: https://data.buffalony.gov/d/k3vq-gzry
+  summary: "City of Buffalo OpenData (Socrata), Department of Permit & Inspection Services; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404 and no other terms page was found. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

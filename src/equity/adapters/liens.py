@@ -35,7 +35,8 @@ Config keys:
                       every one of them is filled (a uid that never falls back to a partial key)
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
-                      code plus an SBL
+                      code plus an SBL. optional: [fields] left out when blank (a NJ condo
+                      qualifier); prefix: text put before the joined parts (a municipality code)
   pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
                       (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
                       the two can split text into runs differently, so a source switches only
@@ -59,15 +60,22 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
-                      page), drop (a regex: lines matching it, e.g. a repeated header, are
-                      not read), carry ({name: regex}: a section heading such as 'City of
-                      X'; each block gets the groups of the last line matching it before
-                      the block's start, and those lines are not read), regions ({name:
-                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
-                      line_sep, as another text: a field written {region, pattern} is read
-                      from it), join_wrapped (true: a line whose text ends in a space ran
-                      over onto the next, so the two are joined with a space),
+                      column; or a list of those x positions, for a list set in the same columns
+                      on every page with no header over them), end (a regex, instead of start:
+                      records run on with nothing marking their first line, so each block ends
+                      at the line where its text so far matches, or at a carry heading),
+                      first_page (N: the file's page N is read first and pages 1 to N-1 after
+                      the last, a newspaper section saved out of order), join_hyphens (true: a
+                      run that is only '-' at the end of a line is the typesetter's hyphen in a
+                      broken word and is not read), rotate (true: a page printed sideways, lines
+                      running down the page), drop (a regex: lines matching it, e.g. a
+                      repeated header, are not read), carry ({name: regex}: a section heading
+                      such as 'City of X'; each block gets the groups of the last line
+                      matching it before the block's start, and those lines are not read),
+                      regions ({name: [x0, x1]}: a block's runs with x0 <= x < x1, lines
+                      joined with line_sep, as another text: a field written {region, pattern}
+                      is read from it), join_wrapped (true: a line whose text ends in a space
+                      ran over onto the next, so the two are joined with a space),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
@@ -290,6 +298,8 @@ Config keys:
                       stored dropped (equity.lake.drop_known), so no month is lost
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
+  min_interval_s      optional: seconds between requests to the host (default 1.0; a longer
+                      robots.txt Crawl-delay still wins)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
                       checked_on), use_restrictions}
   terms_approved      optional: present and not true (null, with a TODO(Brandon) question
@@ -914,13 +924,20 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
-    start = re.compile(str(spec["start"]))
+    start = re.compile(str(spec["start"])) if spec.get("start") else None
+    end = re.compile(str(spec["end"])) if spec.get("end") else None
+    if (start is None) == (end is None):
+        raise LienConfigError("pdf_blocks needs start or end (one of them)")
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    lines = _block_lines(
+        pdf, spec.get("columns"), bool(spec.get("rotate")), int(spec.get("first_page", 1))
+    )
+    if spec.get("join_hyphens"):
+        lines = [ln[:-1] if len(ln) > 1 and ln[-1].text.strip() == "-" else ln for ln in lines]
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -938,6 +955,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    closed = True  # end: the next line begins a block
     for runs in lines:
         line = "".join(t.text for t in runs)
         if drop is not None and drop.search(line):
@@ -945,11 +963,16 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
         if heads:
             held.update(heads)
+            closed = True
             continue
-        if start.search(line):
+        if closed if start is None else start.search(line):
             blocks.append(([], dict(held)))
+            closed = False
         if blocks:
             blocks[-1][0].append(runs)
+            if end is not None:
+                so_far = [run_sep.join(t.text for t in ln if t.x >= min_x) for ln in blocks[-1][0]]
+                closed = bool(end.search(text_of(so_far)))
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]
@@ -987,17 +1010,27 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(pdf: bytes, columns: Any, rotate: bool, first_page: int = 1) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
+    column); or a list of x positions, the same columns on every page. first_page: the page
+    (from 1) read first, the pages before it after the last."""
     texts = page_texts(pdf)
+    if first_page > 1:
+        last = max((t.page for t in texts), default=0) + 1
+        texts = [
+            Text(t.x, t.y, t.text, t.page + last, t.end) if t.page < first_page - 1 else t
+            for t in texts
+        ]
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
-    head = re.compile(str(columns)) if columns else None
+    fixed = isinstance(columns, list)
+    head = re.compile(str(columns)) if columns and not fixed else None
     edges: dict[int, list[float]] = {}
+    if fixed:
+        edges = {t.page: [float(x) for x in columns] for t in texts}
     if head is not None:
         for t in texts:
             if head.search(t.text):
@@ -1194,7 +1227,8 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        gap = float(self.config.get("min_interval_s", 1.0))
+        self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -2155,8 +2189,10 @@ class LienAdapter(Adapter):
             row = dict(row)
             for name, spec in joins.items():
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
-                full = len(parts) == len(spec["fields"])
-                row[name] = str(spec.get("sep", "")).join(parts) if full else None
+                optional = spec.get("optional") or ()
+                full = all(_text(row.get(f)) for f in spec["fields"] if f not in optional)
+                joined = str(spec.get("prefix", "")) + str(spec.get("sep", "")).join(parts)
+                row[name] = joined if full else None
         years = self.config.get("year_dates") or ()
         if years:
             row = dict(row)

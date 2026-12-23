@@ -1,5 +1,6 @@
-"""Burlington County (NJ) Clerk's Public Records Electronic Search System (PRESS): one
-adapter, one config (config/recorders/*.yaml with platform: burlington_press).
+"""Burlington County (NJ) Clerk's Public Records Electronic Search System (PRESS), and
+Monmouth's copy of it (OPRS): one adapter, one config per county (config/recorders/*.yaml with
+platform: burlington_press).
 
 PRESS (press.burlingtoncountynj.gov/Press/clerk/ClerkHome.aspx?op=basic) is an ASP.NET page
 with no CAPTCHA and robots.txt 404; a login exists but searching needs none. Its terms of use
@@ -28,6 +29,9 @@ nothing that month costs one POST, so a month is one GET and about 211 POSTs, pl
 (June 2025: see docs/sources/vendor-platforms.md). A type that reaches the 2000-row cap in a
 range is searched again in two halves, down to one day; a day that still reaches it marks the
 partition search_capped. The site shows no count of its own: total is the rows read.
+
+Monmouth (oprs.co.monmouth.nj.us/oprs/clerk/) has 82 types, heads the two party columns by type
+(MORTGAGOR and MORTGAGEE), shows no qualifier, and allows at most 90 days a search.
 """
 
 from __future__ import annotations
@@ -50,7 +54,10 @@ PAGE_SIZE = 100
 
 _FORM = "ClerkHome.aspx?op=basic"
 _P = "ctl00$ContentPlaceHolder1$"
-_HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"')
+_HIDDEN = re.compile(
+    r'<input (?:type="hidden" name="([^"]+)"|name="([^"]+)" type="hidden")'
+    r' id="[^"]*" value="([^"]*)"'
+)
 _TYPES = re.compile(r'<select[^>]*name="ctl00\$ContentPlaceHolder1\$ddlDocTypeTab2"[^>]*>(.*?)'
                     r"</select>", re.S)  # fmt: skip
 _OPTION = re.compile(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)')
@@ -64,6 +71,12 @@ _PAGER_LINK = re.compile(
     r"&#39;&#39;\)\"><font[^>]*>([^<]*)</font>"
 )
 _HEADER = ("Type", "Direct Party", "Indirect Party", "Instrument #", "Recorded")
+# The grid's columns by heading. Columns 1 and 2 are the two parties, whatever they are called:
+# "Direct Party" and "Indirect Party" at Burlington; at Monmouth the heading follows the type
+# searched (GRANTOR and GRANTEE, MORTGAGOR and MORTGAGEE).
+_COLUMNS = {"Type": "type", "Instrument #": "number", "Recorded": "filed", "Block": "block",
+            "Town": "town", "Town Name": "town", "Lot": "lot", "Qualifier": "qual",
+            "Qual": "qual", "Book": "book", "Page": "page"}  # fmt: skip
 
 
 def _text(fragment: str) -> str:
@@ -71,7 +84,7 @@ def _text(fragment: str) -> str:
 
 
 def hidden_fields(page: str) -> dict[str, str]:
-    return {n: html.unescape(v) for n, v in _HIDDEN.findall(page)}
+    return {a or b: html.unescape(v) for a, b, v in _HIDDEN.findall(page)}
 
 
 def type_codes(page: str) -> list[tuple[str, str]]:
@@ -89,19 +102,29 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
     if m is None:
         return "", []
     trs = _TR.findall(m.group(1))
-    if len(trs) < 2 or tuple(_text(c) for c in _TD.findall(trs[1]))[:5] != _HEADER:
+    head = [_text(c) for c in _TD.findall(trs[1])] if len(trs) > 1 else []
+    at = {_COLUMNS[h]: i for i, h in enumerate(head) if h in _COLUMNS}
+    if (head[:1], head[3:5]) != ([_HEADER[0]], list(_HEADER[3:])) or not {
+        "town",
+        "block",
+        "lot",
+        "book",
+        "page",
+    } <= set(at):
         return None
     rows = []
     for tr in trs[2:]:
         cells = [_text(c) for c in _TD.findall(tr)]
-        if len(cells) < 11 or not cells[3]:
+        if len(cells) <= max(at.values()) or not cells[3]:
             continue
         filed = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", cells[4])
-        town, block, lot, qual = cells[5:9]
+        town, block, lot = (cells[at[k]] for k in ("town", "block", "lot"))
+        qual = cells[at["qual"]] if "qual" in at else ""
         legal = " ".join(x for x in (town, f"BLOCK {block}" if block else "",
                                      f"LOT {lot}" if lot else "",
                                      f"QUAL {qual}" if qual else "") if x)  # fmt: skip
-        book = re.fullmatch(r"([A-Z]+)-(\d+)", cells[9])
+        volume = cells[at["book"]]
+        book = re.fullmatch(r"([A-Z]+)-(\d+)", volume)
         rows.append({
             "name": cells[0].upper(),
             "grantor": cells[1],
@@ -111,8 +134,8 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
                       if filed else None),
             "legal": legal,
             "book_type": book.group(1) if book else None,
-            "book": book.group(2) if book else (cells[9] or None),
-            "page": cells[10] or None,
+            "book": book.group(2) if book else (volume or None),
+            "page": cells[at["page"]] or None,
         })  # fmt: skip
     return trs[0], rows
 

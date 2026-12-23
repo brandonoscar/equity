@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "124",
+   "charge_types": "T",
+   "lot": "9.18",
+   "owner": "TESTOWNER E246D3",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "5,149.63"
+  },
+  {
+   "block": "124",
+   "charge_types": "TWS",
+   "lot": "9.27",
+   "owner": "TESTOWNER 7AC60E",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "4,813.85"
+  },
+  {
+   "block": "124",
+   "charge_types": "T",
+   "lot": "9.92",
+   "owner": "TESTOWNER 03A04D LLC",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "2,310.27"
+  },
+  {
+   "block": "124",
+   "charge_types": "T",
+   "lot": "11.01",
+   "owner": "TESTOWNER 9C4609",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "637.11"
+  },
+  {
+   "block": "124.01",
+   "charge_types": "T",
+   "lot": "2",
+   "owner": "TESTOWNER F8A221",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "690.65"
+  },
+  {
+   "block": "124.01",
+   "charge_types": "WS",
+   "lot": "23",
+   "owner": "TESTOWNER 7188AF",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "321.11"
+  },
+  {
+   "block": "124.01",
+   "charge_types": "T",
+   "lot": "36",
+   "owner": "TESTOWNER 10DD13 LLC",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "2,214.23"
+  },
+  {
+   "block": "124.03",
+   "charge_types": "WS",
+   "lot": "10",
+   "owner": "TESTOWNER 9936F7",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "378.39"
+  },
+  {
+   "block": "124.03",
+   "charge_types": "W",
+   "lot": "66",
+   "owner": "TESTOWNER 7A53FD INC",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "117.41"
+  },
+  {
+   "block": "124.03",
+   "charge_types": "WS",
+   "lot": "85",
+   "owner": "TESTOWNER ED9B67",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "363.12"
+  },
+  {
+   "block": "124.04",
+   "charge_types": "WS",
+   "lot": "34",
+   "owner": "TESTOWNER 730F33",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "347.84"
+  },
+  {
+   "block": "124.04",
+   "charge_types": "T",
+   "lot": "43",
+   "owner": "TESTOWNER FBFF64",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "4,197.96"
+  },
+  {
+   "block": "124.04",
+   "charge_types": "T",
+   "lot": "46",
+   "owner": "TESTOWNER 03D4D3",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "3,459.50"
+  },
+  {
+   "block": "124.04",
+   "charge_types": "WS",
+   "lot": "58",
+   "owner": "TESTOWNER 0BEC05",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "327.47"
+  },
+  {
+   "block": "124.05",
+   "charge_types": "T",
+   "lot": "1",
+   "owner": "TESTOWNER 7A53FD INC",
+   "qualifier": "",
+   "report_date": "2025-11-14",
+   "total": "41.00"
+  }
+ ],
+ "url": "https://www.leht.com/wp-content/uploads/2025/11/WEBLISTMCSJ-Doc.pdf"
+}

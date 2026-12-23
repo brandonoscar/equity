@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "account": "047.47-1-13",
+   "action_no": "150",
+   "index_no": "0002",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER D4317C LTD",
+   "prop_street": "TESTOWNER 70A7E8",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 8EEB0D",
+   "swis": "261400"
+  },
+  {
+   "account": "047.47-1-14",
+   "action_no": "150",
+   "index_no": "0003",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER D4317C LTD",
+   "prop_street": "TESTOWNER 16176A",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 80A979",
+   "swis": "261400"
+  },
+  {
+   "account": "047.54-1-13",
+   "action_no": "150",
+   "index_no": "0004",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER 6F4765",
+   "prop_street": "TESTOWNER DE05BB",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 1FD1B8",
+   "swis": "261400"
+  },
+  {
+   "account": "061.21-1-50",
+   "action_no": "150",
+   "index_no": "0010",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER 712290",
+   "prop_street": "TESTOWNER 0015A9",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 238677",
+   "swis": "261400"
+  },
+  {
+   "account": "061.21-1-97",
+   "action_no": "150",
+   "index_no": "0014",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER C4ACA4",
+   "prop_street": "TESTOWNER C425E8",
+   "prop_zip": "14612",
+   "property": "TESTOWNER F43470",
+   "swis": "261400"
+  },
+  {
+   "account": "061.29-2-36",
+   "action_no": "150",
+   "index_no": "0016",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER A20953",
+   "prop_street": "TESTOWNER F14AD7",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 036B89",
+   "swis": "261400"
+  },
+  {
+   "account": "061.53-1-16",
+   "action_no": "150",
+   "index_no": "0018",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER F99AF2",
+   "prop_street": "TESTOWNER 11D85E",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 49C522",
+   "swis": "261400"
+  },
+  {
+   "account": "075.75-1-21",
+   "action_no": "150",
+   "index_no": "0023",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER ADF560",
+   "prop_street": "TESTOWNER 41FBF6",
+   "prop_zip": "14615",
+   "property": "TESTOWNER F12E7C",
+   "swis": "261400"
+  },
+  {
+   "account": "075.81-1-39",
+   "action_no": "150",
+   "index_no": "0026",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER 9A5911",
+   "prop_street": "TESTOWNER 5705C4",
+   "prop_zip": "14615",
+   "property": "TESTOWNER B0B1F4",
+   "swis": "261400"
+  },
+  {
+   "account": "075.82-2-25",
+   "action_no": "150",
+   "index_no": "0028",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER A82E4B",
+   "prop_street": "TESTOWNER 41D6FA",
+   "prop_zip": "14615",
+   "property": "TESTOWNER F82AF2",
+   "swis": "261400"
+  },
+  {
+   "account": "075.82-2-39",
+   "action_no": "150",
+   "index_no": "0029",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER 7486E2",
+   "prop_street": "TESTOWNER C27DBD",
+   "prop_zip": "14615",
+   "property": "TESTOWNER 2C5418",
+   "swis": "261400"
+  },
+  {
+   "account": "076.21-1-60",
+   "action_no": "150",
+   "index_no": "0030",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER CADD7B",
+   "prop_street": "TESTOWNER 82D000",
+   "prop_zip": "14612",
+   "property": "TESTOWNER D5072A",
+   "swis": "261400"
+  },
+  {
+   "account": "076.21-1-61",
+   "action_no": "150",
+   "index_no": "0031",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER CADD7B",
+   "prop_street": "TESTOWNER 88E118",
+   "prop_zip": "14612",
+   "property": "TESTOWNER 0F66BA",
+   "swis": "261400"
+  },
+  {
+   "account": "076.21-1-62",
+   "action_no": "150",
+   "index_no": "0032",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER CADD7B",
+   "prop_street": "TESTOWNER 0C69D6",
+   "prop_zip": "14616",
+   "property": "TESTOWNER 0D1789",
+   "swis": "261400"
+  },
+  {
+   "account": "090.25-1-12",
+   "action_no": "150",
+   "index_no": "0033",
+   "judgment_date": "2026-08-18",
+   "owner": "TESTOWNER B86CB7 LLC",
+   "prop_street": "TESTOWNER E66FE9",
+   "prop_zip": "14615",
+   "property": "TESTOWNER 6C63A3",
+   "swis": "261400"
+  }
+ ],
+ "url": "https://www.monroecounty.gov/files/finance/auction-2026/Notice%20of%20Sale.pdf"
+}

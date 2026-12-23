@@ -1,0 +1,37 @@
+source_id: ny.buffalo.code_violations
+state: NY
+county_fips: "36029"   # Erie County (City of Buffalo)
+# City of Buffalo Department of Permit & Inspection Services "Code Violations"
+# (data.buffalony.gov ivrf-k9vm, 278,948 violations on 2026-12-23, updated daily; dated
+# 2016-01 on, with 8 older rows): every violation issued against a property, with the code section, description,
+# case number and type (GENERAL, COURT, RR-GENERAL rental registry, GRASS, SNOW), status
+# (ACTIVE, COMPLIED) and the parcel's SBL. No owner is published, and the inspector's name
+# and free-text comments are not read. One OTHER instrument per violation, in no match run.
+# SWIS 140200 + the 16-digit SBL + '0000' is ny.statewide.parcels SWIS_SBL_ID, as for
+# ny.erie.in_rem_delinquent_taxes; the 306 longer SBLs give no link.
+portal: https://data.buffalony.gov
+dataset: ivrf-k9vm
+min_interval_s: 2.0
+order_by: [uniquekey, ":id"]
+select: [uniquekey, date, address, zip, status, code, code_section, description, case_number,
+         case_type, sbl]
+date_field: date
+partition: year
+first_year: 2012
+join_fields:
+  swis_sbl: {fields: [sbl], prefix: "140200"}
+uid: uniquekey
+doc_type: OTHER
+doc_type_raw: {field: [code_section, code, case_type]}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: BUFFALO, state_const: NY, zip: zip}
+extra_pii: [address]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36029", suffix: "0000", match: '^140200[0-9]{16}$'}
+terms:
+  url: https://data.buffalony.gov/d/ivrf-k9vm
+  summary: "City of Buffalo OpenData (Socrata), Department of Permit & Inspection Services; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404 and no other terms page was found. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

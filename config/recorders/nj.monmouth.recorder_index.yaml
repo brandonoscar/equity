@@ -1,0 +1,135 @@
+# Monmouth County, NJ: County Clerk's Open Public Records Search System (OPRS,
+# https://oprs.co.monmouth.nj.us/oprs/clerk/clerkhome.aspx?op=basic). The same PRESS software as
+# Burlington's, read by the same adapter, src/equity/adapters/burlington_press.py (platform:
+# burlington_press): one "By Document Type" search per type and month, county wide. The answer is
+# kept in the visitor's session, so the adapter's cookie is needed (no login).
+#
+# Drafted on 2026-12-23 from the 82 document types the search form lists. The results grid heads
+# the two party columns by type (GRANTOR / GRANTEE, MORTGAGOR / MORTGAGEE, DEBTOR / IRS LIEN), so
+# the roles below are the site's own headings, read for every type over 2025-06-01..30. A type
+# with no rows that month keeps other / other unless its sister type shows the direction.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - ASGNMTG, AMTGALR and ASGNTSC head the first column "MORTGAGOR&ASSIGNOR" or "ASSESSED
+#    PARTY&ASSIGNOR": borrower and assignor are mixed, so that side stays other;
+#  - MTGCANC and MTGDIS (heading REC.HOLDER) are RELEASE; MTGREL (heading RELEASOR) is
+#    PARTIAL_RELEASE, as Union NJ's Release is (in NJ practice a release of part of the
+#    premises). No citation of the mortgage is shown, so no instrument_ref is made;
+#  - MTGSUBT "MORTGAGE SUBORDINATE" is MORTGAGE: it is headed MORTGAGOR / MORTGAGEE and 35 of the
+#    42 June 2025 mortgagees are government agencies (junior loans), while a subordination
+#    agreement is its own type (MTGSUB, MTGPOST, heading RELEASOR);
+#  - LISPENFO (foreclosure) names the defendant as debtor and the plaintiff as creditor, as Union
+#    does; the plain LISPEN stays other / other (the suit may not be about a debt);
+#  - JUDGFINL "DEED-FINAL JUDGEMENT" (DEFENDANT / PLAINTIFF) and JUDG are COURT_ORDER; no
+#    judgment_filings.yaml entry;
+#  - TAXSALE (ASSESSED PARTY / SOLD TO PARTY), its redemption and cancellation are OTHER, as at
+#    Burlington, with the assessed party as debtor and the holder as creditor;
+#  - RFILE "RIGHT TO FILE" is the notice of unpaid balance before a construction lien: OTHER.
+#  - exclude_codes: inheritance tax waivers and disclaimers (they name decedents), trade names,
+#    incorporations and partnerships (business names, not land), sheriff bonds, the converted
+#    pre-1997 books (outside the 10 years), and the notices of settlement (pending sales and
+#    loans; they are about a third of a month's pages and create no debt or title).
+platform: burlington_press
+source_id: nj.monmouth.recorder_index
+name: "Monmouth County NJ recorder index (County Clerk OPRS)"
+state: NJ
+county_name: Monmouth
+county_fips: "34025"
+base_url: https://oprs.co.monmouth.nj.us/oprs/clerk/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A month is loaded once its last day is this many days old (names are indexed after recording;
+# a built month is not re-read).
+index_lag_days: 7
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://oprs.co.monmouth.nj.us/oprs/TermsOfUse.aspx
+  summary: "Monmouth County Clerk's OPRS search needs no login and shows no CAPTCHA; robots.txt is 404. The terms of use are a security-monitoring notice and a disclaimer of warranty, and the page's disclaimer calls the data informational and not for title searches; nothing forbids automation (owner rulings 2026-12-09 and 2026-12-11). The adapter uses one connection, posts the form's own By Document Type search (county wide, one type, at most the 90 days the site allows) and pages with the grid's own postbacks. Requests are spaced min_interval_s apart (config/sources.yaml). An earlier check (2026-12-18) had met HTTP 403 on the site; on 2026-12-23 it answered normally."
+  quote: "Terms Of Use: This site is maintained by the Monmouth County Government and is protected by various provisions of Title 18 of the U.S. Code. [...] we use software programs to monitor traffic and to identify unauthorized attempts to upload or change information or otherwise cause damage. [...] Monmouth County's Online Public Records Search System is provided on an \"as is\", \"as available\" basis. Disclaimer: Data found on this site is strictly for informational purposes only. This site IS NOT to be considered accurate for the purpose of performing Title Searches."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+codes:
+  "CONSENT": {name: "ADMINISTRATIVE CONSENT ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "AIRCRAFT": {name: "AIRCRAFT LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LISPENAM": {name: "AMENDED LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "CLIENAM": {name: "AMENDMENT TO CONSTRUCTION LIEN", doc_type: MODIFICATION, grantors: debtor, grantees: creditor}
+  "AMTGALR": {name: "ASSIGNMENT OF LEASES AND RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: assignee}
+  "ASGNMTG": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: assignee}
+  "ASGNTSC": {name: "ASSIGNMENT OF TAX SALE CERTIFICATE", doc_type: OTHER, grantors: other, grantees: assignee}
+  "JUDGASSN": {name: "ASSIGNMENT/JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BILLSALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDG": {name: "BUILDING CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDGDIS": {name: "BUILDING CONTRACT DISCHARGE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDGPLAN": {name: "BUILDING CONTRACT PLANS CONTRACT/PLANS", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDGREL": {name: "BUILDING CONTRACT RELEASE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDGSPEC": {name: "BUILDING CONTRACT SPECS CONTRACT/SPECS", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDGSUB": {name: "BUILDING CONTRACT SUBORDINATION CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "MTGCANC": {name: "CANCELLATION/MORTGAGE", doc_type: RELEASE, grantors: borrower, grantees: lender}
+  "COMMSUIT": {name: "COMMENCEMENT/SUIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLIEN": {name: "CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "CLBONDC": {name: "CONSTRUCTION LIEN BOND - CASH", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
+  "CLBOND": {name: "CONSTRUCTION LIEN BOND - SURETY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
+  "CLIENDIS": {name: "CONSTRUCTION LIEN BOND-DISCHARGE", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  "CONTSALE": {name: "CONTRACT OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGFINL": {name: "DEED-FINAL JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE": {name: "DEED-LEASE(TENANT/LANDLORD)", doc_type: LEASE, grantors: other, grantees: other}
+  "DEED": {name: "DEEDS From 10/01/1996 to Present", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LISPENDI": {name: "DISCHARGE/LISPENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "MTGDIS": {name: "DISCHARGE/MORTGAGE", doc_type: RELEASE, grantors: borrower, grantees: lender}
+  "RFILEDIS": {name: "DISCHARGE/RIGHT TO FILE", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  "MTGEXT": {name: "EXTENSION OF MORTGAGE", doc_type: EXTENSION, grantors: borrower, grantees: lender}
+  "LISPENFO": {name: "FORECLOSURE LISPENDENS", doc_type: LIS_PENDENS, grantors: debtor, grantees: creditor}
+  "ILIEN": {name: "IRS LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "ILIENREL": {name: "IRS LIEN RELEASE", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  "ILIENW": {name: "IRS LIEN WITHDRAWAL", doc_type: RELEASE, grantors: debtor, grantees: creditor}
+  "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASEAGR": {name: "LEASE AGREEMENT(MORTGAGOR/MORTGAGEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "LISINRM": {name: "LIS IN REM COMPLAINT", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MTG": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGAMEND": {name: "MORTGAGE AMENDMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MTGALR": {name: "MORTGAGE ASSIGNMENT OF LEASES & RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "MTGASSUM": {name: "MORTGAGE ASSUMPTION", doc_type: OTHER, grantors: borrower, grantees: lender}
+  "MTGMOD": {name: "MORTGAGE MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MTGPOST": {name: "MORTGAGE POSTPONEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "MTGSUBT": {name: "MORTGAGE SUBORDINATE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGSUB": {name: "MORTGAGE SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "POA": {name: "POWER/ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "REDTSC": {name: "REDEMPTION/TSC", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "MTGREL": {name: "RELEASE OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "JUDGREL": {name: "RELEASE/JUDGEMENT", doc_type: RELEASE, grantors: other, grantees: other}
+  "POAREV": {name: "REVOCATION POA", doc_type: OTHER, grantors: other, grantees: other}
+  "RFILE": {name: "RIGHT TO FILE", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "ROADS": {name: "ROADS", doc_type: OTHER, grantors: other, grantees: other}
+  "NJPERMIT": {name: "STATE OF NJ PERMITS", doc_type: OTHER, grantors: other, grantees: other}
+  "STOP": {name: "STOP NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAXSALE": {name: "TAX SALE CERTIFICATE", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "TSCCANC": {name: "TAX SALE CERTIFICATE CANCELLATION", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "UCCASGN": {name: "UCC.ASSIGNMENT", doc_type: OTHER, grantors: debtor, grantees: assignee}
+  "UCCAMEN": {name: "UCC/AMENDMENT", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "UCCCONT": {name: "UCC/CONTINUATION", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "UCCDF": {name: "UCC/DOUBLE FILING", doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "UCC": {name: "UCC/FINANCING STATEMENT", doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "UCCPR": {name: "UCC/PARTIAL RELEASE", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "UCCTERM": {name: "UCC/TERMINATION", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "VACRDS": {name: "VACATION OF ROADS", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "PARTAMEN": "AMENDED PARTNERSHIP"
+  "DB_CONV_1920": "DEEDS From 01/01/1920 to 12/31/1929"
+  "DB_CONV_1930": "DEEDS From 01/01/1930 to 12/31/1939"
+  "DB_CONV_1940": "DEEDS From 01/01/1940 to 12/31/1949"
+  "DB_CONV": "DEEDS From 01/01/1970 to 09/30/1996"
+  "DISCLAIM": "DISCLAIMER"
+  "TRNAMEDI": "DISSOLUTION/TRADE NAME"
+  "CORP": "INCORPORATION"
+  "MB_CONV": "MORTGAGES from 01/01/1976 to 12/31/1996"
+  "NJTXWVR": "NJ INHERITANCE TAX WAIVER"
+  "NOTSETCM": "NOTICE/SETTLEMENT/CONTRACT & MTG"
+  "NOTSETC": "NOTICE/SETTLEMENT/CONTRACT OF SALE"
+  "NOTSETD": "NOTICE/SETTLEMENT/DISCHARGE"
+  "NOTSETM": "NOTICE/SETTLEMENT/MTG COMMITMENT"
+  "PART": "PARTNERSHIP"
+  "SHERBOND": "SHERIFF BOND"
+  "TRNAME": "TRADE NAME"

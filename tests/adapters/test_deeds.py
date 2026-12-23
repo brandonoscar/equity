@@ -12,6 +12,7 @@ import yaml
 
 from equity.adapters.base import Fetched
 from equity.adapters.deeds import (
+    DEEDS_DIR,
     all_deed_adapters,
     deed_adapter_for,
     load_deed_config,
@@ -218,3 +219,17 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_buffalo_last_sale_fixture_reads_the_previous_owner_as_seller() -> None:
+    cls = deed_adapter_for(load_deed_config(DEEDS_DIR / "ny.buffalo.last_sale.yaml"))
+    fixtures = Path(__file__).parents[1] / "fixtures" / "adapters" / "ny.buffalo.last_sale"
+    content = next(fixtures.glob("*.json")).read_bytes()
+    at = datetime(2026, 12, 23, tzinfo=UTC)
+    fetched = Fetched("ny.buffalo.last_sale", "u", at, 200, content, "application/json")
+    out = [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"DEED"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all(p.startswith("36029-140200") for p in lots)

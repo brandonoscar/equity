@@ -669,3 +669,90 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_pdf_blocks_end_reads_run_on_newspaper_entries(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Entries with nothing marking their first line end at their account number, across
+    columns and pages; the file's last page is read first (first_page), a typesetter's hyphen
+    is dropped (join_hyphens) and a carry heading closes the text before it."""
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    pages = [
+        Text(36, 700, "SON ST, $20.50, 135.42-1-", 0), Text(36, 690, "62.001", 0),
+        Text(181, 700, "TOWN OF GREECE", 0),
+        Text(181, 690, "ROE,JANE, 7 OAK DR, $1,300, 058.02-3-4", 0),
+        Text(36, 700, "NOTICE Monroe", 1), Text(36, 690, "CITY OF ROCHESTER", 1),
+        Text(36, 680, "ACME LLC, 5 ELM ST, ", 1), Text(36, 670, "$10.00, 120.65-1-1", 1),
+        Text(181, 700, "DOE,JOHN, 12 MADI", 1), Text(260, 700, "-", 1),
+    ]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: pages)
+    spec = {
+        "columns": [36, 181], "first_page": 2, "join_wrapped": True, "join_hyphens": True,
+        "line_sep": "", "end": r", \$[0-9,.]+, [0-9]{3}\.[0-9]{2}-[0-9]+-[0-9.]*[0-9]$",
+        "carry": {"town": "^((?:CITY|TOWN) OF [A-Z ]+)$"},
+        "fields": {"owner": r"^(.+), [^,]*, \$", "street": r"^.+, ([^,]*), \$",
+                   "total": r", \$([0-9,.]+), [0-9]{3}\.", "account": r", ([0-9]{3}\.[0-9.-]+)$"},
+    }  # fmt: skip
+    assert pdf_block_rows(b"", spec)[1:] == [
+        ["ACME LLC", "5 ELM ST", "10.00", "120.65-1-1", "CITY OF ROCHESTER"],
+        ["DOE,JOHN", "12 MADISON ST", "20.50", "135.42-1-62.001", "CITY OF ROCHESTER"],
+        ["ROE,JANE", "7 OAK DR", "1,300", "058.02-3-4", "TOWN OF GREECE"],
+    ]
+    with pytest.raises(LienConfigError, match="start or end"):
+        pdf_block_rows(b"", {**spec, "start": "^x"})
+
+
+NJ_LISTS = {
+    "nj.atlantic_city.tax_sale": ("2025-11-18", "34001-0102_"),
+    "nj.camden_city.municipal_liens": ("2026-08-24", "34007-0408_"),
+    "nj.little_egg_harbor.tax_sale": ("2025-11-14", "34029-1517_"),
+    "nj.mullica.tax_sale": ("2026-04-20", "34001-0117_"),
+    "nj.passaic_city.tax_sale": ("2025-12-16", "34031-1607_"),
+    "nj.red_bank.tax_sale": ("2025-09-19", "34025-1339_"),
+    "nj.teaneck.tax_sale": ("2026-12-17", "34003-0260_"),
+}
+
+
+@pytest.mark.parametrize("source_id", sorted(NJ_LISTS))
+def test_nj_town_tax_sale_fixtures(source_id: str) -> None:
+    """Block, lot and (when there is one) qualifier make the statewide parcel's PAMS_PIN."""
+    out = _fixture_rows(source_id)
+    listed, pin = NJ_LISTS[source_id]
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {listed}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) >= 13 and all(p.startswith(pin) and not p.endswith("_") for p in lots)
+    stages = {r["status_raw"] for t, r in out if t == "tax_sale_event"}
+    held = source_id == "nj.camden_city.municipal_liens"
+    if listed <= str(AT.date()):  # no event is dated after the fetch
+        assert stages == ({"struck_off"} if held else {"offered"})
+    roles = {r["role"] for t, r in out if t == "instrument_party"}
+    assert roles == ({"creditor"} if held else {"creditor", "debtor"})
+
+
+def test_ct_tax_deed_notice_fixture() -> None:
+    out = _fixture_rows("ct.towns.tax_deed_notices")
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert str(inst["recorded_on"]) == "2026-10-31" and inst["principal_amount"] == Decimal(
+        "7353.12"
+    )
+    assert {r["city"] for t, r in out if t == "address"} == {"WOODBURY"}
+
+
+def test_monroe_and_buffalo_fixtures() -> None:
+    lien = _fixture_rows("ny.monroe.tax_lien_sale")
+    inst = [r for t, r in lien if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-08-15"}
+    assert {r["city"] for t, r in lien if t == "address"} == {"ROCHESTER"}
+    sale = [r for t, r in _fixture_rows("ny.monroe.tax_foreclosure_sale") if t == "instrument"]
+    assert len(sale) == 15 and {str(r["recorded_on"]) for r in sale} == {"2026-08-18"}
+    owed = _fixture_rows("ny.buffalo.tax_arrears")
+    assert all(r["principal_amount"] > 0 for t, r in owed if t == "instrument")
+    lots = {r["parcel_uid"] for t, r in owed if t == "instrument_parcel"}
+    assert len(lots) == 15 and all(len(p) == len("36029-") + 26 for p in lots)
+    cited = _fixture_rows("ny.buffalo.code_violations")
+    assert {r["doc_type"] for t, r in cited if t == "instrument"} == {"OTHER"}
+    court = _fixture_rows("ny.buffalo.housing_court_cases")
+    assert {r["role"] for t, r in court if t == "instrument_party"} == {"other"}

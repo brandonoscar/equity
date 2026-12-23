@@ -385,6 +385,11 @@ nc.surry.recorder_index:
 nj.burlington.recorder_index:
   min_interval_s: 3.0
 
+# Monmouth County NJ Clerk OPRS (the same PRESS software and adapter): a month is one form GET
+# and one search POST per document type (65), plus 100-row pages; one connection.
+nj.monmouth.recorder_index:
+  min_interval_s: 2.2
+
 # Dutchess County NY Clerk Document Search (src/equity/adapters/dutchess_clerk.py): a day is
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
 ny.dutchess.clerk_index:

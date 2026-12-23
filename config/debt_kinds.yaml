@@ -273,6 +273,7 @@ sources:
   mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
   nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index
   nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
+  nj.monmouth.recorder_index: recorded_judgment_or_lien   # Monmouth NJ County Clerk OPRS (PRESS)
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
@@ -626,6 +627,17 @@ sources:
   ks.sedgwick.delinquent_real_estate: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien
+  ny.monroe.tax_foreclosure_sale: tax_delinquency
+  ny.monroe.tax_lien_sale: tax_lien
+  ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll
+  nj.atlantic_city.tax_sale: tax_lien
+  nj.camden_city.municipal_liens: tax_lien
+  nj.little_egg_harbor.tax_sale: tax_lien
+  nj.mullica.tax_sale: tax_lien
+  nj.passaic_city.tax_sale: tax_lien
+  nj.red_bank.tax_sale: tax_lien
+  nj.teaneck.tax_sale: tax_lien
+  ct.towns.tax_deed_notices: tax_delinquency        # levy and sale for unpaid town taxes or charges
   mi.wayne.forfeited_property: tax_delinquency
   # special assessments and utility liens on the tax roll (none is in a match run)
   ca.los_angeles.special_assessment_liens: special_assessment
