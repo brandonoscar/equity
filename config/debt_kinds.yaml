@@ -633,6 +633,7 @@ sources:
   ia.johnson.delinquent_taxes: tax_delinquency
   ia.woodbury.delinquent_taxes: tax_delinquency
   il.dekalb.tax_judgments: tax_lien
+  il.kane.tax_judgments: tax_lien
   il.ogle.tax_judgments: tax_lien
   il.lake.delinquent_taxes: tax_delinquency
   il.lake.delinquent_taxes_townships: tax_delinquency

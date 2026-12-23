@@ -2449,7 +2449,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
                       "ia.linn.parcels", "ia.polk.parcels", "ia.pottawattamie.parcels",
                       "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"]},
-    "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales", 
+    "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales", "il.kane.tax_judgments",
                               "il.lake.delinquent_taxes",
                               "il.lake.delinquent_taxes_townships"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
