@@ -19,7 +19,7 @@ from equity.adapters.liens import (
     load_lien_config,
     pdf_block_rows,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -669,3 +669,136 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_pdf_blocks_with_fixed_column_edges_and_unwrapped_names() -> None:
+    page = [
+        (30, 700, "DOE JOHN &"), (140, 700, "01.027 - Lot 1"), (340, 700, "$10.00"),
+        (30, 690, "DOE JANE"), (140, 690, "Block 2"),
+        (30, 680, "1 MAIN ST"),
+        (410, 700, "ACME LLC"), (520, 700, "02.027 - Lot 9"), (720, 700, "$20.00"),
+        (410, 690, "2 OAK ST"),
+    ]  # fmt: skip
+    spec = {
+        "column_edges": [24, 400],
+        "start": r"[0-9]{2}\.[0-9]{3} -",
+        "line_sep": " // ",
+        "regions": {"who": [0, 100], "what": [100, 260], "total": [300, 376]},
+        "fields": {
+            "owner": {"region": "who", "pattern": "^(.+?) // [0-9]", "unwrap": True},
+            "lot": {"region": "what", "pattern": "^(.+)$"},
+            "due": {"region": "total", "pattern": r"(\$[0-9.]+)"},
+        },
+    }
+    assert pdf_block_rows(_pdf(page), spec)[1:] == [
+        ["DOE JOHN & DOE JANE", "01.027 - Lot 1 // Block 2", "$10.00"],
+        ["ACME LLC", "02.027 - Lot 9", "$20.00"],
+    ]
+
+
+def test_pdf_blocks_word_gap_joins_the_pieces_of_a_word() -> None:
+    runs = [
+        Text(41, 700, "0", 0, 44), Text(44, 700, "1-02", 0, 60),
+        Text(80, 700, "ACM", 0, 90), Text(90.2, 700, "E", 0, 93), Text(95, 700, "LLC", 0, 104),
+    ]  # fmt: skip
+    spec = {
+        "column_edges": [36], "word_gap": 0.8, "start": "^[0-9]{2}-",
+        "regions": {"pin": [0, 42], "who": [42, 150]},
+        "fields": {"pin": {"region": "pin", "pattern": "(.+)"},
+                   "who": {"region": "who", "pattern": "(.+)"}},
+    }  # fmt: skip
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr("equity.adapters.liens.page_texts", lambda pdf, advance=False: runs)
+        assert pdf_block_rows(b"", spec)[1:] == [["01-02", "ACME LLC"]]
+
+
+def test_a_source_of_several_files_loads_one_partition_per_file() -> None:
+    cfg = load_lien_config(LIENS_DIR / "il.lake.delinquent_taxes_townships.yaml")
+    adapter = lien_adapter_for(cfg)()
+    parts = [dict(p) for p in adapter.partitions()]
+    assert parts == [{"file": k} for k in cfg["files"]] and len(parts) == 9
+    assert [adapter.file_url(p["file"]) for p in parts] == list(cfg["files"].values())
+
+
+def test_goodhue_mn_blocks_keep_the_taxpayer_and_the_contract_buyer_apart() -> None:
+    lines = [
+        "CITY OF ANYTOWN",
+        "DOE JOHN A55.100.01002025$12.00",
+        "PRIMARY TAXPAYER: ROE MARY",
+        "CONTRACT: POE EDGAR55.100.02002025$1,234.56",
+    ]
+    # the parcel number's last part and the tax year are printed with no space between them
+    runs = [Text(40, 700 - 12 * i, ln, 0) for i, ln in enumerate(lines)]
+    spec = load_lien_config(LIENS_DIR / "mn.goodhue.delinquent_taxes.yaml")["pdf_blocks"]
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr("equity.adapters.liens.page_texts", lambda pdf, advance=False: runs)
+        head, *rows = pdf_block_rows(b"", spec)
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["taxpayer"], r["contract_buyer"], r["parcel_number"], r["amount_due"])
+            for r in got] == [
+        ("DOE JOHN A", "", "55.100.0100", "$12.00"),
+        ("ROE MARY", "POE EDGAR", "55.100.0200", "$1,234.56"),
+    ]  # fmt: skip
+
+
+def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
+    cfg = load_lien_config(LIENS_DIR / "ia.johnson.delinquent_taxes.yaml")
+    lines = [
+        (3, 700, "DOE, JOHN A 1208201001"),
+        (3, 690, "7\\)  SEC 8-79-8 AS DESC IN"),
+        (3, 680, "BK 180 PG 5871"), (60, 680, "......"), (150, 680, "$12.00"),
+        (3, 670, "ROE, MARY 1A2345"),
+        (3, 660, "9\\)  ROE 1994 MAKE #52XX00001"),
+        (3, 650, "WH 310"), (60, 650, "......"), (150, 650, "$81.00"),
+    ]  # fmt: skip
+    head, *rows = pdf_block_rows(_pdf(lines), cfg["pdf_blocks"])
+    got = [{k: r[head.index(k)] for k in ("owner", "account", "parcel_number", "amount_due")}
+           for r in rows]  # fmt: skip
+    assert got == [
+        {"owner": "DOE, JOHN A", "account": "1208201001", "parcel_number": "1208201001",
+         "amount_due": "$12.00"},
+        {"owner": "ROE, MARY", "account": "1A2345", "parcel_number": "", "amount_due": "$81.00"},
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("source_id", "day", "others"),
+    [
+        ("ia.johnson.delinquent_taxes", "2026-06-15", 0),
+        ("il.lake.delinquent_taxes", "2026-11-13", 0),
+        ("il.lake.delinquent_taxes_townships", "2026-11-13", 0),
+        ("mn.goodhue.delinquent_taxes", "2026-03-02", 0),
+        ("mn.washington.delinquent_taxes", "2026-03-25", 2),
+    ],
+)
+def test_midwest_delinquent_tax_fixtures(source_id: str, day: str, others: int) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {day}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), roles.count("other")) == (
+        15,
+        15,
+        others,
+    )
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all("." not in u for u in lots)
+
+
+def test_pdf_page_contents_can_be_a_reference_to_an_array_of_streams() -> None:
+    first, second = (zlib.compress(b"BT /F1 1 Tf 10 0 0 10 50 %d Tm (%s) Tj ET" % (y, text))
+                     for y, text in ((700, b"ACME LLC"), (690, b"$5.00")))  # fmt: skip
+    stream = b"%d 0 obj <</Filter/FlateDecode/Length %d>>stream\n%s\nendstream endobj\n"
+    pdf = (b"%PDF-1.4\n1 0 obj <</Type/Page/Contents 2 0 R>> endobj\n2 0 obj [3 0 R 4 0 R] endobj\n"
+           + stream % (3, len(first), first) + stream % (4, len(second), second))  # fmt: skip
+    assert [t.text for t in page_texts(pdf)] == ["ACME LLC", "$5.00"]
+
+
+def test_minnesota_revoked_sales_tax_permits_fixture() -> None:
+    out = _fixture_rows("mn.dor.revoked_sales_tax_permits")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-12-01"}
+    assert all(r["principal_amount"] > 0 and r["doc_type"] == "TAX_LIEN_STATE" for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert (roles.count("debtor"), roles.count("creditor"), len(roles)) == (15, 15, 30)
