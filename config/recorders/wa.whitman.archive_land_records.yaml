@@ -17,7 +17,10 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
-#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER);
+#  - upper-case party labels read on 2026-12-23 from live rows: a label naming one role takes it, as its
+#    mixed-case twin does; one naming two sides or a plain signer stays other;
+#    GRANTOR is the borrower on a deed of trust or mortgage and other on Resign & Appoint (mixed lenders and borrowers).
 platform: wa_digital_archives
 source_id: wa.whitman.archive_land_records
 name: "Whitman County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -43,7 +46,7 @@ terms:
 party_roles:
   "GRANTEE": grantee
   "GRANTEE/TRUSTEE": other
-  "GRANTOR": other
+  "GRANTOR": grantor
   "Grantee": grantee
   "Grantor": grantor
   "PUBLIC THE": other
@@ -69,7 +72,7 @@ codes:
   "Declare Forfeit": {name: "Declare Forfeit", doc_type: OTHER, grantors: other, grantees: other}
   "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
   "Deed In Lieu": {name: "Deed In Lieu", doc_type: OTHER, grantors: other, grantees: other}
-  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"GRANTOR": borrower}}
   "Discont Forfeit": {name: "Discont Forfeit", doc_type: OTHER, grantors: other, grantees: other}
   "Easements": {name: "Easements", doc_type: EASEMENT, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Estoppel Affidavit": {name: "Estoppel Affidavit", doc_type: OTHER, grantors: other, grantees: other}
@@ -84,7 +87,7 @@ codes:
   "Mob Hm Title Elimination": {name: "Mob Hm Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
   "Modification Deed of Trust - Mortgage": {name: "Modification Deed of Trust - Mortgage", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies, parties: {"GRANTOR": borrower, "GRANTEE": lender, "Grantor": borrower, "Grantee": lender}}
   "Modify Agmt": {name: "Modify Agmt", doc_type: OTHER, grantors: other, grantees: other}
-  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
+  "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other, parties: {"GRANTOR": borrower}}
   "Multi Title": {name: "Multi Title", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Levy": {name: "Notice Of Levy", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Tr. Sale": {name: "Notice Tr. Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
@@ -99,7 +102,7 @@ codes:
   "Rel/easement": {name: "Rel/easement", doc_type: OTHER, grantors: other, grantees: other}
   "Rel/lease": {name: "Rel/lease", doc_type: OTHER, grantors: other, grantees: other}
   "Release Rents/ls": {name: "Release Rents/ls", doc_type: OTHER, grantors: other, grantees: other}
-  "Resign & Appoint": {name: "Resign & Appoint", doc_type: OTHER, grantors: other, grantees: other}
+  "Resign & Appoint": {name: "Resign & Appoint", doc_type: OTHER, grantors: other, grantees: other, parties: {"GRANTOR": other}}
   "Sat/reconveyance": {name: "Sat/reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"GRANTOR": grantor}}
   "Security Agreement": {name: "Security Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Sellers Assignment": {name: "Sellers Assignment", doc_type: OTHER, grantors: other, grantees: other}

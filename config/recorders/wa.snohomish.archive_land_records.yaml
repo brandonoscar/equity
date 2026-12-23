@@ -17,7 +17,10 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
-#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER);
+#  - upper-case party labels read on 2026-12-23 from live rows: a label naming one role takes it, as its
+#    mixed-case twin does; one naming two sides or a plain signer stays other;
+#    GRANTOR is the borrower on a deed of trust or mortgage and other on their assignments (mostly the original borrowers).
 platform: wa_digital_archives
 source_id: wa.snohomish.archive_land_records
 name: "Snohomish County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -42,19 +45,19 @@ terms:
   owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
 party_roles:
   "GRANTEE": grantee
-  "GRANTOR": other
+  "GRANTOR": grantor
 codes:
   "AMENDED NOTICE TRUST SALE": {name: "AMENDED NOTICE TRUST SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AMENDMENT OF COVENANTS": {name: "AMENDMENT OF COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT OF D-TRUST ADDL REF": {name: "ASSIGNMENT OF D-TRUST ADDL REF", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
-  "ASSIGNMENT OF DEED OF TRUST": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT OF D-TRUST ADDL REF": {name: "ASSIGNMENT OF D-TRUST ADDL REF", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": other}}
+  "ASSIGNMENT OF DEED OF TRUST": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": other}}
   "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
-  "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": other}}
   "CERTIFICATE OF SALE": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "COVENANT-WATER USE": {name: "COVENANT-WATER USE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CRITICAL AREA SITE PLAN": {name: "CRITICAL AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"GRANTOR": borrower}}
   "DEEDS(EXCEPT QCDS)": {name: "DEEDS(EXCEPT QCDS)", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "DISCONTINUANCE TRUSTEES SALE": {name: "DISCONTINUANCE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
   "EXCISE AFFIDAVIT": {name: "EXCISE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -63,7 +66,7 @@ codes:
   "LEVY": {name: "LEVY", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
-  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other, parties: {"GRANTOR": borrower}}
   "NOTICE OF TRUSTEES SALE": {name: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTICE OF TRUSTEES SALE COMMERCIAL": {name: "NOTICE OF TRUSTEES SALE COMMERCIAL", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
@@ -79,6 +82,6 @@ codes:
   "SATISFACTION EXEMPT FROM $40 SRCHG": {name: "SATISFACTION EXEMPT FROM $40 SRCHG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SATISFACTION OF MORTGAGE": {name: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"GRANTOR": borrower}}
   "TRANSFER OF DEED UPON DEATH": {name: "TRANSFER OF DEED UPON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "USE BINDER": {name: "USE BINDER", doc_type: OTHER, grantors: other, grantees: other}

@@ -302,6 +302,26 @@ def test_allows_only_the_link_click_recaptcha_on_the_archive_results_page() -> N
          {"GRANTOR": "borrower", "GRANTEE": "lender"}),
         ("grays_harbor", "Transfer of Death Deed", "TRANSFER_ON_DEATH_DEED",
          {"Grantor": "grantor", "Grantee": "grantee"}),
+        # Upper-case labels take the role of their mixed-case twins, unless the document says
+        # otherwise; two-sided labels and plain signers stay other.
+        ("walla_walla", "Warranty Deed", "DEED",
+         {"SELLER": "grantor", "PURCHASER": "grantee", "SIGNATURE": "other"}),
+        ("walla_walla", "Judgement", "JUDGMENT_LIEN",
+         {"DEBTOR": "debtor", "CREDITOR": "creditor", "DEFENDANT": "other"}),
+        ("walla_walla", "Deed Of Trust", "DEED_OF_TRUST",
+         {"TRUSTEE/LENDER": "other", "SIGNATURE/BORROWER": "other"}),
+        ("grays_harbor", "Deed", "DEED", {"SELLER": "grantor", "BUYER": "grantee"}),
+        ("grays_harbor", "Deed Of Trust", "DEED_OF_TRUST", {"BUYER": "borrower"}),
+        ("grays_harbor", "Notice Of Trustees Sale", "NOTICE_OF_SALE", {"BUYER": "other"}),
+        ("grays_harbor", "Federal Tax Lien", "TAX_LIEN_FEDERAL", {"DEBTOR": "debtor"}),
+        ("whitman", "Deed Of Trust", "DEED_OF_TRUST",
+         {"GRANTOR": "borrower", "GRANTEE/TRUSTEE": "other"}),
+        ("whitman", "Resign & Appoint", "OTHER", {"GRANTOR": "other"}),
+        ("lewis", "DEED", "DEED", {"GRANTOR": "grantor", "GRANTEE": "grantee"}),
+        ("lewis", "RESIGNATION AND APPOINTMENT", "OTHER", {"GRANTOR": "other"}),
+        ("snohomish", "DEED OF TRUST", "DEED_OF_TRUST", {"GRANTOR": "borrower"}),
+        ("snohomish", "ASSIGNMENT OF DEED OF TRUST", "ASSIGNMENT", {"GRANTOR": "other"}),
+        ("snohomish", "QUIT CLAIM DEED", "DEED", {"GRANTOR": "grantor"}),
     ],
 )  # fmt: skip
 def test_county_labels_load_as_what_the_document_is(

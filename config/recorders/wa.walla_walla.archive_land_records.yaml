@@ -17,7 +17,9 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
-#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER);
+#  - upper-case party labels read on 2026-12-23 from live rows: a label naming one role takes it, as its
+#    mixed-case twin does; one naming two sides or a plain signer stays other.
 platform: wa_digital_archives
 source_id: wa.walla_walla.archive_land_records
 name: "Walla Walla County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -42,61 +44,61 @@ terms:
   owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
 party_roles:
   "": other
-  "ASSIGNEE": other
+  "ASSIGNEE": assignee
   "BENEFICIARY/LENDER": other
-  "BORROWER": other
+  "BORROWER": borrower
   "BORROWER/SIGNATURE": other
   "Beneficiary": beneficiary
   "Borrower": borrower
   "COUNTY ASSESSOR": other
   "COUNTY SHERIFF": other
-  "CREDITOR": other
+  "CREDITOR": creditor
   "Claimant": creditor
-  "DEBTOR": other
+  "DEBTOR": debtor
   "DEFENDANT": other
-  "DEFENDANT/DEBTOR": other
+  "DEFENDANT/DEBTOR": debtor
   "DEPT OF ECOLOGY": other
   "Debtor": debtor
   "GRANTEE": grantee
   "GRANTEE/LENDER": other
   "GRANTEE/PUBLIC": other
-  "GRANTOR": other
+  "GRANTOR": grantor
   "GRANTOR/COUNTY SHERIFF": other
-  "GRANTOR/SELLER": other
+  "GRANTOR/SELLER": grantor
   "Grantee": grantee
   "Grantor": grantor
   "HOMEOWNERS ASSOC/PLAT": other
   "HUSBAND": other
-  "INTERNAL REVENUE SERVICE": other
+  "INTERNAL REVENUE SERVICE": creditor
   "LENDER": lender
   "LENDER/NEW TRUSTEE": other
   "LENDER/TRUSTEE": other
-  "LESSEE": other
-  "LESSOR": other
+  "LESSEE": grantee
+  "LESSOR": grantor
   "NEW /OLD BORROWER": other
   "NEW SECURED PARTY": other
   "NEW SELLER": other
-  "NEW TRUSTEE": other
+  "NEW TRUSTEE": trustee
   "NEW TRUSTEE/BORROWER": other
   "OLD SELLER": other
   "OWNER": other
   "OWNER/PLAT": other
   "Owner": other
   "PLAINTIFF": other
-  "PLAINTIFF/CREDITOR": other
+  "PLAINTIFF/CREDITOR": creditor
   "PUBLIC": other
-  "PURCHASER": other
+  "PURCHASER": grantee
   "PURCHASER/PUBLIC": other
   "SECURED PARTY": other
-  "SELLER": other
+  "SELLER": grantor
   "SIGNATURE": other
   "SIGNATURE/BORROWER": other
-  "SIGNATURE/GRANTOR": other
+  "SIGNATURE/GRANTOR": grantor
   "SIGNATURE/LENDER": other
   "SIGNATURE/OWNER": other
   "Signature": other
   "Signatures": other
-  "TRUSTEE": other
+  "TRUSTEE": trustee
   "TRUSTEE/LENDER": other
   "Taxpayer or Debtor": other
   "WIFE": other

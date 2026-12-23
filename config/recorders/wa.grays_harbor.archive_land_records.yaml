@@ -17,7 +17,10 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
-#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER);
+#  - upper-case party labels read on 2026-12-23 from live rows: a label naming one role takes it, as its
+#    mixed-case twin does; one naming two sides or a plain signer stays other;
+#    BUYER is the borrower on a deed of trust and other on a notice of trustee sale.
 platform: wa_digital_archives
 source_id: wa.grays_harbor.archive_land_records
 name: "Grays Harbor County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -43,20 +46,20 @@ terms:
 party_roles:
   "ATTORNEY/CURRENT SELLER": other
   "BENEFICIARY/TRUSTEE": other
-  "BORROWER": other
-  "BUYER": other
-  "CREDITOR": other
-  "DEBTOR": other
+  "BORROWER": borrower
+  "BUYER": grantee
+  "CREDITOR": creditor
+  "DEBTOR": debtor
   "DEFENDANT": other
   "Grantee": grantee
   "Grantor": grantor
   "LENDER": lender
-  "LESSEE": other
-  "LESSOR": other
+  "LESSEE": grantee
+  "LESSOR": grantor
   "OTHER LISTED PARTIES": other
   "PLAINTIFF": other
   "PUBLIC": other
-  "SELLER": other
+  "SELLER": grantor
   "SIGNATURE": other
   "SUBORDINATOR/BORROWER": other
   "TRUSTEE/LENDER": other
@@ -64,7 +67,7 @@ codes:
   "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Covenants": {name: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
-  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"BUYER": borrower}}
   "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
   "Federal Tax Lien": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "Judgment": {name: "Judgment", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
@@ -73,7 +76,7 @@ codes:
   "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Notice Of Intent To Forfeit": {name: "Notice Of Intent To Forfeit", doc_type: OTHER, grantors: other, grantees: other}
-  "Notice Of Trustees Sale": {name: "Notice Of Trustees Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Notice Of Trustees Sale": {name: "Notice Of Trustees Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other, parties: {"BUYER": other}}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}

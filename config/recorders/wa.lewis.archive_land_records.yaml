@@ -17,7 +17,10 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
-#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER);
+#  - upper-case party labels read on 2026-12-23 from live rows: a label naming one role takes it, as its
+#    mixed-case twin does; one naming two sides or a plain signer stays other;
+#    GRANTOR is other on RESIGNATION AND APPOINTMENT (mixed lenders and borrowers).
 platform: wa_digital_archives
 source_id: wa.lewis.archive_land_records
 name: "Lewis County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -42,7 +45,7 @@ terms:
   owner_decision: "2026-12-18: owner chose to add a year-precision recorded date (instrument_year, V0059) for the archive's year-dated index. 2026-12-22: owner ruled the results page's link-click reCAPTCHA v3 script is not a gate (docs/sources/access-rulings.md)"
 party_roles:
   "GRANTEE": grantee
-  "GRANTOR": other
+  "GRANTOR": grantor
   "Grantor": grantor
 codes:
   "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -55,7 +58,7 @@ codes:
   "NOTICE OF INTENT TO FORFEIT": {name: "NOTICE OF INTENT TO FORFEIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF TRUSTEE SALE": {name: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
-  "RESIGNATION AND APPOINTMENT": {name: "RESIGNATION AND APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION AND APPOINTMENT": {name: "RESIGNATION AND APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other, parties: {"GRANTOR": other}}
   "Sewer Water Lien": {name: "Sewer Water Lien", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "TITLE ELIMINATION": {name: "TITLE ELIMINATION", doc_type: OTHER, grantors: other, grantees: other}
