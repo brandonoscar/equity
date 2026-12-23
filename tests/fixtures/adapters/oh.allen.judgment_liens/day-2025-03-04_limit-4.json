@@ -1,0 +1,46 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "$2,094.25",
+     "Cost": "$162.00",
+     "Interest": "8%",
+     "Per": "ANNUM FROM DATE OF JUDGMENT"
+    }
+   ],
+   "docket_released": [
+    "11/24/2025"
+   ],
+   "filed": "03/04/2025",
+   "lien": {
+    "Court": "23CVF02881",
+    "Rendered Date": "04/10/2024"
+   },
+   "number": "JD 2025 0135",
+   "parties": [
+    {
+     "address": [
+      "6528 TEST ST",
+      "4401 TEST ST",
+      "GREENVILLE , SC 29601"
+     ],
+     "name": "TESTOWNER F88FF3 LLC",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "6517 TEST ST",
+      "BLUFFTON , OH 45817"
+     ],
+     "name": "TESTOWNER 76CA80",
+     "role": "debtor"
+    }
+   ],
+   "status": "CASE CLOSED",
+   "type": "CERTIFICATE OF JUDGEMENT"
+  }
+ ],
+ "day": "2025-03-04",
+ "listed": 1
+}

@@ -179,7 +179,7 @@ class _MSHA(Adapter):
         return self._zips[name]
 
     def health(self) -> HealthReport:
-        now = datetime.now(UTC)
+        now = self.client.now()
         try:
             resp = self.client.get(PAGE)
         except (OSError, RuntimeError) as exc:
@@ -334,7 +334,7 @@ class MSHAAssessedPenalties(_MSHA):
         places = {m["MINE_ID"]: {k: m[k] for k in ("STATE", "FIPS_CNTY_CD") if k in m}
                   for m in zip_rows(self.small_zip("Mines.zip")[0], MINE_KEEP)
                   if m.get("MINE_ID")}  # fmt: skip
-        at = datetime.now(UTC)
+        at = self.client.now()
         if limit is not None:
             zf = remote_zip(self.client, self.URL)
             cases = self._cases(zf, at.date(), limit)
