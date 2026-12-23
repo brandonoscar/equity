@@ -670,3 +670,6 @@ co.el_paso.tax_lien_sale:
 
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
+
+co.park.county_held_tax_liens:
+  min_interval_s: 2.5

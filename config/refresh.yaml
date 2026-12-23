@@ -193,6 +193,7 @@ rules:
             md.mhic.guaranty_fund_awards, ny.nyc.hpd_hwo_charges, ny.nyc.hpd_omo_charges,
             co.alamosa.county_held_tax_liens, co.arapahoe.county_held_tax_liens,
             co.clear_creek.county_held_tax_liens, co.el_paso.county_held_tax_liens,
+            co.park.county_held_tax_liens,
             fl.palm_beach.county_held_certificates, fl.sarasota.county_held_certificates]
     every_hours: 168
     mode: rebuild

@@ -124,6 +124,7 @@ HELD = {
     "co.arapahoe.county_held_tax_liens": ("08005", "amount", "pin"),
     "co.clear_creek.county_held_tax_liens": ("08019", "amount", "pin"),
     "co.el_paso.county_held_tax_liens": ("08041", "amount", "schedule"),
+    "co.park.county_held_tax_liens": ("08093", None, "parcel_id"),
 }
 
 

@@ -1,0 +1,46 @@
+source_id: co.park.county_held_tax_liens
+state: CO
+county_fips: "08093"
+# Park County CO treasurer's county-held tax liens: tax lien certificates struck off to the
+# county at its November sales because no bidder took them, still open on the posted list. A
+# text PDF, one line per certificate: number, assessor account, date of the certificate and
+# address. No owner and no amount is printed. The parcel number comes from the state's public
+# parcel layer by account. 26 numbers are printed on two accounts each, so a row is a number and
+# an account. Each certificate is dated by its own date.
+api: pdf
+url: https://www.parkcountyco.gov/DocumentCenter/View/441
+header: Certificate
+pdf_blocks:
+  start: '^\s*(?:19|20)[0-9]{2}-[0-9]{5}'
+  run_sep: ' '
+  line_sep: ' // '
+  fields:
+    certificate: '^\s*((?:19|20)[0-9]{2}-[0-9]{5})\b'
+    account: '\b([RM][0-9]{7})\b'
+    sale_date: '\b([0-9]{2}/[0-9]{2}/[0-9]{2})\b'
+    situs: '[0-9]{2}/[0-9]{2}/[0-9]{2}\s+(.*?)\s*(?://|$)'
+  require: [certificate, account, sale_date]
+us_short_dates: [sale_date]
+enrich:
+  arcgis: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+  key: account
+  field: account
+  columns: [parcel_id]
+  where: "countyFips IN ('093', '93')"
+  unique: true
+date_field: sale_date
+uid: [certificate, account]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Park County tax lien certificate held by the county (unsold at the tax lien sale)
+parties:
+  - {role: creditor, const: Park County (county-held tax lien), person_names: false}
+tax_sale_events:
+  - {stage: struck_off, date: sale_date, certificate: certificate}
+parcel: {kind: pin, field: parcel_id, county_fips: "08093"}
+extra_pii: [situs]
+terms:
+  url: https://www.parkcountyco.gov/429/Policies-Disclaimers
+  summary: "Park County CO treasurer's public document on the county's CivicPlus site, no login, CAPTCHA or fee. The Policies and Disclaimers page covers visitor data, accuracy and links; nothing on automated access, copying or reuse. robots.txt disallows admin and search paths, not /DocumentCenter."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
