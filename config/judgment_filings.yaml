@@ -139,3 +139,8 @@ sources:
   or.polk.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}  # code ASJ, spelt as listed
   or.wasco.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   or.yamhill.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}
+  # Assignments only (rule version 2); the judgments themselves wait on the owner, as each
+  # recorder config says. Stored by type name (cogov_index, edoctec_webforms, helion_drr).
+  ok.canadian.recorder_index: {Assignment of Statement of Judgement: assignment}  # code ASJ
+  tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
