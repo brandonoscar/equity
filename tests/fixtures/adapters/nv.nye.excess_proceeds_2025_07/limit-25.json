@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "apn": "030-231-20",
+   "excess": "$117.46",
+   "legal": "T19S R53E S9&10 U.2 B.65 L.20 .152AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$3,500.00",
+   "property_address": "8254 TEST ST"
+  },
+  {
+   "apn": "030-271-09",
+   "excess": "$84.04",
+   "legal": "T19S R53E S10 U.2 B.79 L.39 .124AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$2,950.00",
+   "property_address": "5336 TEST ST"
+  },
+  {
+   "apn": "030-271-15",
+   "excess": "$219.85",
+   "legal": "T19S R53E S10 U.2 B.79 L.33 .124AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$3,000.00",
+   "property_address": "6614 TEST ST"
+  },
+  {
+   "apn": "030-272-27",
+   "excess": "$362.09",
+   "legal": "T19S R53E S10 U.2 B.80 L.41 .124AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$2,650.00",
+   "property_address": "1930 TEST ST"
+  },
+  {
+   "apn": "030-292-15",
+   "excess": "$157.91",
+   "legal": "T19S R53E S10 U.2 B.92 L.18 .124AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$2,800.00",
+   "property_address": "2906 TEST ST"
+  },
+  {
+   "apn": "031-224-16",
+   "excess": "$2,153.82",
+   "legal": "T19S R53E S17 U.3 B.11 L.14 .230AC CALVADA VALLEY NORTH",
+   "minimum_bid": "$2,700.00",
+   "property_address": "1110 TEST ST"
+  }
+ ],
+ "url": "https://www.nyecountynv.gov/DocumentCenter/View/50800/July-2025-Online-Auction-Excess-Proceeds-PDF-"
+}

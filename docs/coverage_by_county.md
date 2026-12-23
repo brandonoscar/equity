@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1600). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1602). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -45,7 +45,7 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
-| NV | 17 | 10 | 23 | 0 | parcels (3), recorder (4), sales (2), court (2), tax (2), other (10) | — |
+| NV | 17 | 10 | 25 | 0 | parcels (3), recorder (4), sales (2), court (2), tax (2), other (12) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
@@ -227,9 +227,9 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | San Bernardino County | 06071 | Parcels / owners | `ca.sanbernardino.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Bernardino County | 06071 | Court cases | `ca.san_bernardino.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | San Diego County | 06073 | Parcels / owners | `ca.sandiego.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| San Diego County | 06073 | Tax | `ca.san_diego.tax_deeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| San Diego County | 06073 | Tax | `ca.san_diego.tax_deeds` | bulk | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.code_enforcement` | bulk | free | by hand |  |  |  |  |  |
-| San Diego County | 06073 | Other | `ca.san_diego.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| San Diego County | 06073 | Other | `ca.san_diego.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.short_term_rentals` | bulk | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Sales / transfers | `ca.san_francisco.last_sale` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | San Francisco County | 06075 | Court cases | `ca.san_francisco.eviction_notices` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1014,6 +1014,8 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | Lyon County | 32019 | Parcels / owners | `nv.lyon.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Nye County | 32023 | Tax | `nv.nye.delinquent_taxes` | html | free | every 168 h, append |  |  |  |  |  |
 | Nye County | 32023 | Other | `nv.nye.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Nye County | 32023 | Other | `nv.nye.excess_proceeds_2025_07` | bulk | free | by hand |  |  |  |  |  |
+| Nye County | 32023 | Other | `nv.nye.excess_proceeds_2025_10` | bulk | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Parcels / owners | `nv.washoe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Sales / transfers | `nv.washoe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Washoe County | 32031 | Other | `nv.washoe.excess_proceeds` | bulk | free | every 24 h, listing |  |  |  |  |  |

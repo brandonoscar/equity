@@ -769,6 +769,16 @@ def test_nye_excess_proceeds_fixture() -> None:
     assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
 
 
+def test_nye_2025_excess_lists_print_a_minimum_bid_not_a_price() -> None:
+    want = {"2025_07": (6, "2025-08-11", "3095.17"), "2025_10": (4, "2025-11-19", "14830.02")}
+    for tag, (n, day, total) in want.items():
+        out = _fixture_rows(f"nv.nye.excess_proceeds_{tag}")
+        inst = [r for t, r in out if t == "instrument"]
+        assert len(inst) == n and str(sum(r["principal_amount"] for r in inst)) == total
+        assert {str(r["recorded_on"]) for r in inst} == {day}
+        assert all(r["consideration"] is None for r in inst)
+
+
 def test_inyo_auction_list_keeps_no_half_read_names() -> None:
     # read after the list date: an event dated later than the read is not stored
     out = _fixture_rows("ca.inyo.tax_auction", datetime(2026, 12, 23, tzinfo=UTC))
