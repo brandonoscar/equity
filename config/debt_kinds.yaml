@@ -625,6 +625,7 @@ sources:
   ny.erie.in_rem_delinquent_taxes: tax_lien
   ks.sedgwick.delinquent_real_estate: tax_delinquency
   ia.benton.delinquent_taxes: tax_delinquency
+  ia.dubuque.delinquent_taxes: tax_delinquency
   ia.johnson.delinquent_taxes: tax_delinquency
   ia.woodbury.delinquent_taxes: tax_delinquency
   il.lake.delinquent_taxes: tax_delinquency
