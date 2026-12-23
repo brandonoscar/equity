@@ -18,9 +18,14 @@
 # ASSIGNMENT or RENEWAL code, which also covers mortgages and leases, is not listed). Such a
 # document gives a filing only for the judgment it cites through an instrument_ref of its own
 # source (renewal, revival: extends; assignment: assigns), judgment_uid = the cited record;
-# a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links)
-# and Delta (ASSIGNJDG, ref assigns) write those refs; Orange and San Mateo do not (their
-# codes carry no ref), so their renewals and assignments are listed but give no row yet.
+# a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links),
+# the Tyler Self-Service counties' ASSIGNMENT OF JUDGMENT codes (Delta ASSIGNJDG, Ector,
+# Kaufman, Lamar, Randall, Winkler and Navarro ASJ, Mills JUDGE, Yuma JDA, Ada 335, Orleans
+# JUDGASGN, Garfield ASJUDGE) and the Helion Oregon counties' (Harney, Klamath, Lincoln,
+# Polk, Wasco, Yamhill) write those refs (ref assigns: the document's related documents);
+# Orange and San Mateo do not (their codes carry no ref), so their renewals and assignments
+# are listed but give no row yet. Partial assignments (Ector, Kaufman, Lamar, Randall,
+# Winkler PAJ) stay out (below).
 #
 # Satisfactions and releases are not listed: no index here cites the judgment a SAT or REL
 # document ends (SAT and REL also cover mortgages), so they cannot be tied to one filing.
@@ -63,15 +68,15 @@ sources:
                                  Abstract of Judgment: abstract}
   tx.andrews.recorder_index: {ABSTRACT JUDGMENT: abstract,
     ABSTRACT JUDGMENT (Land Record): abstract}
-  tx.ector.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.kaufman.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.lamar.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.mills.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.navarro.recorder_index: {ABSTRACT JUDGEMENT: abstract}
+  tx.ector.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
+  tx.kaufman.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
+  tx.lamar.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
+  tx.mills.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT JUDGMENT: assignment}
+  tx.navarro.recorder_index: {ABSTRACT JUDGEMENT: abstract, ASGMT JUDGEMENT: assignment}
   tx.palo_pinto.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.randall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.randall.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
   tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
-  tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
   tx.wood.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # eDocTec PublicRecords (Texas): abstracts of judgment as each county's type list names them.
   tx.camp.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
@@ -167,3 +172,11 @@ sources:
   # side, no legal description. Some decrees may be of another kind (divorce, title); the
   # index does not say which, so a filing here claims a recorded decree, not a money judgment.
   tn.shelby.recorder_index: {COURT DECREE: certified_copy}
+  # Assignments of a judgment only (rule version 2: a filing of the record each cites, by
+  # ref assigns; no lien is claimed for the cited document). Which other recorded documents
+  # are judgment liens in Arizona is still the owner's call.
+  az.yuma.recorder_index: {JUDGMENT ASSIGN.: assignment}  # code JDA
+  or.klamath.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
+  ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
+  tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}

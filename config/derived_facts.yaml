@@ -183,6 +183,135 @@ residential_land_use:
   mi.oakland.parcels: *michigan_stc
   mi.ottawa.parcels: *michigan_stc
 
+  # Pennsylvania counties assess under their own land use code lists (no statewide table), so
+  # each source is mapped from its own published codes. York: the LUC field's coded-value
+  # domain on the York County Planning Commission layer (the table URL; read 2026-12-22).
+  # Residential: 101-108 houses and townhouses, 109 cabin, 111 residence and mobile home, 112
+  # residence on retirement property, 113/118/119 condominium and planned-community units,
+  # 114-116 single-wide, double-wide and converted mobile homes, 122/123 two and three family,
+  # 201 house converted to apartments, 211/212 apartments, 216 subsidized housing, 601/602/606
+  # exempt residential and apartments, 921 rural residence with acreage. Manufactured homes:
+  # 111, 114, 115, 116. Not dwellings: vacant land, 117 vacant space in a mobile home park,
+  # common areas, 202 retirement-community apartments, 205 boarding houses, 220 mobile home
+  # parks, hotels. Unknown (the label does not say a dwelling): 110 residence with commerce,
+  # 121 bed and breakfast, 188/189/198/199 splits, delinquent and under construction, 309 and
+  # 319 residence on commercial land / mixed, 372 row with apartments above, 607 exempt
+  # veterans, 699/999 new construction, 909 cabins on farm.
+  pa.york.parcels:
+    residential: '101|102|103|104|105|106|107|108|109|111|112|113|114|115|116|118|119|122|123|201|211|212|216|601|602|606|921'
+    manufactured_home: '111|114|115|116'
+    published: '100|101|102|103|104|105|106|107|108|109|111|112|113|114|115|116|117|118|119|122|123|124|125|126|130|150|197|200|201|202|205|211|212|215|216|220|250|299|300|301|303|304|305|310|312|314|315|316|321|323|325|326|327|328|329|330|331|332|333|334|335|336|337|338|339|340|342|344|345|346|347|348|349|350|351|352|353|354|355|356|357|359|360|361|362|363|364|365|366|367|368|369|371|373|374|375|376|380|381|382|383|384|385|386|387|388|389|390|391|393|396|397|499|500|502|503|504|505|506|507|508|511|512|514|515|516|518|521|522|523|524|525|526|529|531|532|533|534|535|536|541|543|544|545|546|547|548|549|550|599|600|601|602|603|604|605|606|608|610|611|612|613|614|620|621|622|623|624|630|636|640|641|650|660|661|662|663|664|665|669|670|680|681|682|686|690|691|692|695|696|700|705|708|710|711|715|720|725|730|735|740|745|750|900|901|902|910|911|912|913|914|915|916|917|918|919|920|921|922|923|930'
+    table: https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/FeatureServer/0
+  # Cumberland prints the label with the code ('Residential 1 Family (101)'): classified by the
+  # code in parentheses, as the county's own labels on the layer define it (table URL; distinct
+  # values read 2026-12-22). Residential: 101-104 one to four family, 107 condominium (fee
+  # simple), 108 mobile home, 111 apartment over a garage, 121 seasonal dwelling, 202
+  # residence converted to 5+ apartments, 211/212/214 apartments. Manufactured home: 108.
+  # Not dwellings: 100 vacant, 106/130 common elements, 110 unsound residential structure, 302
+  # mobile home park, 316-318 nursing, retirement and boarding homes. Unknown: 105/319 mixed,
+  # 112/115/117/124/126/128 farm, mountain and Clean & Green land with buildings, 131 planned
+  # community (fee simple), 201/301 residence on apartment or commercial land, 313 bed and
+  # breakfast, 614 veteran exempt.
+  pa.cumberland.parcels:
+    residential: '.* \((101|102|103|104|107|108|111|121|202|211|212|214)\)'
+    manufactured_home: '.* \((108)\)'
+    published: '.* \((100|101|102|103|104|106|107|108|109|110|111|113|116|118|121|123|125|127|129|130|132|133|200|202|211|212|214|300|302|303|304|312|314|315|316|317|318|320|321|322|323|324|325|327|330|331|332|333|334|335|336|337|339|341|342|344|345|346|347|348|349|351|352|353|354|355|356|357|361|362|363|365|367|369|370|371|373|374|381|382|383|388|389|391|392|393|394|395|396|397|398|399|400|401|402|414|415|416|418|419|424|426|429|431|433|434|436|440|441|443|445|448|449|451|452|453|454|456|457|458|459|460|461|466|467|469|600|601|602|603|604|607|608|610|611|612|613|620|640|660|670|680|690|700|701|702|703|704|705|706|707|710|721|722|723)\)'
+    table: https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+
+  # Georgia counties use their own property class / land use lists. Clayton: LANDUSEC with its
+  # LANDUSED label on the Tax Assessor layer (table URL; distinct pairs read 2026-12-22).
+  # Residential: 101-105 one to five family, 106/110 condominium, 107 townhouse, 208 co-ops,
+  # 210 small apartment, 2A1-2D1 garden apartments, 289 low income housing tax credit, 614
+  # single family (institutional), 622 single family (parsonage). No code names a manufactured
+  # home (213 is a mobile home park: not a dwelling). Unknown: 114 residential land with
+  # leasehold, 201/301 residential on apartment or commercial land, 319 mixed, 9999 'Unknown'.
+  ga.clayton.parcels:
+    residential: '101|102|103|104|105|106|107|110|208|210|289|2A1|2B1|2C1|2D1|614|622'
+    published: '100|101|102|103|104|105|106|107|109|110|111|112|113|166|188|200|208|210|212|213|252|253|254|255|256|289|2A1|2B1|2C1|2D1|300|309|310|311|312|313|314|318|320|321|325|326|327|330|331|332|333|335|336|337|338|339|341|342|344|345|346|347|348|349|350|351|354|355|356|361|362|364|366|367|368|369|370|372|373|375|376|383|388|389|390|391|393|394|395|396|397|398|3A3|3A4|3B3|3B4|3C3|3D3|400|401|405|406|407|413|421|433|451|459|500|600|601|609|610|611|612|613|614|618|620|621|622|625|630|640|650|660|670|680|690|691|692|699|701|702|703|704|711|799|888'
+    table: https://gis.claytoncountyga.gov/server/rest/services/TaxAssessor/Parcels/MapServer/0
+  # Gwinnett: PROPCLAS with its PCDESC label (table URL; distinct pairs read 2026-12-22).
+  # Residential: 101 SFR, 102 duplex, 103 triplex, 106 condominium, 107 townhome, 108 mobile
+  # home, 202/203 duplex and triplex on commercial, 204 quadraplex, 211/212/214 apartments, 621
+  # parsonage SFR. Manufactured home: 108. Unknown: 105 mixed, 110 salvage value building, 111
+  # mobile home land, 112/117/125/151 improved conservation, sensitive, agricultural and
+  # county-line parcels, 197 percentaged dwelling, 198/199 under construction, 301 residential
+  # improvement on commercial land, 605/615/699 exemption codes, and the owner codes 626-691
+  # (a government or authority as owner says nothing of the use).
+  ga.gwinnett.parcels:
+    residential: '101|102|103|106|107|108|202|203|204|211|212|214|621'
+    manufactured_home: '108'
+    published: '100|101|102|103|106|107|108|109|113|115|119|120|122|123|124|140|141|150|202|203|204|211|212|213|214|252|253|254|255|256|257|299|300|303|316|320|321|322|325|329|331|332|336|337|340|341|342|343|344|345|346|347|348|349|351|353|354|355|356|361|362|365|367|368|369|370|371|373|374|375|381|382|383|385|387|388|390|391|392|395|396|397|398|399|401|412|459|500|501|506|520|600|601|610|611|612|613|620|621|634|637|640|670|700|701|702|703|706|710|711|799'
+    table: https://services3.arcgis.com/RfpmnkSAQleRbndX/arcgis/rest/services/FYT_Owner_Data/FeatureServer/1
+
+  # South Carolina counties use their own codes. Lexington: PropTypeCode with its PropTypeDesc
+  # label (table URL; distinct pairs read 2026-12-22). Residential: 1001 residential improved,
+  # 1008 duplex, 1009 triplex, 1010 townhouse, 1040 condominium, 1041 apartment (units > 4),
+  # 1070 legal residence in a commercial zoned area, 1072 detitled mobile home, 1077
+  # quadraplex, 1085 mobile home combined with the real estate record. Manufactured homes:
+  # 1072, 1085. Not dwellings: 0xxx unimproved, 1012 home for the elderly, 1037 mobile home
+  # park, 1061 commercial built as residential, 1071 mobile home used as an office. Unknown:
+  # 1000 building only, 1002 rural and 1004 lakefront improved, 1079 work/live, every 11xx
+  # 'multi use' code, 0070, Department of Revenue codes, 9200 disabled veteran, 9340, 9506,
+  # 9512, 9516, 9522.
+  sc.lexington.parcels:
+    residential: '1001|1008|1009|1010|1040|1041|1070|1072|1077|1085'
+    manufactured_home: '1072|1085'
+    published: '0001|0002|0003|0004|0005|0011|0089|1001|1003|1008|1009|1010|1011|1012|1013|1015|1016|1017|1018|1019|1020|1021|1022|1024|1025|1026|1027|1028|1029|1030|1032|1033|1034|1035|1036|1037|1038|1039|1040|1041|1042|1043|1044|1045|1046|1047|1048|1049|1050|1051|1052|1053|1055|1056|1057|1058|1059|1060|1061|1062|1063|1064|1065|1066|1067|1068|1069|1070|1071|1072|1073|1074|1075|1076|1077|1078|1085|1089|9000|9100|9300|9301|9302|9303|9305|9306|9400|9401|9500|9501|9502|9503|9504|9505|9507|9508|9509|9510|9511|9513|9517|9518|9519|9520|9521|9600|9601|9602|9603|9604|9605|9607|9608|9609|9700|9701|9702|9703|9704|9705|9706|9707|9708|9709|9710|9711|9712|9713|9714|9800|9801|9802'
+    table: https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4
+  # York (SC): LandUse with its LandUseDesc label (table URL; distinct pairs read 2026-12-22).
+  # Residential: RI residential improved, RIO residential improved owner-occupied (as Michigan
+  # 401 'residential improved'). Not: RV/RVDD/RVNV residential vacant, commercial,
+  # manufacturing and SCDOR-assessed codes. Unknown: RIL, RIOZ, the exempt (EI, EIG, ES, EV,
+  # EVG) and farm-use (FUC, FUV) codes, any of which may hold a home.
+  sc.york.parcels:
+    residential: 'RI|RIO'
+    published: 'CI|CV|CVNV|MI|RI|RIO|RV|RVDD|RVNV|SCDF|SCDM|SCDU'
+    table: https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Parcels/FeatureServer/0
+
+  # California assessors each publish their own use codes. Alameda: the Assessor's Use Code
+  # list (table URL, read 2026-12-22); the layer prints the three-digit codes with a leading 0
+  # ('0700'). Residential: 0600/0700 mobile home on SFR or rural land / in a park, 1100-1160 and
+  # 1200-1300 single family, 1400-1440 duet, 1500-1545 townhouse, 1600-1640 detached site
+  # condominium, 1800-1860 planned development homes, 1900 manufactured home on a permanent
+  # foundation, 1901 modular, 2100-2900 two to four units, 5100 rural homesite, 5200 mobile
+  # homes on a rural home site, 7100/7200 five or more units, 7300-7345 condominium units
+  # (live/work excepted), 7400/7430 cooperatives, 7500 restricted residential income, 7700
+  # multiple residential (5+), 7800 residential high-rise. Manufactured homes: 0600, 0700,
+  # 1900, 2900, 5200. Not dwellings: vacant land, common areas, 1101 care facility, 1700
+  # boarding house, 7600 fraternities, 7701 assisted living, 7900 church home, 9100 mobile home
+  # park. Unknown: 0750 floating home, 0900/0940 partially complete, 1120/1130 residential
+  # improvements on commercial or industrial land, 1950/4240/7301/7321/7341 live/work,
+  # 7705/7706 apartments with commercial units, 9999 intergenerational transfers.
+  ca.alameda.parcels:
+    residential: '0600|0700|1100|1140|1150|1160|1200|1201|1300|1400|1420|1430|1440|1500|1505|1520|1525|1530|1535|1540|1545|1600|1620|1630|1640|1800|1820|1830|1840|1850|1860|1900|1901|2100|2200|2300|2400|2440|2500|2501|2502|2541|2542|2600|2700|2800|2900|5100|5200|7100|7200|7300|7302|7305|7320|7322|7325|7330|7335|7340|7342|7345|7400|7430|7500|7700|7800'
+    manufactured_home: '0600|0700|1900|2900|5200'
+    published: '0300|0400|0500|0600|0700|0800|0840|1000|1040|1100|1101|1140|1150|1160|1166|1190|1200|1201|1300|1400|1420|1430|1440|1500|1505|1520|1525|1530|1535|1540|1545|1590|1595|1600|1620|1630|1640|1690|1700|1800|1820|1830|1840|1850|1860|1890|1900|1901|2100|2200|2300|2400|2440|2500|2501|2502|2541|2542|2600|2700|2800|2900|3000|3100|3120|3200|3300|3400|3500|3600|3605|3610|3620|3700|3701|3702|3703|3704|3705|3800|3900|3990|4000|4100|4101|4102|4103|4191|4200|4201|4202|4205|4300|4400|4500|4600|4601|4700|4800|4900|5000|5100|5200|5300|5400|5500|5600|5700|5800|5900|6000|6001|6100|6200|6300|6400|6500|6590|6600|6700|6800|6850|7000|7040|7090|7100|7200|7300|7302|7305|7320|7322|7325|7330|7335|7340|7342|7345|7390|7391|7392|7395|7400|7430|7500|7600|7700|7701|7790|7800|7900|8000|8100|8200|8300|8400|8500|8600|8700|8800|8801|8802|8900|8901|9000|9100|9200|9300|9301|9400|9401|9405|9491|9500|9600|9700|9800|9801|9802|9900|9901|9902|9905|9910'
+    table: https://propinfo.acgov.org/UseCodeList
+  # Los Angeles: the Assessor's use code; the roll layer prints each code's meaning in its own
+  # UseType / UseCodeDescChar1-3 fields (table URL; read 2026-12-22): first character 0
+  # 'Residential', second the use (1 single family residence, 2 duplex or two units, 3 three
+  # units, 4 four units, 5 five or more units or apartments, 7 manufactured home, 8 rooming /
+  # boarding house, 9 manufactured home park), fourth V vacant (UseType VAC); first character
+  # 1-2 commercial, 3 industrial, 4 irrigated farm, 5 dry farm, 6 recreational, 7
+  # institutional, 8 miscellaneous. Residential: 01-05 and 07 not vacant. Manufactured home:
+  # 07. Unknown: 06 (no label), third character T (wireless communication tower), and codes
+  # not four characters long.
+  ca.losangeles.parcels:
+    residential: '0[1-57][0-9A-SU-Z][0-9A-UW-Z]'
+    manufactured_home: '07[0-9A-SU-Z][0-9A-UW-Z]'
+    published: '0[1-57-9][0-9A-SU-Z][0-9A-Z]|[1-8][0-9A-Z]{3}'
+    table: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Assessor%20Parcel%20Data%20Roll%202026/FeatureServer/0
+
+  # Louisiana. Lafayette: Land_Use_Code with its Land_Use_Desc label on the Lafayette
+  # Consolidated Government parcel layer (table URL; distinct pairs read 2026-12-22); the code
+  # is printed with a trailing comma ('R, '). Residential: R single family, S medium density,
+  # T high density. Not: commercial, agricultural, civic, educational, industrial, lodging,
+  # office, preservation, utility, vacant and right-of-way. Unknown: M mixed use.
+  la.lafayette.parcels:
+    residential: '[RST],?'
+    published: '[12ACDEILOPRSTUVY],?'
+    table: https://maps.lafayettela.gov/arcgis/rest/services/BaseLayers/LCG_Parcels_with_CAMA_Data_View/FeatureServer/0
+
 # How each deed source prints a person's name, for the surname in grantee_shares_surname
 # when the name has no comma (with a comma the surname is the text before it): last_first
 # ("SMITH JOHN A": the first word), first_last ("JOHN A SMITH": the last word) or

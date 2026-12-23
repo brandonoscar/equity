@@ -1,0 +1,28 @@
+# Meigs County (OH) Clerk of Courts: certificates of judgment and state tax liens on the clerk's
+# CourtView eServices search (https://meigseaccess.com/eservices/). Read by
+# src/equity/adapters/courtview_eservices.py (see its docstring).
+#
+# The home page says records before January 1996 are at the clerk's office only. The server
+# drops a connection now and then.
+platform: courtview
+source_id: oh.meigs.judgment_liens
+county: Meigs
+fips: "39105"
+base_url: https://meigseaccess.com/eservices/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+health_day: 2023-06-09
+# The search form's case type codes. name: the type as the case page prints it. State tax liens
+# and state certificates are claims of the state, so their judgment_type is other.
+case_types:
+  "CJ": {name: CERTIFICATE OF JUDGMENT, judgment_type: money}
+  "SCJ": {name: STATE CERTIFICATE OF JUDGMENT, judgment_type: other}
+  "STL": {name: STATE TAX LIEN, judgment_type: other}
+terms:
+  url: https://meigseaccess.com/eservices/
+  summary: "Meigs County OH Clerk of Courts CourtView eServices public search, by case type and file date: free, no login, CAPTCHA, key or account. The home page's notice only disclaims accuracy and liability; it names no limit on automated access, reuse or commercial use. meigseaccess.com/robots.txt answers HTTP 404 (no rules). Dates of birth, attorneys, images and docket text are not kept."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

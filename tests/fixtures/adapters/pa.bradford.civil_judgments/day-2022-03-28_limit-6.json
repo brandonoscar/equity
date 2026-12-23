@@ -1,0 +1,209 @@
+{
+ "cases": [
+  {
+   "defendants": [
+    {
+     "address": [
+      "429 TEST ST",
+      "ATHENS, PA 18810-9364 UNITED STATES"
+     ],
+     "name": "TESTOWNER 4D9348"
+    },
+    {
+     "address": [
+      "429 TEST ST",
+      "ATHENS, PA 18810-9364 UNITED STATES"
+     ],
+     "name": "TESTOWNER AC506D"
+    }
+   ],
+   "id": "104821",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$9,495.27",
+     "date": "3/28/2022 2:48:28 PM",
+     "defendant": "TESTOWNER 4D9348",
+     "docket_type": "",
+     "id": "74104",
+     "plaintiff": "TESTOWNER A800EC",
+     "satisfied": "1/18/2023"
+    },
+    {
+     "amount": "$9,495.27",
+     "date": "3/28/2022 2:48:58 PM",
+     "defendant": "TESTOWNER AC506D",
+     "docket_type": "",
+     "id": "74105",
+     "plaintiff": "TESTOWNER A800EC",
+     "satisfied": "1/18/2023"
+    }
+   ],
+   "number": "2022TL0021",
+   "opened": "3/28/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "6425 TEST ST",
+      "5749 TEST ST",
+      "HARRISBURG, PA 17128-0948 UNITED STATES"
+     ],
+     "name": "TESTOWNER A800EC"
+    }
+   ],
+   "type": "CERTIFIED TAX LIEN W/PRE-PAID SATISFACTION FEE FILED"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "1517 TEST ST",
+      "TOWANDA, PA 18848-1611 UNITED STATES"
+     ],
+     "name": "TESTOWNER 3B59F7 LLC"
+    }
+   ],
+   "id": "104823",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$9,674.78",
+     "date": "3/28/2022 3:41:33 PM",
+     "defendant": "TESTOWNER 3B59F7 LLC",
+     "docket_type": "",
+     "id": "74106",
+     "plaintiff": "TESTOWNER A800EC",
+     "satisfied": "5/31/2022"
+    }
+   ],
+   "number": "2022TL0022",
+   "opened": "3/28/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "6425 TEST ST",
+      "5749 TEST ST",
+      "HARRISBURG, PA 17128-0948 UNITED STATES"
+     ],
+     "name": "TESTOWNER A800EC"
+    }
+   ],
+   "type": "CERTIFIED TAX LIEN W/PRE-PAID SATISFACTION FEE FILED"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "6767 TEST ST",
+      "WYALUSING, PA 18853-8356 UNITED STATES"
+     ],
+     "name": "TESTOWNER DF9EB9"
+    }
+   ],
+   "id": "104824",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$3,808.34",
+     "date": "3/28/2022 3:46:29 PM",
+     "defendant": "TESTOWNER DF9EB9",
+     "docket_type": "",
+     "id": "74107",
+     "plaintiff": "TESTOWNER A800EC",
+     "satisfied": "7/7/2022"
+    }
+   ],
+   "number": "2022TL0023",
+   "opened": "3/28/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "6425 TEST ST",
+      "5749 TEST ST",
+      "HARRISBURG, PA 17128-0948 UNITED STATES"
+     ],
+     "name": "TESTOWNER A800EC"
+    }
+   ],
+   "type": "CERTIFIED TAX LIEN W/PRE-PAID SATISFACTION FEE FILED"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "1878 TEST ST",
+      "ATHENS, PA 18810-1817 UNITED STATES"
+     ],
+     "name": "TESTOWNER D006A6"
+    }
+   ],
+   "id": "104826",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$9,110.48",
+     "date": "3/28/2022 4:15:50 PM",
+     "defendant": "TESTOWNER D006A6",
+     "docket_type": "",
+     "id": "74108",
+     "plaintiff": "TESTOWNER 8E4493",
+     "satisfied": "5/31/2024"
+    }
+   ],
+   "number": "2022JG0271",
+   "opened": "3/28/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "1048 TEST ST",
+      "3124 TEST ST",
+      "EATONTOWN, NJ 07724 UNITED STATES"
+     ],
+     "name": "TESTOWNER 74EAE8 NA"
+    }
+   ],
+   "type": "TRANSCRIPT OF JUDGMENT FROM DISTRICT JUSTICE OFFICE FILED"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "1574 TEST ST",
+      "2549 TEST ST",
+      "ATHENS, PA 18810 UNITED STATES"
+     ],
+     "name": "TESTOWNER FF0BD5"
+    }
+   ],
+   "id": "104827",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$1,291.18",
+     "date": "3/28/2022 4:25:07 PM",
+     "defendant": "TESTOWNER FF0BD5",
+     "docket_type": "",
+     "id": "74109",
+     "plaintiff": "TESTOWNER 8E4493",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022JG0272",
+   "opened": "3/28/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "1048 TEST ST",
+      "5647 TEST ST",
+      "PHILADELPHIA, PA 19109-1003 UNITED STATES"
+     ],
+     "name": "TESTOWNER 74EAE8 NA"
+    }
+   ],
+   "type": "TRANSCRIPT OF JUDGMENT FROM DISTRICT JUSTICE OFFICE FILED"
+  }
+ ],
+ "day": "2022-03-28",
+ "listed": 12,
+ "sealed": 0
+}
