@@ -63,14 +63,14 @@ codes:
   "CCQCD": {name: "CEMETERY CERT QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CD": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDCCMA": {name: "CROSS DEFAULT CROSS COLL.", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: RELEASE, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CDP": {name: "CERT DISCHARGING PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
   "CE": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CEMC": {name: "CEMETERY CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CJTQD": {name: "CORP. JT. TEN. QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CJTWD": {name: "CORP. JT TENANCY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CJTWD": {name: "CORP. JT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "CLP": {name: "CERT OF LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
   "CLPA": {name: "AMENDMENT-CERT LTD PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
@@ -79,7 +79,7 @@ codes:
   "CONT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CORASS": {name: "CORRECTIVE ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORPD": {name: "CORPORATION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTIVE WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COT": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -115,11 +115,11 @@ codes:
   "JUDG": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEA": {name: "LOAN EXTENSION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LICAGR": {name: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LMW": {name: "LANDLORD & MORTGAGE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
-  "LR": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LR": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "LW": {name: "LIVING WILL", doc_type: OTHER, grantors: other, grantees: other}
   "LWD": {name: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LWT": {name: "LAST WILL & TESTAMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -194,7 +194,7 @@ codes:
   "RREM": {name: "RELEASE OF REAL ESTATE MTGE", doc_type: OTHER, grantors: other, grantees: other}
   "RTUGW": {name: "RIGHT TO USE GROUND WATER", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "APPROVAL OF SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SDOT": {name: "SUBORDINATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
@@ -202,7 +202,7 @@ codes:
   "SEV": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SJE": {name: "SUPPLEMENTAL JOURNAL ENTRY", doc_type: OTHER, grantors: other, grantees: other}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SOTDOR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SOTDOR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: RELEASE, grantors: other, grantees: other}
   "SPA": {name: "STATEMENT OF PARTNERSHIP AUTH.", doc_type: OTHER, grantors: other, grantees: other}
   "SPWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
@@ -213,7 +213,7 @@ codes:
   "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TD": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "TDAR": {name: "TRUST DEED & ASSIGN OF RENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TDAR": {name: "TRUST DEED & ASSIGN OF RENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TDEA": {name: "TRUST DEED EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender}
   "TDOC": {name: "TRUSTEES DEED OF CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "TDOD": {name: "TRUSTEES DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}

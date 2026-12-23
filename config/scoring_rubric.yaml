@@ -87,15 +87,15 @@ factors:
 
 # Deductions, applied after the points (the total never goes below 0).
 deductions:
-  - {id: deed_after_debt, reads: parcels[].deeds_after_first_debt, points: -10, cap: -20,
+  - {id: deed_after_debt, reads: "parcels[].deeds_after_first_debt", points: -10, cap: -20,
      note: "each deed out after the first debt; skip a deed whose grantee is the same name"}
-  - {id: tax_delinquent, reads: parcels[].tax_delinquency, points: -5,
+  - {id: tax_delinquent, reads: "parcels[].tax_delinquency", points: -5,
      note: "unpaid property tax outranks the lien"}
-  - {id: other_open_liens, reads: parcels[].open_liens_recorded_against, points: -5,
+  - {id: other_open_liens, reads: "parcels[].open_liens_recorded_against", points: -5,
      note: "two or more other creditors' open liens on the same parcel"}
-  - {id: entity_owner, reads: parcels[].owner_types, points: -5,
+  - {id: entity_owner, reads: "parcels[].owner_types", points: -5,
      note: "owned through a trust, LLC or other entity: reachability needs review"}
-  - {id: bankruptcy_discharged, reads: cases[].discharge_on, points: -15,
+  - {id: bankruptcy_discharged, reads: "cases[].discharge_on", points: -15,
      note: "personal liability discharged; a lien recorded before the petition may survive: say so"}
 
 tiers:   # minimum total, highest first

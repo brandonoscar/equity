@@ -128,7 +128,7 @@ codes:
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEAS": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LENREP": {name: "LIEN REPAIRS", doc_type: OTHER, grantors: other, grantees: other}
   "LENSUP": {name: "LIEN SUPPLIES", doc_type: OTHER, grantors: other, grantees: other}
   "LETRS": {name: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
@@ -157,7 +157,7 @@ codes:
   "NOI": {name: "NOTICE OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
   "NOIN": {name: "NOTICE OF INTENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOIS": {name: "NOTICE OF INSTALLMENT SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOL": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOL": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOT": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTE": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "NSA": {name: "NOTICE OF SALE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -203,7 +203,7 @@ codes:
   "RPOA": {name: "REVOCATION OF POA", doc_type: OTHER, grantors: other, grantees: other}
   "RT": {name: "REVOCATION TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

@@ -30,9 +30,9 @@ from equity.adapters import helion_drr as hel
 from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
-from equity.adapters.http import PoliteClient
+from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
-from equity.adapters.registry import REGISTRY
+from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.rows import canonical_json
 from equity.config import CONFIG_DIR, source_params
 
@@ -58,7 +58,7 @@ CONFIG = di.DayIndexConfig(
     skip_names=frozenset({"PUBLIC"}),
     codes=CODES,
     creditor_sides={"FTL": "us_government"},
-    excluded=frozenset({"MARR"}),
+    excluded={"MARR": "MARR"},
     terms=TERMS,
 )
 
@@ -144,7 +144,7 @@ def _raw(**over: Any) -> dict[str, Any]:
 
 def test_load_config_and_its_checks() -> None:
     cfg = di.load_config(_raw())
-    assert cfg.first_day == date(2016, 12, 11) and cfg.excluded == frozenset({"MARR"})
+    assert cfg.first_day == date(2016, 12, 11) and set(cfg.excluded) == {"MARR"}
     assert cfg.codes["D/T"].doc_type == "DEED_OF_TRUST"
     bad: list[dict[str, Any]] = [
         {"county_fips": "48001"},
@@ -593,6 +593,110 @@ def test_helion_refuses_an_answer_without_a_count() -> None:
         a.search(DAY)
 
 
+HEL_ONE = """<h1 aria-label="Document Details for 2025 dash 339">Document Details</h1>
+<strong class="recording-link label-document-number">2025-000339</strong>
+<p class="bold-dark-text">Recording Date</p> <p><span>06/02/2025 10:15:06 AM</span></p>
+<p class="bold-dark-text">Document Type</p> <div> <p>DOT: DEED OF TRUST</p></div>
+<div><h4 class="x">DIRECT</h4> <ul> <li>TESTOWNER A</li><li>TESTOWNER A2</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER &amp; B</li></ul></div>
+<h3>Legal Descriptions</h3> <table><tr><th>Section</th><th>Lot</th></tr>
+<tr><td>30</td><td></td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link" aria-label="x">2016-000288</strong>
+<h3>The following documents <i>make reference to</i> this document</h3>
+<strong class="label-reference-number recording-link" aria-label="x">2025-000400</strong>"""
+
+
+HEL_ONE_OLD = """<h2>Document Details</h2> <label>Document Number</label>
+<label class="recording-link label-document-number" style="top:1px;"> <span>2016-206170</span>
+</label> <label class="x">Recording Date</label> <p class="x"> 06/02/2025 03:25:00 PM </p>
+<label class="x">Document Type</label> <ul id="document-type-list"> <li>QUITCLAIM DEED</li></ul>
+<div><label>DIRECT</label> <p>TESTOWNER A</p> </div>
+<div><label>INDIRECT</label> <p>TESTOWNER B</p> </div>
+<h4>Legal Descriptions</h4> <table class="x"><tr><th>APN#</th></tr>
+<tr><td>000-001</td></tr></table>"""
+
+
+def test_helion_reads_the_older_layout_of_a_document_page() -> None:
+    d = hel.parse_one(HEL_ONE_OLD)
+    assert d is not None
+    assert (d["number"], d["filed"], d["code"]) == ("2016-206170", "06/02/2025", "QUITCLAIM DEED")
+    assert (d["grantors"], d["grantees"]) == (["TESTOWNER A"], ["TESTOWNER B"])
+    assert d["legal"] == ["APN# 000-001"]
+
+
+def test_helion_reads_a_day_whose_only_document_opens_its_own_page() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, HEL_HOME if m == "GET" else HEL_ONE),
+                    base_url=HEL_BASE, state="OR", county_fips="41053")  # fmt: skip
+    found = a.search(DAY)
+    assert (found.total, found.read) == (1, 1)
+    assert found.docs == [{
+        "number": "2025-000339", "filed": "06/02/2025", "code": "DOT", "book": None,
+        "page": None, "legal": ["Section 30"], "grantors": ["TESTOWNER A", "TESTOWNER A2"],
+        "grantees": ["TESTOWNER & B"], "refs": ["2016-000288"]}]  # fmt: skip
+    assert hel.parse_one(HEL_ONE.replace("Recording Date", "Date")) is None
+
+
+HEL_ONE_TITLES = """<h1>Document Details</h1>
+<strong class="recording-link label-document-number">2025-000340</strong>
+<p class="x">Recording Date</p> <p><span>06/02/2025 10:15:06 AM</span></p>
+<p class="x">Document Types</p> </div> <div class="y"> <ul id="document-type-list">
+<li>AFFIDAVIT</li> <li>DOT: DEED OF TRUST</li> </ul></div>
+<h2>Title 1</h2><div><h4 class="x">DIRECT</h4> <ul><li>TESTOWNER A</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER B</li></ul></div>
+<h3>Legal Descriptions</h3> <table><tr><th>Lot</th></tr><tr><td>3</td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link">2012-000030</strong>
+<h3>There are no documents that <i>make reference to</i> this document</h3>
+<h2>Title 2</h2><div><h4 class="x">DIRECT</h4> <ul><li>TESTOWNER A</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER C</li></ul></div>
+<h3>Legal Descriptions</h3> <table><tr><th>Lot</th></tr><tr><td>3</td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link">2012-000031</strong>
+<h3>There are no documents that <i>make reference to</i> this document</h3>"""
+
+
+def test_helion_reads_a_document_page_with_several_titles() -> None:
+    d = hel.parse_one(HEL_ONE_TITLES)
+    assert d == {
+        "number": "2025-000340", "filed": "06/02/2025", "code": "AFFIDAVIT", "book": None,
+        "page": None, "legal": ["Lot 3"], "grantors": ["TESTOWNER A"],
+        "grantees": ["TESTOWNER B", "TESTOWNER C"],
+        "refs": ["2012-000030", "2012-000031"]}  # fmt: skip
+    first_typed = hel.parse_one(HEL_ONE_TITLES, typed=frozenset({"DOT"}))
+    assert first_typed is not None and first_typed["code"] == "DOT"
+
+
+def test_a_refused_search_is_asked_again_in_a_new_session_then_stands() -> None:
+    answers = iter(["oops", "<p>No matching results found</p>"])
+    waits: list[float] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, (HEL_HOME if method == "GET" else next(answers, "oops"))
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR",
+                    county_fips="41053")  # fmt: skip
+    a.client.sleep = waits.append
+    params = FetchRequest({"day": DAY.isoformat()})
+    assert json.loads(a.fetch(params).content)["total"] == 0
+    assert waits.count(di.RETRY_WAITS_S[0]) == 1
+    with pytest.raises(di.SearchRefused):
+        a.fetch(params)
+    assert waits.count(di.RETRY_WAITS_S[1]) == 1
+
+
+def test_only_a_refusal_or_a_server_fault_may_be_skipped() -> None:
+    a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, ""), base_url=HEL_BASE, state="OR",
+                    county_fips="41053")  # fmt: skip
+    at = datetime(2026, 12, 22, tzinfo=UTC)
+    with pytest.raises(di.ServerFault):
+        a.page("https://x.test", Response("https://x.test", 500, b"", "text/html", at))
+    with pytest.raises(RuntimeError, match="HTTP 403") as stop:
+        a.page("https://x.test", Response("https://x.test", 403, b"", "text/html", at))
+    assert not isinstance(stop.value, a.skip_errors)
+    assert not issubclass(di.ChallengeError, a.skip_errors)
+
+
 def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> None:
     codes = {**CODES, "DR": CodeSpec("RELEASE", "other", "other", "releases", "DR")}
     a, _ = _adapter(hel.HelionDrr, lambda m, u, f: (200, ""), codes=codes, state="OR",
@@ -644,7 +748,7 @@ def test_helion_reads_a_day_with_one_document_as_its_detail_page() -> None:
     assert doc["code"] == "LIS PENDENS"
     assert (doc["grantors"], doc["grantees"]) == (["TESTOWNER A", "TESTOWNER B"], ["TESTOWNER C"])
     assert doc["legal"] == ["Section 01 Township 39 Range 03E"]
-    assert hel.parse_detail("<p>oops</p>") is None
+    assert hel.parse_one("<p>oops</p>") is None
 
 
 # --- Computer Arts --------------------------------------------------------------------------
@@ -1266,7 +1370,7 @@ def _bp_link(i: int, label: str) -> str:
 
 def _bp_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
     return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
-                    state="NJ", county_fips="34005", excluded=frozenset({"CRIM"}))  # fmt: skip
+                    state="NJ", county_fips="34005", excluded={"CRIM": "CRIM"})  # fmt: skip
 
 
 def test_burlington_searches_each_type_and_merges_pair_rows() -> None:
@@ -1378,7 +1482,7 @@ def _dc_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
                                      "Transcript of Judgment")}  # fmt: skip
     a, site = _adapter(dc.DutchessClerk, handler, platform=dc.PLATFORM, base_url=DC_BASE,
                        state="NY", county_fips="36027", codes=codes,
-                       excluded=frozenset({"12"}))  # fmt: skip
+                       excluded={"12": "12"})  # fmt: skip
     type(a).type_ids = DC_IDS
     return a, site
 
@@ -1535,7 +1639,7 @@ def _lf_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
     codes = {**CODES, "RECON": CodeSpec("RELEASE", "other", "other", "releases", "RECON")}
     a, _ = _adapter(lf.LaserficheWeblink, handler, platform=lf.PLATFORM, base_url=LF_BASE,
                     state="WA", county_fips="53015", codes=codes,
-                    excluded=frozenset({"MARRC"}))  # fmt: skip
+                    excluded={"MARRC": "MARRC"})  # fmt: skip
     cls = type("L", (type(a),), {"repository": "REPO", "template": "AUD - Recorded Documents",
                                  "fields": LF_FIELDS})  # fmt: skip
     site = FakeSite(handler)
@@ -1595,3 +1699,23 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+def test_helion_group_prefix_needs_the_printed_name_to_agree() -> None:
+    names = {"TD": "TRUST DEED", "W": "WITHDRAWAL", "DC": "DEATH CERTIFICATE", "DOT": "X"}
+    code = hel.type_code
+    assert code("M-TD: Trust Deed", names) == "TD"
+    assert code("D-W: WARRANTY", names) == "D-W"  # W is another type: never by the code alone
+    assert code("D-DC: Death Certificate", names) == "DC"
+    assert code("D-DC: Death Certificate", {}) == "DEATH CERTIFICATE"  # dropped by its name
+    assert code("DOT: DEED OF TRUST, ", names) == "DOT"
+    assert code("DEED OF TRUST", names) == "DEED OF TRUST"
+
+
+def test_unmapped_vital_and_military_types_are_dropped() -> None:
+    cfg = by_source_id("or.benton.recorder_index").config  # type: ignore[attr-defined]
+    for name in ("DEED - DEATH CERTIFICATE", "DD-214 DISCHARGE FROM ACTIVE DUTY",
+                 "DISCHARGE - MILITARY SEPARATION RECORD OR DD214", "SEARCH WARRANT"):  # fmt: skip
+        assert di.dropped(name, cfg), name
+    for name in ("REVOCATION OF TRANSFER ON DEATH DEED", "DEED-WARRANTY DEED", "A NEW DEED"):
+        assert not di.dropped(name, cfg), name

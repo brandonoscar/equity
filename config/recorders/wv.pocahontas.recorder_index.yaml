@@ -134,7 +134,7 @@ codes:
   "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE R/W CONTRACT ETC": {name: "LEASE R/W CONTRACT ETC", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIMITED LIABILITY CO": {name: "LIMITED LIABILITY CO", doc_type: OTHER, grantors: other, grantees: other}
   "LIMITED PARTNERSHP": {name: "LIMITED PARTNERSHP", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -152,7 +152,7 @@ codes:
   "MISC RECORDINGS": {name: "MISC RECORDINGS", doc_type: OTHER, grantors: other, grantees: other}
   "MISCELLANEOUS DOC": {name: "MISCELLANEOUS DOC", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTICE OF TAX LIEN": {name: "NOTICE OF TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}

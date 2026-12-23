@@ -59,7 +59,7 @@ codes:
   "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
   "CANCEL": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
   "CDEED": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CDOT": {name: "CORR DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORR DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CEASE": {name: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CLAIM": {name: "CLAIM OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
@@ -101,7 +101,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LETTER": {name: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
   "LICENS": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LSPLIT": {name: "LOT SPLIT", doc_type: OTHER, grantors: other, grantees: other}
   "MAP": {name: "MAP", doc_type: OTHER, grantors: other, grantees: other}
@@ -142,7 +142,7 @@ codes:
   "SEVAGR": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SID": {name: "SANITARY IMP DIST", doc_type: OTHER, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
-  "STLCON": {name: "STATE TAX LIEN CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STLCON": {name: "STATE TAX LIEN CONTINUATION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STLPR": {name: "STATE TAX LIEN PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "STLT": {name: "STATE TAX LIEN TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "STOCK": {name: "STOCK CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}

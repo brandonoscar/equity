@@ -79,7 +79,7 @@ codes:
   "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSIGNMENT OF RENTS AND LEASES": {name: "ASSIGNMENT OF RENTS AND LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASSIGNMENT OF UCC": {name: "ASSIGNMENT OF UCC", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT*": {name: "ASSIGNMENT*", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT*": {name: "ASSIGNMENT*", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSUMPTION AGMT/ DEED OF TRUST": {name: "ASSUMPTION AGMT/ DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "AUDITOR REDEMPTION": {name: "AUDITOR REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
   "BANKRUPTCY PETITION": {name: "BANKRUPTCY PETITION", doc_type: OTHER, grantors: other, grantees: other}
@@ -135,8 +135,8 @@ codes:
   "DEED OF RELEASE": {name: "DEED OF RELEASE", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DEED WITH PLAT": {name: "DEED WITH PLAT", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEED*": {name: "DEED*", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED**": {name: "DEED**", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED*": {name: "DEED*", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED**": {name: "DEED**", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEPOSITORY BOND": {name: "DEPOSITORY BOND", doc_type: OTHER, grantors: other, grantees: other}
   "DEPOSITORY BOND RESOLUTION": {name: "DEPOSITORY BOND RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "DISCHARGE OF ASSIGNMENT": {name: "DISCHARGE OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -283,7 +283,7 @@ codes:
   "TERMINATION OF UCC": {name: "TERMINATION OF UCC", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST AGREEMENT": {name: "TRUST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DECLARATION": {name: "TRUST DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST INDENTURE": {name: "TRUST INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST INDENTURE": {name: "TRUST INDENTURE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TRUSTEE BOND": {name: "TRUSTEE BOND", doc_type: OTHER, grantors: other, grantees: other}
   "TRUSTEE REPORT OF SALE LOT": {name: "TRUSTEE REPORT OF SALE LOT", doc_type: OTHER, grantors: other, grantees: other}
   "TRUSTEES REPORT OF SALE": {name: "TRUSTEES REPORT OF SALE", doc_type: TRUSTEE_REPORT, grantors: other, grantees: other}

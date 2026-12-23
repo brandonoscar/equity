@@ -61,7 +61,7 @@ codes:
   "BF": {name: "BOND FILING", doc_type: OTHER, grantors: other, grantees: other}
   "BLA": {name: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "BS": {name: "BARGAIN & SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BS": {name: "BARGAIN & SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "BY": {name: "BYLAWS", doc_type: OTHER, grantors: other, grantees: other}
   "C&R": {name: "COVENANTS & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CC": {name: "DON'T USE *CANCELLATION ON CONTRACT*", doc_type: OTHER, grantors: other, grantees: other}
@@ -122,13 +122,13 @@ codes:
   "FSR": {name: "FINANCING STATEMENT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FTL": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FTR": {name: "REFILED FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "HL": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HL": {name: "HOSPITAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "HLS": {name: "HOSPITAL LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "IA": {name: "INDENTURE OF ACCESS", doc_type: OTHER, grantors: other, grantees: other}
   "IMA": {name: "INTERIOR MONUMENTATION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "IOA": {name: "INELIGIBILITY AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "JDG": {name: "JUDGMENTS", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "L": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "L": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LA": {name: "LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LAM": {name: "AMENDMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "LAR": {name: "LIEN RECORD ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -154,7 +154,7 @@ codes:
   "MM": {name: "MODIFICATION OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MR": {name: "MORTGAGE REAMORIZATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MRW": {name: "MORTGAGE RELEASE WITHOUT WAIVER OF DEBT", doc_type: OTHER, grantors: other, grantees: other}
-  "MTD": {name: "MODIFICATION OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MTD": {name: "MODIFICATION OF TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "N": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "NC": {name: "NOTICE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
   "NDA": {name: "NON-DISTURBANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -188,7 +188,7 @@ codes:
   "PRT": {name: "PARTIAL RELEASE OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "PS": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
   "PSJ": {name: "PARTIAL SATISFACTION OF JUDGEMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PSL": {name: "PARTIAL SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PSL": {name: "PARTIAL SATISFACTION OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PSM": {name: "PARTIAL SATISFACTION OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "QD": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RA": {name: "RELEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -217,16 +217,16 @@ codes:
   "RSL": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RST": {name: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "RTC": {name: "RELEASE OF TAX LIEN CERTIFICATE PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
-  "RTD": {name: "RELEASE OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTD": {name: "RELEASE OF TRUST DEED", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RW": {name: "RENEWAL OF WARRANT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SAF": {name: "STATEMENT OF ACCOUNT FORECLOSURE SALE", doc_type: OTHER, grantors: other, grantees: other}
   "SAG": {name: "SATISFACTION OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SBJ": {name: "SUBORDINATION OF JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SDW": {name: "SATISFACTION OF DISTRAINT WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "SDW": {name: "SATISFACTION OF DISTRAINT WARRANT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SJ": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "SL": {name: "SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SL": {name: "SATISFACTION OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SM": {name: "SUBORDINATION OF MORTGAGE OR TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "SP": {name: "SURVEY PARTITION", doc_type: OTHER, grantors: other, grantees: other}
   "SUA": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}

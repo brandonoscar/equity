@@ -35,6 +35,7 @@ from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, N
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.recorder_platform import (
+    ALWAYS_EXCLUDED,
     OTHER,
     ChallengeError,
     CodeSpec,
@@ -100,8 +101,16 @@ SECURED_TYPES = frozenset({
 DOC_FIELDS = ("number", "filed", "code", "book", "page", "legal", "grantors", "grantees")
 
 
+# Seconds before a refused search is asked again, in a new session (_search_with_retry).
+RETRY_WAITS_S = (10.0, 30.0)
+
+
 class SearchRefused(RuntimeError):
     """The site answered a search with something other than a results page."""
+
+
+class ServerFault(RuntimeError):
+    """The site answered with a 5xx after the client's own retries."""
 
 
 @dataclass(frozen=True)
@@ -118,7 +127,7 @@ class DayIndexConfig:
     skip_names: frozenset[str]
     codes: Mapping[str, CodeSpec]
     creditor_sides: Mapping[str, str]
-    excluded: frozenset[str]
+    excluded: Mapping[str, str]  # key: its name
     terms: Mapping[str, Any]
     # Where a vendor's document carries one `amount` (Clatsop's consideration_amount): the
     # price on these doc types, the amount secured or owed (principal_amount) on
@@ -135,7 +144,7 @@ class DayIndexConfig:
     excluded_prefixes: frozenset[str] = frozenset()
 
     def is_excluded(self, code: str) -> bool:
-        return code in self.excluded or any(p.search(code) for p in self.exclude_patterns)
+        return dropped(code, self) or any(p.search(code) for p in self.exclude_patterns)
 
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
@@ -159,8 +168,13 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     unknown = sorted(set(sides.values()) - set(CREDITOR_NAMES))
     if unknown:
         raise ValueError(f"{where}: creditor_side not one of {sorted(CREDITOR_NAMES)}: {unknown}")
-    excluded = frozenset(str(k) for k in d.get("exclude_codes") or ())
-    both = sorted(excluded & set(codes))
+    raw_excluded = d.get("exclude_codes") or {}
+    excluded = (
+        {str(k): str(v) for k, v in raw_excluded.items()}
+        if isinstance(raw_excluded, Mapping)
+        else {str(k): str(k) for k in raw_excluded}
+    )
+    both = sorted(set(excluded) & set(codes))
     if both:
         raise ValueError(f"{where}: codes both mapped and excluded: {both}")
     state = str(d["state"])
@@ -242,6 +256,13 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     return list(docs.values())
 
 
+def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
+    """A document never stored: an excluded key, or a key the config does not know whose own
+    words say it is a vital, family, military, medical or criminal record."""
+    c = str(code or "")
+    return c in cfg.excluded or (c not in cfg.codes and ALWAYS_EXCLUDED.search(c) is not None)
+
+
 def side_roles(
     side: str | None, spec: CodeSpec, grantors: Sequence[str], grantees: Sequence[str]
 ) -> tuple[str, str]:
@@ -263,6 +284,9 @@ class DayIndexAdapter(Adapter):
     access_method: ClassVar[str] = "html"
     config: ClassVar[DayIndexConfig]
     pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees", "legal")
+    # What a lake build may leave for a later run instead of stopping (equity.lake.build): one
+    # day the site cannot answer. A challenge, a 403 or any other 4xx still stops the build.
+    skip_errors: ClassVar[tuple[type[Exception], ...]] = (SearchRefused, ServerFault)
     # A fixed day health() searches (a weekday the site has documents for).
     health_day: ClassVar[date] = date(2026, 12, 1)
 
@@ -308,12 +332,27 @@ class DayIndexAdapter(Adapter):
             raise ChallengeError(f"{self.source_id}: {url} carries a challenge ({marker}); "
                                  "not attempted")  # fmt: skip
         if resp.status != 200:
-            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} from {url}")
+            fault = ServerFault if resp.status >= 500 else RuntimeError
+            raise fault(f"{self.source_id}: HTTP {resp.status} from {url}")
         return text
 
     @abstractmethod
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         """Every document recorded on `day` (all_pages False: the first page only)."""
+
+    def _search_with_retry(self, day: date, all_pages: bool) -> DaySearch:
+        """search() in a new session. A site now and then answers a good search with a page
+        that holds no result count (a dropped session): that day is asked again in a fresh
+        session after each of RETRY_WAITS_S, then the refusal stands. A challenge or an HTTP
+        error is never retried here."""
+        for wait in RETRY_WAITS_S:
+            self.new_session()
+            try:
+                return self.search(day, all_pages=all_pages)
+            except SearchRefused:
+                self.client.sleep(wait)
+        self.new_session()
+        return self.search(day, all_pages=all_pages)
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): read only the first page and keep at
@@ -321,8 +360,7 @@ class DayIndexAdapter(Adapter):
         cfg = self.config
         day = date.fromisoformat(request.params["day"])
         limit = request.params.get("limit")
-        self.new_session()
-        found = self.search(day, all_pages=limit is None)
+        found = self._search_with_retry(day, all_pages=limit is None)
         kept = [d for d in found.docs if not cfg.drops(d)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)

@@ -84,7 +84,7 @@ codes:
   "CORRECTION DEED OF TRUST": {name: "CORRECTION DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "CORRECTION TRANSFER ON DEATH": {name: "CORRECTION TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "CORRECTIVE RELEASE": {name: "CORRECTIVE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "COURT/ORDER": {name: "COURT/ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT/ORDER": {name: "COURT/ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CREDIT LINE D/T": {name: "CREDIT LINE D/T", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CURATOR": {name: "CURATOR", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -92,7 +92,7 @@ codes:
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DEED OF TRUST RESTRICTED": {name: "DEED OF TRUST RESTRICTED", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DEED RESTRICTED": {name: "DEED RESTRICTED", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
-  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER ADMINISTRATION": {name: "DISCLAIMER ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -158,7 +158,7 @@ codes:
   "RELEASE DEED": {name: "RELEASE DEED", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE FEDERAL LIEN": {name: "RELEASE FEDERAL LIEN", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE FINANCING STMNT": {name: "RELEASE FINANCING STMNT", doc_type: OTHER, grantors: other, grantees: other}
-  "RELEASE LIENS COUNTY": {name: "RELEASE LIENS COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIENS COUNTY": {name: "RELEASE LIENS COUNTY", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE LIENS STATE TAX": {name: "RELEASE LIENS STATE TAX", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE LIENS STATE TAX WITH FEE": {name: "RELEASE LIENS STATE TAX WITH FEE", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE OF CLAIM": {name: "RELEASE OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
@@ -178,9 +178,9 @@ codes:
   "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
