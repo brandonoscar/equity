@@ -37,6 +37,7 @@ parcel: {kind: pin, field: apn, county_fips: "06079"}
 extra_pii: [address, address_raw]
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://www.slocounty.ca.gov/departments/auditor-controller-treasurer-tax-collector-public/forms-documents/legal-notices-and-press-releases
   summary: "San Luis Obispo County CA Auditor-Controller-Treasurer-Tax Collector's legal notices page and the notice PDF it links, free, no login, CAPTCHA or fee; no license or reuse restriction stated there (read 2026-12-23). No separate site terms page was found. www.slocounty.ca.gov/robots.txt: 'User-agent: * / Allow: *' (read 2026-12-23)."

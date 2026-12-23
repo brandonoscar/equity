@@ -28,6 +28,7 @@ parties:
 parcel: {kind: pin, field: apn, county_fips: "06087"}
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://www.santacruzcountyca.gov/Home/TermsofUse.aspx
   summary: "Santa Cruz County CA Tax Collector's published delinquent list (notice required by Rev. & Tax. Code 3371), a free PDF, no login, CAPTCHA or fee. The county's Terms of Use (read 2026-12-23) cover liability, use of the site's communication services and obtaining material by means not intentionally made available; no clause on automated access, scraping or copying of published documents. www.santacruzcountyca.gov/robots.txt answers HTTP 404, no rules (read 2026-12-23)."

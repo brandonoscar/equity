@@ -20,6 +20,7 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    same_header_tables,
 )
 from equity.adapters.pdf_lists import pdf_rows
 
@@ -989,6 +990,13 @@ def test_pdf_source(tmp_path: Path) -> None:
     assert (str(inst["recorded_on"]), str(inst["principal_amount"])) == ("2026-09-30", "1000.00")
     with pytest.raises(LienConfigError, match="missing"):
         load_lien_config(_cfg(tmp_path, api="pdf", url="https://d.test/x.pdf"))
+
+
+def test_a_list_printed_as_many_tables_is_read_as_one() -> None:
+    head = ["APN", "TOTAL"]
+    tables = [[head, ["1", "2.00"]], [["NOTE"], ["x"]], [], [head, ["2", "3.00"]]]
+    assert same_header_tables(tables) == [head, ["1", "2.00"], ["2", "3.00"]]
+    assert same_header_tables([]) == []
 
 
 def test_pdf_rows_reads_side_by_side_panels() -> None:

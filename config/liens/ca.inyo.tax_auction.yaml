@@ -1,0 +1,40 @@
+source_id: ca.inyo.tax_auction
+state: CA
+county_fips: "06027"   # Inyo County
+# Inyo County Treasurer-Tax Collector 'Tax Auction List' for the February 10, 2027 online
+# auction (PDF, 3 pages, updated December 14, 2026, 72 parcels): item, default number, date
+# of default, APN (10 digits, no dashes), address, assessee, mailing address and minimum
+# bid. Assessee and address run over several lines centered on the parcel's line, so reading
+# one line would give half a name: neither is loaded, and the only party is the Tax
+# Collector. The minimum bid is a price, not a debt: it stays in the source record and each
+# row is a NOTICE_OF_SALE dated by the list. The file name carries its date, so a new list
+# needs a new url and list date.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.inyocounty.us/sites/default/files/2026-12/2027%20TAX%20AUCTION%20LIST%20UPDATED%2012-14-2026.pdf
+header: (every line)
+pdf_columns:
+  names: [item, default_no, defaulted_on, apn, address_and_assessee, min_bid]
+  cuts: [130, 220, 325, 420, 1120]
+  require: {item: '^[0-9]+$', apn: '^[0-9]{10}$', min_bid: '^\$[0-9,]+\.[0-9]{2}$'}
+us_dates: [defaulted_on]
+listed_on: listed_on
+list_date: 2026-12-14
+date_field: listed_on
+uid: [apn, listed_on]
+doc_type: NOTICE_OF_SALE
+doc_type_raw: Inyo County 2027 tax auction list
+parties:
+  - {role: creditor, const: Inyo County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06027"}
+extra_pii: [address_and_assessee]
+tax_sale_events:
+  - {stage: delinquent, date: defaulted_on}
+  - {stage: offered, date: listed}   # for sale on February 10, 2027
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://www.inyocounty.us/services/treasurer-tax-collector/public-auctions-properties
+  summary: "Inyo County CA Treasurer-Tax Collector's auction page and the list PDF it links, free, no login, CAPTCHA or fee; no license or reuse restriction there (read 2026-12-23). The site links a privacy page and no terms of use. www.inyocounty.us/robots.txt (Drupal) disallows /core/, /admin/, /search/ and user pages, not /sites/default/files (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

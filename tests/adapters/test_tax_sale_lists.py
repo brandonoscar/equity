@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import zlib
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -105,11 +106,11 @@ def test_a_later_revision_of_an_object_wins() -> None:
     assert [t.text for t in page_texts(first + update)] == ["Case: 79607 REMOVED"]
 
 
-def _fixture_rows(source_id: str) -> list[tuple[str, dict[str, Any]]]:
+def _fixture_rows(source_id: str, at: datetime = AT) -> list[tuple[str, dict[str, Any]]]:
     cls = lien_adapter_for(load_lien_config(LIENS_DIR / f"{source_id}.yaml"))
     out = []
     for path in sorted((FIX / source_id).glob("*.json")):
-        fetched = Fetched(source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
+        fetched = Fetched(source_id, path.as_uri(), at, 200, path.read_bytes(), "application/json")
         out += [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
     return out
 
@@ -676,6 +677,7 @@ def test_california_and_nevada_default_lists_fixtures() -> None:
         "ca.santa_cruz.delinquent_taxes": ("06087-00505328", "2023-07-01"),
         "ca.santa_cruz.impending_power_to_sell": ("06087-00231108", "2026-07-01"),
         "nv.lincoln.delinquent_taxes": ("32017-002-221-04", "2026-05-12"),
+        "nv.nye.delinquent_taxes": ("32023-021-211-01", "2026-05-13"),
         "ca.shasta.defaulted_tax": ("06089-042-330-008-000", "2026-07-01"),
         "ca.san_luis_obispo.defaulted_tax": ("06079-001-106-003", "2025-07-01"),
     }
@@ -714,3 +716,20 @@ def test_shasta_auction_list_is_scheduled_sales_not_debts() -> None:
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["status"], str(r["scheduled_on"])) for r in sales} == {
         ("tax_deed", "scheduled", "2027-02-26")}  # fmt: skip
+
+
+def test_nye_excess_proceeds_fixture() -> None:
+    out = _fixture_rows("nv.nye.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and all(r["consideration"] >= r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-06-10"}
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
+
+
+def test_inyo_auction_list_keeps_no_half_read_names() -> None:
+    # read after the list date: an event dated later than the read is not stored
+    out = _fixture_rows("ca.inyo.tax_auction", datetime(2026, 12, 23, tzinfo=UTC))
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 8 and {r["doc_type"] for r in inst} == {"NOTICE_OF_SALE"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"creditor"}
+    assert {r["status_raw"] for t, r in out if t == "tax_sale_event"} == {"delinquent", "offered"}

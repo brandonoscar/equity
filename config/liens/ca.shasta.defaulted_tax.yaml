@@ -28,6 +28,7 @@ parties:
 parcel: {kind: pin, field: apn, county_fips: "06089"}
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://www.shastacounty.gov/328/Legal-Disclaimers
   summary: "Shasta County CA Tax Collector's published notice, a free PDF linked from the Tax Auction page (/1502/Tax-Auction), no login, CAPTCHA or fee. The county's Legal Disclaimers page covers liability, links, endorsement and comments; no clause on automated access, scraping or copying (read 2026-12-23). www.shastacounty.gov/robots.txt (CivicPlus) disallows /admin, /search and calendar pages, not /DocumentCenter/View (read 2026-12-23)."

@@ -29,6 +29,7 @@ parties:
 parcel: {kind: pin, field: apn, county_fips: "32017"}
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: total}
+append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://lincolncountynv.org/wp-content/uploads/2026/05/NEWSPAPER-LISTING-FINAL.pdf
   summary: "Lincoln County NV Treasurer's published delinquent tax list, a free PDF; no license or reuse restriction in it, no login, CAPTCHA or fee. The site's footer links /terms-of-service, which answers HTTP 404, so its terms could not be read. lincolncountynv.org/robots.txt disallows only /wp-admin/ (read 2026-12-23)."

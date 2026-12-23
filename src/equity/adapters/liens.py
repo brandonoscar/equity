@@ -13,7 +13,8 @@ Config keys:
                       negative from the last tab (-1: the last);
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
-                      (+ url: one page; table = 0-based index of its <table>, default 0),
+                      (+ url: one page; table = 0-based index of its <table>, default 0,
+                      or all: every table under the first one's header, as one),
                       carto (+ carto: a Carto SQL API url, table; select and order_by are
                       columns, the date window is SQL on date_field) or
                       pdf (+ url, header: a text-based PDF list; the table starts at the line
@@ -1030,6 +1031,13 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
     return out
 
 
+def same_header_tables(tables: list[list[list[str]]]) -> list[list[str]]:
+    """One table from a list printed as many (a page or column each, under the same header):
+    the first table, then the rows of every later one whose header is the first's."""
+    parts = [t for t in tables if t and t[0] == tables[0][0]]
+    return parts[0][:1] + [r for t in parts for r in t[1:]] if parts else []
+
+
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
     """(tables, page text) of an HTML page, read with the standard library parser."""
     p = _TableParser()
@@ -1604,8 +1612,11 @@ class LienAdapter(Adapter):
                 content = z.read(names[0])
         if self.api == "html":
             tables, banner = html_tables(content)
-            idx = int(cfg.get("table", 0))
-            table = tables[idx] if idx < len(tables) else []
+            if cfg.get("table") == "all":
+                table = same_header_tables(tables)
+            else:
+                idx = int(cfg.get("table", 0))
+                table = tables[idx] if idx < len(tables) else []
             blocks = cfg.get("html_blocks")
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],

@@ -26,6 +26,7 @@ parties:
   - {role: creditor, name: former_owner}
   - {role: other, const: Lincoln County Treasurer, person_names: false}
 parcel: {kind: pin, field: apn, county_fips: "32017"}
+append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://lincolncountynv.org/treasurers-office/tax-auction/
   summary: "Lincoln County NV Treasurer's excess proceeds list, a free PDF linked from the Tax Auction page; no license or reuse restriction in it, no login, CAPTCHA or fee. The site's footer links /terms-of-service, which answers HTTP 404, so its terms could not be read. lincolncountynv.org/robots.txt disallows only /wp-admin/ (read 2026-12-23)."

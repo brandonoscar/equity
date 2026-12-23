@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "address_and_assessee": "6607 TEST ST",
+   "apn": "0050500500",
+   "default_no": "2026-02",
+   "defaulted_on": "2021-07-01",
+   "item": "1",
+   "min_bid": "$78,100.00"
+  },
+  {
+   "address_and_assessee": "6607 TEST ST",
+   "apn": "0050500600",
+   "default_no": "2026-03",
+   "defaulted_on": "2021-07-01",
+   "item": "2",
+   "min_bid": "$34,300.00"
+  },
+  {
+   "address_and_assessee": "4954 TEST ST",
+   "apn": "0182100400",
+   "default_no": "24-0002",
+   "defaulted_on": "2019-07-01",
+   "item": "3",
+   "min_bid": "$10,100.00"
+  },
+  {
+   "address_and_assessee": "4288 TEST ST",
+   "apn": "0231500200",
+   "default_no": "25-001",
+   "defaulted_on": "2014-07-01",
+   "item": "4",
+   "min_bid": "$26,600.00"
+  },
+  {
+   "address_and_assessee": "6243 TEST ST",
+   "apn": "0292321000",
+   "default_no": "25-006",
+   "defaulted_on": "2019-07-01",
+   "item": "5",
+   "min_bid": "$8,600.00"
+  },
+  {
+   "address_and_assessee": "6377 TEST ST",
+   "apn": "0292411200",
+   "default_no": "2026-32",
+   "defaulted_on": "2022-07-01",
+   "item": "6",
+   "min_bid": "$20,900.00"
+  },
+  {
+   "address_and_assessee": "7445 TEST ST",
+   "apn": "0310841500",
+   "default_no": "25-007",
+   "defaulted_on": "2020-07-01",
+   "item": "7",
+   "min_bid": "$8,200.00"
+  },
+  {
+   "address_and_assessee": "1695 TEST ST",
+   "apn": "0332801700",
+   "default_no": "25-008",
+   "defaulted_on": "2020-07-01",
+   "item": "8",
+   "min_bid": "$4,600.00"
+  }
+ ],
+ "url": "https://www.inyocounty.us/sites/default/files/2026-12/2027%20TAX%20AUCTION%20LIST%20UPDATED%2012-14-2026.pdf"
+}
