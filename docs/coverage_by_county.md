@@ -199,7 +199,7 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_tenant_buyouts` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_violations` | api | free | by hand |  |  |  |  |  |
 | Marin County | 06041 | Other | `ca.marin.building_permits` | api | free | by hand |  |  |  |  |  |
-| Mendocino County | 06045 | Recorder index | `ca.mendocino.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Mendocino County | 06045 | Recorder index | `ca.mendocino.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Modoc County | 06049 | Recorder index | `ca.modoc.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -789,7 +789,7 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 30 | Parcels / owners | `mt.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 30 | Other | `mt.bogc.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
-| Lewis and Clark County | 30049 | Recorder index | `mt.lewis_and_clark.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Lewis and Clark County | 30049 | Recorder index | `mt.lewis_and_clark.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lincoln County | 30053 | Recorder index | `mt.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Missoula County | 30063 | Recorder index | `mt.missoula.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 
@@ -809,7 +809,7 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | Guilford County | 37081 | Tax | `nc.guilford.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Other | `nc.greensboro.code_compliance_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
-| Johnston County | 37101 | Recorder index | `nc.johnston.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Johnston County | 37101 | Recorder index | `nc.johnston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | McDowell County | 37111 | Recorder index | `nc.mcdowell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mecklenburg County | 37119 | Liens / other debts | `nc.charlotte.municipal_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.charlotte.code_enforcement_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -962,7 +962,7 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | Chaves County | 35005 | Parcels / owners | `nm.chaves.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Doña Ana County | 35013 | Parcels / owners | `nm.dona_ana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 35017 | Parcels / owners | `nm.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Grant County | 35017 | Recorder index | `nm.grant.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Grant County | 35017 | Recorder index | `nm.grant.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
@@ -1520,15 +1520,15 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | (state) | 49 | Parcels / owners | `ut.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 49 | Court cases | `ut.courts.weekly_judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 49 | Other | `ut.dogm.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
-| Box Elder County | 49003 | Recorder index | `ut.box_elder.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Box Elder County | 49003 | Recorder index | `ut.box_elder.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Box Elder County | 49003 | Tax | `ut.box_elder.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Iron County | 49021 | Parcels / owners | `ut.iron.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Iron County | 49021 | Recorder index | `ut.iron.recorder_index` | html | free | by hand |  |  |  |  |  |
-| Kane County | 49025 | Recorder index | `ut.kane.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Iron County | 49021 | Recorder index | `ut.iron.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Kane County | 49025 | Recorder index | `ut.kane.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Salt Lake County | 49035 | Parcels / owners | `ut.salt_lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Sevier County | 49041 | Recorder index | `ut.sevier.recorder_index` | html | free | by hand |  |  |  |  |  |
-| Summit County | 49043 | Recorder index | `ut.summit.recorder_index` | html | free | by hand |  |  |  |  |  |
-| Tooele County | 49045 | Recorder index | `ut.tooele.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Sevier County | 49041 | Recorder index | `ut.sevier.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Summit County | 49043 | Recorder index | `ut.summit.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Tooele County | 49045 | Recorder index | `ut.tooele.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Utah County | 49049 | Parcels / owners | `ut.utah.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Utah County | 49049 | Recorder index | `ut.utah.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Weber County | 49057 | Parcels / owners | `ut.weber.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1621,11 +1621,11 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | (state) | 53 | Other | `wa.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
 | Adams County | 53001 | Recorder index | `wa.adams.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Benton County | 53005 | Recorder index | `wa.benton.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Benton County | 53005 | Recorder index | `wa.benton.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Benton County | 53005 | Recorder index | `wa.benton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Benton County | 53005 | Sales / transfers | `wa.benton.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | Chelan County | 53007 | Recorder index | `wa.chelan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clallam County | 53009 | Recorder index | `wa.clallam.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Clallam County | 53009 | Recorder index | `wa.clallam.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Clallam County | 53009 | Recorder index | `wa.clallam.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 53011 | Recorder index | `wa.clark.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Clark County | 53011 | Other | `wa.clark.taxlot_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Cowlitz County | 53015 | Recorder index | `wa.cowlitz.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1633,14 +1633,14 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | Franklin County | 53021 | Recorder index | `wa.franklin.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Garfield County | 53023 | Recorder index | `wa.garfield.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grant County | 53025 | Parcels / owners | `wa.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Grant County | 53025 | Recorder index | `wa.grant.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Grant County | 53025 | Recorder index | `wa.grant.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grant County | 53025 | Sales / transfers | `wa.grant.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Grays Harbor County | 53027 | Recorder index | `wa.grays_harbor.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Island County | 53029 | Parcels / owners | `wa.island.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Island County | 53029 | Recorder index | `wa.island.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Island County | 53029 | Recorder index | `wa.island.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Island County | 53029 | Recorder index | `wa.island.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Jefferson County | 53031 | Recorder index | `wa.jefferson.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Jefferson County | 53031 | Recorder index | `wa.jefferson.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Jefferson County | 53031 | Recorder index | `wa.jefferson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | King County | 53033 | Tax | `wa.king.rp_tax_receivables` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | King County | 53033 | Tax | `wa.king.tax_foreclosure_parcels` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | King County | 53033 | Other | `wa.king.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -1651,16 +1651,16 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | King County | 53033 | Other | `wa.seattle.rental_registration` | api | free | by hand |  |  |  |  |  |
 | King County | 53033 | Other | `wa.seattle.short_term_rentals` | api | free | by hand |  |  |  |  |  |
 | Kitsap County | 53035 | Parcels / owners | `wa.kitsap.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Kitsap County | 53035 | Recorder index | `wa.kitsap.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Kitsap County | 53035 | Recorder index | `wa.kitsap.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Kitsap County | 53035 | Other | `wa.kitsap.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Klickitat County | 53039 | Recorder index | `wa.klickitat.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Lewis County | 53041 | Recorder index | `wa.lewis.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Lewis County | 53041 | Recorder index | `wa.lewis.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Lewis County | 53041 | Recorder index | `wa.lewis.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lincoln County | 53043 | Recorder index | `wa.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mason County | 53045 | Recorder index | `wa.mason.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Okanogan County | 53047 | Recorder index | `wa.okanogan.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Pacific County | 53049 | Recorder index | `wa.pacific.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Pacific County | 53049 | Recorder index | `wa.pacific.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Pacific County | 53049 | Recorder index | `wa.pacific.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pend Oreille County | 53051 | Recorder index | `wa.pend_oreille.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pierce County | 53053 | Parcels / owners | `wa.pierce.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pierce County | 53053 | Recorder index | `wa.pierce.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
@@ -1672,19 +1672,19 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | Snohomish County | 53061 | Other | `wa.everett.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Parcels / owners | `wa.spokane.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spokane County | 53063 | Recorder index | `wa.spokane.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Spokane County | 53063 | Recorder index | `wa.spokane.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Spokane County | 53063 | Recorder index | `wa.spokane.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 53067 | Parcels / owners | `wa.thurston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Thurston County | 53067 | Recorder index | `wa.thurston.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Thurston County | 53067 | Recorder index | `wa.thurston.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Thurston County | 53067 | Recorder index | `wa.thurston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Thurston County | 53067 | Sales / transfers | `wa.thurston.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Thurston County | 53067 | Court cases | `wa.thurston.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Walla Walla County | 53071 | Recorder index | `wa.walla_walla.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Walla Walla County | 53071 | Recorder index | `wa.walla_walla.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Walla Walla County | 53071 | Recorder index | `wa.walla_walla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Whatcom County | 53073 | Parcels / owners | `wa.whatcom.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whatcom County | 53073 | Recorder index | `wa.whatcom.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
 | Whatcom County | 53073 | Recorder index | `wa.whatcom.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Whitman County | 53075 | Recorder index | `wa.whitman.archive_land_records` | html | free | by hand | not stated |  |  |  |  |
-| Whitman County | 53075 | Recorder index | `wa.whitman.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Whitman County | 53075 | Recorder index | `wa.whitman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## WI
 
@@ -1744,5 +1744,5 @@ Cost model as the source rows state it: free (1593). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 56 | Parcels / owners | `wy.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Fremont County | 56013 | Recorder index | `wy.fremont.recorder_index` | html | free | by hand |  |  |  |  |  |
+| Fremont County | 56013 | Recorder index | `wy.fremont.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Natrona County | 56025 | Parcels / owners | `wy.natrona.parcels` | arcgis | free | by hand |  |  |  |  |  |

@@ -415,14 +415,15 @@ class DayIndexAdapter(Adapter):
         key = str(d.get("key") or number).strip()
         uid = f"{self.source_id}:{key}"
         legal = [str(x) for x in d["legal"] or ()]
-        value = money(d.get("amount"))
-        price = value if spec.doc_type in cfg.consideration_doc_types else None
-        principal = value if spec.doc_type in cfg.amount_doc_types else None
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
+        # The county's own amount doc types where its config lists them (Clatsop, Greenwood),
+        # else the defaults above.
         amount = money(d.get("amount"))
-        price = amount if spec.doc_type in PRICED_TYPES else None
-        principal = amount if spec.doc_type in SECURED_TYPES else None
+        priced = cfg.consideration_doc_types or PRICED_TYPES
+        secured = cfg.amount_doc_types or SECURED_TYPES
+        price = amount if spec.doc_type in priced else None
+        principal = amount if spec.doc_type in secured else None
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,

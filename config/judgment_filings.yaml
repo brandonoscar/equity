@@ -21,8 +21,9 @@
 # a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links),
 # the Tyler Self-Service counties' ASSIGNMENT OF JUDGMENT codes (Delta ASSIGNJDG, Ector,
 # Kaufman, Lamar, Randall, Winkler and Navarro ASJ, Mills JUDGE, Yuma JDA, Ada 335, Orleans
-# JUDGASGN, Garfield ASJUDGE) and the Helion Oregon counties' (Harney, Klamath, Lincoln,
-# Polk, Wasco, Yamhill) write those refs (ref assigns: the document's related documents);
+# JUDGASGN, Garfield ASJUDGE, Cleveland OK ASJ), the Helion counties' (Harney, Klamath,
+# Lincoln, Polk, Wasco, Yamhill OR; Whatcom WA), the EagleWeb counties' (Sevier and Summit UT,
+# Kitsap WA), Canadian OK (cogov.net) and Fayette TX (eDocTec) write those refs (ref assigns: the document's related documents);
 # Orange and San Mateo do not (their codes carry no ref), so their renewals and assignments
 # are listed but give no row yet. Partial assignments (Ector, Kaufman, Lamar, Randall,
 # Winkler PAJ) stay out (below).
@@ -139,3 +140,13 @@ sources:
   or.polk.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}  # code ASJ, spelt as listed
   or.wasco.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   or.yamhill.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}
+  wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Helion, Washington
+  # Tyler EagleWeb (guest sessions): the stored type is the type's name.
+  ut.sevier.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  ut.summit.recorder_index: {JUDGEMENT ASSIGNMENT: assignment}  # spelt as listed
+  wa.kitsap.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  # Tyler Self-Service (Oklahoma): the stored type is the printed description.
+  ok.cleveland.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
+  # cogov.net (Oklahoma) and eDocTec WebForms (Texas): the stored type is the type's name.
+  ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
+  tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
