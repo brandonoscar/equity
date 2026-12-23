@@ -71,6 +71,7 @@ sources:
   ga.magistrate.civil_judgments: court_judgment  # 27 Georgia magistrate courts
   ga.columbia.court_judgments: court_judgment  # Columbia County GA superior court
   ga.dougherty.magistrate_judgments: court_judgment  # Dougherty County GA magistrate court
+  ga.clayton.court_judgments: court_judgment  # Clayton County GA State Court
   ga.oconee.magistrate_judgments: court_judgment  # Oconee County GA magistrate court
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
   pa.dauphin.civil_judgments: court_judgment

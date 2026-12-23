@@ -421,6 +421,9 @@ ga.dougherty.magistrate_judgments:
 # Oconee County GA magistrate court docket: the same adapter and search.
 ga.oconee.magistrate_judgments:
   min_interval_s: 2.1
+# Clayton County GA court case inquiry (src/equity/adapters/ga_clayton_courts.py): one page per case.
+ga.clayton.court_judgments:
+  min_interval_s: 2.1
 # DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
 # get per book, week and page of 100 documents.
 al.dekalb.recorder_index:

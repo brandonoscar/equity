@@ -6,7 +6,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
-| 1 | `money_judgments` Money judgments | yes | 140 | 24 | 3 | — |
+| 1 | `money_judgments` Money judgments | yes | 141 | 24 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 242 | 28 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 378 | 46 | 3 | — |
@@ -35,7 +35,7 @@ A court (or administrative body with a judgment's effect) awarded money against 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ga.columbia.court_judgments`, `ga.dougherty.magistrate_judgments`, `ga.magistrate.civil_judgments`, `ga.oconee.magistrate_judgments`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments` and 31 more | FL, GA, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
+| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ga.clayton.court_judgments`, `ga.columbia.court_judgments`, `ga.dougherty.magistrate_judgments`, `ga.magistrate.civil_judgments`, `ga.oconee.magistrate_judgments`, `ia.polk.sheriff_writs` and 32 more | FL, GA, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
 | `judgment_lien_open` | doc_type | ok | `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `co.montrose.recorder_index`, `ct.sots.liens`, `fl.brevard.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or` and 95 more | CA, CO, CT, FL, GA, ID, IL, LA, MI, NE, NH, NJ, NV, NY, OH, OK, OR, TX, UT, WA |
 | `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `tx.harris.district.civil_judgments`, `tx.harris.jp.civil_judgments`, `us.epa.echo.judicial_cases`, `us.fjc.idb.civil_judgments`, `us.fjc.idb.direct.civil_judgments` | FL, TX, US |
 

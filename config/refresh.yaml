@@ -644,6 +644,8 @@ publisher_updates:
   ga.dougherty.magistrate_judgments: null
   # Oconee County magistrate court (GA): the same partitions; no cadence checked yet.
   ga.oconee.magistrate_judgments: null
+  # Clayton County State Court (GA): year and case number partitions; no cadence checked yet.
+  ga.clayton.court_judgments: null
   # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
   sc.greenwood.recorder_index: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
