@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0",
+ "rows": [
+  {
+   "ASSESSMENT_NO": "0200096600",
+   "ObjectId": 140,
+   "instr_type": "Cash Sale",
+   "instru_no": "966356",
+   "purchase_price": 50000,
+   "transfer_date": 1758499200000
+  },
+  {
+   "ASSESSMENT_NO": "0400279400A",
+   "ObjectId": 152,
+   "instr_type": "Cash Sale",
+   "instru_no": "960870",
+   "purchase_price": 7500,
+   "transfer_date": 1741910400000
+  },
+  {
+   "ASSESSMENT_NO": "0300135470",
+   "ObjectId": 158,
+   "instr_type": "Mortgage Sale",
+   "instru_no": "959384",
+   "purchase_price": 87920,
+   "transfer_date": 1737072000000
+  },
+  {
+   "ASSESSMENT_NO": "0200180660",
+   "ObjectId": 194,
+   "instr_type": "Cash Sale",
+   "instru_no": "963087",
+   "purchase_price": 75000,
+   "transfer_date": 1748822400000
+  },
+  {
+   "ASSESSMENT_NO": "0100152200",
+   "ObjectId": 235,
+   "instr_type": "Cash Sale",
+   "instru_no": "960257",
+   "purchase_price": 177400,
+   "transfer_date": 1740528000000
+  },
+  {
+   "ASSESSMENT_NO": "0610017920K",
+   "ObjectId": 238,
+   "instr_type": "Cash Sale",
+   "instru_no": "960236",
+   "purchase_price": 1181521.44,
+   "transfer_date": 1740528000000
+  },
+  {
+   "ASSESSMENT_NO": "0610262700",
+   "ObjectId": 274,
+   "instr_type": "Cash Sale",
+   "instru_no": "967729",
+   "purchase_price": 332000,
+   "transfer_date": 1763337600000
+  },
+  {
+   "ASSESSMENT_NO": "0500030810",
+   "ObjectId": 285,
+   "instr_type": "Cash Sale",
+   "instru_no": "968243",
+   "purchase_price": 2665000,
+   "transfer_date": 1765152000000
+  },
+  {
+   "ASSESSMENT_NO": "0200065900",
+   "ObjectId": 339,
+   "instr_type": "Cash Sale",
+   "instru_no": "962158",
+   "purchase_price": 300000,
+   "transfer_date": 1745280000000
+  },
+  {
+   "ASSESSMENT_NO": "0100135480",
+   "ObjectId": 340,
+   "instr_type": "Cash Sale",
+   "instru_no": "963895",
+   "purchase_price": 14184,
+   "transfer_date": 1751241600000
+  },
+  {
+   "ASSESSMENT_NO": "0500030800",
+   "ObjectId": 401,
+   "instr_type": "Cash Sale",
+   "instru_no": "968243",
+   "purchase_price": 2665000,
+   "transfer_date": 1765152000000
+  },
+  {
+   "ASSESSMENT_NO": "0500104850C",
+   "ObjectId": 445,
+   "instr_type": "Cash Sale",
+   "instru_no": "966279",
+   "purchase_price": 310000,
+   "transfer_date": 1758153600000
+  },
+  {
+   "ASSESSMENT_NO": "0100081600",
+   "ObjectId": 450,
+   "instr_type": "Cash Sale",
+   "instru_no": "964587",
+   "purchase_price": 145000,
+   "transfer_date": 1753142400000
+  },
+  {
+   "ASSESSMENT_NO": "0200101450",
+   "ObjectId": 458,
+   "instr_type": "Cash Sale",
+   "instru_no": "968029",
+   "purchase_price": 250000,
+   "transfer_date": 1764115200000
+  },
+  {
+   "ASSESSMENT_NO": "0400091900B",
+   "ObjectId": 493,
+   "instr_type": "Cash Sale",
+   "instru_no": "959552",
+   "purchase_price": 85828.79,
+   "transfer_date": 1738108800000
+  },
+  {
+   "ASSESSMENT_NO": "0200016450",
+   "ObjectId": 570,
+   "instr_type": "Cash Sale",
+   "instru_no": "968650",
+   "purchase_price": 25000,
+   "transfer_date": 1766448000000
+  },
+  {
+   "ASSESSMENT_NO": "0300149800",
+   "ObjectId": 576,
+   "instr_type": "Cash Sale",
+   "instru_no": "964531",
+   "purchase_price": 82160,
+   "transfer_date": 1752796800000
+  },
+  {
+   "ASSESSMENT_NO": "0100096550A",
+   "ObjectId": 643,
+   "instr_type": "Cash Sale",
+   "instru_no": "963660",
+   "purchase_price": 108721.8,
+   "transfer_date": 1750809600000
+  },
+  {
+   "ASSESSMENT_NO": "0500031200",
+   "ObjectId": 671,
+   "instr_type": "Cash Sale",
+   "instru_no": "967030",
+   "purchase_price": 68880,
+   "transfer_date": 1761004800000
+  },
+  {
+   "ASSESSMENT_NO": "0300119850",
+   "ObjectId": 674,
+   "instr_type": "Cash Sale",
+   "instru_no": "967474",
+   "purchase_price": 53000,
+   "transfer_date": 1762214400000
+  },
+  {
+   "ASSESSMENT_NO": "0600141580",
+   "ObjectId": 703,
+   "instr_type": "Cash Sale",
+   "instru_no": "967774",
+   "purchase_price": 74514,
+   "transfer_date": 1763424000000
+  },
+  {
+   "ASSESSMENT_NO": "0100089955D",
+   "ObjectId": 738,
+   "instr_type": "Cash Sale",
+   "instru_no": "960360",
+   "purchase_price": 120000,
+   "transfer_date": 1740700800000
+  },
+  {
+   "ASSESSMENT_NO": "0170211705",
+   "ObjectId": 740,
+   "instr_type": "Cash Sale",
+   "instru_no": "964023",
+   "purchase_price": 362000,
+   "transfer_date": 1751500800000
+  },
+  {
+   "ASSESSMENT_NO": "8780000900",
+   "ObjectId": 753,
+   "instr_type": "Cash Sale",
+   "instru_no": "959468",
+   "purchase_price": 55000,
+   "transfer_date": 1737936000000
+  },
+  {
+   "ASSESSMENT_NO": "0700158750",
+   "ObjectId": 862,
+   "instr_type": "ACT OF SALE",
+   "instru_no": "961329",
+   "purchase_price": 269500,
+   "transfer_date": 1742860800000
+  }
+ ],
+ "where": "(purchase_price > 0 AND instr_type IN ('Cash Sale', 'ACT OF SALE', 'Credit Sale', 'Parish Tax Sale', 'City Tax Sale', 'Tax Sale', 'Warranty Deed', 'Quit Claim', 'Mortgage Sale', 'Sheriff Sale', 'Sheriffs Sale', 'Partition by Licitation', 'Act of Donation', 'Deed', 'Act of Transfer', 'Dation Paiement', 'Act of Conveyance', 'Exchange', 'Bond for Deed') AND transfer_date >= DATE '2016-12-11') AND transfer_date >= DATE '2025-01-01' AND transfer_date < DATE '2026-01-01'"
+}
