@@ -635,6 +635,7 @@ publisher_updates:
   # Dougherty County superior court clerk (GA): quarterly partitions; no cadence checked yet.
   ga.muscogee.recorder_index: null
   ga.dougherty.recorder_index: null
+  ga.newton.recorder_index: null
   # Georgia magistrate courts: county and month partitions; no cadence checked yet.
   ga.magistrate.civil_judgments: null
   # Dougherty County magistrate court (GA): year and case number partitions; no cadence checked yet.

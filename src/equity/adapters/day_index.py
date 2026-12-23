@@ -122,6 +122,8 @@ class DayIndexConfig:
     title_rule: str = "first"
     # Books dropped whole whatever a document's type: the letters its number starts with.
     excluded_prefixes: frozenset[str] = frozenset()
+    # A path that opens a free guest session (tyler_research: the page's guest button).
+    guest_path: str | None = None
 
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
@@ -177,6 +179,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         terms=d["terms"],
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
+        guest_path=str(d["guest_path"]) if d.get("guest_path") else None,
     )
 
 

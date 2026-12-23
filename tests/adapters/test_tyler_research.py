@@ -1,6 +1,6 @@
-"""Tyler RE Search (Dougherty County GA): the token and one search per type and quarter, the
-Description's three parts, keys by book and page, writs with their amount and citations, private
-documents dropped, and the recorded fixture."""
+"""Tyler RE Search (Dougherty and Newton County GA): the token, one search per type and
+quarter, the Description's three parts, keys by book and page, writs with their amount and
+citations, private documents dropped, and the recorded fixtures."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from equity.adapters.registry import by_source_id
 from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
 
 SID = "ga.dougherty.recorder_index"
+NEWTON = "ga.newton.recorder_index"
 NOW = datetime(2026, 12, 22, tzinfo=UTC)
 PERSON, BANK = ["ANN TESTOWNER"], ["TESTOWNER BANK NA"]
 
@@ -104,6 +105,26 @@ def test_a_writ_loads_its_amount_direction_and_earlier_recording() -> None:
     assert roles == {"debtor": "TESTOWNER ANN", "creditor": "TESTOWNER BANK NA"}
 
 
+def test_a_writ_does_not_cite_the_cancellation_that_ended_it() -> None:
+    cited = "LIEN BK 700 PG 5^^LIEN BK 614 PG 9^^LIEN BK 90 PG 800^^LIEN BK A PG 1^^"
+    doc = tr.to_doc("FIFA-L", _row("L1", "10", "", cited))
+    assert doc is not None and doc["refs"] == ["L-614-9", "L-90-800"]
+    doc = tr.to_doc("CANC-L", _row("L1", "10", "", "LIEN BK 700 PG 5^^"))
+    assert doc is not None and doc["refs"] == ["L-700-5"]
+
+
+def test_a_county_with_a_sign_in_page_starts_as_a_guest() -> None:
+    client = _Client({})
+    got: list[str] = []
+    get = client.get
+    client.get = lambda url: (got.append(url), get(url))[1]  # type: ignore[method-assign]
+    by_source_id(NEWTON)(client=client).fetch(  # type: ignore[call-arg]
+        FetchRequest({"day": "2025-06-02"}))  # fmt: skip
+    base = "https://clerks.ncboc.com/RESearch"
+    assert got == [f"{base}/Account/ContinueAsGuest", f"{base}/RESearch",
+                   f"{base}/RESearch/SearchInstType"]  # fmt: skip
+
+
 def test_two_dollar_figures_give_no_amount() -> None:
     doc = tr.to_doc("FIFA-L", _row("L1", "1", "$5.00 AND $6.00"))
     assert doc is not None and doc["amount"] is None
@@ -125,9 +146,10 @@ def test_an_error_answer_is_refused() -> None:
         a.fetch(FetchRequest({"day": "2025-06-02"}))
 
 
-def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
-    files = sorted((ADAPTER_FIXTURES / SID).glob("*.json"))
-    check_contract(by_source_id(SID), files, empty_db)
+@pytest.mark.parametrize("sid", [SID, NEWTON])
+def test_recorded_fixture_loads(sid: str, empty_db: duckdb.DuckDBPyConnection) -> None:
+    files = sorted((ADAPTER_FIXTURES / sid).glob("*.json"))
+    check_contract(by_source_id(sid), files, empty_db)
     for d in json.loads(files[0].read_text(encoding="utf-8"))["docs"]:
         assert all(n.startswith("TESTOWNER ") for n in d["grantors"] + d["grantees"])
         assert set(d["legal"]) <= {"LOT 1 TEST SUBDIVISION"}

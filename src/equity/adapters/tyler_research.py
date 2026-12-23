@@ -6,7 +6,9 @@ Dougherty County's page "presents remote access to Real Estate Records as a serv
 public" with "no charge for this access to data or images"; an account is only for fraud alerts.
 No login and no CAPTCHA. The page's own instrument-type search, as its script sends it:
 
-    GET  RESearch/RESearch                    the session cookie
+    GET  RESearch/RESearch                    the session cookie (a county that shows a sign-in
+                                              page first: its "Continue as Guest" address,
+                                              the config's guest_path, before this)
     GET  RESearch/RESearch/SearchInstType     the form's __RequestVerificationToken
     POST RESearch/RESearch/SearchResults/LoadBKPGResults   (JSON, the token as a header)
          {"param": <the grid's paging>, "oModel": <type, book and filing dates>, "searchType": "3"}
@@ -24,6 +26,9 @@ case number and amount of a writ, an address) and the documents it cites (<cr>LI
 553). The legal lines and remarks are kept together as the index's description. The amount is
 the remarks' one dollar figure. Documents cite each other by book and page, so that is the
 instrument's key (L-614-492); a second document starting on the same page adds its number.
+Newton County also puts the cancellation that ended a writ on the writ itself, so of a writ's
+citations only those to an earlier page (the same writ recorded before) are kept; the
+cancellation cites the writ from its own side.
 
 Dropped before anything is stored: in the lien book, a document naming child support, and one
 where a medical provider claims against someone who is not an organization, unless it is a writ
@@ -84,6 +89,14 @@ def description(value: Any) -> tuple[list[str], str, list[tuple[str, str, str]]]
     return [x for x in legal if x], " ".join(part("d").split()), cited
 
 
+def earlier(cited: tuple[str, str], own: tuple[str, str]) -> bool:
+    """Whether a cited (book, page) comes before the document's own; False if not numbers."""
+    try:
+        return (int(cited[0]), int(cited[1])) < (int(own[0]), int(own[1]))
+    except ValueError:
+        return False
+
+
 def is_private(code: str, grantors: Sequence[str], grantees: Sequence[str], remarks: str) -> bool:
     """Whether a lien-book document says someone owes child support or was treated (see the
     module's docstring)."""
@@ -110,6 +123,9 @@ def to_doc(code: str, r: Mapping[str, Any]) -> dict[str, Any] | None:
     amounts = _AMOUNT.findall(remarks)
     book, page = str(r.get("Book") or "").strip(), str(r.get("StartPage") or "").strip()
     side = code[-1]
+    cites = [(b, p) for kind, b, p in cited if kind == REF_BOOKS[side]]
+    if code == f"{WRIT}-L":
+        cites = [c for c in cites if earlier(c, (book, page))]
     return {"number": str(r.get("CaseNo") or "").strip(), "code": code,
             "filed": f"{filed:%m/%d/%Y}" if filed else "", "book_type": side,
             "book": book or None, "page": page or None,
@@ -117,7 +133,7 @@ def to_doc(code: str, r: Mapping[str, Any]) -> dict[str, Any] | None:
             "legal": legal + ([remarks] if remarks else []),
             "grantors": grantors, "grantees": grantees,
             "amount": amounts[0] if len(amounts) == 1 else None,
-            "refs": [f"{side}-{b}-{p}" for kind, b, p in cited if kind == REF_BOOKS[side]],
+            "refs": [f"{side}-{b}-{p}" for b, p in cites],
             }  # fmt: skip
 
 
@@ -165,6 +181,9 @@ class TylerResearch(DayIndexAdapter):
             yield {"day": first.isoformat(), "to": end.isoformat()}
 
     def _token(self) -> str:
+        if self.config.guest_path:
+            url = f"{self.config.base_url}{self.config.guest_path}"
+            self.page(url, self.client.get(url))
         self.page(self.search_url, self.client.get(self.search_url))
         url = f"{self.search_url}/SearchInstType"
         m = _TOKEN.search(self.page(url, self.client.get(url)))

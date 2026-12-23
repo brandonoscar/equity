@@ -402,6 +402,9 @@ or.clatsop.recorder_index:
 # post per document type and quarter.
 ga.dougherty.recorder_index:
   min_interval_s: 2.5
+# Newton County GA superior court clerk: the same adapter, after the page's guest button.
+ga.newton.recorder_index:
+  min_interval_s: 2.5
 # Georgia magistrate courts' public case search (src/equity/adapters/ga_magistrate_judgments.py):
 # one page per case, 27 counties on one host.
 ga.magistrate.civil_judgments:
