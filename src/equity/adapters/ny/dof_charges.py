@@ -69,7 +69,7 @@ class NYCPastDueCharges(Adapter):
     access_method: ClassVar[str] = "api"
 
     def __init__(self, client: PoliteClient | None = None) -> None:
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=600.0)
         self._extract: str | None = None
         self._retrieved = datetime.now(UTC)
 

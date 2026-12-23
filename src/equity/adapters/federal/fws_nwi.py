@@ -102,8 +102,8 @@ class FwsNwi(Adapter):
 
     def __init__(self, client: PoliteClient | None = None,
                  box_client: RangeClient | None = None) -> None:  # fmt: skip
-        self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=300.0)
-        self.box_client = box_client or RangeClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or PoliteClient(min_interval_s=2.0, timeout_s=300.0)
+        self.box_client = box_client or RangeClient(min_interval_s=2.0, timeout_s=600.0)
 
     def source_row(self) -> Mapping[str, Any]:
         return {

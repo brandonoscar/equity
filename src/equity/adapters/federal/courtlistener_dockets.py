@@ -230,7 +230,7 @@ class CourtListenerDockets(Adapter):
         """judgment_keys: (name, docket keys) of the FJC money judgments whose dockets are kept
         (default: the latest IDB snapshot, plus the FJC's own file when present)."""
         self.config = load_config()
-        self.client = client or RangeClient(min_interval_s=1.0, timeout_s=600.0)
+        self.client = client or RangeClient(min_interval_s=2.0, timeout_s=600.0)
         self.judgment_keys = judgment_keys or self._default_keys
 
     def _default_keys(self) -> tuple[str, frozenset[str]]:

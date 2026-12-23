@@ -1253,7 +1253,7 @@ class LienAdapter(Adapter):
             session = SessionTransport()
             client = PoliteClient(min_interval_s=2.0, user_agent=ua, transport=session.get,
                                   post_transport=session.post)  # fmt: skip
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self.client = client or PoliteClient(min_interval_s=2.0, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
