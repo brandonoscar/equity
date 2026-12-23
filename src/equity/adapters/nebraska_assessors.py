@@ -54,8 +54,9 @@ PAGE = 20
 MAX_FOUND = 400  # parcels in an answer read page by page
 MAX_DEPTH = 4  # characters added to a slice before it is given up
 MAX_LOST = 0.03  # share of a cut slice its parts may miss
-_NEXT = string.ascii_uppercase + " .&'-/"
-_LAST = string.ascii_uppercase + string.digits + " .,&'-)/"
+# No '&': the site cuts a search there (', D&' finds what ', D' does, '& LLC' an error page).
+_NEXT = string.ascii_uppercase + " .'-/"
+_LAST = string.ascii_uppercase + string.digits + " .,'-)/"
 _ROW = re.compile(r"(?s)<tr[^>]*>(.*?)</tr>")
 _CELL = re.compile(r"(?s)<td[^>]*>(.*?)</td>")
 _LINK = re.compile(r"__doPostBack\('([^']+)'[^>]*>(?:<font[^>]*>)?([^<]*)<")

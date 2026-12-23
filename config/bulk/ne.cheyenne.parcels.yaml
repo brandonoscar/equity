@@ -12,7 +12,7 @@ county: {constant: "033"}      # FIPS 31033
 csv:
   nebraska_assessors:
     county: Cheyenne
-    names: ", "      # 'LAST, FIRST'
+    names: "/"      # 'LAST/FIRST'
     cities: [SIDNEY, LODGEPOLE, POTTER, DALTON, GURLEY]
   # '0001002600' here is '001002600' in ne.statewide.parcels.
   rewrite: {Parcel: {pattern: "0([0-9]{9})", replace: "\\1"}}

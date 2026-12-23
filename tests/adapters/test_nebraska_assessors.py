@@ -14,6 +14,7 @@ import pytest
 from equity.adapters.http import Response
 from equity.adapters.nebraska_assessors import (
     HEADS,
+    STYLES,
     AssessorSearchError,
     export_parcels,
     owner_lines,
@@ -49,7 +50,7 @@ class Site:
             first = int(fields["__EVENTTARGET"].removeprefix("p"))
         else:
             assert fields["btnSubmit3"] == "Search" and "btnSubmit1" not in fields
-            self.term = fields["txtName"]
+            self.term = fields["txtName"].partition("&")[0]  # as the site cuts it
             self.asked.append(self.term)
         hits = [r for r in self.rows if self.term in re.sub("<br />", "\n", r[1])]
         if not hits:
@@ -173,6 +174,11 @@ def test_a_sample_reads_only_the_first_pages() -> None:
 def test_each_county_s_way_of_writing_names(style: str, cell: str, owner: str, second: str) -> None:
     got = owner_lines(cell, style)
     assert (got["Owner"], got["Owner 2"], got["Mail Street"]) == (owner, second, "1 TEST ST")
+
+
+def test_no_search_holds_an_ampersand() -> None:
+    assert not [t for s in STYLES for t in slices(s) if "&" in t]
+    assert not [t for d in (0, 1) for n in (", J", "LLC") for t in parts(n, ", ", d) if "&" in t]
 
 
 def test_the_slices_follow_the_county_s_style() -> None:
