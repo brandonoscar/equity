@@ -146,9 +146,10 @@ def merge_rows(rows: list[dict[str, str]]) -> list[dict[str, Any]]:
             "grantors": [], "grantees": [], "status": r["status"],
         })  # fmt: skip
         side = {"D": "grantors", "R": "grantees"}.get(r["side"])
-        if side is None:
+        # A voided instrument is one row with neither a name nor a direction.
+        if side is None and (r["side"] or r["name"]):
             raise SearchRefused(f"a row's direction is {r['side']!r}, not D or R")
-        if r["name"] and r["name"] not in doc[side]:
+        if side is not None and r["name"] and r["name"] not in doc[side]:
             doc[side].append(r["name"])
         if r["legal"] and r["legal"] not in doc["legal"]:
             doc["legal"].append(r["legal"])

@@ -177,6 +177,17 @@ def test_left_out(kind: str, direct: str, status: str, why: str | None) -> None:
     assert a.left_out({"code": kind, "status": status, "grantors": [direct]}) == why
 
 
+def test_a_voided_instrument_without_a_party_is_left_out() -> None:
+    rows = [_row(1, "", "", status="VOIDED"), _row(2, "TESTOWNER A LLC", "D")]
+    page = _grid(rows, 1, 2, more=False, single=True)
+    a, _ = _adapter(_only("JUDGMENT/ORDER", page))
+    body = _body(a, group="judgments", day="2017-03-06")
+    assert ([d["number"] for d in body["docs"]], body["left_out"]) == (
+        ["0000000002"],
+        {"voided": 1},
+    )
+
+
 def test_an_unexpected_page_stops_the_part() -> None:
     row = _row(1, "TESTOWNER A LLC", "D")
     bad = {
@@ -184,6 +195,7 @@ def test_an_unexpected_page_stops_the_part() -> None:
         r"shows rows \(1, 9\)": _grid([row], 1, 9, more=False, single=True),
         "a row of another day": _grid([_row(1, "TESTOWNER A LLC", "D", filed="03/07/2017")],
                                       1, 1, more=False, single=True),
+        "direction is ''": _grid([_row(1, "TESTOWNER A LLC", "")], 1, 1, more=False, single=True),
         "direction is 'X'": _grid([_row(1, "TESTOWNER A LLC", "X")], 1, 1, more=False,
                                   single=True),
     }  # fmt: skip
