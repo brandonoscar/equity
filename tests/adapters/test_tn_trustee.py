@@ -203,7 +203,11 @@ def test_a_county_config_loads_the_bills() -> None:
     adapter: Any = by_source_id("tn.macon.delinquent_taxes")(  # type: ignore[call-arg]
         Site([_bill(2, "010J", "TESTOWNER A", 2025), _bill(3, "010", "T", 2024, pid="010 1P 000")])
     )
-    assert [p["ends"] for p in adapter.partitions()] == [*"0123456789", "A-Z"]
+    ends = [p["ends"] for p in adapter.partitions()]
+    assert "".join(ends) == "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    assert [p["ends"] for p in adapter.split_partition({"ends": "A-Z"})] == ends[10:]
+    assert adapter.split_partition({"ends": "AB"}) == [{"ends": "A"}, {"ends": "B"}]
+    assert adapter.split_partition({"ends": "7"}) == [{"ends": "7"}]
     fetched = adapter.fetch(FetchRequest({"ends": "0A-Z"}))
     rows = [(r.table, dict(r.row)) for r in adapter.normalize(fetched)]
     liens = [r for t, r in rows if t == "instrument"]

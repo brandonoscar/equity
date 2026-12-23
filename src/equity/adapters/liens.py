@@ -376,6 +376,8 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
             "tn_trustee": ("url", "entity")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
+# tn_trustee reads map numbers ending in a letter in these groups: all at once outlasts a run.
+TN_LETTERS = ("ABCD", "EFGH", "IJKL", "MNOP", "QRSTUV", "WXYZ")
 SEARCH_APIS = (
     "gsa_export",
     "taxsifter",
@@ -1268,7 +1270,7 @@ class LienAdapter(Adapter):
             yield {"file": "all"}
             return
         if self.api == "tn_trustee":  # by the last character of the map number
-            for ends in (*"0123456789", "A-Z"):
+            for ends in (*"0123456789", *TN_LETTERS):
                 yield {"ends": ends}
             return
         if self.api == "itax":
@@ -1289,6 +1291,14 @@ class LienAdapter(Adapter):
                            "to": f"{y + (m == 12)}-{m % 12 + 1:02d}-01"}  # fmt: skip
             else:
                 yield {"from": f"{y}-01-01", "to": f"{y + 1}-01-01"}
+
+    def split_partition(self, params: Mapping[str, str]) -> list[dict[str, str]]:
+        """Pieces of an unfinished partition for `lake replan` (tn_trustee's letters only)."""
+        ends = params.get("ends", "") if self.api == "tn_trustee" else ""
+        if len(ends) < 2:
+            return [dict(params)]
+        pieces = TN_LETTERS if ends == "A-Z" else tuple(ends)
+        return [{**params, "ends": piece} for piece in pieces]
 
     def oid_windows(self) -> Iterator[dict[str, str]]:
         """Half-open object id windows covering the layer (partition: oid)."""
