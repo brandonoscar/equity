@@ -105,6 +105,11 @@ Raw probe responses were kept out of the repository (they hold real names).
 | Arkansas case search (`caseinfonew.arcourts.gov/opad`) | state (AR) | **Held** (owner) | Checked 2026-12-22: the terms have a commercial-use clause tied to Administrative Order 19. Whether this use is commercial is the owner's call. |
 | Cobb County GA magistrate search | 1 (GA) | **Out** | Checked 2026-12-22: the terms ban data mining and self-built URLs. |
 | Hall County GA courts (`docket.hallcourts.com`) | 1 (GA) | **Out** | Checked 2026-12-22: the terms allow only personal, non-commercial viewing and forbid copying. Hall's magistrate judgments are on Magistrate Public Records above. |
+| Lee County AL (`www.lee-al.gov`) | 1 (AL) | **Out** | Checked 2026-12-23: robots.txt could not be read, which counts as disallow. |
+| Shelby County AL probate (`shelbycountyal-web.tylerhost.net/web/`) | 1 (AL) | **Not built** | Checked 2026-12-23: the records search is Tyler Self-Service, left to the sessions that have that platform. |
+| Forsyth County GA court pages (`www.forsythclerk.com`, `resolution.forsythco.com`) | 1 (GA) | **Out** | Checked 2026-12-23: the clerk's case search page sends the public to the registration-based re:Search; the other host only answers an internal redirect page. |
+| Oconee County GA court docket | 1 (GA) | **Out** | Checked 2026-12-23: asks for a username and password. |
+| Hall County GA excess funds list (`hallcountytax.org`) | 1 (GA) | **Not built** | Checked 2026-12-23: a PDF of about 45 sales; on its second page the date, buyer, owner and address columns run into each other, so owner and address cannot be split without guessing. |
 | Gwinnett County GA case search | 1 (GA) | **Out** | Checked 2026-12-22: robots.txt disallows it. |
 | PeachCourt and re:SearchGA | state (GA) | **Out** | Checked 2026-12-22: both need an account. |
 | Syscon County Remote Access (`psearch.syscononline.com`) | 6 (MS) | **Out** | Checked 2026-12-23: the app's code has a sign-in route guard and reCAPTCHA. |

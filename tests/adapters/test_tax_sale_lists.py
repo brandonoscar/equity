@@ -557,6 +557,16 @@ def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
     assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
 
 
+def test_forsyth_excess_funds_fixture_names_the_owner_as_a_possible_claimant() -> None:
+    out = _fixture_rows("ga.forsyth.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 14 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert sum(r["principal_amount"] for r in inst) == Decimal("408220.25")
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    assert "debtor" not in {r["role"] for t, r in out if t == "instrument_party"}
+
+
 def test_stanislaus_excess_proceeds_fixture_keeps_sold_parcels_with_excess() -> None:
     out = _fixture_rows("ca.stanislaus.excess_proceeds")
     inst = [r for t, r in out if t == "instrument"]
@@ -674,6 +684,7 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
 @pytest.mark.parametrize(
     ("source_id", "county", "listed", "doc_type"),
     [
+        ("al.macon.tax_lien_auction_2026", "01087", "2026-05-12", "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
         ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
