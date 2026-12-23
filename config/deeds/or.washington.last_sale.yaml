@@ -4,12 +4,12 @@ county_fips: "41067"
 # Washington County OR tax lots in Oregon Metro's RLIS layer: each lot's latest sale price and month
 # (180,720 lots with a sale month on 2026-12-23, 171,802 with a price). SALEDATE is '202407', year and
 # month only: it is stored as the first of that month, so the day is not the sale's day.
-# PRIMACCNUM is the county's primary tax account.
+# PRIMACCNUM is the county's primary tax account. Two months in the future are not read.
 api: arcgis
 layer_url: https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3
 order_by: [FID]
 select: [FID, PRIMACCNUM, SALEDATE, SALEPRICE]
-where: "COUNTY = 'W' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______'"
+where: "COUNTY = 'W' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______' AND SALEDATE NOT IN ('202704', '202805')"
 date_field: SALEDATE
 partition: oid        # read whole: the date is no plain date column
 oid_window: 50000

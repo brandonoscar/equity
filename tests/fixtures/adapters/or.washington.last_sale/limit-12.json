@@ -74,5 +74,5 @@
    "SALEPRICE": 6950000
   }
  ],
- "where": "(COUNTY = 'W' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______')"
+ "where": "(COUNTY = 'W' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______' AND SALEDATE NOT IN ('202704', '202805'))"
 }
