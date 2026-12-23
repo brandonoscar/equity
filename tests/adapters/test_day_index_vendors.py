@@ -1,5 +1,5 @@
 """BIS "The Lookup" and name-pick (NC), eDocTec PublicRecords (TX), DuProcess Web Inquiry (MS),
-Helion Digital Research Room (OR, NV), Computer Arts (ID) and mtcounty.com Document Search (MT):
+Helion Digital Research Room (OR, NV, WA), Computer Arts (ID) and mtcounty.com Document Search (MT):
 the shared day-index base and the vendor parsers. Offline, pseudonymous."""
 
 from __future__ import annotations
@@ -19,11 +19,13 @@ from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
 from equity.adapters import burlington_press as bp
 from equity.adapters import ccs_asp as ccs
+from equity.adapters import cogov_index as cg
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
+from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import helion_drr as hel
 from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import mtcounty_webx as mtw
@@ -171,6 +173,8 @@ FACTORIES = (
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
     lf.laserfiche_weblink_adapters,
+    cg.cogov_index_adapters,
+    ewf.edoctec_webforms_adapters,
 )
 
 

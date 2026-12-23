@@ -86,6 +86,16 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
     ),
 }
 
+TITLE_RULES = ("first", "first_typed")
+
+# What the index's amount is, by doc_type, for a vendor that prints one: the price of a deed, or
+# the sum a mortgage, lien or judgment secures or claims. On any other type it is not loaded.
+PRICED_TYPES = frozenset({"DEED"})
+SECURED_TYPES = frozenset({
+    "MORTGAGE", "DEED_OF_TRUST", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "MECHANICS_LIEN",
+    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
+})  # fmt: skip
+
 # Fields of a document: what every vendor's parser returns for one instrument.
 DOC_FIELDS = ("number", "filed", "code", "book", "page", "legal", "grantors", "grantees")
 
@@ -118,9 +128,21 @@ class DayIndexConfig:
     # Type names dropped by pattern as well as by key (a county whose type list is read off
     # its rows, not a lookup: a vital or medical type not yet seen is still dropped).
     exclude_patterns: tuple[re.Pattern[str], ...] = ()
+    # Which title types a document that lists several: "first", or "first_typed" (the first
+    # whose code maps to a doc_type other than OTHER). Read by vendors that list titles.
+    title_rule: str = "first"
+    # Books dropped whole whatever a document's type: the letters its number starts with.
+    excluded_prefixes: frozenset[str] = frozenset()
 
     def is_excluded(self, code: str) -> bool:
         return code in self.excluded or any(p.search(code) for p in self.exclude_patterns)
+
+    def drops(self, d: Mapping[str, Any]) -> bool:
+        """Whether this document is left out before anything is stored."""
+        letters = re.match(r"[A-Z]*", str(d["number"]).strip().upper())
+        return self.is_excluded(str(d["code"])) or (
+            letters is not None and letters.group() in self.excluded_prefixes
+        )
 
 
 def _is_county(state: str, fips: str) -> bool:
@@ -155,6 +177,9 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     caught = sorted(c for c in codes if any(p.search(c) for p in patterns))
     if caught:
         raise ValueError(f"{where}: codes both mapped and excluded by a pattern: {caught}")
+    title_rule = str(d.get("title_rule", "first"))
+    if title_rule not in TITLE_RULES:
+        raise ValueError(f"{where}: title_rule {title_rule} is not one of {TITLE_RULES}")
     base = str(d["base_url"])
     if not base.startswith(("https://", "http://")) or not base.endswith("/"):
         raise ValueError(f"{where}: base_url must be an http(s) URL ending in /")
@@ -176,6 +201,8 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         consideration_doc_types=consideration,
         amount_doc_types=amounts,
         exclude_patterns=patterns,
+        title_rule=title_rule,
+        excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
     )
 
 
@@ -296,7 +323,7 @@ class DayIndexAdapter(Adapter):
         limit = request.params.get("limit")
         self.new_session()
         found = self.search(day, all_pages=limit is None)
-        kept = [d for d in found.docs if not cfg.is_excluded(str(d["code"]))]
+        kept = [d for d in found.docs if not cfg.drops(d)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             capped = []
@@ -351,7 +378,7 @@ class DayIndexAdapter(Adapter):
         done: set[str] = set()
         for d in data["docs"]:
             ident = str(d.get("key") or d["number"])
-            if self.config.is_excluded(str(d["code"])) or ident in done:
+            if self.config.drops(d) or ident in done:
                 continue
             done.add(ident)
             yield from self._document(fetched, today, d)
@@ -393,6 +420,9 @@ class DayIndexAdapter(Adapter):
         principal = value if spec.doc_type in cfg.amount_doc_types else None
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
+        amount = money(d.get("amount"))
+        price = amount if spec.doc_type in PRICED_TYPES else None
+        principal = amount if spec.doc_type in SECURED_TYPES else None
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -404,7 +434,7 @@ class DayIndexAdapter(Adapter):
             doc_type=spec.doc_type,
             recorded_on=recorded_on,
             recorded_seq=digits(number),
-            executed_on=None,
+            executed_on=us_date(str(d.get("executed") or "")),
             consideration=price,
             principal_amount=principal,
             max_secured_amount=None,

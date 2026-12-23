@@ -69,10 +69,33 @@ pa.butler.civil_judgments:
   min_interval_s: 4.0
 pa.dauphin.civil_judgments:
   min_interval_s: 4.0
+pa.greene.civil_judgments:
+  min_interval_s: 4.0
 pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
+# search per day filed (more over 25 parties) plus one page per case. No rate is stated.
+oh.allen.judgment_liens:
+  min_interval_s: 3.0
+oh.auglaize.judgment_liens:
+  min_interval_s: 3.0
+oh.meigs.judgment_liens:
+  min_interval_s: 3.0
+oh.washington.judgment_liens:
+  min_interval_s: 3.0
+# Ohio common pleas clerk on CaseLook (src/equity/adapters/caselook.py): one search per day filed
+# plus two pages per lien. No rate is stated.
+oh.crawford.judgment_liens:
+  min_interval_s: 2.0
+# Pennsylvania prothonotaries on the PSI viewer (src/equity/adapters/psi_prothonotary.py): one
+# search per day of cases opened plus one POST per case with a judgment. No rate is stated;
+# Cumberland's server drops connections now and then.
+pa.bradford.civil_judgments:
+  min_interval_s: 3.0
+pa.cumberland.civil_judgments:
+  min_interval_s: 3.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -425,6 +448,18 @@ nc.surry.recorder_index:
 # month (more when a month is over the site's maximum): one every 3 s.
 mn.statewide.ecrv:
   min_interval_s: 3.0
+# Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
+# day, one of them the whole day's documents.
+
+ok.canadian.recorder_index:
+  min_interval_s: 3.0
+
+# eDocTec's older WebForms index (src/equity/adapters/edoctec_webforms.py; TX): 2 requests to open
+# the search plus one per 30 documents. The host is shared with tx.coryell and tx.lampasas
+# (edoctec_records.py): run them one at a time.
+
+tx.fayette.recorder_index:
+  min_interval_s: 5.0
 
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.

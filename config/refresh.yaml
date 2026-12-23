@@ -613,6 +613,9 @@ publisher_updates:
   nc.surry.recorder_index: null
   # Minnesota eCRV public search: no cadence checked yet.
   mn.statewide.ecrv: null
+  # cogov.net (OK) and eDocTec WebForms (TX): the sites say they are updated daily; not measured.
+  ok.canadian.recorder_index: null
+  tx.fayette.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.

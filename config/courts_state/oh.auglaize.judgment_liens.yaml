@@ -1,0 +1,26 @@
+# Auglaize County (OH) Clerk of Courts: certificates of judgment and state tax liens on the clerk's
+# CourtView eServices search (https://dockets.auglaizecounty.org/eservicesCRTV/). Read by
+# src/equity/adapters/courtview_eservices.py (see its docstring).
+#
+# June 1998 has liens; earlier years were not looked at.
+platform: courtview
+source_id: oh.auglaize.judgment_liens
+county: Auglaize
+fips: "39011"
+base_url: https://dockets.auglaizecounty.org/eservicesCRTV/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+health_day: 2022-06-14
+# The search form's case type codes. name: the type as the case page prints it. State tax liens
+# and state certificates are claims of the state, so their judgment_type is other.
+case_types:
+  "CJ": {name: CERTIFICATE OF JUDGMENT, judgment_type: money}
+  "TL": {name: TL - TAX/LIEN IMPORT, judgment_type: other}
+terms:
+  url: https://dockets.auglaizecounty.org/eservicesCRTV/
+  summary: "Auglaize County OH Clerk of Courts CourtView eServices public search, by case type and file date: free, no login, CAPTCHA, key or account. The home page's notice only disclaims accuracy and liability; it names no limit on automated access, reuse or commercial use. dockets.auglaizecounty.org/robots.txt answers HTTP 404 (no rules). Dates of birth, attorneys, images and docket text are not kept."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
