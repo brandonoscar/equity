@@ -127,7 +127,9 @@ def read_mortgages(
     raw: list[tuple[int, str]] = []
     for page, x, text in lines[start + 1 :] if start is not None else ():
         if not any(-3 <= x - e <= 15 for e in edges):
-            continue  # the page's number, a rule
+            if raw and re.search(r"[A-Z]{3}", text) and text.isupper() and "JOURNAL" not in text:
+                break  # the centered heading of what comes after the list
+            continue  # the page's number, a rule, its running head
         if any(abs(x - e) <= 3 for e in edges):
             raw.append((page, text))
         elif raw:

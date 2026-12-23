@@ -59,6 +59,14 @@ def test_entries_are_read_across_broken_lines() -> None:
     assert body["unread"] == 1
 
 
+def test_the_list_ends_at_the_next_heading() -> None:
+    more = [(6, 132.0, "CARBON COUNTY LAW JOURNAL"), (6, 222.0, "ROE, ANN, Bank, Kidder, $1.00,"),
+            (6, 234.0, "05/06/25"), (7, 160.0, "SEARCH UNCLAIMED PROPERTY"),
+            (7, 78.0, "Doe Jane")]  # fmt: skip
+    body = cj.read_mortgages([*LINES, *more], CFG.entry_edges)
+    assert (len(body["entries"]), body["unread"]) == (4, 1)
+
+
 def test_an_issue_without_the_list_is_empty_and_a_changed_list_raises() -> None:
     assert cj.read_mortgages(LINES[:1], CFG.entry_edges) == {"entries": [], "unread": 0}
     with pytest.raises(ValueError, match="does not open"):
