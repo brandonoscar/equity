@@ -1966,3 +1966,10 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def test_requests_are_two_seconds_apart_unless_a_config_asks_for_more() -> None:
+    for cls in all_lien_adapters():
+        gap = float(cls.config.get("min_interval_s") or 2.0)
+        assert gap >= 2.0, cls.source_id
+        assert cls().client.min_interval_s == gap, cls.source_id

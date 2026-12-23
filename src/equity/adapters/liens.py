@@ -1204,7 +1204,7 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        gap = float(self.config.get("min_interval_s") or 1.0)
+        gap = float(self.config.get("min_interval_s") or 2.0)  # owner rule: 2 s or more
         self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
         self._site_links: dict[str, list[tuple[str, str]]] = {}
 
