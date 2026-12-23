@@ -1,0 +1,32 @@
+source_id: ia.linn.delinquent_tax_second_half
+state: IA
+county_fips: "19113"
+# Linn County IA Treasurer's current tax bills (table TreasurerTaxDetail__BILL, updated about
+# daily): the bills whose second instalment the Treasurer marks delinquent (Delinquent2 = 'Y'), 405
+# on 2026-12-23. The amount is that instalment's balance (Balance2), tax only: interest and
+# costs are not published. The other instalment is its own source, so a half that is not yet
+# late is never counted as owed. Delinquent taxes are a lien on the parcel (Iowa Code 445.28).
+# The table names no owner: the parcel links to ia.linn.parcels.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/TreasurerTaxDetail/FeatureServer/3
+order_by: [OBJECTID]
+select: [OBJECTID, GPN, TaxYear, BillNumber, BillNumberIndex, Charge2, Balance2, DateDue2,
+         DateLastPaid2, Delinquent2, PartialPayment2, Suspended]
+where: "Delinquent2 = 'Y'"
+date_field: DateDue2
+partition: oid
+oid_window: 1000000
+uid: [GPN, TaxYear, BillNumber, BillNumberIndex]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Linn County IA delinquent property tax, second instalment
+amount: Balance2
+parties: []
+parcel: {kind: pin, field: GPN, county_fips: "19113"}   # = ia.linn.parcels GPN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1b9a081644a6419b8ece6d6f5918d2e8
+  summary: "Linn County, Iowa GIS public hosted layer of the Treasurer's tax detail ('Update Frequency Approximately daily'), no login, token or fee. licenseInfo read 2026-12-23: a no-liability, no-warranty disclaimer only. Read 2026-11-25 (ia.linn.tax_sale_certificates) it also barred selling the data, so that restriction is kept. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  use_restrictions: [no_resale, no_redistribution]
+  cost_model: free

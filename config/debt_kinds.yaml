@@ -652,6 +652,8 @@ sources:
   ia.louisa.delinquent_taxes: tax_delinquency
   ia.monona.delinquent_taxes: tax_delinquency
   ia.johnson.delinquent_taxes: tax_delinquency
+  ia.linn.delinquent_tax_first_half: tax_delinquency
+  ia.linn.delinquent_tax_second_half: tax_delinquency
   ia.woodbury.delinquent_taxes: tax_delinquency
   il.dekalb.tax_judgments: tax_lien
   il.kane.tax_judgments: tax_lien
@@ -676,4 +678,5 @@ sources:
   # special assessments and utility liens on the tax roll (none is in a match run)
   ca.los_angeles.special_assessment_liens: special_assessment
   oh.clermont.special_assessments: special_assessment
+  ia.linn.delinquent_special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien
