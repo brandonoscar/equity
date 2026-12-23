@@ -43,7 +43,9 @@ counties:
 # for the plaintiff. Read on 28 sampled cases of five counties (2018 to 2025): CONSENT 18,
 # DEFAULT 3, PLAINTIFF 1, DISMISSED 3 (no amount). The November 2026 load of 15 counties (1,107
 # cases) added DEFAULT ON CONSENT 19 (read as a default judgment),
-# SATISFIED 81 (paid: no judgment row, the case is kept), TRANSFER 3, STAY 2 and DEFENDANT 1.
+# SATISFIED 81, TRANSFER 3, STAY 2 and DEFENDANT 1. SATISFIED means paid: the date shown is then
+# the payment's (a median of 610 days after filing, against 152 for DEFAULT and 66 for CONSENT), so
+# the judgment is read from the page's event list. DEFENDANT is a judgment for the defendant.
 # A type not listed here, or none, is a data_issue.
 judgment_types:
   CONSENT: {type: consent, entry_method: consent}
@@ -54,7 +56,17 @@ judgment_types:
   SATISFIED: null
   TRANSFER: null
   STAY: null
-  DEFENDANT: null
+  DEFENDANT: {type: other, entry_method: unknown}
+# The event list's wording for a judgment, read only for a SATISFIED case. The same words on 113
+# sampled cases of 20 counties agree with the page's own type and date.
+docket_judgments:
+  - {event: '^DEFAULT (?:ON CONSENT )?JUDGE?MENT', type: default, entry_method: default}
+  - {event: '^CONSENT JUDGE?MENT', type: consent, entry_method: consent}
+  - {event: '^JUDGE?MENT (?:FOR|-) ?PLAINTIFF|^JUDGE?MENT WITH STAY', type: money, entry_method: unknown}
+events:
+  satisfied: '^(?!.*(?:REQUEST|MOTION|PARTIAL)).*SATISF'
+  vacated: '^(?!.*(?:REQUEST|MOTION|DEN(?:Y|IED))).*(?:VACAT|SET(?:TING)? ASIDE).*(?:JUDG|DEFAULT)|^(?:JUDGE?MENT|DEFAULT).* (?:VACATED|SET ASIDE)'
+  execution_issued: '^FI\.? ?FA ISSUED|^WRIT OF FIERI FACIAS ISSUED'
 terms:
   url: https://www.georgiamagistraterecords.com/Civil/SearchCivilFilings
   summary: "Magistrate Public Records, a public case search for participating Georgia magistrate courts: no login, no CAPTCHA, no fee and no terms of use on the site, only a link to the vendor's (i3 Verticals) privacy policy. robots.txt answers 404."

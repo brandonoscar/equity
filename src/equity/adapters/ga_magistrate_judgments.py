@@ -19,8 +19,11 @@ the abandoned vehicle, property and foreclosure files are not loaded.
 
 Each case is one court_case with its plaintiffs and defendants. A judgment type the config
 maps (CONSENT, DEFAULT, DEFAULT ON CONSENT, PLAINTIFF) with an amount is a judgment, owed by
-every defendant to the plaintiffs; DISMISSED, SATISFIED and the other unmapped-to-null types
-give no judgment row; a type the config does not list is a data_issue. A Georgia magistrate
+every defendant to the plaintiffs; DISMISSED and the other unmapped-to-null types give no
+judgment row; a type the config does not list is a data_issue. A paid case says SATISFIED and
+shows the day it was paid, so its judgment (type and date) is read from the page's event list and
+the payment is a 'satisfied' event. A judgment for the defendant is type other and names no
+obligor. Other events kept: a fi. fa. issued, a judgment vacated. A Georgia magistrate
 judgment is a lien only once its fi. fa. is recorded with the superior court clerk, which this
 site does not show.
 
@@ -53,9 +56,14 @@ from equity.schema.ids import stable_id
 SOURCE_ID = "ga.magistrate.civil_judgments"
 CONFIG = f"courts_state/{SOURCE_ID}.yaml"
 STATE_FIPS = "13"
+PAID, FOR_DEFENDANT = "SATISFIED", "DEFENDANT"  # the page's judgment types
 SEARCH = "Civil/SearchCivilFilings"
 FILE_TYPE = {"selectedIndex": 1, "selectedText": "STATEMENT OF CLAIM", "selectedValue": "1"}
 _ID, _NAME = "ctl00_MainContent_", "ctl00$MainContent$"
+_TABLE = re.compile(r"(?is)<table.*?</table>")
+_TR = re.compile(r"(?is)<tr.*?</tr>")
+_HEAD = re.compile(r"(?is)<th[^>]*>(.*?)</th>")
+_JUDGMENT_EVENT = re.compile(r"JUDG(?:E)?MENT|FI\.? ?FA|FIERI|SATISF|VACAT|SET(?:TING)? ASIDE")
 
 _HIDDEN = re.compile(r'<input type="hidden" name="(__[A-Z]+)"[^>]*value="([^"]*)"')
 _ROW = re.compile(r'<tr class="rg(?:Alt)?Row".*?</tr>', re.S)
@@ -77,6 +85,8 @@ class MagistrateConfig:
     index_lag_days: int
     counties: Mapping[str, tuple[str, int, str]]  # FIPS -> (list name, list index, list value)
     judgment_types: Mapping[str, tuple[str, str] | None]  # site type -> (type, entry method)
+    docket_judgments: tuple[tuple[re.Pattern[str], tuple[str, str]], ...]  # event -> the same
+    events: tuple[tuple[str, re.Pattern[str]], ...]  # our event, the page's wording
     terms: Mapping[str, Any]
 
 
@@ -91,11 +101,14 @@ def load_config() -> MagistrateConfig:
         raise ValueError(f"{CONFIG}: a county key is not a Georgia FIPS code")
     types = {str(k): None if v is None else (str(v["type"]), str(v["entry_method"]))
              for k, v in d["judgment_types"].items()}  # fmt: skip
+    docket = tuple((re.compile(r["event"]), (str(r["type"]), str(r["entry_method"])))
+                   for r in d["docket_judgments"])  # fmt: skip
+    events = tuple((str(k), re.compile(v)) for k, v in d["events"].items())
     first_day, load_from = (date.fromisoformat(str(d[k])) for k in ("first_day", "load_from"))
     if load_from < first_day:
         raise ValueError(f"{CONFIG}: load_from is before first_day")
     return MagistrateConfig(str(d["base_url"]), first_day, load_from, int(d["index_lag_days"]),
-                            counties, types, dict(d["terms"]))  # fmt: skip
+                            counties, types, docket, events, dict(d["terms"]))  # fmt: skip
 
 
 def _text(fragment: str) -> str:
@@ -167,7 +180,21 @@ def parse_case(page: str) -> dict[str, Any]:
             "filed": label("lblFileDate"), "status": label("lblCaseStatus"),
             "judgment_type": label("lblJudgmentType"), "judged": label("lblJudgmentDate"),
             "amount": label("lblJudgmentAmount"), "plaintiffs": _names(page, "gvPlaintiffs"),
-            "defendants": _names(page, "gvDefendants")}  # fmt: skip
+            "defendants": _names(page, "gvDefendants"), "events": _events(page)}  # fmt: skip
+
+
+def _events(page: str) -> list[dict[str, str]]:
+    """The dated events about a judgment, by the court's own wording."""
+    out = []
+    for table in _TABLE.findall(page):
+        heads = [_text(h).upper() for h in _HEAD.findall(table)]
+        if heads[:2] != ["EVENT", "DATE"]:
+            continue
+        for row in _TR.findall(table):
+            cells = [_text(c) for c in _CELL.findall(row)]
+            if len(cells) > 1 and _JUDGMENT_EVENT.search(cells[0].upper()):
+                out.append({"event": cells[0].upper(), "on": cells[1]})
+    return out
 
 
 def month_ends(month: str, first_day: date) -> tuple[date, date]:
@@ -177,7 +204,7 @@ def month_ends(month: str, first_day: date) -> tuple[date, date]:
 
 class GeorgiaMagistrateJudgments(Adapter):
     source_id: ClassVar[str] = SOURCE_ID
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = ("plaintiffs", "defendants")
 
@@ -327,6 +354,21 @@ class GeorgiaMagistrateJudgments(Adapter):
             yield issue("unknown_judgment_type")
             return
         spec, amount = self.config.judgment_types[kind], money(c.get("amount"))
+        dated = [(us_date(e["on"]), e["event"]) for e in c.get("events", [])]
+        events = {(name, on) for on, text in dated if on is not None and on <= today
+                  for name, rule in self.config.events if rule.search(text)}  # fmt: skip
+        if kind == PAID:
+            stated = [(on, found) for on, text in dated if on is not None and on <= today
+                      for rule, found in self.config.docket_judgments
+                      if rule.search(text)]  # fmt: skip
+            if not stated:
+                yield issue("paid_judgment_not_on_docket")
+                return
+            paid_on = judged
+            judged, spec = max(stated, key=lambda s: s[0])
+            if paid_on is not None and paid_on <= today and not any(
+                    name == "satisfied" for name, _ in events):  # fmt: skip
+                events.add(("satisfied", paid_on))
         if spec is None:
             return
         if judged is None or judged > today:
@@ -345,6 +387,12 @@ class GeorgiaMagistrateJudgments(Adapter):
             defendant_represented=None, vacate_motion_on=None, vacate_result=None,
             appeal_filed_on=None, appeal_result=None,
         )  # fmt: skip
+        if kind == FOR_DEFENDANT:
+            defendants = plaintiffs = []  # who owes what, if anything, is not stated
+        for name, on in sorted(events):
+            if on >= judged:
+                yield ctx.fact("judgment_event", judgment_uid=jid, event=name, event_date=on,
+                               amount=None)  # fmt: skip
         for party_id in defendants:
             yield ctx.fact("judgment_obligor", judgment_uid=jid, party_id=party_id,
                            role="principal", liability="unknown", liable_amount=None)  # fmt: skip

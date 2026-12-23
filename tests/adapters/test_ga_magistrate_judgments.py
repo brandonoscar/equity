@@ -40,7 +40,7 @@ def _grid(keys: list[str], total: int, target: str | None) -> str:
     )
 
 
-def _case(number: str, kind: str, amount: str) -> str:
+def _case(number: str, kind: str, amount: str, *events: tuple[str, str]) -> str:
     def side(grid: str, name: str) -> str:
         return (f'<table id="ctl00_MainContent_{grid}_ctl00"><tr class="rgRow"><td>{name}</td>'
                 "<td>TESTOWNER LAW</td></tr></table>")  # fmt: skip
@@ -49,6 +49,8 @@ def _case(number: str, kind: str, amount: str) -> str:
               "lblCaseStatus": "FILED", "lblJudgmentType": kind, "lblJudgmentDate": "6/4/2025",
               "lblJudgmentAmount": amount}  # fmt: skip
     spans = "".join(f'<span id="MainContent_{k}"><b>{v}</b></span>' for k, v in labels.items())
+    listed = "".join(f"<tr><td><b>{e}</b></td><td>{on}</td><td></td></tr>" for e, on in events)
+    spans += f"<table><tr><th>EVENT</th><th>DATE</th></tr>{listed}<tr><td>-</td></tr></table>"
     return (
         spans + side("gvPlaintiffs", "TESTOWNER &amp; CO LLC") + side("gvDefendants", "TESTOWNER A")
     )
@@ -136,6 +138,37 @@ def test_only_mapped_judgment_types_make_a_judgment() -> None:
         "unknown_judgment_type", "judgment_amount_missing"]  # fmt: skip
 
 
+def test_a_paid_case_keeps_the_judgment_its_events_state() -> None:
+    claim, paid = ("STATEMENT OF CLAIM", "05/01/2024"), ("SATISFACTION OF JUDGMENT", "06/04/2025")
+    rows = _rows(
+        _case("1", "SATISFIED", "$859.34", claim, ("REQUEST FOR DEFAULT JUDGMENT", "08/30/2024"),
+              ("DEFAULT JUDGMENT ISSUED", "09/01/2024"), ("FIFA ISSUED", "10/02/2024"),
+              ("JUDGMENT MAILED TO PLAINTIFF", "10/03/2024"), paid),
+        _case("2", "SATISFIED", "", ("CONSENT JUDGMENT", "07/08/2024"),
+              ("DEFAULT ON CONSENT JUDGEMENT", "10/09/2024")),
+        _case("3", "SATISFIED", "$5.00", claim, ("JUDGMENT SATISFIED", "06/04/2025")),
+        _case("4", "CONSENT", "$5.00", ("CONSENT JUDGMENT", "06/04/2025"),
+              ("SATISFACTION OF JUDGMENT", "12/21/2025"), ("REQUEST FOR FIFA", "07/01/2025")),
+    )  # fmt: skip
+    assert [(r.row["case_uid"][-1], r.row["judgment_type"], r.row["entered_on"], r.row["principal"])
+            for r in rows if r.table == "judgment"] == [
+        ("1", "default", date(2024, 9, 1), Decimal("859.34")),
+        ("2", "default", date(2024, 10, 9), None),
+        ("4", "consent", date(2025, 6, 4), Decimal("5.00"))]  # fmt: skip
+    assert [(r.row["judgment_uid"].split(":")[2], r.row["event"], r.row["event_date"])
+            for r in rows if r.table == "judgment_event"] == [
+        ("1", "execution_issued", date(2024, 10, 2)), ("1", "satisfied", date(2025, 6, 4)),
+        ("2", "satisfied", date(2025, 6, 4)), ("4", "satisfied", date(2025, 12, 21))]  # fmt: skip
+    assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [
+        "judgment_amount_missing", "paid_judgment_not_on_docket"]  # fmt: skip
+
+
+def test_a_judgment_for_the_defendant_names_no_obligor() -> None:
+    rows = _rows(_case("1", "DEFENDANT", "", ("JUDGMENT- DEFENDANT", "06/04/2025")))
+    assert [r.row["judgment_type"] for r in rows if r.table == "judgment"] == ["other"]
+    assert not any(r.table in ("judgment_obligor", "claim_holder") for r in rows)
+
+
 def test_the_defendant_owes_the_plaintiff() -> None:
     rows = _rows(_case("25-1CS", "CONSENT", "$10.00"))
     names = {r.row["party_id"]: r.row["raw_name"] for r in rows if r.table == "party"}
@@ -156,7 +189,10 @@ def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
     files = sorted((ADAPTER_FIXTURES / SOURCE_ID).glob("*.json"))
     assert by_source_id(SOURCE_ID) is GeorgiaMagistrateJudgments
     check_contract(GeorgiaMagistrateJudgments, files, empty_db)
-    for c in json.loads(files[0].read_text(encoding="utf-8"))["cases"]:
+    for c in (c for f in files for c in json.loads(f.read_text(encoding="utf-8"))["cases"]):
         assert all(n.startswith("TESTOWNER ") for n in c["plaintiffs"] + c["defendants"])
+    # The contract check reads as of an earlier day: what is dated after it is left out.
     assert empty_db.execute("SELECT count(*), min(principal) FROM judgment").fetchone() == (
-        6, Decimal("727.53"))  # fmt: skip
+        8, Decimal("727.53"))  # fmt: skip
+    assert empty_db.execute("SELECT event FROM judgment_event").fetchall() == [
+        ("execution_issued",)]  # fmt: skip
