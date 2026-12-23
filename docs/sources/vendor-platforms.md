@@ -376,3 +376,9 @@ row was checked on 2026-12-22 with the declared user agent.
 | Middleborough MA | Out | HTTP 403 to the declared user agent (2026-12-23) |
 | Naples ME (April 2024), Caribou ME (December 2023) and Fair Haven VT (June 2024) tax lists | Not loaded | Lists too old to state what is owed now (2026-12-23) |
 | Gorham and Sedgwick ME town sites | Out | Bot challenge page (2026-12-23) |
+| Burlington VT city property database (property.burlingtonvt.gov) | Not built | Free, no login or CAPTCHA, no robots.txt (404), no terms link seen. One page of about 450 KB per property with its transfers: date, price, grantor, grantee, book and page. 19 of 20 sampled ids were live, with 28 transfers in the data window, 3 of them before 2019; vt.tax.property_transfers already holds 2019 on. About 11,000 pages (2026-12-23) |
+| Burlington VT open data (ArcGIS) | Not loaded | Distressed Property Parcels names a delinquent tax amount on 4 of 32 properties, undated, last edited 2025; the assessor's parcel layer has no owner or sale; Property Taxes is taxes billed, not owed (2026-12-23) |
+| data.maine.gov; www.maine.gov data pages | Out | No portal on data.maine.gov (404); www.maine.gov answers 403 to the declared user agent (2026-12-23) |
+| Providence RI 2025 and 2026 tax rolls (data.providenceri.gov 6ub4-iebe, p9dd-mw2m) | Not loaded | ri.providence reads the 2024 roll. The 2026 roll is marked Public Domain; the 2025 roll has no license (2026-12-23) |
+| Richmond VA, State of Vermont, Somerville MA and Framingham MA open data (Socrata) | Checked | Every dataset title read: nothing new on judgments, liens, deeds or parcels. Richmond's delinquent taxes and Vermont's top 100 lists are loaded; Framingham's parcel sets date from 2016 to 2018 (2026-12-23) |
+| Cambridge MA Housing Foreclosures (data.cambridgema.gov y82j-c2bw) | Not loaded | Yearly counts, no properties or names (2026-12-23) |
