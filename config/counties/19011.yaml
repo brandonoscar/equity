@@ -1,0 +1,28 @@
+source_id: ia.benton.parcels
+state: IA
+# Benton County (IA) parcels, item 'Benton County IA Parcels', 17,744 rows on 2026-12-23. A
+# dated copy: the data was last edited 2024-06-25. Rows without a deed holder (road and survey
+# polygons) are left out. The publishing ArcGIS org does not name itself.
+layer_url: https://services5.arcgis.com/9Z9r3rLUCq0SjsRb/arcgis/rest/services/Benton_County_IA_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "011"}
+filter: "DEEDHOLD IS NOT NULL AND DEEDHOLD <> ''"
+fields:
+  parcel_id: PARCELID       # 8 digits, as in ia.benton.delinquent_taxes
+  owner1: DEEDHOLD
+  mail_line1: DEEDADDR1
+  mail_line2: DEEDADDR2
+  mail_city_state_zip: DEEDADDR3
+  situs_line1: ADDRESS
+  situs_state: {const: IA}
+  land_use_code: PROPCLASS  # Iowa property class
+value_basis: "LandValue, DwellingVa, BuildingVa and TotalValue name no assessment year and the copy is from 2024, so no values are mapped. CONTRHOLD (contract buyer) and MAILNAME are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6c87aa7e1775426b911fd85d0353ffec
+  summary: "Benton County (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. The item has no licence or credit text and its description is an unfilled template (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
