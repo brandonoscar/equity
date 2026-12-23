@@ -369,6 +369,10 @@ class DayIndexAdapter(Adapter):
             return ctx.fact("data_issue", issue_code=issue_code, target_table="instrument",
                             detail={"number": number, **detail})  # fmt: skip
 
+        if d.get("detail_error"):
+            # The document's own page failed: loaded from its result row, parties unread.
+            yield issue("detail_page_unavailable", error=str(d["detail_error"]))
+
         recorded_on = us_date(str(d["filed"] or ""))
         code = str(d["code"] or "")
         if not number or not code or recorded_on is None:

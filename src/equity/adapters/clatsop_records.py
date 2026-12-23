@@ -36,6 +36,8 @@ from equity.adapters.day_index import platform_adapters as _platform_adapters
 PLATFORM = "clatsop_records"
 CAP = 250  # rows in one answer, at most
 PREFIXES = string.ascii_uppercase + string.digits
+# The second character of a split search: what can follow a name's first letter.
+SECOND = PREFIXES + " &-'.,/"
 
 QUERY = """query GetInstruments($querytype: QueryType!, $lastname: String, $firstname: String,
   $description: String, $startdate: String, $enddate: String) {
@@ -134,20 +136,43 @@ class ClatsopRecords(DayIndexAdapter):
         rows = (answer.get("data") or {}).get("instruments") or []
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: no instruments list in the answer to {day}")
-        if len(rows) >= CAP:
+        return rows
+
+    def _letter(self, prefix: str, day: date) -> tuple[list[Mapping[str, Any]], int]:
+        """Every row whose last name starts with `prefix`, and the searches asked. An answer at
+        the cap is asked again one character deeper (A: AA .. A/); the deeper answers must
+        hold every row of the capped one, else a name continues with a character not asked
+        and the day is refused, not loaded short."""
+        rows = self._ask(prefix, day)
+        if len(rows) < CAP:
+            return rows, 1
+        if len(prefix) > 1:
             raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
                                 "cap; the day is not loaded short")  # fmt: skip
-        return rows
+        deeper: list[Mapping[str, Any]] = []
+        asked = 1
+        for c in SECOND:
+            got, n = self._letter(prefix + c, day)
+            deeper += got
+            asked += n
+        have = {json.dumps(r, sort_keys=True, default=str) for r in deeper}
+        if any(json.dumps(r, sort_keys=True, default=str) not in have for r in rows):
+            raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
+                                "cap and the split searches miss some of its rows")  # fmt: skip
+        return deeper, asked
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         # all_pages False (health, fixtures): the vowels only, a part of the day.
         prefixes = PREFIXES if all_pages else "AEIOU"
         rows: list[Mapping[str, Any]] = []
+        asked = 0
         for p in prefixes:
-            rows.extend(self._ask(p, day))
+            got, n = self._letter(p, day)
+            rows.extend(got)
+            asked += n
         docs = merge_rows(rows, day)
         return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=None,
-                         pages=len(prefixes), docs=docs)  # fmt: skip
+                         pages=asked, docs=docs)  # fmt: skip
 
 
 def clatsop_records_adapters() -> tuple[type[DayIndexAdapter], ...]:

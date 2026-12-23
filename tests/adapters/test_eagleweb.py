@@ -110,6 +110,8 @@ class Site:
             body = self.pages["results" + parse_qs(urlsplit(url).query)["page"][0]]
         else:
             body = self.pages[parse_qs(urlsplit(url).query)["node"][0]]
+            if body == "HTTP 500":
+                return 500, b"<p>Internal Server Error</p>", "text/html"
         return 200, body.encode("latin-1"), "text/html"
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
@@ -252,3 +254,20 @@ def test_eagleweb_refuses_typed_instruments_without_parties_but_not_an_image_bat
     assert len(adapter("Scanned Images").search(DAY).docs) == 6
     with pytest.raises(di.SearchRefused, match="no party read from 6"):
         adapter("Deed").search(DAY)
+
+
+def test_eagleweb_keeps_a_document_whose_page_fails_with_a_data_issue() -> None:
+    rows = [_row(f"DOC{n}", "Deed Of Trust", f"70000{n:02d}") for n in range(12)]
+    pages = {f"DOC{n}": _detail(["TESTOWNER A"], ["TESTLENDER BANK"]) for n in range(12)}
+    pages["DOC3"] = "HTTP 500"
+    site = Site({"results1": _results(12, rows), **pages})
+    found = _adapter(site).search(DAY)
+    assert found.read == 12
+    broken = next(d for d in found.docs if d["number"] == "7000003")
+    assert broken["detail_error"] == "HTTP 500" and broken["grantors"] == []
+    assert sum(c[1].endswith("node=DOC3") for c in site.calls) == 1  # not retried
+    # more than a tenth of the pages failing (and more than 2) refuses the day
+    for n in (4, 5, 6):
+        pages[f"DOC{n}"] = "HTTP 500"
+    with pytest.raises(di.SearchRefused, match="4 of 12 document pages failed"):
+        _adapter(Site({"results1": _results(12, rows), **pages})).search(DAY)

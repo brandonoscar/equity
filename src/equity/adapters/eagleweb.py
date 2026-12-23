@@ -36,6 +36,7 @@ from urllib.parse import urljoin
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
 from equity.adapters.day_index import platform_adapters as _platform_adapters
+from equity.adapters.recorder_platform import challenge_marker
 
 PLATFORM = "eagleweb"
 MAX_PAGES = 200
@@ -271,7 +272,8 @@ class EagleWeb(DayIndexAdapter):
             if not new:
                 break
             rows += new
-        docs = []
+        docs: list[dict[str, Any]] = []
+        failed = 0
         seen_types: set[str] = set()
         for r in rows:
             if self.config.is_excluded(r["type"]):
@@ -281,20 +283,36 @@ class EagleWeb(DayIndexAdapter):
                 if r["type"] in seen_types:
                     continue
                 seen_types.add(r["type"])
-            d = parse_detail(self._get(f"{eagle}viewDoc.jsp?node={r['node']}"))
             filed = day.strftime("%m/%d/%Y")
+            url = f"{eagle}viewDoc.jsp?node={r['node']}"
+            resp = self.client.get(url)
+            text = resp.content.decode("utf-8", "replace")
+            if resp.status >= 500 and challenge_marker(text) is None:
+                # One document's page fails (Box Elder's DOC1746S29: HTTP 500): the document
+                # is kept from its result row (number, type, day) with a data issue, not
+                # retried; too many such pages refuse the day below.
+                failed += 1
+                docs.append({"number": r["number"], "filed": filed, "code": r["type"],
+                             "book": None, "page": None, "legal": [], "grantors": [],
+                             "grantees": [], "refs": [],
+                             "detail_error": f"HTTP {resp.status}"})  # fmt: skip
+                continue
+            d = parse_detail(self.page(url, resp))
             docs.append({"number": r["number"], "filed": filed, "code": r["type"],
                          "book": None, "page": None,
                          "legal": [" ".join(d["legal"])] if d["legal"] else [],
                          "grantors": d["grantors"], "grantees": d["grantees"],
                          "refs": d["refs"]})  # fmt: skip
+        if failed > max(2, len(docs) // 10):
+            raise SearchRefused(f"{self.source_id}: {day}: {failed} of {len(docs)} document "
+                                "pages failed")  # fmt: skip
         # A detail layout the parser does not read: refuse rather than store no parties.
         # Counted on typed instruments only (a code mapped to a doc type other than OTHER:
         # deeds, mortgages, liens always name parties); a batch of back-scanned images typed
         # OTHER (Tooele's 2017-01-01: 1,055 "SCANNED IMAGES" with legal lines only) is not
         # a broken layout.
         typed = [d for d in docs if (spec := self.config.codes.get(str(d["code"]))) is not None
-                 and spec.doc_type != "OTHER"]  # fmt: skip
+                 and spec.doc_type != "OTHER" and "detail_error" not in d]  # fmt: skip
         if all_pages and len(typed) >= 5 and not any(d["grantors"] or d["grantees"]
                                                      for d in typed):  # fmt: skip
             raise SearchRefused(f"{self.source_id}: {day}: no party read from {len(typed)} "
