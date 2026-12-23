@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -15,11 +16,13 @@ from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     LIENS_DIR,
     LienConfigError,
+    _split_lines,
     lien_adapter_for,
     load_lien_config,
+    ny_sbl,
     pdf_block_rows,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -704,6 +707,31 @@ def test_pdf_blocks_end_reads_run_on_newspaper_entries(monkeypatch: pytest.Monke
 
 
 NJ_LISTS = {
+    "nj.south_toms_river.tax_sale": ("2026-12-07", "34029-1530_"),
+    "nj.west_new_york.tax_sale": ("2026-12-08", "34017-0912_"),
+    "nj.west_orange.tax_sale": ("2026-10-30", "34013-0722_"),
+    "nj.maurice_river.tax_sale": ("2026-03-16", "34011-0609_"),
+    "nj.sayreville.tax_sale": ("2026-10-19", "34023-1219_"),
+    "nj.point_pleasant.tax_sale": ("2026-06-08", "34029-1525_"),
+    "nj.long_branch.tax_sale": ("2026-09-15", "34025-1327_"),
+    "nj.hightstown.tax_sale": ("2026-09-17", "34021-1104_"),
+    "nj.kenilworth.tax_sale": ("2026-12-08", "34039-2008_"),
+    "nj.lebanon_twp.tax_sale": ("2026-07-15", "34019-1019_"),
+    "nj.haddon.tax_sale": ("2026-12-18", "34007-0416_"),
+    "nj.east_brunswick.tax_sale": ("2026-12-02", "34023-1204_"),
+    "nj.hackensack.tax_sale": ("2026-12-07", "34003-0223_"),
+    "nj.alloway.tax_sale": ("2026-09-28", "34033-1701_"),
+    "nj.westville.tax_sale": ("2026-02-25", "34015-0821_"),
+    "nj.berlin_twp.tax_sale": ("2026-09-23", "34007-0406_"),
+    "nj.somerdale.tax_sale": ("2026-08-13", "34007-0431_"),
+    "nj.warren_twp.tax_sale": ("2026-09-30", "34035-1820_"),
+    "nj.berkeley.tax_sale": ("2026-12-14", "34029-1506_"),
+    "nj.barrington.tax_sale": ("2026-09-17", "34007-0403_"),
+    "nj.brooklawn.tax_sale": ("2026-10-29", "34007-0407_"),
+    "nj.island_heights.tax_sale": ("2026-11-29", "34029-1511_"),
+    "nj.medford.tax_sale": ("2026-09-02", "34005-0320_"),
+    "nj.manchester.tax_sale": ("2026-10-06", "34029-1519_"),
+    "nj.brigantine.tax_sale": ("2026-04-07", "34001-0103_"),
     "nj.atlantic_city.tax_sale": ("2025-11-18", "34001-0102_"),
     "nj.camden_city.municipal_liens": ("2026-08-24", "34007-0408_"),
     "nj.ewing.tax_sale": ("2026-11-27", "34021-1102_"),
@@ -717,22 +745,35 @@ NJ_LISTS = {
 }
 
 
+NJ_SHORT = {  # lists of under 15 rows
+    "nj.island_heights.tax_sale": 12,
+    "nj.kenilworth.tax_sale": 9,
+    "nj.south_toms_river.tax_sale": 10,
+}
+NJ_NO_OWNER = {  # no owner printed, or none that can be read
+    "nj.berlin_twp.tax_sale",
+    "nj.camden_city.municipal_liens",
+    "nj.west_new_york.tax_sale",
+}
+
+
 @pytest.mark.parametrize("source_id", sorted(NJ_LISTS))
 def test_nj_town_tax_sale_fixtures(source_id: str) -> None:
     """Block, lot and (when there is one) qualifier make the statewide parcel's PAMS_PIN."""
     out = _fixture_rows(source_id)
     listed, pin = NJ_LISTS[source_id]
     inst = [r for t, r in out if t == "instrument"]
-    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {listed}
+    rows = NJ_SHORT.get(source_id, 15)
+    assert len(inst) == rows and {str(r["recorded_on"]) for r in inst} == {listed}
     assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
     lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
-    assert len(lots) >= 13 and all(p.startswith(pin) and not p.endswith("_") for p in lots)
+    assert len(lots) >= rows - 2 and all(p.startswith(pin) and not p.endswith("_") for p in lots)
     stages = {r["status_raw"] for t, r in out if t == "tax_sale_event"}
     held = source_id == "nj.camden_city.municipal_liens"
     if listed <= str(AT.date()):  # no event is dated after the fetch
         assert stages == ({"struck_off"} if held else {"offered"})
     roles = {r["role"] for t, r in out if t == "instrument_party"}
-    assert roles == ({"creditor"} if held else {"creditor", "debtor"})
+    assert roles == ({"creditor"} if source_id in NJ_NO_OWNER else {"creditor", "debtor"})
 
 
 def test_ct_tax_deed_notice_fixture() -> None:
@@ -759,3 +800,28 @@ def test_monroe_and_buffalo_fixtures() -> None:
     assert {r["doc_type"] for t, r in cited if t == "instrument"} == {"OTHER"}
     court = _fixture_rows("ny.buffalo.housing_court_cases")
     assert {r["role"] for t, r in court if t == "instrument_party"} == {"other"}
+
+
+def test_ny_sbl_and_map_fields() -> None:
+    assert ny_sbl("104.00-1-26.5") == "10400000010260050000"
+    assert ny_sbl("95.00-3-27./0001") == "09500000030270000001"
+    assert ny_sbl("033.300-0001-002.000-0000") == "03330000010020000000"
+    assert ny_sbl("LOT 7") == ""
+    for source_id, listed, county in (
+        ("ny.schuyler.delinquent_taxes", "2026-11-03", "36097"),
+        ("ny.ulster.tax_foreclosure_petition", "2025-10-23", "36111"),
+    ):
+        out = _fixture_rows(source_id)
+        inst = [r for t, r in out if t == "instrument"]
+        assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {listed}
+        lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+        # county FIPS, then SWIS (6) and SBL (20): the State layer's SWIS_SBL_ID
+        assert len(lots) >= 13 and all(re.fullmatch(county + "-[0-9]{26}", p) for p in lots)
+
+
+def test_split_after_cuts_two_records_on_a_line() -> None:
+    line = "    1   21DOE, A1,224.03TW  210   23ROE, B314.99S"
+    after = re.compile(r"[0-9]\.[0-9]{2}[A-Z0-9]{1,6}(?= {1,6}[0-9])")
+    out = _split_lines([[Text(5.0, 9.0, line, 1)]], after)
+    assert [r[0].text for r in out] == ["    1   21DOE, A1,224.03TW", "  210   23ROE, B314.99S"]
+    assert _split_lines([[Text(5.0, 9.0, "TOTAL", 1)]], after)[0][0].text == "TOTAL"

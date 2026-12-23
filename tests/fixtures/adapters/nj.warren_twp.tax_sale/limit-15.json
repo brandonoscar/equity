@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "9",
+   "list_date": "2026-09-30",
+   "lot": "3.10",
+   "owner": "TESTOWNER FF6168",
+   "qualifier": "",
+   "total": "418.16"
+  },
+  {
+   "block": "11",
+   "list_date": "2026-09-30",
+   "lot": "13.17",
+   "owner": "TESTOWNER 6CF3C6",
+   "qualifier": "",
+   "total": "191.65"
+  },
+  {
+   "block": "12",
+   "list_date": "2026-09-30",
+   "lot": "8",
+   "owner": "TESTOWNER 4581D1 LLC",
+   "qualifier": "",
+   "total": "1,081.94"
+  },
+  {
+   "block": "12",
+   "list_date": "2026-09-30",
+   "lot": "9.01",
+   "owner": "TESTOWNER 412D2D LLC",
+   "qualifier": "",
+   "total": "8,867.63"
+  },
+  {
+   "block": "12",
+   "list_date": "2026-09-30",
+   "lot": "9.03",
+   "owner": "TESTOWNER 412D2D LLC",
+   "qualifier": "",
+   "total": "7,840.10"
+  },
+  {
+   "block": "12",
+   "list_date": "2026-09-30",
+   "lot": "10.02",
+   "owner": "TESTOWNER B7B0B1",
+   "qualifier": "",
+   "total": "3,813.76"
+  },
+  {
+   "block": "15",
+   "list_date": "2026-09-30",
+   "lot": "2.12",
+   "owner": "TESTOWNER 4CEDEE",
+   "qualifier": "",
+   "total": "844.25"
+  },
+  {
+   "block": "22",
+   "list_date": "2026-09-30",
+   "lot": "1.03",
+   "owner": "TESTOWNER 1AF7AD",
+   "qualifier": "",
+   "total": "3,857.23"
+  },
+  {
+   "block": "24.01",
+   "list_date": "2026-09-30",
+   "lot": "15",
+   "owner": "TESTOWNER 136A12",
+   "qualifier": "",
+   "total": "467.60"
+  },
+  {
+   "block": "24.06",
+   "list_date": "2026-09-30",
+   "lot": "72",
+   "owner": "TESTOWNER F66CFB",
+   "qualifier": "",
+   "total": "672.18"
+  },
+  {
+   "block": "24.07",
+   "list_date": "2026-09-30",
+   "lot": "7",
+   "owner": "TESTOWNER 495F21",
+   "qualifier": "",
+   "total": "465.24"
+  },
+  {
+   "block": "25",
+   "list_date": "2026-09-30",
+   "lot": "12",
+   "owner": "TESTOWNER 001584",
+   "qualifier": "",
+   "total": "10,402.76"
+  },
+  {
+   "block": "33",
+   "list_date": "2026-09-30",
+   "lot": "2.03",
+   "owner": "TESTOWNER F6AAEA",
+   "qualifier": "",
+   "total": "751.18"
+  },
+  {
+   "block": "34",
+   "list_date": "2026-09-30",
+   "lot": "34",
+   "owner": "TESTOWNER E86522",
+   "qualifier": "",
+   "total": "422.31"
+  },
+  {
+   "block": "43",
+   "list_date": "2026-09-30",
+   "lot": "24",
+   "owner": "TESTOWNER 2C8280",
+   "qualifier": "",
+   "total": "13,771.60"
+  }
+ ],
+ "url": "https://www.warrennj.org/DocumentCenter/View/12436"
+}

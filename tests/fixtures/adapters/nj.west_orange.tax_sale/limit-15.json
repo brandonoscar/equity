@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-10-30",
+   "lot": "1.03",
+   "owner": "TESTOWNER 1FB5B2",
+   "qualifier": "",
+   "total": "588.78"
+  },
+  {
+   "block": "1",
+   "list_date": "2026-10-30",
+   "lot": "31",
+   "owner": "TESTOWNER 9358CE",
+   "qualifier": "",
+   "total": "497.86"
+  },
+  {
+   "block": "2.01",
+   "list_date": "2026-10-30",
+   "lot": "21",
+   "owner": "TESTOWNER B0BC80",
+   "qualifier": "",
+   "total": "3,161.73"
+  },
+  {
+   "block": "3",
+   "list_date": "2026-10-30",
+   "lot": "2.01",
+   "owner": "TESTOWNER 89D566",
+   "qualifier": "",
+   "total": "588.78"
+  },
+  {
+   "block": "3",
+   "list_date": "2026-10-30",
+   "lot": "3",
+   "owner": "TESTOWNER 896250",
+   "qualifier": "",
+   "total": "920.60"
+  },
+  {
+   "block": "3",
+   "list_date": "2026-10-30",
+   "lot": "7",
+   "owner": "TESTOWNER C549C7",
+   "qualifier": "",
+   "total": "976.58"
+  },
+  {
+   "block": "3.01",
+   "list_date": "2026-10-30",
+   "lot": "46",
+   "owner": "TESTOWNER 831B00 LLC",
+   "qualifier": "",
+   "total": "439.80"
+  },
+  {
+   "block": "4",
+   "list_date": "2026-10-30",
+   "lot": "6",
+   "owner": "TESTOWNER 87C0D7",
+   "qualifier": "",
+   "total": "16,071.96"
+  },
+  {
+   "block": "4",
+   "list_date": "2026-10-30",
+   "lot": "19",
+   "owner": "TESTOWNER F530AF",
+   "qualifier": "",
+   "total": "531.49"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-10-30",
+   "lot": "8",
+   "owner": "TESTOWNER FB4799",
+   "qualifier": "",
+   "total": "864.63"
+  },
+  {
+   "block": "8",
+   "list_date": "2026-10-30",
+   "lot": "19",
+   "owner": "TESTOWNER CB5EDA",
+   "qualifier": "",
+   "total": "588.78"
+  },
+  {
+   "block": "8",
+   "list_date": "2026-10-30",
+   "lot": "24",
+   "owner": "TESTOWNER 06B7CA",
+   "qualifier": "",
+   "total": "479.02"
+  },
+  {
+   "block": "8",
+   "list_date": "2026-10-30",
+   "lot": "25",
+   "owner": "TESTOWNER CCFC0B",
+   "qualifier": "",
+   "total": "920.60"
+  },
+  {
+   "block": "9",
+   "list_date": "2026-10-30",
+   "lot": "11.02",
+   "owner": "TESTOWNER EDFE17",
+   "qualifier": "",
+   "total": "497.87"
+  },
+  {
+   "block": "9",
+   "list_date": "2026-10-30",
+   "lot": "18.01",
+   "owner": "TESTOWNER 4EFC95",
+   "qualifier": "",
+   "total": "533.90"
+  }
+ ],
+ "url": "https://westorange.org/DocumentCenter/View/17990"
+}

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "503",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "4",
+   "owner": "TESTOWNER 527F83",
+   "qualifier": "",
+   "total": "7,778.55"
+  },
+  {
+   "block": "509",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "1",
+   "owner": "TESTOWNER 5B4255",
+   "qualifier": "",
+   "total": "1,370.29"
+  },
+  {
+   "block": "602",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "2.021",
+   "owner": "TESTOWNER F4CB55",
+   "qualifier": "C000A",
+   "total": "825.23"
+  },
+  {
+   "block": "603",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "30",
+   "owner": "TESTOWNER 4096D5",
+   "qualifier": "",
+   "total": "2,316.12"
+  },
+  {
+   "block": "604",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "1.01",
+   "owner": "TESTOWNER 53E733",
+   "qualifier": "C0001",
+   "total": "2,480.35"
+  },
+  {
+   "block": "605",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "1.38",
+   "owner": "TESTOWNER 92FE27",
+   "qualifier": "C0504",
+   "total": "3,451.98"
+  },
+  {
+   "block": "703",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "1.11",
+   "owner": "TESTOWNER BDF7FD",
+   "qualifier": "C0011",
+   "total": "259.11"
+  },
+  {
+   "block": "704",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "18",
+   "owner": "TESTOWNER 1DA411",
+   "qualifier": "",
+   "total": "507.87"
+  },
+  {
+   "block": "706",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "13.03",
+   "owner": "TESTOWNER 9A97AF",
+   "qualifier": "C000C",
+   "total": "502.66"
+  },
+  {
+   "block": "1101",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "14.04",
+   "owner": "TESTOWNER 1D4E1F",
+   "qualifier": "C0004",
+   "total": "1,492.88"
+  },
+  {
+   "block": "1101",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "14.05",
+   "owner": "TESTOWNER 1D4E1F",
+   "qualifier": "C0005",
+   "total": "1,468.02"
+  },
+  {
+   "block": "1101",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "14.09",
+   "owner": "TESTOWNER E6120A LLC",
+   "qualifier": "C000C",
+   "total": "3,106.29"
+  },
+  {
+   "block": "1101",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "15.03",
+   "owner": "TESTOWNER 5A44EB",
+   "qualifier": "C0003",
+   "total": "568.71"
+  },
+  {
+   "block": "1103",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "11",
+   "owner": "TESTOWNER 90819F LLC",
+   "qualifier": "",
+   "total": "450.15"
+  },
+  {
+   "block": "1105",
+   "list_date": "2026-04-07",
+   "location": "",
+   "lot": "13",
+   "owner": "TESTOWNER 902DE7 LLC",
+   "qualifier": "",
+   "total": "5,944.45"
+  }
+ ],
+ "url": "https://brigantinebeach.org/wp-content/uploads/2026-Tax-Sale-List-PDF.pdf"
+}

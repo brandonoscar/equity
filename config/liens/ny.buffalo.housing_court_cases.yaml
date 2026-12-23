@@ -28,7 +28,7 @@ parties:
 extra_pii: [address]
 terms:
   url: https://data.buffalony.gov/d/k3vq-gzry
-  summary: "City of Buffalo OpenData (Socrata), Department of Permit & Inspection Services; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404 and no other terms page was found. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
+  summary: "City of Buffalo OpenData (Socrata), Department of Permit & Inspection Services; license on the dataset 'Public Domain U.S. Government' (read 2026-12-23); free, no login or app token. data.buffalony.gov/terms-of-use answers 404. The footer links an Open Data Policy, whose text did not load over plain HTTP, and Socrata terms, which redirect to a support page behind a challenge (not opened); the agreement of the same name on tylertech.com leaves public-use terms to the City. Neither footer page was read: owner to confirm. data.buffalony.gov/robots.txt allows /resource/ with Crawl-delay: 1; requests are 2 s apart."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free

@@ -76,6 +76,8 @@ Config keys:
                       joined with line_sep, as another text: a field written {region, pattern}
                       is read from it), join_wrapped (true: a line whose text ends in a space
                       ran over onto the next, so the two are joined with a space),
+                      split_after (a regex: a line is cut after each match, for records
+                      printed two to a line in a report whose text is one run per line),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
@@ -92,6 +94,10 @@ Config keys:
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
+  map_fields          file apis: {new field: {field, values: {text: value}}}: a value looked up
+                      from field's text (a town name to its SWIS code), blank when not listed
+  ny_sbl_fields       file apis: {new field: field}: a New York print key ('104.00-1-26.5') as
+                      the State's 20-digit SBL (see ny_sbl), blank when it is not one
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
@@ -331,6 +337,7 @@ from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -938,6 +945,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     )
     if spec.get("join_hyphens"):
         lines = [ln[:-1] if len(ln) > 1 and ln[-1].text.strip() == "-" else ln for ln in lines]
+    if spec.get("split_after"):
+        lines = _split_lines(lines, re.compile(str(spec["split_after"])))
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -987,6 +996,34 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
+    return out
+
+
+NY_PRINT_KEY = re.compile(
+    r"([0-9]{1,3})\.([0-9]{1,3})?-([0-9]{1,4})-([0-9]{1,3})(?:\.([0-9]{1,3})?)?(?:[/-]([0-9]{1,4}))?"
+)
+
+
+def ny_sbl(print_key: str) -> str:
+    """A New York tax map number as printed ('104.00-1-26.5', '95.00-3-27./0001') as the
+    State's 20-digit SBL: section 3, subsection 3, block 4, lot 3, sublot 3, suffix 4 digits,
+    each filled with zeros on the left. SWIS + SBL is ny.statewide.parcels' SWIS_SBL_ID.
+    Spaces are ignored; blank when the text is not a tax map number in that form."""
+    m = NY_PRINT_KEY.fullmatch("".join(print_key.split()))
+    if not m:
+        return ""
+    return "".join((g or "").zfill(n) for g, n in zip(m.groups(), (3, 3, 4, 3, 3, 4), strict=True))
+
+
+def _split_lines(lines: list[list[Text]], after: re.Pattern[str]) -> list[list[Text]]:
+    """Cut each line's text after every match, so two records printed side by side as one
+    line are two lines (each one run at the line's x)."""
+    out: list[list[Text]] = []
+    for runs in lines:
+        line = "".join(t.text for t in runs)
+        cuts = [0, *(m.end() for m in after.finditer(line)), len(line)]
+        parts = [line[i:j] for i, j in pairwise(cuts) if line[i:j].strip()]
+        out += [[Text(runs[0].x, runs[0].y, p, runs[0].page)] for p in parts]
     return out
 
 
@@ -1674,6 +1711,10 @@ class LienAdapter(Adapter):
                 value = str(out.get(spec["field"]) or "")
                 m = re.search(str(spec["pattern"]), value)
                 out[name] = m.group(1) if m else value
+            for name, spec in (cfg.get("map_fields") or {}).items():
+                out[name] = str(spec["values"].get(str(out.get(spec["field"]) or ""), ""))
+            for name, f in (cfg.get("ny_sbl_fields") or {}).items():
+                out[name] = ny_sbl(str(out.get(f) or ""))
             for f in cfg.get("text_dates") or ():
                 out[f] = text_date(str(out.get(f) or ""))
             for f in cfg.get("excel_dates") or ():

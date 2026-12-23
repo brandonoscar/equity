@@ -1,0 +1,49 @@
+source_id: nj.somerdale.tax_sale
+state: NJ
+county_fips: "34007"   # Camden County (Borough of Somerdale)
+# Borough of Somerdale Tax Collector's tax sale list as of August 13, 2026: 168 properties,
+# $131,804.05. Unpaid municipal charges are a lien on the land, which the Collector sells as a tax
+# sale certificate. The file prints no date: the date is the one its link gives. Block, lot and
+# qualifier with the municipality code make the PAMS_PIN of nj.statewide.parcels. One list per
+# sale: a later sale's list is another file.
+api: pdf
+min_interval_s: 2.5
+url: https://somerdale-nj.com/wp-content/uploads/2026/08/TAX-SALE-LIST-AS-OF-8.13.2026.pdf
+header: Block
+pdf_blocks:
+  keep_spaces: true   # block and lot are 5 wide; the columns after them are printed with no space between
+  start: '^ *[0-9]+(?:\.[0-9]+)? +[0-9].*[0-9]\.[0-9]{2}[A-Z0-9]'
+  line_sep: " >> "
+  fields:
+    block: '^ *([0-9]+(?:\.[0-9]+)?) '
+    lot: '^ *[0-9]+(?:\.[0-9]+)?(?: {4}([0-9](?:\.[0-9]+)?)| {3}([0-9]{2}(?:\.[0-9]+)?)| {2}([0-9]{3}(?:\.[0-9]+)?)| ([0-9]{4}(?:\.[0-9]+)?))'
+    qualifier: '^ *[0-9]+(?:\.[0-9]+)?(?: {4}(?:[0-9](?:\.[0-9]+)?)| {3}(?:[0-9]{2}(?:\.[0-9]+)?)| {2}(?:[0-9]{3}(?:\.[0-9]+)?)| (?:[0-9]{4}(?:\.[0-9]+)?)) +-([A-Z0-9]+) *- *-'
+    owner: '^ *[0-9]+(?:\.[0-9]+)?(?: {4}(?:[0-9](?:\.[0-9]+)?)| {3}(?:[0-9]{2}(?:\.[0-9]+)?)| {2}(?:[0-9]{3}(?:\.[0-9]+)?)| (?:[0-9]{4}(?:\.[0-9]+)?))(?: +-[A-Z0-9 ]+- *-)?(?=[^0-9]|[^>]*\b(?:LLC|INC|CORP|TRUST|LP|LTD|HOLDINGS|PROPERTIES|ESTATE))(.+?)[0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2}[A-Z0-9]'
+    total: '^ *[0-9]+(?:\.[0-9]+)?(?: {4}(?:[0-9](?:\.[0-9]+)?)| {3}(?:[0-9]{2}(?:\.[0-9]+)?)| {2}(?:[0-9]{3}(?:\.[0-9]+)?)| (?:[0-9]{4}(?:\.[0-9]+)?)).+?(?<![0-9])([0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2})[A-Z0-9]'
+    location: '^ *[0-9]+(?:\.[0-9]+)?(?: {4}(?:[0-9](?:\.[0-9]+)?)| {3}(?:[0-9]{2}(?:\.[0-9]+)?)| {2}(?:[0-9]{3}(?:\.[0-9]+)?)| (?:[0-9]{4}(?:\.[0-9]+)?)).+?(?<![0-9])[0-9]{1,3}(?:,[0-9]{3})*\.[0-9]{2}[A-Z]{1,4} ?([0-9A-Z][^>]*?) *(?: >> |$)'
+  require: [block, lot, owner, total]
+listed_on: as_of   # the file prints no date
+list_date: "2026-08-13"   # 'Tax Sale List as of August 13, 2026' on the borough's page
+date_field: as_of
+join_fields:
+  pin: {fields: [block, lot, qualifier], sep: _, prefix: "0431_", optional: [qualifier]}
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Borough of Somerdale NJ tax sale list (unpaid municipal charges)
+amount: total
+tax_sale_events:
+  - {stage: offered, date: listed, amount: total}
+parties:
+  - role: debtor
+    name: owner
+    cut_at: [" %", " C/O"]   # the care-of after it is not an owner
+    address: {line1: location, city_const: SOMERDALE, state_const: NJ}   # the property
+  - {role: creditor, const: Borough of Somerdale Tax Collector, person_names: false}
+extra_pii: [owner, location]
+parcel: {kind: pin, field: pin, county_fips: "34007"}   # nj.statewide.parcels PAMS_PIN
+terms:
+  url: https://somerdale-nj.com/
+  summary: "Borough of Somerdale NJ Tax Collector's advertised tax sale list (N.J.S.A. 54:5-25 notice), a free PDF on the municipality's own site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. somerdale-nj.com/robots.txt does not disallow the file's path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

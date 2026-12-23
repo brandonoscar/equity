@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "location": "TESTOWNER CEAEA9",
+   "lot": "18.012",
+   "owner": "TESTOWNER 66FAB1",
+   "qualifier": "",
+   "total": "213.60"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER CFDED4",
+   "lot": "18.013",
+   "owner": "TESTOWNER 7AF52F",
+   "qualifier": "",
+   "total": "635.53"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER BDA95F",
+   "lot": "18.019",
+   "owner": "TESTOWNER E00053",
+   "qualifier": "",
+   "total": "467.61"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER 274BF2",
+   "lot": "18.045",
+   "owner": "TESTOWNER 074F46",
+   "qualifier": "",
+   "total": "395.75"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER 928FCB",
+   "lot": "18.071",
+   "owner": "TESTOWNER 435C29",
+   "qualifier": "",
+   "total": "348.27"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER A368CA",
+   "lot": "18.094",
+   "owner": "TESTOWNER 9BFE58",
+   "qualifier": "",
+   "total": "467.61"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER 25C08F",
+   "lot": "18.095",
+   "owner": "TESTOWNER 0B6426",
+   "qualifier": "",
+   "total": "348.27"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER 95BD56",
+   "lot": "18.096",
+   "owner": "TESTOWNER FB4639",
+   "qualifier": "",
+   "total": "666.21"
+  },
+  {
+   "block": "1",
+   "location": "TESTOWNER 9EAF45",
+   "lot": "18.108",
+   "owner": "TESTOWNER 3CAAD7",
+   "qualifier": "",
+   "total": "467.61"
+  },
+  {
+   "block": "1.01",
+   "location": "TESTOWNER 872F4B",
+   "lot": "1",
+   "owner": "TESTOWNER 1D2F17",
+   "qualifier": "",
+   "total": "1,193.40"
+  },
+  {
+   "block": "3",
+   "location": "TESTOWNER D62F93",
+   "lot": "2",
+   "owner": "TESTOWNER 3566DF LLC",
+   "qualifier": "",
+   "total": "112.50"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER AEB0AA",
+   "lot": "10.02",
+   "owner": "TESTOWNER 0FA41A",
+   "qualifier": "",
+   "total": "467.61"
+  },
+  {
+   "block": "6",
+   "location": "TESTOWNER 4052C4",
+   "lot": "2",
+   "owner": "TESTOWNER B4F819",
+   "qualifier": "",
+   "total": "467.61"
+  },
+  {
+   "block": "7",
+   "location": "TESTOWNER 6D1941",
+   "lot": "11",
+   "owner": "TESTOWNER 34A293",
+   "qualifier": "",
+   "total": "464.16"
+  },
+  {
+   "block": "8",
+   "location": "TESTOWNER D71908",
+   "lot": "10",
+   "owner": "TESTOWNER 12184F",
+   "qualifier": "",
+   "total": "467.61"
+  }
+ ],
+ "url": "https://somerdale-nj.com/wp-content/uploads/2026/08/TAX-SALE-LIST-AS-OF-8.13.2026.pdf"
+}

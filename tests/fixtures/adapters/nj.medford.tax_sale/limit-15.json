@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "202",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 8BC05C",
+   "lot": "12",
+   "owner": "TESTOWNER F5C9F4",
+   "qualifier": "",
+   "total": "10,143.92"
+  },
+  {
+   "block": "205",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER A2CF99",
+   "lot": "4",
+   "owner": "TESTOWNER BB7DE8",
+   "qualifier": "",
+   "total": "8,862.38"
+  },
+  {
+   "block": "401",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER CC822E",
+   "lot": "31",
+   "owner": "TESTOWNER A8D90F",
+   "qualifier": "",
+   "total": "309.42"
+  },
+  {
+   "block": "402",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 1F4274",
+   "lot": "3",
+   "owner": "TESTOWNER 769F31",
+   "qualifier": "",
+   "total": "3,680.73"
+  },
+  {
+   "block": "403.01",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER BE546B",
+   "lot": "27",
+   "owner": "TESTOWNER D7D237 LLC",
+   "qualifier": "",
+   "total": "8,109.16"
+  },
+  {
+   "block": "403.05",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 0A00C7",
+   "lot": "50",
+   "owner": "TESTOWNER ABC117",
+   "qualifier": "",
+   "total": "227.81"
+  },
+  {
+   "block": "404",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 70F504",
+   "lot": "15.02",
+   "owner": "TESTOWNER 636C85",
+   "qualifier": "C0068",
+   "total": "4,925.20"
+  },
+  {
+   "block": "404",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER B99159",
+   "lot": "15.02",
+   "owner": "TESTOWNER ADA6BA",
+   "qualifier": "C0079",
+   "total": "3,020.67"
+  },
+  {
+   "block": "404",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 3C17A2",
+   "lot": "15.02",
+   "owner": "TESTOWNER ADA6BA",
+   "qualifier": "C0133",
+   "total": "3,057.14"
+  },
+  {
+   "block": "404",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER B29B4A",
+   "lot": "15.02",
+   "owner": "TESTOWNER ADA6BA",
+   "qualifier": "C0237",
+   "total": "3,020.67"
+  },
+  {
+   "block": "404",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER BF2BDD",
+   "lot": "15.02",
+   "owner": "TESTOWNER ADA6BA",
+   "qualifier": "C0246",
+   "total": "3,103.57"
+  },
+  {
+   "block": "404.01",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 92D6A6",
+   "lot": "6",
+   "owner": "TESTOWNER 4ED89E",
+   "qualifier": "",
+   "total": "465.55"
+  },
+  {
+   "block": "404.11",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 19A652",
+   "lot": "47",
+   "owner": "TESTOWNER 67229B",
+   "qualifier": "",
+   "total": "313.47"
+  },
+  {
+   "block": "404.11",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER F1669E",
+   "lot": "81",
+   "owner": "TESTOWNER 922E0D",
+   "qualifier": "",
+   "total": "589.75"
+  },
+  {
+   "block": "801.01",
+   "list_date": "2026-09-02",
+   "location": "TESTOWNER 698D4E",
+   "lot": "17",
+   "owner": "TESTOWNER 71AFAD",
+   "qualifier": "",
+   "total": "926.18"
+  }
+ ],
+ "url": "https://medfordtownship.com/wp-content/uploads/2026/10/TAX-SALE-LIST.pdf"
+}

@@ -1,0 +1,75 @@
+source_id: ny.ulster.tax_foreclosure_petition
+state: NY
+county_fips: "36111"   # Ulster County (Kingston)
+# Ulster County NY Petition and Notice of Foreclosure (RPTL Article 11, in rem) for unpaid 2023
+# taxes, Index No. 23-2755, dated October 23, 2025, last day to redeem or answer April 23,
+# 2026, as the County posts it (the notice for the newspapers): 14 pages, Schedule A with 483
+# parcels by town and village, each the owner's name (one per line, the last on the parcel's
+# line) and the tax map number. No amount or address is printed. The date is the petition's.
+# The town's SWIS code comes from its heading; with the tax map number's digits it is the
+# State's parcel key (ny_sbl). The
+# City of Kingston forecloses its own taxes and is not in the list. One petition per year,
+# each another file. Redeemed parcels are not marked: the list is as of its date.
+api: pdf
+min_interval_s: 2.0
+url: https://www.ulstercountyny.gov/files/assets/countysite/v/1/finance/documents/legal-notices/2025/petition-newspaper-23-2755-with-scheudle-a.pdf
+header: SCHEDULE A
+pdf_blocks:
+  end: '[0-9]{3}\.[0-9]{3}-[0-9]{4}-[0-9]{3}\.[0-9]{3}-[0-9]{4} +[A-Z/]+ *$'
+  drop: '[a-z]{3}|SCHEDULE A|^ *[0-9]+ *$|^ *_'   # the entries are all capitals: the petition's own text
+  carry:
+    municipality: '^ *(TOWN|VILLAGE) ?(OF [A-Z ]+?) *$'   # one heading is printed 'VILLAGEOF'
+  line_sep: " // "
+  fields:
+    owner: '^(.+?) *[0-9]{3}\.[0-9]{3}-[0-9]{4}-'
+    tax_map: '([0-9]{3}\.[0-9]{3}-[0-9]{4}-[0-9]{3}\.[0-9]{3}-[0-9]{4}) +[A-Z/]+ *$'
+  doc_fields:
+    petition_date: 'Dated: ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [owner, tax_map, municipality, petition_date]
+map_fields:
+  swis:
+    field: municipality
+    values:   # SWIS codes from the State's parcel layer (ny.statewide.parcels)
+      TOWN OF DENNING: "512000"
+      TOWN OF ESOPUS: "512200"
+      TOWN OF GARDINER: "512400"
+      TOWN OF HARDENBURGH: "512600"
+      TOWN OF HURLEY: "512800"
+      TOWN OF KINGSTON: "513000"
+      TOWN OF LLOYD: "513200"
+      TOWN OF MARBLETOWN: "513400"
+      TOWN OF MARLBOROUGH: "513600"
+      TOWN OF NEW PALTZ: "513889"
+      VILLAGE OF NEW PALTZ: "513801"
+      TOWN OF OLIVE: "514000"
+      TOWN OF PLATTEKILL: "514200"
+      TOWN OF ROCHESTER: "514400"
+      TOWN OF ROSENDALE: "514600"
+      TOWN OF SAUGERTIES: "514889"
+      VILLAGE OF SAUGERTIES: "514801"
+      TOWN OF SHANDAKEN: "515000"
+      TOWN OF SHAWANGUNK: "515200"
+      TOWN OF ULSTER: "515400"
+      VILLAGE OF ELLENVILLE: "515601"
+      TOWN OF WAWARSING: "515689"
+      TOWN OF WOODSTOCK: "515800"
+ny_sbl_fields: {sbl: tax_map}
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+text_dates: [petition_date]
+date_field: petition_date
+uid: [petition_date, municipality, tax_map]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Ulster County NY in rem tax foreclosure, petition and notice (RPTL Art. 11), Index No. 23-2755
+parties:
+  - role: debtor
+    name: owner
+    split: [" // "]
+  - {role: creditor, const: County of Ulster, person_names: false}
+parcel: {kind: pin, field: swis_sbl, county_fips: "36111"}
+terms:
+  url: https://www.ulstercountyny.gov/Departments/Finance/Tax-Information/Foreclosures-and-Tax-Auctions
+  summary: "Ulster County NY Department of Finance, the in rem Petition and Notice of Foreclosure (a legal notice the law requires to be published), a free PDF on www.ulstercountyny.gov, no login, CAPTCHA or fee. The site has a privacy page and no terms of use page; no bar on automated access, copying or reuse was found. robots.txt does not disallow /files/assets."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

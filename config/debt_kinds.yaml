@@ -629,6 +629,8 @@ sources:
   nj.north_bergen.tax_sale: tax_lien
   ny.monroe.tax_foreclosure_sale: tax_delinquency
   ny.monroe.tax_lien_sale: tax_lien
+  ny.schuyler.delinquent_taxes: tax_lien
+  ny.ulster.tax_foreclosure_petition: tax_lien
   ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll
   nj.atlantic_city.tax_sale: tax_lien
   nj.camden_city.municipal_liens: tax_lien
@@ -636,6 +638,31 @@ sources:
   nj.jackson.tax_sale: tax_lien
   nj.little_egg_harbor.tax_sale: tax_lien
   nj.manalapan.tax_sale: tax_lien
+  nj.south_toms_river.tax_sale: tax_lien
+  nj.west_new_york.tax_sale: tax_lien
+  nj.west_orange.tax_sale: tax_lien
+  nj.maurice_river.tax_sale: tax_lien
+  nj.sayreville.tax_sale: tax_lien
+  nj.point_pleasant.tax_sale: tax_lien
+  nj.long_branch.tax_sale: tax_lien
+  nj.hightstown.tax_sale: tax_lien
+  nj.kenilworth.tax_sale: tax_lien
+  nj.lebanon_twp.tax_sale: tax_lien
+  nj.haddon.tax_sale: tax_lien
+  nj.east_brunswick.tax_sale: tax_lien
+  nj.hackensack.tax_sale: tax_lien
+  nj.alloway.tax_sale: tax_lien
+  nj.westville.tax_sale: tax_lien
+  nj.berlin_twp.tax_sale: tax_lien
+  nj.somerdale.tax_sale: tax_lien
+  nj.warren_twp.tax_sale: tax_lien
+  nj.berkeley.tax_sale: tax_lien
+  nj.barrington.tax_sale: tax_lien
+  nj.brooklawn.tax_sale: tax_lien
+  nj.island_heights.tax_sale: tax_lien
+  nj.medford.tax_sale: tax_lien
+  nj.manchester.tax_sale: tax_lien
+  nj.brigantine.tax_sale: tax_lien
   nj.mullica.tax_sale: tax_lien
   nj.passaic_city.tax_sale: tax_lien
   nj.red_bank.tax_sale: tax_lien

@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "1",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 537918",
+   "lot": "1.01",
+   "owner": "TESTOWNER 9168D7 LLC",
+   "qualifier": "",
+   "total": "4,854.20"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 1C771A",
+   "lot": "3",
+   "owner": "TESTOWNER BDC50D",
+   "qualifier": "",
+   "total": "2,278.07"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 1C771A",
+   "lot": "3",
+   "owner": "TESTOWNER BDC50D",
+   "qualifier": "B01",
+   "total": "676.98"
+  },
+  {
+   "block": "7",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 1C771A",
+   "lot": "3",
+   "owner": "TESTOWNER BDC50D",
+   "qualifier": "B02",
+   "total": "676.98"
+  },
+  {
+   "block": "13",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 1771EB",
+   "lot": "2",
+   "owner": "TESTOWNER 86EE67",
+   "qualifier": "",
+   "total": "7,649.08"
+  },
+  {
+   "block": "17",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER B75B03",
+   "lot": "10",
+   "owner": "TESTOWNER 0E1EE9",
+   "qualifier": "Q0072",
+   "total": "96.93"
+  },
+  {
+   "block": "17",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 2D810C",
+   "lot": "11",
+   "owner": "TESTOWNER 0E1EE9",
+   "qualifier": "Q0072",
+   "total": "51.71"
+  },
+  {
+   "block": "17",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 8308A5",
+   "lot": "32",
+   "owner": "TESTOWNER BB2B63",
+   "qualifier": "Q0072",
+   "total": "95.25"
+  },
+  {
+   "block": "18",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 4E9C0E",
+   "lot": "10",
+   "owner": "TESTOWNER C81199 INC",
+   "qualifier": "",
+   "total": "1,290.28"
+  },
+  {
+   "block": "21",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 9CE891",
+   "lot": "7.01",
+   "owner": "TESTOWNER 60FF36",
+   "qualifier": "",
+   "total": "194.40"
+  },
+  {
+   "block": "23",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 928D1A",
+   "lot": "7",
+   "owner": "TESTOWNER 2FB519",
+   "qualifier": "",
+   "total": "63.01"
+  },
+  {
+   "block": "24",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER A68FEA",
+   "lot": "37",
+   "owner": "TESTOWNER FE2A6E",
+   "qualifier": "T01",
+   "total": "21,507.89"
+  },
+  {
+   "block": "35",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 296359",
+   "lot": "52",
+   "owner": "TESTOWNER 15D104",
+   "qualifier": "",
+   "total": "4,427.07"
+  },
+  {
+   "block": "36",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER 7F15D6",
+   "lot": "14",
+   "owner": "TESTOWNER B860EF",
+   "qualifier": "",
+   "total": "722.05"
+  },
+  {
+   "block": "36",
+   "list_date": "2026-07-15",
+   "location": "TESTOWNER B3BE8A",
+   "lot": "36",
+   "owner": "TESTOWNER D4932F",
+   "qualifier": "",
+   "total": "683.57"
+  }
+ ],
+ "url": "https://www.lebanontownship.net/DocumentCenter/View/643"
+}
