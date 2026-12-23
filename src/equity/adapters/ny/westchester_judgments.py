@@ -316,7 +316,7 @@ class WestchesterJudgments(WroSession, Adapter):
     search_page: ClassVar[str] = "legalsearch.aspx"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
-    pii_fields: ClassVar[tuple[str, ...]] = ("name", "address")
+    pii_fields: ClassVar[tuple[str, ...]] = ("name",)  # scrub_fixture also replaces addresses
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config()

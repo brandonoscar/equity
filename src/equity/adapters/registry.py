@@ -121,6 +121,7 @@ from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.infocon_prothonotary import all_infocon_adapters
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
@@ -283,6 +284,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_caselook_forms_adapters(),  # Butler County OH Area Courts, on the older CaseLook
     *all_courtview_municipal_adapters(),  # Auglaize County OH Municipal Court
+    *all_infocon_adapters(),  # Pennsylvania prothonotary on INFOCON: Lackawanna
     *all_benchmark_courts_adapters(),  # Ohio courts on Benchmark: Columbiana, Warren, Wayne
     *all_caselook_courts_adapters(),  # more Ohio courts on CaseLook
     *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals

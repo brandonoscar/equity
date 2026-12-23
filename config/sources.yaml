@@ -174,6 +174,10 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Pennsylvania prothonotary on INFOCON (src/equity/adapters/infocon_prothonotary.py): one request
+# per nine index rows plus one per case with a judgment. No rate is stated.
+pa.lackawanna.civil_judgments:
+  min_interval_s: 2.5
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

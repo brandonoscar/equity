@@ -362,6 +362,7 @@ class SessionTransport:
 
     jar: http.cookiejar.CookieJar = field(default_factory=http.cookiejar.CookieJar)
     connections: dict[str, http.client.HTTPSConnection] = field(default_factory=dict)
+    landed: str = ""  # the address of the last page, after its redirects
 
     def connect(self, host: str, timeout: float) -> http.client.HTTPSConnection:
         proxy = urllib.request.getproxies().get("https")
@@ -421,6 +422,7 @@ class SessionTransport:
                 url, data = self.follow(url, target), None
                 continue
             body = decode_body(raw, resp.headers.get("Content-Encoding"))
+            self.landed = url
             return resp.status, body, str(resp.headers.get("Content-Type", ""))
         return 302, b"", "text/html"  # sent round in circles
 

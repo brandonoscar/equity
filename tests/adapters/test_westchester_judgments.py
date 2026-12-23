@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import urllib.parse
 from datetime import date
 from typing import Any
@@ -249,3 +250,15 @@ def test_the_recorded_day_loads_with_provenance(empty_db: Any) -> None:
     count = empty_db.execute("SELECT count(*), count(principal) FROM judgment").fetchall()
     assert count == [(12, 12)]
     assert empty_db.execute("SELECT count(*) FROM data_issue").fetchall() == [(0,)]
+
+
+def test_recorded_addresses_are_pseudonyms() -> None:
+    from tests.test_adapter_contract import ADAPTER_FIXTURES
+
+    files = sorted((ADAPTER_FIXTURES / w.SOURCE_ID).glob("*.json"))
+    assert files
+    for path in files:
+        for j in json.loads(path.read_text())["judgments"]:
+            for x in (j["plaintiff"], *j["defendants"]):
+                fake = re.fullmatch(r"\d+ TEST ST<br/>TESTVILLE NY 10999", x["address"])
+                assert not x["address"] or fake

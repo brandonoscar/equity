@@ -324,8 +324,9 @@ class CaseLook(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.cookies: http.cookiejar.CookieJar | None = None  # None: a test's own transport
+        self.transport: SessionTransport | None = None
         if client is None:
-            transport = SessionTransport()
+            transport = self.transport = SessionTransport()
             self.cookies = transport.jar
             client = PoliteClient(
                 min_interval_s=float(source_params(self.source_id)["min_interval_s"]),
