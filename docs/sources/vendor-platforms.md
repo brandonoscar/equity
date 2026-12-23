@@ -341,3 +341,8 @@ row was checked on 2026-12-22 with the declared user agent.
 | Tiverton, Warren, Coventry, Pawtucket RI 2026 tax sale notices | Not loaded | Print no amounts (2026-12-23) |
 | Maryland Judiciary Case Search; Rhode Island courts portal | Out | DataDome bot wall (2026-12-23) |
 | Vermont courts portal; Virginia general district courts | Out | reCAPTCHA; CAPTCHA (2026-12-23) |
+| Stafford VA delinquent real estate list | Out | Published on Smartsheet, whose acceptable use policy bars "any robot, spider, data scraping or extraction tool" (2026-12-23) |
+| King and Queen and Prince George VA delinquent tax pages | Not loaded | Collection contacts and rules only, no list (2026-12-23) |
+| Accomack, Craig, Northumberland and Pittsylvania VA county sites | Out | Bot challenge page (2026-12-23) |
+| Albemarle, Augusta, Bedford, Clarke, Highland and Nelson VA county sites | Out | HTTP 403 to the declared user agent (2026-12-23) |
+| Campbell, Essex, Fluvanna, Giles, Isle of Wight, James City, Lee, Northampton, Patrick, Prince Edward, Rappahannock and Rockbridge VA county sites | Out | robots.txt disallows the site or could not be read (2026-12-23) |

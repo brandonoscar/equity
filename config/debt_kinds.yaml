@@ -364,11 +364,16 @@ sources:
   ma.burlington.tax_takings: tax_lien
   ma.hubbardston.tax_title: tax_lien
   ma.malden.tax_takings: tax_lien
+  ma.west_brookfield.tax_title: tax_lien
+  ma.braintree.tax_titles: tax_lien
   md.cecil.tax_sale_2026: tax_lien
   md.anne_arundel.tax_sale_2026: tax_lien
   md.anne_arundel.tax_liens_remaining: tax_lien
   md.calvert.tax_sale_2026: tax_lien
   md.dorchester.tax_sale_2026: tax_lien
+  md.caroline.tax_sale_2026: tax_lien
+  md.howard.tax_sale_2026: tax_lien
+  md.allegany.tax_liens_2026: tax_lien
   ma.west_brookfield.past_due_2025: tax_delinquency
   ma.west_brookfield.past_due_2026: tax_delinquency
   me.blue_hill.unpaid_taxes: tax_delinquency
@@ -385,6 +390,19 @@ sources:
   vt.shrewsbury.delinquent_taxes: tax_delinquency
   vt.warren.delinquent_taxes: tax_delinquency
   vt.west_fairlee.delinquent_taxes: tax_delinquency
+  va.franklin.delinquent_taxes: tax_delinquency
+  va.charles_city.delinquent_real_estate: tax_delinquency
+  va.amelia.delinquent_business_license: tax_delinquency
+  va.amelia.delinquent_personal_property: tax_delinquency
+  va.amelia.delinquent_real_estate: tax_delinquency
+  va.southampton.delinquent_personal_property: tax_delinquency
+  va.southampton.delinquent_real_estate: tax_delinquency
+  va.front_royal.delinquent_real_estate: tax_delinquency
+  me.cornish.unpaid_taxes: tax_delinquency
+  me.turner.uncollected_taxes: tax_delinquency
+  me.pownal.unpaid_taxes: tax_delinquency
+  vt.hartland.delinquent_taxes: tax_delinquency
+  vt.johnson.delinquent_taxes: tax_delinquency
   ma.dor.tax_delinquent_individuals: tax_delinquency
   ma.dor.tax_delinquent_businesses: tax_delinquency
   vt.tax.top100_individuals: tax_delinquency
