@@ -122,7 +122,11 @@ def unpaid(client: Client, base: str, district: str, known: tuple[str, ...]) -> 
         raise WvSheriffError(f"districts not in the config: {sorted(offered - set(known))}")
     page = _html(client.post_form(f"{base}/INDEX.html", {**SEARCH, "SDIST": district}))
     out: dict[str, Ticket] = {}
-    for number in range(1, MAX_PAGES + 1):
+    # A list can start at a higher number (Braxton district 01: "Page 2 of 19"), its first page then
+    # told by having no Previous link.
+    at = _PAGE.search(page)
+    first = int(at.group(1)) if at and "TASK=PREV" not in page else 1
+    for number in range(first, MAX_PAGES + 1):
         at = _PAGE.search(page)
         if at is None or int(at.group(1)) != number:
             raise WvSheriffError(f"district {district}: page {number} of the list is missing")

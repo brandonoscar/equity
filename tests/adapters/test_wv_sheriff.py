@@ -50,9 +50,12 @@ class Site:
         heads = "".join(
             f'<th class="th"><font>{h}</font></th>' for h in self.odd.get("heads", HEADS)
         )
-        shown = self.odd.get("shown", self.page)
-        return self._resp(url, f"<table><tr>{heads}</tr>{rows}</table>"
-                               f"Page     {shown} of &nbsp;    {pages}    ")  # fmt: skip
+        skipped = self.odd.get("skipped", 0)
+        shown = self.odd.get("shown", self.page + skipped)
+        back = '<A href="SEARCH.html?TASK=PREV">Previous</a>' if self.page > 1 else ""
+        back = self.odd.get("back", back)
+        return self._resp(url, f"<table><tr>{heads}</tr>{rows}</table>{back}"
+                               f"Page     {shown} of &nbsp;    {pages + skipped}    ")  # fmt: skip
 
     def _payable(self, url: str) -> Response:
         """The payment list of map 4G: at most `cap` tickets, never the cancelled ones."""
@@ -210,13 +213,22 @@ def test_empty_district() -> None:
     ("odd", "why"),
     [
         ({"heads": ("Ticket", "Name")}, "columns changed"),
-        ({"shown": 7}, "page 1 of the list is missing"),
+        ({"shown": 7, "back": "TASK=PREV"}, "page 1 of the list is missing"),
         ({"number": "0000000077"}, "asked for ticket 2026-8"),
     ],
 )
 def test_other_pages_are_refused(odd: dict[str, Any], why: str) -> None:
     with pytest.raises(WvSheriffError, match=why):
         _export(Site([_ticket(8)], **odd))
+
+
+def test_a_list_may_start_at_a_higher_page_number() -> None:
+    """Braxton district 01 opens at 'Page 2 of 19' with nothing before it."""
+    tickets = [_ticket(n) for n in range(1, 6)]
+    got = _export(Site(tickets, skipped=1))
+    assert sorted(r["Ticket"] for r in got) == [f"2026-{n}" for n in range(1, 6)]
+    with pytest.raises(WvSheriffError, match="page 2 of the list is missing"):
+        _export(Site(tickets, shown=1))
 
 
 def test_unknown_district_and_unread_due_are_refused() -> None:
