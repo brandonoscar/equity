@@ -18,6 +18,8 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   (text layer, no OCR): per sale a line 'date time Case PLAINTIFF', '--VS--',
                   one defendant per line, then 'Property Location', 'Attorney', 'Original Sale
                   Date', 'Judgment Amount', 'Redemption', 'Status', 'Sold To' and 'Price'.
+  ok_resale       an Oklahoma county treasurer's June resale list (equity.adapters.ok_treasurer).
+  ok_excess       an Oklahoma county treasurer's list of money left over from the resale (same).
   json            a JSON document: the list under `rows_key` (each item one sale).
   clark_sales     the Clark County, NV Sheriff Civil Section's yearly sale pages
                   (clarkcountynv.gov, an Adobe Edge Delivery 'table' block: a <div
@@ -56,6 +58,7 @@ from datetime import date
 from html.parser import HTMLParser
 from typing import Any
 
+from equity.adapters.ok_treasurer import excess_list, resale_list
 from equity.adapters.pdf_lists import pdf_lines
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
@@ -1019,4 +1022,6 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "ok_resale": resale_list,
+    "ok_excess": excess_list,
 }

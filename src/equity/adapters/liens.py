@@ -29,8 +29,14 @@ Config keys:
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
                       from). site_urls: the pages read for each site, '{site}' standing for the
-                      key; a url holding '{page}' is read for page 1, 2, ... until a page has no
-                      rows or repeats the one before (at most max_pages, default 100)
+                      key. A site {county, link: regex} instead reads the first document linked
+                      on site_page ('{site}' standing for the key) whose href matches (no such
+                      link: no rows, a list taken down); link_year: {into, field, year}
+                      fills the date field `into` with `field`, or, on a document that
+                      prints no date, with January 1 of the year in the file name (the
+                      regex's first group: 'EXCESS_(26)'), and `year` with its year. A url
+                      holding '{page}' is read for page 1, 2, ... until a page has no rows or
+                      repeats the one before (at most max_pages, default 100)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
@@ -1195,6 +1201,7 @@ class LienAdapter(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self._site_links: dict[str, list[tuple[str, str]]] = {}
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -1668,9 +1675,19 @@ class LienAdapter(Adapter):
             raise LienConfigError(f"{self.source_id}: no site {key!r}")
         spec = sites[key]
         county = str(spec.get("county") if isinstance(spec, dict) else spec)
+        if isinstance(spec, dict) and spec.get("link"):
+            return county, [u for _, u in self._site_link(key)]
         urls = spec.get("urls") if isinstance(spec, dict) and spec.get("urls") else None
         templates = urls or self.config.get("site_urls") or [self.config["url"]]
         return county, [str(u).replace("{site}", key) for u in templates]
+
+    def _site_link(self, key: str) -> list[tuple[str, str]]:
+        """(the link regex's first group, url) of the document one listing site links on its
+        site_page: the first match, or none. Read once per process."""
+        if key not in self._site_links:
+            page = str(self.config["site_page"]).replace("{site}", key)
+            self._site_links[key] = self._links_on(page, str(self.config["sites"][key]["link"]))[:1]
+        return self._site_links[key]
 
     def _listing_page(self, url: str) -> list[dict[str, Any]]:
         resp = self.client.get(url)
@@ -1703,6 +1720,13 @@ class LienAdapter(Adapter):
                     break
             if limit and len(rows) >= limit:
                 break
+        dated = self.config.get("link_year")
+        if dated:
+            year = next((k for k, _ in self._site_links.get(key, [])), "")
+            jan1 = f"20{year[-2:]}-01-01" if re.fullmatch(r"(?:20)?[0-9]{2}", year) else None
+            for r in rows:
+                r[dated["into"]] = r.get(dated["field"]) or jan1
+                r[dated["year"]] = str(r[dated["into"]] or "")[:4] or None
         keys = [str(k) for k in self.config.get("row_key") or ()]
         split = self.config.get("address_split")
         for r in rows:
@@ -1725,7 +1749,8 @@ class LienAdapter(Adapter):
             rows_l = self.listing_rows(key, int(limit) if limit else None)
             _county, urls = self._site(key)
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
-            return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
+            page = urls[0] if urls else str(self.config["site_page"]).replace("{site}", key)
+            return Fetched(self.source_id, page, datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))

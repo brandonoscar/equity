@@ -350,6 +350,12 @@ tx.fayette.recorder_index:
 tx.lubbock.recorder_index:
   min_interval_s: 2.5
 
+ok.county_treasurers.resale_excess:
+  min_interval_s: 2.5
+
+ok.county_treasurers.tax_resale:
+  min_interval_s: 2.5
+
 tx.tom_green.recorder_index:
   min_interval_s: 2.5
 

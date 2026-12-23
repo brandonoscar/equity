@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1566). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1568). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -48,7 +48,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
-| OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
+| OK | 77 | 4 | 7 | 7 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (2), other (4) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
@@ -1173,7 +1173,9 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 40 | Court cases | `ok.okcounties.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| (state) | 40 | Tax | `ok.county_treasurers.tax_resale` | html | free | every 168 h, listing |  |  |  |  |  |
 | (state) | 40 | Tax | `ok.otc.top100_delinquencies` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| (state) | 40 | Other | `ok.county_treasurers.resale_excess` | html | free | every 168 h, listing |  |  |  |  |  |
 | (state) | 40 | Other | `ok.occ.rbdms_wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 40 | Other | `ok.treasurer.unclaimed_insurance` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 40 | Other | `ok.treasurer.unclaimed_property` | bulk | free | by hand |  |  |  |  |  |

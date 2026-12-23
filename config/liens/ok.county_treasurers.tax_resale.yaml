@@ -1,0 +1,60 @@
+source_id: ok.county_treasurers.tax_resale
+state: OK
+county_fips: "40"   # 15 counties; each row's county comes from its site (county_name_field)
+# Oklahoma county treasurers' June resale lists: real property with taxes unpaid for three
+# years, to be sold by the treasurer on the second Monday of June (68 O.S. 3125-3129), with the
+# owner on the tax roll and the tax, penalty and costs due. Each treasurer posts its own file on
+# its page of oktaxrolls.com (one platform, TM Consulting): PDF, Word or text, in five report
+# layouts read by equity.adapters.ok_treasurer.resale_list. Read 2026-12-23: 15 counties, the
+# June 8, 2026 resale (Kiowa's page still carries its 2025 list).
+# Not read, scans with no text layer (no OCR is used): Blaine, Coal, Grady, Haskell, Sequoyah,
+# Tillman and Murray's 63-page delinquent list; Seminole's text layer is itself a poor OCR.
+# Only the documents are read. The site's robots.txt closes its tax-roll search, owner and
+# payment pages ("must not be crawled or collected in bulk"), and nothing here touches them.
+# A list is a snapshot from before the sale: a property on it was then paid, sold to a bidder or
+# taken by the county, and the list does not say which. So each lien is dated by the list (the
+# resale date it prints, else its latest printed date, else January 1 of the year in the file's
+# name) and its stage is `offered` on that printed date; it is not proof the tax is still owed.
+# One lien per county, year and tax roll id (parcel id where the list prints no roll id).
+api: listing
+parser: ok_resale
+url: https://oktaxrolls.com/
+site_page: https://oktaxrolls.com/county/{site}
+sites:
+  Adair: {county: Adair, link: '/June_Resale_List_(20[0-9]{2})[^/]*\.pdf'}
+  Atoka: {county: Atoka, link: '/(20[0-9]{2})_June_Resale_List[^/]*\.txt'}
+  Beckham: {county: Beckham, link: '/(20[0-9]{2})_June_Resale_[^/]*\.pdf'}
+  Bryan: {county: Bryan, link: '/(202[6-9])_RESALE[^/]*\.pdf'}
+  Cherokee: {county: Cherokee, link: '/Resale_list_as_of_6[0-9]*\.pdf'}
+  Cimarron: {county: Cimarron, link: '/Resale_(20[0-9]{2})[^/]*\.pdf'}
+  Custer: {county: Custer, link: '/(20[0-9]{2})_Resale[^/]*\.pdf'}
+  Delaware: {county: Delaware, link: '/(20[0-9]{2})_RESALE_[^/]*\.txt'}
+  Dewey: {county: Dewey, link: '/(20[0-9]{2})_RESALE_LIST[^/]*\.pdf'}
+  Johnston: {county: Johnston, link: '/June_(20[0-9]{2})_Resale[^/]*\.pdf'}
+  Kiowa: {county: Kiowa, link: '/(20[0-9]{2})_Resale_List[^/]*\.pdf'}
+  Latimer: {county: Latimer, link: '/(20[0-9]{2})_R(?:ESALE|esale)[^/]*\.pdf'}
+  LeFlore: {county: Le Flore, link: '/(20[0-9]{2})_June_Resale_List[^/]*\.docx'}
+  Ottawa: {county: Ottawa, link: '/RESALE_(20[0-9]{2})[^/]*\.pdf'}
+  Pawnee: {county: Pawnee, link: '/(20[0-9]{2})_Resale_List[^/]*\.pdf'}
+link_year: {into: listed, field: list_date, year: list_year}
+row_key: [county, list_year, lot_key]
+county_name_field: county
+date_field: listed
+uid: row_key
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Oklahoma county treasurer June resale list
+amount: amount
+property_address: {line1: situs, state_const: OK}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Oklahoma county treasurer, person_names: false}
+parcel: {kind: pin, field: parcel}   # county from the row; blank where the list prints none
+extra_pii: [situs, legal]
+tax_sale_events:
+  - {stage: offered, date: list_date, amount: amount}
+terms:
+  url: https://oktaxrolls.com/
+  summary: "oktaxrolls.com, the site Oklahoma county treasurers post their notices on (TM Consulting): public PDF, Word and text files linked from each county's page, no login, CAPTCHA or fee. No terms of use found: the 'Legal information' link is broken (/legalInformation 404, read 2026-12-23). robots.txt: county and search pages may be indexed; tax-roll records, search results and payment pages 'must not be crawled or collected in bulk' and are disallowed; /county/<Name> and the uploaded documents (/public/custom/upload/document/) are allowed. Only those are read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

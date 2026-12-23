@@ -1,0 +1,61 @@
+source_id: ok.county_treasurers.resale_excess
+state: OK
+county_fips: "40"   # 15 counties; each row's county comes from its site (county_name_field)
+# Oklahoma county treasurers' lists of money left over from the June resale (the second Monday of
+# June: tax-delinquent real property sold by the treasurer): the winning bid less the taxes,
+# penalty and costs, held a year for the owner of record at the sale (68 O.S. 3131), then kept
+# by the county. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is
+# OTHER (amount = the excess) and also a forced_sale with its surplus held by the county.
+# Each treasurer posts its own file on its page of oktaxrolls.com (one platform, TM Consulting),
+# in five layouts read by equity.adapters.ok_treasurer.excess_list. Read 2026-12-23: 15
+# counties, the June 8, 2026 resale.
+# Not read, scans with no text layer (no OCR is used): Blaine, Comanche, Craig, Custer, Haskell,
+# McClain, McIntosh, Murray, Muskogee, Nowata, Okmulgee, Osage, Woodward and Grady's 2025 list;
+# Seminole's and Texas County's text layers are themselves poor OCR; Logan's cells run together; Canadian's names one lot inside its instructions;
+# Washington's Word file prints no date or year; Pottawatomie links a Google Drive file.
+# Claims: Garvin and Rogers print who claimed the money and when (kept in the record as
+# printed, `claimed`); a claimed row still prints its excess, so it is not marked paid.
+# Only the documents are read, never the site's tax-roll pages (see ok.county_treasurers.tax_resale).
+# Dated by the resale date the list prints, else its latest printed date, else January 1 of the
+# year in the file's name. One row per county, year and tax roll id (parcel id where none).
+api: listing
+parser: ok_excess
+url: https://oktaxrolls.com/
+site_page: https://oktaxrolls.com/county/{site}
+sites:
+  Alfalfa: {county: Alfalfa, link: '/Excess_Resale_(20[0-9]{2})[^/]*\.pdf'}
+  Caddo: {county: Caddo, link: '/(20[0-9]{2})_Excess_Funds_and_the_Claim[^/]*\.pdf'}
+  Carter: {county: Carter, link: '/Excess_Resale_List_(20[0-9]{2})[^/]*\.pdf'}
+  Cimarron: {county: Cimarron, link: '/Excess_Resale_-_(20[0-9]{2})[^/]*\.pdf'}
+  Garvin: {county: Garvin, link: '/Excess_Resale[^/]*\.pdf'}
+  Grady: {county: Grady, link: '/(202[6-9])_Excess_Resale[^/]*\.pdf'}
+  Greer: {county: Greer, link: '/Excess_Resale_(20[0-9]{2})[^/]*\.pdf'}
+  LeFlore: {county: Le Flore, link: '/(20[0-9]{2})_Excess_Resale[^/]*\.pdf'}
+  Lincoln: {county: Lincoln, link: '/(20[0-9]{2})_Excess_[^/]*\.docx'}
+  Ottawa: {county: Ottawa, link: '/EXCESS_([0-9]{2})[^/]*\.pdf'}
+  Pittsburg: {county: Pittsburg, link: '/(20[0-9]{2})_Excess_Funds[^/]*\.pdf'}
+  Pontotoc: {county: Pontotoc, link: '/(20[0-9]{2})_EXCESS_RESALE[^/]*\.pdf'}
+  Pushmataha: {county: Pushmataha, link: '/Public_Excess_Funds_List_from_(20[0-9]{2})[^/]*\.pdf'}
+  Rogers: {county: Rogers, link: '/Excess_List[^/]*\.pdf'}
+  Washita: {county: Washita, link: '/(20[0-9]{2})_EXCESS_FUNDS[^/]*\.pdf'}
+link_year: {into: listed, field: list_date, year: list_year}
+row_key: [county, list_year, lot_key]
+county_name_field: county
+date_field: listed
+uid: row_key
+doc_type: OTHER
+doc_type_raw: Oklahoma county treasurer resale excess funds
+amount: excess
+surplus: {sale_type: tax_deed, holder: county, winning_bid: winning_bid}
+property_address: {line1: situs, state_const: OK}
+parties:
+  - {role: other, name: owner}   # owner of record at the resale, owed the excess
+  - {role: other, const: Oklahoma county treasurer, person_names: false}
+parcel: {kind: pin, field: parcel}   # county from the row; blank where the list prints none
+extra_pii: [situs, legal, claimed]
+terms:
+  url: https://oktaxrolls.com/
+  summary: "oktaxrolls.com, the site Oklahoma county treasurers post their notices on (TM Consulting): public PDF, Word and text files linked from each county's page, no login, CAPTCHA or fee. No terms of use found: the 'Legal information' link is broken (/legalInformation 404, read 2026-12-23). robots.txt: county and search pages may be indexed; tax-roll records, search results and payment pages 'must not be crawled or collected in bulk' and are disallowed; /county/<Name> and the uploaded documents (/public/custom/upload/document/) are allowed. Only those are read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
