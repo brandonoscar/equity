@@ -350,6 +350,12 @@ rules:
   - match: [ia.dnr.ust_liens]
     every_hours: 720
     mode: rebuild
+  # Harris County District Clerk Civil_Historical zip (every party of every civil case): the
+  # page offers one dated file (2026-02-07 when read 2026-12-23, 315 MB), replaced about once a
+  # year; a monthly look picks up the next one.
+  - match: [tx.harris.district.civil_case_parties]
+    every_hours: 720
+    mode: rebuild
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
