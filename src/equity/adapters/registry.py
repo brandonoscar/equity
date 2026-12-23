@@ -168,6 +168,7 @@ from equity.adapters.tx.denton_taxroll import (
     DentonPersonalPropertyDelinquent,
     DentonTaxRollDelinquent,
 )
+from equity.adapters.tx.district_delinquent import DISTRICT_DELINQUENT
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
 from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
@@ -235,6 +236,7 @@ _ALL: tuple[type[Adapter], ...] = (
     ProvidenceTaxRoll,
     HarrisJPJudgments,
     TravisTaxDelinquent,
+    *DISTRICT_DELINQUENT,  # delinquent rolls Texas appraisal districts post
     DallasTaxRollDelinquent,
     TarrantTaxRollDelinquent,
     TarrantPersonalPropertyDelinquent,

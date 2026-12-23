@@ -1,0 +1,122 @@
+"""Delinquent rolls posted by Texas appraisal districts, on made-up rows."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, date, datetime
+from typing import Any
+
+from equity.adapters.base import Fetched
+from equity.adapters.tx.district_delinquent import (
+    COLL,
+    DISTRICT_DELINQUENT,
+    HoodDelinquent,
+    KendallDelinquent,
+    WalkerDelinquent,
+    hood_accounts,
+    kendall_accounts,
+    pacs_accounts,
+)
+from equity.adapters.tx.pacs_districts import newest_export
+
+TODAY = date(2026, 12, 23)
+AT = datetime(2026, 12, 23, tzinfo=UTC)
+
+
+def _coll(**f: str) -> bytes:
+    line = [" "] * 1457
+    base = {"prop_id": "000000000042", "prop_type": "R", "owner": "TESTOWNER, ONE",
+            "addr1": "PO BOX 1", "city": "HUNTSVILLE", "state": "TX", "zip": "77340-0001",
+            "year": "2024", "due_on": "01312025", "mno_due": "0000000000010000",
+            "ins_due": "0000000000000050", "code": "N"}  # fmt: skip
+    for k, a, _ in COLL:
+        v = {**base, **f}.get(k, "")
+        line[a - 1 : a - 1 + len(v)] = list(v)
+    return "".join(line).encode("cp1252")
+
+
+def _tables(cls: Any, rows: list[dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
+    body = json.dumps({"file": "x", "rows": rows}).encode()
+    f = Fetched(cls.source_id, "u", AT, 200, body, "application/json")
+    return [(r.table, dict(r.row)) for r in cls().normalize(f)]
+
+
+def test_pacs_bills_are_summed_in_cents() -> None:
+    rows = pacs_accounts([
+        _coll(),
+        _coll(year="2019", due_on="01312020", mno_due="-1545", ins_due="0000000000005545",
+              suit="T20-001", deferral_begin="01012019"),
+        _coll(year="2026", due_on="01312027", mno_due="0000000099999999"),  # not yet due
+        _coll(prop_id="000000000043", mno_due="0000000000000000", ins_due="0"),  # paid
+        _coll(prop_id="000000000044", owner="**CONFIDENTIAL**"),
+        _coll(prop_id="000000000045", prop_type="P", owner="TEST SHOP LLC"),
+    ], TODAY)  # fmt: skip
+    assert [r["account"] for r in rows] == ["42", "45"]
+    r = rows[0]
+    assert (r["amount"], r["years"], r["lawsuits"], r["deferred"]) == (
+        "140.50", [2019, 2024], ["T20-001"], True)  # fmt: skip
+    out = _tables(WalkerDelinquent, rows)
+    inst = {x["instrument_number"]: x for t, x in out if t == "instrument"}
+    assert (inst["42"]["doc_type"], str(inst["42"]["recorded_on"])) == (
+        "TAX_LIEN_STATE", "2019-01-01")  # fmt: skip
+    assert "lawsuit T20-001" in inst["42"]["doc_type_raw"]
+    assert "real property" in inst["42"]["doc_type_raw"]
+    # Only real property is linked to a parcel.
+    assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == ["48471-42"]
+
+
+def _hood(**f: str) -> dict[str, str]:
+    return {"yr": "2020", "id": "R000012345", "owner_name": "TESTOWNER A", "owner_line1": "1 MAIN",
+            "owner_line2": "", "owner_line3": "", "owner_city": "GRANBURY", "owner_state": "TX",
+            "owner_zip": "76048", "tax": "100.00", "paid": "0", "pidt": "1/1/1900",
+            "isdefer": "False", "isinstall": "False", "suitnum": "",
+            "suitjdgdt": "1/1/1900", **f}  # fmt: skip
+
+
+def test_hood_judgments() -> None:
+    rows = hood_accounts([
+        _hood(suitnum="T2021001", suitjdgdt="3/2/2022", paid="40.00"),
+        _hood(yr="2021", tax="5.50", suitnum="T2021001", suitjdgdt="3/2/2022"),
+        _hood(yr="9999", tax="245.00"),  # suit costs
+        _hood(yr="2026", tax="900.00"),  # due January 31, 2027
+        _hood(id="R000000002", suitjdgdt="3/2/2027"),  # a mistyped year
+        _hood(id="N000000003", owner_name="UNKNOWN % TEST OIL CO"),
+    ], TODAY)  # fmt: skip
+    assert [(r["account"], r["amount"], r["judged"]) for r in rows] == [
+        ("R000000002", "100.00", None), ("R000012345", "65.50", "2022-03-02")]  # fmt: skip
+    out = _tables(HoodDelinquent, rows)
+    inst = {x["instrument_number"]: x for t, x in out if t == "instrument"}
+    j = inst["R000012345"]
+    assert (j["doc_type"], str(j["recorded_on"])) == ("COURT_ORDER", "2022-03-02")
+    assert inst["R000000002"]["doc_type"] == "TAX_LIEN_STATE"
+    assert {x["parcel_uid"] for t, x in out if t == "instrument_parcel"} == {
+        "48221-12345", "48221-2"}  # fmt: skip
+
+
+def test_kendall_columns() -> None:
+    row = ["clerk", "32927", "MH   ", "TESTOWNER A &", "TESTOWNER B", "1 MAIN ST", "", "BOERNE",
+           "TX", "78006", "1 MAIN", "LOT 1", "1046.05", "1710.81", "2021-2025"]  # fmt: skip
+    care = ["clerk", "9", "R", "TESTOWNER C", "% TESTOWNER D", *row[5:12], "10", "12", "2025-2025"]
+    rows = kendall_accounts([[str(i) for i in range(15)], row, care])
+    assert [(r["owner1"], r["owner2"], r["amount"], r["years"]) for r in rows] == [
+        ("TESTOWNER A", "TESTOWNER B", "1046.05", [2021, 2025]),
+        ("TESTOWNER C", "", "10.00", [2025])]  # fmt: skip
+    assert "clerk" not in json.dumps(rows)
+    out = _tables(KendallDelinquent, rows)
+    assert sum(t == "instrument_party" and x["role"] == "debtor" for t, x in out) == 3
+    assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == ["48259-9"]
+
+
+def test_the_newest_prior_year_roll_is_read() -> None:
+    base = "https://hoodcad.net/wp-content/uploads/2026/"
+    page = "".join(f'<a href="{base}{p}">Download</a>' for p in (
+        "12/2026-TAXES-PAID-AND-UNPAID-12-3-2026-1.zip",
+        "11/DELINQUENT-TAXES-2025-PRIOR-11-3-2026.zip",
+        "12/DELINQUENT-TAXES-2025-AND-PRIOR-12-3-2026.zip"))  # fmt: skip
+    got = newest_export(page, HoodDelinquent.page, HoodDelinquent.link)
+    assert got == base + "12/DELINQUENT-TAXES-2025-AND-PRIOR-12-3-2026.zip"
+    sheet = "https://kendallad.org/wp-content/uploads/2026/12/Kendall-County-as-of-11-30-26.xlsx"
+    page = f'<a href="{sheet}">Delinquent Tax Roll</a>'
+    k = KendallDelinquent
+    assert newest_export(page, k.page, k.link, k.anchor) == sheet
+    assert len({c.county for c in DISTRICT_DELINQUENT}) == 4

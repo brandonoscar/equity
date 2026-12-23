@@ -133,8 +133,6 @@ residential_land_use:
   tx.travis.cad_roll: *texas_ptad
   tx.bell.cad_roll: *texas_ptad
   tx.brazos.cad_roll: *texas_ptad
-  tx.cameron.cad_roll: *texas_ptad
-  tx.jefferson.cad_roll: *texas_ptad
   tx.kaufman.cad_roll: *texas_ptad
 
   # New Jersey: property classes, N.J.A.C. 18:12-2.2. Residential: 2 (a dwelling for not more

@@ -75,18 +75,8 @@ def test_pacs_district_reads_the_newest_certified_export_and_its_deeds(
 def test_every_pacs_district_finds_its_link_text() -> None:
     texts = {"tx.kaufman.cad_roll": "Kaufman CAD 2026 Certified Full Roll Download",
              "tx.brazos.cad_roll": "Download 2026 Certified Data"}  # fmt: skip
-    by_file = {"tx.cameron.cad_roll": ("/2026/cameron-2026-certified-appraisal-export-20260723.zip",
-                                       "/2026/cameron-2026-certified-appraisal-export-20260701.zip",
-                                       "/2026/cameron-2026-GCC-certified-export-20260729.zip"),
-               "tx.jefferson.cad_roll": ("/12/SUPL_GRP_2026_13_PUBLIC.zip",
-                                         "/12/SUPL_GRP_2026_05_PUBLIC.zip",
-                                         "/12/SUPL_GRP_2025_31_PUBLIC.zip")}  # fmt: skip
     rolls = {c.source_id: c for c in pacs_districts.PACS_ROLLS}
-    assert set(rolls) == set(texts) | set(by_file)
-    for sid, hrefs in by_file.items():
-        page = "".join(f'<a href="{h}">Download</a>' for h in reversed(hrefs))
-        assert pacs_districts.newest_export(page, "https://x.org/d/", rolls[sid].title) == (
-            "https://x.org" + hrefs[0])  # fmt: skip
+    assert set(rolls) == set(texts)
     for c in (rolls[s] for s in texts):
         page = f'<a class="x" href="a.zip">{texts[c.source_id]}</a>'
         assert pacs_districts.newest_export(page, "https://x.org/d/", c.title) == (

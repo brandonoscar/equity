@@ -35,6 +35,7 @@ from equity.adapters.tx.travis_cad import COLUMNS, prop_records, roll_row
 INFO = re.compile(r"(?:^|_)appraisal_info\.txt$")
 HEADER = re.compile(r"(?:^|_)appraisal_header\.txt$")
 ANCHOR = re.compile(r'<a\b[^>]*href="([^"]+\.zip)"[^>]*>(.*?)</a>', re.I | re.S)
+SHEET = re.compile(r'<a\b[^>]*href="([^"]+\.xlsx)"[^>]*>(.*?)</a>', re.I | re.S)
 TAGS = re.compile(r"<[^>]+>")
 
 
@@ -62,12 +63,13 @@ def drop_future_deeds(row: dict[str, Any], meta: Mapping[str, Any]) -> dict[str,
     return {**row, "deeds": [d for d in row["deeds"] if d["date"] <= read]}
 
 
-def newest_export(page: str, base: str, title: re.Pattern[str]) -> str | None:
-    """The zip whose link text (or, for a page whose links all read 'Download', whose address)
-    matches `title` with the highest numbers in its groups: the roll year first. The first link
-    of a tie wins: the pages list the newest file first."""
+def newest_export(page: str, base: str, title: re.Pattern[str],
+                  anchor: re.Pattern[str] = ANCHOR) -> str | None:  # fmt: skip
+    """The zip (or, with SHEET, the spreadsheet) whose link text (or, for a page whose links all
+    read 'Download', whose address) matches `title` with the highest numbers in its groups: the
+    roll year first. The first link of a tie wins: the pages list the newest file first."""
     best: tuple[tuple[int, ...], str] | None = None
-    for href, inner in ANCHOR.findall(re.sub(r"<!--.*?-->", "", page, flags=re.S)):
+    for href, inner in anchor.findall(re.sub(r"<!--.*?-->", "", page, flags=re.S)):
         text = " ".join(html.unescape(TAGS.sub(" ", inner)).split())
         m = title.search(text) or title.search(href)
         if m is None:
@@ -188,38 +190,4 @@ class BrazosCadRoll(PacsCadRoll):
     checked: ClassVar[str] = "2026-12-23"
 
 
-class CameronCadRoll(PacsCadRoll):
-    source_id: ClassVar[str] = "tx.cameron.cad_roll"
-    county: ClassVar[str] = "48061"
-    label: ClassVar[str] = "Cameron CAD"
-    slices: ClassVar[int] = 25
-    page: ClassVar[str] = "https://www.cameroncad.org/Pages/Data"
-    title: ClassVar[re.Pattern[str]] = re.compile(
-        r"/cameron-(20\d\d)-certified-appraisal-export-(\d{8})\.zip", re.I)  # fmt: skip
-    terms: ClassVar[str] = (
-        "Cameron Appraisal District Data Export page: free zips, no login, CAPTCHA or fee. Its "
-        "Data Disclaimer says all information there 'is considered in the public domain' and "
-        "disclaims only accuracy; no limit on use or automated access. No robots.txt (404)."
-    )
-    checked: ClassVar[str] = "2026-12-23"
-
-
-class JeffersonCadRoll(PacsCadRoll):
-    """The latest supplement of the newest roll year: the whole roll with every supplement
-    applied, as its file name says (SUPL_GRP_<year>_<number>_PUBLIC.zip)."""
-
-    source_id: ClassVar[str] = "tx.jefferson.cad_roll"
-    county: ClassVar[str] = "48245"
-    label: ClassVar[str] = "Jefferson CAD"
-    slices: ClassVar[int] = 18
-    page: ClassVar[str] = "https://jcad.org/data-download/"
-    title: ClassVar[re.Pattern[str]] = re.compile(r"/SUPL_GRP_(20\d\d)_(\d+)_PUBLIC\.zip", re.I)
-    terms: ClassVar[str] = (
-        "Jefferson Central Appraisal District Data Download page, 'Appraisal Roll Data': free "
-        "zips, no login, CAPTCHA or fee; no limit on use or automated access stated there, and "
-        "no terms-of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
-    )
-    checked: ClassVar[str] = "2026-12-23"
-
-
-PACS_ROLLS = (BrazosCadRoll, CameronCadRoll, JeffersonCadRoll, KaufmanCadRoll)
+PACS_ROLLS = (BrazosCadRoll, KaufmanCadRoll)

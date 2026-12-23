@@ -403,6 +403,10 @@ sources:
   # from main (dreamy-ramanujan session)
   tx.harris.jp.judgments: court_judgment           # duplicate of tx.harris.jp.civil_judgments; in no run
   tx.travis.tax_delinquent: tax_delinquency
+  tx.gillespie.tax_roll_delinquent: tax_delinquency
+  tx.hood.tax_roll_delinquent: tax_delinquency
+  tx.kendall.tax_roll_delinquent: tax_delinquency
+  tx.walker.tax_roll_delinquent: tax_delinquency
   ne.douglas.tax_liens: tax_lien
   co.sos.ucc: statutory_lien                       # federal tax and statutory liens (doc-type filtered)
   md.baltimore_city.citation_liens: code_enforcement_lien

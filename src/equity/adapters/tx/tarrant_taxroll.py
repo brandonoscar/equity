@@ -204,6 +204,18 @@ class TarrantTaxRollDelinquent(Adapter):
         cad = str(row.get("cad_id") or "").strip()
         return cad or None if self.link_parcel else None
 
+    def notes(self, row: Mapping[str, Any]) -> list[str]:
+        """What the raw type says in brackets: years, lawsuits, bankruptcies, installments."""
+        years = row["years"]
+        out = [f"years {years[0]}-{years[-1]}" if len(years) > 1 else f"year {years[0]}"]
+        if row.get("lawsuits"):
+            out.append("lawsuit " + ", ".join(row["lawsuits"]))
+        if row.get("bankruptcies"):
+            out.append("bankruptcy " + ", ".join(row["bankruptcies"]))
+        if row.get("installment"):
+            out.append("installment agreement")
+        return out
+
     @staticmethod
     def _is(name: str, want: str) -> bool:
         """'master.dat' is that file; 'am*.dat' is any file of that prefix and extension."""
@@ -224,13 +236,7 @@ class TarrantTaxRollDelinquent(Adapter):
             judged = date.fromisoformat(r["judged"]) if r.get("judged") else None
             ctx = RecordContext(fetched, self.county, account, "tax_account", r)
             uid = stable_id(self.source_id, "account", account)
-            notes = [f"years {years[0]}-{years[-1]}" if len(years) > 1 else f"year {years[0]}"]
-            if r.get("lawsuits"):
-                notes.append("lawsuit " + ", ".join(r["lawsuits"]))
-            if r.get("bankruptcies"):
-                notes.append("bankruptcy " + ", ".join(r["bankruptcies"]))
-            if r.get("installment"):
-                notes.append("installment agreement")
+            notes = self.notes(r)
             kind = "Tax suit judgment" if judged else f"Delinquent {self.tax_label}"
             yield ctx.source_record()
             yield ctx.fact(

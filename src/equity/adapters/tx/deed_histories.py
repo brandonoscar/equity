@@ -69,7 +69,8 @@ class DeedHistory(CadRollAdapter):
     key_table: ClassVar[str] = "transfer"
     key_column: ClassVar[str] = "account"
     pii_fields: ClassVar[tuple[str, ...]] = ("grantor", "grantee")
-    placeholders: ClassVar[frozenset[str]] = frozenset({"UNKNOWN", "UNKNOWN OWNER"})
+    placeholders: ClassVar[frozenset[str]] = frozenset(
+        {"UNKNOWN", "UNKNOWN OWNER", "CONFIDENTIAL", "CONFIDENTIAL OWNER"})  # fmt: skip
     page: ClassVar[str]
     terms: ClassVar[str]
     checked: ClassVar[str]

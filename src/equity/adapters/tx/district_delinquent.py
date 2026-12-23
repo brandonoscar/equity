@@ -1,0 +1,325 @@
+"""Delinquent tax rolls four Texas districts that collect their county's property tax post with
+their downloads (all read 2026-12-23): Gillespie, Hood, Kendall and Walker. Each account with
+past-due tax is one instrument owed by its owner, as in equity.adapters.tx.tarrant_taxroll,
+whose normalization is shared: TAX_LIEN_STATE dated January 1 of the earliest unpaid year, or
+COURT_ORDER dated the judgment where the roll prints one. Amounts are the base tax still due,
+without penalty, interest or fees.
+
+  tx.gillespie, tx.walker   the PACS collection export: coll_dat.txt, one 1,457-byte record per
+      bill (layout 'True Automation Collection Transfer File Layout 8.0.50.x', in Gillespie's
+      zip). Amounts are in cents; an account's bills are summed, credits included. Neither
+      prints a judgment date; Walker prints tax-suit numbers.
+  tx.hood                   'Prior Year Delinquent Tax Roll': a CSV with a header, one row per
+      account, year and taxing unit: tax less paid. It prints suit numbers and judgment dates.
+      Year 9999 is suit costs (abstract fees), not tax: left out.
+  tx.kendall                a spreadsheet with one row per account whose columns are numbered,
+      not named: 1 account, 2 property type, 3-4 owner, 5-9 mailing address, 12 base tax,
+      13 tax with penalty and interest (never below 12), 14 the years ('2016-2025').
+
+All property types are loaded; the type is in the raw label. Only real property (R) is linked to
+a parcel: its account is the district's property id, PROP_ID in tx.statewide.parcels.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from abc import abstractmethod
+from collections.abc import Iterable, Mapping
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from typing import Any, ClassVar
+
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.http import RangeClient
+from equity.adapters.liens import xlsx_table
+from equity.adapters.rows import canonical_json
+from equity.adapters.tx.cad_rolls import RemoteZip, mdy
+from equity.adapters.tx.pacs_districts import ANCHOR, SHEET, newest_export
+from equity.adapters.tx.tarrant_taxroll import TarrantTaxRollDelinquent
+
+# (name, start, end): 1-based inclusive positions of coll_dat.txt
+COLL: tuple[tuple[str, int, int], ...] = (
+    ("prop_id", 1, 12), ("prop_type", 13, 17), ("owner", 80, 149), ("addr1", 150, 209),
+    ("addr2", 210, 269), ("addr3", 270, 329), ("city", 330, 379), ("state", 380, 429),
+    ("zip", 430, 479), ("year", 790, 793), ("due_on", 836, 860), ("mno_due", 893, 908),
+    ("ins_due", 909, 924), ("code", 925, 934), ("suit", 935, 984), ("judged_on", 1035, 1059),
+    ("deferral_begin", 1188, 1212), ("deferral_end", 1213, 1237))  # fmt: skip
+TYPES = {"R": "real property", "P": "business personal property", "MH": "mobile home",
+         "MN": "mineral", "M": "mobile home", "N": "mineral", "Z": "other property"}  # fmt: skip
+# Stand-ins for an owner who is unknown or withheld: the account is not loaded.
+NOBODY = re.compile(r"\W*(UNKNOWN|CONFIDENTIAL|WITHHELD)\b", re.I)
+
+
+def _dec(v: str) -> Decimal:
+    try:
+        d = Decimal(v.strip().replace(",", "") or "0")
+    except InvalidOperation:
+        return Decimal(0)
+    return d if d.is_finite() else Decimal(0)
+
+
+def _day(v: str) -> date | None:
+    """'01312020' or '1/31/2020' (1/1/1900 is Hood's empty date)."""
+    s = v.strip()
+    iso = mdy(f"{s[:2]}/{s[2:4]}/{s[4:]}" if re.fullmatch(r"\d{8}", s) else s)
+    return date.fromisoformat(iso) if iso and iso > "1900-01-01" else None
+
+
+class Accounts:
+    """Unpaid tax added up per account; the owner and address are the latest year's."""
+
+    def __init__(self) -> None:
+        self.rows: dict[str, dict[str, Any]] = {}
+
+    def add(self, account: str, year: int, due: Decimal, owner: Mapping[str, str],
+            kind: str, judged: date | None = None, suit: str = "", code: str = "",
+            deferred: bool = False, installment: bool = False) -> None:  # fmt: skip
+        a = self.rows.setdefault(account, {
+            "due": {}, "judged": None, "lawsuits": set(), "codes": set(), "owner": (0, {}),
+            "prop_type": kind, "deferred": False, "installment": False})  # fmt: skip
+        a["due"][year] = a["due"].get(year, Decimal(0)) + due
+        if year >= a["owner"][0]:
+            a["owner"] = (year, dict(owner))
+        if judged and (a["judged"] is None or judged > a["judged"]):
+            a["judged"] = judged
+        if suit:
+            a["lawsuits"].add(suit)
+        if code:
+            a["codes"].add(code)
+        a["deferred"] = a["deferred"] or deferred
+        a["installment"] = a["installment"] or installment
+
+    def result(self) -> list[dict[str, Any]]:
+        out = []
+        for account in sorted(self.rows):
+            a = self.rows[account]
+            due = sum(a["due"].values(), Decimal(0))
+            years = sorted(y for y, d in a["due"].items() if d > 0)
+            owner = a["owner"][1]
+            if due <= 0 or not years or NOBODY.match(owner.get("owner1", "")):
+                continue
+            out.append({"account": account, **owner, "amount": f"{due:.2f}", "years": years,
+                        "prop_type": a["prop_type"],
+                        "judged": a["judged"].isoformat() if a["judged"] else None,
+                        "lawsuits": sorted(a["lawsuits"]), "codes": sorted(a["codes"]),
+                        "deferred": a["deferred"], "installment": a["installment"]})  # fmt: skip
+        return out
+
+
+def _words(*parts: str) -> str:
+    return " ".join(" ".join(parts).split())
+
+
+def pacs_accounts(lines: Iterable[bytes], today: date) -> list[dict[str, Any]]:
+    """coll_dat.txt records whose due date has passed, per account."""
+    acc = Accounts()
+    for raw in lines:
+        line = raw.decode("cp1252", "replace")
+        r = {k: line[a - 1 : b].strip() for k, a, b in COLL}
+        due_on = _day(r["due_on"])
+        if not r["prop_id"].isdigit() or not r["year"].isdigit():
+            continue
+        if due_on is not None and due_on >= today:
+            continue
+        ended = _day(r["deferral_end"])
+        acc.add(str(int(r["prop_id"])), int(r["year"]),
+                (_dec(r["mno_due"]) + _dec(r["ins_due"])) / 100,
+                {"owner1": _words(r["owner"]), "addr1": _words(r["addr1"]),
+                 "addr2": _words(r["addr2"], r["addr3"]), "city": _words(r["city"]),
+                 "state": r["state"], "zip": r["zip"]},
+                r["prop_type"], judged=_day(r["judged_on"]), suit=_words(r["suit"]),
+                code="" if r["code"] == "N" else _words(r["code"]),
+                deferred=_day(r["deferral_begin"]) is not None
+                and (ended is None or ended >= today))  # fmt: skip
+    return acc.result()
+
+
+def hood_accounts(rows: Iterable[Mapping[str, str]], today: date) -> list[dict[str, Any]]:
+    """Hood's rows of a real tax year that are past due, per account."""
+    acc = Accounts()
+    for r in rows:
+        year = int(r["yr"]) if r["yr"].isdigit() else 0
+        if not 1900 < year < 2200:
+            continue
+        # Penalty starts on pidt; where it is empty, on February 1 of the next year (Tax Code
+        # 31.02).
+        if (_day(r["pidt"]) or date(year + 1, 2, 1)) > today:
+            continue
+        judged = _day(r["suitjdgdt"])
+        acc.add(r["id"].strip(), year, _dec(r["tax"]) - _dec(r["paid"]),
+                {"owner1": _words(r["owner_name"]), "addr1": _words(r["owner_line1"]),
+                 "addr2": _words(r["owner_line2"], r["owner_line3"]),
+                 "city": _words(r["owner_city"]), "state": r["owner_state"],
+                 "zip": r["owner_zip"]},
+                r["id"][:1], judged=judged if judged and judged <= today else None,
+                suit=_words(r["suitnum"]), deferred=r["isdefer"] == "True",
+                installment=r["isinstall"] == "True")  # fmt: skip
+    return acc.result()
+
+
+def kendall_accounts(table: Iterable[list[str]]) -> list[dict[str, Any]]:
+    """Kendall's rows (the columns are numbered 0-14 in the header)."""
+    out = []
+    for r in table:
+        years = re.fullmatch(r"((?:19|20)\d\d)-((?:19|20)\d\d)", r[14].strip()) \
+            if len(r) > 14 else None  # fmt: skip
+        amount = _dec(r[12]) if years else Decimal(0)
+        owner = _words(r[3]) if years else ""
+        if years is None or amount <= 0 or not owner or NOBODY.match(owner):
+            continue
+        # A name ending in '&' goes on in the next column; otherwise that column is a
+        # care-of line or an address.
+        second = _words(r[4]) if owner.endswith("&") else ""
+        out.append({"account": r[1].strip(), "owner1": owner.rstrip("& "), "owner2": second,
+                    "addr1": _words(r[5]), "addr2": _words(r[6]), "city": _words(r[7]),
+                    "state": r[8].strip(), "zip": r[9].strip(), "amount": f"{amount:.2f}",
+                    "years": sorted({int(years[1]), int(years[2])}),
+                    "prop_type": r[2].strip()})  # fmt: skip
+    return sorted(out, key=lambda x: str(x["account"]))
+
+
+class DistrictDelinquent(TarrantTaxRollDelinquent):
+    """One district's roll: the page, the pattern of the file's address and how it is read."""
+
+    adapter_version: ClassVar[str] = "1"
+    page: ClassVar[str]
+    link: ClassVar[re.Pattern[str]]  # number groups: the upload year and month
+    anchor: ClassVar[re.Pattern[str]] = ANCHOR
+    terms: ClassVar[str]
+    checked: ClassVar[str] = "2026-12-23"
+
+    def __init__(self, client: RangeClient | None = None) -> None:
+        self.ranges = client or RangeClient(min_interval_s=3.0, timeout_s=600.0)
+        super().__init__(self.ranges)
+
+    def source_row(self) -> Mapping[str, Any]:
+        return {"source_id": self.source_id, "kind": "tax", "jurisdiction": self.county,
+                "access_method": "bulk", "base_url": self.page, "terms_url": self.page,
+                "terms_summary": self.terms, "terms_checked_on": self.checked,
+                "robots_checked_on": self.checked, "cost_model": "free"}  # fmt: skip
+
+    def file_url(self) -> str:
+        resp = self.ranges.get(self.page)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {self.page}")
+        url = newest_export(resp.content.decode("utf-8", "replace"), self.page, self.link,
+                            self.anchor)  # fmt: skip
+        if url is None:
+            raise RuntimeError(f"{self.source_id}: no delinquent roll link on {self.page}")
+        return url
+
+    @abstractmethod
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        """The roll's accounts with past-due tax."""
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        url = self.file_url()
+        at = self.ranges.now()
+        rows = self.accounts(url, at.date())
+        limit = request.params.get("limit")
+        if limit:
+            rows = rows[: int(limit)]
+        return Fetched(self.source_id, url, at, 200,
+                       canonical_json({"file": url.rsplit("/", 1)[-1], "rows": rows}),
+                       "application/json")  # fmt: skip
+
+    def notes(self, row: Mapping[str, Any]) -> list[str]:
+        out = [TYPES.get(str(row.get("prop_type") or ""), "")]
+        if row.get("deferred"):
+            out.append("tax deferral")
+        if row.get("codes"):
+            out.append("district code " + ", ".join(row["codes"]))
+        return [*(n for n in out if n), *super().notes(row)]
+
+    def parcel_key(self, row: Mapping[str, Any]) -> str | None:
+        if row.get("prop_type") != "R":
+            return None
+        return str(row["account"]).lstrip("R").lstrip("0") or None
+
+
+class PacsDelinquent(DistrictDelinquent):
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        return pacs_accounts(RemoteZip(self.ranges, url).lines("coll_dat.txt"), today)
+
+
+class GillespieDelinquent(PacsDelinquent):
+    source_id: ClassVar[str] = "tx.gillespie.tax_roll_delinquent"
+    county: ClassVar[str] = "48171"
+    label: ClassVar[str] = "Gillespie County"
+    creditor: ClassVar[str] = "Gillespie Central Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://gillespiecad.org/public-information/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/Delinquent-Tax-Roll-Export[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Gillespie Central Appraisal District Public Information page, 'Data for Downloading': "
+        "free zips, no login, CAPTCHA or fee. Its Data Download Disclaimer (PDF) says the files "
+        "are provided 'as a public service' to simplify access to public information and "
+        "disclaims accuracy; no limit on use or automated access. robots.txt (2xx) disallows "
+        "only /wp-admin/."
+    )
+
+
+class WalkerDelinquent(PacsDelinquent):
+    source_id: ClassVar[str] = "tx.walker.tax_roll_delinquent"
+    county: ClassVar[str] = "48471"
+    label: ClassVar[str] = "Walker County"
+    creditor: ClassVar[str] = "Walker County Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://walkercad.org/texas-public-information-act/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/Delinquent-Tax-Roll[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Walker County Appraisal District Texas Public Information Act page: free zips, no "
+        "login, CAPTCHA or fee; no limit on use or automated access stated there, and no "
+        "terms-of-use page linked from it. robots.txt (2xx) disallows only /wp-admin/."
+    )
+
+
+class HoodDelinquent(DistrictDelinquent):
+    source_id: ClassVar[str] = "tx.hood.tax_roll_delinquent"
+    county: ClassVar[str] = "48221"
+    label: ClassVar[str] = "Hood County"
+    creditor: ClassVar[str] = "Hood Central Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://hoodcad.net/data-downloads/"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/DELINQUENT-TAXES[^/]*PRIOR[^/]*\.zip$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Hood Central Appraisal District Data Downloads page, 'Delinquent Tax Roll Data' "
+        "('updated monthly'): free zips, no login, CAPTCHA or fee; no limit on use or automated "
+        "access stated there, and no terms-of-use page linked from it. robots.txt (2xx) "
+        "disallows only /wp-admin/."
+    )
+
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        z = RemoteZip(self.ranges, url)
+        names = [n for n in z.members() if n.endswith(".csv")]
+        if len(names) != 1:
+            raise RuntimeError(f"{self.source_id}: {len(names)} csv files in {url}")
+        lines = (b.decode("utf-8-sig", "replace") for b in z.lines(names[0]))
+        return hood_accounts(csv.DictReader(lines), today)
+
+
+class KendallDelinquent(DistrictDelinquent):
+    source_id: ClassVar[str] = "tx.kendall.tax_roll_delinquent"
+    county: ClassVar[str] = "48259"
+    label: ClassVar[str] = "Kendall County"
+    creditor: ClassVar[str] = "Kendall Appraisal District (tax collector)"
+    page: ClassVar[str] = "https://kendallad.org/"
+    anchor: ClassVar[re.Pattern[str]] = SHEET
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r"/(20\d\d)/(\d\d)/Kendall-County-as-of[^/]*\.xlsx$", re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Kendall Appraisal District site menu, Downloads > Delinquent Tax Roll: a free "
+        "spreadsheet, no login, CAPTCHA or fee; no limit on use or automated access stated on "
+        "the page, and no terms-of-use page linked from it. robots.txt (2xx) disallows only "
+        "/wp-admin/."
+    )
+
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        resp = self.ranges.get(url)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {url}")
+        return kendall_accounts(xlsx_table(resp.content))
+
+
+DISTRICT_DELINQUENT = (GillespieDelinquent, HoodDelinquent, KendallDelinquent, WalkerDelinquent)
