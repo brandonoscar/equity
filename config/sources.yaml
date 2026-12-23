@@ -366,6 +366,15 @@ mt.lincoln.recorder_index:
 tn.shelby.recorder_index:
   min_interval_s: 3.0
 
+# BIS The Lookup, Kentucky layout (Henderson KY): one request a day after the menu.
+ky.henderson.recorder_index:
+  min_interval_s: 2.0
+
+# Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
+# one request per 100 documents a day (the document pages carry a reCAPTCHA: never opened).
+mi.muskegon.recorder_index:
+  min_interval_s: 2.0
+
 # Missoula County MT Land Records Research (src/equity/adapters/missoula_research.py): one
 # JSON request a day (about 50 KB; one per type on a day over the 500-document cap); one
 # request every 3 seconds.

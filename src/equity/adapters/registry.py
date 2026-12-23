@@ -41,6 +41,7 @@ from equity.adapters.death_records import (
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
+from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
@@ -291,7 +292,8 @@ _ALL: tuple[type[Adapter], ...] = (
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
-    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN), Kentucky (Henderson)
+    *eagleweb_liber_adapters(),  # Tyler EagleWeb, Michigan liber/page rows (Muskegon MI)
     *missoula_research_adapters(),  # Missoula MT Land Records Research
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS

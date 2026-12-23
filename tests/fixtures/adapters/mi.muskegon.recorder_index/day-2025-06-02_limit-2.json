@@ -1,0 +1,531 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "4387",
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BA47CD",
+    "TESTOWNER B479D0"
+   ],
+   "grantors": [
+    "TESTOWNER 4338FA"
+   ],
+   "key": "L4387-980",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853524",
+   "page": "980",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E00736",
+    "TESTOWNER 0F2575",
+    "TESTOWNER 7F2B3D",
+    "TESTOWNER E8B07F"
+   ],
+   "grantors": [
+    "TESTOWNER E00736",
+    "TESTOWNER 0F2575"
+   ],
+   "key": "L4387-981",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853525",
+   "page": "981",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B1F5C3 CORP",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 99BFA7"
+   ],
+   "key": "L4387-983",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853527",
+   "page": "983",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5D8014 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 311010"
+   ],
+   "key": "L4387-984",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853528",
+   "page": "984",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "TERM FIX FILING",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 498CF5"
+   ],
+   "grantors": [
+    "TESTOWNER 6821EE",
+    "TESTOWNER BAEF12"
+   ],
+   "key": "L4387-985",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853529",
+   "page": "985",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "LEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 33E7D0 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER C0445A"
+   ],
+   "key": "L4387-986",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853530",
+   "page": "986",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "RIGHT REFUSAL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9D8B18 LLC",
+    "TESTOWNER 60ED03 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 955F02 LLC"
+   ],
+   "key": "L4387-987",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853531",
+   "page": "987",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "DIS ASGN/RENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A17F5F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 3B3161 LLC",
+    "TESTOWNER C96E80",
+    "TESTOWNER 08B03D",
+    "TESTOWNER DE4FFD"
+   ],
+   "key": "L4387-988",
+   "legal": [],
+   "number": "5853532",
+   "page": "988",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "DIS MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B20017",
+    "TESTOWNER 0D1C66"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 19A3EE CORP"
+   ],
+   "key": "L4387-989",
+   "legal": [],
+   "number": "5853533",
+   "page": "989",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "DIS MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1FE861"
+   ],
+   "grantors": [
+    "TESTOWNER C19A4D"
+   ],
+   "key": "L4387-990",
+   "legal": [],
+   "number": "5853534",
+   "page": "990",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER 500E04",
+    "TESTOWNER 93466E"
+   ],
+   "key": "L4387-993",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853537",
+   "page": "993",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 22FC72",
+    "TESTOWNER FFF713"
+   ],
+   "grantors": [
+    "TESTOWNER 22FC72"
+   ],
+   "key": "L4387-998",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853542",
+   "page": "998",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4387",
+   "code": "OTHER LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 80F137",
+    "TESTOWNER 6CE5FF"
+   ],
+   "grantors": [
+    "TESTOWNER 80B822"
+   ],
+   "key": "L4387-999",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853543",
+   "page": "999",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "LEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E1C027"
+   ],
+   "grantors": [
+    "TESTOWNER B48259",
+    "TESTOWNER C3CE5A"
+   ],
+   "key": "L4388-6",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853549",
+   "page": "6",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "ROW/EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D3E9E5 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 164A15",
+    "TESTOWNER 1FDEAD"
+   ],
+   "key": "L4388-14",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853557",
+   "page": "14",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "ROW/EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D3E9E5 CO"
+   ],
+   "grantors": [
+    "TESTOWNER F755A4"
+   ],
+   "key": "L4388-15",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853558",
+   "page": "15",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "JUDGMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AFE8D3"
+   ],
+   "grantors": [
+    "TESTOWNER F88FF3 LLC"
+   ],
+   "key": "L4388-16",
+   "legal": [],
+   "number": "5853559",
+   "page": "16",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "JUDGMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DF70E2"
+   ],
+   "grantors": [
+    "TESTOWNER F88FF3 LLC"
+   ],
+   "key": "L4388-17",
+   "legal": [],
+   "number": "5853560",
+   "page": "17",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "ASSIGNMENT OF RENTS/LEASES",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EF8F26"
+   ],
+   "grantors": [
+    "TESTOWNER A50191"
+   ],
+   "key": "L4388-36",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853579",
+   "page": "36",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "ASSIGNMENT OF RENTS/LEASES",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 997F48"
+   ],
+   "grantors": [
+    "TESTOWNER 306A2E LLC"
+   ],
+   "key": "L4388-39",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853582",
+   "page": "39",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "FIXTURE FILING",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 997F48"
+   ],
+   "grantors": [
+    "TESTOWNER 306A2E LLC"
+   ],
+   "key": "L4388-40",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853583",
+   "page": "40",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "REL CLAIM LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C53183"
+   ],
+   "grantors": [
+    "TESTOWNER 838E2A INC"
+   ],
+   "key": "L4388-41",
+   "legal": [],
+   "number": "5853584",
+   "page": "41",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "RELEASE OF JUDGMENT LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2F2253"
+   ],
+   "grantors": [
+    "TESTOWNER 39300F LLC"
+   ],
+   "key": "L4388-42",
+   "legal": [],
+   "number": "5853585",
+   "page": "42",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 671845",
+    "TESTOWNER 50F6BA"
+   ],
+   "grantors": [
+    "TESTOWNER 671845"
+   ],
+   "key": "L4388-52",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853595",
+   "page": "52",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1908A7",
+    "TESTOWNER 8254B7"
+   ],
+   "grantors": [
+    "TESTOWNER 671845",
+    "TESTOWNER 50F6BA"
+   ],
+   "key": "L4388-53",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853596",
+   "page": "53",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "CONT FIX FILING",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1B8AEF LLC"
+   ],
+   "grantors": [
+    "TESTOWNER C11C6E"
+   ],
+   "key": "L4388-59",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853602",
+   "page": "59",
+   "refs": [],
+   "split_ambiguous": false
+  },
+  {
+   "book": "4388",
+   "code": "RESOLUTION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F00075"
+   ],
+   "grantors": [
+    "TESTOWNER 59A81A"
+   ],
+   "key": "L4388-62",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5853605",
+   "page": "62",
+   "refs": [],
+   "split_ambiguous": false
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 110,
+ "unit": "documents"
+}

@@ -25,6 +25,7 @@ from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_liber as ewb
 from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import greenwood_docsearch as gw
@@ -173,6 +174,7 @@ FACTORIES = (
     bnp.bis_namepick_adapters,
     mtw.mtcounty_webx_adapters,
     bd.bis_davidson_adapters,
+    ewb.eagleweb_liber_adapters,
     mr.missoula_research_adapters,
     ccs.ccs_asp_adapters,
     bp.burlington_press_adapters,
@@ -1743,3 +1745,155 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+# --- BIS The Lookup, Kentucky layout ----------------------------------------------------------
+
+BK_BASE = "https://ky.test/landrecords/"
+BK_MENU = (
+    '<form method="post" id="davidson_form"><input class="form-control" type="text"'
+    ' name="both_last_name"/><input type="checkbox" name="instType[DEEDS]" value="DEEDS"/>'
+    '<input type="checkbox" name="instDocType[$k][DEED]" value="DEED"/></form>'
+)
+
+
+def _bk_row(number: int, kind: str, refs: tuple[int, ...] = (), amount: str = "",
+            filed: str = "2025/06/02") -> str:  # fmt: skip
+    links = "".join(f"<a href='javascript: loadDetailsScreen(\"{r}\")'>9/9-MTG</a><br>"
+                    for r in refs)  # fmt: skip
+    cells = ("", "1471/456", filed, "TESTOWNER ANNE<br/><br/>TESTOWNER BOB<br/><br/>",
+             "TESTOWNER BANK<br/><br/>", kind, "LOT 1 TEST SUBDIVISION",
+             links, amount, "TIF")  # fmt: skip
+    return f'<tr id="{number}" class="">' + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def _bk_adapter(answers: list[str]) -> tuple[bd.BisKentucky, FakeSite]:
+    left = list(answers)
+
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url == BK_BASE + "index.php"
+        if method == "GET":
+            return 200, BK_MENU
+        assert form["start_date"] == form["end_date"] and form["InstGroupSelect"] == "DocType"
+        assert form["instDocType[ALL]"] == "ALL" and form["instDocType[$k][DEED]"] == "DEED"
+        assert form["instType[DEEDS]"] == "DEEDS" and form["both_last_name"] == ""
+        return 200, left.pop(0)
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=bd.PLATFORM, base_url=BK_BASE, state="KY",
+                                 county_fips="21101")  # fmt: skip
+    cls = type("K", (bd.BisKentucky,), {"source_id": config.source_id, "config": config})
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), fake
+
+
+def test_bis_kentucky_reads_rows_and_keeps_only_earlier_references() -> None:
+    page = "Record Count: 2" + _bk_row(2025005023, "Mortgage Release", (2024010510, 2026000001))
+    a, _ = _bk_adapter([page + _bk_row(2025005036, "Deed", (), "$300,000.00")])
+    found = a.search(DAY)
+    assert (found.total, found.read, found.cap, found.pages) == (2, 2, None, 1)
+    release, deed = found.docs
+    assert (release["number"], release["filed"], release["code"]) == (
+        "2025005023", "06/02/2025", "MORTGAGE RELEASE")  # fmt: skip
+    assert (release["book"], release["page"]) == ("1471", "456")
+    assert release["grantors"] == ["TESTOWNER ANNE", "TESTOWNER BOB"]
+    assert release["grantees"] == ["TESTOWNER BANK"]
+    assert release["refs"] == ["2024010510"]  # the site also lists later documents
+    assert (release["amount"], deed["amount"]) == (None, "$300,000.00")
+
+
+def test_bis_kentucky_opens_the_menu_again_once_then_refuses() -> None:
+    a, _ = _bk_adapter(["<p>Search</p>", "Record Count: 0"])
+    assert (a.search(DAY).total, a.search_url) == (0, BK_BASE)
+    b, _ = _bk_adapter(["<p>Search</p>", "<p>Search</p>"])
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+    c, _ = _bk_adapter(["Record Count: 1" + _bk_row(1, "DEED", filed="2025/06/03")])
+    with pytest.raises(di.SearchRefused, match="another day"):
+        c.search(DAY)
+    d, _ = _bk_adapter(["Record Count: 1"])
+    with pytest.raises(di.SearchRefused, match="no row read"):
+        d.search(DAY)
+
+
+def test_bis_davidson_layout_is_a_known_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=bd.PLATFORM, state="KY", county_fips="21101", layout="kentucky")
+    monkeypatch.setattr(bd, "platform_configs", lambda _p: [raw])
+    (cls,) = bd.bis_davidson_adapters()
+    assert issubclass(cls, bd.BisKentucky)
+    raw["layout"] = "ohio"
+    with pytest.raises(ValueError, match="layout ohio is not one"):
+        bd.bis_davidson_adapters()
+
+
+# --- Tyler EagleWeb, liber and page rows ------------------------------------------------------
+
+EL_BASE = "https://mi.test/recorder/"
+
+
+def _el_row(number: int, kind: str, page: int, grantee: str = "TESTOWNER BOB",
+            filed: str = "06/02/2025") -> str:  # fmt: skip
+    return (
+        f'<tr class="odd"><td><strong>{kind}<br/> {number}</strong></td><td>'
+        f"<a href='../eagleweb/viewDoc.jsp?node=DOC{number}'><b>{filed} 08:27:12 AM Liber: 4387"
+        f" Page: {page}</b> <table><tr><td><b>Grantor:</b> TESTOWNER ANNE, TESTOWNER LLC </td>"
+        f"<td>LOT 1 TEST SUBDIVISION, Parcel: 00-000 </td></tr><tr><td><b>Grantee:</b> {grantee}"
+        "</td></tr></table></a></td></tr>"
+    )
+
+
+def _el_adapter(rows: str, total: int) -> ewb.EagleWebLiber:
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        path = url.removeprefix(EL_BASE)
+        if path == "web/splash.jsp":
+            return 200, "DISCLAIMER"
+        if path == "web/login.jsp":
+            return 200, '<form action="../web/loginPOST.jsp;jsessionid=1"></form>'
+        if path.startswith("web/loginPOST.jsp"):
+            assert form["guest"] == "true"
+            return 200, ('<input name="RecordingDateIDStart">'
+                         '<input name="docTypeTotal" value="9">')  # fmt: skip
+        # Document pages carry a reCAPTCHA: nothing but the day search is asked for.
+        assert path == "eagleweb/docSearchPOST.jsp"
+        return 200, f"<b>*{total} results</b><table>{rows}</table>"
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=ewb.PLATFORM, base_url=EL_BASE, state="MI",
+                                 county_fips="26121")  # fmt: skip
+    cls = type("L", (ewb.EagleWebLiber,), {"source_id": config.source_id, "config": config})
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client)
+
+
+def test_eagleweb_liber_reads_the_row_and_drops_a_cut_name() -> None:
+    rows = _el_row(1, "WARRANTY DEED", 979) + _el_row(
+        3, "QUIT CLAIM DEED", 981, "TESTOWNER BOB, TESTOW..."
+    )
+    found = _el_adapter(rows, 2).search(DAY)
+    assert (found.total, found.read, found.pages) == (2, 2, 1)
+    deed, cut = found.docs
+    assert (deed["number"], deed["key"], deed["book"], deed["page"], deed["code"]) == (
+        "1", "L4387-979", "4387", "979", "WARRANTY DEED")  # fmt: skip
+    assert deed["grantors"] == ["TESTOWNER ANNE", "TESTOWNER LLC"]
+    assert deed["grantees"] == cut["grantees"] == ["TESTOWNER BOB"]
+    assert deed["legal"] == ["LOT 1 TEST SUBDIVISION, Parcel: 00-000"]
+    assert (deed["split_ambiguous"], cut["split_ambiguous"]) == (False, True)
+
+
+def test_eagleweb_liber_refuses_an_answer_it_cannot_read() -> None:
+    with pytest.raises(di.SearchRefused, match="another day"):
+        _el_adapter(_el_row(1, "DEED", 979, filed="06/03/2025"), 1).search(DAY)
+    with pytest.raises(di.SearchRefused, match="no row read"):
+        _el_adapter("", 3).search(DAY)
+
+
+def test_eagleweb_liber_configs_name_a_known_style(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=ewb.PLATFORM, state="MI", county_fips="26121", name_style="sideways",
+               date_field="RecordingDateID")  # fmt: skip
+    monkeypatch.setattr(ewb, "platform_configs", lambda _p: [raw])
+    with pytest.raises(ValueError, match="name_style sideways"):
+        ewb.eagleweb_liber_adapters()
