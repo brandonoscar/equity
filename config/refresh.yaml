@@ -124,6 +124,7 @@ rules:
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds,
             nj.atlantic_city.tax_sale, nj.camden_city.municipal_liens,
+            nj.ewing.tax_sale, nj.jackson.tax_sale, nj.manalapan.tax_sale,
             nj.little_egg_harbor.tax_sale, nj.mullica.tax_sale,
             nj.passaic_city.tax_sale, nj.red_bank.tax_sale, nj.teaneck.tax_sale,
             ny.monroe.tax_foreclosure_sale, ny.monroe.tax_lien_sale,

@@ -706,7 +706,10 @@ def test_pdf_blocks_end_reads_run_on_newspaper_entries(monkeypatch: pytest.Monke
 NJ_LISTS = {
     "nj.atlantic_city.tax_sale": ("2025-11-18", "34001-0102_"),
     "nj.camden_city.municipal_liens": ("2026-08-24", "34007-0408_"),
+    "nj.ewing.tax_sale": ("2026-11-27", "34021-1102_"),
+    "nj.jackson.tax_sale": ("2026-09-10", "34029-1512_"),
     "nj.little_egg_harbor.tax_sale": ("2025-11-14", "34029-1517_"),
+    "nj.manalapan.tax_sale": ("2025-09-18", "34025-1328_"),
     "nj.mullica.tax_sale": ("2026-04-20", "34001-0117_"),
     "nj.passaic_city.tax_sale": ("2025-12-16", "34031-1607_"),
     "nj.red_bank.tax_sale": ("2025-09-19", "34025-1339_"),

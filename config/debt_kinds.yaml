@@ -632,7 +632,10 @@ sources:
   ny.buffalo.tax_arrears: tax_delinquency            # tax and sewer rent arrears on the tax roll
   nj.atlantic_city.tax_sale: tax_lien
   nj.camden_city.municipal_liens: tax_lien
+  nj.ewing.tax_sale: tax_lien
+  nj.jackson.tax_sale: tax_lien
   nj.little_egg_harbor.tax_sale: tax_lien
+  nj.manalapan.tax_sale: tax_lien
   nj.mullica.tax_sale: tax_lien
   nj.passaic_city.tax_sale: tax_lien
   nj.red_bank.tax_sale: tax_lien
