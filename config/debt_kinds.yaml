@@ -635,6 +635,7 @@ sources:
   mn.dor.revoked_sales_tax_permits: tax_delinquency   # the page does not say a lien was filed
   mn.brown.delinquent_taxes: tax_delinquency
   mn.carlton.delinquent_taxes: tax_delinquency
+  mn.chippewa.delinquent_taxes: tax_delinquency
   mn.goodhue.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
