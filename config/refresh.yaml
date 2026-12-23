@@ -117,7 +117,8 @@ rules:
             ca.shasta.defaulted_tax, ca.shasta.tax_auction, ca.shasta.excess_proceeds,
             nv.lincoln.excess_proceeds, nv.lander.excess_proceeds,
             nv.nye.delinquent_taxes, nv.nye.excess_proceeds,
-            ca.san_luis_obispo.defaulted_tax, ca.inyo.tax_auction,
+            ca.sierra.impending_power_to_sell,
+            ca.inyo.tax_auction,
             ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds, nv.clark.excess_proceeds,
             ca.orange.impending_power_to_sell, ca.orange.excess_proceeds,
             ca.lake.tax_auction]

@@ -731,6 +731,14 @@ def test_lake_ca_sale_and_default_lists() -> None:
     assert sum(r["role"] == "debtor" for t, r in out if t == "instrument_party") == 25
 
 
+def test_sierra_power_to_sell_gives_no_debtor() -> None:
+    out = _fixture_rows("ca.sierra.impending_power_to_sell")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 10 and str(sum(r["principal_amount"] for r in inst)) == "23459.54"
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-07-01"}
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"creditor"}
+
+
 def test_tehama_power_to_sell_keys_lots_as_the_parcel_layer_does() -> None:
     out = _fixture_rows("ca.tehama.defaulted_tax")
     inst = [r for t, r in out if t == "instrument"]

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1599). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1600). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 29 | 76 | 12 | parcels (14), recorder (5), sales (3), court (5), tax (14), other (35) | parcels (1), court (1), tax (3), liens (1), other (6) |
+| CA | 58 | 30 | 77 | 12 | parcels (14), recorder (5), sales (3), court (5), tax (15), other (35) | parcels (1), court (1), tax (3), liens (1), other (6) |
 | CO | 64 | 13 | 21 | 11 | parcels (1), recorder (3), sales (4), court (2), tax (3), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -237,7 +237,7 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | San Francisco County | 06075 | Other | `ca.san_francisco.businesses` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_complaints` | api | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Other | `ca.san_francisco.dbi_violations` | api | free | by hand |  |  |  |  |  |
-| San Luis Obispo County | 06079 | Tax | `ca.san_luis_obispo.defaulted_tax` | bulk | free | every 168 h, append |  |  |  |  |  |
+| San Luis Obispo County | 06079 | Tax | `ca.san_luis_obispo.defaulted_tax` | bulk | free | by hand |  |  |  |  |  |
 | San Mateo County | 06081 | Recorder index | `ca.san_mateo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_active` | bulk | free | by hand |  |  |  |  |  |
 | Santa Clara County | 06085 | Other | `ca.san_jose.building_permits_expired` | bulk | free | by hand |  |  |  |  |  |
@@ -247,6 +247,7 @@ Cost model as the source rows state it: free (1599). Adapters never log in or pa
 | Shasta County | 06089 | Tax | `ca.shasta.defaulted_tax` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Shasta County | 06089 | Tax | `ca.shasta.tax_auction` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Shasta County | 06089 | Other | `ca.shasta.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Sierra County | 06091 | Tax | `ca.sierra.impending_power_to_sell` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Siskiyou County | 06093 | Parcels / owners | `ca.siskiyou.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Siskiyou County | 06093 | Recorder index | `ca.siskiyou.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sonoma County | 06097 | Sales / transfers | `ca.sonoma.last_sale` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |

@@ -40,7 +40,7 @@ tax_sale_events:
 append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://www.slocounty.ca.gov/departments/auditor-controller-treasurer-tax-collector-public/forms-documents/legal-notices-and-press-releases
-  summary: "San Luis Obispo County CA Auditor-Controller-Treasurer-Tax Collector's legal notices page and the notice PDF it links, free, no login, CAPTCHA or fee; no license or reuse restriction stated there (read 2026-12-23). No separate site terms page was found. www.slocounty.ca.gov/robots.txt: 'User-agent: * / Allow: *' (read 2026-12-23)."
+  summary: "San Luis Obispo County CA Auditor-Controller-Treasurer-Tax Collector's legal notices page and the notice PDF it links, free, no login, CAPTCHA or fee; no reuse restriction on that page. HELD for the owner: the county's Conditions of Use (www.slocounty.ca.gov/Home/Online-Privacy,-Security,-and-Conditions-of-Use-Po, found 2026-12-23 after this list was loaded) say 'This material is for the noncommercial use of the general public.' Not refreshed until he answers. www.slocounty.ca.gov/robots.txt: 'User-agent: * / Allow: *' (read 2026-12-23)."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
