@@ -1,0 +1,231 @@
+{
+ "layer": "https://propertyviewer.andersoncountysc.org/arcgis/rest/services/Parcel_Sales/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID_1": 1,
+   "SADEBK": "16603 ",
+   "SADEPG": 246,
+   "SALEDATE": 1675296000000,
+   "SAPRIC": 68000,
+   "SATYPE": "Vacant",
+   "TMS": "1720801023"
+  },
+  {
+   "OBJECTID_1": 2,
+   "SADEBK": "16880 ",
+   "SADEPG": 279,
+   "SALEDATE": 1689811200000,
+   "SAPRIC": 677641,
+   "SATYPE": "Improved",
+   "TMS": "1720801023"
+  },
+  {
+   "OBJECTID_1": 3,
+   "SADEBK": "16642 ",
+   "SADEPG": 227,
+   "SALEDATE": 1677715200000,
+   "SAPRIC": 68000,
+   "SATYPE": "Vacant",
+   "TMS": "1720801024"
+  },
+  {
+   "OBJECTID_1": 4,
+   "SADEBK": "16915 ",
+   "SADEPG": 270,
+   "SALEDATE": 1691539200000,
+   "SAPRIC": 655352,
+   "SATYPE": "Improved",
+   "TMS": "1720801024"
+  },
+  {
+   "OBJECTID_1": 5,
+   "SADEBK": "18092 ",
+   "SADEPG": 137,
+   "SALEDATE": 1750204800000,
+   "SAPRIC": 680000,
+   "SATYPE": "Improved",
+   "TMS": "1720801024"
+  },
+  {
+   "OBJECTID_1": 6,
+   "SADEBK": "16711 ",
+   "SADEPG": 202,
+   "SALEDATE": 1680652800000,
+   "SAPRIC": 68000,
+   "SATYPE": "Vacant",
+   "TMS": "1720801025"
+  },
+  {
+   "OBJECTID_1": 7,
+   "SADEBK": "17186 ",
+   "SADEPG": 241,
+   "SALEDATE": 1706572800000,
+   "SAPRIC": 549000,
+   "SATYPE": "Improved",
+   "TMS": "1720801025"
+  },
+  {
+   "OBJECTID_1": 8,
+   "SADEBK": "17199 ",
+   "SADEPG": 239,
+   "SALEDATE": 1707264000000,
+   "SAPRIC": 710123,
+   "SATYPE": "Improved",
+   "TMS": "1720801027"
+  },
+  {
+   "OBJECTID_1": 9,
+   "SADEBK": "17164 ",
+   "SADEPG": 207,
+   "SALEDATE": 1705449600000,
+   "SAPRIC": 628066,
+   "SATYPE": "Improved",
+   "TMS": "1720801028"
+  },
+  {
+   "OBJECTID_1": 10,
+   "SADEBK": "17246 ",
+   "SADEPG": 191,
+   "SALEDATE": 1708646400000,
+   "SAPRIC": 534248,
+   "SATYPE": "Improved",
+   "TMS": "1720801030"
+  },
+  {
+   "OBJECTID_1": 11,
+   "SADEBK": "17817 ",
+   "SADEPG": 245,
+   "SALEDATE": 1738540800000,
+   "SAPRIC": 499990,
+   "SATYPE": "Improved",
+   "TMS": "1720901001"
+  },
+  {
+   "OBJECTID_1": 12,
+   "SADEBK": "17901 ",
+   "SADEPG": 235,
+   "SALEDATE": 1742342400000,
+   "SAPRIC": 507337,
+   "SATYPE": "Improved",
+   "TMS": "1720901005"
+  },
+  {
+   "OBJECTID_1": 13,
+   "SADEBK": "18573 ",
+   "SADEPG": 10781,
+   "SALEDATE": 1775779200000,
+   "SAPRIC": 432990,
+   "SATYPE": "Improved",
+   "TMS": "1720901012"
+  },
+  {
+   "OBJECTID_1": 14,
+   "SADEBK": "18575 ",
+   "SADEPG": 10991,
+   "SALEDATE": 1781222400000,
+   "SAPRIC": 432255,
+   "SATYPE": "Improved",
+   "TMS": "1720901018"
+  },
+  {
+   "OBJECTID_1": 15,
+   "SADEBK": "17845 ",
+   "SADEPG": 46,
+   "SALEDATE": 1739923200000,
+   "SAPRIC": 527824,
+   "SATYPE": "Improved",
+   "TMS": "1720901025"
+  },
+  {
+   "OBJECTID_1": 16,
+   "SADEBK": "18573 ",
+   "SADEPG": 17064,
+   "SALEDATE": 1776643200000,
+   "SAPRIC": 10,
+   "SATYPE": "Improved",
+   "TMS": "1720901029"
+  },
+  {
+   "OBJECTID_1": 17,
+   "SADEBK": "18366 ",
+   "SADEPG": 181,
+   "SALEDATE": 1762387200000,
+   "SAPRIC": 638532,
+   "SATYPE": "Improved",
+   "TMS": "1720901029"
+  },
+  {
+   "OBJECTID_1": 18,
+   "SADEBK": "17921 ",
+   "SADEPG": 169,
+   "SALEDATE": 1743033600000,
+   "SAPRIC": 457678,
+   "SATYPE": "Improved",
+   "TMS": "1720901031"
+  },
+  {
+   "OBJECTID_1": 19,
+   "SADEBK": "17908 ",
+   "SADEPG": 13,
+   "SALEDATE": 1742515200000,
+   "SAPRIC": 478000,
+   "SATYPE": "Improved",
+   "TMS": "1720901045"
+  },
+  {
+   "OBJECTID_1": 20,
+   "SADEBK": "17896 ",
+   "SADEPG": 289,
+   "SALEDATE": 1741910400000,
+   "SAPRIC": 455990,
+   "SATYPE": "Improved",
+   "TMS": "1720901049"
+  },
+  {
+   "OBJECTID_1": 21,
+   "SADEBK": "18241 ",
+   "SADEPG": 41,
+   "SALEDATE": 1756166400000,
+   "SAPRIC": 585947,
+   "SATYPE": "Improved",
+   "TMS": "1720901052"
+  },
+  {
+   "OBJECTID_1": 22,
+   "SADEBK": "18578 ",
+   "SADEPG": 16020,
+   "SALEDATE": 1790208000000,
+   "SAPRIC": 525819,
+   "SATYPE": "Vacant",
+   "TMS": "1720901056"
+  },
+  {
+   "OBJECTID_1": 23,
+   "SADEBK": "18577 ",
+   "SADEPG": 15002,
+   "SALEDATE": 1787270400000,
+   "SAPRIC": 466110,
+   "SATYPE": "Vacant",
+   "TMS": "1720901062"
+  },
+  {
+   "OBJECTID_1": 24,
+   "SADEBK": "18577 ",
+   "SADEPG": 421,
+   "SALEDATE": 1785456000000,
+   "SAPRIC": 537735,
+   "SATYPE": "Vacant",
+   "TMS": "1720901066"
+  },
+  {
+   "OBJECTID_1": 25,
+   "SADEBK": "18576 ",
+   "SADEPG": 9640,
+   "SALEDATE": 1783296000000,
+   "SAPRIC": 781950,
+   "SATYPE": "Vacant",
+   "TMS": "1720901082"
+  }
+ ],
+ "where": "(SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP)"
+}

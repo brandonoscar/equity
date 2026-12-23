@@ -1,0 +1,25 @@
+source_id: sc.anderson.property_sales
+state: SC
+county_fips: "45007"
+# Anderson County SC parcel sales layer (43,886 rows on 2026-12-23): sales with date, price, deed
+# book and page, and whether the parcel sold vacant or improved. One DEED instrument per parcel,
+# date and deed. TMS is the sc.anderson.parcels key.
+api: arcgis
+layer_url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/Parcel_Sales/MapServer/0
+where: "SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, TMS, SATYPE, SALEDATE, SADEBK, SADEPG, SAPRIC]
+date_field: SALEDATE
+uid: [TMS, SALEDATE, SADEBK, SADEPG]
+doc_type: DEED
+doc_type_raw: {field: SATYPE}
+consideration: SAPRIC
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: TMS, county_fips: "45007"}   # = sc.anderson.parcels parcel_id
+terms:
+  url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/QueryMap/MapServer
+  summary: "Anderson County (SC) public ArcGIS Server behind the County's Property Viewer (propertyviewer.andersoncountysc.org/mapsjs, linked from andersoncountysc.org), service QueryMap (copyrightText 'ESRI, Highland Mapping, and Anderson County GIS'; keywords 'Anderson County,Roads,Parcels'), public, no login, token or fee (the Hosted and Opengov folders need a token and are not used). No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); the viewer's help page (mapsjs/help.htm) served no readable terms to a plain fetch. No resale, redistribution, mailing-list or automated-access clause found. No public service on the server carries licence or use-restriction text. propertyviewer.andersoncountysc.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

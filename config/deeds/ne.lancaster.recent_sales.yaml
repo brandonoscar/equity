@@ -1,0 +1,29 @@
+source_id: ne.lancaster.recent_sales
+state: NE
+county_fips: "31109"
+# Lancaster County NE (Lincoln) Assessor's property sales (3,582 rows on 2026-12-23, the last
+# year; ne.lancaster.property_sales_2013_2018 holds the older ones): instrument number and type,
+# sale date, price, seller, buyer and the assessor's validity code. One DEED instrument per
+# instrument number, linked to each parcel (PID, the ne.lancaster.parcels key).
+api: arcgis
+layer_url: https://gis.lincoln.ne.gov/public/rest/services/Assessor/PropertySales/FeatureServer/1
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PID, InstNum, InstType, SalePrice, SaleDate, SaleValidityCode, Grantor,
+         Grantee]
+date_field: SaleDate
+uid: [InstNum]
+doc_type: DEED
+doc_type_raw: {field: InstType}
+consideration: SalePrice
+facts: {sale_validity: SaleValidityCode}
+parties:
+  - {role: grantor, name: Grantor}
+  - {role: grantee, name: Grantee}
+parcel: {kind: pin, field: PID, county_fips: "31109"}   # = ne.lancaster.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e311ff702f1b491997a770607633ab07
+  summary: "City of Lincoln / Lancaster County, NE GIS ArcGIS Online item 'Parcels' (owner CountyCityPub; accessInformation 'City of Lincoln\\Lancaster County, NE GIS'; 'Tax Parcels within Lancaster County, NE. Data is updated nightly.'), public MapServer on gis.lincoln.ne.gov, no login, token or fee. The item has no licenseInfo (read 2026-11-24); no resale, redistribution or mailing-list clause found. gis.lincoln.ne.gov/robots.txt (Cloudflare managed, read 2026-11-24): 'User-agent: * Allow: /' with 'Content-Signal: search=yes,ai-train=no,use=reference'; only named AI crawlers (ClaudeBot, GPTBot, CCBot ...) are disallowed."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

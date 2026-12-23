@@ -386,6 +386,10 @@ sources:
   # foreclosure and housing
   pa.allegheny.foreclosures: foreclosure
   pa.washington.sheriff_sales: foreclosure
+  pa.luzerne.sheriff_sales: foreclosure
+  pa.schuylkill.delinquent_taxes: tax_delinquency
+  il.whiteside.delinquent_taxes: tax_delinquency
+  mo.st_louis_city.tax_sales: tax_delinquency
   ny.nyc.hpd_litigation: housing_court_case
   ny.nyc.evictions: eviction
   # eviction records, in no match run (docs/sources/evictions.md): property context only;

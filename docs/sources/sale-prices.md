@@ -220,15 +220,24 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | VA | `va.spotsylvania.last_sale` | `va.spotsylvania.parcels` | 69,550 (69,550) | `TRANSFERDATE` (M/D/YYYY text) | `SALEPRICE` | `BOOKNUM`, `PAGE` | none | `VA-COUNTIES` |
 | WA | `wa.skagit.last_sale` | `wa.skagit.parcels` | 69,454 (83,103) | `SaleDate` (date field) | `SalePrice` | `SaleDeedType` | none | none yet |
 | WA | `wa.thurston.last_sale` | `wa.thurston.parcels` | 82,564 (131,382) | `SALE_DATE` (M/D/YYYY text) | `SALE_PRICE` | none | seller | `WA` |
-| NC | nc.craven.property_sales | nc.craven.parcels | 195,585 sales, every transfer | SALE_DATE | STPRIC | book/page | seller, buyer | none yet |
-| GA | ga.cobb.parcel_sales | ga.cobb.parcels | 946,493 sales, every sale | SALEDT | PRICE | none | none | GA |
-| GA | ga.richmond.property_sales | ga.richmond.parcels | 114,741 sales | saledate | saleprice | book/page | seller, buyer | GA |
-| SD | sd.brule.recent_sales | sd.brule.parcels | recent sales layer | DATE | SALE_AMOUNT_int | book/page | seller, buyer | none yet |
-| SD | sd.davison.recent_sales | sd.davison.parcels | good and rejected sales layers | SALE_DATE | SALE_AMOUNT | book/page | seller, buyer | none yet |
-| SD | sd.jerauld.recent_sales | sd.jerauld.parcels | recent sales layer | SALES_DATE | SELLING_PRICE | book/page | seller, buyer | none yet |
-| SD | sd.tripp.recent_sales | sd.tripp.parcels | recent sales layer | DATE_RS | SALE_AMOUNT_int | book/page | seller, buyer | none yet |
-| SD | sd.turner.recent_sales | sd.turner.parcels | recent sales layer | RS_DATE | RS_PRICE | book/page | seller, buyer | none yet |
-| KS | ks.atchison.last_sale | ks.atchison.parcels | 9,879 rows | SaleDate | Price | none | none | none yet |
+| NC | `nc.craven.property_sales` | `nc.craven.parcels` | 195,585 sales, every transfer | `SALE_DATE` | `STPRIC` | book/page | seller, buyer | none yet |
+| GA | `ga.cobb.parcel_sales` | `ga.cobb.parcels` | 946,493 sales, every sale | `SALEDT` | `PRICE` | none | none | `GA` |
+| GA | `ga.richmond.property_sales` | `ga.richmond.parcels` | 114,741 sales | `saledate` | `saleprice` | book/page | seller, buyer | `GA` |
+| SD | `sd.brule.recent_sales` | `sd.brule.parcels` | recent sales layer | `DATE` | `SALE_AMOUNT_int` | book/page | seller, buyer | none yet |
+| SD | `sd.davison.recent_sales` | `sd.davison.parcels` | good and rejected sales layers | `SALE_DATE` | `SALE_AMOUNT` | book/page | seller, buyer | none yet |
+| SD | `sd.jerauld.recent_sales` | `sd.jerauld.parcels` | recent sales layer | `SALES_DATE` | `SELLING_PRICE` | book/page | seller, buyer | none yet |
+| SD | `sd.tripp.recent_sales` | `sd.tripp.parcels` | recent sales layer | `DATE_RS` | `SALE_AMOUNT_int` | book/page | seller, buyer | none yet |
+| SD | `sd.turner.recent_sales` | `sd.turner.parcels` | recent sales layer | `RS_DATE` | `RS_PRICE` | book/page | seller, buyer | none yet |
+| KS | `ks.atchison.last_sale` | `ks.atchison.parcels` | 9,879 rows | `SaleDate` | `Price` | none | none | none yet |
+| CA | `ca.alameda.ownership_transfers` | `ca.alameda.parcels` | 197,567 rows, 2 years | `transfer_dt` | `value_from_trans_tax` | document number | none | `CA` |
+| NE | `ne.lancaster.recent_sales` | `ne.lancaster.parcels` | 3,582 sales, 1 year | `SaleDate` | `SalePrice` | instrument number | seller, buyer | `NE-COUNTIES` |
+| OH | `oh.harrison.property_sales` | `oh.harrison.parcels` | 57,952 rows | `RESASALDTE` | `RESAAMOUNT` | conveyance number | seller, buyer | `OH` |
+| OH | `oh.lucas.parcel_sales` | `oh.lucas.parcels` | 63,026 sales | `TRANSDT` | `SALEAMNT` | conveyance number | seller, buyer | `OH` |
+| OH | `oh.seneca.valid_sales` | `oh.seneca.parcels` | 880 sales of 2025 | `F2025_Va_11` | `F2025_Va_13` | volume/page | none | `OH` |
+| OR | `or.benton.parcel_sales` | `or.benton.parcels` | 7,640 sales | `DATE_SALE` | `SALE_PRICE` | deed number | none | none yet |
+| SC | `sc.anderson.property_sales` | `sc.anderson.parcels` | 43,886 sales | `SALEDATE` | `SAPRIC` | book/page | none | none yet |
+| VA | `va.albemarle.property_sales` | `va.albemarle.parcels` | 175,663 rows, every transfer | `saledate` | `saleprice` | book/page | none | `VA-COUNTIES` |
+| WA | `wa.cowlitz.parcel_sales` | `wa.cowlitz.parcels` | 10,959 sales | `SaleDate` | `SalePrice` | excise number | none | none yet |
 
 ## Added in batch 1
 

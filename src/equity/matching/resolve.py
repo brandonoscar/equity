@@ -2270,7 +2270,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "pa.montgomery.upset_sale", "pa.philadelphia.li_fines",
                        "pa.philadelphia.tax_delinquencies", "pa.washington.judicial_sales",
                        "pa.washington.repository_sales", "pa.washington.sheriff_sales",
-                       "pa.washington.upset_sales", "pa.west_chester.upset_sale"],
+                       "pa.washington.upset_sales", "pa.west_chester.upset_sale",
+                       "pa.luzerne.sheriff_sales"],
            "owners": ["pa.berks.parcels", "pa.bucks.parcels", "pa.chester.parcels",
                       "pa.erie.parcels", "pa.franklin.parcels", "pa.lancaster.parcels",
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
@@ -2472,7 +2473,8 @@ STATES: dict[str, dict[str, Any]] = {
     "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
-    "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
+    "IL-COUNTIES": {"debtors": ["il.whiteside.delinquent_taxes"], "courts": FEDERAL_COURTS,
+                    "parcel_on_lien": True,
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
                                "il.whiteside.parcels", "il.winnebago.parcels",
                                "il.kendall.parcels",
@@ -2528,7 +2530,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "mi.grand_traverse.parcels",
                                "mi.bay.parcels",
                                "mi.cass.parcels"]},
-    "MO": {"debtors": ["mo.st_louis_county.post_third_sale"], "courts": FEDERAL_COURTS,
+    "MO": {"debtors": ["mo.st_louis_county.post_third_sale", "mo.st_louis_city.tax_sales"],
+           "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
                       "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels",
@@ -2780,8 +2783,17 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
                     "va.danville_city.last_sale"],
     "WA": ["wa.thurston.last_sale"],
 }  # fmt: skip
-for _run, _sales in COUNTY_LAST_SALES.items():
-    STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
+# Sales histories (every sale, not only the latest) the same runs read as deeds.
+COUNTY_SALES_HISTORY: dict[str, list[str]] = {
+    "CA": ["ca.alameda.ownership_transfers"],
+    "NE-COUNTIES": ["ne.lancaster.recent_sales"],
+    "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.seneca.valid_sales"],
+    "OH-COUNTIES": ["oh.lucas.parcel_sales"],
+    "VA-COUNTIES": ["va.albemarle.property_sales"],
+}  # fmt: skip
+for _lists in (COUNTY_LAST_SALES, COUNTY_SALES_HISTORY):
+    for _run, _sales in _lists.items():
+        STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).
