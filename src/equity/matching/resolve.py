@@ -2684,6 +2684,7 @@ STATES: dict[str, dict[str, Any]] = {
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",
                        "in.st_joseph.tax_sale", "in.hammond.tax_sale_2027",
                        "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
+                       "in.morgan.sheriff_sales", "in.county_sites.tax_sale_ads"],
            "owners": ["in.statewide.parcels", "in.dlgf.parcels", "in.marion.parcels",
                       "in.vanderburgh.parcels", "in.lake.parcels"],
            "parcel_on_lien": True,
