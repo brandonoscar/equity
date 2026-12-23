@@ -42,7 +42,7 @@ Config keys:
                       its unpaid bills past March 1 (equity.adapters.tn_trustee)
                       or qpaybill (+ url, a South Carolina county's <name>.qpaybill.com):
                       its unpaid real estate bills by tax year (equity.adapters.qpaybill),
-                      or wv_sheriff (+ url, districts [tax district codes], min_half_tax): a West
+                      or wv_sheriff (+ url, districts [tax district codes], detail_from): a West
                       Virginia sheriff's overdue tickets by district (equity.adapters.wv_sheriff)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
@@ -1841,7 +1841,7 @@ class LienAdapter(Adapter):
             search = dict(params)
             found = wv_sheriff.export_overdue(
                 self.client, self.base_url, params, tuple(str(d) for d in cfg["districts"]),
-                Decimal(str(cfg.get("min_half_tax", 0))))  # fmt: skip
+                Decimal(str(cfg.get("detail_from", 0))))  # fmt: skip
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)

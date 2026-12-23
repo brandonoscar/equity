@@ -55,6 +55,25 @@ class Site:
         return self._resp(url, f"<table><tr>{heads}</tr>{rows}</table>"
                                f"Page     {shown} of &nbsp;    {pages}    ")  # fmt: skip
 
+    def _payable(self, url: str) -> Response:
+        """The payment list of map 4G: at most `cap` tickets, never the cancelled ones."""
+        assert "SDIST=04" in url
+        assert "SMAP=4G&" in url
+        rows = ""
+        for t in [t for t in self.tickets if not t.get("gone")][: self.odd.get("cap", 100)]:
+            cents = "".join(
+                f"{int(Decimal(d.split()[0]) * 100):09d}" if d != "none due" else "0" * 9
+                for d in (*t["due"], "none due")
+            )
+            rows += (
+                f"<tr class=wbg><td><A href=\"javascript:popup(f, 'ticketp.html?TPTYR={t['year']}"
+                f"&amp;TPTICK={t['n']}&amp;TPSX={t.get('suffix', '')}"
+                f"&amp;PAY=00001{t.get('flags', 'YNY')}"
+                f"{cents}&amp;RND=1',8,7)\">x</A></td><td>Real</td><td>TESTOWNER ANN</td>"
+                "<td>9 TEST ST</td><td>1.00</td></tr>"
+            )
+        return self._resp(url, f"<table><tr><th>Amount Due</th></tr>{rows}</table>")
+
     def post_form(self, url: str, fields: Mapping[str, str]) -> Response:
         assert url == f"{URL}/INDEX.html"
         assert (fields["SDIST"], fields["rpb"], fields["pub"], fields["lyear"]) == (
@@ -70,6 +89,8 @@ class Site:
         if url.endswith("/index.html"):
             return self._resp(url, '<SELECT name="SDIST"><OPTION value=" "> Any </OPTION>'
                                    '<OPTION value="04"> 04 - TEST </OPTION></SELECT>')  # fmt: skip
+        if "searchp.html" in url:
+            return self._payable(url)
         if "TASK=NEXT" in url:
             self.page += 1
             return self._list(url)
@@ -131,10 +152,27 @@ def test_only_the_late_halves_count() -> None:
     assert _export(Site([_ticket(8)]), date(2026, 9, 30)) == []
 
 
-def test_every_page_is_read_and_small_tickets_are_not_opened() -> None:
-    site = Site([_ticket(n, tax=t) for n, t in ((1, "9.00"), (2, "600.00"), (3, "1,200.00"))])
-    assert [r["Ticket Number"] for r in _export(site, min_half_tax=Decimal(500))] == ["2", "3"]
+def test_small_tickets_are_kept_but_not_opened() -> None:
+    small = ("9.10 If paid by: 12/31/2026", "8.90 If paid by: 03/01/2027")
+    site = Site([_ticket(1, due=small, flags="XXX"), _ticket(2), _ticket(3)])
+    rows = _export(site, detail_from=Decimal(250))
+    assert [(r["Ticket"], r["Overdue"], r["Read From"], r["Payable Online"]) for r in rows] == [
+        ("2026-1", "9.10", "list", "N"),
+        ("2026-2", "251.06", "ticket", "Y"),
+        ("2026-3", "251.06", "ticket", "Y"),
+    ]
+    assert (rows[0]["Owner"], rows[0]["Mail Street"]) == ("TESTOWNER ANN", "9 TEST ST")
+    assert rows[0]["Parcel"] == "04004G000200080000"
     assert site.opened == ["2", "3"]
+
+
+def test_a_cut_payment_list_hides_only_small_tickets(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("equity.adapters.wv_sheriff.PAY_ROWS", 1)
+    site = Site([_ticket(1), _ticket(2, tax="9.00"), _ticket(3, tax="600.00")], cap=1)
+    found = export_overdue(site, URL, {"district": "04"}, detail_from=Decimal(500), today=WINTER)
+    assert found.hidden == 1
+    assert site.opened == ["3"]
+    assert found.content.count(b"2026-07-01") == 2
 
 
 def test_cancelled_tickets_and_suffixes() -> None:
@@ -163,7 +201,7 @@ def test_unknown_district_and_unread_due_are_refused() -> None:
     with pytest.raises(WvSheriffError, match="not in the config"):
         export_overdue(Site([]), URL, {"district": "04"}, ("01",), today=WINTER)
     with pytest.raises(WvSheriffError, match="due reads"):
-        _export(Site([_ticket(8, due=("call us", SECOND))]))
+        _export(Site([_ticket(8, due=("call us", SECOND))], cap=0))
 
 
 def test_a_partition_per_district() -> None:

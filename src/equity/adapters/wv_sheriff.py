@@ -4,18 +4,23 @@ real property tax tickets with an overdue half.
     GET  index.html               the search form (starts the session)
     POST INDEX.html               a search: here one tax district, 'Real', 'Unpaid', every year
     GET  SEARCH.html?TASK=NEXT    its next 100 tickets
-    GET  TICKET.html?TPTYR=..     one ticket: owner, mailing address, parcel, what is due by half
+    GET  searchp.html?SEARCH=4..  the same tickets for payment, one tax map at a time: what is
+                              due for the first half, the second and both
+    GET  TICKET.html?TPTYR=..     one ticket: owner, mailing address, parcel, deed, amounts due
 
 A year's tax is due in two halves: the first is delinquent on October 1 of the tax year, the
 second on April 1 of the next (W. Va. Code 11A-1-3), and then bears 9% interest a year. The
 search calls a ticket 'Unpaid' while any half is open, so from October to March its list also
-holds owners who are not late. Only the ticket's own page tells which half is open. A ticket is
-kept when a half past its date is still due; Overdue is the sum of those halves, with the interest
-the page shows. Cancelled and voided tickets stay in the 'Unpaid' list for years and are left out.
+holds owners who are not late. The payment list tells which half is open. A ticket is kept when a
+half past its date is still due; Overdue is the sum of those halves, with interest to date.
 
-A county lists thousands of tickets, most of them small, and each page is one request. Tickets
-whose half-year tax is below the config's `min_half_tax` are not opened, so they are not counted
-as paid or late.
+Every overdue ticket gives a row. The ticket's own page adds the mailing city and zip, a second
+owner, the deed and the assessed value: it is opened when the overdue amount is `detail_from` or
+more (Read From says which page a row came from). The payment list shows at most 100 tickets a
+map. The rest of a fuller map (mostly map 9999, mineral and other interests without a map) are
+opened one by one when their half-year tax is `detail_from` or more; the smaller ones are only
+counted, as hidden. Tickets that the payment list leaves out are opened too: most are cancelled
+or voided, which the 'Unpaid' list keeps for years, and those are dropped.
 
 Tax still unpaid the next autumn is certified to the State Auditor and leaves this list: that is
 source wv.statewide.delinquent, which names no owner or amount. The lien attaches on July 1 of
@@ -32,6 +37,7 @@ import csv
 import html
 import io
 import re
+import urllib.parse
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -43,10 +49,11 @@ FIELDS = ("Ticket", "Tax Year", "Ticket Number", "Account", "Owner", "Owner 2", 
           "Mail Street", "Mail City", "Mail State", "Mail Zip", "Lender", "Property", "Parcel",
           "Lot Size", "Acreage", "Deed Book", "Deed Page", "Tax Class", "Assessed Value",
           "Half Year Tax", "First Half Due", "Second Half Due", "Overdue", "Good Through",
-          "Special Disposition", "Lien Date")  # fmt: skip
+          "Special Disposition", "Payable Online", "Read From", "Lien Date")  # fmt: skip
 SEARCH = {"TPNAME": "", "TPACCT": "", "TPTYR": "", "TPTICK": "", "TPSX": "", "SMAP": " ",
           "SPAR": " ", "SSPAR": " ", "SBYMAP": "Search by Map/Parcel", "lyear": "",
           "rpb": "R", "pub": "U"}  # fmt: skip
+PAY_ROWS = 100
 HEADS = ["Ticket", "Type", "Taxpayer Name", "Address", "Half Yr Tax"]
 MAX_PAGES = 1000
 _PAGE = re.compile(r"Page\s+(\d+) of &nbsp;\s*(\d+)")
@@ -55,6 +62,10 @@ _LINK = re.compile(
     r'(?i)href="(TICKET\.html\?TPTYR=(\d+)&(?:amp;)?TPTICK=(\d+)&(?:amp;)?TPSX=([^"]*))"'
 )
 _PID = re.compile(r"pid=\d\d-(\w\w)-(\w{4})-(\w{4})-(\w{4})'")
+_PAY = re.compile(
+    r"(?is)ticketp\.html\?TPTYR=(\d+)&(?:amp;)?TPTICK=(\d+)&(?:amp;)?TPSX=([^&']*)"
+    r"&(?:amp;)?PAY=\d{5}([A-Z]{3})(\d{9})(\d{9})\d{9}(.*?)(?=<tr\b|</table>)"
+)
 _DUE = re.compile(r"([\d,.]+) If paid by: (\d\d/\d\d/\d{4})")
 _CITY = re.compile(r"(.*?),?\s+([A-Z]{2})\s+(\d{5})(?:[ -]?(\d{4}))?")
 
@@ -133,8 +144,42 @@ def _late(year: int, today: date) -> tuple[bool, bool]:
     return today >= date(year, 10, 1), today >= date(year + 1, 4, 1)
 
 
+def _overdue(row: Ticket, first: Decimal, second: Decimal, today: date) -> Decimal:
+    late = _late(int(row["year"]), today)
+    return (first if late[0] else Decimal(0)) + (second if late[1] else Decimal(0))
+
+
+def _base(row: Ticket, first: Decimal, second: Decimal, overdue: Decimal) -> Ticket:
+    suffix = f"-{row['suffix']}" if row["suffix"] else ""
+    return {
+        "Ticket": f"{row['year']}-{row['number']}{suffix}", "Tax Year": row["year"],
+        "Ticket Number": row["number"], "Parcel": f"{row['pid']}0000" if row["pid"] else "",
+        "Half Year Tax": row["tax"], "First Half Due": f"{first:.2f}",
+        "Second Half Due": f"{second:.2f}", "Overdue": f"{overdue:.2f}",
+        "Lien Date": f"{row['year']}-07-01",
+    }  # fmt: skip
+
+
+def payable(client: Client, base: str, district: str, tax_map: str) -> dict[str, Ticket]:
+    """The payment list of one tax map (at most 100 tickets), by year, number and suffix."""
+    query = {"SEARCH": "4", "TPRINT": "0", "spage": "1", "SDIST": district,
+             "SMAP": tax_map.lstrip("0") or "0", "SPAR": " ", "SSPAR": " "}  # fmt: skip
+    page = _html(client.get(f"{base}/searchp.html?{urllib.parse.urlencode(query)}"))
+    if "Amount Due" not in page:
+        raise WvSheriffError(f"district {district} map {tax_map}: not the payment list")
+    out = {}
+    for year, number, suffix, flags, first, second, rest in _PAY.findall(page):
+        cells = [_text(c) for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", rest)]
+        if len(cells) != 4:
+            raise WvSheriffError(f"ticket {year}-{number}: the payment list's columns changed")
+        out[f"{year}/{number}/{suffix.strip()}"] = {
+            "first": first, "second": second, "owner": cells[1], "address": cells[2],
+            "online": "N" if flags == "XXX" else "Y"}  # fmt: skip
+    return out
+
+
 def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
-    """One ticket's row, or None when it is cancelled or no half is overdue."""
+    """One ticket's row from its own page, or None when it is cancelled or not overdue."""
     number = _text(_cell(page, "Ticket Number"))
     if not number or number.split()[0].lstrip("0") != row["number"].lstrip("0"):
         raise WvSheriffError(f"asked for ticket {row['year']}-{row['number']}, got {number!r}")
@@ -145,8 +190,7 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
     if any(m is None and s != "none due" for m, s in zip(dues, shown, strict=True)):
         raise WvSheriffError(f"ticket {row['year']}-{row['number']}: due reads {shown}")
     first, second = (_money(m.group(1)) if m else Decimal(0) for m in dues)
-    late = _late(int(row["year"]), today)
-    overdue = (first if late[0] else 0) + (second if late[1] else 0)
+    overdue = _overdue(row, first, second, today)
     if not overdue:
         return None
     owners, address = _lines(_cell(page, "Owner Name")), _lines(_cell(page, "Address"))
@@ -155,12 +199,12 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
     parts = _text(_cell(page, "Parcel")).split()  # parcel, suffix, sub-suffix
     land = re.search(r"(?is)Property:</td>(.*?)<td[^>]*>Map:</td>", page)
     total = re.search(r'(?is)class="title">Total</td>\s*<td[^>]*>(.*?)</td>', page)
-    suffix = f"-{row['suffix']}" if row["suffix"] else ""
+    late = _late(int(row["year"]), today)
     through = [date(int(m.group(2)[6:]), int(m.group(2)[:2]), int(m.group(2)[3:5]))
                for m, on in zip(dues, late, strict=True) if m and on]  # fmt: skip
     return {
-        "Ticket": f"{row['year']}-{row['number']}{suffix}", "Tax Year": row["year"],
-        "Ticket Number": row["number"], "Account": _text(_cell(page, "Account Number")),
+        **_base(row, first, second, overdue),
+        "Account": _text(_cell(page, "Account Number")),
         "Owner": owners[0] if owners else "", "Owner 2": " ".join(owners[1:]),
         "Care Of": _text(_cell(page, "In Care of")),
         "Mail Street": " ".join(address[:-1] if city else address),
@@ -172,32 +216,47 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
         "Lot Size": _text(_cell(page, "Lot Size")), "Acreage": _text(_cell(page, "Acreage")),
         "Deed Book": _text(_cell(page, "Book")), "Deed Page": _text(_cell(page, "Page")),
         "Tax Class": _text(_cell(page, "Tax Class")),
-        "Assessed Value": _text(total.group(1)) if total else "", "Half Year Tax": row["tax"],
-        "First Half Due": f"{first:.2f}", "Second Half Due": f"{second:.2f}",
-        "Overdue": f"{overdue:.2f}", "Good Through": str(min(through)),
+        "Assessed Value": _text(total.group(1)) if total else "",
+        "Good Through": str(min(through)), "Read From": "ticket",
         "Special Disposition": _text(_cell(page, "Special Disposition")),
-        "Lien Date": f"{row['year']}-07-01",
     }  # fmt: skip
 
 
 def export_overdue(
     client: Client, base: str, params: Mapping[str, str], known: tuple[str, ...] = (),
-    min_half_tax: Decimal = Decimal(0), today: date | None = None,
+    detail_from: Decimal = Decimal(0), today: date | None = None,
 ) -> Export:  # fmt: skip
     """One tax district's tickets with an overdue half, as CSV."""
     base, today = base.rstrip("/"), today or datetime.now(UTC).date()
-    limit, count = int(params.get("limit") or 0), 0
+    limit, count, hidden = int(params.get("limit") or 0), 0, 0
     out = io.StringIO()
     writer = csv.DictWriter(out, FIELDS, restval="")
     writer.writeheader()
+    maps: dict[str, list[Ticket]] = {}
     for row in unpaid(client, base, params["district"], known):
-        if Decimal(row["tax"]) < min_half_tax or not _late(int(row["year"]), today)[0]:
-            continue
-        link = row["link"].replace(" ", "%20")
-        found = ticket(_html(client.get(f"{base}/{link}")), row, today)
-        if found is not None:
-            writer.writerow(found)
-            count += 1
+        if _late(int(row["year"]), today)[0]:
+            maps.setdefault(row["pid"][2:6], []).append(row)
+    for tax_map, rows in maps.items():
+        listed = payable(client, base, params["district"], tax_map) if tax_map else {}
+        for row in rows:
+            due = listed.get(f"{row['year']}/{row['number']}/{row['suffix']}")
+            found: Ticket | None = None
+            if due is not None:
+                first, second = Decimal(due["first"]) / 100, Decimal(due["second"]) / 100
+                overdue = _overdue(row, first, second, today)
+                if not overdue:
+                    continue
+                found = {**_base(row, first, second, overdue), "Owner": due["owner"],
+                         "Mail Street": due["address"], "Read From": "list"}  # fmt: skip
+            elif len(listed) >= PAY_ROWS and Decimal(row["tax"]) < detail_from:
+                hidden += 1
+                continue
+            if found is None or Decimal(found["Overdue"]) >= detail_from:
+                link = row["link"].replace(" ", "%20")
+                found = ticket(_html(client.get(f"{base}/{link}")), row, today)
+            if found is not None:
+                writer.writerow({**found, "Payable Online": due["online"] if due else ""})
+                count += 1
             if limit and count >= limit:
-                break
-    return Export(out.getvalue().encode() if count else b"")
+                return Export(out.getvalue().encode(), hidden)
+    return Export(out.getvalue().encode() if count else b"", hidden)

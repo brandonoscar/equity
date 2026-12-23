@@ -3,6 +3,7 @@ letter searches and the page links with the page's own markup."""
 
 from __future__ import annotations
 
+import itertools
 import json
 import urllib.parse
 from collections.abc import Mapping
@@ -199,6 +200,17 @@ def test_a_document_in_two_towns_keeps_both_lines_and_no_town_is_no_prefix() -> 
     )
     legal = [i["legal_desc_raw"] for i in _of(_rows(_load(site)), "instrument")]
     assert legal == ["TAUNTON: 1 TEST ST | EASTON: 2 TEST ST", "SEE INSTR"]
+
+
+def test_a_long_span_splits_into_two_year_pieces() -> None:
+    adapter = _adapter(FakeSite({}))
+    whole = next(p for p in adapter.partitions() if p["from"] == "2016-12-11")
+    pieces = adapter.split_partition(whole)
+    assert pieces[0] == {**whole, "to": "2017-12-31"}
+    assert len(pieces) > 1
+    days = [(date.fromisoformat(p["from"]), date.fromisoformat(p["to"])) for p in pieces]
+    assert all((b[0] - a[1]).days == 1 for a, b in itertools.pairwise(days))
+    assert adapter.split_partition(pieces[0]) == [pieces[0]]
 
 
 def test_partitions_keep_their_names_as_days_pass() -> None:

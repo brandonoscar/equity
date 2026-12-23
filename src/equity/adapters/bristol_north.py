@@ -200,6 +200,19 @@ class BristolNorth(DayIndexAdapter):
         step, last = self.years[code], self._last_day()
         return last if step is None else min(last, date(start.year + step - 1, 12, 31))
 
+    def split_partition(self, params: Mapping[str, str]) -> list[dict[str, str]]:
+        """A span cut into pieces of two calendar years (equity.lake replan), for a type whose
+        whole span takes longer to read than a run may last."""
+        code = next(c for c, i in self.type_ids.items() if i == params["type"])
+        start = date.fromisoformat(params["from"])
+        end = date.fromisoformat(params["to"]) if "to" in params else self._span(code, start)
+        out = []
+        while start <= end:
+            last = min(end, date(start.year + 1, 12, 31))
+            out.append({"type": params["type"], "from": str(start), "to": str(last)})
+            start = last + timedelta(days=1)
+        return out
+
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         """One day of the first configured type (health only: a load reads spans)."""
         return self.search_span(next(iter(self.config.codes)), day, day, all_pages)
@@ -252,14 +265,16 @@ class BristolNorth(DayIndexAdapter):
         return docs
 
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: type (the site's type id), from (YYYY-MM-DD, the span's first day); limit
-        (fixtures): a few letters' first pages, at most N documents."""
+        """params: type (the site's type id), from (YYYY-MM-DD, the span's first day), to (its last
+        day, only in a split span); limit (fixtures): a few letters' first pages, at most N
+        documents."""
         type_id, first = request.params["type"], date.fromisoformat(request.params["from"])
         limit = request.params.get("limit")
         code = next((c for c, i in self.type_ids.items() if i == type_id), None)
         if code is None:
             raise ValueError(f"{self.source_id}: type {type_id} is not in the config")
-        last = self._span(code, first)
+        end = request.params.get("to")
+        last = date.fromisoformat(end) if end else self._span(code, first)
         self.new_session()
         found = self.search_span(code, first, last, all_pages=limit is None)
         docs = found.docs if limit is None else found.docs[: int(limit)]
