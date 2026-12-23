@@ -1,24 +1,36 @@
 source_id: va.new_kent.parcels
 state: VA
-# New Kent County VA GIS Office 'Parcels_Vision' (ArcGIS Online): 18,879 polygons for 18,713 tax
-# map numbers on 2026-12-23, 14,378 with an owner name. No mailing address, situs street or value:
-# owners can be matched by name (and property ZIP) only.
-layer_url: https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/Parcels_Vision/FeatureServer/0
+# New Kent County VA GIS Office 'ParcelsVision' (ArcGIS Online): 18,993 polygons for 18,916 tax map
+# numbers on 2026-12-23, 18,830 with an owner name, 18,877 with a mailing address and 18,684 with
+# an assessment. The office's older 'Parcels_Vision' layer (18,879 polygons, no values or
+# addresses) was used here first and is replaced by this one.
+layer_url: https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/ParcelsVision/FeatureServer/0
 order_by: OBJECTID
 location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
-page_size: 1000          # maxRecordCount 1000; supportsPagination true
+page_size: 1000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "127"}
 fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
   parcel_id: TAXMAPID        # tax map number, '19G1-9-5-21'; GPIN is the grid id
   owner1: OWN_NAME1
   owner2: OWN_NAME2
+  mail_line1: MAD_MAIL_ADDR1
+  mail_city: MAD_MAIL_CITY
+  mail_state: MAD_MAIL_STATE
+  mail_zip: MAD_MAIL_ZIP
+  situs_line1: REM_PRCL_LOCN
   situs_state: {const: VA}
   situs_zip: ZIPCODE
-value_basis: "No values are emitted: the layer has no assessment. REC_DATE (a plat or record date, undocumented) is not mapped."
+  land_value: PRC_TTL_ASSESS_LND
+  bldg_value: PRC_TTL_ASSESS_IMPROVEMENTS   # buildings, outbuildings and extra features
+  total_value: PRC_TTL_ASSESS
+  deed_book: SLH_BOOK        # last sale; a few rows carry a placeholder '1' / '1'
+  deed_page: SLH_PAGE
+value_basis: "PRC_TTL_ASSESS_LND / _IMPROVEMENTS / PRC_TTL_ASSESS = the county's assessed land, improvement and total value (Virginia assesses at 100% of fair market value, Code 58.1-3201). The layer states no roll year, so values are dated by retrieval. SLH_SALE_DATE, SLH_PRICE and SLH_INSTRUMENT (the last sale) are not mapped."
 terms:
-  url: https://www.arcgis.com/home/item.html?id=0327ae81e1544a90a0695bce1d18f691
-  summary: "New Kent County, VA GIS Office ArcGIS Online organization (urlKey NewKentGIS), public hosted feature service 'New Kent County Parcel Layer'; no login, token or fee, no licenseInfo (read 2026-12-23), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  url: https://www.arcgis.com/home/item.html?id=b444f0c1a96a405b9c9630ac237598db
+  summary: "New Kent County, VA GIS Office ArcGIS Online organization, public hosted feature service 'ParcelsVision'; no login, token or fee, no licenseInfo or description (read 2026-12-23), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
