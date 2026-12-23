@@ -640,6 +640,7 @@ sources:
   mn.chippewa.delinquent_taxes: tax_delinquency
   mn.goodhue.delinquent_taxes: tax_delinquency
   wi.sawyer.in_rem_tax_liens: tax_delinquency
+  mn.koochiching.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien
