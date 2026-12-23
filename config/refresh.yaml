@@ -108,6 +108,7 @@ rules:
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             ia.johnson.delinquent_taxes,
             il.lake.delinquent_taxes,
+            il.lake.delinquent_taxes_townships,
             mn.goodhue.delinquent_taxes,
             mn.washington.delinquent_taxes,
             mn.dor.revoked_sales_tax_permits,
