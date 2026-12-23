@@ -15,8 +15,14 @@ county: {constant: "021"}
 fields:
   parcel_id: CATASTRO      # '112-070-501-12-001'
   owner1: CONTACT
-  mail_line1: DIRECCION_
-  situs_line1: DIRECCION1
+  # DIRECCION1 is the mailing address (PO boxes and all), DIRECCION_ the property's, both one
+  # string: 'URB X, B5 CALLE 2, PR, Puerto Rico, 00956-1234' (no city).
+  mail_line1: {part_of: DIRECCION1, pattern: '^(.*?)(?:,\s*(?:[A-Z]{2}|P\.R\.|Puerto Rico)\s*,(?:[^,]*,)?\s*[\d-]*)?\s*$'}
+  mail_state: {part_of: DIRECCION1, pattern: ',\s*([A-Z]{2})\s*,(?:[^,]*,)?\s*[\d-]*\s*$'}
+  mail_zip: {part_of: DIRECCION1, pattern: '(\d{5}(?:-\d{4})?)-?\s*$'}
+  situs_line1: {part_of: DIRECCION_, pattern: '^(.*?)(?:,\s*(?:[A-Z]{2}|P\.R\.|Puerto Rico)\s*,(?:[^,]*,)?\s*[\d-]*)?\s*$'}
+  situs_city: MUNICIPIO
+  situs_zip: {part_of: DIRECCION_, pattern: '(\d{5}(?:-\d{4})?)-?\s*$'}
   situs_state: {const: PR}
   land_value: LAND
   bldg_value: STRUCTURE

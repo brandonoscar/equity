@@ -2645,8 +2645,9 @@ STATES: dict[str, dict[str, Any]] = {
                                      "hi.kauai.cpr_units"],
            "courts": FEDERAL_COURTS},
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
-    # Puerto Rico: Bayamon's copy of the CRIM tax roll, with the latest sale of each account.
-    "PR": {"debtors": [], "owners": ["pr.bayamon.parcels"], "courts": FEDERAL_COURTS,
+    # Puerto Rico: Bayamon and Ponce copies of the CRIM tax roll, and Bayamon latest sales.
+    "PR": {"debtors": [], "owners": ["pr.bayamon.parcels", "pr.ponce.parcels"],
+           "courts": FEDERAL_COURTS,
            "deeds": ["pr.bayamon.property_sales"]},
     "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
                                      "ri.cranston.parcels", "ri.warwick.parcels",

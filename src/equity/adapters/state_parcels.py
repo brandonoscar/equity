@@ -14,6 +14,8 @@ Config keys (see config/states/README.md):
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
            or {first_of: [fields]} (the first non-empty one);
            or {undouble: field} (a street line printing its house number twice, read once);
+           or {part_of: field, pattern: regex} (the pattern's one group, for a column that
+           holds a whole address: 'URB X, 5 CALLE 2, PR, Puerto Rico, 00956'; no match, no value);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -325,7 +327,7 @@ class StateConfig:
         names |= {str(v["undouble"]) for v in self.fields.values()
                   if isinstance(v, dict) and "undouble" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
+                  for k in ("date_of", "mmddyy", "part_of") if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -341,8 +343,7 @@ class StateConfig:
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict):
                 mapped |= {str(x) for k in ("join", "first_of") for x in spec.get(k) or ()}
-                if "undouble" in spec:
-                    mapped.add(str(spec["undouble"]))
+                mapped |= {str(spec[k]) for k in ("undouble", "part_of") if k in spec}
         # a named "lender" is sometimes the owner or another person
         if self.lender_listing is not None and self.lender_listing.values == "names":
             mapped.add(self.lender_listing.field)
@@ -370,6 +371,13 @@ def load_config(path: Path) -> StateConfig:
     unknown = set(data["fields"]) - set(CANONICAL)
     if unknown:
         raise StateConfigError(f"{path.name}: unknown canonical fields {sorted(unknown)}")
+    for name, spec in data["fields"].items():
+        if isinstance(spec, dict) and "part_of" in spec:
+            groups = re.compile(str(spec.get("pattern", ""))).groups
+            if groups != 1:
+                raise StateConfigError(
+                    f"{path.name}: {name}: part_of needs a pattern with one group"
+                )
     if "parcel_id" not in data["fields"]:
         raise StateConfigError(f"{path.name}: fields.parcel_id is required")
     # Values without a tax year are never written (no assessment row), so mapping them alone
@@ -828,6 +836,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # A street line whose house number the layer prints twice ('301 301 N BROADWAY ST').
             line = _text(attrs.get(str(spec["undouble"]))) or ""
             return re.sub(r"^\s*(\d+\S*) \1 ", r"\1 ", line)
+        if isinstance(spec, dict) and "part_of" in spec:
+            found_part = re.search(spec["pattern"], _text(attrs.get(str(spec["part_of"]))) or "")
+            return _text(found_part.group(1)) if found_part else None
         if isinstance(spec, dict) and "lookup" in spec:
             # The publisher's code table (NY's STAR exemption codes in ten exemption columns,
             # Maryland's owner-occupancy code): only listed codes say anything.

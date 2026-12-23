@@ -7,6 +7,7 @@
    "DIRECCION_": "TESTOWNER 16E6AB",
    "FID": 1,
    "LAND": 1800,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 7260,
    "TOTALVAL": 9060
   },
@@ -17,6 +18,7 @@
    "DIRECCION_": "TESTOWNER 8A2867",
    "FID": 2,
    "LAND": 3810,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 15364,
    "TOTALVAL": 19174
   },
@@ -27,6 +29,7 @@
    "DIRECCION_": "TESTOWNER 0CC38A",
    "FID": 3,
    "LAND": 2370,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 7340,
    "TOTALVAL": 9710
   },
@@ -37,6 +40,7 @@
    "DIRECCION_": "TESTOWNER 1486FB",
    "FID": 4,
    "LAND": 1760,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 13390,
    "TOTALVAL": 15150
   },
@@ -47,6 +51,7 @@
    "DIRECCION_": "TESTOWNER 20999C",
    "FID": 5,
    "LAND": 1770,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 9540,
    "TOTALVAL": 11310
   },
@@ -57,6 +62,7 @@
    "DIRECCION_": "TESTOWNER F12098",
    "FID": 6,
    "LAND": 1980,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 8760,
    "TOTALVAL": 10740
   },
@@ -67,6 +73,7 @@
    "DIRECCION_": "TESTOWNER 845955",
    "FID": 7,
    "LAND": 4580,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 17022,
    "TOTALVAL": 21602
   },
@@ -77,6 +84,7 @@
    "DIRECCION_": "TESTOWNER 4FC452",
    "FID": 8,
    "LAND": 2020,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 0,
    "TOTALVAL": 2020
   },
@@ -87,6 +95,7 @@
    "DIRECCION_": "TESTOWNER 8348F1",
    "FID": 9,
    "LAND": 1770,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 7230,
    "TOTALVAL": 9000
   },
@@ -97,6 +106,7 @@
    "DIRECCION_": "TESTOWNER 622390",
    "FID": 10,
    "LAND": 2120,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 8940,
    "TOTALVAL": 11060
   },
@@ -107,6 +117,7 @@
    "DIRECCION_": "TESTOWNER 1AEBD7",
    "FID": 11,
    "LAND": 2150,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 9500,
    "TOTALVAL": 11650
   },
@@ -117,6 +128,7 @@
    "DIRECCION_": "TESTOWNER 4DF8B2",
    "FID": 12,
    "LAND": 1480,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 8030,
    "TOTALVAL": 9510
   },
@@ -127,6 +139,7 @@
    "DIRECCION_": "TESTOWNER 6AA4A0",
    "FID": 13,
    "LAND": 1870,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 6580,
    "TOTALVAL": 8450
   },
@@ -137,6 +150,7 @@
    "DIRECCION_": "TESTOWNER D32B04",
    "FID": 14,
    "LAND": 1640,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 6250,
    "TOTALVAL": 7890
   },
@@ -147,6 +161,7 @@
    "DIRECCION_": "TESTOWNER 93EE68",
    "FID": 15,
    "LAND": 2180,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 24739,
    "TOTALVAL": 26919
   },
@@ -157,6 +172,7 @@
    "DIRECCION_": "TESTOWNER 4A6616",
    "FID": 16,
    "LAND": 320,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 0,
    "TOTALVAL": 320
   },
@@ -167,6 +183,7 @@
    "DIRECCION_": "TESTOWNER D36396",
    "FID": 18,
    "LAND": 2475,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 8300,
    "TOTALVAL": 10775
   },
@@ -177,6 +194,7 @@
    "DIRECCION_": "TESTOWNER 8118BE",
    "FID": 19,
    "LAND": 1820,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 10800,
    "TOTALVAL": 12620
   },
@@ -187,6 +205,7 @@
    "DIRECCION_": "TESTOWNER 8009DE",
    "FID": 20,
    "LAND": 1390,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 8860,
    "TOTALVAL": 10250
   },
@@ -197,6 +216,7 @@
    "DIRECCION_": "TESTOWNER 979805",
    "FID": 21,
    "LAND": 5300,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 5150,
    "TOTALVAL": 10450
   },
@@ -207,6 +227,7 @@
    "DIRECCION_": "TESTOWNER 285E38",
    "FID": 22,
    "LAND": 1820,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 19966,
    "TOTALVAL": 21786
   },
@@ -217,6 +238,7 @@
    "DIRECCION_": "TESTOWNER 0D24C6",
    "FID": 23,
    "LAND": 1480,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 7620,
    "TOTALVAL": 9100
   },
@@ -227,6 +249,7 @@
    "DIRECCION_": "TESTOWNER 147248",
    "FID": 24,
    "LAND": 1550,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 12168,
    "TOTALVAL": 13718
   },
@@ -237,6 +260,7 @@
    "DIRECCION_": "TESTOWNER 19EB3B",
    "FID": 25,
    "LAND": 640,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 6870,
    "TOTALVAL": 7510
   },
@@ -247,6 +271,7 @@
    "DIRECCION_": "TESTOWNER B389AB",
    "FID": 26,
    "LAND": 1760,
+   "MUNICIPIO": "Bayam\u00f3n",
    "STRUCTURE": 11020,
    "TOTALVAL": 12780
   }
