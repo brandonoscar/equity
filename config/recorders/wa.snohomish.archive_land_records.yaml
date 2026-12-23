@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 37 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 1, DEED_OF_TRUST 2, LAND_CONTRACT 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 21, PARTIAL_RELEASE 1, RELEASE 2, RESTRICTIVE_COVENANT 2.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 4, DEED 2, DEED_OF_TRUST 2, LAND_CONTRACT 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 3, OTHER 14, PARTIAL_RELEASE 2, RELEASE 4, RESTRICTIVE_COVENANT 2, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.snohomish.archive_land_records
 name: "Snohomish County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -42,8 +44,9 @@ party_roles:
   "GRANTEE": grantee
   "GRANTOR": other
 codes:
+  "AMENDED NOTICE TRUST SALE": {name: "AMENDED NOTICE TRUST SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AMENDMENT OF COVENANTS": {name: "AMENDMENT OF COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT OF D-TRUST ADDL REF": {name: "ASSIGNMENT OF D-TRUST ADDL REF", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF D-TRUST ADDL REF": {name: "ASSIGNMENT OF D-TRUST ADDL REF", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "ASSIGNMENT OF DEED OF TRUST": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
@@ -52,20 +55,20 @@ codes:
   "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CRITICAL AREA SITE PLAN": {name: "CRITICAL AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
-  "DEEDS(EXCEPT QCDS)": {name: "DEEDS(EXCEPT QCDS)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDS(EXCEPT QCDS)": {name: "DEEDS(EXCEPT QCDS)", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "DISCONTINUANCE TRUSTEES SALE": {name: "DISCONTINUANCE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
   "EXCISE AFFIDAVIT": {name: "EXCISE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "FULL DISPERSION AREA SITE PLAN": {name: "FULL DISPERSION AREA SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "LAND CLASSIFICATION": {name: "LAND CLASSIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "LEVY": {name: "LEVY", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION OF DEED OF TRUST": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: other, grantees: other}
   "NOTICE OF TRUSTEES SALE": {name: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTICE OF TRUSTEES SALE COMMERCIAL": {name: "NOTICE OF TRUSTEES SALE COMMERCIAL", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PARTIAL RELEASE LIS-PENDENS": {name: "PARTIAL RELEASE LIS-PENDENS", doc_type: OTHER, grantors: other, grantees: other}
-  "PARTIAL SAT OF MORTGAGE": {name: "PARTIAL SAT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SAT OF MORTGAGE": {name: "PARTIAL SAT OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PROOF OF LABOR-MINING": {name: "PROOF OF LABOR-MINING", doc_type: OTHER, grantors: other, grantees: other}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: other, grantees: other}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
@@ -73,9 +76,9 @@ codes:
   "RELEASE OF EASEMENT": {name: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION OF TRANS OF DEED UPON DEATH": {name: "REVOCATION OF TRANS OF DEED UPON DEATH", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT TO FARM DISCLOSURE": {name: "RIGHT TO FARM DISCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION EXEMPT FROM $40 SRCHG": {name: "SATISFACTION EXEMPT FROM $40 SRCHG", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION EXEMPT FROM $40 SRCHG": {name: "SATISFACTION EXEMPT FROM $40 SRCHG", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SATISFACTION OF MORTGAGE": {name: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SECOND DEED OF TRUST": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
-  "TRANSFER OF DEED UPON DEATH": {name: "TRANSFER OF DEED UPON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER OF DEED UPON DEATH": {name: "TRANSFER OF DEED UPON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "USE BINDER": {name: "USE BINDER", doc_type: OTHER, grantors: other, grantees: other}

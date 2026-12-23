@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 14 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: DEED 1, EASEMENT 1, LAND_CONTRACT 1, LEASE 1, NOTICE_OF_SALE 1, OTHER 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 1.
+# unknown_doc_code issue). Mapped by hand: DEED 1, EASEMENT 1, LAND_CONTRACT 1, LEASE 1, MODIFICATION 1, NOTICE_OF_SALE 1, OTHER 6, RESTRICTIVE_COVENANT 1, SUBORDINATION 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.lewis.archive_land_records
 name: "Lewis County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -49,7 +51,7 @@ codes:
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "MINERAL INTEREST": {name: "MINERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
-  "MODIFICATION DEED TRUST": {name: "MODIFICATION DEED TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION DEED TRUST": {name: "MODIFICATION DEED TRUST", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies, parties: {"GRANTOR": borrower, "GRANTEE": lender}}
   "NOTICE OF INTENT TO FORFEIT": {name: "NOTICE OF INTENT TO FORFEIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF TRUSTEE SALE": {name: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "REAL ESTATE CONTRACT": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}

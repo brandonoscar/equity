@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 20 document types seen in names starting A, M, S and W in
 # 2017, 2019 and 2020 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 5, PARTIAL_RELEASE 2, RELEASE 1, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, TAX_LIEN_FEDERAL 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 4, PARTIAL_RELEASE 2, RELEASE 1, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.grays_harbor.archive_land_records
 name: "Grays Harbor County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -76,6 +78,6 @@ codes:
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Subordination Agreement": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
-  "Transfer of Death Deed": {name: "Transfer of Death Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Transfer of Death Deed": {name: "Transfer of Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
   "Trust": {name: "Trust", doc_type: OTHER, grantors: other, grantees: other}
   "Vacation": {name: "Vacation", doc_type: OTHER, grantors: other, grantees: other}

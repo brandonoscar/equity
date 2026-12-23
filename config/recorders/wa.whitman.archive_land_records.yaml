@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 60 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: DEED 1, DEED_OF_TRUST 1, LEASE 2, MORTGAGE 1, OTHER 53, RESTRICTIVE_COVENANT 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 4, ASSIGNMENT_OF_RENTS 1, DEED 8, DEED_OF_TRUST 1, EASEMENT 1, LEASE 3, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 34, PARTIAL_RELEASE 1, RELEASE 1, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.whitman.archive_land_records
 name: "Whitman County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -51,12 +53,12 @@ codes:
   "Amd/covenants": {name: "Amd/covenants", doc_type: OTHER, grantors: other, grantees: other}
   "Amend Lease": {name: "Amend Lease", doc_type: OTHER, grantors: other, grantees: other}
   "Amended DT/Mortgage": {name: "Amended DT/Mortgage", doc_type: OTHER, grantors: other, grantees: other}
-  "Assign DOT": {name: "Assign DOT", doc_type: OTHER, grantors: other, grantees: other}
-  "Assign Lease": {name: "Assign Lease", doc_type: OTHER, grantors: other, grantees: other}
-  "Assign Mtg": {name: "Assign Mtg", doc_type: OTHER, grantors: other, grantees: other}
-  "Assign Mtg/dt": {name: "Assign Mtg/dt", doc_type: OTHER, grantors: other, grantees: other}
-  "Assign/rents/ls": {name: "Assign/rents/ls", doc_type: OTHER, grantors: other, grantees: other}
-  "Barg & Sale Deed": {name: "Barg & Sale Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Assign DOT": {name: "Assign DOT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": grantor}}
+  "Assign Lease": {name: "Assign Lease", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": grantor}}
+  "Assign Mtg": {name: "Assign Mtg", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": grantor}}
+  "Assign Mtg/dt": {name: "Assign Mtg/dt", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"GRANTOR": grantor}}
+  "Assign/rents/ls": {name: "Assign/rents/ls", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
+  "Barg & Sale Deed": {name: "Barg & Sale Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Bound Ln Adjust": {name: "Bound Ln Adjust", doc_type: OTHER, grantors: other, grantees: other}
   "Cert Of Sale": {name: "Cert Of Sale", doc_type: OTHER, grantors: other, grantees: other}
   "Certification of Adjacent Agriculture Use": {name: "Certification of Adjacent Agriculture Use", doc_type: OTHER, grantors: other, grantees: other}
@@ -69,41 +71,41 @@ codes:
   "Deed In Lieu": {name: "Deed In Lieu", doc_type: OTHER, grantors: other, grantees: other}
   "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
   "Discont Forfeit": {name: "Discont Forfeit", doc_type: OTHER, grantors: other, grantees: other}
-  "Easements": {name: "Easements", doc_type: OTHER, grantors: other, grantees: other}
+  "Easements": {name: "Easements", doc_type: EASEMENT, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Estoppel Affidavit": {name: "Estoppel Affidavit", doc_type: OTHER, grantors: other, grantees: other}
-  "Fulfill Deed": {name: "Fulfill Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Fulfill Deed": {name: "Fulfill Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Gift Deed": {name: "Gift Deed", doc_type: OTHER, grantors: other, grantees: other}
   "Grant Deed": {name: "Grant Deed", doc_type: OTHER, grantors: other, grantees: other}
   "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Lease Renewal": {name: "Lease Renewal", doc_type: LEASE, grantors: other, grantees: other}
   "Liens": {name: "Liens", doc_type: OTHER, grantors: other, grantees: other}
-  "Memo Of Lease": {name: "Memo Of Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "Memo Of Lease": {name: "Memo Of Lease", doc_type: LEASE, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Memo Of Option": {name: "Memo Of Option", doc_type: OTHER, grantors: other, grantees: other}
   "Mob Hm Title Elimination": {name: "Mob Hm Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
-  "Modification Deed of Trust - Mortgage": {name: "Modification Deed of Trust - Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "Modification Deed of Trust - Mortgage": {name: "Modification Deed of Trust - Mortgage", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies, parties: {"GRANTOR": borrower, "GRANTEE": lender, "Grantor": borrower, "Grantee": lender}}
   "Modify Agmt": {name: "Modify Agmt", doc_type: OTHER, grantors: other, grantees: other}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Multi Title": {name: "Multi Title", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Levy": {name: "Notice Of Levy", doc_type: OTHER, grantors: other, grantees: other}
-  "Notice Tr. Sale": {name: "Notice Tr. Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice Tr. Sale": {name: "Notice Tr. Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Notice/default": {name: "Notice/default", doc_type: OTHER, grantors: other, grantees: other}
   "P/rel Easement": {name: "P/rel Easement", doc_type: OTHER, grantors: other, grantees: other}
   "Partition Deed": {name: "Partition Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Per Rep Deed": {name: "Per Rep Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Per Rep Deed": {name: "Per Rep Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
   "Pt Rel D/purch Assgn": {name: "Pt Rel D/purch Assgn", doc_type: OTHER, grantors: other, grantees: other}
-  "Pt Sat/recon": {name: "Pt Sat/recon", doc_type: OTHER, grantors: other, grantees: other}
+  "Pt Sat/recon": {name: "Pt Sat/recon", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"GRANTOR": grantor}}
   "Rel Assign Lease": {name: "Rel Assign Lease", doc_type: OTHER, grantors: other, grantees: other}
   "Rel Water Right": {name: "Rel Water Right", doc_type: OTHER, grantors: other, grantees: other}
   "Rel/easement": {name: "Rel/easement", doc_type: OTHER, grantors: other, grantees: other}
   "Rel/lease": {name: "Rel/lease", doc_type: OTHER, grantors: other, grantees: other}
   "Release Rents/ls": {name: "Release Rents/ls", doc_type: OTHER, grantors: other, grantees: other}
   "Resign & Appoint": {name: "Resign & Appoint", doc_type: OTHER, grantors: other, grantees: other}
-  "Sat/reconveyance": {name: "Sat/reconveyance", doc_type: OTHER, grantors: other, grantees: other}
+  "Sat/reconveyance": {name: "Sat/reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"GRANTOR": grantor}}
   "Security Agreement": {name: "Security Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Sellers Assignment": {name: "Sellers Assignment", doc_type: OTHER, grantors: other, grantees: other}
-  "Sheriff's Deed": {name: "Sheriff's Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Subord. Agmt": {name: "Subord. Agmt", doc_type: OTHER, grantors: other, grantees: other}
+  "Sheriff's Deed": {name: "Sheriff's Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
+  "Subord. Agmt": {name: "Subord. Agmt", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "Transfer on Death Deed": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
-  "Treasurer's Deed": {name: "Treasurer's Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Trustee Deed": {name: "Trustee Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Warranty/qcd": {name: "Warranty/qcd", doc_type: OTHER, grantors: other, grantees: other}
+  "Treasurer's Deed": {name: "Treasurer's Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
+  "Trustee Deed": {name: "Trustee Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}
+  "Warranty/qcd": {name: "Warranty/qcd", doc_type: DEED, grantors: other, grantees: other, parties: {"GRANTOR": grantor}}

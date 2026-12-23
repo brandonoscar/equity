@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 85 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, ASSIGNMENT_OF_RENTS 1, COURT_ORDER 1, DEED 5, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 52, PARTIAL_RELEASE 2, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 2, SUBSTITUTE_TRUSTEE 2, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, ASSIGNMENT_OF_RENTS 2, COURT_ORDER 1, DEED 5, DEED_OF_TRUST 1, EASEMENT 1, HOMESTEAD_DECLARATION 1, JUDGMENT_LIEN 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 3, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 43, PARTIAL_RELEASE 3, RELEASE 10, RESTRICTIVE_COVENANT 1, SUBORDINATION 2, SUBSTITUTE_TRUSTEE 3, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.walla_walla.archive_land_records
 name: "Walla Walla County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -106,7 +108,7 @@ codes:
   "Appointment Of Successor Trustee": {name: "Appointment Of Successor Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Assignment Of Leases & Rents": {name: "Assignment Of Leases & Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
-  "Assignment Of Leases And/Or Rents": {name: "Assignment Of Leases And/Or Rents", doc_type: OTHER, grantors: other, grantees: other}
+  "Assignment Of Leases And/Or Rents": {name: "Assignment Of Leases And/Or Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other, parties: {"LESSOR": grantor}}
   "Assumption": {name: "Assumption", doc_type: OTHER, grantors: other, grantees: other}
   "Bill Of Sale": {name: "Bill Of Sale", doc_type: OTHER, grantors: other, grantees: other}
   "Bylaws": {name: "Bylaws", doc_type: OTHER, grantors: other, grantees: other}
@@ -132,8 +134,8 @@ codes:
   "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "Mobile Home Title Elimination": {name: "Mobile Home Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
   "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
-  "Modification Of Deed Of Trust Or Loan": {name: "Modification Of Deed Of Trust Or Loan", doc_type: OTHER, grantors: other, grantees: other}
-  "Modification Of Mortgage": {name: "Modification Of Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "Modification Of Deed Of Trust Or Loan": {name: "Modification Of Deed Of Trust Or Loan", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies, parties: {"BORROWER/SIGNATURE": borrower}}
+  "Modification Of Mortgage": {name: "Modification Of Mortgage", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Notice": {name: "Notice", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Discon. Of Trustees Sale": {name: "Notice Of Discon. Of Trustees Sale", doc_type: OTHER, grantors: other, grantees: other}
@@ -141,25 +143,25 @@ codes:
   "Notice Of Intent To Decl. Forf.": {name: "Notice Of Intent To Decl. Forf.", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Intent To Forf.": {name: "Notice Of Intent To Forf.", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Trustees Sale": {name: "Notice Of Trustees Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
-  "Notice of Trustees Sale Commercial Loan": {name: "Notice of Trustees Sale Commercial Loan", doc_type: OTHER, grantors: other, grantees: other}
+  "Notice of Trustees Sale Commercial Loan": {name: "Notice of Trustees Sale Commercial Loan", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Option": {name: "Option", doc_type: OTHER, grantors: other, grantees: other}
   "Order": {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
-  "Partial Release of Tax Lien": {name: "Partial Release of Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Partial Release of Tax Lien": {name: "Partial Release of Tax Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"DEBTOR": debtor, "INTERNAL REVENUE SERVICE": creditor}}
   "Permit": {name: "Permit", doc_type: OTHER, grantors: other, grantees: other}
   "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Release Of Tax Lien": {name: "Release Of Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Release Of Tax Lien": {name: "Release Of Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"DEBTOR": debtor, "INTERNAL REVENUE SERVICE": creditor}}
   "Relinq Of Water Right": {name: "Relinq Of Water Right", doc_type: OTHER, grantors: other, grantees: other}
   "Removal": {name: "Removal", doc_type: OTHER, grantors: other, grantees: other}
   "Rescission": {name: "Rescission", doc_type: OTHER, grantors: other, grantees: other}
-  "Resignation & Appt Successor Trustee": {name: "Resignation & Appt Successor Trustee", doc_type: OTHER, grantors: other, grantees: other}
+  "Resignation & Appt Successor Trustee": {name: "Resignation & Appt Successor Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee, parties: {"NEW TRUSTEE": trustee}}
   "Restrictive Covenant Modification": {name: "Restrictive Covenant Modification", doc_type: OTHER, grantors: other, grantees: other}
   "Revocation Of Comm Prop Agree": {name: "Revocation Of Comm Prop Agree", doc_type: OTHER, grantors: other, grantees: other}
   "Right Of First Refusal": {name: "Right Of First Refusal", doc_type: OTHER, grantors: other, grantees: other}
   "Satisfaction": {name: "Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Satisfaction Of Judgement": {name: "Satisfaction Of Judgement", doc_type: OTHER, grantors: other, grantees: other}
+  "Satisfaction Of Judgement": {name: "Satisfaction Of Judgement", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Satisfaction Of Lien": {name: "Satisfaction Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Satisfaction Of Mortgage": {name: "Satisfaction Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Sellers Assign Of Contract & Deed": {name: "Sellers Assign Of Contract & Deed", doc_type: OTHER, grantors: other, grantees: other}
@@ -183,4 +185,4 @@ codes:
   "Waiver": {name: "Waiver", doc_type: OTHER, grantors: other, grantees: other}
   "Warranty Deed": {name: "Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
   "Water Right": {name: "Water Right", doc_type: OTHER, grantors: other, grantees: other}
-  "Withdrawal Of Tax Lien": {name: "Withdrawal Of Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "Withdrawal Of Tax Lien": {name: "Withdrawal Of Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"DEBTOR": debtor, "INTERNAL REVENUE SERVICE": creditor}}

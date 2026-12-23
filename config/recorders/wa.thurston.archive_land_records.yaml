@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 38 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 2, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 15, PARTIAL_RELEASE 2, RELEASE 3, RESTRICTIVE_COVENANT 1, STATUTORY_LIEN 1, SUBORDINATION 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 1, ASSIGNMENT 1, DEED 1, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 2, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 13, PARTIAL_RELEASE 3, RELEASE 4, RESTRICTIVE_COVENANT 1, STATUTORY_LIEN 2, SUBORDINATION 1, TAX_LIEN_FEDERAL 2, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.thurston.archive_land_records
 name: "Thurston County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -46,6 +48,7 @@ party_roles:
 codes:
   "Asbuilt": {name: "Asbuilt", doc_type: OTHER, grantors: other, grantees: other}
   "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Commercial Notice Of Trustee Sale": {name: "Commercial Notice Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Covenant": {name: "Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Declaration Of Forfeiture": {name: "Declaration Of Forfeiture", doc_type: OTHER, grantors: other, grantees: other}
   "Declaration of Payment": {name: "Declaration of Payment", doc_type: OTHER, grantors: other, grantees: other}
@@ -53,11 +56,13 @@ codes:
   "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"Grantor": borrower}}
   "Designated Forest Land": {name: "Designated Forest Land", doc_type: OTHER, grantors: other, grantees: other}
   "Discontinuance": {name: "Discontinuance", doc_type: OTHER, grantors: other, grantees: other}
-  "Dshs Liens": {name: "Dshs Liens", doc_type: OTHER, grantors: other, grantees: other}
-  "Dshs Partial Release": {name: "Dshs Partial Release", doc_type: OTHER, grantors: other, grantees: other}
+  "Dshs Liens": {name: "Dshs Liens", doc_type: STATUTORY_LIEN, grantors: other, grantees: other, parties: {"Grantor": debtor, "Grantee": creditor}}
+  "Dshs Partial Release": {name: "Dshs Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases, parties: {"Grantor": creditor}}
   "Dshs Release": {name: "Dshs Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
   "Employment Security Lien": {name: "Employment Security Lien", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "Employment Security Release Of Lien": {name: "Employment Security Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"Grantor": creditor}}
+  "Federal Lien": {name: "Federal Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, parties: {"Grantor": debtor}}
   "Federal Tax Lien": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "Judgement": {name: "Judgement", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}
   "Judgment": {name: "Judgment", doc_type: JUDGMENT_LIEN, grantors: other, grantees: other}

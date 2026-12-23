@@ -16,7 +16,9 @@
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
-#  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: the resignation/appointment/substitution of a successor trustee.
+#  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: the resignation/appointment/substitution of a successor trustee;
+#  - party roles read on 2026-12-23 from live rows: the lower-case party labels given their roles: a label naming one role (or two names for one
+#    side: grantor/trustor, defendant/debtor) takes it; one naming two sides or a plain signer stays other.
 platform: wa_digital_archives
 source_id: wa.pacific.archive_land_records
 name: "Pacific County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -42,44 +44,45 @@ terms:
 party_roles:
   "Grantee": grantee
   "Grantor": grantor
-  "assignee": other
+  "assignee": assignee
   "attorney/seller": other
   "beneficiary/old trustee": other
   "beneficiary/trustee": other
-  "buyer": other
+  "buyer": grantee
   "buyer/public": other
-  "claimant": other
-  "current buyer": other
-  "current seller": other
-  "debtor": other
+  "claimant": creditor
+  "current buyer": grantee
+  "current seller": grantor
+  "debtor": debtor
   "defendant": other
-  "defendant/debtor": other
-  "grantee": other
-  "grantor": other
-  "grantor/signature": other
-  "grantor/trustor": other
-  "leasee": other
-  "leasor": other
-  "lender": other
-  "mortgagee": other
-  "mortgagor": other
-  "new trustee": other
+  "defendant/debtor": debtor
+  "grantee": grantee
+  "grantor": grantor
+  "grantor/signature": grantor
+  "grantor/trustor": grantor
+  "leasee": grantee
+  "leasor": grantor
+  "lender": lender
+  "mortgagee": lender
+  "mortgagor": borrower
+  "new trustee": trustee
   "original grantor": other
   "plaintiff": other
-  "plaintiff/creditor": other
+  "plaintiff/creditor": creditor
   "plat name/public": other
-  "seller": other
-  "seller (signature)": other
+  "seller": grantor
+  "seller (signature)": grantor
+  "seller/attorney": other
   "signature/debtor": other
   "signatures": other
   "subordinator": other
-  "trustee": other
+  "trustee": trustee
   "trustee/old grantor": other
 codes:
   "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Covenant": {name: "Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "Deed": {name: "Deed", doc_type: DEED, grantors: other, grantees: other}
-  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other}
+  "Deed Of Trust": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: other, grantees: other, parties: {"grantor/trustor": borrower}}
   "Discontinuance": {name: "Discontinuance", doc_type: OTHER, grantors: other, grantees: other}
   "Easement": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
   "Federal Tax Lien": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
@@ -87,15 +90,15 @@ codes:
   "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Lien": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
   "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies, parties: {"grantor": borrower, "grantee": lender}}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Notice Of Intent To Forfeit": {name: "Notice Of Intent To Forfeit", doc_type: OTHER, grantors: other, grantees: other}
-  "Notice Of Trustee Sale": {name: "Notice Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Notice Of Trustee Sale": {name: "Notice Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other, parties: {"original grantor": borrower}}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release of Federal Tax Lien": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Resign/appt/sub/ Succ Trustee": {name: "Resign/appt/sub/ Succ Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee, parties: {"new trustee": trustee}}
+  "Resign/appt/sub/ Succ Trustee": {name: "Resign/appt/sub/ Succ Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "Subordination": {name: "Subordination", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "Termination Of Lease": {name: "Termination Of Lease", doc_type: OTHER, grantors: other, grantees: other}
   "Transfer on Death Deed": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}

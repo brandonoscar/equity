@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 79 document types seen in names starting A, M, S and W in
 # 2017, 2020 and 2023 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 5, DEED_OF_TRUST 1, EASEMENT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 54, PARTIAL_RELEASE 3, RELEASE 4, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 2, ASSIGNMENT_OF_RENTS 1, DEED 9, DEED_OF_TRUST 1, EASEMENT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 2, OTHER 46, PARTIAL_RELEASE 3, RELEASE 7, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.okanogan.archive_land_records
 name: "Okanogan County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -116,41 +118,42 @@ codes:
   "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Municipal Lien": {name: "Municipal Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "Municipal Lien Release": {name: "Municipal Lien Release", doc_type: OTHER, grantors: other, grantees: other}
+  "Municipal Lien Release": {name: "Municipal Lien Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Notice": {name: "Notice", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Intent To Forfeit": {name: "Notice Of Intent To Forfeit", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Mining Location": {name: "Notice Of Mining Location", doc_type: OTHER, grantors: other, grantees: other}
   "Notice Of Trustee's Sale": {name: "Notice Of Trustee's Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "Notice Of Trustee's Sale of Commercial Loan(s)": {name: "Notice Of Trustee's Sale of Commercial Loan(s)", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other, parties: {"Trustor": borrower}}
   "Option": {name: "Option", doc_type: OTHER, grantors: other, grantees: other}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release Of Mortgage": {name: "Partial Release Of Mortgage", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Patent": {name: "Patent", doc_type: OTHER, grantors: other, grantees: other}
   "Permit Notice Health District": {name: "Permit Notice Health District", doc_type: OTHER, grantors: other, grantees: other}
-  "Personal Representative's Deed": {name: "Personal Representative's Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Personal Representative's Deed": {name: "Personal Representative's Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor}}
   "Promissory Note": {name: "Promissory Note", doc_type: OTHER, grantors: other, grantees: other}
   "Proof Of Labor": {name: "Proof Of Labor", doc_type: OTHER, grantors: other, grantees: other}
   "Purchaser's Assignment Contract": {name: "Purchaser's Assignment Contract", doc_type: OTHER, grantors: other, grantees: other}
   "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Signature": grantor}}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Release County Lien": {name: "Release County Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "Release Mortgage": {name: "Release Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "Release County Lien": {name: "Release County Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"County Agency": creditor}}
+  "Release Mortgage": {name: "Release Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release Of Lien": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Relinquishment": {name: "Relinquishment", doc_type: OTHER, grantors: other, grantees: other}
-  "Resig/appt Successor Trustee": {name: "Resig/appt Successor Trustee", doc_type: OTHER, grantors: other, grantees: other}
+  "Resig/appt Successor Trustee": {name: "Resig/appt Successor Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "Right Of Way Deed": {name: "Right Of Way Deed", doc_type: OTHER, grantors: other, grantees: other}
   "Road Right-of-way Plans / Agmt": {name: "Road Right-of-way Plans / Agmt", doc_type: OTHER, grantors: other, grantees: other}
   "Satisfaction": {name: "Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Security Agreement": {name: "Security Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Seller's Assignment Contract": {name: "Seller's Assignment Contract", doc_type: OTHER, grantors: other, grantees: other}
-  "Sheriff's Deed": {name: "Sheriff's Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Sheriff's Deed": {name: "Sheriff's Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Sheriff": grantor}}
   "Statutory Warranty Deed": {name: "Statutory Warranty Deed", doc_type: DEED, grantors: other, grantees: other}
   "Subordination Agreement": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "Substitution Of Trustee": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "Termination": {name: "Termination", doc_type: OTHER, grantors: other, grantees: other}
   "Treasurer Lien": {name: "Treasurer Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "Treasurer's Deed": {name: "Treasurer's Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Trustee's Deed": {name: "Trustee's Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Treasurer's Deed": {name: "Treasurer's Deed", doc_type: DEED, grantors: other, grantees: other, parties: {"Treasurer": grantor}}
+  "Trustee's Deed": {name: "Trustee's Deed", doc_type: DEED, grantors: other, grantees: other}
   "Vacation": {name: "Vacation", doc_type: OTHER, grantors: other, grantees: other}
   "Waiver": {name: "Waiver", doc_type: OTHER, grantors: other, grantees: other}
   "Warranty Deed": {name: "Warranty Deed", doc_type: DEED, grantors: other, grantees: other}

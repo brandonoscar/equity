@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 74 document types seen in names starting A, M, S and W in
 # 2017, 2019 and 2021 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 2, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 2, DEED 1, DEED_OF_TRUST 1, EASEMENT 3, EXECUTION 1, LEASE 2, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 39, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 4, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: AFFIDAVIT 2, ASSIGNMENT 3, ASSIGNMENT_OF_RENTS 2, DEED 1, DEED_OF_TRUST 1, EASEMENT 3, EXECUTION 1, LEASE 2, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 39, PARTIAL_RELEASE 3, RELEASE 5, RESTRICTIVE_COVENANT 4, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 2, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.clark.archive_land_records
 name: "Clark County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -138,6 +140,7 @@ codes:
   "OPTION": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REIMBURSEMENT CONTRACT": {name: "REIMBURSEMENT CONTRACT", doc_type: OTHER, grantors: other, grantees: other}

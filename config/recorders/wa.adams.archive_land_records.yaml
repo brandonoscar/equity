@@ -17,7 +17,9 @@
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
 #    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
 #  - typed on 2026-12-22 from the loaded 2016-2025 counts and live party labels: the notice of real estate contract (a memorandum of the contract), the satisfaction of
-#    judgment and the Employment Security liens and releases.
+#    judgment and the Employment Security liens and releases;
+#  - party roles read on 2026-12-23 from live rows: IRS, Trustee, Sellers, Successor Trustee, Lessor and Lessee given their roles; Borrower is other on an
+#    assignment of deed of trust (the index files assigning lenders and borrowers alike under it).
 platform: wa_digital_archives
 source_id: wa.adams.archive_land_records
 name: "Adams County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -58,12 +60,13 @@ party_roles:
   "District": other
   "Grantee": grantee
   "Grantor": grantor
+  "IRS": creditor
   "Landowner": other
   "Legal Owner": other
   "Lender": lender
   "Lender/Owner": other
-  "Lessee": other
-  "Lessor": other
+  "Lessee": grantee
+  "Lessor": grantor
   "Mortgagee": lender
   "Mortgagor": borrower
   "Name of Taxpayer": debtor
@@ -73,15 +76,18 @@ party_roles:
   "Public": other
   "Purchasers": grantee
   "Seller": grantor
+  "Sellers": grantor
   "Signature": other
   "Signature/Seller": grantor
-  "Successor Trustee": other
+  "State of Wash. Employment Sec.": creditor
+  "Successor Trustee": trustee
   "Taxpayer": debtor
+  "Trustee": trustee
 codes:
   "Addendum": {name: "Addendum", doc_type: OTHER, grantors: other, grantees: other}
   "Amendment": {name: "Amendment", doc_type: OTHER, grantors: other, grantees: other}
   "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
-  "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns, parties: {"Borrower": other}}
   "Assignment Of Rents": {name: "Assignment Of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "Certificate/release Of Federal Tax Lien": {name: "Certificate/release Of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Covenant": {name: "Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -94,7 +100,7 @@ codes:
   "Full Reconveyance": {name: "Full Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Lease": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Lien": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "Lien (Employment Security)": {name: "Lien (Employment Security)", doc_type: STATUTORY_LIEN, grantors: other, grantees: other, parties: {"State of Wash. Employment Sec.": creditor}}
+  "Lien (Employment Security)": {name: "Lien (Employment Security)", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "Lis Pendens": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "Memorandum Of Lease": {name: "Memorandum Of Lease", doc_type: LEASE, grantors: other, grantees: other}
   "Mobile Home Title Elimination": {name: "Mobile Home Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
@@ -116,7 +122,7 @@ codes:
   "Release Agreement": {name: "Release Agreement", doc_type: OTHER, grantors: other, grantees: other}
   "Release Of Assignment": {name: "Release Of Assignment", doc_type: OTHER, grantors: other, grantees: other}
   "Release Of Lien": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Release Of Lien (Employment Security)": {name: "Release Of Lien (Employment Security)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, parties: {"State of Wash. Employment Sec.": creditor}}
+  "Release Of Lien (Employment Security)": {name: "Release Of Lien (Employment Security)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release Of Lis Pendens": {name: "Release Of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release Of Mortgage": {name: "Release Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Resignation & Appointment": {name: "Resignation & Appointment", doc_type: OTHER, grantors: other, grantees: other}

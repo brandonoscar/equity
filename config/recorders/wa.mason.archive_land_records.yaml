@@ -5,7 +5,7 @@
 #
 # Drafted on 2026-12-22 from the 39 document types seen in names starting A, M, S and W in
 # 2017, 2021 and 2025 (the archive publishes no type list; a type not seen yet loads as OTHER with an
-# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 3, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, OTHER 13, PARTIAL_RELEASE 2, RELEASE 5, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 1, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
+# unknown_doc_code issue). Mapped by hand: ASSIGNMENT 3, DEED 6, DEED_OF_TRUST 1, EASEMENT 1, JUDGMENT_LIEN 1, LAND_CONTRACT 1, LEASE 1, LIS_PENDENS 1, MODIFICATION 1, MORTGAGE 1, NOTICE_OF_SALE 1, OTHER 7, PARTIAL_RELEASE 3, RELEASE 6, RESTRICTIVE_COVENANT 1, SUBORDINATION 1, SUBSTITUTE_TRUSTEE 3, TAX_LIEN_FEDERAL 1, TRANSFER_ON_DEATH_DEED 1.
 #
 # TODO(Brandon): confirm every mapping. In particular:
 #  - party roles come from the index's own party labels (party_roles; a code's parties: map
@@ -15,7 +15,9 @@
 #  - the index cites no related document, so a release or assignment carries its ref type but
 #    no instrument_ref is written;
 #  - liens: a type is typed only where its name says what lien it is; a bare Lien stays OTHER
-#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry.
+#    (debtor and creditor still read from Debtor and Claimant). No judgment_filings.yaml entry;
+#  - typed on 2026-12-23: labels that spell or abbreviate one another WA archive county already types,
+#    with party roles from live rows (forfeitures, title eliminations and unnamed or district liens stay OTHER).
 platform: wa_digital_archives
 source_id: wa.mason.archive_land_records
 name: "Mason County WA recorded land records (Washington State Archives, Digital Archives)"
@@ -77,7 +79,7 @@ party_roles:
   "Trustee & Beneficiary": other
   "Trustee/Beneficiary": other
 codes:
-  "Appointment Of Suc Trustee": {name: "Appointment Of Suc Trustee", doc_type: OTHER, grantors: other, grantees: other}
+  "Appointment Of Suc Trustee": {name: "Appointment Of Suc Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee, parties: {"New Trustee": trustee}}
   "Assignment": {name: "Assignment", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Assignment Of Deed Of Trust": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "Assignment Of Lease": {name: "Assignment Of Lease", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
@@ -97,22 +99,24 @@ codes:
   "Modification": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
   "Mortgage": {name: "Mortgage", doc_type: MORTGAGE, grantors: other, grantees: other}
   "Nt Disc Trustee Sale": {name: "Nt Disc Trustee Sale", doc_type: OTHER, grantors: other, grantees: other}
-  "Ntc Of Trustee Sale": {name: "Ntc Of Trustee Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "Ntc Of Trustee Sale": {name: "Ntc Of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "Partial Reconveyance": {name: "Partial Reconveyance", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Partial Release": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
+  "Partial Release of Federal Tax Lien": {name: "Partial Release of Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, ref: releases}
   "Quit Claim Deed": {name: "Quit Claim Deed", doc_type: DEED, grantors: other, grantees: other}
   "Real Estate Contract": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "Release": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release of Federal Tax Lien": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Release of Lien": {name: "Release of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Request": {name: "Request", doc_type: OTHER, grantors: other, grantees: other}
+  "Resignation and Appointment of Successor Trustee": {name: "Resignation and Appointment of Successor Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee, parties: {"New Trustee": trustee}}
   "Satisfaction": {name: "Satisfaction", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "Statuatory Warr Deed": {name: "Statuatory Warr Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Statutory Warr Deed": {name: "Statutory Warr Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "Statutory Warranty Fulfillment Deed": {name: "Statutory Warranty Fulfillment Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "Statuatory Warr Deed": {name: "Statuatory Warr Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Statutory Warr Deed": {name: "Statutory Warr Deed", doc_type: DEED, grantors: other, grantees: other}
+  "Statutory Warranty Fulfillment Deed": {name: "Statutory Warranty Fulfillment Deed", doc_type: DEED, grantors: other, grantees: other}
   "Subordination": {name: "Subordination", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
   "Substitution Of Trustee": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
-  "SUBTR/FRCON MULTI": {name: "SUBTR/FRCON MULTI", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBTR/FRCON MULTI": {name: "SUBTR/FRCON MULTI", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "Termination": {name: "Termination", doc_type: OTHER, grantors: other, grantees: other}
   "Title Elimination": {name: "Title Elimination", doc_type: OTHER, grantors: other, grantees: other}
   "Transfer on Death Deed": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
