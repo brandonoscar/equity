@@ -187,7 +187,7 @@ rules:
             ar.cosl.unsold_tax_parcels,
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
-            ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
+            ia.county_sites.sheriff_sales, ia.more_county_sites.sheriff_sales, ia.johnson.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument

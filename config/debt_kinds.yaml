@@ -524,6 +524,7 @@ sources:
   ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
   ky.jefferson.commissioner_sale_results: foreclosure
   ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
+  ia.more_county_sites.sheriff_sales: foreclosure   # 9 others
   ia.johnson.sheriff_sales: foreclosure
   in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
