@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "01-000519",
+   "amount_due": "3,746.41",
+   "assessment": "546,167",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER 33B566 LLC",
+   "property": "TESTOWNER 124D1A"
+  },
+  {
+   "account": "01-000829",
+   "amount_due": "3,925.76",
+   "assessment": "250,200",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER DA643D",
+   "property": "TESTOWNER 86C80A"
+  },
+  {
+   "account": "01-000837",
+   "amount_due": "6,934.49",
+   "assessment": "443,233",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER DA643D",
+   "property": "TESTOWNER 66CFDB"
+  },
+  {
+   "account": "01-002333",
+   "amount_due": "1,954.40",
+   "assessment": "217,800",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER 517E0A",
+   "property": "TESTOWNER C3B666"
+  },
+  {
+   "account": "01-002368",
+   "amount_due": "1,682.47",
+   "assessment": "51,800",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER 1366B2",
+   "property": "TESTOWNER 98CA7F"
+  },
+  {
+   "account": "01-002813",
+   "amount_due": "2,446.38",
+   "assessment": "477,933",
+   "list_as_of": "2026-05-27",
+   "owner": "TESTOWNER EC012C",
+   "property": "TESTOWNER 6ADEE8"
+  }
+ ],
+ "url": "https://www.cecilcountymd.gov/DocumentCenter/View/5971"
+}
