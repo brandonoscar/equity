@@ -108,6 +108,7 @@ rules:
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             ia.benton.delinquent_taxes,
             ia.buchanan.delinquent_taxes,
+            ia.dallas.delinquent_taxes,
             ia.dubuque.delinquent_taxes,
             il.madison.tax_sale_certificates,
             ia.johnson.delinquent_taxes,
