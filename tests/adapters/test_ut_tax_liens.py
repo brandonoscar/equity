@@ -102,4 +102,4 @@ def test_a_page_without_files_or_out_of_order_is_refused() -> None:
     with pytest.raises(UtahLienError, match="lists no file"):
         files("<p>moved</p>")
     with pytest.raises(UtahLienError, match="below its county"):
-        files(files(PAGE.replace("<h3>Fillmore County</h3>", "")))
+        files(PAGE.replace("<h3>Fillmore County</h3>", ""))
