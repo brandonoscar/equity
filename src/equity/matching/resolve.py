@@ -2559,7 +2559,7 @@ STATES: dict[str, dict[str, Any]] = {
                                "mi.grand_traverse.parcels",
                                "mi.bay.parcels",
                                "mi.cass.parcels",
-                               "mi.clinton.parcels"]},
+                               "mi.clinton.parcels", "mi.ypsilanti_township.parcels"]},
     "MO": {"debtors": ["mo.st_louis_county.post_third_sale", "mo.st_louis_city.tax_sales"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
