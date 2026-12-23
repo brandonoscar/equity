@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "amount": "3,837.58",
+   "location": "TESTOWNER 0749A2",
+   "owner": "TESTOWNER FF0910 LLC",
+   "parcel_number": "062 308 809",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "6,342.96",
+   "location": "TESTOWNER 88DC8F",
+   "owner": "TESTOWNER 42B32C LLC",
+   "parcel_number": "127 435 502",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "12,642.66",
+   "location": "TESTOWNER 6C9328",
+   "owner": "TESTOWNER AE41E6",
+   "parcel_number": "094 738 844",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "2,682.02",
+   "location": "TESTOWNER DDF0EC",
+   "owner": "TESTOWNER 38F4D4 INC",
+   "parcel_number": "093 708 817",
+   "subsequent_owner": "TESTOWNER C3F6DE",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "22,626.61",
+   "location": "TESTOWNER AF0DFA",
+   "owner": "TESTOWNER 4B590A CORP",
+   "parcel_number": "075 283 301",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  },
+  {
+   "amount": "4,430.01",
+   "location": "TESTOWNER 6C9DB7",
+   "owner": "TESTOWNER FB9BD8 LLC",
+   "parcel_number": "102 732 203",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-20",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://www.cityofmalden.org/DocumentCenter/View/12115/Sept-17-2026-Notice-of-Taking"
+}

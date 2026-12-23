@@ -1,0 +1,50 @@
+source_id: ma.malden.tax_takings
+state: MA
+county_fips: "25017"   # Middlesex County (Malden)
+# City of Malden Collector of Taxes, notice of tax taking (G.L. c. 60, s. 53) dated September
+# 17, 2026 for a taking set for October 20, 2026: 74 parcels, each with assessed owner, any
+# subsequent owner, property, deed reference, map/block/parcel, fiscal year and tax amount. "The
+# amounts listed below represent only unpaid principal tax": $274,501.22 in all; no grand total
+# is printed. The date is the taking date. Once the Instrument of Taking is recorded the city
+# holds a tax title lien, redeemable until the Land Court forecloses (c. 60, s. 65); the notice
+# does not say which parcels were paid before the taking. Debt kind: tax_lien.
+api: pdf
+url: https://www.cityofmalden.org/DocumentCenter/View/12115/Sept-17-2026-Notice-of-Taking
+header: Map/Block/Parcel
+pdf_engine: pdfminer
+pdf_blocks:
+  columns: '^Map/Block/Parcel'
+  run_sep: ' '
+  start: '^Assessed Owner\(s\)'
+  require: [owner]
+  fields:
+    owner: 'Assessed Owner\(s\):\s*(.+?)\s*(?:Subsequent Owner|Property to be)'
+    subsequent_owner: 'Subsequent Owner\(?s?\)?:\s*(.+?)\s*Property to be'
+    location: 'Property to b\s?e\s+Taken:\s*(.+?)\s*(?:Middlesex|\(|$)'
+    parcel_number: 'Map/Block/Parcel:\s*([0-9 ]+?)\s*Fiscal'
+    tax_year: 'Fiscal\s*Y\s*e?ar\s*(20[0-9]{2}(?: and 20[0-9]{2})?)'
+    amount: 'Tax\s*Amount:\s*\$\s*([0-9,]*\.[0-9]{2})'
+  doc_fields:
+    taking_date: 'NOTIFIED that on (OCTOBER) ([0-9]{1,2}), ([0-9]{4})'
+text_dates: [taking_date]
+append_polls: true
+date_field: taking_date
+uid: [owner, location]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Malden notice of tax taking (G.L. c. 60 s. 53), unpaid principal tax
+amount: amount
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: MALDEN, state_const: MA}   # the parcel
+  - {role: other, name: subsequent_owner}
+  - {role: creditor, const: City of Malden Collector of Taxes, person_names: false}
+# '062 308 809' is MassGIS PROP_ID '062308809' of Malden (TOWN_ID 165): 73 of 74 match.
+parcel: {kind: pin, field: parcel_number, county_fips: "25017", rewrite: {pattern: '^(\S+) (\S+) (\S+) ?(\S*) ?(\S*)$', replace: '165-\1\2\3\4\5'}}
+extra_pii: [location]
+terms:
+  url: https://www.cityofmalden.org/
+  summary: "City of Malden MA Collector of Taxes statutory notice of tax taking, a free PDF, no login, CAPTCHA or fee. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining or bulk copying; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
