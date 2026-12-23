@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADPH": 1260,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER E98086",
+   "ADPZIP": 562710000,
+   "OBJECTID": 1,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER CF620E",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER 0AEBB0",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0040-100"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 2,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 36DFA4",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 328001",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0027-000"
+  },
+  {
+   "ADPH": 695,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER CE5D23",
+   "ADPZIP": 562520000,
+   "OBJECTID": 3,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 7ECBF4",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER C5C6D7",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0029-000"
+  },
+  {
+   "ADPH": 1340,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER E98086",
+   "ADPZIP": 562710000,
+   "OBJECTID": 4,
+   "OWADR1": "TESTOWNER 373738",
+   "OWADR2": "TESTOWNER CA3876",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER 30E439",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0033-000"
+  },
+  {
+   "ADPH": 1265,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER B38A4F",
+   "ADPZIP": 562710000,
+   "OBJECTID": 5,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER AC7AF0",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER 886C5B",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0037-000"
+  },
+  {
+   "ADPH": 610,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER E49DB7",
+   "ADPZIP": 562710000,
+   "OBJECTID": 6,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER D24B4F",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER 6BFE02",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0032-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 7,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 368CC6",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER D12429",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0030-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 8,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 368CC6",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER D12429",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0024-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 9,
+   "OWADR1": "TESTOWNER 144918",
+   "OWADR2": "TESTOWNER FCA8C1",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 062DEA",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0021-100"
+  },
+  {
+   "ADPH": 1485,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER B38A4F",
+   "ADPZIP": 562520000,
+   "OBJECTID": 10,
+   "OWADR1": "TESTOWNER 144918",
+   "OWADR2": "TESTOWNER FCA8C1",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 062DEA",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0023-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 11,
+   "OWADR1": "TESTOWNER 144918",
+   "OWADR2": "TESTOWNER FCA8C1",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 062DEA",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0022-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 12,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER AED886",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 0927D5",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0010-000"
+  },
+  {
+   "ADPH": 1625,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER B38A4F",
+   "ADPZIP": 562520000,
+   "OBJECTID": 13,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 36C329",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER AD1EA5",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0010-100"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 14,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER AED886",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 0927D5",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0007-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 15,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 511A0A",
+   "OWADR3": "                              ",
+   "OWCITY": "BROWNSVILLE              ",
+   "OWNAME": "TESTOWNER 87AF5C",
+   "OWSTAT": "TX",
+   "OWZIPF": 78520,
+   "PIN": "15-0021-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 16,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 7ECBF4",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER C5C6D7",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0031-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 17,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 7ECBF4",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER C5C6D7",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0025-000"
+  },
+  {
+   "ADPH": 635,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER CE5D23",
+   "ADPZIP": 562520000,
+   "OBJECTID": 18,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 332C0F",
+   "OWADR3": "                              ",
+   "OWCITY": "EDEN PRAIRIE             ",
+   "OWNAME": "TESTOWNER 0ACA97 LLC",
+   "OWSTAT": "MN",
+   "OWZIPF": 55346,
+   "PIN": "15-0020-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 19,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 05E837",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER F52CBB INC",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0038-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 20,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER CA3876",
+   "OWADR3": "                              ",
+   "OWCITY": "MURDOCK                  ",
+   "OWNAME": "TESTOWNER E81895",
+   "OWSTAT": "MN",
+   "OWZIPF": 56271,
+   "PIN": "15-0033-100"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 21,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 7ECBF4",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER C5C6D7",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0026-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 22,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 332C0F",
+   "OWADR3": "                              ",
+   "OWCITY": "EDEN PRAIRIE             ",
+   "OWNAME": "TESTOWNER 0ACA97 LLC",
+   "OWSTAT": "MN",
+   "OWZIPF": 55346,
+   "PIN": "15-0028-000"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 23,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER C0F62F",
+   "OWADR3": "TESTOWNER 8FFE7F",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 22681E",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0013-200"
+  },
+  {
+   "ADPH": 0,
+   "ADPHF": "   ",
+   "ADPSDR": "  ",
+   "ADPSNM": "                        ",
+   "ADPZIP": 0,
+   "OBJECTID": 24,
+   "OWADR1": "TESTOWNER 5A9477",
+   "OWADR2": "TESTOWNER 225C5C",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 7B51F6",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0013-100"
+  },
+  {
+   "ADPH": 1710,
+   "ADPHF": "   ",
+   "ADPSDR": "TESTOWNER FC0E28",
+   "ADPSNM": "TESTOWNER E98086",
+   "ADPZIP": 562520000,
+   "OBJECTID": 25,
+   "OWADR1": "                              ",
+   "OWADR2": "TESTOWNER 879E26",
+   "OWADR3": "                              ",
+   "OWCITY": "KERKHOVEN                ",
+   "OWNAME": "TESTOWNER 103DBE",
+   "OWSTAT": "MN",
+   "OWZIPF": 56252,
+   "PIN": "15-0004-000"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/D3VRNSq5Pf3sYZAp/arcgis/rest/services/Swift_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.3556212,
+    45.2275589
+   ]
+  },
+  {
+   "centroid": [
+    -95.3234638,
+    45.2269764
+   ]
+  },
+  {
+   "centroid": [
+    -95.3131984,
+    45.226919
+   ]
+  },
+  {
+   "centroid": [
+    -95.3411047,
+    45.2260505
+   ]
+  },
+  {
+   "centroid": [
+    -95.3587052,
+    45.2355565
+   ]
+  },
+  {
+   "centroid": [
+    -95.3436289,
+    45.235615
+   ]
+  },
+  {
+   "centroid": [
+    -95.3332869,
+    45.2374412
+   ]
+  },
+  {
+   "centroid": [
+    -95.323082,
+    45.2374422
+   ]
+  },
+  {
+   "centroid": [
+    -95.3149545,
+    45.2374216
+   ]
+  },
+  {
+   "centroid": [
+    -95.3106479,
+    45.2374113
+   ]
+  },
+  {
+   "centroid": [
+    -95.3087623,
+    45.2381684
+   ]
+  },
+  {
+   "centroid": [
+    -95.2817302,
+    45.2373068
+   ]
+  },
+  {
+   "centroid": [
+    -95.28518,
+    45.2377294
+   ]
+  },
+  {
+   "centroid": [
+    -95.2714122,
+    45.2352421
+   ]
+  },
+  {
+   "centroid": [
+    -95.3085721,
+    45.2365019
+   ]
+  },
+  {
+   "centroid": [
+    -95.3334097,
+    45.2342572
+   ]
+  },
+  {
+   "centroid": [
+    -95.3232131,
+    45.2342407
+   ]
+  },
+  {
+   "centroid": [
+    -95.31297,
+    45.2341844
+   ]
+  },
+  {
+   "centroid": [
+    -95.3648442,
+    45.229469
+   ]
+  },
+  {
+   "centroid": [
+    -95.3438283,
+    45.2306207
+   ]
+  },
+  {
+   "centroid": [
+    -95.3234104,
+    45.230602
+   ]
+  },
+  {
+   "centroid": [
+    -95.3130989,
+    45.2305514
+   ]
+  },
+  {
+   "centroid": [
+    -95.2768617,
+    45.232037
+   ]
+  },
+  {
+   "centroid": [
+    -95.2714064,
+    45.2291131
+   ]
+  },
+  {
+   "centroid": [
+    -95.2644898,
+    45.2287221
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL) AND (1=1)"
+}

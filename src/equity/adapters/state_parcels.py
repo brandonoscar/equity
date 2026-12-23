@@ -13,6 +13,8 @@ Config keys (see config/states/README.md):
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
            or {first_of: [fields]} (the first non-empty one);
+           mail_full may be {lines: [fields]}: address lines in print order, the last filled one
+           being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -318,6 +320,8 @@ class StateConfig:
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
@@ -345,6 +349,8 @@ class StateConfig:
                 mapped |= {str(x) for x in spec["join"]}
             elif isinstance(spec, dict) and "first_of" in spec:
                 mapped |= {str(x) for x in spec["first_of"]}
+            elif isinstance(spec, dict) and "lines" in spec:
+                mapped |= {str(x) for x in spec["lines"]}
         return tuple(sorted(mapped | set(self.extra_pii)))
 
 
@@ -823,6 +829,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # space-joined; None when all are empty.
             words = [t for f in spec["join"] if (t := _text(attrs.get(str(f))))]
             return " ".join(words) or None
+        if isinstance(spec, dict) and "lines" in spec:
+            return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
         if isinstance(spec, str):
             return attrs.get(spec)
         if isinstance(spec, list):
@@ -1053,9 +1061,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         raw = self._get(a, "mail_full")
         full = _text(raw)
         if full and not (lines or city or zip5):
-            line, city, st, zip5 = parse_full_address(full)
-            if city is None:
-                line, city, st, zip5 = parse_address_lines(str(raw)) or (line, city, st, zip5)
+            line, city, st, zip5 = parse_address_lines(str(raw)) or parse_full_address(full)
             lines = [line]
         if not (lines or city or zip5):
             return None

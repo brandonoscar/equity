@@ -425,6 +425,23 @@ def test_first_of_owner_columns_are_personal_data(tmp_path: Path) -> None:
     assert {"FULL", "SHORT"} <= set(cls.pii_fields)
 
 
+def test_mail_lines_take_the_city_from_the_last_filled_line(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": {"lines": ["A1", "A2", "A3"]}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"A1", "A2", "A3"} <= set(cls.fields) & set(cls.pii_fields)
+    row = {"CO": "061", "OWN": "X"}
+    out = _rows(cls, [
+        {**row, "OID": 1, "PID": "1", "A1": "1 MAIN ST", "A2": "ANYTOWN    MN 56236", "A3": " "},
+        {**row, "OID": 2, "PID": "2", "A1": "C/O Y, LLC", "A2": "2 OAK ST",
+         "A3": "SMALLTOWN, IA 51201"},
+        {**row, "OID": 3, "PID": "3", "A1": "3 ELM ST", "A2": None, "A3": None},
+        {**row, "OID": 4, "PID": "4", "A1": None, "A2": None, "A3": None},
+    ])  # fmt: skip
+    assert [r["norm_key"] for t, r in out if t == "address"] == [
+        "1 MAIN ST|ANYTOWN|MN|56236", "C O Y LLC 2 OAK ST|SMALLTOWN|IA|51201", "3 ELM ST|||",
+    ]  # fmt: skip
+
+
 def test_mail_full_on_separate_lines_gets_its_city(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR"}
     cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))

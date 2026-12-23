@@ -1,0 +1,25 @@
+source_id: mn.yellow_medicine.parcels
+state: MN
+# Yellow Medicine County (MN) Assessor tax parcels on the county's own server (10,775 rows, taxpayer on 10,345,
+# on 2026-12-23, tax year 2026): taxpayer name and address, property address. The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://gis.co.ym.mn.gov/arcgis/rest/services/Assessors/TaxParcels/MapServer/0
+filter: "PARCEL_NUMBER IS NOT NULL"
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "173"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '04-007-3010'
+  owner1: TAXPAYER_NAME      # 'LAST/FIRST & SPOUSE'
+  mail_full: {lines: [TAXPAYER_ADDRESS, TAXPAYER_ADDRESS_2, TAXPAYER_ADDRESS_3, TAXPAYER_ADDRESS_4]}
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP
+value_basis: "No values are mapped: the layer has none. owner1 is the taxpayer of record; the county leaves the separate OWNER_* (fee owner, mostly contracts for deed) block blank on most rows, and it is not mapped."
+terms:
+  url: https://gis.co.ym.mn.gov/arcgis/rest/services/Assessors/TaxParcels/MapServer
+  summary: "Yellow Medicine County (MN) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gis.co.ym.mn.gov/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

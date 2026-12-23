@@ -3,8 +3,7 @@ state: PA
 # Northumberland County (PA) parcels, the county GIS org's 2027 layer (item 'NC_Parcels_2027',
 # 'County-wide address and parcel data'; 51,996 rows on 2026-12-23, all with an owner, 615 without
 # a parcel number and left out by the filter): owner, address, location, land use and assessed values.
-# OWNER_ADDR1/2/3 shift by one when a second owner takes the first line, so only rows whose second
-# line reads 'CITY ST ZIP' get a city and ZIP.
+# OWNER_ADDR1/2/3 shift by one when a second owner or c/o line comes first.
 layer_url: https://services5.arcgis.com/UJc8Z3gzSlWf0msD/arcgis/rest/services/NC_Parcels_2027/FeatureServer/2
 filter: "PARCEL_NO IS NOT NULL AND PARCEL_NO <> ''"
 order_by: OBJECTID
@@ -16,8 +15,7 @@ fields:
   tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
   parcel_id: PARCEL_NO       # '028-00-063-016'
   owner1: OWNER_NAME
-  mail_line1: OWNER_ADDR1
-  mail_city_state_zip: OWNER_ADDR2   # 'SUNBURY PA 17801'
+  mail_full: {lines: [OWNER_ADDR1, OWNER_ADDR2, OWNER_ADDR3]}   # the last filled line is 'SUNBURY PA 17801'
   situs_line1: LOCATION
   situs_state: {const: PA}
   land_value: LAND_ASSESSED_VALUE
