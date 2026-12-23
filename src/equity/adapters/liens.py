@@ -47,7 +47,11 @@ Config keys:
                       Virginia sheriff's overdue tickets by district (equity.adapters.wv_sheriff),
                       or va_treasurer (+ url, accounts: the last account number seen, split_map:
                       see its parcel_id): a Virginia
-                      treasurer's overdue tickets by account (equity.adapters.va_treasurer)
+                      treasurer's overdue tickets by account (equity.adapters.va_treasurer),
+                      or nj_wipp (+ url, town: the municipality code, starts [the first tax
+                      block of each partition], collector: whom the
+                      tax is owed): a New Jersey town's tax sale certificates and overdue
+                      tax (equity.adapters.nj_wipp)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -348,7 +352,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
-from equity.adapters import qpaybill, tax_sale_events, va_treasurer, wv_sheriff
+from equity.adapters import nj_wipp, qpaybill, tax_sale_events, va_treasurer, wv_sheriff
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -384,7 +388,8 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
             "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
             "tn_trustee": ("url", "entity"), "qpaybill": ("url",),
-            "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts")}  # fmt: skip
+            "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts"),
+            "nj_wipp": ("url", "town", "starts", "collector")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 # tn_trustee reads map numbers ending in a letter in these groups: all at once outlasts a run.
 TN_LETTERS = ("ABCD", "EFGH", "IJKL", "MNOP", "QRSTUV", "WXYZ")
@@ -396,11 +401,12 @@ SEARCH_APIS = (
     "qpaybill",
     "wv_sheriff",
     "va_treasurer",
+    "nj_wipp",
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
           "itax": "html", "tn_trustee": "html", "qpaybill": "html",
-          "wv_sheriff": "html", "va_treasurer": "html"}  # fmt: skip
+          "wv_sheriff": "html", "va_treasurer": "html", "nj_wipp": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1294,6 +1300,9 @@ class LienAdapter(Adapter):
         if self.api == "va_treasurer":
             yield from va_treasurer.partitions(int(self.config["accounts"]))
             return
+        if self.api == "nj_wipp":
+            yield from nj_wipp.partitions([str(b) for b in self.config["starts"]])
+            return
         if self.api == "qpaybill":  # by tax year; the running year's bills are not late yet
             this_year = datetime.now(UTC).year
             for y in range(this_year - qpaybill.YEARS, this_year):
@@ -1857,6 +1866,10 @@ class LienAdapter(Adapter):
             search = dict(params)
             found = va_treasurer.export_overdue(
                 self.client, self.base_url, params, split=bool(cfg.get("split_map")))  # fmt: skip
+        elif self.api == "nj_wipp":
+            search = dict(params)
+            town, collector = str(cfg["town"]), str(cfg["collector"])
+            found = nj_wipp.export_debts(self.client, self.base_url, town, params, collector)
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)
