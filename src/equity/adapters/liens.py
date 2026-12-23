@@ -105,8 +105,9 @@ Config keys:
                       reference number that numbers each co-obligor)
   map_fields          file apis: {new field: {field, values: {text: value}}}: a value looked up
                       from field's text (a town name to its SWIS code), blank when not listed
-  ny_sbl_fields       file apis: {new field: field}: a New York print key ('104.00-1-26.5') as
-                      the State's 20-digit SBL (see ny_sbl), blank when it is not one
+  ny_sbl_fields       {new field: field}: a New York print key ('104.00-1-26.5') as
+                      the State's 20-digit SBL (see ny_sbl), blank when it is not one;
+                      ny_sbl_decimal (feature layers): true when its sublot is a decimal
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
@@ -1032,15 +1033,20 @@ NY_PRINT_KEY = re.compile(
 )
 
 
-def ny_sbl(print_key: str) -> str:
+def ny_sbl(print_key: str, decimal: bool = False) -> str:
     """A New York tax map number as printed ('104.00-1-26.5', '95.00-3-27./0001') as the
     State's 20-digit SBL: section 3, subsection 3, block 4, lot 3, sublot 3, suffix 4 digits,
     each filled with zeros on the left. SWIS + SBL is ny.statewide.parcels' SWIS_SBL_ID.
+    decimal: the county's sublot is a decimal fraction, filled on the right ('7.02' is 007 020,
+    '7.2' is 007 200; Oswego), not a count (Schuyler and Ulster: '7.2' is 007 002).
     Spaces are ignored; blank when the text is not a tax map number in that form."""
     m = NY_PRINT_KEY.fullmatch("".join(print_key.split()))
     if not m:
         return ""
-    return "".join((g or "").zfill(n) for g, n in zip(m.groups(), (3, 3, 4, 3, 3, 4), strict=True))
+    parts = [g or "" for g in m.groups()]
+    if decimal:
+        parts[4] = parts[4].ljust(3, "0")
+    return "".join(g.zfill(n) for g, n in zip(parts, (3, 3, 4, 3, 3, 4), strict=True))
 
 
 def _split_lines(lines: list[list[Text]], after: re.Pattern[str]) -> list[list[Text]]:
@@ -2258,6 +2264,10 @@ class LienAdapter(Adapter):
         if split and self.api not in (*FILE_APIS, "listing"):  # split at fetch
             addr = split_address(row.get(split["field"]), str(split.get("form", "comma")))
             row = {**row, **{f"{split['prefix']}{k}": v for k, v in addr.items()}}
+        keys = self.config.get("ny_sbl_fields") or {}
+        if keys and self.api not in FILE_APIS:  # file rows: done at fetch
+            dec = bool(self.config.get("ny_sbl_decimal"))
+            row = {**row, **{n: ny_sbl(str(row.get(f) or ""), dec) for n, f in keys.items()}}
         joins = self.config.get("join_fields") or {}
         if joins:
             row = dict(row)

@@ -1,0 +1,38 @@
+source_id: ny.oswego.tax_foreclosures
+state: NY
+county_fips: "36075"   # Oswego County
+# Oswego County, NY: every property the County took for unpaid taxes and put on its auction list
+# (the map layer behind its auction page; 1,021 on 2026-12-23, deeds to the County 1980 to
+# 2026-04-03, nearly all since 2016; the 2026 list is in it). One DEED per property number, from
+# the owner foreclosed on to the County, dated the County's deed; the deed reference, tax years
+# and the taxes owed ($10.86M in all) stay in the row. The price is not a sale price, so no
+# consideration is written. The County's later sale is ny.oswego.tax_auction_sales. SWIS + the
+# State's SBL (ny_sbl) is the parcel; a tax map number since retired finds none.
+api: arcgis
+layer_url: https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Auction_Properties_(public)/FeatureServer/0
+min_interval_s: 2.5
+order_by: [OBJECTID]
+select: [OBJECTID, copropno, swis, taxmap, addrlocation, findex, fdeed, fdeeddate, ftax, ftaxyear,
+         fowner, apropclass, assessment_tof, sstatus]
+where: "fowner IS NOT NULL AND fowner <> ''"
+date_field: fdeeddate
+single_partition: true
+ny_sbl_fields: {sbl: taxmap}
+ny_sbl_decimal: true   # '07.02' is sublot 020 in the State's layer
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+uid: [copropno]
+doc_type: DEED
+doc_type_raw: Tax foreclosure deed to the County
+parties:
+  - role: grantor
+    name: fowner
+  - {role: grantee, const: County of Oswego, person_names: false}
+extra_pii: [addrlocation]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36075"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=47d1152094bc4892a30713c203bc9e66
+  summary: "Oswego County, NY public hosted feature service, no login, token or fee. The item's licenseInfo (read 2026-12-23) is a disclaimer of warranty and liability; it sets no limit on use, copying or automated access. The County website's Privacy Policy and Terms of Use page covers visitor data only. services3.arcgis.com/robots.txt answers 403 'Invalid URL' (no robots file; RFC 9309: no restriction)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

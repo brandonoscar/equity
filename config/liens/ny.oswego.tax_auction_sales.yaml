@@ -1,0 +1,38 @@
+source_id: ny.oswego.tax_auction_sales
+state: NY
+county_fips: "36075"   # Oswego County
+# Oswego County, NY tax foreclosure auctions, 2020 to 2025: the winning bidder and bid on each
+# property sold (460 on 2026-12-23; the map layer behind the County's auction page). A row that
+# prints the number of the County's deed (148, mostly 2020 and 2021) is a DEED from the County
+# to the bidder. On the rest the list shows the bid but no deed, and a bidder can default, so
+# they are OTHER. Dated by the auction (the deed's date where the list gives no auction date is
+# not read: 11 rows, left out). SWIS + the State's SBL (ny_sbl) is the parcel.
+api: arcgis
+layer_url: https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Auction_Properties_(public)/FeatureServer/0
+min_interval_s: 2.5
+order_by: [OBJECTID]
+select: [OBJECTID, copropno, swis, taxmap, addrlocation, sstatus, sbid, sgrantee, sauctiondate,
+         syear, sdeed, sdeeddate, apropclass]
+where: "sgrantee IS NOT NULL AND sgrantee <> '' AND sauctiondate IS NOT NULL"
+date_field: sauctiondate
+single_partition: true
+ny_sbl_fields: {sbl: taxmap}
+ny_sbl_decimal: true   # '07.02' is sublot 020 in the State's layer
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+uid: [copropno]
+doc_type: {field: sdeed, map: {"": OTHER}, default: DEED}
+doc_type_raw: Tax foreclosure auction sale by the County
+consideration: sbid
+parties:
+  - {role: grantor, const: County of Oswego, person_names: false}
+  - role: grantee
+    name: sgrantee
+extra_pii: [addrlocation]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36075"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=47d1152094bc4892a30713c203bc9e66
+  summary: "Oswego County, NY public hosted feature service, no login, token or fee. The item's licenseInfo (read 2026-12-23) is a disclaimer of warranty and liability; it sets no limit on use, copying or automated access. The County website's Privacy Policy and Terms of Use page covers visitor data only. services3.arcgis.com/robots.txt answers 403 'Invalid URL' (no robots file; RFC 9309: no restriction)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

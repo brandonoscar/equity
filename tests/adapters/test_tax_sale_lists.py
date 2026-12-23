@@ -864,7 +864,26 @@ def test_text_blocks_cut_the_page_text_into_notices() -> None:
     assert loose[2:] == [["2", ""]]
 
 
+def test_oswego_foreclosure_deeds_and_auction_sales() -> None:
+    """The County takes the lot by deed; a winning bid is a deed only once a deed is listed."""
+    taken = [r for t, r in _fixture_rows("ny.oswego.tax_foreclosures") if t == "instrument"]
+    assert taken and {r["doc_type"] for r in taken} == {"DEED"}
+    assert all(r["consideration"] is None for r in taken)
+    rows = _fixture_rows("ny.oswego.tax_auction_sales")
+    sold = [r for t, r in rows if t == "instrument"]
+    assert sold and all(r["consideration"] for r in sold)
+    assert {r["doc_type"] for r in sold} == {"OTHER"}
+    cfg = load_lien_config(LIENS_DIR / "ny.oswego.tax_auction_sales.yaml")
+    adapter = lien_adapter_for(cfg)()
+    assert adapter._doc_type({"sdeed": "R-2020-000001"}) == "DEED"
+    assert adapter._doc_type({"sdeed": None}) == "OTHER"
+    lots = [r["parcel_uid"] for t, r in rows if t == "instrument_parcel"]
+    assert len(lots) == len(sold)
+
+
 def test_ny_sbl_and_map_fields() -> None:
+    assert ny_sbl("313.05-01-07.02", decimal=True) == "31300500010070200000"
+    assert ny_sbl("313.05-01-07.2", decimal=True) == "31300500010072000000"
     assert ny_sbl("104.00-1-26.5") == "10400000010260050000"
     assert ny_sbl("95.00-3-27./0001") == "09500000030270000001"
     assert ny_sbl("033.300-0001-002.000-0000") == "03330000010020000000"

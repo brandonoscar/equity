@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1620). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1622). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -46,7 +46,7 @@ Cost model as the source rows state it: free (1620). Adapters never log in or pa
 | NJ | 21 | 21 | 64 | 9 | parcels (1), recorder (4), court (18), tax (41) | parcels (1), sales (1), tax (2), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
-| NY | 62 | 11 | 45 | 51 | recorder (3), sales (1), court (2), tax (16), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 12 | 47 | 51 | recorder (3), sales (1), court (2), tax (18), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
@@ -1127,6 +1127,8 @@ Cost model as the source rows state it: free (1620). Adapters never log in or pa
 | Onondaga County | 36067 | Other | `ny.syracuse.unfit_properties` | arcgis | free | by hand |  |  |  |  |  |
 | Onondaga County | 36067 | Other | `ny.syracuse.vacant_properties` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Orleans County | 36073 | Recorder index | `ny.orleans.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Oswego County | 36075 | Tax | `ny.oswego.tax_auction_sales` | arcgis | free | every 168 h, listing |  |  |  |  |  |
+| Oswego County | 36075 | Tax | `ny.oswego.tax_foreclosures` | arcgis | free | every 168 h, listing |  |  |  |  |  |
 | Schuyler County | 36097 | Tax | `ny.schuyler.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Tompkins County | 36109 | Tax | `ny.tompkins.foreclosure_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Ulster County | 36111 | Tax | `ny.ulster.tax_foreclosure_petition` | bulk | free | every 168 h, listing |  |  |  |  |  |
