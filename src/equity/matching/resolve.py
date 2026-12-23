@@ -2740,7 +2740,8 @@ STATES: dict[str, dict[str, Any]] = {
 # layer keys its parcels), read as that run's deeds. docs/sources/sale-prices.md lists them.
 COUNTY_LAST_SALES: dict[str, list[str]] = {
     "AK": ["ak.anchorage.last_sale"],
-    "AL": ["al.morgan.last_sale", "al.tuscaloosa.last_sale"],
+    "AL": ["al.morgan.last_sale", "al.tuscaloosa.last_sale", "al.cullman.last_sale",
+           "al.marshall.last_sale", "al.talladega.last_sale"],
     "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale", "ga.newton.last_sale"],
     "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
     "IL-COUNTIES": ["il.macoupin.last_sale"],
@@ -2781,7 +2782,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
                     "va.chesterfield.last_sale", "va.fauquier.last_sale", "va.henrico.last_sale",
                     "va.roanoke_county.last_sale", "va.spotsylvania.last_sale",
-                    "va.danville_city.last_sale"],
+                    "va.danville_city.last_sale", "va.lynchburg_city.last_sale"],
     "WA": ["wa.thurston.last_sale"],
 }  # fmt: skip
 # Sales histories (every sale, not only the latest) the same runs read as deeds.

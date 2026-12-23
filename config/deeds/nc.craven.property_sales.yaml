@@ -9,8 +9,7 @@ county_fips: "37049"
 api: arcgis
 layer_url: https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/MapServer/27
 where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
-partition: oid
-oid_window: 100000
+single_partition: true   # a deed listed twice far apart in the table must merge
 order_by: [STREFN]
 select: [STREFN, STPRIO, SALE_DATE, STBOOK, STPAGE, STSNM1, STSNM2, STBNM1, STBNM2, STPRIC, STSTYP]
 date_field: SALE_DATE

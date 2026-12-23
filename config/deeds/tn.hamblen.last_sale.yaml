@@ -1,0 +1,28 @@
+source_id: tn.hamblen.last_sale
+state: TN
+county_fips: "47063"
+# Hamblen County TN parcel layer (the layer tn.hamblen.parcels reads; 30,983 rows, 30,983 with
+# V_SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. V_SALEDATE is
+# M/D/YYYY text. V_DEEDBKPG is the deed book and page. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 47063-<GISLINK>: the tn.hamblen.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer/0
+where: "V_SALEDATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, GISLINK, V_SALEDATE, V_PRICE, V_DEEDBKPG]
+date_field: V_SALEDATE
+date_format: {V_SALEDATE: mdy}
+single_partition: true
+uid: [GISLINK, V_SALEDATE]
+doc_type: DEED
+doc_type_raw: Hamblen County TN assessor last sale
+consideration: V_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GISLINK, county_fips: "47063"}   # = tn.hamblen.parcels parcel_id
+terms:
+  url: https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer
+  summary: "Morristown-Hamblen GIS (the City of Morristown and Hamblen County's joint GIS) public ArcGIS Server, no login, token or fee; service copyrightText 'Hamblen County, MHGIS'; service and layer descriptions empty, no licence, use-constraint, redistribution or disclaimer text (read 2026-12-22). The MHGIS ArcGIS Online organization's parcel-related items carry no licence text; www.mh-gis.com did not answer on 2026-12-22. services.mh-gis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

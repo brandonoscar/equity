@@ -240,6 +240,52 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | WA | `wa.cowlitz.parcel_sales` | `wa.cowlitz.parcels` | 10,959 sales | `SaleDate` | `SalePrice` | excise number | none | none yet |
 | WA | `wa.spokane.property_sales` | `wa.spokane.parcels` | about 153,000 sales, 2015 on | `document_date` | `gross_sale_price` | excise affidavit number | none | `WA` |
 | NC | `nc.forsyth.property_sales` | `nc.statewide.parcels` | 82,707 transfers since 2021 | `XFER_XFERDATE` | `XFER_SALEPRICE` | book, page | none | `NC` |
+| AL | `al.colbert.last_sale` | `al.colbert.parcels` | 24,100 (43,381) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
+| AL | `al.cullman.last_sale` | `al.cullman.parcels` | 55,986 (63,048) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | `AL` |
+| AL | `al.franklin.last_sale` | `al.franklin.parcels` | 23,063 (23,536) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
+| AL | `al.lawrence.last_sale` | `al.lawrence.parcels` | 19,782 (25,218) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
+| AL | `al.marshall.last_sale` | `al.marshall.parcels` | 50,445 (62,183) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | `AL` |
+| AL | `al.talladega.last_sale` | `al.talladega.parcels` | 50,270 (58,013) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | `AL` |
+| AL | `al.winston.last_sale` | `al.winston.parcels` | 27,578 (31,459) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
+| AL | `al.calhoun.last_sale` | `al.calhoun.parcels` | 57,504 (75,194) | `SALE_DATE` (date field) | `SALE_PRICE` | `LAST_DEED_BOOK`, `LAST_DEED_PAGE`, `GOOD_SALE` | none | none yet |
+| AL | `al.st_clair.last_sale` | `al.st_clair.parcels` | 53,941 (61,242) | `SALE_DATE` (date field) | `SALE_PRICE` | `LAST_DEED_`, `LAST_DEED1`, `GOOD_SALE` | none | none yet |
+| AL | `al.hale.last_sale` | `al.hale.parcels` | 15,576 (16,418) | `DEED_DATE` (date field) | none | `DEED_BOOK`, `DEED_PAGE` | none | none yet |
+| MI | `mi.mason.last_sale` | `mi.mason.parcels` | 18,503 (24,760) | `LatestSale` (date field) | `SalePrice` | `Liberpage` | `Grantor` | none yet |
+| MI | `mi.oceana.last_sale` | `mi.oceana.parcels` | 13,415 (26,672) | `SaleDate` (date field) | `SalePrice` | `Liber_Page` | `Grantor` | none yet |
+| MI | `mi.manistee.last_sale` | `mi.manistee.parcels` | 15,677 (24,693) | `lastSaleDa` (date field) | `lastSalePr` | none | none | none yet |
+| VA | `va.halifax.last_sale` | `va.halifax.parcels` | 37,676 (38,209) | `SALE_DATE_1` (MMDDYYYY text) | `SALE_PRICE_1` | `BOOK_PAGE_1`, `VALIDITY_CODE_1` | none | none yet |
+| VA | `va.lynchburg_city.last_sale` | `va.lynchburg_city.parcels` | 32,166 (32,621) | `Sale1dt` (date field) | `Sale1Amt` | none | `Grantor1` | `VA-COUNTIES` |
+| VA | `va.campbell.last_sale` | `va.campbell.parcels` | 34,886 (37,742) | `SALE1D` (date field) | `SALE1AMT` | `INSTRUMENT` | `GRANTOR1` | none yet |
+| LA | `la.de_soto.last_sale` | `la.de_soto.parcels` | 36,008 (42,019) | `SaleDate` (date field) | `SalesPrice` | `DeedNumber`, `Book`, `Page`, `Qualified` | none | none yet |
+| LA | `la.terrebonne.last_sale` | `la.terrebonne.parcels` | 54,451 (55,552) | `SaleDate` (date field) | `SalesPrice` | `DeedNumber`, `Book`, `Page`, `Qualified` | none | none yet |
+| NM | `nm.lea.last_sale` | `nm.lea.parcels` | 42,415 (44,036) | `GPRDAT` (YYYYMMDD) | none | none | none | none yet |
+| PA | `pa.wyoming.last_sale` | `pa.wyoming.parcels` | 16,564 (16,796) | `Sale_Date` (date field) | `Sale_Price` | `Deed_Book_` | none | none yet |
+| PA | `pa.juniata.last_sale` | `pa.juniata.parcels` | 13,523 (13,624) | `Sale_Date` (date field) | `Sale_Price` | `Deed_Book`, `Deed_Page`, `Instrument` | `Grantor` | none yet |
+| PA | `pa.potter.last_sale` | `pa.potter.parcels` | 16,035 (17,702) | `Sale_Date` (date field) | `Sale_Amount` | `Deed_Book`, `Deed_Page` | none | none yet |
+| PA | `pa.tioga.last_sale` | `pa.tioga.parcels` | 26,848 (27,291) | `SLH_SALE_DATE` (date field) | `SLH_PRICE` | `SLH_BOOK_PG`, `SLH_INSTRUMENT`, `SLH_QUALIFIED` | none | none yet |
+| PA | `pa.union.last_sale` | `pa.union.parcels` | 20,246 (20,403) | `SALE_DATE` (M/D/YYYY text) | `PRICE` | `BOOK`, `PAGE` | none | none yet |
+| KS | `ks.montgomery.last_sale` | `ks.montgomery.parcels` | 5,468 (23,124) | `SaleDate` (date field) | `SalePrice` | `Book`, `Page`, `ValidSale` | none | none yet |
+| KS | `ks.doniphan.last_sale` | `ks.doniphan.parcels` | 6,614 (7,894) | `SaleDate` (date field) | `Price` | `Book`, `Page`, `TransferValidityDesc` | none | none yet |
+| KS | `ks.republic.last_sale` | `ks.republic.parcels` | 6,277 (7,279) | `SaleDate` (date field) | `Price` | `Book`, `Page`, `TransferValidityDesc` | none | none yet |
+| KY | `ky.laurel.last_sale` | `ky.laurel.parcels` | 31,931 (33,020) | `Sale1Date` (M/D/YYYY text) | `Sale1Price` | `Deed`, `Sale1Reason` | none | none yet |
+| TX | `tx.jefferson.last_sale` | `tx.jefferson.parcels` | 128,635 (128,635) | `deed_dt` (text) | none | `deed_type_cd`, `deed_num`, `deed_book_page` | `grantor_cv` | none yet |
+| TX | `tx.grayson.last_sale` | `tx.grayson.parcels` | 92,411 (93,899) | `DeedDate` (M/D/YYYY text) | none | `DeedVolume`, `DeedPage`, `DeedNumber` | none | none yet |
+| TX | `tx.denton.last_sale` | `tx.denton.parcels` | 361,845 (387,777) | `deedDt` (YYYYMMDD) | none | `instrumentNum`, `page`, `deedType` | none | none yet |
+| SC | `sc.barnwell.last_sale` | `sc.barnwell.parcels` | 16,586 (16,761) | `Instrmnt_Dt_YYYYMMDD` (YYYYMMDD) | none | `Deed_Book`, `Deed_Page`, `True_Sale_Code` | none | none yet |
+| SC | `sc.hampton.last_sale` | `sc.hampton.parcels` | 14,031 (15,985) | `Instrmnt_Dt` (YYYYMMDD) | none | `Deed_Book`, `Deed_Page`, `True_Sale` | none | none yet |
+| ND | `nd.bismarck.last_sale` | `nd.bismarck.parcels` | 27,636 (27,636) | `SALE_DATE` (text) | `SALE_PRICE` | none | none | none yet |
+| IN | `in.allen.last_sale` | `in.allen.parcels` | 161,488 (166,726) | `TransferDate` (date field) | none | none | none | none yet |
+| MO | `mo.callaway.last_sale` | `mo.callaway.parcels` | 25,559 (26,674) | `SALE_DATE` (date field) | `SALE_AMOUNT` | `RECORDING`, `SALE_TYPE` | `SELLER` | none yet |
+| MO | `mo.warren.last_sale` | `mo.warren.parcels` | 26,978 (27,295) | `SALE_DATE` (date field) | `SALE_AMOUNT` | `RECORDING`, `SALE_TYPE` | `SELLER` | none yet |
+| MO | `mo.cedar.last_sale` | `mo.cedar.parcels` | 11,757 (12,620) | `SALE_DATE` (date field) | `SALE_AMOUNT` | `RECORDING`, `SALE_TYPE` | `SELLER` | none yet |
+| MO | `mo.macon.last_sale` | `mo.macon.parcels` | 13,576 (13,864) | `SALE_DATE` (date field) | `SALE_AMOUNT` | `RECORDING`, `SALE_TYPE` | `SELLER` | none yet |
+| MO | `mo.pulaski.last_sale` | `mo.pulaski.parcels` | 19,409 (20,158) | `SALEDATE` (date field) | `SALEAMT` | `RECORDING` | none | none yet |
+| MO | `mo.livingston.last_sale` | `mo.livingston.parcels` | 10,824 (10,884) | `SALEDATE` (date field) | `SALEAMT` | `RECORDING` | none | none yet |
+| MO | `mo.ralls.last_sale` | `mo.ralls.parcels` | 9,432 (9,540) | `SALEDATE` (date field) | `SALEAMT` | `RECORDING` | none | none yet |
+| MO | `mo.atchison.last_sale` | `mo.atchison.parcels` | 5,789 (6,179) | `REALDATA_SALEDATE` (date field) | `REALDATA_SALEAMT` | `REALDATA_RECORDING` | none | none yet |
+| TN | `tn.sevier.last_sale` | `tn.sevier.parcels` | 84,257 (86,193) | `SALEDATE` (date field) | `PRICE` | `DEED_BOOK`, `DEED_PAGE`, `TYPEINSTR` | none | none yet |
+| TN | `tn.hamblen.last_sale` | `tn.hamblen.parcels` | 30,983 (30,983) | `V_SALEDATE` (M/D/YYYY text) | `V_PRICE` | `V_DEEDBKPG` | none | none yet |
+| OR | `or.baker.last_sale` | `or.baker.parcels` | 16,682 (16,682) | `SALEDATE` (YYYYMMDD) | `SALEPRICE` | none | none | none yet |
 
 ## Added in batch 1
 
