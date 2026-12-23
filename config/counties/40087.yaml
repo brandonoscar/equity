@@ -1,0 +1,35 @@
+source_id: ok.mcclain.parcels
+state: OK
+# McClain County (OK) parcels as published by the City of Newcastle (item 'County_Parcels', 'based
+# upon data from the County dated May 13 2026'; 28,158 rows on 2026-12-23): owner, mailing address,
+# property address, market values, class and deed book/page. The filter drops shapes with no
+# account. Property addresses print a five-digit house number ('00304 NE 10TH ST').
+layer_url: https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0
+filter: "account IS NOT NULL AND account NOT IN ('', ' ')"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: account         # assessor account '440010784'
+  owner1: ownername          # 'LAST FIRST  SPOUSE'
+  mail_line1: address1       # blank on most rows
+  mail_line2: address2
+  mail_city_state_zip: {join: [citystate, zipcode]}   # 'NORMAN OK' + '73072-'
+  situs_line1: situs
+  situs_state: {const: OK}
+  land_value: landvalue
+  bldg_value: imprvalue
+  total_value: totalvalue
+  deed_ref: bookpage         # '2637-0420'
+  land_use_code: propclass   # 'UR' urban residential, 'RR' rural residential
+deed_ref_pattern: '^\s*(?P<book>\d+)-(?P<page>\d+)\s*$'
+value_basis: "totalvalue is the assessor's fair cash (market) value; capland / capimpr / totalcap are the capped taxable values and are not mapped. The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1158300946b0408f8f249bdaf8a6e377
+  summary: "City of Newcastle (OK) ArcGIS Online organization; credits: McClain County, Oklahoma, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

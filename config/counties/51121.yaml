@@ -1,0 +1,34 @@
+source_id: va.montgomery.parcels
+state: VA
+# Montgomery County (VA) tax parcels on the county's own server (item 'Parcels_Public', 'Public view
+# for Tax Parcels in Montgomery County'; 45,830 rows on 2026-12-23, all with an owner): owner,
+# mailing address, site address, values, deed reference and building class. The deed book is the
+# year and the page the instrument number for recent deeds ('2017' / '008399').
+layer_url: https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer/1
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_ID       # county parcel id '029820' (TAX_MAP_ID is the map number, with embedded spaces)
+  owner1: OWNER1
+  mail_line1: MAIL_ADD1
+  mail_city_state_zip: MAIL_ADD2   # 'CHRISTIANSBURG VA 24073'
+  situs_line1: SITE_ADD1
+  situs_city: SITE_ADD2
+  situs_state: {const: VA}
+  land_value: NLAND_VALU
+  bldg_value: NBLDG_VALU
+  total_value: NTOTAL_VAL    # the numeric copies of LAND_VALUE / BLDG_VALUE / TOTAL_VALU ('$188,800.00')
+  deed_book: DEEDBOOK
+  deed_page: DEEDPAGE
+  land_use_desc: EX_CLASSD   # 'Single Family Urban'
+value_basis: "NTOTAL_VAL is the Commissioner of the Revenue's fair market value (Virginia assesses at 100%). The layer states no roll year, so it is dated by retrieval. LANDUSE_VA (use value) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a5efb37d00d546b4bb8734bbe2af81a7
+  summary: "Montgomery County (VA) GIS public ArcGIS Server, no login, token or fee. Licence on the item (read 2026-12-23): 'for reference purposes only ... not to be construed or used as a legal or official determination ...', with a warranty and liability disclaimer; no resale, redistribution or automated-access clause. maps.montva.com/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

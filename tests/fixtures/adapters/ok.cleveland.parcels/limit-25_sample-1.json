@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ACCOUNT": "R0000063",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "9092 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068-2058",
+   "LOCATIONADDRESS": "8204 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73072",
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER C78DE8",
+   "OWNER2": "TESTOWNER A1BBA9"
+  },
+  {
+   "ACCOUNT": "R0070693",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "390 TEST ST",
+   "BILLING_CITY": "Oklahoma City",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73112-8220",
+   "LOCATIONADDRESS": null,
+   "LOCATIONCITY": null,
+   "LOCATIONZIP": null,
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER 60DDED",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0071456",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "6445 TEST ST",
+   "BILLING_CITY": "SPENCER",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73084",
+   "LOCATIONADDRESS": "7618 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER 9EA835",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0022344",
+   "ACCOUNT_TYPE": "Commercial",
+   "BILLING_ADDRESS1": "2211 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73026-4114",
+   "LOCATIONADDRESS": "7365 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73071",
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 1B20D6 LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0074479",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "3270 TEST ST",
+   "BILLING_CITY": "Lexington",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73051-5602",
+   "LOCATIONADDRESS": "1171 TEST ST",
+   "LOCATIONCITY": "LEXINGTON",
+   "LOCATIONZIP": "73051",
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER 33D093",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0140380",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "2063 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068",
+   "LOCATIONADDRESS": "6797 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER 597004",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0072708",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "1179 TEST ST",
+   "BILLING_CITY": "Lexington",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73051-6119",
+   "LOCATIONADDRESS": "2698 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER A3BF9A",
+   "OWNER2": "TESTOWNER F49200"
+  },
+  {
+   "ACCOUNT": "R0070742",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "5445 TEST ST",
+   "BILLING_CITY": "Glendale",
+   "BILLING_STATE": "CO",
+   "BILLING_ZIPCODE": "80246-1930",
+   "LOCATIONADDRESS": "1654 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER 8C676B LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0071372",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "4036 TEST ST",
+   "BILLING_CITY": "Noble",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068-0784",
+   "LOCATIONADDRESS": "7094 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER 6D7C73",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0071440",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "3769 TEST ST",
+   "BILLING_CITY": "Noble",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068-0677",
+   "LOCATIONADDRESS": "2708 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER C6464E",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0071440",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "3133 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068",
+   "LOCATIONADDRESS": "2708 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER 27C42A",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0175033",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "1355 TEST ST",
+   "BILLING_CITY": "NORMAN",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73026",
+   "LOCATIONADDRESS": "566 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73026",
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER F42386",
+   "OWNER2": "TESTOWNER 92E6CD"
+  },
+  {
+   "ACCOUNT": "R0138803",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "4457 TEST ST",
+   "BILLING_CITY": "Moore",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73160-5619",
+   "LOCATIONADDRESS": "8540 TEST ST",
+   "LOCATIONCITY": "MOORE",
+   "LOCATIONZIP": "73160",
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER FC9B80",
+   "OWNER2": "TESTOWNER 2CD24F"
+  },
+  {
+   "ACCOUNT": "R0070768",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "1687 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73071-1435",
+   "LOCATIONADDRESS": "5381 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER B9917C",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0043736",
+   "ACCOUNT_TYPE": "Commercial",
+   "BILLING_ADDRESS1": "3104 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73069-4157",
+   "LOCATIONADDRESS": "8165 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73069",
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER 5D66CE LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0072534",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "1982 TEST ST",
+   "BILLING_CITY": "NORMAN",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73069",
+   "LOCATIONADDRESS": "2472 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER F35FC5 LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0072491",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "8807 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068-0122",
+   "LOCATIONADDRESS": "8010 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER 670287",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0038274",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "8333 TEST ST",
+   "BILLING_CITY": "NORMAN",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73069",
+   "LOCATIONADDRESS": "2989 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73072",
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER 7E2132",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0043735",
+   "ACCOUNT_TYPE": "Commercial",
+   "BILLING_ADDRESS1": "3104 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73069-4157",
+   "LOCATIONADDRESS": "1338 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73069",
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 5D66CE LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0070889",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "4778 TEST ST",
+   "BILLING_CITY": "Noble",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068-6911",
+   "LOCATIONADDRESS": "873 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER 7B81C2",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0025538",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "579 TEST ST",
+   "BILLING_CITY": "NORMAN",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73026",
+   "LOCATIONADDRESS": "5079 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73026",
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER 36B10B",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0072493",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "8336 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068",
+   "LOCATIONADDRESS": "2300 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER A6FD8D",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0071382",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "2500 TEST ST",
+   "BILLING_CITY": "NOBLE",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73068",
+   "LOCATIONADDRESS": "8259 TEST ST",
+   "LOCATIONCITY": "NOBLE",
+   "LOCATIONZIP": "73068",
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER FE9F35",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0022460",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "554 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73072-2307",
+   "LOCATIONADDRESS": "5543 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73072",
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 183E03 LLC",
+   "OWNER2": null
+  },
+  {
+   "ACCOUNT": "R0027986",
+   "ACCOUNT_TYPE": "Residential",
+   "BILLING_ADDRESS1": "3506 TEST ST",
+   "BILLING_CITY": "Norman",
+   "BILLING_STATE": "OK",
+   "BILLING_ZIPCODE": "73072-7621",
+   "LOCATIONADDRESS": "6504 TEST ST",
+   "LOCATIONCITY": "NORMAN",
+   "LOCATIONZIP": "73072",
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER 62CFCB",
+   "OWNER2": null
+  }
+ ],
+ "layer": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/Cleveland_County_Ownership_October_2023/FeatureServer/28",
+ "shapes": [
+  {
+   "centroid": [
+    -97.4131486,
+    35.154257
+   ]
+  },
+  {
+   "centroid": [
+    -97.2095115,
+    35.1350339
+   ]
+  },
+  {
+   "centroid": [
+    -97.2669811,
+    35.1318306
+   ]
+  },
+  {
+   "centroid": [
+    -97.414321,
+    35.1758931
+   ]
+  },
+  {
+   "centroid": [
+    -97.1564278,
+    35.0624052
+   ]
+  },
+  {
+   "centroid": [
+    -97.3113086,
+    35.1173321
+   ]
+  },
+  {
+   "centroid": [
+    -97.2171262,
+    35.1026764
+   ]
+  },
+  {
+   "centroid": [
+    -97.2472557,
+    35.1317516
+   ]
+  },
+  {
+   "centroid": [
+    -97.2485104,
+    35.131667
+   ]
+  },
+  {
+   "centroid": [
+    -97.2664118,
+    35.1326058
+   ]
+  },
+  {
+   "centroid": [
+    -97.2664118,
+    35.1326058
+   ]
+  },
+  {
+   "centroid": [
+    -97.228979,
+    35.3122845
+   ]
+  },
+  {
+   "centroid": [
+    -97.4830657,
+    35.35652
+   ]
+  },
+  {
+   "centroid": [
+    -97.2440996,
+    35.1322441
+   ]
+  },
+  {
+   "centroid": [
+    -97.469478,
+    35.2026355
+   ]
+  },
+  {
+   "centroid": [
+    -97.2384576,
+    35.1179892
+   ]
+  },
+  {
+   "centroid": [
+    -97.330936,
+    35.1170813
+   ]
+  },
+  {
+   "centroid": [
+    -97.4518388,
+    35.2077552
+   ]
+  },
+  {
+   "centroid": [
+    -97.4692243,
+    35.2034578
+   ]
+  },
+  {
+   "centroid": [
+    -97.176207,
+    35.1226562
+   ]
+  },
+  {
+   "centroid": [
+    -97.348167,
+    35.1900362
+   ]
+  },
+  {
+   "centroid": [
+    -97.3309308,
+    35.1179783
+   ]
+  },
+  {
+   "centroid": [
+    -97.2513834,
+    35.1316938
+   ]
+  },
+  {
+   "centroid": [
+    -97.4776869,
+    35.1936845
+   ]
+  },
+  {
+   "centroid": [
+    -97.4517112,
+    35.1784168
+   ]
+  }
+ ],
+ "where": "1=1"
+}

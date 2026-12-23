@@ -176,6 +176,16 @@ def parse_full_address(text: str) -> tuple[str, str | None, str | None, str | No
             m.group("st").upper(), m.group("zip"))  # fmt: skip
 
 
+def parse_address_lines(text: str) -> tuple[str, str, str | None, str | None] | None:
+    """An address printed on separate lines, the last of them 'CITY, ST 12345[-6789]'
+    ('PO BOX 100 \\nALTO, NM 88312') -> (line, city, state, zip5). None for any other layout."""
+    lines = [" ".join(x.split()) for x in text.splitlines() if x.strip()]
+    if len(lines) < 2:
+        return None
+    city, st, zip5 = parse_city_state_zip(lines[-1])
+    return (" ".join(lines[:-1]), city, st, zip5) if city else None
+
+
 _ZIP = re.compile(r"^\s*(\d{5})")
 _TRAILING_ZIP = re.compile(r"^(?P<rest>.*?)\s+(?P<zip>\d{5})(?:-\d{4})?\s*$")
 # USPS Publication 28 street suffixes (abbreviation and full word), and what may follow the
@@ -1038,9 +1048,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         csz = _text(self._get(a, "mail_city_state_zip"))
         if csz and not (city or zip5):
             city, st, zip5 = parse_city_state_zip(csz)
-        full = _text(self._get(a, "mail_full"))
+        raw = self._get(a, "mail_full")
+        full = _text(raw)
         if full and not (lines or city or zip5):
             line, city, st, zip5 = parse_full_address(full)
+            if city is None:
+                line, city, st, zip5 = parse_address_lines(str(raw)) or (line, city, st, zip5)
             lines = [line]
         if not (lines or city or zip5):
             return None

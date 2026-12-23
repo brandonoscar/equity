@@ -1,0 +1,27 @@
+source_id: ks.harper.parcels
+state: KS
+# Harper County (KS) parcels joined to the appraiser's owner table, the county GIS org's public view
+# (item 'Harper_Owner view'; 7,174 rows on 2026-12-23, all with an owner, data last edited 2026-09):
+# owner, mailing address, property address and the 2024 final appraised values.
+layer_url: https://services6.arcgis.com/GKq4RnDdbsaLi3mo/arcgis/rest/services/Harper_Owner_view/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "077"}
+fields:
+  tax_year: TaxYr1           # 2024 on every row
+  parcel_id: PID             # '1362403002003000' (KSPID adds the county number 039)
+  owner1: OWNER1
+  mail_full: PartyAddress    # lines: street, then 'ANTHONY, KS 67003'
+  situs_full: PropertyAddress   # '711 N KANSAS AVE, Anthony, KS  67003'
+  land_value: FinalLand
+  bldg_value: FinalBuilding
+  total_value: FinalTotal
+value_basis: "FinalTotal is the county appraiser's final appraised value for TaxYr1 (fair market value; agricultural land at its use value)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=41138ba1dc8e4121a3d4aefcd058e898
+  summary: "Harper County (KS) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23). K.S.A. 45-230 bars using names and addresses from public records to sell to the people listed. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

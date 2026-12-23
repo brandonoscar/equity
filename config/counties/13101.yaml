@@ -1,0 +1,32 @@
+source_id: ga.echols.parcels
+state: GA
+# Echols County (GA) tax parcels as published by the Southern Georgia Regional Commission (item 'Echols
+# Tax Parcels', 'last updated 6/23/2026'; 2,206 rows on 2026-12-23): owner, mailing address, property
+# address and current value.
+layer_url: https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/Echols_Tax_Parcels/FeatureServer/11
+filter: "PARCEL_NO IS NOT NULL AND PARCEL_NO NOT IN ('', ' ')"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "101"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NO       # '028A   043A'
+  owner1: LASTNAME           # the full owner string despite the name
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP_1
+  situs_line1: {join: [HOUSE_NO, STREET_NAM]}   # no street type; vacant land prints house number 0
+  situs_state: {const: GA}
+  total_value: CURR_VAL
+  homestead: {lookup: [HOMEEXEMPT], codes: {S1: 'Y', S4: 'Y', S5: 'Y'}}   # Georgia DOR homestead codes (S1 regular, S4 elderly, S5 disabled veteran); S0 = none, not recorded
+value_basis: "CURR_VAL is the assessor's current fair market value (Georgia taxes 40% of it). The layer states no digest year, so it is dated by retrieval (extract of June 2026). HISTVAL1-3 are earlier years and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3ffe517e2fcc45e489427365a3deba46
+  summary: "Southern Georgia Regional Commission (public regional commission) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
