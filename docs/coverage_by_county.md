@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1552). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1556). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1552). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 9 | 38 | 51 | recorder (3), court (3), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 30 | 89 | 3 | parcels (18), recorder (4), sales (13), court (14), tax (17), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 33 | 93 | 3 | parcels (18), recorder (4), sales (13), court (18), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 23 | 66 | 6 | parcels (15), recorder (3), sales (7), court (16), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1097,6 +1097,7 @@ Cost model as the source rows state it: free (1552). Adapters never log in or pa
 | Cuyahoga County | 39035 | Sales / transfers | `oh.cuyahoga.last_transfer` | arcgis | free | by hand |  |  |  |  |  |
 | Cuyahoga County | 39035 | Sales / transfers | `oh.cuyahoga.parcel_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Cuyahoga County | 39035 | Court cases | `oh.rocky_river.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
+| Cuyahoga County | 39035 | Court cases | `oh.south_euclid.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Cuyahoga County | 39035 | Tax | `oh.cuyahoga.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Cuyahoga County | 39035 | Tax | `oh.cuyahoga.forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Cuyahoga County | 39035 | Liens / other debts | `oh.cleveland.civil_tickets` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1121,6 +1122,7 @@ Cost model as the source rows state it: free (1552). Adapters never log in or pa
 | Franklin County | 39049 | Other | `oh.columbus.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.auditor_permits` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.rental_contacts` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Gallia County | 39053 | Court cases | `oh.gallipolis.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Geauga County | 39055 | Tax | `oh.geauga.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Greene County | 39057 | Parcels / owners | `oh.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Greene County | 39057 | Sales / transfers | `oh.greene.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1134,6 +1136,7 @@ Cost model as the source rows state it: free (1552). Adapters never log in or pa
 | Hamilton County | 39061 | Other | `oh.cincinnati.permit_owner_contacts` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 39061 | Other | `oh.cincinnati.vacant_foreclosed_registrations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Hamilton County | 39061 | Other | `oh.cincinnati.vendor_payments` | api | free | every 720 h, rebuild |  |  |  |  |  |
+| Highland County | 39071 | Court cases | `oh.hillsboro.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Parcels / owners | `oh.holmes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Sales / transfers | `oh.holmes.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 39085 | Parcels / owners | `oh.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1159,6 +1162,7 @@ Cost model as the source rows state it: free (1552). Adapters never log in or pa
 | Pickaway County | 39129 | Parcels / owners | `oh.pickaway.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sandusky County | 39143 | Court cases | `oh.sandusky.county_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Sandusky County | 39143 | Court cases | `oh.sandusky.judgment_liens` | html | free | by hand |  |  |  |  |  |
+| Scioto County | 39145 | Court cases | `oh.portsmouth.municipal_civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Stark County | 39151 | Parcels / owners | `oh.stark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stark County | 39151 | Sales / transfers | `oh.stark.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Stark County | 39151 | Court cases | `oh.stark.civil_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |

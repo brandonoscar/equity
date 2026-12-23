@@ -22,6 +22,8 @@ Two kinds of court (config `kind`):
   the docket if its judgment lines name exactly one (data_issue 'judgment_amount_from_docket').
   A court that prints no outcome per party (Rocky River) has its defendants read as the debtors
   and its plaintiffs as the creditors (data_issue 'judgment_sides_assumed').
+  A money judgment whose printed outcomes do not say who owes is not kept (data_issue
+  'judgment_sides_unread', with the outcomes).
 * liens (Courts of Common Pleas, case type JL): each case is one certificate of judgment filed
   with the clerk, which makes the judgment a lien on the debtor's land in the county (Ohio
   R.C. 2329.02). In Sandusky County the certificate's docket entry states the judgment's date,
@@ -69,7 +71,8 @@ COURTS_DIR = CONFIG_DIR / "courts_state"
 PLATFORM = "caselook"
 KINDS = ("trial", "liens")
 PER_PAGE = 250
-SESSION_TRIES = 3
+# Waits before a new session: at once, then through a short outage of the site.
+SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
 
 _TAG = re.compile(r"(?s)<(script|style).*?</\1>|<[^>]+>")
 _BREAK = re.compile(r"(?i)\s*<br\s*/?>\s*")
@@ -112,6 +115,7 @@ _LIEN_RELEASED = re.compile(
     r"|^RELEASE\s+OF\s+(?:JUDGE?MENT\s+)?LIEN\b.*\bFILED", re.IGNORECASE,
 )  # fmt: skip
 _AGAINST = re.compile(r"AGAINST|DEFAULT", re.IGNORECASE)
+_ENDED = re.compile(r"DISMIS|VACAT|TRANSF|WITHDR", re.IGNORECASE)
 _FOR = re.compile(r"\bFOR\b", re.IGNORECASE)
 _DATE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})$")
 _WORD = re.compile(r"[A-Za-z][A-Za-z']*")
@@ -382,14 +386,15 @@ class CaseLook(Adapter):
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (cases opened that day); limit (fixtures: the first N kept cases)."""
         day = date.fromisoformat(request.params["day"])
-        for attempt in range(1, SESSION_TRIES + 1):
+        for wait in (*SESSION_WAITS_S, None):
             try:
                 body = self._day(day, int(request.params.get("limit") or 0))
                 break
             except SessionLost as exc:
                 self._form = None  # links belong to a session: read the day again in a new one
-                if attempt == SESSION_TRIES:
+                if wait is None:
                     raise RuntimeError(f"{self.source_id}: {day}: {exc}") from exc
+                self.client.sleep(wait)
         url = urljoin(self.config.base_url, f"records/{self.config.court}?fileDate={day}")
         return Fetched(self.source_id, url, self.client.now(), 200, canonical_json(body),
                        "application/json")  # fmt: skip
@@ -437,15 +442,36 @@ class CaseLook(Adapter):
                 yield from self._trial(ctx, case)
 
     def sides(self, case: Mapping[str, Any]) -> tuple[list[Any], list[Any], bool]:
-        """(debtors, creditors, assumed) from each party's printed outcome; assumed when the
-        page prints none and the defendants stand for the debtors."""
+        """(debtors, creditors, assumed) from each party's printed outcome.
+
+        A side the page leaves blank, or gives a code that says neither ("IJ-OTHER"), is read
+        from the other: Portsmouth prints only "JUDGMENT", for the defendant. `assumed` is True
+        when nothing printed says who owes, and the defendants stand for the debtors. No
+        debtors: the outcomes do not say who owes.
+        """
         parties = [p for p in case["parties"] if clean(p["name"])]
-        if any(p["outcome"] for p in parties):
-            debtors = [p for p in parties if _AGAINST.search(p["outcome"])]
-            creditors = [p for p in parties if p not in debtors and _FOR.search(p["outcome"])]
-            return debtors, creditors, False
-        return ([p for p in parties if p["side"].startswith("Defendant")],
-                [p for p in parties if p["side"].startswith("Plaintiff")], True)  # fmt: skip
+        blank = [p for p in parties if not p["outcome"]]
+
+        def across(from_: list[Any]) -> list[Any]:
+            sides = {p["side"].split()[0] for p in from_}
+            return [
+                p for p in parties if p["side"].split()[0] not in sides
+                and not _ENDED.search(p["outcome"]) and not _FOR.search(p["outcome"])
+            ]  # fmt: skip
+
+        debtors = [p for p in parties if _AGAINST.search(p["outcome"])]
+        creditors = [p for p in parties if p not in debtors and _FOR.search(p["outcome"])]
+        plain = [p for p in parties if p["outcome"].upper() == "JUDGMENT"]
+        if not debtors and not creditors and all(p["side"].startswith("Defendant") for p in plain):
+            debtors = plain
+        if debtors:
+            return debtors, creditors or across(debtors), False
+        if creditors:
+            return across(creditors), creditors, True
+        if len(blank) == len(parties):
+            return ([p for p in parties if p["side"].startswith("Defendant")],
+                    [p for p in parties if p["side"].startswith("Plaintiff")], True)  # fmt: skip
+        return [], [], False
 
     def _trial(self, ctx: RecordContext, case: Mapping[str, Any]) -> Iterator[NormalizedRow]:
         yield ctx.source_record()
@@ -457,8 +483,16 @@ class CaseLook(Adapter):
         elif len(stated) == 1 and debtors and not assumed:
             amount = stated[0]
         entered = day_of(case["judged"])
-        if not amount or not debtors or entered is None:
-            return  # dismissed, possession only, or no debtor named
+        if not amount or entered is None:
+            return  # dismissed, or possession only
+        if not debtors:
+            if not all(_ENDED.search(p["outcome"]) for p in case["parties"] if p["outcome"]):
+                yield ctx.fact(
+                    "data_issue", issue_code="judgment_sides_unread", target_table="judgment",
+                    detail={"case": case["number"],
+                            "outcomes": sorted({p["outcome"] for p in case["parties"]})},
+                )  # fmt: skip
+            return
         jid = f"{self.case_uid(case)}:J1"
         yield from self._case(ctx, case, debtors, creditors, jid)
         yield from self._money(ctx, case, jid, entered, amount, None, percent(case["rate"]))

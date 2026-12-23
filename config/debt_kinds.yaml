@@ -77,6 +77,10 @@ sources:
   oh.cambridge.municipal_civil_judgments: court_judgment
   oh.coshocton.municipal_civil_judgments: court_judgment
   oh.crawford.judgment_liens: court_judgment
+  oh.gallipolis.municipal_civil_judgments: court_judgment
+  oh.hillsboro.municipal_civil_judgments: court_judgment
+  oh.portsmouth.municipal_civil_judgments: court_judgment
+  oh.south_euclid.municipal_civil_judgments: court_judgment
   oh.lebanon.municipal_civil_judgments: court_judgment
   oh.noble.county_civil_judgments: court_judgment
   oh.perrysburg.municipal_civil_judgments: court_judgment

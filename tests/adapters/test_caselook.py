@@ -118,7 +118,7 @@ def rows_of(a: c.CaseLook) -> dict[str, list[dict[str, Any]]]:
 
 def test_every_court_config_is_a_trial_or_lien_court() -> None:
     configs = [a.config for a in c.all_caselook_adapters()]
-    assert len(configs) >= 9
+    assert len(configs) >= 13
     assert all(x.case_types == ("JL",) for x in configs if x.kind == "liens")
     assert all(all(t.startswith("CV") for t in x.case_types) for x in configs if x.kind == "trial")
     assert all(x.first_day == date(2016, 12, 11) for x in configs)
@@ -242,6 +242,33 @@ def test_a_court_without_outcomes_reads_the_defendants_as_debtors_and_says_so() 
     rows = rows_of(trial((None, None), judged="04/02/2018", amount="$900").adapter(TRIAL))
     assert len(rows["judgment_obligor"]) == 1
     assert [i["issue_code"] for i in rows["data_issue"]] == ["judgment_sides_assumed"]
+
+
+@pytest.mark.parametrize(
+    ("outcomes", "debtor", "creditor"),
+    [
+        (("", "JUDGMENT"), "TESTOWNER, ANN", "TESTOWNER LLC"),
+        (("", "J-DEFAULT"), "TESTOWNER, ANN", "TESTOWNER LLC"),
+        (("AGAINST", ""), "TESTOWNER LLC", "TESTOWNER, ANN"),
+        (("IJ-OTHER", "CT-AGAINST"), "TESTOWNER, ANN", "TESTOWNER LLC"),
+    ],
+)
+def test_one_printed_side_gives_the_other(
+    outcomes: tuple[str, str], debtor: str, creditor: str
+) -> None:
+    rows = rows_of(trial(outcomes, judged="04/02/2018", amount="$900").adapter(TRIAL))
+    names = {p["party_id"]: p["raw_name"] for p in rows["party"]}
+    assert [names[o["party_id"]] for o in rows["judgment_obligor"]] == [debtor]
+    assert [names[h["holder_party_id"]] for h in rows["claim_holder"]] == [creditor]
+    assert "data_issue" not in rows
+
+
+def test_outcomes_that_do_not_say_who_owes_are_flagged_unless_the_case_ended() -> None:
+    for outcomes, codes in ((("SETTLED", "SETTLED"), ["judgment_sides_unread"]),
+                            (("DISMISSED", "DISMISSED"), [])):  # fmt: skip
+        rows = rows_of(trial(outcomes, judged="04/02/2018", amount="$900").adapter(TRIAL))
+        assert "judgment" not in rows
+        assert [i["issue_code"] for i in rows.get("data_issue", [])] == codes
 
 
 def test_a_motion_or_garnishment_is_not_the_judgment_amount() -> None:

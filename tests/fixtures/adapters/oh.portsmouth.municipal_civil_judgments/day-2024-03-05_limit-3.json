@@ -1,0 +1,328 @@
+{
+ "cases": [
+  {
+   "amount": "$5,548",
+   "cause": "MONEY ONLY",
+   "claimed": "$5,547.79",
+   "docket": [
+    {
+     "day": "11/04/2024",
+     "text": "DEFAULT JUDGMENT TEST /TEST/ TEST TEST TEST TEST TO TEST ORDINARY TEST"
+    },
+    {
+     "day": "09/13/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT AND TEST TEST FILED BY TEST TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "11/04/2024",
+   "number": "CVF 2400382",
+   "parties": [
+    {
+     "address": "3670 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 40012C LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "2112 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER B549E7",
+     "outcome": "JUDGMENT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "19.950",
+   "satisfied": ""
+  },
+  {
+   "amount": "$8,714",
+   "cause": "MONEY ONLY",
+   "claimed": "$8,713.71",
+   "docket": [
+    {
+     "day": "02/11/2025",
+     "text": "JUDGMENT ENTRY: JUDGMENT TEST TEST IN THE TEST OF $8713.71 WITH INTEREST AT 14.95% PER ANNUM FROM TEST OF JUDGMENT & COSTS./TEST/TEST TEST TEST TO TEST TEST TEST ORDINARY TEST"
+    },
+    {
+     "day": "09/17/2024",
+     "text": "MOTION FOR DEFAULT JUDGMENT AND TEST TEST FILED BY TEST TEST TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "02/11/2025",
+   "number": "CVF 2400383",
+   "parties": [
+    {
+     "address": "3670 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 40012C LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7749 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 013364",
+     "outcome": "JUDGMENT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "14.950",
+   "satisfied": ""
+  },
+  {
+   "amount": "$5,108",
+   "cause": "MONEY ONLY",
+   "claimed": "$5,108.42",
+   "docket": [
+    {
+     "day": "12/15/2026",
+     "text": "JUDGMENT TEST $ 211.34"
+    },
+    {
+     "day": "12/15/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "12/01/2026",
+     "text": "JUDGMENT TEST $ 153.55"
+    },
+    {
+     "day": "12/01/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "11/19/2026",
+     "text": "JUDGMENT TEST $ 146.81"
+    },
+    {
+     "day": "11/19/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "11/09/2026",
+     "text": "JUDGMENT TEST $ 187.18"
+    },
+    {
+     "day": "11/09/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "10/21/2026",
+     "text": "JUDGMENT TEST $ 187.92"
+    },
+    {
+     "day": "10/21/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "10/08/2026",
+     "text": "JUDGMENT TEST $ 180.49"
+    },
+    {
+     "day": "10/08/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "09/24/2026",
+     "text": "JUDGMENT TEST $ 196.80"
+    },
+    {
+     "day": "09/24/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "09/11/2026",
+     "text": "JUDGMENT TEST $ 193.43"
+    },
+    {
+     "day": "09/11/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "08/25/2026",
+     "text": "JUDGMENT TEST $ 172.22"
+    },
+    {
+     "day": "08/25/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "08/12/2026",
+     "text": "JUDGMENT TEST $ 175.28"
+    },
+    {
+     "day": "08/12/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "07/28/2026",
+     "text": "JUDGMENT TEST $ 197.90"
+    },
+    {
+     "day": "07/28/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "07/19/2026",
+     "text": "JUDGMENT TEST $ 203.32"
+    },
+    {
+     "day": "07/19/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "07/02/2026",
+     "text": "JUDGMENT TEST $ 199.38"
+    },
+    {
+     "day": "07/02/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "06/17/2026",
+     "text": "JUDGMENT TEST $ 202.45"
+    },
+    {
+     "day": "06/17/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "06/03/2026",
+     "text": "JUDGMENT TEST $ 210.54"
+    },
+    {
+     "day": "06/03/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "05/20/2026",
+     "text": "JUDGMENT TEST $ 204.42"
+    },
+    {
+     "day": "05/20/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "05/12/2026",
+     "text": "JUDGMENT TEST $ 210.46"
+    },
+    {
+     "day": "05/12/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "04/21/2026",
+     "text": "JUDGMENT TEST $ 178.92"
+    },
+    {
+     "day": "04/21/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "04/07/2026",
+     "text": "JUDGMENT TEST $ 207.18"
+    },
+    {
+     "day": "04/07/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "03/25/2026",
+     "text": "JUDGMENT TEST $ 208.24"
+    },
+    {
+     "day": "03/25/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "03/11/2026",
+     "text": "JUDGMENT TEST $ 169.44"
+    },
+    {
+     "day": "03/11/2026",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "12/03/2025",
+     "text": "JUDGMENT TEST $ 180.68"
+    },
+    {
+     "day": "12/03/2025",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "11/18/2025",
+     "text": "JUDGMENT TEST $ 202.75"
+    },
+    {
+     "day": "11/18/2025",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "11/04/2025",
+     "text": "JUDGMENT TEST $ 177.73"
+    },
+    {
+     "day": "11/04/2025",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "10/27/2025",
+     "text": "JUDGMENT TEST $ 177.90"
+    },
+    {
+     "day": "10/27/2025",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "10/13/2025",
+     "text": "JUDGMENT TEST $ 162.96"
+    },
+    {
+     "day": "10/13/2025",
+     "text": "JUDGMENT TEST"
+    },
+    {
+     "day": "08/30/2024",
+     "text": "JUDGMENT ENTRY: JUDGMENT TEST TEST IN THE TEST OF $5108.42 WITH INTEREST AT 19.95 FROM TEST 21, 2023. DEFENDANT TEST TO TEST TEST TEST OF $300 TEST 6-28-24 TEST PAID IN TEST /TEST/ TEST TEST TEST"
+    },
+    {
+     "day": "07/22/2024",
+     "text": "TEST JUDGMENT ENTRY FILED BY TEST TEST"
+    }
+   ],
+   "filed": "03/05/2024",
+   "judged": "08/30/2024",
+   "number": "CVF 2400384",
+   "parties": [
+    {
+     "address": "3670 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 40012C LLC",
+     "outcome": "",
+     "side": "Plaintiff"
+    },
+    {
+     "address": "7769 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 02F0A7",
+     "outcome": "JUDGMENT",
+     "side": "Defendant"
+    }
+   ],
+   "rate": "19.950",
+   "satisfied": ""
+  }
+ ],
+ "cases_opened": 8,
+ "day": "2024-03-05",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 0
+ },
+ "listed": 18,
+ "total": 18
+}

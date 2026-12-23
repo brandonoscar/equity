@@ -69,7 +69,8 @@ ANY_NAME = "_"  # what the page sends when only dates are given
 BEGINS_WITH = "2"  # the page's own default match type
 FIRST_LETTERS = string.ascii_uppercase + string.digits
 MAX_PREFIX = 3
-SESSION_TRIES = 3
+# Waits before a new session: at once, then through a short outage of the site.
+SESSION_WAITS_S = (0.0, 60.0, 300.0, 900.0)
 HEALTH_DAY = date(2025, 2, 4)
 EVENTS = ("satisfied", "partial_satisfaction", "vacated", "assigned", "renewed",
           "execution_issued", "ignore")  # fmt: skip
@@ -82,6 +83,7 @@ _CELL = re.compile(r"(?s)<t[dh][^>]*>(.*?)</t[dh]>")
 _OPEN = re.compile(r"onclick=\"(\w+)\(this,'([^']*)','([^']*)'\)")
 _INPUT = re.compile(r"(?i)<input[^>]*>")
 _ATTR = re.compile(r'(\w+)="([^"]*)"')
+_TITLE = re.compile(r"(?is)<title[^>]*>(.*?)</title>")
 _CHALLENGE = re.compile(r"(?i)captcha|turnstile|just a moment")
 _DAY = re.compile(r"^(\d{4})/(\d{2})/(\d{2})\b")
 
@@ -288,14 +290,16 @@ class WestchesterJudgments(Adapter):
         r = self.client.post_form(urljoin(self.config.base_url, "Login/Login.aspx"), fields)
         page = self._page(r.status, r.content, "the legal search page")
         if "judgmentSearch" not in page:
-            raise SessionLost("the Legal Records search did not open")
+            title = _TITLE.search(page)
+            shown = " ".join(title.group(1).split())[:80] if title else f"{len(page)} characters"
+            raise SessionLost(f"the Legal Records search did not open (the page shown: {shown})")
         return form_fields(page)
 
     def ask(self, question: Mapping[str, Any]) -> dict[str, Any]:
         """One callback, with a new session when the site has dropped the old one."""
         # The page's serializer escapes the slashes of a date, and the server wants them so.
         param = json.dumps(question, separators=(",", ":")).replace("/", "\\/")
-        for attempt in range(1, SESSION_TRIES + 1):
+        for wait in (*SESSION_WAITS_S, None):
             try:
                 if self._form is None:
                     self._form = self._open()
@@ -307,8 +311,9 @@ class WestchesterJudgments(Adapter):
             except SessionLost as exc:
                 self._form = None
                 self._forget()
-                if attempt == SESSION_TRIES:
+                if wait is None:
                     raise RuntimeError(f"{self.source_id}: {exc}") from exc
+                self.client.sleep(wait)
         raise AssertionError("unreachable")
 
     def search(self, day: date, name: str = ANY_NAME) -> tuple[list[dict[str, str]], int]:

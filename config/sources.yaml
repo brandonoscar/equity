@@ -90,6 +90,14 @@ oh.coshocton.municipal_civil_judgments:
   min_interval_s: 2.5
 oh.crawford.judgment_liens:
   min_interval_s: 2.5
+oh.gallipolis.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.hillsboro.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.portsmouth.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.south_euclid.municipal_civil_judgments:
+  min_interval_s: 2.5
 oh.lebanon.municipal_civil_judgments:
   min_interval_s: 2.5
 oh.noble.county_civil_judgments:
