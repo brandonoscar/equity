@@ -84,6 +84,7 @@ POLL_ISSUES = 4  # a weekly refresh reads the newest four, so a missed week is c
 _ISSUE_NUMBER = re.compile(r"Vol\D*(\d+)\D+(\d+)\D*$", re.I)
 _PDF = re.compile(r'(?:href|src|data)="([^"#]+\.pdf)', re.I)
 _SECTION = re.compile(r"JUDGMENTS AND LIENS ENTERED")
+_NO_FILE = re.compile(r'(?:href|data)="[^"]*/journals/pdf/(?:#[^"]*)?"', re.I)
 _NOT_PRINTED = re.compile(r"^not available\b", re.I)  # the week's list missed the press
 _WEEK = re.compile(r"Week Ending ([A-Z][a-z]+ \d{1,2}, \d{4})")
 _CAPTION = re.compile(r"Defendant.{0,3} Name Appears|First in Capital Letters", re.I)
@@ -255,11 +256,28 @@ def names(side: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def _week_without_section(lines: Sequence[tuple[float, str]]) -> date | None:
+    """The week of an issue printed without the judgments section (Vol. 158 No. 52 goes from
+    EXECUTIONS ISSUED to SUITS BROUGHT). None when no line speaks of judgments and liens but
+    those two sections are not both there: the page is not as it was."""
+    text = [t for _, t in lines]
+    if any("JUDGMENTS AND LIENS" in t.upper() for t in text) or "EXECUTIONS ISSUED" not in text:
+        return None
+    if "SUITS BROUGHT" not in text:
+        return None
+    for t in text[text.index("SUITS BROUGHT") :]:
+        if m := _WEEK.search(t):
+            return datetime.strptime(m.group(1), "%B %d, %Y").date()  # noqa: DTZ007 (a day)
+    return None
+
+
 def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
                  cfg: JournalConfig) -> dict[str, Any]:  # fmt: skip
     """The judgments and liens section of an issue: its entries, and how many lines of entry
     shape could not be read."""
     start = next((i for i, (_, t) in enumerate(lines) if _SECTION.search(t)), None)
+    if start is None and (missed := _week_without_section(lines)):
+        return {"entries": [], "unread": 0, "left_out": 0, "not_printed": [missed.isoformat()]}
     if start is None:
         raise ValueError("no section 'JUDGMENTS AND LIENS ENTERED'")
     entries: list[tuple[date | None, str]] = []
@@ -321,6 +339,17 @@ class JournalConfigLike(Protocol):
     def oldest_issue(self) -> tuple[int, int]: ...
     @property
     def terms(self) -> Mapping[str, Any]: ...
+
+
+class NotPosted(RuntimeError):
+    """The issue has its page on the site, but no file was put up with it."""
+
+
+def not_posted_rows(fetched: Fetched, fips: str, issue: str, table: str) -> Iterator[NormalizedRow]:
+    said = {"issue": issue}
+    ctx = RecordContext(fetched, fips, f"issue-{issue}", "journal_issue", said)
+    yield ctx.source_record()
+    yield ctx.fact("data_issue", issue_code="issue_not_posted", target_table=table, detail=said)
 
 
 class JournalSite(Adapter):
@@ -397,6 +426,8 @@ class JournalSite(Adapter):
     def pdf_url(self, issue: str) -> str:
         page = self._page(f"{self.index_url(1)}/{urllib.parse.quote(issue, safe='')}")
         links = [html.unescape(x) for x in _PDF.findall(page) if "/journals/" in x]
+        if not links and _NO_FILE.search(page):
+            raise NotPosted(f"{self.source_id}: {issue} was put up without its PDF")
         if not links:
             raise RuntimeError(f"{self.source_id}: {issue} links no PDF")
         # The page writes its link as .../../journals/pdf/<file>.
@@ -430,7 +461,11 @@ class LegalJournalJudgments(JournalSite):
     def read_issue(self, issue: str) -> tuple[str, dict[str, Any]]:
         """(the PDF's address, its section read) of one issue."""
         cfg = self.config
-        url = self.pdf_url(issue)
+        try:
+            url = self.pdf_url(issue)
+        except NotPosted:
+            none = {"entries": [], "unread": 0, "left_out": 0, "not_printed": []}
+            return f"{self.index_url(1)}/{issue}", {**none, "not_posted": True}
         body = read_section(
             column_lines(self._get(url), cfg.column_split, cfg.entry_edges), cfg.entry_edges, cfg
         )
@@ -474,10 +509,12 @@ class LegalJournalJudgments(JournalSite):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         by_number: dict[str, list[Mapping[str, Any]]] = {}
         for issue in json.loads(fetched.content)["issues"]:
+            if issue.get("not_posted"):
+                yield from not_posted_rows(fetched, self.config.fips, issue["issue"], "judgment")
             for e in issue["entries"]:
                 by_number.setdefault(e["number"], []).append(e)
             for week in issue.get("not_printed", ()):
-                # "Not available during time of print": that week's entries are missing here.
+                # "Not available during time of print", or no section: that week is missing here.
                 said = {"issue": issue["issue"], "week_ending": week}
                 ctx = RecordContext(fetched, self.config.fips, f"week-{week}", "journal_week",
                                     said)  # fmt: skip

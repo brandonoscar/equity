@@ -38,7 +38,13 @@ from typing import Any, ClassVar
 import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
-from equity.adapters.pa.legal_journal import JournalSite, issue_links, join_runs
+from equity.adapters.pa.legal_journal import (
+    JournalSite,
+    NotPosted,
+    issue_links,
+    join_runs,
+    not_posted_rows,
+)
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.pdf_table import Text, pdf_engine
 from equity.adapters.recorder_platform import party_rows
@@ -176,9 +182,11 @@ class CarbonJournalMortgages(JournalSite):
 
     def read_issue(self, issue: str) -> dict[str, Any]:
         cfg = self.config
-        body = read_mortgages(
-            page_lines(self._get(self.pdf_url(issue)), cfg.column_split), cfg.entry_edges
-        )
+        try:
+            url = self.pdf_url(issue)
+        except NotPosted:
+            return {"issue": issue, "entries": [], "unread": 0, "not_posted": True}
+        body = read_mortgages(page_lines(self._get(url), cfg.column_split), cfg.entry_edges)
         total = len(body["entries"]) + body["unread"]
         if body["unread"] > max(MAX_UNREAD * total, 2):
             raise ValueError(f"{self.source_id}: {issue}: {body['unread']} of {total} entries "
@@ -217,6 +225,8 @@ class CarbonJournalMortgages(JournalSite):
         today = fetched.retrieved_at.astimezone(UTC).date()
         done: set[str] = set()
         for issue in json.loads(fetched.content)["issues"]:
+            if issue.get("not_posted"):
+                yield from not_posted_rows(fetched, cfg.fips, issue["issue"], "instrument")
             if issue["unread"]:
                 said = {"issue": issue["issue"], "rows": issue["unread"]}
                 ctx = RecordContext(fetched, cfg.fips, f"issue-{issue['issue']}",

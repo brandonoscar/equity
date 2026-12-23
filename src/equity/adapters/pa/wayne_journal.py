@@ -50,7 +50,7 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
 from equity.adapters.countysuite import ENTRY_METHODS, FILING_KINDS, JUDGMENT_TYPES
-from equity.adapters.pa.legal_journal import JournalSite, join_runs
+from equity.adapters.pa.legal_journal import JournalSite, NotPosted, join_runs, not_posted_rows
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.pdf_table import pdf_engine
 from equity.adapters.rows import RecordContext, canonical_json
@@ -217,9 +217,14 @@ class WayneJournal(JournalSite):
         """params: issues 'all', or (fixtures) one issue's title with limit, rows per table."""
         p = request.params
         titles = list(self.issues()) if p["issues"] == "all" else [p["issues"]]
-        issues = []
+        issues: list[dict[str, Any]] = []
         for title in titles:
-            url = self.pdf_url(title)
+            try:
+                url = self.pdf_url(title)
+            except NotPosted:
+                issues.append({"issue": title, "pdf": None, "not_posted": True, "judgments": [],
+                               "actions": [], "unread": 0})  # fmt: skip
+                continue
             body = read_issue(issue_lines(self._get(url)), self.config)
             rows = len(body["judgments"]) + len(body["actions"])
             if body["unread"] > max(MAX_UNREAD * (rows + body["unread"]), 1):
@@ -250,6 +255,10 @@ class WayneJournal(JournalSite):
         judgments: dict[str, list[dict[str, Any]]] = {}
         actions: dict[str, list[dict[str, Any]]] = {}
         for issue in json.loads(fetched.content)["issues"]:
+            if issue.get("not_posted"):
+                yield from not_posted_rows(
+                    fetched, self.config.fips, issue["issue"], "docket_entry"
+                )
             for table, rows in ((judgments, issue["judgments"]), (actions, issue["actions"])):
                 for row in rows:
                     kept = table.setdefault(row["number"], [])

@@ -15,6 +15,7 @@ import pytest
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
 from equity.adapters.http import PoliteClient
 from equity.adapters.pa import legal_journal as lj
+from equity.adapters.pa.legal_journal import SITE
 from equity.adapters.pdf_table import Text
 from equity.adapters.registry import by_source_id
 from equity.adapters.rows import canonical_json
@@ -96,6 +97,25 @@ def test_an_entry_that_does_not_read_is_counted_and_a_missing_section_raises() -
     assert (body["entries"], body["unread"]) == ([], 2)  # the second names no creditor
     with pytest.raises(ValueError, match="no section"):
         lj.read_section(LINES[:2], CFG.entry_edges, CFG)
+
+
+def test_an_issue_without_the_section_is_logged_only_when_its_neighbours_are_there() -> None:
+    lines = [LINES[0], LINES[1], (62.0, "SUITS BROUGHT"), (77.0, "Week Ending December 17, 2021")]
+    body = lj.read_section(lines, CFG.entry_edges, CFG)
+    assert (body["entries"], body["not_printed"]) == ([], ["2021-12-17"])
+    for changed in (lines[2:], lines[:2], [*lines, (62.0, "Judgments and Liens")]):
+        with pytest.raises(ValueError, match="no section"):
+            lj.read_section(changed, CFG.entry_edges, CFG)
+
+
+def test_an_issue_put_up_without_its_file_is_logged() -> None:
+    page = f"{SITE}/legal-ads/{CFG.slug}/Vol.-1"
+    empty = _adapter({page: b'<a href="x/../journals/pdf/">PDF</a>'})
+    _, body = empty.read_issue("Vol.-1")
+    rows = _normalize(body)
+    assert [r["issue_code"] for r in rows["data_issue"]] == ["issue_not_posted"]
+    with pytest.raises(RuntimeError, match="links no PDF"):
+        _adapter({page: b"<a href='/'>Home</a>"}).read_issue("Vol.-1")
 
 
 def test_a_week_that_missed_the_press_is_an_issue_not_a_failure() -> None:

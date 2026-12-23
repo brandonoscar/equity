@@ -156,6 +156,11 @@ def test_fetch_reads_every_issue_and_refuses_a_garbled_one(monkeypatch: pytest.M
     assert list(adapter.partitions()) == [{"issues": "all"}]
     fetched = adapter.fetch(FetchRequest({"issues": "all"}))
     assert len(wj.json.loads(fetched.content)["issues"]) == 2
+    pages[f"{base}/{slugs[1]}"] = b'<object data="/x/../journals/pdf/#a">'
+    monkeypatch.setattr(wj.WayneJournal, "issues", lambda self: iter([slugs[0]] * 5 + slugs[1:]))
+    fetched = adapter.fetch(FetchRequest({"issues": "all"}))
+    logged = [r.row["issue_code"] for r in adapter.normalize(fetched) if r.table == "data_issue"]
+    assert "issue_not_posted" in logged
     bad = [NEW[0], *[(45.0, "2020-00001 DOE JANE 7/01")] * 3]
     monkeypatch.setattr(wj, "issue_lines", lambda pdf: bad)
     with pytest.raises(ValueError, match="3 rows unread"):
