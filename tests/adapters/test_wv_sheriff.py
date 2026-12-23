@@ -1,0 +1,171 @@
+"""West Virginia sheriffs' tax search: paging a district, and which tickets are overdue."""
+
+from __future__ import annotations
+
+import csv
+import html
+import io
+from collections.abc import Mapping
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+
+import pytest
+
+from equity.adapters.http import Response
+from equity.adapters.registry import by_source_id
+from equity.adapters.wv_sheriff import WvSheriffError, export_overdue
+
+AT = datetime(2026, 12, 23, tzinfo=UTC)
+WINTER, SPRING = date(2026, 12, 23), date(2027, 4, 1)
+PARCEL = "https://mapwv.gov/parcel/?pid=44-04-004G-0002-0008"
+URL = "http://testcounty.softwaresystems.test"
+FIRST, SECOND = "251.06 If paid by: 12/31/2026", "239.40 If paid by: 03/01/2027"
+HEADS = ("Ticket", "Type", "Taxpayer Name", "Address", "Map/Parcel", "Half Yr Tax")
+
+
+def _ticket(n: int, **more: Any) -> dict[str, Any]:
+    return {"n": str(n), "year": "2026", "tax": "239.40", "due": (FIRST, SECOND), **more}
+
+
+class Site:
+    """A county's search holding `tickets` in district 04, two to a page."""
+
+    def __init__(self, tickets: list[dict[str, Any]], **odd: Any) -> None:
+        self.tickets, self.odd, self.page = tickets, odd, 1
+        self.opened: list[str] = []
+
+    def _resp(self, url: str, body: str) -> Response:
+        return Response(url, 200, body.encode("latin-1"), "text/html", AT)
+
+    def _list(self, url: str) -> Response:
+        pages = max(1, (len(self.tickets) + 1) // 2)
+        rows = "".join(
+            f'<tr class="gbg"> <TD class=left><A href="TICKET.html?TPTYR={t["year"]}&amp;'
+            f'TPTICK={t["n"]}&amp;TPSX={t.get("suffix", " ")}" target=_blank >x</a></TD>'
+            f"<td><A href=\"javascript:popup(f, '{PARCEL}',"
+            f'8,8)">RE-Info</A></td><td>TESTOWNER ANN</td><td align="right"> <div class="popup '
+            f'tamount" id=div1A> <div id=div1> <TABLE> </TABLE> </div> {t["tax"]} </div> </td></tr>'
+            for t in self.tickets[2 * self.page - 2 : 2 * self.page]
+        )
+        heads = "".join(
+            f'<th class="th"><font>{h}</font></th>' for h in self.odd.get("heads", HEADS)
+        )
+        shown = self.odd.get("shown", self.page)
+        return self._resp(url, f"<table><tr>{heads}</tr>{rows}</table>"
+                               f"Page     {shown} of &nbsp;    {pages}    ")  # fmt: skip
+
+    def post_form(self, url: str, fields: Mapping[str, str]) -> Response:
+        assert url == f"{URL}/INDEX.html"
+        assert (fields["SDIST"], fields["rpb"], fields["pub"], fields["lyear"]) == (
+            "04",
+            "R",
+            "U",
+            "",
+        )
+        self.page = 1
+        return self._list(url)
+
+    def get(self, url: str) -> Response:
+        if url.endswith("/index.html"):
+            return self._resp(url, '<SELECT name="SDIST"><OPTION value=" "> Any </OPTION>'
+                                   '<OPTION value="04"> 04 - TEST </OPTION></SELECT>')  # fmt: skip
+        if "TASK=NEXT" in url:
+            self.page += 1
+            return self._list(url)
+        assert " " not in url
+        n = url.split("TPTICK=")[1].split("&")[0]
+        t = next(t for t in self.tickets if t["n"] == n)
+        self.opened.append(n)
+        cells = {
+            "Ticket Number": self.odd.get("number", n.zfill(10)) + " " + t.get("suffix", ""),
+            "Account Number": "00032297",
+            "Owner Name": t.get("owner", "TESTOWNER ANN<br />TESTOWNER BEN<br />"),
+            "In Care of": "",
+            "Address": t.get("address", "9 TEST ST<br />APT 2<br />SPENCER WV 25276 1234"),
+            "Lending Inst": "TEST BANK",
+        }
+        rows = "".join(
+            f'<td class="title">{k}:</td> <td class="data">{v}</td>' for k, v in cells.items()
+        )
+        due = "This ticket has been Canceled." if t.get("gone") else "".join(
+            f'<td class="title" nowrap>{k}:</td> <td class="pdata"> {html.escape(v)}</td>'
+            for k, v in zip(("First Half", "Second Half"), t["due"], strict=True))  # fmt: skip
+        land = {"Map": "4G", "Parcel": "0002 &nbsp;0008 &nbsp;0003", "Book": "1545", "Page": "420",
+                "Tax Class": "2"}  # fmt: skip
+        body = (
+            f'{rows}<td rowspan="4" class="title">Property:</td> <td class="data">LOT 9</td></tr>'
+            '<tr><td class="data">TEST ACRES</td></tr>'
+            + "".join(
+                f'<td class="title">{k}:</td> <td class="data">{v}</td>' for k, v in land.items()
+            )
+            + f'{due}<td class="title">Total</td> <td class="data"> 90420</td>'
+        )
+        return self._resp(url, body)
+
+
+def _export(site: Site, today: date = WINTER, **more: Any) -> list[dict[str, str]]:
+    found = export_overdue(site, URL, {"district": "04"}, ("04",), today=today, **more)
+    return list(csv.DictReader(io.StringIO(found.content.decode())))
+
+
+def test_overdue_ticket() -> None:
+    row = _export(Site([_ticket(8)]))[0]
+    assert (row["Ticket"], row["Owner"], row["Owner 2"]) == (
+        "2026-8",
+        "TESTOWNER ANN",
+        "TESTOWNER BEN",
+    )
+    assert (row["Mail Street"], row["Mail City"]) == ("9 TEST ST APT 2", "SPENCER")
+    assert (row["Mail State"], row["Mail Zip"]) == ("WV", "25276-1234")
+    assert (row["Parcel"], row["Property"]) == ("04004G000200080003", "LOT 9 TEST ACRES")
+    assert (row["Overdue"], row["Second Half Due"]) == ("251.06", "239.40")
+    assert (row["Good Through"], row["Lien Date"]) == ("2026-12-31", "2026-07-01")
+    assert (row["Assessed Value"], row["Deed Book"], row["Deed Page"]) == ("90420", "1545", "420")
+
+
+def test_only_the_late_halves_count() -> None:
+    half = _ticket(9, due=("none due", SECOND))
+    assert _export(Site([half])) == []
+    assert [r["Overdue"] for r in _export(Site([half, _ticket(8)]), SPRING)] == ["239.40", "490.46"]
+    assert _export(Site([_ticket(8)]), date(2026, 9, 30)) == []
+
+
+def test_every_page_is_read_and_small_tickets_are_not_opened() -> None:
+    site = Site([_ticket(n, tax=t) for n, t in ((1, "9.00"), (2, "600.00"), (3, "1,200.00"))])
+    assert [r["Ticket Number"] for r in _export(site, min_half_tax=Decimal(500))] == ["2", "3"]
+    assert site.opened == ["2", "3"]
+
+
+def test_cancelled_tickets_and_suffixes() -> None:
+    site = Site([_ticket(1, gone=True, year="2017"), _ticket(2, suffix="A")])
+    assert [r["Ticket"] for r in _export(site)] == ["2026-2-A"]
+
+
+def test_empty_district() -> None:
+    assert export_overdue(Site([]), URL, {"district": "04"}, today=WINTER).content == b""
+
+
+@pytest.mark.parametrize(
+    ("odd", "why"),
+    [
+        ({"heads": ("Ticket", "Name")}, "columns changed"),
+        ({"shown": 7}, "page 1 of the list is missing"),
+        ({"number": "0000000077"}, "asked for ticket 2026-8"),
+    ],
+)
+def test_other_pages_are_refused(odd: dict[str, Any], why: str) -> None:
+    with pytest.raises(WvSheriffError, match=why):
+        _export(Site([_ticket(8)], **odd))
+
+
+def test_unknown_district_and_unread_due_are_refused() -> None:
+    with pytest.raises(WvSheriffError, match="not in the config"):
+        export_overdue(Site([]), URL, {"district": "04"}, ("01",), today=WINTER)
+    with pytest.raises(WvSheriffError, match="due reads"):
+        _export(Site([_ticket(8, due=("call us", SECOND))]))
+
+
+def test_a_partition_per_district() -> None:
+    adapter = by_source_id("wv.roane.delinquent_taxes")()
+    assert {"district": "01"} in list(adapter.partitions())

@@ -221,6 +221,26 @@ rules:
     every_hours: 720
     mode: listing
     listing_table: instrument
+  # West Virginia sheriffs' tax tickets with an overdue half (equity.adapters.wv_sheriff). A paid
+  # ticket leaves the list. Dated monthly copies.
+  - match: [wv.berkeley.delinquent_taxes, wv.boone.delinquent_taxes, wv.braxton.delinquent_taxes,
+            wv.brooke.delinquent_taxes, wv.cabell.delinquent_taxes, wv.calhoun.delinquent_taxes,
+            wv.clay.delinquent_taxes, wv.doddridge.delinquent_taxes, wv.fayette.delinquent_taxes,
+            wv.grant.delinquent_taxes, wv.greenbrier.delinquent_taxes,
+            wv.hancock.delinquent_taxes, wv.harrison.delinquent_taxes,
+            wv.jackson.delinquent_taxes, wv.jefferson.delinquent_taxes,
+            wv.kanawha.delinquent_taxes, wv.lewis.delinquent_taxes, wv.lincoln.delinquent_taxes,
+            wv.logan.delinquent_taxes, wv.marion.delinquent_taxes, wv.marshall.delinquent_taxes,
+            wv.mcdowell.delinquent_taxes, wv.mercer.delinquent_taxes, wv.mineral.delinquent_taxes,
+            wv.mingo.delinquent_taxes, wv.monongalia.delinquent_taxes, wv.monroe.delinquent_taxes,
+            wv.morgan.delinquent_taxes, wv.nicholas.delinquent_taxes, wv.ohio.delinquent_taxes,
+            wv.pendleton.delinquent_taxes, wv.preston.delinquent_taxes,
+            wv.putnam.delinquent_taxes, wv.randolph.delinquent_taxes, wv.roane.delinquent_taxes,
+            wv.taylor.delinquent_taxes, wv.upshur.delinquent_taxes, wv.webster.delinquent_taxes,
+            wv.wood.delinquent_taxes, wv.wyoming.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
   # Kentucky county clerks' delinquent tax lists (equity.adapters.ky_dtax): one PDF per county,
   # replaced through the summer and after each sale. Dated monthly copies.
   - match: [ky.county_clerks.delinquent_tax_bills]

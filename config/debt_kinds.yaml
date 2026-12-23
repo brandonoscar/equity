@@ -400,6 +400,46 @@ sources:
   sc.saluda.delinquent_taxes: tax_delinquency
   sc.sumter.delinquent_taxes: tax_delinquency
   sc.union.delinquent_taxes: tax_delinquency
+  wv.berkeley.delinquent_taxes: tax_delinquency
+  wv.boone.delinquent_taxes: tax_delinquency
+  wv.braxton.delinquent_taxes: tax_delinquency
+  wv.brooke.delinquent_taxes: tax_delinquency
+  wv.cabell.delinquent_taxes: tax_delinquency
+  wv.calhoun.delinquent_taxes: tax_delinquency
+  wv.clay.delinquent_taxes: tax_delinquency
+  wv.doddridge.delinquent_taxes: tax_delinquency
+  wv.fayette.delinquent_taxes: tax_delinquency
+  wv.grant.delinquent_taxes: tax_delinquency
+  wv.greenbrier.delinquent_taxes: tax_delinquency
+  wv.hancock.delinquent_taxes: tax_delinquency
+  wv.harrison.delinquent_taxes: tax_delinquency
+  wv.jackson.delinquent_taxes: tax_delinquency
+  wv.jefferson.delinquent_taxes: tax_delinquency
+  wv.kanawha.delinquent_taxes: tax_delinquency
+  wv.lewis.delinquent_taxes: tax_delinquency
+  wv.lincoln.delinquent_taxes: tax_delinquency
+  wv.logan.delinquent_taxes: tax_delinquency
+  wv.marion.delinquent_taxes: tax_delinquency
+  wv.marshall.delinquent_taxes: tax_delinquency
+  wv.mcdowell.delinquent_taxes: tax_delinquency
+  wv.mercer.delinquent_taxes: tax_delinquency
+  wv.mineral.delinquent_taxes: tax_delinquency
+  wv.mingo.delinquent_taxes: tax_delinquency
+  wv.monongalia.delinquent_taxes: tax_delinquency
+  wv.monroe.delinquent_taxes: tax_delinquency
+  wv.morgan.delinquent_taxes: tax_delinquency
+  wv.nicholas.delinquent_taxes: tax_delinquency
+  wv.ohio.delinquent_taxes: tax_delinquency
+  wv.pendleton.delinquent_taxes: tax_delinquency
+  wv.preston.delinquent_taxes: tax_delinquency
+  wv.putnam.delinquent_taxes: tax_delinquency
+  wv.randolph.delinquent_taxes: tax_delinquency
+  wv.roane.delinquent_taxes: tax_delinquency
+  wv.taylor.delinquent_taxes: tax_delinquency
+  wv.upshur.delinquent_taxes: tax_delinquency
+  wv.webster.delinquent_taxes: tax_delinquency
+  wv.wood.delinquent_taxes: tax_delinquency
+  wv.wyoming.delinquent_taxes: tax_delinquency
   sc.williamsburg.delinquent_taxes: tax_delinquency
   ga.dekalb.delinquent_taxes: tax_delinquency
   ga.richmond.delinquent_taxes: tax_delinquency
