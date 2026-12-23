@@ -39,6 +39,8 @@ Config keys:
                       due (equity.adapters.itax)
                       or tn_trustee (+ url, entity: a county or city on tennesseetrustee.org):
                       its unpaid bills past March 1 (equity.adapters.tn_trustee)
+                      or qpaybill (+ url, a South Carolina county's <name>.qpaybill.com):
+                      its unpaid real estate bills by tax year (equity.adapters.qpaybill)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -339,7 +341,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
-from equity.adapters import tax_sale_events
+from equity.adapters import qpaybill, tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -374,7 +376,7 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
             "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
-            "tn_trustee": ("url", "entity")}  # fmt: skip
+            "tn_trustee": ("url", "entity"), "qpaybill": ("url",)}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 # tn_trustee reads map numbers ending in a letter in these groups: all at once outlasts a run.
 TN_LETTERS = ("ABCD", "EFGH", "IJKL", "MNOP", "QRSTUV", "WXYZ")
@@ -383,10 +385,11 @@ SEARCH_APIS = (
     "taxsifter",
     "itax",
     "tn_trustee",
+    "qpaybill",
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
-          "itax": "html", "tn_trustee": "html"}  # fmt: skip
+          "itax": "html", "tn_trustee": "html", "qpaybill": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1273,6 +1276,11 @@ class LienAdapter(Adapter):
             for ends in (*"0123456789", *TN_LETTERS):
                 yield {"ends": ends}
             return
+        if self.api == "qpaybill":  # by tax year; the running year's bills are not late yet
+            this_year = datetime.now(UTC).year
+            for y in range(this_year - qpaybill.YEARS, this_year):
+                yield {"year": str(y)}
+            return
         if self.api == "itax":
             for i in range(int(self.config["slices"])):
                 yield {"slice": str(i), "slices": str(self.config["slices"])}
@@ -1814,6 +1822,9 @@ class LienAdapter(Adapter):
         elif self.api == "tn_trustee":
             search = {"entity": str(cfg["entity"]), **params}
             found = export_unpaid(self.client, self.base_url, search)
+        elif self.api == "qpaybill":
+            search = dict(params)
+            found = qpaybill.export_unpaid(self.client, self.base_url, params)
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)

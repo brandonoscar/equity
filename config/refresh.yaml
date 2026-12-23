@@ -204,7 +204,19 @@ rules:
             tn.south_pittsburg.city_delinquent_taxes, tn.waverly.city_delinquent_taxes,
             tn.clinton.city_delinquent_taxes, tn.dickson.city_delinquent_taxes,
             tn.etowah.city_delinquent_taxes, tn.lewisburg.city_delinquent_taxes,
-            tn.loudon.city_delinquent_taxes]
+            tn.loudon.city_delinquent_taxes, tn.cookeville.city_delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Unpaid real estate tax of South Carolina counties, QPayBill (equity.adapters.qpaybill): a few
+  # searches per tax year and a page per bill. Dated monthly copies.
+  - match: [sc.allendale.delinquent_taxes, sc.bamberg.delinquent_taxes, sc.barnwell.delinquent_taxes,
+            sc.calhoun.delinquent_taxes, sc.cherokee.delinquent_taxes, sc.clarendon.delinquent_taxes,
+            sc.darlington.delinquent_taxes, sc.dillon.delinquent_taxes, sc.horry.delinquent_taxes,
+            sc.kershaw.delinquent_taxes, sc.laurens.delinquent_taxes, sc.lee.delinquent_taxes,
+            sc.lexington.delinquent_taxes, sc.mccormick.delinquent_taxes, sc.newberry.delinquent_taxes,
+            sc.orangeburg.delinquent_taxes, sc.saluda.delinquent_taxes, sc.union.delinquent_taxes,
+            sc.williamsburg.delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument

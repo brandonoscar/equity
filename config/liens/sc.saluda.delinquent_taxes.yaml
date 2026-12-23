@@ -1,0 +1,35 @@
+source_id: sc.saluda.delinquent_taxes
+state: SC
+county_fips: "45081"   # Saluda County
+# Saluda County's unpaid real estate tax bills past their date, from the Treasurer's payment site
+# (QPayBill, PUBLIQ / Springbrook): one row per bill, for the ten tax years before this one.
+# amount_due is the balance the site shows: tax, penalty, costs and fees, less credits. Bills of
+# the running year are not late until January 16 and are left out. status "Sold at Tax Sale" means
+# the tax was bid off: the owner may still be able to redeem. A mobile home is billed as real
+# estate, sometimes under the number of the land it stands on (its make shows in description).
+# lien_date is December 31 before the tax year (S.C. Code 12-49-20); a first lien, not a judgment.
+api: qpaybill
+url: https://saludacountytreasurer.qpaybill.com
+select: [bill, notice, tax_year, status, owner, mail_street, mail_city, mail_state, mail_zip,
+         property_address, map_number, tax_id, description, amount_due, penalty, cost,
+         market_value, issue_date, lien_date]
+date_field: lien_date
+uid: bill
+number: notice
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Saluda County delinquent property tax
+amount: amount_due
+property_address: {line1: property_address, state_const: SC}
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Saluda County Treasurer, person_names: false}
+parcel: {kind: pin, field: map_number, county_fips: "45081"}
+extra_pii: [description]   # may name the owner
+terms:
+  url: https://saludacountytreasurer.qpaybill.com/Taxes/TaxesDefaultType4.aspx
+  summary: "Saluda County Treasurer's tax payment site (QPayBill); free, no login or CAPTCHA, robots.txt answers 404 (no rules). The page links no terms of use, only the vendor's privacy statement."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

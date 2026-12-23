@@ -380,6 +380,25 @@ sources:
   nc.guilford.tax_delinquent: tax_delinquency
   nc.pitt.delinquent_taxes: tax_delinquency
   sc.beaufort.delinquent_taxes: tax_delinquency
+  sc.allendale.delinquent_taxes: tax_delinquency
+  sc.bamberg.delinquent_taxes: tax_delinquency
+  sc.barnwell.delinquent_taxes: tax_delinquency
+  sc.calhoun.delinquent_taxes: tax_delinquency
+  sc.cherokee.delinquent_taxes: tax_delinquency
+  sc.clarendon.delinquent_taxes: tax_delinquency
+  sc.darlington.delinquent_taxes: tax_delinquency
+  sc.dillon.delinquent_taxes: tax_delinquency
+  sc.horry.delinquent_taxes: tax_delinquency
+  sc.kershaw.delinquent_taxes: tax_delinquency
+  sc.laurens.delinquent_taxes: tax_delinquency
+  sc.lee.delinquent_taxes: tax_delinquency
+  sc.lexington.delinquent_taxes: tax_delinquency
+  sc.mccormick.delinquent_taxes: tax_delinquency
+  sc.newberry.delinquent_taxes: tax_delinquency
+  sc.orangeburg.delinquent_taxes: tax_delinquency
+  sc.saluda.delinquent_taxes: tax_delinquency
+  sc.union.delinquent_taxes: tax_delinquency
+  sc.williamsburg.delinquent_taxes: tax_delinquency
   ga.dekalb.delinquent_taxes: tax_delinquency
   ga.richmond.delinquent_taxes: tax_delinquency
   tx.dallas.tax_roll_delinquent: tax_delinquency
@@ -400,6 +419,7 @@ sources:
   tn.sequatchie.delinquent_taxes: tax_delinquency
   tn.trousdale.delinquent_taxes: tax_delinquency
   tn.clinton.city_delinquent_taxes: tax_delinquency
+  tn.cookeville.city_delinquent_taxes: tax_delinquency
   tn.dickson.city_delinquent_taxes: tax_delinquency
   tn.etowah.city_delinquent_taxes: tax_delinquency
   tn.lewisburg.city_delinquent_taxes: tax_delinquency

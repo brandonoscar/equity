@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1621). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1641). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -52,9 +52,9 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 20 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
+| SC | 46 | 32 | 47 | 0 | parcels (13), recorder (3), sales (8), tax (22), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
-| TN | 95 | 22 | 33 | 2 | parcels (5), recorder (1), sales (4), tax (19), other (4) | parcels (2) |
+| TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
 | TX | 254 | 47 | 89 | 23 | parcels (8), recorder (33), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
@@ -1377,12 +1377,20 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Allendale County | 45005 | Tax | `sc.allendale.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Bamberg County | 45009 | Tax | `sc.bamberg.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Barnwell County | 45011 | Tax | `sc.barnwell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Beaufort County | 45013 | Parcels / owners | `sc.beaufort.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beaufort County | 45013 | Sales / transfers | `sc.beaufort.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Beaufort County | 45013 | Tax | `sc.beaufort.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Berkeley County | 45015 | Parcels / owners | `sc.berkeley.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Berkeley County | 45015 | Sales / transfers | `sc.berkeley.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Calhoun County | 45017 | Tax | `sc.calhoun.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Charleston County | 45019 | Parcels / owners | `sc.charleston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cherokee County | 45021 | Tax | `sc.cherokee.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Clarendon County | 45027 | Tax | `sc.clarendon.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Darlington County | 45031 | Tax | `sc.darlington.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Dillon County | 45033 | Tax | `sc.dillon.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Dorchester County | 45035 | Parcels / owners | `sc.dorchester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Sales / transfers | `sc.dorchester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Parcels / owners | `sc.georgetown.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1393,15 +1401,26 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | Horry County | 45051 | Parcels / owners | `sc.horry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Recorder index | `sc.horry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Tax | `sc.horry.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Horry County | 45051 | Tax | `sc.horry.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Kershaw County | 45055 | Tax | `sc.kershaw.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lancaster County | 45057 | Parcels / owners | `sc.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Laurens County | 45059 | Tax | `sc.laurens.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Lee County | 45061 | Tax | `sc.lee.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Sales / transfers | `sc.lexington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Lexington County | 45063 | Tax | `sc.lexington.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| McCormick County | 45065 | Tax | `sc.mccormick.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Newberry County | 45071 | Tax | `sc.newberry.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Orangeburg County | 45075 | Tax | `sc.orangeburg.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Pickens County | 45077 | Parcels / owners | `sc.pickens.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Recorder index | `sc.pickens.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Richland County | 45079 | Other | `sc.columbia.business_licenses` | api | free | by hand |  |  |  |  |  |
+| Saluda County | 45081 | Tax | `sc.saluda.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Spartanburg County | 45083 | Parcels / owners | `sc.spartanburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Sales / transfers | `sc.spartanburg.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | Sumter County | 45085 | Parcels / owners | `sc.sumter.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Union County | 45087 | Tax | `sc.union.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Williamsburg County | 45089 | Tax | `sc.williamsburg.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | York County | 45091 | Parcels / owners | `sc.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Sales / transfers | `sc.york.last_deed` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Tax | `sc.york.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1445,6 +1464,7 @@ Cost model as the source rows state it: free (1621). Adapters never log in or pa
 | Marion County | 47115 | Tax | `tn.south_pittsburg.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Marshall County | 47117 | Tax | `tn.lewisburg.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | McMinn County | 47107 | Tax | `tn.etowah.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Putnam County | 47141 | Tax | `tn.cookeville.city_delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Rhea County | 47143 | Tax | `tn.rhea.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Rutherford County | 47149 | Parcels / owners | `tn.rutherford.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Rutherford County | 47149 | Sales / transfers | `tn.rutherford.last_sale` | arcgis | free | by hand |  |  |  |  |  |
