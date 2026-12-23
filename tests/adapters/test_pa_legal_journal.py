@@ -98,6 +98,15 @@ def test_an_entry_that_does_not_read_is_counted_and_a_missing_section_raises() -
         lj.read_section(LINES[:2], CFG.entry_edges, CFG)
 
 
+def test_a_week_that_missed_the_press_is_an_issue_not_a_failure() -> None:
+    lines = [*LINES[2:4], (260.0, "Not available during time of print."), (62.0, "SUITS BROUGHT")]
+    body = lj.read_section(lines, CFG.entry_edges, CFG)
+    assert (body["entries"], body["unread"], body["not_printed"]) == ([], 0, ["2026-12-08"])
+    rows = _normalize(body)
+    assert [r["issue_code"] for r in rows["data_issue"]] == ["week_not_printed"]
+    assert "judgment" not in rows
+
+
 def test_runs_that_touch_are_one_word() -> None:
     runs = [Text(10, 5, "PERKIOMEN V", 1, 60), Text(58.7, 5, "ALLEY", 1, 80), Text(83, 5, "TWP", 1)]
     assert lj.join_runs(runs) == "PERKIOMEN VALLEY TWP"

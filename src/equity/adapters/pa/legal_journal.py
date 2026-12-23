@@ -83,6 +83,7 @@ POLL_ISSUES = 4  # a weekly refresh reads the newest four, so a missed week is c
 _ISSUE_NUMBER = re.compile(r"Vol\D*(\d+)\D+(\d+)\D*$", re.I)
 _PDF = re.compile(r'(?:href|src|data)="([^"#]+\.pdf)', re.I)
 _SECTION = re.compile(r"JUDGMENTS AND LIENS ENTERED")
+_NOT_PRINTED = re.compile(r"^not available\b", re.I)  # the week's list missed the press
 _WEEK = re.compile(r"Week Ending ([A-Z][a-z]+ \d{1,2}, \d{4})")
 _CLAIMS = re.compile(r"(?P<who>.+?) ?- ?entered (?P<what>[a-z ]*?claims?) against:?")
 _ENTRY = re.compile(
@@ -226,8 +227,12 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
         raise ValueError("no section 'JUDGMENTS AND LIENS ENTERED'")
     entries: list[tuple[date | None, str]] = []
     week: date | None = None
+    not_printed: list[str] = []
     for x, text in lines[start + 1 :]:
         if _FURNITURE.search(text):
+            continue
+        if _NOT_PRINTED.search(text) and week is not None:
+            not_printed.append(week.isoformat())
             continue
         if m := _WEEK.search(text):
             week = datetime.strptime(m.group(1), "%B %d, %Y").date()  # noqa: DTZ007 (a day)
@@ -261,7 +266,8 @@ def read_section(lines: Sequence[tuple[float, str]], edges: tuple[float, float],
             "debtors": names(m["debtors"]),
             "creditors": names(m["creditors"]) if m["creditors"] else [who],
         })  # fmt: skip
-    return {"entries": read, "unread": unread, "left_out": left_out}
+    return {"entries": read, "unread": unread, "left_out": left_out,
+            "not_printed": not_printed}  # fmt: skip
 
 
 class LegalJournalJudgments(Adapter):
@@ -350,7 +356,8 @@ class LegalJournalJudgments(Adapter):
         url = self.pdf_url(issue)
         body = read_section(column_lines(self._get(url), cfg.column_split), cfg.entry_edges, cfg)
         total = len(body["entries"]) + body["left_out"] + body["unread"]
-        if total == 0 or body["unread"] > max(MAX_UNREAD * total, 1):
+        empty = total == 0 and not body["not_printed"]
+        if empty or body["unread"] > max(MAX_UNREAD * total, 1):
             raise ValueError(f"{self.source_id}: {issue}: {body['unread']} of {total} entries "
                              "could not be read")  # fmt: skip
         return url, body
@@ -399,6 +406,14 @@ class LegalJournalJudgments(Adapter):
         for issue in json.loads(fetched.content)["issues"]:
             for e in issue["entries"]:
                 by_number.setdefault(e["number"], []).append(e)
+            for week in issue.get("not_printed", ()):
+                # "Not available during time of print": that week's entries are missing here.
+                said = {"issue": issue["issue"], "week_ending": week}
+                ctx = RecordContext(fetched, self.config.fips, f"week-{week}", "journal_week",
+                                    said)  # fmt: skip
+                yield ctx.source_record()
+                yield ctx.fact("data_issue", issue_code="week_not_printed",
+                               target_table="judgment", detail=said)  # fmt: skip
         for number, entries in by_number.items():
             yield from self._case(fetched, number, entries)
 
