@@ -372,6 +372,8 @@ sources:
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.guernsey.delinquent_taxes: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2023: tax_delinquency
+  tn.chattanooga.delinquent_tax_suit_2024: tax_delinquency
   oh.geauga.delinquent_taxes: tax_delinquency
   # Ohio auditors' ISSG extracts (config/issg)
   oh.belmont.manufactured_home_delinquent: tax_delinquency
