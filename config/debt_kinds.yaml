@@ -625,6 +625,7 @@ sources:
   ny.erie.in_rem_delinquent_taxes: tax_lien
   ks.sedgwick.delinquent_real_estate: tax_delinquency
   ia.johnson.delinquent_taxes: tax_delinquency
+  mn.dor.revoked_sales_tax_permits: tax_delinquency   # the page does not say a lien was filed
   mn.goodhue.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
