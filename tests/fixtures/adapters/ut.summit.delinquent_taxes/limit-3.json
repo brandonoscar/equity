@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "0008866",
+   "amount": "1,890.60",
+   "first_year": "2025",
+   "owner": "TESTOWNER 07E331 LLC",
+   "parcel": "HT-86"
+  },
+  {
+   "account": "0523238",
+   "amount": "3,521.47",
+   "first_year": "2025",
+   "owner": "TESTOWNER DA1A93 LLC",
+   "parcel": "SHHSR-4-7"
+  },
+  {
+   "account": "0359509",
+   "amount": "6,194.55",
+   "first_year": "2025",
+   "owner": "TESTOWNER 0EAFAB LLC",
+   "parcel": "BHWKS-2-106"
+  }
+ ],
+ "url": "https://www.summitcountyutah.gov/DocumentCenter/View/26292/2025-Delinquent-Public-Notice"
+}

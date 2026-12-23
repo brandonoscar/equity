@@ -29,7 +29,7 @@ amount: amount
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Beaver County Treasurer}
-parcel: {kind: pin, field: parcel, county_fips: "49001"}
+parcel: {kind: pin, field: parcel, strip: "-", county_fips: "49001"}   # = ut.statewide.parcels PARCEL_ID '0100250003'
 terms:
   url: https://beaver.utah.gov/site/copyright
   summary: "Beaver County UT public document (the county's CivicPlus site, also served on the sheriff's address), no login, CAPTCHA or fee. No terms of use found; the copyright page shows no notice text over plain HTTP. robots.txt disallows admin, search and calendar paths, not /DocumentCenter."

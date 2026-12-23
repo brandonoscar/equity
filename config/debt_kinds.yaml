@@ -485,6 +485,8 @@ sources:
   co.douglas.tax_liens: tax_lien
   az.greenlee.tax_lien_sale: tax_delinquency
   ut.tooele.delinquent_taxes: tax_delinquency
+  ut.box_elder.delinquent_taxes: tax_delinquency
+  ut.summit.delinquent_taxes: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency

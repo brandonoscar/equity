@@ -1,0 +1,44 @@
+source_id: ut.summit.delinquent_taxes
+state: UT
+county_fips: "49043"
+# Summit County UT Treasurer '2025 Delinquent Property Tax Notice': accounts with unpaid real
+# property taxes, balances as of December 31, 2025: a text PDF, one block per account: account id,
+# parcel number, owner, total due, then the amount of each unpaid tax year. Read with pdfminer: the
+# built-in reader joins a parcel number to the owner after it where the two columns touch. The
+# county posts one notice a year at a new address.
+api: pdf
+url: https://www.summitcountyutah.gov/DocumentCenter/View/26292/2025-Delinquent-Public-Notice
+pdf_engine: pdfminer
+header: Account ID
+pdf_blocks:
+  start: '^\s*[0-9]{7}\s*\S'
+  run_sep: ' '
+  line_sep: ''   # the last digits of an amount of $100,000 or more wrap onto the next line
+  join_wrapped: true
+  drop: '^\s*(Account ID|Account Balance|Sorted by owner)|Delinquent Property Tax Notice|^\s*subset of accounts|[Pp]age [0-9]+ of'
+  # Read from the whole line: a long name runs into the parcel number before it or the 'Total Due'
+  # after it. A name's second line prints after the total and before the first tax year.
+  fields:
+    account: '^\s*([0-9]{7})\b'
+    parcel: '^\s*[0-9]{7}\s+(\S+)'
+    owner: '^\s*[0-9]{7}\s+\S+\s+(.+?)\s*Total Due\s*\$[0-9,]+\.[0-9]{2}\s*(.*?)\s*20[0-9]{2}\s*\$'
+    amount: 'Total Due\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    first_year: 'Total Due\s*\$[0-9,]+\.[0-9]{2}.*?(20[0-9]{2})\s*\$'
+  require: [account, amount]
+listed_on: listed_on
+list_date: "2025-12-31"
+date_field: listed_on
+uid: [account, first_year, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Summit County 2025 delinquent property tax notice
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Summit County Treasurer}
+parcel: {kind: pin, field: parcel, county_fips: "49043"}
+terms:
+  url: https://www.summitcountyutah.gov/Copyright
+  summary: "Summit County UT public notice, no login, CAPTCHA or fee. The copyright page says all rights reserved; it and the privacy policy say nothing about copying, automated access or commercial use. robots.txt allows /DocumentCenter/View/ for every group, the one naming ClaudeBot included; Crawl-delay 10 is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

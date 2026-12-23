@@ -686,6 +686,12 @@ az.greenlee.tax_lien_sale:
 ut.tooele.delinquent_taxes:
   min_interval_s: 2.5
 
+ut.box_elder.delinquent_taxes:
+  min_interval_s: 2.5
+
+ut.summit.delinquent_taxes:
+  min_interval_s: 2.5
+
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
 

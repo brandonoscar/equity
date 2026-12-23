@@ -32,7 +32,7 @@ amount: amount
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Tooele County Treasurer}
-parcel: {kind: pin, field: parcel, county_fips: "49045"}
+parcel: {kind: pin, field: parcel, county_fips: "49045", rewrite: {pattern: '^([0-9]{2})([0-9]{3})([0-9A-Z])([0-9A-Z]{4})$', replace: '\1-\2-\3-\4'}}   # = ut.statewide.parcels PARCEL_ID '16-026-0-006B'
 terms:
   url: https://tooeleco.gov/Document%20Center/Policy_Docs/Privacy_Policy_Rev030424.pdf
   summary: "Tooele County UT public file linked from the treasurer's page, no login, CAPTCHA or fee. The privacy policy covers visitor data only; no other site terms were linked from the treasurer's page. The list says it is for information only and is not an attempt to collect a debt. robots.txt is 404 (RFC 9309: no rules)."

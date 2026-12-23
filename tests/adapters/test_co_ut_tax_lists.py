@@ -33,9 +33,10 @@ LISTS: dict[str, tuple[str, str, str, str, date]] = {
     "co.grand.tax_lien_sale": ("08049", "total_due", "parcel_id", "", date(2026, 10, 31)),
     "co.jefferson.tax_lien_sale": ("08059", "total_due", "parcel_id", "", date(2026, 11, 12)),
     "co.routt.tax_lien_sale": ("08107", "total_due", "parcel_id", "", date(2026, 10, 30)),
-    "ut.beaver.delinquent_taxes": ("49001", "amount", "parcel", "", date(2025, 12, 12)),
+    "ut.beaver.delinquent_taxes": ("49001", "amount", "parcel", "-", date(2025, 12, 12)),
     "ut.emery.delinquent_taxes": ("49015", "amount", "parcel", "", date(2025, 12, 30)),
     "ut.millard.delinquent_taxes": ("49027", "amount", "parcel", "", date(2025, 12, 31)),
+    "ut.summit.delinquent_taxes": ("49043", "amount", "parcel", "", date(2025, 12, 31)),
     "ut.tooele.delinquent_taxes": ("49045", "amount", "parcel", "", date(2026, 1, 31)),
     "ut.utah.delinquent_taxes": ("49049", "balance_due", "serial", ":", date(2026, 12, 23)),
 }  # fmt: skip
@@ -59,6 +60,8 @@ def test_each_account_is_one_tax_lien_with_its_total_and_owner(sid: str) -> None
         Decimal(r[total].replace(",", "")) for r in rows)  # fmt: skip
     assert sum(r["role"] == "debtor" for t, r in out if t == "instrument_party") >= 3
     pins = {r[pin].replace(drop, "") if drop else r[pin] for r in rows if r[pin]}
+    if sid == "ut.tooele.delinquent_taxes":
+        pins = {"01-027-0-0007", "01-092-0-0052", "06-101-0-0017"}
     assert {r["parcel_uid"] for t, r in out if t == "instrument_parcel"} == {
         f"{fips}-{p}" for p in pins}  # fmt: skip
 
@@ -185,3 +188,18 @@ def test_text_off_the_page_is_not_read(monkeypatch: pytest.MonkeyPatch) -> None:
     got = [dict(zip(names, r, strict=True)) for r in rows]
     assert [(g["account"], g["owner"], g["total_due"]) for g in got] == [
         ("R0000002", "TESTOWNER A", "2.00"), ("M0000003", "TESTOWNER B", "3.00")]  # fmt: skip
+
+
+def test_box_elder_total_split_over_two_lines_and_dashed_parcel() -> None:
+    sid = "ut.box_elder.delinquent_taxes"
+    path = FIXTURES / sid / "limit-3.json"
+    f = Fetched(sid, "x", datetime(2026, 12, 23, tzinfo=UTC), 200, path.read_bytes(),
+                "application/json")  # fmt: skip
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    out = [(r.table, r.row) for r in by_source_id(sid)().normalize(f)]
+    amounts = [r["principal_amount"] for t, r in out if t == "instrument"]
+    assert amounts[0] == Decimal("35.50")
+    assert amounts[-1] == Decimal(rows[-1]["dollars"].replace(",", "") + rows[-1]["cents"])
+    assert amounts[-1] > 1_000_000
+    pins = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert pins[0] == "49003-01-001-0055"
