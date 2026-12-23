@@ -603,3 +603,24 @@ Not built:
 | NE | Adams County 2026 tax sale list (.xlsx, 317 parcels) | the same parcels are in `ne.dor.delinquent_real_property` (statewide, February). |
 | IL | St. Clair County Treasurer delinquent real estate | files are under `/Portals/`, which robots.txt disallows. |
 | WI | Oconto, Fond du Lac delinquent files | sold ($35, $100). |
+
+### Wisconsin county delinquent tax lists, Ascent Counter Book pass (2026-12-23)
+
+Thirteen WI counties serve Ascent Land Records' 'Counter Book' (Delinquent Property Tax
+Report: a ReportViewer report, run countywide and exported as Excel, no login; disclaimers are
+accuracy-only, robots.txt 404). New lien option `report_viewer` (postbacks, then the export
+link, one session cookie) and `report_sections` (drops the totals block). Built, parcel
+number = `wi.statewide.parcels` PARCELID, in the `WI-COUNTIES` run: `wi.calumet`, `wi.clark`,
+`wi.lincoln`, `wi.manitowoc`, `wi.marathon`, `wi.ozaukee`, `wi.trempealeau` (dashes removed)
+and `wi.walworth` `.delinquent_taxes`. Manitowoc's disclaimer page has a heading and no text.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| WI | Columbia, Sauk, Shawano, Winnebago Counter Book | parcel numbers printed without the municipality code (Columbia '9', PARCELID an internal number; Sauk '0151-00000' vs '149-0026-00000'); 0-5 of 100 sampled join. Needs the heading's municipality code joined in. |
+| WI | Menominee Counter Book | 64 of 100 sampled parcel numbers join after a leading zero is dropped; much of the county is tribal land. |
+| WI | Polk County 'Tax Data and Delinquent Reports' | a SharePoint folder that redirects to a Microsoft login. |
+| WI | Burnett 'Delinquent Parcels' (DocumentCenter) | the host resets the connection; the county's DocumentCenter lists are PDFs. |
+| WI | Waushara delinquent parcel listing (municipalone.com) | 403 to plain requests. |
+| WI | Wood County Ascent (landrecords.co.wood.wi.us) | 403; Wood is built from the Treasurer's file. |

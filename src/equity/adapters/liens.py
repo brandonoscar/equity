@@ -138,6 +138,16 @@ Config keys:
                       name, any case; shell wildcards allowed for a name that carries the
                       issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
                       the file
+  report_viewer       xlsx: {steps, format}: the file is a Microsoft ReportViewer report on an
+                      ASP.NET page (`url`; Ascent Land Records' Counter Book): the page is read,
+                      then each step is a postback of the page's hidden fields plus the step's
+                      fields ('{today}' in a value: the fetch date, ISO), the session cookie
+                      kept; the report is then exported from the page's ExportUrlBase in
+                      `format` (default EXCELOPENXML) and read as the workbook
+  report_sections     xlsx: true: a report printed with a title above the header, municipality
+                      headings between groups and a totals block after the rows: rows after
+                      the first cell reading `Year` beside `Certificates` (the totals) are
+                      dropped (with fill_down and skip_rows for the groups themselves)
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
@@ -313,7 +323,8 @@ from equity.adapters import tax_sale_events
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.fl.citrus_civil import CookieTransport
+from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -635,6 +646,21 @@ def _cell_text(value: Any) -> str:
     if isinstance(value, date):
         return value.isoformat()
     return str(value)
+
+
+_HIDDEN_INPUT = re.compile(r"<input\b[^>]*\btype=\"hidden\"[^>]*>", re.IGNORECASE)
+_ATTR = re.compile(r'\b(name|value)="([^"]*)"')
+EXPORT_URL = re.compile(r'"ExportUrlBase":"([^"]+)"')
+
+
+def hidden_fields(page: str) -> dict[str, str]:
+    """An ASP.NET form's hidden fields (__VIEWSTATE, __EVENTVALIDATION, ...), unescaped."""
+    out: dict[str, str] = {}
+    for tag in _HIDDEN_INPUT.findall(page):
+        attrs = dict(_ATTR.findall(tag))
+        if "name" in attrs:
+            out[html.unescape(attrs["name"])] = html.unescape(attrs.get("value", ""))
+    return out
 
 
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
@@ -1112,6 +1138,10 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
+        if client is None and self.config.get("report_viewer"):
+            jar = CookieTransport()  # the report lives in the ASP.NET session
+            client = PoliteClient(min_interval_s=1.0, user_agent=ua, timeout_s=600.0,
+                                  transport=jar.get, post_transport=jar.post)  # fmt: skip
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
@@ -1483,6 +1513,27 @@ class LienAdapter(Adapter):
         rows: list[dict[str, Any]] = json.loads(resp.content).get("rows") or []
         return rows
 
+    def _report_export(self, url: str) -> Response:
+        """report_viewer: read the report page, post each step back, then export the rendered
+        report from the page's ExportUrlBase (the same session) in the configured format."""
+        spec = self.config["report_viewer"]
+        today = datetime.now(UTC).date().isoformat()
+        page = self.client.get(url)
+        for step in spec.get("steps") or ():
+            if page.status != 200:
+                break
+            fields = {**hidden_fields(page.content.decode("utf-8", "replace")),
+                      **{str(k): str(v).replace("{today}", today) for k, v in step.items()}}
+            page = self.client.post_form(url, fields)
+        if page.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
+        m = EXPORT_URL.search(page.content.decode("utf-8", "replace"))
+        if m is None:
+            raise LienConfigError(f"{self.source_id}: no report export link on {url}")
+        base = m.group(1).replace("\\u0026", "&")
+        return self.client.get(urllib.parse.urljoin(url, base)
+                               + str(spec.get("format", "EXCELOPENXML")))
+
     def _file_rows(self, content: bytes) -> list[dict[str, Any]]:
         """Rows of a downloaded workbook, text file or page with Excel and M/D/YYYY dates as
         ISO text, split addresses and the list's as-of date, so normalize reads them like any
@@ -1515,6 +1566,10 @@ class LienAdapter(Adapter):
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)
         table = table[head:]
+        if cfg.get("report_sections"):
+            end = next((i for i, r in enumerate(table) if "Year" in r and "Certificates" in r),
+                       len(table))  # fmt: skip
+            table = table[:end]
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
@@ -1627,7 +1682,8 @@ class LienAdapter(Adapter):
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
-            resp = self.client.get(url)
+            resp = (self._report_export(url) if self.config.get("report_viewer")
+                    else self.client.get(url))  # fmt: skip
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)

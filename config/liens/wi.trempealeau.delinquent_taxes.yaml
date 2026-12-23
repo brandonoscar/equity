@@ -1,0 +1,45 @@
+source_id: wi.trempealeau.delinquent_taxes
+state: WI
+county_fips: "55121"   # Trempealeau County
+# Trempealeau County's Ascent Land Records 'Counter Book' (Taxation > Delinquent Property Tax Report,
+# a Microsoft ReportViewer report on the county's own Ascent server, run countywide as of the
+# fetch date and exported as Excel): one row per parcel and tax certificate still unpaid, with
+# the parcel number, legal description, site address, the owner of record and mailing
+# address in one cell (owner names first, ';' between co-owners, then the street and city
+# lines), the sale year (the year the county's tax certificate issued, the year after the
+# levy year), the real estate tax and special assessments due (no interest or penalty) and
+# the certificate number. Municipality headings sit between groups and a totals-by-year block
+# follows the rows; the parcel number and owner are printed on a parcel's first row only.
+# 781 rows on 528 parcels on the 2026-12-22 report, sale years 2022-2026, $1.16M real estate and specials due; 150 of 150 sampled parcel numbers found as PARCELID in wi.statewide.parcels for PARCELFIPS 121 on 2026-12-23.
+# Delinquent real estate taxes are a lien on the parcel (Wis. Stat. 70.01, 74.47); a senior
+# lien, not a judgment. The date is January 1 of the sale year. Only the first line of the
+# owner cell is read as the debtor(s). The 'Parcel Number' is printed with dashes ('201-00047-0000'); with them removed it is PARCELID. No paid or redeemed flag: a redeemed
+# certificate drops off the report. Debt kind: tax_delinquency.
+api: xlsx
+url: https://ascent.co.trempealeau.wi.us/LandRecords/Reports/Taxation/CounterBook/CounterBook.aspx
+report_viewer:
+  steps:
+    - {__EVENTTARGET: All, __EVENTARGUMENT: "", All: "on"}
+    - {__EVENTTARGET: "", __EVENTARGUMENT: "", All: "on", txtAsOfDate: "{today}", btnSubmit: Submit}
+  format: EXCELOPENXML
+header_row: 2
+report_sections: true
+fill_down: [parcel_number, owner_s]
+skip_rows: {sale_year: '^(?!\d{4}$)'}
+year_dates: [sale_year]
+date_field: sale_year
+uid: [parcel_number, sale_year, certificate_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Trempealeau County delinquent real estate tax certificate
+amount: [real_estate_due, specials_due]
+parties:
+  - {role: debtor, name: owner_s, split: "; ", cut_at: "\n"}
+  - {role: creditor, const: Trempealeau County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "55121", strip: "-"}
+extra_pii: [owner_s, site_address, tax_description]
+terms:
+  url: https://ascent.co.trempealeau.wi.us/LandRecords/Shared/Disclaimer
+  summary: "Trempealeau County WI Ascent Land Records (the county's land records server, run by its vendor Transcendent Technologies): the Delinquent Property Tax Report is free to run and export with no login, account or CAPTCHA; its Shared/Disclaimer page is a 'Disclaimer of Accuracy of Data' only (use at the user's sole risk, may contain inaccuracies, contact the originator about appropriate use); no license, use, purpose or redistribution restriction and no click-through. ascent.co.trempealeau.wi.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

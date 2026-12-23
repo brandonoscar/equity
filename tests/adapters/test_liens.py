@@ -1882,3 +1882,55 @@ def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
     ref = next(r.row for r in out if r.table == "instrument_ref")
     assert (ref["from_uid"], ref["to_uid"], ref["ref_type"]) == (
         inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip
+
+
+def test_report_viewer_posts_back_and_reads_a_counter_book(tmp_path: Path) -> None:
+    # An Ascent Land Records Counter Book: postbacks, then the ReportViewer export link; a
+    # municipality heading, a parcel printed on its first row only, and a totals block.
+    from collections.abc import Mapping as _M
+
+    from equity.adapters.http import PoliteClient
+
+    book = _xlsx([
+        ["Counter Book As Of 12/22/2026"], ["Test County"],
+        ["Parcel Number", "Owner(s)", "  Sale Year", "  Real Estate Due", "  Specials Due",
+         "  Certificate Number"],
+        ["", "", "", "", "", ""], ["CITY OF TEST", "", "", "", "", ""],
+        ["0101", "TESTOWNER A; TESTOWNER B\n1 TEST ST\nTEST WI 50000", "2025", "10.50", "1",
+         "11"],
+        ["", "", "2026", "20", "0", "12"],
+        ["", "", "Year", "", "", "Certificates"], ["", "", "2025", "", "", "1"],
+    ])  # fmt: skip
+    page = (b'<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="v&amp;1" />'
+            b'<script>{"ExportUrlBase":"/LR/Reserved.axd?OpType=Export\\u0026Format="}</script>')
+    posts: list[bytes] = []
+
+    def get(url: str, headers: _M[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        return (200, book, "") if "Format=EXCELOPENXML" in url else (200, page, "")
+
+    def post(url: str, headers: _M[str, str], body: bytes, timeout: float
+             ) -> tuple[int, bytes, str]:
+        posts.append(body)
+        return 200, page, ""
+
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/LR/CounterBook.aspx", portal=None,
+               dataset=None, released_on=None, county_fips="55015", header_row=2,
+               report_viewer={"steps": [{"__EVENTTARGET": "All", "All": "on"},
+                                        {"btnSubmit": "Submit", "txtAsOfDate": "{today}"}]},
+               report_sections=True, fill_down=["parcel_number", "owner_s"],
+               skip_rows={"sale_year": r"^(?!\d{4}$)"}, year_dates=["sale_year"],
+               date_field="sale_year", uid=["parcel_number", "sale_year", "certificate_number"],
+               amount=["real_estate_due", "specials_due"],
+               parcel={"kind": "pin", "field": "parcel_number", "county_fips": "55015"},
+               parties=[{"role": "debtor", "name": "owner_s", "split": "; ",
+                         "cut_at": "\n"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    client = PoliteClient(min_interval_s=0, transport=get, post_transport=post,
+                          sleep=lambda s: None)  # fmt: skip
+    rows = json.loads(cls(client).fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert len(posts) == 2 and b"__VIEWSTATE=v%261" in posts[0] and b"btnSubmit" in posts[1]
+    assert [(r["parcel_number"], r["sale_year"], r["real_estate_due"]) for r in rows] == [
+        ("0101", "2025", "10.5"), ("0101", "2026", "20")]
+    assert rows[1]["owner_s"].startswith("TESTOWNER A; TESTOWNER B\n")

@@ -329,6 +329,14 @@ sources:
   wi.milwaukee.delinquent_taxes: tax_delinquency
   wi.milwaukee.delinquent_personal_property: tax_delinquency  # business personal property
   wi.wood.delinquent_taxes: tax_delinquency
+  wi.calumet.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.clark.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.lincoln.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.manitowoc.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.marathon.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.ozaukee.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.trempealeau.delinquent_taxes: tax_delinquency  # Ascent Counter Book
+  wi.walworth.delinquent_taxes: tax_delinquency  # Ascent Counter Book
   oh.hamilton.delinquent_taxes: tax_delinquency
   dc.otr.delinquent_taxes: tax_delinquency
   az.maricopa.unsold_tax_liens: tax_lien
