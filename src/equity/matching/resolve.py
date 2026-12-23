@@ -2589,13 +2589,15 @@ STATES: dict[str, dict[str, Any]] = {
                "STATUTORY_LIEN", "HOA_LIEN"]},
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels", "ut.weber.parcels",
-                      "ut.iron.parcels"],
+                      "ut.iron.parcels", "ut.sevier.parcels"],
            "deeds": ["ut.utah.recorder_index"], "mortgages": ["ut.utah.recorder_index"]},
     "WA": {"debtors": ["wa.king.tax_foreclosure_parcels", "wa.king.rp_tax_receivables",
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels", "wa.pierce.parcels"],
+                      "wa.kitsap.parcels", "wa.pierce.parcels", "wa.chelan.parcels",
+                      "wa.skamania.parcels", "wa.wahkiakum.parcels",
+                      "wa.walla_walla.parcels"],
            # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},

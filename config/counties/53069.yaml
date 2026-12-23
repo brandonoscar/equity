@@ -1,0 +1,32 @@
+source_id: wa.wahkiakum.parcels
+state: WA
+# Wahkiakum County, WA assessor web map layer (4,566 rows on 2026-12-23; data as of 2025-09):
+# owner, mailing and site address. Rows flagged confidential, deleted in the assessor's system
+# or retired by a later record are not fetched.
+layer_url: https://services5.arcgis.com/SQaKrZ90pTH1GKNW/arcgis/rest/services/Wahkiakum_County_Web_Map_Assessor_WFL1/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "069"}
+use_restrictions: [no_commercial_name_address_lists]
+filter: "(Confidential_Parcel IS NULL OR Confidential_Parcel <> 'T') AND (PACs_Deleted_Property IS NULL OR PACs_Deleted_Property <> 'D') AND RetiredByRecord IS NULL"
+fields:
+  parcel_id: Geographic
+  owner1: Property_O
+  mail_line1: MailingAddress1
+  mail_line2: MailingAddress2
+  mail_city: MailingAddress4City
+  mail_state: MailingAddress5State
+  mail_zip: MailingAddress6Code
+  situs_line1: Parcel_Add
+  land_use_code: Primary_Use_Code
+  land_use_desc: Primary_Use_Name
+  zoning: Zoning
+value_basis: "AppraisedVal and Market are present but the layer has no roll year and was last edited in 2025-09, so no values are mapped."
+terms:
+  url: https://services5.arcgis.com/SQaKrZ90pTH1GKNW/arcgis/rest/services/Wahkiakum_County_Web_Map_Assessor_WFL1/FeatureServer
+  summary: "Wahkiakum County's ArcGIS Online organization, public hosted feature service, no login, token or fee; no licence, use or copyright text on the item or layer. The hosted arcgis.com /robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
