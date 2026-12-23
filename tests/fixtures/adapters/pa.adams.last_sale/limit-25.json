@@ -1,0 +1,131 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AdamsCounty/MapServer/2",
+ "rows": [
+  {
+   "OBJECTID": 284,
+   "Parcel_ID": "01001-0001---000",
+   "SALE_DATE": "01/07/2025"
+  },
+  {
+   "OBJECTID": 285,
+   "Parcel_ID": "01001-0002---000",
+   "SALE_DATE": "03/09/2004"
+  },
+  {
+   "OBJECTID": 286,
+   "Parcel_ID": "01001-0003---000",
+   "SALE_DATE": "03/06/2018"
+  },
+  {
+   "OBJECTID": 287,
+   "Parcel_ID": "01002-0002---000",
+   "SALE_DATE": "01/29/2026"
+  },
+  {
+   "OBJECTID": 288,
+   "Parcel_ID": "01002-0002A--000",
+   "SALE_DATE": "07/23/2025"
+  },
+  {
+   "OBJECTID": 289,
+   "Parcel_ID": "01002-0003---000",
+   "SALE_DATE": "09/28/2022"
+  },
+  {
+   "OBJECTID": 290,
+   "Parcel_ID": "01002-0004---000",
+   "SALE_DATE": "06/15/2022"
+  },
+  {
+   "OBJECTID": 292,
+   "Parcel_ID": "01002-0006---000",
+   "SALE_DATE": "01/03/1962"
+  },
+  {
+   "OBJECTID": 293,
+   "Parcel_ID": "01002-0006A--000",
+   "SALE_DATE": "11/03/1961"
+  },
+  {
+   "OBJECTID": 294,
+   "Parcel_ID": "01002-0006B--000",
+   "SALE_DATE": "08/17/2020"
+  },
+  {
+   "OBJECTID": 295,
+   "Parcel_ID": "01002-0008---000",
+   "SALE_DATE": "04/25/1974"
+  },
+  {
+   "OBJECTID": 296,
+   "Parcel_ID": "01002-0009---000",
+   "SALE_DATE": "07/01/1977"
+  },
+  {
+   "OBJECTID": 297,
+   "Parcel_ID": "01002-0010---000",
+   "SALE_DATE": "09/14/1983"
+  },
+  {
+   "OBJECTID": 298,
+   "Parcel_ID": "01002-0011---000",
+   "SALE_DATE": "03/21/2000"
+  },
+  {
+   "OBJECTID": 299,
+   "Parcel_ID": "01002-0012---000",
+   "SALE_DATE": "01/04/2019"
+  },
+  {
+   "OBJECTID": 300,
+   "Parcel_ID": "01002-0012A--000",
+   "SALE_DATE": "04/05/2013"
+  },
+  {
+   "OBJECTID": 301,
+   "Parcel_ID": "01002-0013---000",
+   "SALE_DATE": "11/17/2020"
+  },
+  {
+   "OBJECTID": 304,
+   "Parcel_ID": "01002-0015---000",
+   "SALE_DATE": "10/06/2020"
+  },
+  {
+   "OBJECTID": 305,
+   "Parcel_ID": "01002-0016---000",
+   "SALE_DATE": "11/24/1916"
+  },
+  {
+   "OBJECTID": 306,
+   "Parcel_ID": "01002-0017---000",
+   "SALE_DATE": "05/22/2025"
+  },
+  {
+   "OBJECTID": 307,
+   "Parcel_ID": "01002-0018---000",
+   "SALE_DATE": "01/01/1966"
+  },
+  {
+   "OBJECTID": 308,
+   "Parcel_ID": "01002-0019---000",
+   "SALE_DATE": "03/12/2018"
+  },
+  {
+   "OBJECTID": 309,
+   "Parcel_ID": "01002-0020---000",
+   "SALE_DATE": "12/13/1985"
+  },
+  {
+   "OBJECTID": 310,
+   "Parcel_ID": "01002-0021---000",
+   "SALE_DATE": "10/30/1969"
+  },
+  {
+   "OBJECTID": 311,
+   "Parcel_ID": "01002-0022---000",
+   "SALE_DATE": "12/20/2017"
+  }
+ ],
+ "where": "(SALE_DATE IS NOT NULL AND SALE_DATE <> ' ' AND SALE_DATE <> '07/04/1776')"
+}

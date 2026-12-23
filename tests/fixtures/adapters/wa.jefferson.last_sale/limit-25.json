@@ -1,0 +1,256 @@
+{
+ "layer": "https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4",
+ "rows": [
+  {
+   "OBJECTID": 118650490,
+   "PIN_STRING": "001012003",
+   "Sale_Date": 1373500800000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "9    ",
+   "Sale_RDesc": "QUIT CLAIM DEED",
+   "Sale_Reet": 119582
+  },
+  {
+   "OBJECTID": 118650492,
+   "PIN_STRING": "001012005",
+   "Sale_Date": 1663286400000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 2100000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 139806
+  },
+  {
+   "OBJECTID": 118650495,
+   "PIN_STRING": "001012009",
+   "Sale_Date": 1344816000000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 376300.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NON-VERIFIED SALE",
+   "Sale_Reet": 117913
+  },
+  {
+   "OBJECTID": 118650496,
+   "PIN_STRING": "001012010",
+   "Sale_Date": 1465430400000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 125586
+  },
+  {
+   "OBJECTID": 118650503,
+   "PIN_STRING": "001012020",
+   "Sale_Date": 1486512000000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 127098
+  },
+  {
+   "OBJECTID": 118650512,
+   "PIN_STRING": "001021005",
+   "Sale_Date": 1445299200000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 124208
+  },
+  {
+   "OBJECTID": 118650514,
+   "PIN_STRING": "001021007",
+   "Sale_Date": 1425945600000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "     ",
+   "Sale_RDesc": "",
+   "Sale_Reet": 122804
+  },
+  {
+   "OBJECTID": 118650515,
+   "PIN_STRING": "001021008",
+   "Sale_Date": 1612483200000,
+   "Sale_Deed": "LOP       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 136063
+  },
+  {
+   "OBJECTID": 118650519,
+   "PIN_STRING": "001021012",
+   "Sale_Date": 1429833600000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 337500.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 337500
+  },
+  {
+   "OBJECTID": 118650520,
+   "PIN_STRING": "001021013",
+   "Sale_Date": 1333411200000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NON-VERIFIED SALE",
+   "Sale_Reet": 117355
+  },
+  {
+   "OBJECTID": 118650521,
+   "PIN_STRING": "001021015",
+   "Sale_Date": 1349136000000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NON-VERIFIED SALE",
+   "Sale_Reet": 118154
+  },
+  {
+   "OBJECTID": 118650522,
+   "PIN_STRING": "001021016",
+   "Sale_Date": 1425945600000,
+   "Sale_Deed": "BLA       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "     ",
+   "Sale_RDesc": "",
+   "Sale_Reet": 122803
+  },
+  {
+   "OBJECTID": 118650524,
+   "PIN_STRING": "001021020",
+   "Sale_Date": 1538092800000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 369500.0,
+   "Sale_RCode": "2    ",
+   "Sale_RDesc": "Change Identity",
+   "Sale_Reet": 131086
+  },
+  {
+   "OBJECTID": 118650525,
+   "PIN_STRING": "001021021",
+   "Sale_Date": 1490313600000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 298000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 127353
+  },
+  {
+   "OBJECTID": 118650526,
+   "PIN_STRING": "001021022",
+   "Sale_Date": 1561420800000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 142500.0,
+   "Sale_RCode": "     ",
+   "Sale_RDesc": "",
+   "Sale_Reet": 132593
+  },
+  {
+   "OBJECTID": 118650528,
+   "PIN_STRING": "001022001",
+   "Sale_Date": 1477958400000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 126556
+  },
+  {
+   "OBJECTID": 118650529,
+   "PIN_STRING": "001022002",
+   "Sale_Date": 1477958400000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 126556
+  },
+  {
+   "OBJECTID": 118650532,
+   "PIN_STRING": "001022013",
+   "Sale_Date": 1477958400000,
+   "Sale_Deed": "QCD       ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 126556
+  },
+  {
+   "OBJECTID": 118650533,
+   "PIN_STRING": "001022015",
+   "Sale_Date": 1724371200000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 500000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 143103
+  },
+  {
+   "OBJECTID": 118650534,
+   "PIN_STRING": "001022016",
+   "Sale_Date": 1724371200000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 500000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 143103
+  },
+  {
+   "OBJECTID": 118650536,
+   "PIN_STRING": "001022018",
+   "Sale_Date": 1470355200000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 240000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 125983
+  },
+  {
+   "OBJECTID": 118650541,
+   "PIN_STRING": "001023003",
+   "Sale_Date": 1659052800000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 1100000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 139531
+  },
+  {
+   "OBJECTID": 118650549,
+   "PIN_STRING": "001023013",
+   "Sale_Date": 1564963200000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 387000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 132856
+  },
+  {
+   "OBJECTID": 118650552,
+   "PIN_STRING": "001023017",
+   "Sale_Date": 1685059200000,
+   "Sale_Deed": "DTH CERT  ",
+   "Sale_Price": 0.0,
+   "Sale_RCode": "30   ",
+   "Sale_RDesc": "NOT VERIFIED",
+   "Sale_Reet": 0
+  },
+  {
+   "OBJECTID": 118650555,
+   "PIN_STRING": "001023020",
+   "Sale_Date": 1498089600000,
+   "Sale_Deed": "SWD       ",
+   "Sale_Price": 320000.0,
+   "Sale_RCode": "00   ",
+   "Sale_RDesc": "Valid Sale",
+   "Sale_Reet": 127928
+  }
+ ],
+ "where": "(Sale_Date > DATE '1900-01-02' AND Sale_Date <= CURRENT_TIMESTAMP)"
+}

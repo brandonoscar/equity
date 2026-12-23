@@ -1,0 +1,28 @@
+source_id: il.fayette.last_sale
+state: IL
+county_fips: "17051"
+# Fayette County IL parcel layer (the layer il.fayette.parcels reads;
+# 22,036 rows, 16,243 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its net consideration and document number.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17051-<ParcelNumber>: the il.fayette.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services6.arcgis.com/Z4Q9ZsVmYEJy5ct5/arcgis/rest/services/Parcels_Fayette2/FeatureServer/0
+where: "SaleDate IS NOT NULL AND SaleDate <> ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, NetConsideration, DocumentNumber]
+date_field: SaleDate
+single_partition: true
+date_format: {SaleDate: us text}
+uid: [ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: Fayette County IL assessor last sale
+consideration: NetConsideration
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "17051"}   # = il.fayette.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=de62b9673bed4b67beaf85ad7aee9114
+  summary: 'The il.fayette.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

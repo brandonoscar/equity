@@ -1,0 +1,26 @@
+source_id: tx.rockwall.last_sale
+state: TX
+county_fips: "48397"
+# Rockwall County TX parcel layer (the layer tx.rockwall.parcels reads;
+# 56,963 rows, 53,484 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with the volume, page and instrument number.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 48397-<pid>: the tx.rockwall.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/CAD_Data_to_Address_Lookup/FeatureServer/0
+where: "deeddt > DATE '1900-01-02' AND deeddt <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, pid, deeddt, volume, page, instrument]
+date_field: deeddt
+single_partition: true
+uid: [pid, deeddt]
+doc_type: DEED
+doc_type_raw: Rockwall County TX assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pid, county_fips: "48397"}   # = tx.rockwall.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e69ba04c5360483daa93f2e97995d35a
+  summary: 'The tx.rockwall.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

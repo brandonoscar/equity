@@ -1,0 +1,206 @@
+{
+ "layer": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11",
+ "rows": [
+  {
+   "Handle": "11571000060",
+   "OBJECTID": 12673157,
+   "RecBookNum": "1857",
+   "RecPageNum": 682,
+   "ResSaleDate": 1762905600000,
+   "ResSalePrice": 255000.0
+  },
+  {
+   "Handle": "11614000370",
+   "OBJECTID": 12673159,
+   "RecBookNum": "1857",
+   "RecPageNum": 267,
+   "ResSaleDate": 1016064000000,
+   "ResSalePrice": 83000.0
+  },
+  {
+   "Handle": "11643000120",
+   "OBJECTID": 12673162,
+   "RecBookNum": null,
+   "RecPageNum": 0,
+   "ResSaleDate": 1556668800000,
+   "ResSalePrice": 38500.0
+  },
+  {
+   "Handle": "11807000040",
+   "OBJECTID": 12673164,
+   "RecBookNum": "0000",
+   "RecPageNum": 0,
+   "ResSaleDate": 924652800000,
+   "ResSalePrice": 85000.0
+  },
+  {
+   "Handle": "12058000130",
+   "OBJECTID": 12673168,
+   "RecBookNum": "1852",
+   "RecPageNum": 135,
+   "ResSaleDate": 1519084800000,
+   "ResSalePrice": 134000.0
+  },
+  {
+   "Handle": "12082000260",
+   "OBJECTID": 12673169,
+   "RecBookNum": "1855",
+   "RecPageNum": 888,
+   "ResSaleDate": 656640000000,
+   "ResSalePrice": 28500.0
+  },
+  {
+   "Handle": "12147000913",
+   "OBJECTID": 12673171,
+   "RecBookNum": "1845",
+   "RecPageNum": 22,
+   "ResSaleDate": 1592265600000,
+   "ResSalePrice": 129900.0
+  },
+  {
+   "Handle": "12267000320",
+   "OBJECTID": 12673173,
+   "RecBookNum": null,
+   "RecPageNum": 0,
+   "ResSaleDate": 1063843200000,
+   "ResSalePrice": 147500.0
+  },
+  {
+   "Handle": "12279030080",
+   "OBJECTID": 12673174,
+   "RecBookNum": null,
+   "RecPageNum": 0,
+   "ResSaleDate": 1178841600000,
+   "ResSalePrice": 325000.0
+  },
+  {
+   "Handle": "12409000096",
+   "OBJECTID": 12673176,
+   "RecBookNum": "1850",
+   "RecPageNum": 272,
+   "ResSaleDate": 1741564800000,
+   "ResSalePrice": 35000.0
+  },
+  {
+   "Handle": "12674000180",
+   "OBJECTID": 12673181,
+   "RecBookNum": "1846",
+   "RecPageNum": 65,
+   "ResSaleDate": 755827200000,
+   "ResSalePrice": 27500.0
+  },
+  {
+   "Handle": "12680000190",
+   "OBJECTID": 12673182,
+   "RecBookNum": null,
+   "RecPageNum": 0,
+   "ResSaleDate": 777600000000,
+   "ResSalePrice": 33600.0
+  },
+  {
+   "Handle": "12741000100",
+   "OBJECTID": 12673183,
+   "RecBookNum": "1848",
+   "RecPageNum": 15,
+   "ResSaleDate": 841708800000,
+   "ResSalePrice": 13500.0
+  },
+  {
+   "Handle": "12765000030",
+   "OBJECTID": 12673184,
+   "RecBookNum": "0000",
+   "RecPageNum": 0,
+   "ResSaleDate": 1126742400000,
+   "ResSalePrice": 90000.0
+  },
+  {
+   "Handle": "12781060470",
+   "OBJECTID": 12673185,
+   "RecBookNum": "0000",
+   "RecPageNum": 0,
+   "ResSaleDate": 648172800000,
+   "ResSalePrice": 56900.0
+  },
+  {
+   "Handle": "12793000011",
+   "OBJECTID": 12673186,
+   "RecBookNum": "1847",
+   "RecPageNum": 107,
+   "ResSaleDate": 998006400000,
+   "ResSalePrice": 72000.0
+  },
+  {
+   "Handle": "12817000160",
+   "OBJECTID": 12673187,
+   "RecBookNum": "1422",
+   "RecPageNum": 1661,
+   "ResSaleDate": 1686009600000,
+   "ResSalePrice": 159900.0
+  },
+  {
+   "Handle": "12830000070",
+   "OBJECTID": 12673188,
+   "RecBookNum": "0000",
+   "RecPageNum": 0,
+   "ResSaleDate": 789091200000,
+   "ResSalePrice": 50125.0
+  },
+  {
+   "Handle": "12929000060",
+   "OBJECTID": 12673191,
+   "RecBookNum": null,
+   "RecPageNum": 0,
+   "ResSaleDate": 977788800000,
+   "ResSalePrice": 52000.0
+  },
+  {
+   "Handle": "12963000035",
+   "OBJECTID": 12673192,
+   "RecBookNum": "1855",
+   "RecPageNum": 697,
+   "ResSaleDate": 1655078400000,
+   "ResSalePrice": 730000.0
+  },
+  {
+   "Handle": "12968000170",
+   "OBJECTID": 12673193,
+   "RecBookNum": "0676",
+   "RecPageNum": 33,
+   "ResSaleDate": 1698019200000,
+   "ResSalePrice": 70000.0
+  },
+  {
+   "Handle": "12992020220",
+   "OBJECTID": 12673194,
+   "RecBookNum": "1849",
+   "RecPageNum": 578,
+   "ResSaleDate": 660528000000,
+   "ResSalePrice": 17000.0
+  },
+  {
+   "Handle": "13115000030",
+   "OBJECTID": 12673196,
+   "RecBookNum": "1856",
+   "RecPageNum": 964,
+   "ResSaleDate": 1742774400000,
+   "ResSalePrice": 145000.0
+  },
+  {
+   "Handle": "13384000020",
+   "OBJECTID": 12673198,
+   "RecBookNum": "0000",
+   "RecPageNum": 0,
+   "ResSaleDate": 1711324800000,
+   "ResSalePrice": 139000.0
+  },
+  {
+   "Handle": "13539000090",
+   "OBJECTID": 12673202,
+   "RecBookNum": "1850",
+   "RecPageNum": 376,
+   "ResSaleDate": 1023840000000,
+   "ResSalePrice": 62000.0
+  }
+ ],
+ "where": "(ResSaleDate > DATE '1900-01-02' AND ResSaleDate <= CURRENT_TIMESTAMP)"
+}

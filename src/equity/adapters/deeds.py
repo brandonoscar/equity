@@ -20,7 +20,7 @@ equity.adapters.liens) plus:
                     dd-mon-yy    '30-SEP-26' (Butler County OH's SALEDT, an Oracle
                                  default); needs century_pivot
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
-                    us text      yyyymmdd, yyyy-m-d, m/d/yyyy or m-d-yyyy, and dd-mon-yy when
+                    us text      yyyymmdd, yyyy-m-d (or /), m/d/yyyy or m-d-yyyy, dd-mon-yy when
                                  century_pivot is set: one layer compiled from many counties
                                  that each spell the date their own way (NC OneMap)
   century_pivot   P, for dd-mon-yy: YY < P is 20YY, YY >= P is 19YY. Fixed per config, never
@@ -58,7 +58,7 @@ DATE_FORMATS = ("ymd", "mdy", *WHOLE_ONLY_FORMATS)  # whole only: no year window
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 MM_DD_YYYY = re.compile(r"^\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*$")
-ISO_TEXT = re.compile(r"^\s*(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$")
+ISO_TEXT = re.compile(r"^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ].*)?$")
 DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")

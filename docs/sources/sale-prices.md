@@ -242,6 +242,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | WA | `wa.cowlitz.parcel_sales` | `wa.cowlitz.parcels` | 10,959 sales | `SaleDate` | `SalePrice` | excise number | none | none yet |
 | WA | `wa.spokane.property_sales` | `wa.spokane.parcels` | about 153,000 sales, 2015 on | `document_date` | `gross_sale_price` | excise affidavit number | none | `WA` |
 | NC | `nc.forsyth.property_sales` | `nc.statewide.parcels` | 82,707 transfers since 2021 | `XFER_XFERDATE` | `XFER_SALEPRICE` | book, page | none | `NC` |
+| NC | `nc.burke.property_sales` | `nc.statewide.parcels` | 1,669 transfers, June 2023 to May 2024 | `DATE` | `Sale_Price` | `BK_PG`, `TYPE` | `GRANTOR` (and the buyer, `GRANTEE`) | `NC` |
 | AL | `al.colbert.last_sale` | `al.colbert.parcels` | 24,100 (43,381) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
 | AL | `al.cullman.last_sale` | `al.cullman.parcels` | 55,986 (63,048) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | `AL` |
 | AL | `al.franklin.last_sale` | `al.franklin.parcels` | 23,063 (23,536) | `DeedRecorded` (date field) | none | `DeedBook`, `DeedPage` | none | none yet |
@@ -519,6 +520,30 @@ instrument (same parcel and sale date).
 | WA | `wa.walla_walla.last_sale` | `wa.walla_walla.parcels` | 28,735 (31,112) | `deed_book_dt` (date field) | none | `deed_num` | none | `WA` |
 | VA | `va.prince_william.last_sale` | `va.prince_william.parcels` | 157,459 (160,182) | `RECORD_DATE` (date field) | none | `DEED_BOOK`, `DEED_PAGE` | none | `VA-COUNTIES` |
 | CA | `ca.losangeles.last_sale` | `ca.losangeles.parcels` | 2,412,409 (4,856,866) | `RecordingDate` (date field) | none | none | none | `CA` |
+| CO | `co.archuleta.last_sale` | `co.archuleta.parcels` | 16,360 (18,742) | `saledate` (date field) | `saleprice` | `saledocumentnumber`, `saledocumenttype` | `salegrantor` | `CO` |
+| CO | `co.garfield.last_sale` | `co.garfield.parcels` | 23,349 (28,713) | `SALEDATE` (date field) | `SALEPRICE` | none | none | `CO` |
+| CO | `co.kitcarson.last_sale` | `co.kitcarson.parcels` | 8,073 (9,818) | `SALEDT` (US text) | `SALEP` | `DEEDTYPE`, `RECEPTION_NO` | none | `CO` |
+| IL | `il.fayette.last_sale` | `il.fayette.parcels` | 16,243 (22,036) | `SaleDate` (US text) | `NetConsideration` | `DocumentNumber` | none | `IL-COUNTIES` |
+| IL | `il.ford.last_sale` | `il.ford.parcels` | 5,714 (10,691) | `LastSaleDate` (date field) | `LastSaleGrossPrice` | `LastSaleNetPrice` | none | `IL-COUNTIES` |
+| IL | `il.iroquois.last_sale` | `il.iroquois.parcels` | 12,322 (28,244) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IL-COUNTIES` |
+| IL | `il.jackson.last_sale` | `il.jackson.parcels` | 14,831 (34,252) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IL-COUNTIES` |
+| IL | `il.lawrence.last_sale` | `il.lawrence.parcels` | 9,847 (14,914) | `LastSaleDate` (date field) | `LastSalePrice` | `Book`, `Page`, `Document`, `DocumentType` | none | `IL-COUNTIES` |
+| IL | `il.putnam.last_sale` | `il.putnam.parcels` | 3,087 (7,538) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IL-COUNTIES` |
+| IL | `il.wayne.last_sale` | `il.wayne.parcels` | 13,545 (20,542) | `SaleDate` (US text) | `NetConsideration` | `DocumentNumber` | none | `IL-COUNTIES` |
+| IL | `il.woodford.last_sale` | `il.woodford.parcels` | 14,958 (26,042) | `Sale_Date` (date field) | `Net_Sale_Price` | `Document_Number` | none | `IL-COUNTIES` |
+| PA | `pa.adams.last_sale` | `pa.adams.parcels` | 46,435 (46,908) | `SALE_DATE` (US text) | none | none | none | `PA` |
+| PA | `pa.crawford.last_sale` | `pa.crawford.parcels` | 57,542 (59,842) | `SLH_SALE_DATE` (date field) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE` | none | `PA` |
+| TX | `tx.ellis.last_sale` | `tx.ellis.parcels` | 98,242 (101,505) | `deeddt` (date field) | none | `volume`, `page`, `instrument` | none | `TX-COUNTIES` |
+| TX | `tx.rockwall.last_sale` | `tx.rockwall.parcels` | 53,484 (56,963) | `deeddt` (date field) | none | `volume`, `page`, `instrument` | none | `TX-COUNTIES` |
+| TX | `tx.mclennan.last_sale` | `tx.mclennan.parcels` | 128,220 (143,753) | `deed_dt` (date field) | none | `CURRENT_DOC`, `deed_type_cd_1` | none | `TX-COUNTIES` |
+| VA | `va.amherst.last_sale` | `va.amherst.parcels` | 23,380 (26,323) | `RecordedDate` (date field) | none | `DeedBookPage` | none | `VA-COUNTIES` |
+| VA | `va.lexington_city.last_sale` | `va.lexington_city.parcels` | 3,130 (3,130) | `SLH_SALE_DATE` (US text) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE` | none | `VA-COUNTIES` |
+| ID | `id.clearwater.last_sale` | `id.clearwater.parcels` | 9,205 (11,593) | `Deed_Date` (date field) | none | none | none | `ID` |
+| NY | `ny.niagara.last_sale` | `ny.niagara.parcels` | 8,921 (94,318) | `SaleDate` (US text) | `SalePrice` | `Book`, `Page` | none | `NY` |
+| SC | `sc.saluda.last_sale` | `sc.saluda.parcels` | 12,333 (15,628) | `Deed_Ref_Dt_YYYYMMDD` (YYYYMMDD number) | `Consideration__` | `Deed_Book`, `Deed_Page` | `Prev_Owner` | `SC` |
+| MO | `mo.st_louis_city.last_sale` | `mo.st_louis_city.parcels` | 70,741 (134,290) | `ResSaleDate` (date field) | `ResSalePrice` | `RecBookNum`, `RecPageNum` | none | `MO` |
+| WA | `wa.jefferson.last_sale` | `wa.jefferson.parcels` | 15,565 (32,832) | `Sale_Date` (date field) | `Sale_Price` | `Sale_Reet`, `Sale_Deed`, `Sale_RCode`, `Sale_RDesc` | none | `WA` |
+| AK | `ak.lakepen.last_sale` | `ak.lakepen.parcels` | 2,939 (4,186) | `DeedRecordDate` (date field) | none | `DeedType`, `DeedRecordNumber`, `RecordDistrict` | none | `AK` |
 | ME | `me.auburn.previous_sale` | `me.auburn.parcels` | 7,027 (9,464) | `Assess_Previous_Legal_Reference_Sale_Date` (M/D/YYYY text) | `Assess_Previous_Sale_Price` | `Assess_Previous_Legal_Reference_Number`, `Assess_Previous_NAL_Description` | `Assess_Previous_Grantor` | `ME` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
