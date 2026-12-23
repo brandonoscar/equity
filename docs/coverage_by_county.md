@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1976). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1981). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -26,7 +26,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 13 | 22 | 3 | parcels (11), sales (5), court (4), tax (2) | court (1), liens (1), business (1) |
 | ID | 44 | 9 | 9 | 1 | parcels (2), recorder (5), sales (1), court (1) | parcels (1) |
-| IL | 102 | 25 | 62 | 6 | parcels (15), recorder (8), sales (11), court (2), tax (7), liens (3), other (16) | sales (1), other (5) |
+| IL | 102 | 26 | 63 | 6 | parcels (15), recorder (8), sales (11), court (2), tax (8), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 11 | 17 | 3 | parcels (3), sales (2), court (3), tax (6), other (3) | parcels (2), sales (1) |
 | KS | 105 | 14 | 19 | 1 | parcels (9), sales (5), court (1), tax (4) | other (1) |
 | KY | 120 | 7 | 20 | 1 | parcels (4), recorder (2), sales (4), court (3), tax (3), liens (3), other (1) | other (1) |
@@ -35,9 +35,9 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | MD | 24 | 17 | 38 | 7 | parcels (12), sales (2), court (2), tax (6), liens (1), other (15) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 5 | 7 | 24 | parcels (1), sales (5), other (1) | parcels (24) |
 | MI | 83 | 21 | 46 | 2 | parcels (15), recorder (1), sales (9), court (1), tax (10), liens (1), other (9) | parcels (1), other (1) |
-| MN | 87 | 27 | 39 | 4 | parcels (18), sales (9), court (3), tax (4), other (5) | parcels (2), sales (1), other (1) |
-| MO | 115 | 19 | 35 | 12 | parcels (8), sales (14), court (1), tax (2), other (10) | other (12) |
-| MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
+| MN | 87 | 29 | 41 | 4 | parcels (18), sales (9), court (3), tax (6), other (5) | parcels (2), sales (1), other (1) |
+| MO | 115 | 20 | 36 | 12 | parcels (8), sales (14), court (1), tax (3), other (10) | other (12) |
+| MS | 82 | 5 | 6 | 1 | recorder (3), tax (3) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 20 | 31 | 4 | parcels (1), recorder (8), sales (4), tax (9), liens (1), other (8) | parcels (1), sales (1), other (2) |
 | ND | 53 | 1 | 1 | 2 | sales (1) | parcels (1), other (1) |
@@ -577,6 +577,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | Putnam County | 17155 | Sales / transfers | `il.putnam.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Schuyler County | 17169 | Tax | `il.schuyler.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Tazewell County | 17179 | Parcels / owners | `il.tazewell.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Vermilion County | 17183 | Tax | `il.vermilion.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Wayne County | 17191 | Sales / transfers | `il.wayne.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Whiteside County | 17195 | Parcels / owners | `il.whiteside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Whiteside County | 17195 | Tax | `il.whiteside.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -854,6 +855,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | (state) | 27 | Parcels / owners | `mn.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 27 | Sales / transfers | `mn.statewide.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 27 | Other | `mn.dli.licenses` | bulk | free | by hand |  |  |  |  |  |
+| Anoka County | 27003 | Tax | `mn.anoka.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beltrami County | 27007 | Parcels / owners | `mn.beltrami.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beltrami County | 27007 | Sales / transfers | `mn.beltrami.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Benton County | 27009 | Parcels / owners | `mn.benton.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -880,6 +882,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | Le Sueur County | 27079 | Parcels / owners | `mn.le_sueur.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mille Lacs County | 27095 | Parcels / owners | `mn.mille_lacs.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mille Lacs County | 27095 | Tax | `mn.mille_lacs.tax_forfeited_land` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Morrison County | 27097 | Tax | `mn.morrison.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Polk County | 27119 | Sales / transfers | `mn.polk.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Ramsey County | 27123 | Other | `mn.st_paul.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Ramsey County | 27123 | Other | `mn.st_paul.vacant_buildings` | arcgis | free | by hand |  |  |  |  |  |
@@ -917,6 +920,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | Callaway County | 29027 | Sales / transfers | `mo.callaway.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Camden County | 29029 | Sales / transfers | `mo.camden.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Cedar County | 29039 | Sales / transfers | `mo.cedar.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Dunklin County | 29069 | Tax | `mo.dunklin.tax_sale_2026` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Greene County | 29077 | Parcels / owners | `mo.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Parcels / owners | `mo.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.dangerous_buildings` | api | free | every 24 h, listing |  |  |  |  |  |
@@ -955,6 +959,7 @@ Cost model as the source rows state it: free (1976). Adapters never log in or pa
 | DeSoto County | 28033 | Recorder index | `ms.desoto.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_2026` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Hinds County | 28049 | Tax | `ms.hinds.tax_sale_2026` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Lowndes County | 28087 | Recorder index | `ms.lowndes.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 
 ## MT
