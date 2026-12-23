@@ -67,10 +67,19 @@ in.hamilton.judgment_dockets:
 # per judgment whose date is not the case's own. The portals state no rate.
 pa.butler.civil_judgments:
   min_interval_s: 4.0
+pa.centre.civil_judgments:
+  min_interval_s: 4.0
 pa.dauphin.civil_judgments:
+  min_interval_s: 4.0
+pa.indiana.civil_judgments:
   min_interval_s: 4.0
 pa.lancaster.civil_judgments:
   min_interval_s: 4.0
+pa.lebanon.civil_judgments:
+  min_interval_s: 4.0
+# Its server dropped connections three times in 170 searches 4 s apart (2026-12-23).
+pa.lycoming.civil_judgments:
+  min_interval_s: 8.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
 # Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/

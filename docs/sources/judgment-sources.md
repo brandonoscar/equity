@@ -102,14 +102,19 @@ Verdict key:
 | NM | None. Bulk download is prohibited by Supreme Court Orders 10-8500 and 13-8500 | — | NONE |
 | NY | data.ny.gov tax and child-support warrants; data.cityofnewyork.us OATH docketed judgments, Evictions, HPD Housing Litigations (ACRIS already loaded) | Statewide (warrants), NYC | **FREE-BULK** |
 | NC | None free. NCAOC extracts are paid and need a $5,000 bond | — | NONE (paid) |
-| ND | None [UNVERIFIED] | — | NONE |
+| ND | Court System bulk data (checked 2026-12-23): weekly CSVs of every public case since the early 1990s. The civil file has creditor, debtor, judgment amount, current amount due, interest rate, docketed, renewed, satisfied, vacated and bankruptcy dates, and addresses. $4,200 a year, a signed agreement and a $1M/$2M insurance certificate; no bulk resale and no "commercial solicitation of individuals" ([information](https://www.ndcourts.gov/Media/Default/court-administration/information-technology/bulk-data/Bulk%20Data%20-%20Information.pdf)) | Statewide | PAID (best value seen) |
 | OH | Franklin County Municipal Court eviction CSVs (nightly) | Franklin County Municipal Court | PARTIAL (evictions) |
+| OH | Dayton Municipal Court (`clerkofcourt.daytonohio.gov/PA`, checked 2026-12-23): civil search by date, but the terms ban data mining and automated scraping | Dayton | NONE (terms) |
+| OH | Summit County Clerk records search (`clerk.summitoh.net/RecordsSearch`, checked 2026-12-23): the disclaimer bars commercial use without the clerk's written consent | Summit County | HOLD (owner) |
 | OK | None (OSCN is case-by-case; 2009 directive restricts bulk) | — | NONE |
 | OR | data.oregon.gov monthly UCC list: IRS liens only | Statewide | PARTIAL (adjacent liens) |
 | PA | data.wprdc.org Allegheny tax liens and mortgage foreclosures (Philadelphia RTT already loaded) | Allegheny County | FREE-BULK (lien and foreclosure dockets) |
+| PA | County prothonotaries on **CountySuite** (`countysuite.py`; one county per `config/courts_state/pa.<county>.civil_judgments.yaml`): judgments, district justice transcripts, tax and municipal liens by case opening day, with parties, amounts and dispositions. Butler, Dauphin, Lancaster, York; added 2026-12-23: **Indiana**, **Lycoming** (public case search) and **Centre**, **Lebanon** (the vendor's older civil portal). Criminal costs (clerk of courts, probation) and domestic relations are left out | 8 counties | **BUILT** |
+| PA | Delaware County (`delcopublicaccess.co.delaware.pa.us`, checked 2026-12-23): a public JSON API with a judgments tab. The API host answers robots.txt with HTTP 500 ("No endpoint GET /robots.txt"), which the adapter rules read as a disallow; not called | Delaware County | HOLD (owner) |
+| PA | Erie County (`courtpro.eriecountypa.gov`, checked 2026-12-23): anonymous search by day, robots.txt 404; the case page names the parties, type, date and status, but no amount before 2026 (0 of 10 cases sampled from 2018-2025) | Erie County | PARKED (no amounts) |
 | RI | None [UNVERIFIED] | — | NONE |
 | SC | None (county public indexes are search only) [UNVERIFIED] | — | NONE |
-| SD | None [UNVERIFIED] | — | NONE |
+| SD | None free. The UJS Civil Judgment Query (`ujsjudgmentquery.sd.gov`, statewide, by name and date) is pay as you go behind a login (checked 2026-12-23) | — | NONE (paid) |
 | TN | None (Shelby Register is search only) | — | NONE |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
 | TX | County-hosted **Odyssey Public Access** portals (checked 2026-12-22): anonymous civil search by filing day, then one page per case with parties, dispositions and events. **Denton** justice courts (`tx.denton.jp_civil_judgments`): amount, awarded to and against. **Denton** county courts at law (`tx.denton.county_civil_judgments`): kind and date only. **Travis** justice courts (`tx.travis.jp_civil_judgments`): the same plus mailing addresses. **Montgomery** district courts (`tx.montgomery.district_civil_judgments`): mailing addresses, judgment kind and date, an amount now and then. **Wise** justice, county and district courts (`tx.wise.civil_judgments`): kind and date only. A day is read 150 days after filing. Other hosts: `vendor-platforms.md` | Denton, Montgomery, Travis and Wise counties | BUILT |
@@ -117,6 +122,7 @@ Verdict key:
 | VT | None [UNVERIFIED] | — | NONE |
 | VA | None (OES publishes aggregate caseload statistics; GDC search only) | — | NONE |
 | WA | None. AOC data dissemination charges fees; JIS-Link is paid; King County Recorder is search only | — | NONE |
+| WA | Snohomish County daily Judgment Audit Report PDFs (checked 2026-12-23): text PDFs, robots.txt allows them at 10 s, back to about 2024; no amounts, and 9 of 10 cases in the sampled report are criminal sentences | Snohomish County | PARKED |
 | WV | None (see `wv-state-federal.md`) | — | NONE |
 | WI | None. WCCA REST interface is a paid subscription | — | NONE (paid) |
 | WY | None [UNVERIFIED] | — | NONE |

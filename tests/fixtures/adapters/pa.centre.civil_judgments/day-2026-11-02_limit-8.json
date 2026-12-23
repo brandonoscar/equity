@@ -1,0 +1,364 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219155,
+   "CaseNumber": "2026-CV-2777-TJ",
+   "CategoryName": "Judgment: Transcript of Judgment from MDJ",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 4433.02,
+     "CaseJudgmentId": 157037,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER D6DA0C"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 1C3614"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER D6DA0C"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 1C3614"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219156,
+   "CaseNumber": "2026-CV-2778-TJ",
+   "CategoryName": "Judgment: Transcript of Judgment from MDJ",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 2503.57,
+     "CaseJudgmentId": 157038,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER D6DA0C"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 3EAD1F"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER D6DA0C"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 3EAD1F"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219157,
+   "CaseNumber": "2026-CV-2779-TJ",
+   "CategoryName": "Judgment: Transcript of Judgment from MDJ",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 2478.88,
+     "CaseJudgmentId": 157039,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER D6DA0C"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 16AB3A"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER D6DA0C"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 16AB3A"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219160,
+   "CaseNumber": "2026-CV-2782-SJ",
+   "CategoryName": "Lien: State Tax Lien",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 4214.29,
+     "CaseJudgmentId": 157046,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 306C63"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 6103DF"
+      },
+      {
+       "Name": "TESTOWNER B99906"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 306C63"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER B99906"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219161,
+   "CaseNumber": "2026-CV-2783-SJ",
+   "CategoryName": "Lien: State Tax Lien",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 8160.91,
+     "CaseJudgmentId": 157047,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 306C63"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 0203A9"
+      },
+      {
+       "Name": "TESTOWNER 66AB19 CO"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 306C63"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 0203A9"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219162,
+   "CaseNumber": "2026-CV-2784-FE",
+   "CategoryName": "Lien: Federal Tax Lien",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 1110.59,
+     "CaseJudgmentId": 157048,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 9B9C71"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 5839EB LLC"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 9B9C71"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 5839EB LLC"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219163,
+   "CaseNumber": "2026-CV-2785-FE",
+   "CategoryName": "Lien: Federal Tax Lien",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 57356.52,
+     "CaseJudgmentId": 157067,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 9B9C71"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER B47B22"
+      },
+      {
+       "Name": "TESTOWNER 2B6E87"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 9B9C71"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER B47B22"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 219164,
+   "CaseNumber": "2026-CV-2786-FE",
+   "CategoryName": "Lien: Federal Tax Lien",
+   "EnteredDate": "2026-11-02T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": 5004.26,
+     "CaseJudgmentId": 157049,
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 9B9C71"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 99975E"
+      }
+     ]
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 9B9C71"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 99975E"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2026-11-02",
+ "judgment_records": {
+  "157037": {
+   "Amount": 4433.02,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T14:00:00.0000000"
+  },
+  "157038": {
+   "Amount": 2503.57,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T14:18:00.0000000"
+  },
+  "157039": {
+   "Amount": 2478.88,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T14:40:00.0000000"
+  },
+  "157046": {
+   "Amount": 4214.29,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T09:51:00.0000000"
+  },
+  "157047": {
+   "Amount": 8160.91,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T09:59:00.0000000"
+  },
+  "157048": {
+   "Amount": 1110.59,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T10:10:00.0000000"
+  },
+  "157049": {
+   "Amount": 5004.26,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T10:18:00.0000000"
+  },
+  "157067": {
+   "Amount": 57356.52,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2026-11-02T09:11:00.0000000"
+  }
+ },
+ "listed": 9,
+ "pages": 1,
+ "total": 9
+}

@@ -74,8 +74,12 @@ sources:
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
+  pa.centre.civil_judgments: court_judgment
   pa.dauphin.civil_judgments: court_judgment
+  pa.indiana.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
+  pa.lebanon.civil_judgments: court_judgment
+  pa.lycoming.civil_judgments: court_judgment
   pa.york.civil_judgments: court_judgment
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
