@@ -28,7 +28,9 @@ not number, so a document's key is its book kind, book and page (RBK-1934-982: t
 Book, the kind the citations name); kinds kept in another book (plats) take that book's
 prefix from the config's book_codes. The instrument number stays the document's number.
 Orange County NC leaves the citation fields empty and prints the book and page as the whole
-description; its config names the pattern (legal_citation).
+description; its config names the pattern (legal_citation). Once in 3,651 Orange days
+(2020-07-16, loaded 2026-12-23) the page held 2 rows of another day instead of the 252 counted;
+asked again, all 252 came.
 """
 
 from __future__ import annotations
@@ -143,6 +145,20 @@ class CcsAsp(DayIndexAdapter):
         return f"{self.config.base_url}application.asp"
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        """The day's documents. An answer with fewer rows than its count, or with a document
+        of another day, is asked for once more; another day's document twice is refused, and
+        an answer still short is marked search_rows_missing."""
+        when = day.strftime("%m/%d/%Y")
+        for _ in range(2):
+            found = self._search(day, all_pages)
+            other_day = any(d["filed"] and d["filed"] != when for d in found.docs)
+            if not other_day and (found.read >= found.total or not all_pages):
+                break
+        if other_day:
+            raise SearchRefused(f"{self.source_id}: the answer to {day} lists another day")
+        return found
+
+    def _search(self, day: date, all_pages: bool) -> DaySearch:
         service = f"{self.config.base_url}SearchService.asp?"
         when = day.strftime("%m/%d/%Y")
         query = {

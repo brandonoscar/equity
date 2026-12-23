@@ -1239,6 +1239,31 @@ def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
     assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
 
 
+def _ccs_answers(pages: list[str], count: int) -> tuple[di.DayIndexAdapter, FakeSite]:
+    left = list(pages)
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(count, count) if form["cmd"] == "search" else left.pop(0)
+
+    return _ccs_adapter(handler)
+
+
+def test_ccs_asks_again_when_the_page_is_short_or_of_another_day() -> None:
+    row = _ccs_row(724990, "D/T", 990, ("TESTOWNER", "ANNE"), ("TESTOWNER BANK", ""))
+    more = _ccs_row(724991, "D/T", 991, ("TESTOWNER", "BOB"), ("TESTOWNER BANK", ""))
+    old = row.replace("06/02/2025", "06/02/1997")
+    for first in (_ccs_page([old]), _ccs_page([row])):
+        a, _ = _ccs_answers([first, _ccs_page([row, more])], 2)
+        found = a.search(DAY)
+        assert found.read == found.total == 2
+        assert [d["filed"] for d in found.docs] == ["06/02/2025"] * 2
+    a, _ = _ccs_answers([_ccs_page([old, old])] * 2, 2)
+    with pytest.raises(di.SearchRefused, match="lists another day"):
+        a.search(DAY)
+    a, _ = _ccs_answers([_ccs_page([row])] * 2, 2)
+    assert a.search(DAY).read == 1  # still short: search_rows_missing marks the day
+
+
 def test_ccs_reads_a_citation_printed_as_the_whole_description() -> None:
     """Orange NC leaves rki/rbk/rpg empty and prints '6593/208' or 'Other:6593/208'; a legal
     description that only mentions a book and page is not a citation."""
