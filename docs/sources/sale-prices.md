@@ -69,6 +69,13 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
+| WA | `wa.douglas.property_sales` | Douglas County | every sale in TaxSifter's Sales Search | 2016-12 on | 17,705 (10,284 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.ferry.property_sales` | Ferry County | every sale in TaxSifter's Sales Search | 2016-12 on | 5,417 (2,440 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.garfield.property_sales` | Garfield County | every sale in TaxSifter's Sales Search | 2025-10 on | 64 (41 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.grays_harbor.property_sales` | Grays Harbor County | every sale in TaxSifter's Sales Search | 2016-12 on | 43,532 (28,246 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.lincoln.property_sales` | Lincoln County | every sale in TaxSifter's Sales Search | 2016-12 on | 8,463 (4,516 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.pacific.property_sales` | Pacific County | every sale in TaxSifter's Sales Search | 2016-12 on | 18,303 (9,546 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.skamania.property_sales` | Skamania County | every sale in TaxSifter's Sales Search | 2016-12 on | 5,948 (2,736 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
