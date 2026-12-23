@@ -41,6 +41,7 @@ from equity.adapters.death_records import (
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
+from equity.adapters.eagleweb_filing import eagleweb_filing_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
@@ -285,6 +286,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
+    *eagleweb_filing_adapters(),  # Tyler EagleWeb, amounts and cited numbers in the list (NE)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)

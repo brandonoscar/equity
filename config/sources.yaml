@@ -591,3 +591,8 @@ wv.wirt.recorder_index:
 
 wv.wood.recorder_index:
   min_interval_s: 2.5
+
+# Tyler EagleWeb with amounts in the result list (src/equity/adapters/eagleweb_filing.py; NE): one
+# request to search a day plus one per further 100 documents; one request every 2.5 seconds.
+ne.lancaster.recorder_index:
+  min_interval_s: 2.5

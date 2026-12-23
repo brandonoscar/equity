@@ -8,6 +8,7 @@ import dataclasses
 import json
 from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
@@ -25,6 +26,7 @@ from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
+from equity.adapters import eagleweb_filing as ew
 from equity.adapters import edoctec_records as edt
 from equity.adapters import edoctec_webforms as ewf
 from equity.adapters import greenwood_docsearch as gw
@@ -167,6 +169,7 @@ def test_load_config_and_its_checks() -> None:
 FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
+    ew.eagleweb_filing_adapters,
     dup.duprocess_adapters,
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
@@ -1743,3 +1746,85 @@ def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
         b.search(DAY)
     assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
     assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
+
+
+# ---- eagleweb_filing (NE Lancaster) ------------------------------------------------------
+
+EW_FORM = '<input name="FilingDateStart"/><input type="hidden" name="docTypeTotal" value="212"/>'
+
+
+def _ew_row(number: str, kind: str, grantor: str, grantee: str, last: str) -> str:
+    return (f'<tr class="odd"><td><a href="x"><strong>{kind}<br/>{number}</strong></a></td><td>'
+            f'<a href="x"><table><tr><td><b>Mon Jun 02 08:00:14 CDT 2025</b></td>'
+            f'<td><b>Grantor:</b> {grantor}</td><td><b>Grantee:</b> {grantee}</td></tr>'
+            f'<tr><td valign="top" colspan="2">LOT 1 TEST SUB</td></tr></table>{last}</a></td>'
+            "</tr>")  # fmt: skip
+
+
+def _ew_site(total: int, rows: list[str], fail_first: bool = False) -> Handler:
+    seen = {"posts": 0}
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("splash.jsp"):
+            return 200, "<a>notice</a>"
+        if url.endswith("login.jsp"):
+            return 200, '<form action="../web/loginPOST.jsp;jsessionid=1">Public Login</form>'
+        if "loginPOST" in url:
+            assert form == {"submit": "Public Login", "guest": "true"}
+            return 200, EW_FORM
+        if url.endswith("docSearchPOST.jsp"):
+            seen["posts"] += 1
+            assert (form["FilingDateStart"], form["FilingDateEnd"]) == ("06/02/2025", "06/02/2025")
+            assert form["docTypeTotal"] == "212"
+            if fail_first and seen["posts"] == 1:
+                return 200, "<p>Please log in</p>"
+            return 200, (f'<p>*{total} items</p><a href="docSearchResults.jsp?searchId=7&page=2">'
+                         f"</a><table>{rows[0]}</table>")  # fmt: skip
+        assert (form["searchId"], form["page"]) == ("7", "2")
+        return 200, f"<table>{rows[1]}</table>"
+
+    return handler
+
+
+EW_ROWS = [
+    _ew_row("2025017012", "Deed of Trust", "OWNER TEST &amp; HSB, OWNER ANN", "TESTBANK",
+            "FA$260,000.00&nbsp; $260,000.00"),
+    _ew_row("2025017013", "Deed of Reconveyance", "TESTBANK", "OWNER TEST, ...",
+            "2022-041638, 2022-041639"),
+]  # fmt: skip
+
+
+def test_eagleweb_filing_pages_and_reads_amounts_and_refs() -> None:
+    a, _site = _adapter(ew.EagleWebFiling, _ew_site(2, EW_ROWS))
+    s = a.search(DAY)
+    assert (s.total, s.read, s.pages) == (2, 2, 2)
+    dot, rec = s.docs
+    assert (dot["code"], dot["filed"], dot["printed_amount"]) == (
+        "DEED OF TRUST", "06/02/2025", "260,000.00")  # fmt: skip
+    assert (dot["grantors"], dot["grantees"]) == (["OWNER TEST", "OWNER ANN"], ["TESTBANK"])
+    assert dot["legal"] == ["LOT 1 TEST SUB"] and not dot["cut"]
+    assert rec["refs"] == ["2022041638", "2022041639"]
+    assert rec["cut"] and rec["grantees"] == ["OWNER TEST"]
+
+
+def test_eagleweb_filing_logs_in_again_once_when_the_session_expired() -> None:
+    a, site = _adapter(ew.EagleWebFiling, _ew_site(2, EW_ROWS, fail_first=True))
+    assert a.search(DAY).read == 2
+    assert sum("loginPOST" in url for _m, url, _f in site.calls) == 2
+
+
+def test_eagleweb_filing_never_loads_a_deeds_stamp_tax_as_its_price() -> None:
+    codes = {"DEED": CODES["DEED"], "DEED OF TRUST": CODES["D/T"],
+             "REC": CodeSpec("RELEASE", "trustee", "borrower", "releases", "REC")}  # fmt: skip
+    a, _site = _adapter(ew.EagleWebFiling, _ew_site(0, EW_ROWS), codes=codes)
+    more = {"printed_amount": "585.00", "refs": [], "cut": False}
+    out = _norm(a, _body([
+        {**_doc("2025000001", "DEED", ["OWNER A"], ["OWNER B"]), **more},
+        {**_doc("2025000002", "DEED OF TRUST", ["OWNER B"], ["TESTBANK"]), **more},
+        {**_doc("2025000003", "REC", ["TESTBANK"], ["OWNER B"]), **more,
+         "refs": ["2022000009"], "cut": True}]))  # fmt: skip
+    by = {i["doc_type"]: i for i in _of(out, "instrument")}
+    assert by["DEED"]["consideration"] is None and by["DEED"]["principal_amount"] is None
+    assert by["DEED_OF_TRUST"]["principal_amount"] == Decimal("585.00")
+    assert [r["ref_type"] for r in _of(out, "instrument_ref")] == ["releases"]
+    assert [d["issue_code"] for d in _of(out, "data_issue")] == ["party_list_truncated"]
