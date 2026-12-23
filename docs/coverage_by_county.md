@@ -6,13 +6,13 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1573). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
 | State | Counties | Counties with a county source | County sources | (state) sources | County sources by group | (state) sources by group |
 |---|---|---|---|---|---|---|
-| AK | 30 | 5 | 7 | 1 | parcels (5), tax (1), other (1) | court (1) |
+| AK | 30 | 6 | 11 | 1 | parcels (5), tax (5), other (1) | court (1) |
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
@@ -25,7 +25,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
-| ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
+| ID | 44 | 10 | 11 | 1 | parcels (2), recorder (6), court (1), tax (1), other (1) | parcels (1) |
 | IL | 102 | 10 | 43 | 6 | parcels (10), recorder (8), sales (1), court (2), tax (3), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
@@ -38,7 +38,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
-| MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
+| MT | 56 | 3 | 4 | 2 | recorder (2), court (1), tax (1) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
@@ -81,8 +81,12 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Fairbanks North Star Borough | 02090 | Parcels / owners | `ak.fairbanks_north_star.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairbanks North Star Borough | 02090 | Tax | `ak.fairbanks_north_star.tax_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Juneau City and Borough | 02110 | Parcels / owners | `ak.juneau.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_business_property_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_mobile_home_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Juneau City and Borough | 02110 | Tax | `ak.juneau.delinquent_property_tax` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Parcels / owners | `ak.kenai_peninsula.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kenai Peninsula Borough | 02122 | Other | `ak.kenai_peninsula.land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Kodiak Island Borough | 02150 | Tax | `ak.kodiak_island.delinquent_property_tax` | bulk | free | every 168 h, rebuild | not stated |  |  |  |  |
 | Matanuska-Susitna Borough | 02170 | Parcels / owners | `ak.matanuska_susitna.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
 ## AL
@@ -449,9 +453,12 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Blaine County | 16013 | Recorder index | `id.blaine.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Bonneville County | 16019 | Parcels / owners | `id.bonneville.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Canyon County | 16027 | Court cases | `id.canyon.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Kootenai County | 16055 | Other | `id.kootenai.surplus_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Payette County | 16075 | Recorder index | `id.payette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Teton County | 16081 | Recorder index | `id.teton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Twin Falls County | 16083 | Parcels / owners | `id.twin_falls.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valley County | 16085 | Recorder index | `id.valley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Valley County | 16085 | Tax | `id.valley.pending_tax_deeds` | bulk | free | every 168 h, rebuild | not stated |  |  |  |  |
 | Washington County | 16087 | Recorder index | `id.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
 ## IL
@@ -788,6 +795,8 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | (state) | 30 | Other | `mt.bogc.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Lincoln County | 30053 | Recorder index | `mt.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Missoula County | 30063 | Recorder index | `mt.missoula.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Yellowstone County | 30111 | Court cases | `mt.yellowstone.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Yellowstone County | 30111 | Tax | `mt.yellowstone.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
 
 ## NC
 

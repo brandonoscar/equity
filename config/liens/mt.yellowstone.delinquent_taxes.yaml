@@ -1,0 +1,34 @@
+source_id: mt.yellowstone.delinquent_taxes
+state: MT
+county_fips: "30111"   # Yellowstone County (Billings)
+# Yellowstone County, MT Treasurer's 'Delinquent Real Estate Taxes' lists: the two exports linked
+# from its tax sale page (HTML tables served as .xls, 'Database updated twice daily'), one for tax
+# years 2024 and 2025, one for 2023 and 2024. Each line has the tax code (the county's account
+# number), the name, first and second half and the total, without penalty or interest. A code with
+# two lines in a year is one row, the lines added. One lien per tax code and tax year, dated the
+# list's 'Current as of' day; a paid year drops off. The tax code is not the state parcel layer's
+# geocode, so no parcel is linked; no address is printed.
+# Debt kind: tax_delinquency.
+api: listing
+parser: yellowstone_delinquent
+url: https://www.yellowstonecountymt.gov/treasurer/TaxDel_Export.asp?year=2025&wv=False
+site_urls:
+  - https://www.yellowstonecountymt.gov/treasurer/TaxDel_Export.asp?year=2025&wv=False
+  - https://www.yellowstonecountymt.gov/treasurer/TaxDel_Export.asp?year=2024&wv=False
+sites: {all: Yellowstone}
+row_key: [tax_code, tax_year]
+date_field: as_of
+uid: row_key
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Yellowstone County delinquent real estate tax
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Yellowstone County Treasurer, person_names: false}
+extra_pii: [owner]
+terms:
+  url: https://www.yellowstonecountymt.gov/TermsOfService.asp
+  summary: "Yellowstone County MT Treasurer's delinquent tax exports, linked from its tax sale page on yellowstonecountymt.gov, no login, CAPTCHA or fee. The site's Terms of Service (read 2026-12-23) cover warranty, liability, links and passwords and say nothing about automated access, copying or reuse. robots.txt allows the paths read, for all agents, with Crawl-delay: 10 (kept in config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

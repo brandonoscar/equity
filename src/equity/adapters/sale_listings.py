@@ -37,6 +37,12 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   struck <s> date is the old one), "Sheriff's No.", 'Court Case No.', then per
                   property a 'Property' or 'Property #n' row (more lines on <br> or on rows with
                   an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
+  yellowstone_sales   the Yellowstone County, MT Sheriff's sale schedule: a table of four cells
+                  per sale (status, date and time; control number linked to the notice; address;
+                  the court case number and what is sold).
+  yellowstone_delinquent   the Yellowstone County, MT Treasurer's delinquent tax export (an
+                  HTML table served as .xls): 'Tax Year - YYYY' heading rows, then tax code,
+                  name, first and second half and total due.
   volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
                   columns by x position (see the function).
 
@@ -53,6 +59,7 @@ import json
 import re
 from collections.abc import Callable
 from datetime import date
+from decimal import Decimal
 from html.parser import HTMLParser
 from typing import Any
 
@@ -1010,6 +1017,121 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+class _Rows(HTMLParser):
+    """Every <tr> of the page as its <td> texts (a <br> or a block tag is a space) and the
+    texts of the <b> elements and links in it."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[tuple[list[str], list[str]]] = []
+        self._cells: list[str] = []
+        self._bold: list[str] = []
+        self._in_cell = False
+        self._in_bold = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self._cells, self._bold, self._in_cell = [], [], False
+        elif tag == "td":
+            self._cells.append("")
+            self._in_cell = True
+        elif tag == "b" and self._in_cell:
+            self._bold.append("")
+            self._in_bold = True
+        elif tag in BLOCK_TAGS and self._in_cell:
+            self._cells[-1] += " "
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "tr" and self._cells:
+            self.rows.append(([_clean(c) for c in self._cells], [_clean(b) for b in self._bold]))
+            self._cells, self._bold = [], []
+        elif tag == "td":
+            self._in_cell = False
+        elif tag == "b":
+            self._in_bold = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_cell:
+            self._cells[-1] += data
+            if self._in_bold:
+                self._bold[-1] += data
+
+
+def _rows(content: bytes) -> _Rows:
+    p = _Rows()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    return p
+
+
+YS_CONTROL = re.compile(r"^[0-9]{8}[a-z]?$")
+YS_CASE = re.compile(r"^[A-Z]{2} ?[0-9]{2} ?[0-9]+$")
+YS_TAX_CODE = re.compile(r"\bTax Code #\s*([0-9A-Z]+)")
+YS_BID = re.compile(r"Opening Bid:?\s*\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)", re.IGNORECASE)
+YS_STATUS = re.compile(r"\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}.*$")
+
+
+def yellowstone_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per control number (the sheriff's), read from its latest sale date; the page keeps
+    the earlier rows of a postponed sale: earlier_dates (theirs, ISO, ', '-joined), status (as
+    printed before the date: 'Sale Completed', 'Cancelled', or None), outcome (the status, with
+    'postponed' when the notes say the sale was postponed), sale_date (ISO), address,
+    case_number (None for an abandoned mobile home, which has none), kind ('REAL PROPERTY' or
+    'PERSONAL PROPERTY', the one named first in the notes), tax_code (a mobile home's),
+    opening_bid and notes (the whole cell)."""
+    found: dict[str, list[dict[str, Any]]] = {}
+    for cells, bold in _rows(content).rows:
+        if len(cells) != 4 or not YS_CONTROL.match(cells[1]):
+            continue
+        when, control, address, notes = cells
+        status = YS_STATUS.sub("", when).strip() or None
+        kinds = re.findall(r"\b(?:REAL|PERSONAL) PROPERTY\b", notes)
+        case = next((b for b in bold if YS_CASE.match(b)), None)
+        tax, bid = YS_TAX_CODE.search(notes), YS_BID.search(notes)
+        moved = re.search(r"\bPOSTPONED\b", notes)
+        found.setdefault(control, []).append({
+                    "control_number": control, "status": status,
+                    "outcome": _clean(f"{status or ''} {'postponed' if moved else ''}") or None,
+                    "sale_date": first_date(when), "address": address or None,
+                    "case_number": case, "kind": kinds[0] if kinds else None,
+                    "tax_code": tax.group(1) if tax else None,
+                    "opening_bid": bid.group(1) if bid else None, "notes": notes})  # fmt: skip
+    out: list[dict[str, Any]] = []
+    for sales in found.values():
+        sales.sort(key=lambda r: r["sale_date"] or "", reverse=True)
+        earlier = [r["sale_date"] for r in sales[1:] if r["sale_date"]]
+        out.append({**sales[0], "earlier_dates": ", ".join(earlier) or None})
+    return out
+
+
+def yellowstone_delinquent(content: bytes) -> list[dict[str, Any]]:
+    """One dict per tax code and tax year: tax_code, tax_year, owner, first_half, second_half,
+    total_due (the year's lines added: a code can have two lines in a year, whose difference
+    the list does not explain), lines (how many) and as_of (ISO, 'Current as of')."""
+    year: str | None = None
+    listed: str | None = None
+    found: dict[tuple[str, str], dict[str, Any]] = {}
+    for cells, _bold in _rows(content).rows:
+        if len(cells) == 1:
+            title = re.search(r"Tax Year - ([0-9]{4})", cells[0])
+            year = title.group(1) if title else year
+            if "Current as of" in cells[0]:
+                listed = first_date(cells[0].split("Current as of", 1)[1])
+            continue
+        if len(cells) != 5 or year is None or not re.match(r"^[A-Z]?[0-9]+[A-Z]*$", cells[0]):
+            continue
+        halves = [Decimal(c.replace(",", "") or "0") for c in cells[2:]]
+        row = found.setdefault((cells[0], year), {
+            "tax_code": cells[0], "tax_year": year, "owner": cells[1] or None,
+            "first_half": Decimal(0), "second_half": Decimal(0), "total_due": Decimal(0),
+            "lines": 0, "as_of": listed})  # fmt: skip
+        for key, value in zip(("first_half", "second_half", "total_due"), halves, strict=True):
+            row[key] += value
+        row["lines"] += 1
+    return [{k: f"{v:.2f}" if isinstance(v, Decimal) else str(v) if k == "lines" else v
+             for k, v in row.items()} for row in found.values()]  # fmt: skip
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -1019,4 +1141,6 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "yellowstone_sales": yellowstone_sales,
+    "yellowstone_delinquent": yellowstone_delinquent,
 }

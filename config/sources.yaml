@@ -349,6 +349,8 @@ tx.fayette.recorder_index:
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
   min_interval_s: 3.0
+id.payette.recorder_index:
+  min_interval_s: 2.2
 
 # BIS name-pick register of deeds search (src/equity/adapters/bis_namepick.py; Forsyth NC): three
 # requests a day, the last about 1 MB; one request every 3 seconds.
@@ -591,3 +593,27 @@ wv.wirt.recorder_index:
 
 wv.wood.recorder_index:
   min_interval_s: 2.5
+
+ak.kodiak_island.delinquent_property_tax:
+  min_interval_s: 10.0
+
+id.valley.pending_tax_deeds:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_property_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_mobile_home_tax:
+  min_interval_s: 2.5
+
+ak.juneau.delinquent_business_property_tax:
+  min_interval_s: 2.5
+
+mt.yellowstone.delinquent_taxes:
+  min_interval_s: 10.0
+
+id.kootenai.surplus_funds:
+  min_interval_s: 10.0
+
+mt.yellowstone.sheriff_sales:
+  min_interval_s: 10.0
