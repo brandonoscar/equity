@@ -42,8 +42,11 @@ Config keys:
                       its unpaid bills past March 1 (equity.adapters.tn_trustee)
                       or qpaybill (+ url, a South Carolina county's <name>.qpaybill.com):
                       its unpaid real estate bills by tax year (equity.adapters.qpaybill),
-                      or wv_sheriff (+ url, districts [tax district codes], detail_from): a West
-                      Virginia sheriff's overdue tickets by district (equity.adapters.wv_sheriff)
+                      or wv_sheriff (+ url, districts [tax district codes], detail_from, parts
+                      {district: n}: a large district read as n partitions): a West
+                      Virginia sheriff's overdue tickets by district (equity.adapters.wv_sheriff),
+                      or va_treasurer (+ url, accounts: the last account number seen): a Virginia
+                      treasurer's overdue tickets by account (equity.adapters.va_treasurer)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -344,7 +347,7 @@ from typing import Any, ClassVar
 import yaml
 from python_calamine import CalamineWorkbook
 
-from equity.adapters import qpaybill, tax_sale_events, wv_sheriff
+from equity.adapters import qpaybill, tax_sale_events, va_treasurer, wv_sheriff
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -380,7 +383,7 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
             "taxsifter": ("url", "first_day"), "itax": ("url", "slices"),
             "tn_trustee": ("url", "entity"), "qpaybill": ("url",),
-            "wv_sheriff": ("url", "districts")}  # fmt: skip
+            "wv_sheriff": ("url", "districts"), "va_treasurer": ("url", "accounts")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 # tn_trustee reads map numbers ending in a letter in these groups: all at once outlasts a run.
 TN_LETTERS = ("ABCD", "EFGH", "IJKL", "MNOP", "QRSTUV", "WXYZ")
@@ -391,11 +394,12 @@ SEARCH_APIS = (
     "tn_trustee",
     "qpaybill",
     "wv_sheriff",
+    "va_treasurer",
 )  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
           "listing": "html", "gsa_export": "html", "taxsifter": "html",
           "itax": "html", "tn_trustee": "html", "qpaybill": "html",
-          "wv_sheriff": "html"}  # fmt: skip
+          "wv_sheriff": "html", "va_treasurer": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1284,7 +1288,10 @@ class LienAdapter(Adapter):
             return
         if self.api == "wv_sheriff":
             for d in self.config["districts"]:
-                yield {"district": str(d)}
+                yield from self._district_parts(str(d))
+            return
+        if self.api == "va_treasurer":
+            yield from va_treasurer.partitions(int(self.config["accounts"]))
             return
         if self.api == "qpaybill":  # by tax year; the running year's bills are not late yet
             this_year = datetime.now(UTC).year
@@ -1311,7 +1318,10 @@ class LienAdapter(Adapter):
                 yield {"from": f"{y}-01-01", "to": f"{y + 1}-01-01"}
 
     def split_partition(self, params: Mapping[str, str]) -> list[dict[str, str]]:
-        """Pieces of an unfinished partition for `lake replan` (tn_trustee's letters only)."""
+        """Pieces of an unfinished partition for `lake replan`: tn_trustee's letters, or a
+        wv_sheriff district as config `parts` cuts it."""
+        if self.api == "wv_sheriff" and "part" not in params:
+            return self._district_parts(params["district"])
         ends = params.get("ends", "") if self.api == "tn_trustee" else ""
         if len(ends) < 2:
             return [dict(params)]
@@ -1842,6 +1852,9 @@ class LienAdapter(Adapter):
             found = wv_sheriff.export_overdue(
                 self.client, self.base_url, params, tuple(str(d) for d in cfg["districts"]),
                 Decimal(str(cfg.get("detail_from", 0))))  # fmt: skip
+        elif self.api == "va_treasurer":
+            search = dict(params)
+            found = va_treasurer.export_overdue(self.client, self.base_url, params)
         elif self.api == "itax":
             search = dict(params)
             found = export_delinquent(self.client, self.base_url, params)
@@ -1859,6 +1872,10 @@ class LienAdapter(Adapter):
         body = canonical_json({"url": self.base_url, "search": search, "rows": rows, **hidden})
         return Fetched(self.source_id, self.base_url, datetime.now(UTC), 200, body,
                        "application/json")  # fmt: skip
+
+    def _district_parts(self, district: str) -> list[dict[str, str]]:
+        parts = self.config.get("parts") or {}
+        return wv_sheriff.district_parts(district, int(parts.get(district, 1)))
 
     def _also_rows(self, spec: Mapping[str, Any], limit: int | None) -> list[dict[str, Any]]:
         """Config also_datasets: one more dataset of the portal, its rows renamed into this

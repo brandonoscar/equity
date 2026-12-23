@@ -14,7 +14,7 @@ import pytest
 
 from equity.adapters.http import Response
 from equity.adapters.registry import by_source_id
-from equity.adapters.wv_sheriff import WvSheriffError, export_overdue
+from equity.adapters.wv_sheriff import WvSheriffError, district_parts, export_overdue
 
 AT = datetime(2026, 12, 23, tzinfo=UTC)
 WINTER, SPRING = date(2026, 12, 23), date(2027, 4, 1)
@@ -178,6 +178,16 @@ def test_a_cut_payment_list_hides_only_small_tickets(monkeypatch: pytest.MonkeyP
 def test_cancelled_tickets_and_suffixes() -> None:
     site = Site([_ticket(1, gone=True, year="2017"), _ticket(2, suffix="A")])
     assert [r["Ticket"] for r in _export(site)] == ["2026-2-A"]
+
+
+def test_parts_share_out_the_maps() -> None:
+    parts = district_parts("04", 3)
+    assert district_parts("04", 1) == [{"district": "04"}]
+    got = []
+    for params in parts:
+        found = export_overdue(Site([_ticket(1), _ticket(2)]), URL, params, today=WINTER)
+        got.append(found.content.count(b"2026-07-01"))
+    assert sorted(got) == [0, 0, 2]
 
 
 def test_empty_district() -> None:

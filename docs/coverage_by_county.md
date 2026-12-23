@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1644). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1686). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -57,11 +57,11 @@ Cost model as the source rows state it: free (1644). Adapters never log in or pa
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
 | TX | 254 | 47 | 89 | 23 | parcels (8), recorder (33), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
-| VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
+| VA | 133 | 26 | 49 | 4 | parcels (23), sales (10), tax (6), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 21 | 40 | 11 | parcels (8), recorder (6), sales (10), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
-| WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
+| WV | 55 | 50 | 76 | 2 | parcels (1), recorder (34), tax (41) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
 ## Federal and national sources
@@ -1633,12 +1633,14 @@ Cost model as the source rows state it: free (1644). Adapters never log in or pa
 | Fauquier County | 51061 | Sales / transfers | `va.fauquier.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Fauquier County | 51061 | Tax | `va.fauquier.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin city | 51620 | Parcels / owners | `va.franklin_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Giles County | 51071 | Tax | `va.giles.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Gloucester County | 51073 | Parcels / owners | `va.gloucester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Parcels / owners | `va.henrico.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Henrico County | 51087 | Sales / transfers | `va.henrico.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Isle of Wight County | 51093 | Parcels / owners | `va.isle_of_wight.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | James City County | 51095 | Parcels / owners | `va.james_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Loudoun County | 51107 | Parcels / owners | `va.loudoun.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lunenburg County | 51111 | Tax | `va.lunenburg.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Lynchburg city | 51680 | Parcels / owners | `va.lynchburg_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Sales / transfers | `va.lynchburg.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lynchburg city | 51680 | Other | `va.lynchburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
@@ -1754,42 +1756,82 @@ Cost model as the source rows state it: free (1644). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 54 | Parcels / owners | `wv.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 54 | Tax | `wv.statewide.delinquent` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Berkeley County | 54003 | Tax | `wv.berkeley.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Boone County | 54005 | Recorder index | `wv.boone.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Boone County | 54005 | Tax | `wv.boone.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Braxton County | 54007 | Tax | `wv.braxton.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Brooke County | 54009 | Recorder index | `wv.brooke.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Brooke County | 54009 | Tax | `wv.brooke.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Cabell County | 54011 | Recorder index | `wv.cabell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Cabell County | 54011 | Tax | `wv.cabell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Calhoun County | 54013 | Tax | `wv.calhoun.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Clay County | 54015 | Tax | `wv.clay.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Doddridge County | 54017 | Recorder index | `wv.doddridge.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Doddridge County | 54017 | Tax | `wv.doddridge.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Fayette County | 54019 | Recorder index | `wv.fayette.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Fayette County | 54019 | Tax | `wv.fayette.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Gilmer County | 54021 | Recorder index | `wv.gilmer.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grant County | 54023 | Recorder index | `wv.grant.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Grant County | 54023 | Tax | `wv.grant.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Greenbrier County | 54025 | Recorder index | `wv.greenbrier.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Greenbrier County | 54025 | Tax | `wv.greenbrier.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Hancock County | 54029 | Recorder index | `wv.hancock.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Hancock County | 54029 | Tax | `wv.hancock.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Harrison County | 54033 | Tax | `wv.harrison.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Jackson County | 54035 | Tax | `wv.jackson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Jefferson County | 54037 | Recorder index | `wv.jefferson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Jefferson County | 54037 | Tax | `wv.jefferson.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Kanawha County | 54039 | Tax | `wv.kanawha.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lewis County | 54041 | Recorder index | `wv.lewis.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lewis County | 54041 | Tax | `wv.lewis.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Lincoln County | 54043 | Recorder index | `wv.lincoln.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Lincoln County | 54043 | Tax | `wv.lincoln.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Logan County | 54045 | Recorder index | `wv.logan.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Logan County | 54045 | Tax | `wv.logan.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Marion County | 54049 | Recorder index | `wv.marion.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Marion County | 54049 | Tax | `wv.marshall.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Marshall County | 54051 | Recorder index | `wv.marshall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mason County | 54053 | Recorder index | `wv.mason.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mason County | 54053 | Tax | `wv.mcdowell.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| McDowell County | 54047 | Tax | `wv.marion.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Mercer County | 54055 | Tax | `wv.bluefield.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Mercer County | 54055 | Tax | `wv.mercer.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Mineral County | 54057 | Recorder index | `wv.mineral.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mineral County | 54057 | Tax | `wv.mineral.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Mingo County | 54059 | Recorder index | `wv.mingo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Mingo County | 54059 | Tax | `wv.mingo.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Monongalia County | 54061 | Parcels / owners | `wv.monongalia.assessor.parcelweb` | html | free | by hand |  |  |  |  |  |
+| Monongalia County | 54061 | Tax | `wv.monongalia.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Monroe County | 54063 | Tax | `wv.monroe.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Morgan County | 54065 | Tax | `wv.morgan.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Nicholas County | 54067 | Recorder index | `wv.nicholas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Nicholas County | 54067 | Tax | `wv.nicholas.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Ohio County | 54069 | Recorder index | `wv.ohio.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Ohio County | 54069 | Tax | `wv.ohio.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Pendleton County | 54071 | Recorder index | `wv.pendleton.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pendleton County | 54071 | Tax | `wv.pendleton.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Pleasants County | 54073 | Recorder index | `wv.pleasants.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Pocahontas County | 54075 | Recorder index | `wv.pocahontas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Preston County | 54077 | Recorder index | `wv.preston.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Preston County | 54077 | Tax | `wv.preston.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Putnam County | 54079 | Tax | `wv.putnam.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Randolph County | 54083 | Recorder index | `wv.randolph.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Randolph County | 54083 | Tax | `wv.randolph.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Ritchie County | 54085 | Recorder index | `wv.ritchie.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Roane County | 54087 | Recorder index | `wv.roane.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Roane County | 54087 | Tax | `wv.roane.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Summers County | 54089 | Recorder index | `wv.summers.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Taylor County | 54091 | Recorder index | `wv.taylor.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Taylor County | 54091 | Tax | `wv.taylor.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Tucker County | 54093 | Recorder index | `wv.tucker.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Tyler County | 54095 | Recorder index | `wv.tyler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Upshur County | 54097 | Tax | `wv.upshur.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Wayne County | 54099 | Recorder index | `wv.wayne.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Webster County | 54101 | Tax | `wv.webster.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Wirt County | 54105 | Recorder index | `wv.wirt.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wood County | 54107 | Recorder index | `wv.wood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wood County | 54107 | Tax | `wv.wood.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Wyoming County | 54109 | Tax | `wv.wyoming.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 
 ## WY
 

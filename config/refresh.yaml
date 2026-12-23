@@ -221,6 +221,20 @@ rules:
     every_hours: 720
     mode: listing
     listing_table: instrument
+  # Virginia treasurers' overdue real estate tickets (equity.adapters.va_treasurer). A paid ticket
+  # leaves the list. A county takes 6 to 20 hours to walk, so quarterly dated copies.
+  - match: [va.buchanan.delinquent_taxes,
+            va.cumberland.delinquent_taxes,
+            va.giles.delinquent_taxes,
+            va.greene.delinquent_taxes,
+            va.lunenburg.delinquent_taxes,
+            va.page.delinquent_taxes,
+            va.prince_edward.delinquent_taxes,
+            va.surry.delinquent_taxes,
+            va.sussex.delinquent_taxes]
+    every_hours: 2160
+    mode: listing
+    listing_table: instrument
   # West Virginia sheriffs' tax tickets with an overdue half (equity.adapters.wv_sheriff). A paid
   # ticket leaves the list. Dated monthly copies.
   - match: [wv.berkeley.delinquent_taxes, wv.boone.delinquent_taxes, wv.braxton.delinquent_taxes,

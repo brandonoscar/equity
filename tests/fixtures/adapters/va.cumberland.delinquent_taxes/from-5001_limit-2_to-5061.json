@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account": "5002",
+   "balance": "90.23",
+   "current_owner": "TESTOWNER 4B21F2",
+   "department": "RE",
+   "description": "TESTOWNER 7DA189",
+   "due_date": "2026-06-15",
+   "map_number": "064 A 100",
+   "owner": "TESTOWNER 1A6179",
+   "sequence": "1",
+   "tax_year": "2026",
+   "ticket": "RE2026-3454-1",
+   "ticket_number": "3454"
+  },
+  {
+   "account": "5002",
+   "balance": "86.65",
+   "current_owner": "TESTOWNER 4B21F2",
+   "department": "RE",
+   "description": "TESTOWNER 7DA189",
+   "due_date": "2026-11-16",
+   "map_number": "064 A 100",
+   "owner": "TESTOWNER 1A6179",
+   "sequence": "2",
+   "tax_year": "2026",
+   "ticket": "RE2026-3454-2",
+   "ticket_number": "3454"
+  }
+ ],
+ "search": {
+  "from": "5001",
+  "limit": "2",
+  "to": "5061"
+ },
+ "url": "https://eservices.cumberlandcounty.virginia.gov/applications"
+}

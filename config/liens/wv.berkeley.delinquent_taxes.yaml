@@ -14,6 +14,7 @@ url: http://taxinq.berkeleywv.org
 districts: ["01", "02", "03", "04", "05", "06", "07", "08", "71", "72", "73", "74", "75", "76",
             "77", "78", "79", "80"]
 detail_from: 250
+parts: {"01": 5, "02": 5, "03": 2, "04": 5, "06": 4, "07": 5, "08": 4}   # districts too large to read in one run
 select: [ticket, tax_year, ticket_number, account, owner, owner_2, care_of, mail_street,
          mail_city, mail_state, mail_zip, lender, property, parcel, lot_size, acreage, deed_book,
          deed_page, tax_class, assessed_value, half_year_tax, first_half_due, second_half_due,

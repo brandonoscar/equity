@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account": "1006",
+   "balance": "3.33",
+   "current_owner": "TESTOWNER 0091F3",
+   "department": "RE",
+   "description": "TESTOWNER A41F94",
+   "due_date": "2026-06-30",
+   "map_number": "58A 2 9",
+   "owner": "TESTOWNER EAEE73",
+   "sequence": "1",
+   "tax_year": "2026",
+   "ticket": "RE2026-1669-1",
+   "ticket_number": "1669"
+  },
+  {
+   "account": "1006",
+   "balance": "198.53",
+   "current_owner": "TESTOWNER 0091F3",
+   "department": "RE",
+   "description": "TESTOWNER A41F94",
+   "due_date": "2026-12-07",
+   "map_number": "58A 2 9",
+   "owner": "TESTOWNER EAEE73",
+   "sequence": "2",
+   "tax_year": "2026",
+   "ticket": "RE2026-1669-2",
+   "ticket_number": "1669"
+  }
+ ],
+ "search": {
+  "from": "1001",
+  "limit": "2",
+  "to": "1061"
+ },
+ "url": "https://treasurer.gilescounty.org/applications"
+}

@@ -568,6 +568,15 @@ sources:
   sc.york.tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order
   va.fauquier.delinquent_taxes: tax_delinquency
+  va.buchanan.delinquent_taxes: tax_delinquency
+  va.cumberland.delinquent_taxes: tax_delinquency
+  va.giles.delinquent_taxes: tax_delinquency
+  va.greene.delinquent_taxes: tax_delinquency
+  va.lunenburg.delinquent_taxes: tax_delinquency
+  va.page.delinquent_taxes: tax_delinquency
+  va.prince_edward.delinquent_taxes: tax_delinquency
+  va.surry.delinquent_taxes: tax_delinquency
+  va.sussex.delinquent_taxes: tax_delinquency
   wv.bluefield.tax_delinquent: tax_delinquency
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency

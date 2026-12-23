@@ -14,6 +14,7 @@ url: http://putnam.softwaresystems.com
 districts: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "76",
             "77", "78", "79", "80"]
 detail_from: 250
+parts: {"10": 4}   # districts too large to read in one run
 select: [ticket, tax_year, ticket_number, account, owner, owner_2, care_of, mail_street,
          mail_city, mail_state, mail_zip, lender, property, parcel, lot_size, acreage, deed_book,
          deed_page, tax_class, assessed_value, half_year_tax, first_half_due, second_half_due,

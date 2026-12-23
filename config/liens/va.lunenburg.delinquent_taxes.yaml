@@ -1,0 +1,34 @@
+source_id: va.lunenburg.delinquent_taxes
+state: VA
+county_fips: "51111"   # Lunenburg County
+# Lunenburg County's overdue real estate tax tickets, from the Treasurer's Real Estate Public Inquiry
+# (BAI software), read account by account: one row per installment with a balance whose due date
+# has passed, for every year the site keeps. balance is what would be paid today: the tax still
+# due with penalty and interest. owner is the name on that ticket, current_owner the one on the
+# account's newest ticket. No mailing address. Unpaid Virginia real estate tax is a lien on the
+# parcel ahead of other liens (Va. Code 58.1-3340); not a judgment. The date is the due date.
+# map_number is as the site prints it, spaces collapsed; no parcel layer is loaded for this
+# county, so it links to nothing yet. accounts: about the last account number in use on
+# 2026-12-23 (the last block reads on past it until 400 numbers in a row are unused).
+api: va_treasurer
+url: https://eservices.lunenburgva.org/applications
+accounts: 13500
+select: [ticket, department, tax_year, ticket_number, sequence, account, due_date, owner,
+         current_owner, description, map_number, balance]
+date_field: due_date
+uid: ticket
+number: ticket
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lunenburg County delinquent real estate tax
+amount: balance
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Treasurer of Lunenburg County, person_names: false}
+parcel: {kind: pin, field: map_number, county_fips: "51111"}
+extra_pii: [current_owner, description]   # may name people
+terms:
+  url: https://eservices.lunenburgva.org/applications/TRdisclaimer/Webform1.aspx
+  summary: "Lunenburg County Treasurer's Real Estate Public Inquiry; free, no login or CAPTCHA, robots.txt allows the path. The disclaimer accepted before the search (read 2026-12-23) covers accuracy, liability and payment timing; it has no limit on automated or commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account": "5015",
+   "balance": "6.35",
+   "current_owner": "TESTOWNER D23A5F",
+   "department": "RE",
+   "description": "TESTOWNER 12D161",
+   "due_date": "2022-12-05",
+   "map_number": "41 A 108",
+   "owner": "TESTOWNER 173C11",
+   "sequence": "2",
+   "tax_year": "2022",
+   "ticket": "RE2022-20184-2",
+   "ticket_number": "20184"
+  },
+  {
+   "account": "5015",
+   "balance": "109.07",
+   "current_owner": "TESTOWNER D23A5F",
+   "department": "RE",
+   "description": "TESTOWNER 12D161",
+   "due_date": "2023-06-05",
+   "map_number": "41 A 108",
+   "owner": "TESTOWNER 173C11",
+   "sequence": "1",
+   "tax_year": "2023",
+   "ticket": "RE2023-20314-1",
+   "ticket_number": "20314"
+  }
+ ],
+ "search": {
+  "from": "5001",
+  "limit": "2",
+  "to": "5061"
+ },
+ "url": "https://eservices.pagecounty.virginia.gov/applications"
+}

@@ -1,0 +1,38 @@
+{
+ "rows": [
+  {
+   "account": "1002",
+   "balance": "701.50",
+   "current_owner": "TESTOWNER FD6C05 LLC",
+   "department": "RE",
+   "description": "TESTOWNER 659ECF",
+   "due_date": "2026-12-07",
+   "map_number": "37A A 26",
+   "owner": "TESTOWNER 44C659 LLC",
+   "sequence": "2",
+   "tax_year": "2026",
+   "ticket": "RE2026-2486-2",
+   "ticket_number": "2486"
+  },
+  {
+   "account": "1003",
+   "balance": "627.34",
+   "current_owner": "TESTOWNER FD6C05 LLC",
+   "department": "RE",
+   "description": "TESTOWNER CFAB4A",
+   "due_date": "2026-12-07",
+   "map_number": "37A A 27",
+   "owner": "TESTOWNER 44C659 LLC",
+   "sequence": "2",
+   "tax_year": "2026",
+   "ticket": "RE2026-2487-2",
+   "ticket_number": "2487"
+  }
+ ],
+ "search": {
+  "from": "1001",
+  "limit": "2",
+  "to": "1061"
+ },
+ "url": "https://treasurer.gcva.us/applications"
+}

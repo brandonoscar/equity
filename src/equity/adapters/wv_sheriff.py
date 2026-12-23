@@ -38,6 +38,7 @@ import html
 import io
 import re
 import urllib.parse
+import zlib
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from decimal import Decimal
@@ -222,11 +223,26 @@ def ticket(page: str, row: Ticket, today: date) -> Ticket | None:
     }  # fmt: skip
 
 
+def district_parts(district: str, parts: int) -> list[dict[str, str]]:
+    """A district as one partition, or as several that share out its tax maps."""
+    if parts < 2:
+        return [{"district": district}]
+    return [{"district": district, "part": f"{i}/{parts}"} for i in range(1, parts + 1)]
+
+
+def _in_part(tax_map: str, part: str) -> bool:
+    """Whether a map belongs to part i/n: by a checksum, so it never moves to another part."""
+    if not part:
+        return True
+    i, n = (int(x) for x in part.split("/"))
+    return zlib.crc32(tax_map.encode()) % n == i - 1
+
+
 def export_overdue(
     client: Client, base: str, params: Mapping[str, str], known: tuple[str, ...] = (),
     detail_from: Decimal = Decimal(0), today: date | None = None,
 ) -> Export:  # fmt: skip
-    """One tax district's tickets with an overdue half, as CSV."""
+    """The tickets with an overdue half in a tax district (or a part of its maps), as CSV."""
     base, today = base.rstrip("/"), today or datetime.now(UTC).date()
     limit, count, hidden = int(params.get("limit") or 0), 0, 0
     out = io.StringIO()
@@ -234,7 +250,7 @@ def export_overdue(
     writer.writeheader()
     maps: dict[str, list[Ticket]] = {}
     for row in unpaid(client, base, params["district"], known):
-        if _late(int(row["year"]), today)[0]:
+        if _late(int(row["year"]), today)[0] and _in_part(row["pid"][2:6], params.get("part", "")):
             maps.setdefault(row["pid"][2:6], []).append(row)
     for tax_map, rows in maps.items():
         listed = payable(client, base, params["district"], tax_map) if tax_map else {}
