@@ -3,7 +3,7 @@ state: LA
 county_fips: "22125"
 # West Feliciana Parish LA assessor's parcel layer: each parcel's last sale, read only where it has
 # a price above zero (counts on 2026-12-23: 6,611 rows, 1,670 with a price and a sale
-# date in the window). Book and Page are the conveyance references; Qualified is the assessor's
+# date in the window, 1,591 once a parcel's repeated shapes are one). Book and Page are the conveyance references; Qualified is the assessor's
 # flag, kept in the source record. The data were last edited 2026-02-23. No seller or buyer is
 # published. One DEED instrument per parcel and sale date, no parties, the price as consideration,
 # linked to 22125-<Assessment>: the la.west_feliciana.parcels key (that layer's config is on branch

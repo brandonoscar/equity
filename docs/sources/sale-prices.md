@@ -147,15 +147,16 @@ and sale date, the price as printed, no parties. Two differences from the tables
 dated 2016-12-11 on are read (the project's data window), and only rows with a price above zero.
 No run reads them yet: their parcel keys are those of configs on branch
 `claude/county-parcels-r2-1797615061`, not on main.
-Counts were taken on 2026-12-23.
+Counts are the sales loaded on 2026-12-23: where a parcel has several shapes with the same sale, it
+counts once. Jefferson Davis has no sale after 2022.
 
 | State | Source id | Rows with a price in the window (of all) | Date | Price | Reference | Parties |
 |---|---|---|---|---|---|---|
-| LA | `la.acadia.last_sale` | 15,933 priced, any date (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
-| LA | `la.jefferson_davis.last_sale` | 3,602 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
-| LA | `la.st_james.last_sale` | 3,536 priced, any date (10,489) | `TransferDa` | `Purchase_P` | `Instrument`, `Book`, `Page` | none |
+| LA | `la.acadia.last_sale` | 8,288 (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
+| LA | `la.jefferson_davis.last_sale` | 1,870 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
+| LA | `la.st_james.last_sale` | 1,832 (10,489) | `TransferDa` | `Purchase_P` | `Instrument`, `Book`, `Page` | none |
 | LA | `la.west_baton_rouge.last_sale` | 1,867 (13,181) | `AISSaleDat` | `AISSalesPr` | `AISDeedNum`, `AISBook`, `AISPage` | none |
-| LA | `la.west_feliciana.last_sale` | 1,670 (6,611) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
+| LA | `la.west_feliciana.last_sale` | 1,591 (6,611) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
 
 ## Added in batch 1
 

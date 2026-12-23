@@ -2,8 +2,8 @@ source_id: la.jefferson_davis.last_sale
 state: LA
 county_fips: "22053"
 # Jefferson Davis Parish LA assessor's parcel layer: each parcel's last sale, read only where it
-# has a price above zero (counts on 2026-12-23: 24797 rows, 3,602 with a price and a sale
-# date in the window). SaleDate is text ('5/14/2018 12:00:00 AM'); 1/1/1990 is a placeholder on
+# has a price above zero (counts on 2026-12-23: 24797 rows, 1,870 with a price and a sale
+# date in the window, the last in 2022). SaleDate is text ('5/14/2018 12:00:00 AM'); 1/1/1990 is a placeholder on
 # rows without a price, which are not read. A few prices look mistyped (the largest is over 100
 # million) and are kept as printed. No seller or buyer is published. One DEED instrument per parcel
 # and sale date, no parties, the price as consideration, linked to 22053-<ParcelNumber>: the
