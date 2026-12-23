@@ -1,0 +1,47 @@
+source_id: il.crawford.delinquent_taxes
+state: IL
+county_fips: "17033"   # Crawford County (Robinson)
+# Crawford County IL Collector, 'Notice of Delinquent Tax List' for the taxes of 2023: the
+# parcels for which the county applied for a judgment and order of sale on November 7, 2024
+# (35 ILCS 200/21-110 to 21-180), a newspaper page posted on the county's site. Five columns,
+# each entry the owner (one to four lines), then the parcel number and the amount. 340
+# entries, $195,213.84 (2026-12-23): only the first page of the list was posted. The townships on
+# it print 526 parcels between them, and most of Robinson's 276 are on the page not posted.
+# A listed parcel may since have been paid. Delinquent property taxes are a lien on the parcel
+# (35 ILCS 200/21-75). No list for a later year was found on the site. Debt kind:
+# tax_delinquency.
+api: pdf
+min_interval_s: 2.0
+url: https://crawfordcounty.illinois.gov/wp-content/uploads/2025/02/23-24-delinquent-tax-list-A005rdn102324-1.pdf
+header: NOTICE OF
+pdf_blocks:
+  column_edges: [25, 165, 305, 450, 590]
+  start: '^\s*[A-Z0-9]'
+  end: '^\s*[0-9]{2}-[0-9]-[0-9]{2}-[0-9]{3}-[0-9]{3}-[0-9]{3}\s+\$'
+  drop: 'Parcel Count:|^\s*[A-Z][a-z]+day, [A-Z][a-z]+ [0-9]|\| *\w+\.com'
+  word_gap: 1.0
+  line_sep: " // "
+  fields:
+    owner: {pattern: '^\s*(\S.*?) // [0-9]{2}-[0-9]-[0-9]{2}-', unwrap: true, region: all}
+    parcel_number: '([0-9]{2}-[0-9]-[0-9]{2}-[0-9]{3}-[0-9]{3}-[0-9]{3})\s+\$'
+    amount_due: '[0-9]{3}-[0-9]{3}-[0-9]{3}\s+(\$[0-9,]+\.[0-9]{2})'
+  regions: {all: [-20, 200]}
+  require: [owner, parcel_number, amount_due]
+listed_on: sale_date
+list_date: "2024-11-07"
+date_field: sale_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Crawford County delinquent tax list, application for judgment of November 7, 2024
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Crawford County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17033"}
+extra_pii: [owner]
+terms:
+  url: https://crawfordcounty.illinois.gov/
+  summary: "Crawford County IL statutory delinquent tax notice, a free PDF on the county's site, no login, CAPTCHA or fee on the file's path (the home page has a contact form with one); no license or reuse restriction stated in the file. The home page's 'Terms of Use', 'Privacy Policy' and 'Disclaimer' links lead nowhere ('#'), so no terms could be read (2026-12-23). robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -66,7 +66,10 @@ Config keys:
                       of the column a run is in), rotate (true: a page printed sideways,
                       lines running down the page; auto: whichever way gives more lines
                       matching start, where a list's files differ), drop (a regex: lines
-                      matching it, e.g. a repeated header, are not read), carry ({name: regex}:
+                      matching it, e.g. a repeated header, are not read), end (a regex: the
+                      last line of a record; a line matching start begins one only after such
+                      a line, dropped or not, so a name over two lines stays whole),
+                      carry ({name: regex}:
                       a section heading such as 'City of X'; each block gets the groups of
                       the last line matching it before the block's start, and those lines
                       are not read), regions ({name: [x0, x1]}: a block's runs with x0 <= x < x1,
@@ -930,6 +933,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
     start = re.compile(str(spec["start"]))
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
+    end = re.compile(str(spec["end"])) if spec.get("end") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
@@ -961,15 +965,19 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    ended = False
     for runs in lines:
         line = "".join(t.text for t in runs)
+        closes = end is not None and bool(end.search(line))
         if drop is not None and drop.search(line):
+            ended = ended or closes
             continue
+        begins, ended = end is None or ended, closes
         heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
         if heads:
             held.update(heads)
             continue
-        if start.search(line):
+        if begins and start.search(line):
             blocks.append(([], dict(held)))
         if blocks:
             blocks[-1][0].append(runs)

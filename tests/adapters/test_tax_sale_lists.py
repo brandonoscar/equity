@@ -769,6 +769,9 @@ def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
         ("ia.buchanan.delinquent_taxes", "2026-06-15", 0),
         ("ia.buena_vista.delinquent_taxes", "2026-06-15", 0),
         ("ia.dallas.delinquent_taxes", "2026-06-15", 0),
+        ("ia.des_moines.delinquent_taxes", "2026-06-15", 0),
+        ("ia.louisa.delinquent_taxes", "2026-06-15", 0),
+        ("ia.monona.delinquent_taxes", "2026-06-15", 0),
         ("ia.dubuque.delinquent_taxes", "2026-06-15", 0),
         ("ia.johnson.delinquent_taxes", "2026-06-15", 0),
         ("mn.brown.delinquent_taxes", "2026-02-17", 0),
@@ -781,6 +784,7 @@ def test_johnson_ia_blocks_take_parcels_and_mobile_homes() -> None:
         ("mn.koochiching.delinquent_taxes", "2026-03-11", 0),
         ("mn.norman.delinquent_taxes", "2026-01-05", 0),
         ("wi.sawyer.in_rem_tax_liens", "2026-04-28", 0),
+        ("il.crawford.delinquent_taxes", "2024-11-07", 0),
         ("ia.woodbury.delinquent_taxes", "2026-06-15", 0),
         ("il.lake.delinquent_taxes", "2026-11-13", 0),
         ("il.lake.delinquent_taxes_townships", "2026-11-13", 0),
@@ -860,3 +864,53 @@ def test_franklin_il_tax_sale_certificates_fixture() -> None:
     assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
     assert [r["role"] for t, r in out if t == "instrument_party"] == ["debtor"] * 15
     assert len([r for t, r in out if t == "tax_sale_event"]) == 15
+
+
+def test_indiana_tax_sale_ads_fixture() -> None:
+    """Henry County prints its own parcel number: no lot; an owner only where it cuts cleanly."""
+    out = _fixture_rows("in.county_sites.tax_sale_ads")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and len({r["recorded_on"] for r in inst}) == 1
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("creditor") == 15 and 0 < roles.count("debtor") <= 15
+    assert not [r for t, r in out if t == "instrument_parcel"]
+
+
+def test_pdf_blocks_end_keeps_a_two_line_name_whole() -> None:
+    """end: a record begins only after another's last line; a dropped heading changes nothing."""
+    spec = {
+        "start": "^[A-Z]",
+        "end": r"^\d+ \$",
+        "drop": "^LIST",
+        "line_sep": " // ",
+        "fields": {"owner": r"^(.*?) // \d+ \$", "amount": r"(\$[\d.]+)$"},
+    }
+    text = [
+        "NOTICE",
+        "9 $9.00",
+        "OWNER ONE",
+        "& OWNER",
+        "TWO",
+        "1 $1.00",
+        "OWNER",
+        "LIST",
+        "2 $2.00",
+    ]
+    lines = [(72.0, 700.0 - 20 * i, s) for i, s in enumerate(text)]
+    assert pdf_block_rows(_pdf(lines), spec) == [
+        ["owner", "amount"],
+        ["OWNER ONE // & OWNER // TWO", "$1.00"],
+        ["OWNER", "$2.00"],
+    ]
+
+
+def test_burnett_wi_delinquent_parcels_fixture() -> None:
+    """Burnett prints the tax parcel id, not the state layer's PARCELID: no lot is written."""
+    out = _fixture_rows("wi.burnett.delinquent_taxes")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-11-03"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("creditor") == 15 and roles.count("debtor") >= 15
+    assert not [r for t, r in out if t == "instrument_parcel"]

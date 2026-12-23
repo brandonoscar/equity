@@ -134,6 +134,7 @@ rules:
             mn.chippewa.delinquent_taxes,
             mn.goodhue.delinquent_taxes,
             wi.burnett.delinquent_taxes,
+            il.crawford.delinquent_taxes,
             wi.sawyer.in_rem_tax_liens,
             mn.koochiching.delinquent_taxes,
             mn.norman.delinquent_taxes,
