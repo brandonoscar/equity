@@ -43,7 +43,9 @@ def _row(n: int, name: str, side: str, kind: str = "JUDGMENT/ORDER", **kw: str) 
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
 
 
-def _grid(rows: list[str], first: int, last: int, more: bool, single: bool = False) -> str:
+def _grid(
+    rows: list[str], first: int, last: int, more: bool, single: bool = False, size: int = 25
+) -> str:
     badge = "<span class='badge'>{}</span>"
     shown = f"Viewing {badge.format(first)} To {badge.format(last)}"
     if single:
@@ -53,8 +55,13 @@ def _grid(rows: list[str], first: int, last: int, more: bool, single: bool = Fal
         if more
         else ""
     )
-    size = f'<select name="{GRID}MaxRows"><option value="25">25</option></select>'
-    head = f'<tr><td><span id="lblResults"><b>{shown}</b></span>{size}{link}</td></tr>'
+    options = "".join(
+        f"<option {'selected=' + chr(34) + 'selected' + chr(34) + ' ' if n == size else ''}"
+        f'value="{n}">{n}</option>'
+        for n in (25, 500)
+    )
+    select = f'<select name="{GRID}MaxRows">{options}</select>'
+    head = f'<tr><td><span id="lblResults"><b>{shown}</b></span>{select}{link}</td></tr>'
     return FORM + f'<table id="Grid">{head}{"".join(rows)}</table>'
 
 
@@ -121,14 +128,15 @@ def test_pages_are_followed_and_rows_become_documents() -> None:
             return _grid(first[:1], 1, 1, more=True)
         assert form[GRID + "MaxRows"] == "500"
         if target == "MaxRows":
-            return _grid(first, 1, 2, more=True)
+            return _grid(first, 1, 2, more=True, size=500)
         assert target == "LinkButton3"
         return _grid(second, 3, 4, more=False)
 
     a, site = _adapter(handler)
     body = _body(a, group="judgments", month="2017-03")
     assert [c[0] for c in site.calls] == [
-        "GET", "ACCEPT", "GET", "search", "MaxRows", "LinkButton3", "search",
+        "GET", "ACCEPT", "GET", "search", "MaxRows", "LinkButton3",
+        "GET", "ACCEPT", "GET", "search",
     ]  # fmt: skip
     assert (body["total"], body["read"], body["cap"], body["left_out"]) == (4, 4, None, {})
     one, two = body["docs"]
@@ -193,6 +201,7 @@ def test_an_unexpected_page_stops_the_part() -> None:
     bad = {
         "not a results page": FORM,
         r"shows rows \(1, 9\)": _grid([row], 1, 9, more=False, single=True),
+        "another search's page size": _grid([row], 1, 1, more=False, single=True, size=500),
         "a row of another day": _grid([_row(1, "TESTOWNER A LLC", "D", filed="03/07/2017")],
                                       1, 1, more=False, single=True),
         "direction is ''": _grid([_row(1, "TESTOWNER A LLC", "")], 1, 1, more=False, single=True),

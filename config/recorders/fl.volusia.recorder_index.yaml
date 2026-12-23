@@ -5,7 +5,7 @@
 # Checked 2026-12-23. One recording day (2024-03-04) had 1,619 documents and 4,613 party rows.
 # On 2024-03-04 and 03-05, 216 JUDGMENT/ORDER documents: 135 had STATE OF FLORIDA as the direct
 # party. The 6 judgments for a business opened were all county civil (COCI, CODL). March 2024
-# had 2,992 judgment documents by this rule's counts, about 500 of them for a business.
+# had about 3,000 judgment documents, about 500 of them for a business.
 #
 # The index does not print a judgment's amount or case number; the detail page has the case
 # number, and no amount.

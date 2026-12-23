@@ -19,6 +19,9 @@ name, legal description, status and direction (DIRECT or REVERSE). DIRECT is the
 plaintiff, the grantor or the borrower. Rows become documents by instrument number. The grid
 prints a total only when one page holds everything ("Records found 317"); otherwise each page
 says "Viewing 501 To 1000". Either is checked against the rows read, so no page is skipped.
+Every type is searched in a session of its own: the site keeps MaxRows for the session, and a
+new search under MaxRows=500 reads 25 rows and calls them all ("Records found 25"). An answer to
+a search that does not show 25 as its page size is refused for that reason.
 
 Left out before anything is stored:
   - document types not in `codes:` (a judgment search also answers injunctions for minors);
@@ -68,6 +71,7 @@ _TYPE = re.compile(r'id="HyperLink1"[^>]*data-content="([^"]*)"')
 _BADGES = re.compile(r'id="lblResults"[^>]*>(.*?)</b>', re.S)
 _NEXT = re.compile(r"__doPostBack\(&#39;([^&]+)&#39;,&#39;&#39;\)\"[^>]*>\s*Next\s*<")
 _MAX_ROWS = re.compile(r'<select name="([^"]*\$MaxRows)"')
+_FIRST_SIZE = re.compile(r'<option selected="selected" value="(\d+)"')
 _NONE = "No Data Was Returned"
 _COLUMNS = 9
 
@@ -204,6 +208,10 @@ class VolusiaOr(DayIndexAdapter):
         page = self._post(form, _P + "search", asked)
         pages = 1
         size = _MAX_ROWS.search(page)
+        if size is not None:
+            shown = _FIRST_SIZE.search(page, size.end(), page.find("</select>", size.end()))
+            if shown is None or shown.group(1) != "25":
+                raise SearchRefused(f"{where}: the session kept another search's page size")
         if all_pages and size is not None and _NEXT.search(page):
             asked[html.unescape(size.group(1))] = str(PAGE_SIZE)
             page = self._post(page, html.unescape(size.group(1)), asked)
@@ -230,11 +238,11 @@ class VolusiaOr(DayIndexAdapter):
 
     def search_group(self, group: str, first: date, last: date, all_pages: bool = True
                      ) -> DaySearch:  # fmt: skip
-        form = self.open_form()
         docs: dict[str, dict[str, Any]] = {}
         read = pages = 0
         for kind in self.rules.groups[group]:
-            rows, n = self.type_rows(form, kind, first, last, all_pages)
+            self.new_session()
+            rows, n = self.type_rows(self.open_form(), kind, first, last, all_pages)
             read += len(rows)
             pages += n
             for d in merge_rows(rows):
@@ -275,7 +283,6 @@ class VolusiaOr(DayIndexAdapter):
         else:
             first = last = date.fromisoformat(p["day"])
         limit = p.get("limit")
-        self.new_session()
         found = self.search_group(group, first, last, all_pages=limit is None)
         out: dict[str, int] = {}
         seen: dict[str, int] = {}
