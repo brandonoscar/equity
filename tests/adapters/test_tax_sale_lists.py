@@ -125,6 +125,58 @@ def test_nm_ptd_auction_fixture() -> None:
     assert not any(r["status"] == "REMOVED" for r in rows)
 
 
+def test_mo_saline_tax_sale_reads_wrapped_owners_and_parcels_without_an_address() -> None:
+    """Three newspaper columns a page: a name that runs onto the next line is kept whole, and a
+    parcel printed with no address keeps its owner and does not take the legal description."""
+    cfg = load_lien_config(LIENS_DIR / "mo.saline.tax_sale.yaml")
+
+    def block(x: int, number: str, lines: list[str]) -> list[tuple[int, int, str]]:
+        text = [*lines, "2024: $ 10.00", "2025: $ 20.00", "Total Taxes: $ 30.00",
+                "TOTAL: $ 1,040.00", "1ST OFFERING"]  # fmt: skip
+        return [(x, 700, "Parcel no."), (x + 42, 700, number), (x, 690, "Owner:"),
+                (x + 31, 690, text[0]),
+                *((x, 680 - 10 * i, line) for i, line in enumerate(text[1:]))]  # fmt: skip
+
+    page = [
+        *block(19, "0110000000000001000", ["DOE, JOHN Q &", "JANE", "1 E MAIN ST",
+                                           "MARSHALL, MO 65340", "LOT 1 BLK 2"]),
+        *block(199, "0110000000000002000", ["ROE, RICHARD", "LOTS 1-2 BLK 3 OT"]),
+        *block(379, "0110000000000003000", ["ROE, ANN &", "MARY", "E1/2 PT 10"]),
+        (19, 100, "Dated July 6, 2026"),
+    ]  # fmt: skip
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [r["owner"] for r in got] == ["DOE, JOHN Q & JANE", "ROE, RICHARD", "ROE, ANN & MARY"]
+    assert [r["mail_street"] for r in got] == ["1 E MAIN ST", "", ""]
+    assert {(r["total"], r["dated"]) for r in got} == {("1,040.00", "July 6, 2026")}
+    out = _fixture_rows("mo.saline.tax_sale")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 3 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-07-06"}
+
+
+def test_mo_pettis_tax_sale_keeps_a_name_that_runs_on_and_leaves_the_description() -> None:
+    """No 'Owner:' label: the owner is the line under the parcel number, with the next one only
+    when that has no digit (a legal description line has one)."""
+    cfg = load_lien_config(LIENS_DIR / "mo.pettis.tax_sale.yaml")
+    sale = "at public auction in Pettis County on August 24, 2026, that being the fourth Monday in"
+    page = [(19, 740, sale)]
+    for x, number, lines in (
+        (19, "01 10 20 300 001000", ["DOE, JOHN D", "LOTS 1 & 2 BLK 3", "TEST ADD", "9 N MAIN"]),
+        (199, "01 10 20 300 002000", ["ROE, ANN / MARY ROE /", "RICHARD ROE", "LOT 7", "8 E 9TH"]),
+    ):
+        end = ["2025: $ 10.00", "TOTAL: $ 1,010.00", "2ND OFFERING"]
+        text = [f"Parcel No. {number}", *lines, *end]
+        page += [(x, 700 - 10 * i, line) for i, line in enumerate(text)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [r["owner"] for r in got] == ["DOE, JOHN D", "ROE, ANN / MARY ROE / RICHARD ROE"]
+    assert [r["situs"] for r in got] == ["9 N MAIN", "8 E 9TH"]
+    assert {(r["total"], r["sale_date"]) for r in got} == {("1,010.00", "August 24, 2026")}
+    inst = [r for t, r in _fixture_rows("mo.pettis.tax_sale") if t == "instrument"]
+    assert len(inst) == 3 and {str(r["recorded_on"]) for r in inst} == {"2026-08-24"}
+
+
 def test_rowspan_cells_fill_the_rows_below() -> None:
     """A taxpayer's rank, tax type and total are printed once over its warrants (rowspan);
     each warrant row gets them, and abbreviated month names read as dates."""

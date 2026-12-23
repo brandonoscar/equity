@@ -1,0 +1,51 @@
+source_id: mo.saline.tax_sale
+state: MO
+county_fips: "29195"
+# Saline County, MO Collector, the published notice of the 2026 delinquent land tax sale (RSMo
+# 140.170; dated July 6, 2026, sale August 24, 2026; 13 pages, 130 parcels, three newspaper
+# columns a page): parcel number, owner(s), mailing address, legal description, the taxes due
+# for each year, the sale costs and the total, and which offering it is. Missouri property tax
+# is a lien on the land (RSMo 140.010), and a parcel sold can still be redeemed. The notice
+# does not say which parcels were paid or sold afterwards. The date is the notice's own, the
+# amount the printed TOTAL. A long owner line runs onto the next. The address (the lines 'street'
+# and 'CITY, ST 12345') is missing on 32 parcels. Debt kind tax_delinquency.
+api: pdf
+url: https://www.salinecountymo.gov/_files/ugd/7b400b_969ff6b996094dc4ad7d93ac1da2ec2c.pdf
+header: Parcel
+pdf_blocks:
+  columns: '^Parcel [Nn]o\.'
+  start: '^Parcel [Nn]o\.'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    parcel_number: '^Parcel [Nn]o\.\s*([0-9]{10,})'
+    # name, a second name line if any, then 'street' and 'CITY, ST 12345'; or, with no address,
+    # the name line, with the next one when it ends in '&'
+    owner: 'Owner: (?:([^/]+?)(?: // ([^/]+?))? // [^/]+ // [^/]+, [A-Z]{2} [0-9]{5}|([^/]+&) // ([^/]+?) //|([^/]+?) //)'
+    mail_street: 'Owner: .+? // ([^/]+) // [^/]+, [A-Z]{2} [0-9]{5}'
+    mail_city_state_zip: 'Owner: .+? // [^/]+ // ([^/]+, [A-Z]{2} [0-9]{5})'
+    total: 'TOTAL: \$ ?([0-9,]+\.[0-9]{2})'
+    offering: 'TOTAL: [^/]+ // ([0-9A-Z]+ OFFERING)'
+  doc_fields:
+    dated: 'Dated ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [parcel_number, total, dated]
+text_dates: [dated]
+address_split: {field: mail_city_state_zip, prefix: mail_, form: city_state_zip}
+date_field: dated
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Saline County MO delinquent land tax sale notice (RSMo 140.170)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Saline County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "29195"}
+extra_pii: [owner, mail_street, mail_city_state_zip]
+terms:
+  url: https://www.salinecountymo.gov/_files/ugd/7b400b_969ff6b996094dc4ad7d93ac1da2ec2c.pdf
+  summary: "Saline County, MO Collector's statutory notice of the delinquent land tax sale (RSMo 140.170, a published notice), a free PDF on the county site, no login; the notice states no license or use restriction. robots.txt allows the file."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

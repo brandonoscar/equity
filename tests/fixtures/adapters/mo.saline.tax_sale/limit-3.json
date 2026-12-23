@@ -1,0 +1,44 @@
+{
+ "rows": [
+  {
+   "dated": "2026-07-06",
+   "mail_city": "SLATER",
+   "mail_city_state_zip": "TESTOWNER D8CC59",
+   "mail_line1": null,
+   "mail_state": "MO",
+   "mail_street": "TESTOWNER 85B746",
+   "mail_zip": "65349",
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER 71F2F5",
+   "parcel_number": "0111101102028005000",
+   "total": "3,024.18"
+  },
+  {
+   "dated": "2026-07-06",
+   "mail_city": "SLATER",
+   "mail_city_state_zip": "TESTOWNER D8CC59",
+   "mail_line1": null,
+   "mail_state": "MO",
+   "mail_street": "TESTOWNER 2327C7",
+   "mail_zip": "65349",
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER 59A770",
+   "parcel_number": "0111101102029003000",
+   "total": "1,733.79"
+  },
+  {
+   "dated": "2026-07-06",
+   "mail_city": "SLATER",
+   "mail_city_state_zip": "TESTOWNER D8CC59",
+   "mail_line1": null,
+   "mail_state": "MO",
+   "mail_street": "TESTOWNER 718B49",
+   "mail_zip": "65349",
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER DBF6B6",
+   "parcel_number": "0111101102033017000",
+   "total": "1,266.54"
+  }
+ ],
+ "url": "https://www.salinecountymo.gov/_files/ugd/7b400b_969ff6b996094dc4ad7d93ac1da2ec2c.pdf"
+}
