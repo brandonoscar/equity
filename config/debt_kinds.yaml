@@ -624,6 +624,7 @@ sources:
   pa.carbon.judicial_sale: tax_delinquency
   pa.carbon.repository_parcels: tax_delinquency
   pa.armstrong.upset_sale: tax_delinquency
+  pa.indiana.upset_sale: tax_delinquency
   pa.bucks.upset_sale: tax_delinquency
   pa.bucks.tax_sale_results: tax_delinquency
   pa.warren.upset_sale: tax_delinquency
