@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1582). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1583). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (1582). Adapters never log in or pa
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 27 | 80 | 6 | parcels (15), recorder (4), sales (10), court (24), tax (17), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 27 | 81 | 6 | parcels (15), recorder (4), sales (10), court (24), tax (18), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
@@ -1281,6 +1281,7 @@ Cost model as the source rows state it: free (1582). Adapters never log in or pa
 | Franklin County | 42055 | Parcels / owners | `pa.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Sales / transfers | `pa.franklin.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 42055 | Court cases | `pa.franklin.sheriff_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Franklin County | 42055 | Tax | `pa.franklin.upset_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Greene County | 42059 | Court cases | `pa.greene.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Lancaster County | 42071 | Parcels / owners | `pa.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lancaster County | 42071 | Sales / transfers | `pa.lancaster.last_sale` | arcgis | free | by hand |  |  |  |  |  |

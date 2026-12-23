@@ -620,6 +620,7 @@ sources:
   pa.carbon.judicial_sale: tax_delinquency
   pa.carbon.repository_parcels: tax_delinquency
   pa.lycoming.judicial_sale: tax_delinquency
+  pa.franklin.upset_sale: tax_delinquency
   wv.sao.certified_lands: tax_delinquency
   # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
   tx.bexar.mortgage_foreclosures: foreclosure
