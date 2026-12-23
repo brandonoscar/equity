@@ -931,6 +931,13 @@ def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     assert {b: BOROUGHS[b][1] for b in NYC_SWIS} == NYC_SWIS
 
 
+def test_parse_ymd_reads_only_real_eight_digit_dates() -> None:
+    from equity.adapters.state_parcels import parse_ymd
+
+    assert parse_ymd("20130410") == parse_ymd(20130410) == date(2013, 4, 10)
+    assert [parse_ymd(v) for v in (None, "", 0, "2013041", "20130230", "2013-04-10")] == [None] * 6
+
+
 def test_parse_mmddyy_uses_the_configured_century_pivot() -> None:
     from equity.adapters.state_parcels import parse_mmddyy
 
@@ -1011,7 +1018,7 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
         ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D"}}}, "century_pivot"),
         ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D", "century_pivot": 140}}},
          "century_pivot"),
-        ({"fields": {"parcel_id": "P", "deed_date": {"ymd": "D"}}}, "deed_date is a field"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"dmy": "D"}}}, "deed_date is a field"),
         ({"fields": {"parcel_id": "P", "deed_type": "T"}, "deed_types": {"1": ["GIFT", "x"]}},
          "DOC_TYPE"),
         ({"fields": {"parcel_id": "P"}, "deed_types": {"1": ["DEED", "x"]}}, "fields.deed_type"),

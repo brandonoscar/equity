@@ -2542,7 +2542,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
                       "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels",
                       "ca.el_dorado_egg.parcels",
-                      "ca.merced.parcels"],
+                      "ca.merced.parcels", "ca.nevada.parcels", "ca.richmond.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "record_owners": ["ca.san_jose.building_permits_active",
                              "ca.san_jose.building_permits_expired",

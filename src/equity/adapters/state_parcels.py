@@ -44,6 +44,7 @@ The last recorded document (deed) of a parcel:
   number or a full book and page, or without a valid date, writes nothing. deed_date is one of
     field name           ISO text 'YYYY-MM-DD' (anything after the 10th character ignored)
     {date_of: field}     an ArcGIS date field (epoch milliseconds, UTC)
+    {ymd: field}         eight digits YYYYMMDD, number or text
     {mmddyy: field, century_pivot: P}
                          six-digit text MMDDYY. The two-digit year rule is fixed per config,
                          never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
@@ -389,7 +390,7 @@ class StateConfig:
         names |= {str(v["undashed"]) for v in self.fields.values()
                   if isinstance(v, dict) and "undashed" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
+                  for k in ("date_of", "ymd", "mmddyy") if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -539,7 +540,7 @@ def _iso_date(name: str, value: Any) -> date | None:
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
-    if isinstance(spec, dict) and "date_of" in spec:
+    if isinstance(spec, dict) and ("date_of" in spec or "ymd" in spec):
         return
     if isinstance(spec, dict) and "mmddyy" in spec:
         pivot = spec.get("century_pivot")
@@ -547,8 +548,20 @@ def _check_deed_date(name: str, spec: Any) -> None:
             return
         raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
     raise StateConfigError(
-        f"{name}: deed_date is a field, {{date_of}} or {{mmddyy, century_pivot}}"
+        f"{name}: deed_date is a field, {{date_of}}, {{ymd}} or {{mmddyy, century_pivot}}"
     )
+
+
+def parse_ymd(value: Any) -> date | None:
+    """20130410, number or text -> 2013-04-10. Anything but eight digits naming a real date is
+    None."""
+    text = _text(value) or ""
+    if not re.fullmatch(r"\d{8}", text):
+        return None
+    try:
+        return date(int(text[:4]), int(text[4:6]), int(text[6:]))
+    except ValueError:
+        return None
 
 
 def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
@@ -1054,6 +1067,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if not isinstance(ms, int | float) or isinstance(ms, bool):
                 return None
             return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+        if isinstance(spec, dict) and "ymd" in spec:
+            return parse_ymd(a.get(str(spec["ymd"])))
         if isinstance(spec, dict) and "mmddyy" in spec:
             return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
         return None
