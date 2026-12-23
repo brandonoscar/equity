@@ -20,9 +20,10 @@ pdf_blocks:
   carry: {defaulted_on: '(?i)tax-defaulted on (june 30, [0-9]{4})'}
   fields:
     apn: '^([0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{2}) '
-    assessee: '^[0-9-]{13} ([^|]+?)(?: [0-9]{5}[^ |]* [^|]*)? ?(?:\||$)'   # a long name's run holds the address
+    # a long name's run holds the address; two names print on the line under their parcel's
+    assessee: '^[0-9-]{13} (?:\|?(?![0-9]{5} )([^|]+?)(?: [0-9]{5}[^ |]* [^|]*)? ?(?:\||$)|\|[0-9]{5} [^|]*\|\$[0-9,.]+ ([^|]+))'
     amount: '\$([0-9,]+\.[0-9]{2})'
-  require: [apn, amount]   # two parcels print no assessee
+  require: [apn, assessee, amount]
 listed_on: power_to_sell_on
 list_date: 2026-07-01
 date_field: power_to_sell_on
