@@ -1,0 +1,41 @@
+source_id: ma.wellesley.tax_takings
+state: MA
+county_fips: "25021"   # Norfolk County (Wellesley)
+# Town of Wellesley Collector of Taxes, notice of tax taking (G.L. c. 60, s. 53), the newspaper ad:
+# 13 parcels with unpaid fiscal 2026 taxes, for a taking set for October 30, 2026: the owner of
+# record on January 1, 2025, the tax, land area, address, deed book and page, map and lot. Once the Instrument of Taking is recorded the town holds a tax title lien, redeemable until the
+# Land Court forecloses (c. 60, s. 65); the file does not say which parcels were paid before the
+# taking. The taking date is fixed here (the form prints it in blanks): reload by hand each year.
+api: pdf
+url: https://wellesleyma.gov/DocumentCenter/View/54590
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: 'as of January 1, 2025'
+  fields:
+    owner: 'as of January 1, 2025\s+(.+?),?\s+[Aa]ssessed for FY'
+    tax_due: 'taxes: ?\$([0-9,]+\.[0-9]{2})'
+    location: 'more or less, (.+?),? in said'
+    parcel_id: 'map & lot ([0-9]{3}-[0-9]{3}(?:-[0-9A-Z]+)?)'
+  require: [parcel_id, owner, tax_due]
+listed_on: taking_date
+list_date: 2026-10-30
+date_field: taking_date
+uid: parcel_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wellesley notice of tax taking (G.L. c. 60 s. 53), FY2026 tax
+amount: tax_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: WELLESLEY, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Wellesley Collector of Taxes, person_names: false}
+# '18-9' is MassGIS PROP_ID '18-9' of Wellesley (TOWN_ID 317).
+parcel: {kind: pin, field: parcel_id, county_fips: "25021", rewrite: {pattern: '^', replace: '317-'}}
+extra_pii: [location]
+terms:
+  url: https://www.wellesleyma.gov/copyright
+  summary: "Town of Wellesley MA notice of tax taking, a free PDF, no login, CAPTCHA or fee; no licence or reuse restriction in the file, and the site's copyright page says only 'all rights reserved' (read 2026-12-23). wellesleyma.gov/robots.txt allows the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

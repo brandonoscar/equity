@@ -2423,7 +2423,9 @@ STATES: dict[str, dict[str, Any]] = {
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
                      "mn.minneapolis.property_sales_2017"]},
-    "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
+    "MA": {"debtors": ["ma.boston.tax_takings", "ma.burlington.tax_takings",
+                       "ma.grafton.tax_takings", "ma.wellesley.tax_takings"],
+           "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark
