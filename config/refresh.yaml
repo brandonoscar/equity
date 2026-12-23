@@ -625,6 +625,8 @@ publisher_updates:
   or.clatsop.recorder_index: null
   # DeKalb County Judge of Probate records (AL): weekly partitions; no cadence checked yet.
   al.dekalb.recorder_index: null
+  # Georgia magistrate courts: county and month partitions; no cadence checked yet.
+  ga.magistrate.civil_judgments: null
   # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
   sc.greenwood.recorder_index: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.

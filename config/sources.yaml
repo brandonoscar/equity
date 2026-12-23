@@ -395,6 +395,10 @@ ny.dutchess.clerk_index:
 or.clatsop.recorder_index:
   min_interval_s: 2.0
 
+# Georgia magistrate courts' public case search (src/equity/adapters/ga_magistrate_judgments.py):
+# one page per case, 27 counties on one host.
+ga.magistrate.civil_judgments:
+  min_interval_s: 2.5
 # DeKalb County AL Judge of Probate records (src/equity/adapters/ims_probate.py): one JSON
 # get per book, week and page of 100 documents.
 al.dekalb.recorder_index:

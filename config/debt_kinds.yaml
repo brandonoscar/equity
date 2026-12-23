@@ -68,6 +68,7 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  ga.magistrate.civil_judgments: court_judgment  # 27 Georgia magistrate courts
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
   pa.dauphin.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
