@@ -66,6 +66,11 @@ def test_read_whole_text_dates() -> None:
     assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
     assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
     assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    # A two-digit year is never a day still to come (Onslow County NC's SALEDATE).
+    assert text_date("31-MAY-07", "dd-mon-yy") == "2007-05-31"
+    assert text_date("30-Nov-88", "dd-mon-yy") == "1988-11-30"
+    assert text_date("31-FEB-07", "dd-mon-yy") is None and text_date("", "dd-mon-yy") is None
+    assert text_date("31-MAY-2007", "dd-mon-yy") is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None

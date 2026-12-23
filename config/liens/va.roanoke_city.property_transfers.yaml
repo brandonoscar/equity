@@ -1,0 +1,42 @@
+source_id: va.roanoke_city.property_transfers
+state: VA
+county_fips: "51770"
+# City of Roanoke VA "Proval Transfer History" (the city's map server, RealEstate/
+# Proval_Transfer_History layer 3; 259,867 rows on 2026-12-23, updated the same month): every
+# ownership transfer the assessor keeps per parcel, 1901 on, with the clerk's instrument number or
+# deed book and page, seller, buyer and price. One DEED per parcel, date and document: a document
+# that conveys several parcels is one instrument on each, with the same price printed on each (9,118
+# documents), so prices must not be added up across parcels of one DocNum.
+# owner1 is the seller: on 162,864 of 171,730 consecutive transfers it is the buyer of the transfer
+# before (it is the row's own buyer on 6,784). 44,956 rows dated 1776-07-04 (the assessor's blank)
+# are not read. 129,671 of the 214,908 dated rows print a price; 0 is no price.
+# ' (Inactive)' after a name is the assessor's own mark on its name record, cut off (it is cut
+# short where the name is long). 'Multiple Owners' and N/A name nobody.
+# TODO(Brandon): deed_type's two-letter codes are cut short and have no published list (Ot, Ba, Gi,
+# De, Fu, WI, QC, GW, SW, ...): all are DEED, the code kept as printed. WI (3,144 rows, no price)
+# reads like a will and LI (1,555) like a list of heirs.
+# va.roanoke_city.last_sale (the parcel layer's latest sale) repeats each parcel's newest one.
+api: arcgis
+layer_url: https://maps.roanokeva.gov/server/rest/services/RealEstate/Proval_Transfer_History/MapServer/3
+where: "pxfer_date > DATE '1900-01-02'"
+order_by: [ID]
+select: [ID, parcel_id, lrsn, pxfer_date, sxfer_date, owner1, Grantee, consideration, DocNum,
+         deed_type, TfrType, ConvForm, deed_book, deed_page, LocalRatioCd, SeqNo]
+date_field: pxfer_date
+partition: year
+first_year: 1901
+uid: [parcel_id, pxfer_date, DocNum]
+doc_type: DEED
+doc_type_raw: {field: deed_type}
+consideration: consideration
+skip_names: [MULTIPLE OWNERS, N/A]
+parties:
+  - {role: grantor, name: owner1, cut_at: " (Ina"}
+  - {role: grantee, name: Grantee, cut_at: " (Ina"}
+parcel: {kind: pin, field: parcel_id, county_fips: "51770", evidence: [DocNum, deed_book, deed_page]}   # = va.roanoke_city.parcels parcel_id (TAXID)
+terms:
+  url: https://maps.roanokeva.gov/server/rest/services/RealEstate/Proval_Transfer_History/MapServer
+  summary: "City of Roanoke, Virginia public ArcGIS Server map service (RealEstate/Proval_Transfer_History), free, no login, token or fee; description, copyrightText and use constraints empty. maps.roanokeva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,39 @@
+source_id: va.bedford.transfers_3
+state: VA
+county_fips: "51019"
+# Bedford County VA parcels (the county's open data service, OpenDataProperty layer 0, the layer
+# va.bedford.parcels reads; 50,955 rows on 2026-12-23): the third latest of the three sales the county
+# keeps per parcel, 24,762 rows, with the date, price and seller.
+# The instrument number comes from the county's 'Real Estate - Land Records' table (layer 8 of the
+# same service, Doc3Num), joined on the CAMA account number (RPC = PIN, 50,108 of 50,955 rows).
+# Rows dated January 1 are left out: the clerk's office is closed that day, and the county uses it
+# where only the year is known (3,680 rows say 01/01/1995). A price of 0 is kept as no price.
+# No buyer is published (the layer names today's owner, not the parties to each sale), so none is
+# written. One DEED per parcel and sale date, linked to 51019-<MapLink>.
+api: arcgis
+layer_url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, RPC, MapLink, Sale3D, Sale3Amt, Grantor3]
+where: "MapLink IS NOT NULL AND Sale3D LIKE '__/__/____' AND Sale3D NOT LIKE '01/01/%'"
+enrich:
+  arcgis: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/8
+  key: PIN
+  field: RPC
+  columns: [Doc3Num]
+  whole_layer: true
+date_field: Sale3D
+date_format: {Sale3D: mdy}
+single_partition: true
+uid: [MapLink, Sale3D]
+doc_type: DEED
+doc_type_raw: Bedford County VA third latest sale
+consideration: Sale3Amt
+parties:
+  - {role: grantor, name: Grantor3}
+parcel: {kind: pin, field: MapLink, county_fips: "51019", evidence: [Doc3Num]}   # = va.bedford.parcels parcel_id
+terms:
+  url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer
+  summary: "Bedford County, Virginia public ArcGIS Server map service OpenData/OpenDataProperty (keywords 'Open Data, Parcels, Ownership'), free, no login, token or fee; no description, copyright, license or use-constraint text. webgis.bedfordcountyva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

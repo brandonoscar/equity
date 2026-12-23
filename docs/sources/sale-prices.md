@@ -27,6 +27,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.denver.property_sales` | Denver | every sale | 2010 on | 315,528 | seller, buyer | `CO` |
 | CO | `co.douglas.property_sales` | Douglas County | every sale | all years | 686,995 | seller, buyer | `CO` |
 | CO | `co.saguache.property_sales` | Saguache County | every sale | 2022 on | 3,591 (2,206 priced) | seller, buyer | `CO` |
+| CO | `co.boulder.recorded_documents` | Boulder County | every document tied to an account (deed codes with a plain meaning read as DEED, the rest OTHER) | 1901 on | 756,379 rows (390,050 priced) | none | `CO` |
 | CO | `co.san_miguel.sales_documents` | San Miguel County | every deed | 1920 on | 38,052 documents, 22,831 priced | seller, buyer | `CO` |
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
@@ -62,11 +63,16 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every sale | most from 1995 on | 100,659 (83,797 sales, one row per parcel) | seller, buyer | `SD` |
 | TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
+| NY | `ny.sullivan.conveyances` | Sullivan County | deeds as the tax map office logs them | most from 2006 on | 70,157 (no prices) | buyer | `NY` |
+| OH | `oh.union.sales` | Union County | every sale | 1970 on | 68,544 rows, all priced | buyer | `OH-COUNTIES` |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
 | VA | `va.virginia_beach.property_sales` | Virginia Beach | every sale | all years | 598,161 | none | `VA-COUNTIES` |
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |
+| VA | `va.bedford.transfers_1`, `_2`, `_3` | Bedford County | latest three sales, one source each | most from 1991 on | 43,484; 34,251; 24,719 (26,502; 19,392; 13,260 priced) | seller | not read yet (its owner layer is on another branch) |
+| VA | `va.roanoke_city.property_transfers` | Roanoke City | every transfer | 1901 on | 214,866 (129,667 priced) | seller, buyer | not read yet (its owner layer is on another branch) |
 | VA | `va.lynchburg.last_sale` | Lynchburg | latest sale | as the roll | 32,620 | seller, owner | `VA-COUNTIES` |
 | VT | `vt.tax.property_transfers`, `vt.tax.property_transfers_archive` | statewide | every transfer-tax return | 2019 on (+ archive) | 238,242 | seller, buyer | `VT` |
+| WI | `wi.racine.sales_history` | Racine County | every priced sale | Dec 2024 on (about two years) | 8,679 | seller, buyer | not read yet (no Racine owner layer) |
 | WI | `wi.revenue.retr` | statewide (72 counties) | every transfer return | 2021 on (the tool keeps five to six years) | about 15,000 a month | seller, buyer | not read yet |
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
@@ -113,6 +119,7 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
 | NC | `nc.guilford.last_sale` | `nc.statewide.parcels` | 159,635 (223,605) | `PKG_SALE_DATE` (date field) | `PKG_SALE_PRICE` | none (the layer's deed book and page belong to the current deed) | none | `NC` |
+| NC | `nc.onslow.last_sale` | `nc.statewide.parcels` | 96,940 (97,013) | `SALEDATE` (DD-MON-YY text) | `SALEPRICE` | `SALEBOOK`, `SALEPAGE` | none | `NC` |
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
 | OH | `oh.fairfield.last_sale` | `oh.fairfield.parcels` | 69,468 (75,141) | `SALEDT` (date field) | `PRICE` | `INSTRUNO`, `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
@@ -247,6 +254,8 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `md.sdat.transfers_1`, `_2`, `_3` | `MD-COUNTIES` (added; `MD-BALTIMORE` already read them) | SDAT's acctid ('2201003739', '2305028280') = the Washington (CountyCode + TaxAccNo), Wicomico, Charles and St. Mary's layers' keys; Montgomery's DISTRICT + ACCT lacks SDAT's county code '16', so Montgomery gets `md.montgomery.last_sale` instead |
 
 Not wired: `va.fairfax.real_estate_sales` (no run has a Fairfax owner layer),
+`va.bedford.transfers_1`-`_3` and `va.roanoke_city.property_transfers` (no Bedford or Roanoke City
+owner layer; keyed as `va.bedford.parcels` MapLink and `va.roanoke_city.parcels` TAXID will be),
 `wa.benton.sales_history` (no Benton owner layer) and `wa.clark.taxlot_sales` (keyed to
 `wa.statewide.parcels`, which no run reads as owners). These configs did not change, so no
 live fetch was made for them.

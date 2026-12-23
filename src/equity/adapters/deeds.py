@@ -2,7 +2,8 @@
 config/liens source: one YAML per source in config/deeds/, with every config/liens key (see
 equity.adapters.liens) plus:
 
-  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | mon d yyyy}: ymd is a
+  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | dd-mon-yy |
+                  mon d yyyy}: ymd is a
                   yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
                   the field is rewritten to an ISO date before the row is read. When the
                   date_field has a format the year windows are queried on the raw value:
@@ -11,10 +12,12 @@ equity.adapters.liens) plus:
                   '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
                   year). An mdy date in a source read whole (a file api,
                   single_partition, partition none or oid) needs no window and any api works.
-                  Three more text forms have no year window, so a source using one on its
+                  Four more text forms have no year window, so a source using one on its
                   date_field must be read whole (partition oid or none, a file api):
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
+                    dd-mon-yy    '31-MAY-07' (Onslow County NC's SALEDATE): 20YY, or 19YY
+                                 when 20YY is later than today (a past sale)
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
@@ -28,7 +31,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,11 +46,12 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy")
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "mon d yyyy")  # no year window is written
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")  # no year window
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
+DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
@@ -79,12 +83,22 @@ def _iso(year: str, month: int, day: str) -> str | None:
 
 def text_date(value: Any, fmt: str) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
-    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
-    another form) -> None."""
+    (dd-mon-yyyy), '31-MAY-07' (dd-mon-yy, never read as a later day than today),
+    'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000', another form)
+    -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
+    if fmt == "dd-mon-yy":
+        m = DD_MON_YY.match(text)
+        month = MONTHS.get(m.group(2).upper()) if m else None
+        if not m or not month:
+            return None
+        past = _iso(f"20{m.group(3)}", month, m.group(1))
+        if past and past <= datetime.now(UTC).date().isoformat():
+            return past
+        return _iso(f"19{m.group(3)}", month, m.group(1))
     m = (DD_MON_YYYY if fmt == "dd-mon-yyyy" else MON_D_YYYY).match(text)
     if not m:
         return None
