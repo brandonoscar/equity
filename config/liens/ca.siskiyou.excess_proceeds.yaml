@@ -53,7 +53,12 @@ parties:
     name: last_assessee
     address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
   - {role: other, const: Siskiyou County Treasurer-Tax Collector, person_names: false}
-parcel: {kind: pin, field: apn, county_fips: "06093"}
+parcel:
+  # the parcel layer's ids (ca.siskiyou.parcels) leave off the list's last group, always 000
+  kind: pin
+  field: apn
+  county_fips: "06093"
+  rewrite: {pattern: '^([0-9]{3}-[0-9]{3}-[0-9]{3})-000$', replace: '\1'}
 terms:
   url: https://www.siskiyoucounty.gov/792/Tax-Sale-Auction
   summary: "Siskiyou County CA Treasurer-Tax Collector's list of excess proceeds, a free PDF linked from the Tax Sale Auction page, no login, CAPTCHA or fee; neither the page nor the file states a license or a limit on reuse (read 2026-12-23). siskiyoucounty.gov/robots.txt lets general crawlers read /DocumentCenter/ and asks for a crawl delay of 10 seconds."
