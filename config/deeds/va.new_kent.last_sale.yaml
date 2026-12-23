@@ -1,0 +1,29 @@
+source_id: va.new_kent.last_sale
+state: VA
+county_fips: "51127"
+# New Kent County (VA) public parcel layer (the layer va.new_kent.parcels reads): each parcel's
+# last sale: date, price, book and page. On 2026-12-23, 12,718 of 18,993 rows had a sale dated
+# 2016-12-11 (the data window's first day) or later, 5,723 of them with a price above 0. No
+# seller or buyer is published. One instrument per parcel and sale date, no parties, the price
+# as consideration (0 = none). SLH_INSTRUMENT is a code the layer does not explain (44 values):
+# 'WB' (2,887 rows, a will-book style code) loads as OTHER, the rest as DEED.
+api: arcgis
+layer_url: https://services2.arcgis.com/wRTEaR3VIVeAhJdr/arcgis/rest/services/ParcelsVision/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TAXMAPID, SLH_SALE_DATE, SLH_PRICE, SLH_INSTRUMENT, SLH_BOOK, SLH_PAGE]
+date_field: SLH_SALE_DATE
+partition: year
+first_year: 2016
+where: "SLH_SALE_DATE >= DATE '2016-12-11'"
+doc_type: {field: SLH_INSTRUMENT, map: {WB: OTHER}, default: DEED}
+uid: [TAXMAPID, SLH_SALE_DATE]
+doc_type_raw: New Kent County VA assessor last sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXMAPID, county_fips: "51127"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b444f0c1a96a405b9c9630ac237598db
+  summary: "New Kent County (VA) GIS Office ('ParcelsVision') public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
