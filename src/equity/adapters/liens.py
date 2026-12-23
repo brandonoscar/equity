@@ -51,6 +51,8 @@ Config keys:
                       record per block: a block begins at each line matching `start` and runs
                       to the next; its lines' runs at x >= min_x (default all) are joined with
                       run_sep (default none, as pdf_fields: the producer prints its own spaces),
+                      word_gap (points: a producer that prints a word, or part of one, per run
+                      and no spaces: a run further than this from the one before starts a word),
                       its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per
                       line apart), and each field is its regex's groups (those that matched,
                       space-joined) in that text; doc_fields are read the same way once from
@@ -59,15 +61,18 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
-                      page), drop (a regex: lines matching it, e.g. a repeated header, are
-                      not read), carry ({name: regex}: a section heading such as 'City of
-                      X'; each block gets the groups of the last line matching it before
-                      the block's start, and those lines are not read), regions ({name:
-                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
-                      line_sep, as another text: a field written {region, pattern} is read
-                      from it), join_wrapped (true: a line whose text ends in a space ran
-                      over onto the next, so the two are joined with a space),
+                      column), column_edges ([x, ...]: the columns' left edges on every page,
+                      where no text marks them; min_x and regions then count from the edge
+                      of the column a run is in), rotate (true: a page printed sideways,
+                      lines running down the page), drop (a regex: lines matching it, e.g. a
+                      repeated header, are not read), carry ({name: regex}: a section
+                      heading such as 'City of X'; each block gets the groups of
+                      the last line matching it before the block's start, and those lines
+                      are not read), regions ({name: [x0, x1]}: a block's runs with x0 <= x < x1,
+                      lines joined with line_sep, as another text: a field written {region, pattern}
+                      is read from it, and with unwrap: true its line_sep is read as a space: a
+                      name printed over two lines), join_wrapped (true: a line whose text
+                      ends in a space ran over onto the next: joined with a space),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
@@ -273,6 +278,9 @@ Config keys:
                       does; the field must be in `select`
   skip_names          name values that are separators, not parties (e.g. AND/OR)
   extra_pii           more fields pseudonymized in recorded fixtures (e.g. an apartment address)
+  files               file apis: {name: url}: several files of one layout (one county's list
+                      each), one partition per file; every row gets its file's name as `file`
+                      (for county_name_field)
   link_from           file apis: {page, pattern}: the file's address changes with each issue
                       (a quarter in its name), so it is the first link on `page` whose href
                       matches the regex `pattern`; `url` is the fallback and the base_url.
@@ -288,6 +296,7 @@ Config keys:
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
+  min_interval_s      optional seconds between requests to a host (default 1.0)
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
@@ -315,12 +324,13 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from html.parser import HTMLParser
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -910,6 +920,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
         else:
             fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
+    unwrap = {
+        str(k) for k, v in spec["fields"].items() if isinstance(v, Mapping) and v.get("unwrap")
+    }
     docs = {str(k): re.compile(str(v), re.IGNORECASE)
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
@@ -920,7 +933,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")),
+                         [float(x) for x in spec.get("column_edges") or ()],
+                         float(spec["word_gap"]) if "word_gap" in spec else None)  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -961,6 +976,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
                                    for runs in block])  # fmt: skip
         row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row = [
+            v.replace(line_sep, " ") if k in unwrap else v for k, v in zip(fields, row, strict=True)
+        ]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
@@ -987,13 +1005,17 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(
+    pdf: bytes, columns: Any, rotate: bool, fixed: Sequence[float] = (), gap: float | None = None
+) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
-    texts = page_texts(pdf)
+    column). fixed: the columns' left edges on every page instead; each run's x is then
+    counted from its column's edge. gap: a run that starts more than this after the end of the
+    one before it is given a leading space (runs the font gives no width for always are)."""
+    texts = page_texts(pdf, advance=gap is not None)
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
     head = re.compile(str(columns)) if columns else None
@@ -1011,8 +1033,11 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
             edges[page] = full
     groups: dict[tuple[int, int], list[Text]] = {}
     for t in texts:
-        cuts = sorted(edges.get(t.page, []))
+        cuts = sorted(fixed or edges.get(t.page, []))
         col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
+        if fixed:
+            end = None if t.end is None else t.end - cuts[col]
+            t = Text(t.x - cuts[col], t.y, t.text, t.page, end)
         groups.setdefault((t.page, col), []).append(t)
     out: list[list[Text]] = []
     for key in sorted(groups):
@@ -1025,7 +1050,15 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
                 lines.append([t])
                 top = t.y
         out += [sorted(ln, key=lambda t: t.x) for ln in lines]
+    if gap is not None:
+        out = [[ln[0], *(_spaced(a, b, gap) for a, b in pairwise(ln))] for ln in out]
     return out
+
+
+def _spaced(before: Text, run: Text, gap: float) -> Text:
+    if before.end is not None and run.x - before.end <= gap:
+        return run
+    return Text(run.x, run.y, " " + run.text, run.page, run.end)
 
 
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
@@ -1194,7 +1227,8 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        gap = float(self.config.get("min_interval_s") or 1.0)
+        self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -1268,6 +1302,10 @@ class LienAdapter(Adapter):
         if self.api == "listing":
             for key in self.config.get("sites") or {"all": None}:
                 yield {"site": str(key)}  # one county's site (or the one page), in full
+            return
+        if self.api in FILE_APIS and self.config.get("files"):
+            for key in self.config["files"]:
+                yield {"file": str(key)}  # one county's file, in full
             return
         if self.api in FILE_APIS and (self.config.get("link_from") or {}).get("all"):
             for key in dict(self.file_links()):
@@ -1439,6 +1477,9 @@ class LienAdapter(Adapter):
         """The file to download: config url, or the link found on link_from.page (the first,
         the last with pick: last, the latest month with pick: latest; with a key: the link for
         that key, link_from.all), then each `then` hop's link on the page found before it."""
+        files = self.config.get("files")
+        if files:
+            return str(files[key or next(iter(files))])
         spec = self.config.get("link_from")
         if not spec:
             return str(self.config["url"])
@@ -1733,6 +1774,9 @@ class LienAdapter(Adapter):
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
+            if self.config.get("files"):
+                name = str(request.params.get("file") or next(iter(self.config["files"])))
+                rows_x = [{**r, "file": name} for r in rows_x]
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,

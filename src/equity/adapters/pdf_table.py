@@ -394,6 +394,9 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
         cm = re.search(rb"/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", body)
         if cm:
             contents = [int(r[0]) for r in REF.findall(cm[1])]
+            # The one object named can itself be the array of streams.
+            if len(contents) == 1 and objs.get(contents[0], b"").lstrip().startswith(b"["):
+                contents = [int(r[0]) for r in REF.findall(objs[contents[0]])]
         data = b"\n".join(_split_stream(objs.get(c, b""))[1] or b"" for c in contents)
         out += _run(_tokens(data), _Resources.of(res, objs), page_no, advance=advance)
     return out
