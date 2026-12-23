@@ -1,0 +1,39 @@
+source_id: nc.rowan.delinquent_taxes
+state: NC
+county_fips: "37159"   # Rowan County (Salisbury, Kannapolis)
+# Rowan County Tax Collector, 'Delinquent Taxpayer Lists': one workbook per tax year, 2016 to
+# 2025, refreshed monthly, each unpaid bill with owner, mailing address, parcel, balance and
+# interest. Read 2026-12-23 (lists as of 2026-12-01). One row per bill; the balance includes
+# interest. REAL rows name the parcel; PP (personal property) and UT rows carry an account number
+# in the same column, so only REAL rows are tied to a parcel. An unpaid property tax is a lien on
+# the owner's real property from 1 January of the tax year (G.S. 105-355), a senior lien.
+# The parcel ('112 093') is nc.statewide.parcels' parno (41 of 41 sampled).
+# Debt kind: tax_delinquency.
+api: xlsx
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.rowancountync.gov/1525/Delinquent-Taxpayer-Lists
+link_from:   # one workbook per tax year; the addresses are bare document numbers
+  page: https://www.rowancountync.gov/1525/Delinquent-Taxpayer-Lists
+  pattern: '/DocumentCenter/View/([0-9]+)'
+  text: '^Download 20[0-9]{2} List \(XLS\)$'
+  all: true
+positive_amount: true
+date_field: tax_year
+uid: bill_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Rowan County delinquent property tax bill
+amount: balance_due
+parties:
+  - role: debtor
+    name: taxpayer_name_1
+    address: {line1: taxpayer_address_line_1, city: taxpayer_city, state: taxpayer_state, zip: taxpayer_zip}
+  - {role: creditor, const: Rowan County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "37159",
+         match: '[0-9]{3}[A-Z ][0-9].*'}   # not an account number
+extra_pii: [taxpayer_name_2, january_1_owner, taxpayer_address_line_2, asset_description, legal_description_1, legal_description_2, legal_description_3]
+terms:
+  url: https://www.rowancountync.gov/1459/Public-Rules-Disclaimer
+  summary: "Rowan County NC website (CivicPlus), public page and workbooks, no login, CAPTCHA or fee. Its Public Rules and Disclaimer page covers comments sent through the site and public records law, with no limit on automated access, copying or reuse (read in full 2026-12-23); the Copyright Notices page says only 'All rights reserved'. robots.txt disallows admin, search and calendar paths, also for a group naming ClaudeBot, not this page or /DocumentCenter/View/; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

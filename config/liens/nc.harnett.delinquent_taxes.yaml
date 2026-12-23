@@ -1,0 +1,44 @@
+source_id: nc.harnett.delinquent_taxes
+state: NC
+county_fips: "37085"   # Harnett County (Lillington, Dunn; south of Raleigh)
+# Harnett County tax office 'Delinquent Accounts' download: every unpaid property tax bill since
+# tax year 2010 with owner, parcel, mailing address and the total due with interest. The file
+# also holds the current year's bills (32,374 of 36,744 rows, due 2027-01-05), which are not
+# late yet: past_due_days 371 keeps a tax year out until 7 January of the next year, as in
+# nc.buncombe.unpaid_bills. That leaves 4,370 bills on 1,332 parcels, $1,781,496.45 (read
+# 2026-12-23). An unpaid property tax is a lien on the parcel from 1 January of the tax year
+# (G.S. 105-355), a senior lien; a county may not enforce one more than ten years past due
+# (G.S. 105-378), and the county still lists 2010-2015 bills. Parcels: the county's own number is
+# turned into the PIN by the 'Parcel Info' download (4,341 of 4,370); the PIN is
+# nc.statewide.parcels' parno (10 of 10 sampled). Debt kind: tax_delinquency.
+api: listing
+parser: harnett_delinquent
+min_interval_s: 2.0
+url: https://www.harnett.org/tax/downloads/delinquentaccounts.csv
+lookup:
+  url: https://www.harnett.org/tax/downloads/Parcel_Info.csv
+  parser: harnett_pins
+  key: parcel_no
+  value: pin
+  by: parcel_no
+  field: pin
+date_field: levy_date
+past_due_days: 371
+uid: bill_no
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Harnett County delinquent property tax bill
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: [mail_line1, mail_line2], city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: debtor, name: owner2}
+  - {role: creditor, const: Harnett County Tax Department, person_names: false}
+parcel: {kind: pin, field: pin, county_fips: "37085"}
+extra_pii: [address]
+terms:
+  url: https://www.harnett.org/tax/real-property-appraisal-data.asp
+  summary: "Harnett County NC Tax Department's 'Appraisal and Collections Data for Download' page: files offered for download, no login, CAPTCHA or fee. The home page, this page and the collections page link no terms of use, privacy policy or disclaimer, only a copyright line; nothing on automated access or reuse (read 2026-12-23): terms not found. www.harnett.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

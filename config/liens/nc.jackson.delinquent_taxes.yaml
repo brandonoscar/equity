@@ -1,0 +1,49 @@
+source_id: nc.jackson.delinquent_taxes
+state: NC
+county_fips: "37099"   # Jackson County (Sylva, Cullowhee, Cashiers)
+# Jackson County Tax Collections page, 'Delinquent Accounts as of <first of the month>' (PDF,
+# replaced monthly): every unpaid property tax bill of tax years 2017 to 2025 with owner, bill
+# number, parcel and amount due with interest. Read 2026-12-23, the 2026-12-01 list: 3,752 bills,
+# $1,001,562.03. The current year's bills are not on it (late from 6 January). One row per bill.
+# 1,014 bills print no parcel (personal property): name only. An unpaid property tax is a lien
+# on the owner's real property from 1 January of the tax year (G.S. 105-355), a senior lien.
+# Parcels: '7568067742' is nc.statewide.parcels' parno '7568-06-7742' (8 of 10 sampled; the
+# others may be retired numbers). Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.jacksonnc.org/456/Tax-Collections
+link_from:
+  page: https://www.jacksonnc.org/456/Tax-Collections
+  pattern: '/DocumentCenter/View/[0-9]+'
+  text: '^Delinquent Accounts as of'
+header: "(no header row)"
+pdf_blocks:
+  start: '20[0-9]{2}[0-9]{4,}[0-9,]*\.[0-9]{2}\s*$'   # matched on the runs joined without a space
+  drop: '^(?!.*20[0-9]{2}[0-9]{4,}[0-9,]*\.[0-9]{2}\s*$)'   # the title and heading lines of each page
+  run_sep: " "
+  fields:
+    owner: '^\s*(.+?)\s+20[0-9]{2}\s+[0-9]+\s+(?:[0-9]{10}\s+)?-?[0-9,]+\.[0-9]{2}\s*$'
+    tax_year: '\s(20[0-9]{2})\s+[0-9]+\s+(?:[0-9]{10}\s+)?-?[0-9,]+\.[0-9]{2}\s*$'
+    bill_no: '\s20[0-9]{2}\s+([0-9]+)\s+(?:[0-9]{10}\s+)?-?[0-9,]+\.[0-9]{2}\s*$'
+    parcel: '\s20[0-9]{2}\s+[0-9]+\s+([0-9]{10})\s+-?[0-9,]+\.[0-9]{2}\s*$'
+    amount: '\s(-?[0-9,]+\.[0-9]{2})\s*$'
+  require: [owner, tax_year, bill_no, amount]
+date_field: tax_year
+uid: [tax_year, bill_no]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jackson County delinquent property tax bill
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Jackson County Tax Collector, person_names: false}
+parcel:
+  kind: pin
+  field: parcel
+  county_fips: "37099"
+  rewrite: {pattern: '^([0-9]{4})([0-9]{2})([0-9]{4})$', replace: '\1-\2-\3'}
+terms:
+  url: https://www.jacksonnc.org/copyright
+  summary: "Jackson County NC website (CivicPlus), public page and PDF, no login, CAPTCHA or fee. Its Copyright Notices page says only 'All rights reserved' (read 2026-12-23) and its Privacy Policy link is the site's other legal page; no terms of use, and nothing on automated access or reuse found. robots.txt sets Crawl-delay 10 and disallows admin, search and calendar paths, also for a group naming ClaudeBot, not this page or /DocumentCenter/View/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

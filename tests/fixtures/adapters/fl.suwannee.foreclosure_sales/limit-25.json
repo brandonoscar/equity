@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "case_no": "2024-CA-74",
+   "defendants": "TESTOWNER 74DA59",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-05"
+  },
+  {
+   "case_no": "2025-CA-33",
+   "defendants": "TESTOWNER BEC483",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-05"
+  },
+  {
+   "case_no": "2026-CA-62",
+   "defendants": "TESTOWNER E03E75",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-07"
+  },
+  {
+   "case_no": "2025-CA-195",
+   "defendants": "TESTOWNER 11D743",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-07"
+  },
+  {
+   "case_no": "2025-CA-196",
+   "defendants": "TESTOWNER 7AD0B1",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-07"
+  },
+  {
+   "case_no": "2026-CA-43",
+   "defendants": "TESTOWNER 86D77C",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-21"
+  },
+  {
+   "case_no": "2025-CA-140",
+   "defendants": "TESTOWNER F72464",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-26"
+  },
+  {
+   "case_no": "2026-CA-40",
+   "defendants": "TESTOWNER E77DE2 LLC",
+   "listing_url": "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx",
+   "sale_date": "2027-01-28"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.suwgov.org/wp-content/uploads/Foreclosure-List-2-11.docx"
+ ]
+}

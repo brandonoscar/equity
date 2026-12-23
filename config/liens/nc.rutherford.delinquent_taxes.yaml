@@ -1,0 +1,38 @@
+source_id: nc.rutherford.delinquent_taxes
+state: NC
+county_fips: "37161"   # Rutherford County (Rutherfordton, Forest City)
+# Rutherford County Revenue Department, '2025 Delinquent Tax Bills as of 2/1/2026' (the TR-452
+# report as a workbook): every unpaid real estate bill of levy year 2025 on that day, with owner,
+# parcel, property description and amount due. Read 2026-12-23: 9,337 bills, $5,639,937.64 (the
+# report's own total). The list is ten months old and bills paid since are still on it; the
+# county replaces it about once a year. An unpaid property tax is a lien on the parcel from
+# 1 January of the tax year (G.S. 105-355), a senior lien. Nine bills are for earlier tax years
+# billed in 2025. The parcel is nc.statewide.parcels' parno (24 of 24 sampled).
+# Debt kind: tax_delinquency.
+api: xlsx
+header_row: 7
+min_interval_s: 2.0
+url: https://rutherfordcountync.gov/departments/revenue_department_tax_administrator/index.php
+link_from:
+  page: https://rutherfordcountync.gov/departments/revenue_department_tax_administrator/index.php
+  pattern: 'Delinquent.*\.xlsx'
+  text: 'Delinquent Tax Bills as of'
+skip_rows: {bill: '^(Subtotal|Total)$'}
+regex_fields:
+  tax_year: {field: bill, pattern: '^[0-9]+-(20[0-9]{2})-'}
+date_field: tax_year
+uid: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Rutherford County delinquent real estate tax bill
+amount: amount_due
+parties:
+  - {role: debtor, name: taxpayer_name}
+  - {role: creditor, const: Rutherford County Revenue Department, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "37161"}
+extra_pii: [bill_description]
+terms:
+  url: https://rutherfordcountync.gov/departments/revenue_department_tax_administrator/index.php
+  summary: "Rutherford County NC website (Revize), public page and workbook, no login, CAPTCHA or fee on the path used. The Revenue Department page links no terms of use, privacy policy or disclaimer and states no limit on automated access or reuse (read 2026-12-23): terms not found. robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

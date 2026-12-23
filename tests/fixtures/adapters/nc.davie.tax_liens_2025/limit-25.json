@@ -3,127 +3,152 @@
   {
    "amount": "6615.94",
    "owner": "TESTOWNER 2C003B LLC",
-   "parcel": "H400000107"
+   "parcel": "H400000107",
+   "parno": "5739111969"
   },
   {
    "amount": "1619.95",
    "owner": "TESTOWNER 5242C6 LLC",
-   "parcel": "N5010D0005"
+   "parcel": "N5010D0005",
+   "parno": "5735937308"
   },
   {
    "amount": "41543.51",
    "owner": "TESTOWNER 74732A LLC",
-   "parcel": "I500000036"
+   "parcel": "I500000036",
+   "parno": "5748553791"
   },
   {
    "amount": "10091.94",
    "owner": "TESTOWNER 6B9531 LLC",
-   "parcel": "H400000076"
+   "parcel": "H400000076",
+   "parno": "5739216934"
   },
   {
    "amount": "2257.65",
    "owner": "TESTOWNER 8720C6 LLC",
-   "parcel": "D9050B0030"
+   "parcel": "D9050B0030",
+   "parno": "5871694908"
   },
   {
    "amount": "2122.10",
    "owner": "TESTOWNER 4B5372 LLC",
-   "parcel": "G300000031"
+   "parcel": "G300000031",
+   "parno": "5820516557"
   },
   {
    "amount": "404.69",
    "owner": "TESTOWNER 22B2B1",
-   "parcel": "C20000002201"
+   "parcel": "C20000002201",
+   "parno": "5803831704"
   },
   {
    "amount": "1713.57",
    "owner": "TESTOWNER 0B64AB LLC",
-   "parcel": "N5010A0014"
+   "parcel": "N5010A0014",
+   "parno": "5735831139"
   },
   {
    "amount": "256.43",
    "owner": "TESTOWNER 798CB8",
-   "parcel": "I300000020"
+   "parcel": "I300000020",
+   "parno": "5728290060"
   },
   {
    "amount": "1851.10",
    "owner": "TESTOWNER 1DA51C",
-   "parcel": "E6050A0022"
+   "parcel": "E6050A0022",
+   "parno": "5861065117"
   },
   {
    "amount": "2253.39",
    "owner": "TESTOWNER 3FD251",
-   "parcel": "E60000009201"
+   "parcel": "E60000009201",
+   "parno": "5861155831"
   },
   {
    "amount": "93.49",
    "owner": "TESTOWNER A76580",
-   "parcel": "G900000026"
+   "parcel": "G900000026",
+   "parno": "5789895034"
   },
   {
    "amount": "1732.74",
    "owner": "TESTOWNER FEBB8F",
-   "parcel": "E80000001306"
+   "parcel": "E80000001306",
+   "parno": "5871785255"
   },
   {
    "amount": "2209.59",
    "owner": "TESTOWNER 6F29C4",
-   "parcel": "F700000003"
+   "parcel": "F700000003",
+   "parno": "5861314533"
   },
   {
    "amount": "7.68",
    "owner": "TESTOWNER 6F29C4",
-   "parcel": "E60000007005"
+   "parcel": "E60000007005",
+   "parno": "5861055035"
   },
   {
    "amount": "250.18",
    "owner": "TESTOWNER 4DDA33",
-   "parcel": "E600000074"
+   "parcel": "E600000074",
+   "parno": "5861050974"
   },
   {
    "amount": "290.73",
    "owner": "TESTOWNER 93291B",
-   "parcel": "F60000010610"
+   "parcel": "F60000010610",
+   "parno": "5860299944"
   },
   {
    "amount": "1180.78",
    "owner": "TESTOWNER AE4C12",
-   "parcel": "M5020A0023"
+   "parcel": "M5020A0023",
+   "parno": "5746200164"
   },
   {
    "amount": "2551.19",
    "owner": "TESTOWNER 60A109",
-   "parcel": "E600000070"
+   "parcel": "E600000070",
+   "parno": "5861035712"
   },
   {
    "amount": "5.31",
    "owner": "TESTOWNER 60A109",
-   "parcel": "E60000007007"
+   "parcel": "E60000007007",
+   "parno": "5861048511"
   },
   {
    "amount": "216.00",
    "owner": "TESTOWNER 055B33",
-   "parcel": "E600000077"
+   "parcel": "E600000077",
+   "parno": "5851958929"
   },
   {
    "amount": "752.68",
    "owner": "TESTOWNER F73473",
-   "parcel": "J100000005"
+   "parcel": "J100000005",
+   "parno": "4797489534"
   },
   {
    "amount": "178.24",
    "owner": "TESTOWNER B8BBA3",
-   "parcel": "G20000002001"
+   "parcel": "G20000002001",
+   "parno": "5810055991"
   },
   {
    "amount": "904.22",
    "owner": "TESTOWNER B8BBA3",
-   "parcel": "F200000043"
+   "parcel": "F200000043",
+   "parno": "5810065032"
   },
   {
    "amount": "143.95",
    "owner": "TESTOWNER 56C173",
-   "parcel": "M5090A002201"
+   "parcel": "M5090A002201",
+   "parno": "5735974161"
   }
  ],
  "url": "https://www.daviecountync.gov/DocumentCenter/View/5733"

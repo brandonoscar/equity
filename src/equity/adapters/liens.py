@@ -33,6 +33,10 @@ Config keys:
                       rows or repeats the one before (at most max_pages, default 100)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
+  lookup              listing: {url, parser, key, value, by, field}: a second file joined on:
+                      each row's `field` is the `value` of the file's row whose `key` equals
+                      the row's `by` (blank when none does), e.g. the PIN of a parcel the
+                      list names by the county's own number
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
@@ -90,8 +94,9 @@ Config keys:
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
-  enrich              arcgis: {carto: SQL API url, table, key, field, columns} or {arcgis:
-                      another layer's url, key, field, columns}: add columns from that table
+  enrich              arcgis, listing, file apis: {carto: SQL API url, table, key, field,
+                      columns} or {arcgis: another layer's url, key, field, columns}: add
+                      columns from that table
                       or layer, looked up by the row's field (e.g. owner by case); zfill: N
                       pads the row's value with leading zeros to N characters first (a list
                       that drops the zeros the other table keeps: '18359' -> '018359').
@@ -102,7 +107,8 @@ Config keys:
                       layer. unique: true (arcgis,
                       carto): a key whose rows give different column values adds nothing,
                       so an id that names two lots ties none (a crosswalk where the other
-                      id is the parcel key).
+                      id is the parcel key). where (arcgis): a clause every lookup adds, e.g.
+                      one county of a statewide layer whose key repeats across counties.
                       socrata (also a list of specs): {socrata: portal, dataset, key, field,
                       columns}: every row of that dataset whose key is the row's field; each
                       column's distinct values joined with ' | ' (read with split: ' | '),
@@ -275,9 +281,9 @@ Config keys:
                       does; the field must be in `select`
   skip_names          name values that are separators, not parties (e.g. AND/OR)
   extra_pii           more fields pseudonymized in recorded fixtures (e.g. an apartment address)
-  link_from           file apis: {page, pattern}: the file's address changes with each issue
-                      (a quarter in its name), so it is the first link on `page` whose href
-                      matches the regex `pattern`; `url` is the fallback and the base_url.
+  link_from           file apis and one-page listings: {page, pattern}: the address changes with
+                      each issue (a quarter in its name), so it is the first link on `page`
+                      whose href matches the regex `pattern`; `url` is the fallback and base_url.
                       With `all: true` every matching link is a partition {file: key}, the
                       key being the pattern's first group (e.g. the month or fiscal year in
                       the file name): a source published as one file per period.
@@ -286,7 +292,8 @@ Config keys:
                       as 'November 2026') is the latest month, for a page that lists one file
                       per month in no date order; then: [{pattern, pick}, ...] follows more
                       hops (a dated folder in a dated folder: each hop's link is the next
-                      page)
+                      page). text: a regex the link's own text must match too, for a page
+                      whose addresses say nothing ('/DocumentCenter/View/2553')
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
@@ -1414,8 +1421,11 @@ class LienAdapter(Adapter):
                            tuple(self.config.get("order_by") or ("OBJECTID",)),
                            page)  # fmt: skip
 
-    def _links_on(self, page_url: str, pattern: str) -> list[tuple[str, str]]:
-        """(key, absolute url) of every link on the page whose href matches `pattern`, in page
+    def _links_on(
+        self, page_url: str, pattern: str, label: str | None = None
+    ) -> list[tuple[str, str]]:
+        """(key, absolute url) of every link on the page whose href matches `pattern` (and whose
+        text matches `label`, when given), in page
         order. The key is the pattern's first group (the whole match when it has none). Spaces
         and other unsafe characters in the href are %-quoted."""
         page = self.client.get(page_url)
@@ -1427,7 +1437,16 @@ class LienAdapter(Adapter):
         base_tag = re.search(r"""<base\s[^>]*href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE)
         base = urllib.parse.urljoin(page_url, base_tag.group(1)) if base_tag else page_url
         out: list[tuple[str, str]] = []
-        for href in re.findall(r"""href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE):
+        hrefs = re.findall(r"""href\s*=\s*["']([^"']+)["']""", text, re.IGNORECASE)
+        if label is not None:
+            anchors = re.findall(
+                r"""<a\s[^>]*?href\s*=\s*["']([^"']+)["'][^>]*>(.*?)</a>""", text, re.I | re.S
+            )
+            hrefs = [
+                h for h, inner in anchors
+                if re.search(label, " ".join(html.unescape(re.sub(r"<[^>]+>", " ", inner)).split()))
+            ]  # fmt: skip
+        for href in hrefs:
             # A backslash in an http(s) href is a path separator, as browsers read it
             # ('assets\documents\A-F.pdf').
             href = html.unescape(href).replace("\\", "/")
@@ -1442,7 +1461,7 @@ class LienAdapter(Adapter):
         """link_from.all: (key, url) of every matching link on link_from.page, first per key."""
         spec = self.config["link_from"]
         found: dict[str, str] = {}
-        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"])):
+        for key, url in self._links_on(str(spec["page"]), str(spec["pattern"]), spec.get("text")):
             found.setdefault(key, url)
         return list(found.items())
 
@@ -1455,7 +1474,7 @@ class LienAdapter(Adapter):
             return str(self.config["url"])
         url = str(spec["page"])
         for i, hop in enumerate([spec, *(spec.get("then") or [])]):
-            links = self._links_on(url, str(hop["pattern"]))
+            links = self._links_on(url, str(hop["pattern"]), hop.get("text"))
             if i == 0 and key is not None and spec.get("all") and key != "all":
                 links = [(k, u) for k, u in links if k == key]
             if hop.get("pick") == "latest":
@@ -1511,10 +1530,11 @@ class LienAdapter(Adapter):
         """Every (key, columns) row of an enrich layer, read whole once per process, in key
         then column order (as the keyed lookups return them)."""
         layer, key = str(spec["arcgis"]), str(spec["key"])
-        cache = (layer, key, *cols)
+        where = str(spec.get("where") or "1=1")
+        cache = (layer, key, where, *cols)
         table = _ARCGIS_TABLES.get(cache)
         if table is None:
-            q = ArcGISQuery(layer, "1=1", (key, *cols), (str(spec.get("order_by", "OBJECTID")),),
+            q = ArcGISQuery(layer, where, (key, *cols), (str(spec.get("order_by", "OBJECTID")),),
                             int(spec.get("page_size", 2000)))  # fmt: skip
             feats, _ = arcgis_fetch_all(self.client, q)
 
@@ -1579,7 +1599,8 @@ class LienAdapter(Adapter):
     ) -> list[dict[str, Any]]:
         if spec.get("arcgis"):
             data = get_json(self.client, str(spec["arcgis"]) + "/query", {
-                "where": f"{spec['key']} IN ({quoted})",
+                "where": f"{spec['key']} IN ({quoted})"
+                + (f" AND ({spec['where']})" if spec.get("where") else ""),
                 "outFields": ",".join([str(spec["key"]), *cols]),
                 "orderByFields": f"{spec['key']},{cols[0]}",
                 "returnGeometry": "false", "f": "json"})  # fmt: skip
@@ -1671,10 +1692,11 @@ class LienAdapter(Adapter):
         return rows
 
     def _site(self, key: str) -> tuple[str | None, list[str]]:
-        """(county name, page urls) of one listing site; with no `sites`, the config url."""
+        """(county name, page urls) of one listing site; with no `sites`, the config url or
+        the link_from file."""
         sites = self.config.get("sites") or {}
         if not sites:
-            return None, [str(self.config["url"])]
+            return None, [self.file_url()]
         if key not in sites:
             raise LienConfigError(f"{self.source_id}: no site {key!r}")
         spec = sites[key]
@@ -1714,6 +1736,16 @@ class LienAdapter(Adapter):
                     break
             if limit and len(rows) >= limit:
                 break
+        look = self.config.get("lookup")
+        if look and rows:
+            page = self.client.get(str(look["url"]))
+            if page.status != 200:
+                raise LienConfigError(f"{self.source_id}: HTTP {page.status} from {page.url}")
+            table = {
+                r[look["key"]]: r[look["value"]] for r in PARSERS[look["parser"]](page.content)
+            }
+            for r in rows:
+                r[look["field"]] = table.get(r.get(look["by"]))
         keys = [str(k) for k in self.config.get("row_key") or ()]
         split = self.config.get("address_split")
         for r in rows:
@@ -1725,7 +1757,7 @@ class LienAdapter(Adapter):
                 r.update({f"{split['prefix']}{k}": v for k, v in addr.items()})
             for f in self.config.get("us_dates") or ():
                 r[f] = us_date(r.get(f))
-        return rows[:limit] if limit else rows
+        return self._enrich(rows[:limit] if limit else rows)
 
     def fetch(self, request: FetchRequest) -> Fetched:
         limit = request.params.get("limit")
@@ -1744,7 +1776,7 @@ class LienAdapter(Adapter):
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
-            rows_x = rows_x[: int(limit)] if limit else rows_x
+            rows_x = self._enrich(rows_x[: int(limit)] if limit else rows_x)
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
                            "application/json")  # fmt: skip

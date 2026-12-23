@@ -1,0 +1,55 @@
+source_id: nc.new_hanover.property_sales
+state: NC
+county_fips: "37129"   # New Hanover County (Wilmington)
+# New Hanover County Tax Department, 'Database Download': one zipped workbook a year of property
+# sales, 2017 on (the current year is refreshed monthly): parcel, address, sale date, price, deed
+# book and page, instrument, seller and buyer. Only the 2023 workbook has a title row, which names
+# the columns the parser gives them all. Every row has a price. A deed of several parcels is one
+# row each with the same price, so one instrument with several parcels. Instrument codes have no
+# published legend: warranty (WD, SW), non-warranty (NW), quitclaim (QC), commissioner's (CD),
+# sheriff's (SD) and gift (DG) deeds and plain D are DEED, the rest (TD, EA, ROW, AF, ...) OTHER.
+# A new year needs its document number added below each January.
+api: listing
+parser: new_hanover_sales
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.nhcgov.com/344/Database-Download
+sites:
+  "2017": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3768"]}
+  "2018": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3767"]}
+  "2019": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3766"]}
+  "2020": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3765"]}
+  "2021": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3764"]}
+  "2022": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/3763"]}
+  "2023": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/6386"]}
+  "2024": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/8289"]}
+  "2025": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/11134"]}
+  "2026": {county: New Hanover County, urls: ["https://www.nhcgov.com/DocumentCenter/View/12549"]}
+enrich:   # the county's own number is altparno in the NC OneMap statewide layer
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel_no
+  columns: [parno]
+  where: "stcntyfips = '37129'"
+  unique: true
+  whole_layer: true   # one read of the county's rows, not a query per 50 parcels
+  order_by: objectid
+  page_size: 5000
+date_field: sale_date
+uid: [book, page]
+doc_type:
+  field: instrument
+  map: {WD: DEED, SW: DEED, NW: DEED, QC: DEED, CD: DEED, SD: DEED, DG: DEED, D: DEED}
+  default: OTHER
+doc_type_raw: {field: instrument}
+consideration: price
+parties:
+  - {role: grantor, name: seller}
+  - {role: grantee, name: buyer}
+parcel: {kind: pin, field: parno, county_fips: "37129"}
+extra_pii: [address, legal]
+terms:
+  url: https://www.nhcgov.com/344/Database-Download
+  summary: "New Hanover County NC website (CivicPlus), public page and files, no login, CAPTCHA or fee. The page's disclaimer covers accuracy, use at the user's own risk and holding the County harmless, with no limit on automated access, copying or reuse (read in full 2026-12-23); the Copyright Notices page says only 'All rights reserved'. robots.txt disallows admin, search and calendar paths, also for a group naming ClaudeBot, not this page or /DocumentCenter/View/; Crawl-delay 10. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

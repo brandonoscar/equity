@@ -33,7 +33,16 @@ amount: amount
 parties:
   - {role: debtor, name: owner}
   - {role: creditor, const: Davie County Tax Administration, person_names: false}
-parcel: {kind: pin, field: parcel, county_fips: "37059", strip: " "}
+# the list prints the county's own number, altparno in the NC OneMap statewide layer; the lookup
+# adds its parno, the key of nc.statewide.parcels (23 of 23 sampled 2026-12-23)
+enrich:
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: parcel
+  columns: [parno]
+  where: "stcntyfips = '37059'"
+  unique: true
+parcel: {kind: pin, field: parno, county_fips: "37059"}
 terms:
   url: https://www.daviecountync.gov/811/Delinquent-Taxpayers
   summary: "Davie County NC Delinquent Taxpayers page (daviecountync.gov), the published G.S. 105-369 lien list as a free PDF, no login, CAPTCHA or fee; no license or use restriction stated (read 2026-12-23). robots.txt disallows only admin, search and event paths for general agents."

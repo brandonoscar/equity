@@ -1,0 +1,36 @@
+source_id: nc.new_hanover.delinquent_taxes
+state: NC
+county_fips: "37129"   # New Hanover County (Wilmington)
+# New Hanover County Tax Department, 'Delinquent real estate taxes' (CSV, replaced about the
+# first business day of each month): each unpaid real estate tax bill of 2017 to 2025 with
+# owner, parcel, property address, bill number and total receivable. Read 2026-12-23: 3,047
+# bills, $2,565,324.62. An unpaid property tax is a lien on the parcel from 1 January of the tax
+# year (G.S. 105-355), a senior lien. The lookup adds nc.statewide.parcels' parno.
+# Debt kind: tax_delinquency.
+api: csv
+min_interval_s: 10.0   # robots.txt Crawl-delay
+url: https://www.nhcgov.com/DocumentCenter/View/11283/Delinquent_Taxpayers_Report_CSV
+positive_amount: true
+enrich:   # the county's own number is altparno in the NC OneMap statewide layer
+  arcgis: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+  key: altparno
+  field: property_id
+  columns: [parno]
+  where: "stcntyfips = '37129'"
+  unique: true
+date_field: bill_year
+uid: [bill_year, bill_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: New Hanover County delinquent real estate tax bill
+amount: total_receivable
+parties:
+  - {role: debtor, name: customer_name}
+  - {role: creditor, const: New Hanover County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parno, county_fips: "37129"}
+extra_pii: [property_location]
+terms:
+  url: https://www.nhcgov.com/2877/Delinquent-Taxes
+  summary: "New Hanover County NC website (CivicPlus), public page and files, no login, CAPTCHA or fee. The page's disclaimer covers accuracy, use at the user's own risk and holding the County harmless, with no limit on automated access, copying or reuse (read in full 2026-12-23); the Copyright Notices page says only 'All rights reserved'. robots.txt disallows admin, search and calendar paths, also for a group naming ClaudeBot, not this page or /DocumentCenter/View/; Crawl-delay 10. Parcel lookup: NC OneMap, as nc.statewide.parcels."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

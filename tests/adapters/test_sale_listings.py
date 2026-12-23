@@ -4,9 +4,12 @@ list; sites with pages, row keys and the instruments they become."""
 
 from __future__ import annotations
 
+import io
 import json
+import zipfile
 import zlib
 from collections.abc import Mapping
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +18,7 @@ import yaml
 
 from equity.adapters.base import FetchRequest
 from equity.adapters.liens import (
+    LienAdapter,
     LienConfigError,
     lien_adapter_for,
     load_lien_config,
@@ -26,13 +30,20 @@ from equity.adapters.sale_listings import (
     county_sales,
     edgecombe_foreclosures,
     first_date,
+    gaston_tax_sales,
     gulf_surplus,
+    harnett_delinquent,
+    harnett_pins,
+    harnett_sales,
     horry_master,
     jcso_pdf,
     json_rows,
     kania_foreclosures,
+    new_hanover_sales,
     okcounties,
     putnam_lands,
+    suwannee_foreclosures,
+    taylor_foreclosures,
     volusia_surplus,
 )
 
@@ -478,3 +489,201 @@ def test_kania_foreclosures_keeps_roll_parcels_only_where_the_numbers_match() ->
     assert [r["parcel_no"] for r in rows] == ["503 021, 034 017", "09 98 2 6", None]
     assert [r["sale_date"] for r in rows] == ["2027-01-21", None, None]
     assert rows[0]["address"] == "1 TEST St 2 TEST St" and rows[0]["opening_bid"] == "$4,000.00"
+
+
+def test_harnett_files_read_excel_text_cells() -> None:
+    sales = (
+        "ParcelNumber,DeedBook,DeedPage,InstrumentType,QualifiedCode,SalePrice,DeedDateRaw,"
+        "GrantorName,GranteeName,DeedInstrumentNumber\n"
+        '010203    0004,"=""04001""","=""0532""",WD,Q,"=""50000""","=""1/9/2020 12:00:00 AM""",'
+        'TESTOWNER A,TESTOWNER B,"=""2020000001"""\n'
+        '010203    0004,"=""00900""","=""0001""",WD,Q,"=""1""","=""1/9/1999 12:00:00 AM""",,,\n'
+        '010203    0005,"=""04002""","=""0001""",QC,C,"=""0""","=""2/9/2020 12:00:00 AM""",,,\n'
+    )
+    rows = harnett_sales(sales.encode())
+    assert [(r["deed_book"], r["deed_date"], r["price"]) for r in rows] == [
+        ("04001", "2020-01-09", "50000"),
+        ("04002", "2020-02-09", None),
+    ]
+    assert (rows[0]["grantor"], rows[0]["grantee"]) == ("TESTOWNER A", "TESTOWNER B")
+    pins = "ParcelNumber,PinNumber\n010203    0004,0506-12-3456.000\n010203    0005,C\n"
+    assert harnett_pins(pins.encode()) == [
+        {"parcel_no": "010203    0004", "pin": "0506-12-3456.000"}
+    ]
+    bills = (
+        "Tax Year,BillNumber,ParcelNumber,PropertyAddress,AccountName1,AccountName2,"
+        "AccountAddress1,AccountAddress2,AccountCity,AccountState,AccountZipCode,"
+        "OriginalBillamount,TotalDue\n"
+        "2024,77,010203    0004,,TESTOWNER A,C/O TESTOWNER B,1 TEST ST,,TESTVILLE,NC,27000,9,12.5\n"
+        "2024,78,010203    0005,,TESTOWNER A,TESTOWNER C,1 TEST ST,,TESTVILLE,NC,27000,9,1\n"
+    )
+    got = harnett_delinquent(bills.encode())
+    assert [(r["bill_no"], r["levy_date"], r["owner2"], r["total_due"]) for r in got] == [
+        ("2024-77", "2024-01-01", None, "12.5"),
+        ("2024-78", "2024-01-01", "TESTOWNER C", "1"),
+    ]
+
+
+def test_listing_lookup_joins_a_second_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = {"url": "https://a.test/s", "parser": "json", "source_id": "nc.x.y",
+           "lookup": {"url": "https://a.test/p", "parser": "harnett_pins", "key": "parcel_no",
+                      "value": "pin", "by": "parcel_no", "field": "pin"}}  # fmt: skip
+
+    class Page:
+        status = 200
+        url = "https://a.test"
+
+        def __init__(self, content: bytes) -> None:
+            self.content = content
+
+    class Client:
+        def get(self, url: str) -> Page:
+            if url.endswith("/p"):
+                return Page(b"ParcelNumber,PinNumber\nA1,0506-12-3456.000\n")
+            return Page(b'[{"parcel_no": "A1"}, {"parcel_no": "A2"}]')
+
+    adapter = LienAdapter.__new__(LienAdapter)
+    monkeypatch.setattr(adapter, "config", cfg, raising=False)
+    monkeypatch.setattr(adapter, "client", Client(), raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    assert [r["pin"] for r in adapter.listing_rows("all")] == ["0506-12-3456.000", None]
+
+
+def test_link_from_text_picks_the_link_by_its_words(monkeypatch: pytest.MonkeyPatch) -> None:
+    page = (
+        b'<a href="/View/1">2026 Tax Rates</a>'
+        b'<a class="x" href="/View/2"><b>Delinquent&nbsp;Accounts</b> as of May 1, 2026</a>'
+    )
+
+    class Page:
+        status = 200
+        content = page
+
+    class Client:
+        def get(self, url: str) -> Page:
+            return Page()
+
+    adapter = LienAdapter.__new__(LienAdapter)
+    monkeypatch.setattr(adapter, "client", Client(), raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    link: dict[str, Any] = {"page": "https://a.test/", "pattern": "/View/[0-9]+"}
+    monkeypatch.setattr(adapter, "config", {"link_from": link}, raising=False)
+    assert adapter.file_url() == "https://a.test/View/1"
+    link["text"] = "^Delinquent Accounts"
+    assert adapter.file_url() == "https://a.test/View/2"
+    adapter.config = {"url": "https://x.test/list", "link_from": link}
+    assert adapter._site("") == (None, ["https://a.test/View/2"])  # a one-page listing too
+
+
+def test_gaston_sales_keep_outcome_and_split_lots() -> None:
+    page = (
+        "<title>Previous Tax Foreclosure Sales</title>"
+        "<p>Owner: TESTOWNER A<br>Parcel#: 100001 &amp; 100002<br>Sale Date: May 25th, 2021 at"
+        " 10 am<br>Current Bid: $1,000.00<br>File Number: 20 M 1<br>Sale Closed- Property Sold</p>"
+        "<p>Owner: TESTOWNER B<br>Parcel Number : 100003<br>Sale Date: May 6, 2021<br>"
+        "Starting Bid (Subject to Change): $500.50<br>File Number: 20 M 2<br>"
+        "Settled, Sale Cancelled</p>"
+        "<p>Owner: TESTOWNER C<br>Parcel: 100004<br>Sale Date: May 7, 2021<br>File Number: 3</p>"
+    )
+    got = gaston_tax_sales(page.encode())
+    assert [(r["parcel"], r["sale_day"], r["outcome"], r["current_bid"]) for r in got] == [
+        ("100001", "2021-05-25", "SOLD", None),
+        ("100002", "2021-05-25", "SOLD", None),
+        ("100003", "2021-05-06", "ENDED", None),
+        ("100004", "2021-05-07", "UNSTATED", None),
+    ]
+    assert got[2]["starting_bid"] == "500.50"
+    now = gaston_tax_sales(b"<title>Tax Foreclosure Sales</title><p>Owner: TESTOWNER A</p>")
+    assert now[0]["outcome"] == "OPEN"
+
+
+def test_enrich_where_limits_the_lookup(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[str] = []
+
+    def get_json(client: Any, url: str, params: Mapping[str, str]) -> dict[str, Any]:
+        asked.append(params["where"])
+        return {"features": [{"attributes": {"altparno": "1", "parno": "77"}}]}
+
+    monkeypatch.setattr("equity.adapters.liens.get_json", get_json)
+    adapter = LienAdapter.__new__(LienAdapter)
+    spec = {"arcgis": "https://a.test/0", "key": "altparno", "field": "parcel",
+            "columns": ["parno"], "where": "cnty = '1'"}  # fmt: skip
+    monkeypatch.setattr(adapter, "config", {"enrich": spec}, raising=False)
+    monkeypatch.setattr(adapter, "client", None, raising=False)
+    monkeypatch.setattr(adapter, "source_id", "nc.x.y", raising=False)
+    rows = adapter._enrich([{"parcel": "1"}, {"parcel": "2"}])
+    assert [r["parno"] for r in rows] == ["77", None]
+    assert asked == ["altparno IN ('1', '2') AND (cnty = '1')"]
+
+
+def test_new_hanover_sales_with_and_without_title_row(monkeypatch: pytest.MonkeyPatch) -> None:
+    deed = ["R1-1", "WM", "Residential", "Lot", "LOT 1", "1 TEST ST", "WILMINGTON",
+            date(2023, 5, 4), 250000.0, 6634.0, "2902", "WD",
+            "TESTOWNER A", "TESTOWNER B"]  # fmt: skip
+    title = ["PARCEL", "TAXDI", "CLASS", "LAND USE CODE", "LEGAL", "ADDRESS", "CITY",
+             "SALE DATE", "PRICE", "BOOK", "PAGE", "INSTR", "SELLER", "BUYER"]  # fmt: skip
+    sheet: list[list[Any]] = [title, deed, [*deed[:9], "", "", *deed[11:]]]
+
+    class Book:
+        @staticmethod
+        def from_filelike(_file: Any) -> Any:
+            return Book()
+
+        def get_sheet_by_index(self, _index: int) -> Any:
+            return self
+
+        def to_python(self) -> list[list[Any]]:
+            return sheet
+
+    monkeypatch.setattr("equity.adapters.sale_listings.CalamineWorkbook", Book)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("sales.xlsx", b"x")
+    (row,) = new_hanover_sales(buf.getvalue())
+    assert (row["sale_date"], row["price"], row["book"], row["page"]) == (
+        "2023-05-04", "250000", "6634", "2902")  # fmt: skip
+    assert (row["seller"], row["buyer"]) == ("TESTOWNER A", "TESTOWNER B")
+    sheet[:] = [deed]
+    assert len(new_hanover_sales(buf.getvalue())) == 1
+    sheet[:] = [deed[:5]]
+    with pytest.raises(ValueError, match="columns"):
+        new_hanover_sales(buf.getvalue())
+
+
+def _taylor_card(case: str, parties: str, address: str) -> str:
+    cells = {"Sale Date": "01/07/2027", "Case Number": case, "Judgement Amount": "$1,250.50",
+             "Parties": parties}  # fmt: skip
+    body = "".join(f"<label>{k}</label> <strong>{v}</strong>" for k, v in cells.items())
+    return (f"<div><label>Status</label> <strong>scheduled</strong>{body}"
+            f'<label>Address</label> <a href="#">{address}</a></div>')  # fmt: skip
+
+
+def test_taylor_foreclosures_drop_unknown_parties() -> None:
+    page = _taylor_card("26-001 CA", "Testowner A. One A/K/A Testowner One; Unknown Spouse of "
+                        "Testowner A. One; at al.", "1 TEST ST")  # fmt: skip
+    page += _taylor_card("26-002 CA", "The Unknown Heirs, Devisees, and all Others Who May Claim "
+                         "an Interest in the Estate of Testowner Two A/K/A T Two, Deceased, et al.",
+                         "")  # fmt: skip
+    one, two = taylor_foreclosures(page.encode())
+    assert one == {"case_no": "26-001 CA", "status": "scheduled", "sale_date": "2027-01-07",
+                   "judgment": "$1,250.50", "defendants": "Testowner A. One",
+                   "address": "1 TEST ST"}  # fmt: skip
+    assert (two["defendants"], two["address"]) == ("Estate of Testowner Two", None)
+
+
+def test_suwannee_foreclosures_read_the_word_table() -> None:
+    def row(*cells: str) -> str:
+        tds = [f"<w:tc><w:p ><w:r><w:t>{c}</w:t></w:r></w:p></w:tc>" for c in cells]
+        return f"<w:tr>{''.join(tds)}</w:tr>"
+
+    body = row("Case Number", "Sale Date", "Defendant(s) Name")
+    body += row("2026-CA-1", "01/05/2027", "Testowner &amp; Mary Testowner, et al")
+    body += row("2026-CA-20", "01/07/2027", "Test A. Owner, Jr, Testowner Homes, LLC")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("word/document.xml", f"<w:tbl>{body}</w:tbl>")
+    rows = suwannee_foreclosures(buf.getvalue())
+    assert [(r["case_no"], r["sale_date"], r["defendants"]) for r in rows] == [
+        ("2026-CA-1", "2027-01-05", "Testowner Testowner | Mary Testowner"),
+        ("2026-CA-20", "2027-01-07", "Test A. Owner, Jr | Testowner Homes, LLC"),
+    ]

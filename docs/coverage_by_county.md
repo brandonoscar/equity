@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1588). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1599). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -21,7 +21,7 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 25 | 45 | 11 | recorder (12), court (7), tax (7), liens (5), other (14) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 26 | 47 | 11 | recorder (12), court (9), tax (7), liens (5), other (14) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
-| NC | 100 | 22 | 30 | 3 | parcels (1), recorder (8), tax (12), liens (1), other (8) | parcels (1), tax (1), other (1) |
+| NC | 100 | 29 | 39 | 3 | parcels (1), recorder (8), sales (2), tax (19), liens (1), other (8) | parcels (1), tax (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -370,6 +370,8 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | Putnam County | 12107 | Tax | `fl.putnam.lands_available` | html | free | every 168 h, listing |  |  |  |  |  |
 | Santa Rosa County | 12113 | Recorder index | `fl.santa_rosa.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarasota County | 12115 | Tax | `fl.sarasota.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Suwannee County | 12121 | Court cases | `fl.suwannee.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Taylor County | 12123 | Court cases | `fl.taylor.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Taylor County | 12123 | Other | `fl.taylor.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Volusia County | 12127 | Other | `fl.volusia.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Wakulla County | 12129 | Recorder index | `fl.wakulla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -802,6 +804,7 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | (state) | 37 | Other | `nc.sbe.voter_file` | bulk | free | by hand |  |  |  |  |  |
 | Avery County | 37011 | Recorder index | `nc.avery.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Buncombe County | 37021 | Tax | `nc.buncombe.unpaid_bills` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Cabarrus County | 37025 | Tax | `nc.cabarrus.tax_foreclosures` | html | free | every 168 h, listing |  |  |  |  |  |
 | Columbus County | 37047 | Recorder index | `nc.columbus.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cumberland County | 37051 | Other | `nc.fayetteville.code_enforcement` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Davie County | 37059 | Tax | `nc.davie.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -809,9 +812,13 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | Edgecombe County | 37065 | Tax | `nc.edgecombe.tax_foreclosures` | html | free | every 168 h, listing |  |  |  |  |  |
 | Forsyth County | 37067 | Recorder index | `nc.forsyth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Forsyth County | 37067 | Tax | `nc.forsyth.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Gaston County | 37071 | Tax | `nc.gaston.tax_foreclosures` | html | free | every 168 h, listing |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Other | `nc.greensboro.code_compliance_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Harnett County | 37085 | Sales / transfers | `nc.harnett.property_sales` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| Harnett County | 37085 | Tax | `nc.harnett.delinquent_taxes` | html | free | every 168 h, listing |  |  |  |  |  |
+| Jackson County | 37099 | Tax | `nc.jackson.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Lincoln County | 37109 | Tax | `nc.lincoln.tax_liens_2024` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | McDowell County | 37111 | Recorder index | `nc.mcdowell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | McDowell County | 37111 | Tax | `nc.mcdowell.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -820,10 +827,14 @@ Cost model as the source rows state it: free (1588). Adapters never log in or pa
 | Mecklenburg County | 37119 | Other | `nc.charlotte.demolition_orders` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.mecklenburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Nash County | 37127 | Tax | `nc.nash.tax_liens_2024` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| New Hanover County | 37129 | Sales / transfers | `nc.new_hanover.property_sales` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| New Hanover County | 37129 | Tax | `nc.new_hanover.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Orange County | 37135 | Tax | `nc.orange.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Pitt County | 37147 | Tax | `nc.pitt.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Randolph County | 37151 | Tax | `nc.randolph.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Robeson County | 37155 | Recorder index | `nc.robeson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Rowan County | 37159 | Tax | `nc.rowan.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Rutherford County | 37161 | Tax | `nc.rutherford.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Surry County | 37171 | Recorder index | `nc.surry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Swain County | 37173 | Parcels / owners | `nc.swain.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Transylvania County | 37175 | Recorder index | `nc.transylvania.recorder_index` | html | free | by hand | not stated |  |  |  |  |

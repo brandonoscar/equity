@@ -121,7 +121,12 @@ rules:
             fl.madison.excess_funds, fl.gulf.excess_funds,
             fl.putnam.lands_available,
             sc.anderson.foreclosure_sales, sc.pickens.foreclosure_sales,
-            nc.edgecombe.tax_foreclosures, nc.kania.tax_foreclosures]
+            nc.edgecombe.tax_foreclosures, nc.kania.tax_foreclosures,
+            nc.harnett.delinquent_taxes, nc.jackson.delinquent_taxes,
+            nc.cabarrus.tax_foreclosures,
+            nc.gaston.tax_foreclosures, nc.rowan.delinquent_taxes,
+            nc.new_hanover.delinquent_taxes,
+            nc.rutherford.delinquent_taxes]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -144,6 +149,7 @@ rules:
             nm.valencia.tax_auction, ks.linn.tax_sale, pa.cumberland.tax_sales, sc.york.tax_sale,
             sc.horry.delinquent_tax_sale, ms.harrison.tax_sale_2026,
             sc.charleston.foreclosure_sales, sc.horry.foreclosure_sales,
+            fl.suwannee.foreclosure_sales, fl.taylor.foreclosure_sales,
             sc.colleton.delinquent_tax_sale, sc.georgetown.delinquent_tax_sale,
             sc.greenville.delinquent_tax_sale, sc.pickens.delinquent_tax_sale,
             mo.st_louis_county.post_third_sale, mi.genesee.land_bank, mo.kansas_city.land_bank,
@@ -247,6 +253,7 @@ rules:
             mn.minneapolis.building_permits, mn.minneapolis.code_violations,
             mn.minneapolis.property_sales, mn.minneapolis.rental_licenses,
             oh.cincinnati.building_permits, oh.cincinnati.permit_owner_contacts,
+            nc.harnett.property_sales, nc.new_hanover.property_sales,
             oh.clermont.property_sales, oh.cleveland.boardup_permits,
             oh.cleveland.building_permits, oh.cleveland.building_violations,
             oh.cleveland.certificates_of_disclosure, oh.cleveland.civil_tickets,
