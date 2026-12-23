@@ -282,6 +282,13 @@ def join(*parts: str | None) -> str:
     return " ".join(p.strip() for p in parts if p and p.strip())
 
 
+def district_key(account: str, day: str) -> str:
+    """The instrument number of a transfer the district lists with no usable document number or
+    volume and page: the district's parcel and date, worded so it is never taken for (or
+    matched to) a clerk's number."""
+    return f"CAD transfer {account} {day}"
+
+
 # -- the adapter ----------------------------------------------------------------------------
 
 
