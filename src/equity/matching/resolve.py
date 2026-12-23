@@ -2180,6 +2180,10 @@ STATES: dict[str, dict[str, Any]] = {
                               "tx.denton.mineral_tax_delinquent"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
+    # City of Longview liens by Gregg / Harrison CAD property id (no names: the parcel's owner).
+    "TX-GREGG": {"debtors": ["tx.longview.code_liens"],
+                 "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
+                 "courts": FEDERAL_COURTS},
     "TX-TRAVIS": {"debtors": ["tx.travis.tax_delinquent"],
                   "owners": ["tx.statewide.parcels", "tx.travis.cad_roll"],
                   "courts": FEDERAL_COURTS},
@@ -2376,7 +2380,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
            "courts": FEDERAL_COURTS},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
-    "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
+    "AR": {"debtors": ["ar.cosl.unsold_tax_parcels", "ar.hot_springs.housing_liens"],
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},

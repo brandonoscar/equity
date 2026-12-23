@@ -536,3 +536,35 @@ Not built:
 | NY | NYC water-only lien-sale notices | already in `ny.nyc.tax_lien_sale` (above). |
 | CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
 | LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |
+
+### Judgments, tax warrants and code liens, free bulk pass (2026-12-22)
+
+Built: `ar.hot_springs.housing_liens` (City of Hot Springs demolition and lot clean-up liens,
+by Garland CAMA key looked up to the statewide parcel id; run AR) and `tx.longview.code_liens`
+(City of Longview liens by Gregg / Harrison CAD property id; run TX-GREGG). Neither names the
+debtor: the match run names the parcel's owner of record.
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| IL | IDOR delinquent taxpayer list | `revenue.state.il.us/robots.txt` is `Disallow: /`. |
+| IL | State Tax Lien Registry | a search portal. |
+| WI | DOR delinquent taxpayer list and top 100 | the JSON data host `ww2.revenue.wi.gov/robots.txt` is `Disallow: /`. |
+| KS | DOR Warrants on Web | the page is gone (404); warrants now point to the court case search (a portal). |
+| CT | DRS 90-day delinquent list | by email request only. |
+| CO | DOR delinquent list | not published online. |
+| MN | DOR posting lists | revoked sales-tax permits, liquor and cannabis postings: no amounts, not liens. |
+| IN | DOR delinquent businesses | revoked retail merchant certificates only; DOR says it publishes no other tax-debt list. Warrants are on INcite (subscription). |
+| MS | State tax lien registry | search or subscription. |
+| NJ | Division of Taxation "Top Debtors" PDFs (individual and business: docketed certificates of debt with DJ numbers and amounts) | the PDFs are dated 2019-08 and 2020-01 (stale) and carry no address (grade C at best); the layout breaks DJ numbers and names across text runs. Not built. |
+| MO | Child-support lien list | VIN only (already noted). |
+| TX | TDHCA manufactured-home tax liens | robots.txt `Disallow: /`. |
+| TX | Tyler 'Unpaid Liens' (ArcGIS) | 47 rows, a one-off. |
+| TX | Longview 'Delinquent Accounts (Gregg)' and 'Lien Property WebMap' layers | delinquent property tax accounts and older copies of the lien layer with owner names; tax roll data already covered by the CAD sources, and the built layer is the current lien list. |
+| KY | Hopkinsville 'LienProperty' (509 liens, 2026, owner names and amounts) | publishing org not confirmed as the City from the item, no use terms, and no Christian County parcel layer to tie it to. Worth a second look. |
+| KY, AZ, FL | Covington, Coolidge, Ocala, Bay County lien layers | tiny or not edited since 2024. |
+| NC | Raleigh 'Active Assessments' (865 special-assessment accounts) | last edited 2024-02. |
+| NC | Mecklenburg delinquent tax lists (widen.net) | `Content-Signal: use=reference`; property taxes already covered. |
+| CO | Adams County county-held lien PDF | account ids only. |
+| IL | Chicago 'Employee Indebtedness to the City' | not a property debt; employees' debts. |

@@ -1,0 +1,206 @@
+{
+ "layer": "https://services2.arcgis.com/L4ywDaHbEfVZyfpl/arcgis/rest/services/Parcels_With_Liens/FeatureServer/27",
+ "rows": [
+  {
+   "ASSETID": "CD.PR.440000152",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1568583,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1568583",
+   "OBJECTID": 1,
+   "PROP_ID": 20666
+  },
+  {
+   "ASSETID": "CD.PR.440000031",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1570837,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1570837",
+   "OBJECTID": 2,
+   "PROP_ID": 20669
+  },
+  {
+   "ASSETID": "CD.PR.440000158",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1595485,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1595485",
+   "OBJECTID": 3,
+   "PROP_ID": 20629
+  },
+  {
+   "ASSETID": "CD.PR.440000017",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1588188,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1588188",
+   "OBJECTID": 4,
+   "PROP_ID": 64155
+  },
+  {
+   "ASSETID": "CD.PR.440000076",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1577559,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1577559",
+   "OBJECTID": 5,
+   "PROP_ID": 64000
+  },
+  {
+   "ASSETID": "CD.PR.440000883",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1569207,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1569207",
+   "OBJECTID": 6,
+   "PROP_ID": 71919
+  },
+  {
+   "ASSETID": "CD.PR.440015486",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1595487,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1595487",
+   "OBJECTID": 7,
+   "PROP_ID": 64245
+  },
+  {
+   "ASSETID": "CD.PR.440015488",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1586129,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1586129",
+   "OBJECTID": 8,
+   "PROP_ID": 64112
+  },
+  {
+   "ASSETID": "CD.PR.440000189",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1578514,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1578514",
+   "OBJECTID": 9,
+   "PROP_ID": 71840
+  },
+  {
+   "ASSETID": "CD.PR.440000095",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1586107,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1586107",
+   "OBJECTID": 10,
+   "PROP_ID": 64090
+  },
+  {
+   "ASSETID": "CD.PR.440015501",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1585462,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1585462",
+   "OBJECTID": 11,
+   "PROP_ID": 64050
+  },
+  {
+   "ASSETID": "CD.PR.440001081",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1595487,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1595487",
+   "OBJECTID": 12,
+   "PROP_ID": 64245
+  },
+  {
+   "ASSETID": "CD.PR.440000485",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1598204,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1598204",
+   "OBJECTID": 13,
+   "PROP_ID": 52033
+  },
+  {
+   "ASSETID": "CD.PR.440015522",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1608716,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1608716",
+   "OBJECTID": 14,
+   "PROP_ID": 53660
+  },
+  {
+   "ASSETID": "CD.PR.440000498",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1586115,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1586115",
+   "OBJECTID": 15,
+   "PROP_ID": 64111
+  },
+  {
+   "ASSETID": "CD.PR.440001272",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1569364,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1569364",
+   "OBJECTID": 16,
+   "PROP_ID": 64096
+  },
+  {
+   "ASSETID": "CD.PR.440000584",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1705809,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1705809",
+   "OBJECTID": 17,
+   "PROP_ID": 40112
+  },
+  {
+   "ASSETID": "CD.PR.440000618",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1595499,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1595499",
+   "OBJECTID": 18,
+   "PROP_ID": 43745
+  },
+  {
+   "ASSETID": "CD.PR.440000772",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1639861,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1639861",
+   "OBJECTID": 19,
+   "PROP_ID": 53214
+  },
+  {
+   "ASSETID": "CD.PR.440000588",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1569210,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1569210",
+   "OBJECTID": 20,
+   "PROP_ID": 71920
+  },
+  {
+   "ASSETID": "CD.PR.440001698",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1568636,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1568636",
+   "OBJECTID": 21,
+   "PROP_ID": 51629
+  },
+  {
+   "ASSETID": "CD.PR.440000902",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1569361,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1569361",
+   "OBJECTID": 22,
+   "PROP_ID": 64210
+  },
+  {
+   "ASSETID": "CD.PR.440000843",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1586058,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1586058",
+   "OBJECTID": 23,
+   "PROP_ID": 35830
+  },
+  {
+   "ASSETID": "CD.PR.440000752",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1585662,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1585662",
+   "OBJECTID": 24,
+   "PROP_ID": 64081
+  },
+  {
+   "ASSETID": "CD.PR.440000755",
+   "COUNTY": "GREGG",
+   "LF_LIEN_EID": 1588196,
+   "LF_LIEN_LINK": "https://archive.longviewtexas.gov/WebLink/DocView.aspx?dbid=0&id=1588196",
+   "OBJECTID": 25,
+   "PROP_ID": 64201
+  }
+ ],
+ "where": "1=1"
+}

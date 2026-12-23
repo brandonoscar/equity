@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/lCwVhIwyitVebu0v/arcgis/rest/services/Housing_Lien_Parcels/FeatureServer/90",
+ "rows": [
+  {
+   "Amount": 196.44,
+   "Date_of_Lien": 1688256000000,
+   "GlobalID": "86eed9e2-6ead-48b3-bb2f-15d8ac024b7d",
+   "OBJECTID": 10112,
+   "ParcelId": "400-54400-010-000",
+   "RPID": 17048,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 317.55,
+   "Date_of_Lien": 1718841600000,
+   "GlobalID": "c3018e69-6bed-4722-90fe-069fdb7986bc",
+   "OBJECTID": 10113,
+   "ParcelId": "400-58550-025-000",
+   "RPID": 21092,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 4102.4,
+   "Date_of_Lien": 1560902400000,
+   "GlobalID": "a246378f-e597-477d-b8c9-8f08df829dfd",
+   "OBJECTID": 10114,
+   "ParcelId": "400-16675-007-000",
+   "RPID": 34823,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 4489.8,
+   "Date_of_Lien": 1778457600000,
+   "GlobalID": "0f48d597-c3d4-43ab-ae86-eb574799f9af",
+   "OBJECTID": 10115,
+   "ParcelId": "400-71800-001-000",
+   "RPID": 34936,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 432.5,
+   "Date_of_Lien": 1753660800000,
+   "GlobalID": "b9761737-2695-43bc-87a2-20ee3b9fb62c",
+   "OBJECTID": 10116,
+   "ParcelId": "400-02900-003-000",
+   "RPID": 35174,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 3958.35,
+   "Date_of_Lien": 1641600000000,
+   "GlobalID": "f45d6aae-4c89-43d4-a69d-696b942eaf61",
+   "OBJECTID": 10117,
+   "ParcelId": "400-03300-005-000",
+   "RPID": 35222,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 3129.5,
+   "Date_of_Lien": 1682899200000,
+   "GlobalID": "add5bde0-dbbe-4507-b22d-008748b9265e",
+   "OBJECTID": 10118,
+   "ParcelId": "400-05750-057-000",
+   "RPID": 35395,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 8582.28,
+   "Date_of_Lien": 1627948800000,
+   "GlobalID": "1ccdc392-f01c-4c3f-bb89-cdea7e7e080c",
+   "OBJECTID": 10119,
+   "ParcelId": "400-05750-064-000",
+   "RPID": 35403,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 96.8,
+   "Date_of_Lien": 1634083200000,
+   "GlobalID": "d314f51a-a464-497e-a1d5-cb50a3b0e3f2",
+   "OBJECTID": 10120,
+   "ParcelId": "400-05750-067-000",
+   "RPID": 35405,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 75.99,
+   "Date_of_Lien": 1762128000000,
+   "GlobalID": "3fdfc7a4-d7e9-49a1-9e28-b197c998d0cf",
+   "OBJECTID": 10121,
+   "ParcelId": "400-05750-068-000E",
+   "RPID": 35407,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 74.49,
+   "Date_of_Lien": 1723248000000,
+   "GlobalID": "ca58ba9b-9478-4bc1-af02-475345bd09b0",
+   "OBJECTID": 10122,
+   "ParcelId": "400-05750-086-000",
+   "RPID": 35429,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 98.22,
+   "Date_of_Lien": 1559001600000,
+   "GlobalID": "00c40662-8266-43b7-9712-0ceb05a04c16",
+   "OBJECTID": 10123,
+   "ParcelId": "400-05750-087-000",
+   "RPID": 35430,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 4362.01,
+   "Date_of_Lien": 1767139200000,
+   "GlobalID": "d8d74c75-a8f8-48af-ac24-54ae54786e93",
+   "OBJECTID": 10124,
+   "ParcelId": "400-05750-108-000",
+   "RPID": 35456,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 52.23,
+   "Date_of_Lien": 1542672000000,
+   "GlobalID": "cc98993e-5d9a-40aa-8c33-b26a6a764592",
+   "OBJECTID": 10125,
+   "ParcelId": "400-06675-002-000C",
+   "RPID": 35578,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 317.5,
+   "Date_of_Lien": 1753660800000,
+   "GlobalID": "1a3dce0c-89e4-4bdb-8e0f-cef909ca8f4a",
+   "OBJECTID": 10126,
+   "ParcelId": "400-06675-003-000",
+   "RPID": 35579,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 3552.01,
+   "Date_of_Lien": 1670284800000,
+   "GlobalID": "537d2827-7135-40ed-9d30-58c0645cbd4b",
+   "OBJECTID": 10127,
+   "ParcelId": "400-07000-004-000",
+   "RPID": 35649,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 6300.87,
+   "Date_of_Lien": 1533513600000,
+   "GlobalID": "d66de0a4-9d03-42a6-846d-18a48e868391",
+   "OBJECTID": 10128,
+   "ParcelId": "400-07450-002-000",
+   "RPID": 35720,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 5668.07,
+   "Date_of_Lien": 1682985600000,
+   "GlobalID": "580731bf-6524-457e-8a0f-464ee508ffe2",
+   "OBJECTID": 10129,
+   "ParcelId": "400-09800-043-000C",
+   "RPID": 35822,
+   "Type_of_Lien": "DEMO"
+  },
+  {
+   "Amount": 157.29,
+   "Date_of_Lien": 1695340800000,
+   "GlobalID": "f1131f07-4906-4b1c-80fb-5e1e9244b624",
+   "OBJECTID": 10130,
+   "ParcelId": "400-09800-065-000",
+   "RPID": 35851,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 181.11,
+   "Date_of_Lien": 1730851200000,
+   "GlobalID": "6a17aa68-9ad7-4600-9809-fd90a6ddf9d8",
+   "OBJECTID": 10131,
+   "ParcelId": "400-10700-015-000",
+   "RPID": 35885,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 118.97,
+   "Date_of_Lien": 1728345600000,
+   "GlobalID": "f4e67228-ee4d-41f6-ae9f-0af76949439c",
+   "OBJECTID": 10132,
+   "ParcelId": "400-10700-016-000",
+   "RPID": 35886,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 68.66,
+   "Date_of_Lien": 1540857600000,
+   "GlobalID": "3ad3bd49-1e6d-4d40-95f6-699535c3365b",
+   "OBJECTID": 10133,
+   "ParcelId": "400-10700-025-000",
+   "RPID": 35898,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 55.19,
+   "Date_of_Lien": 1632182400000,
+   "GlobalID": "856f18e4-427c-4d7d-94a1-a125c19628a2",
+   "OBJECTID": 10134,
+   "ParcelId": "400-11050-002-000",
+   "RPID": 35907,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 48.95,
+   "Date_of_Lien": 1529452800000,
+   "GlobalID": "beb8651a-1ded-415f-b0ea-ceb258467a99",
+   "OBJECTID": 10135,
+   "ParcelId": "400-14350-021-000",
+   "RPID": 36077,
+   "Type_of_Lien": "VWL"
+  },
+  {
+   "Amount": 103.7,
+   "Date_of_Lien": 1562630400000,
+   "GlobalID": "f51440d4-3c2b-4024-a2cb-16c620098542",
+   "OBJECTID": 10136,
+   "ParcelId": "400-14350-048-000",
+   "RPID": 36104,
+   "Type_of_Lien": "VWL"
+  }
+ ],
+ "where": "1=1"
+}

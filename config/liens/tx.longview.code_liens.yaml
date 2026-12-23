@@ -1,0 +1,35 @@
+source_id: tx.longview.code_liens
+state: TX
+county_fips: "48183"   # Gregg County (most of the City of Longview; a few lots are in Harrison)
+# City of Longview "Parcels With Liens" (public ArcGIS Online layer of the City of Longview,
+# Texas org, last edited 2026-07): parcels carrying a City lien, one row per parcel polygon
+# with the appraisal district property id (PROP_ID), the county (GREGG or HARRISON) and the
+# lien document in the City's Laserfiche archive (LF_LIEN_EID, LF_LIEN_LINK). 1,637 rows on
+# 2026-12-22: 1,245 liens on 1,245 properties (1,579 rows in Gregg, 58 in Harrison). No owner
+# name, no amount and no lien date are published, so each lien is dated the day it is read
+# (a current list) and the match run names the parcel's owner of record. Asset ids CD.PR.*
+# are Code (Development) property records: code-enforcement clean-up and demolition liens.
+# Debt kind: code_enforcement_lien.
+# TODO(Brandon): the kind of lien (mowing, demolition, other) and its amount are only in the
+# linked document; confirm a parcel-only lien with no amount is worth carrying.
+api: arcgis
+layer_url: https://services2.arcgis.com/L4ywDaHbEfVZyfpl/arcgis/rest/services/Parcels_With_Liens/FeatureServer/27
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, ASSETID, PROP_ID, COUNTY, LF_LIEN_EID, LF_LIEN_LINK]
+listed_on: listed_on
+date_field: listed_on
+uid: LF_LIEN_EID          # one lien document; a property drawn as several polygons repeats it
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Longview lien (Laserfiche lien document)
+county_name_field: COUNTY
+parcel: {kind: pin, field: PROP_ID}   # county from COUNTY; CAD PROP_ID = tx.statewide.parcels PROP_ID
+parties:
+  - role: creditor
+    const: City of Longview
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0ea3606668ef4e33b3210d366b90e9e8
+  summary: "City of Longview, TX public ArcGIS Online layer, free, no login. licenseInfo is an as-is disclaimer only (no liability; no use, redistribution or commercial restriction). services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
