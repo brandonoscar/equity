@@ -1,0 +1,34 @@
+source_id: co.el_paso.valuation_sales
+state: CO
+county_fips: "08041"
+# El Paso County CO Assessor "Re-Appraisal Sale Data" (Assessor Data page): the sales the 2025
+# reappraisal was based on, 2022-07-01 to 2024-06-30, one workbook per property type (single
+# family, residential land, agricultural, commercial, multi family,
+# manufacturing): parcel, sale date, price and the assessor's sale comment. The county replaces
+# them at its next reappraisal. No reception number, buyer or seller: the owner columns hold the
+# current owner and are left out. Mobile homes (personal property) and the
+# 'Residential' sale book (the same period again, on four sheets) are left out. Some of these
+# are also a parcel's last sale in co.el_paso.last_sale. The vacant land workbook (314 sales)
+# is left out too: its header lacks the price column, so its columns are shifted. The date is
+# the sale date.
+api: xlsx
+url: https://assessor.elpasoco.com/assessordata/
+link_from:
+  page: https://assessor.elpasoco.com/assessordata/
+  pattern: '/Data/ReApp/((?:AgLand|PlattedResLand|Manufacturing|Comm|MultiFamily|ExistingSFR)Sales)_SP[0-9]{4}\.xlsx'
+  all: true
+excel_dates: [saledate]
+date_field: saledate
+uid: [parcel, saledate]
+doc_type: DEED
+doc_type_raw: {field: asr_sale_comment}
+consideration: saleprice
+parties: []   # the workbooks name the current owner, not the parties to the sale
+extra_pii: [owner_name_1, owner_name_2, property_location]   # only for recorded fixtures: none of these columns is loaded
+parcel: {kind: pin, field: parcel, county_fips: "08041"}   # = co.statewide.parcels parcel_id
+terms:
+  url: https://www.elpasoco.com/general-disclaimer/
+  summary: "El Paso County CO Assessor public download, no login, CAPTCHA or fee on the page or the file (a footer contact form on the page carries an invisible reCAPTCHA). The page gives the data 'as a public courtesy'; the General Disclaimer covers accuracy, liability and copyright and states no bar on automated access, copying or reuse. robots.txt disallows nothing; the file host answers it with a 403 (4xx: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

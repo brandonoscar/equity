@@ -662,10 +662,22 @@ co.clear_creek.tax_lien_sale:
 co.eagle.tax_lien_sale:
   min_interval_s: 2.5
 
+co.delta.valuation_sales:
+  min_interval_s: 2.5
+
 co.el_paso.county_held_tax_liens:
   min_interval_s: 2.5
 
 co.el_paso.tax_lien_sale:
+  min_interval_s: 2.5
+
+co.el_paso.last_sale:
+  min_interval_s: 2.5
+
+co.el_paso.recent_sales:
+  min_interval_s: 2.5
+
+co.el_paso.valuation_sales:
   min_interval_s: 2.5
 
 co.gunnison.property_sales:
@@ -675,6 +687,9 @@ co.boulder.recent_sales:
   min_interval_s: 2.5
 
 co.mesa.last_sale:
+  min_interval_s: 2.5
+
+co.teller.property_sales:
   min_interval_s: 2.5
 
 co.douglas.tax_liens:

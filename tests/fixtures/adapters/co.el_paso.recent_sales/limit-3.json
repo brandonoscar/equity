@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "assessor_sale_comment": "Vacant Land",
+   "parcel": "200000534",
+   "reception_number": "226085308",
+   "sale_date": "2026-09-01",
+   "sale_price": "80000"
+  },
+  {
+   "assessor_sale_comment": "Quit Claim",
+   "parcel": "300000300",
+   "reception_number": "226102538",
+   "sale_date": "2026-11-03",
+   "sale_price": "10"
+  },
+  {
+   "assessor_sale_comment": "",
+   "parcel": "400000007",
+   "reception_number": "226106925",
+   "sale_date": "2026-11-19",
+   "sale_price": "10"
+  }
+ ],
+ "url": "recorded columns: only those the config reads"
+}

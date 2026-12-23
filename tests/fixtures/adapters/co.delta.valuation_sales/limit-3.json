@@ -1,0 +1,20 @@
+{
+ "rows": [
+  {
+   "account": "R010737",
+   "sale_date": "2023-05-22",
+   "sale_price": "90,000"
+  },
+  {
+   "account": "R010753",
+   "sale_date": "2022-11-17",
+   "sale_price": "315,000"
+  },
+  {
+   "account": "R003834",
+   "sale_date": "2022-12-15",
+   "sale_price": "410,000"
+  }
+ ],
+ "url": "x"
+}

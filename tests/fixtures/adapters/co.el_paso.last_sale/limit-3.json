@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "asrsalecmnt": "",
+   "parcel": "100000001",
+   "saledate": "20261102",
+   "saleprice": "0"
+  },
+  {
+   "asrsalecmnt": "Arms-Length Sale",
+   "parcel": "100000008",
+   "saledate": "20210422",
+   "saleprice": "93000"
+  },
+  {
+   "asrsalecmnt": "Vacant Land; Multiple Properties",
+   "parcel": "100000040",
+   "saledate": "20201012",
+   "saleprice": "580000"
+  }
+ ],
+ "url": "recorded columns: only those the config reads"
+}

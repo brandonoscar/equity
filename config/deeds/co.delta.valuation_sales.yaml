@@ -1,0 +1,40 @@
+source_id: co.delta.valuation_sales
+state: CO
+county_fips: "08029"
+# Delta County CO Assessor, 'Sales Used for Tax Year 2025-26 Valuations': the sales the 2025
+# reappraisal was based on, one text PDF each for single family homes, manufactured homes with
+# a purged title (real property), vacant land and commercial property, each linked from the page
+# (2022-01 for commercial and 2022-07 for the others, to 2024-06). One DEED per line: account, sale
+# date and price as sold, not the assessor's market-adjusted price. No buyer, seller, deed type
+# or reception number is printed. The county replaces the files at its next reappraisal. The
+# list of titled manufactured homes (personal property) is left out. When a sale covers several
+# accounts only the first is linked. The county is not in co.statewide.parcels, so the parcel is
+# the assessor's account number.
+api: pdf
+url: https://deltacountyco.gov/886/Sales-Used-for-Tax-Year-2025-26-Valuatio
+link_from:
+  page: https://deltacountyco.gov/886/Sales-Used-for-Tax-Year-2025-26-Valuatio
+  pattern: '/DocumentCenter/View/[0-9]+/2025-REAPPRAISAL-(RESIDENTIAL|PURGED-TITLE-MH|VACANT-LAND|COMMERCIAL)-SALES'
+  all: true
+header: Delta
+pdf_blocks:
+  start: '^\s*R[0-9]{6}'
+  run_sep: ' '
+  fields:
+    account: '^\s*(R[0-9]{6})\b'
+    sale_date: '\s([0-9]{1,2}/[0-9]{1,2}/20[0-9]{2})\s+[0-9]'
+    sale_price: '\s[0-9]{1,2}/[0-9]{1,2}/20[0-9]{2}\s+([0-9][0-9,]*)'
+us_dates: [sale_date]
+date_field: sale_date
+uid: [account, sale_date, sale_price]
+doc_type: DEED
+doc_type_raw: Delta County assessor sale used for the 2025 reappraisal
+consideration: sale_price
+parties: []   # the lists name neither side of the sale
+parcel: {kind: pin, field: account, county_fips: "08029"}
+terms:
+  url: https://deltacountyco.gov/19/Privacy-Policy-and-Internet-Disclaimer
+  summary: "Delta County CO Assessor public PDFs, no login, CAPTCHA or fee. The privacy policy and internet disclaimer give no warranty and say nothing about copying, automated access or commercial use; the copyright page says all rights reserved. robots.txt allows /DocumentCenter/View/ for every group, the one naming ClaudeBot included; Crawl-delay 10 is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

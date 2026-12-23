@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import io
 import json
+import zipfile
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -218,3 +221,34 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_colorado_assessor_sales_keep_the_window_and_the_land_sales() -> None:
+    def real(sid: str) -> type:
+        (cls,) = [c for c in all_deed_adapters() if c.source_id == sid]
+        return cls
+
+    head = "PARCEL\tSALEDATE\tSALEPRICE\tAsrSaleCmnt\r\n"
+    lines = [
+        "0100000001\t20161211\t90000\tArms-Length Sale",
+        "100000002\t20261102\t0\t",
+        "0100000003\t20161210\t90000\t",  # before the window
+        "0100000004\t20270105\t90000\t",  # a date in the future
+        "0100000005\t \t \t",  # never sold
+        " TEST SUB NO 2\t20200101\t5\t",  # the tail of a split record
+    ]
+    body = io.BytesIO()
+    with zipfile.ZipFile(body, "w") as z:
+        z.writestr("EPC Parcel Data.txt", head + "\r\n".join(lines))
+    el_paso = real("co.el_paso.last_sale")
+    rows = el_paso()._file_rows(body.getvalue())
+    out = [r for t, r in _facts(el_paso, rows) if t == "instrument"]
+    assert sorted((r["recorded_on"], r["consideration"]) for r in out) == [
+        (date(2016, 12, 11), Decimal(90000)), (date(2026, 11, 2), None)]  # fmt: skip
+
+    teller = real("co.teller.property_sales")
+    (path,) = (FIXTURES / teller.source_id).glob("*.json")
+    out = [r for t, r in _facts(teller, json.loads(path.read_text())["rows"]) if t == "instrument"]
+    # a mobile home's title transfer is not a deed of the land
+    assert {(r["doc_type_raw"], r["doc_type"]) for r in out} == {
+        ("WD", "DEED"), ("QC", "DEED"), ("TTRN", "OTHER")}  # fmt: skip

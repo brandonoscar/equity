@@ -30,6 +30,11 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.gunnison.property_sales` | Gunnison County | every sale | 2016-12-11 on | 19,691 | seller, buyer | not read yet |
 | CO | `co.boulder.recent_sales` | Boulder County | every sale with a price | 2022 on | 18,019 | seller, buyer | not read yet |
 | CO | `co.mesa.last_sale` | Mesa County | latest sale | 2016-12-11 on | 35,564 | seller, buyer | not read yet |
+| CO | `co.el_paso.last_sale` | El Paso County | latest sale | 2016-12-11 on | 186,144 | none | not read yet |
+| CO | `co.el_paso.recent_sales` | El Paso County | every sale, last 3 months | 2026-09 on | 3,922 | none | not read yet |
+| CO | `co.el_paso.valuation_sales` | El Paso County | sales used for the 2025 reappraisal | 2022-07 to 2024-06 | 24,524 | none | not read yet |
+| CO | `co.teller.property_sales` | Teller County | every sale | 2022 on | 7,091 | none | not read yet |
+| CO | `co.delta.valuation_sales` | Delta County | sales used for the 2025 reappraisal | 2022-01 to 2024-06 | 924 | none | not read yet |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |

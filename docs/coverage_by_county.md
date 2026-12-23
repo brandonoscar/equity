@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1598). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1603). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -17,7 +17,7 @@ Cost model as the source rows state it: free (1598). Adapters never log in or pa
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 40 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (9), liens (1), other (10) | — |
 | CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 22 | 45 | 11 | parcels (1), recorder (3), sales (6), court (6), tax (20), other (9) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CO | 64 | 24 | 50 | 11 | parcels (1), recorder (3), sales (8), court (6), tax (20), other (12) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -262,6 +262,7 @@ Cost model as the source rows state it: free (1598). Adapters never log in or pa
 | Clear Creek County | 08019 | Court cases | `co.clear_creek.foreclosure_notices` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Clear Creek County | 08019 | Tax | `co.clear_creek.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Clear Creek County | 08019 | Tax | `co.clear_creek.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Delta County | 08029 | Other | `co.delta.valuation_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Denver County | 08031 | Sales / transfers | `co.denver.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Denver County | 08031 | Other | `co.denver.commercial_permits` | arcgis | free | by hand |  |  |  |  |  |
@@ -273,9 +274,12 @@ Cost model as the source rows state it: free (1598). Adapters never log in or pa
 | Douglas County | 08035 | Tax | `co.douglas.tax_liens` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Eagle County | 08037 | Recorder index | `co.eagle.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Eagle County | 08037 | Tax | `co.eagle.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| El Paso County | 08041 | Sales / transfers | `co.el_paso.last_sale` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | El Paso County | 08041 | Tax | `co.el_paso.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | El Paso County | 08041 | Tax | `co.el_paso.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | El Paso County | 08041 | Other | `co.el_paso.code_violations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| El Paso County | 08041 | Other | `co.el_paso.recent_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| El Paso County | 08041 | Other | `co.el_paso.valuation_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Grand County | 08049 | Recorder index | `co.grand.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Grand County | 08049 | Tax | `co.grand.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Gunnison County | 08051 | Sales / transfers | `co.gunnison.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -289,6 +293,7 @@ Cost model as the source rows state it: free (1598). Adapters never log in or pa
 | Park County | 08093 | Tax | `co.park.county_held_tax_liens` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Routt County | 08107 | Tax | `co.routt.tax_lien_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Teller County | 08119 | Sales / transfers | `co.teller.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Weld County | 08123 | Sales / transfers | `co.weld.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 
 ## CT
