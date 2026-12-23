@@ -251,3 +251,37 @@ day; neither listing the row keeps the names with role other and a `party_side_u
 Before setting it, check the side order on a few rows with those two fields. The fixture
 recorder refuses any row whose heading names no configured type, so a county laid out this way
 and missed is never written as a fixture.
+
+## Eastern states pass (VA, MD, DC, MA, ME, RI, VT), 2026-12-22
+
+Looked at for recorded judgments, liens, court judgments and tax debts, and not loaded. Every
+row was checked on 2026-12-22 with the declared user agent.
+
+| Site | Verdict | Why |
+|---|---|---|
+| Foster RI (BrowserView) | Out | Its settings turn authentication on: a login |
+| Lincoln RI, East Greenwich RI | Out | reCAPTCHA; a login |
+| Pawtucket RI (ALIS) | Out | robots.txt could not be read, which counts as a disallow |
+| Cranston RI (ROAM) | Out | Login and subscription |
+| King George, Greensville, Clarke, Halifax VA clerks | Out | robots.txt `Disallow: /` |
+| Chesterfield, Spotsylvania, Suffolk VA clerks | Out | Logan Systems |
+| Sagadahoc ME registry | Out | Fidlar AVA |
+| Bristol County South MA registry (`masearchsb.com`) | Out | Cloudflare Turnstile |
+| Fall River MA registry | Out | The search is USLandRecords |
+| DC Superior Court portal (`portal-dc.tylertech.cloud`) | Out | HTTP 403 |
+| `www.mass.gov` (Land Court tax lien cases, Attorney General fair labor data) | Out | HTTP 403 to the declared user agent |
+| `www.maine.gov` (Department of Labor wage violations) | Out | HTTP 403 from CloudFront |
+| Providence RI 2026 collector's sale, Newton MA notices of tax taking | Out | HTTP 403 |
+| Fairhaven MA tax title list | Out | A "checking your browser" page (HTTP 403) |
+| Prince George's MD tax sale site | Out | robots.txt disallows everything |
+| Vermont towns on `lr-1.com` (Windham, Wells, Jamaica, Londonderry, Vernon, Wardsboro, Westminster) | Held | Free index, no login, CAPTCHA or robots.txt. The list shows one name a row without its side; grantor and grantee come only from a record page that also sends the scanned page the site sells. About 3 hours a town. Types include liens, tax levies, tax sale reports and foreclosure judgments |
+| Howard MD tax sale list | Not available | Listed only in the sale season, to registered bidders |
+| Carroll MD 2026 tax sale notice | Not loaded | Terms only, no list |
+| Dorchester MD 2026 tax sale list and results, Talbot MD 2026 results, Worcester MD 2026 sale ad | Not available | The published addresses no longer serve the files |
+| Worcester MD over-the-counter liens | Not loaded | Eight liens, some marked redeemed |
+| Queen Anne's MD 2026 tax sale results | Not loaded | 126 liens with parcel, buyer and amount, but no owner is named and no Queen Anne's owner layer is loaded |
+| North Providence, East Providence, Westerly RI 2026 tax sale notices | Not loaded | Names and parcels without amounts; North Providence's return of sale is a scan |
+| Swampscott MA tax title list | Not loaded | The page answers 404; search results date the list June 2023 |
+| Dracut MA notice of tax taking | Not loaded | The names and amounts are in a font the in-house PDF reader cannot decode |
+| Cambridge MA notices of tax taking | Not loaded | Eight notices, one page each |
+| City of Fairfax VA business license and meals tax lists | Not loaded | Names without amounts |

@@ -355,6 +355,7 @@ sources:
   ca.ftb.top500_corporate: tax_lien
   ca.cdtfa.top500: tax_delinquency
   md.washington.tax_sale_2026: tax_lien
+  ma.littleton.tax_title: tax_lien
   ma.lowell.tax_title: tax_lien
   ma.randolph.tax_title: tax_lien
   ma.dor.tax_delinquent_individuals: tax_delinquency
@@ -506,6 +507,9 @@ sources:
   sc.york.tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order
   va.fauquier.delinquent_taxes: tax_delinquency
+  va.bristol_city.delinquent_real_estate: tax_delinquency
+  va.bristol_city.delinquent_personal_property: tax_delinquency
+  va.roanoke_county.delinquent_real_estate: tax_delinquency
   va.fairfax_city.delinquent_real_estate: tax_delinquency
   va.fairfax_city.delinquent_personal_property: tax_delinquency
   va.colonial_heights.delinquent_real_estate: tax_delinquency
