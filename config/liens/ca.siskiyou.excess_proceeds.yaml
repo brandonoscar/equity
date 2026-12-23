@@ -1,0 +1,62 @@
+source_id: ca.siskiyou.excess_proceeds
+state: CA
+county_fips: "06093"   # Siskiyou County
+# Siskiyou County Treasurer-Tax Collector '2026 Excess Proceeds' (PDF, 4 pages, 73 parcels):
+# each parcel sold at the 2026 tax sale, its last assessee and mailing address, the minimum bid,
+# the sale price and the estimated excess left after the taxes and costs, which parties of interest may
+# claim for one year after the tax deed is recorded (Rev. & Tax. Code 4675). SURPLUS FUNDS: no
+# doc type holds money owed back to an owner, so each row is OTHER (amount = the excess). The
+# file prints no date but its year: every parcel is on the list for the May 8-11, 2026 internet
+# sale, so rows are dated by that sale's last day (two were offered again June 12-15 and may
+# have sold then).
+api: pdf
+pdf_engine: pdfminer
+url: https://www.siskiyoucounty.gov/DocumentCenter/View/5792/Tax-Sale---2026-Excess-Proceeds-from-Tax-Salespdf
+header: (every line)
+pdf_blocks:
+  # the owner's and the address's upper lines are printed above the line with the amounts
+  end: '\$[0-9,]+\.[0-9]{2}\s*\$[0-9,]+\.[0-9]{2}\s*\$[0-9,]+\.[0-9]{2}\s*$'
+  drop: '(?i)^\s*$|^\s*siskiyou county\s*$|^\s*2026 excess proceeds\s*$|^\s*estimated\s*$|^\s*item\s+minimum|last assessee'
+  run_sep: " "
+  line_sep: " // "
+  regions:
+    row: [0, 119]
+    owner: [119, 255]
+    mail: [255, 420]
+    money: [420, 9999]
+  fields:
+    item_no: {region: row, pattern: '^([0-9]+) '}
+    apn: {region: row, pattern: '([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'}
+    last_assessee: {region: owner, pattern: '^(.+?)(?: // (.+?))?(?: // (.+?))?$'}
+    mail_street: {region: mail, pattern: '^(?:C/O .+? // )?(.+?)(?: // (.+?))? // (?:(?! // ).)+$'}
+    mail_city: {region: mail, pattern: ' // ((?:(?! // ).)+?) [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?$'}
+    mail_state: {region: mail, pattern: ' ([A-Z]{2}) [0-9]{5}(?:-[0-9]{4})?$'}
+    mail_zip: {region: mail, pattern: ' ([0-9]{5}(?:-[0-9]{4})?)$'}
+    minimum_bid: {region: money, pattern: '^\$([0-9,]+\.[0-9]{2})'}
+    sale_price: {region: money, pattern: '^\S+ \$([0-9,]+\.[0-9]{2})'}
+    excess_proceeds: {region: money, pattern: '\$([0-9,]+\.[0-9]{2})$'}
+  require: [apn, last_assessee, sale_price, excess_proceeds]
+listed_on: sold_on
+list_date: 2026-05-11
+date_field: sold_on
+uid: [apn, sold_on]
+append_polls: true   # one list per year's sale: earlier ones are kept
+doc_type: OTHER
+doc_type_raw: Siskiyou County tax sale excess proceeds
+amount: excess_proceeds
+consideration: sale_price
+positive_amount: true
+# Each row is also a forced_sale (tax-defaulted property sale, excess held by the county).
+surplus: {sale_type: tax_deed, holder: county, winning_bid: sale_price}
+parties:
+  - role: other
+    name: last_assessee
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: other, const: Siskiyou County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06093"}
+terms:
+  url: https://www.siskiyoucounty.gov/792/Tax-Sale-Auction
+  summary: "Siskiyou County CA Treasurer-Tax Collector's list of excess proceeds, a free PDF linked from the Tax Sale Auction page, no login, CAPTCHA or fee; neither the page nor the file states a license or a limit on reuse (read 2026-12-23). siskiyoucounty.gov/robots.txt lets general crawlers read /DocumentCenter/ and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
