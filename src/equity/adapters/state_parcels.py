@@ -50,7 +50,8 @@ The last recorded document (deed) of a parcel:
                          six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
                          For both, all zeros, placeholders and dates that do not exist are no
                          date.
-    {mdyyyy: field}      text 'M/D/YYYY' or 'MM/DD/YYYY' ('9/29/2022', '09/29/2022'), with an
+    {mdyyyy: field}      text 'M/D/YYYY' or 'MM/DD/YYYY' ('9/29/2022', '09/29/2022'; or with '-'
+                         for both separators, '09-29-2022'), with an
                          optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
                          two-digit year, a date that does not exist or anything else is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
@@ -573,20 +574,21 @@ def parse_mmddyyyy(text: Any) -> date | None:
     return _ymd(int(raw[4:]), int(raw[:2]), int(raw[2:4]))
 
 
+# '/' or '-' between the parts, the same both times (PACS exports write '04-20-1997')
 _MDYYYY = re.compile(
-    r"(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+    r"(\d{1,2})([/-])(\d{1,2})\2(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
 )
 
 
 def parse_mdyyyy(text: Any) -> date | None:
-    """'9/29/2022' or '09/29/2022' (optionally followed by a time such as ' 12:00:00 AM',
-    ignored) -> 2022-09-29. Anything else, a two-digit year, a year before 1000 or a date that
-    does not exist is None."""
+    """'9/29/2022', '09/29/2022' or '09-29-2022' (optionally followed by a time such as
+    ' 12:00:00 AM', ignored) -> 2022-09-29. Anything else (mixed separators, a two-digit year, a
+    year before 1000, a date that does not exist) is None."""
     raw = _text(text)
     m = _MDYYYY.fullmatch(raw) if raw is not None else None
-    if m is None or int(m.group(3)) < 1000:
+    if m is None or int(m.group(4)) < 1000:
         return None
-    return _ymd(int(m.group(3)), int(m.group(1)), int(m.group(2)))
+    return _ymd(int(m.group(4)), int(m.group(1)), int(m.group(3)))
 
 
 def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:

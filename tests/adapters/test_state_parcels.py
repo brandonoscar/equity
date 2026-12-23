@@ -941,6 +941,8 @@ def test_parse_mdyyyy() -> None:
     assert parse_mdyyyy("9/29/2022 12:00:00 AM") == date(2022, 9, 29)  # time ignored
     assert parse_mdyyyy("09/29/2022 3:15 pm") == date(2022, 9, 29)
     assert parse_mdyyyy("1/1/1900") == date(1900, 1, 1)  # placeholders: deed_date_min
+    assert parse_mdyyyy("9-29-2022") == date(2022, 9, 29)  # '-' both times (PACS exports)
+    assert parse_mdyyyy("04-20-1997") == date(1997, 4, 20)
     for bad in (
         "13/01/2022",  # month 13
         "0/10/2022",
@@ -951,7 +953,9 @@ def test_parse_mdyyyy() -> None:
         "9/29/022",
         "9/29/0999",
         "00/00/0000",
-        "9-29-2022",
+        "9/29-2022",  # mixed separators
+        "9-29/2022",
+        "9-29-22",
         "2022-09-29",
         "9/29/2022 noon",
         "9/29/2022 12:00:00",  # a time without AM/PM is not this form

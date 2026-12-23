@@ -139,6 +139,15 @@ def test_normalize_lowest_sequence_wins_and_null_values_name_nobody(tmp_path: Pa
     assert {a["appraised_total"] for a in by["parcel_assessment"]} >= {"3000.00"}
 
 
+def test_a_withheld_owner_withholds_the_mailing_address(tmp_path: Path) -> None:
+    """TX Tax Code 25.025: a 'CONFIDENTIAL' owner's mailing address is not written either."""
+    rows = CSV.replace("300,1,*** CONFIDENTIAL OWNER ***,,,,,",
+                       "300,1,*** CONFIDENTIAL OWNER ***,9 HIDDEN WAY,AUSTIN,TX,78799,")
+    a = _adapter(_cfg(tmp_path), {URL: rows.encode()}, tmp_path)
+    out = [dict(r.row) for r in a.normalize(a.fetch(FetchRequest()))]
+    assert not any("HIDDEN" in str(v) or v == "78799" for r in out for v in r.values())
+    assert any("1 MAIN" in str(v) for r in out for v in r.values())  # others keep theirs
+
 def test_zip_member_is_read_over_byte_ranges(tmp_path: Path) -> None:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -189,6 +198,14 @@ def test_fixture_limit_reads_the_start_of_the_file(tmp_path: Path) -> None:
     assert [r["Parcel_ID"] for r in rows] == ["100", "200", "200"]
     _, first, last = a.client.calls[0]  # type: ignore[attr-defined]
     assert (first, last) == (0, 262_143)
+
+
+def test_fixture_bytes_sets_how_much_a_fixture_reads(tmp_path: Path) -> None:
+    big = CSV + "".join(f"{i},1,NAME {i},1 ST,X,TX,78701,1,2026,R,x\r\n" for i in range(9000))
+    a = _adapter(_cfg(tmp_path, csv={"fixture_bytes": 100_000}), {URL: big.encode()}, tmp_path)
+    a.fetch(FetchRequest({"limit": "3"}))
+    _, first, last = a.client.calls[0]  # type: ignore[attr-defined]
+    assert (first, last) == (0, 99_999)
 
 
 def test_missing_columns_and_health(tmp_path: Path) -> None:
@@ -545,6 +562,8 @@ def test_fixed_width_config_validation(tmp_path: Path, csv: dict[str, Any], mess
         ({"member": "dir/2025.csv"}, {}, "without folders"),
         ({"exclude_prefix": {"Account": "BP"}}, {}, "exclude_prefix"),
         ({"slice_rows": 0}, {}, "slice_rows must be positive"),
+        ({"fixture_bytes": 1000}, {}, "fixture_bytes must be a number"),
+        ({"fixture_bytes": "4MB"}, {}, "fixture_bytes must be a number"),
         ({}, {"county": {"field": "FIPS", "format": "fips5"}}, "constant county"),
         ({}, {"layer_url": "http://files.test/x.csv"}, "https://"),
     ],

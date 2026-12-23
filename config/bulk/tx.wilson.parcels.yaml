@@ -1,0 +1,101 @@
+# Wilson County, TX parcels: Wilson County Appraisal District's 2026 appraisal roll as of
+# supplement 46 (export of 2026-10-13, True Automation PACS appraisal export with the 8.0.34
+# layout) on the district's Reports page (https://wilson-cad.org/reports/, 'Download 2026 WCAD
+# APPRAISAL ROLL'). The zip's folder is named '2026 WCAD MINERAL ROLL', but its
+# APPRAISAL_INFO.TXT holds the whole roll (real property, minerals, business personal
+# property). Point layer_url and csv.member at the newest file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels and tx.liberty.parcels
+# (the same 9,714-character APPRAISAL_INFO.TXT record and 8.0.34 positions); the other members
+# are not read. Owner (the current appraisal owner block), mailing, situs, market value,
+# homestead flag and state category are mapped exactly as there. Confidential owners (Tax Code
+# 25.025; appr_confidential_flag 'T' on 2 real records) have a blank current-owner block, so
+# they read as no owner; parcel, value and deed stay. prop_type_cd P, M and A rows and
+# sup_action 'D' rows are dropped.
+#
+# Why a separate source: StratMap 2026 (tx.statewide.parcels) has Wilson's parcels with owners
+# but no deed. The parcel id is prop_id without its leading zeros, as StratMap writes PROP_ID,
+# so parcel_uid (48493-<id>) is the same: 27,885 of the 32,813 parcel ids here are StratMap
+# PROP_IDs (StratMap has 28,339; 2026-12-23). This source adds each parcel's deed of record.
+#
+# Checked 2026-12-23: 56,813 records, all prop_val_yr 2026, one per prop_id. Kept: R (real
+# property) 32,813; dropped: MN 22,061, P 1,936, MH 2, A 1 (no sup_action 'D').
+# Deeds: deed_dt 'MMDDYYYY' on 26,097 kept records, blank on 6,716; no type column, so the label
+# is 'last deed of record'. deed_num is the clerk's instrument number as one plain number:
+# 6 digits on 9,517 (2020s deeds), 5 digits on 3,603 (2010s-2020s), 8 digits on 2,889 (2010s);
+# read when it is one 5-8 digit number. Not read: blank 15,169; '0'-style 935; 4- and 9-digit
+# numbers, numbers with a letter prefix, two numbers joined by '&' or '/', court-style text
+# (about 550).
+# deed_book_id / deed_book_page are read only as a 1-4 digit volume and a 1-4 digit page,
+# together (deed_ref_pattern; volume and page are on about 14,600 records, older deeds); text
+# such as '1234 (5678)' is not read. Written: 24,946 deeds (16,025 by number, 8,921 by
+# volume/page only), dated 1901-12-23 to 2026-10-02; dates before 1900-01-02 are left out.
+# TODO(Brandon): 150 written deeds carry a January 1 date, as in Guadalupe; kept as written,
+# since the district does not say they are placeholders.
+#
+# Not mapped: the land and improvement value parts, appraised_val, assessed_val, the
+# productivity values, the legal description, acreage, agents and the py_*/jan1_* owner blocks.
+source_id: tx.wilson.parcels
+state: TX
+layer_url: "https://wilson-cad.org/wp-content/uploads/2026/10/2026-WCAD-APPRAISAL-ROLL.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "493"}      # FIPS 48493
+csv:
+  member: 2026-10-13_000403_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]{5,8})"}   # clerk instrument number: one plain 5-8 digit number
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Wilson County Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), as of supplement 46, stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every record); Texas appraises as of January 1."
+terms:
+  url: https://wilson-cad.org/reports/
+  summary: "Wilson County Appraisal District Reports page: 'Appraisal Roll ... Download 2026 WCAD APPRAISAL ROLL' (zip of the PACS appraisal export), with the 2019-2025 rolls, free, no login, no form. No license, disclaimer, use, redistribution, commercial-use or automated-access clause on the page or the home page, and no paid tier (read 2026-12-23); footer '© 2026 Copyright Wilson CAD – Official Site'. wilson-cad.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

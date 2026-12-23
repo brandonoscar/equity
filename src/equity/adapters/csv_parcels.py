@@ -38,6 +38,8 @@ config as one of these:
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
+    fixture_bytes: 4194304   # how much of the file a fixture (limit=N) reads (default 262144):
+                             # more when the file starts with rows exclude_prefix drops
     slice_rows: 50000        # rows per partition (default: the whole file in one). Only for
                              # files with one row per parcel: a parcel's rows must not straddle
                              # two partitions.
@@ -93,7 +95,7 @@ FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
 _KEYS = frozenset(
     {"member", "encoding", "delimiter", "quoting", "fixed_width", "join", "exclude_prefix",
-     "null_values", "slice_rows"}
+     "null_values", "slice_rows", "fixture_bytes"}
 )  # fmt: skip
 _QUOTING = ("minimal", "none")
 
@@ -125,6 +127,7 @@ class CsvParcelConfig:
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
+    fixture_bytes: int = FIXTURE_BYTES  # csv.fixture_bytes
 
 
 def is_csv_config(path: Path) -> bool:
@@ -157,6 +160,10 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    fixture_bytes = spec.get("fixture_bytes", FIXTURE_BYTES)
+    if not (isinstance(fixture_bytes, int) and not isinstance(fixture_bytes, bool)
+            and fixture_bytes >= HEAD_BYTES):  # fmt: skip
+        raise StateConfigError(f"{path.name}: csv.fixture_bytes must be a number >= {HEAD_BYTES}")
     delimiter = spec.get("delimiter", ",")
     if not (isinstance(delimiter, str) and len(delimiter) == 1):
         raise StateConfigError(f"{path.name}: csv.delimiter must be exactly one character")
@@ -182,6 +189,7 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
+        fixture_bytes=fixture_bytes,
     )
 
 
@@ -481,7 +489,7 @@ class CsvParcelAdapter(StateParcelAdapter):
         p = request.params
         index, slices = int(p.get("slice", "0")), int(p.get("slices", "1"))
         if "limit" in p:
-            data, at = self._read(FIXTURE_BYTES)
+            data, at = self._read(self.csv_config.fixture_bytes)
             rows = self._rows(data, self._join_table())[: int(p["limit"])]
             start, stop = 0, len(rows)
         else:
@@ -516,9 +524,15 @@ class CsvParcelAdapter(StateParcelAdapter):
         return 0
 
     # -- normalization ------------------------------------------------------------------
+    def _null(self, value: Any) -> bool:
+        return isinstance(value, str) and value.strip().upper() in self.csv_config.null_values
+
     def _get(self, attrs: Mapping[str, Any], canonical: str) -> Any:
         value = super()._get(attrs, canonical)
-        if isinstance(value, str) and value.strip().upper() in self.csv_config.null_values:
+        if self._null(value):
+            return None
+        # A withheld owner (TX Tax Code 25.025 'CONFIDENTIAL') withholds the mailing address too.
+        if canonical.startswith("mail") and self._null(super()._get(attrs, "owner1")):
             return None
         return value
 
