@@ -613,6 +613,52 @@ def test_cited_documents_become_instrument_refs_where_the_type_has_a_ref() -> No
          "nc.testcounty.recorder_index:2023-009317", "releases")]  # fmt: skip
 
 
+def test_helion_reads_month_windows_then_days() -> None:
+    dates: list[tuple[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "POST":
+            dates.append((form["Criteria.Filter.RecordingDateStart"],
+                          form["Criteria.Filter.RecordingDateEnd"]))  # fmt: skip
+            return 200, "1 Results Found" + _hel_block(1)  # recorded 06/02/2025
+        return 200, HEL_HOME
+
+    a, _ = _adapter(hel.HelionDrr, handler, base_url=HEL_BASE, state="OR", county_fips="41053",
+                    first_day=date(2025, 5, 20), months_through=date(2025, 6, 30))  # fmt: skip
+    parts = [dict(p) for p in a.partitions()]
+    assert parts[:3] == [{"day": "2025-05-20", "to": "2025-05-31"},
+                         {"day": "2025-06-01", "to": "2025-06-30"},
+                         {"day": "2025-07-01"}]  # fmt: skip
+    body = json.loads(a.fetch(FetchRequest(parts[1])).content)
+    assert dates == [("06/01/2025", "06/30/2025")]
+    assert (body["day"], body["to"], len(body["docs"])) == ("2025-06-01", "2025-06-30", 1)
+    with pytest.raises(di.SearchRefused, match="outside"):  # a filing outside the window asked
+        a.fetch(FetchRequest(parts[0]))
+
+
+def test_month_windows_end_on_a_month_end() -> None:
+    assert di.month_end(date(2024, 2, 29), "x") == date(2024, 2, 29)
+    with pytest.raises(ValueError, match="month"):
+        di.month_end(date(2025, 2, 27), "x")
+
+
+def test_names_on_both_sides_split_by_the_creditor() -> None:
+    irs, tax, who = "IRS", "NEVADA STATE OF", "TESTOWNER A"
+    assert di.split_by_creditor("us_government", [irs, who], [who, irs]) == ([who], [irs])
+    assert di.split_by_creditor("nevada_state", [tax, who], [who, tax]) == ([who], [tax])
+    assert di.split_by_creditor("us_government", [irs], [who]) is None  # one side each
+    assert di.split_by_creditor("us_government", [irs], [irs]) is None  # nobody else named
+    assert di.split_by_creditor("nevada_state", ["NEVADA GOLD LLC"], ["NEVADA GOLD LLC"]) is None
+
+    a, _ = _adapter(hel.HelionDrr, lambda *_: (200, ""), names_on_both_sides=True)
+    doc = {"number": "1", "filed": "06/02/2025", "code": "FTL", "book": None, "page": None,
+           "legal": [], "grantors": [irs, who], "grantees": [irs, who], "refs": []}  # fmt: skip
+    out = _norm(a, _body([doc]))
+    names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+    roles = {(names[r["party_id"]], r["role"]) for t, r in out if t == "instrument_party"}
+    assert roles == {(who, "debtor"), (irs, "creditor")}
+
+
 def test_helion_reads_an_empty_day() -> None:
     def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
         return 200, (HEL_HOME if method == "GET" else "<p>No matching results found</p>")

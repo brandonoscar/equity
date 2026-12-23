@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "address": "8122 TEST ST",
+   "address_raw": "589 TEST ST",
+   "amount": "$44,866.40",
+   "apn": "001-106-003",
+   "assessee": "TESTOWNER 4DF498"
+  },
+  {
+   "address": "6346 TEST ST",
+   "address_raw": "6708 TEST ST",
+   "amount": "$99,359.87",
+   "apn": "010-342-018",
+   "assessee": "TESTOWNER AD168B"
+  },
+  {
+   "address": "333 TEST ST",
+   "address_raw": "9018 TEST ST",
+   "amount": "$46,688.27",
+   "apn": "012-252-063",
+   "assessee": "TESTOWNER C1562F LLC"
+  },
+  {
+   "address": "8422 TEST ST",
+   "address_raw": "1646 TEST ST",
+   "amount": "$18,659.26",
+   "apn": "012-345-026",
+   "assessee": "TESTOWNER F0113D"
+  },
+  {
+   "address": "1758 TEST ST",
+   "address_raw": "1717 TEST ST",
+   "amount": "$5,233.92",
+   "apn": "015-144-005",
+   "assessee": "TESTOWNER E839FE"
+  },
+  {
+   "address": "1758 TEST ST",
+   "address_raw": "1717 TEST ST",
+   "amount": "$5,559.22",
+   "apn": "015-282-044",
+   "assessee": "TESTOWNER 1F1F01"
+  },
+  {
+   "address": "4129 TEST ST",
+   "address_raw": "1256 TEST ST",
+   "amount": "$18,549.47",
+   "apn": "022-026-037",
+   "assessee": ""
+  },
+  {
+   "address": "5232 TEST ST",
+   "address_raw": "2440 TEST ST",
+   "amount": "$9,403.62",
+   "apn": "022-041-001",
+   "assessee": "TESTOWNER C28C09"
+  }
+ ],
+ "url": "https://www.slocounty.ca.gov/departments/auditor-controller-treasurer-tax-collector-public/forms-documents/legal-notices-and-press-releases/notice-of-impending-power-and-intent-to-sell-tax-d"
+}

@@ -1,0 +1,38 @@
+source_id: ca.santa_cruz.impending_power_to_sell
+state: CA
+county_fips: "06087"   # Santa Cruz County
+# Santa Cruz County Tax Collector 'Notice of Impending Power to Sell Tax-Defaulted Property'
+# (Rev. & Tax. Code 3691, 3692.4, PDF, 4 pages, updated June 9, 2026): parcels five or more
+# years in default that became subject to the power to sell on July 1, 2026: APN (8 digits, no
+# dashes), property address, amount to redeem in June 2026 and the first year of default. The
+# county removed the assessee names from this copy, so the only party is the Tax Collector.
+# None of these is in ca.santa_cruz.delinquent_taxes, which lists the 2023 defaults. A
+# redemption since is not marked. Dated by the power to sell. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.santacruzcountyca.gov/Portals/0/County/ttc/PublicNotices/NOTICE%20OF%20IMPENDING%20POWER%20TO%20SELL%20TAX%20REDACTED%20update.06082026.pdf
+header: (every line)
+pdf_columns:
+  names: [apn, address, assessee, amount, default_year]
+  cuts: [110, 250, 440, 515]
+  require: {apn: '^[0-9]{8}$', amount: '^\$[0-9,]+\.[0-9]{2}$'}
+listed_on: power_to_sell_on
+list_date: 2026-07-01
+date_field: power_to_sell_on
+uid: [apn, power_to_sell_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Santa Cruz County notice of impending power to sell tax-defaulted property
+amount: amount
+parties:
+  - {role: debtor, name: assessee, address: {line1: address, state_const: CA}}   # blank today
+  - {role: creditor, const: Santa Cruz County Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06087"}
+extra_pii: [address]
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+terms:
+  url: https://www.santacruzcountyca.gov/Home/TermsofUse.aspx
+  summary: "Santa Cruz County CA Tax Collector's published notice of impending power to sell, a free PDF, no login, CAPTCHA or fee. The county's Terms of Use (read 2026-12-23) cover liability, use of the site's communication services and obtaining material by means not intentionally made available; no clause on automated access, scraping or copying of published documents. www.santacruzcountyca.gov/robots.txt answers HTTP 404, no rules (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

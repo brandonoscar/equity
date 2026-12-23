@@ -21,6 +21,7 @@ from equity.adapters.liens import (
     load_lien_config,
     nyc_bbl,
 )
+from equity.adapters.pdf_lists import pdf_rows
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
 
@@ -988,6 +989,15 @@ def test_pdf_source(tmp_path: Path) -> None:
     assert (str(inst["recorded_on"]), str(inst["principal_amount"])) == ("2026-09-30", "1000.00")
     with pytest.raises(LienConfigError, match="missing"):
         load_lien_config(_cfg(tmp_path, api="pdf", url="https://d.test/x.pdf"))
+
+
+def test_pdf_rows_reads_side_by_side_panels() -> None:
+    page = _pdf([(40, 700, "001-1"), (100, 700, "$1.00"), (340, 700, "002-1"), (400, 700, "$2.00"),
+                 (340, 680, "002-2"), (400, 680, "$3.00")])  # fmt: skip
+    got = [r for panel in ((30.0, 330.0), (330.0, 600.0)) for r in
+           pdf_rows(page, ["apn", "amount"], [40], "none", panel=panel)]  # fmt: skip
+    assert [(r["apn"], r["amount"]) for r in got] == [
+        ("001-1", "$1.00"), ("002-1", "$2.00"), ("002-2", "$3.00")]  # fmt: skip
 
 
 def test_pdf_source_with_fixed_columns(tmp_path: Path) -> None:

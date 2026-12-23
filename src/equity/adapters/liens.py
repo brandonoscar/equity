@@ -20,7 +20,9 @@ Config keys:
                       whose first cell begins with `header`, columns split at its x positions;
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
-                      two-line headers) and kept when each `require` column matches its regex)
+                      two-line headers) and kept when each `require` column matches its regex;
+                      panels: [[x0, x1], ...] reads a list set in side-by-side columns, each
+                      with the same cuts counted from its x0)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
@@ -2182,8 +2184,13 @@ class LienAdapter(Adapter):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
         elif cols:
             names = [str(n) for n in cols["names"]]
-            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            cuts = [float(c) for c in cols["cuts"]]
+            panels: list[tuple[float, float] | None] = [
+                (float(x0), float(x1)) for x0, x1 in cols.get("panels") or []
+            ]
+            found = [r for panel in (panels or [None]) for r in
+                     pdf_rows(content, names, cuts, str(cfg["header"]),
+                              require=cols.get("require"), panel=panel)]  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))

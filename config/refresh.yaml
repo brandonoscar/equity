@@ -95,13 +95,18 @@ rules:
     every_hours: 168
     mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
-  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
+  # and Fresno County excess proceeds lists, King County WA excess funds lists, and Santa Cruz,
+  # Shasta and San Luis Obispo CA and Lincoln NV tax lists (one file a year): each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
   - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
-            ca.fresno.excess_proceeds, wa.king.excess_proceeds]
+            ca.fresno.excess_proceeds, wa.king.excess_proceeds,
+            ca.santa_cruz.delinquent_taxes, ca.santa_cruz.impending_power_to_sell,
+            ca.shasta.defaulted_tax, ca.shasta.tax_auction, ca.shasta.excess_proceeds,
+            nv.lincoln.delinquent_taxes, nv.lincoln.excess_proceeds,
+            ca.san_luis_obispo.defaulted_tax]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
@@ -312,10 +317,12 @@ rules:
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
   # board; DOR keeps only the current version, so a monthly rebuild catches each one.
   # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
-  # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
+  # 'Last Updated 11/05/26' on 2026-12-10), so monthly. The Sonoma CA layer says monthly; the
+  # San Francisco roll is replaced once a year.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
             nj.treasury.sr1a,
-            fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
+            fl.dor.nap, ca.alameda.latest_document, ca.sonoma.last_sale, ca.sonoma.prior_sale,
+            ca.san_francisco.last_sale, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
@@ -597,6 +604,7 @@ publisher_updates:
   ms.lowndes.recorder_index: null
   # Helion Digital Research Room (OR, NV): no cadence checked yet.
   nv.esmeralda.recorder_index: null
+  nv.humboldt.recorder_index: null
   or.benton.recorder_index: null
   or.harney.recorder_index: null
   or.klamath.recorder_index: null

@@ -669,3 +669,48 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_california_and_nevada_default_lists_fixtures() -> None:
+    want = {
+        "ca.santa_cruz.delinquent_taxes": ("06087-00505328", "2023-07-01"),
+        "ca.santa_cruz.impending_power_to_sell": ("06087-00231108", "2026-07-01"),
+        "nv.lincoln.delinquent_taxes": ("32017-002-221-04", "2026-05-12"),
+        "ca.shasta.defaulted_tax": ("06089-042-330-008-000", "2026-07-01"),
+        "ca.san_luis_obispo.defaulted_tax": ("06079-001-106-003", "2025-07-01"),
+    }
+    for sid, (lot, day) in want.items():
+        out = _fixture_rows(sid)
+        inst = [r for t, r in out if t == "instrument"]
+        assert len(inst) == 8 and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}, sid
+        assert {str(r["recorded_on"]) for r in inst} == {day}
+        assert all(r["principal_amount"] > 0 for r in inst)
+        assert lot in {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+
+
+def test_shasta_excess_proceeds_fixture() -> None:
+    out = _fixture_rows("ca.shasta.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 8 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["consideration"] >= r["principal_amount"] > 0 for r in inst)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_lincoln_excess_proceeds_fixture() -> None:
+    out = _fixture_rows("nv.lincoln.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 4 and {str(r["recorded_on"]) for r in inst} == {"2026-04-29"}
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
+    assert sorted({r["role"] for t, r in out if t == "instrument_party"}) == ["creditor", "other"]
+
+
+def test_shasta_auction_list_is_scheduled_sales_not_debts() -> None:
+    out = _fixture_rows("ca.shasta.tax_auction")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 8 and {r["doc_type"] for r in inst} == {"NOTICE_OF_SALE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-12-17"}
+    assert all(r["principal_amount"] is None for r in inst)  # a minimum bid is not a debt
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["status"], str(r["scheduled_on"])) for r in sales} == {
+        ("tax_deed", "scheduled", "2027-02-26")}  # fmt: skip

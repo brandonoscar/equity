@@ -15,6 +15,7 @@ from __future__ import annotations
 import bisect
 import re
 from collections.abc import Mapping, Sequence
+from dataclasses import replace
 
 from equity.adapters.pdf_table import Text, page_texts
 
@@ -41,14 +42,21 @@ def pdf_rows(
     header: str,
     wrap: str | None = None,
     require: Mapping[str, str] | None = None,
+    panel: tuple[float, float] | None = None,
 ) -> list[dict[str, str]]:
     """One dict per printed row, keyed by `columns` (len(cuts) + 1 names). A row is kept when
-    every `require` column matches its regex (default: the first column is non-empty)."""
+    every `require` column matches its regex (default: the first column is non-empty). With
+    `panel` (x0, x1) only the runs with x0 <= x < x1 are read, their x counted from x0 (one
+    column of a list set in several side by side)."""
     if len(columns) != len(cuts) + 1:
         raise ValueError("pdf columns need one more name than cuts")
     want = {k: re.compile(v) for k, v in (require or {columns[0]: r"\S"}).items()}
     wrap_at = columns.index(wrap) if wrap else None
     lines = pdf_lines(pdf)
+    if panel is not None:
+        x0, x1 = panel
+        cut = [(p, [replace(t, x=t.x - x0) for t in runs if x0 <= t.x < x1]) for p, runs in lines]
+        lines = [(p, runs) for p, runs in cut if runs]
     header_pages = {p for p, runs in lines if runs[0].text.strip().upper() == header.upper()}
     out: list[dict[str, str]] = []
     page_seen_header: set[int] = set()

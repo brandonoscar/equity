@@ -1,0 +1,36 @@
+source_id: ca.shasta.tax_auction
+state: CA
+county_fips: "06089"   # Shasta County
+# Shasta County Tax Collector 'Property Tax Auction List' for the February 26, 2027 online
+# auction (PDF, 2 pages, as of December 17, 2026): item, APN, assessee, minimum bid and a
+# comment. Rows marked REDEEMED are left out. Most of these parcels are also in
+# ca.shasta.defaulted_tax with the amount owed; the minimum bid here is a price, not a debt,
+# so each row is a NOTICE_OF_SALE and a scheduled forced_sale (tax_deed), with the bid kept as
+# printed in the source record. A bid printed on its own line above or below its parcel is
+# not read. The list changes until the sale; unsold parcels are offered again March 5, 2027.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.shastacounty.gov/DocumentCenter/View/15774/Minimum-Bid-List-2027-Auction
+header: (every line)
+pdf_columns:
+  names: [item, apn, assessee, min_bid, comments]
+  cuts: [70, 145, 305, 425]
+  require: {apn: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$', comments: '^(?!.*REDEEMED)'}
+as_of: {field: as_of, after: 'As of:'}
+listed_on: sale_on
+list_date: 2027-02-26
+date_field: as_of
+uid: [apn, sale_on]
+doc_type: NOTICE_OF_SALE
+doc_type_raw: Shasta County 2027 property tax auction list
+forced_sale: {sale_type: tax_deed, date: sale_on, status: {default: scheduled}}
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Shasta County Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06089"}
+terms:
+  url: https://www.shastacounty.gov/328/Legal-Disclaimers
+  summary: "Shasta County CA Tax Collector's published auction list, a free PDF linked from the Tax Auction page (/1502/Tax-Auction), no login, CAPTCHA or fee. The county's Legal Disclaimers page covers liability, links, endorsement and comments; no clause on automated access, scraping or copying (read 2026-12-23). www.shastacounty.gov/robots.txt (CivicPlus) disallows /admin, /search and calendar pages, not /DocumentCenter/View (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

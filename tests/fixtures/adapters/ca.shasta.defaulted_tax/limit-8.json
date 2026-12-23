@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount": "$3,864.05",
+   "apn": "042-330-008-000",
+   "assessee": "TESTOWNER 5B61BA",
+   "notice": "NOTICE OF IMPENDING POWER TO SELL"
+  },
+  {
+   "amount": "$4,290.38",
+   "apn": "043-050-005-000",
+   "assessee": "TESTOWNER 11006F",
+   "notice": ""
+  },
+  {
+   "amount": "$1,337.47",
+   "apn": "043-060-015-810",
+   "assessee": "TESTOWNER 963069",
+   "notice": ""
+  },
+  {
+   "amount": "$5,362.52",
+   "apn": "043-060-028-000",
+   "assessee": "TESTOWNER 7DF8C2",
+   "notice": ""
+  },
+  {
+   "amount": "$1,907.05",
+   "apn": "043-130-015-000",
+   "assessee": "TESTOWNER A77D11",
+   "notice": "Pursuant to Revenue and Taxation Codes sections 3691 and 3692.4, the following conditions will, by operation of law, subject real"
+  },
+  {
+   "amount": "$3,653.43",
+   "apn": "043-190-020-000",
+   "assessee": "TESTOWNER A491DF",
+   "notice": ""
+  },
+  {
+   "amount": "$495.59",
+   "apn": "043-200-029-000",
+   "assessee": "TESTOWNER A95D97",
+   "notice": "\u2022 All property for which property taxes and assessments have been in default for five or more years."
+  },
+  {
+   "amount": "$495.59",
+   "apn": "043-200-030-000",
+   "assessee": "TESTOWNER A95D97",
+   "notice": "\u2022 All nonresidential commercial property for which property taxes and assessments have been in default for three or more years."
+  }
+ ],
+ "url": "https://www.shastacounty.gov/DocumentCenter/View/5691/Power-to-Sell-2027-Auction"
+}

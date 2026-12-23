@@ -1,0 +1,36 @@
+source_id: ca.santa_cruz.delinquent_taxes
+state: CA
+county_fips: "06087"   # Santa Cruz County
+# Santa Cruz County Tax Collector 'Property Tax Default (Delinquent) List' (Rev. & Tax. Code
+# 3371, PDF, 7 pages, 330 parcels and $5,520,941.82 on 2026-12-23): the real property declared
+# in default on July 1, 2023 for fiscal year 2022-23 taxes and still unredeemed, with the
+# amount to redeem as of September 30, 2026. The county prints the assessee only where it is
+# an organization (58 rows); the other rows carry the APN and amount and no name. Printed
+# APN: 8 digits, no dashes. Not every row is still owed today: a redemption after the list
+# was printed does not show. Dated by the default. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.santacruzcountyca.gov/Portals/0/County/ttc/PublicNotices/2026_September_8_Publication.08312026.pdf
+header: (every line)
+pdf_columns:
+  names: [apn, assessee, amount]
+  cuts: [150, 380]
+  require: {apn: '^[0-9]{8}$', amount: '[0-9]\.[0-9]{2}$'}
+listed_on: defaulted_on
+list_date: 2023-07-01
+date_field: defaulted_on
+uid: [apn, defaulted_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Santa Cruz County property tax default (delinquent) list
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Santa Cruz County Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, county_fips: "06087"}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+terms:
+  url: https://www.santacruzcountyca.gov/Home/TermsofUse.aspx
+  summary: "Santa Cruz County CA Tax Collector's published delinquent list (notice required by Rev. & Tax. Code 3371), a free PDF, no login, CAPTCHA or fee. The county's Terms of Use (read 2026-12-23) cover liability, use of the site's communication services and obtaining material by means not intentionally made available; no clause on automated access, scraping or copying of published documents. www.santacruzcountyca.gov/robots.txt answers HTTP 404, no rules (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "apn": "001-113-03",
+   "deed_recorded": "04/29/2026",
+   "excess": "$4,269.44",
+   "former_owner": "TESTOWNER 4337DA INC"
+  },
+  {
+   "apn": "001-121-13",
+   "deed_recorded": "04/29/2026",
+   "excess": "$2,952.20",
+   "former_owner": "TESTOWNER DAC135"
+  },
+  {
+   "apn": "001-122-15",
+   "deed_recorded": "04/29/2026",
+   "excess": "$32.27",
+   "former_owner": "TESTOWNER 4337DA INC"
+  },
+  {
+   "apn": "010-134-07",
+   "deed_recorded": "04/29/2026",
+   "excess": "$876.26",
+   "former_owner": "TESTOWNER 8C1314"
+  }
+ ],
+ "url": "https://lincolncountynv.org/wp-content/uploads/2026/05/Excess-Proceeds-Available.pdf"
+}

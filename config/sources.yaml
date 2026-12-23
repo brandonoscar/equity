@@ -296,6 +296,9 @@ ms.lowndes.recorder_index:
 nv.esmeralda.recorder_index:
   min_interval_s: 3.0
 
+nv.humboldt.recorder_index:
+  min_interval_s: 2.5
+
 or.benton.recorder_index:
   min_interval_s: 3.0
 

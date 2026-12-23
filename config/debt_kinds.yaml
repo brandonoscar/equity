@@ -252,6 +252,7 @@ sources:
   ms.copiah.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   ms.lowndes.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   nv.esmeralda.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  nv.humboldt.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.benton.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.harney.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.klamath.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
@@ -463,6 +464,12 @@ sources:
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency
+  ca.santa_cruz.delinquent_taxes: tax_delinquency
+  ca.santa_cruz.impending_power_to_sell: tax_delinquency
+  nv.lincoln.delinquent_taxes: tax_delinquency
+  ca.shasta.defaulted_tax: tax_delinquency
+  ca.shasta.tax_auction: tax_delinquency
+  ca.san_luis_obispo.defaulted_tax: tax_delinquency
   ny.nyc.tax_lien_sale: tax_delinquency
   ny.nyc.dof.past_due_charges: tax_delinquency
   az.cochise.tax_deed_auction: tax_delinquency    # deeded to the State; previous owner named
