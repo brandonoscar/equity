@@ -332,6 +332,14 @@ or.yamhill.recorder_index:
 wa.whatcom.recorder_index:
   min_interval_s: 3.0
 
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; DE, PA): one request a day.
+
+de.newcastle.recorder_index:
+  min_interval_s: 3.0
+
+pa.butler.recorder_index:
+  min_interval_s: 3.0
+
 # Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
 # day, one of them the whole day's documents.
 

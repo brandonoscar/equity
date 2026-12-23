@@ -1,0 +1,271 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5294CD"
+   ],
+   "grantors": [
+    "TESTOWNER 6E3775"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020035988",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEED",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 250863",
+    "TESTOWNER E4BF84",
+    "TESTOWNER 491D75",
+    "TESTOWNER F1BED0"
+   ],
+   "grantors": [
+    "TESTOWNER 6C8AD3",
+    "TESTOWNER 1CF7DE",
+    "TESTOWNER 6C7A5D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020035989",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "SATISFACTION OF MORTGAGE",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C19A4D"
+   ],
+   "grantors": [
+    "TESTOWNER 26F28C",
+    "TESTOWNER A7CF50"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020035993",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201004280020576"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MISCELLANEOUS REAL EST",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1992AD LLC",
+    "TESTOWNER 8F1A0B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1992AD LLC",
+    "TESTOWNER 8F1A0B LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020036005",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "ASSIGNMENT OF MORTGAGE",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BCCD89 INC",
+    "TESTOWNER E6BD56 INC"
+   ],
+   "grantors": [
+    "TESTOWNER CCFD00",
+    "TESTOWNER 9C6DA7",
+    "TESTOWNER E6BD56 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020036006",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201806110027742"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MORTGAGE MOD, SUBOR OR RELEASE",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0BAA65",
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD"
+   ],
+   "grantors": [
+    "TESTOWNER 0BAA65",
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020036012",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201003220013768"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "UCC ORIGINAL",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER DA02AB"
+   ],
+   "legal": [],
+   "number": "202506020036089",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "UCC CONTINUATION",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0C4465",
+    "TESTOWNER 16369E"
+   ],
+   "grantors": [
+    "TESTOWNER 5FF7BA LLC"
+   ],
+   "legal": [],
+   "number": "202506020036136",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "202009080076703"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MINOR SUBDIVISION PLAN",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER E3E12A",
+    "TESTOWNER 7166D7",
+    "TESTOWNER DED10A",
+    "TESTOWNER 4D6E39 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020036159",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4ADCB6",
+    "TESTOWNER 8893DF",
+    "TESTOWNER 3C4B0A"
+   ],
+   "grantors": [
+    "TESTOWNER 4ADCB6",
+    "TESTOWNER 8893DF",
+    "TESTOWNER 3C4B0A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202506020036220",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "COMMISSIONS",
+   "executed": "",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BF9D66"
+   ],
+   "grantors": [
+    "TESTOWNER 24E382"
+   ],
+   "legal": [],
+   "number": "202506020036259",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 186,
+ "total": 186,
+ "unit": "documents"
+}

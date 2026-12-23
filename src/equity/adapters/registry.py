@@ -39,6 +39,7 @@ from equity.adapters.death_records import (
     CookUnclaimedPersons,
 )
 from equity.adapters.deeds import all_deed_adapters
+from equity.adapters.dts_paxworld import dts_paxworld_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
@@ -285,6 +286,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
+    *dts_paxworld_adapters(),  # DTS PAXWorld recorders (DE, PA)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)

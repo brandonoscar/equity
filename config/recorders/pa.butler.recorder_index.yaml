@@ -1,0 +1,166 @@
+# Butler County, PA: Recorder of Deeds index on DTS PAXWorld ("Public Access",
+# https://www2.co.butler.pa.us/paxworld/). Read by src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: loginRequired is 'False' ("While registering an account is not needed, it is
+# highly recommended"), the disclaimer page shows no terms at all, no CAPTCHA, robots.txt 404. One
+# recording day is one search with no name: 85 to 164 documents on sampled weekdays, up to 2,000
+# an answer.
+#
+# Mapped from the page's own type list and 4,911 rows (eight sampled weeks, 2016-12 to 2026-12, and
+# six days of 2026):
+#  - satisfactions name the lender first (1,242 of 1,288 first sides are companies, 1,247 second
+#    sides people); mortgages the borrower first; assignments run assignor to assignee.
+#  - MTG. RELEASE is mostly a lender freeing one lot of a builder's mortgage: it loads as a RELEASE
+#    without a ref, so it does not end the mortgage it cites.
+#  - Consideration is the deed price and the mortgage amount (every sampled mortgage has one).
+#  - FINANCING STATEMENT documents are filings in the land records: FIXTURE_FILING, as in
+#    pa.dauphin.recorder_index.
+#  - cited_codes: the marginal codes of mortgages, rent assignments and financing statements.
+#  - Pennsylvania judgments and most liens are docketed with the Prothonotary
+#    (pa.butler.civil_judgments), not here; LIS PENDENS is in the type list.
+#  - The clerk marks a document Verified months after recording (all of 2026-07-15, 2 of 148 on
+#    2026-09-15): a Not Verified one loads with an index_unverified data_issue.
+#  - No parcel source has the county's parcel number yet: it stays in the legal text.
+platform: dts_paxworld
+source_id: pa.butler.recorder_index
+name: "Butler County PA recorder index (DTS PAXWorld)"
+state: PA
+county_name: Butler
+county_fips: "42019"
+base_url: https://www2.co.butler.pa.us/paxworld/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www2.co.butler.pa.us/paxworld/
+  summary: "Butler County's PAXWorld entry page (read 2026-12-23) shows an empty disclaimer and browser advice only: no clause on automated access, scraping or bulk copying. 'While registering an account is not needed, it is highly recommended.' No login for the index, no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MORT.GEN", "MORT.SECUR", "FHA/VA MTG", "RERECMORT", "MORT.CORR.", "LEASE/RENT", "FI STFILNG"]
+codes:
+  "ADMINSTRATORS DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLE OF AGREEMENT": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "BILL OF SALE": {doc_type: OTHER, grantors: other, grantees: other}
+  "CEMETERY DEED": {doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CONDEMNATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DECLARATION OF ACQUISITION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF TAKING": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE OF DISTRIBUTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EXECUTORS DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "IMPRINT FOR LOCAL RTT COLLECTIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "INSTALLMENT LAND CONTRACT": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LAND PURCHASE OPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE- ASSIGN WITH STAMPS": {doc_type: OTHER, grantors: other, grantees: other}
+  "LICENSE AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE WITH STAMPS": {doc_type: LEASE, grantors: other, grantees: other}
+  "MINERAL DEED": {doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "NOTICE OF FILING OF DECL OF RELINQUSHMNT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER OF COURT WITH DISTRICT": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PROPERTY WAIVER": {doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RE-RECORDED DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REDETERMINATION OF STATE REALTY TAX": {doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "SHERIFF DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX CLAIM DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAXABLE ASSIGNMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "UNKNOWN": {doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HWY CONSTRUCTION & MINING PLANS": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLANS AND SUBDIVISIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "_ASSIGNMENT AND ASSUMPTION OF OBLIGATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "ACT 106 SECURITY IN LIEU OF BONDS": {doc_type: OTHER, grantors: other, grantees: other}
+  "ACT 287": {doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF PRODUCTION/NON-PRODUCTION": {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIRMATION - OIL AND GAS LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "AGRICULTURAL SECURITY AREA": {doc_type: OTHER, grantors: other, grantees: other}
+  "APPLICATION FOR CHARTER": {doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT OF AGENT/TRUSTEE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLE OF INCORPORATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLE OF MERGER": {doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES OF AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "BONDS/WRITS": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF COMPLETION": {doc_type: OTHER, grantors: other, grantees: other}
+  "COAL AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONS - ELECTED OFFICIALS": {doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONS - SHERIFF": {doc_type: OTHER, grantors: other, grantees: other}
+  "COMMON PLEAS COURT JUDGE COMMISSION": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION DOCUMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "DISTRICT JUDGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE - ASSIGNMENT OF": {doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE - EXTENSION OF ORIGINAL LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MEMORANDUM OF LEASE W/O STAMPS": {doc_type: LEASE, grantors: other, grantees: other}
+  "MISCELLANEOUS DOCUMENT RECORDING": {doc_type: OTHER, grantors: other, grantees: other}
+  "NON-MORTGAGE ASSIGNMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "NON-MORTGAGE RELEASE": {doc_type: RELEASE, grantors: other, grantees: other}
+  "NOTARY BOND AND COMMISSION": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE FOR PUBLIC RECORD": {doc_type: OTHER, grantors: other, grantees: other}
+  "OIL & GAS LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "OPTION TO EXERCISE LEASE/EASEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER OF COURT": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "POLICE COMMISSION": {doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "RATIFICATION - OIL GAS COAL LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "RE-RECORDING": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF RIGHTS": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIVE COVENANTS": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REVOCATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF A TRUST": {doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION OF POWER OF ATTORNEY": {doc_type: OTHER, grantors: other, grantees: other}
+  "SEWERAGE PERMIT": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUPPLEMENT TO LEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUPPLEMENTAL DECLARATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUPPLEMENTAL INDENTURE": {doc_type: OTHER, grantors: other, grantees: other}
+  "SURRENDER OF LEASE/OPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION - ASSIGN OF LEASES AND RENTS": {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "WAIVER OF RESTRICTIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT OF ASSISTANCE - SHERIFF": {doc_type: OTHER, grantors: other, grantees: other}
+  "x_MODIFICATION DOCUMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT TO MTG.": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "ASSIGN OF MTG.": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF LEASES AND RENTS": {doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSUMPTION AGREEMENT - MTG.": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION TO MTG.": {doc_type: MORTGAGE, grantors: borrower, grantees: lender, ref: corrects}
+  "FHA/VA MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "FIRST INDENTURE": {doc_type: OTHER, grantors: other, grantees: other}
+  "M_ODIFICATION AGREEMENT - MTG.": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTGAGE GENERAL": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG. & SECURITY AGREEMENT": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG. ADD. & MODIFICATION": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MTG. ADDENDUM": {doc_type: OTHER, grantors: other, grantees: other}
+  "MTG. EXT. & ADD.": {doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MTG. RELEASE": {doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "POSTPONEMENT OF MTG.": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "RE-RECORDED MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender, ref: re_records}
+  "RELEASE OF MARITAL CLAIMS": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF OBLIGOR": {doc_type: OTHER, grantors: other, grantees: other}
+  "STIPULATION - GENL MORTGAGE PROVISIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION OF MTG.": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "_SATISFACTION OF MORTGAGE BY AFFIDAVIT": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "Conversion": {doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF MORTGAGE": {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SETTLEMENT OFFICER SATISFACTION": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "y_SATISFACTION W/O MTG.": {doc_type: RELEASE, grantors: other, grantees: other}
+  "FINANCING STATEMENT - NON-STANDARD": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "FINANCING STATEMENT AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCING STATEMENT CONTINUATION": {doc_type: EXTENSION, grantors: debtor, grantees: creditor, ref: extends}
+  "FINANCING STATEMENT FILING": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "FINANCING STATEMENT RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCING STATEMENT TERMINATION": {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "FINANCING STATEMENTS ASSIGNMENTS": {doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  - "CHANGE OF NAME"
+  - "NOTARY PUBLIC NAME CHANGE"
