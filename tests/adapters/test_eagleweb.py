@@ -278,3 +278,10 @@ def test_eagleweb_keeps_a_document_whose_page_fails_with_a_data_issue() -> None:
     pages["DOC1"] = "HTTP 403"
     with pytest.raises(RuntimeError, match="HTTP 403"):
         _adapter(Site({"results1": _results(12, rows), **pages})).search(DAY)
+
+
+def test_eagleweb_reads_a_one_document_day_written_in_words() -> None:
+    assert ew.parse_total("<p>You searched for: ...</p> One item found. 1") == 1
+    assert ew.parse_total("<p>12 items found</p>") == 12
+    assert ew.parse_total("<p>No results found</p>") == 0
+    assert ew.parse_total("<p>Search</p>") is None
