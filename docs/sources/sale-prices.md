@@ -63,8 +63,10 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | OR | `or.jackson.latest_sales` | Jackson County | latest sale | 2002 on | 60,577 | seller, buyer | `OR` |
 | PA | `pa.philadelphia.rtt` | Philadelphia | every document (realty transfer tax) | per adapter | not counted | grantor, grantee | `PA` |
 | PA | `pa.allegheny.property_sales` | Allegheny County | every deed | 2012 on | 508,924 | none | `PA-ALLEGHENY` |
-| SC | `ne.richardson.property_sales` (330 sales with seller and buyer, 2023-10 to 2026-02) | `NE-COUNTIES` | parcelid = `ne.statewide.parcels` Parcel_ID |
-| `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
+| NE | `ne.richardson.property_sales` | Richardson County | every sale | Oct 2023 to Feb 2026 | 330 | seller, buyer | `NE-COUNTIES` |
+| PR | `pr.bayamon.property_sales` | Bayamon, Puerto Rico | latest sale | 1908 on | 53,744 (40,760 priced) | seller, buyer | `PR` |
+| NC | `nc.haywood.property_sales` | Haywood County | qualified sales | 2018 to 2020 | 4,839 (4,828 priced) | none | `NC` |
+| SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every sale | most from 1995 on | 100,659 (83,797 sales, one row per parcel) | seller, buyer | `SD` |
 | TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
 | NY | `ny.sullivan.conveyances` | Sullivan County | deeds as the tax map office logs them | most from 2006 on | 70,157 (no prices) | buyer | `NY` |
@@ -171,6 +173,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | PA | `pa.cumberland.last_sale` | `pa.cumberland.parcels` | 100,222 (104,605) | `SALEDATE` (date field) | `SALEPRICE` | `DB_PG` | none | `PA` |
 | PA | `pa.franklin.last_sale` | `pa.franklin.parcels` | 69,098 (69,390) | `SALE_DATE` (date field) | `SLH_PRICE` | `SLH_DEED_B`, `Conveyance` | none | `PA` |
 | PA | `pa.lebanon.last_sale` | `pa.lebanon.parcels` | 54,327 (54,441) | `SALE_DATE` (date field) | `SALE_PRICE` | `DEED_BOOK_` | none | not read yet |
+| PA | `pa.mercer.last_sale` | `pa.mercer.parcels` | 46,630 (58,076) | `LAST_SALE_DATE` (date only) | `LAST_SALE_PRICE` | `DEED_REFERENCE` | none | `PA` |
 | PA | `pa.montgomery.last_sale` | `pa.montgomery.parcels` | 302,343 (310,164) | `SALE_DATE_` (date field) | `CONSIDERAT` | `DEED_BOOK`, `DEED_PAGE` | none | `PA` |
 | PA | `pa.perry.last_sale` | `pa.perry.parcels` | 22,460 (22,489) | `SLH_SALE_D` (date field) | `SLH_PRICE` | `SLH_BOOK` | none | not read yet |
 | PA | `pa.snyder.last_sale` | `pa.snyder.parcels` | 15,433 (24,187) | `SaleCn`, `SaleYr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | none | not read yet |

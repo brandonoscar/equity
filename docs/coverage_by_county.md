@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1636). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1640). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1636). Adapters never log in or pa
 | MO | 115 | 10 | 22 | 12 | parcels (6), sales (4), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
-| NC | 100 | 19 | 28 | 2 | parcels (1), recorder (8), sales (3), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 20 | 29 | 2 | parcels (1), recorder (8), sales (4), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 1 | 1 | 2 | sales (1) | parcels (1), other (1) |
 | NE | 93 | 65 | 70 | 4 | parcels (5), recorder (61), sales (3), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -50,7 +50,8 @@ Cost model as the source rows state it: free (1636). Adapters never log in or pa
 | OH | 88 | 27 | 86 | 3 | parcels (18), recorder (4), sales (14), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 5 | 9 | 5 | parcels (4), recorder (1), sales (2), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 20 | 32 | 10 | parcels (9), recorder (12), sales (8), court (2), other (1) | court (1), tax (1), liens (1), business (1), other (6) |
-| PA | 67 | 27 | 73 | 6 | parcels (15), recorder (3), sales (15), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 27 | 74 | 6 | parcels (15), recorder (3), sales (16), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PR | 78 | 1 | 1 | 1 | sales (1) | parcels (1) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 7 | 1 | parcels (6), sales (1) | tax (1) |
@@ -838,6 +839,7 @@ Cost model as the source rows state it: free (1636). Adapters never log in or pa
 | Guilford County | 37081 | Tax | `nc.guilford.tax_delinquent` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Other | `nc.greensboro.code_compliance_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Haywood County | 37087 | Sales / transfers | `nc.haywood.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | McDowell County | 37111 | Recorder index | `nc.mcdowell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mecklenburg County | 37119 | Liens / other debts | `nc.charlotte.municipal_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.charlotte.code_enforcement_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1330,6 +1332,7 @@ Cost model as the source rows state it: free (1636). Adapters never log in or pa
 | Lehigh County | 42077 | Court cases | `pa.lehigh.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Luzerne County | 42079 | Parcels / owners | `pa.luzerne.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mercer County | 42085 | Parcels / owners | `pa.mercer.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mercer County | 42085 | Sales / transfers | `pa.mercer.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Parcels / owners | `pa.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Sales / transfers | `pa.montgomery.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Montgomery County | 42091 | Court cases | `pa.montgomery.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -1357,6 +1360,13 @@ Cost model as the source rows state it: free (1636). Adapters never log in or pa
 | York County | 42133 | Parcels / owners | `pa.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Sales / transfers | `pa.york.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Court cases | `pa.york.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
+
+## PR
+
+| County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 72 | Parcels / owners | `pr.bayamon.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Bayamón Municipio | 72021 | Sales / transfers | `pr.bayamon.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 
 ## RI
 

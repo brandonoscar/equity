@@ -16,11 +16,11 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 152 | 17 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 405 | 44 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 408 | 45 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 93 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
-| 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
+| 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 52 | 2 | — |
 | 16 | `charged_off_business_loans` Charged-off business loans | yes | 3 | 1 | 2 | — |
 | 17 | `government_receivables` Government receivables | yes | 18 | 15 | 2 | — |
 | 18 | `patents_trademarks` Patents and trademarks | no source yet | 0 | 0 | 1 | — |
@@ -142,8 +142,8 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.santa_cruz.property_sales`, `co.adams.property_sales`, `co.boulder.recorded_documents`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.saguache.property_sales`, `co.san_miguel.sales_documents`, `co.statewide.last_sale` and 118 more | AL, AZ, CO, CT, DC, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, NC, ND, NE, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.santa_cruz.property_sales`, `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index` and 390 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.santa_cruz.property_sales`, `co.adams.property_sales`, `co.boulder.recorded_documents`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.saguache.property_sales`, `co.san_miguel.sales_documents`, `co.statewide.last_sale` and 121 more | AL, AZ, CO, CT, DC, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, NC, ND, NE, NJ, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.santa_cruz.property_sales`, `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index` and 393 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 
@@ -190,7 +190,7 @@ A judgment past its confirmed time limit in a state whose confirmed rule allows 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `expired_in_renewable_state` | gate_block | ok | — | CA, FL, GA, IA, IL, MI, NY, OH, PA, TX, UT |
-| `renewal_seen` | gate_block | ok | — | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `renewal_seen` | gate_block | ok | — | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, PR, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 
 States whose config/sol.yaml renewable is null are not selected by expired_in_renewable_state (TODO(Brandon) per state). Whether a lapsed lien can still be revived is a legal question; the rule lists the dates and the state's confirmed rule only.
 

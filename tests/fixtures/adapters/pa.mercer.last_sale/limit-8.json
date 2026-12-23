@@ -1,0 +1,62 @@
+{
+ "layer": "https://services1.arcgis.com/SYHqSXDZS8JuIyMg/arcgis/rest/services/MercerParcels_SurfaceOwners/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_REFERENCE": "65DR -487  ",
+   "LAST_SALE_DATE": "1964-10-21",
+   "LAST_SALE_PRICE": 200,
+   "OBJECTID": 5,
+   "PARCEL_ID": "01 111 001"
+  },
+  {
+   "DEED_REFERENCE": "2015 -07719",
+   "LAST_SALE_DATE": "2015-08-05",
+   "LAST_SALE_PRICE": 1,
+   "OBJECTID": 6,
+   "PARCEL_ID": "01 111 002"
+  },
+  {
+   "DEED_REFERENCE": "2015 -07720",
+   "LAST_SALE_DATE": "2020-03-06",
+   "LAST_SALE_PRICE": 1,
+   "OBJECTID": 7,
+   "PARCEL_ID": "01 111 002 001"
+  },
+  {
+   "DEED_REFERENCE": "2024 -02576",
+   "LAST_SALE_DATE": "2024-04-11",
+   "LAST_SALE_PRICE": 365000,
+   "OBJECTID": 8,
+   "PARCEL_ID": "01 124 001"
+  },
+  {
+   "DEED_REFERENCE": "2009 -10251",
+   "LAST_SALE_DATE": "2009-09-18",
+   "LAST_SALE_PRICE": 543510,
+   "OBJECTID": 9,
+   "PARCEL_ID": "01 124 002"
+  },
+  {
+   "DEED_REFERENCE": "88DR -1145 ",
+   "LAST_SALE_DATE": "1988-01-07",
+   "LAST_SALE_PRICE": 30000,
+   "OBJECTID": 10,
+   "PARCEL_ID": "01 124 002 001"
+  },
+  {
+   "DEED_REFERENCE": "2009 -11249",
+   "LAST_SALE_DATE": "2009-10-13",
+   "LAST_SALE_PRICE": 36000,
+   "OBJECTID": 11,
+   "PARCEL_ID": "01 124 003"
+  },
+  {
+   "DEED_REFERENCE": "2021 -05141",
+   "LAST_SALE_DATE": "2021-04-21",
+   "LAST_SALE_PRICE": 10,
+   "OBJECTID": 12,
+   "PARCEL_ID": "01 124 003 001"
+  }
+ ],
+ "where": "(PARCEL_ID IS NOT NULL AND LAST_SALE_DATE <> DATE '2000-01-01')"
+}
