@@ -64,7 +64,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | PA | `pa.philadelphia.rtt` | Philadelphia | every document (realty transfer tax) | per adapter | not counted | grantor, grantee | `PA` |
 | PA | `pa.allegheny.property_sales` | Allegheny County | every deed | 2012 on | 508,924 | none | `PA-ALLEGHENY` |
 | NE | `ne.richardson.property_sales` | Richardson County | every sale | Oct 2023 to Feb 2026 | 330 | seller, buyer | `NE-COUNTIES` |
-| PR | `pr.bayamon.property_sales` | Bayamon, Puerto Rico | latest sale | 1908 on | 53,744 (40,760 priced) | seller, buyer | `PR` |
+| PR | `pr.bayamon.property_sales` | Bayamon, Puerto Rico | latest sale | 1928 on | 52,635 (37,703 above $1) | seller, buyer | `PR` |
 | NC | `nc.haywood.property_sales` | Haywood County | qualified sales | 2018 to 2020 | 4,839 (4,828 priced) | none | `NC` |
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every sale | most from 1995 on | 100,659 (83,797 sales, one row per parcel) | seller, buyer | `SD` |
