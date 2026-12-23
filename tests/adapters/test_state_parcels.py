@@ -816,6 +816,30 @@ def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
     assert sorted(r["parcel_uid"] for t, r in out if t == "parcel") == ["54061-G-7", "54061-P-8"]
 
 
+def test_match_reads_an_id_in_another_sources_form(tmp_path: Path) -> None:
+    fields = {"parcel_id": {"match": "ACCT", "pattern": "R0*([1-9][0-9]*)U?"}, "owner1": "OWN"}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert "ACCT" in cls.fields
+    rows = [{"OID": 1, "ACCT": "R000012345", "CO": "061", "OWN": "A"},
+            {"OID": 2, "ACCT": " R269207 ", "CO": "061", "OWN": "B"},
+            {"OID": 3, "ACCT": "R000097118U", "CO": "061", "OWN": "C"},
+            {"OID": 4, "ACCT": "M000012346", "CO": "061", "OWN": "D"},  # no match: no parcel
+            {"OID": 5, "ACCT": "R0000123456X", "CO": "061", "OWN": "E"},  # not a full match
+            {"OID": 6, "ACCT": None, "CO": "061", "OWN": "F"}]  # fmt: skip
+    out = _rows(cls, rows)
+    uids = sorted(r["parcel_uid"] for t, r in out if t == "parcel")
+    assert uids == ["54061-12345", "54061-269207", "54061-97118"]
+    for spec, msg in (
+        ({"match": "ACCT"}, "needs a field and a pattern"),
+        ({"match": "", "pattern": "(x)"}, "needs a field and a pattern"),
+        ({"match": "ACCT", "pattern": "R0*[0-9]+"}, "exactly one group"),
+        ({"match": "ACCT", "pattern": "(R)(0*)"}, "exactly one group"),
+        ({"match": "ACCT", "pattern": "(R"}, r"parcel_id\.pattern:"),
+    ):
+        with pytest.raises(StateConfigError, match=msg):
+            load_config(_cfg(tmp_path, fields={"parcel_id": spec}))
+
+
 def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     from equity.adapters.liens import BOROUGHS
     from equity.adapters.state_parcels import NYC_SWIS, nyc_parcel_id

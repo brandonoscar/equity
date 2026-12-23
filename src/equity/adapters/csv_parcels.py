@@ -11,6 +11,12 @@ config as one of these:
                              # (omit for a plain CSV)
     encoding: utf-8-sig      # default utf-8-sig (a byte-order mark is dropped)
     delimiter: "\\t"          # exactly one character, default ',' ("\\t": tab-delimited)
+    quoting: none            # quotes are plain text, never field delimiters (default: CSV
+                             # quoting; 'none' for files with stray quotes, e.g. '"REVOCABLE')
+    join:                    # columns from another member of the same zip (same encoding,
+      member: sales.tab      #   delimiter and quoting), matched on the mapped parcel_id
+      key: parcel_id         #   (after any {match} form) = the member's key column; the
+      columns: [instr_cd]    #   first row of a key wins, an unmatched parcel gets blanks
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -53,6 +59,7 @@ from equity.adapters.state_parcels import (
     StateConfig,
     StateConfigError,
     StateParcelAdapter,
+    _text,
     load_config,
 )
 from equity.config import CONFIG_DIR
@@ -62,12 +69,21 @@ ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
 _KEYS = frozenset(
-    {"member", "encoding", "delimiter", "exclude_prefix", "null_values", "slice_rows"}
-)
+    {"member", "encoding", "delimiter", "quoting", "join", "exclude_prefix", "null_values",
+     "slice_rows"}
+)  # fmt: skip
+_QUOTING = ("minimal", "none")
 
 
 class CsvParcelError(RuntimeError):
     pass
+
+
+@dataclass(frozen=True)
+class CsvJoin:
+    member: str
+    key: str
+    columns: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -76,6 +92,8 @@ class CsvParcelConfig:
     member: str | None
     encoding: str
     delimiter: str
+    quote_none: bool  # csv.quoting: none
+    join: CsvJoin | None
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
@@ -114,15 +132,40 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     delimiter = spec.get("delimiter", ",")
     if not (isinstance(delimiter, str) and len(delimiter) == 1):
         raise StateConfigError(f"{path.name}: csv.delimiter must be exactly one character")
+    quoting = spec.get("quoting", "minimal")
+    if quoting not in _QUOTING:
+        raise StateConfigError(f"{path.name}: csv.quoting is minimal or none")
     return CsvParcelConfig(
         base=base,
         member=None if member is None else str(member),
         encoding=str(spec.get("encoding", "utf-8-sig")),
         delimiter=delimiter,
+        quote_none=quoting == "none",
+        join=_join(path.name, spec.get("join"), member, base),
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
     )
+
+
+def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | None:
+    if spec is None:
+        return None
+    if member is None:
+        raise StateConfigError(f"{name}: csv.join reads another member of the zip: set member")
+    if not isinstance(spec, dict) or set(spec) != {"member", "key", "columns"}:
+        raise StateConfigError(f"{name}: csv.join needs exactly member, key and columns")
+    other, key, columns = spec["member"], spec["key"], spec["columns"]
+    if not (isinstance(other, str) and other.strip() and "/" not in other and other != member):
+        raise StateConfigError(f"{name}: csv.join.member is another file name, without folders")
+    if not (isinstance(key, str) and key.strip()):
+        raise StateConfigError(f"{name}: csv.join.key is a column name")
+    if not (isinstance(columns, list) and columns and all(isinstance(c, str) for c in columns)):
+        raise StateConfigError(f"{name}: csv.join.columns lists column names")
+    unmapped = sorted(set(columns) - set(base.source_fields))
+    if unmapped:
+        raise StateConfigError(f"{name}: csv.join.columns not mapped in fields: {unmapped}")
+    return CsvJoin(other, key, tuple(columns))
 
 
 class CsvParcelAdapter(StateParcelAdapter):
@@ -147,12 +190,17 @@ class CsvParcelAdapter(StateParcelAdapter):
         return tuple(f for f in self.fields if f != ROW)
 
     @property
+    def _joined(self) -> frozenset[str]:
+        join = self.csv_config.join
+        return frozenset(join.columns) if join else frozenset()
+
+    @property
     def _required(self) -> frozenset[str]:
-        return frozenset(self._columns) | set(self.csv_config.exclude_prefix)
+        return (frozenset(self._columns) - self._joined) | set(self.csv_config.exclude_prefix)
 
     # -- reading the file ---------------------------------------------------------------
-    def _member_name(self, zf: zipfile.ZipFile) -> str:
-        want = self.csv_config.member
+    def _member_name(self, zf: zipfile.ZipFile, want: str | None = None) -> str:
+        want = want or self.csv_config.member
         names = [n for n in zf.namelist() if n.rsplit("/", 1)[-1] == want]
         if len(names) != 1:
             raise CsvParcelError(f"{self.config.layer_url}: {len(names)} members named {want}")
@@ -168,12 +216,13 @@ class CsvParcelAdapter(StateParcelAdapter):
                 raise CsvParcelError(f"HTTP {resp.status} from {resp.url}") from None
             return zipfile.ZipFile(io.BytesIO(resp.content))
 
-    def _read(self, prefix: int | None = None) -> tuple[bytes, datetime]:
+    def _read(self, prefix: int | None = None, member: str | None = None
+              ) -> tuple[bytes, datetime]:  # fmt: skip
         """The CSV's bytes (only about the first `prefix` bytes, cut after the last complete
-        line, when given) and when they were retrieved."""
+        line, when given) and when they were retrieved; `member`: another zip member."""
         url = self.config.layer_url
         if self.csv_config.member is not None:
-            with self._zip() as zf, zf.open(self._member_name(zf)) as f:
+            with self._zip() as zf, zf.open(self._member_name(zf, member)) as f:
                 data = f.read() if prefix is None else f.read(prefix)
             at = self.client.now()
         else:
@@ -211,18 +260,47 @@ class CsvParcelAdapter(StateParcelAdapter):
         tmp.replace(cached)
         return data, at
 
-    def _header(self, reader: Iterator[list[str]]) -> list[str]:
+    def _header(self, reader: Iterator[list[str]], required: frozenset[str] | None = None,
+                where: str = "the file") -> list[str]:  # fmt: skip
         header = [h.strip() for h in next(reader, [])]
-        missing = sorted(self._required - set(header))
+        missing = sorted((self._required if required is None else required) - set(header))
         if missing:
-            raise CsvParcelError(f"{self.source_id}: columns missing from the file: {missing}")
+            raise CsvParcelError(f"{self.source_id}: columns missing from {where}: {missing}")
         return header
 
-    def _rows(self, data: bytes) -> list[dict[str, str]]:
+    def _reader(self, text: str) -> Iterator[list[str]]:
+        cfg = self.csv_config
+        stream = io.StringIO(text, newline="")
+        if cfg.quote_none:
+            return csv.reader(stream, delimiter=cfg.delimiter, quoting=csv.QUOTE_NONE)
+        return csv.reader(stream, delimiter=cfg.delimiter)
+
+    def _join_required(self, join: CsvJoin) -> frozenset[str]:
+        return frozenset((*join.columns, join.key))
+
+    def _join_table(self) -> dict[str, dict[str, str]]:
+        """The join member's columns by key (the first row of a key wins)."""
+        join = self.csv_config.join
+        if join is None:
+            return {}
+        data, _ = self._read(member=join.member)
+        reader = self._reader(data.decode(self.csv_config.encoding))
+        header = self._header(reader, self._join_required(join), join.member)
+        at = {h: i for i, h in reversed(list(enumerate(header)))}
+        table: dict[str, dict[str, str]] = {}
+        for rec in reader:
+            cells = {c: rec[at[c]] if at[c] < len(rec) else "" for c in (join.key, *join.columns)}
+            key = cells.pop(join.key).strip()
+            if key:
+                table.setdefault(key, cells)
+        return table
+
+    def _rows(self, data: bytes, table: Mapping[str, Mapping[str, str]] | None = None
+              ) -> list[dict[str, str]]:  # fmt: skip
         """Kept rows, mapped columns only, in file order. Blank lines and excluded rows are
-        dropped; `_row` stays the record's index in the file either way."""
-        text = data.decode(self.csv_config.encoding)
-        reader = csv.reader(io.StringIO(text, newline=""), delimiter=self.csv_config.delimiter)
+        dropped; `_row` stays the record's index in the file either way. With a join table,
+        each row gets the joined columns of its parcel id (blank when it has none)."""
+        reader = self._reader(data.decode(self.csv_config.encoding))
         header = self._header(reader)
         at = {h: i for i, h in reversed(list(enumerate(header)))}  # first column of a name
 
@@ -238,7 +316,11 @@ class CsvParcelAdapter(StateParcelAdapter):
                 continue
             if any(cell(rec, col).strip().upper().startswith(pre) for col, pre in exclude):
                 continue
-            row = {c: cell(rec, c) for c in self._columns}
+            row = {c: cell(rec, c) for c in self._columns if c not in self._joined}
+            if table is not None:
+                pid = _text(self._get(row, "parcel_id"))
+                found = table.get(pid, {}) if pid is not None else {}
+                row.update({c: found.get(c, "") for c in self._joined})
             row[ROW] = str(n)
             rows.append(row)
         return rows
@@ -266,11 +348,11 @@ class CsvParcelAdapter(StateParcelAdapter):
         index, slices = int(p.get("slice", "0")), int(p.get("slices", "1"))
         if "limit" in p:
             data, at = self._read(FIXTURE_BYTES)
-            rows = self._rows(data)[: int(p["limit"])]
+            rows = self._rows(data, self._join_table())[: int(p["limit"])]
             start, stop = 0, len(rows)
         else:
             data, at = self._file(int(p["bytes"]) if "bytes" in p else None)
-            rows = self._rows(data)
+            rows = self._rows(data, self._join_table())
             start, stop = len(rows) * index // slices, len(rows) * (index + 1) // slices
             rows = rows[start:stop]
             if index == slices - 1:
@@ -286,9 +368,12 @@ class CsvParcelAdapter(StateParcelAdapter):
         """Live: the file (the zip member) is there and its header has every mapped column."""
         try:
             data, _ = self._read(HEAD_BYTES)
-            text = data.decode(self.csv_config.encoding, "replace")
-            rows = csv.reader(io.StringIO(text, newline=""), delimiter=self.csv_config.delimiter)
-            self._header(iter(rows))
+            self._header(self._reader(data.decode(self.csv_config.encoding, "replace")))
+            join = self.csv_config.join
+            if join is not None:
+                head, _ = self._read(HEAD_BYTES, join.member)
+                reader = self._reader(head.decode(self.csv_config.encoding, "replace"))
+                self._header(reader, self._join_required(join), join.member)
         except (CsvParcelError, ValueError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
             return HealthReport(self.source_id, False, self.client.now(), repr(exc))
         return HealthReport(self.source_id, True, self.client.now(), "ok",

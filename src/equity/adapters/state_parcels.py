@@ -12,7 +12,10 @@ Config keys (see config/states/README.md):
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
-           or {first_of: [fields]} (the first non-empty one);
+           or {first_of: [fields]} (the first non-empty one)
+           or {match: field, pattern: regex} (the regex's one group when the whole value
+           matches, else nothing: e.g. pattern 'R0*([1-9][0-9]*)' reads account 'R000012345'
+           as the id '12345' another source uses);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -329,6 +332,8 @@ class StateConfig:
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
+        names |= {str(v["match"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "match" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in _DATE_FORMS if k in v}  # fmt: skip
         for i in range(self.layer_count):
@@ -401,6 +406,8 @@ def load_config(path: Path) -> StateConfig:
     for canonical, spec in data["fields"].items():
         if isinstance(spec, dict) and "lookup" in spec:
             _check_lookup(path.name, canonical, spec)
+        if isinstance(spec, dict) and "match" in spec:
+            _check_match(path.name, canonical, spec)
     deed_types = _deed_types(path.name, data)
     _check_location(path.name, data)
     _check_deed_date(path.name, data["fields"].get("deed_date"))
@@ -596,6 +603,18 @@ def _check_lookup(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
     keys = [_code(k) for k in codes]
     if None in keys or len(set(keys)) != len(keys):
         raise StateConfigError(f"{name}: fields.{canonical}.codes has a blank or repeated code")
+
+
+def _check_match(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
+    pattern = spec.get("pattern")
+    if not (isinstance(spec["match"], str) and spec["match"] and isinstance(pattern, str)):
+        raise StateConfigError(f"{name}: fields.{canonical}.match needs a field and a pattern")
+    try:
+        groups = re.compile(pattern).groups
+    except re.error as exc:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern: {exc}") from exc
+    if groups != 1:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern needs exactly one group")
 
 
 def _money(value: Any) -> str | None:
@@ -867,6 +886,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # Fallback columns: the first non-empty one (e.g. a district id that a compiled
             # layer leaves blank in some counties and carries in another column).
             return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
+        if isinstance(spec, dict) and "match" in spec:
+            # One source's id in another's form (Johnson CAD account 'R000012345' is StratMap
+            # PROP_ID '12345'): the pattern's group when the whole value matches, else None.
+            raw = _text(attrs.get(str(spec["match"])))
+            m = re.fullmatch(str(spec["pattern"]), raw) if raw is not None else None
+            return m.group(1) if m else None
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:

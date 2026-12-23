@@ -1,0 +1,116 @@
+# Johnson County, TX parcels: the Central Appraisal District of Johnson County's 2026 certified
+# appraisal roll, a zip of 12 tab-delimited files on the district's Downloads page
+# (https://johnsoncad.com/downloads/, '2026 Certified Records', 'Certified Appraisal Records
+# last updated 08-10-2026'). Read by src/equity/adapters/csv_parcels.py from externalnal.tab
+# (one row per account: owner, mailing, situs, values), with three columns of externalsale.tab
+# (one row per parcel: the district's last instrument and its type) joined on the parcel id.
+# The other 10 members (buildings, land, exemptions, legal, owners, dates...) are not read.
+# The zip's file name (BATCH_896.all_.zip) is not dated: point layer_url at next year's file.
+#
+# Why a separate source: StratMap 2026 already has Johnson's 102,383 polygons with owners and
+# values, keyed on PROP_ID = this file's ACCOUNT without its letter and leading zeros
+# ('R000012345' -> '12345', the {match} form below; the file's short accounts 'R269207' read
+# '269207', StratMap's form too). parcel_uid (48251-<id>) is then the same in both: 101,761 of
+# the 102,901 parcel ids here are StratMap PROP_IDs (2026-12-23). This source adds what
+# StratMap lacks: each parcel's last recorded deed, linked to the parcel.
+#
+# Checked 2026-12-23: externalnal.tab has 111,072 rows, 108,508 distinct ACCOUNTs: 102,903 real
+# property 'R' accounts and 5,605 'M' accounts (mobile homes on someone's land; dropped by
+# exclude_prefix: 3,905 of their stripped ids equal an R account's). 2,520 R accounts have two
+# to four rows (one per building; same owner, the values differ on 22): the first row is kept.
+# Five accounts end in 'U' ('R000105537U'; their base accounts do not exist): the U is dropped,
+# as StratMap does (105537 is a PROP_ID). Two short accounts read the same as a long one
+# (R21037 and R000021037, R20102 and R000020102; StratMap's 21037 and 20102 are the long ones,
+# by GEO_ID): the long account comes first in the file and wins; the 2 short ones are lost.
+#
+# Deeds: externalnal.tab's RECD DATE (MM/DD/YYYY) and INSTRUMENT NUM carry no document type,
+# and the district's last instrument is often not a deed (affidavits, wills, decrees, plats,
+# its own notes such as '**U DEED REF'). externalsale.tab has the same instrument with the
+# district's type code (instr_cd, cut to 10 characters, no published code table) and an ISO
+# sale_date; it agrees with RECD DATE on all but 1 of 77,273 parcels compared and with
+# INSTRUMENT NUM on 98.5% (where they differ, INSTRUMENT NUM is the stale one: '2020-31011'
+# dated 2023-01-26). So the deed comes wholly from externalsale.tab (100,987 of the 102,903 R
+# accounts have a row), and only codes that plainly name a deed are kept. Codes on the joined
+# accounts (2026-12-23):
+#   kept types 77,937: WARRANTY D 71,922, WARRANTY 2,924, DEED RESV 1,110, QUIT CLAIM 875,
+#     GIFT DEED 507, DEED WITHO 493, OWELTY DEE 98, DEED LIEU 8
+#   dropped 23,050: UNASSIGNED 9,682, APPRAISAL 3,040, TRANSFER O 1,608, CORRECTION 1,559,
+#     PROPERTY O 1,498, blank 1,272, AFFIDAVIT 1,228, OTHER 785, PROBATED W 425, ADMINISTRA 388,
+#     DIVORCE DE 372, SUBSTITUTE 294, AGENT 278, CONSTABLES 156, PARTITION 101, CONTRACT F 84,
+#     DEATH CERT 45, CONTRACT O 38, MASTER OWN 35, LADY 34, MARRIAGE L 34, COLLECTORS 22,
+#     SHERIFF'S 19, MOA 15, ...: cut-off codes whose document is not certain (TRANSFER O,
+#     SUBSTITUTE, CONSTABLES, SHERIFF'S, PARTITION, LADY...) are dropped, not guessed.
+# instr_num is stored as written when it is one clerk number (deed_number_pattern): 'YYYY-N',
+# a plain number or volume/page 'V/P'. Of the kept types, about 8,800 have none: blank 7,803
+# (older deeds with only or_book/or_page, not mapped: those columns mix in notes such as
+# '**U DEED I'), district notes ('**U DEED REF') about 590, other counties' numbers
+# ('D201305568', Tarrant style) 83, several numbers or extra words ('2021-1 & 2') about 330.
+# Written: 69,070 deeds (WARRANTY D 63,397, WARRANTY 2,914, DEED RESV 1,088, QUIT CLAIM 749,
+# GIFT DEED 446, DEED WITHO 382, OWELTY DEE 86, DEED LIEU 8; 'YYYY-N' 35,177, plain 31,059,
+# 'V/P' 2,834), dated 1901-05-21 to 2026-12-08.
+# Dates: sale_date 1900-01-01 (527 rows, mostly untyped) is the district's placeholder (below
+# deed_date_min; 4 deeds dated 1880-1899 go with it). 54 kept-type dates are after the fetch
+# (typos such as 4202-01-07): no date. January 1 of other years is on 2,250 joined rows, 2,119
+# of them UNASSIGNED plat entries; no recording happens on New Year's Day (the file has none on
+# 7/4 or 12/25 and 166 on 1/2), and the 3 same-year numbers dated 1/1 are mid- to late-year
+# (3833, 27302, 34797), so these look like placeholders. TODO(Brandon): 29 written deeds carry
+# a 1/1 date (2001: 9, 2019: 5, 2010/2018/2021/2025: 2 each, 7 other years: 1 each); they are
+# kept as written, since the district does not say so and dropping them needs a day-of-year rule.
+#
+# Not mapped: NAME2 (15,074 entries, 1,691 care-of lines), SITUS STREET SFX (holds numbers, not
+# suffixes), SITUS UNIT, the agent block, YEAR_BUILT and areas, APPRAISED VAL (after the caps),
+# ASSESSED VALUE and the taxing-unit values. SITUS STREET NUM is '0' on 901 rows (kept as
+# published: the line reads '0 <street>'). No homestead code in this member (exemptions are in
+# externalexemptions.tab).
+source_id: tx.johnson.parcels
+state: TX
+layer_url: "https://johnsoncad.com/wp-content/uploads/2026/08/BATCH_896.all_.zip"
+order_by: _row                 # a duplicated account's first row wins
+min_interval_s: 1.0
+county: {constant: "251"}      # FIPS 48251
+csv:
+  member: externalnal.tab
+  delimiter: "\t"
+  quoting: none                # externalsale.tab has stray quotes ('"REVOCABLE' in or_book)
+  exclude_prefix:
+    ACCOUNT: [M]               # mobile home accounts (not land parcels)
+  join:
+    member: externalsale.tab
+    key: parcel_id             # the stripped id ('12345'), as fields.parcel_id reads ACCOUNT
+    columns: [instr_cd, sale_date, instr_num]
+fields:
+  parcel_id: {match: ACCOUNT, pattern: "R0*([1-9][0-9]*)U?"}   # = StratMap PROP_ID
+  owner1: NAME
+  mail_line1: MAIL ADDRESS LINE 1
+  mail_line2: MAIL ADDRESS LINE 2
+  mail_city: MAIL CITY
+  mail_state: MAIL STATE
+  mail_zip: MAIL ZIP
+  situs_line1: [SITUS STREET NUM, SITUS STREET NAME]   # number and street ('5708' 'CR 605')
+  situs_city: SITUS CITY
+  land_value: LAND MKT VALUE
+  bldg_value: TOTAL BUILDING VALUE   # BUILDING_VALUE + EXTRA FEATURE VALUE
+  total_value: MKT VAL
+  tax_year: {const: 2026}      # the 2026 certified roll (no year column)
+  land_use_code: PARCEL USE CD # Comptroller state property category (A1, C3, E1...)
+  deed_number: instr_num
+  deed_date: sale_date         # ISO 'YYYY-MM-DD 00:00:00.000'
+  deed_type: instr_cd
+deed_types:
+  "WARRANTY D": [DEED, "Warranty deed (code WARRANTY D)"]
+  "WARRANTY": [DEED, "Warranty deed (code WARRANTY)"]
+  "DEED RESV": [DEED, "Deed with reservation (code DEED RESV)"]
+  "QUIT CLAIM": [DEED, "Quitclaim deed"]
+  "GIFT DEED": [DEED, "Gift deed"]
+  "DEED WITHO": [DEED, "Deed without warranty (code DEED WITHO)"]
+  "OWELTY DEE": [DEED, "Owelty deed (code OWELTY DEE)"]
+  "DEED LIEU": [DEED, "Deed in lieu of foreclosure (code DEED LIEU)"]
+deed_number_pattern: "[0-9]+([-/][0-9]+)?"   # one clerk number: 'YYYY-N', 'N' or volume/page 'V/P'
+deed_date_min: "1900-01-02"    # 1900-01-01 is the district's placeholder
+value_basis: "MKT VAL = Johnson CAD 2026 certified market value, stored as appraised total; LAND MKT VALUE and TOTAL BUILDING VALUE (building plus extra features) are its parts (they sum to MKT VAL on every kept row). APPRAISED VAL (after the homestead and circuit-breaker caps), ASSESSED VALUE, the productivity and common land values and the per-unit taxable values are not mapped. MKT VAL is 0 on 221 accounts. tax_year = 2026 from the file (the 2026 certified roll); Texas appraises as of January 1."
+terms:
+  url: https://johnsoncad.com/downloads/
+  summary: "Central Appraisal District of Johnson County Downloads page: '2026 Certified Records' (zip of tab-delimited files, 45.0 MB), free, no login; 'The dataset includes property account information and values as certified by the Central Appraisal District of Johnson County in accordance with the Texas Property Tax Code.' The only condition on the page is the GIS data's: 'intended for general reference and mapping purposes only ... Use of this data constitutes acceptance that the Central Appraisal District of Johnson County (JCAD) makes no warranty as to the accuracy or completeness of the data.' Home page: 'makes no warranty or guarantee concerning the accuracy or reliability of the content ... shall not be liable for errors'. Footer: '© 2026 Copyright Central Appraisal District of Johnson County'. No license, reuse, redistribution, commercial-use or automated-access clause and no paid tier (read 2026-12-23). johnsoncad.com/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the two members are read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

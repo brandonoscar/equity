@@ -235,9 +235,117 @@ def test_tab_delimiter_and_mdyyyy_deed_dates(tmp_path: Path) -> None:
     assert comma.csv_config.delimiter == "," and not comma.health().ok
 
 
+def _two_members() -> bytes:
+    """A main member keyed by account and a second member keyed by the stripped id, both
+    tab-delimited, with stray quotes that only quoting: none reads as plain text."""
+    nal = (
+        "ACCOUNT\tNAME\tMKT\r\n"
+        "R000000100\tANN LEE\t1000\r\n"
+        "R000000200\tBOB RAY\t2000\r\n"
+        "R000000200\tBOB RAY\t2000\r\n"  # a second building row
+        "M000000100\tMOBILE HOME\t50\r\n"  # excluded: same stripped id as R000000100
+        'R000000300\t"CAL" DOE\t3000\r\n'
+        "R000000400\tDEE FOX\t4000\r\n"  # no sale row
+    )
+    sale = (
+        "parcel_id\tinstr_cd\tor_book\tsale_date\tinstr_num\r\n"
+        '100\tWARRANTY D\t"REVOCABLE\t2022-09-29 00:00:00.000\t2022-123\r\n'
+        "200\tAFFIDAVIT \t\t2021-09-02 00:00:00.000\t2021-55\r\n"
+        "300\tWARRANTY D\t\t1900-01-01 00:00:00.000\t9\r\n"
+        "300\tQUIT CLAIM\t\t2020-01-02 00:00:00.000\t10\r\n"  # a repeated key: first wins
+        "999\tWARRANTY D\t\t2020-01-02 00:00:00.000\t11\r\n"  # no account
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("externalnal.tab", nal)
+        zf.writestr("externalsale.tab", sale)
+    return buf.getvalue()
+
+
+def _join_cfg(tmp_path: Path, **join: Any) -> Path:
+    spec = {"member": "externalnal.tab", "delimiter": "\t", "quoting": "none",
+            "exclude_prefix": {"ACCOUNT": ["M"]},
+            "join": {"member": "externalsale.tab", "key": "parcel_id",
+                     "columns": ["instr_cd", "sale_date", "instr_num"], **join}}  # fmt: skip
+    fields = {"parcel_id": {"match": "ACCOUNT", "pattern": "R0*([1-9][0-9]*)"}, "owner1": "NAME",
+              "total_value": "MKT", "tax_year": {"const": 2026}, "deed_number": "instr_num",
+              "deed_date": "sale_date", "deed_type": "instr_cd"}  # fmt: skip
+    return _cfg(tmp_path, csv=spec, layer_url=ZIP_URL, order_by="_row", fields=fields,
+                deed_types={"WARRANTY D": ["DEED", "Warranty deed"],
+                            "QUIT CLAIM": ["DEED", "Quitclaim deed"]},
+                deed_date_min="1900-01-02")  # fmt: skip
+
+
+def test_join_adds_another_members_columns_by_parcel_id(tmp_path: Path) -> None:
+    a = _adapter(_join_cfg(tmp_path), {ZIP_URL: _two_members()}, tmp_path)
+    assert a.csv_config.quote_none and a.health().ok
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["ACCOUNT"], r["instr_cd"], r["instr_num"]) for r in rows] == [
+        ("R000000100", "WARRANTY D", "2022-123"),
+        ("R000000200", "AFFIDAVIT ", "2021-55"),
+        ("R000000200", "AFFIDAVIT ", "2021-55"),
+        ("R000000300", "WARRANTY D", "9"),
+        ("R000000400", "", ""),
+    ]
+    assert rows[3]["NAME"] == '"CAL" DOE'  # quotes are plain text
+    out = list(a.normalize(a.fetch(FetchRequest())))
+    assert sorted(r.row["parcel_uid"] for r in out if r.table == "parcel") == [
+        "48349-100", "48349-200", "48349-300", "48349-400"]  # fmt: skip
+    inst = [(r.row["instrument_number"], r.row["recorded_on"], r.row["doc_type_raw"])
+            for r in out if r.table == "instrument"]  # fmt: skip
+    # the affidavit is not a listed type, 1900-01-01 is the placeholder, 400 has no sale
+    assert inst == [("2022-123", date(2022, 9, 29), "Warranty deed (type WARRANTY D)")]
+    limited = _attrs(a.fetch(FetchRequest({"limit": "2"})))
+    assert [r["instr_num"] for r in limited] == ["2022-123", "2021-55"]
+    # The join member's columns are checked by health and on fetch.
+    bad = _adapter(_join_cfg(tmp_path, key="PARCEL"), {ZIP_URL: _two_members()}, tmp_path)
+    assert not bad.health().ok and "externalsale.tab" in bad.health().detail
+    with pytest.raises(CsvParcelError, match=r"missing from externalsale\.tab: \['PARCEL'\]"):
+        bad.fetch(FetchRequest())
+
+
+def test_default_quoting_reads_a_stray_quote_as_the_start_of_a_field(tmp_path: Path) -> None:
+    path = _join_cfg(tmp_path)
+    spec = yaml.safe_load(path.read_text())
+    del spec["csv"]["quoting"]
+    path.write_text(yaml.safe_dump(spec))
+    a = _adapter(path, {ZIP_URL: _two_members()}, tmp_path)
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert rows[0]["instr_cd"] == "WARRANTY D" and rows[0]["instr_num"] == ""  # swallowed
+
+
 @pytest.mark.parametrize(
     ("csv", "over", "message"),
     [
+        ({"quoting": "all"}, {}, "minimal or none"),
+        ({"join": {"member": "b.tab", "key": "k", "columns": ["Name"]}}, {}, "set member"),
+        ({"member": "a.tab", "join": {"member": "b.tab", "key": "k"}}, {}, "exactly member"),
+        ({"member": "a.tab", "join": ["b.tab"]}, {}, "exactly member"),
+        (
+            {"member": "a.tab", "join": {"member": "a.tab", "key": "k", "columns": ["Name"]}},
+            {},
+            "another file name",
+        ),
+        (
+            {"member": "a.tab", "join": {"member": "d/b.tab", "key": "k", "columns": ["Name"]}},
+            {},
+            "another file name",
+        ),
+        (
+            {"member": "a.tab", "join": {"member": "b.tab", "key": " ", "columns": ["Name"]}},
+            {},
+            "key is a column name",
+        ),
+        (
+            {"member": "a.tab", "join": {"member": "b.tab", "key": "k", "columns": []}},
+            {},
+            "lists column names",
+        ),
+        (
+            {"member": "a.tab", "join": {"member": "b.tab", "key": "k", "columns": ["Other"]}},
+            {},
+            r"not mapped in fields: \['Other'\]",
+        ),
         ({"delimiter": ""}, {}, "exactly one character"),
         ({"delimiter": ",;"}, {}, "exactly one character"),
         ({"delimiter": 9}, {}, "exactly one character"),
