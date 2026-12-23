@@ -369,6 +369,7 @@ rules:
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              tx.denton.county_civil_judgments,
               tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments,
               tx.travis.jp_civil_judgments, tx.wise.civil_judgments]
     every_hours: 168

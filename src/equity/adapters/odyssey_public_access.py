@@ -75,7 +75,9 @@ COURTS_DIR = CONFIG_DIR / "courts_state"
 RULES = CONFIG_DIR / "odyssey_public_access.yaml"
 # The site answers from more than one server and now and then loses the session between two
 # requests (it returns the landing page): how often one step is tried again.
-SESSION_TRIES = 6
+# Seconds waited before each new try, so that a restarting server has time to come back.
+RETRY_WAIT_S = (0, 5, 15, 45, 120)
+SESSION_TRIES = len(RETRY_WAIT_S) + 1
 MAX_REDIRECTS = 8
 CASE_KINDS = frozenset({"money", "eviction", "tax", "foreclosure"})
 JUDGMENT_TYPES = frozenset({"money", "deficiency", "default", "consent", "other"})
@@ -446,6 +448,9 @@ class OdysseyPublicAccess(Adapter):
         self.client = client
         self._nodes: dict[str, str] = {}
         self._forms: dict[str, dict[str, str]] = {}
+        # The search now shown by the session, and the one that listed each case.
+        self._shown: tuple[str, str, date] | None = None
+        self._listed: dict[str, tuple[str, str, date]] = {}
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config.terms
@@ -507,9 +512,14 @@ class OdysseyPublicAccess(Adapter):
             self._forms[node] = hidden_fields(page)
         return self._forms[node]
 
+    def _lost_session(self, wait: float | None) -> None:
+        self._nodes, self._shown = {}, None  # opened again by the next search
+        if wait:
+            self.client.sleep(wait)
+
     def _search(self, node: str, name: str, day: date) -> list[dict[str, str]]:
         us = day.strftime("%m/%d/%Y")
-        for _ in range(SESSION_TRIES):
+        for wait in (*RETRY_WAIT_S, None):
             if not self._nodes:
                 self._open()
             form = self._form(node, name)
@@ -526,8 +536,10 @@ class OdysseyPublicAccess(Adapter):
                     if count != len(cases):
                         raise RuntimeError(f"{self.source_id}: {name} {day}: record count "
                                            f"{count}, {len(cases)} cases listed")  # fmt: skip
+                    self._shown = (node, name, day)
+                    self._listed.update((c["case_id"], self._shown) for c in cases)
                     return cases
-            self._nodes = {}  # the session was lost: open it again
+            self._lost_session(wait)
         raise RuntimeError(f"{self.source_id}: {name} {day}: no result list after "
                            f"{SESSION_TRIES} tries")  # fmt: skip
 
@@ -554,12 +566,17 @@ class OdysseyPublicAccess(Adapter):
         return list(found.values())
 
     def _case(self, case_id: str) -> str:
+        """A case page. The site opens a case only from the search that listed it: after a lost
+        session, or another search, any other page of the session answers with an error (Denton,
+        2026-12-23), so that search is sent again first."""
         url = f"{self.config.base_url}CaseDetail.aspx?CaseID={case_id}"
-        for _ in range(SESSION_TRIES):
+        for wait in (*RETRY_WAIT_S, None):
+            if self._shown != self._listed[case_id]:
+                self._search(*self._listed[case_id])
             page = self._get(url)
             if is_case_page(page):
                 return page
-            self._open()
+            self._lost_session(wait)
         raise RuntimeError(f"{self.source_id}: no case page after {SESSION_TRIES} tries: {url}")
 
     def _keep_event(self, label: str) -> bool:
@@ -581,7 +598,9 @@ class OdysseyPublicAccess(Adapter):
             listed[location] = len(cases)
             found.update((c["case_id"], c) for c in cases)
         kept: list[dict[str, Any]] = []
-        for case in sorted(found.values(), key=lambda c: int(c["case_id"])):
+        for case in sorted(  # one search's cases together, so that no search is repeated
+            found.values(), key=lambda c: (self._listed[c["case_id"]][0], int(c["case_id"]))
+        ):
             if case["type"] not in cfg.case_types:
                 skipped[case["type"]] += 1  # never opened
             elif self.rules.skip_statuses.search(case["status"].upper()):
@@ -590,6 +609,7 @@ class OdysseyPublicAccess(Adapter):
                 detail = parse_case(self._case(case["case_id"]))
                 detail["events"] = [e for e in detail["events"] if self._keep_event(e["label"])]
                 kept.append({**case, **detail})
+        kept.sort(key=lambda c: int(c["case_id"]))
         body = canonical_json({
             "day": day.isoformat(), "listed": listed,
             "skipped_types": dict(sorted(skipped.items())),

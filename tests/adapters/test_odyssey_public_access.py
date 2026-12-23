@@ -6,6 +6,7 @@ from __future__ import annotations
 import gzip
 import http.client
 import json
+import re
 import urllib.parse
 from collections.abc import Mapping
 from dataclasses import replace
@@ -135,16 +136,19 @@ ALL = [
 
 
 class Site:
-    """Loses the session once per entry of `lose` ('form', 'search' or 'case')."""
+    """Loses the session once per entry of `lose` ('form', 'search' or 'case'), and opens a
+    case only from the search that listed it, as the real site does."""
 
     def __init__(self, lists: Mapping[str, str], lose: tuple[str, ...] = ()) -> None:
         self.lists, self.lose = dict(lists), list(lose)
         self.reads: list[str] = []
         self.searches: list[dict[str, str]] = []
+        self.shown: set[str] = set()
 
     def _lost(self, step: str) -> bool:
         if step in self.lose:
             self.lose.remove(step)
+            self.shown = set()
             return True
         return False
 
@@ -152,6 +156,8 @@ class Site:
         if url.endswith("/robots.txt"):
             return 404, b"", "text/html"
         if "CaseDetail.aspx" in url and not self._lost("case"):
+            if url not in self.shown:
+                return 200, b"Public Access Error", "text/html"
             self.reads.append(url.rsplit("=", 1)[1])
             return 200, CASES[self.reads[-1]].encode(), "text/html"
         return 200, LANDING.encode(), "text/html"
@@ -166,7 +172,9 @@ class Site:
         if step == "form":
             return 200, FORM.encode(), "text/html"
         self.searches.append(fields)
-        return 200, self.lists[fields["NodeID"]].encode(), "text/html"
+        page = self.lists[fields["NodeID"]]
+        self.shown = {CFG.base_url + u for u in re.findall(r"CaseDetail[^\"']+", page)}
+        return 200, page.encode(), "text/html"
 
 
 CFG = opa.OdysseyConfig(
@@ -263,8 +271,10 @@ def test_a_list_at_the_cap_is_searched_court_by_court() -> None:
     lists = {"10,20": _results(ALL[:2]), "10": _results(ALL[:1]), "20": _results(ALL[1:2])}
     site = Site(lists)
     body = json.loads(_adapter(site, result_cap=2).fetch(DAY).content)
-    assert [s["NodeID"] for s in site.searches] == ["10,20", "10", "20"]
-    assert body["kept"] == 2
+    # Each court's search is sent again before its cases are opened: the site opens a case only
+    # from the search that listed it.
+    assert [s["NodeID"] for s in site.searches] == ["10,20", "10", "20", "10", "20"]
+    assert body["kept"] == 2 and len(site.reads) == 2
 
 
 def test_a_court_at_the_cap_or_courts_that_miss_a_case_are_refused() -> None:
@@ -285,6 +295,7 @@ def test_a_lost_session_is_opened_again_and_given_up_on_in_the_end() -> None:
     lists = {"10,20": _results(ALL[:1])}
     site = Site(lists, lose=("form", "search", "case"))
     assert json.loads(_adapter(site).fetch(DAY).content)["kept"] == 1
+    assert [s["NodeID"] for s in site.searches] == ["10,20"] * 2  # sent again before the case
     with pytest.raises(RuntimeError, match="no result list"):
         _adapter(Site(lists, lose=("form",) * opa.SESSION_TRIES)).fetch(DAY)
     with pytest.raises(RuntimeError, match="no case page"):
@@ -356,12 +367,13 @@ def test_event_names(label: str, event: str | None) -> None:
 def test_configs_and_rules_refuse_unknown_values(tmp_path: Path) -> None:
     paths = opa.config_paths()
     assert {p.name for p in paths} >= {"tx.denton.jp_civil_judgments.yaml"}
-    text = paths[0].read_text(encoding="utf-8")
+    path = next(p for p in paths if p.name == "tx.denton.jp_civil_judgments.yaml")
+    text = path.read_text(encoding="utf-8")
     other = tmp_path / "tx.other.yaml"
     other.write_text(text, encoding="utf-8")
     with pytest.raises(ValueError, match="must match the file name"):
         opa.load_config(other)
-    bad = tmp_path / paths[0].name
+    bad = tmp_path / path.name
     bad.write_text(text.replace("Small Claims: money", "Small Claims: gold"), encoding="utf-8")
     with pytest.raises(ValueError, match="gold"):
         opa.load_config(bad)

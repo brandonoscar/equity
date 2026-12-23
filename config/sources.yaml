@@ -76,6 +76,8 @@ pa.york.civil_judgments:
 # Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/
 # odyssey_public_access.py; terms in config/courts_state/<source_id>.yaml): one search per filing
 # day, then one page per case of a kept type. The portals state no rate.
+tx.denton.county_civil_judgments:
+  min_interval_s: 2.0
 tx.denton.jp_civil_judgments:
   min_interval_s: 2.0
 tx.montgomery.district_civil_judgments:

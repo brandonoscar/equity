@@ -62,6 +62,7 @@ sources:
   us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
+  tx.denton.county_civil_judgments: court_judgment       # Odyssey Public Access portals
   tx.denton.jp_civil_judgments: court_judgment       # Odyssey Public Access portals
   tx.montgomery.district_civil_judgments: court_judgment
   tx.travis.jp_civil_judgments: court_judgment

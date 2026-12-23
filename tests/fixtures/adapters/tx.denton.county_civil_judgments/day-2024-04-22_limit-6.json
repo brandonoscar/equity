@@ -1,0 +1,228 @@
+{
+ "cases": [
+  {
+   "case_id": "9000001",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "07/12/2024",
+     "label": "Case Non-Suited or Dismissed by Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/22/2024",
+   "number": "TEST-0001",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 491CFF",
+     "role": "Defendant"
+    },
+    {
+     "address": "3096 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 39F637",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Inactive: Disposed",
+   "type": "Other Contract"
+  },
+  {
+   "case_id": "9000002",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "01/15/2026",
+     "label": "Summary Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "04/22/2024",
+   "number": "TEST-0002",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER EDEACA LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER B3376F",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 82C706",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Active",
+   "type": "Debt/Consumer: Debt/Contract"
+  },
+  {
+   "case_id": "9000003",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "12/13/2024",
+     "label": "Agreed Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "04/22/2024",
+   "number": "TEST-0003",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 822FDB LLC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER C249D8",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER DD8328 LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Inactive: Disposed",
+   "type": "Debt/Consumer: Debt/Contract"
+  },
+  {
+   "case_id": "9000004",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "11/19/2026",
+     "label": "Case Dismissed"
+    }
+   ],
+   "events": [],
+   "filed": "04/22/2024",
+   "number": "TEST-0004",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 1F0D4C",
+     "role": "Defendant"
+    },
+    {
+     "address": "2829 TEST ST",
+     "city_state_zip": "TESTVILLE, TX 75000",
+     "name": "TESTOWNER 593A6E LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Inactive: Disposed",
+   "type": "Debt/Consumer: Debt/Contract"
+  },
+  {
+   "case_id": "9000005",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "05/15/2024",
+     "label": "Case Non-Suited or Dismissed by Plaintiff"
+    }
+   ],
+   "events": [],
+   "filed": "04/22/2024",
+   "number": "TEST-0005",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 054FFC",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER B58DEF LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Inactive: Disposed",
+   "type": "Debt/Consumer: Debt/Contract"
+  },
+  {
+   "case_id": "9000006",
+   "court": "County Court At Law #2",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "06/27/2024",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [
+    {
+     "date": "09/23/2024",
+     "label": "Release of Judgment"
+    }
+   ],
+   "filed": "04/22/2024",
+   "number": "TEST-0006",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 6C8CCE",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 1CAA88 LTD",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Inactive: Disposed",
+   "type": "Debt/Consumer: Debt/Contract"
+  }
+ ],
+ "day": "2024-04-22",
+ "kept": 6,
+ "listed": {
+  "------ All County Courts ------": 25
+ },
+ "skipped_statuses": {},
+ "skipped_types": {
+  "Appeal from a Lower Court": 2,
+  "Guardianship - Adult": 1,
+  "Independent Administration": 4,
+  "Motor Vehicle Accident": 2,
+  "Muniment of Title": 2,
+  "Occupational License": 1,
+  "Small Estate Proceedings": 2
+ }
+}
