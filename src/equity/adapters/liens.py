@@ -150,6 +150,13 @@ Config keys:
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
+  tabs                xlsx: a workbook with one tab per county, read as one list: {field (the
+                      row's tab name), header_row, only (the tabs to read), titles {field:
+                      regex of its column title}, require (fields every tab must have), swap
+                      {tab: [a, b]} (two titles printed over each other's column), split
+                      {tab: {field, pattern}} (one cell holding several values, by the
+                      pattern's named groups), blanks {field: regex} (placeholders read as
+                      blank)}. `banner` is the text above the titles
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
@@ -758,6 +765,52 @@ def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
     rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
     table = [[_cell_text(v) for v in row] for row in rows]
     return [r for r in table if any(c != "" for c in r)]
+
+
+def xlsx_tabs(content: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """The tabs `spec` names (config `tabs`), one per county, as one table: a header of the
+    tab name, the banner above the titles and the spec's fields, then every row that has a
+    value. A tab named in `only` but absent, or one with no bill or name column, raises: a
+    changed workbook must not load as an empty or shifted list."""
+    book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    tabs = {name.strip(): i for i, name in enumerate(book.sheet_names)}
+    titles = {str(f): re.compile(str(p), re.I) for f, p in spec["titles"].items()}
+    splits = spec.get("split") or {}
+    extra = [g for one in splits.values() for g in re.compile(str(one["pattern"])).groupindex]
+    fields = list(dict.fromkeys([*titles, *extra]))
+    blanks = {str(f): re.compile(str(p), re.I) for f, p in (spec.get("blanks") or {}).items()}
+    head = int(spec["header_row"])
+    out = [[str(spec["field"]), "banner", *fields]]
+    for tab in map(str, spec["only"]):
+        if tab not in tabs:
+            raise LienConfigError(f"the workbook has no tab {tab!r}")
+        sheet = book.get_sheet_by_index(tabs[tab]).to_python(skip_empty_area=False)
+        rows = [[_cell_text(v).strip() for v in row] for row in sheet]
+        banner = " ".join(c for r in rows[:head] for c in r if c)
+        at: dict[str, int] = {}
+        for i, title in enumerate(rows[head] if len(rows) > head else []):
+            name = next((f for f, rx in titles.items() if rx.search(title)), None)
+            if name is not None:
+                at.setdefault(name, i)
+        missing = [f for f in spec["require"] if f not in at]
+        if missing:
+            raise LienConfigError(f"tab {tab!r} has no column for {', '.join(missing)}")
+        swap = (spec.get("swap") or {}).get(tab)
+        if swap:  # two titles printed over each other's column
+            at[swap[0]], at[swap[1]] = at[swap[1]], at[swap[0]]
+        for row in rows[head + 1 :]:
+            got = {f: row[i] for f, i in at.items()}
+            if not any(got.values()):
+                continue
+            one = splits.get(tab)
+            m = re.fullmatch(str(one["pattern"]), got.get(one["field"], "")) if one else None
+            if m:
+                got.update({k: (v or "").strip() for k, v in m.groupdict().items()})
+            for f, rx in blanks.items():
+                if rx.fullmatch(got.get(f, "")):
+                    got[f] = ""
+            out.append([tab, banner, *(got.get(f, "") for f in fields)])
+    return out
 
 
 def xlsx_rows(content: bytes, sheet: int = 0, header_row: int = 0) -> list[dict[str, str]]:
@@ -1688,7 +1741,9 @@ class LienAdapter(Adapter):
         elif self.api in ("csv", *SEARCH_APIS):
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
-            table = xlsx_table(content, int(cfg.get("sheet", 0)))
+            tabs = cfg.get("tabs")
+            table = (xlsx_tabs(content, tabs) if tabs
+                     else xlsx_table(content, int(cfg.get("sheet", 0))))  # fmt: skip
             banner = " ".join(c for r in table[:head] for c in r if c)
         table = table[head:]
         as_of = cfg.get("as_of")

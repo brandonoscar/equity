@@ -437,6 +437,45 @@ def test_xlsx_reads_sheets_in_tab_order_and_dates_as_iso() -> None:
     assert excel_date("2024-07-05") == "2024-07-05"
 
 
+def test_xlsx_tabs_reads_one_tab_per_county() -> None:
+    from equity.adapters.liens import xlsx_tabs
+
+    head = ["BILL #", "PROPERTY OWNER NAME", "PROPERTY ADDRESS", "MAP #"]
+    book = _xlsx([], sheets=[
+        ("Adair ", [["Adair County 2025 Bills"], head, ["7", "TESTOWNER A", "0", "1-2"]]),
+        ("Hopkins", [["Hopkins County 2025 Bills"], head,
+                     ["8", "MAIN ST", "TESTOWNER B (NA)", "M-1"]]),
+        ("Hardin", [["Hardin County 2025 Bills"], [*head[:2], "Property Adress and Map"],
+                    ["9", "TESTOWNER C", "MAP ID:3-4. Subd:X   5 ELM"],
+                    ["10", "TESTOWNER D", "Subd:X   6 ELM"]]),
+        ("Boone", [["Boone County 2025 Bills"], head, ["11", "TESTOWNER E", "", ""]]),
+        ("Bad", [["Bad County"], ["BILL #", "NAME"], ["1", "TESTOWNER F"]]),
+    ])  # fmt: skip
+    spec = {
+        "field": "county", "header_row": 1, "only": ["Adair", "Hopkins", "Hardin"],
+        "titles": {"bill": "^bill", "owner": "owner", "place": "adress and map",
+                   "address": "address$", "parcel": "^map ?#$"},
+        "require": ["bill", "owner"], "swap": {"Hopkins": ["owner", "address"]},
+        "split": {"Hopkins": {"field": "owner", "pattern": r"(?P<owner>.*?)(?: \(NA\))?"},
+                  "Hardin": {"field": "place", "pattern":
+                             r"(?:MAP ID:(?P<parcel>\S+?)\. )?Subd:\w+ {2,}(?P<address>.*)"}},
+        "blanks": {"address": "0"},
+    }  # fmt: skip
+    rows = [dict(zip(t[0], r, strict=True)) for t in [xlsx_tabs(book, spec)] for r in t[1:]]
+    got = [(r["county"], r["bill"], r["owner"], r["address"], r["parcel"]) for r in rows]
+    assert got == [
+        ("Adair", "7", "TESTOWNER A", "", "1-2"),
+        ("Hopkins", "8", "TESTOWNER B", "MAIN ST", "M-1"),
+        ("Hardin", "9", "TESTOWNER C", "5 ELM", "3-4"),
+        ("Hardin", "10", "TESTOWNER D", "6 ELM", ""),
+    ]
+    assert rows[1]["banner"] == "Hopkins County 2025 Bills"
+    with pytest.raises(LienConfigError, match="no tab 'Clay'"):
+        xlsx_tabs(book, {**spec, "only": ["Clay"]})
+    with pytest.raises(LienConfigError, match="no column for owner"):
+        xlsx_tabs(book, {**spec, "only": ["Bad"]})
+
+
 def test_xlsx_cell_text() -> None:
     import datetime as dt
 
