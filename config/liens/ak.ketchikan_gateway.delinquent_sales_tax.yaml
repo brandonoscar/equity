@@ -44,7 +44,7 @@ parties:
   - {role: creditor, const: Ketchikan Gateway Borough, person_names: false}
 terms:
   url: https://www.kgbak.us/449/Sales-Taxes
-  summary: "Ketchikan Gateway Borough's delinquent sales tax list, a free PDF linked from its Sales Taxes page, no login, CAPTCHA or fee. No terms of use page was found (/site/disclaimer is a 404), so no term on automated access was found either way. www.kgbak.us/robots.txt allows /DocumentCenter/View/ and asks for a 10 second crawl delay."
+  summary: "Ketchikan Gateway Borough's delinquent sales tax list, a free PDF linked from its Sales Taxes page, no login, CAPTCHA or fee. No terms of use page was found (/site/disclaimer is a 404), so no term on automated access was found either way. www.kgbak.us/robots.txt allows /DocumentCenter/View/ and asks for a 10 second crawl delay. The site's copyright page (https://www.kgbak.us/site/copyright, read 2026-12-23) is the platform's general notice, all rights reserved, with nothing on automated access or bulk copying."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free

@@ -46,7 +46,7 @@ parcel: {kind: pin, field: geo_id, match: 'R[0-9]{10}', county_fips: "02150"}
 extra_pii: [owner]
 terms:
   url: https://kodiakak.us/site/copyright
-  summary: "Kodiak Island Borough's delinquent real property tax listing, a free PDF in the borough's Document Center on kodiakak.us, no login, CAPTCHA or fee. The Privacy Policy and Copyright Notices pages carry no text of their own and no terms of use page was found, so no term on automated access was found either way. kodiakak.us/robots.txt allows /DocumentCenter/View/ for all agents and in its AI-crawler group, with Crawl-delay: 10 (kept in config/sources.yaml)."
+  summary: "Kodiak Island Borough's delinquent real property tax listing, a free PDF in the borough's Document Center on kodiakak.us, no login, CAPTCHA or fee. The Privacy Policy and Copyright Notices pages carry no text of their own and no terms of use page was found, so no term on automated access was found either way. kodiakak.us/robots.txt allows /DocumentCenter/View/ for all agents and in its AI-crawler group, with Crawl-delay: 10 (kept in config/sources.yaml). The site's copyright page (https://kodiakak.us/site/copyright, read 2026-12-23) is the platform's general notice, all rights reserved, with nothing on automated access or bulk copying."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free

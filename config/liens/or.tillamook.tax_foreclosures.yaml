@@ -47,7 +47,7 @@ parcel: {kind: pin, field: account, county_fips: "41057"}
 extra_pii: [owner, entry]
 terms:
   url: https://www.tillamookcounty.gov/994/Real-Property-Tax-Foreclosure
-  summary: "Tillamook County OR's tax foreclosure lists, free PDFs linked from its Real Property Tax Foreclosure page, no login, CAPTCHA or fee. No terms of use page was found, so no term on automated access was found either way. www.tillamookcounty.gov/robots.txt allows the page and /DocumentCenter/View/ and asks for a 10 second crawl delay."
+  summary: "Tillamook County OR's tax foreclosure lists, free PDFs linked from its Real Property Tax Foreclosure page, no login, CAPTCHA or fee. No terms of use page was found, so no term on automated access was found either way. www.tillamookcounty.gov/robots.txt allows the page and /DocumentCenter/View/ and asks for a 10 second crawl delay. The site's copyright page (https://www.tillamookcounty.gov/site/copyright, read 2026-12-23) is the platform's general notice, all rights reserved, with nothing on automated access or bulk copying."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free

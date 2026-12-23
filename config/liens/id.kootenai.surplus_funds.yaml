@@ -41,7 +41,7 @@ parcel: {kind: pin, field: parcel_number, split: " & ", county_fips: "16055"}
 extra_pii: [former_owner]
 terms:
   url: https://kcgov.us/disclaimer
-  summary: "Kootenai County ID Treasurer's surplus funds list, a free PDF linked from its property tax sale page (kcgov.us/528), no login, CAPTCHA or fee. The disclaimer page carries only 'Please contact us for information about our website disclaimer', so no term on automated access was found either way. kcgov.us/robots.txt allows /DocumentCenter/View/, with Crawl-delay: 10 (kept in config/sources.yaml)."
+  summary: "Kootenai County ID Treasurer's surplus funds list, a free PDF linked from its property tax sale page (kcgov.us/528), no login, CAPTCHA or fee. The disclaimer page carries only 'Please contact us for information about our website disclaimer', so no term on automated access was found either way. kcgov.us/robots.txt allows /DocumentCenter/View/, with Crawl-delay: 10 (kept in config/sources.yaml). The site's copyright page (https://kcgov.us/site/copyright, read 2026-12-23) is the platform's general notice, all rights reserved, with nothing on automated access or bulk copying."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
