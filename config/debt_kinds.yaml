@@ -399,6 +399,11 @@ sources:
   tn.rhea.delinquent_taxes: tax_delinquency
   tn.sequatchie.delinquent_taxes: tax_delinquency
   tn.trousdale.delinquent_taxes: tax_delinquency
+  tn.clinton.city_delinquent_taxes: tax_delinquency
+  tn.dickson.city_delinquent_taxes: tax_delinquency
+  tn.etowah.city_delinquent_taxes: tax_delinquency
+  tn.lewisburg.city_delinquent_taxes: tax_delinquency
+  tn.loudon.city_delinquent_taxes: tax_delinquency
   tn.dunlap.city_delinquent_taxes: tax_delinquency
   tn.erwin.city_delinquent_taxes: tax_delinquency
   tn.martin.city_delinquent_taxes: tax_delinquency

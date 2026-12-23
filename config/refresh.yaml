@@ -201,7 +201,10 @@ rules:
             tn.rhea.delinquent_taxes, tn.sequatchie.delinquent_taxes, tn.trousdale.delinquent_taxes,
             tn.dunlap.city_delinquent_taxes, tn.erwin.city_delinquent_taxes,
             tn.martin.city_delinquent_taxes, tn.medina.city_delinquent_taxes,
-            tn.south_pittsburg.city_delinquent_taxes, tn.waverly.city_delinquent_taxes]
+            tn.south_pittsburg.city_delinquent_taxes, tn.waverly.city_delinquent_taxes,
+            tn.clinton.city_delinquent_taxes, tn.dickson.city_delinquent_taxes,
+            tn.etowah.city_delinquent_taxes, tn.lewisburg.city_delinquent_taxes,
+            tn.loudon.city_delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument
