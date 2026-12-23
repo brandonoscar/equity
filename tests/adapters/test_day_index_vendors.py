@@ -174,7 +174,6 @@ FACTORIES = (
     bnp.bis_namepick_adapters,
     mtw.mtcounty_webx_adapters,
     bd.bis_davidson_adapters,
-    ewb.eagleweb_liber_adapters,
     mr.missoula_research_adapters,
     ccs.ccs_asp_adapters,
     bp.burlington_press_adapters,
@@ -1889,6 +1888,13 @@ def test_eagleweb_liber_refuses_an_answer_it_cannot_read() -> None:
         _el_adapter(_el_row(1, "DEED", 979, filed="06/03/2025"), 1).search(DAY)
     with pytest.raises(di.SearchRefused, match="no row read"):
         _el_adapter("", 3).search(DAY)
+
+
+def test_muskegon_is_held_out_after_the_recaptcha() -> None:
+    assert ewb.eagleweb_liber_adapters() == ()
+    raw = yaml.safe_load((CONFIG_DIR / "recorders/mi.muskegon.recorder_index.yaml").read_text())
+    assert raw["enabled"] is False
+    assert "HELD: this site serves a CAPTCHA" in raw["terms"]["summary"]
 
 
 def test_eagleweb_liber_configs_name_a_known_style(monkeypatch: pytest.MonkeyPatch) -> None:

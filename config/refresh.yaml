@@ -622,8 +622,6 @@ publisher_updates:
   tn.shelby.recorder_index: null
   # BIS The Lookup, Kentucky layout (Henderson KY): no cadence checked yet.
   ky.henderson.recorder_index: null
-  # Tyler EagleWeb, liber and page rows (Muskegon MI): no cadence checked yet.
-  mi.muskegon.recorder_index: null
   # Missoula County Land Records Research (MT): no cadence checked yet.
   mt.missoula.recorder_index: null
   # Courthouse Computer Systems ASP land index (Surry NC): no cadence checked yet.

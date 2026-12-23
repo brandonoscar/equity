@@ -23,9 +23,16 @@
 #  - MESC LIEN is the state employment agency's (unemployment tax): TAX_LIEN_STATE; none in the
 #    sample, nor of the converted (CONV...) and USDA types.
 #  - amounts: the list has none. The document's own page has them but answered with a
-#    reCAPTCHA on 2026-12-23, so it is never opened and no amount is loaded.
+#    reCAPTCHA on 2026-12-23: see the hold below.
 #  - exclude_codes: vital, family and probate records are dropped before anything is stored.
+# HELD OUT on 2026-12-23: the site answered with a reCAPTCHA. After about 200 document pages
+# (viewDoc.jsp) opened by this adapter's first version, those pages asked for a reCAPTCHA
+# instead of the document. docs/sources/access-rulings.md: stop at a challenge and raise it.
+# No more requests go to muskegonrecords.com unless the owner allows reading the result lists
+# (which showed no challenge). Recorded days 2016-12-11 to 2017-01-12 were loaded before the hold
+# and stay as they are.
 platform: eagleweb_liber
+enabled: false
 source_id: mi.muskegon.recorder_index
 name: "Muskegon County MI Register of Deeds index (Tyler EagleWeb)"
 state: MI
@@ -41,12 +48,12 @@ index_lag_days: 14
 skip_names: ["PUBLIC", "THE PUBLIC", "NONE"]
 terms:
   url: https://muskegonrecords.com/recorder/web/splash.jsp
-  summary: "The disclaimer page disclaims warranty and accuracy and asks the user to indemnify the Register of Deeds; it says nothing about automated access, scraping, copying or commercial use. The search opens with the login page's guest button (guest=true: no account, no password, no fee, no CAPTCHA on the search and its result lists; the document pages show a reCAPTCHA after many views and are not opened). robots.txt answers 4xx (no rules). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  summary: "HELD: this site serves a CAPTCHA. On 2026-12-23, after about 200 document pages, viewDoc.jsp answered with a reCAPTCHA; requests stopped and the source is disabled until the owner rules. The disclaimer page disclaims warranty and accuracy and asks the user to indemnify the Register of Deeds; it says nothing about automated access, scraping, copying or commercial use. The search opens with the login page's guest button (no account, no password, no fee). robots.txt answers 4xx (no rules)."
   quote: "This search site is provided as a service to our customers."
   checked_on: 2026-12-23
   robots_checked_on: 2026-12-23
   cost_model: free
-  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+  owner_decision: "open: may the result lists be read, given the reCAPTCHA on the document pages?"
 codes:
   "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFIDAVIT OF ABANDONMENT": {name: "AFFIDAVIT OF ABANDONMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}

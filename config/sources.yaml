@@ -371,7 +371,7 @@ ky.henderson.recorder_index:
   min_interval_s: 2.0
 
 # Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
-# one request per 100 documents a day (the document pages carry a reCAPTCHA: never opened).
+# one request per 100 documents a day (held out: its document pages answered with a reCAPTCHA on 2026-12-23).
 mi.muskegon.recorder_index:
   min_interval_s: 2.0
 

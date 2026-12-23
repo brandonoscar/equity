@@ -105,7 +105,8 @@ class EagleWebLiber(EagleWebList):
 
 
 def eagleweb_liber_adapters() -> tuple[type[DayIndexAdapter], ...]:
-    """One adapter class per config/recorders/*.yaml with platform: eagleweb_liber."""
+    """One adapter class per config/recorders/*.yaml with platform: eagleweb_liber, except a
+    config held out with `enabled: false` (it is still checked)."""
     out: list[type[DayIndexAdapter]] = []
     for d in platform_configs(PLATFORM):
         cfg = load_config(d)
@@ -113,6 +114,8 @@ def eagleweb_liber_adapters() -> tuple[type[DayIndexAdapter], ...]:
         if style not in NAME_STYLES:
             raise ValueError(f"config/recorders/{cfg.source_id}.yaml: name_style {style} is not "
                              f"one of {NAME_STYLES}")  # fmt: skip
+        if d.get("enabled", True) is False:
+            continue
         out.append(type("EagleWebLiber_" + cfg.source_id.replace(".", "_"), (EagleWebLiber,),
                         {"source_id": cfg.source_id, "config": cfg, "date_field": field,
                          "name_style": style}))  # fmt: skip
