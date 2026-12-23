@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1961). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1962). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -30,7 +30,7 @@ Cost model as the source rows state it: free (1961). Adapters never log in or pa
 | IN | 92 | 10 | 16 | 3 | parcels (4), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
 | KS | 105 | 22 | 26 | 1 | parcels (21), court (1), tax (4) | other (1) |
 | KY | 120 | 12 | 24 | 1 | parcels (11), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
-| LA | 64 | 20 | 39 | 0 | parcels (19), sales (2), court (2), tax (2), liens (1), other (13) | — |
+| LA | 64 | 20 | 40 | 0 | parcels (19), sales (3), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 2 | 3 | 2 | tax (1), other (2) | parcels (1), sales (1) |
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
@@ -759,6 +759,7 @@ Cost model as the source rows state it: free (1961). Adapters never log in or pa
 | Calcasieu Parish | 22019 | Parcels / owners | `la.calcasieu.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | De Soto Parish | 22031 | Parcels / owners | `la.de_soto.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Parcels / owners | `la.eastbatonrouge.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| East Baton Rouge Parish | 22033 | Sales / transfers | `la.eastbatonrouge.last_transfer` | api | free | by hand |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Tax | `la.ebr.adjudicated_parcels` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Other | `la.baton_rouge.condemnations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | East Baton Rouge Parish | 22033 | Other | `la.baton_rouge.open_checkbook` | api | free | every 720 h, rebuild |  |  |  |  |  |
