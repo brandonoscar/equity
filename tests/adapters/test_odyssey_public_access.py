@@ -186,6 +186,7 @@ CFG = opa.OdysseyConfig(
     search_id=200,
     locations=("All Courts",),
     result_cap=200,
+    refused_nodes=frozenset(),
     first_day=date(2025, 3, 1),
     index_lag_days=150,
     case_types={"Debt Claim": "money", "Tax Case": "tax"},
@@ -285,6 +286,16 @@ def test_a_list_at_the_cap_is_searched_court_by_court() -> None:
     # from the search that listed it.
     assert [s["NodeID"] for s in site.searches] == ["10,20", "10", "20", "10", "20"]
     assert body["kept"] == 2 and len(site.reads) == 2
+
+
+def test_a_court_code_refused_alone_is_not_asked_and_a_missing_case_still_stops() -> None:
+    site = Site({"10,20": _results(ALL[:2]), "10": _results(ALL[:1])})
+    with pytest.raises(RuntimeError, match="fewer cases"):
+        _adapter(site, result_cap=2, refused_nodes=frozenset({"20"})).fetch(DAY)
+    assert [s["NodeID"] for s in site.searches] == ["10,20", "10"]
+    travis = next(p for p in opa.config_paths() if "travis" in p.name)
+    refused = opa.load_config(travis).refused_nodes
+    assert len(refused) == 16 and "310" not in refused
 
 
 def test_a_court_at_the_cap_or_courts_that_miss_a_case_are_refused() -> None:

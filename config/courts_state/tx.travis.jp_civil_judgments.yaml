@@ -10,6 +10,11 @@ search_id: 200
 locations: [All Courts]
 uid_prefix: tx.travis.jp
 result_cap: 200  # a twelve-day search stopped at exactly 200 on its third day (2026-12-22)
+# Court codes of "All Courts" the portal answers with an error page when asked alone (every
+# one of them, new session each time). The other ten list everything: on 2026-07-21 and
+# 2025-03-12 they added up to exactly the "All Courts" list (192 and 112 cases; checked
+# 2026-12-23), so a day over the cap is read from those ten.
+refused_nodes: [1100, 1200, 1300, 1310, 1320, 1330, 1340, 1350, 2100, 2200, 2300, 2310, 2320, 2330, 2340, 2350]
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 index_lag_days: 150
 case_types:

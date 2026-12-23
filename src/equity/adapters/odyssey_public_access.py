@@ -152,6 +152,7 @@ class OdysseyConfig:
     search_id: int
     locations: tuple[str, ...]
     result_cap: int
+    refused_nodes: frozenset[str]
     first_day: date | None
     index_lag_days: int
     case_types: Mapping[str, str]
@@ -203,6 +204,7 @@ def load_config(path: Path) -> OdysseyConfig:
         search_id=int(d["search_id"]),
         locations=tuple(d["locations"]),
         result_cap=int(d["result_cap"]),
+        refused_nodes=frozenset(str(n) for n in d.get("refused_nodes", ())),
         first_day=date.fromisoformat(str(first)) if first else None,
         index_lag_days=int(d["index_lag_days"]),
         case_types=case_types,
@@ -554,9 +556,9 @@ class OdysseyPublicAccess(Adapter):
         if len(cases) < cap:
             return cases
         found: dict[str, dict[str, str]] = {}
-        single = [n for n in nodes.split(",") if n]
+        single = [n for n in nodes.split(",") if n and n not in self.config.refused_nodes]
         for node in single:
-            part = self._search(node, location, day) if len(single) > 1 else cases
+            part = self._search(node, location, day) if node != nodes else cases
             if len(part) >= cap:
                 raise RuntimeError(f"{self.source_id}: {location} {day}: court {node} lists "
                                    f"{len(part)} cases, the site's cap")  # fmt: skip
