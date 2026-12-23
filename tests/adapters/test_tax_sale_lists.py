@@ -11,6 +11,7 @@ from typing import Any
 
 import pytest
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     LIENS_DIR,
@@ -19,7 +20,7 @@ from equity.adapters.liens import (
     load_lien_config,
     pdf_block_rows,
 )
-from equity.adapters.pdf_table import page_texts
+from equity.adapters.pdf_table import Text, page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
 
@@ -175,6 +176,30 @@ def test_pdf_blocks_keep_lines_and_runs_apart_and_join_groups() -> None:
     }
     rows = pdf_block_rows(_pdf(lines), spec)  # fmt: skip
     assert rows[1:] == [["DOE JANE // ROE JOHN", "18 LAKE CT 18-2", "October 27 2026"]]
+
+
+def test_pdf_blocks_join_and_repeated_columns(monkeypatch: pytest.MonkeyPatch) -> None:
+    """join puts a number printed as runs back together; columns_repeat reads a later page that
+    prints no headings by the first page's columns."""
+    runs = [
+        (50, 700, "NAME", 0),
+        (300, 700, "NAME", 0),
+        (50, 680, "DOE JANE ", 0),
+        (150, 680, "26 ", 0),
+        (170, 680, "- 00459", 0),
+        (50, 700, "ROE JOHN ", 1),
+        (150, 700, "26-00460", 1),
+        (300, 700, "POE ANN ", 1),
+        (400, 700, "26-00461", 1),
+    ]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: [Text(*r) for r in runs])
+    spec = {"columns": "^NAME", "columns_repeat": True, "start": r"[0-9]{5}$", "drop": "^NAME",
+            "regions": {"all": [0, 999]},
+            "fields": {"name": r"^(.+?) [0-9]{2} ?-",
+                       "case": {"region": "all", "pattern": r"([0-9]{2})\s*-\s*([0-9]{5})",
+                                "join": "-"}}}  # fmt: skip
+    assert pdf_block_rows(b"", spec)[1:] == [
+        ["DOE JANE", "26-00459"], ["ROE JOHN", "26-00460"], ["POE ANN", "26-00461"]]  # fmt: skip
 
 
 def test_boston_tax_taking_fixture() -> None:

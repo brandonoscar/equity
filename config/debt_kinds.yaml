@@ -437,12 +437,16 @@ sources:
   nc.nash.tax_liens_2024: tax_delinquency
   nc.mcdowell.tax_liens_2025: tax_delinquency
   nc.davie.tax_liens_2025: tax_delinquency
+  nc.lincoln.tax_liens_2024: tax_delinquency
+  nc.edgecombe.tax_foreclosures: tax_delinquency
   ga.cobb.delinquent_taxes: tax_delinquency
   ny.nassau.delinquent_general_taxes: tax_delinquency
   ny.nassau.delinquent_school_taxes: tax_delinquency
   il.lake.sheriff_sales: foreclosure
   mn.stearns.sheriff_sales: foreclosure
+  sc.anderson.foreclosure_sales: foreclosure
   sc.charleston.foreclosure_sales: foreclosure
+  sc.pickens.foreclosure_sales: foreclosure
   sc.horry.foreclosure_sales: foreclosure
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
@@ -506,6 +510,7 @@ sources:
   sc.york.tax_sale: tax_delinquency
   sc.colleton.delinquent_tax_sale: tax_delinquency
   sc.georgetown.delinquent_tax_sale: tax_delinquency
+  sc.georgetown.tax_sale_sold: tax_delinquency
   sc.greenville.delinquent_tax_sale: tax_delinquency
   sc.pickens.delinquent_tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order

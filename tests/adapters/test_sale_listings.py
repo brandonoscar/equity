@@ -24,6 +24,7 @@ from equity.adapters.sale_listings import (
     caption_from_file,
     charleston_master,
     county_sales,
+    edgecombe_foreclosures,
     first_date,
     gulf_surplus,
     horry_master,
@@ -371,6 +372,23 @@ def test_gulf_surplus_reads_only_cases_marked_surplus() -> None:
             "surplus": "$5,788.56",
         }
     ]
+
+
+def test_edgecombe_foreclosures_reads_parcel_rows_only() -> None:
+    def row(*cells: str) -> str:
+        return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+    page = "<table>" + "".join([
+        row("PROPERTY DESCRIP.", "TWN SHP", "PARCEL", "STATUS", "FILE NO.", "", ""),
+        row("1 TEST <br>St., Testville", "12", "1234-56-7890-00", "SALE 1/20/2027",
+            "26CV009999-320 Ct 1", "", ""),
+        row("2 TEST St.", "1", "1234-56-7891-00", "Pending", "", "", ""),
+        row("LIST UPDATED 11/18/2026", "", "", "", "", "", ""),
+    ]) + "</table>"  # fmt: skip
+    assert edgecombe_foreclosures(page.encode()) == [{
+        "address": "1 TEST St., Testville", "township": "12", "parcel_no": "1234-56-7890",
+        "status": "SALE 1/20/2027", "case_no": "26CV009999-320", "sale_date": "2027-01-20",
+    }]  # fmt: skip
 
 
 def test_putnam_lands_skips_an_incomplete_case() -> None:

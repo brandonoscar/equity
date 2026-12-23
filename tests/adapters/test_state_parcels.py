@@ -813,6 +813,22 @@ def test_first_of_columns_of_a_name_or_street_are_pii(tmp_path: Path) -> None:
     assert "PIN" not in cfg.pii_fields
 
 
+def test_part_of_reads_a_piece_of_a_column(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PIN", "owner1": "OWN", "mail_line1": "ADDR",
+              "mail_city": {"part_of": "TOWN", "pattern": r"^(.+?)\s+[A-Za-z]{2}$"},
+              "mail_state": {"part_of": "TOWN", "pattern": r"\s([A-Za-z]{2})$"},
+              "mail_zip": {"part_of": "ZIP", "pattern": r"^0(?!00000)([0-9]{5})0*$"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"TOWN", "ZIP"} <= set(cls.fields)
+    out = _rows(cls, [{"OID": 1, "PIN": "1", "CO": "061", "OWN": "A", "ADDR": "1 TEST ST",
+                       "TOWN": "TESTVILLE SC", "ZIP": "0299070000"},
+                      {"OID": 2, "PIN": "2", "CO": "061", "OWN": "B", "ADDR": "2 TEST ST",
+                       "TOWN": None, "ZIP": "0000000000"}])  # fmt: skip
+    mail = [(r["city"], r["state"], r["zip5"]) for t, r in out if t == "address"]
+    assert ("TESTVILLE", "SC", "29907") in mail
+    assert all(z != "00000" for _, _, z in mail)
+
+
 def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
     fields = {"parcel_id": {"first_of": ["PROP", "GEO"]}, "owner1": "OWN"}
     cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))

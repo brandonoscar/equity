@@ -48,30 +48,32 @@ Config keys:
                       (a scan with no text layer) gives no row
   pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
                       printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
-                      record per block: a block begins at each line matching `start` and runs
-                      to the next; its lines' runs at x >= min_x (default all) are joined with
+                      record per block: a block begins at each line matching `start` and runs to
+                      the next; its lines' runs at x >= min_x (default all) are joined with
                       run_sep (default none, as pdf_fields: the producer prints its own spaces),
-                      its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per
-                      line apart), and each field is its regex's groups (those that matched,
-                      space-joined) in that text; doc_fields are read the same way once from
-                      the whole document text (the county or sale date of a notice) and put
-                      on every row; a block missing a `require` field (default all fields)
-                      is dropped. Layout options: columns (a regex: on each page the runs
-                      matching it, e.g. a 'Prop No.' header repeated over each newspaper
-                      column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
-                      page), drop (a regex: lines matching it, e.g. a repeated header, are
-                      not read), carry ({name: regex}: a section heading such as 'City of
-                      X'; each block gets the groups of the last line matching it before
-                      the block's start, and those lines are not read), regions ({name:
-                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
-                      line_sep, as another text: a field written {region, pattern} is read
-                      from it), join_wrapped (true: a line whose text ends in a space ran
-                      over onto the next, so the two are joined with a space),
-                      doc_run_sep (run_sep for the text doc_fields read, default run_sep:
-                      '' where a scanned cover page's text layer is one run per glyph) and
-                      keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position)
+                      its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per line
+                      apart), and each field is its regex's groups (those that matched,
+                      space-joined) in that text; doc_fields are read the same way once from the
+                      whole document text (the county or sale date of a notice) and put on every
+                      row; a block missing a `require` field (default all fields) is dropped.
+                      Layout options: columns (a regex: on each page the runs matching it, e.g. a
+                      'Prop No.' header repeated over each newspaper column, give the columns'
+                      left edges, and lines are read column by column), columns_repeat (true: a
+                      page with no such run, the headings being printed on the first page only,
+                      takes that page's edges), rotate (true: a page printed sideways, lines
+                      running down the page), drop (a regex: lines matching it, e.g. a repeated
+                      header, are not read), carry ({name: regex}: a section heading such as 'City
+                      of X'; each block gets the groups of the last line matching it before the
+                      block's start, and those lines are not read), regions ({name: [x0, x1]}: a
+                      block's runs with x0 <= x < x1, lines joined with line_sep, as another text:
+                      a field written {region, pattern} is read from it; {region, pattern, join:
+                      '-'} joins its groups with '-', for a number printed as runs, '2026 - CP -
+                      39 - 00459'), join_wrapped (true: a line whose text ends in a space ran over
+                      onto the next, so the two are joined with a space), doc_run_sep (run_sep for
+                      the text doc_fields read, default run_sep: '' where a scanned cover page's
+                      text layer is one run per glyph) and keep_spaces (true: a fixed-width report
+                      printed as text lines, whose spaces between columns are kept so fields can
+                      be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -898,17 +900,19 @@ def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
 
 
-def _groups(m: re.Match[str] | None) -> str:
-    """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
-    return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+def _groups(m: re.Match[str] | None, join: str = " ") -> str:
+    """A match's groups (those that matched) joined with `join`, whitespace collapsed."""
+    return " ".join(join.join(g for g in m.groups() if g).split()) if m else ""
 
 
 def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
     fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
+    joins: dict[str, str] = {}
     for k, v in spec["fields"].items():
-        if isinstance(v, Mapping):  # {region, pattern}: read from that region's text
+        if isinstance(v, Mapping):  # {region, pattern, join}: read from that region's text
             fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
+            joins[str(k)] = str(v.get("join", " "))
         else:
             fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
     docs = {str(k): re.compile(str(v), re.IGNORECASE)
@@ -921,7 +925,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")),
+                         repeat=bool(spec.get("columns_repeat")))  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -961,7 +966,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         for name, (x0, x1) in regions.items():
             texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
                                    for runs in block])  # fmt: skip
-        row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row = [_groups(rx.search(texts[region]), joins.get(name, " "))
+               for name, (region, rx) in fields.items()]  # fmt: skip
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
@@ -988,12 +994,12 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(pdf: bytes, columns: Any, rotate: bool, repeat: bool = False) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
+    column, or with repeat has the columns of the page with the most)."""
     texts = page_texts(pdf)
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
@@ -1010,6 +1016,8 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
     for page, own in edges.items():
         if len(own) < len(full) and all(min(abs(x - f) for f in full) <= COLUMN_SLACK for x in own):
             edges[page] = full
+    if repeat:
+        edges = {t.page: edges.get(t.page, full) for t in texts}
     groups: dict[tuple[int, int], list[Text]] = {}
     for t in texts:
         cuts = sorted(edges.get(t.page, []))

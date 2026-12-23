@@ -42,6 +42,8 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
   gulf_surplus    the Gulf County, FL Clerk's tax deed page: each case is a <div class="shadow
                   mb-2"> of labelled lines (Sale Date, Certificate No., Case No., Parcel ID,
                   Applicant, Owner, Location), its status in capitals and its surplus.
+  edgecombe_foreclosures  the Edgecombe County, NC table of tax foreclosures: address,
+                  township, parcel number, status and court file number
   putnam_lands    the Putnam County, FL Clerk's printable list of lands available for taxes:
                   each case is a <tr> 'T.D. <number>' and a name, then a <tr> with the legal
                   text, 'Parcel Number', the auction and available dates and a price.
@@ -962,6 +964,30 @@ def _cell(fragment: str) -> str:
     return _clean(html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\ufffd", " "))
 
 
+def edgecombe_foreclosures(content: bytes) -> list[dict[str, Any]]:
+    """One dict per parcel on Edgecombe County, NC's tax foreclosure list: address, township,
+    parcel_no ('4738-71-6101'; the list adds '-00'), status, case_no and the sale_date a status
+    'SALE 1/20/2027' gives. A suit over several parcels prints 'Ct 1', 'Ct 2' after its number."""
+    out: list[dict[str, Any]] = []
+    for row in _table_rows(content):
+        cells = [_cell(c) for c in row]
+        if len(cells) < 5:
+            continue
+        parcel = re.match(r"([0-9]{4}-[0-9]{2}-[0-9]{4})\b", cells[2])
+        case = re.match(r"[0-9]{2}CV[0-9]+-[0-9]+", cells[4])
+        if not parcel or not case:
+            continue
+        out.append({
+            "address": cells[0] or None,
+            "township": cells[1] or None,
+            "parcel_no": parcel.group(1),
+            "status": cells[3] or None,
+            "case_no": case.group(0),
+            "sale_date": first_date(cells[3]),
+        })  # fmt: skip
+    return out
+
+
 def charleston_master(content: bytes) -> list[dict[str, Any]]:
     """One dict per case on the Charleston County, SC Master-in-Equity's running list:
     sale_date (ISO, the first date printed), reopen_date, case_no ('26-02776'), plaintiff,
@@ -1168,6 +1194,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
     "gulf_surplus": gulf_surplus,
+    "edgecombe_foreclosures": edgecombe_foreclosures,
     "putnam_lands": putnam_lands,
     "charleston_master": charleston_master,
     "horry_master": horry_master,

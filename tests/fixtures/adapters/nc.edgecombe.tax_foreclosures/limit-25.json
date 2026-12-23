@@ -1,0 +1,143 @@
+{
+ "rows": [
+  {
+   "address": "2777 TEST ST",
+   "case_no": "25CV003307-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "4738-71-6101",
+   "sale_date": null,
+   "status": "Complaint filed/Settlement pending",
+   "township": "1"
+  },
+  {
+   "address": "3730 TEST ST",
+   "case_no": "26CV000562-3208",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "4724-21-1818",
+   "sale_date": null,
+   "status": "Complaint filed/Settlement pending",
+   "township": "8"
+  },
+  {
+   "address": "560 TEST ST",
+   "case_no": "26CV001028-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3850-90-9146",
+   "sale_date": null,
+   "status": "Complaint filed/Settlement pending",
+   "township": "12"
+  },
+  {
+   "address": "4803 TEST ST",
+   "case_no": "26CV001044-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "4738-34-9411",
+   "sale_date": null,
+   "status": "Complaint filed - Settlement pending",
+   "township": "1"
+  },
+  {
+   "address": "1396 TEST ST",
+   "case_no": "26CV001044-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "4728-90-2271",
+   "sale_date": null,
+   "status": "Complaint filed - Settlement pending",
+   "township": "1"
+  },
+  {
+   "address": "1852 TEST ST",
+   "case_no": "26CV001975-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3759-68-6911",
+   "sale_date": null,
+   "status": "Complaint filed/Settlement pending",
+   "township": "12"
+  },
+  {
+   "address": "2642 TEST ST",
+   "case_no": "26CV002192-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3860-33-6745",
+   "sale_date": null,
+   "status": "Complaint filed",
+   "township": "12"
+  },
+  {
+   "address": "626 TEST ST",
+   "case_no": "26CV002194-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3850-72-9160",
+   "sale_date": "2027-01-20",
+   "status": "SALE 1/20/2027",
+   "township": "12"
+  },
+  {
+   "address": "2479 TEST ST",
+   "case_no": "26CV002519-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3860-02-9060",
+   "sale_date": null,
+   "status": "Upset Bid Period",
+   "township": "12"
+  },
+  {
+   "address": "680 TEST ST",
+   "case_no": "26CV002520-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3850-92-6792",
+   "sale_date": null,
+   "status": "Upset Bid Period",
+   "township": "12"
+  },
+  {
+   "address": "4358 TEST ST",
+   "case_no": "26CV003335-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3759-73-3964",
+   "sale_date": "2027-01-20",
+   "status": "SALE 1/20/2027",
+   "township": "12"
+  },
+  {
+   "address": "1821 TEST ST",
+   "case_no": "26CV003332-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3759-85-4678",
+   "sale_date": "2027-01-20",
+   "status": "SALE 1/20/2027",
+   "township": "12"
+  },
+  {
+   "address": "483 TEST ST",
+   "case_no": "26CV003595-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "4738-50-7476",
+   "sale_date": null,
+   "status": "Complaint filed",
+   "township": "1"
+  },
+  {
+   "address": "5130 TEST ST",
+   "case_no": "26CV003622-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3759-73-6912",
+   "sale_date": null,
+   "status": "Complaint filed",
+   "township": "12"
+  },
+  {
+   "address": "809 TEST ST",
+   "case_no": "26CV003627-320",
+   "listing_url": "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php",
+   "parcel_no": "3850-83-6444",
+   "sale_date": null,
+   "status": "Complaint filed",
+   "township": "12"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.edgecombecountync.gov/businesses/tax_collector/tax_foreclosure_list.php"
+ ]
+}

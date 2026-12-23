@@ -12,7 +12,9 @@ Config keys (see config/states/README.md):
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
-           or {first_of: [fields]} (the first non-empty one);
+           or {first_of: [fields]} (the first non-empty one)
+           or {part_of: field, pattern: regex} (the regex's first group in the field, nothing
+           when it does not match: a ZIP printed '0299070000', a city in 'RIDGELAND SC');
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -317,7 +319,7 @@ class StateConfig:
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
+                  for k in ("date_of", "mmddyy", "part_of") if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -335,6 +337,8 @@ class StateConfig:
                 mapped |= {str(x) for x in spec["join"]}
             elif isinstance(spec, dict) and "first_of" in spec:
                 mapped |= {str(x) for x in spec["first_of"]}
+            elif isinstance(spec, dict) and "part_of" in spec:
+                mapped.add(str(spec["part_of"]))
         return tuple(sorted(mapped | set(self.extra_pii)))
 
 
@@ -789,6 +793,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # Fallback columns: the first non-empty one (e.g. a district id that a compiled
             # layer leaves blank in some counties and carries in another column).
             return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
+        if isinstance(spec, dict) and "part_of" in spec:
+            m = re.search(str(spec["pattern"]), _text(attrs.get(str(spec["part_of"]))) or "")
+            return m.group(1) if m else None
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:

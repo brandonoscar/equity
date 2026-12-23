@@ -1,0 +1,41 @@
+source_id: nc.lincoln.tax_liens_2024
+state: NC
+county_fips: "37109"   # Lincoln County
+# Lincoln County Tax Department '2024 Tax Year Delinquent Tax Lien' list, the G.S. 105-369 lien
+# advertisement (PDF, 38 pages; the newest list on the county's site on 2026-12-23): owner, the
+# county's own parcel number and amount. Unpaid NC property tax is a lien on the parcel from
+# January 1 of the tax year (G.S. 105-355), the date used; parcels paid since stay on the list.
+# The parcel number (5 or 6 digits) is not nc.statewide.parcels' parno for Lincoln (a 10-digit
+# PIN, checked 2026-12-23), so no parcel key is set: rows match by the owner's name.
+# Debt kind: tax_delinquency.
+min_interval_s: 2.0
+api: pdf
+url: https://www.lincolncountync.gov/DocumentCenter/View/23797/2024-Tax-Year-Delinquent-Tax-Lien
+header: OWNER
+pdf_blocks:
+  start: '\d\.\d\d\s*$'
+  # headings and the notice on the last page: neither an amount at the end nor a parcel number alone
+  drop: '^(?!.*\d\.\d\d\s*$)(?!\s*\d+\s*$)'
+  run_sep: " "
+  regions: {owner: [0, 245], parcel: [245, 300], amount: [300, 9999]}
+  fields:
+    owner: {region: owner, pattern: '^(.+)$'}
+    parcel: {region: parcel, pattern: '^(\d{5,6})$'}
+    amount: {region: amount, pattern: '^([0-9][0-9,]*\.[0-9]{2})$'}
+  require: [owner, parcel, amount]
+listed_on: tax_year_start
+list_date: 2024-01-01
+date_field: tax_year_start
+uid: [parcel, amount]   # one parcel is listed twice, with two amounts
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lincoln County 2024 tax lien (advertised 2025)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Lincoln County Tax Department, person_names: false}
+terms:
+  url: https://www.lincolncountync.gov/privacy
+  summary: "Lincoln County NC Tax Department delinquent tax list (lincolncountync.gov DocumentCenter), the published G.S. 105-369 lien advertisement as a free PDF, no login, CAPTCHA or fee; the site's privacy page states no restriction on reuse or automated access, and no terms of use were found (read 2026-12-23). robots.txt disallows only admin, search, map and event paths for general agents."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

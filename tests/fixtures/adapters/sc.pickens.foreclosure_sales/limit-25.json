@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "case_no": "2023-CP-39-00202",
+   "defendant": "TESTOWNER 0B2A34",
+   "plaintiff": "TESTOWNER E7A209 CORP",
+   "status": "TESTOWNER E3AF6D",
+   "tms": "4048-00-32-9388",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2022-CP-39-01271",
+   "defendant": "TESTOWNER A24742",
+   "plaintiff": "TESTOWNER EC035D",
+   "status": "TESTOWNER E3AF6D",
+   "tms": "5028-15-64-2308",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2023-CP-39-00872",
+   "defendant": "TESTOWNER 99CE4E",
+   "plaintiff": "TESTOWNER 0B9BF6",
+   "status": "",
+   "tms": "5121-00-75-3082",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2023-CP-39-00590",
+   "defendant": "TESTOWNER 778C43",
+   "plaintiff": "TESTOWNER F78207 LLC",
+   "status": "",
+   "tms": "5059-17-01-1398",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2023-CP-39-00661",
+   "defendant": "TESTOWNER 28EE3C",
+   "plaintiff": "TESTOWNER A9E44C NA",
+   "status": "",
+   "tms": "4182-16-93-4853",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2023-CP-39-01074",
+   "defendant": "TESTOWNER 8B4A03",
+   "plaintiff": "TESTOWNER 5C7238 LLC",
+   "status": "",
+   "tms": "5019-19-50-0947",
+   "updated": "2023-12-29"
+  },
+  {
+   "case_no": "2023-CP-39-01150",
+   "defendant": "TESTOWNER E69672",
+   "plaintiff": "TESTOWNER 5C7238 LLC",
+   "status": "TESTOWNER 304CE0",
+   "tms": "5009-19-61-5143",
+   "updated": "2023-12-29"
+  }
+ ],
+ "url": "https://www.co.pickens.sc.us/Jan%202024%20Sales%20Roster%2012.29.2023.pdf?t=202403011015140"
+}
