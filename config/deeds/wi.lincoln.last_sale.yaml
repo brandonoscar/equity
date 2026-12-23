@@ -1,0 +1,34 @@
+source_id: wi.lincoln.last_sale
+state: WI
+county_fips: "55069"
+# Lincoln County WI parcel layer (county ArcGIS Server, Land Information 'WebMerc_ParBase_Js'
+# MapServer layer 7 'Parcels'; 33,399 rows, 15,316 with a SALE_DATE on 2026-12-23, sales
+# 1986-11-04 to 2026-12-11, 7,611 from 2016 on): each parcel's latest sale as the county's tax
+# roll carries it - SALE_DATE (yyyymmdd text, '' when none), SALE_AMOUNT, TRANSFER_TAX (the
+# real estate transfer fee) and VOLUME_PAGE_1, the register of deeds document number(s)
+# ('D0563328', two when the sale took two documents). DEED_TYPE and SALE_TYPE are blank on
+# every row. The layer names the current owner, not the seller or buyer, so no parties are
+# read. One DEED instrument per parcel and sale date (a parcel drawn as several polygons is
+# one instrument), the price as consideration (0 = none), linked to 55069-<PIN>
+# (= wi.statewide.parcels PARCELID, '00233070129995').
+api: arcgis
+layer_url: https://maps.co.lincoln.wi.us/arcgis/rest/services/WebMerc_ParBase_Js/MapServer/7
+where: "SALE_DATE <> ''"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALE_DATE, SALE_AMOUNT, TRANSFER_TAX, VOLUME_PAGE_1]
+date_field: SALE_DATE
+date_format: {SALE_DATE: ymd}
+partition: oid
+oid_window: 10000
+uid: [PIN, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Lincoln County WI tax roll last sale
+consideration: SALE_AMOUNT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "55069"}   # = wi.statewide.parcels PARCELID
+terms:
+  url: https://lincoln-county-wi-land-information-portal-lincolncowi.hub.arcgis.com/
+  summary: "Lincoln County WI Land Information public map service (maps.co.lincoln.wi.us, ArcGIS item e756af54dcac4c2a8c7f4f3821584d61, owner LincolnCoWi, access public), free, no login, token or fee. Item licenseInfo empty, accessInformation 'Lincoln County, WI'. The county Land Information Portal's footer disclaimer (read 2026-12-23) is an accuracy and liability disclaimer ('does not guarantee the accuracy, current status, or completeness ... not responsible for any misuse'), says recorded documents at the Register of Deeds govern for legal or survey use, and that the County keeps 'all rights, title, and interest in all specifically copyrighted information'; no ban on automated access, resale, redistribution or commercial use. The portal's download page says following its links means agreeing to that disclaimer (no click-through step; this service is read directly). maps.co.lincoln.wi.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -97,6 +97,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WI | `wi.outagamie.sales_history` (batch 3) | Outagamie County | every recorded sale | 1997 to 2026-12 | 41,029 | seller, buyer | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
 | WI | `wi.waupaca.comparative_sales` (batch 4) | Waupaca County | every recorded conveyance (document number, instrument type) | 2013 to 2026-12 | 24,993 | none | not read (`wi.statewide.parcels` is read only by `WI-MILWAUKEE`) |
 | WI | `wi.wood.transfer_returns` (batch 4) | Wood County | every transfer return (eRETR copy) | 2020 to 2026-10 | 20,023 | seller, buyer | `WI-COUNTIES` deeds (with `wi.wood.delinquent_taxes`) |
+| WI | `wi.lincoln.last_sale` (WI counties pass) | Lincoln County | latest sale (tax roll: price, transfer fee, document number) | 1986 to 2026-12 | 15,316 | none | `WI-COUNTIES` deeds (with `wi.lincoln.delinquent_taxes`) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -422,6 +423,7 @@ checks against the owner layer, from a live sample of both ids:
 | `ne.sarpy.parcel_sales` | `NE-COUNTIES` | PIN ('011183179') = `ne.sarpy.parcels` PARCELID |
 | `il.whiteside.parcel_sales` | `IL-COUNTIES` | PARCELID ('1419151015') = `il.whiteside.parcels` PARCELID |
 | `wi.wood.transfer_returns` | `WI-COUNTIES` | ParcelNumber without dashes ('34-04092' -> '3404092') = `wi.statewide.parcels` PARCELID |
+| `wi.lincoln.last_sale` | `WI-COUNTIES` | PIN ('00233070129995') = `wi.statewide.parcels` PARCELID: 147 of 150 sampled (2026-12-23) |
 
 Not wired: `wa.douglas.parcel_sales` and `wa.yakima.sales_history` (ParcelNumb and ASSESSOR_N
 = `wa.statewide.parcels` ORIG_PARCEL_ID, which no run reads), `wi.waupaca.comparative_sales`
@@ -574,4 +576,34 @@ Checked and not added:
 | NC DOR sales ratio database | One Access file (salesratio.accdb) last modified 2021-08-16; no reader in the adapter. |
 | TN Comptroller | "We do not provide statewide extracts"; county files on request. |
 | WA, PA, NH, KY, SC, IA, VA, OH revenue departments | No free bulk sale file found (forms, aggregates or county offices only). |
+
+## Wisconsin WI-COUNTIES deeds pass (2026-12-23)
+
+Goal: deeds for the `WI-COUNTIES` delinquent-tax parcels (Wood, Calumet, Clark, Lincoln,
+Manitowoc, Marathon, Ozaukee, Trempealeau, Walworth, Sauk, Shawano). Wood already had
+`wi.wood.transfer_returns`.
+
+Added: `wi.lincoln.last_sale`, the Lincoln County tax roll's latest sale per parcel from the
+county's public parcel map service (maps.co.lincoln.wi.us `WebMerc_ParBase_Js` layer 7):
+15,316 parcels with a sale (1986-11-04 to 2026-12-11; 7,458 parcels with a sale from 2016 on),
+price, transfer fee and register of deeds document number. DEED_TYPE and SALE_TYPE are blank
+on every row, so every row is a DEED with no code to map; no seller or buyer is published.
+Key check: PIN = `wi.statewide.parcels` PARCELID (PARCELFIPS 069) for 147 of 150 sampled
+parcels with a sale from 2016 on; 131 of the 428 parcels on the 2026-12-22 Lincoln Counter
+Book have a last sale from 2016 on. Terms: an accuracy and liability disclaimer only (config
+`terms`).
+
+Checked and not added:
+
+| Candidate | Why not |
+|---|---|
+| WI DOR eRETR (statewide) | Still no file: www.revenue.wi.gov/Pages/ERETR/data-home.aspx and propertyinfo.revenue.wi.gov redirect to My Tax Account (tap.revenue.wi.gov/RETRHistoric, RETRSearch), a JavaScript-only session app ("Javascript must be enabled"). |
+| Ascent Land Records 'Sales History Report' (Calumet, Clark, Lincoln, Manitowoc, Marathon, Ozaukee, Trempealeau, Walworth, Sauk, Shawano) | PropertyListing/SalesHistoryReport redirects to the Ascent login on all ten; Sales Finder is a role-gated feature. No public sales or transfer report. |
+| Manitowoc parcel layers (manitowocmaps.info ParAsmt_Final) | Deed document number, volume and page only: no date or price. |
+| Sauk tax parcels (gis.co.sauk.wi.us LREOpenGovData) | DOCUMENT1-3 numbers only: no date or price. |
+| Marathon Tax_Parcels (gis2.co.marathon.wi.us) | DEED_TYPE and volume/page only: no date or price. A 2,522-row 'Parcels_2026 View Only' layer with SALE_DATE sits under an individual's ArcGIS account (not a county item). |
+| Clark County WI | Parcel data is on Schneider Beacon (vendor-hosted) and Ascent; no county open-data layer found. |
+| Calumet, Ozaukee, Trempealeau, Walworth, Shawano county GIS services | Every layer of the county ArcGIS servers and ArcGIS Online orgs was scanned for sale, deed, transfer or document fields: none with a sale date and price. |
+| Walworth 'Client_Combined_Sales_2019_2023' (ArcGIS Online, owner kaulme) | Not a county account; the publisher is not identified. |
+| WI register of deeds indexes | No machine-readable index file found on the eleven counties' sites or GIS services. |
 

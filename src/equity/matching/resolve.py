@@ -2337,7 +2337,9 @@ STATES: dict[str, dict[str, Any]] = {
                      "courts": FEDERAL_COURTS},
     # Wood County Treasurer's monthly delinquent real estate file: owner and parcel number
     # (= wi.statewide.parcels PARCELID in Wood). Kept out of WI-MILWAUKEE, a city run.
-    # Wood transfer returns (eRETR copies: grantor, grantee, price) keyed as the same PARCELID.
+    # Wood transfer returns (eRETR copies: grantor, grantee, price) keyed as the same PARCELID;
+    # Lincoln's tax roll last sale per parcel (price, document number, no parties), PIN =
+    # PARCELID.
     # Calumet, Clark, Lincoln, Manitowoc, Marathon, Ozaukee, Trempealeau and Walworth: each
     # county's Ascent Land Records Counter Book (delinquent tax certificates), parcel number
     # = PARCELID (Trempealeau's without its dashes). Sauk and Shawano print it without the
@@ -2349,7 +2351,8 @@ STATES: dict[str, dict[str, Any]] = {
                                 "wi.walworth.delinquent_taxes", "wi.sauk.delinquent_taxes",
                                 "wi.shawano.delinquent_taxes"],
                     "owners": ["wi.statewide.parcels"], "parcel_on_lien": True,
-                    "courts": FEDERAL_COURTS, "deeds": ["wi.wood.transfer_returns"]},
+                    "courts": FEDERAL_COURTS,
+                    "deeds": ["wi.wood.transfer_returns", "wi.lincoln.last_sale"]},
     "VA-RICHMOND": {"debtors": ["va.richmond.tax_delinquent"],
                     "owners": ["va.richmond_city.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},

@@ -244,7 +244,10 @@ rules:
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
             mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
-            pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
+            pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales,
+            # Lincoln County WI tax roll last sales: the county Land Information Portal says
+            # "Data Updated Weekly".
+            wi.lincoln.last_sale]
     every_hours: 168
     mode: rebuild
   # City and county code cases, vacancy registries, vacate and demolition orders (South,

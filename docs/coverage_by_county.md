@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1577). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1578). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -60,7 +60,7 @@ Cost model as the source rows state it: free (1577). Adapters never log in or pa
 | VA | 133 | 25 | 48 | 4 | parcels (23), sales (11), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 18 | 35 | 11 | parcels (8), recorder (6), sales (5), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
-| WI | 72 | 15 | 19 | 1 | sales (1), court (1), tax (13), other (4) | parcels (1) |
+| WI | 72 | 15 | 20 | 1 | sales (2), court (1), tax (13), other (4) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
 | WY | 23 | 1 | 1 | 1 | parcels (1) | parcels (1) |
 
@@ -1664,6 +1664,7 @@ Cost model as the source rows state it: free (1577). Adapters never log in or pa
 | Calumet County | 55015 | Tax | `wi.calumet.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Clark County | 55019 | Tax | `wi.clark.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Dane County | 55025 | Other | `wi.madison.outstanding_checks` | bulk | free | by hand |  |  |  |  |  |
+| Lincoln County | 55069 | Sales / transfers | `wi.lincoln.last_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lincoln County | 55069 | Tax | `wi.lincoln.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Manitowoc County | 55071 | Tax | `wi.manitowoc.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Marathon County | 55073 | Tax | `wi.marathon.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
