@@ -1,11 +1,11 @@
-source_id: mo.boone.tax_sale_surplus
+source_id: mo.boone.excess_proceeds
 state: MO
 county_fips: "29019"   # Boone County
 # Boone County, MO Collector of Revenue, 'Parcels offered at Boone County Tax Certificate Sale'
 # (one PDF a year, the parcels sold at the August sale): parcel number, owner, legal description,
 # property address, sale item, purchaser, winning bid and surplus (the bid over the taxes, penalty,
-# interest and costs due). 18 parcels on 2026-12-23: 7 sold in 2024 and 11 in 2026. The 2025 file is
-# a scan with no text, so it gives no row.
+# interest and costs due). 17 parcels on 2026-12-23: 6 sold in 2024 (a seventh, bid $0.00 with no
+# surplus printed, is left out) and 11 in 2026. The 2025 file is a scan with no text: no row.
 # RSMo 140.230: the surplus goes to the county treasury for the lienholders of record, by priority,
 # then the owner at the time of the sale, and becomes county school funds after at most three
 # years. Lists before 2024 are past that and are not read. The list is printed after the sale and
@@ -24,6 +24,7 @@ link_from:
 header: parcel_number
 pdf_blocks:
   start: '^ *[0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}\.[0-9]{2}'
+  drop: '^ *PARCEL NUMBER|^ *PARCELS OFFERED AT'   # page headings
   run_sep: " "
   line_sep: " // "
   regions:
@@ -34,7 +35,8 @@ pdf_blocks:
   fields:
     parcel_number: {region: left, pattern: '^([0-9]{2}-[0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}\.[0-9]{2})'}
     item_number: {region: left, pattern: 'Item *# *([0-9]+)'}
-    owner: {region: owner, pattern: '^(.+)$'}
+    # a long name runs on to a second line; spilled legal description there has digits
+    owner: {region: owner, pattern: '^(.+?)(?: // ([^0-9½¼/]+?))?(?: //|$)'}
     situs: {region: legal, pattern: '^Sec [^/]+ // ([^/]+?)(?: //|$)'}
     purchaser: {region: right, pattern: '^(.+?) // Bid:'}
     winning_bid: {region: right, pattern: 'Bid: *(\$[0-9,]+\.[0-9]{2})'}
@@ -54,7 +56,6 @@ surplus: {sale_type: tax_lien_certificate, holder: county, winning_bid: winning_
 parties:
   - role: other
     name: owner
-    split: " // "
   - {role: other, const: Boone County Treasurer, person_names: false}
 parcel: {kind: pin, field: parcel_number, county_fips: "29019"}
 extra_pii: [owner, situs, purchaser]

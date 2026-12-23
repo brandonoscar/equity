@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "item_number": "110",
+   "owner": "TESTOWNER 803E0E",
+   "parcel_number": "16-319-00-08-030.00",
+   "purchaser": "TESTOWNER 2F690C LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 62D6FC",
+   "surplus": "$37,918.23",
+   "winning_bid": "$41,000.00"
+  },
+  {
+   "item_number": "124",
+   "owner": "TESTOWNER 45274B",
+   "parcel_number": "17-117-00-06-004.00",
+   "purchaser": "TESTOWNER 8193E1",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 435731",
+   "surplus": "$68,310.64",
+   "winning_bid": "$70,000.00"
+  },
+  {
+   "item_number": "125",
+   "owner": "TESTOWNER 05F155",
+   "parcel_number": "17-203-00-00-033.00",
+   "purchaser": "TESTOWNER 621A4D",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 8DE4F4",
+   "surplus": "$38,761.32",
+   "winning_bid": "$41,000.00"
+  },
+  {
+   "item_number": "139",
+   "owner": "TESTOWNER D88C9B LLC",
+   "parcel_number": "17-502-00-06-255.00",
+   "purchaser": "TESTOWNER 2F690C LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 84FC68",
+   "surplus": "$21,432.38",
+   "winning_bid": "$23,000.00"
+  },
+  {
+   "item_number": "57",
+   "owner": "TESTOWNER 92D54E",
+   "parcel_number": "11-616-24-01-009.00",
+   "purchaser": "TESTOWNER 40B7F6 LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 728CC1",
+   "surplus": "$2,667.88",
+   "winning_bid": "$2,900.00"
+  },
+  {
+   "item_number": "61",
+   "owner": "TESTOWNER 3413D0",
+   "parcel_number": "12-100-06-00-019.01",
+   "purchaser": "TESTOWNER 32D1DE",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 40EFF5",
+   "surplus": "$35,164.26",
+   "winning_bid": "$36,000.00"
+  },
+  {
+   "item_number": "75",
+   "owner": "TESTOWNER 6B0252",
+   "parcel_number": "12-818-00-02-001.00",
+   "purchaser": "TESTOWNER 739A9B LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 1D22CA",
+   "surplus": "$50,136.24",
+   "winning_bid": "$55,000.00"
+  },
+  {
+   "item_number": "84",
+   "owner": "TESTOWNER 95DC98",
+   "parcel_number": "16-211-00-04-004.00",
+   "purchaser": "TESTOWNER 6DDDAF",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 5B967E",
+   "surplus": "$2,265.34",
+   "winning_bid": "$2,500.00"
+  },
+  {
+   "item_number": "85",
+   "owner": "TESTOWNER FC2654 LLC",
+   "parcel_number": "16-211-00-04-021.00",
+   "purchaser": "TESTOWNER 6DDDAF",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 5B967E",
+   "surplus": "$1,307.17",
+   "winning_bid": "$1,500.00"
+  },
+  {
+   "item_number": "103",
+   "owner": "TESTOWNER 9A8EE0",
+   "parcel_number": "16-317-00-15-014.00",
+   "purchaser": "TESTOWNER 739A9B LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 30CB86",
+   "surplus": "$54,605.72",
+   "winning_bid": "$57,000.00"
+  },
+  {
+   "item_number": "109",
+   "owner": "TESTOWNER B3B5FD",
+   "parcel_number": "16-319-00-08-014.00",
+   "purchaser": "TESTOWNER BBB797 LLC",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 2C2421",
+   "surplus": "$59,225.24",
+   "winning_bid": "$61,000.00"
+  }
+ ],
+ "url": "https://www.boonemo.gov/collector/WebPublish/2026%20TAX%20SALE%20-%20LIST%20OF%20PROPERTIES%20SOLD.pdf"
+}

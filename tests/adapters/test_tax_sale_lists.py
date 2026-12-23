@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from decimal import Decimal
 from pathlib import Path
@@ -604,6 +605,32 @@ def test_king_excess_funds_fixture_reads_a_foreclosure_year() -> None:
     assert "53033-1471700990" in lots  # major and minor, ten digits
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_boone_surplus_fixture_reads_the_year_of_a_certificate_sale() -> None:
+    """Boone County MO's list of parcels sold: the surplus is the row's amount and is held for
+    the owner (role other, not a debtor). Lists before 2024 are past the three years RSMo
+    140.230 holds a surplus, so their links are not followed."""
+    out = _fixture_rows("mo.boone.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 11 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-08-24"}
+    assert max(r["principal_amount"] for r in inst) == Decimal("68310.64")
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "29019-17-117-00-06-004.00" in lots and len(lots) == 11
+    assert [r["role"] for t, r in out if t == "instrument_party"] == ["other"] * 22
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_lien_certificate", "county", "held")
+    }
+    assert all(r["winning_bid"] > r["surplus_amount"] > 0 for r in sales)
+    cfg = load_lien_config(LIENS_DIR / "mo.boone.excess_proceeds.yaml")
+    link = re.compile(cfg["link_from"]["pattern"])
+    assert link.search("../WebPublish/2024%20TAX%20SALE%20-%20LIST%20OF%20PROPERTIES%20SOLD.pdf")
+    assert link.search("/collector/WebPublish/2026 TAX SALE - LIST OF PROPERTIES SOLD.pdf")
+    for old in ("2023%20TAX%20SALE%20-%20LIST%20OF%20PROPERTIES%20SOLD.pdf",
+                "2022%20TAX%20SALE-LIST%20OF%20PARCELS%20SOLD.pdf"):  # fmt: skip
+        assert not link.search("../WebPublish/" + old)
 
 
 def test_indiana_sheriff_sale_lists_write_forced_sales() -> None:
