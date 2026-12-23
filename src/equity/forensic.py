@@ -14,7 +14,9 @@ stack       every encumbrance recorded against a parcel by recording date, relea
             and for a given lien: what is senior to it (recorded earlier), what is junior,
             and the equity behind it net of only the senior debt; each encumbrance with its
             assignments and holder of record, release status, renewal or re-recording
-            links and who the deed chain vests the parcel in on its recording date
+            links, the mortgages the debtor granted between two recordings of a recorded
+            judgment (mortgages_between_recordings; no lapse inferred) and who the deed
+            chain vests the parcel in on its recording date
             (--csv writes the open positions with them); with --as-of, the stack on that
             date (documents and releases recorded on or before it; AS_OF_RULE). Each carries
             a kind: mortgage, debt, or land_contract (a recorded LAND_CONTRACT: the vendor, its
@@ -71,6 +73,7 @@ import argparse
 import json
 import sys
 from datetime import date, timedelta
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -390,6 +393,71 @@ def _release_and_renewal(
             d["release_status"] = "source_links_no_releases"
 
 
+# Documents that record a judgment against land (a renewal or re-recording points at one by an
+# extends / re_records ref), and the roles that name who owes it and who granted a mortgage.
+JUDGMENT_RECORDINGS = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT")
+JUDGMENT_DEBTOR_ROLES = ("debtor", "defendant")
+MORTGAGOR_ROLES = ("borrower", "grantor")
+
+
+def _mortgages_between_recordings(
+    con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]]
+) -> None:
+    """Each recorded judgment's `mortgages_between_recordings`: the MORTGAGE and DEED_OF_TRUST
+    documents of the stack recorded strictly after one recording of the judgment and strictly
+    before its next one, whose borrower or grantor has the name (same name_key, no name_flag)
+    of a debtor the judgment names. A judgment's recordings are its own recording date and
+    those of the documents that renew or re-record it (renewal_links 'by', as loaded; with
+    as_of, those recorded by then). The index-level counterpart of the run fact
+    deed_between_judgment_filings: no lapse period is applied and nothing is said about
+    whether the lien was in force in the gap; same-day documents are left out (no time of
+    day). Needs _release_and_renewal first."""
+    judg = [d for d in docs if d["doc_type"] in JUDGMENT_RECORDINGS]
+    morts = [d for d in docs if d["doc_type"] in MORTGAGES and d["recorded_on"] is not None]
+    for d in docs:
+        d["mortgages_between_recordings"] = []
+    if not judg or not morts:
+        return
+    want = [*JUDGMENT_DEBTOR_ROLES, *MORTGAGOR_ROLES]
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE role IN {_in(want)}
+          AND instrument_uid IN {_in(d["instrument_uid"] for d in judg + morts)}""", [])  # noqa: S608  # fmt: skip
+    keyed = {(r["source_id"], r["party_id"]): r for r in _named(
+        con, [(r["source_id"], r["party_id"]) for r in roles],
+        "source_id, party_id, name_key, name_flag")}  # fmt: skip
+
+    def keys(d: dict[str, Any], allowed: tuple[str, ...]) -> set[str]:
+        out = set()
+        for r in roles:
+            if (r["source_id"], r["instrument_uid"]) != (d["source_id"], d["instrument_uid"]):
+                continue
+            n = keyed.get((r["source_id"], r["party_id"]))
+            if r["role"] in allowed and n and n["name_key"] and not n["name_flag"]:
+                out.add(str(n["name_key"]))
+        return out
+
+    for d in judg:
+        if d["recorded_on"] is None:
+            continue
+        debtors = keys(d, JUDGMENT_DEBTOR_ROLES)
+        recs = sorted({(d["recorded_on"], d["instrument_uid"])}
+                      | {(x["recorded_on"], x["instrument_uid"]) for x in d["renewal_links"]
+                         if x["direction"] == "by" and x["recorded_on"] is not None})  # fmt: skip
+        for (start, after), (end, before) in pairwise(recs):
+            for m in morts:
+                if not (start < m["recorded_on"] < end) or not keys(m, MORTGAGOR_ROLES) & debtors:
+                    continue
+                d["mortgages_between_recordings"].append({
+                    "ref": f"{m['source_id']}:{m['instrument_uid']}",
+                    "instrument_uid": m["instrument_uid"], "doc_type": m["doc_type"],
+                    "recorded_on": m["recorded_on"], "amount": m["amount"],
+                    "released": m["released"], "after_recording": after,
+                    "after_recorded_on": start, "before_recording": before,
+                    "before_recorded_on": end,
+                    "days_after_recording": (m["recorded_on"] - start).days})  # fmt: skip
+
+
 def _holder_of_record(d: dict[str, Any]) -> list[str]:
     """The assignees of the document's latest recorded assignment (equity.matching.holders
     rule): empty when no assignment is loaded or the latest names no assignee. The creditor
@@ -458,6 +526,7 @@ def priority_stack(
             d["debtor_side"] = sorted(n for role, n in named if role == "grantee")
     _assignment_chains(con, docs, as_of)
     _release_and_renewal(con, docs, as_of)
+    _mortgages_between_recordings(con, docs)
     periods = chain_of_title.periods(con, [parcel])
     for d in docs:
         d["holder_of_record"] = _holder_of_record(d)
@@ -543,6 +612,7 @@ def priority_stack(
         "equity_share_behind_lien": pos["equity_share_behind"],
         "junior_mortgages_after_lien": [d["instrument_uid"] for d in junior
                                         if d["doc_type"] in MORTGAGES],
+        "mortgages_between_recordings": mine["mortgages_between_recordings"],
     }  # fmt: skip
     return out
 
@@ -604,6 +674,7 @@ def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str,
         "release_status": d.get("release_status"),
         "partial_releases": d.get("partial_releases") or [],
         "renewal_links": d.get("renewal_links") or [],
+        "mortgages_between_recordings": d.get("mortgages_between_recordings") or [],
     }  # fmt: skip
 
 

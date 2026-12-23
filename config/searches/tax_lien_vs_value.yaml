@@ -1,0 +1,93 @@
+# Tax debt beside the parcel's value (docs/definitions.md "Searches"; buyer's answers #63): per
+# parcel of the state, the open recorded tax liens against it (TAX_LIEN_STATE and
+# TAX_LIEN_FEDERAL on instrument_parcels, no release or satisfaction pointing at them, not
+# marked "(satisfied)"), the delinquent-tax listings on it (tax_delinquencies: the lists print
+# no amount, so only the listing refs and the last date seen), and the latest tax-sale stage
+# that prints an amount (tax_sale_events), beside the parcel's value as the source gives it:
+# the latest tax year in parcel_values, appraised where the source gives an appraisal, else
+# assessed, with the basis, tax year and source (never adjusted by an index or a ratio, never
+# turned from assessed into market value). A ratio is the stated amount divided by that value,
+# given only when every tax lien states an amount; no band or label is put on it.
+# Over the search index; state is required (null selects nothing). Restricted debt kinds are
+# left out. include_listed_only keeps parcels with a listing or tax-sale amount and no
+# recorded tax lien.
+name: tax_lien_vs_value
+description: Open tax liens, delinquency listings and tax-sale amounts beside the parcel's value as given
+over: index
+requires: [instruments, instrument_parcels, instrument_refs, parcel_values, sources,
+           restricted_sources, tax_delinquencies, tax_sale_events]
+params:
+  state: null
+  min_tax_lien_amount: 0
+  include_listed_only: true
+sql: |
+  WITH st AS (
+      SELECT source_id FROM sources
+      WHERE state = $state AND source_id NOT IN (SELECT source_id FROM restricted_sources)
+  ), liens AS (
+      SELECT x.parcel_uid, i.source_id || ':' || i.instrument_uid AS ref, i.doc_type,
+             i.recorded_on, i.amount
+      FROM instruments i JOIN instrument_parcels x
+        ON x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid
+      WHERE i.source_id IN (SELECT source_id FROM st)
+        AND i.doc_type IN ('TAX_LIEN_STATE', 'TAX_LIEN_FEDERAL') AND x.parcel_uid IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                        AND r.to_uid = i.instrument_uid
+                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
+        AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+  ), lien_p AS (
+      SELECT parcel_uid, count(DISTINCT ref) AS tax_liens,
+             list(DISTINCT ref ORDER BY ref) AS tax_lien_refs,
+             list(DISTINCT doc_type ORDER BY doc_type) AS tax_lien_doc_types,
+             sum(amount) AS tax_lien_amount_stated,
+             count(*) FILTER (WHERE amount IS NULL) AS tax_liens_without_amount,
+             min(recorded_on) AS first_tax_lien_on
+      FROM (SELECT DISTINCT * FROM liens) GROUP BY parcel_uid
+  ), listed AS (
+      SELECT parcel_uid,
+             list(DISTINCT source_id || ':' || coalesce(certificate_no, 'delinquent')
+                  ORDER BY source_id || ':' || coalesce(certificate_no, 'delinquent'))
+                 AS delinquency_refs,
+             max(observed_on) AS delinquency_last_observed_on
+      FROM tax_delinquencies
+      WHERE source_id IN (SELECT source_id FROM st) AND parcel_uid IS NOT NULL
+      GROUP BY parcel_uid
+  ), sale AS (
+      SELECT parcel_uid, source_id || ':' || record_key AS tax_sale_ref, event AS tax_sale_event,
+             event_date AS tax_sale_event_on, CAST(amount AS DOUBLE) AS tax_sale_amount
+      FROM tax_sale_events
+      WHERE source_id IN (SELECT source_id FROM st) AND amount IS NOT NULL
+        AND parcel_uid IS NOT NULL
+      QUALIFY row_number() OVER (PARTITION BY parcel_uid
+                                 ORDER BY event_date DESC NULLS LAST, source_id, record_key) = 1
+  ), p AS (
+      SELECT parcel_uid FROM lien_p
+      UNION SELECT parcel_uid FROM listed WHERE $include_listed_only
+      UNION SELECT parcel_uid FROM sale WHERE $include_listed_only
+  ), val AS (
+      SELECT parcel_uid, source_id AS value_source_id, tax_year AS value_tax_year,
+             coalesce(appraised_total, assessed_value) AS value,
+             CASE WHEN appraised_total IS NOT NULL THEN 'appraised' ELSE 'assessed' END
+                 AS value_basis
+      FROM parcel_values
+      WHERE parcel_uid IN (SELECT parcel_uid FROM p)
+        AND coalesce(appraised_total, assessed_value) IS NOT NULL
+      QUALIFY row_number() OVER (PARTITION BY parcel_uid
+                                 ORDER BY tax_year DESC NULLS LAST, source_id) = 1
+  )
+  SELECT p.parcel_uid, coalesce(l.tax_liens, 0) AS tax_liens, l.tax_lien_refs,
+         l.tax_lien_doc_types, l.tax_lien_amount_stated,
+         coalesce(l.tax_liens_without_amount, 0) AS tax_liens_without_amount,
+         l.first_tax_lien_on, d.delinquency_refs, d.delinquency_last_observed_on,
+         s.tax_sale_ref, s.tax_sale_event, s.tax_sale_event_on, s.tax_sale_amount,
+         v.value, v.value_basis, v.value_tax_year, v.value_source_id,
+         CASE WHEN l.tax_liens > 0 AND l.tax_liens_without_amount = 0 AND v.value > 0
+              THEN round(l.tax_lien_amount_stated / v.value, 4) END AS tax_lien_amount_to_value,
+         CASE WHEN v.value > 0 THEN round(s.tax_sale_amount / v.value, 4) END
+             AS tax_sale_amount_to_value
+  FROM p LEFT JOIN lien_p l USING (parcel_uid) LEFT JOIN listed d USING (parcel_uid)
+  LEFT JOIN sale s USING (parcel_uid) LEFT JOIN val v USING (parcel_uid)
+  WHERE (l.tax_liens > 0 AND coalesce(l.tax_lien_amount_stated, 0) >= $min_tax_lien_amount)
+     OR (coalesce(l.tax_liens, 0) = 0 AND $include_listed_only)
+  ORDER BY tax_lien_amount_to_value DESC NULLS LAST, tax_lien_amount_stated DESC NULLS LAST,
+           p.parcel_uid

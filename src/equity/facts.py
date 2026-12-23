@@ -48,7 +48,8 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "4"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
+SHEET_VERSION = "5"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
+# 5: parcel bankruptcy facts (co_owner_in_bankruptcy)
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -172,6 +173,8 @@ def fact_sheet(
                 "open_liens_recorded_against": [
                     d["instrument_uid"] for d in rec["documents"]
                     if d["doc_type"] in DEBT_TYPES and not d["released"]],
+                # equity.bankruptcy_facts about the parcel: co_owner_in_bankruptcy (a lead)
+                "bankruptcy_facts": rec.get("bankruptcy_facts", []),
             })  # fmt: skip
             if eq is None:
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
@@ -181,7 +184,9 @@ def fact_sheet(
                 gaps.append(f"{uid}: homestead status not in the source")
 
     cases = []
-    bk_facts: dict[tuple[Any, ...], dict[str, Any]] = {}
+    bk_facts: dict[tuple[Any, ...], dict[str, Any]] = {
+        (f["fact"], f["subject_id"], f["related_id"]): f
+        for p in parcels for f in p["bankruptcy_facts"]}  # fmt: skip
     # Debts owed to the debtor, keyed by (kind, party ref, record): debtor records under the
     # same name key list the same rows, so each is kept once, with the first record's ref.
     owed: dict[tuple[str, str, str], dict[str, Any]] = {}

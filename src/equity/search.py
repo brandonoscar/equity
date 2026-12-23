@@ -1210,6 +1210,9 @@ def show_parcel(
     cfacts = chain_of_title.chain_facts(con, uids) if uids else None
 
     tags = {u: parcel_categories(con, [u]) for u in uids}
+    from equity.bankruptcy_facts import facts_for
+
+    bk = (facts_for(con, uids) or []) if uids else []  # co_owner_in_bankruptcy (a lead)
     owner_keys: dict[str, set[str]] = defaultdict(set)
     for o in owner_rows:
         n = named.get((o["source_id"], o["party_id"]))
@@ -1247,6 +1250,7 @@ def show_parcel(
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
+        r["bankruptcy_facts"] = [f for f in bk if uid in (f["subject_id"], f["related_id"])]
         r["context"] = {
             "listings": listings.get(uid, {}),
             "nearest": None if near is None else {
@@ -1271,8 +1275,8 @@ def show_parcel(
 def _parcel_extras(
     con: duckdb.DuckDBPyConnection, uids: set[str]
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Per parcel: tax delinquency listings, tax-sale stages, links to other parcels (splits,
-    merges, condo units), land and building values, and owner types."""
+    """Per parcel: tax delinquency listings, tax-sale stages, forced sales, links to other
+    parcels (splits, merges, condo units), land and building values, and owner types."""
     if not uids:
         return {}
     q = {
@@ -1291,6 +1295,11 @@ def _parcel_extras(
     if _has(con, "tax_sale_events"):  # indexes built before it lack the table
         q["tax_sale_events"] = ("SELECT * FROM tax_sale_events WHERE parcel_uid IN {u} "
                                 "ORDER BY event_date DESC, source_id, status_raw")  # fmt: skip
+    if _has(con, "forced_sales"):  # forced sales a sale list prints on the parcel, as printed
+        q["forced_sales"] = ("SELECT source_id || ':' || sale_uid AS sale_ref, * "
+                             "FROM forced_sales WHERE parcel_uid IN {u} "
+                             "ORDER BY coalesce(held_on, scheduled_on) DESC NULLS LAST, "
+                             "source_id, sale_uid")  # fmt: skip
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for key, sql in q.items():
         by: dict[str, list[dict[str, Any]]] = {}
