@@ -507,6 +507,7 @@ sources:
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency
   co.douglas.tax_lien_sale: tax_lien
+  co.douglas.tax_liens: tax_lien
   co.saguache.tax_lien_sale: tax_lien
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
