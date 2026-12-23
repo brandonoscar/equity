@@ -326,7 +326,7 @@ def test_bis_search_reads_the_day_and_merges_party_rows() -> None:
                                                                              "POST"]  # fmt: skip
 
 
-def test_bis_refuses_a_challenge_and_a_missing_count(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_bis_refuses_a_challenge_and_retries_a_bad_answer(monkeypatch: pytest.MonkeyPatch) -> None:
     a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, '<div class="g-recaptcha"></div>'))
     with pytest.raises(ChallengeError):
         a.search(DAY)
@@ -347,6 +347,22 @@ def test_bis_refuses_a_challenge_and_a_missing_count(monkeypatch: pytest.MonkeyP
 
     b, _ = _adapter(bis.BisLookup, once)
     assert b.search(DAY).total == 3 and sleeps == [30.0, 120.0, 30.0]
+
+    def busy(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return (200, BIS_MENU) if "index.php" in url else (500, "")
+
+    sleeps.clear()
+    c, _ = _adapter(bis.BisLookup, busy)
+    with pytest.raises(bis.ServerError):
+        c.search(DAY)
+    assert sleeps == [30.0, 120.0]  # an HTTP 500 is asked again too, then refused
+    statuses = [(500, ""), (200, _bis_answer(2))]
+
+    def busy_once(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return (200, BIS_MENU) if "index.php" in url else statuses.pop(0)
+
+    d, _ = _adapter(bis.BisLookup, busy_once)
+    assert d.search(DAY).total == 2
 
 
 # --- eDocTec ------------------------------------------------------------------------------
