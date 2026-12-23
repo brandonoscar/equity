@@ -1,0 +1,31 @@
+source_id: ri.cranston.last_sale
+state: RI
+county_fips: "44007"
+# City of Cranston RI parcel layer (the layer ri.cranston.parcels reads): each assessment
+# account's last sale from the Assessor's CAMA extract: date, price, deed book and page. On
+# 2026-12-23, 20,830 of 36,632 rows carried a sale dated 2016-12-11 (the data window's first
+# day) or later, 9,126 of them with a price above 0. No seller or buyer is published. One DEED
+# instrument per account and sale date, no parties, the price as consideration (0 = none). The
+# parcel id is CAMAExtract_PropID with 'CR ' put before it, as ri.cranston.parcels does.
+api: arcgis
+layer_url: https://arcgisserver.cranstonri.org/arcgis/rest/services/Parcels/FeatureServer/54
+order_by: [OBJECTID]
+select: [OBJECTID, CAMAExtract_PropID, CAMAExtract_LastSaleDate, CAMAExtract_LastSalePrice, CAMAExtract_LastBook, CAMAExtract_LastPage]
+date_field: CAMAExtract_LastSaleDate
+partition: year
+first_year: 2016
+where: "CAMAExtract_LastSaleDate >= DATE '2016-12-11' AND CAMAExtract_PropID IS NOT NULL"
+rewrite:   # ri.cranston.parcels parcel_id_prefix
+  CAMAExtract_PropID: {pattern: "^", replace: "CR "}
+uid: [CAMAExtract_PropID, CAMAExtract_LastSaleDate]
+doc_type: DEED
+doc_type_raw: Cranston RI assessor last sale
+consideration: CAMAExtract_LastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CAMAExtract_PropID, county_fips: "44007"}   # = ri.cranston.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6644bd27394f4ae5a7dd59294d409293
+  summary: "City of Cranston ArcGIS Server arcgisserver.cranstonri.org, public FeatureServer 'Parcels' layer 54 'Parcels_RIGIS' (ArcGIS Online item 'Cranston Parcels (RIGIS Format)', owner mgiarrusso, modified 2026-01-16), free, no login, token or fee. Neither the item (no licenseInfo, accessInformation or description) nor the service (empty description, copyright and documentInfo) carries a license, disclaimer or use clause (read 2026-12-02); no resale, redistribution, commercial-use or mailing-list clause found. The city's Tax Assessor page links the GIS tax map and the 2026 real estate tax roll. arcgisserver.cranstonri.org/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free
