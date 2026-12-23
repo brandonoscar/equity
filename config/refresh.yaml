@@ -676,6 +676,9 @@ publisher_updates:
   # Minnesota certificates of real estate value, read page by page from the state's public search;
   # certificates appear as counties accept them, no cadence stated.
   mn.revenue.ecrv: null
+  # Wisconsin transfer returns: one file per month, offered once the month ends; a past month can
+  # gain late or amended returns, no cadence stated.
+  wi.revenue.retr: null
   # Cook County Recorder open-data extracts, one dataset per recording year (2011 to 2015).
   il.cook.recorder_foreclosures_2011: fixed
   il.cook.recorder_foreclosures_2012: fixed

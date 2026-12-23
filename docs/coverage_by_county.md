@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1566). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1568). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
+| MN | 87 | 17 | 25 | 5 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (2) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -43,7 +43,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
+| NJ | 21 | 16 | 21 | 8 | parcels (1), recorder (3), court (16), tax (1) | parcels (2), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
@@ -710,6 +710,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | (state) | 27 | Parcels / owners | `mn.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 27 | Sales / transfers | `mn.statewide.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 27 | Other | `mn.dli.licenses` | bulk | free | by hand |  |  |  |  |  |
+| (state) | 27 | Other | `mn.revenue.ecrv` | html | free | by hand | not stated |  |  |  |  |
 | Beltrami County | 27007 | Parcels / owners | `mn.beltrami.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Carlton County | 27017 | Tax | `mn.carlton.tax_forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Carver County | 27019 | Parcels / owners | `mn.carver.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -921,6 +922,7 @@ Cost model as the source rows state it: free (1566). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 34 | Parcels / owners | `nj.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 34 | Parcels / owners | `nj.treasury.modiv_lenders` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 34 | Sales / transfers | `nj.treasury.sr1a` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 34 | Liens / other debts | `nj.dol.wage_watchlist` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 34 | Liens / other debts | `nj.dol.wall` | bulk | free | every 168 h, rebuild |  |  |  |  |  |

@@ -61,6 +61,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |
 | VA | `va.lynchburg.last_sale` | Lynchburg | latest sale | as the roll | 32,620 | seller, owner | `VA-COUNTIES` |
 | VT | `vt.tax.property_transfers`, `vt.tax.property_transfers_archive` | statewide | every transfer-tax return | 2019 on (+ archive) | 238,242 | seller, buyer | `VT` |
+| WI | `wi.revenue.retr` | statewide (72 counties) | every transfer return | 2021 on (the tool keeps five to six years) | about 15,000 a month | seller, buyer | not read yet |
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
@@ -199,7 +200,6 @@ in batch 2 and not loaded, see below).
 
 | Candidate | Why not |
 |---|---|
-| Wisconsin DOR real estate transfer returns (eRETR) | The historical data page now redirects to My Tax Account (tap.revenue.wi.gov), a JavaScript session app; no plain file. Phase 2 (portal). |
 | Minnesota eCRV weekly sales extract | Given on request (ecrv.support@state.mn.us); the public eCRV search is per record. Phase 2. Statewide MN prices come from `mn.statewide.last_sale` instead (60 counties). |
 | New York ORPTS SalesWeb (sales outside NYC, 10 years) | An application in the Municipal Data Portal behind a NY.gov ID login. No bulk file found. |
 | King County WA assessor sales | The data download page requires accepting an acknowledgment of RCW 42.56.070(9) (no use of lists of individuals for commercial purposes) before the files. Not loaded. |
@@ -339,5 +339,5 @@ instrument (same parcel and sale date).
 3. Connecticut OPM sales history (needs the address rule above) and Chatham GA (a date from
    three fields): owner decisions.
 4. Whole-state files still missing: North Carolina and Georgia county sales files, Ohio
-   county auditor transfer files beyond those loaded, and the phase 2 sources (WI eRETR, MN
+   county auditor transfer files beyond those loaded, and the phase 2 sources (MN
    eCRV extract, NY SalesWeb) once the owner moves to phase 2.

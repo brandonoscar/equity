@@ -70,7 +70,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Cook Recorder 2011-15 mortgages / foreclosures (33fu-uwca, myuk-usmm, 4f2q-h3b7) | Reachable | not built | PIN, document type and amount, no party names; 2015 and older |
 | CT real estate sales 5mzw-sjtu | Reachable | not built | No names; `ct.cama.sales` already carries grantor and grantee |
 | Indiana SDF (STATS Indiana) | Host now reachable | built (`in.dlgf.sales_disclosures`) | Tagged `no_commercial_name_address_lists` (IC 5-14-3-3(f)), as `in.statewide.parcels` |
-| WI RETR | None | not available | DOR moved the data into My Tax Account (login) |
+| WI RETR | `wi.revenue.retr` | loaded | The historical files open in a guest session of My Tax Account, no login (checked 2026-12-23) |
 | Wake County NC real estate data file | None | not available | services.wake.gov answers 403 |
 | Mechanic's liens as a separate type | None | not available | FL LN code not separable |
 | Building permits: East Baton Rouge 7fq7-8j7r | Socrata, Public Domain | built (`la.ebr.building_permits`) | Owner tied to the site address (no parcel id) |
