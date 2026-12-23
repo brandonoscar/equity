@@ -1,4 +1,5 @@
-"""Helion Software Digital Research Room recorder index (Oregon, Nevada): one generic adapter,
+"""Helion Software Digital Research Room recorder index (Oregon, Nevada,
+Washington): one generic adapter,
 one config per county (config/recorders/*.yaml with platform: helion_drr).
 
 A county's site (<host>/DigitalResearchRoom[Public]/) is ASP.NET MVC: no login for the index,
@@ -10,6 +11,7 @@ recording day:
     GET  Disclaimer?returnUrl=...       the disclaimer, where the county shows one; its form
     POST Disclaimer                      (ReturnUrl, Agreed=True, token) sets the session
     GET  .                               the search page; its recording-date form posts the
+    (Whatcom, WA, asks for one more post, Disclaimer/Redirecting, after the disclaimer's.)
     POST <form action>                   day as both dates with no name: "N Results Found"
                                          and the first 50 documents, with a NextResults form
     POST RecordingSearch/NextResults     SearchId, Start=1, NumberToShow=500: the rest
@@ -19,12 +21,12 @@ instead of a list; it is read as a one-document result.
 
 A document gives its number (2025-004114), the recording date, its type or types ("DOT: DEED OF
 TRUST", or by name alone on most counties' pages; a document with several titles lists each,
-the first is taken), every DIRECT party
-(the grantor side) and INDIRECT party (the grantee side), the legal fields (subdivision, lot,
-block, section, township, range, parcel number) and the numbers of the documents it cites
-(References: a reconveyance's deed of trust), loaded as instrument refs where the type has a
-ref. The codes and names come from the county's own type list (the advanced search); a code
-not in the config loads as OTHER.
+the first is taken, or with title_rule: first_typed the first the config types), every DIRECT
+or GRANTOR party (the grantor side) and INDIRECT or GRANTEE party (the grantee side), the legal
+fields (subdivision, lot, block, section, township, range, parcel number) and the numbers of the
+documents it cites (References: a reconveyance's deed of trust), loaded as instrument refs where
+the type has a ref. The codes and names come from the county's own type list (the advanced
+search); a code not in the config loads as OTHER.
 """
 
 from __future__ import annotations
@@ -43,6 +45,7 @@ from equity.adapters.recorder_platform import ALWAYS_EXCLUDED
 PLATFORM = "helion_drr"
 PAGE_SIZE = 500  # the largest page the site offers ("Show 500")
 MAX_PAGES = 20
+REDIRECTING = "/Disclaimer/Redirecting"
 
 _TOTAL = re.compile(r"(\d[\d,]*)\s+Results?\s+Found", re.I)
 _NO_RESULTS = re.compile(
@@ -60,7 +63,8 @@ _DATE = re.compile(r"Date Recorded:\s*</(?:strong|span)>\s*(\d{1,2}/\d{1,2}/\d{4
 _TYPE = re.compile(
     r"Doc Types?:\s*</(?:strong|span)>\s*(?:</p>\s*<ul[^>]*>\s*<li[^>]*>|<span>)?\s*([^<]+)"
 )
-_PARTY = re.compile(r">(DIRECT|INDIRECT):\s*</(?:strong|span)>\s*([^<]*)<")
+_TITLE = re.compile(r"<li[^>]*>\s*([^<]+)")
+_PARTY = re.compile(r">(DIRECT|INDIRECT|GRANTOR|GRANTEE):\s*</(?:strong|span)>\s*([^<]*)<")
 _LEGAL = re.compile(
     r'<span class="(?:visually-hidden|bold-light)">([^<]+)</span>\s*<span>([^<]*)</span>', re.S
 )
@@ -73,7 +77,7 @@ _TAGS = r"(?:\s|<[^>]+>)*"
 _ONE_NUMBER = re.compile(r'label-document-number"[^>]*>' + _TAGS + r"([^<\s][^<]*?)\s*<")
 _ONE_DATE = re.compile(r">Recording Date</(?:p|label)>" + _TAGS + r"(\d{1,2}/\d{1,2}/\d{4})")
 _ONE_TYPE = re.compile(r">Document Type</(?:p|label)>" + _TAGS + r"([^<\s][^<]*?)\s*<")
-_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT)\s*</(?:h4|label)>(.*?)</div>", re.S)
+_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT|GRANTOR|GRANTEE)\s*</(?:h4|label)>(.*?)</div>", re.S)
 _ONE_ITEM = re.compile(r"<(?:li|p)[^>]*>(.*?)</(?:li|p)>", re.S)
 _ONE_TABLE = re.compile(r"Legal Descriptions</h[34]>\s*<table[^>]*>(.*?)</table>", re.S)
 _ONE_CITED = re.compile(r"are referenced in</i>(.*?)(?:make reference to|$)", re.S)
@@ -84,11 +88,12 @@ def _text(fragment: str) -> str:
     return " ".join(html.unescape(_TAG.sub(" ", fragment)).replace("\xa0", " ").split())
 
 
-def form_fields(page: str, needle: str) -> tuple[str, dict[str, str]] | None:
+def form_fields(page: str, needle: str, action_part: str = "") -> tuple[str, dict[str, str]] | None:
     """The action and hidden or text fields (as the page fills them) of the first form whose
-    body contains `needle`; checkboxes and radio buttons are left out."""
+    body contains `needle` and whose action contains `action_part`; checkboxes and radio
+    buttons are left out."""
     for action, body in _FORM.findall(page):
-        if needle not in body:
+        if needle not in body or action_part not in action:
             continue
         fields: dict[str, str] = {}
         for tag in _INPUT.findall(body):
@@ -129,17 +134,34 @@ def type_code(raw: str, names: Mapping[str, str] | None = None) -> str:
     return name if ALWAYS_EXCLUDED.search(name) else code
 
 
-def parse_docs(page: str, names: Mapping[str, str] | None = None) -> list[dict[str, Any]]:
-    """One dict per document block: number, filed, code, book, page, legal, parties, refs."""
+def title_codes(block: str, names: Mapping[str, str] | None = None) -> list[str]:
+    """Every type a document lists, in the page's order."""
+    m = _TYPE.search(block)
+    if m is None:
+        return []
+    raw = [m.group(1)]
+    if "<li" in m.group(0):
+        end = block.find("</ul>", m.end())
+        raw += _TITLE.findall(block[m.end() : end if end >= 0 else m.end()])
+    return [c for c in (type_code(r, names) for r in raw) if c]
+
+
+def parse_docs(
+    page: str,
+    names: Mapping[str, str] | None = None,
+    typed: frozenset[str] = frozenset(),
+) -> list[dict[str, Any]]:
+    """One dict per document block: number, filed, code, book, page, legal, parties, refs. The
+    code is the first title in `typed`, or the first title when none is."""
     docs = []
     for block in page.split(_BLOCK)[1:]:
         number = _NUMBER.search(block)
         filed = _DATE.search(block)
-        kind = _TYPE.search(block)
+        titles = title_codes(block, names)
         grantors: list[str] = []
         grantees: list[str] = []
         for side, name in _PARTY.findall(block):
-            party = grantors if side == "DIRECT" else grantees
+            party = grantors if side in ("DIRECT", "GRANTOR") else grantees
             n = _text(name)
             if n and n not in party:
                 party.append(n)
@@ -152,7 +174,7 @@ def parse_docs(page: str, names: Mapping[str, str] | None = None) -> list[dict[s
         docs.append({
             "number": _text(number.group(1)) if number else "",
             "filed": filed.group(1) if filed else "",
-            "code": type_code(kind.group(1), names) if kind else "",
+            "code": next((t for t in titles if t in typed), titles[0] if titles else ""),
             "book": None,
             "page": None,
             "legal": [" ".join(legal)] if legal else [],
@@ -170,7 +192,8 @@ def parse_one(page: str, names: Mapping[str, str] | None = None) -> dict[str, An
     if "Document Details" not in page or number is None or filed is None or kind is None:
         return None
     sides: dict[str, list[str]] = {"DIRECT": [], "INDIRECT": []}
-    for side, items in _ONE_SIDE.findall(page):
+    for label, items in _ONE_SIDE.findall(page):
+        side = "DIRECT" if label in ("DIRECT", "GRANTOR") else "INDIRECT"
         for item in _ONE_ITEM.findall(items):
             n = _text(item)
             if n and n not in sides[side]:
@@ -214,7 +237,18 @@ class HelionDrr(DayIndexAdapter):
         if form is not None:
             action, fields = form
             target = self._origin() + action
-            self.page(target, self.client.post_form(target, fields))
+            answer = self.page(target, self.client.post_form(target, fields))
+            again = next((a for a, _ in _FORM.findall(answer) if a.endswith(REDIRECTING)), None)
+            if again is not None:
+                target = self._origin() + html.unescape(again)
+                self.page(target, self.client.post_form(target, {"returnUrl": app}))
+
+    def _typed(self) -> frozenset[str]:
+        """The codes that win over an untyped title (title_rule: first_typed)."""
+        cfg = self.config
+        if cfg.title_rule != "first_typed":
+            return frozenset()
+        return frozenset(c for c, spec in cfg.codes.items() if spec.doc_type != "OTHER")
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         base = self.config.base_url
@@ -236,12 +270,13 @@ class HelionDrr(DayIndexAdapter):
             if only is None:
                 raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
             return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1, docs=[only])
-        docs = parse_docs(answer, names)
+        typed = self._typed()
+        docs = parse_docs(answer, names, typed)
         pages = 1
         # Past the first 50: ask again from the first document 500 at a time, the largest
         # page the site offers, until the count is read.
         while all_pages and len(docs) < total and pages <= MAX_PAGES:
-            more = form_fields(answer, 'name="SearchId"')
+            more = form_fields(answer, 'name="SearchId"', "NextResults")
             if more is None:
                 break
             next_action, next_fields = more
@@ -249,7 +284,7 @@ class HelionDrr(DayIndexAdapter):
             next_fields.update({"Start": str(start), "NumberToShow": str(PAGE_SIZE)})
             target = self._origin() + next_action
             answer = self.page(target, self.client.post_form(target, next_fields))
-            got = parse_docs(answer, names)
+            got = parse_docs(answer, names, typed)
             docs = got if pages == 1 else docs + got
             pages += 1
             if not got:

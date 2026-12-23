@@ -43,6 +43,7 @@ from equity.adapters.recorder_platform import (
     code_specs,
     day_partitions,
     digits,
+    money,
     optional_day,
     party_rows,
     platform_configs,
@@ -83,6 +84,16 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
     ),
 }
 
+TITLE_RULES = ("first", "first_typed")
+
+# What the index's amount is, by doc_type, for a vendor that prints one: the price of a deed, or
+# the sum a mortgage, lien or judgment secures or claims. On any other type it is not loaded.
+PRICED_TYPES = frozenset({"DEED"})
+SECURED_TYPES = frozenset({
+    "MORTGAGE", "DEED_OF_TRUST", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "MECHANICS_LIEN",
+    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
+})  # fmt: skip
+
 # Fields of a document: what every vendor's parser returns for one instrument.
 DOC_FIELDS = ("number", "filed", "code", "book", "page", "legal", "grantors", "grantees")
 
@@ -115,11 +126,23 @@ class DayIndexConfig:
     creditor_sides: Mapping[str, str]
     excluded: Mapping[str, str]  # key: its name
     terms: Mapping[str, Any]
+    # Which title types a document that lists several: "first", or "first_typed" (the first
+    # whose code maps to a doc_type other than OTHER). Read by vendors that list titles.
+    title_rule: str = "first"
+    # Books dropped whole whatever a document's type: the letters its number starts with.
+    excluded_prefixes: frozenset[str] = frozenset()
+
+    def drops(self, d: Mapping[str, Any]) -> bool:
+        """Whether this document is left out before anything is stored."""
+        letters = re.match(r"[A-Z]*", str(d["number"]).strip().upper())
+        return dropped(d["code"], self) or (
+            letters is not None and letters.group() in self.excluded_prefixes
+        )
 
 
 STATE_FIPS = {
-    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OR": "41",
-    "SC": "45", "TN": "47", "TX": "48", "WA": "53",
+    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OK": "40",
+    "OR": "41",    "SC": "45", "TN": "47", "TX": "48", "WA": "53",
 }  # fmt: skip
 
 
@@ -145,6 +168,9 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
     fips = str(d["county_fips"])
     if state not in STATE_FIPS or not re.fullmatch(STATE_FIPS[state] + r"\d{3}", fips):
         raise ValueError(f"{where}: county_fips {fips} is not a county of {state}")
+    title_rule = str(d.get("title_rule", "first"))
+    if title_rule not in TITLE_RULES:
+        raise ValueError(f"{where}: title_rule {title_rule} is not one of {TITLE_RULES}")
     base = str(d["base_url"])
     if not base.startswith(("https://", "http://")) or not base.endswith("/"):
         raise ValueError(f"{where}: base_url must be an http(s) URL ending in /")
@@ -163,6 +189,8 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         creditor_sides=sides,
         excluded=excluded,
         terms=d["terms"],
+        title_rule=title_rule,
+        excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
     )
 
 
@@ -307,7 +335,7 @@ class DayIndexAdapter(Adapter):
         day = date.fromisoformat(request.params["day"])
         limit = request.params.get("limit")
         found = self._search_with_retry(day, all_pages=limit is None)
-        kept = [d for d in found.docs if not dropped(d["code"], cfg)]
+        kept = [d for d in found.docs if not cfg.drops(d)]
         if limit is not None:
             seen: dict[str, int] = defaultdict(int)
             capped = []
@@ -362,7 +390,7 @@ class DayIndexAdapter(Adapter):
         done: set[str] = set()
         for d in data["docs"]:
             ident = str(d.get("key") or d["number"])
-            if dropped(d["code"], self.config) or ident in done:
+            if self.config.drops(d) or ident in done:
                 continue
             done.add(ident)
             yield from self._document(fetched, today, d)
@@ -401,6 +429,9 @@ class DayIndexAdapter(Adapter):
         legal = [str(x) for x in d["legal"] or ()]
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
+        amount = money(d.get("amount"))
+        price = amount if spec.doc_type in PRICED_TYPES else None
+        principal = amount if spec.doc_type in SECURED_TYPES else None
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -412,12 +443,12 @@ class DayIndexAdapter(Adapter):
             doc_type=spec.doc_type,
             recorded_on=recorded_on,
             recorded_seq=digits(number),
-            executed_on=None,
-            consideration=None,
-            principal_amount=None,
+            executed_on=us_date(str(d.get("executed") or "")),
+            consideration=price,
+            principal_amount=principal,
             max_secured_amount=None,
             maturity_date=None,
-            amount_source=None,
+            amount_source="index" if (price or principal) is not None else None,
             legal_desc_raw=" | ".join(legal) or None,
         )
         if spec.ref:

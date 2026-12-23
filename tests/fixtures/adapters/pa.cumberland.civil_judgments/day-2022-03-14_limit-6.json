@@ -1,0 +1,223 @@
+{
+ "cases": [
+  {
+   "defendants": [
+    {
+     "address": [
+      "7338 TEST ST",
+      "POINTE-CLAIRE, QC H9R 1A8 CANADA"
+     ],
+     "name": "TESTOWNER ACC9C9 INC"
+    }
+   ],
+   "id": "235738",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$53,590.88",
+     "date": "3/14/2022 6:45:11 AM",
+     "defendant": "TESTOWNER ACC9C9 INC",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286437",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02002",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "8167 TEST ST",
+      "IRVINGTON, NY 10533-2219 UNITED STATES"
+     ],
+     "name": "TESTOWNER 2DE6F6 INC"
+    }
+   ],
+   "id": "235739",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$2,047.39",
+     "date": "3/14/2022 6:45:12 AM",
+     "defendant": "TESTOWNER 2DE6F6 INC",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286438",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02003",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "4437 TEST ST",
+      "FREDERICK, MD 21704-7279 UNITED STATES"
+     ],
+     "name": "TESTOWNER F1B83E INC"
+    }
+   ],
+   "id": "235740",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$3,548.30",
+     "date": "3/14/2022 6:45:13 AM",
+     "defendant": "TESTOWNER F1B83E INC",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286439",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02004",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "177 TEST ST",
+      "ATLANTA, GA 30339-6201 UNITED STATES"
+     ],
+     "name": "TESTOWNER 7C805A LLC"
+    }
+   ],
+   "id": "235741",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$8,974.11",
+     "date": "3/14/2022 6:45:14 AM",
+     "defendant": "TESTOWNER 7C805A LLC",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286440",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02005",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "4859 TEST ST",
+      "1488 TEST ST"
+     ],
+     "name": "TESTOWNER 4BEB5B LTD"
+    }
+   ],
+   "id": "235742",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$3,000.74",
+     "date": "3/14/2022 6:45:15 AM",
+     "defendant": "TESTOWNER 4BEB5B LTD",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286441",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02006",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  },
+  {
+   "defendants": [
+    {
+     "address": [
+      "5040 TEST ST",
+      "BALTIMORE, MD 21220-2888 UNITED STATES"
+     ],
+     "name": "TESTOWNER 9FF6EE INC"
+    }
+   ],
+   "id": "235743",
+   "judgment": "Yes",
+   "judgments": [
+    {
+     "amount": "$934,052.11",
+     "date": "3/14/2022 6:45:17 AM",
+     "defendant": "TESTOWNER 9FF6EE INC",
+     "docket_type": "CERTIFIED COPY OF LIENS",
+     "id": "286442",
+     "plaintiff": "TESTOWNER 90A302",
+     "satisfied": ""
+    }
+   ],
+   "number": "2022-02007",
+   "opened": "3/14/2022",
+   "plaintiffs": [
+    {
+     "address": [
+      "2113 TEST ST",
+      "HARRISBURG, PA 17128 UNITED STATES"
+     ],
+     "name": "TESTOWNER 90A302"
+    }
+   ],
+   "type": "CERTIFIED COPY OF LIENS"
+  }
+ ],
+ "day": "2022-03-14",
+ "listed": 43,
+ "sealed": 0
+}
