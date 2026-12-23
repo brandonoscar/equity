@@ -2203,9 +2203,9 @@ STATES: dict[str, dict[str, Any]] = {
     # UCC financing statements name debtors too but are not debts owed on a judgment or lien.
     # Lake County's tax lien sale list names the owner and the parcel. Douglas County
     # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
-    "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
-                       "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales",
-                       "co.larimer.sheriff_sales"],
+    "CO": {"debtors": ["co.dor.delinquent_taxpayers", "co.douglas.tax_lien_sale",
+                       "co.lake.tax_lien_sale", "co.saguache.tax_lien_sale", "co.sos.ucc",
+                       "co.douglas.sheriff_sales", "co.larimer.sheriff_sales"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels", "co.chaffee.parcels"],
            "registries": ["co.sos.business"],

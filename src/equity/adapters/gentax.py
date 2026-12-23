@@ -9,9 +9,12 @@ offers to anyone are opened this way.
 
 from __future__ import annotations
 
+import html
 import json
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from equity.adapters.http import PoliteClient, Response
@@ -20,9 +23,74 @@ from equity.adapters.tyler_selfservice import SessionTransport
 VERSION = re.compile(r"setVerLast\('([^']+)', '([^']*)'")
 WINDOW = "FWDC.WND-0000-0000-0000"  # the page names each browser window; any name will do
 
+LINK = re.compile(r'<a[^>]*data-linkid="([^"]+)"[^>]*>(.*?)</a>', re.S)
+CAPTION = re.compile(r'<span id="caption2_([^"]+)"[^>]*>(.*?)</span>', re.S)
+INPUT = re.compile(r'<input[^>]*type="text"[^>]*>')
+HEADER = re.compile(r'<th id="([^"]+)-CH".*?<button[^>]*>(.*?)</button>', re.S)
+ROW = re.compile(r'<tr data-row="(\d+)" id="([^"]+)-\1".*?</tr>', re.S)
+CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+PAGE = re.compile(r"Page (\d+) of (\d+)")
+
 
 class PageChanged(RuntimeError):
     """The site did not answer the way it did when the adapter was written."""
+
+
+@dataclass(frozen=True)
+class Row:
+    """One row of a table on the page: the table's id, the row's link, if any, and its cells."""
+
+    table: str
+    link: str | None
+    cells: tuple[str, ...]
+
+
+def text(markup: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
+
+
+def money(printed: str) -> str | None:
+    try:
+        return str(Decimal(printed.replace(",", "").replace("$", "")))
+    except InvalidOperation:
+        return None
+
+
+def rows(page: str) -> Iterator[Row]:
+    for m in ROW.finditer(page):
+        link = LINK.search(m[0])
+        yield Row(m[2], link[1] if link else None, tuple(text(c) for c in CELL.findall(m[0])))
+
+
+def listed(page: str, table: str, columns: tuple[str, ...]) -> list[tuple[str, dict[str, str]]]:
+    """(link, columns) of each row of the page's list, in order; a row's link is numbered through
+    the whole list, not per page. Raises when the list's columns are not `columns`."""
+    names = tuple(text(label) for _, label in HEADER.findall(page))[-len(columns) :]
+    if names != columns:
+        raise PageChanged(f"list columns are {names}")
+    found = []
+    for row in rows(page):
+        if row.table != table:
+            continue
+        if row.link is None or len(row.cells) != len(columns):
+            raise PageChanged("a listed row with other columns")
+        found.append((row.link, dict(zip(columns, row.cells, strict=True))))
+    return found
+
+
+def field_ids(page: str) -> dict[str, str]:
+    """The page's labelled fields: label -> field id."""
+    return {text(label): key for key, label in CAPTION.findall(page)}
+
+
+def field_values(page: str) -> dict[str, str]:
+    """Every text field on the page, in order: id -> value."""
+    found = {}
+    for tag in INPUT.findall(page):
+        key, value = re.search(r'\bid="([^"]+)"', tag), re.search(r'value="([^"]*)"', tag)
+        if key:
+            found[key[1]] = " ".join(html.unescape(value[1]).split()) if value else ""
+    return found
 
 
 @dataclass
@@ -91,3 +159,26 @@ class GuestSession:
     def event(self, link: str, form: dict[str, str] | None = None) -> dict[str, Any]:
         return self.post("EventOccurred", {**(form or {}), "EVENT__": link, "TYPE__": "0",
                                            "CLOSECONFIRMED__": "false"})  # fmt: skip
+
+    def press(self, page: str, label: str) -> str:
+        """Press the link that says `label`; returns the page it opens."""
+        links = [key for key, said in LINK.findall(page) if text(said) == label]
+        if not links:
+            raise PageChanged(f"{self.base}: no '{label}' link")
+        return str(self.event(links[0]).get("html") or "")
+
+    def turn_to(self, table: str, number: int) -> str:
+        """Page `number` of a table shown over several pages."""
+        answer = self.post("SelectTablePage", {"TABLE_VIEW__": table, "TABLE_PAGE__": str(number)})
+        page = str(answer.get("html") or "")
+        if page_of(page)[0] != number:
+            raise PageChanged(f"page {number} was not shown")
+        return page
+
+
+def page_of(page: str) -> tuple[int, int]:
+    """(this page, pages) of the list shown."""
+    found = PAGE.search(text(page))
+    if found is None:
+        raise PageChanged("no list is shown")
+    return int(found[1]), int(found[2])

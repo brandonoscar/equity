@@ -22,16 +22,22 @@ parcel is printed, so a lead from this list alone is by name and city.
 
 from __future__ import annotations
 
-import html
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
 from datetime import UTC, datetime
-from decimal import Decimal, InvalidOperation
 from typing import Any, ClassVar
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
-from equity.adapters.gentax import GuestSession, PageChanged
+from equity.adapters.gentax import (
+    GuestSession,
+    PageChanged,
+    field_ids,
+    field_values,
+    listed,
+    money,
+    page_of,
+    rows,
+)
 from equity.adapters.liens import LienAdapter, LienConfig
 from equity.adapters.rows import canonical_json
 
@@ -76,75 +82,40 @@ CONFIG = LienConfig({
     },
 })  # fmt: skip
 
-LINK = re.compile(r'<a[^>]*data-linkid="([^"]+)"[^>]*>(.*?)</a>', re.S)
-CAPTION = re.compile(r'<span id="caption2_([^"]+)"[^>]*>(.*?)</span>', re.S)
-HEADER = re.compile(r'<th id="([^"]+)-CH".*?<button[^>]*>(.*?)</button>', re.S)
-ROW = re.compile(r'<tr data-row="(\d+)" id="([^"]+)-\1".*?</tr>', re.S)
-CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
-PAGE = re.compile(r"Page (\d+) of (\d+)")
-
-
-def _text(markup: str) -> str:
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).split())
-
-
-def _money(printed: str) -> str | None:
-    try:
-        return str(Decimal(printed.replace(",", "").replace("$", "")))
-    except InvalidOperation:
-        return None
-
 
 def parse_list(page: str) -> list[tuple[str, dict[str, str]]]:
-    """(link, columns) of each debtor on one page of the list, in order. The links are numbered
-    through the whole list, not per page. Raises when the columns are not the list's."""
-    names = [_text(label) for _, label in HEADER.findall(page)]
-    if tuple(names[-len(COLUMNS) :]) != COLUMNS:
-        raise PageChanged(f"list columns are {names[-len(COLUMNS) :]}")
-    debtors = []
-    for m in ROW.finditer(page):
-        if m[2] != TABLE:
-            continue
-        cells, link = [_text(c) for c in CELL.findall(m[0])], LINK.search(m[0])
-        if len(cells) != len(COLUMNS) or link is None:
-            raise PageChanged("a debtor row with other columns")
-        debtors.append((link[1], dict(zip(COLUMNS, cells, strict=True))))
-    return debtors
+    """(link, columns) of each debtor on one page of the list."""
+    return listed(page, TABLE, COLUMNS)
 
 
 def parse_debtor(page: str) -> dict[str, Any]:
     """The opened debtor: name, lien numbers and tax lines."""
-    fields = {_text(label): key for key, label in CAPTION.findall(page)}
-    if not {"Name", LIEN_IDS} <= fields.keys():
+    ids, values = field_ids(page), field_values(page)
+    if not {"Name", LIEN_IDS} <= ids.keys():
         raise PageChanged("the opened debtor shows no name or lien numbers")
-
-    def value(label: str) -> str:
-        m = re.search(rf'<input[^>]*id="{re.escape(fields[label])}"[^>]*>', page)
-        found = re.search(r'value="([^"]*)"', m[0]) if m else None
-        return " ".join(html.unescape(found[1]).split()) if found else ""
-
-    lines = []
-    for m in ROW.finditer(page):
-        cells = [_text(c) for c in CELL.findall(m[0])]
-        if m[2] != TABLE and len(cells) == len(LINE_COLUMNS) and cells[1]:
-            lines.append({"business": cells[0] or None, "tax_type": cells[1],
-                          "amount_due": _money(cells[2])})  # fmt: skip
-    return {"name": value("Name"), "lien_ids": re.findall(r"\d+", value(LIEN_IDS)),
+    lines = [
+        {"business": row.cells[0] or None, "tax_type": row.cells[1],
+         "amount_due": money(row.cells[2])}
+        for row in rows(page)
+        if row.table != TABLE and len(row.cells) == len(LINE_COLUMNS) and row.cells[1]
+    ]  # fmt: skip
+    return {"name": values.get(ids["Name"], ""),
+            "lien_ids": re.findall(r"\d+", values.get(ids[LIEN_IDS], "")),
             "lines": lines}  # fmt: skip
 
 
-def debtor_row(listed: dict[str, str], opened: dict[str, Any]) -> dict[str, Any]:
+def debtor_row(shown: dict[str, str], opened: dict[str, Any]) -> dict[str, Any]:
     """One debtor's compact row, from its line in the list and its opened view."""
-    if opened["name"] != listed["Name"]:
+    if opened["name"] != shown["Name"]:
         raise PageChanged("the opened debtor is not the one pressed")
     lines = opened["lines"]
-    own = {n.strip().upper() for n in (listed["Name"], *listed["Alias/DBA"].split(";"))}
+    own = {n.strip().upper() for n in (shown["Name"], *shown["Alias/DBA"].split(";"))}
     businesses = list(dict.fromkeys(
         b for x in lines if (b := x["business"]) and b.upper() not in own))  # fmt: skip
     return {
-        "name": listed["Name"], "spouse": listed["Spouse"] or None,
-        "alias": listed["Alias/DBA"] or None, "city": listed["City"] or None,
-        "state": listed["State"] or None, "amount_due": _money(listed["Amount Due"]),
+        "name": shown["Name"], "spouse": shown["Spouse"] or None,
+        "alias": shown["Alias/DBA"] or None, "city": shown["City"] or None,
+        "state": shown["State"] or None, "amount_due": money(shown["Amount Due"]),
         "tax_types": ("; ".join(sorted({x["tax_type"] for x in lines})) or "Delinquent tax")
         + ("" if opened["lien_ids"] else " (no lien number shown)"),
         "lien_ids": ", ".join(opened["lien_ids"]) or None, "businesses": len(businesses),
@@ -155,35 +126,12 @@ def debtor_row(listed: dict[str, str], opened: dict[str, Any]) -> dict[str, Any]
     }  # fmt: skip
 
 
-@dataclass
-class DelinquentList(GuestSession):
-    start: str = BASE
-    base: str = BASE
-    pages: int = 0
-
-    def open(self) -> str:
-        """The list's first page."""
-        links = [key for key, label in LINK.findall(self.begin()) if _text(label) == MENU]
-        if not links:
-            raise PageChanged(f"{BASE}: no '{MENU}' link")
-        return self._shown(self.event(links[0]), 1)
-
-    def turn_to(self, number: int) -> str:
-        return self._shown(
-            self.post("SelectTablePage", {"TABLE_VIEW__": TABLE, "TABLE_PAGE__": str(number)}),
-            number,
-        )
-
-    def _shown(self, answer: dict[str, Any], number: int) -> str:
-        page = str(answer.get("html") or "")
-        found = PAGE.search(_text(page))
-        if found is None or int(found[1]) != number:
-            raise PageChanged(f"page {number} was not shown")
-        self.pages = int(found[2])
-        return page
-
-    def debtor(self, link: str) -> str:
-        return str(self.event(link).get("html") or "")
+def _open() -> tuple[GuestSession, str]:
+    """A guest session with the list's first page shown."""
+    site = GuestSession(BASE, BASE)
+    page = site.press(site.begin(), MENU)
+    page_of(page)
+    return site, page
 
 
 class OregonDelinquentTaxpayers(LienAdapter):
@@ -192,33 +140,31 @@ class OregonDelinquentTaxpayers(LienAdapter):
     pii_fields: ClassVar[tuple[str, ...]] = CONFIG.pii_fields
 
     def partitions(self) -> Iterator[dict[str, str]]:
-        site = DelinquentList()
-        site.open()
-        for number in range(1, site.pages + 1):
+        for number in range(1, page_of(_open()[1])[1] + 1):
             yield {"page": str(number)}
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: page; limit (fixtures: first debtors only)."""
         number = int(request.params["page"])
         limit = int(request.params.get("limit") or 0) or None
-        site = DelinquentList()
-        page = site.open()
+        site, page = _open()
         if number > 1:
-            page = site.turn_to(number)
-        listed = parse_list(page)
-        if not listed:
+            page = site.turn_to(TABLE, number)
+        debtors = parse_list(page)
+        if not debtors:
             raise PageChanged(f"page {number}: no debtors")
-        rows = [debtor_row(row, parse_debtor(site.debtor(link))) for link, row in listed[:limit]]
+        opened = [debtor_row(row, parse_debtor(str(site.event(link).get("html") or "")))
+                  for link, row in debtors[:limit]]  # fmt: skip
         return Fetched(self.source_id, BASE, datetime.now(UTC), 200,
-                       canonical_json({"page": number, "rows": rows}),
+                       canonical_json({"page": number, "rows": opened}),
                        "application/json")  # fmt: skip
 
     def health(self) -> HealthReport:
         """Up when the list still opens."""
         now = datetime.now(UTC)
-        site = DelinquentList()
         try:
-            parse_list(site.open())
+            page = _open()[1]
+            parse_list(page)
         except (PageChanged, OSError) as exc:
             return HealthReport(self.source_id, False, now, str(exc)[:200])
-        return HealthReport(self.source_id, True, now, f"{site.pages} pages of debtors")
+        return HealthReport(self.source_id, True, now, f"{page_of(page)[1]} pages of debtors")

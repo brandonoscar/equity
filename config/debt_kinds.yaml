@@ -350,6 +350,7 @@ sources:
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
   sd.dor.top_delinquent_business: tax_lien       # report states a lien was filed on each
+  co.dor.delinquent_taxpayers: tax_delinquency   # over $20,000 unpaid six months; no lien stated
   or.dor.delinquent_taxpayers: tax_lien          # each debtor shown with its lien numbers
   ca.ftb.top500_personal: tax_lien
   ca.ftb.top500_corporate: tax_lien

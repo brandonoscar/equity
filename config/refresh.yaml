@@ -360,6 +360,11 @@ rules:
   - match: [or.dor.delinquent_taxpayers]
     every_hours: 336
     mode: rebuild
+  # Colorado's delinquent taxpayer lists: a paid debt leaves them after 15 days; about five hours a
+  # read, so monthly.
+  - match: [co.dor.delinquent_taxpayers]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24

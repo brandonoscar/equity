@@ -23,6 +23,7 @@ from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
+from equity.adapters.co_delinquent import ColoradoDelinquentTaxpayers
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
@@ -238,6 +239,7 @@ _ALL: tuple[type[Adapter], ...] = (
     MinnesotaEcrv,
     WisconsinTransferReturns,
     OregonDelinquentTaxpayers,
+    ColoradoDelinquentTaxpayers,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,
