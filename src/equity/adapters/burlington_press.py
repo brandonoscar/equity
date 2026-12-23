@@ -430,9 +430,18 @@ class BurlingtonPress(DayIndexAdapter):
                 capped = capped or cut
                 read += len(rows)
                 docs.extend(merge_rows(rows, code))
-        # last, so that _by_number need not ask for numbers the other types have shown
+        # last, so that _by_number need not ask for numbers the other types have shown; of the
+        # excluded types only the numbers are used (one search a type, where the site takes up
+        # to minutes to look up one of their numbers)
+        others: dict[date, set[str]] = {}
         for code, a, rows in cut_days:
-            rows, n = self._by_town(form, code, a, rows, {d["number"] for d in docs})
+            if a not in others:
+                others[a] = set()
+                for skip in (c for c, _ in type_codes(form) if c in self.config.excluded):
+                    hidden, n, _ = self._type_rows(form, skip, a, a, True)
+                    requests += n
+                    others[a] |= {r["number"] for r in hidden}
+            rows, n = self._by_town(form, code, a, rows, others[a] | {d["number"] for d in docs})
             requests += n
             read += len(rows)
             docs.extend(merge_rows(rows, code))
