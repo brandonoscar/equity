@@ -72,7 +72,7 @@ capability.
 | de.sussex, or.deschutes, sc.georgetown, sd.lincoln, wa.kitsap | table layers, no coordinate columns | the county's polygon layer |
 | wv.statewide.parcels | `ParcelSummary` is a table | the polygon layers of the same WV_Parcels service, by CleanParcelID |
 | ny.nyc.parcels, ny.local_rolls.parcels, tx.collin.parcels | Socrata tables without coordinate columns | NYC PLUTO (lat/lon per BBL); the counties' parcel layers |
-| mo.st_louis_city.parcels, tx.navarro.parcels | CSV rolls without coordinate columns (headers read 2026-12-11) | the City's PARCELS shapefile; StratMap polygons |
+| mo.st_louis_city.parcels, tx.navarro.parcels, tx.archer.parcels, tx.dawson.parcels, tx.eastland.parcels, tx.houston.parcels, tx.winkler.parcels | CSV rolls without coordinate columns (headers read 2026-12-11) | the City's PARCELS shapefile; StratMap polygons |
 | tx.statewide.parcels | county shapefile zips: geometry is in the `.shp`, not read yet | a plain-Python `.shp` reader (record i of the `.shp` is row i of the `.dbf`) |
 | il.cook.parcels, ia.polk.parcels, in.dlgf.parcels, CAD rolls (Dallas, Harris, Travis), hi.honolulu/maui owners, pa.allegheny, ri.providence, md.prince_georges, wv.monongalia | their own adapters (tables, text files, pages): not wired | Cook's parcel universe (lat/lon), Polk's parcel layer, the statewide polygon layers (HI, MD) by parcel id |
 

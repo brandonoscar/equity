@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1939). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1944). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1939). Adapters never log in or pa
 | SC | 46 | 19 | 32 | 0 | parcels (18), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 17 | 17 | 1 | parcels (17) | tax (1) |
 | TN | 95 | 8 | 18 | 2 | parcels (8), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 55 | 100 | 23 | parcels (23), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 59 | 105 | 23 | parcels (28), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 49 | 72 | 4 | parcels (48), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1776,6 +1776,7 @@ Cost model as the source rows state it: free (1939). Adapters never log in or pa
 | (state) | 48 | Other | `tx.txrc.licensees` | api | free | by hand |  |  |  |  |  |
 | Andrews County | 48003 | Recorder index | `tx.andrews.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Aransas County | 48007 | Recorder index | `tx.aransas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Archer County | 48009 | Parcels / owners | `tx.archer.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Bell County | 48027 | Court cases | `tx.bell.eviction_cases` | arcgis | free | by hand |  |  |  |  |  |
 | Bexar County | 48029 | Court cases | `tx.bexar.mortgage_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Bexar County | 48029 | Tax | `tx.bexar.tax_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1802,12 +1803,14 @@ Cost model as the source rows state it: free (1939). Adapters never log in or pa
 | Dallas County | 48113 | Tax | `tx.dallas.personal_property_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Dallas County | 48113 | Tax | `tx.dallas.tax_roll_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Dallas County | 48113 | Other | `tx.dallas.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Dawson County | 48115 | Parcels / owners | `tx.dawson.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Delta County | 48119 | Recorder index | `tx.delta.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Denton County | 48121 | Parcels / owners | `tx.denton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Denton County | 48121 | Tax | `tx.denton.mineral_tax_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Denton County | 48121 | Tax | `tx.denton.personal_property_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Denton County | 48121 | Tax | `tx.denton.tax_roll_delinquent` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Donley County | 48129 | Recorder index | `tx.donley.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Eastland County | 48133 | Parcels / owners | `tx.eastland.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Ector County | 48135 | Parcels / owners | `tx.ector.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Ector County | 48135 | Recorder index | `tx.ector.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | El Paso County | 48141 | Parcels / owners | `tx.el_paso.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1828,6 +1831,7 @@ Cost model as the source rows state it: free (1939). Adapters never log in or pa
 | Harris County | 48201 | Court cases | `tx.harris.jp.judgments` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Harris County | 48201 | Court cases | `tx.harris.tax_judgments` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Harris County | 48201 | Tax | `tx.harris.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Houston County | 48225 | Parcels / owners | `tx.houston.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Jefferson County | 48245 | Parcels / owners | `tx.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Kaufman County | 48257 | Recorder index | `tx.kaufman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lamar County | 48277 | Recorder index | `tx.lamar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1871,6 +1875,7 @@ Cost model as the source rows state it: free (1939). Adapters never log in or pa
 | Williamson County | 48491 | Recorder index | `tx.williamson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Williamson County | 48491 | Other | `tx.williamson.cad_building_permits` | api | free | by hand |  |  |  |  |  |
 | Williamson County | 48491 | Other | `tx.williamson.cad_last_transfer` | api | free | by hand |  |  |  |  |  |
+| Winkler County | 48495 | Parcels / owners | `tx.winkler.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Winkler County | 48495 | Recorder index | `tx.winkler.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Wood County | 48499 | Recorder index | `tx.wood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Young County | 48503 | Other | `tx.young.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |

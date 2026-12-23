@@ -127,6 +127,11 @@ residential_land_use:
   tx.collin.parcels: *texas_ptad
   tx.montgomery.parcels: *texas_ptad
   tx.navarro.parcels: *texas_ptad
+  tx.archer.parcels: *texas_ptad
+  tx.dawson.parcels: *texas_ptad
+  tx.eastland.parcels: *texas_ptad
+  tx.houston.parcels: *texas_ptad
+  tx.winkler.parcels: *texas_ptad
   tx.travis.parcels: *texas_ptad
   tx.dallas.cad_roll: *texas_ptad
   tx.harris.cad_roll: *texas_ptad
