@@ -9,8 +9,11 @@ one generic adapter, one config per county (config/recorders/*.yaml with
                                                  on 2026-12-17); lands on the search form
     POST {base}eagleweb/docSearchPOST.jsp        Recording Date = the day, all document types:
                                                  result page 1 ("*N results")
-    GET  {base}eagleweb/docSearchResults.jsp?searchId=0&page=N
+    GET  {base}eagleweb/docSearchResults.jsp?searchId=S&page=N
                                                  100 rows a page
+
+A session numbers its searches, so later pages are asked for by the searchId the first page
+names: page 2 of searchId=0 is page 2 of the session's first day.
 
 A result row gives the document type description, document number, recording time, the book
 and page of every page of the document, the book and page of related documents (a
@@ -70,6 +73,7 @@ _FIELD = {
 _GRANTOR = re.compile(r"<b>\s*Grantor:\s*</b>(.*?)</td>\s*<td[^>]*>(.*?)</td>", re.S)
 _GRANTEE = re.compile(r"<b>\s*Grantee:\s*</b>(.*?)</td>", re.S)
 _BP = re.compile(r"B:\s*(\w+)\s*P:\s*(\w+)")
+_SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 _TAG = re.compile(r"<[^>]+>")
 
 # Parts that end the name before them instead of starting a new one.
@@ -259,8 +263,12 @@ class TylerEagleWeb(TylerIndexBase):
         total = parse_total(first)
         rows = parse_results(first)
         pages = 1 if total is None else max(1, -(-total // PAGE_SIZE))
+        # Searches of the same session stay listed on the page: this one has the highest number.
+        search_id = max((int(s) for s in _SEARCH_ID.findall(first)), default=None)
+        if pages > 1 and search_id is None:
+            raise SearchRefused(f"{self.source_id}: {day} has {pages} pages but no searchId")
         for n in range(2, pages + 1):
-            url = self._url(f"eagleweb/docSearchResults.jsp?searchId=0&page={n}")
+            url = self._url(f"eagleweb/docSearchResults.jsp?searchId={search_id}&page={n}")
             rows.extend(parse_results(self._checked(self.client.get_with(url, {}), url)))
         listed = len(rows)
         kept = [r for r in rows if norm_desc(r.get("desc") or "") not in cfg.excluded_desc]
