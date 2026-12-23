@@ -148,7 +148,7 @@ codes:
   "NCOM": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
   "NDAS": {desc: "NOTICE OF DELINQUENT ASSESSMENT", doc_type: HOA_LIEN, grantors: other, grantees: other}
   "NDEC": {desc: "NOTICE OF DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
-  "NDEF": {desc: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NDEF": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NDTA": {desc: "NOTICE OF DECLARATION OF TAKING", doc_type: OTHER, grantors: other, grantees: other}
   "NLWA": {desc: "NOTICE OF LEVY & WRIT OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NNRN": {desc: "NOTICE OF NON RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
@@ -158,7 +158,7 @@ codes:
   "NOTI": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NPAC": {desc: "NOTICE OF PENDING ACTION - LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NSTL": {desc: "NOTICE OF SPECIAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "NTSA": {desc: "NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NTSA": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NUFS": {desc: "NON UCC FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NVIOL": {desc: "NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
   "OFBD": {desc: "OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}

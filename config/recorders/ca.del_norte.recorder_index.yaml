@@ -126,7 +126,7 @@ codes:
   "DEEDR": {desc: "DEED - RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DEEDT": {desc: "DEED - TRANSFER", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDTRUST": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "DEEDTS": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDTS": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "DEEDTX": {desc: "DEED - TAX", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDW": {desc: "DEED - WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DI": {desc: "DISCOVERY", doc_type: OTHER, grantors: other, grantees: other}
@@ -199,7 +199,7 @@ codes:
   "NTC": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
   "NTCON": {desc: "NOTICE OF CONDITIONAL APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "NTCONREV": {desc: "NOTICE CONDITIONAL REVISED", doc_type: OTHER, grantors: other, grantees: other}
-  "NTDFLT": {desc: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NTDFLT": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NTFTB": {desc: "NOTICE OF FRANCHISE TAX BOARD LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "NTFTB1": {desc: "NOTICE OF FRANCHISE TAX BOARD LIEN - OUT OF STATE", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "NTL": {desc: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}

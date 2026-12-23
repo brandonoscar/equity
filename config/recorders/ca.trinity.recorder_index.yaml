@@ -138,14 +138,14 @@ codes:
   "NOB": {desc: "NOTICE OF BULK SALE", doc_type: OTHER, grantors: other, grantees: other}
   "NOC": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
   "NOCS": {desc: "NOTICE OF CONSENT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOD": {desc: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOD": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOIH": {desc: "NOTICE OF INTENT TO HOLD", doc_type: OTHER, grantors: other, grantees: other}
   "NOL": {desc: "NOTICE LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "NOLL": {desc: "NOTICE OF LOT LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOLP": {desc: "NOTICE LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NOR": {desc: "NOTICE OF REVOCATION OF CONSENT TO USE LAND", doc_type: OTHER, grantors: other, grantees: other}
   "NORQ": {desc: "REQUEST FOR COPY OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOS": {desc: "NOTICE OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOS": {desc: "NOTICE OF TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOV": {desc: "NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
   "NPBCLK": {desc: "NOTARY PUBLIC BOND", doc_type: OTHER, grantors: other, grantees: other}

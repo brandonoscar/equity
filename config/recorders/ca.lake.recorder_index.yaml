@@ -156,12 +156,12 @@ codes:
   "68": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
   "69": {desc: "NOTICE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
   "7": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "70": {desc: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "70": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "71": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "72": {desc: "NOTICE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "73": {desc: "NOTICE OF NON-COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
   "74": {desc: "NOTICE OF NUISANCE AND ABATEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "75": {desc: "NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "75": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "76": {desc: "OFFER OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
   "77": {desc: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "78": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
