@@ -480,6 +480,7 @@ sources:
   ky.county_clerks.delinquent_tax_bills: tax_delinquency
   ky.dor.delinquent_tax_bills: tax_delinquency
   ky.jefferson.delinquent_tax_bills: tax_delinquency
+  mn.wadena.delinquent_taxes: tax_delinquency
   mt.big_horn.delinquent_taxes: tax_delinquency
   mt.cascade.delinquent_taxes: tax_delinquency
   mt.fergus.delinquent_taxes: tax_delinquency
