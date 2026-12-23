@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "parcel_no": "102-8570",
+   "taxpayer": "TESTOWNER 7878F3",
+   "unpaid": "300.00"
+  },
+  {
+   "parcel_no": "102-8635",
+   "taxpayer": "TESTOWNER 373ED4",
+   "unpaid": "817.24"
+  },
+  {
+   "parcel_no": "102-7840",
+   "taxpayer": "TESTOWNER AECE6D",
+   "unpaid": "25.35"
+  },
+  {
+   "parcel_no": "102-8690",
+   "taxpayer": "TESTOWNER E02525",
+   "unpaid": "926.55"
+  },
+  {
+   "parcel_no": "095-1025",
+   "taxpayer": "TESTOWNER 950772",
+   "unpaid": "383.16"
+  },
+  {
+   "parcel_no": "008-0500",
+   "taxpayer": "TESTOWNER 78B170",
+   "unpaid": "1,008.78"
+  }
+ ],
+ "url": "https://guildhallvt.org/uploads/5/8/4/0/5840249/guildhall_2025_vermontmunicipalreport.pdf"
+}
