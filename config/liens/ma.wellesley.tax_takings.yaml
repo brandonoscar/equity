@@ -30,8 +30,8 @@ parties:
     name: owner
     address: {line1: location, city_const: WELLESLEY, state_const: MA}   # the parcel
   - {role: creditor, const: Town of Wellesley Collector of Taxes, person_names: false}
-# '18-9' is MassGIS PROP_ID '18-9' of Wellesley (TOWN_ID 317).
-parcel: {kind: pin, field: parcel_id, county_fips: "25021", rewrite: {pattern: '^', replace: '317-'}}
+# '118-019' is MassGIS PROP_ID '118-19' of Wellesley (TOWN_ID 317), '124-018-1' is '124-18-1'.
+parcel: {kind: pin, field: parcel_id, county_fips: "25021", rewrite: {pattern: '^0*([1-9][0-9]*)-0*([1-9][0-9]*)', replace: '317-\1-\2'}}
 extra_pii: [location]
 terms:
   url: https://www.wellesleyma.gov/copyright

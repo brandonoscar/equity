@@ -760,6 +760,16 @@ def test_pin_rewrite_and_backslash_links(tmp_path: Path) -> None:
     ]
 
 
+def test_a_list_of_rewrites_pads_a_parcel_id(tmp_path: Path) -> None:
+    """Grafton MA prints '81-0-105' for the state layer's '081.0-0000-0105.0'."""
+    cfg = load_lien_config(Path("config/liens/ma.grafton.tax_takings.yaml"))
+    adapter = lien_adapter_for(cfg)(_client({}))
+    uids = [adapter._parcel({"parcel_id": p})[0]
+            for p in ("81-0-105", "12-2101-22A", "133-4649-2")]  # fmt: skip
+    assert uids == ["25027-110-081.0-0000-0105.0", "25027-110-012.0-2101-0022.A",
+                    "25027-110-133.0-4649-0002.0"]  # fmt: skip
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,

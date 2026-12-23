@@ -35,8 +35,16 @@ parties:
     address: {line1: location, city_const: GRAFTON, state_const: MA}   # the parcel
   - {role: other, name: subsequent_owner}
   - {role: creditor, const: Town of Grafton Collector of Taxes, person_names: false}
-# '18-9' is MassGIS PROP_ID '18-9' of Grafton (TOWN_ID 110).
-parcel: {kind: pin, field: parcel_id, county_fips: "25027", rewrite: {pattern: '^', replace: '110-'}}
+# '81-0-105' is MassGIS PROP_ID '081.0-0000-0105.0' of Grafton (TOWN_ID 110), '12-2101-22A' is
+# '012.0-2101-0022.A': pad each part with zeros, then cut to its width.
+parcel:
+  kind: pin
+  field: parcel_id
+  county_fips: "25027"
+  rewrite:
+    - {pattern: '^([0-9]+)-([0-9]+)-([0-9]+)([A-Z]?)$', replace: '00\1.0-000\2-000\3.\4'}
+    - {pattern: '^0*([0-9]{3}\.0)-0*([0-9]{4})-0*([0-9]{4}\.)', replace: '110-\1-\2-\3'}
+    - {pattern: '\.$', replace: '.0'}
 extra_pii: [location]
 terms:
   url: https://grafton-ma.gov/copyright

@@ -549,7 +549,6 @@ sources:
   md.st_marys.tax_sale: tax_lien
   md.frederick.tax_sale: tax_lien
   md.harford.tax_sale_2026: tax_lien
-  ma.burlington.tax_takings: tax_lien
   ma.grafton.tax_takings: tax_lien
   ma.wellesley.tax_takings: tax_lien
   mi.kalamazoo.delinquent_2024: tax_delinquency
@@ -650,7 +649,6 @@ sources:
   ut.iron.delinquent_taxes: tax_delinquency
   ut.wasatch.delinquent_taxes: tax_delinquency
   va.staunton_city.delinquent_taxes: tax_delinquency
-  va.roanoke_county.delinquent_taxes: tax_delinquency
   ca.imperial.impending_power_to_sell: tax_delinquency
   ca.imperial.tax_default_list: tax_delinquency
   ca.lassen.impending_power_to_sell: tax_delinquency

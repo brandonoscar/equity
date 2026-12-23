@@ -2423,7 +2423,7 @@ STATES: dict[str, dict[str, Any]] = {
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
                      "mn.minneapolis.property_sales_2017"]},
-    "MA": {"debtors": ["ma.boston.tax_takings", "ma.burlington.tax_takings",
+    "MA": {"debtors": ["ma.boston.tax_takings",
                        "ma.grafton.tax_takings", "ma.wellesley.tax_takings"],
            "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
@@ -2650,8 +2650,7 @@ STATES: dict[str, dict[str, Any]] = {
            # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
-                    "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes",
-                    "va.roanoke_county.delinquent_taxes"],
+                    "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
