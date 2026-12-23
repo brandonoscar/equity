@@ -1390,6 +1390,12 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
     b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
     with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
         b.search(DAY)
+    # a heading in another letter case is the same grid
+    lower = _bp_page([_bp_row(1, "DEED", "TESTOWNER ANN", "TESTOWNER BOB")]).replace(
+        "Indirect Party", "indirect Party"
+    )
+    parsed = bp.parse_grid(lower)
+    assert parsed is not None and len(parsed[1]) == 1
 
 
 DC_BASE = "https://search.test/County-Clerk-Document-Search/"

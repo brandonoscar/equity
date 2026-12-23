@@ -89,7 +89,9 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
     if m is None:
         return "", []
     trs = _TR.findall(m.group(1))
-    if len(trs) < 2 or tuple(_text(c) for c in _TD.findall(trs[1]))[:5] != _HEADER:
+    # the site spells a heading "indirect Party" on some answers (LSE99, January 2021)
+    heads = tuple(_text(c).casefold() for c in _TD.findall(trs[1]))[:5] if len(trs) > 1 else ()
+    if heads != tuple(h.casefold() for h in _HEADER):
         return None
     rows = []
     for tr in trs[2:]:
