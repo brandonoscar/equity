@@ -1,0 +1,27 @@
+source_id: la.st_charles.last_sale
+state: LA
+county_fips: "22089"
+# St. Charles Parish LA parcel layer: each parcel's latest sale date ('6/10/1982' text) and price
+# (32,446 rows with a date in that form on 2026-12-23, 14,711 of them with a price). No conveyance
+# number. One mistyped year (7200) is not read.
+api: arcgis
+layer_url: https://maps.scpgis.com/geoserver/rest/services/Public/Planning/FeatureServer/0
+order_by: [objectid]
+select: [objectid, pi_code, date_, salesprice]
+where: "date_ LIKE '%/%/%' AND date_ NOT LIKE '%/7200%' AND pi_code <> ' '"
+date_field: date_
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_format: {date_: mdy}
+uid: [pi_code, date_, salesprice]
+doc_type: DEED
+doc_type_raw: St. Charles Parish LA latest sale
+consideration: salesprice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pi_code, county_fips: "22089"}   # = la.st_charles.parcels parcel_id
+terms:
+  url: https://maps.scpgis.com/geoserver/rest/services/Public/Planning/FeatureServer
+  summary: "St. Charles Parish LA public ArcGIS Server (folder Public), free, no login, token or fee; no description, copyright, licence or use-constraint text. maps.scpgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

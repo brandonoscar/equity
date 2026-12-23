@@ -1,0 +1,27 @@
+source_id: il.schuyler.last_sale
+state: IL
+county_fips: "17169"
+# Schuyler County IL (Rushville) parcel layer: each parcel's latest sale date ('4/21/2011 12:00:00
+# AM' text) and gross sale price (4,029 rows with a price on 2026-12-23). document_no1 is not read:
+# it belongs to the current deed, not always the dated sale.
+api: arcgis
+layer_url: https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, date_last_sale, gross_sale_price]
+where: "date_last_sale LIKE '%/%/%' AND parcel_number <> ''"
+date_field: date_last_sale
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_format: {date_last_sale: mdy}
+uid: [parcel_number, date_last_sale, gross_sale_price]
+doc_type: DEED
+doc_type_raw: Schuyler County IL latest sale
+consideration: gross_sale_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_number, county_fips: "17169"}   # = il.schuyler.parcels parcel_id
+terms:
+  url: https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer
+  summary: "Schuyler County IL ArcGIS Online item Parcel_Schuyler3, public hosted feature service, free, no login, token or fee; licenseInfo and accessInformation empty; the Portico viewer disclaimer is no-warranty only. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

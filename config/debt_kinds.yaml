@@ -464,6 +464,7 @@ sources:
   va.richmond.tax_delinquent: tax_delinquency
   # government sale lists (gap report rank 6)
   wi.milwaukee.foreclosure_sales: foreclosure          # sheriff sale; price and purchaser once sold
+  wi.racine.sheriff_sales: foreclosure                  # sheriff foreclosure sale, no amount or result
   oh.lucas.forfeited_land_sale: tax_delinquency
   co.lake.tax_lien_sale: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency

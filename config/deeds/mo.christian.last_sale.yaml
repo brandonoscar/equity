@@ -1,0 +1,26 @@
+source_id: mo.christian.last_sale
+state: MO
+county_fips: "29043"
+# Christian County MO (Ozark) Assessor parcel layer: the sale date and price the Assessor has on
+# file (41,898 rows dated on 2026-12-23, 36,333 with a price). The layer's deed book and page belong
+# to the current deed, which can be another day's, so they are not read. Mistyped years (0203, 2926)
+# are not read.
+api: arcgis
+layer_url: https://christiangis.integritygis.com/Geocortex/Essentials/REST/sites/Christian_County_MO/map/mapservices/4/rest/services/x/MapServer/8
+order_by: [OBJECTID]
+select: [OBJECTID, PID, sldate, slamt]
+date_field: sldate
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PID, sldate, slamt]
+doc_type: DEED
+doc_type_raw: Christian County MO latest sale
+consideration: slamt
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "29043"}   # = mo.christian.parcels parcel_id
+terms:
+  url: https://christiangis.integritygis.com/Geocortex/Essentials/REST/sites/Christian_County_MO/map/mapservices/4/rest/services/x/MapServer
+  summary: "Christian County MO Assessor's public web map (IntegrityGIS, Geocortex), guest access, free, no login, token or fee; no licence, copyright, redistribution or commercial-use text on the service or the site's viewer configuration. christiangis.integritygis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

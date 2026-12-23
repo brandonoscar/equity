@@ -1,0 +1,28 @@
+source_id: or.marion.last_sale
+state: OR
+county_fips: "41047"
+# Marion County OR (Salem) parcel layer: the latest recorded instrument on each tax lot with its
+# number, type and date and the sale price (106,848 of 115,870 lots dated on 2026-12-23, 96,996
+# with a price). Deed codes (WD, DEED, B&S bargain and sale, QC quitclaim) are DEED; contracts,
+# memorandums, estates, blanks and the rest are OTHER with the code kept as doc_type_raw.
+# Two mistyped dates (year 3030) are not read. The owner columns are not read (the county's
+# open-data copy withholds ownership).
+api: arcgis
+layer_url: https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TAXLOT, INSTNUM, INSTTYPE, INSTDATE, SALEPRICE]
+date_field: INSTDATE
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [TAXLOT, INSTDATE, INSTNUM]
+doc_type: {field: INSTTYPE, map: {WD: DEED, DEED: DEED, "B&S": DEED, QC: DEED}, default: OTHER}
+doc_type_raw: {field: INSTTYPE}
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXLOT, county_fips: "41047", evidence: [INSTNUM]}   # = or.marion.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Marion County OR public hosted feature service, free, no login, token or fee; licenseInfo is an accuracy disclaimer. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

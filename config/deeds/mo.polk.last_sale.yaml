@@ -1,0 +1,26 @@
+source_id: mo.polk.last_sale
+state: MO
+county_fips: "29167"
+# Polk County MO (Bolivar) Assessor parcel layer: the sale date and price the Assessor has on file
+# (1,830 of 19,873 parcels on 2026-12-23). The layer's deed book and page belong to the current
+# deed, which can be later than the sale, so they are not read.
+api: arcgis
+layer_url: https://polkgis.integritygis.com/Geocortex/Essentials/REST/sites/Polk_County_MO/map/mapservices/0/rest/services/x/MapServer/10
+order_by: [OBJECTID]
+select: [OBJECTID, uniformparcel, sldate, slamt]
+where: "sldate IS NOT NULL"
+date_field: sldate
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [uniformparcel, sldate, slamt]
+doc_type: DEED
+doc_type_raw: Polk County MO latest sale
+consideration: slamt
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: uniformparcel, county_fips: "29167"}   # = mo.polk.parcels parcel_id
+terms:
+  url: https://polkgis.integritygis.com/Geocortex/Essentials/REST/sites/Polk_County_MO/map/mapservices/0/rest/services/x/MapServer
+  summary: "Polk County MO Assessor's public web map (IntegrityGIS, Geocortex), guest access, free, no login, token or fee; no licence, copyright, redistribution or commercial-use text on the service or the site's viewer configuration. polkgis.integritygis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

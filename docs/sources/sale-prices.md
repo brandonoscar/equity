@@ -100,8 +100,11 @@ price as consideration as printed (0 or blank is none), the deed reference kept 
 record. Year windows start in 1901: several layers print 1899-12-30 or 1900-01-01 for no date.
 Layers whose date is text in a form with no year window are read in 2,000-id windows (new
 read-whole `date_format` values `mmddyyyy`, `dd-mon-yyyy` and `mon d yyyy` in
-`equity.adapters.deeds`). Row counts are the layer's on 2026-12-10 (rows with the date field
-filled, of all rows); they count parcel rows, not distinct sales.
+`equity.adapters.deeds`); a date split over number columns is joined by `date_parts`. Row
+counts are the layer's on 2026-12-10 (rows with the date field filled, of all rows), 2026-12-23
+for the rows added that day (Durham's is the rows read); they count parcel rows, not distinct
+sales. "Not read yet": the county's owner layer is on another branch, or publishes no owner
+(Marion County OR).
 
 | State | Source id | Parcel layer | Dated rows (of all) | Date | Price | Reference | Parties | Read by run |
 |---|---|---|---|---|---|---|---|---|
@@ -110,16 +113,32 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | GA | `ga.clayton.last_sale` | `ga.clayton.parcels` | 92,099 (92,100) | `SALEDATE` (yyyymmdd text) | `SALEPRICE` | `CURRENTDEEDBOOK`, `CURRENTDEEDPAGE`, `DEEDYEAR` | none | `GA` |
 | IA | `ia.scott.last_sale` | `ia.scott.parcels` | 34,234 (75,501) | `SaleDate` (date field) | `SalePrice` | `Instr_Number`, `DeedDoc` | none | `IA` |
 | IA | `ia.woodbury.last_sale` | `ia.woodbury.parcels` | 45,348 (55,596) | `sales_date` (ISO text) | `sale_price` | `deed_roll`, `deed_image`, `deed_filed_date` | none | `IA` |
+| IL | `il.bureau.last_sale` | `il.bureau.parcels` | 14,782 (27,950) | `Date_Sold` (date field) | `Sale_Price` | `Document_Number` | none | not read yet |
+| IL | `il.jasper.last_sale` | `il.jasper.parcels` | 2,741 (19,053) | `date_last_sale` (date field) | `gross_sale_price` | none | none | not read yet |
+| IL | `il.rock_island.last_sale` | `il.rock_island.parcels` | 46,747 (65,900) | `date_last_sale` (date field) | `gross_sale_price` | none | none | not read yet |
+| IL | `il.schuyler.last_sale` | `il.schuyler.parcels` | not counted (9,131) | `date_last_sale` (M/D/YYYY text (id windows)) | `gross_sale_price` | none | none | not read yet |
+| IL | `il.warren.last_sale` | `il.warren.parcels` | 7,276 (14,193) | `SaleDate` (date field) | `NetConsideration` | `DocumentNumber` | none | not read yet |
+| IN | `in.monroe.last_sale` | `in.monroe.parcels` | 32,028 (65,678) | `Latest_Sale_Date` (date field) | `Latest_Sale_Price` | none | none | not read yet |
 | IN | `in.vanderburgh.last_sale` | `in.vanderburgh.parcels` | 61,110 (79,407) | `LastSaleDate` (date field) | `LastSalePrice` | none | none | `IN` |
 | KY | `ky.boone.last_sale` | `ky.boone.parcels` | 50,454 (55,364) | `SALEDATE1` (M/D/YYYY text) | `SALEPRICE1` | `DEEDBKPG1` | none | `KY` |
+| LA | `la.ascension.last_sale` | `la.ascension.parcels` | 34,280 (59,961) | `SaleDate` (date field) | `SalesPrice` | `DeedNumber` | none | `LA-COUNTIES` |
 | LA | `la.livingston.last_sale` | `la.livingston.parcels` | 65,119 (83,119) | `SaleDate` ('Mon D YYYY' text (id windows)) | `SalesPrice` | `Book`, `Page`, `DeedNumber` | none | `LA-COUNTIES` |
+| LA | `la.st_charles.last_sale` | `la.st_charles.parcels` | 32,446 (40,431) | `date_` (M/D/YYYY text (id windows)) | `salesprice` | none | none | not read yet |
 | LA | `la.tangipahoa.last_sale` | `la.tangipahoa.parcels` | 75,329 (75,443) | `transfer_date` (date field) | `purchase_price` | `conv_book`, `conv_folio`, `instru_no` | none | `LA-COUNTIES` |
 | MD | `md.baltimore_city.last_sale` | `md.baltimore_city.parcels` | 237,515 (237,515) | `SALEDATE` (MMDDYYYY text (id windows)) | `SALEPRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `MD-BALTIMORE` |
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
+| MI | `mi.bay.last_sale` | `mi.bay.parcels` | 36,385 (52,297) | `lastSaleDa` (date field) | `lastSalePr` | `liberpage` | none | not read yet |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
+| MI | `mi.lapeer.last_sale` | `mi.lapeer.parcels` | 28,102 (43,573) | `DateSold` (date field) | `SaleAmt` | `LiberPage` | none | not read yet |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |
+| MO | `mo.benton.last_sale` | `mo.benton.parcels` | 32,001 (32,456) | `date_acquire` (date field) | `consider` | `deed_bkpg` | none | not read yet |
+| MO | `mo.christian.last_sale` | `mo.christian.parcels` | 41,898 | `sldate` (date field) | `slamt` | none | none | not read yet |
+| MO | `mo.polk.last_sale` | `mo.polk.parcels` | 1,830 (19,873) | `sldate` (date field) | `slamt` | none | none | not read yet |
+| MO | `mo.webster.last_sale` | `mo.webster.parcels` | 23,008 (23,128) | `date_acquire` (date field) | `consider` | `deed_bkpg` | none | not read yet |
+| NC | `nc.durham.last_sale` | `nc.statewide.parcels` | 52,058 (134,160) | `DEED_DATE` (date field) | `PKG_SALE_PRICE` | `DEED_BOOK`, `DEED_PAGE` | none | `NC` |
 | NC | `nc.guilford.last_sale` | `nc.statewide.parcels` | 159,635 (223,605) | `PKG_SALE_DATE` (date field) | `PKG_SALE_PRICE` | none (the layer's deed book and page belong to the current deed) | none | `NC` |
 | NC | `nc.onslow.last_sale` | `nc.statewide.parcels` | 96,940 (97,013) | `SALEDATE` (DD-MON-YY text) | `SALEPRICE` | `SALEBOOK`, `SALEPAGE` | none | `NC` |
+| NE | `ne.cass.last_sale` | `ne.cass.parcels` | 15,783 (20,484) | `SaleDate` (date field) | `SaleAmount` | `DeedBook`, `DeedPage` | none | `NE-COUNTIES` |
 | NV | `nv.washoe.last_sale` | `nv.washoe.parcels` | 194,316 (194,495) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | none | `NV-WASHOE` |
 | OH | `oh.fairfield.last_sale` | `oh.fairfield.parcels` | 69,468 (75,141) | `SALEDT` (date field) | `PRICE` | `INSTRUNO`, `BOOK`, `PAGE` | none | `OH-COUNTIES` |
 | OH | `oh.greene.last_sale` | `oh.greene.parcels` | 77,825 (77,955) | `Sale_Date` (date field) | `Sale_Price` | none | none | `OH-COUNTIES` |
@@ -128,15 +147,25 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | OH | `oh.mahoning.last_sale` | `oh.mahoning.parcels` | 159,000 (160,739) | `SALEDATE` (date field) | `SALEAMOUNT` | `DEEDNUMBER` | none | `OH`, `OH-COUNTIES` |
 | OH | `oh.tuscarawas.last_sale` | `oh.tuscarawas.parcels` | 60,765 (60,765) | `Date_Conve` (M/D/YYYY text) | `Considerat` | `Deed_Volum`, `Deed_Page` | none | `OH-COUNTIES` |
 | OK | `ok.tulsa.last_sale` | `ok.tulsa.parcels` | 194,132 (285,168) | `SaleDate` (MM-DD-YYYY text (id windows)) | `SalePrice` | `DocumentDate`, `SaleConfirmation` | none | `OK` |
+| OR | `or.clackamas.last_sale` | `or.clackamas.parcels` | 154,755 | `SALEDATE` (YYYYMM text, month only, stored as the 1st (id windows)) | `SALEPRICE` | none | none | not read yet |
 | OR | `or.josephine.last_sale` | `or.josephine.parcels` | 30,160 (41,768) | `SALE_DATE` (date field) | `SALE_PRICE` | `SALE_TYPE` | none | `OR` |
 | OR | `or.klamath.last_sale` | `or.klamath.parcels` | 51,369 (61,233) | `SALE_DATE` (date field) | `SALE_PRICE` | `SALEBK` | none | `OR` |
+| OR | `or.marion.last_sale` | `or.marion.parcels` | 106,848 (115,870) | `INSTDATE` (date field) | `SALEPRICE` | `INSTNUM` | none | not read yet |
 | OR | `or.multnomah.last_sale` | `or.multnomah.parcels` | 166,886 (284,560) | `SALE_DATE` (date field) | `SALE_PRICE` | `DEED_DATE` | none | `OR` |
+| OR | `or.washington.last_sale` | `or.washington.parcels` | 180,720 | `SALEDATE` (YYYYMM text, month only, stored as the 1st (id windows)) | `SALEPRICE` | none | none | not read yet |
 | OR | `or.yamhill.last_sale` | `or.yamhill.parcels` | 42,399 (51,333) | `saledate` (MM-DD-YYYY text (id windows)) | `saleprice` | none | none | `OR` |
+| PA | `pa.bedford.last_sale` | `pa.bedford.parcels` | 34,101 (34,225) | `SALE_CENTU`, `SALE_YEAR`, `SALE_MTH`, `SALE_DAY` (number columns (id windows)) | `SALE_AMT` | `DEED_BOOK`, `DEED_PAGE` | none | not read yet |
 | PA | `pa.berks.last_sale` | `pa.berks.parcels` | 156,838 (156,838) | `DEED_DATE` (date field) | `DEEDAMOUNT` | `DEEDBOOK`, `DEEDPAGE` | none | `PA` |
+| PA | `pa.butler.last_sale` | `pa.butler.parcels` | 95,401 (96,584) | `LastSaleDa` (date field) | `LastSalePr` | `Instruno` | none | not read yet |
+| PA | `pa.cameron.last_sale` | `pa.cameron.parcels` | 3,604 (5,425) | `SaleCn`, `Saleyr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | seller | not read yet |
+| PA | `pa.centre.last_sale` | `pa.centre.parcels` | 61,394 (62,247) | `DateSale` (M/D/YYYY text (id windows)) | `SalePrice` | none | none | not read yet |
 | PA | `pa.chester.last_sale` | `pa.chester.parcels` | 194,771 (194,771) | `DEED_REC_D` (ISO text) | `LAST_SALE_` | `BOOK`, `PAGE` | none | `PA` |
 | PA | `pa.cumberland.last_sale` | `pa.cumberland.parcels` | 100,222 (104,605) | `SALEDATE` (date field) | `SALEPRICE` | `DB_PG` | none | `PA` |
 | PA | `pa.franklin.last_sale` | `pa.franklin.parcels` | 69,098 (69,390) | `SALE_DATE` (date field) | `SLH_PRICE` | `SLH_DEED_B`, `Conveyance` | none | `PA` |
+| PA | `pa.lebanon.last_sale` | `pa.lebanon.parcels` | 54,327 (54,441) | `SALE_DATE` (date field) | `SALE_PRICE` | `DEED_BOOK_` | none | not read yet |
 | PA | `pa.montgomery.last_sale` | `pa.montgomery.parcels` | 302,343 (310,164) | `SALE_DATE_` (date field) | `CONSIDERAT` | `DEED_BOOK`, `DEED_PAGE` | none | `PA` |
+| PA | `pa.perry.last_sale` | `pa.perry.parcels` | 22,460 (22,489) | `SLH_SALE_D` (date field) | `SLH_PRICE` | `SLH_BOOK` | none | not read yet |
+| PA | `pa.snyder.last_sale` | `pa.snyder.parcels` | 15,433 (24,187) | `SaleCn`, `SaleYr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | none | not read yet |
 | PA | `pa.york.last_sale` | `pa.york.parcels` | 173,180 (176,509) | `SALEDT` (DD-MON-YYYY text (id windows)) | `PRICE` | `DEED_BK`, `DEED_PG` | seller | `PA` |
 | RI | `ri.portsmouth.last_sale` | `ri.portsmouth.parcels` | 9,544 (9,574) | `SALE_DATE` (ISO text) | `PRICE` | `Book` | none | `RI` |
 | SC | `sc.beaufort.last_sale` | `sc.beaufort.parcels` | 138,522 (141,584) | `GisFile_SaleDate` (M/D/YYYY text) | `GisFile_SalePrice` | `GisFile_Book`, `GisFile_Page`, `GisFile_RecordDate` | none | `SC` |
@@ -152,7 +181,9 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | VA | `va.chesapeake_city.last_sale` | `va.chesapeake_city.parcels` | 92,867 (92,870) | `TRANSFER` (date field) | `CONSIDERATION` | `DEEDBK`, `DEEDPG` | none | `VA-COUNTIES` |
 | VA | `va.chesterfield.last_sale` | `va.chesterfield.parcels` | 150,442 (151,040) | `SaleDate` (ISO text) | `SalePrice` | `DeedBook`, `Page` | none | `VA-COUNTIES` |
 | VA | `va.fauquier.last_sale` | `va.fauquier.parcels` | 36,328 (36,328) | `LASTSALEDA` (ISO text) | `LASTSALEPR` | none | none | `VA-COUNTIES` |
+| VA | `va.franklin_county.last_sale` | `va.franklin_county.parcels` | 49,027 (49,475) | `consider_1` (date field) | `considerat` | `deed_book`, `deed_page` | seller | not read yet |
 | VA | `va.henrico.last_sale` | `va.henrico.parcels` | 124,391 (124,457) | `LAST_SALE_DATE` (date field) | `LAST_SALE_PRICE` | `DEED_BOOK`, `DEED_PAGE` | none | `VA-COUNTIES` |
+| VA | `va.mathews.last_sale` | `va.mathews.parcels` | 12,019 (12,163) | `Sale1D` (M/D/YYYY text (id windows)) | `Sale1Amt` | none | none | not read yet |
 | VA | `va.roanoke_county.last_sale` | `va.roanoke_county.parcels` | 47,261 (47,572) | `SaleDateYMD1` (date field) | `SalePrice1` | `SaleLegalReference1`, `SaleInstrumentType1` | none | `VA-COUNTIES` |
 | VA | `va.spotsylvania.last_sale` | `va.spotsylvania.parcels` | 69,550 (69,550) | `TRANSFERDATE` (M/D/YYYY text) | `SALEPRICE` | `BOOKNUM`, `PAGE` | none | `VA-COUNTIES` |
 | WA | `wa.thurston.last_sale` | `wa.thurston.parcels` | 82,564 (131,382) | `SALE_DATE` (M/D/YYYY text) | `SALE_PRICE` | none | seller | `WA` |

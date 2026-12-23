@@ -1,0 +1,90 @@
+{
+ "layer": "https://services.arcgis.com/b1rOZp0BNgsXJwyv/arcgis/rest/services/Perry_County_Web_Map_WFL1/FeatureServer/2",
+ "rows": [
+  {
+   "OBJECTID": 99079,
+   "PIN": "010,138.00-045.000",
+   "SLH_BOOK": "00719-00073",
+   "SLH_PRICE": 450000,
+   "SLH_SALE_D": 729820800000
+  },
+  {
+   "OBJECTID": 99080,
+   "PIN": "010,138.00-046.000",
+   "SLH_BOOK": "02009-08399",
+   "SLH_PRICE": 1,
+   "SLH_SALE_D": 1254182400000
+  },
+  {
+   "OBJECTID": 99081,
+   "PIN": "010,138.00-053.000",
+   "SLH_BOOK": "02025-01312",
+   "SLH_PRICE": 1,
+   "SLH_SALE_D": 1740700800000
+  },
+  {
+   "OBJECTID": 99082,
+   "PIN": "010,138.00-054.000",
+   "SLH_BOOK": "00477-00320",
+   "SLH_PRICE": 230000,
+   "SLH_SALE_D": 567648000000
+  },
+  {
+   "OBJECTID": 99083,
+   "PIN": "010,138.00-058.000",
+   "SLH_BOOK": "01525-00324",
+   "SLH_PRICE": 200000,
+   "SLH_SALE_D": 1025654400000
+  },
+  {
+   "OBJECTID": 99084,
+   "PIN": "010,138.01-001.000",
+   "SLH_BOOK": "02018-03302",
+   "SLH_PRICE": 170000,
+   "SLH_SALE_D": 1527120000000
+  },
+  {
+   "OBJECTID": 99085,
+   "PIN": "010,138.01-002.000",
+   "SLH_BOOK": "202605459",
+   "SLH_PRICE": 280000,
+   "SLH_SALE_D": 1784851200000
+  },
+  {
+   "OBJECTID": 99086,
+   "PIN": "010,138.01-003.000",
+   "SLH_BOOK": "02007-09716",
+   "SLH_PRICE": 65000,
+   "SLH_SALE_D": 1192579200000
+  },
+  {
+   "OBJECTID": 99087,
+   "PIN": "010,138.01-004.000",
+   "SLH_BOOK": "00629-00130",
+   "SLH_PRICE": 47500,
+   "SLH_SALE_D": 682214400000
+  },
+  {
+   "OBJECTID": 99088,
+   "PIN": "010,138.01-005.000",
+   "SLH_BOOK": "00171-00633",
+   "SLH_PRICE": 0,
+   "SLH_SALE_D": -2177452800000
+  },
+  {
+   "OBJECTID": 99089,
+   "PIN": "010,138.01-006.000",
+   "SLH_BOOK": "02023-01987",
+   "SLH_PRICE": 125000,
+   "SLH_SALE_D": 1680134400000
+  },
+  {
+   "OBJECTID": 99090,
+   "PIN": "010,138.01-007.000",
+   "SLH_BOOK": "02021-10586",
+   "SLH_PRICE": 40000,
+   "SLH_SALE_D": 1639353600000
+  }
+ ],
+ "where": "1=1"
+}

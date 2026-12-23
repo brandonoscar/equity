@@ -1,0 +1,24 @@
+source_id: il.bureau.last_sale
+state: IL
+county_fips: "17011"
+# Bureau County IL parcel layer: each parcel's latest sale with the recorder's document number and
+# price (14,782 of 27,950 rows dated on 2026-12-23, 11,564 with a price).
+api: arcgis
+layer_url: https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, Document_Number, Date_Sold, Sale_Price]
+date_field: Date_Sold
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN, Date_Sold, Document_Number]
+doc_type: DEED
+doc_type_raw: Bureau County IL latest sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "17011", evidence: [Document_Number]}   # = il.bureau.parcels parcel_id
+terms:
+  url: https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer
+  summary: "Bureau County IL ArcGIS Online item, public hosted feature service, free, no login, token or fee; licenseInfo, accessInformation and description empty; the county's Portico viewer disclaimer is no-warranty only. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

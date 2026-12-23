@@ -1,0 +1,78 @@
+{
+ "layer": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3",
+ "rows": [
+  {
+   "FID": 10726,
+   "PRIMACCNUM": "00927313",
+   "SALEDATE": "202212",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10727,
+   "PRIMACCNUM": "00927368",
+   "SALEDATE": "202212",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10728,
+   "PRIMACCNUM": "00927386",
+   "SALEDATE": "202212",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10729,
+   "PRIMACCNUM": "00927395",
+   "SALEDATE": "202212",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10730,
+   "PRIMACCNUM": "00989443",
+   "SALEDATE": "201809",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10731,
+   "PRIMACCNUM": "00989452",
+   "SALEDATE": "201809",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10732,
+   "PRIMACCNUM": "00989470",
+   "SALEDATE": "201809",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10737,
+   "PRIMACCNUM": "00265616",
+   "SALEDATE": "202407",
+   "SALEPRICE": 5500000
+  },
+  {
+   "FID": 10746,
+   "PRIMACCNUM": "00280733",
+   "SALEDATE": "202011",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10748,
+   "PRIMACCNUM": "00280751",
+   "SALEDATE": "202011",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 10750,
+   "PRIMACCNUM": "00514134",
+   "SALEDATE": "202301",
+   "SALEPRICE": 3759000
+  },
+  {
+   "FID": 10751,
+   "PRIMACCNUM": "00514170",
+   "SALEDATE": "202301",
+   "SALEPRICE": 400000
+  }
+ ],
+ "where": "(COUNTY = 'C' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______')"
+}

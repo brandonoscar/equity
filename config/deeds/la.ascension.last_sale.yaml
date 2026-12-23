@@ -1,0 +1,27 @@
+source_id: la.ascension.last_sale
+state: LA
+county_fips: "22005"
+# Ascension Parish LA (Gonzales) Assessor parcel layer: each parcel's latest sale with the clerk's
+# conveyance number, price and the Assessor's qualified flag (34,280 of 59,961 rows dated on
+# 2026-12-23, 21,536 with a price). A parcel drawn in several pieces repeats: one sale each.
+# Prior_Owner is not read: the layer does not say it is the seller.
+api: arcgis
+layer_url: https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer/317
+order_by: [OBJECTID_12]
+select: [OBJECTID_12, PN_Join, DeedNumber, Qualified, SaleDate, SalesPrice]
+date_field: SaleDate
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+facts: {sale_qualified: Qualified}
+uid: [PN_Join, SaleDate, DeedNumber]
+doc_type: DEED
+doc_type_raw: Ascension Parish LA latest sale
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PN_Join, county_fips: "22005", evidence: [DeedNumber]}   # = la.ascension.parcels parcel_id
+terms:
+  url: https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer
+  summary: "Ascension Parish Government public ArcGIS MapServer, free, no login, token or fee; description, licenseInfo, accessInformation and copyright text empty. gis.ascensionparishla.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

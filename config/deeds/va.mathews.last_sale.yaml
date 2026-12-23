@@ -1,0 +1,26 @@
+source_id: va.mathews.last_sale
+state: VA
+county_fips: "51115"
+# Mathews County VA parcel layer: each parcel's latest sale date ('01/14/2025' text) and price
+# (5,030 of 12,163 rows with a price on 2026-12-23). No document number.
+api: arcgis
+layer_url: https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, MapID, Sale1D, Sale1Amt]
+where: "Sale1D LIKE '%/%/%'"
+date_field: Sale1D
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_format: {Sale1D: mdy}
+uid: [MapID, Sale1D, Sale1Amt]
+doc_type: DEED
+doc_type_raw: Mathews County VA latest sale
+consideration: Sale1Amt
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MapID, county_fips: "51115"}   # = va.mathews.parcels parcel_id
+terms:
+  url: https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer
+  summary: "Mathews County VA ArcGIS Online item 'Mathews_WL_P', public hosted feature service, free, no login, token or fee; description, licenseInfo and accessInformation empty; the viewer disclaimer is no-warranty only. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

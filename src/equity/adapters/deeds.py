@@ -19,6 +19,10 @@ equity.adapters.liens) plus:
                     dd-mon-yy    '31-MAY-07' (Onslow County NC's SALEDATE): 20YY, or 19YY
                                  when 20YY is later than today (a past sale)
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
+  date_parts      {name: {century, year, month, day}}: a date the source splits over number
+                  columns, joined into a new ISO date field (century is optional: 19 and 83
+                  read 1983; a blank, zero or impossible part gives no date). The source must
+                  be read whole
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
@@ -107,6 +111,21 @@ def text_date(value: Any, fmt: str) -> str | None:
     return _iso(m.group(3), month, day) if month else None
 
 
+def parts_date(row: Mapping[str, Any], spec: Mapping[str, str]) -> str | None:
+    """{SALE_CENTU: 19, SALE_YEAR: 83, SALE_MTH: 7, SALE_DAY: 1} -> '1983-07-01'; None when a
+    part is missing, not a number, or the parts are no date."""
+    n = {}
+    for part, field in spec.items():
+        m = re.fullmatch(r"\s*(\d{1,4})(?:\.0+)?\s*", str(row.get(field)))
+        if not m:
+            return None
+        n[part] = int(m.group(1))
+    year = n["century"] * 100 + n["year"] if "century" in n else n["year"]
+    if ("century" in n and n["year"] > 99) or not 1000 <= year <= 9999:
+        return None
+    return _iso(str(year), n["month"], str(n["day"]))
+
+
 def load_deed_config(path: Path) -> LienConfig:
     cfg = load_lien_config(path)
     formats = cfg.get("date_format") or {}
@@ -125,6 +144,11 @@ def load_deed_config(path: Path) -> LienConfig:
             f"{path.name}: date_format {fmt} has no year window: read the source whole "
             "(partition oid or none)"
         )
+    for field, spec in (cfg.get("date_parts") or {}).items():
+        if not isinstance(spec, Mapping) or set(spec) - {"century"} != {"year", "month", "day"}:
+            raise LienConfigError(f"{path.name}: date_parts {field} needs year, month and day")
+        if not whole:
+            raise LienConfigError(f"{path.name}: date_parts {field}: read the source whole")
     for field, spec in (cfg.get("rewrite") or {}).items():
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
@@ -157,6 +181,8 @@ class DeedAdapter(LienAdapter):
             value = row.get(field)
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
                           else text_date(value, fmt))  # fmt: skip
+        for field, spec in (self.config.get("date_parts") or {}).items():
+            out[field] = parts_date(row, spec)
         for field, spec in (self.config.get("rewrite") or {}).items():
             value = row.get(field)
             if value is not None:

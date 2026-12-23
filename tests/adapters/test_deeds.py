@@ -16,6 +16,7 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    parts_date,
     text_date,
     ymd_date,
 )
@@ -86,6 +87,28 @@ def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
     assert inst["recorded_on"] == date(2023, 5, 22)
 
 
+def test_dates_split_over_number_columns(tmp_path: Path) -> None:
+    parts = {"century": "cc", "year": "yy", "month": "mm", "day": "dd"}
+
+    def on(cc: Any, yy: Any, mm: Any, dd: Any) -> str | None:
+        return parts_date({"cc": cc, "yy": yy, "mm": mm, "dd": dd}, parts)
+
+    assert on(19, 83, 7, 1) == "1983-07-01" and on(20, 5, 3, 2) == "2005-03-02"
+    assert on("20", "18", "05", "7.0") == "2018-05-07"
+    assert on(20, 23, 2, 30) is None and on(20, 23, 0, 1) is None  # no such day or month
+    assert on(None, 23, 2, 3) is None and on(20, " ", 2, 3) is None and on(20, 2023, 2, 3) is None
+    whole = {"year": "yy", "month": "mm", "day": "dd"}
+    assert parts_date({"yy": 2022, "mm": 4, "dd": 11}, whole) == "2022-04-11"
+    assert parts_date({"yy": 0, "mm": 0, "dd": 0}, whole) is None
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={}, date_field="sold", date_parts={"sold": parts},
+        partition="oid")))  # fmt: skip
+    rows = [{"doc": "D1", "cc": 19, "yy": 83, "mm": 7, "dd": 1, "span": "78625010932"},
+            {"doc": "D2", "cc": 0, "yy": 0, "mm": 0, "dd": 0, "span": "78625010932"}]  # fmt: skip
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]  # D2 has no date
+    assert inst["recorded_on"] == date(1983, 7, 1)
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
@@ -93,6 +116,11 @@ def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
         ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
         ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
+        ({"date_parts": {"sold": {"year": "yy", "month": "mm"}}}, "year, month and day"),
+        (
+            {"date_parts": {"sold": {"year": "yy", "month": "mm", "day": "dd"}}},
+            "read the source whole",
+        ),
     ],
 )
 def test_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:

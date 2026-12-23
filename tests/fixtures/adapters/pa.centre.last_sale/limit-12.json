@@ -1,0 +1,78 @@
+{
+ "layer": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0",
+ "rows": [
+  {
+   "DateSale": "06/27/2022",
+   "OBJECTID": 164505768,
+   "SalePrice": 156250,
+   "TAXIDNUM": "32-301-,002-,0000-"
+  },
+  {
+   "DateSale": "11/19/2021",
+   "OBJECTID": 164505769,
+   "SalePrice": 123100,
+   "TAXIDNUM": "32-301-,003-,0000-"
+  },
+  {
+   "DateSale": "01/14/2010",
+   "OBJECTID": 164505770,
+   "SalePrice": 123500,
+   "TAXIDNUM": "32-301-,011B,0000-"
+  },
+  {
+   "DateSale": "08/05/2026",
+   "OBJECTID": 164505771,
+   "SalePrice": 290000,
+   "TAXIDNUM": "32-301-,011C,0000-"
+  },
+  {
+   "DateSale": "11/20/1995",
+   "OBJECTID": 164505772,
+   "SalePrice": 85000,
+   "TAXIDNUM": "32-301-,011D,0000-"
+  },
+  {
+   "DateSale": "11/01/2022",
+   "OBJECTID": 164505773,
+   "SalePrice": 1,
+   "TAXIDNUM": "32-301-,011F,0000-"
+  },
+  {
+   "DateSale": "10/14/2014",
+   "OBJECTID": 164505774,
+   "SalePrice": 156000,
+   "TAXIDNUM": "32-301-,012-,0000-"
+  },
+  {
+   "DateSale": "03/26/2018",
+   "OBJECTID": 164505775,
+   "SalePrice": 1,
+   "TAXIDNUM": "32-301-,013-,0000-"
+  },
+  {
+   "DateSale": "04/24/2026",
+   "OBJECTID": 164505776,
+   "SalePrice": 1,
+   "TAXIDNUM": "32-301-,014-,0000-"
+  },
+  {
+   "DateSale": "11/09/2002",
+   "OBJECTID": 164505777,
+   "SalePrice": 134000,
+   "TAXIDNUM": "32-301-,015-,0000-"
+  },
+  {
+   "DateSale": "02/04/2019",
+   "OBJECTID": 164505778,
+   "SalePrice": 202500,
+   "TAXIDNUM": "32-301-,016-,0000-"
+  },
+  {
+   "DateSale": "03/07/2022",
+   "OBJECTID": 164505779,
+   "SalePrice": 1,
+   "TAXIDNUM": "32-301-,017-,0000-"
+  }
+ ],
+ "where": "(DateSale LIKE '%/%/%' AND DateSale NOT IN ('01/01/1900', '03/27/2027'))"
+}
