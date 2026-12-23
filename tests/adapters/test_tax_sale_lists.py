@@ -237,6 +237,20 @@ def test_pdf_blocks_read_newspaper_columns_with_carried_headings() -> None:
     ]
 
 
+def test_pdf_blocks_take_fixed_column_edges() -> None:
+    """columns as a list: the left edges themselves, where names are printed in pieces."""
+    lines = [(72, 700, "DOE"), (108, 700, ", JANE"), (252, 700, "10.00"),
+             (324, 700, "ROE"), (344, 700, ", JOHN"), (506, 700, "20.00"),
+             (72, 690, "ACME LLC"), (252, 690, "30.00")]  # fmt: skip
+    spec = {
+        "columns": [72, 324],
+        "start": r"[0-9]\.[0-9]{2}$",
+        "fields": {"name": r"^(.+?)\s*[0-9.]+$", "amount": r"([0-9]+\.[0-9]{2})$"},
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[1:] == [["DOE, JANE", "10.00"], ["ACME LLC", "30.00"], ["ROE, JOHN", "20.00"]]
+
+
 def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
     """regions: a field read from the runs between two x positions only; doc_run_sep: the
     document text joins runs with its own separator (a scanned cover, one run per glyph)."""

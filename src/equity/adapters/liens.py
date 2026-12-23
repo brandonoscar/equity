@@ -61,7 +61,8 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
+                      column; or the left edges themselves, [72, 324], where no text marks
+                      them), rotate (true: a page printed sideways, lines running down the
                       page), pages (a regex: only pages whose text matches it are read,
                       e.g. the unpaid-tax list inside a town's annual report), drop (a
                       regex: lines matching it, e.g. a repeated header, are not read),
@@ -1034,7 +1035,7 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, pages: Any = None) -> l
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column). pages: a regex; only pages whose text (in reading order)
+    column); a list gives the edges themselves, the same on every page. pages: a regex; only pages whose text (in reading order)
     matches it are read."""
     texts = page_texts(pdf)
     if pages:
@@ -1046,8 +1047,10 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, pages: Any = None) -> l
         texts = [t for t in texts if t.page in keep]
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
-    head = re.compile(str(columns)) if columns else None
     edges: dict[int, list[float]] = {}
+    if isinstance(columns, list):
+        edges = {t.page: [float(x) for x in columns] for t in texts}
+    head = re.compile(str(columns)) if columns and not edges else None
     if head is not None:
         for t in texts:
             if head.search(t.text):
