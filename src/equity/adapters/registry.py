@@ -20,6 +20,7 @@ from equity.adapters.berks_deeds import (
     BerksPropertySales,
     BerksSheriffSaleResults,
 )
+from equity.adapters.berks_tax_sales import BerksTaxSaleSold
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
@@ -245,6 +246,7 @@ _ALL: tuple[type[Adapter], ...] = (
     BerksDeedTransactions,  # Berks County PA recorder's weekly deed reports
     BerksPropertySales,  # Berks County PA assessment office's monthly sales workbooks
     BerksSheriffSaleResults,  # Berks County PA sheriff's sale results
+    BerksTaxSaleSold,  # Berks County PA tax claim bureau's sold lists
     FayettePropertyTransfers,  # Fayette County PA recorder's weekly deed transfers
     *wayne_sale_list_adapters(),  # Wayne County PA repository and private tax sale lists
     AlleghenyAssessments,

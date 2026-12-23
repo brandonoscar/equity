@@ -105,9 +105,9 @@ rules:
     every_hours: 168
     mode: append
   # Berks County PA weekly deed reports (the page keeps the last four weeks), monthly sales
-  # workbooks and sheriff's sale results: polled weekly in append mode so a week or month that leaves the page is kept.
+  # workbooks, sheriff's sale results and tax sale sold lists: polled weekly in append mode so a week or month that leaves the page is kept.
   - match: [pa.berks.deed_transactions, pa.berks.property_sales,
-            pa.berks.sheriff_sale_results]
+            pa.berks.sheriff_sale_results, pa.berks.tax_sale_sold]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or

@@ -354,7 +354,7 @@ SHERIFF_CONFIG = LienConfig({
 })  # fmt: skip
 
 
-class _BerksFiles(LienAdapter):
+class BerksFiles(LienAdapter):
     """Every file one county page links now, read in one poll."""
 
     append_polls = True
@@ -403,7 +403,7 @@ class _BerksFiles(LienAdapter):
         return HealthReport(self.source_id, True, now, f"ok: {len(links)} files")
 
 
-class BerksDeedTransactions(_BerksFiles):
+class BerksDeedTransactions(BerksFiles):
     source_id = str(CONFIG["source_id"])
     config = CONFIG
     pii_fields = CONFIG.pii_fields
@@ -415,7 +415,7 @@ class BerksDeedTransactions(_BerksFiles):
         return report_rows(content)
 
 
-class BerksPropertySales(_BerksFiles):
+class BerksPropertySales(BerksFiles):
     source_id = str(SALES_CONFIG["source_id"])
     config = SALES_CONFIG
     pii_fields = SALES_CONFIG.pii_fields
@@ -428,7 +428,7 @@ class BerksPropertySales(_BerksFiles):
         return sales_rows(content)
 
 
-class BerksSheriffSaleResults(_BerksFiles):
+class BerksSheriffSaleResults(BerksFiles):
     source_id = str(SHERIFF_CONFIG["source_id"])
     config = SHERIFF_CONFIG
     pii_fields = SHERIFF_CONFIG.pii_fields

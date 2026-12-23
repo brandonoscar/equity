@@ -627,6 +627,7 @@ sources:
   pa.indiana.upset_sale: tax_delinquency
   pa.bucks.upset_sale: tax_delinquency
   pa.berks.sheriff_sale_results: foreclosure
+  pa.berks.tax_sale_sold: tax_delinquency
   pa.bucks.tax_sale_results: tax_delinquency
   pa.warren.upset_sale: tax_delinquency
   pa.warren.repository_list: tax_delinquency
