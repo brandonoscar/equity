@@ -518,6 +518,9 @@ sources:
   ok.county_treasurers.tax_resale: tax_delinquency         # set for the June resale, as listed before it
   ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
   ok.bryan.sheriff_sales: foreclosure
+  ok.osage.sheriff_sales: foreclosure
+  ok.payne.sheriff_sales: foreclosure               # no names: address and case number
+  tx.harris.constable_sales: tax_delinquency        # no names: HCAD account; a few are writs of execution
   ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
   ky.jefferson.commissioner_sale_results: foreclosure
   ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites

@@ -1,0 +1,38 @@
+source_id: tx.harris.constable_sales
+state: TX
+county_fips: "48201"   # Harris County (Houston)
+# Harris County Tax Office's 'Delinquent Tax Sale Property Listing': the properties the eight
+# constables sell on the first Tuesday of the month, 131 for 2027-01-05 on 2026-12-23 (113 for
+# sale, 18 cancelled), one page, one <li> per property. Each has the HCAD account, the district
+# court cause number, the judgment date and tax years, the precinct and type ('EOS 12'), and the
+# minimum bid and adjudged value (blank on 49 sold together with another account). No owner is
+# named: the account is the parcel (tx.harris.cad_roll). Mostly not in tx.harris.tax_judgments:
+# 8 of the 131 causes are there (2026-12-23).
+# One EXECUTION instrument per cause and account, dated by the sale, plus a forced_sale row with
+# its status. Type EXE (7 on that day) is a writ of execution, not a tax suit; doc_type_raw says
+# which. No amount: a minimum bid is capped at the adjudged value (Tax Code 34.01), so it is not
+# the debt. The page holds one month, so it is snapshotted daily (config/refresh). In no run's
+# debtors: it states no debt amount, and the same taxes may be in tx.harris.delinquent_taxes.
+api: listing
+parser: hctax_sales
+url: https://www.hctax.net/Property/listings/taxsalelisting
+date_field: sale_date
+uid: sale_key
+doc_type: EXECUTION
+doc_type_raw: {field: writ}
+forced_sale:
+  sale_type: sheriff_execution
+  date: sale_date
+  status: {field: status, map: {'CANCELL?ED': cancelled}, default: scheduled}
+parties:
+  - role: other                 # the property for sale; no party is named on the page
+    const: CITED PROPERTY
+    address: {line1: line1, city: city, state_const: TX, zip: zip}
+parcel: {kind: pin, field: account, county_fips: "48201"}
+extra_pii: [line1, legal]
+terms:
+  url: https://www.hctax.net/Property/listings/taxsalelisting
+  summary: "Harris County Tax Office tax sale listing, public, no login, token, CAPTCHA or fee. Its Terms of Use (shown over the list, read in full 2026-12-23) are a buyer-beware notice: informational only, no warranty of accuracy, address or title, hold harmless. No limit on reuse, copying or automated access. www.hctax.net/robots.txt disallows /Property/TaxSales/, /TaxSales/, /Tax/ and account pages, not /Property/listings/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

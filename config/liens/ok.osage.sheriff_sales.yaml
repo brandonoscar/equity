@@ -1,0 +1,31 @@
+source_id: ok.osage.sheriff_sales
+state: OK
+county_fips: "40113"   # Osage County (Pawhuska)
+# Osage County Sheriff's Office foreclosure sales (osagecountyok.gov): one table per sale day
+# with the district court case, address, plaintiff, defendant (a surname only on all 4 rows of
+# 2026-12-23), attorney and appraisal. Osage's OKCounties.org site lists none. One EXECUTION
+# instrument per case (a sheriff's sale under the court's judgment), dated by the sale. No
+# amount: the appraisal is not the debt. Upcoming sales only: snapshotted daily (config/refresh).
+# In no run's debtors: a surname alone matches too many people.
+api: listing
+parser: osage_sales
+url: https://www.osagecountyok.gov/osage-county-sheriff-sales/
+address_split: {field: address, prefix: prop_, form: comma}
+date_field: sale_date
+uid: case
+doc_type: EXECUTION
+doc_type_raw: Osage County Sheriff's sale (foreclosure listing)
+forced_sale: {sale_type: mortgage_judicial, date: sale_date, status: {default: scheduled}}
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: prop_line1, city: prop_city, state_const: OK, zip: prop_zip}
+  - role: creditor
+    name: plaintiff
+extra_pii: [address, attorney]
+terms:
+  url: https://www.osagecountyok.gov/osage-county-sheriff-sales/
+  summary: "Osage County, OK Sheriff's Office sale list, public, no login, token, CAPTCHA or fee; the page calls the list a courtesy, not an official description. No terms of use, disclaimer or privacy page is linked (none found, 2026-12-23). robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

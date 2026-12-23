@@ -1,0 +1,31 @@
+source_id: ok.payne.sheriff_sales
+state: OK
+county_fips: "40119"   # Payne County (Stillwater)
+# Payne County Sheriff's Office sale list (paynecountyok.gov/sheriff-sale): one table with the
+# sale date, district court case (or cases), appraisal, starting bid, address and status; 4
+# sales on 2026-12-23. No party is named. One EXECUTION instrument per case cell, dated by the
+# sale. No amount: the bid is two thirds of the appraisal, not the debt. Upcoming sales only:
+# snapshotted daily (config/refresh). In no run's debtors.
+api: listing
+parser: payne_sales
+url: https://paynecountyok.gov/sheriff-sale
+address_split: {field: address, prefix: prop_, form: comma}
+date_field: sale_date
+uid: cases
+doc_type: EXECUTION
+doc_type_raw: Payne County Sheriff's sale (listing)
+forced_sale:
+  sale_type: sheriff_execution
+  date: sale_date
+  status: {field: status, map: {'CANCELL?ED|RECALL': cancelled, POSTPONE: postponed}, default: scheduled, unmatched: unknown}
+parties:
+  - role: other                 # the property for sale; no party is named on the page
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: OK, zip: prop_zip}
+extra_pii: [address]
+terms:
+  url: https://paynecountyok.gov/sheriff-sale
+  summary: "Payne County, OK website, Sheriff Sale page, public, no login, token, CAPTCHA or fee; the page gives no warranty on condition or title. No terms of use, disclaimer or privacy page is linked (none found, 2026-12-23). robots.txt: 'User-agent: * Allow: /'."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

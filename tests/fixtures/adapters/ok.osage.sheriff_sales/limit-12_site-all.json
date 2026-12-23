@@ -1,0 +1,64 @@
+{
+ "rows": [
+  {
+   "address": "101 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$10,000.00",
+   "attorney": "TESTOWNER 3CC2FC",
+   "case": "CJ-2025-1",
+   "defendant": "TESTOWNER E9A2C7",
+   "listing_url": "https://www.osagecountyok.gov/osage-county-sheriff-sales/",
+   "plaintiff": "TESTOWNER 67539E",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "101 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-26"
+  },
+  {
+   "address": "102 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$20,000.00",
+   "attorney": "TESTOWNER 9277EA",
+   "case": "CJ-2025-2",
+   "defendant": "TESTOWNER 79098C",
+   "listing_url": "https://www.osagecountyok.gov/osage-county-sheriff-sales/",
+   "plaintiff": "TESTOWNER 07FFE3",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "102 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-05"
+  },
+  {
+   "address": "103 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$30,000.00",
+   "attorney": "TESTOWNER 238C12",
+   "case": "CJ-2025-3",
+   "defendant": "TESTOWNER F3D38B",
+   "listing_url": "https://www.osagecountyok.gov/osage-county-sheriff-sales/",
+   "plaintiff": "TESTOWNER F1EB45",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "103 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-05"
+  },
+  {
+   "address": "104 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$40,000.00",
+   "attorney": "TESTOWNER 51CDEC",
+   "case": "CJ-2025-4",
+   "defendant": "TESTOWNER A8C804",
+   "listing_url": "https://www.osagecountyok.gov/osage-county-sheriff-sales/",
+   "plaintiff": "TESTOWNER 053091",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "104 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-05"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://www.osagecountyok.gov/osage-county-sheriff-sales/"
+ ]
+}

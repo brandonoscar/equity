@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "address": "101 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$10,000.00",
+   "cases": "CJ-2025-1/CJ-2024-9",
+   "listing_url": "https://paynecountyok.gov/sheriff-sale",
+   "opening_bid": "$10,000.00",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "101 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-05",
+   "status": null
+  },
+  {
+   "address": "102 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$20,000.00",
+   "cases": "CJ-2025-2",
+   "listing_url": "https://paynecountyok.gov/sheriff-sale",
+   "opening_bid": "$20,000.00",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "102 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-12",
+   "status": null
+  },
+  {
+   "address": "103 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$30,000.00",
+   "cases": "CJ-2025-3",
+   "listing_url": "https://paynecountyok.gov/sheriff-sale",
+   "opening_bid": "$30,000.00",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "103 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-12",
+   "status": null
+  },
+  {
+   "address": "104 TEST ST, TESTVILLE, OK 74000",
+   "appraisal": "$40,000.00",
+   "cases": "CJ-2025-4",
+   "listing_url": "https://paynecountyok.gov/sheriff-sale",
+   "opening_bid": "$40,000.00",
+   "prop_city": "TESTVILLE",
+   "prop_line1": "104 TEST ST",
+   "prop_state": "OK",
+   "prop_zip": "74000",
+   "sale_date": "2027-01-26",
+   "status": null
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://paynecountyok.gov/sheriff-sale"
+ ]
+}
