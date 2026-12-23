@@ -1,0 +1,42 @@
+source_id: ks.riley.delinquent_real_estate
+state: KS
+county_fips: "20161"   # Riley County (Manhattan)
+# Riley County Treasurer's '2025 Delinquent Real Estate Taxes' (K.S.A. 79-2303), first published in
+# The Manhattan Mercury on August 11, 2026; the posted file is kept current ('As of November 19,
+# 2026' when read): every parcel whose 2025 real estate tax remains unpaid: the owner, the
+# property's street address and legal description. 830 lines on 2026-12-23.
+# No amount: the file has two number columns with no heading and no explanation (a taxing unit and
+# 'listed_figure', which may be a valuation), so neither is read as the tax owed. No parcel
+# number, city or ZIP either: a row is linked by the owner's name only. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.rileycountyks.gov/DocumentCenter/View/27358/2025-Real-Estate-Delinquent-Tax-List-PDF
+min_interval_s: 10.0
+header: Delinquent Real Estate
+pdf_blocks:   # one line per parcel
+  start: '.'
+  drop: '(?i)^\s*(2025 Delinquent|First published|and August 25|the following list|advertising costs|name appears|Riley County Treasurer|As of )'
+  regions: {who: [48, 205], unit: [205, 222], figure: [222, 246], what: [246, 330], legal: [330, 900]}
+  run_sep: " "
+  fields:
+    owner: {region: who, pattern: '^\s*(.+?)\s*$'}
+    tax_unit: {region: unit, pattern: '^\s*([0-9]+)'}
+    listed_figure: {region: figure, pattern: '^\s*([0-9,]+)'}
+    property_address: {region: what, pattern: '^\s*0* *(.+?)\s*$'}
+    legal: {region: legal, pattern: '^\s*(.+?)\s*$'}
+  require: [owner, listed_figure]
+as_of: {field: list_date, after: "As of"}
+date_field: list_date
+uid: [owner, listed_figure, legal]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Riley County delinquent real estate tax, 2025 (published list)
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Riley County Treasurer, person_names: false}
+extra_pii: [owner, property_address, legal]
+use_restrictions: [no_commercial_name_address_lists]
+terms:
+  url: https://www.rileycountyks.gov/DocumentCenter/View/27358/2025-Real-Estate-Delinquent-Tax-List-PDF
+  summary: "Riley County KS Treasurer's statutory delinquent real estate tax publication, a free PDF on the county's site, no login, CAPTCHA or fee; robots.txt allows /DocumentCenter/View; no reuse terms in the file. K.S.A. 45-230 bars using name and address lists from public records to offer goods or services to the people listed; tagged."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

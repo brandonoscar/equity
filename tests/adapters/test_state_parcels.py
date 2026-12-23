@@ -394,6 +394,7 @@ def test_use_restrictions_are_recorded_in_source_terms(tmp_path: Path) -> None:
         ("123 N MAIN ST , MADISON, WI 53703", ("123 N MAIN ST", "MADISON", "WI", "53703")),
         ("PO BOX 9 , EAU CLAIRE, wi 54701-1234", ("PO BOX 9", "EAU CLAIRE", "WI", "54701")),
         ("123 MAIN ST ANYTOWN WI 53703", ("123 MAIN ST ANYTOWN WI 53703", None, None, None)),
+        ("PO BOX 1\r\nHOPE, KS 67449", ("PO BOX 1", "HOPE", "KS", "67449")),
     ],
 )
 def test_parse_full_address(text: str, parsed: tuple[str | None, ...]) -> None:

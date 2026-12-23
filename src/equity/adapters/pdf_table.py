@@ -24,6 +24,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 MAX_STREAM = 50_000_000  # bytes after inflating one stream
@@ -323,7 +324,8 @@ def pdf_engine(name: str) -> Iterator[None]:
         _ENGINE.reset(token)
 
 
-def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> list[Text]:
+@lru_cache(maxsize=1)  # a table reader asks for the same file's runs two or three times
+def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> tuple[Text, ...]:
     """Text runs read with pdfminer.six (no layout analysis): glyphs in drawing order, one
     run while each glyph sits on the same baseline and starts within `gap` x the font size
     of the previous glyph's end; a space is put in a run where the step is over `space` x
@@ -355,7 +357,7 @@ def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> list[T
             run.append(ch)
         if run:
             out.append(_glyph_run(run, page_no, space))
-    return out
+    return tuple(out)
 
 
 def _glyph_run(run: list[Any], page: int, space: float) -> Text:
@@ -380,7 +382,7 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
     and always carry their end."""
     if _ENGINE.get() == "pdfminer":
-        return _pdfminer_texts(pdf)
+        return list(_pdfminer_texts(pdf))
     objs = _objects(pdf)
     out: list[Text] = []
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]

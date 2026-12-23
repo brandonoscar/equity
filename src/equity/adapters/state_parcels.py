@@ -168,8 +168,9 @@ def normalized_address(
 
 
 def parse_full_address(text: str) -> tuple[str, str | None, str | None, str | None]:
-    """-> (line, city, state, zip5)."""
-    m = _FULL.match(text)
+    """-> (line, city, state, zip5). A line break ends a line of the address as a comma does
+    ('PO BOX 1\\nHOPE, KS 67449', Dickinson County KS)."""
+    m = _FULL.match(re.sub(r"[\s,]*[\r\n]+\s*", ", ", text.strip()))
     if m is None:
         return " ".join(text.split()), None, None, None
     return (" ".join(m.group("line").split()), " ".join(m.group("city").split()),

@@ -1,0 +1,46 @@
+source_id: ks.ellis.delinquent_real_estate
+state: KS
+county_fips: "20051"   # Ellis County (Hays)
+# Ellis County Treasurer's 'Delinquent Real Estate Tax' list (K.S.A. 79-2302, 79-2303), 'First
+# published in the Hays Daily News, Saturday, August 1, 2026': every parcel whose 2025 real estate
+# tax was unpaid on August 1, 2026: the owner, the property's address, its legal description and
+# the tax (a $16 advertising fee and interest are added when it is paid). 419 lines on 2026-12-23.
+# The notice says some named may have paid or await a protest decision. No parcel number is
+# printed, so a row reaches its lot only through the owner and the property address. One file
+# a year; the address of next year's differs. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.ellisco.net/DocumentCenter/View/6093/2025-Delinquent-Real-Estate
+min_interval_s: 10.0
+header: DELINQUENT
+pdf_blocks:   # a line with an amount opens a record; a long name or legal runs on below it
+  start: '\$ *[0-9,]+\.[0-9]{2} *$'
+  regions: {who: [0, 101], what: [101, 484], money: [484, 700]}
+  fields:
+    owner: {region: who, pattern: '^\s*(.+?)\s*$'}
+    property: {region: what, pattern: '^\s*(.+?)\s*$'}
+    # '1713 MACARTHUR RD - Hays, KS 67601-2539BLK 02 LOT 02 ...'; '00000 E 37TH ST' has no number
+    property_address: {region: what, pattern: '^\s*(?!0+ )(.+?)\s*-\s*[A-Za-z .]+, KS\s*[0-9]{5}'}
+    property_city: {region: what, pattern: '-\s*([A-Za-z .]+?), KS\s*[0-9]{5}'}
+    property_zip: {region: what, pattern: ', KS\s*([0-9]{5})'}
+    amount_due: {region: money, pattern: '\$ *([0-9,]+\.[0-9]{2})'}
+  require: [owner, property, amount_due]
+listed_on: list_date
+list_date: "2026-08-01"   # 'as of August 1, 2026'
+date_field: list_date
+uid: [owner, property]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Ellis County delinquent real estate tax, 2025 (published list)
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: property_address, city: property_city, state_const: KS, zip: property_zip}
+  - {role: creditor, const: Ellis County Treasurer, person_names: false}
+extra_pii: [owner, property, property_address]
+use_restrictions: [no_commercial_name_address_lists]
+terms:
+  url: https://www.ellisco.net/DocumentCenter/View/6093/2025-Delinquent-Real-Estate
+  summary: "Ellis County KS Treasurer's statutory delinquent real estate tax publication, a free PDF on the county's site, no login, CAPTCHA or fee; robots.txt allows /DocumentCenter/View; no reuse terms in the file. K.S.A. 45-230 bars using name and address lists from public records to offer goods or services to the people listed; tagged."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

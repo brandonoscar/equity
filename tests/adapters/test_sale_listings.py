@@ -24,8 +24,10 @@ from equity.adapters.sale_listings import (
     caption_from_file,
     county_sales,
     first_date,
+    in_tax_sale,
     jcso_pdf,
     json_rows,
+    ks_tax_notice,
     okcounties,
     volusia_surplus,
 )
@@ -335,3 +337,62 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+IN_NOTICE = """<html><style>p</style><p>NOTICE OF REAL PROPERTY TAX SALE Bidders must provide a
+Certificate of Existence or Foreign Registration Statement. Dated: 09/09/2026
+182600001 27-07-08-301- 008.000-001 $7,886.92 Doe, Jane E 1804 S Elm St Marion IN 46953
+182600002 27-07-09-400-020.001-001 $687.93 Doe, Ann & John Wolf Creek Rd Marion IN 46953
+182600004 27-07-09-400-020.002-001 $90.10 Acme Homes LLC Elm Resort Marion IN 46953 27-07-09-400-
+020.002-001 and 27-07-09-400-020.003-001 are to be sold and redeemed together.
+182600005 002-00186-00 $811.60 Roe Mary Lou adj to 648 N Pond Rd
+182600006 002-00187-00 $811.60 Ro er, Mary Lou 14th St
+182600007 002-00188-00 $811.60 Doe, Al 22% & Ann 78% 9 Elm St
+182600008 002-00189-00 $811.60 Doe-Roe, Charles E W 14th St
+Total Properties: {n} I hereby certify that the foregoing is a true list.</p></html>"""
+
+
+def test_in_tax_sale_notice() -> None:
+    """One dict per property; the owner only where the text shows where the name ends."""
+    rows = in_tax_sale(IN_NOTICE.format(n=7).encode())
+    assert [r["sale_no"][-1] for r in rows] == ["1", "2", "4", "5", "6", "7", "8"]
+    assert [r["owner"] for r in rows] == [
+        "Doe, Jane E",
+        None,  # a road without a house number
+        "Acme Homes LLC",
+        "Roe Mary Lou",
+        None,  # a word the file broke
+        None,  # shares
+        "Doe-Roe, Charles E",
+    ]
+    first, third = rows[0], rows[2]
+    assert first["parcel"] == first["state_parcel"] == "27-07-08-301-008.000-001"
+    assert (first["amount"], first["prop_zip"]) == ("7,886.92", "46953")
+    assert first["listed_on"] == "2026-09-09"
+    assert third["prop_zip"] == "46953" and third["together"].endswith("redeemed together.")
+    assert rows[3]["state_parcel"] is None and rows[3]["parcel"] == "002-00186-00"
+    assert rows[-1]["description"] == "Doe-Roe, Charles E W 14th St"
+    # A file that garbles the words every notice prints garbles the names too.
+    garbled = IN_NOTICE.format(n=7).replace("Certificate", "CerNficate")
+    assert {r["owner"] for r in in_tax_sale(garbled.encode())} == {None}
+    with pytest.raises(ValueError, match="lists 40 properties, 7 read"):
+        in_tax_sale(IN_NOTICE.format(n=40).encode())
+
+
+def test_ks_tax_notice() -> None:
+    """One dict per amount, from after the treasurer's signature to the grand total."""
+    page = """<style>p</style><p>BID OFF BY ME, AS COUNTY TREASURER TO TEST COUNTY FOR TAXES.
+    THIS PUBLICATION IS RECORD AS OF JULY 31, 2026. A STATUTORY SALE BETWEEN THE COUNTY TREASURER
+    AND THE COMMISSION.<br>A. CLERK<br>TEST COUNTY TREASURER</p><p>DOE, ANN/AL NC3231 FALLS
+    BLK11 LTS13\u201116<br>200.41</p><p>ROE TRUST C/O AL POE VA4912 VA49121 BLK4 $1,044.44</p>
+    <p>ROE, AL CN5009M1 MN 1/8 INT S7 T25 R16 1.76</p><p>Grand Totals: 1,246.61</p>"""
+    base = {"care_of": None, "listed_on": "2026-07-31"}
+    assert ks_tax_notice(page.encode()) == [
+        {**base, "owner": "DOE, ANN/AL", "parcels": "NC3231",
+         "legal": "FALLS BLK11 LTS13-16", "amount": "200.41"},
+        {**base, "owner": "ROE TRUST", "care_of": "AL POE", "parcels": "VA4912 VA49121",
+         "legal": "BLK4", "amount": "1,044.44"},
+        {**base, "owner": "ROE, AL", "parcels": "CN5009M1", "legal": "MN 1/8 INT S7 T25 R16",
+         "amount": "1.76"},
+    ]  # fmt: skip
+    assert ks_tax_notice(b"<p>nothing listed</p>") == []

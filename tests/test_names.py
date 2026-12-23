@@ -109,6 +109,7 @@ def test_a_suffix_only_part_is_not_a_surname() -> None:
         ("DOE JANE & ROE RICK TEN COM", "in_common"),
         ("SMITH JOHN & MARY SURV", "joint_survivorship"),  # Ohio auditors' rolls
         ("SMITH JOHN & MARY SURVIVORSHIP", "joint_survivorship"),
+        ("SMITH MARY A       R/S", "joint_survivorship"),  # Essex County VA's roll
         ("SURVIVOR JOHN", None),
         ("SMITH MARY L/E", "life_estate"),
         ("SMITH JOHN H/W", "spouses"),

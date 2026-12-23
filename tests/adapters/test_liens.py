@@ -23,6 +23,7 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    pdf_block_rows,
     xml_table,
 )
 
@@ -1929,6 +1930,30 @@ def test_enrich_without_unique_keeps_the_first_match(tmp_path: Path) -> None:
     assert ("3", "48453-700001") in lots
 
 
+def test_enrich_where_looks_up_only_the_rows_it_names(tmp_path: Path) -> None:
+    """One county of a statewide layer: its account numbers repeat from county to county."""
+    from urllib.parse import parse_qs, urlsplit
+
+    from equity.adapters.http import PoliteClient
+
+    spec = {"arcgis": "https://e.test/MapServer/0", "key": "geo_id", "field": "tcad",
+            "columns": ["PROP_ID"], "where": "county='PARK'"}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_land_use_cfg(tmp_path, enrich=spec)))
+    asked: list[str] = []
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> Any:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        if "resource/abcd-1234" in url:
+            return 200, json.dumps(LAND_USE_ROWS).encode(), ""
+        asked.append(parse_qs(urlsplit(url).query)["where"][0])
+        return 200, json.dumps(CROSSWALK).encode(), ""
+
+    a = cls(PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None))
+    a.fetch(FetchRequest({"file": "all"}))
+    assert asked and all(w.startswith("(county='PARK') AND geo_id IN (") for w in asked)
+
+
 def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1972,12 +1997,35 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
         ({"enrich": {"arcgis": "https://e.test/0", "key": "k", "field": "f", "columns": ["c"],
                      "unique": "yes"}}, "true/false"),
         ({"enrich": {"carto": "https://c.test/sql", "table": "t", "key": "k", "field": "f",
-                     "columns": ["c"], "whole_layer": True}}, "whole_layer needs an arcgis"),
+                     "columns": ["c"], "whole_layer": True}}, "need an arcgis"),
+        ({"enrich": {"carto": "https://c.test/sql", "table": "t", "key": "k", "field": "f",
+                     "columns": ["c"], "where": "x=1"}}, "need an arcgis"),
     ],
 )  # fmt: skip
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def test_pdf_blocks_end_opens_the_next_record_on_the_next_line() -> None:
+    """A list whose records end with their amount: an owner printed over two lines stays whole
+    though the account number that `start` looks for is on the second."""
+    pdf = _pdf([
+        (30, 700, "NOTICE OF SALE"), (30, 690, "OWNER, ACCOUNT, AMOUNT"),
+        (30, 680, "DOE, ANN;R0000001;LOT 1;"), (30, 670, "---- $10.00"),
+        (30, 660, "LONG FAMILY REVOCABLE TRUST AND"), (30, 650, "ROE;R0000002;LOT 2; $1,020.50"),
+        (30, 640, "POE, AL;R0000003;LOT 3; $3.00"), (30, 630, "CALL THE OFFICE"),
+    ])  # fmt: skip
+    spec = {"start": ";R[0-9]{7};", "end": r"\$[0-9,]+\.[0-9]{2}\s*$",
+            "fields": {"owner": "^(.+?);R", "account": ";(R[0-9]{7});",
+                       "amount": r"\$([0-9,.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(pdf, spec)[1:] == [
+        ["DOE, ANN", "R0000001", "10.00"],
+        ["LONG FAMILY REVOCABLE TRUST AND ROE", "R0000002", "1,020.50"],
+        ["POE, AL", "R0000003", "3.00"],
+    ]
+    del spec["end"]
+    assert [r[0] for r in pdf_block_rows(pdf, spec)[1:]] == ["ROE"]
 
 
 def _zip_member(name: str, content: bytes) -> bytes:

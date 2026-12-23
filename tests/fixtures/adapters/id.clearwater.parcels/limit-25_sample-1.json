@@ -1,0 +1,628 @@
+{
+ "attributes": [
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 25897D",
+   "EffcYrBlt": 2007,
+   "MailingAddress": "7343 TEST ST",
+   "MailingCity": "KENDRICK",
+   "MailingState": "ID  ",
+   "MailingZip": "83537-6062",
+   "OBJECTID": 1,
+   "PARCEL_ID": "RP006300010060",
+   "PropClassDescr": "537 -Residential Imp on Cat 15",
+   "SitusAddress": "6027 TEST ST",
+   "SitusCity": "OROFINO                       ",
+   "SitusZip": "83544",
+   "WorkValue_Impv": 470,
+   "WorkValue_Land": 68850,
+   "WorkValue_Total": 69320,
+   "YrBlt": 2007
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 2,
+   "PARCEL_ID": "RP34N05E270601",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 7BCB0A",
+   "EffcYrBlt": 1986,
+   "MailingAddress": "3670 TEST ST",
+   "MailingCity": "KAMIAH",
+   "MailingState": "ID  ",
+   "MailingZip": "83536-5138",
+   "OBJECTID": 3,
+   "PARCEL_ID": "RP34N05E239000",
+   "PropClassDescr": "534 -Residential Imp on Cat 12",
+   "SitusAddress": "6085 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553     ",
+   "WorkValue_Impv": 17340,
+   "WorkValue_Land": 70002,
+   "WorkValue_Total": 87342,
+   "YrBlt": 1986
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER E99DD9",
+   "EffcYrBlt": null,
+   "MailingAddress": "4275 TEST ST",
+   "MailingCity": "KAMIAH",
+   "MailingState": "ID  ",
+   "MailingZip": "83536-5334",
+   "OBJECTID": 4,
+   "PARCEL_ID": "RP34N05E247801",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER C52FFE",
+   "EffcYrBlt": 0,
+   "MailingAddress": "884 TEST ST",
+   "MailingCity": "SAN DIEGO",
+   "MailingState": "CA  ",
+   "MailingZip": "92120-2206",
+   "OBJECTID": 5,
+   "PARCEL_ID": "RP34N05E244802",
+   "PropClassDescr": "512 - Vacant Rural Tract Cat12",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 72849,
+   "WorkValue_Total": 72849,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER D46FBA",
+   "EffcYrBlt": 0,
+   "MailingAddress": "7286 TEST ST",
+   "MailingCity": "NAMPA",
+   "MailingState": "ID  ",
+   "MailingZip": "83651-8046",
+   "OBJECTID": 6,
+   "PARCEL_ID": "RP34N05E244801",
+   "PropClassDescr": "106 - Productivity Forest Land",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 5047,
+   "WorkValue_Total": 5047,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER A56970",
+   "EffcYrBlt": 0,
+   "MailingAddress": "7433 TEST ST",
+   "MailingCity": "WEIPPE",
+   "MailingState": "ID  ",
+   "MailingZip": "83553-7014",
+   "OBJECTID": 7,
+   "PARCEL_ID": "RP34N05E245400",
+   "PropClassDescr": "106 - Productivity Forest Land",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 7044,
+   "WorkValue_Total": 7044,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 544D17",
+   "EffcYrBlt": 2006,
+   "MailingAddress": "3293 TEST ST",
+   "MailingCity": "WEIPPE",
+   "MailingState": "ID  ",
+   "MailingZip": "83553-7014",
+   "OBJECTID": 8,
+   "PARCEL_ID": "RP34N05E237200",
+   "PropClassDescr": "131 - Residential on Cat 10   ",
+   "SitusAddress": "1824 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 226190,
+   "WorkValue_Land": 51928,
+   "WorkValue_Total": 278118,
+   "YrBlt": 2006
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 9,
+   "PARCEL_ID": "RP34N05E237801",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553     ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 10,
+   "PARCEL_ID": "RP34N05E227801",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 11,
+   "PARCEL_ID": "RP34N05E227201",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER D84607",
+   "EffcYrBlt": 0,
+   "MailingAddress": "2544 TEST ST",
+   "MailingCity": "WEIPPE",
+   "MailingState": "ID  ",
+   "MailingZip": "83553-0082",
+   "OBJECTID": 12,
+   "PARCEL_ID": "RP34N05E234201",
+   "PropClassDescr": "131 - Residential on Cat 10   ",
+   "SitusAddress": "2310 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 344060,
+   "WorkValue_Land": 67014,
+   "WorkValue_Total": 411074,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "TESTOWNER 33D67A",
+   "DisplayName": "TESTOWNER 69AB26 LLC",
+   "EffcYrBlt": 0,
+   "MailingAddress": "5505 TEST ST",
+   "MailingCity": "HOUSTON",
+   "MailingState": "TX  ",
+   "MailingZip": "77056-8329",
+   "OBJECTID": 13,
+   "PARCEL_ID": "RP34N05E240600",
+   "PropClassDescr": "107 - Bare Forest Land        ",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 25811,
+   "WorkValue_Total": 25811,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER E99DD9",
+   "EffcYrBlt": null,
+   "MailingAddress": "7410 TEST ST",
+   "MailingCity": "KAMIAH",
+   "MailingState": "ID  ",
+   "MailingZip": "83536-5089",
+   "OBJECTID": 14,
+   "PARCEL_ID": "RP34N05E222401",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 6377E4",
+   "EffcYrBlt": null,
+   "MailingAddress": "3013 TEST ST",
+   "MailingCity": "BOISE",
+   "MailingState": "ID  ",
+   "MailingZip": "83720-0003",
+   "OBJECTID": 15,
+   "PARCEL_ID": "RP34N05E210001",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "TESTOWNER 33D67A",
+   "DisplayName": "TESTOWNER 69AB26 LLC",
+   "EffcYrBlt": 0,
+   "MailingAddress": "5505 TEST ST",
+   "MailingCity": "HOUSTON",
+   "MailingState": "TX  ",
+   "MailingZip": "77056-8329",
+   "OBJECTID": 16,
+   "PARCEL_ID": "RP34N05E220001",
+   "PropClassDescr": "107 - Bare Forest Land        ",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 23840,
+   "WorkValue_Total": 23840,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "TESTOWNER 33D67A",
+   "DisplayName": "TESTOWNER 69AB26 LLC",
+   "EffcYrBlt": 0,
+   "MailingAddress": "5505 TEST ST",
+   "MailingCity": "HOUSTON",
+   "MailingState": "TX  ",
+   "MailingZip": "77056-8329",
+   "OBJECTID": 17,
+   "PARCEL_ID": "RP34N05E230600",
+   "PropClassDescr": "107 - Bare Forest Land        ",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553     ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 107845,
+   "WorkValue_Total": 107845,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 18,
+   "PARCEL_ID": "RP34N05E210601",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 19,
+   "PARCEL_ID": "RP34N05E200601",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 20,
+   "PARCEL_ID": "RP34N05E179001",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "TESTOWNER 55F31E",
+   "DisplayName": "TESTOWNER 7487B3 LLC",
+   "EffcYrBlt": null,
+   "MailingAddress": "6977 TEST ST",
+   "MailingCity": "MESA",
+   "MailingState": "AZ  ",
+   "MailingZip": "85213-1734",
+   "OBJECTID": 21,
+   "PARCEL_ID": "RP34N05E178400",
+   "PropClassDescr": "106 - Productivity Forest Land",
+   "SitusAddress": "7002 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 14154,
+   "WorkValue_Total": 14154,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 6487A7",
+   "EffcYrBlt": 0,
+   "MailingAddress": "1970 TEST ST",
+   "MailingCity": "LAPWAI",
+   "MailingState": "ID  ",
+   "MailingZip": "83540-0365",
+   "OBJECTID": 22,
+   "PARCEL_ID": "RP34N05E184820",
+   "PropClassDescr": "512 - Vacant Rural Tract Cat12",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 69386,
+   "WorkValue_Total": 69386,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "TESTOWNER 33D67A",
+   "DisplayName": "TESTOWNER 69AB26 LLC",
+   "EffcYrBlt": 0,
+   "MailingAddress": "5505 TEST ST",
+   "MailingCity": "HOUSTON",
+   "MailingState": "TX  ",
+   "MailingZip": "77056-8329",
+   "OBJECTID": 23,
+   "PARCEL_ID": "RP34N05E174800",
+   "PropClassDescr": "107 - Bare Forest Land        ",
+   "SitusAddress": "8133 TEST ST",
+   "SitusCity": "WEIPPE                        ",
+   "SitusZip": "83553",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 17880,
+   "WorkValue_Total": 17880,
+   "YrBlt": 0
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER E99DD9",
+   "EffcYrBlt": null,
+   "MailingAddress": "7410 TEST ST",
+   "MailingCity": "KAMIAH",
+   "MailingState": "ID  ",
+   "MailingZip": "83536-5089",
+   "OBJECTID": 24,
+   "PARCEL_ID": "RP34N05E187201",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  },
+  {
+   "AddlAddrLine": "",
+   "DisplayName": "TESTOWNER 47917E",
+   "EffcYrBlt": null,
+   "MailingAddress": "1110 TEST ST",
+   "MailingCity": "COTTONWOOD",
+   "MailingState": "ID  ",
+   "MailingZip": "83522-5200",
+   "OBJECTID": 25,
+   "PARCEL_ID": "RP34N05E175401",
+   "PropClassDescr": "681 -Exempt Prop State Statute",
+   "SitusAddress": "3131 TEST ST",
+   "SitusCity": "                              ",
+   "SitusZip": " ",
+   "WorkValue_Impv": 0,
+   "WorkValue_Land": 0,
+   "WorkValue_Total": 0,
+   "YrBlt": null
+  }
+ ],
+ "layer": "https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/Parcels_for_Cloud_Permit/FeatureServer/0",
+ "shapes": [
+  null,
+  {
+   "centroid": [
+    -115.813431,
+    46.2656318
+   ]
+  },
+  {
+   "centroid": [
+    -115.7904708,
+    46.2670182
+   ]
+  },
+  {
+   "centroid": [
+    -115.7744839,
+    46.2720842
+   ]
+  },
+  {
+   "centroid": [
+    -115.777685,
+    46.2707668
+   ]
+  },
+  {
+   "centroid": [
+    -115.7803959,
+    46.2707868
+   ]
+  },
+  {
+   "centroid": [
+    -115.7833995,
+    46.2696606
+   ]
+  },
+  {
+   "centroid": [
+    -115.7886191,
+    46.2703989
+   ]
+  },
+  {
+   "centroid": [
+    -115.7947561,
+    46.2693161
+   ]
+  },
+  {
+   "centroid": [
+    -115.812713,
+    46.2691895
+   ]
+  },
+  {
+   "centroid": [
+    -115.8095538,
+    46.2713627
+   ]
+  },
+  {
+   "centroid": [
+    -115.8004417,
+    46.2727608
+   ]
+  },
+  {
+   "centroid": [
+    -115.7800596,
+    46.2767115
+   ]
+  },
+  {
+   "centroid": [
+    -115.8227493,
+    46.2760611
+   ]
+  },
+  {
+   "centroid": [
+    -115.8304667,
+    46.276756
+   ]
+  },
+  {
+   "centroid": [
+    -115.8122756,
+    46.2767817
+   ]
+  },
+  {
+   "centroid": [
+    -115.7961803,
+    46.2769851
+   ]
+  },
+  {
+   "centroid": [
+    -115.8389887,
+    46.2790366
+   ]
+  },
+  {
+   "centroid": [
+    -115.8616831,
+    46.2805208
+   ]
+  },
+  {
+   "centroid": [
+    -115.8518298,
+    46.2830217
+   ]
+  },
+  {
+   "centroid": [
+    -115.8578323,
+    46.2826121
+   ]
+  },
+  {
+   "centroid": [
+    -115.8841681,
+    46.2862875
+   ]
+  },
+  {
+   "centroid": [
+    -115.8569705,
+    46.285995
+   ]
+  },
+  {
+   "centroid": [
+    -115.8753344,
+    46.2858539
+   ]
+  },
+  {
+   "centroid": [
+    -115.8673889,
+    46.2860476
+   ]
+  }
+ ],
+ "where": "1=1"
+}

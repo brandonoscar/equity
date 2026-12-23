@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "legal": "TESTOWNER 52C6A4",
+   "list_date": "2026-11-19",
+   "listed_figure": "62890",
+   "owner": "TESTOWNER 6EA495 LLC",
+   "property_address": "6426 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 4149DA",
+   "list_date": "2026-11-19",
+   "listed_figure": "6860",
+   "owner": "TESTOWNER 1B7F67",
+   "property_address": "6231 TEST ST",
+   "tax_unit": "51"
+  },
+  {
+   "legal": "TESTOWNER F3B194",
+   "list_date": "2026-11-19",
+   "listed_figure": "670",
+   "owner": "TESTOWNER 572468 LLC",
+   "property_address": "6078 TEST ST",
+   "tax_unit": "11"
+  },
+  {
+   "legal": "TESTOWNER B8EA44",
+   "list_date": "2026-11-19",
+   "listed_figure": "118580",
+   "owner": "TESTOWNER 63274D LLC",
+   "property_address": "3418 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 2EC462",
+   "list_date": "2026-11-19",
+   "listed_figure": "12460",
+   "owner": "TESTOWNER 862589 LLC",
+   "property_address": "4732 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 30243B",
+   "list_date": "2026-11-19",
+   "listed_figure": "4560",
+   "owner": "TESTOWNER F5FFA1",
+   "property_address": "7757 TEST ST",
+   "tax_unit": "5"
+  },
+  {
+   "legal": "TESTOWNER 129049",
+   "list_date": "2026-11-19",
+   "listed_figure": "58620",
+   "owner": "TESTOWNER 52EEAB",
+   "property_address": "6865 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 611ABD",
+   "list_date": "2026-11-19",
+   "listed_figure": "3350",
+   "owner": "TESTOWNER BBC227 INC",
+   "property_address": "8620 TEST ST",
+   "tax_unit": "73"
+  },
+  {
+   "legal": "TESTOWNER 077871",
+   "list_date": "2026-11-19",
+   "listed_figure": "9570",
+   "owner": "TESTOWNER 83C4E1",
+   "property_address": "3992 TEST ST",
+   "tax_unit": "130"
+  },
+  {
+   "legal": "TESTOWNER 4F4335",
+   "list_date": "2026-11-19",
+   "listed_figure": "282438",
+   "owner": "TESTOWNER 552D93 LLC",
+   "property_address": "4649 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 1DEBCD",
+   "list_date": "2026-11-19",
+   "listed_figure": "44770",
+   "owner": "TESTOWNER 048B4B",
+   "property_address": "4064 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 0DC387",
+   "list_date": "2026-11-19",
+   "listed_figure": "1360",
+   "owner": "TESTOWNER 1AADCE",
+   "property_address": "1413 TEST ST",
+   "tax_unit": "161"
+  },
+  {
+   "legal": "TESTOWNER 85CF0E",
+   "list_date": "2026-11-19",
+   "listed_figure": "76860",
+   "owner": "TESTOWNER F9CB24",
+   "property_address": "4638 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER D0A29C",
+   "list_date": "2026-11-19",
+   "listed_figure": "180",
+   "owner": "TESTOWNER 4CB4C1",
+   "property_address": "4700 TEST ST",
+   "tax_unit": "111"
+  },
+  {
+   "legal": "TESTOWNER B8077F",
+   "list_date": "2026-11-19",
+   "listed_figure": "460",
+   "owner": "TESTOWNER 4CB4C1",
+   "property_address": "6342 TEST ST",
+   "tax_unit": "111"
+  },
+  {
+   "legal": "TESTOWNER 0BECFD",
+   "list_date": "2026-11-19",
+   "listed_figure": "470",
+   "owner": "TESTOWNER 4CB4C1",
+   "property_address": "1961 TEST ST",
+   "tax_unit": "111"
+  },
+  {
+   "legal": "TESTOWNER C7BF61",
+   "list_date": "2026-11-19",
+   "listed_figure": "1190",
+   "owner": "TESTOWNER 4CB4C1",
+   "property_address": "1346 TEST ST",
+   "tax_unit": "7"
+  },
+  {
+   "legal": "TESTOWNER D04243",
+   "list_date": "2026-11-19",
+   "listed_figure": "770",
+   "owner": "TESTOWNER 39C5B0",
+   "property_address": "7639 TEST ST",
+   "tax_unit": "5"
+  },
+  {
+   "legal": "TESTOWNER 636B31",
+   "list_date": "2026-11-19",
+   "listed_figure": "1360",
+   "owner": "TESTOWNER E81EA4",
+   "property_address": "3768 TEST ST",
+   "tax_unit": "5"
+  },
+  {
+   "legal": "TESTOWNER 7CB9E3",
+   "list_date": "2026-11-19",
+   "listed_figure": "570",
+   "owner": "TESTOWNER 887039 LLC",
+   "property_address": "6959 TEST ST",
+   "tax_unit": "95"
+  },
+  {
+   "legal": "TESTOWNER A59C30",
+   "list_date": "2026-11-19",
+   "listed_figure": "580",
+   "owner": "TESTOWNER 887039 LLC",
+   "property_address": "4341 TEST ST",
+   "tax_unit": "95"
+  },
+  {
+   "legal": "TESTOWNER EDAB96",
+   "list_date": "2026-11-19",
+   "listed_figure": "15810",
+   "owner": "TESTOWNER 9536BB",
+   "property_address": "2352 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER 8AF430",
+   "list_date": "2026-11-19",
+   "listed_figure": "32510",
+   "owner": "TESTOWNER C9E908",
+   "property_address": "5763 TEST ST",
+   "tax_unit": "2"
+  },
+  {
+   "legal": "TESTOWNER F21220",
+   "list_date": "2026-11-19",
+   "listed_figure": "5290",
+   "owner": "TESTOWNER 1BE4E5",
+   "property_address": "1725 TEST ST",
+   "tax_unit": "130"
+  },
+  {
+   "legal": "TESTOWNER 5852B7",
+   "list_date": "2026-11-19",
+   "listed_figure": "46920",
+   "owner": "TESTOWNER B192D6",
+   "property_address": "7397 TEST ST",
+   "tax_unit": "2"
+  }
+ ],
+ "url": "https://www.rileycountyks.gov/DocumentCenter/View/27358/2025-Real-Estate-Delinquent-Tax-List-PDF"
+}

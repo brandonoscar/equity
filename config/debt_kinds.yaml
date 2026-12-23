@@ -428,6 +428,7 @@ sources:
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
   ny.albany.delinquent_parcels: tax_delinquency
   in.hammond.tax_sale_2027: tax_delinquency
+  in.county_sites.tax_sales: tax_delinquency        # 16 county auditors' 2026 tax sale notices
   in.vanderburgh.tax_sale_2026: tax_delinquency
   nc.guilford.tax_foreclosures: tax_delinquency
   nc.orange.tax_liens_2025: tax_delinquency
@@ -586,6 +587,10 @@ sources:
   # wired into match runs 2026-12-01 (sheriff sales, adjudicated / delinquent lists, NYC HPD charges)
   de.new_castle.sheriff_sales: foreclosure
   de.sussex.sheriff_sales: foreclosure
+  wy.park.tax_sale: tax_delinquency                 # some rows: irrigation district assessments
+  ks.ellis.delinquent_real_estate: tax_delinquency
+  ks.riley.delinquent_real_estate: tax_delinquency
+  ks.woodson.delinquent_real_estate: tax_delinquency
   ks.linn.tax_sale: tax_delinquency
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency

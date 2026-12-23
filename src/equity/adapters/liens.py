@@ -73,6 +73,9 @@ Config keys:
                       line_sep, as another text: a field written {region, pattern} is read
                       from it), join_wrapped (true: a line whose text ends in a space ran
                       over onto the next, so the two are joined with a space),
+                      end (a regex: a block closes at the line matching it, and the next line
+                      opens the next one whatever it says, for records that end with their
+                      amount and whose owner may take two lines; `start` opens the first),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
@@ -110,7 +113,9 @@ Config keys:
                       layer. unique: true (arcgis,
                       carto): a key whose rows give different column values adds nothing,
                       so an id that names two lots ties none (a crosswalk where the other
-                      id is the parcel key).
+                      id is the parcel key). where (arcgis): only the layer's rows matching
+                      it are looked up (one county of a statewide layer, whose account
+                      numbers repeat from county to county).
                       socrata (also a list of specs): {socrata: portal, dataset, key, field,
                       columns}: every row of that dataset whose key is the row's field; each
                       column's distinct values joined with ' | ' (read with split: ' | '),
@@ -554,8 +559,8 @@ def load_lien_config(path: Path) -> LienConfig:
         flags = {k: one[k] for k in ("unique", "whole_layer") if k in one}
         if any(not isinstance(v, bool) for v in flags.values()):
             raise LienConfigError(f"{path.name}: enrich unique and whole_layer are true/false")
-        if flags.get("whole_layer") and not one.get("arcgis"):
-            raise LienConfigError(f"{path.name}: enrich whole_layer needs an arcgis layer")
+        if (flags.get("whole_layer") or "where" in one) and not one.get("arcgis"):
+            raise LienConfigError(f"{path.name}: enrich whole_layer and where need an arcgis layer")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
@@ -1009,6 +1014,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
     start = re.compile(str(spec["start"]))
+    end = re.compile(str(spec["end"])) if spec.get("end") else None
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
@@ -1032,6 +1038,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    ended = False  # the last line closed a block (only with `end`)
+    inside = False
     for runs in lines:
         line = "".join(t.text for t in runs)
         if drop is not None and drop.search(line):
@@ -1040,10 +1048,17 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         if heads:
             held.update(heads)
             continue
-        if start.search(line):
+        if end is None:
+            opens = bool(start.search(line))
+        else:
+            opens = bool(line.strip()) and (ended or (not inside and bool(start.search(line))))
+        if opens:
             blocks.append(([], dict(held)))
-        if blocks:
+            ended, inside = False, True
+        if blocks and (end is None or inside):
             blocks[-1][0].append(runs)
+        if end is not None and inside and end.search(line):
+            ended, inside = True, False
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]
@@ -1594,10 +1609,11 @@ class LienAdapter(Adapter):
         """Every (key, columns) row of an enrich layer, read whole once per process, in key
         then column order (as the keyed lookups return them)."""
         layer, key = str(spec["arcgis"]), str(spec["key"])
-        cache = (layer, key, *cols)
+        where = str(spec.get("where") or "1=1")
+        cache = (layer, where, key, *cols)
         table = _ARCGIS_TABLES.get(cache)
         if table is None:
-            q = ArcGISQuery(layer, "1=1", (key, *cols), (str(spec.get("order_by", "OBJECTID")),),
+            q = ArcGISQuery(layer, where, (key, *cols), (str(spec.get("order_by", "OBJECTID")),),
                             int(spec.get("page_size", 2000)))  # fmt: skip
             feats, _ = arcgis_fetch_all(self.client, q)
 
@@ -1661,8 +1677,9 @@ class LienAdapter(Adapter):
         self, spec: Mapping[str, Any], cols: list[str], quoted: str
     ) -> list[dict[str, Any]]:
         if spec.get("arcgis"):
+            only = f"({spec['where']}) AND " if spec.get("where") else ""
             data = get_json(self.client, str(spec["arcgis"]) + "/query", {
-                "where": f"{spec['key']} IN ({quoted})",
+                "where": f"{only}{spec['key']} IN ({quoted})",
                 "outFields": ",".join([str(spec["key"]), *cols]),
                 "orderByFields": f"{spec['key']},{cols[0]}",
                 "returnGeometry": "false", "f": "json"})  # fmt: skip
