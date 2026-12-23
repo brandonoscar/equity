@@ -1369,7 +1369,7 @@ def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
     for sid in sources:
         cls = by_source_id(sid)
         path = sorted((fixtures / sid).glob("*"))[0].resolve()
-        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC),
+        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2026, 12, 31, tzinfo=UTC),
                                             200, path.read_bytes(), "")))  # fmt: skip
         mortgages = {r.row["instrument_uid"] for r in rows
                      if r.table == "instrument"
