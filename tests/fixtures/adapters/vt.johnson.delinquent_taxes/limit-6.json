@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "600-423",
+   "tax_year": "2016-2017",
+   "taxpayer": "TESTOWNER 3BC57D",
+   "total_due": "272.60"
+  },
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "600-423",
+   "tax_year": "2017-2018",
+   "taxpayer": "TESTOWNER 3BC57D",
+   "total_due": "260.37"
+  },
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "335-007",
+   "tax_year": "2018-2019",
+   "taxpayer": "TESTOWNER 972E03",
+   "total_due": "870.04"
+  },
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "600-423",
+   "tax_year": "2018-2019",
+   "taxpayer": "TESTOWNER 3BC57D",
+   "total_due": "261.08"
+  },
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "200-455",
+   "tax_year": "2019-2020",
+   "taxpayer": "TESTOWNER C1EF57",
+   "total_due": "39.72"
+  },
+  {
+   "list_as_of": "2025-12-31",
+   "parcel_no": "335-007",
+   "tax_year": "2019-2020",
+   "taxpayer": "TESTOWNER 972E03",
+   "total_due": "845.88"
+  }
+ ],
+ "url": "https://storage.googleapis.com/juniper-media-library/237/2026/02/Town%20Report%202025.pdf"
+}
