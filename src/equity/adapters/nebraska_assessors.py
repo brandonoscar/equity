@@ -151,6 +151,8 @@ def parts(term: str, style: str, depth: int) -> Iterator[list[str]]:
     # 'LLC' -> 'N LLC' -> 'IN LLC'; ' CO' -> 'N CO'; ', LLC' -> 'S, LLC'
     gap = " " if term in WORDS and not depth and not term.startswith(" ") else ""
     yield [f"{c}{gap}{term}" for c in _LAST]
+    if gap:  # inside a longer word: 'INC' in 'VINCENT'
+        yield [f"{c}{term}" for c in _LAST if c != " "]
 
 
 class _County:
