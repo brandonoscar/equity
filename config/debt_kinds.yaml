@@ -377,6 +377,7 @@ sources:
   az.tucson.code_liens: code_enforcement_lien
   ky.louisville.code_liens: code_enforcement_lien
   fl.lee.nuisance_liens: code_enforcement_lien
+  fl.cape_coral.code_enforcement_balances: code_enforcement_charge
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
   fl.miami_dade.building_liens: code_enforcement_lien
@@ -629,5 +630,6 @@ sources:
   mi.wayne.forfeited_property: tax_delinquency
   # special assessments and utility liens on the tax roll (none is in a match run)
   ca.los_angeles.special_assessment_liens: special_assessment
+  fl.cape_coral.assessment_payoffs: special_assessment
   oh.clermont.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien

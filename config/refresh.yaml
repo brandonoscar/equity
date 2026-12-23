@@ -350,6 +350,11 @@ rules:
             oh.clermont.delinquent_utility_assessments]
     every_hours: 720
     mode: rebuild
+  # Cape Coral's balances owed on a lot (assessments, code case charges): one current table the
+  # City rewrites, about 80 pages of it.
+  - match: [fl.cape_coral.assessment_payoffs, fl.cape_coral.code_enforcement_balances]
+    every_hours: 168
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24

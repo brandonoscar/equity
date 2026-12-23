@@ -1,0 +1,114 @@
+{
+ "layer": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/10",
+ "rows": [
+  {
+   "NAME": "CE19-018541 LIEN CAP",
+   "OBJECTID": 7,
+   "STRAP": "194424C2007910010   ",
+   "SVC": "Tyler",
+   "Site_Address": "4268 TEST ST",
+   "currentamt": 5000,
+   "payoff": 5000
+  },
+  {
+   "NAME": "CODE26-006041 CE - Recording Fees",
+   "OBJECTID": 18,
+   "STRAP": "014423C2024570030   ",
+   "SVC": "Tyler",
+   "Site_Address": "4328 TEST ST",
+   "currentamt": 20.75,
+   "payoff": 20.75
+  },
+  {
+   "NAME": "CODE23-024741 CE - Prosecutorial Fee",
+   "OBJECTID": 27,
+   "STRAP": "224423C4043530550   ",
+   "SVC": "Tyler",
+   "Site_Address": "5086 TEST ST",
+   "currentamt": 94,
+   "payoff": 94
+  },
+  {
+   "NAME": "CODE24-004771 CE - Recording Fees",
+   "OBJECTID": 34,
+   "STRAP": "054423C1040940330   ",
+   "SVC": "Tyler",
+   "Site_Address": "7321 TEST ST",
+   "currentamt": 29.25,
+   "payoff": 29.25
+  },
+  {
+   "NAME": "CODE26-011253 CE - Recording Fees",
+   "OBJECTID": 81,
+   "STRAP": "064424C2020790260   ",
+   "SVC": "Tyler",
+   "Site_Address": "1276 TEST ST",
+   "currentamt": 29.25,
+   "payoff": 29.25
+  },
+  {
+   "NAME": "CE21-007172 CE - Recording Fees",
+   "OBJECTID": 89,
+   "STRAP": "354423C2018620730   ",
+   "SVC": "Tyler",
+   "Site_Address": "3391 TEST ST",
+   "currentamt": 35.5,
+   "payoff": 35.5
+  },
+  {
+   "NAME": "CODE24-016564 CE - Prosecutorial Fee",
+   "OBJECTID": 158,
+   "STRAP": "154423C1036330150   ",
+   "SVC": "Tyler",
+   "Site_Address": "6290 TEST ST",
+   "currentamt": 94,
+   "payoff": 94
+  },
+  {
+   "NAME": "CODE24-018830 $305 - Code - Costs of Prosecution",
+   "OBJECTID": 184,
+   "STRAP": "364323C2025340140   ",
+   "SVC": "Tyler",
+   "Site_Address": "4920 TEST ST",
+   "currentamt": 305,
+   "payoff": 305
+  },
+  {
+   "NAME": "CODE23-024621 CE - Daily Fine",
+   "OBJECTID": 202,
+   "STRAP": "314424C2006420410   ",
+   "SVC": "Tyler",
+   "Site_Address": "4174 TEST ST",
+   "currentamt": 2500,
+   "payoff": 2500
+  },
+  {
+   "NAME": "CODE26-013285 Code - 1st Offense 12-127.6(a) Additional Res Zone",
+   "OBJECTID": 209,
+   "STRAP": "204424C2014010620   ",
+   "SVC": "Tyler",
+   "Site_Address": "6698 TEST ST",
+   "currentamt": 150,
+   "payoff": 150
+  },
+  {
+   "NAME": "CE19-006900 CE - Prosecutorial Fee",
+   "OBJECTID": 281,
+   "STRAP": "284323C1051050410   ",
+   "SVC": "Tyler",
+   "Site_Address": "1836 TEST ST",
+   "currentamt": 94,
+   "payoff": 94
+  },
+  {
+   "NAME": "CODE23-000822 CE - Flat Fine",
+   "OBJECTID": 282,
+   "STRAP": "184524C4000290400   ",
+   "SVC": "Tyler",
+   "Site_Address": "7330 TEST ST",
+   "currentamt": 2529.25,
+   "payoff": 2529.25
+  }
+ ],
+ "where": "(SVC='Tyler' AND payoff > 0 AND Hide IS NULL)"
+}
