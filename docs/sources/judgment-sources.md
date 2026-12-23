@@ -109,6 +109,7 @@ Verdict key:
 | NE | None [UNVERIFIED] | — | NONE |
 | NV | Clark County justice courts of Henderson, North Las Vegas, Boulder, Bunkerville, Goodsprings, Laughlin, Mesquite, Moapa, Moapa Valley and Searchlight (`cvpublicaccess.clarkcountynv.gov`, CourtView, checked 2026-12-23): civil cases by filing day, no login or CAPTCHA; case pages print the judgment's amount, fees, costs, balance, type, date and the parties it is for and against, and the address the summons was served at. North Las Vegas shows only the parties and the disposition ("DEFAULT JUDGMENT FOR PLAINTIFF", dated): no amount, no address. Cases back to at least March 2017. Evictions are not asked for. **Built** as `nv.clark.justice_civil_judgments` (`nv_clark_justice.py`) | Clark County outside Las Vegas township | FREE |
 | NV | Las Vegas Justice Court (`lvjcpa.clarkcountynv.gov`, checked 2026-12-23): the civil search form requires a CAPTCHA | — | NONE (CAPTCHA) |
+| NV | Washoe County (checked 2026-12-23): the Reno and Sparks justice courts' case search (`justicecourts.washoecounty.gov`) answers 403 to our requests; the Second Judicial District Court's (`www.washoecourts.com/Cases/Search`) carries a CAPTCHA | — | NONE (refused; CAPTCHA) |
 | NH | None [UNVERIFIED] | — | NONE |
 | NJ | None free. The public judgment search sits behind a bot challenge (checked 2026-12-23). Civil Judgment and Order Docket bulk reports are sold | — | NONE (paid) |
 | NM | None. Bulk download is prohibited by Supreme Court Orders 10-8500 and 13-8500 | — | NONE |
