@@ -77,6 +77,7 @@ _TAGS = r"(?:\s|<[^>]+>)*"
 _ONE_NUMBER = re.compile(r'label-document-number"[^>]*>' + _TAGS + r"([^<\s][^<]*?)\s*<")
 _ONE_DATE = re.compile(r">Recording Date</(?:p|label)>" + _TAGS + r"(\d{1,2}/\d{1,2}/\d{4})")
 _ONE_TYPE = re.compile(r">Document Type</(?:p|label)>" + _TAGS + r"([^<\s][^<]*?)\s*<")
+_ONE_TYPES = re.compile(r">Document Types</(?:p|label)>" + _TAGS + r"<ul[^>]*>(.*?)</ul>", re.S)
 _ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT|GRANTOR|GRANTEE)\s*</(?:h4|label)>(.*?)</div>", re.S)
 _ONE_ITEM = re.compile(r"<(?:li|p)[^>]*>(.*?)</(?:li|p)>", re.S)
 _ONE_TABLE = re.compile(r"Legal Descriptions</h[34]>\s*<table[^>]*>(.*?)</table>", re.S)
@@ -185,11 +186,20 @@ def parse_docs(
     return docs
 
 
-def parse_one(page: str, names: Mapping[str, str] | None = None) -> dict[str, Any] | None:
+def parse_one(
+    page: str,
+    names: Mapping[str, str] | None = None,
+    typed: frozenset[str] = frozenset(),
+) -> dict[str, Any] | None:
     """The document of a Document Details page, in the shape of parse_docs(); None for any
-    other page or one without a number, a date or a type."""
+    other page or one without a number, a date or a type. A document with several titles lists
+    them under "Document Types", then the parties, legals and references of each title in turn;
+    they are read together, as parse_docs() reads them."""
     number, filed, kind = (r.search(page) for r in (_ONE_NUMBER, _ONE_DATE, _ONE_TYPE))
-    if "Document Details" not in page or number is None or filed is None or kind is None:
+    listed = _ONE_TYPES.search(page)
+    raw = [kind.group(1)] if kind else _TITLE.findall(listed.group(1)) if listed else []
+    titles = [c for c in (type_code(r, names) for r in raw) if c]
+    if "Document Details" not in page or number is None or filed is None or not titles:
         return None
     sides: dict[str, list[str]] = {"DIRECT": [], "INDIRECT": []}
     for label, items in _ONE_SIDE.findall(page):
@@ -203,13 +213,13 @@ def parse_one(page: str, names: Mapping[str, str] | None = None) -> dict[str, An
         labels = [_text(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
         for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
             cells = [_text(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-            legal += [f"{k} {v}" for k, v in zip(labels, cells, strict=False) if v]
-    cited = _ONE_CITED.search(page)
-    refs = _ONE_REF.findall(cited.group(1)) if cited else []
+            read = [f"{k} {v}" for k, v in zip(labels, cells, strict=False) if v]
+            legal += [x for x in read if x not in legal] if len(titles) > 1 else read
+    refs = [r for cited in _ONE_CITED.findall(page) for r in _ONE_REF.findall(cited)]
     return {
         "number": _text(number.group(1)),
         "filed": filed.group(1),
-        "code": type_code(kind.group(1), names),
+        "code": next((t for t in titles if t in typed), titles[0]),
         "book": None,
         "page": None,
         "legal": [" ".join(legal)] if legal else [],
@@ -265,12 +275,12 @@ class HelionDrr(DayIndexAdapter):
         url = self._origin() + action
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
+        typed = self._typed()
         if total is None:
-            only = parse_one(answer, names)
+            only = parse_one(answer, names, typed)
             if only is None:
                 raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
             return DaySearch(total=1, unit="documents", read=1, cap=None, pages=1, docs=[only])
-        typed = self._typed()
         docs = parse_docs(answer, names, typed)
         pages = 1
         # Past the first 50: ask again from the first document 500 at a time, the largest

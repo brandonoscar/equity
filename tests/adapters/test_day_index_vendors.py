@@ -644,6 +644,36 @@ def test_helion_reads_a_day_whose_only_document_opens_its_own_page() -> None:
     assert hel.parse_one(HEL_ONE.replace("Recording Date", "Date")) is None
 
 
+HEL_ONE_TITLES = """<h1>Document Details</h1>
+<strong class="recording-link label-document-number">2025-000340</strong>
+<p class="x">Recording Date</p> <p><span>06/02/2025 10:15:06 AM</span></p>
+<p class="x">Document Types</p> </div> <div class="y"> <ul id="document-type-list">
+<li>AFFIDAVIT</li> <li>DOT: DEED OF TRUST</li> </ul></div>
+<h2>Title 1</h2><div><h4 class="x">DIRECT</h4> <ul><li>TESTOWNER A</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER B</li></ul></div>
+<h3>Legal Descriptions</h3> <table><tr><th>Lot</th></tr><tr><td>3</td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link">2012-000030</strong>
+<h3>There are no documents that <i>make reference to</i> this document</h3>
+<h2>Title 2</h2><div><h4 class="x">DIRECT</h4> <ul><li>TESTOWNER A</li></ul></div>
+<div><h4 class="x">INDIRECT</h4> <ul><li>TESTOWNER C</li></ul></div>
+<h3>Legal Descriptions</h3> <table><tr><th>Lot</th></tr><tr><td>3</td></tr></table>
+<h3>The following documents <i>are referenced in</i> this document</h3>
+<strong class="label-reference-number recording-link">2012-000031</strong>
+<h3>There are no documents that <i>make reference to</i> this document</h3>"""
+
+
+def test_helion_reads_a_document_page_with_several_titles() -> None:
+    d = hel.parse_one(HEL_ONE_TITLES)
+    assert d == {
+        "number": "2025-000340", "filed": "06/02/2025", "code": "AFFIDAVIT", "book": None,
+        "page": None, "legal": ["Lot 3"], "grantors": ["TESTOWNER A"],
+        "grantees": ["TESTOWNER B", "TESTOWNER C"],
+        "refs": ["2012-000030", "2012-000031"]}  # fmt: skip
+    first_typed = hel.parse_one(HEL_ONE_TITLES, typed=frozenset({"DOT"}))
+    assert first_typed is not None and first_typed["code"] == "DOT"
+
+
 def test_a_refused_search_is_asked_again_in_a_new_session_then_stands() -> None:
     answers = iter(["oops", "<p>No matching results found</p>"])
     waits: list[float] = []
