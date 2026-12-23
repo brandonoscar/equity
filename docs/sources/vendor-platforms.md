@@ -160,6 +160,8 @@ and no term bars automated reading:
 | Carbon WY (ArcaSearch) | "Temporary Service Interruption" | Recheck |
 | searchiqs.com (ME, NJ, NY counties) | HTTP 403 with a Cloudflare challenge | **Out** |
 | Canyon ID daily files, Darlington SC, Lawrence, Richland and Van Wert OH clerks, Cambria, Berks and Elk PA prothonotaries | robots.txt does not answer or is not readable (tried again hours later, 2026-12-23) | Unreachable; recheck |
+| Taylor FL, second address (`pubrecords.taylorclerk.com`) | HTTP 403 with a Cloudflare challenge | **Out** |
+| Fourth try of the unreachable hosts, 2026-12-23 08:18 to 08:34: Cape May and Essex NJ, Curry and Sherman OR, Skamania WA, Clarke, Wayne and Rankin MS, Stokes NC, Taylor FL (DuProcess), Darlington SC, Lawrence, Van Wert and Richland OH, Cambria, Berks and Elk PA, Canyon ID daily files, the New Mexico EMNRD map server | No usable robots.txt from any of them | Unreachable; recheck |
 | Clearfield, Westmoreland PA; White Pine NV | A web search found no published 2026 delinquent list | Nothing found |
 | West Virginia State Auditor delinquent land search | Back, robots.txt gives no rules, no CAPTCHA; the terms say the data is "for individual use only" and may not be resold | **Out** unless the owner rules otherwise |
 | Nevada statewide parcel layer (`arcgis.water.nv.gov`) | No owner field; the layer says its parcel data cannot be shared outside the department | **Out** |
